@@ -44,7 +44,14 @@ This within-group normalization supplies a relative training signal without a le
 \min\!\left\{u_\theta A,\ 
 \operatorname{clip}(u_\theta,1-\delta,1+\delta)A\right\}.
 \]
-For \(A=1,\delta=0.2\), raising a previously \(0.4\)-probability token to \(0.6\) gives \(u=1.5\), but the surrogate is only \(1.2\). For \(A=-1\), lowering its probability to \(0.2\) gives \(u=0.5\) and the surrogate is \(\min(-0.5,-0.8)=-0.8\). The cap removes further incentive from this sampled term once the favorable move is large. It does not impose a hard bound on the full model’s probability change. Full objectives aggregate over tokens and trajectories and may add other terms. <a href="#source-grpo" aria-label="Source 1">[1]</a></p>
+Take \(\delta=0.2\) and an old token probability of \(0.4\). For a positive advantage \(A=1\), raising the probability to \(0.6\) yields
+\[
+u=0.6/0.4=1.5,\qquad \min(1.5,1.2)=1.2 .
+\]
+For \(A=-1\), lowering the probability to \(0.2\) yields
+\[
+u=0.2/0.4=0.5,\qquad \min(-0.5,-0.8)=-0.8 .
+\] The cap removes further incentive from this sampled term once the favorable move is large. It does not impose a hard bound on the full model’s probability change. Full objectives aggregate over tokens and trajectories and may add other terms. <a href="#source-grpo" aria-label="Source 1">[1]</a></p>
 
 <h3 id="distillation-uses-a-different-source-of-targets">Distillation uses a different source of targets</h3>
 <p>Let a teacher produce a response \(y^\star\) to a prompt. A student can minimize \(-\sum_t\log\pi_{\rm student}(y_t^\star\mid x,y^\star_{&lt;t})\), possibly after filtering samples with a verifier. The student receives a target token at every response position. DeepSeek distinguishes direct RL on a pretrained base, a multi-stage R1 pipeline, and supervised distillation into smaller students. <a href="#source-r1" aria-label="Source 2">[2]</a></p>
