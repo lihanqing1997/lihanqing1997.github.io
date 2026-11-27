@@ -1,0 +1,55 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "4. Minibatches, AdamW, and validation loss"
+breadcrumb_child_label_fr: "4. Mini-lots, AdamW et perte de validation"
+breadcrumb_child_label_zh: "4. 小批量、AdamW 与验证损失"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/learning-features/"
+note_next_url: "/notes/transformers/embeddings-and-position/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 4
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Compute one optimizer step and distinguish a change in the training objective from uncertainty in a validation score.</p>
+
+<h3 id="from-one-document-to-a-minibatch">From one document to a minibatch</h3>
+<p>Let \(s_i(\theta)\) be the sum of negative token log likelihoods in document \(i\), with \(n_i\) real targets. For a batch \(B\), optimizing the average over tokens gives \(g=\sum_{i\in B}\nabla s_i/\sum_{i\in B}n_i\). If two devices process 40 and 120 targets and return token-average gradients \(g_1,g_2\), the combined gradient is \((g_1+3g_2)/4\). Giving both devices equal weight silently changes the objective if their target counts differ.</p>
+
+<div class="math-statement definition" id="adamw-step" data-result-number="4.1">
+<p><span class="statement-title"><a class="note-permalink" href="#adamw-step">Definition 4.1 (AdamW update).</a></span> Let \(g_t\) be a gradient of the data loss, with \(m_0=v_0=0\), \(0\le\beta_1,\beta_2&lt;1\), and \(\epsilon&gt;0\). Products, square roots, and division below act coordinatewise:
+\[
+\begin{aligned}
+m_t&amp;=\beta_1m_{t-1}+(1-\beta_1)g_t,\\
+v_t&amp;=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\\
+\hat m_t&amp;=m_t/(1-\beta_1^t),\qquad \hat v_t=v_t/(1-\beta_2^t),\\
+\theta_t&amp;=(1-\eta_t\lambda)\theta_{t-1}-\eta_t\hat m_t/(\sqrt{\hat v_t}+\epsilon).
+\end{aligned}
+\]
+Momentum averages gradients. The second moment changes the units of a step in each coordinate. AdamW applies weight decay separately from that rescaling. <a href="#source-adam" aria-label="Source 1">[1]</a> <a href="#source-adamw" aria-label="Source 2">[2]</a></p>
+</div>
+
+<div class="math-statement example" id="first-update" data-result-number="4.2">
+<p><span class="statement-title"><a class="note-permalink" href="#first-update">Worked example 4.2 (Why the first step depends mostly on sign).</a></span> Let \(\theta_0=(2,-1)\), \(g_1=(4,-2)\), \(\eta=0.01\), \(\lambda=0.1\). Bias correction gives \(\hat m_1=g_1,\hat v_1=g_1^2\). Neglecting \(\epsilon\) relative to 2, the data step is \((-0.01,0.01)\). Applying the decay factor \(0.999\) gives \(\theta_1\simeq(1.988,-0.989)\). This sign-like first step need not persist once gradients change across batches.</p>
+</div>
+
+<h3 id="interpreting-a-learning-curve">Interpreting a learning curve</h3>
+<p>Keep validation documents separate before fitting or deduplicating across splits. Record mean negative log likelihood per target on the same validation set using the same tokenizer. A drop from \(2.0\) to \(1.8\) nats means the geometric mean probability assigned to the observed tokens rises by \(e^{0.2}\simeq1.22\). It does not directly give the change in the fraction of correct top-ranked predictions. Retuning a learning rate against the same validation curve makes that set part of model selection. Reserve independent data for the final comparison.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-averaging-batches">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-averaging-batches">Exercise 4.1.</a></strong> One microbatch has 2 targets with average gradient 3. Another has 6 targets with average gradient 1. Find the gradient for the combined batch and explain how to accumulate it with one optimizer update.</p>
+<details class="note-hint"><summary>Hint</summary><p>Recover the sum over real targets in each microbatch.</p></details>
+<details><summary>Solution</summary><p>The summed gradient is \(2(3)+6(1)=12\); division by 8 gives \(1.5\). Backpropagate the two sum losses scaled by \(1/8\), accumulate their gradients, and update once. Taking two AdamW steps would change the parameters and moment estimates between the microbatches.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-adam"><a href="https://arxiv.org/abs/1412.6980">Kingma and Ba (2015), “Adam,” Algorithm 1</a></li>
+<li id="source-adamw"><a href="https://arxiv.org/abs/1711.05101">Loshchilov and Hutter (2019), decoupled weight decay</a></li>
+<li id="source-stanford"><a href="https://cs336.stanford.edu/">Stanford CS336, Language Modeling from Scratch, assignments on training, systems and evaluation</a></li>
+</ol>
+</section>

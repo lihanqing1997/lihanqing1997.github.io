@@ -1,0 +1,58 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "22. Reading Anthropic on feedback and agents"
+breadcrumb_child_label_fr: "22. Lire les travaux d’Anthropic sur la rétroaction et les agents"
+breadcrumb_child_label_zh: "22. 解读 Anthropic 的反馈与智能体研究"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/reading-openai/"
+note_next_url: "/notes/transformers/reading-deepseek/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 22
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish learning from AI feedback from changes to the software running Claude, and design a comparison that measures each contribution.</p>
+
+<h3 id="how-a-written-principle-becomes-a-learning-signal">How a written principle becomes a learning signal</h3>
+<p>The Constitutional AI paper describes an experiment with two phases. First sample an initial response \(y_0\) for prompt \(x\), generate a critique using a principle \(c\), and generate a revision \(y_1\). Supervised fine-tuning uses revised answers as targets. Second, obtain AI comparisons between pairs of candidate responses, fit a preference model, and use its signal in RL. This is a documented experimental method. When reading a later Claude card, look for that release’s own description of its post-training procedure. <a href="#source-cai" aria-label="Source 1">[1]</a> <a href="#source-cards" aria-label="Source 3">[3]</a></p>
+
+<div class="math-statement definition" id="revision-distribution" data-result-number="22.1">
+<p><span class="statement-title"><a class="note-permalink" href="#revision-distribution">Definition 22.1 (A conditional view of supervised revision).</a></span> For fixed \(x,c\), let \(q_0(y_0\mid x)\) generate an initial answer, \(k(u\mid x,y_0,c)\) a critique, and \(s(y_1\mid x,y_0,u,c)\) a revision. The induced distribution of targets is
+\[
+q_{\rm rev}(y_1\mid x,c)=\sum_{y_0,u}q_0(y_0\mid x)\,k(u\mid x,y_0,c)\,s(y_1\mid x,y_0,u,c).
+\]
+Sampling a revision approximates training on this distribution. In the preference phase, a label chooses between two candidates. A comparison therefore conveys relative information even when neither answer is supplied as the demonstration to imitate.</p>
+</div>
+
+<h3 id="where-a-product-intervention-lives">Where a product intervention lives</h3>
+<p>Anthropic’s April 2026 Managed Agents account describes the session history, the loop that calls Claude and routes tool requests, and the environment in which actions execute. In the authors’ example, the software inserted context resets to address a behavior observed in one model, and they reconsidered the resets with a different model. This suggests a directly testable interaction between a model and its operating software. <a href="#source-agents" aria-label="Source 2">[2]</a></p>
+
+<div class="math-statement example" id="harness-factorial" data-result-number="22.2">
+<p><span class="statement-title"><a class="note-permalink" href="#harness-factorial">Worked example 22.2 (A crossed design for an agent evaluation).</a></span> Let \(S_{mh}\) denote success probability with checkpoint \(m\in\{0,1\}\) and controller \(h\in\{0,1\}\), at fixed task, tool access and time budget. Suppose a replication obtains the illustrative rates \(S_{00}=0.50,S_{01}=0.60,S_{10}=0.70,S_{11}=0.72\). Then
+\[
+S_{11}-S_{00}=0.22,\qquad
+(S_{11}-S_{10})-(S_{01}-S_{00})=0.02-0.10=-0.08 .
+\]
+The new controller helps by 10 points with the older checkpoint and 2 with the newer one. The numbers illustrate experimental design and are not Anthropic measurements. Paired tasks across all four cells allow uncertainty to be estimated from within-task contrasts.</p>
+</div>
+
+<h3 id="read-a-system-card-at-the-level-of-its-protocol">Read a system card at the level of its protocol</h3>
+<p>Choose a result in Anthropic’s November 2026 Fable 5.2 and Mythos 5.2 system card. Record the specific checkpoint, tasks, tool permissions, stopping conditions, and grading method the card discloses. If any is unspecified, mark it as unknown. For long tasks, also ask how a timeout counts. Dropping timed-out trials changes \(P(\mathrm{success})\) to \(P(\mathrm{success}\mid\mathrm{finished})\). These answer different deployment questions. <a href="#source-cards" aria-label="Source 3">[3]</a></p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-judge-errors">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-judge-errors">Exercise 22.1.</a></strong> An automatic preference judge agrees with a human preference 90% of the time, with a symmetric error rate independent of which answer the human picks. Humans prefer A with probability \(p=0.7\). What proportion of AI labels favor A?</p>
+<details class="note-hint"><summary>Hint</summary><p>Condition on the human’s binary judgment.</p></details>
+<details><summary>Solution</summary><p>The rate is \(0.9p+0.1(1-p)=0.1+0.8p=0.66\). Under this symmetric model the signal is attenuated toward \(0.5\). With direction-dependent error, one agreement rate cannot recover both error probabilities or the true preference share.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-cai"><a href="https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback">Bai et al. (2022), Constitutional AI, supervised and RL phases</a></li>
+<li id="source-agents"><a href="https://www.anthropic.com/engineering/managed-agents">Anthropic Engineering (April 2026), “Scaling Managed Agents,” sections on session, harness and sandbox</a></li>
+<li id="source-cards"><a href="https://www.anthropic.com/system-cards">Anthropic, model system cards, including Fable 5.2 and Mythos 5.2 (November 2026)</a></li>
+</ol>
+</section>

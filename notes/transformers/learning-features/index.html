@@ -1,0 +1,65 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "3. Learned features and backpropagation"
+breadcrumb_child_label_fr: "3. Représentations apprises et rétropropagation"
+breadcrumb_child_label_zh: "3. 特征学习与反向传播"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/tokenization-and-targets/"
+note_next_url: "/notes/transformers/optimization/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 3
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Derive the gradient from a categorical loss back to a token embedding and follow one numerical update.</p>
+
+<h3 id="building-a-feature-from-an-embedding">Building a feature from an embedding</h3>
+<p>Let \(e_i\in\mathbb R^d\) be the column vector looked up for token \(i\). A simple network constructs \(a=We_i+b\), \(h=\phi(a)\), and \(z=Uh+c\), where \(W\in\mathbb R^{m\times d}\) and \(U\in\mathbb R^{V\times m}\). The activation \(\phi\) acts separately on each coordinate. For \(\operatorname{ReLU}(a)=\max(a,0)\), use derivative zero at zero as a computational convention. Without a nonlinearity, the two linear maps compose to a single affine map. <a href="#source-book" aria-label="Source 1">[1]</a></p>
+
+<div class="math-statement definition" id="token-loss" data-result-number="3.1">
+<p><span class="statement-title"><a class="note-permalink" href="#token-loss">Definition 3.1 (Categorical negative log likelihood).</a></span> For observed class \(y\), let \(p=\operatorname{softmax}(z)\) and let \(u_y\) be its one-hot target vector. Then
+\[
+\ell=-\log p_y=\log\sum_v e^{z_v}-z_y,\qquad
+\frac{\partial\ell}{\partial z_j}=\frac{e^{z_j}}{\sum_v e^{z_v}}-\mathbf1\{j=y\}=p_j-(u_y)_j .
+\]
+Evaluation can subtract \(\max_j z_j\) from all logits before exponentiating, because the common factor cancels.</p>
+</div>
+
+<h3 id="reverse-the-graph-one-map-at-a-time">Reverse the graph one map at a time</h3>
+<p>Write \(\delta_z=p-u_y\). From \(\mathrm{d}\ell=\delta_z^\top\mathrm{d}z\) and \(\mathrm{d}z=(\mathrm{d}U)h+U\,\mathrm{d}h+\mathrm{d}c\), collect the coefficients of each differential:
+\[
+\nabla_U\ell=\delta_z h^\top,\quad \nabla_c\ell=\delta_z,\quad
+\delta_h=U^\top\delta_z.
+\]
+Continue through the coordinatewise activation and the input layer:
+\[
+\delta_a=\delta_h\odot\phi'(a),\qquad
+\nabla_W\ell=\delta_a e_i^\top,\qquad
+\nabla_{e_i}\ell=W^\top\delta_a .
+\]
+With an untied lookup table, unused rows receive no gradient through this input lookup. If one row appears several times in a sequence, those contributions add. With input/output weight tying there is also a gradient through the readout.</p>
+
+<div class="math-statement example" id="one-backward-pass" data-result-number="3.2">
+<p><span class="statement-title"><a class="note-permalink" href="#one-backward-pass">Worked example 3.2 (From prediction error to an embedding update).</a></span> Take one scalar embedding \(e_i=1\), \(W=1\), \(b=c=0\), and output weights \(U=(\log 3,0)^\top\). Thus \(h=1\), \(p=(3/4,1/4)^\top\). If the observed class is the second, \(\delta_z=(3/4,-3/4)^\top\). Hence
+\[
+\partial_{e_i}\ell=(3/4)\log 3,\qquad e_i^{\rm new}=1-\eta(3/4)\log 3 .
+\]
+Holding the other parameters fixed and taking a small positive step decreases the first logit. Probability moves toward the observed second class. In a full update, \(U,W,b,c\) would also move.</p>
+</div>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-softmax-shift">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-softmax-shift">Exercise 3.1.</a></strong> Show that a common increase in all logits gives zero directional derivative of the loss. Use it to check the gradient above.</p>
+<details class="note-hint"><summary>Hint</summary><p>The direction is the all-ones vector. Sum the coordinates of \(\delta_z\).</p></details>
+<details><summary>Solution</summary><p>The derivative is \(\mathbf1^\top(p-u_y)=1-1=0\). Directly, replacing \(z_j\) by \(z_j+s\) adds \(s\) to both \(\log\sum_j e^{z_j}\) and \(z_y\). The loss is invariant for every real \(s\).</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-book"><a href="https://www.deeplearningbook.org/contents/mlp.html">Goodfellow, Bengio and Courville (2016), Deep Learning, ch. 6, especially §6.5</a></li>
+<li id="source-attn"><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017), “Attention is all you need,” §§3.1–3.5</a></li>
+</ol>
+</section>

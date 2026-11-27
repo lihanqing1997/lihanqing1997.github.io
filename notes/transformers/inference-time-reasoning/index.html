@@ -1,0 +1,55 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "16. Inference-time computation and answer selection"
+breadcrumb_child_label_fr: "16. Calcul à l’inférence et sélection des réponses"
+breadcrumb_child_label_zh: "16. 推理时计算与答案选择"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/verifiable-rewards/"
+note_next_url: "/notes/transformers/decoding/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 16
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish three ways to spend a test-time budget and calculate the success rates of independent sampling and majority voting.</p>
+
+<h3 id="one-long-attempt-several-attempts-or-a-search">One long attempt, several attempts, or a search</h3>
+<p>A fixed trained model defines a distribution over generated trajectories. A system can allow each trajectory more reasoning tokens, sample several fresh trajectories, or expand partial solutions and score them. These create different response procedures at fixed model weights. For \(k\) attempts with generated lengths \(m_i\), \(\sum_i m_i\) counts generated tokens. Shared prompt processing, parallelism, and verification costs complicate the conversion to latency or money.</p>
+
+<div class="math-statement definition" id="oracle-coverage" data-result-number="16.1">
+<p><span class="statement-title"><a class="note-permalink" href="#oracle-coverage">Definition 16.1 (At-least-one success on one prompt).</a></span> For independent attempts with single-attempt success probability \(p_x\),
+\[
+P(\text{at least one success}\mid x)=1-(1-p_x)^k.
+\]
+This is the probability that a perfect selector could return a correct candidate. To achieve it in deployment one needs a reliable way to identify a correct candidate. When \(x\) varies, the benchmark quantity is \(\mathbb E_x[1-(1-p_x)^k]\).</p>
+</div>
+
+<div class="math-statement example" id="vote-three" data-result-number="16.2">
+<p><span class="statement-title"><a class="note-permalink" href="#vote-three">Worked example 16.2 (Three samples with two answer classes).</a></span> Assume each attempt independently returns one of exactly two final answers and is correct with probability \(p=0.6\). With three samples,
+\[
+P(\text{any correct})=1-0.4^3=0.936,\qquad
+P(\text{majority correct})=3(0.6)^2(0.4)+(0.6)^3=0.648.
+\]
+Majority voting can be executed without ground truth. The oracle figure answers a coverage question. For open-ended strings, a voting procedure must also specify how to extract and canonicalize answers and break ties.</p>
+</div>
+
+<h3 id="what-a-comparison-must-hold-fixed">What a comparison must hold fixed</h3>
+<p>Let \(S(M,a,B)\) denote the score of model \(M\) under answer procedure \(a\) and budget \(B\). A same-model comparison varies \(a\) or \(B\). A matched model comparison uses the same \(a,B\) across models. With performance and cost measured for several configurations, keep configurations for which another configuration cannot improve one quantity without worsening the other. OpenAI’s o1 evaluation provides a concrete single-sample, consensus, and reranking comparison in <a href="../reading-openai/">chapter 21</a>. <a href="#source-o1" aria-label="Source 1">[1]</a></p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-different-difficulties">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-different-difficulties">Exercise 16.1.</a></strong> Half the questions have \(p_x=0.2\) and half have \(p_x=0.8\). Calculate the expected two-attempt coverage. Compare with inserting the mean \(p\) into the formula.</p>
+<details class="note-hint"><summary>Hint</summary><p>Evaluate the failure probability conditionally before averaging over questions.</p></details>
+<details><summary>Solution</summary><p>The two conditional coverage rates are \(1-0.8^2=0.36\) and \(1-0.2^2=0.96\). Their mean is \(0.66\). Substituting \(\bar p=0.5\) gives \(0.75\). Algebraically the overestimate for \(k=2\) is \(\mathrm{Var}(p_x)=0.09\).</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-o1"><a href="https://openai.com/index/learning-to-reason-with-llms/">OpenAI (September 2024), “Learning to reason with LLMs,” Evals</a></li>
+<li id="source-pass"><a href="https://arxiv.org/abs/2107.03374">Chen et al. (2021), evaluating language models trained on code, §2.1 and Appendix A</a></li>
+<li id="source-r1"><a href="https://arxiv.org/abs/2501.12948">DeepSeek-AI (2025), DeepSeek-R1, §§2.2–2.4</a></li>
+</ol>
+</section>

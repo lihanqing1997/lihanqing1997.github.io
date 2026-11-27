@@ -1,0 +1,67 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "1. From multinomial regression to next-token prediction"
+breadcrumb_child_label_fr: "1. De la régression multinomiale à la prédiction du prochain jeton"
+breadcrumb_child_label_zh: "1. 从多项逻辑回归到下一词元预测"
+note_back_url: "/notes/transformers/"
+note_next_url: "/notes/transformers/tokenization-and-targets/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 1
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Start with multinomial regression, construct a probability for a whole sequence, and identify exactly what a Transformer must learn.</p>
+
+<h3 id="a-regression-problem-with-a-prefix-as-the-covariate">A regression problem with a prefix as the covariate</h3>
+<p>Read “The capital of Canada is” and “The capital of France is.” At the last position the observed token is the same. A predictor that sees only <em>is</em> must return the same distribution in both cases. A predictor that sees the whole prefix can change the odds of <em>Ottawa</em> relative to <em>Paris</em>. For this example treat each city as a single token. <a href="../tokenization-and-targets/">Chapter 2</a> removes that simplification.</p>
+<p>Assume a finite vocabulary \(\mathcal V\) of size \(V\). Write \(x_{1:t}=(x_1,\ldots,x_t)\) for the observed prefix. If you know <a href="/notes/linear-algebra/">matrix multiplication</a> and <a href="/notes/probability-theory/">conditional probability</a>, you can begin here. The only neural-network ingredient in the following regression is how its covariates are obtained.</p>
+
+<div class="math-statement definition" id="conditional-readout" data-result-number="1.1">
+<p><span class="statement-title"><a class="note-permalink" href="#conditional-readout">Definition 1.1 (Next-token distribution).</a></span> Let \(h_t=f_\theta(x_{1:t})\in\mathbb R^d\) summarize the prefix. Give each candidate \(v\) a weight vector \(w_v\in\mathbb R^d\) and intercept \(b_v\). Its <em>logit</em> is an unrestricted real score. Normalizing the exponentiated logits gives a categorical distribution:
+\[
+z_v=w_v^\top h_t+b_v,\qquad
+p_\theta(v\mid x_{1:t})=\frac{\exp z_v}{\sum_{u\in\mathcal V}\exp z_u}.
+\]
+The parameter symbol \(\theta\) includes the readout and the parameters that construct \(h_t\). A prediction uses their current values.</p>
+</div>
+
+<h3 id="which-part-changes-when-the-country-changes">Which part changes when the country changes?</h3>
+<p>For tokens \(v,u\), the denominator cancels:
+\[
+\log\frac{p_\theta(v\mid x_{1:t})}{p_\theta(u\mid x_{1:t})}
+=(w_v-w_u)^\top h_t+(b_v-b_u).
+\]
+Let \(h_C,h_F\) denote the two prefixes above. Subtracting the two log odds removes the intercepts. The change is \((w_v-w_u)^\top(h_C-h_F)\). Thus a change in the hidden vector matters for this comparison only through its projection onto one direction.</p>
+
+<div class="math-statement example" id="two-capitals" data-result-number="1.2">
+<p><span class="statement-title"><a class="note-permalink" href="#two-capitals">Worked example 1.2 (A two-dimensional readout).</a></span> Use the vocabulary (Ottawa, Paris, other) and zero intercepts. Let \(w_O=(1,0)^\top,w_P=(0,1)^\top,w_A=0\). Suppose \(h_C=(\log 4,0)^\top\) and \(h_F=(0,\log 4)^\top\). Then
+\[
+p(\cdot\mid C)=\tfrac16(4,1,1),\qquad p(\cdot\mid F)=\tfrac16(1,4,1).
+\]
+The Ottawa-to-Paris odds change from \(4\) to \(1/4\). We supplied the two hidden vectors by hand. The next eight lessons construct a model that can learn such vectors from examples.</p>
+</div>
+
+<h3 id="turning-a-conditional-model-into-a-sequence-model">Turning a conditional model into a sequence model</h3>
+<p>Place a fixed beginning-of-sequence symbol before the text. The chain rule gives the probability of an observed prefix and the training loss on its \(T\) targets:
+\[
+p_\theta(x_{1:T})=\prod_{t=1}^{T}p_\theta(x_t\mid x_{1:t-1}),\qquad
+L(\theta)=-\frac1T\sum_{t=1}^T\log p_\theta(x_t\mid x_{1:t-1}).
+\]
+To score an explicitly terminated sequence, include its end-of-sequence symbol as the last target. No independence between positions is assumed. Training observes the earlier tokens in each factor. Generation samples a token and includes it in the next prefix. This is the autoregressive objective used in GPT-style language models. <a href="#source-gpt3" aria-label="Source 1">[1]</a></p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-odds-and-loss">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-odds-and-loss">Exercise 1.1.</a></strong> In the toy readout, move from \(h_C\) to \(h_C+(0,\log 2)^\top\). What happens to the probability of Ottawa and to its loss if Ottawa is the observed token?</p>
+<details class="note-hint"><summary>Hint</summary><p>Compute all three unnormalized weights again. The numerator for Ottawa stays fixed.</p></details>
+<details><summary>Solution</summary><p>The weights become \((4,2,1)\), so \(p_O=4/7\). The loss rises from \(-\log(4/6)\) to \(-\log(4/7)\), an increase of \(\log(7/6)\). A candidate can lose probability when only a competing logit changes.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-gpt3"><a href="https://arxiv.org/abs/2005.14165">Brown et al. (2020), “Language models are few-shot learners,” §2</a></li>
+<li id="source-book"><a href="https://www.deeplearningbook.org/contents/mlp.html">Goodfellow, Bengio and Courville (2016), Deep Learning, ch. 6, especially §6.5</a></li>
+</ol>
+</section>

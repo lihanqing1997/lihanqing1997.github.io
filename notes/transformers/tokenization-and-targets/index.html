@@ -1,0 +1,65 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "2. Tokenization and shifted targets"
+breadcrumb_child_label_fr: "2. Tokenisation et cibles décalées"
+breadcrumb_child_label_zh: "2. 分词与错位预测目标"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/conditional-language-models/"
+note_next_url: "/notes/transformers/learning-features/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 2
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Convert a string into token IDs and build the exact input, target, and loss mask for a short training sequence.</p>
+
+<h3 id="a-tokenizer-fixes-the-sample-space">A tokenizer fixes the sample space</h3>
+<p>A tokenizer maps text to a sequence of integer IDs. For a lossless tokenizer on its supported strings, decoding those IDs recovers the input. The length \(T\) counts tokens. A frequent word can occupy one position, while a rare word can occupy several. Whitespace may itself affect the tokens. An embedding matrix has one row per vocabulary ID, so a tokenizer and its model must agree on the ID map.</p>
+
+<div class="math-statement definition" id="merge-rule" data-result-number="2.1">
+<p><span class="statement-title"><a class="note-permalink" href="#merge-rule">Definition 2.1 (A byte-pair merge).</a></span> Start with elementary symbols. A learned ordered merge rule replaces adjacent occurrences of a particular pair \((a,b)\) with the symbol \(ab\). In a basic BPE training algorithm the next pair is chosen by its frequency in the current segmentation. At prediction time the learned rules and their ranks are fixed. Byte-level implementations start from bytes, often with additional pretokenization conventions. <a href="#source-bpe" aria-label="Source 1">[1]</a></p>
+</div>
+
+<div class="math-statement example" id="toy-merges" data-result-number="2.2">
+<p><span class="statement-title"><a class="note-permalink" href="#toy-merges">Worked example 2.2 (One word at two resolutions).</a></span> Use characters as initial symbols and the ordered rules \((l,o)\mapsto lo\), \((lo,w)\mapsto low\), \((e,r)\mapsto er\). Then
+\[
+[l,o,w,e,r]\longrightarrow[lo,w,e,r]\longrightarrow[low,e,r]\longrightarrow[low,er].
+\]
+If \(\mathrm{id}(low)=7\), \(\mathrm{id}(er)=9\), the network receives the integers \([7,9]\). Their numerical magnitudes carry no linguistic meaning. Renaming all IDs by a permutation and permuting the corresponding embedding and output rows preserves the model.</p>
+</div>
+
+<h3 id="the-shift-that-creates-supervision">The shift that creates supervision</h3>
+<p>For the document <em>lower</em>, add beginning and end markers. The encoded sequence is \((B,7,9,E)\). One teacher-forced training example uses
+\[
+\begin{array}{c|ccc}
+\text{input position}&amp;1&amp;2&amp;3\\
+\text{input ID}&amp;B&amp;7&amp;9\\
+\text{target ID}&amp;7&amp;9&amp;E
+\end{array}
+\]
+At position 2 the model may read \(B,7\). Reading the input at position 3 would reveal the target. A causal mask enforces this information boundary even when the three predictions are computed together.</p>
+
+<h3 id="which-positions-enter-the-average">Which positions enter the average?</h3>
+<p>For sequences \(i\) padded to length \(T\), let \(m_{it}=1\) for a real prediction target and zero for padding. With \(M=\sum_{i,t}m_{it}&gt;0\),
+\[
+\widehat L=-M^{-1}\sum_{i,t}m_{it}\log p_\theta(y_{it}\mid x_{i,1:t}).
+\]
+Masking padding in the loss and masking inaccessible inputs in attention solve two separate problems. If examples are packed together and the intended observations are independent documents, also control attention and boundary targets across documents.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-perplexity-units">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-perplexity-units">Exercise 2.1.</a></strong> Two tokenizers encode the same eight-byte string in two and four tokens. Suppose each model assigns its encoded string probability \(1/16\) along its canonical tokenization, using the same boundary convention. Compute per-token perplexity and bits per byte.</p>
+<details class="note-hint"><summary>Hint</summary><p>Perplexity is \(\exp(-\log p/T)\). Bits per byte divides the base-two negative log probability by the byte length.</p></details>
+<details><summary>Solution</summary><p>The total surprisal is 4 bits. The perplexities are \(16^{1/2}=4\) and \(16^{1/4}=2\). Both scores give \(4/8=0.5\) bits per byte. The difference in per-token perplexity comes entirely from the unit of measurement.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-bpe"><a href="https://arxiv.org/abs/1508.07909">Sennrich, Haddow and Birch (2016), subword units and Algorithm 1</a></li>
+<li id="source-gpt3"><a href="https://arxiv.org/abs/2005.14165">Brown et al. (2020), “Language models are few-shot learners,” §2</a></li>
+<li id="source-stanford"><a href="https://cs336.stanford.edu/">Stanford CS336, Language Modeling from Scratch, assignments on training, systems and evaluation</a></li>
+</ol>
+</section>

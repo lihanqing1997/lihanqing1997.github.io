@@ -1,0 +1,53 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "21. Reading OpenAI’s reasoning evaluations"
+breadcrumb_child_label_fr: "21. Lire les évaluations du raisonnement d’OpenAI"
+breadcrumb_child_label_zh: "21. 解读 OpenAI 的推理评测"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/benchmark-estimands/"
+note_next_url: "/notes/transformers/reading-anthropic/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 21
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Read an OpenAI results table, reconstruct two matched comparisons, and distinguish evidence about inference from evidence about training.</p>
+
+<h3 id="identify-the-unit-in-the-denominator">Identify the unit in the denominator</h3>
+<p>OpenAI’s September 2024 o1 report compares systems on the 2024 AIME. Its rounded narrative reports 74% for one sample, 83% for consensus over 64 samples, and 93% after a learned scorer reranked 1,000 samples. These are three ways to turn a problem into one submitted answer. A 64-sample consensus selects an answer by agreement. Its score is conceptually different from the fraction of problems for which any of 64 samples was correct. <a href="#source-o1" aria-label="Source 1">[1]</a></p>
+
+<div class="note-table-scroll"><table class="note-comparison"><thead><tr><th>Model in the report</th><th>Single sample (%)</th><th>Consensus over 64 (%)</th></tr></thead><tbody><tr><td>o1-preview</td><td>44.6</td><td>56.7</td></tr><tr><td>o1</td><td>74.4</td><td>83.3</td></tr></tbody></table></div>
+
+<p>Entries are transcribed from the report’s evaluation table. The reported percentages average over evaluations, so multiplying by 15 need not return an integer number of solved problems on one run. <a href="#source-o1" aria-label="Source 1">[1]</a></p>
+
+<div class="math-statement example" id="matched-o1" data-result-number="21.1">
+<p><span class="statement-title"><a class="note-permalink" href="#matched-o1">Worked example 21.1 (A two-by-two comparison).</a></span> Write \(S_{ij}\) for the displayed score with row \(i\) and column \(j\), measured in percentage points. The model contrasts are \(74.4-44.6=29.8\) under single sampling and \(83.3-56.7=26.6\) under consensus. The procedure contrasts are \(56.7-44.6=12.1\) for o1-preview and \(83.3-74.4=8.9\) for o1. The difference of differences is
+\[
+(83.3-74.4)-(56.7-44.6)=-3.2\ \text{percentage points}.
+\]
+For these reported settings the absolute consensus gain is smaller for o1. The table alone supplies neither itemwise covariance nor token counts. It cannot establish that either model is more efficient per unit of compute.</p>
+</div>
+
+<h3 id="why-attribution-requires-another-experiment">Why attribution requires another experiment</h3>
+<p>The report associates increased RL training compute and increased test-time compute with stronger results. The model-label contrast above changes the entire checkpoint. Assigning its 29.8 points to a particular reward, architecture, or data change would require a controlled intervention or an ablation. Similarly, “one sample” fixes the number of sampled solutions while permitting different reasoning lengths. For a compute-matched comparison, measure \(S_m(B)\) for both models at common budgets \(B\), including the cost of any selector. <a href="#source-o1" aria-label="Source 1">[1]</a></p>
+
+<h3 id="a-second-report-with-a-different-grading-rule">A second report with a different grading rule</h3>
+<p>The November 2026 GPT-6.2 system card describes constructed conversations paired with requirements and rubrics in its Targeted Cases evaluation. Here the score concerns compliance with a specified behavioral requirement, whereas AIME has an exact mathematical answer. Formally, a benchmark measures \(\mathbb E[g(X,Y)]\). Changing the rubric changes \(g\) and can alter an older checkpoint’s measured score while its weights stay fixed. The card specifies which version of the Model Spec its graders use. Read that version alongside the comparison. <a href="#source-newopen" aria-label="Source 2">[2]</a></p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-matched-model-claims">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-matched-model-claims">Exercise 21.1.</a></strong> Someone subtracts \(44.6\) from \(83.3\) and calls the result “the gain from the improved model.” Decompose the difference in two ways using the table.</p>
+<details class="note-hint"><summary>Hint</summary><p>Go first across a column and then down a row, or use the other path.</p></details>
+<details><summary>Solution</summary><p>The total is \(38.7=29.8+8.9=12.1+26.6\) percentage points. Both paths include one checkpoint change and one sampling change. Item-level outcomes, sampling settings, and per-attempt lengths would allow a more informative uncertainty and cost comparison.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-o1"><a href="https://openai.com/index/learning-to-reason-with-llms/">OpenAI (September 2024), “Learning to reason with LLMs,” Evals</a></li>
+<li id="source-newopen"><a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/targeted-cases">OpenAI (November 2026), GPT-6.2 system card, §4.1.1, Targeted Cases</a></li>
+<li id="source-gpt4"><a href="https://arxiv.org/abs/2303.08774">OpenAI (2023), GPT-4 technical report, §2 on scope</a></li>
+</ol>
+</section>

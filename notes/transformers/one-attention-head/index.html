@@ -1,0 +1,104 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "6. One attention head, worked by hand"
+breadcrumb_child_label_fr: "6. Une tête d’attention, calculée à la main"
+breadcrumb_child_label_zh: "6. 手算一个注意力头"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/embeddings-and-position/"
+note_next_url: "/notes/transformers/causal-multi-head-attention/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 6
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Calculate the scores, weights, and output of one attention head by hand, then predict the effect of changing one score.</p>
+
+<h3 id="selecting-information-by-content">Selecting information by content</h3>
+<p>Suppose the prefix contains a binding for <em>dax</em> and another for <em>wug</em>. Which color to retrieve depends on the final query. A fixed average of the two colors cannot follow a change from “dax?” to “wug?”. A head makes the averaging weights depend on a comparison between the querying token and each available token.</p>
+<p>Let \(X\in\mathbb R^{T\times d}\) contain one row per token. For learned matrices \(W_Q,W_K\in\mathbb R^{d\times d_k}\) and \(W_V\in\mathbb R^{d\times d_v}\), set \(Q=XW_Q,\ K=XW_K,\ V_m=XW_V\). Write \(q_t,k_s,v_s\) for the transposes of their rows. The same input row produces three different vectors because a token can ask for one feature, advertise another, and transmit a third. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
+
+<div class="math-statement definition" id="scaled-attention" data-result-number="6.1">
+<p><span class="statement-title"><a class="note-permalink" href="#scaled-attention">Definition 6.1 (Scaled dot-product attention at one position).</a></span> For a nonempty set of accessible positions \(I_t\), compute
+\[
+s_{tj}=\frac{q_t^\top k_j}{\sqrt{d_k}},\qquad
+a_{tj}=\frac{e^{s_{tj}}}{\sum_{i\in I_t} e^{s_{ti}}},\qquad
+o_t=\sum_{j\in I_t}a_{tj}v_j .
+\]
+The first operation compares two \(d_k\)-vectors. The second produces a distribution over <em>positions</em>. The third returns a \(d_v\)-vector, which can later contribute to a distribution over <em>vocabulary items</em>. If the coordinate products of a query and key were independent with mean zero and variance one, the unscaled sum would have variance \(d_k\). Division by \(\sqrt{d_k}\) gives unit variance in that reference calculation.</p>
+</div>
+
+<h3 id="three-positions-every-arithmetic-step">Three positions, every arithmetic step</h3>
+
+
+<div class="math-statement example" id="three-position-head" data-result-number="6.2">
+<p><span class="statement-title"><a class="note-permalink" href="#three-position-head">Worked example 6.2 (Following a query through one head).</a></span> Take \(I_3=\{1,2,3\}\), \(d_k=d_v=2\), and \(q_3=(\sqrt2,0)^\top\). Suppose the projected rows are
+\[
+K=\begin{pmatrix}\log 2&amp;0\\\log 3&amp;1\\0&amp;-1\end{pmatrix},\qquad
+V_m=\begin{pmatrix}1&amp;0\\0&amp;2\\2&amp;1\end{pmatrix}.
+\]
+Only the first key coordinate contributes. The scaled scores are \((\log 2,\log 3,0)\). Exponentiating gives \((2,3,1)\) and summing gives 6. Hence
+\[
+a_{3,:}=(1/3,1/2,1/6),\qquad
+o_3=\tfrac13\binom10+\tfrac12\binom02+\tfrac16\binom21
+=\binom{2/3}{7/6}.
+\]
+Position 2 receives half the weight but contributes zero to the first output coordinate. An attention weight becomes meaningful only together with the vector being transmitted.</p>
+</div>
+
+<form id="attention-calculator" aria-label="One-head calculation">
+<label for="attention-mass">Unnormalized weight of position 2, \(e^{s_{32}}\)</label>
+<input id="attention-mass" type="range" min="1" max="8" step="0.5" value="3">
+<output id="attention-mass-value" for="attention-mass">3</output>
+<p aria-live="polite"><span id="attention-result">Attention weights (0.333, 0.500, 0.167). Output (0.667, 1.167).</span></p>
+</form>
+<script src="../head-calculator.js" defer></script>
+
+<h3 id="constructing-queries-keys-and-values-from-actual-rows">Constructing queries, keys, and values from actual rows</h3>
+<p>The previous example began after projection. Build the projections explicitly for a simplified dictionary. Give a token six coordinates in three pairs: a binding key (dax or wug), a binding value (red or blue), and the requested key. For “dax=red, wug=blue, wug?” write
+\[
+X=\begin{pmatrix}
+1&amp;0&amp;1&amp;0&amp;0&amp;0\\
+0&amp;1&amp;0&amp;1&amp;0&amp;0\\
+0&amp;0&amp;0&amp;0&amp;0&amp;1
+\end{pmatrix}.
+\]
+Let \(I\) be the \(2\times2\) identity and \(0\) a \(2\times2\) zero matrix. A set of \(6\times2\) projections that implements a lookup is
+\[
+W_K=\begin{pmatrix}I\\0\\0\end{pmatrix},\qquad
+W_V=\begin{pmatrix}0\\I\\0\end{pmatrix},\qquad
+W_Q=\sqrt2\log4\begin{pmatrix}0\\0\\I\end{pmatrix}.
+\]
+At the last row \(q_3=\sqrt2\log4\,(0,1)^\top\). The keys are \((1,0)^\top,(0,1)^\top,0\), so the scaled scores are \((0,\log4,0)\). The values are \((1,0)^\top,(0,1)^\top,0\). Therefore
+\[
+a_{3,:}=(1,4,1)/6,\qquad o_3=(1/6,4/6)^\top .
+\]
+The blue component is larger because the query matches the <em>name</em> wug and reads its <em>value</em> blue. Change only the query to “dax?” and the output becomes \((4/6,1/6)^\top\). Restore the wug query and change its binding to “wug=red”: the weights stay \((1,4,1)/6\), but the output becomes \((5/6,0)^\top\). In a trained network these projections and features can be learned. This construction exhibits one solution whose arithmetic we can inspect.</p>
+
+<h3 id="what-a-larger-score-actually-changes">What a larger score actually changes</h3>
+<p>Hold all value vectors fixed and vary \(s_{tj}\) alone. Suppress the query index and differentiate the normalized weights:
+\[
+\frac{\partial a_i}{\partial s_j}=a_i(\mathbf1\{i=j\}-a_j),\qquad
+\frac{\partial o}{\partial s_j}=\sum_i v_i a_i(\mathbf1\{i=j\}-a_j)=a_j(v_j-o).
+\]
+Thus raising the score moves the output toward \(v_j\). At the worked values, the derivative for score 2 is \((-1/3,5/12)^\top\). A larger score reduces the first coordinate while increasing the second. This is a partial derivative in score space. Changing a learned key or an input may affect several scores or values simultaneously.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-double-position-two">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-double-position-two">Exercise 6.1.</a></strong> Double the unnormalized weight of position 2 from 3 to 6. Compute the new output before moving the slider.</p>
+<details class="note-hint"><summary>Hint</summary><p>The other masses remain 2 and 1. Recompute their common denominator.</p></details>
+<details><summary>Solution</summary><p>The weights become \((2/9,6/9,1/9)\). The first coordinate is \(2/9+2/9=4/9\). The second is \(12/9+1/9=13/9\). The output moves toward \((0,2)^\top\), as the derivative predicted.</p></details>
+</li>
+<li id="exercise-constant-values">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-constant-values">Exercise 6.2.</a></strong> Suppose \(v_1=v_2=v_3=v\). Can this head transmit a different output by changing the query alone?</p>
+<details class="note-hint"><summary>Hint</summary><p>Use the sum of the normalized weights.</p></details>
+<details><summary>Solution</summary><p>For every query, \(\sum_j a_jv_j=(\sum_j a_j)v=v\). The weights can move substantially while the output stays exactly fixed. This is one reason a heat map by itself gives an incomplete picture of a head’s contribution.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-attn"><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017), “Attention is all you need,” §§3.1–3.5</a></li>
+</ol>
+</section>

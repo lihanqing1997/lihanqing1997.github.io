@@ -1,0 +1,69 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "14. Preference models, RLHF, and DPO"
+breadcrumb_child_label_fr: "14. Modèles de préférences, RLHF et DPO"
+breadcrumb_child_label_zh: "14. 偏好模型、RLHF 与 DPO"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/instruction-tuning/"
+note_next_url: "/notes/transformers/verifiable-rewards/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 14
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Derive the KL-regularized optimal response law and show how a pairwise preference can become a direct optimization loss.</p>
+
+<h3 id="comparisons-as-data">Comparisons as data</h3>
+<p>For the same prompt \(x\), a rater prefers response \(y_w\) to \(y_l\). A Bradley–Terry model assigns
+\[
+P(y_a\succ y_b\mid x)=\sigma(r(x,y_a)-r(x,y_b)),\qquad
+\sigma(z)=(1+e^{-z})^{-1}.
+\]
+The log likelihood of an observed preference is \(\log\sigma(r_w-r_l)\). Adding any prompt-specific constant to every score preserves the comparison probabilities. In a typical RLHF pipeline, fit a reward model to such pairs and use it to train a policy while limiting movement from a reference policy. <a href="#source-sft" aria-label="Source 1">[1]</a></p>
+
+<div class="math-statement definition" id="regularized-policy" data-result-number="14.1">
+<p><span class="statement-title"><a class="note-permalink" href="#regularized-policy">Definition 14.1 (Reward with a reference penalty).</a></span> Fix \(x\), a finite response set, a full-support reference policy \(\rho\), bounded reward \(r_y\), and \(\beta&gt;0\). Maximize over response distributions \(\pi\)
+\[
+J(\pi)=\sum_y\pi_y r_y-\beta\sum_y\pi_y\log(\pi_y/\rho_y).
+\]
+Increasing the reward of a response favors it. The second term attaches a cost to shifting probability mass away from the reference.</p>
+</div>
+
+<div class="math-statement proof" id="gibbs-policy" data-proof-status="derivation">
+<p><span class="statement-title">Derivation.</span> Let \(Z=\sum_y\rho_y e^{r_y/\beta}\), \(q_y=\rho_y e^{r_y/\beta}/Z\). Substituting \(\log q_y=\log\rho_y+r_y/\beta-\log Z\) gives
+\[
+J(\pi)=\beta\log Z-\beta D_{\rm KL}(\pi\Vert q).
+\]
+Nonnegativity of KL and equality only at \(\pi=q\) give the unique optimum. Consequently \(r_y=\beta\log(\pi_y^*/\rho_y)+\beta\log Z\).</p>
+</div>
+
+<h3 id="eliminating-the-unknown-additive-constant">Eliminating the unknown additive constant</h3>
+<p>Substitute the optimal-policy reward expression into the preference model. The log normalizer cancels between responses. DPO uses a parameterized policy in the resulting contrast:
+\[
+\Delta_\theta=\log\frac{\pi_\theta(y_w\mid x)}{\rho(y_w\mid x)}
+-\log\frac{\pi_\theta(y_l\mid x)}{\rho(y_l\mid x)},\qquad
+\ell_{\rm DPO}=-\log\sigma(\beta\Delta_\theta).
+\]
+Each sequence log probability is the sum of its autoregressive token log probabilities. This objective trains directly on labeled pairs. Its derivation depends on the preference model and the chosen reference. <a href="#source-dpo" aria-label="Source 2">[2]</a></p>
+
+<div class="math-statement example" id="preference-odds" data-result-number="14.2">
+<p><span class="statement-title"><a class="note-permalink" href="#preference-odds">Worked example 14.2 (The same preference under two references).</a></span> Take two answers, with \(\rho_w=\rho_l=0.5\), \(\pi_w=0.75,\pi_l=0.25,\beta=1\). The relative log odds are \(\log3\), predicting a preference probability \(3/4\) and loss \(-\log(3/4)\). If instead \(\rho=(0.75,0.25)=\pi\), both log ratios are zero and the implied probability is \(1/2\). The contrast measures a change in odds relative to the chosen reference.</p>
+</div>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-reward-temperature">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-reward-temperature">Exercise 14.1.</a></strong> For equal reference probabilities and \(r_w-r_l=\log4\), find the optimal policy odds and the winning response probability for \(\beta=1\) and \(\beta=2\).</p>
+<details class="note-hint"><summary>Hint</summary><p>Form the ratio of the two Gibbs probabilities so the partition function cancels.</p></details>
+<details><summary>Solution</summary><p>The odds equal \(\exp((r_w-r_l)/\beta)\). At \(\beta=1\) they are \(4:1\), giving \(4/5\). At \(\beta=2\) they are \(2:1\), giving \(2/3\). A larger penalty keeps the odds closer to those of the reference.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-sft"><a href="https://arxiv.org/abs/2203.02155">Ouyang et al. (2022), InstructGPT, Figure 2 and §3</a></li>
+<li id="source-dpo"><a href="https://arxiv.org/abs/2305.18290">Rafailov et al. (2023), direct preference optimization, §§3–4</a></li>
+<li id="source-cai"><a href="https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback">Bai et al. (2022), Constitutional AI, supervised and RL phases</a></li>
+</ol>
+</section>

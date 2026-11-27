@@ -1,0 +1,63 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "8. Residual connections, normalization, and feed-forward layers"
+breadcrumb_child_label_fr: "8. Connexions résiduelles, normalisation et couches à propagation avant"
+breadcrumb_child_label_zh: "8. 残差连接、归一化与前馈层"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/causal-multi-head-attention/"
+note_next_url: "/notes/transformers/from-prompt-to-probabilities/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 8
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Trace the two residual updates in a decoder block, identify which operations mix positions, and compute a normalized residual update.</p>
+
+<h3 id="two-operations-on-different-axes">Two operations on different axes</h3>
+<p>Attention lets a row read other rows. A feed-forward network transforms the features inside each row with parameters shared across positions. Let \(X\in\mathbb R^{T\times d}\). One common <em>pre-normalized</em> decoder block is
+\[
+B=X+\operatorname{Attn}(\operatorname{Norm}_1(X)),\qquad
+Y=B+\operatorname{FF}(\operatorname{Norm}_2(B)).
+\]
+Each summand has shape \(T\times d\). Two different normalization modules can learn different scales. The original Transformer placed normalization after the residual sums. These equations specify the convention for this lesson. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
+
+<div class="math-statement definition" id="row-normalization" data-result-number="8.1">
+<p><span class="statement-title"><a class="note-permalink" href="#row-normalization">Definition 8.1 (RMS normalization).</a></span> For a row written as a column \(x\in\mathbb R^d\), scale coordinates \(g\in\mathbb R^d\), and \(\epsilon&gt;0\),
+\[
+\operatorname{RMSNorm}(x)=g\odot x\big/\sqrt{\epsilon+d^{-1}\sum_{j=1}^d x_j^2}.
+\]
+Layer normalization also subtracts the row mean and divides by a centered standard deviation. Both operate over features at that position. For unit \(g\), ignoring \(\epsilon\), positive rescaling \(x\mapsto cx\) leaves the normalized row fixed. In a residual block the original \(x\) still travels on the skip connection. <a href="#source-rms" aria-label="Source 2">[2]</a></p>
+</div>
+
+<h3 id="why-add-the-input-back">Why add the input back?</h3>
+<p>For a map \(y=x+F(x)\), the Jacobian is \(I+J_F(x)\). If an upstream loss supplies gradient \(v\), the incoming gradient is \(v+J_F(x)^\top v\). There is a direct path even when the derivative through \(F\) is small. The two terms can also cancel, so the identity alone gives no uniform lower bound on the gradient norm. If a block learns a small correction, it preserves most of its input while permitting later blocks to refine it.</p>
+
+<h3 id="expanding-and-contracting-the-feature-dimension">Expanding and contracting the feature dimension</h3>
+<p>For row vectors, a simple feed-forward network is
+\[
+\operatorname{FF}(b)=\phi(bW_1+b_1)W_2+b_2,\qquad
+W_1\in\mathbb R^{d\times m},\quad W_2\in\mathbb R^{m\times d}.
+\]
+A gated alternative uses \([\operatorname{SiLU}(bW_g)\odot(bW_u)]W_d\), where \(\operatorname{SiLU}(z)=z/(1+e^{-z})\). The two \(m\)-vectors are multiplied coordinatewise, so an input can control both a feature’s magnitude and how much passes through. <a href="#source-glu" aria-label="Source 3">[3]</a></p>
+
+<div class="math-statement example" id="numerical-residual" data-result-number="8.2">
+<p><span class="statement-title"><a class="note-permalink" href="#numerical-residual">Worked example 8.2 (One complete row after attention).</a></span> Let the input be \(x=(1,0)\) and the attention branch return \((0,1)\). Thus \(b=(1,1)\). For hand arithmetic take \(\epsilon=0,g=(1,1)\) on this nonzero row and zero biases. Then \(\operatorname{RMSNorm}(b)=(1,1)\). Choose \(W_1=(1,1)^\top,\ W_2=(1,-1)\) and a ReLU. The hidden scalar is 2, the feed-forward update is \((2,-2)\), and the block returns \((3,-1)\). The second coordinate can decrease even though the intermediate activation was positive.</p>
+</div>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-feed-forward-count">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-feed-forward-count">Exercise 8.1.</a></strong> For a bias-free block with \(d=8,m=24\), count the parameters in the two-matrix feed-forward network and in the three-matrix gated alternative. What dimension is the same in both outputs?</p>
+<details class="note-hint"><summary>Hint</summary><p>Count entries in each projection matrix.</p></details>
+<details><summary>Solution</summary><p>The two-matrix network uses \(2dm=384\). The gated network uses \(3dm=576\) at the same hidden width. Both return an 8-vector at each position. Comparing parameter counts across actual models also requires their chosen hidden widths.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-attn"><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017), “Attention is all you need,” §§3.1–3.5</a></li>
+<li id="source-rms"><a href="https://arxiv.org/abs/1910.07467">Zhang and Sennrich (2019), RMS normalization</a></li>
+<li id="source-glu"><a href="https://arxiv.org/abs/2002.05202">Shazeer (2020), gated feed-forward layers</a></li>
+</ol>
+</section>

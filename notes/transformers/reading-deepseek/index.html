@@ -1,0 +1,59 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "23. Reading DeepSeek-V3 and DeepSeek-R1 together"
+breadcrumb_child_label_fr: "23. Lire conjointement DeepSeek-V3 et DeepSeek-R1"
+breadcrumb_child_label_zh: "23. 对照阅读 DeepSeek-V3 与 DeepSeek-R1"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/reading-anthropic/"
+note_next_url: "/notes/transformers/research-and-reading/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 23
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Reconcile total and active parameter counts, interpret a reported training cost, and trace the distinct pipelines for R1-Zero, R1, and distilled students.</p>
+
+<h3 id="v3-answers-an-architecture-and-systems-question">V3 answers an architecture and systems question</h3>
+<p>DeepSeek-V3 reports 671 billion parameters, with 37 billion activated for a token. Its sparse expert layers route tokens to subsets of the available expert weights. It also uses multi-head latent attention to reduce the representation retained for previous tokens. Expert routing controls which feed-forward parameters are applied. Attention caching controls which past-token states are stored for future queries. These address different costs. <a href="#source-v3" aria-label="Source 1">[1]</a></p>
+
+<div class="math-statement example" id="v3-resources" data-result-number="23.1">
+<p><span class="statement-title"><a class="note-permalink" href="#v3-resources">Worked example 23.1 (Two denominators for resource claims).</a></span> The activated fraction from the reported counts is \(37/671\simeq5.51\%\). In a hypothetical uncompressed two-byte-per-parameter representation, all weights occupy about \(671\times10^9\times2=1.342\) TB in decimal units, independent of which experts one token visits. This calculation omits caches and other allocations. The fraction \(5.51\%\) gives neither a measured latency ratio nor a proportional reduction in end-to-end cost.</p>
+<p>The V3 report also gives 2.788 million H800 GPU-hours for its official training run. At the authors’ assumed rental rate of two US dollars per GPU-hour, the arithmetic is \(2.788\times10^6\cdot2=5.576\times10^6\) US dollars. The report excludes prior research and ablation experiments from this calculation. Reproducing the arithmetic and identifying the cost boundary are separate parts of reading the result. <a href="#source-v3" aria-label="Source 1">[1]</a></p>
+</div>
+
+<h3 id="how-a-low-dimensional-cache-can-serve-many-heads">How a low-dimensional cache can serve many heads</h3>
+<p>For the content part of a simplified latent-attention layer, compress a position’s hidden vector as \(c_s=W_Dh_s\in\mathbb R^r\). For head \(j\) reconstruct a content key \(k_{js}=U_j^Kc_s\) and value \(v_{js}=U_j^Vc_s\). Then
+\[
+q_{jt}^\top k_{js}=\big((U_j^K)^\top q_{jt}\big)^\top c_s,\qquad
+\sum_s a_{jts}v_{js}=U_j^V\!\left(\sum_s a_{jts}c_s\right).
+\]
+The first identity moves the key up-projection onto the query. The second moves the value up-projection outside the weighted sum. Both permit reuse of \(c_s\) across heads. A conventional content cache with \(H\) heads of width \(d_h\) would store \(2Hd_h\) scalars per past position. Here the shared content latent uses \(r\). V3 also handles rotary positional information with a distinct key component. Its full memory accounting includes that extra component, precision, layers, and batch size. <a href="#source-v3" aria-label="Source 1">[1]</a></p>
+
+<h3 id="r1-changes-the-way-a-pretrained-model-is-trained">R1 changes the way a pretrained model is trained</h3>
+<p>Both lines of work start from pretrained capability. In R1-Zero, DeepSeek applies reasoning-oriented RL directly to V3-Base without a preliminary supervised reasoning fine-tuning stage. For R1, the report describes supervised cold-start data, reasoning-focused RL, rejection sampling to construct further supervised data, and a final RL phase spanning additional tasks. In the supervised stage after rejection sampling the authors fine-tune V3-Base on the collected examples. Treating the entire diagram as a single uninterrupted sequence of gradient updates would miss that restart. <a href="#source-r1" aria-label="Source 2">[2]</a></p>
+
+<div class="note-table-scroll"><table class="note-comparison"><thead><tr><th>Procedure in the report</th><th>Observation furnishing a training signal</th><th>Question it helps answer</th></tr></thead><tbody><tr><td>R1-Zero reasoning RL</td><td>Rewards on sampled responses from the pretrained base</td><td>What behavior develops under outcome-based RL from that base?</td></tr><tr><td>R1 multi-stage pipeline</td><td>Demonstrations, verifiable outcomes, filtered samples, and additional preference signals</td><td>How does the released multi-stage model perform?</td></tr><tr><td>Distilled student</td><td>Token targets from selected teacher-generated responses</td><td>How much of this behavior can a smaller starting model acquire by supervised learning?</td></tr></tbody></table></div>
+
+<p>For an event \(A=\{\text{verifier accepts }Y\}\), the idealized distribution of retained responses is \(q(y\mid x,A)=q(y\mid x)\mathbf1_A(y)/P_q(A\mid x)\) when \(P_q(A\mid x)&gt;0\). Filtering changes the teacher distribution a student fits. A fallible verifier can retain fluent mistakes. Read the report’s descriptions of how samples are selected before interpreting a distillation result. <a href="#source-r1" aria-label="Source 2">[2]</a></p>
+
+<h3 id="transfer-the-calculation-to-a-later-release">Transfer the calculation to a later release</h3>
+<p>The April 2026 V4 preview lists 1.6 trillion total and 49 billion active parameters for V4-Pro and describes changes for long-context inference. Its activated fraction is about \(49/1600=3.06\%\). The smaller fraction accompanies a larger active count than V3’s 37 billion. To compare long-context efficiency, ask for matched prompt lengths, cache precision, batch sizes, and measured latency or memory. <a href="#source-v4" aria-label="Source 4">[4]</a></p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-accepted-cost">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-accepted-cost">Exercise 23.1.</a></strong> A teacher can generate 200 candidate solutions per hour and an exact verifier accepts each with probability \(0.25\). If acceptance falls to \(0.10\) on a harder prompt distribution, what happens to expected generation time per accepted solution?</p>
+<details class="note-hint"><summary>Hint</summary><p>Start with candidates per accepted solution for independent trials.</p></details>
+<details><summary>Solution</summary><p>Expected candidates rise from \(1/0.25=4\) to \(1/0.10=10\). At constant throughput, expected generation time rises from \(4/200=0.02\) hours to \(10/200=0.05\) hours. The factor is \(2.5\). Verifier time, length-dependent throughput, and human filtering would require additional accounting.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-v3"><a href="https://arxiv.org/abs/2412.19437">DeepSeek-AI (2024), DeepSeek-V3 technical report, §§2–5 and Table 1</a></li>
+<li id="source-r1"><a href="https://arxiv.org/abs/2501.12948">DeepSeek-AI (2025), DeepSeek-R1, §§2.2–2.4</a></li>
+<li id="source-grpo"><a href="https://arxiv.org/abs/2402.03300">Shao et al. (2024), DeepSeekMath, §4 on group-relative policy optimization</a></li>
+<li id="source-v4"><a href="https://deepseek.com/en/news/v4-preview/">DeepSeek (April 2026), V4 preview, model sizes and long-context design</a></li>
+</ol>
+</section>

@@ -1,0 +1,54 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "12. Sparse routing and mixture-of-experts models"
+breadcrumb_child_label_fr: "12. Routage parcimonieux et mélanges d’experts"
+breadcrumb_child_label_zh: "12. 稀疏路由与混合专家模型"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/scaling-laws/"
+note_next_url: "/notes/transformers/instruction-tuning/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 12
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Follow one token through a sparse expert layer and distinguish the costs associated with active weights, total weights, and routing.</p>
+
+<h3 id="replacing-the-feed-forward-sublayer">Replacing the feed-forward sublayer</h3>
+<p>Recall the rowwise feed-forward map in <a href="../a-decoder-block/">chapter 8</a>. Keep the attention sublayer and replace one feed-forward map by \(E\) alternatives \(f_1,\ldots,f_E:\mathbb R^d\to\mathbb R^d\). For a token vector \(x\), a router computes scores \(s=W_rx\). An expert is a trainable subnetwork. Different tokens in one sentence can use different experts. <a href="#source-moe" aria-label="Source 1">[1]</a></p>
+
+<div class="math-statement definition" id="top-k-routing" data-result-number="12.1">
+<p><span class="statement-title"><a class="note-permalink" href="#top-k-routing">Definition 12.1 (A top-\(k\) expert layer).</a></span> For \(I(x)\) the indices of the \(k\) highest scores, one routing convention normalizes within that set:
+\[
+g_e(x)=\frac{e^{s_e}}{\sum_{j\in I(x)}e^{s_j}}\quad(e\in I(x)),\qquad
+F(x)=\sum_{e\in I(x)}g_e(x)f_e(x).
+\]
+Actual architectures can use different scores, gate normalization, and always-active shared experts. This is an average of <em>hidden vectors</em>. The final vocabulary probabilities come after later layers and a separate softmax.</p>
+</div>
+
+<div class="math-statement example" id="routing-arithmetic" data-result-number="12.2">
+<p><span class="statement-title"><a class="note-permalink" href="#routing-arithmetic">Worked example 12.2 (Two of three experts).</a></span> Let the exponentiated router scores be \((4,2,1)\), \(k=2\), \(f_1(x)=(3,0)\), \(f_2(x)=(0,3)\). The selected gates are \(2/3\) and \(1/3\), so \(F(x)=(2,1)\). The third expert’s weights can be stored even though this token triggers no evaluation of \(f_3\). If every token selects the same two experts, the unused capacity contributes little and the busiest devices can dominate latency.</p>
+</div>
+
+<h3 id="counting-capacity-and-compute">Counting capacity and compute</h3>
+<p>Suppose all experts have \(P_e\) weights and all remaining components together have \(P_s\) weights used by every token. A simplified count gives
+\[
+P_{\rm total}=P_s+EP_e,\qquad P_{\rm active}=P_s+kP_e .
+\]
+For \(P_s=2\) billion, \(E=8,k=2,P_e=1\) billion, the model stores 10 billion parameters and uses 4 billion per token under this accounting. Serving still incurs attention, moving each token to its selected experts, and loading the weights. Across a batch many more than \(k\) distinct experts may be needed. DeepSeek-V3 gives a real case in <a href="../reading-deepseek/">chapter 23</a>. <a href="#source-v3" aria-label="Source 2">[2]</a></p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-batch-expert-coverage">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-batch-expert-coverage">Exercise 12.1.</a></strong> For four tokens independently choosing one of eight equiprobable experts, compute the expected number of distinct experts used.</p>
+<details class="note-hint"><summary>Hint</summary><p>For each expert, introduce an indicator for receiving at least one token.</p></details>
+<details><summary>Solution</summary><p>A given expert is missed with probability \((7/8)^4\). Linearity gives \(8[1-(7/8)^4]\simeq3.31\) distinct experts. Independence across experts is unnecessary for the expectation. Real routers can show much more concentrated or correlated traffic.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-moe"><a href="https://arxiv.org/abs/2101.03961">Fedus, Zoph and Shazeer, Switch Transformers, §2</a></li>
+<li id="source-v3"><a href="https://arxiv.org/abs/2412.19437">DeepSeek-AI (2024), DeepSeek-V3 technical report, §§2–5 and Table 1</a></li>
+</ol>
+</section>

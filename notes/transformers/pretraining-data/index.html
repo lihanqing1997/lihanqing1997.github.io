@@ -1,0 +1,57 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "10. Data mixtures, duplication, and leakage"
+breadcrumb_child_label_fr: "10. Mélanges de données, doublons et fuites"
+breadcrumb_child_label_zh: "10. 数据混合、重复与泄漏"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/from-prompt-to-probabilities/"
+note_next_url: "/notes/transformers/scaling-laws/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 10
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Write the objective induced by a pretraining corpus and quantify how sampling and duplication change what the model is rewarded for predicting.</p>
+
+<h3 id="sampling-distributions-are-modeling-decisions">Sampling distributions are modeling decisions</h3>
+<p>Let \(P_j\) be the distribution of a prefix–target pair from source \(j\), sampled at the token level. Define \(L_j(\theta)=\mathbb E_{P_j}[-\log p_\theta(Y\mid X)]\). Drawing a source with probabilities \(\alpha_j\) and then a pair from that source gives
+\[
+L_\alpha(\theta)=\sum_{j=1}^J\alpha_j L_j(\theta),\qquad \sum_j\alpha_j=1 .
+\]
+Filtering changes a component \(P_j\). Oversampling changes a mixture weight \(\alpha_j\). If sources have different risks, the validation ranking depends on the population over which the risk is averaged. A single lower training loss cannot identify which sources benefited. Document quality filtering, near-duplicate removal, and source mixtures are empirical design choices. <a href="#source-data" aria-label="Source 1">[1]</a> <a href="#source-gpt3" aria-label="Source 2">[2]</a></p>
+
+<div class="math-statement example" id="mixture-ranking" data-result-number="10.1">
+<p><span class="statement-title"><a class="note-permalink" href="#mixture-ranking">Worked example 10.1 (A ranking that reverses).</a></span> For prose and code, suppose held-out mean losses are \((1.0,2.0)\) for model A and \((1.2,1.4)\) for B. Let \(a\) be the prose share of target tokens. Then
+\[
+L_A(a)=2-a,\qquad L_B(a)=1.4-0.2a,\qquad L_A-L_B=0.6-0.8a.
+\]
+A wins when \(a&gt;0.75\). At \(a=0.9\) the losses are \(1.10\) and \(1.22\). At \(a=0.5\) they are \(1.50\) and \(1.30\). Specifying the deployment mixture gives the comparison a target.</p>
+</div>
+
+<h3 id="duplicates-act-as-weights">Duplicates act as weights</h3>
+<p>If document \(i\) contributes \(n_i\) tokens, mean loss \(\ell_i\), and appears \(m_i\) times, the corpus objective is \(\sum_i m_i n_i\ell_i/\sum_i m_i n_i\). A frequently mirrored page can influence estimation as strongly as many independently authored pages. Deduplicating exact copies changes the objective. Grouping near-duplicates before splitting also reduces the chance that validation contains paraphrases of training examples. <a href="#source-data" aria-label="Source 1">[1]</a></p>
+
+<h3 id="leakage-in-an-apparently-random-split">Leakage in an apparently random split</h3>
+<p>Assign each copy independently to training with probability \(a\). For a cluster of \(m\) copies, the probability that the cluster appears on both sides is
+\[
+1-a^m-(1-a)^m .
+\]
+For \(a=0.8,m=5\), this is \(0.672\). An independently randomized split of rows can therefore yield substantially dependent train and test content. A cluster-level split places all copies on one side. The appropriate cluster depends on the deployment question, for example a document family, author, or time period.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-weight-per-document">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-weight-per-document">Exercise 10.1.</a></strong> Two documents have 100 and 900 tokens, with mean losses 1 and 3. Compare equal-token and equal-document weighting. How many total copies of the first document produce equal document contributions under token weighting?</p>
+<details class="note-hint"><summary>Hint</summary><p>Look at the total token mass assigned to each distinct document.</p></details>
+<details><summary>Solution</summary><p>The token-weighted loss is \((100+2700)/1000=2.8\). Equal-document weighting gives 2. Nine copies in total of the 100-token document contribute 900 tokens, matching the single 900-token document. Exact duplication induces that weight without supplying new independent content.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-data"><a href="https://arxiv.org/abs/2107.06499">Lee et al. (2022), experiments on training data deduplication</a></li>
+<li id="source-gpt3"><a href="https://arxiv.org/abs/2005.14165">Brown et al. (2020), “Language models are few-shot learners,” §2</a></li>
+<li id="source-stanford"><a href="https://cs336.stanford.edu/">Stanford CS336, Language Modeling from Scratch, assignments on training, systems and evaluation</a></li>
+</ol>
+</section>

@@ -1,0 +1,58 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "19. Retrieval, tool calls, and the agent loop"
+breadcrumb_child_label_fr: "19. Recherche documentaire, appels d’outils et boucle de l’agent"
+breadcrumb_child_label_zh: "19. 检索、工具调用与智能体循环"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/serving-and-cache/"
+note_next_url: "/notes/transformers/benchmark-estimands/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 19
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Trace a request through retrieval, model generation, and tool execution, and decompose a system’s error into measurable conditional rates.</p>
+
+<h3 id="conditioning-on-retrieved-material">Conditioning on retrieved material</h3>
+<p>A retrieval system maps a question \(x\) to passages \(d\) from a corpus. One construction marginalizes over passages:
+\[
+p(y\mid x)\approx\sum_{d\in \mathcal D_k(x)}\tilde p_\eta(d\mid x)\,p_\theta(y\mid x,d),
+\]
+where \(\mathcal D_k(x)\) is a retrieved set and the weights sum to one on that set. Another common system concatenates the returned passages and calls \(p_\theta(y\mid x,d_1,\ldots,d_k)\) once. These are different conditioning mechanisms. In both, updating the external corpus can change an answer immediately with \(\theta\) fixed. <a href="#source-rag" aria-label="Source 1">[1]</a></p>
+
+<div class="math-statement example" id="retrieval-decomposition" data-result-number="19.1">
+<p><span class="statement-title"><a class="note-permalink" href="#retrieval-decomposition">Worked example 19.1 (Finding evidence and using it).</a></span> Let \(H\) be the event that the retrieved context contains the needed evidence and \(C\) a correct answer. If \(P(H)=0.7,P(C\mid H)=0.9,P(C\mid H^c)=0.2\), then
+\[
+P(C)=0.7(0.9)+0.3(0.2)=0.69 .
+\]
+Raising retrieval success to 0.8 with both conditional rates fixed would yield 0.76. This is a conditional projection. A different retriever might change the quality of the retrieved contexts within \(H\), so its achieved improvement needs measurement.</p>
+</div>
+
+<h3 id="a-calculator-call-step-by-step">A calculator call, step by step</h3>
+<p>For “What is \(137\times29\)?”, suppose the model emits a structured calculator request with expression \(137\times29\). An external program returns \(3973\), and the application appends that observation to the conversation. The next model call conditions on the observation and writes the answer. In symbols, with history \(H_t\),
+\[
+A_t\sim\pi_\theta(\cdot\mid H_t),\quad O_t\sim P_{\rm tool}(\cdot\mid A_t),\quad
+H_{t+1}=(H_t,A_t,O_t).
+\]
+The model can choose the wrong expression, the environment can return an error, or the final response can mistranscribe the returned value. Logging the action, observation, and final answer identifies different failure stages. A controller runs this loop, supplies context, and decides when the task is finished. <a href="#source-agents" aria-label="Source 2">[2]</a></p>
+
+<h3 id="extending-the-input-beyond-text">Extending the input beyond text</h3>
+<p>A simple visual-language interface maps image patches through a vision encoder and a learned projection \(W\). If patch features form \(Z\in\mathbb R^{m\times d_v}\), then \(ZW\in\mathbb R^{m\times d}\) can be concatenated with \(T\) text embeddings of width \(d\). The language model conditions on \(m+T\) input positions in this construction. Model families differ in how they encode and fuse modalities. This projection model is documented in visual instruction tuning. <a href="#source-vision" aria-label="Source 3">[3]</a></p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-conditional-tool-success">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-conditional-tool-success">Exercise 19.1.</a></strong> Suppose correct tool selection, correct arguments given that selection, and a faithful final answer given both occur at rates \(0.9,0.8,0.95\). What is the probability all three succeed? Would that number alone determine overall answer accuracy?</p>
+<details class="note-hint"><summary>Hint</summary><p>Apply the conditional chain rule. Consider whether an answer could be correct by coincidence on another path.</p></details>
+<details><summary>Solution</summary><p>The joint success probability is \(0.9(0.8)(0.95)=0.684\). No independence assumption is needed for those conditional rates. Overall accuracy also includes correct outputs along other paths. Counting them requires their frequencies and conditional success rates.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-rag"><a href="https://arxiv.org/abs/2005.11401">Lewis et al. (2020), retrieval-augmented generation, §2</a></li>
+<li id="source-agents"><a href="https://www.anthropic.com/engineering/managed-agents">Anthropic Engineering (April 2026), “Scaling Managed Agents,” sections on session, harness and sandbox</a></li>
+<li id="source-vision"><a href="https://arxiv.org/abs/2304.08485">Liu et al. (2023), visual instruction tuning, §4 on the projection into language-model inputs</a></li>
+</ol>
+</section>

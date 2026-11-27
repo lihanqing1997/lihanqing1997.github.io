@@ -1,0 +1,54 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "13. Instruction tuning and response masks"
+breadcrumb_child_label_fr: "13. Ajustement sur instructions et masques de réponse"
+breadcrumb_child_label_zh: "13. 指令微调与回答掩码"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/mixture-of-experts/"
+note_next_url: "/notes/transformers/preference-learning/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 13
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Write the supervised instruction-tuning loss for a conversation and identify exactly which tokens contribute gradients.</p>
+
+<h3 id="conditional-likelihood-on-demonstrations">Conditional likelihood on demonstrations</h3>
+<p>A pretrained language model can continue many text formats. A demonstration supplies an input \(x\) (instructions and conversation so far) and a desired response \(y=(y_1,\ldots,y_m)\). Serialize role boundaries and include the response-ending symbol in \(y\) if learning to stop is part of the task. A common supervised fine-tuning (SFT) objective is
+\[
+L_{\rm SFT}(\theta)=-\frac{1}{\sum_i m_i}
+\sum_i\sum_{t=1}^{m_i}\log p_\theta(y_{it}\mid x_i,y_{i,&lt;t}).
+\]
+The starting parameters come from pretraining. The observed response prefix is supplied during training. At deployment the model may condition on its own previous mistakes, creating prefixes with little demonstration coverage. <a href="#source-sft" aria-label="Source 1">[1]</a></p>
+
+<div class="math-statement example" id="response-mask" data-result-number="13.1">
+<p><span class="statement-title"><a class="note-permalink" href="#response-mask">Worked example 13.1 (Who is being predicted?).</a></span> Consider input/target pairs for the serialized tokens \((B,\mathrm{user},Q,\mathrm{assistant},A,E)\). Use an answer-only loss. The targets are \((\mathrm{user},Q,\mathrm{assistant},A,E)\) and the corresponding loss mask is \((0,0,0,1,1)\). If the model assigns \(0.8\) to \(A\) and \(0.5\) to \(E\) given the correct prefixes, then
+\[
+L=-\tfrac12(\log0.8+\log0.5)=-\tfrac12\log0.4\simeq0.458 .
+\]
+The prompt is still present in attention. Its embedding can receive a gradient through its contribution to the answer representations, even though the prompt positions have zero direct prediction loss.</p>
+</div>
+
+<h3 id="what-probability-does-imitation-learn">What probability does imitation learn?</h3>
+<p>Fix \(x\) and let \(q(y\mid x)\) be the demonstrator’s response law. In a finite response space, the population cross-entropy decomposes as
+\[
+-\sum_y q(y\mid x)\log p(y\mid x)=H(q)+D_{\rm KL}(q\Vert p).
+\]
+This follows by adding and subtracting \(-\sum_y q\log q\), with \(p&gt;0\) wherever \(q&gt;0\). An unrestricted conditional model minimizes expected demonstration loss at \(p=q\). If good answers are rare in the demonstrations, the objective supplies correspondingly little signal for them. InstructGPT combines demonstrations with a later, separately trained preference signal. <a href="#source-sft" aria-label="Source 1">[1]</a></p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-demonstration-weighting">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-demonstration-weighting">Exercise 13.1.</a></strong> Two demonstrations have 1 and 3 response targets. Their response-average losses are 2 and 0.5. Compute token-weighted and conversation-weighted SFT losses. Which objective gives equal total weight to each prompt?</p>
+<details class="note-hint"><summary>Hint</summary><p>Reconstruct each response’s total negative log likelihood first.</p></details>
+<details><summary>Solution</summary><p>Token weighting gives \((1\cdot2+3\cdot0.5)/4=0.875\). Averaging conversations gives \((2+0.5)/2=1.25\), so each prompt carries half the weight under the second objective. The difference matters when response length correlates with difficulty or domain.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-sft"><a href="https://arxiv.org/abs/2203.02155">Ouyang et al. (2022), InstructGPT, Figure 2 and §3</a></li>
+<li id="source-gpt3"><a href="https://arxiv.org/abs/2005.14165">Brown et al. (2020), “Language models are few-shot learners,” §2</a></li>
+</ol>
+</section>

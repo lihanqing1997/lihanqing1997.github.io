@@ -1,0 +1,54 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "5. Token embeddings and position"
+breadcrumb_child_label_fr: "5. Plongements de jetons et position"
+breadcrumb_child_label_zh: "5. 词元嵌入与位置"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/optimization/"
+note_next_url: "/notes/transformers/one-attention-head/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 5
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Explain why an embedding lookup is a linear map, and derive how a rotary position encoding puts relative distance into an attention score.</p>
+
+<h3 id="a-matrix-for-token-identity">A matrix for token identity</h3>
+<p>Let \(E\in\mathbb R^{V\times d}\). If \(u_i\in\mathbb R^V\) is the one-hot column for token \(i\), its embedding is \(E^\top u_i\). For a sequence, stack the embedding transposes into the rows of \(X\in\mathbb R^{T\times d}\). This is the row convention used in the architecture chapters. A linear readout \(XU\), \(U\in\mathbb R^{d\times V}\), produces a vocabulary score at each position.</p>
+<p>In a lookup-only model the logit matrix for all previous-token types is \(EU\), of rank at most \(d\). For \(V=50{,}000,d=512\), this factorization uses \(2Vd=51.2\) million scalar parameters instead of \(V^2=2.5\) billion before biases. The rank argument applies to this linear bigram baseline. A contextual network reuses a token embedding in many different nonlinear contexts.</p>
+
+<h3 id="word-order-as-an-input">Word order as an input</h3>
+<p>A collection of embeddings alone records token identities. For a function that sums their rows, \(e_{\rm dogs}+e_{\rm chase}+e_{\rm cats}\) is identical for “dogs chase cats” and “cats chase dogs.” A classic Transformer supplies an absolute position vector \(p_t\), so its initial row becomes \(e_{x_t}^\top+p_t^\top\). Causal masking, introduced in chapter 7, also distinguishes accessible prefixes. A position encoding provides an explicit signal for where within them a token occurs. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
+
+<div class="math-statement definition" id="rotary-positions" data-result-number="5.1">
+<p><span class="statement-title"><a class="note-permalink" href="#rotary-positions">Definition 5.1 (A two-dimensional rotary pair).</a></span> A query \(q_t\) specifies what a position seeks. A key \(k_s\) describes a candidate position. Their dot product measures compatibility. For one coordinate pair with angular frequency \(\omega\), let
+\[
+R_t=\begin{pmatrix}\cos(t\omega)&amp;-\sin(t\omega)\\\sin(t\omega)&amp;\cos(t\omega)\end{pmatrix}.
+\]
+Rotate \(q_t\) and \(k_s\) before comparing them. The identities \(R_t^\top=R_{-t}\) and \(R_aR_b=R_{a+b}\) yield
+\[
+(R_tq_t)^\top(R_sk_s)=q_t^\top R_{s-t}k_s .
+\]
+The relative offset enters the score even when the unrotated query and key stay fixed. A full rotary encoding uses several coordinate pairs and frequencies. <a href="#source-rope" aria-label="Source 2">[2]</a></p>
+</div>
+
+<div class="math-statement example" id="quarter-turn" data-result-number="5.2">
+<p><span class="statement-title"><a class="note-permalink" href="#quarter-turn">Worked example 5.2 (Equal tokens at two offsets).</a></span> Let \(q=k=(1,0)^\top\) and \(\omega=\pi/2\). The comparison is 1 for \(s=t\), 0 for \(s=t-1\), and \(-1\) for \(s=t-2\). Shifting both indices by 5 leaves all three values unchanged. This identity describes the positional part of a single dot product. Changing the text can also change \(q\) and \(k\).</p>
+</div>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-order-and-permutation">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-order-and-permutation">Exercise 5.1.</a></strong> For a sequence permutation matrix \(P\), compare \(P(X+H)\) with \(PX+H\), where row \(t\) of \(H\) is its absolute position vector. When are they identical?</p>
+<details class="note-hint"><summary>Hint</summary><p>Expand the first product. The token term is the same on both sides.</p></details>
+<details><summary>Solution</summary><p>Equality requires \(PH=H\). Swapping two tokens while keeping position labels fixed changes their position–token pairing whenever the two position rows differ. Swapping both tokens and labels simply reorders the original input rows.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-attn"><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017), “Attention is all you need,” §§3.1–3.5</a></li>
+<li id="source-rope"><a href="https://arxiv.org/abs/2104.09864">Su et al., RoFormer, §3 on rotary position embeddings</a></li>
+</ol>
+</section>

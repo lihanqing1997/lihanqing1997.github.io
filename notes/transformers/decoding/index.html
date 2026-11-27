@@ -1,0 +1,48 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "17. Temperature, truncation, and sequence probabilities"
+breadcrumb_child_label_fr: "17. Température, troncature et probabilités des séquences"
+breadcrumb_child_label_zh: "17. 温度、截断与序列概率"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/inference-time-reasoning/"
+note_next_url: "/notes/transformers/serving-and-cache/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 17
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Transform a vector of logits into a sampling distribution and show why greedy decoding can miss the most probable sequence.</p>
+
+<h3 id="temperature-acts-on-log-odds">Temperature acts on log odds</h3>
+<p>Given logits \(z_v\) and a positive temperature \(\tau\), sample from \(p_\tau(v)=e^{z_v/\tau}/\sum_u e^{z_u/\tau}\). For two tokens \(v,u\),
+\[
+\log\frac{p_\tau(v)}{p_\tau(u)}=\frac{z_v-z_u}{\tau}.
+\]
+The ordering is unchanged for finite \(\tau&gt;0\). Lowering \(\tau\) increases the odds of the higher-logit token. If the maximum is unique, its probability tends to one as \(\tau\downarrow0\). At \(\tau\to\infty\), all finite-logit tokens become equiprobable. An interface that calls greedy decoding “temperature zero” implements a limiting rule.</p>
+
+<div class="math-statement example" id="nucleus-sampling" data-result-number="17.1">
+<p><span class="statement-title"><a class="note-permalink" href="#nucleus-sampling">Worked example 17.1 (Temperature followed by a cutoff).</a></span> Start with masses \((4,2,1)\), equivalently logits \((\log4,\log2,0)\). Temperature 1 gives probabilities \((4,2,1)/7\). At temperature \(1/2\), the new masses are \((16,4,1)\), so the first token has probability \(16/21\). For nucleus threshold \(0.9\), the smallest descending prefix with cumulative probability at least \(0.9\) contains the first two tokens. Renormalizing gives \((0.8,0.2,0)\). A top-\(k\) rule instead fixes the number of retained tokens. State the order of temperature and truncation when reporting a decoding procedure. <a href="#source-nucleus" aria-label="Source 1">[1]</a></p>
+</div>
+
+<h3 id="a-local-maximum-can-lead-to-a-weaker-continuation">A local maximum can lead to a weaker continuation</h3>
+<p>Suppose \(P(A)=0.6,P(B)=0.4\). After \(A\), the largest next-token probability is \(0.51\). After \(B\), one next token has probability \(0.95\). For a horizon of two tokens, the best sequence beginning with \(A\) has probability \(0.306\), whereas the best sequence beginning with \(B\) has probability \(0.38\). Greedy decoding chooses \(A\) at the first step. Maximizing a product over paths requires accounting for later factors. A search procedure or a task-dependent verifier can therefore return a different output.</p>
+
+<h3 id="stopping-and-reproducibility">Stopping and reproducibility</h3>
+<p>Treat the end-of-sequence token as one more possible draw. A fixed length cap also stops generation, possibly before the model emits that token. Sampling temperature, stopping rules, chat template, checkpoint, and seed all affect a reproducibility claim. Holding sampling fixed across methods is especially important when a benchmark evaluates just one answer per prompt.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-temperature-from-odds">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-temperature-from-odds">Exercise 17.1.</a></strong> A binary model has baseline odds \(9:1\). Which temperature produces odds \(3:1\)? What happens if you then impose top-1 sampling?</p>
+<details class="note-hint"><summary>Hint</summary><p>Solve \(9^{1/\tau}=3\).</p></details>
+<details><summary>Solution</summary><p>The temperature is 2, giving probabilities \((3/4,1/4)\). Top-1 removes the second token and renormalizes the first to probability one. The model’s underlying logits and weights have stayed fixed throughout.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-nucleus"><a href="https://arxiv.org/abs/1904.09751">Holtzman et al. (2020), nucleus sampling</a></li>
+<li id="source-gpt3"><a href="https://arxiv.org/abs/2005.14165">Brown et al. (2020), “Language models are few-shot learners,” §2</a></li>
+</ol>
+</section>

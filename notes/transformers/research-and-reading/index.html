@@ -1,0 +1,53 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "24. Research directions and independent reading"
+breadcrumb_child_label_fr: "24. Directions de recherche et lecture autonome"
+breadcrumb_child_label_zh: "24. 研究方向与独立阅读"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/reading-deepseek/"
+note_template: unified-v1
+note_kind: research
+note_chapter: 24
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Read an unfamiliar model report independently, reconstruct a quantitative claim, and specify an experiment that would resolve the most important uncertainty.</p>
+
+<h3 id="research-map">Research map</h3>
+<p>The papers below illustrate different interventions. The technical reports and system-card links were checked on 27 November 2026. Pick a claim whose evaluation protocol you can locate in the primary source.</p>
+
+<div class="note-table-scroll"><table class="note-comparison"><thead><tr><th>Question</th><th>Mathematical starting point</th><th>What to look for in a report</th></tr></thead><tbody><tr><td>What is being scaled?</td><td><a href="../scaling-laws/">Iso-compute allocation</a> and <a href="../mixture-of-experts/">expert routing</a></td><td>Training tokens, total and active parameters, context length, measured throughput</td></tr><tr><td>What did the model learn from?</td><td><a href="../preference-learning/">Preference likelihood</a> and <a href="../verifiable-rewards/">policy gradients</a></td><td>Source of targets or rewards, pretrained starting point, filtering and ablations</td></tr><tr><td>What produced the submitted answer?</td><td><a href="../inference-time-reasoning/">Budget and selection</a> and <a href="../retrieval-and-tools/">tool-conditioned trajectories</a></td><td>Number of samples, token budget, available tools and controller</td></tr><tr><td>What population does the result describe?</td><td><a href="../benchmark-estimands/">Paired benchmark estimands</a></td><td>Task sampling, contamination checks, grader, variation across tasks and seeds</td></tr></tbody></table></div>
+
+<h3 id="research-directions">Research directions</h3>
+
+
+<h4 id="allocation-between-training-and-inference">Allocation between training and inference</h4>
+<p>For a system serving \(n\) requests, a simple lifetime compute model is \(C_{\rm total}=C_{\rm train}+nC_{\rm query}\). Suppose a larger training run costs an extra \(\Delta C\) but reaches the same measured quality with \(s&gt;0\) less compute per query. The break-even demand is \(n^*=\Delta C/s\). At \(\Delta C=10^6\) compute units and \(s=50\), this is 20,000 requests. The arithmetic is conditional on equal quality over the deployment distribution. Whether the equality survives a domain shift is an empirical research question. Pair the Chinchilla training analysis with OpenAI’s test-time curves. <a href="#source-scale" aria-label="Source 4">[4]</a> <a href="#source-o1" aria-label="Source 5">[5]</a></p>
+
+<h4 id="joint-structure-in-a-pruned-model">Joint structure in a pruned model</h4>
+<p>For a fixed network, head budget \(k\), evaluation loss \(L\), and tolerance \(\delta\), define \(\mathcal A=\{S:|S|=k,\ L(S)\le L_{\rm full}+\delta\}\). A head \(j\) is individually necessary within this family if \(j\in\bigcap_{S\in\mathcal A}S\). A different constraint is \(\forall S\in\mathcal A,\ S\cap\{a,b\}\ne\varnothing\). The latter can hold while the former fails for both \(a\) and \(b\). The <a href="../causal-multi-head-attention/">two-head loss table</a> illustrates the distinction. Marginal frequencies additionally require a specified distribution over subsets. Calling them posterior probabilities would require a probabilistic model and prior. Head importance can also depend on whether weights are refitted after pruning. <a href="#source-prune" aria-label="Source 6">[6]</a></p>
+
+<h4 id="evaluating-multimodal-systems">Evaluating multimodal systems</h4>
+<p>A vision-language model can couple a visual encoder to a language decoder. Aggregate accuracy mixes several abilities. For a chart question, vary the image while holding its wording fixed, then vary the question while holding the image fixed. If \(Y\) denotes correctness, estimate within-item differences in \(Y\) under each manipulation. A successful answer on one image does not establish which modality contained the decisive clue. Compare the projection architecture in visual instruction tuning with the broader evaluation protocol in the Gemini report. <a href="#source-vision" aria-label="Source 7">[7]</a> <a href="#source-gemini" aria-label="Source 3">[3]</a></p>
+
+<h3 id="self-study-projects">Self-study projects</h3>
+
+
+<ol class="note-projects">
+<li><p><strong>Brief a new release in one page.</strong> Choose a model report you have not read. The Qwen3 technical report and Anthropic’s system-card collection offer different starting points. Name the checkpoint and date, locate one table, state its estimand, reproduce a numerical contrast, and write down a missing comparison. End with one sentence you would defend and one quantity the authors leave unidentified.</p><details><summary>Suggested checks</summary><p>Can a reader find the original table from your reference? Did both models receive the same number of attempts, tool permissions, and reasoning budget? If a field is undisclosed, record it as unknown. Put confidence intervals around a difference only when the available data and sampling assumptions justify them.</p></details></li>
+<li><p><strong>Separate learning from conditioning.</strong> Run the <a href="../from-prompt-to-probabilities/#lookup-lab">dictionary experiment</a>. Record the held-out score before and after training. Then hold its fitted weights fixed and change wug’s value. Repeat with two colors. Explain which comparison changes the parameters and which changes the information in the prompt.</p><details><summary>Suggested checks</summary><p>Track the color probabilities as well as the winning color. The split holds out whole dictionaries, so checking the same training example repeatedly would answer a different question. The task explicitly encodes each binding as one token. Generalization to free-form text would require a separate test.</p></details></li>
+<li><p><strong>Design a four-cell comparison.</strong> Choose two model checkpoints and two answer procedures, for example one draw and majority voting. Specify the shared tasks, scoring rule and output-token accounting before collecting responses. Show how you would estimate the interaction.</p><details><summary>Suggested checks</summary><p>With itemwise scores \(S_{i,m,a}\), form \(D_i=(S_{i,1,1}-S_{i,1,0})-(S_{i,0,1}-S_{i,0,0})\). Summarize the paired \(D_i\) across tasks and keep replicated draws within their task. Replacing an unavailable cell with another model’s published number loses this design.</p></details></li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-qwen"><a href="https://arxiv.org/abs/2505.09388">Qwen Team (2025), Qwen3 technical report</a></li>
+<li id="source-cards"><a href="https://www.anthropic.com/system-cards">Anthropic, model system cards, including Fable 5.2 and Mythos 5.2 (November 2026)</a></li>
+<li id="source-gemini"><a href="https://arxiv.org/abs/2312.11805">Gemini Team (2023), Gemini technical report, sections on multimodal inputs and evaluation</a></li>
+<li id="source-scale"><a href="https://arxiv.org/abs/2203.15556">Hoffmann et al. (2022), “Training compute-optimal large language models,” §3</a></li>
+<li id="source-o1"><a href="https://openai.com/index/learning-to-reason-with-llms/">OpenAI (September 2024), “Learning to reason with LLMs,” Evals</a></li>
+<li id="source-prune"><a href="https://arxiv.org/abs/1905.09418">Voita et al. (2019), experiments on attention-head specialization and pruning</a></li>
+<li id="source-vision"><a href="https://arxiv.org/abs/2304.08485">Liu et al. (2023), visual instruction tuning, §4 on the projection into language-model inputs</a></li>
+<li id="source-stanford"><a href="https://cs336.stanford.edu/">Stanford CS336, Language Modeling from Scratch, assignments on training, systems and evaluation</a></li>
+</ol>
+</section>

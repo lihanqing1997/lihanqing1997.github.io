@@ -1,0 +1,62 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "7. Causal masking and multiple heads"
+breadcrumb_child_label_fr: "7. Masquage causal et attention multi-têtes"
+breadcrumb_child_label_zh: "7. 因果掩码与多头注意力"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/one-attention-head/"
+note_next_url: "/notes/transformers/a-decoder-block/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 7
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Construct a causal attention matrix, combine multiple heads, and use a two-head intervention to measure redundancy.</p>
+
+<h3 id="an-information-constraint-encoded-as-a-matrix">An information constraint encoded as a matrix</h3>
+<p>During training the input array contains later tokens because several losses are computed at once. The vector at position \(t\) predicts \(x_{t+1}\), so its computation may depend only on \(x_{1:t}\). Add \(M_{tj}=0\) for \(j\le t\) and \(M_{tj}=-\infty\) for \(j&gt;t\) to the scores before rowwise softmax. This sets the forbidden exponential weights to zero while renormalizing the allowed positions. Every row has at least its diagonal available.</p>
+
+<div class="math-statement example" id="triangular-mean" data-result-number="7.1">
+<p><span class="statement-title"><a class="note-permalink" href="#triangular-mean">Worked example 7.1 (Three prefix averages).</a></span> For three positions with all unmasked scores zero, the attention matrix and scalar output for \(v=(2,8,5)^\top\) are
+\[
+A=\begin{pmatrix}1&amp;0&amp;0\\1/2&amp;1/2&amp;0\\1/3&amp;1/3&amp;1/3\end{pmatrix},\qquad
+Av=(2,5,5)^\top .
+\]
+If the last value changes from 5 to 50, the first two outputs stay fixed and the third becomes 20. This counterfactual is a direct test of an implementation’s causal mask.</p>
+</div>
+
+<h3 id="combining-heads">Combining heads</h3>
+
+
+<div class="math-statement definition" id="head-output" data-result-number="7.2">
+<p><span class="statement-title"><a class="note-permalink" href="#head-output">Definition 7.2 (Multi-head self-attention).</a></span> Head \(r\) has its own \(Q_r,K_r,V_r\) projected from \(X\). For \(H\) heads of value width \(d_v\), write
+\[
+O_r=\operatorname{softmax}_{\rm row}(Q_rK_r^\top/\sqrt{d_k}+M)V_r,\qquad
+Y=[O_1|\cdots|O_H]W_O .
+\]
+Here \(O_r\in\mathbb R^{T\times d_v}\) and \(W_O\in\mathbb R^{Hd_v\times d}\). Split \(W_O\) into row blocks \(W_{O,r}\). Then \(Y=\sum_{r=1}^H O_rW_{O,r}\). This identity shows where a head can be removed experimentally: set its summand to zero. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
+</div>
+
+<h3 id="when-removing-either-head-looks-harmless">When removing either head looks harmless</h3>
+<p>For a frozen model, a fixed test set, and all other heads kept, let \(L(S)\) denote the mean loss with the subset \(S\subseteq\{A,B\}\) retained. Suppose
+\[
+L(AB)=0.20,\quad L(A)=0.21,\quad L(B)=0.22,\quad L(\varnothing)=0.80 .
+\]
+Relative to the full pair, the two single ablations cost \(0.02\) and \(0.01\). The double ablation costs \(0.60\). The excess over their additive prediction is \(0.60-0.02-0.01=0.57\). These are illustrative losses. With an acceptable threshold \(L\le0.25\), every acceptable subset in this experiment retains at least one of the two heads. Retraining after removal or varying the other heads defines a new experiment. For empirical head-pruning evidence, see Voita et al. <a href="#source-prune" aria-label="Source 2">[2]</a></p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-causal-induction">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-causal-induction">Exercise 7.1.</a></strong> Suppose every block uses a causal mask, each feed-forward layer and normalization applies separately at each position, and the initial row depends only on its own token and position. Prove by induction that the final row at position \(t\) is a function of \(x_{1:t}\).</p>
+<details class="note-hint"><summary>Hint</summary><p>First state the dependency set for each row at the input to a block.</p></details>
+<details><summary>Solution</summary><p>At layer zero the dependency set is contained in \(\{t\}\). Assume row \(j\) depends only on positions up to \(j\). In the next block row \(t\) reads rows \(j\le t\), whose union of dependencies is contained in \(\{1,\ldots,t\}\). The residual sum and the positionwise operations introduce no other rows. Induction gives the claim at every depth.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-attn"><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017), “Attention is all you need,” §§3.1–3.5</a></li>
+<li id="source-prune"><a href="https://arxiv.org/abs/1905.09418">Voita et al. (2019), experiments on attention-head specialization and pruning</a></li>
+</ol>
+</section>

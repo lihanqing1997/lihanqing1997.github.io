@@ -1,0 +1,59 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "18. Prefill, decoding, and the key–value cache"
+breadcrumb_child_label_fr: "18. Préremplissage, décodage et cache clés-valeurs"
+breadcrumb_child_label_zh: "18. 预填充、解码与键值缓存"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/decoding/"
+note_next_url: "/notes/transformers/retrieval-and-tools/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 18
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Derive the size of a decoder’s key–value cache and distinguish first-token latency from the cost of generating additional tokens.</p>
+
+<h3 id="why-the-old-rows-can-be-reused">Why the old rows can be reused</h3>
+<p>At layer \(\ell\) of a deterministic causal decoder, appending token \(T+1\) leaves the representations of the prefix \(1{:}T\) unchanged. This follows by the causal induction in <a href="../causal-multi-head-attention/#exercise-causal-induction">chapter 7</a>, with fixed weights and consistent position IDs. Store each old key and value. For a newly constructed query \(q\), one head computes
+\[
+o_{T+1}=\frac{\sum_{j=1}^{T+1}e^{q^\top k_j/\sqrt{d_k}}v_j}
+{\sum_{j=1}^{T+1}e^{q^\top k_j/\sqrt{d_k}}}.
+\]
+Past queries are unnecessary for this new row. Its weights still depend on all accessible keys. A cache for one prefix cannot simply be reused for an edited prefix after the first differing position.</p>
+
+<div class="math-statement definition" id="kv-memory" data-result-number="18.1">
+<p><span class="statement-title"><a class="note-permalink" href="#kv-memory">Definition 18.1 (KV cache size for conventional attention).</a></span> For batch size \(B\), \(L\) layers, \(T\) cached tokens per sequence, \(H_{\rm kv}\) key–value heads, key and value widths both \(d_h\), and \(b\) bytes per scalar, the uncompressed payload is
+\[
+M_{\rm KV}=2BLTH_{\rm kv}d_h b\quad\text{bytes}.
+\]
+The factor 2 counts keys and values. This excludes model weights, allocator overhead, and temporary activations. With grouped-query attention, several query heads share a key–value head. <a href="#source-gqa" aria-label="Source 1">[1]</a></p>
+</div>
+
+<div class="math-statement example" id="cache-bytes" data-result-number="18.2">
+<p><span class="statement-title"><a class="note-permalink" href="#cache-bytes">Worked example 18.2 (Halving or multiplying a resource).</a></span> Take \(B=1,L=32,T=4096,H_{\rm kv}=8,d_h=128,b=2\). Then \(M=536{,}870{,}912\) bytes \(=512\) MiB. Doubling context doubles this number. Using 32 independent key–value heads instead of 8 makes it 2 GiB. This counts a conventional cache. Latent-attention designs such as DeepSeek’s retain a different representation. <a href="#source-v3" aria-label="Source 3">[3]</a></p>
+</div>
+
+<h3 id="prefill-decode-and-two-measures-of-speed">Prefill, decode, and two measures of speed</h3>
+<p>During <em>prefill</em> the prompt is known. Many rows can be processed concurrently. Dense attention forms \(T(T+1)/2\) causal score pairs per head. At a decode step, the next token depends on the previous draw. With a cache it needs only one new query row and roughly \(T\) comparisons per head. It must still read the old keys and values. FlashAttention reorganizes the dense computation into blocks to reduce memory traffic while preserving the attention operation up to floating-point order. <a href="#source-flash" aria-label="Source 2">[2]</a></p>
+<p>If the first token appears after \(a\) seconds and subsequent tokens average \(d\) seconds each, an \(m\)-token response takes about \(a+(m-1)d\). A faster prefill helps long prompts. Faster per-token decoding helps long outputs. Batching can raise aggregate throughput while changing the waiting time of individual requests.</p>
+
+<h3 id="precision-changes-the-byte-count">Precision changes the byte count</h3>
+<p>Storing \(N\) weights in \(b_w\) bits ideally uses \(Nb_w/8\) bytes. A seven-billion-weight model uses 14 GB at 16 bits and 3.5 GB at 4 bits in this idealized count. An affine quantizer approximates a scalar weight by \(w\simeq s(q-z_0)\), with scale \(s\), integer code \(q\), and zero point \(z_0\). Actual formats also store scales and may keep some arrays at higher precision. Quantizing weights alone leaves the KV-cache formula unchanged. To evaluate the trade-off, measure accuracy, memory, and latency at the same sequence length and batch size.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-prefill-versus-decode">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-prefill-versus-decode">Exercise 18.1.</a></strong> Server A needs \(0.8\) s for the first token and \(0.02\) s per later token. Server B needs \(0.2\) s and \(0.04\) s respectively. At what response length do their completion times agree?</p>
+<details class="note-hint"><summary>Hint</summary><p>Equate the two affine functions of \(m-1\).</p></details>
+<details><summary>Solution</summary><p>Solving \(0.8+0.02(m-1)=0.2+0.04(m-1)\) gives \(m=31\). B wins for shorter responses, and A for longer ones. A speed claim needs the prompt and response length distribution as well as the metric.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-gqa"><a href="https://arxiv.org/abs/2305.13245">Ainslie et al. (2023), grouped-query attention, §2</a></li>
+<li id="source-flash"><a href="https://arxiv.org/abs/2205.14135">Dao et al. (2022), FlashAttention, §§2–3</a></li>
+<li id="source-v3"><a href="https://arxiv.org/abs/2412.19437">DeepSeek-AI (2024), DeepSeek-V3 technical report, §§2–5 and Table 1</a></li>
+</ol>
+</section>

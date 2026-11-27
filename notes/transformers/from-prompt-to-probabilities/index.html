@@ -1,0 +1,66 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "9. From a prompt to its next-token probabilities"
+breadcrumb_child_label_fr: "9. D’une invite aux probabilités du prochain jeton"
+breadcrumb_child_label_zh: "9. 从提示到下一词元的概率"
+note_back_url: "/notes/transformers/"
+note_prev_url: "/notes/transformers/a-decoder-block/"
+note_next_url: "/notes/transformers/pretraining-data/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 9
+---
+
+<p class="note-learning-goal"><strong>Learning goal.</strong> Compute a complete toy next-token prediction and train a small causal decoder on new key–value assignments in your browser.</p>
+
+<h3 id="a-complete-forward-pass">A complete forward pass</h3>
+<p>For input IDs \(x_{1:T}\), embed the rows in \(H^{(0)}\), pass them through \(L\) blocks, and apply a vocabulary readout to the final position:
+\[
+H^{(\ell+1)}=\operatorname{Block}_{\ell}(H^{(\ell)}),\quad
+z=U^\top h_T+b,\quad p=\operatorname{softmax}(z).
+\]
+Here \(h_T\) is the final column vector at position \(T\), optionally after a final normalization, and \(U\in\mathbb R^{d\times V}\). Each row could produce its own prediction during training. Generating one token uses the last row, appends a sampled ID, and repeats. An encoder–decoder model for translation instead lets its decoder attend to a separate encoded source. An encoder-only masked model such as BERT trains with a different visibility pattern. <a href="#source-attn" aria-label="Source 1">[1]</a> <a href="#source-bert" aria-label="Source 2">[2]</a></p>
+
+<div class="math-statement example" id="two-token-decoder" data-result-number="9.1">
+<p><span class="statement-title"><a class="note-permalink" href="#two-token-decoder">Worked example 9.1 (From two input IDs to a probability).</a></span> Let the two-token vocabulary be \((A,B)\), with embedding rows \(e_A=(1,0), e_B=(0,1)\). Take one unnormalized residual block with one head, \(W_Q=W_K=0,\ W_V=W_O=I\), a zero feed-forward branch, and no positional or final normalization. On the prefix \((A,B)\) the last row receives the mean \((1/2,1/2)\). Adding its residual gives \(h_2=(1/2,3/2)^\top\). For readout columns \(w_A=(\log 2,0)^\top,\ w_B=(0,\log 2)^\top\),
+\[
+e^{z_A}=2^{1/2},\quad e^{z_B}=2^{3/2},\quad
+p(A\mid A,B)=1/3,\qquad p(B\mid A,B)=2/3.
+\]
+With prefix \((B,B)\), the last input token is unchanged but \(h_2=(0,2)^\top\) and \(p(B\mid B,B)=4/5\). The output head is the same regression in both calculations.</p>
+</div>
+
+<h3 id="train-a-decoder-to-read-a-dictionary">Train a decoder to read a dictionary</h3>
+<p>Each prompt contains three binding tokens, one per key (<em>dax</em>, <em>wug</em>, <em>zep</em>), followed by a query token. A binding such as <em>wug=green</em> is one vocabulary entry. The four possible values have IDs \(0,1,2,3\). Each key is paired with every value in training. Hold out complete assignments for which the sum of the three value IDs is divisible by 4. The 48 training dictionaries and 16 held-out dictionaries are therefore disjoint.</p>
+<p>The program learns token embeddings, one causal attention head, a residual feed-forward network, and a vocabulary readout. It computes the response loss at the query. Binding order is randomized and the model uses no position embedding because these bindings form an unordered set. To compare predictions, train once and then change the queried binding. That second operation holds the weights fixed. The experiment runs locally with a fixed random seed. Its measured accuracy refers only to this lookup task.</p>
+
+<div id="lookup-lab">
+<button type="button" id="train-lookup" disabled>Train the lookup model</button>
+<p id="lookup-status" role="status">Loading the experiment.</p>
+<label for="lookup-color">Value assigned to wug</label>
+<select id="lookup-color"><option value="0">red</option><option value="1" selected>green</option><option value="2">blue</option><option value="3">gold</option></select>
+<p id="lookup-prompt"></p>
+<p id="lookup-output" aria-live="polite"></p>
+</div>
+<noscript><p>The worked calculation above can be followed by hand. Enable JavaScript to train the model here.</p></noscript>
+<script type="module" src="../lookup-lab.js"></script>
+
+<p>The <a href="../lookup-model.js">model source</a> contains the forward and backward operations and runs without external packages. The readout scores all vocabulary items. The display lists the four color probabilities and combines the remaining mass under “other tokens.” A uniform guess over the four possible answers is correct \(1/4\) of the time.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-loss-of-the-toy-model">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-loss-of-the-toy-model">Exercise 9.1.</a></strong> For the hand-built two-token decoder, the training target after \((A,B)\) is \(B\). Compute the loss and both logit derivatives. Which direction does gradient descent move each logit if they can be adjusted independently?</p>
+<details class="note-hint"><summary>Hint</summary><p>Use \(\nabla_z\ell=p-u_B\) from chapter 3.</p></details>
+<details><summary>Solution</summary><p>The loss is \(-\log(2/3)=\log(3/2)\). The derivatives are \(1/3\) and \(-1/3\), so descent lowers the score of \(A\) and raises the score of \(B\). In the trained decoder, the chain rule distributes this signal among shared parameters.</p></details>
+</li>
+</ol>
+
+<section class="note-sources" aria-labelledby="sources-and-further-reading">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ol>
+<li id="source-attn"><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017), “Attention is all you need,” §§3.1–3.5</a></li>
+<li id="source-bert"><a href="https://arxiv.org/abs/1810.04805">Devlin et al. (2019), BERT, §3 on masked language models</a></li>
+<li id="source-stanford"><a href="https://cs336.stanford.edu/">Stanford CS336, Language Modeling from Scratch, assignments on training, systems and evaluation</a></li>
+</ol>
+</section>
