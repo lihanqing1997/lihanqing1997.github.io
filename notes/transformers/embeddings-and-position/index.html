@@ -36,6 +36,8 @@ The relative offset enters the score even when the unrotated query and key stay 
 <p><span class="statement-title"><a class="note-permalink" href="#quarter-turn">Worked example 5.2 (Equal tokens at two offsets).</a></span> Let \(q=k=(1,0)^\top\) and \(\omega=\pi/2\). The comparison is 1 for \(s=t\), 0 for \(s=t-1\), and \(-1\) for \(s=t-2\). Shifting both indices by 5 leaves all three values unchanged. This identity describes the positional part of a single dot product. Changing the text can also change \(q\) and \(k\).</p>
 </div>
 
+<p id="rotary-cover">On the <a href="{{ '/assets/img/note-themes/transformers-rotary-positions.svg' | relative_url }}">cover drawing</a>, each dot marks an integer token position \(t=0,\ldots,12\). Follow the outer blue edge: its angle advances by \(\pi/4\) per token. The inner ochre edge advances by \(\pi/2\). Across a gap of four tokens the blue pair makes half a turn and the ochre pair makes one full turn. For \(q=k=(1,0)^\top\), their contributions to the dot product at that gap are therefore \(\cos\pi=-1\) and \(\cos 2\pi=1\). The two coordinate planes share an axis in the drawing so their phases can be compared.</p>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-order-and-permutation">

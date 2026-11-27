@@ -51,6 +51,21 @@ Position 2 receives half the weight but contributes zero to the first output coo
 <output id="attention-mass-value" for="attention-mass">3</output>
 <p aria-live="polite"><span id="attention-result">Attention weights (0.333, 0.500, 0.167). Output (0.667, 1.167).</span></p>
 </form>
+<figure id="value-geometry" class="note-comparison">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 350" width="440" height="350" style="display:block;max-width:100%;height:auto;margin:auto" role="img" aria-labelledby="value-geometry-title">
+        <title id="value-geometry-title">Three attention values form a triangle. The dot shows the output at the selected slider value.</title>
+        <image href="{{ '/assets/img/note-themes/transformers-attention-values.svg' | relative_url }}" width="440" height="350"/>
+        <circle id="attention-output-dot" cx="172.67" cy="147.83" r="5.4" fill="#273e49" stroke="white" stroke-width="2.2"/>
+    </svg>
+    <figcaption>Each corner is a value vector. The dot is their weighted mean \(o_3\). Move the slider to increase the mass \(b\) on \(v_2\). The dot follows the ochre line toward \(v_2\) because the other two masses stay in the ratio \(2:1\).</figcaption>
+</figure>
+<details><summary>Where do the blue curves come from?</summary>
+<p>Give the three values unnormalized masses \((2,br,r^2)\), with \(b,r&gt;0\). Equivalently, the scores are \((\log 2,\log b+\log r,2\log r)\). The output is
+\[
+o_b(r)=\frac{2v_1+br\,v_2+r^2v_3}{2+br+r^2}.
+\]
+For each fixed \(b\), increasing \(r\) traces one blue curve from \(v_1\) toward \(v_3\). The dark blue curve uses \(b=3\). The slider fixes \(r=1\) and varies \(b\). Its initial output is the crossing of the dark blue and ochre lines.</p>
+</details>
 <script src="../head-calculator.js" defer></script>
 
 <h3 id="constructing-queries-keys-and-values-from-actual-rows">Constructing queries, keys, and values from actual rows</h3>
