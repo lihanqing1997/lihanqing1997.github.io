@@ -1,255 +1,62 @@
 ---
-layout: default
+layout: research-preprint
 research_project: posterior_compression
 ---
 
-<div class="research-page" data-lang="en">
-    <h2>Posterior compression under predictor redundancy</h2>
-    {% include research-project-nav.html lang="en" %}
+<p class="research-lead" data-lang="en" lang="en">Suppose the data support the statement “exactly one of these two predictors matters,” but give little guidance about which one. The individual model probabilities can look unremarkable even when their sum is large. A <em>region</em> makes that shared statement the unit of reporting.</p>
+<p class="research-lead" data-lang="fr" lang="fr">Supposons que les données indiquent qu’exactement une des deux variables est pertinente, sans permettre de dire laquelle. Chaque modèle peut recevoir peu de masse a posteriori alors que leur réunion en reçoit beaucoup. Une <em>région</em> permet de décrire directement leur propriété commune.</p>
+<p class="research-lead" data-lang="zh" lang="zh">假设数据很支持「这两个变量中恰有一个起作用」，却很难分辨究竟是哪一个。各个模型的后验概率都可能不高，但它们的概率之和可能很大。<em>区域</em>把这一共同特征作为报告后验不确定性的单位。</p>
 
-    <p class="research-lead">Bayesian model averaging produces a posterior distribution on model supports. Under predictor redundancy, many supports may encode essentially the same signal. The resulting predictive distribution can be stable even when exact-support probabilities are diffuse and sensitive. This project treats the difficulty as a reporting problem after fitting: replace a long atom-level summary by a small collection of support regions, while measuring exactly what information the report loses.</p>
+<figure class="research-project-figure" data-lang="en" lang="en">
+    {% include research-compression-figure.html aria_label="Many individual models represented by a few regions" %}
+    <figcaption>Each dot denotes a model. Grouping models by a shared feature lets a single region describe several alternatives.</figcaption>
+</figure>
+<figure class="research-project-figure" data-lang="fr" lang="fr">
+    {% include research-compression-figure.html aria_label="Plusieurs modèles individuels représentés par quelques régions" %}
+    <figcaption>Chaque point représente un modèle. Une région rassemble plusieurs modèles qui partagent une propriété.</figcaption>
+</figure>
+<figure class="research-project-figure" data-lang="zh" lang="zh">
+    {% include research-compression-figure.html aria_label="用少量区域表示许多单独的模型" %}
+    <figcaption>每个点代表一个模型。具有共同特征的多个备选模型可以用一个区域来描述。</figcaption>
+</figure>
 
-    <figure class="research-project-figure">
-        {% include research-compression-figure.html aria_label="Many posterior support atoms grouped into a small number of soft support regions" %}
-        <figcaption>Many nearly interchangeable support atoms are represented by a few hard or soft regions; residual atoms remain visible through the unrestricted-posterior fallback component.</figcaption>
-    </figure>
+<h3 data-lang="en" lang="en">How short can a 95% summary be?</h3>
+<h3 data-lang="fr" lang="fr">Quelle taille pour un résumé couvrant 95 % de la masse ?</h3>
+<h3 data-lang="zh" lang="zh">保留 95% 的后验概率，需要多长的摘要？</h3>
 
-    <h3>The reference posterior is not refitted</h3>
-    <p>Let \(\mathcal S\subseteq\{0,1\}^p\) be the support space and let \(P\) denote the fitted marginal posterior on \(\mathcal S\). In a support-indexed regression model,</p>
-    <p>\[
-        P(S\mid Y)
-        \propto
-        \pi(S)\int L_S(\vartheta_S;Y)\,
-        \pi_S(\mathrm{d}\vartheta_S).
-    \]</p>
-    <p>The compression stage does not alter \(\pi(S)\), refit the within-model posterior, or define a new scientific target. It constructs a separate reporting law \(Q\) and compares \(Q\) with the reference law \(P\). This distinction separates posterior reporting from dilution priors, determinantal priors, alternative samplers, and predictive submodel selection.</p>
+<p data-lang="en" lang="en">Choose a partition of model space into interpretable regions \(R_1,\ldots,R_m\). For example, one region consists of all selected sets \(S\) satisfying \(|S\cap\{1,2\}|=1\). Assign region \(R_j\) a description cost \(c_j\). A summary chooses an index set \(J\) and retains the union \(A_J=\bigcup_{j\in J}R_j\).</p>
+<p data-lang="fr" lang="fr">On partage l’espace des modèles en régions interprétables \(R_1,\ldots,R_m\). Par exemple, une région réunit les supports \(S\) vérifiant \(|S\cap\{1,2\}|=1\). On attribue un coût de description \(c_j\) à chaque région \(R_j\). Un résumé choisit un ensemble d’indices \(J\) et retient la réunion \(A_J=\bigcup_{j\in J}R_j\).</p>
+<p data-lang="zh" lang="zh">将模型空间划分为若干个有明确含义的区域 \(R_1,\ldots,R_m\)。例如，一个区域可由所有满足 \(|S\cap\{1,2\}|=1\) 的变量集合 \(S\) 构成。给每个区域 \(R_j\) 一个描述成本 \(c_j\)。选择指标集 \(J\)，就保留了并集 \(A_J=\bigcup_{j\in J}R_j\)。</p>
 
-    <h3>Support kernels and region components</h3>
-    <p>A support kernel is a bounded function \(\kappa_j:\mathcal S\to[0,1]\). Indicator kernels \(\kappa_j=\mathbf 1_{R_j}\) represent hard regions; nonbinary kernels represent soft metric balls, neighborhoods, modules, intervals, or posterior clusters. Define the retained kernel mass and the normalized region component by</p>
-    <p>\[
-        m_j=E_P\{\kappa_j(S)\},
-        \qquad
-        P_j(\mathrm{d}S)=\frac{\kappa_j(S)}{m_j}\,P(\mathrm{d}S),
-        \qquad m_j&gt;0.
-    \]</p>
-    <p>Include a fallback component \(\kappa_0\equiv1\), so \(P_0=P\). For mixture weights \(q=(q_0,\ldots,q_J)\) on the simplex, the compressed reporting law is</p>
-    <p>\[
-        Q_q=\sum_{j=0}^Jq_jP_j.
-    \]</p>
-    <p>The fallback weight \(q_0\) has a direct diagnostic meaning. If it remains large, the proposed regions explain only a small part of the reference posterior, even when the numerical distortion of \(Q_q\) is small.</p>
+<p data-lang="en" lang="en">For a posterior \(\Pi(\cdot\mid y)\) and tolerated omitted mass \(\varepsilon\), the target is</p>
+<p data-lang="fr" lang="fr">Pour la loi a posteriori \(\Pi(\cdot\mid y)\) et une masse omise tolérée \(\varepsilon\), l’objectif est</p>
+<p data-lang="zh" lang="zh">给定后验分布 \(\Pi(\cdot\mid y)\) 和可容许的遗漏概率 \(\varepsilon\)，目标为</p>
 
-    <h3>The density ratio makes distortion computable</h3>
-    <p>Because every component is obtained by reweighting \(P\), the density ratio is explicit:</p>
-    <p>\[
-        r_q(S)=\frac{\mathrm{d}Q_q}{\mathrm{d}P}(S)
-        =
-        q_0+\sum_{j=1}^Jq_j\frac{\kappa_j(S)}{m_j}.
-    \]</p>
-    <p>Consequently, the principal support-space discrepancies require expectations under the reference posterior only:</p>
-    <p>\[
-        \|Q_q-P\|_{\mathrm{TV}}
-        =\frac12E_P|r_q-1|,
-        \qquad
-        D_{\mathrm{KL}}(Q_q\|P)=E_P(r_q\log r_q),
-    \]</p>
-    <p>\[
-        D_{\mathrm{KL}}(P\|Q_q)=-E_P\log r_q
-    \]</p>
-    <p>whenever the latter is finite. For every bounded posterior functional \(f\),</p>
-    <p>\[
-        |E_{Q_q}f-E_Pf|
-        \le 2\|f\|_\infty\|Q_q-P\|_{\mathrm{TV}}.
-    \]</p>
-    <p>Passing support laws through the model-specific posterior predictive kernel cannot increase total variation. The same diagnostic therefore controls bounded predictive summaries without requiring the regression model to be refitted.</p>
+<p class="research-equation">\[
+    \min_{\substack{J\subseteq\{1,\ldots,m\}\\ \Pi(A_J\mid y)\,\geq\, 1-\varepsilon}}
+    \sum_{j\in J}c_j.
+\]</p>
 
-    <h3>Hard regions reveal the mass-distortion tradeoff</h3>
-    <p>For one hard region \(R\), let \(Q=P(\,\cdot\mid R)\) and \(m=P(R)\). Then</p>
-    <p>\[
-        \|Q-P\|_{\mathrm{TV}}=1-m,
-        \qquad
-        D_{\mathrm{KL}}(Q\|P)=-\log m.
-    \]</p>
-    <p>Thus retained mass is already an exact error diagnostic. Reverse Kullback-Leibler divergence is infinite unless \(P(R)=1\), because a hard truncation assigns zero mass outside \(R\). Soft kernels and the fallback component avoid this singularity while retaining a concise regional description.</p>
+<p data-lang="en" lang="en">With \(c_j=1\) and \(\varepsilon=0.05\), this asks for the fewest regions covering at least 95% of the posterior. Every model inside a retained region keeps its relative weight.</p>
+<p data-lang="fr" lang="fr">Pour \(c_j=1\) et \(\varepsilon=0{,}05\), on cherche le plus petit nombre de régions couvrant au moins 95 % de la masse a posteriori. Les poids relatifs des modèles retenus restent les mêmes.</p>
+<p data-lang="zh" lang="zh">取 \(c_j=1\)、\(\varepsilon=0.05\)，问题就是用尽可能少的区域覆盖至少 95% 的后验概率。被保留模型之间的相对权重保持不变。</p>
 
-    <h3>Why regions can beat lists of exact supports</h3>
-    <p>Suppose several highly correlated predictors can substitute for one another. The posterior may then place moderate mass on many supports separated by small Hamming or structured distances. An exact-support list spends one reporting unit on every interchangeable atom. A region can encode the common lower-resolution statement, such as “one variable from this wavelength interval” or “this graph neighborhood is involved,” with a single object. Compression is useful only if this reduction in reporting cost is accompanied by small TV and KL distortion and a modest fallback weight.</p>
+<h3 data-lang="en" lang="en">What the retained mass guarantees</h3>
+<h3 data-lang="fr" lang="fr">Ce que garantit la masse retenue</h3>
+<h3 data-lang="zh" lang="zh">保留概率给出了什么保证</h3>
 
-    <h3>Region dictionaries and validation</h3>
-    <p>The framework covers fixed hard regions, metric-ball regions, posterior-cluster regions, and pooled-pruned dictionaries. Candidate regions may be learned from posterior draws, so construction and evaluation must be separated. The paper uses split-sample stages for dictionary construction, retained-mass estimation, mixture-weight fitting, and optional final evaluation. The reported diagnostics assess fidelity to the chosen reference posterior; they do not conceal Monte Carlo error or certify that the reference Bayesian model itself is scientifically correct.</p>
+<p data-lang="en" lang="en">Write \(P=\Pi(\cdot\mid y)\) and let \(P_J=P(\cdot\mid A_J)\) be its renormalization on a union with positive mass. The total-variation distance is exactly the omitted probability,</p>
+<p data-lang="fr" lang="fr">Notons \(P=\Pi(\cdot\mid y)\) et \(P_J=P(\cdot\mid A_J)\) la loi renormalisée sur une réunion de masse positive. La distance en variation totale est exactement la probabilité omise,</p>
+<p data-lang="zh" lang="zh">记 \(P=\Pi(\cdot\mid y)\)。当 \(P(A_J)>0\) 时，在 \(A_J\) 上重新归一化得到 \(P_J=P(\cdot\mid A_J)\)。新旧两分布的全变差距离恰好等于遗漏概率，</p>
 
-    <div class="research-paper">
-        <p><strong>Paper.</strong> Hanqing Li, Xuewen Lu, and Yuting Chen, <a href="https://arxiv.org/abs/2606.21080">“Bayesian model averaging under predictor redundancy via density-ratio posterior compression”</a>, arXiv:2606.21080, 2026.</p>
-        <p><strong>Code.</strong> <a href="https://github.com/lihanqing1997/bayesian-model-averaging-under-predictor-redundancy">Simulation, diagnostic, and reproducibility repository</a>.</p>
-        <p><strong>Background.</strong> <a href="{{ '/notes/bayesian-statistics/bayesian-model-averaging/' | relative_url }}">Bayesian model averaging</a>, <a href="{{ '/notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/' | relative_url }}">posterior compression and density-ratio diagnostics</a>, and <a href="{{ '/notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/' | relative_url }}">redundancy-aware priors and predictive projection</a>.</p>
-    </div>
+<p class="research-equation">\[
+    d_{\mathrm{TV}}(P_J,P)=1-P(A_J).
+\]</p>
 
-    {% include research-project-nav.html lang="en" %}
-</div>
+<p data-lang="en" lang="en">Regional probabilities can be expensive to compute. Adaptive regional selection (ARS) explores the partition and refines bounds on those probabilities. With valid bounds, a conservative choice certifies the retained mass. An optimistic optimization bounds the minimum possible cost. If the two costs meet, the summary is optimal for the chosen partition.</p>
+<p data-lang="fr" lang="fr">Les probabilités des régions peuvent être coûteuses à calculer. La sélection régionale adaptative (ARS) explore la partition et affine les bornes sur ces probabilités. Lorsque les bornes sont valides, une sélection prudente garantit la masse retenue. Une optimisation optimiste borne le coût minimal par le bas. Si les deux coûts coïncident, le résumé est optimal pour la partition choisie.</p>
+<p data-lang="zh" lang="zh">精确计算各区域的概率可能代价很高。自适应区域选择（ARS）探索给定的划分，逐步收紧各区域概率的界。在界有效时，保守的选择能保证保留所需的概率，乐观的优化问题则给出最低成本的下界。两者的成本相等时，所得摘要在给定划分下最优。</p>
 
-<div class="research-page" data-lang="fr">
-    <h2>Compression a posteriori sous redondance des prédicteurs</h2>
-    {% include research-project-nav.html lang="fr" %}
-
-    <p class="research-lead">La moyenne bayésienne de modèles produit une loi a posteriori sur les supports. Sous redondance des prédicteurs, plusieurs supports peuvent représenter presque le même signal. La loi prédictive peut alors être stable tandis que les probabilités des supports exacts restent diffuses et sensibles. Ce projet considère la difficulté comme un problème de représentation après ajustement: remplacer un long résumé atomique par quelques régions de l'espace des supports, tout en mesurant exactement l'information perdue.</p>
-
-    <figure class="research-project-figure">
-        {% include research-compression-figure.html aria_label="De nombreux supports a posteriori sont regroupés en un petit nombre de régions souples" %}
-        <figcaption>De nombreux supports presque interchangeables sont représentés par quelques régions dures ou souples; les atomes résiduels restent présents grâce à la composante de repli égale à la loi a posteriori non restreinte.</figcaption>
-    </figure>
-
-    <h3>La loi a posteriori de référence n'est pas réajustée</h3>
-    <p>Soit \(\mathcal S\subseteq\{0,1\}^p\) l'espace des supports et soit \(P\) la loi a posteriori marginale ajustée sur \(\mathcal S\). Dans une régression indexée par le support,</p>
-    <p>\[
-        P(S\mid Y)
-        \propto
-        \pi(S)\int L_S(\vartheta_S;Y)\,
-        \pi_S(\mathrm{d}\vartheta_S).
-    \]</p>
-    <p>La compression ne modifie ni \(\pi(S)\), ni la loi a posteriori interne à chaque modèle, ni la cible scientifique. Elle construit une loi de représentation \(Q\), distincte, puis la compare à \(P\). On distingue ainsi la représentation a posteriori des priors de dilution, des priors déterminantaux, des nouveaux algorithmes d'échantillonnage et de la sélection de sous-modèles prédictifs.</p>
-
-    <h3>Noyaux de supports et composantes régionales</h3>
-    <p>Un noyau de supports est une fonction bornée \(\kappa_j:\mathcal S\to[0,1]\). Un indicateur \(\kappa_j=\mathbf 1_{R_j}\) décrit une région dure; un noyau non binaire décrit une boule métrique souple, un voisinage, un module, un intervalle ou un cluster a posteriori. Définissons</p>
-    <p>\[
-        m_j=E_P\{\kappa_j(S)\},
-        \qquad
-        P_j(\mathrm{d}S)=\frac{\kappa_j(S)}{m_j}\,P(\mathrm{d}S),
-        \qquad m_j&gt;0.
-    \]</p>
-    <p>On ajoute le noyau de repli \(\kappa_0\equiv1\), donc \(P_0=P\). Pour des poids \(q=(q_0,\ldots,q_J)\) sur le simplexe, la loi comprimée est</p>
-    <p>\[
-        Q_q=\sum_{j=0}^Jq_jP_j.
-    \]</p>
-    <p>Le poids de repli \(q_0\) est lui-même un diagnostic. S'il reste grand, les régions proposées n'expliquent qu'une petite partie de la loi de référence, même si la distorsion numérique de \(Q_q\) est faible.</p>
-
-    <h3>Le rapport de densités rend la distorsion calculable</h3>
-    <p>Chaque composante étant une repondération de \(P\), le rapport de densités est explicite:</p>
-    <p>\[
-        r_q(S)=\frac{\mathrm{d}Q_q}{\mathrm{d}P}(S)
-        =
-        q_0+\sum_{j=1}^Jq_j\frac{\kappa_j(S)}{m_j}.
-    \]</p>
-    <p>Les principaux écarts s'écrivent alors comme des espérances sous la loi de référence:</p>
-    <p>\[
-        \|Q_q-P\|_{\mathrm{TV}}
-        =\frac12E_P|r_q-1|,
-        \qquad
-        D_{\mathrm{KL}}(Q_q\|P)=E_P(r_q\log r_q),
-    \]</p>
-    <p>\[
-        D_{\mathrm{KL}}(P\|Q_q)=-E_P\log r_q
-    \]</p>
-    <p>lorsque cette dernière quantité est finie. Pour toute fonctionnelle bornée \(f\),</p>
-    <p>\[
-        |E_{Q_q}f-E_Pf|
-        \le 2\|f\|_\infty\|Q_q-P\|_{\mathrm{TV}}.
-    \]</p>
-    <p>Le passage par le noyau prédictif propre à chaque modèle ne peut augmenter la variation totale. Le même diagnostic contrôle donc les résumés prédictifs bornés sans réajuster la régression.</p>
-
-    <h3>Les régions dures exposent le compromis masse-distorsion</h3>
-    <p>Pour une région dure \(R\), posons \(Q=P(\,\cdot\mid R)\) et \(m=P(R)\). Alors</p>
-    <p>\[
-        \|Q-P\|_{\mathrm{TV}}=1-m,
-        \qquad
-        D_{\mathrm{KL}}(Q\|P)=-\log m.
-    \]</p>
-    <p>La masse retenue est donc déjà une mesure exacte de l'erreur. La divergence de Kullback-Leibler dans l'autre sens est infinie sauf si \(P(R)=1\), car la troncature attribue une masse nulle hors de \(R\). Les noyaux souples et la composante de repli évitent cette singularité tout en conservant une description concise.</p>
-
-    <h3>Pourquoi les régions peuvent remplacer les listes de supports</h3>
-    <p>Si plusieurs prédicteurs très corrélés se substituent les uns aux autres, la loi a posteriori peut répartir une masse modérée sur de nombreux supports voisins. Une liste exacte consomme une unité de description pour chaque atome interchangeable. Une région exprime en un seul objet l'énoncé de résolution plus faible, par exemple « une variable de cet intervalle spectral » ou « ce voisinage du graphe intervient ». La compression n'est utile que si cette économie s'accompagne de faibles distorsions TV et KL et d'un poids de repli modeste.</p>
-
-    <h3>Dictionnaires de régions et validation</h3>
-    <p>Le cadre couvre les régions dures fixes, les boules métriques, les clusters a posteriori et les dictionnaires mutualisés puis élagués. Les régions candidates pouvant être apprises à partir de tirages a posteriori, leur construction et leur évaluation doivent être séparées. L'article utilise des étapes distinctes pour construire le dictionnaire, estimer les masses, ajuster les poids et effectuer éventuellement une évaluation finale. Les diagnostics mesurent la fidélité à la loi de référence choisie; ils ne masquent pas l'erreur de Monte Carlo et ne certifient pas la justesse scientifique du modèle bayésien de référence.</p>
-
-    <div class="research-paper">
-        <p><strong>Article.</strong> Hanqing Li, Xuewen Lu et Yuting Chen, <a href="https://arxiv.org/abs/2606.21080">“Bayesian model averaging under predictor redundancy via density-ratio posterior compression”</a>, arXiv:2606.21080, 2026.</p>
-        <p><strong>Code.</strong> <a href="https://github.com/lihanqing1997/bayesian-model-averaging-under-predictor-redundancy">Dépôt de simulations, diagnostics et reproductibilité</a>.</p>
-        <p><strong>Fondements.</strong> <a href="{{ '/notes/bayesian-statistics/bayesian-model-averaging/' | relative_url }}">Moyenne bayésienne de modèles</a>, <a href="{{ '/notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/' | relative_url }}">compression a posteriori et diagnostics par rapport de densités</a>, et <a href="{{ '/notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/' | relative_url }}">priors tenant compte de la redondance et projection prédictive</a>.</p>
-    </div>
-
-    {% include research-project-nav.html lang="fr" %}
-</div>
-
-<div class="research-page" data-lang="zh">
-    <h2>预测变量冗余下的后验压缩</h2>
-    {% include research-project-nav.html lang="zh" %}
-
-    <p class="research-lead">贝叶斯模型平均在模型支持空间上产生后验分布。当预测变量存在冗余时，许多支持集可能表达几乎相同的信号。此时，预测分布可以保持稳定，而精确支持集的后验概率却十分分散且敏感。本项目将这一困难视为拟合完成后的表述问题：用少量支持区域替代冗长的逐原子概括，并精确计算这种表述损失了多少信息。</p>
-
-    <figure class="research-project-figure">
-        {% include research-compression-figure.html aria_label="大量后验支持集原子被归纳为少数几个软支持区域" %}
-        <figcaption>大量近乎可互换的支持集原子由少量硬区域或软区域表示；未被区域解释的原子通过无限制后验的回退分量得到保留。</figcaption>
-    </figure>
-
-    <h3>参考后验不会被重新拟合</h3>
-    <p>令 \(\mathcal S\subseteq\{0,1\}^p\) 为支持空间，\(P\) 为已经拟合得到的 \(\mathcal S\) 上的边际后验。在逐支持集的回归模型中，</p>
-    <p>\[
-        P(S\mid Y)
-        \propto
-        \pi(S)\int L_S(\vartheta_S;Y)\,
-        \pi_S(\mathrm{d}\vartheta_S).
-    \]</p>
-    <p>压缩阶段既不修改 \(\pi(S)\)，也不重新拟合模型内后验，更不会重新定义科学目标。它只构造一个独立的表述分布 \(Q\)，并将 \(Q\) 与参考分布 \(P\) 比较。因此，后验表述与稀释先验、行列式先验、替代采样器以及预测子模型选择有清楚的区别。</p>
-
-    <h3>支持核与区域分量</h3>
-    <p>支持核是有界函数 \(\kappa_j:\mathcal S\to[0,1]\)。指示核 \(\kappa_j=\mathbf 1_{R_j}\) 表示硬区域；非二元核可表示软度量球、邻域、模块、区间或后验聚类。定义保留核质量及归一化区域分量</p>
-    <p>\[
-        m_j=E_P\{\kappa_j(S)\},
-        \qquad
-        P_j(\mathrm{d}S)=\frac{\kappa_j(S)}{m_j}\,P(\mathrm{d}S),
-        \qquad m_j&gt;0.
-    \]</p>
-    <p>再加入回退核 \(\kappa_0\equiv1\)，于是 \(P_0=P\)。对于单纯形上的混合权重 \(q=(q_0,\ldots,q_J)\)，压缩表述分布为</p>
-    <p>\[
-        Q_q=\sum_{j=0}^Jq_jP_j.
-    \]</p>
-    <p>回退权重 \(q_0\) 本身具有诊断意义。如果它仍然很大，那么即使 \(Q_q\) 的数值失真很小，所提出的区域也只解释了参考后验的一小部分。</p>
-
-    <h3>密度比使失真可以直接计算</h3>
-    <p>由于每个分量都是对 \(P\) 的重新加权，密度比具有显式形式：</p>
-    <p>\[
-        r_q(S)=\frac{\mathrm{d}Q_q}{\mathrm{d}P}(S)
-        =
-        q_0+\sum_{j=1}^Jq_j\frac{\kappa_j(S)}{m_j}.
-    \]</p>
-    <p>因此，主要的支持空间差异只需要计算参考后验下的期望：</p>
-    <p>\[
-        \|Q_q-P\|_{\mathrm{TV}}
-        =\frac12E_P|r_q-1|,
-        \qquad
-        D_{\mathrm{KL}}(Q_q\|P)=E_P(r_q\log r_q),
-    \]</p>
-    <p>\[
-        D_{\mathrm{KL}}(P\|Q_q)=-E_P\log r_q,
-    \]</p>
-    <p>其中最后一式要求散度有限。对任意有界后验泛函 \(f\)，</p>
-    <p>\[
-        |E_{Q_q}f-E_Pf|
-        \le 2\|f\|_\infty\|Q_q-P\|_{\mathrm{TV}}.
-    \]</p>
-    <p>将支持集分布通过逐模型后验预测核映射，不会增大总变差距离。因此，同一诊断也能控制有界预测概括，而不需要重新拟合回归模型。</p>
-
-    <h3>硬区域揭示质量与失真的权衡</h3>
-    <p>对单个硬区域 \(R\)，令 \(Q=P(\,\cdot\mid R)\)、\(m=P(R)\)。则</p>
-    <p>\[
-        \|Q-P\|_{\mathrm{TV}}=1-m,
-        \qquad
-        D_{\mathrm{KL}}(Q\|P)=-\log m.
-    \]</p>
-    <p>因此，保留质量本身就是精确的误差诊断。除非 \(P(R)=1\)，反方向的 Kullback-Leibler 散度为无穷，因为硬截断在 \(R\) 之外赋予零质量。软支持核与回退分量既可避免这一奇异性，也能保留简洁的区域表述。</p>
-
-    <h3>区域为何能够优于精确支持集列表</h3>
-    <p>若干高度相关的预测变量可以相互替代时，后验可能在许多 Hamming 距离或结构距离较小的支持集上分配中等质量。精确列表必须为每一个可互换原子付出一个表述单位，而一个区域可以用单一对象表达分辨率较低但更稳定的结论，例如“该波长区间中有一个变量起作用”或“该图邻域与响应有关”。只有当表述成本的下降伴随较小的总变差与 KL 失真，并且回退权重适中时，压缩才真正有效。</p>
-
-    <h3>区域字典与验证</h3>
-    <p>该框架覆盖固定硬区域、度量球区域、后验聚类区域以及合并后剪枝的区域字典。候选区域可能从后验抽样中学习，因此构造与评价必须分离。论文使用分样本步骤分别完成字典构造、保留质量估计、混合权重拟合以及可选的最终评价。这些诊断衡量的是相对于所选参考后验的忠实度；它们既不会隐藏蒙特卡洛误差，也不能证明参考贝叶斯模型本身在科学上正确。</p>
-
-    <div class="research-paper">
-        <p><strong>论文。</strong> Hanqing Li、Xuewen Lu 与 Yuting Chen，<a href="https://arxiv.org/abs/2606.21080">“Bayesian model averaging under predictor redundancy via density-ratio posterior compression”</a>，arXiv:2606.21080，2026。</p>
-        <p><strong>代码。</strong> <a href="https://github.com/lihanqing1997/bayesian-model-averaging-under-predictor-redundancy">模拟、诊断与可重复性材料</a>。</p>
-        <p><strong>数学背景。</strong> <a href="{{ '/notes/bayesian-statistics/bayesian-model-averaging/' | relative_url }}">贝叶斯模型平均</a>、<a href="{{ '/notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/' | relative_url }}">后验压缩与密度比诊断</a>以及<a href="{{ '/notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/' | relative_url }}">冗余感知先验与预测投影</a>。</p>
-    </div>
-
-    {% include research-project-nav.html lang="zh" %}
-</div>
-
-<hr>
+<p data-lang="en" lang="en">The paper applies the same criterion to groups of Tecator wavelengths in regression and to adjacency patterns in Bayesian networks fitted to the Sachs data.</p>
+<p data-lang="fr" lang="fr">L’article applique ce critère aux groupes de longueurs d’onde de Tecator en régression, puis aux configurations d’adjacence des réseaux bayésiens ajustés aux données de Sachs.</p>
+<p data-lang="zh" lang="zh">论文将同一个准则用于两类问题：在 Tecator 光谱回归中概括波长组的入选模式，以及在 Sachs 数据拟合的贝叶斯网络中概括节点间的邻接模式。</p>

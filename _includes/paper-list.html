@@ -1,15 +1,12 @@
 <h2>{{ include.preprints_heading }}</h2>
-<ol class="papers-list">
-    <li>
-        <p><strong>Li, H.</strong>, Lu, X., &amp; Chen, Y. (2026). <a href="https://arxiv.org/abs/2606.21080">Bayesian model averaging under predictor redundancy via density-ratio posterior compression</a>. <em>arXiv preprint arXiv:2606.21080</em>.</p>
-    </li>
-    <li>
-        <p><strong>Li, H.</strong>, &amp; Lu, X. (2026). <a href="https://arxiv.org/abs/2605.27137">Bernstein-von Mises theorem for sparse generalized linear models</a>. <em>arXiv preprint arXiv:2605.27137</em>.</p>
-    </li>
+<ol class="papers-list" lang="en">
+    <li><p>{% include preprint-citation.html project=site.data.research_projects.adaptive_mixture %}</p></li>
+    <li><p>{% include preprint-citation.html project=site.data.research_projects.posterior_compression %}</p></li>
+    <li><p>{% include preprint-citation.html project=site.data.research_projects.sparse_bvm %}</p></li>
 </ol>
 
 <h2>{{ include.journal_heading }}</h2>
-<ol class="papers-list">
+<ol class="papers-list" lang="en">
     <li>
         <p>Chen, Y., &amp; <strong>Li, H.</strong> (2026). <a href="https://isi-iass.org/home/wp-content/uploads/Survey_Statistician_2026_January_N93.pdf">Variance component estimation under a general area-level model</a>. <em>The Survey Statistician</em>, 93, 52-61.</p>
     </li>

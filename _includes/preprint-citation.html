@@ -1,0 +1,8 @@
+{%- assign paper = include.project -%}
+{%- for author in paper.authors -%}
+    {%- unless forloop.first -%}
+        {%- if forloop.last -%}{{ ", &amp; " }}{%- else -%}{{ ", " }}{%- endif -%}
+    {%- endunless -%}
+    {%- capture name -%}{{ author.family }}, {{ author.given | slice: 0 }}.{%- endcapture -%}
+    {%- if author.family == "Li" and author.given == "Hanqing" -%}<strong>{{ name }}</strong>{%- else -%}{{ name }}{%- endif -%}
+{%- endfor %} ({{ paper.year }}). <a href="https://arxiv.org/abs/{{ paper.arxiv }}">{{ paper.title.en }}</a>. <em>arXiv:{{ paper.arxiv }}</em>.

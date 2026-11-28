@@ -78,8 +78,8 @@ for (const heading of [
         errors.push(`papers/index.html: missing localized headings ${heading}`);
     }
 }
-if ((paperList.match(/<li>/g) || []).length !== 6) {
-    errors.push("_includes/paper-list.html: expected exactly six shared English paper entries");
+if ((paperList.match(/<li>/g) || []).length !== 7) {
+    errors.push("_includes/paper-list.html: expected exactly seven shared English paper entries");
 }
 
 const summary = {

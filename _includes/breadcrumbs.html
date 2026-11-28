@@ -249,15 +249,24 @@
 {% endif %}
 
 {% if section_url != "" and parent_url != "" %}
-<nav class="breadcrumb-title" aria-label="Page hierarchy">
+{% assign separator = "&gt;&gt;" %}
+{% if page.research_project %}{% assign separator = "›" %}{% endif %}
+<nav class="breadcrumb-title{% if page.research_project %} research-trail{% endif %}" aria-label="Page hierarchy">
     <span data-lang="en">
-        <a href="{{ section_url | relative_url }}">{{ section_label_en }}</a><span class="breadcrumb-separator">&gt;&gt;</span><a href="{{ parent_url | relative_url }}">{{ parent_label_en }}</a>{% if child_url != "" %}<span class="breadcrumb-separator">&gt;&gt;</span><a href="{{ child_url | relative_url }}">{{ child_label_en }}</a>{% endif %}
+        <a href="{{ section_url | relative_url }}">{{ section_label_en }}</a><span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ parent_url | relative_url }}">{{ parent_label_en }}</a>{% if child_url != "" and page.research_project == nil %}<span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ child_url | relative_url }}">{{ child_label_en }}</a>{% endif %}
     </span>
     <span data-lang="fr">
-        <a href="{{ section_url | relative_url }}">{{ section_label_fr }}</a><span class="breadcrumb-separator">&gt;&gt;</span><a href="{{ parent_url | relative_url }}">{{ parent_label_fr }}</a>{% if child_url != "" %}<span class="breadcrumb-separator">&gt;&gt;</span><a href="{{ child_url | relative_url }}">{{ child_label_fr }}</a>{% endif %}
+        <a href="{{ section_url | relative_url }}">{{ section_label_fr }}</a><span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ parent_url | relative_url }}">{{ parent_label_fr }}</a>{% if child_url != "" and page.research_project == nil %}<span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ child_url | relative_url }}">{{ child_label_fr }}</a>{% endif %}
     </span>
     <span data-lang="zh">
-        <a href="{{ section_url | relative_url }}">{{ section_label_zh }}</a><span class="breadcrumb-separator">&gt;&gt;</span><a href="{{ parent_url | relative_url }}">{{ parent_label_zh }}</a>{% if child_url != "" %}<span class="breadcrumb-separator">&gt;&gt;</span><a href="{{ child_url | relative_url }}">{{ child_label_zh }}</a>{% endif %}
+        <a href="{{ section_url | relative_url }}">{{ section_label_zh }}</a><span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ parent_url | relative_url }}">{{ parent_label_zh }}</a>{% if child_url != "" and page.research_project == nil %}<span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ child_url | relative_url }}">{{ child_label_zh }}</a>{% endif %}
     </span>
 </nav>
+{% if page.research_project %}
+<h2 class="research-project-title">
+    <span data-lang="en" lang="en">{{ child_label_en }}</span>
+    <span data-lang="fr" lang="fr">{{ child_label_fr }}</span>
+    <span data-lang="zh" lang="zh">{{ child_label_zh }}</span>
+</h2>
+{% endif %}
 {% endif %}

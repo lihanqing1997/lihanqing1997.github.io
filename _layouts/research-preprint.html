@@ -1,0 +1,17 @@
+---
+layout: default
+---
+
+{% assign project = site.data.research_projects[page.research_project] %}
+{% assign languages = "en,fr,zh" | split: "," %}
+<article class="research-page research-preprint">
+    <p class="research-meta">
+        {% for author in project.authors %}{{ author.given }} {{ author.family }}{% unless forloop.last %}, {% endunless %}{% endfor %}
+        · <a href="https://arxiv.org/abs/{{ project.arxiv }}">arXiv:{{ project.arxiv }}</a>
+        {% if project.code %} · <a href="{{ project.code }}"><span data-lang="en">Code and data</span><span data-lang="fr">Code et données</span><span data-lang="zh">代码与数据</span></a>{% endif %}
+    </p>
+    {{ content }}
+    {% for lang in languages %}
+        <div data-lang="{{ lang }}" lang="{{ lang }}">{% include research-project-nav.html lang=lang %}</div>
+    {% endfor %}
+</article>

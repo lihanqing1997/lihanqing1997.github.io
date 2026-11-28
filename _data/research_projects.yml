@@ -1,34 +1,84 @@
 order:
   - sparse_bvm
+  - adaptive_mixture
   - posterior_compression
   - group_cox
   - robust_serial_correlation
   - variance_components
 
 sparse_bvm:
-  id: sparse_bvm
-  topic: bayesian_asymptotics
+  topic: bayesian_variable_selection
   url: /research/bayesian-asymptotics/bernstein-von-mises-theorem/
-  next: posterior_compression
+  next: adaptive_mixture
+  arxiv: '2605.27137'
+  year: 2026
+  authors:
+    - {given: Hanqing, family: Li}
+    - {given: Xuewen, family: Lu}
   title:
-    en: Sparse GLM Bernstein-von Mises theory
-    fr: Théorie de Bernstein-von Mises pour les GLM parcimonieux
-    zh: 稀疏广义线性模型的 Bernstein-von Mises 理论
+    en: Bernstein-von Mises theorem for sparse generalized linear models
+    fr: Théorème de Bernstein–von Mises pour les modèles linéaires généralisés parcimonieux
+    zh: 稀疏广义线性模型的 Bernstein–von Mises 定理
+  question:
+    en: When can the data identify one model?
+    fr: Quand les données permettent-elles d’identifier un seul modèle ?
+    zh: 什么时候能从数据中识别出一个模型？
+  summary:
+    en: Under the paper’s signal, design, and prior conditions, the posterior probability of the true set \(S_0\) tends to one. Uncertainty about its coefficients then approaches the Gaussian law we would obtain if we knew \(S_0\) in advance.
+    fr: Sous les conditions de l’article sur les signaux, le plan et la loi a priori, la probabilité a posteriori du vrai support \(S_0\) tend vers un. La loi des coefficients actifs s’approche alors de la loi gaussienne que l’on obtiendrait si \(S_0\) était connu.
+    zh: 在论文给出的条件下，当信号足够强、设计矩阵足以区分竞争模型时，真实变量集合 \(S_0\) 的后验概率趋于 1。此时，活跃系数的后验分布趋近于预先知道 \(S_0\) 时得到的高斯分布。
+
+adaptive_mixture:
+  topic: bayesian_variable_selection
+  url: /research/adaptive-mixture-variational-inference/
+  previous: sparse_bvm
+  next: posterior_compression
+  arxiv: '2609.38656'
+  year: 2026
+  authors:
+    - {given: Hanqing, family: Li}
+    - {given: Yaroslav, family: Golub}
+    - {given: Xuewen, family: Lu}
+  title:
+    en: Adaptive mixture variational inference for spike-and-slab regression
+    fr: Inférence variationnelle par mélanges adaptatifs pour la régression spike-and-slab
+    zh: 尖峰–平板回归的自适应混合变分推断
+  question:
+    en: How can we compute uncertainty when several models are plausible?
+    fr: Comment calculer l’incertitude lorsque plusieurs modèles sont plausibles ?
+    zh: 当多个模型都有可能时，怎样计算这种不确定性？
+  summary:
+    en: Two predictors can each have a 50% chance of inclusion yet almost never appear together. An adaptive mixture of product distributions can represent this dependence and estimate which combinations of variables the data support.
+    fr: Deux variables peuvent avoir chacune une probabilité d’inclusion de 50 % et n’être presque jamais retenues ensemble. Un mélange adaptatif de lois produits permet de représenter cette dépendance et d’estimer quelles combinaisons de variables les données soutiennent.
+    zh: 两个变量各自的入选概率都可能是 50%，却几乎从不同时入选。用多个乘积分布构成自适应混合，可以表示这种依赖关系，进而估计数据支持哪些变量组合。
 
 posterior_compression:
-  id: posterior_compression
-  topic: bayesian_asymptotics
+  topic: bayesian_variable_selection
   url: /research/bayesian-asymptotics/posterior-compression/
-  previous: sparse_bvm
+  previous: adaptive_mixture
   next: group_cox
+  arxiv: '2606.21080'
+  year: 2026
+  authors:
+    - {given: Hanqing, family: Li}
+    - {given: Robert, family: Nguyen}
+    - {given: Xuewen, family: Lu}
+  code: https://github.com/lihanqing1997/regional-summaries-of-bayesian-model-uncertainty
   title:
-    en: Posterior compression under predictor redundancy
-    fr: Compression a posteriori sous redondance des prédicteurs
-    zh: 预测变量冗余下的后验压缩
+    en: Regional summaries of Bayesian model uncertainty
+    fr: Résumés de l’incertitude bayésienne sur les modèles par régions
+    zh: 贝叶斯模型不确定性的区域概括
+  question:
+    en: How can we report what plausible models have in common?
+    fr: Comment décrire ce que les modèles plausibles ont en commun ?
+    zh: 怎样概括这些模型的共同之处？
+  summary:
+    en: A region groups models that share a pattern, such as selecting exactly one predictor from a given pair. We seek the simplest collection of regions that retains a specified posterior probability, for example 95%.
+    fr: Une région regroupe les modèles qui partagent une propriété, par exemple retenir exactement une variable d’une paire donnée. Nous cherchons l’ensemble de régions le plus simple qui conserve une masse a posteriori fixée, par exemple 95 %.
+    zh: 一个区域可以把具有共同特征的模型归在一起，例如「两个指定变量中恰有一个入选」。给定目标后验概率（如 95%），我们寻找能保留这部分概率、同时又最易描述的一组区域。
 
 group_cox:
-  id: group_cox
-  topic: high_dimensional_inference
+  topic: bayesian_variable_selection
   url: /research/high-dimensional-inference/group-spike-and-slab-cox/
   previous: posterior_compression
   next: robust_serial_correlation
@@ -38,7 +88,6 @@ group_cox:
     zh: Cox 回归的分组尖峰-厚尾 Lasso
 
 robust_serial_correlation:
-  id: robust_serial_correlation
   topic: robust_inference
   url: /research/robust-inference/robust-serial-correlation/
   previous: group_cox
@@ -47,9 +96,19 @@ robust_serial_correlation:
     en: Robust serial-correlation inference
     fr: Inférence robuste sur la corrélation sérielle
     zh: 稳健序列相关推断
+  question:
+    en: Can we still detect serial correlation when volatility changes?
+    fr: Peut-on encore détecter la corrélation sérielle quand la volatilité varie ?
+    zh: 波动率变化时，还能检验序列相关性吗？
+  summary:
+    en: We use empirical likelihood to calibrate tests for residual dependence under changing volatility. In factor models, weighting the estimating equations also allows innovations with potentially infinite variance.
+    fr: Nous utilisons la vraisemblance empirique pour étalonner les tests de dépendance des résidus lorsque la volatilité varie. Dans les modèles factoriels, la pondération des équations d’estimation permet aussi de traiter des innovations dont la variance peut être infinie.
+    zh: 当波动率随时间变化时，我们用经验似然校准残差序列相关检验。在因子模型中，对估计方程加权还可以处理方差可能无穷大的创新项。
+  publications:
+    - {label: Entropy (2022), url: 'https://doi.org/10.3390/e24081076'}
+    - {label: Journal of Applied Statistics (2024), url: 'https://doi.org/10.1080/02664763.2023.2231175'}
 
 variance_components:
-  id: variance_components
   topic: robust_inference
   url: /research/robust-inference/variance-components-area-level-models/
   previous: robust_serial_correlation
@@ -57,3 +116,13 @@ variance_components:
     en: Variance components in area-level models
     fr: Composantes de variance dans les modèles au niveau des domaines
     zh: 小域层次模型中的方差分量
+  question:
+    en: How sensitive are small-area variance estimates to the shape of the random effects?
+    fr: Les estimations de variance dans les petits domaines dépendent-elles de la forme des effets aléatoires ?
+    zh: 在小域估计中，随机效应的分布形状如何影响方差估计？
+  summary:
+    en: We study the between-area variance when area effects are asymmetric or heavy-tailed. With few areas, an estimate can land at zero. We examine how often that happens and what it means for confidence intervals.
+    fr: Nous étudions la variance entre domaines lorsque les effets sont asymétriques ou à queues lourdes. Avec peu de domaines, l’estimation peut être nulle. Nous examinons la fréquence de ces estimations et leurs conséquences sur les intervalles de confiance.
+    zh: 当小域随机效应的分布偏斜或具有重尾时，我们研究域间方差的估计。域的个数较少时，估计值可能落在边界 0 上。我们考察这种现象的频率及其对置信区间的影响。
+  publications:
+    - {label: The Survey Statistician (2026), url: 'https://isi-iass.org/home/wp-content/uploads/Survey_Statistician_2026_January_N93.pdf'}

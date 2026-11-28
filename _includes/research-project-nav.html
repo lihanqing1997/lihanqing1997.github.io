@@ -9,19 +9,19 @@
 
 {% case include.lang %}
 {% when "fr" %}
-    {% assign back_label = "Retour" %}
-    {% assign previous_label = "Page précédente" %}
-    {% assign next_label = "Page suivante" %}
+    {% assign back_label = "Axe de recherche" %}
+    {% assign previous_label = "Projet précédent" %}
+    {% assign next_label = "Projet suivant" %}
     {% assign nav_aria = "Navigation des projets de recherche" %}
 {% when "zh" %}
-    {% assign back_label = "返回" %}
-    {% assign previous_label = "上一页" %}
-    {% assign next_label = "下一页" %}
+    {% assign back_label = "返回研究方向" %}
+    {% assign previous_label = "上一个项目" %}
+    {% assign next_label = "下一个项目" %}
     {% assign nav_aria = "研究项目导航" %}
 {% else %}
-    {% assign back_label = "Back" %}
-    {% assign previous_label = "Last page" %}
-    {% assign next_label = "Next page" %}
+    {% assign back_label = "Research area" %}
+    {% assign previous_label = "Previous project" %}
+    {% assign next_label = "Next project" %}
     {% assign nav_aria = "Research project navigation" %}
 {% endcase %}
 
