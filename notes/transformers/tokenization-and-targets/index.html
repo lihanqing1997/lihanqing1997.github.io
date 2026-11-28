@@ -13,8 +13,10 @@ note_chapter: 2
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Convert a string into token IDs and build the exact input, target, and loss mask for a short training sequence.</p>
 
-<h3 id="a-tokenizer-fixes-the-sample-space">A tokenizer fixes the sample space</h3>
-<p>A tokenizer maps text to a sequence of integer IDs. For a lossless tokenizer on its supported strings, decoding those IDs recovers the input. The length \(T\) counts tokens. A frequent word can occupy one position, while a rare word can occupy several. Whitespace may itself affect the tokens. An embedding matrix has one row per vocabulary ID, so a tokenizer and its model must agree on the ID map.</p>
+<h3 id="a-tokenizer-fixes-the-sample-space">What does the model receive when you type a word?</h3>
+<p>Suppose you type <em>lower</em>. A tokenizer breaks text into pieces called <em>tokens</em> and looks up each piece in a fixed vocabulary. Suppose its pieces for this word are <code>low</code> and <code>er</code>, with vocabulary IDs 7 and 9. The input sequence is then \((x_1,x_2)=(7,9)\). There are two positions because there are two pieces. The subscript in \(x_2=9\) tells us <em>where</em> we are in this text. The number 9 tells us <em>which piece</em> occurs there.</p>
+<p>The model has a table of learned vectors called an <em>embedding matrix</em>. For a tiny illustrative table with two coordinates per row, suppose row 7 is \((0.3,-0.2)\) and row 9 is \((0.8,0.1)\). Typing <em>lower</em> then supplies these two vectors in that order. If a different tokenizer gave <code>er</code> ID 7, the same model would look up the vector learned for <code>low</code>. This is why a model comes with its tokenizer.</p>
+<p>Why split a word at all? A finite vocabulary can reuse <code>low</code> in <em>lower</em> and <code>er</code> in other words. If the vocabulary also contains a whole word such as <code>the</code>, the tokenizer can encode that word in a single position. Which pieces are available depends partly on what recurred in the text used to build the vocabulary. For a lossless tokenizer, decoding the entire ID sequence recovers the original text, including its spaces.</p>
 
 <div class="math-statement definition" id="merge-rule" data-result-number="2.1">
 <p><span class="statement-title"><a class="note-permalink" href="#merge-rule">Definition 2.1 (A byte-pair merge).</a></span> Start with elementary symbols. A learned ordered merge rule replaces adjacent occurrences of a particular pair \((a,b)\) with the symbol \(ab\). In a basic BPE training algorithm the next pair is chosen by its frequency in the current segmentation. At prediction time the learned rules and their ranks are fixed. Byte-level implementations start from bytes, often with additional pretokenization conventions. <a href="#source-bpe" aria-label="Source 1">[1]</a></p>
@@ -28,30 +30,48 @@ note_chapter: 2
 If \(\mathrm{id}(low)=7\), \(\mathrm{id}(er)=9\), the network receives the integers \([7,9]\). Their numerical magnitudes carry no linguistic meaning. Renaming all IDs by a permutation and permuting the corresponding embedding and output rows preserves the model.</p>
 </div>
 
-<h3 id="the-shift-that-creates-supervision">The shift that creates supervision</h3>
-<p>For the document <em>lower</em>, add beginning and end markers. The encoded sequence is \((B,7,9,E)\). One teacher-forced training example uses
+<h3 id="the-shift-that-creates-supervision">How does a document supply its own training answers?</h3>
+<p>Keep the document <em>lower</em>. Put a special beginning token \(B\) before it and a special end token \(E\) after it. We now have a single observed sequence, \((B,7,9,E)\). Cover up everything after \(B\). What came next in the document? It was 7. Now uncover 7. The next observed token was 9. Uncover 9 and the next token was \(E\). Each revealed token supplies a categorical response for the prefix immediately before it.</p>
+<table><thead><tr><th>Prediction position</th><th>Input at that position</th><th>Entire prefix available</th><th>Observed next token (target)</th></tr></thead>
+<tbody><tr><td>1</td><td>\(B\)</td><td>\(B\)</td><td>7 (<code>low</code>)</td></tr>
+<tr><td>2</td><td>7</td><td>\(B,7\)</td><td>9 (<code>er</code>)</td></tr>
+<tr><td>3</td><td>9</td><td>\(B,7,9\)</td><td>\(E\) (end)</td></tr></tbody></table>
+<p>Read the input and target columns downward. The input is \((B,7,9)\) and the target is \((7,9,E)\). This one-position offset is the <em>shift</em>. During training each row receives the actual preceding tokens, even if the model guessed incorrectly on the previous row. This is called <em>teacher forcing</em>. During generation the next prefix contains the token the model actually generated.</p>
+<h3 id="reading-a-causal-mask">How can the model compute all three predictions together?</h3>
+<p>Token 9 has two jobs. It is the answer at position 2 and an input at position 3. To compute the rows together, we must let row 3 read token 9 while preventing row 2 from reading it. <em>Attention</em> lets one position use information from other positions. A <em>causal mask</em> specifies which positions it can use. Read across each row of this matrix, with columns in input order \((B,7,9)\). A 1 grants access and a 0 blocks it.</p>
 \[
-\begin{array}{c|ccc}
-\text{input position}&amp;1&amp;2&amp;3\\
-\text{input ID}&amp;B&amp;7&amp;9\\
-\text{target ID}&amp;7&amp;9&amp;E
-\end{array}
+C_{tj}=\mathbf 1\{j\le t\},\qquad
+C=\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}.
 \]
-At position 2 the model may read \(B,7\). Reading the input at position 3 would reveal the target. A causal mask enforces this information boundary even when the three predictions are computed together.</p>
-
+<p>The second row is \((1,1,0)\). Its prediction is therefore \(p_\theta(\,\cdot\mid B,7)\). The training code reads the target 9 separately and scores the prediction by \(-\log p_\theta(9\mid B,7)\).</p>
+<details><summary>Check yourself: if we replace 9 by a different token, which prediction stays the same?</summary><p>With fixed model parameters and the same prefix, the entire distribution at position 2 stays the same. Its score can change because we evaluate the probability of a different target. The distribution at position 3 can change because its prefix now contains the replacement.</p></details>
 <h3 id="which-positions-enter-the-average">Which positions enter the average?</h3>
-<p>For sequences \(i\) padded to length \(T\), let \(m_{it}=1\) for a real prediction target and zero for padding. With \(M=\sum_{i,t}m_{it}&gt;0\),
+<p>Train on two documents, <em>lower</em> and <em>low</em>. With our tokenizer their marked sequences are \((B,7,9,E)\) and \((B,7,E)\). A batch is a group of examples processed together. To put both examples in one rectangular array, fill the shorter row’s empty slot with a placeholder \(P\), called <em>padding</em>.</p>
+<table><thead><tr><th>Document</th><th>Inputs</th><th>Shifted targets</th><th>Count this loss?</th></tr></thead><tbody>
+<tr><td><em>lower</em></td><td>\((B,7,9)\)</td><td>\((7,9,E)\)</td><td>\((1,1,1)\)</td></tr>
+<tr><td><em>low</em></td><td>\((B,7,P)\)</td><td>\((7,E,P)\)</td><td>\((1,1,0)\)</td></tr></tbody></table>
+<p>We formed the input and target lists for each document first, then padded each list. The prediction of \(E\) after <code>low</code> counts because this document really ended there. The last slot in the second row contributes nothing. Let \(m_{it}\) be the entry in the last column for document \(i\), position \(t\). If \(y_{it}\) is its target, the mean negative log-likelihood per observed target is</p>
 \[
-\widehat L=-M^{-1}\sum_{i,t}m_{it}\log p_\theta(y_{it}\mid x_{i,1:t}).
+\widehat L=-\frac{1}{M}\sum_{(i,t):\,m_{it}=1}\log p_\theta(y_{it}\mid x_{i,1:t}),
+\qquad M=\sum_{i,t}m_{it}=3+2=5.
 \]
-Masking padding in the loss and masking inaccessible inputs in attention solve two separate problems. If examples are packed together and the intended observations are independent documents, also control attention and boundary targets across documents.</p>
+<p>The loss mask selects which predictions to grade. The attention mask determines which inputs a prediction can read. Padding positions can be excluded from attention as well.</p>
+<details><summary>What if we pack independent documents into one row?</summary>
+<p>Packing places documents end to end to use the empty space. Our two documents would give \((B,7,9,E,\ B,7,E)\). A mechanical shift would ask the first \(E\) to predict the second \(B\). Exclude that target: \(B\) was supplied as the starting condition for each document. Keep the prediction of 7 from the second \(B\), but allow it to see only that \(B\). A causal mask alone would let it read the first document too. The within-document rule is \(C_{tj}=\mathbf 1\{j\le t\}\mathbf 1\{d_j=d_t\}\), where \(d_j\) identifies the document at position \(j\). With positions numbered from the start of each document, the five intended prediction tasks match the padded example.</p></details>
+<h3 id="measuring-surprise">How much probability did the model assign to the text?</h3>
+<p>Suppose a model assigns probabilities \(1/2\) and \(1/4\) to two successive observed tokens. By the chain rule their joint probability is \(p=(1/2)(1/4)=1/8\). Taking the negative base-two logarithm converts multiplication to addition. The first token contributes 1 bit of <em>surprisal</em>, the second contributes 2 bits, and the pair contributes \(S=-\log_2 p=3\) bits. A smaller assigned probability means more surprise.</p>
+<p>Divide by the number \(T\) of scored tokens to get mean surprisal. Raising 2 to this mean gives <em>per-token perplexity</em>. Here \(\mathrm{PPL}=2^{3/2}=\sqrt{8}\). Its reciprocal \(1/\sqrt{8}\) is the geometric mean of the two assigned probabilities. If a model assigned probability \(1/k\) to every observed next token, its perplexity would be exactly \(k\).</p>
+<p>A different tokenizer can give the same text a different \(T\). To compare scores per unit of original text, use its byte length \(N\), measured in the same encoding for both models. One byte is eight binary digits. An ASCII letter occupies one byte in UTF-8. The two summaries of the same total surprisal are</p>
+\[
+\mathrm{PPL}=2^{S/T},\qquad \text{bits per byte}=S/N.
+\]
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-perplexity-units">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-perplexity-units">Exercise 2.1.</a></strong> Two tokenizers encode the same eight-byte string in two and four tokens. Suppose each model assigns its encoded string probability \(1/16\) along its canonical tokenization, using the same boundary convention. Compute per-token perplexity and bits per byte.</p>
 <details class="note-hint"><summary>Hint</summary><p>Perplexity is \(\exp(-\log p/T)\). Bits per byte divides the base-two negative log probability by the byte length.</p></details>
-<details><summary>Solution</summary><p>The total surprisal is 4 bits. The perplexities are \(16^{1/2}=4\) and \(16^{1/4}=2\). Both scores give \(4/8=0.5\) bits per byte. The difference in per-token perplexity comes entirely from the unit of measurement.</p></details>
+<details><summary>Solution</summary><p>The probability of the observed token sequence is \(2^{-4}\) under either model, so each assigns it 4 bits of surprisal. Spread across two tokens that is 2 bits per token. Across four tokens it is 1. Exponentiating gives \(16^{1/2}=4\) and \(16^{1/4}=2\). Both scores give \(4/8=0.5\) bits per byte. The difference in per-token perplexity comes entirely from the unit of measurement.</p></details>
 </li>
 </ol>
 

@@ -13,6 +13,7 @@ note_chapter: 1
 <p class="note-learning-goal"><strong>Learning goal.</strong> Start with multinomial regression, construct a probability for a whole sequence, and identify exactly what a Transformer must learn.</p>
 
 <h3 id="a-regression-problem-with-a-prefix-as-the-covariate">A regression problem with a prefix as the covariate</h3>
+<p>Suppose a training document reads “The capital of Canada is Ottawa.” Stop just before <em>Ottawa</em>. Everything to the left is the <em>prefix</em>, the information available to the predictor. The next observed piece of text is the response. We call each piece a <em>token</em>. For now you can imagine one word per token and ignore punctuation. In a multinomial regression, one observation supplies a covariate vector and one observed category. Here the prefix supplies the covariates, and the next token supplies the category. The model’s task is to assign a probability to every possible next category.</p>
 <p>Read “The capital of Canada is” and “The capital of France is.” At the last position the observed token is the same. A predictor that sees only <em>is</em> must return the same distribution in both cases. A predictor that sees the whole prefix can change the odds of <em>Ottawa</em> relative to <em>Paris</em>. For this example treat each city as a single token. <a href="../tokenization-and-targets/">Chapter 2</a> removes that simplification.</p>
 <p>Assume a finite vocabulary \(\mathcal V\) of size \(V\). Write \(x_{1:t}=(x_1,\ldots,x_t)\) for the observed prefix. If you know <a href="/notes/linear-algebra/">matrix multiplication</a> and <a href="/notes/probability-theory/">conditional probability</a>, you can begin here. The only neural-network ingredient in the following regression is how its covariates are obtained.</p>
 
@@ -31,10 +32,10 @@ The parameter symbol \(\theta\) includes the readout and the parameters that con
 \log\frac{p_\theta(v\mid x_{1:t})}{p_\theta(u\mid x_{1:t})}
 =(w_v-w_u)^\top h_t+(b_v-b_u).
 \]
-Let \(h_C,h_F\) denote the two prefixes above. Subtracting the two log odds removes the intercepts. The change is \((w_v-w_u)^\top(h_C-h_F)\). Thus a change in the hidden vector matters for this comparison only through its projection onto one direction.</p>
+Let \(h_C,h_F\) denote the hidden vectors computed from the Canada and France prefixes above. Subtracting the two log odds removes the intercepts. The change is \((w_v-w_u)^\top(h_C-h_F)\). Thus a change in the hidden vector matters for this comparison only through its projection onto one direction.</p>
 
 <div class="math-statement example" id="two-capitals" data-result-number="1.2">
-<p><span class="statement-title"><a class="note-permalink" href="#two-capitals">Worked example 1.2 (A two-dimensional readout).</a></span> Use the vocabulary (Ottawa, Paris, other) and zero intercepts. Let \(w_O=(1,0)^\top,w_P=(0,1)^\top,w_A=0\). Suppose \(h_C=(\log 4,0)^\top\) and \(h_F=(0,\log 4)^\top\). Then
+<p><span class="statement-title"><a class="note-permalink" href="#two-capitals">Worked example 1.2 (A two-dimensional readout).</a></span> Use the vocabulary (Ottawa, Paris, other) and zero intercepts. Let \(w_O=(1,0)^\top,w_P=(0,1)^\top,w_A=0\). Suppose \(h_C=(\log 4,0)^\top\) and \(h_F=(0,\log 4)^\top\). For Canada the three dot products are \((\log 4,0,0)\). Exponentiate each to get \((4,1,1)\), then divide by their sum, 6. Changing the country exchanges the first two scores, giving
 \[
 p(\cdot\mid C)=\tfrac16(4,1,1),\qquad p(\cdot\mid F)=\tfrac16(1,4,1).
 \]
@@ -42,7 +43,8 @@ The Ottawa-to-Paris odds change from \(4\) to \(1/4\). We supplied the two hidde
 </div>
 
 <h3 id="turning-a-conditional-model-into-a-sequence-model">Turning a conditional model into a sequence model</h3>
-<p>Place a fixed beginning-of-sequence symbol before the text. The chain rule gives the probability of an observed prefix and the training loss on its \(T\) targets:
+<p>Take the two-token text “Birds fly” and supply a special starting symbol \(B\). Suppose \(p_\theta(\mathrm{Birds}\mid B)=1/4\) and \(p_\theta(\mathrm{fly}\mid B,\mathrm{Birds})=1/2\). The probability of that two-token prefix is their product, \(1/8\). Its total negative log-likelihood is \(-\log(1/8)=\log 8\). Averaging over its two observed targets gives \((\log 8)/2\). This scores the first two tokens. To score the event that the text also ends here, multiply by the conditional probability of an end marker after “Birds fly.”</p>
+<p>For a general sequence, condition on the supplied start symbol throughout and suppress it in the notation. The chain rule gives the probability of an observed prefix and the training loss on its \(T\) targets:
 \[
 p_\theta(x_{1:T})=\prod_{t=1}^{T}p_\theta(x_t\mid x_{1:t-1}),\qquad
 L(\theta)=-\frac1T\sum_{t=1}^T\log p_\theta(x_t\mid x_{1:t-1}).
