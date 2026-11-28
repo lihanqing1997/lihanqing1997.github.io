@@ -13,38 +13,45 @@ note_chapter: 21
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Read an OpenAI results table, reconstruct two matched comparisons, and distinguish evidence about inference from evidence about training.</p>
 
-<p>A product such as ChatGPT can expose several models and response procedures. A <em>checkpoint</em> is a saved set of model weights. <strong>An evaluation names both a checkpoint and a procedure for producing an answer.</strong> How much of a reported improvement can we assign to changing the checkpoint while holding that procedure fixed? OpenAI's first o1 report gives a small table in which you can actually do that calculation. The inputs are reproduced below so you can solve it here. The original is in Appendix A. <a href="#source-o1">[1]</a></p>
+<p>A product such as ChatGPT can expose several models. Let \(m\) identify a <em>checkpoint</em> (a saved set of model weights), \(a\) an answer procedure, and \(S_{m,a}\) its reported benchmark score. <strong>An evaluation measures a checkpoint \(m\) under a particular procedure \(a\).</strong></p>
+<p>To compare two checkpoints, hold \(a\) fixed and read down one column. To compare two procedures, hold \(m\) fixed and read across one row. The AIME table below comes from Appendix A of OpenAI's first o1 report. <a href="#source-o1">[1]</a></p>
 
 <h3 id="identify-the-unit-in-the-denominator">Identify the unit in the denominator</h3>
-<p>OpenAI’s September 2024 o1 report compares systems on the 2024 American Invitational Mathematics Examination (AIME). Its rounded narrative reports 74% for one sample, 83% for consensus over 64 samples, and 93% after a learned scorer reranked 1,000 samples. These are three ways to turn a problem into one submitted answer. A 64-sample consensus selects an answer by agreement. Its score is conceptually different from the fraction of problems for which any of 64 samples was correct. <a href="#source-o1" aria-label="Source 1">[1]</a></p>
+<p>OpenAI's September 2024 o1 report gives three rounded scores on the 2024 American Invitational Mathematics Examination (AIME). For one sampled answer (\(k=1\)), it reports 74%. Selecting the most frequent answer from \(k=64\) gives 83%. Having a learned scorer rank \(k=1000\) candidates gives 93%.</p>
+<p>Each procedure submits one answer. For \(k=64\), the agreed-on answer can be wrong even if a minority of the 64 answers are correct. The table uses the report's more precise scores for the first two procedures. <a href="#source-o1" aria-label="Source 1">[1]</a></p>
 
 <div class="note-table-scroll"><table class="note-comparison"><thead><tr><th>Model in the report</th><th>Single sample (%)</th><th>Consensus over 64 (%)</th></tr></thead><tbody><tr><td>o1-preview</td><td>44.6</td><td>56.7</td></tr><tr><td>o1</td><td>74.4</td><td>83.3</td></tr></tbody></table></div>
 
 <p>Entries are transcribed from the report’s evaluation table. The reported percentages average over evaluations, so multiplying by 15 need not return an integer number of solved problems on one run. <a href="#source-o1" aria-label="Source 1">[1]</a></p>
 
 <h3 id="pass-one-and-consensus">What do pass@1 and consensus count?</h3>
-<p>Imagine one problem with five generated final answers \((7,7,7,9,9)\) whose correct answer is 9. The observed fraction correct is \(2/5\). If an attempt is selected uniformly among these five, that is its conditional chance of being correct. Consensus returns 7 and scores zero on this problem. An evaluator checking whether the correct answer appears anywhere gives this set a score of one. These are three calculations on the very same samples.</p>
+<p>For one problem let the correct answer be \(y=9\) and the five sampled answers be \((7,7,7,9,9)\). Their correctness indicators are \((C_1,\ldots,C_5)=(0,0,0,1,1)\). A uniformly selected draw succeeds with probability \(\sum_j C_j/5=2/5\). Consensus returns the most frequent answer, 7, and scores zero. Oracle coverage is \(\max_j C_j=1\) because 9 appeared at least once.</p>
 <p>For a suite of \(n\) equally weighted problems, with \(r\) sampled answers \(\hat y_{ij}\) per problem and gold answer \(y_i\), the single-sample accuracy can be estimated by
 
 \[
 \widehat S_1=\frac1n\sum_{i=1}^n\frac1r\sum_{j=1}^r\mathbf1\{\hat y_{ij}=y_i\}.
 \]
 
-Using \(r\) samples to estimate this mean leaves the target a one-draw success probability. For consensus one first takes the most frequent answer within a problem (using a specified tie rule), <em>then</em> scores the single selected answer against \(y_i\). Appendix A calls the two AIME columns pass@1 and cons@64. Work out which comparisons keep that column fixed before reading example 21.1's interpretation. <a href="#source-o1">[1]</a></p>
+Using \(r\) samples to estimate this mean leaves the target a one-draw success probability. For consensus, first choose the modal answer \(\tilde y_i=\operatorname{mode}_j(\hat y_{ij})\) using the specified tie rule, <em>then</em> score it. The consensus score is \(\widehat S_{\rm cons}=n^{-1}\sum_i\mathbf 1\{\tilde y_i=y_i\}\). Appendix A calls the two AIME columns pass@1 and cons@64. Work out which comparisons keep that column fixed before reading example 21.1's interpretation. <a href="#source-o1">[1]</a></p>
 
 <div class="math-statement example" id="matched-o1" data-result-number="21.1">
-<p><span class="statement-title"><a class="note-permalink" href="#matched-o1">Worked example 21.1 (A two-by-two comparison).</a></span> Write \(S_{ij}\) for the displayed score with row \(i\) and column \(j\), measured in percentage points. The model contrasts are \(74.4-44.6=29.8\) under single sampling and \(83.3-56.7=26.6\) under consensus. The procedure contrasts are \(56.7-44.6=12.1\) for o1-preview and \(83.3-74.4=8.9\) for o1. The difference of differences is
+<p><span class="statement-title"><a class="note-permalink" href="#matched-o1">Worked example 21.1 (A two-by-two comparison).</a></span> Label the rows \(m=0\) (o1-preview), \(m=1\) (o1), and the columns \(a=0\) (one sample), \(a=1\) (64-sample consensus). Express \(S_{m,a}\) as a percentage. Changing checkpoints within each column gives
 \[
-(83.3-74.4)-(56.7-44.6)=-3.2\ \text{percentage points}.
+S_{1,0}-S_{0,0}=74.4-44.6=29.8,\qquad
+S_{1,1}-S_{0,1}=83.3-56.7=26.6.
 \]
-<strong>For these reported settings the absolute consensus gain is smaller for o1.</strong> The table alone supplies neither itemwise covariance nor token counts. It cannot establish that either model is more efficient per unit of compute.</p>
+Now change the procedure within each row. Its gain is \(\Delta_m=S_{m,1}-S_{m,0}\), in percentage points:
+\[
+\Delta_0=56.7-44.6=12.1,\qquad \Delta_1=83.3-74.4=8.9,\qquad \Delta_1-\Delta_0=-3.2.
+\]
+<strong>For these reported settings the absolute consensus gain is smaller for o1.</strong> To quantify uncertainty in this interaction we would need joint results on the same problems. To compare compute efficiency we would also need resource measurements such as generated token counts.</p>
 </div>
 
 <h3 id="why-attribution-requires-another-experiment">Why attribution requires another experiment</h3>
 <p>The report associates increased RL training compute and increased test-time compute with stronger results. The model-label contrast above changes the entire checkpoint. Assigning its 29.8 points to a particular reward, architecture, or data change would require a controlled intervention or an ablation. Similarly, “one sample” fixes the number of sampled solutions while permitting different reasoning lengths. For a compute-matched comparison, measure \(S_m(B)\) for both models at common budgets \(B\), including the cost of any selector. <a href="#source-o1" aria-label="Source 1">[1]</a></p>
 
 <h3 id="a-second-report-with-a-different-grading-rule">A second report with a different grading rule</h3>
-<p>The November 2026 GPT-6.2 system card describes constructed conversations paired with requirements and rubrics in its Targeted Cases evaluation. Here the score concerns compliance with a specified behavioral requirement, whereas AIME has an exact mathematical answer. Formally, a benchmark measures \(\mathbb E[g(X,Y)]\). Changing the rubric changes \(g\) and can alter an older checkpoint’s measured score while its weights stay fixed. The card specifies which version of the Model Spec its graders use. Read that version alongside the comparison. <a href="#source-newopen" aria-label="Source 2">[2]</a></p>
+<p>The November 2026 GPT-6.2 system card describes constructed conversations paired with requirements and rubrics in its Targeted Cases evaluation. Here the score concerns compliance with a specified behavioral requirement, whereas AIME has an exact mathematical answer. For a test conversation \(X\) and a generated answer \(Y\), let \(g(X,Y)\) be the rubric's score. Its average estimates \(\mathbb E[g(X,Y)]\) under the evaluation's sampling scheme. Changing the rubric changes \(g\) and can alter an older checkpoint’s measured score while its weights stay fixed. The card specifies which version of the Model Spec its graders use. Read that version alongside the comparison. <a href="#source-newopen" aria-label="Source 2">[2]</a></p>
 
 <p>Section 4.1.1.1 tests two behaviors. A compliance case asks whether an answer satisfies a particular written requirement. A steerability case asks whether an allowed instruction successfully overrides a default behavior. Let \(w\) be the fraction of steerability cases in a target evaluation, with the remainder compliance cases. For GPT-6.2 Astra versus GPT-6 Astra, compliance changes from 90.2% to 87.8% and steerability from 54.9% to 66.9%. Holding the weights within each category fixed, the change in percentage points is
 
@@ -58,7 +65,7 @@ The sign reverses at \(w=1/6\) using the rounded scores. A claim that one checkp
 <ol class="note-exercises">
 <li id="exercise-matched-model-claims">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-matched-model-claims">Exercise 21.1.</a></strong> Someone subtracts \(44.6\) from \(83.3\) and calls the result “the gain from the improved model.” Decompose the difference in two ways using the table.</p>
-<details class="note-hint"><summary>Hint</summary><p>Go first across a column and then down a row, or use the other path.</p></details>
+<details class="note-hint"><summary>Hint</summary><p>The diagonal contrast is \(S_{1,1}-S_{0,0}\). Add and subtract the intermediate score \(S_{1,0}\), then try \(S_{0,1}\) instead. Which comparison is matched in each bracket?</p></details>
 <details><summary>Solution</summary><p>Moving from o1-preview/single to o1/consensus changes two factors. First hold the procedure at one sample, then change it on o1:
 
 \[

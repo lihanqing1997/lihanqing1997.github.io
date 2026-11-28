@@ -13,19 +13,20 @@ note_chapter: 19
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Trace a request through retrieval, model generation, and tool execution, and decompose a system’s error into measurable conditional rates.</p>
 
-<p>Two assistants can share exactly the same decoder weights. One answers from the prompt alone. The other searches a document collection, adds a passage to the prompt, calls a calculator, and then answers. Their output laws can differ. To evaluate such a system, extend the probability model to include the information and actions supplied between model calls.</p>
+<p>Fix the decoder weights \(\theta\) and a user question \(x\). One assistant answers directly from \(p_\theta(y\mid x)\). Another retrieves a passage \(d\) and answers from \(p_\theta(y\mid x,d)\). Even with the same weights, supplying a different input can change the answer.</p>
+<p>Before the search runs, the passage itself may be uncertain. How do we obtain the probability of an answer \(y\) when we know the question but do not yet know which passage the system will return?</p>
 
 <h3 id="conditioning-on-retrieved-material">Conditioning on retrieved material</h3>
 <p>In <em>retrieval-augmented generation</em> (RAG), a program searches a collection of documents and gives the generator passages as additional input. The retrieval system maps a question \(x\) to passages \(d\) from a corpus. One construction marginalizes over passages:
 \[
-p(y\mid x)\approx\sum_{d\in \mathcal D_k(x)}\tilde p_\eta(d\mid x)\,p_\theta(y\mid x,d),
+p(y\mid x)\approx\sum_{d\in \mathcal D_k(x)}\tilde p_\eta(d\mid x)\,p_\theta(y\mid x,d).
 \]
-where \(\mathcal D_k(x)\) is a retrieved set and the weights sum to one on that set. Another common system concatenates the returned passages and calls \(p_\theta(y\mid x,d_1,\ldots,d_k)\) once. These are different conditioning mechanisms. <strong>Updating the external corpus can change an answer even when the model weights \(\theta\) stay fixed.</strong> <a href="#source-rag" aria-label="Source 1">[1]</a></p>
+Here \(\mathcal D_k(x)\) is the set of \(k\) retrieved passages and \(\tilde p_\eta(d\mid x)\) is the retrieval weight for passage \(d\), normalized so the weights sum to one on this set. Another common system concatenates the returned passages and calls \(p_\theta(y\mid x,d_1,\ldots,d_k)\) once. These are different conditioning mechanisms. <strong>Updating the external corpus can change an answer even when the model weights \(\theta\) stay fixed.</strong> <a href="#source-rag" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement example" id="retrieval-decomposition" data-result-number="19.1">
 <p><span class="statement-title"><a class="note-permalink" href="#retrieval-decomposition">Worked example 19.1 (Finding evidence and using it).</a></span> Let \(H\) be the event that the retrieved context contains the needed evidence and \(C\) a correct answer. If \(P(H)=0.7,P(C\mid H)=0.9,P(C\mid H^c)=0.2\), then
 \[
-P(C)=0.7(0.9)+0.3(0.2)=0.69 .
+P(C)=P(H)P(C\mid H)+P(H^c)P(C\mid H^c)=0.7(0.9)+0.3(0.2)=0.69 .
 \]
 Raising retrieval success to 0.8 with both conditional rates fixed would yield 0.76. This is a conditional projection. A different retriever might change the quality of the retrieved contexts within \(H\), so its achieved improvement needs measurement.</p>
 </div>
@@ -33,10 +34,10 @@ Raising retrieval success to 0.8 with both conditional rates fixed would yield 0
 <h3 id="retrieval-as-a-random-variable">One missing document as a latent variable</h3>
 <p>Let a retriever draw one passage \(D\) before asking the model to answer. For a fixed question \(x\) it returns \(d_1\) with probability \(0.7\) and \(d_2\) with probability \(0.3\). Suppose \(P(Y=a\mid x,d_1)=0.9\) and \(P(Y=a\mid x,d_2)=0.2\). Before observing the passage the answer probability is \(0.7(0.9)+0.3(0.2)=0.69\). If we learn that this call returned \(d_2\), the relevant probability becomes \(0.2\). This calculation averages over a real source of randomness in the specified procedure.</p>
 <p>If another system always concatenates both passages, the model receives a different input. Neither \(0.69\) nor the two individual conditional probabilities determine \(P(Y=a\mid x,d_1,d_2)\). To estimate that quantity, run the model with both passages present. Their evidence can complement or contradict each other.</p>
-<p>The same distinction matters for a tool call. A calculator can be deterministic given the expression while the model's choice of expression remains random. Even a perfect evaluator of arithmetic cannot repair a correctly evaluated but incorrectly chosen expression without an additional check.</p>
+<p>For a calculator call, let \(A_t\) be the expression selected at step \(t\) and \(O_t\) the returned number. If the calculator computes a deterministic function \(f\), then \(O_t=f(A_t)\). Knowing \(f\) is exact resolves the arithmetic <em>given</em> \(A_t\). We still need to know whether the model selected the expression the question called for.</p>
 
 <h3 id="a-calculator-call-step-by-step">A calculator call, step by step</h3>
-<p>For “What is \(137\times29\)?”, suppose the model emits a structured calculator request with expression \(137\times29\). An external program returns \(3973\), and the application appends that observation to the conversation. The next model call conditions on the observation and writes the answer. In symbols, with history \(H_t\),
+<p>For “What is \(137\times29\)?”, suppose the model emits a structured calculator request with expression \(137\times29\). An external program returns \(3973\), and the application appends that observation to the conversation. The next model call conditions on the observation and writes the answer. Let \(H_t\) be the conversation history before the call. In the general case the tool can also be random. The selected action, returned observation, and updated history are
 \[
 A_t\sim\pi_\theta(\cdot\mid H_t),\quad O_t\sim P_{\rm tool}(\cdot\mid A_t),\quad
 H_{t+1}=(H_t,A_t,O_t).
@@ -52,7 +53,7 @@ The model can choose the wrong expression, the environment can return an error, 
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-conditional-tool-success">Exercise 19.1.</a></strong> Suppose correct tool selection, correct arguments given that selection, and a faithful final answer given both occur at rates \(0.9,0.8,0.95\). What is the probability all three succeed? Would that number alone determine overall answer accuracy?</p>
 <details class="note-hint"><summary>Hint</summary><p>Apply the conditional chain rule. Consider whether an answer could be correct by coincidence on another path.</p></details>
 <details><summary>Solution</summary><p>Let \(S\) denote correct tool selection, \(A\) correct arguments and \(F\) faithful transcription on the fully correct path. The three reported numbers are \(P(S)\), \(P(A\mid S)\) and \(P(F\mid S,A)\). Multiplying the conditional factors gives \(P(S,A,F)=0.9(0.8)(0.95)=0.684\). This is an application of the chain rule.</p>
-<p>If this path guarantees correctness and \(q\) is the probability of a correct answer on all other paths combined, then \(P(C)=0.684+0.316q\). Without \(q\) the compatible accuracy ranges from \(0.684\) to 1. For example, a model might solve the problem mentally following a failed tool call.</p></details>
+<p>Write \(G=S\cap A\cap F\) for the fully correct tool path and \(C\) for a correct final answer. If \(P(C\mid G)=1\) and \(q=P(C\mid G^c)\), then \(P(C)=0.684+0.316q\). Without \(q\) the compatible accuracy ranges from \(0.684\) to 1. For example, a model might solve the problem mentally following a failed tool call.</p></details>
 </li>
 <li id="exercise-retriever-reversal">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-retriever-reversal">Exercise 19.2.</a></strong> A new retriever raises \(P(H)\) from \(0.7\) to \(0.8\) but lowers \(P(C\mid H)\) from \(0.9\) to \(0.8\) by returning more distracting text along with the evidence. Keep \(P(C\mid H^c)=0.2\). Compare overall accuracy to example 19.1.</p>

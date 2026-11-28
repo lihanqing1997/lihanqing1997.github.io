@@ -14,12 +14,12 @@ note_chapter: 9
 <p class="note-learning-goal"><strong>Learning goal.</strong> Compute a complete toy next-token prediction and train a small causal decoder on new key–value assignments in your browser.</p>
 
 <h3 id="a-complete-forward-pass">A complete forward pass</h3>
-<p>For input IDs \(x_{1:T}\), embed the rows in \(H^{(0)}\), pass them through \(L\) blocks, and apply a vocabulary readout to the final position:
+<p>For a prefix \(x_{1:T}\), let \(H^{(0)}\in\mathbb R^{T\times d}\) be its embedding rows. Each decoder block updates all \(T\) rows. After \(L\) blocks the last position supplies a hidden vector \(h_T\), and the readout gives logits \(z\) and probabilities \(p\):
 \[
 H^{(\ell+1)}=\operatorname{Block}_{\ell}(H^{(\ell)}),\quad
 z=U^\top h_T+b,\quad p=\operatorname{softmax}(z).
 \]
-Here \(h_T\) is the final column vector at position \(T\), optionally after a final normalization, and \(U\in\mathbb R^{d\times V}\). Each row could produce its own prediction during training. Generating one token uses the last row, appends a sampled ID, and repeats. An encoder–decoder model for translation instead lets its decoder attend to a separate encoded source. An encoder-only masked model such as BERT trains with a different visibility pattern. <a href="#source-attn" aria-label="Source 1">[1]</a> <a href="#source-bert" aria-label="Source 2">[2]</a></p>
+Here \(h_T\) is the final column vector at position \(T\), optionally after a final normalization, and \(U\in\mathbb R^{d\times V}\). During training, row \(t\) can score its own observed next token \(x_{t+1}\). During generation, draw \(x_{T+1}\sim p_\theta(\cdot\mid x_{1:T})\) and use the extended prefix \(x_{1:T+1}\) for the following prediction. An encoder–decoder model for translation instead lets its decoder attend to a separate encoded source. An encoder-only masked model such as BERT trains with a different visibility pattern. <a href="#source-attn" aria-label="Source 1">[1]</a> <a href="#source-bert" aria-label="Source 2">[2]</a></p>
 
 <div class="math-statement example" id="two-token-decoder" data-result-number="9.1">
 <p><span class="statement-title"><a class="note-permalink" href="#two-token-decoder">Worked example 9.1 (From two input IDs to a probability).</a></span> Let the two-token vocabulary be \((A,B)\), with embedding rows \(e_A=(1,0), e_B=(0,1)\). Take one unnormalized residual block with one head, \(W_Q=W_K=0,\ W_V=W_O=I\), a zero feed-forward branch, and no positional or final normalization. On the prefix \((A,B)\) the last row receives the mean \((1/2,1/2)\). Adding its residual gives \(h_2=(1/2,3/2)^\top\). For readout columns \(w_A=(\log 2,0)^\top,\ w_B=(0,\log 2)^\top\),
@@ -31,15 +31,15 @@ With prefix \((B,B)\), the last input token is unchanged but \(h_2=(0,2)^\top\) 
 </div>
 
 <h3 id="trace-decoder">Check a prediction and update one shared bias</h3>
-<p>Read the computation in sequence. The inputs are two ordinary tokens \(x_1,x_2\in\{A,B\}\). The head receives their table rows \(e_1,e_2\) and produces the last-row mean \(o=(e_1+e_2)/2\). The residual gives \(h=e_2+o\). Readout and loss for target \(y\) are
+<p>Read the computation in sequence. The inputs are two ordinary tokens \(x_1,x_2\in\{A,B\}\). Look up their embeddings \(e_{x_1},e_{x_2}\). The last row receives the attention output \(o=(e_{x_1}+e_{x_2})/2\), then adds its own embedding to give \(h=e_{x_2}+o\). Write \(h=(h^{[1]},h^{[2]})^\top\), where the bracketed indices are feature coordinates within this last position. The class probabilities are \(p_A,p_B\) and the observed target is \(y\). The readout and loss are
 
 \[
-z_A=h_1\log2,\quad z_B=h_2\log2+c_B,\quad
+z_A=h^{[1]}\log2,\quad z_B=h^{[2]}\log2+c_B,\quad
 \ell=\log(e^{z_A}+e^{z_B})-z_y,\quad
 \partial_{c_B}\ell=p_B-\mathbf1\{y=B\}.
 \]
 
-The subscripts on \(h\) here denote its two feature coordinates. Start at \(c_B=0\) and prefix \(AB\). Predict what will happen if you replace the first token by \(B\). Then restore \(AB\), leave the target at \(B\), and apply one step of size \(0.3\). <strong>Changing a token recomputes the state using the current bias. Taking a step changes the shared bias used on every subsequent prefix.</strong></p>
+Start at \(c_B=0\) and prefix \(AB\). Predict what will happen if you replace the first token by \(B\). Then restore \(AB\), leave the target at \(B\), and apply one step of size \(0.3\). <strong>Changing a token recomputes the state using the current bias. Taking a step changes the shared bias used on every subsequent prefix.</strong></p>
 
 <div id="decoder-trace">
 <p><label>First token <select id="trace-first"><option selected>A</option><option>B</option></select></label>
@@ -78,8 +78,10 @@ For positive \(\eta\) this increases the probability of the observed class. The 
 </details>
 
 <h3 id="train-a-decoder-to-read-a-dictionary">Train a decoder to read a dictionary</h3>
-<p>Each prompt contains three binding tokens, one per key (<em>dax</em>, <em>wug</em>, <em>zep</em>), followed by a query token. A binding such as <em>wug=green</em> is one vocabulary entry. Index the four possible colors locally by \(0,1,2,3\) to construct the split. The model’s answer tokens occupy four distinct entries in its full vocabulary. Each key is paired with every value in training. Hold out complete assignments for which the sum of the three value IDs is divisible by 4. The 48 training dictionaries and 16 held-out dictionaries are therefore disjoint.</p>
-<p>The program learns token embeddings, one causal attention head, a residual feed-forward network, and a vocabulary readout. It computes the response loss at the query. Binding order is randomized and the model uses no position embedding because these bindings form an unordered set. To compare predictions, train once and then change the queried binding. That second operation holds the weights fixed. The experiment runs locally with a fixed random seed. Its measured accuracy refers only to this lookup task.</p>
+<p>Each prompt contains three binding tokens, one for each key (<em>dax</em>, <em>wug</em>, <em>zep</em>), followed by a query. For example, <em>wug=green</em> is one token. Write the three assigned colors as \((c_1,c_2,c_3)\in\{0,1,2,3\}^3\). The four color indices are local labels for four answer tokens in the full vocabulary.</p>
+<p>There are \(4^3=64\) dictionaries. Hold out those satisfying \(c_1+c_2+c_3\equiv0\pmod4\). For each pair \((c_1,c_2)\) exactly one \(c_3\) satisfies the condition, giving \(4^2=16\) held-out dictionaries and \(64-16=48\) training dictionaries. Each key still appears with every color in training.</p>
+<p>Let \(x_{1:4}\) be a prompt ending in a query, and \(y\) the color bound to that key. The embeddings, causal attention head, residual feed-forward network, and readout are all trained using \(\ell=-\log p_\theta(y\mid x_{1:4})\). The order of the three binding tokens is randomized, and this model has no explicit position embeddings.</p>
+<p>After training, keep the learned weights \(\hat\theta\) fixed. Change the queried binding to a new color \(y'\) and call the edited prompt \(x'_{1:4}\). Does the model give \(y'\) a higher probability under \(p_{\hat\theta}(\cdot\mid x'_{1:4})\) than it did on the original prompt? The browser experiment uses a fixed random seed and evaluates this dictionary task.</p>
 
 <div id="lookup-lab">
 <button type="button" id="train-lookup" disabled>Train the lookup model</button>
@@ -92,12 +94,13 @@ For positive \(\eta\) this increases the probability of the observed class. The 
 <noscript><p>The worked calculation above can be followed by hand. Enable JavaScript to train the model here.</p></noscript>
 <script type="module" src="../lookup-lab.js"></script>
 
-<p>The <a href="../lookup-model.js">model source</a> contains the forward and backward operations and runs without external packages. The readout scores all vocabulary items. The display lists the four color probabilities and combines the remaining mass under “other tokens.” A uniform guess over the four possible answers is correct \(1/4\) of the time.</p>
+<p>The <a href="../lookup-model.js">model source</a> implements the forward and backward calculations. The readout assigns probability \(p_{\hat\theta}(v\mid x_{1:4})\) to each of 19 tokens. The display shows the four color probabilities and pools the rest as “other tokens.” A uniform guess restricted to the four colors has accuracy \(1/4\).</p>
 
-<p>To connect the two experiments, locate the binding rows, the query row and the final readout in the <a href="../lookup-model.js">lab implementation</a>. In the hand calculation every accessible position had the same score. In the dictionary task a useful score depends on which name was queried. Changing the value bound to that name tests whether the model reads the supplied context. Training on a different set of dictionaries would also change its parameters. Keep the trained checkpoint fixed while changing the binding to isolate the first effect.</p>
+<p>Locate the binding rows, query row, and readout in the <a href="../lookup-model.js">lab implementation</a>. In the hand calculation the scores at position 2 were \(s_{21}=s_{22}=0\), and both attention weights were \(1/2\). In the dictionary, the query is at position 4. Its score \(s_{4j}\) can change with the requested name, favoring the binding at row \(j\).</p>
+<p>To test conditioning, hold \(\hat\theta\) fixed and edit only the queried binding. To test learning, hold the evaluation prompts fixed and compare probabilities before and after updating \(\theta\).</p>
 
 <div class="note-table-scroll"><table><thead><tr><th>Operation</th><th>Hand calculation</th><th>Trained dictionary decoder</th></tr></thead><tbody>
-<tr><td>Input and target</td><td>Two positions, two candidate classes</td><td>Three bindings and a query. The target is one of four color tokens within a 19-token vocabulary.</td></tr>
+<tr><td>Input and target</td><td>\(T=2\) positions, \(V=2\) candidate classes</td><td>\(T=4\): three bindings and a query. The target \(y\) is one of four colors in a vocabulary of size \(V=19\).</td></tr>
 <tr><td>Attend and add</td><td>Two-dimensional rows, zero query and key projections, identity value projection</td><td>Width 12. In <code>forward</code>, the last query scores all four keys, then <code>context</code> averages their values and <code>residual</code> adds the query row.</td></tr>
 <tr><td>Predict and learn</td><td>Zero feed-forward branch. The calculator updates one output bias.</td><td>A 24-unit ReLU branch updates the residual. The vocabulary scores give a response loss whose gradient flows through all learned matrices and used embeddings.</td></tr>
 </tbody></table></div>
@@ -111,13 +114,13 @@ For positive \(\eta\) this increases the probability of the observed class. The 
 </li>
 <li id="exercise-capacity-of-the-decoder">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-capacity-of-the-decoder">Exercise 9.2.</a></strong> Extend the same uniformly weighted head to three input tokens. Compute \(p(B)\) for \(ABB\) and \(BAB\) with zero bias. Could this decoder answer “what was the first token?” correctly on both prefixes from its last state?</p>
-<details class="note-hint"><summary>Hint</summary><p>The last state is the current embedding plus the mean of the three embeddings.</p></details>
+<details class="note-hint"><summary>Hint</summary><p>If the token embeddings are \(e_{x_1},e_{x_2},e_{x_3}\), write the last state as \(h=e_{x_3}+(e_{x_1}+e_{x_2}+e_{x_3})/3\). Which terms change when \(ABB\) becomes \(BAB\)?</p></details>
 <details><summary>Solution</summary><p>Both strings contain one \(A\) and two \(B\)s and end in \(B\). Thus \(o=(1/3,2/3)\) and \(h=(1/3,5/3)\) in both cases. Their \(B:A\) odds are \(2^{5/3-1/3}=2^{4/3}\) and \(p(B)=2^{4/3}/(1+2^{4/3})\). Since the last states coincide, every deterministic readout of those states gives the same answer. Their first tokens differ. A feature sensitive to within-prefix order would be needed to solve both.</p></details>
 </li>
 <li id="exercise-readout-lab">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-readout-lab">Exercise 9.3.</a></strong> In the dictionary lab, suppose on a held-out query the assigned color is green. Two checkpoints give green probabilities \(0.45\) and \(0.55\) and both rank it first. Compute the loss improvement. Describe a change to the prompt that tests binding use with training held fixed.</p>
 <details class="note-hint"><summary>Hint</summary><p>Score the observed color using the full vocabulary distribution. Then hold the queried name fixed and change only its stored value.</p></details>
-<details><summary>Solution</summary><p>The improvement is \(-\log0.45-(-\log0.55)=\log(0.55/0.45)\simeq0.201\) nats. Both predictions count as one correct under top-1 accuracy. With the same weights and query <em>wug?</em>, change the binding from <em>wug=green</em> to <em>wug=gold</em> while leaving the other bindings fixed. A successful conditional lookup shifts probability toward gold and picks the newly assigned value. Check this across multiple held-out assignments before summarizing generalization.</p></details>
+<details><summary>Solution</summary><p>Let \(\ell_{\rm old}\) and \(\ell_{\rm new}\) be the two losses on the observed green token. The improvement is \(\ell_{\rm old}-\ell_{\rm new}=-\log0.45+\log0.55\simeq0.201\) nats. Both predictions count as one correct under top-1 accuracy. With the same weights and query <em>wug?</em>, change the binding from <em>wug=green</em> to <em>wug=gold</em> while leaving the other bindings fixed. A successful conditional lookup shifts probability toward gold and picks the newly assigned value. Check this across multiple held-out assignments before summarizing generalization.</p></details>
 </li>
 </ol>
 

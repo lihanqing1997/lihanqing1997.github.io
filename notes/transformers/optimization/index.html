@@ -13,10 +13,11 @@ note_chapter: 4
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Calculate a parameter update, combine token gradients across batches, and interpret a change in validation loss.</p>
 
-<p>A gradient describes a local slope at the current parameters. An <em>optimizer</em> turns that slope and possibly a history of slopes into the next parameter value. We need to specify both the examples used to estimate the slope and the rule used to move. A <em>minibatch</em> is the subset processed for a single update. A <em>microbatch</em> is a smaller part processed separately, for instance to fit in memory.</p>
+<p>Let \(\theta_{t-1}\) be the parameters before update \(t\). A <em>minibatch</em> \(B\) supplies a loss \(L_B(\theta)\) and a gradient \(g_t=\nabla_\theta L_B(\theta_{t-1})\). An <em>optimizer</em> uses \(g_t\) and possibly earlier gradients to choose the new parameters \(\theta_t\).</p>
+<p>If \(B\) exceeds available memory, split it into smaller <em>microbatches</em> \(B_1,\ldots,B_K\). What weights should their gradients receive to reproduce the update from all of \(B\)?</p>
 
 <h3 id="from-one-document-to-a-minibatch">From one document to a minibatch</h3>
-<p>Let \(s_i(\theta)\) be the sum of negative token log likelihoods in document \(i\), with \(n_i\) real targets. For a batch \(B\), optimizing the average over tokens gives \(g=\sum_{i\in B}\nabla s_i/\sum_{i\in B}n_i\). If two devices process 40 and 120 targets and return token-average gradients \(g_1,g_2\), the combined gradient is \((g_1+3g_2)/4\). <strong>Giving both devices equal weight silently changes the objective if their target counts differ.</strong></p>
+<p>Let \(s_i(\theta)\) be the sum of negative token log likelihoods in document \(i\), with \(n_i\) real targets. For a batch \(B\), optimizing the average over tokens gives \(g=\sum_{i\in B}\nabla s_i/\sum_{i\in B}n_i\). If two devices return mean gradients \(g^{(1)},g^{(2)}\) from 40 and 120 targets, respectively, then \(g=(40g^{(1)}+120g^{(2)})/160=(g^{(1)}+3g^{(2)})/4\). <strong>Giving both devices equal weight silently changes the objective if their target counts differ.</strong></p>
 
 <h3 id="decoder-first-step">Taking one step on the decoder bias</h3>
 <p>Continue the <a href="../learning-features/#decoder-readout-gradient">two-class readout</a>. The frozen features and weights supply initial odds \(2:1\) for \(B\). After adding a bias \(c_B\), its probability and the loss on the target \(B\) become
@@ -26,7 +27,7 @@ p_B(c_B)=\frac{2e^{c_B}}{1+2e^{c_B}},\qquad \ell(c_B)=\log(1+2e^{c_B})-\log 2-c_
 \]
 
 The gradient at zero is \(-1/3\). Plain gradient descent with learning rate \(\eta=0.3\) yields \(c_B^{(1)}=0-0.3(-1/3)=0.1\). The new probability is about \(0.6885\), up from \(2/3\), and the loss falls from about \(0.4055\) to \(0.3732\) nats. This update used one example and varied a single scalar. You can reproduce it in <a href="../from-prompt-to-probabilities/#trace-decoder">the decoder calculation</a>. <strong>Changing a shared bias also changes the predictions on other prefixes, whose targets might differ.</strong></p>
-<p>In many dimensions the gradients can alternate sign or have very different scales. Adam uses two running averages to adjust its step. For a constant mean gradient \(g\), initializing the first average at zero gives \(\mathbb E[m_t]=(1-\beta_1)\sum_{s=1}^t\beta_1^{t-s}g=(1-\beta_1^t)g\). This explains the first bias correction below. The same sum applies to the raw second moment under a constant expected squared gradient.</p>
+<p>In many dimensions the gradients can alternate sign or have very different scales. Adam uses two running averages, \(m_t\) for the gradient \(g_t\) and \(v_t\) for its coordinatewise square \(g_t^2\). For a constant mean gradient \(g\), initializing the first average at zero gives \(\mathbb E[m_t]=(1-\beta_1)\sum_{s=1}^t\beta_1^{t-s}g=(1-\beta_1^t)g\). Dividing \(m_t\) by \(1-\beta_1^t\) corrects this initialization effect. The same argument applies to \(v_t\) with \(\beta_2\) when \(\mathbb E[g_t^2]\) is constant.</p>
 
 <div class="math-statement definition" id="adamw-step" data-result-number="4.1">
 <p><span class="statement-title"><a class="note-permalink" href="#adamw-step">Definition 4.1 (AdamW update).</a></span> Let \(g_t\) be a gradient of the data loss, with \(m_0=v_0=0\), \(0\le\beta_1,\beta_2&lt;1\), and \(\epsilon&gt;0\). Products, square roots, and division below act coordinatewise:
@@ -46,13 +47,19 @@ AdamW combines adaptive moment estimates with decoupled weight decay. The learni
 </div>
 
 <h3 id="interpreting-a-learning-curve">Interpreting a learning curve</h3>
-<p>Keep validation documents separate before fitting or deduplicating across splits. Record mean negative log likelihood per target on the same validation set using the same tokenizer. A drop from \(2.0\) to \(1.8\) nats means the geometric mean probability assigned to the observed tokens rises by \(e^{0.2}\simeq1.22\). It does not directly give the change in the fraction of correct top-ranked predictions. Retuning a learning rate against the same validation curve makes that set part of model selection. Reserve independent data for the final comparison.</p>
+<p>On a fixed validation set with the same tokenizer, write \(p_j\) for the model probability of observed target \(j\) among \(N\) scored positions. The mean validation loss and the geometric mean assigned probability are
+\[
+L_{\rm val}=-\frac1N\sum_{j=1}^N\log p_j,\qquad
+G=\left(\prod_{j=1}^N p_j\right)^{1/N}=e^{-L_{\rm val}}.
+\]
+A drop from \(2.0\) to \(1.8\) nats gives \(G_{\rm new}/G_{\rm old}=e^{0.2}\simeq1.22\). A token's probability can rise while its rank stays the same, so this ratio alone cannot determine the change in top-1 accuracy.</p>
+<p>Separate validation documents from training data and keep duplicate families together when forming splits. If you tune the learning rate \(\eta\) using \(L_{\rm val}\), that set participates in model selection. Reserve independent data for the final comparison.</p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-averaging-batches">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-averaging-batches">Exercise 4.1.</a></strong> One microbatch has 2 targets with average gradient 3. Another has 6 targets with average gradient 1. Find the gradient for the combined batch and explain how to accumulate it with one optimizer update.</p>
-<details class="note-hint"><summary>Hint</summary><p>Recover the sum over real targets in each microbatch.</p></details>
+<details class="note-hint"><summary>Hint</summary><p>For microbatch \(k\), multiply its mean gradient \(g_k\) by its number of targets \(n_k\). What denominator gives the mean over both groups?</p></details>
 <details><summary>Solution</summary><p>Hold \(\theta\) at the same value for both microbatches. Recover the two gradient sums, \(2\cdot3=6\) and \(6\cdot1=6\). The full token-average gradient is \((6+6)/(2+6)=1.5\). Averaging the two reported means instead would give \((3+1)/2=2\), giving each of the two targets in the first group three times the weight of a target in the second.</p>
 <p>Accumulate \(\nabla s_1/8\) and \(\nabla s_2/8\), then call the optimizer once. An update after the first microbatch evaluates the second gradient at new weights. For AdamW it also advances both running moments twice.</p></details>
 </li>

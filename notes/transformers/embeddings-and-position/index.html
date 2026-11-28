@@ -11,14 +11,15 @@ note_kind: chapter
 note_chapter: 5
 ---
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Explain why an embedding lookup is a linear map, and derive how a rotary position encoding puts relative distance into an attention score.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Write an embedding lookup as a matrix product and show how the position difference \(s-t\) enters a rotary attention score.</p>
 
 <h3 id="a-matrix-for-token-identity">A matrix for token identity</h3>
-<p>Let \(E\in\mathbb R^{V\times d}\). If \(u_i\in\mathbb R^V\) is the one-hot column for token \(i\), its embedding is \(E^\top u_i\). For a sequence, stack the embedding transposes into the rows of \(X\in\mathbb R^{T\times d}\). This is the row convention used in the architecture chapters. A linear readout \(XU\), \(U\in\mathbb R^{d\times V}\), produces a vocabulary score at each position.</p>
+<p>Let \(E\in\mathbb R^{V\times d}\) be the <em>embedding matrix</em>, with one row for each of the \(V\) vocabulary IDs and \(d\) features per row. If \(u_i\) is the one-hot column for ID \(i\), its embedding is the column \(e_i=E^\top u_i\).</p>
+<p>For a sequence \(x_{1:T}\), stack the transposes as rows of the input matrix \(X\in\mathbb R^{T\times d}\): \(X_{t,:}=e_{x_t}^\top\). A readout matrix \(U\in\mathbb R^{d\times V}\) then gives logits \(XU\in\mathbb R^{T\times V}\), one score per position and candidate token.</p>
 <p>In a lookup-only model the logit matrix for all previous-token types is \(EU\), of rank at most \(d\). For \(V=50{,}000,d=512\), this factorization uses \(2Vd=51.2\) million scalar parameters instead of \(V^2=2.5\) billion before biases. The rank argument applies to this linear bigram baseline. A contextual network reuses a token embedding in many different nonlinear contexts.</p>
 
 <h3 id="decoder-embedding-rows">Building the two input rows</h3>
-<p>For the running decoder take ID 7 (\(A\)) and ID 9 (\(B\)). Read just their two rows from the full embedding table. For arithmetic choose \(e_A=(1,0)^\top\), \(e_B=(0,1)^\top\). The following matrices use local class order \((A,B)\), even if the tokenizer's original IDs are 7 and 9. With a row of indicators for each position,
+<p>For the running decoder take ID 7 (\(A\)) and ID 9 (\(B\)). Read just their two rows from the full embedding table. For arithmetic choose \(e_A=(1,0)^\top\), \(e_B=(0,1)^\top\). The following matrices use local class order \((A,B)\), even if the tokenizer's original IDs are 7 and 9. Let \(S\) be the lookup matrix, with \(S_{ti}=1\) when position \(t\) contains local class \(i\), and zero otherwise. For the two prefixes,
 
 \[
 S_{AB}=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix},\quad
@@ -50,7 +51,7 @@ Rotate \(q_t\) and \(k_s\) before comparing them. The identities \(R_t^\top=R_{-
 <strong>The relative offset enters the score even when the unrotated query and key stay fixed.</strong> A full rotary encoding uses several coordinate pairs and frequencies. <a href="#source-rope" aria-label="Source 2">[2]</a></p>
 </div>
 
-<p>Why rotate both vectors? A two-dimensional rotation preserves length. If both vectors rotate by the same angle, it also preserves their dot product. Assigning angles proportional to position makes the difference of angles carry the offset. For \(q=k=(1,0)^\top\) the rotated vectors are \((\cos t\omega,\sin t\omega)^\top\) and \((\cos s\omega,\sin s\omega)^\top\). Their dot product equals \(\cos(t\omega)\cos(s\omega)+\sin(t\omega)\sin(s\omega)=\cos((s-t)\omega)\). This special case explains the rotation-matrix identity and the cover figure. In the full multi-frequency encoding each coordinate pair contributes its own dot product to the score.</p>
+<p>Why rotate both vectors? A common rotation \(R\) preserves their dot product: \((Rq)^\top(Rk)=q^\top k\) because \(R^\top R=I\). Giving positions \(t,s\) the respective angles \(t\omega,s\omega\) leaves the phase difference \((s-t)\omega\) in the comparison. For \(q=k=(1,0)^\top\) the rotated vectors are \((\cos t\omega,\sin t\omega)^\top\) and \((\cos s\omega,\sin s\omega)^\top\). Their dot product equals \(\cos(t\omega)\cos(s\omega)+\sin(t\omega)\sin(s\omega)=\cos((s-t)\omega)\). This special case explains the rotation-matrix identity and the cover figure. In the full multi-frequency encoding each coordinate pair contributes its own dot product to the score.</p>
 
 <div class="math-statement example" id="quarter-turn" data-result-number="5.2">
 <p><span class="statement-title"><a class="note-permalink" href="#quarter-turn">Worked example 5.2 (Equal tokens at two offsets).</a></span> Let \(q=k=(1,0)^\top\) and \(\omega=\pi/2\). The comparison is 1 for \(s=t\), 0 for \(s=t-1\), and \(-1\) for \(s=t-2\). Shifting both indices by 5 leaves all three values unchanged. This identity describes the positional part of a single dot product. Changing the text can also change \(q\) and \(k\).</p>
@@ -62,7 +63,7 @@ Rotate \(q_t\) and \(k_s\) before comparing them. The identities \(R_t^\top=R_{-
 <ol class="note-exercises">
 <li id="exercise-order-and-permutation">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-order-and-permutation">Exercise 5.1.</a></strong> For a sequence permutation matrix \(P\), compare \(P(X+H)\) with \(PX+H\), where row \(t\) of \(H\) is its absolute position vector. When are they identical?</p>
-<details class="note-hint"><summary>Hint</summary><p>Expand the first product. The token term is the same on both sides.</p></details>
+<details class="note-hint"><summary>Hint</summary><p>Expand \(P(X+H)\). The token rows \(PX\) occur on both sides. Which two position matrices remain to be compared?</p></details>
 <details><summary>Solution</summary><p>Distribute the permutation to obtain \(P(X+H)=PX+PH\). Subtract \(PX+H\). The difference is \(PH-H\), which vanishes precisely when the permutation leaves the position table invariant. For a swap of rows 1 and 2 with position vectors \(h_1,h_2\), the differences are \(h_2-h_1\) in the first row and \(h_1-h_2\) in the second. Equal vectors make that swap invisible. Distinct position vectors distinguish the two arrangements.</p></details>
 </li>
 <li id="exercise-repeated-lookup">

@@ -13,22 +13,27 @@ note_chapter: 17
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Transform a vector of logits into a sampling distribution and show why greedy decoding can miss the most probable sequence.</p>
 
-<p>At a known prefix, the trained model already supplies a categorical distribution. A <em>decoding rule</em> is the procedure that selects the next token from its scores. The new token becomes part of the next prefix, so one local choice changes the distribution available at the following step. We can examine both effects on the same two-token decoder used in chapter 9.</p>
+<p>At a fixed prefix \(x_{1:t}\), the model gives each candidate \(v\) a logit \(z_v\) and a probability \(p_\theta(v\mid x_{1:t})\). A <em>decoding rule</em> takes those scores and selects the next token \(x_{t+1}\). The model is then evaluated on the longer prefix \(x_{1:t+1}\). How does a choice made at one position affect the chances of an entire sequence?</p>
 
 <h3 id="temperature-acts-on-log-odds">Temperature acts on log odds</h3>
-<p>Given logits \(z_v\) and a positive temperature \(\tau\), sample from \(p_\tau(v)=e^{z_v/\tau}/\sum_u e^{z_u/\tau}\). For two tokens \(v,u\),
+<p>Keep the prefix fixed and denote the sampling probability at temperature \(\tau&gt;0\) by \(p_\tau(v)\). Rescaling the logits gives \(p_\tau(v)=e^{z_v/\tau}/\sum_u e^{z_u/\tau}\). For two tokens \(v,u\),
 \[
 \log\frac{p_\tau(v)}{p_\tau(u)}=\frac{z_v-z_u}{\tau}.
 \]
 The ordering is unchanged for finite \(\tau&gt;0\). <strong>Lowering \(\tau\) increases the odds of the higher-logit token.</strong> If the maximum is unique, its probability tends to one as \(\tau\downarrow0\). At \(\tau\to\infty\), all finite-logit tokens become equiprobable. An interface that calls greedy decoding “temperature zero” implements a limiting rule.</p>
 
-<p>A <em>nucleus</em> is the smallest set obtained by taking candidates in descending probability order until their cumulative mass reaches the threshold. Truncation discards the others and renormalizes the retained mass. This can remove a positive-probability continuation entirely even if the model weights are unchanged.</p>
+<p>Let \(p(v)\) be the probabilities just before truncation. Order the candidates so that \(p(v_1)\ge p(v_2)\ge\cdots\), breaking ties by a fixed rule. For a threshold \(0&lt;q\le1\), take \(k\) to be the first index with \(\sum_{j=1}^k p(v_j)\ge q\). The <em>nucleus</em> is the retained set \(N_q=\{v_1,\ldots,v_k\}\).</p>
+<p>The retained mass is \(Z_q=\sum_{u\in N_q}p(u)\). The sampler draws token \(v\) with probability \(p(v)/Z_q\) if \(v\in N_q\), and zero otherwise. A token can disappear from the sampling distribution even though its model probability is positive.</p>
 <div class="math-statement example" id="nucleus-sampling" data-result-number="17.1">
 <p><span class="statement-title"><a class="note-permalink" href="#nucleus-sampling">Worked example 17.1 (Temperature followed by a cutoff).</a></span> Start with masses \((4,2,1)\), equivalently logits \((\log4,\log2,0)\). Temperature 1 gives probabilities \((4,2,1)/7\). At temperature \(1/2\), the new masses are \((16,4,1)\), so the first token has probability \(16/21\). For nucleus threshold \(0.9\), the smallest descending prefix with cumulative probability at least \(0.9\) contains the first two tokens. Renormalizing gives \((0.8,0.2,0)\). A top-\(k\) rule instead fixes the number of retained tokens. State the order of temperature and truncation when reporting a decoding procedure. <a href="#source-nucleus" aria-label="Source 1">[1]</a></p>
 </div>
 
 <h3 id="a-local-maximum-can-lead-to-a-weaker-continuation">A local maximum can lead to a weaker continuation</h3>
-<p>Suppose \(P(A)=0.6,P(B)=0.4\). After \(A\), the largest next-token probability is \(0.51\). After \(B\), one next token has probability \(0.95\). For a horizon of two tokens, the best sequence beginning with \(A\) has probability \(0.306\), whereas the best sequence beginning with \(B\) has probability \(0.38\). Greedy decoding chooses \(A\) at the first step. <strong>The most probable first token can begin a less probable sequence.</strong> A search procedure or a task-dependent verifier can therefore return a different output.</p>
+<p>Suppose the first-token probabilities are \(P(A)=0.6\) and \(P(B)=0.4\). Greedy decoding takes \(A\). At the second position, however, the best conditional probability is \(\max_v P(v\mid A)=0.51\) after \(A\) and \(\max_v P(v\mid B)=0.95\) after \(B\). The best two-token paths have probabilities
+\[
+\max_v P(A,v)=0.6(0.51)=0.306,\qquad \max_v P(B,v)=0.4(0.95)=0.38.
+\]
+<strong>The most probable first token can begin a less probable sequence.</strong> Looking ahead one step reverses the preferred first choice in this example.</p>
 
 <h3 id="temperature-on-a-path">Two draws from the miniature decoder</h3>
 <p>The <a href="../from-prompt-to-probabilities/#two-token-decoder">uniform-head decoder</a> uses the current token plus the prefix average. Starting from \(AB\), its \(B:A\) odds are \(2:1\). At temperature \(\tau=1/2\) the odds are squared to \(4:1\), hence the probability of drawing \(B\) becomes \(4/5\). If \(B\) is drawn, the prefix is now \(ABB\) and its final state is \((1/3,5/3)\). Its untempered \(B:A\) odds are \(2^{4/3}\); the same temperature squares them to \(2^{8/3}\). Therefore
@@ -40,7 +45,7 @@ P_{\tau=1/2}(B,B\mid AB)=\frac45\,\frac{2^{8/3}}{1+2^{8/3}}.
 The second denominator belongs to the prefix \(ABB\). Had \(A\) been drawn first, that denominator would be evaluated at \(ABA\). This explains why applying temperature at every step generally differs from raising the probabilities of complete paths to a power and normalizing once.</p>
 
 <h3 id="stopping-and-reproducibility">Stopping and reproducibility</h3>
-<p>Treat the end-of-sequence token as one more possible draw. A fixed length cap also stops generation, possibly before the model emits that token. Sampling temperature, stopping rules, chat template, checkpoint, and seed all affect a reproducibility claim. Holding sampling fixed across methods is especially important when a benchmark evaluates just one answer per prompt.</p>
+<p>Let \(T_E\) be the first position at which the end token \(E\) is drawn, with \(T_E=\infty\) if it is never drawn. With a cap of \(m\) generated tokens, the sampler stops after \(\min(T_E,m)\) draws. Thus the observed stopping position depends on both the model and the cap. Sampling temperature, stopping rules, chat template, checkpoint, and seed all affect a reproducibility claim. Holding sampling fixed across methods is especially important when a benchmark evaluates just one answer per prompt.</p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
@@ -56,7 +61,7 @@ The second denominator belongs to the prefix \(ABB\). Had \(A\) been drawn first
 </li>
 <li id="exercise-end-marker">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-end-marker">Exercise 17.3.</a></strong> After each generated word a toy model emits an end marker with probability \(1/4\), independently of earlier stop decisions. Starting just after the first word, how likely is it to continue for at least three more words? What happens to that event if a controller caps the whole response at three words?</p>
-<details class="note-hint"><summary>Hint</summary><p>There are three opportunities at which the decoder must choose to continue. Then compare the required total length to the cap.</p></details>
+<details class="note-hint"><summary>Hint</summary><p>Let \(W\) be the total word count including the first word. The event is \(W\ge4\). How many consecutive decisions to continue are needed?</p></details>
 <details><summary>Solution</summary><p>Each continuation has conditional probability \(3/4\), so the likelihood of at least three more words is \((3/4)^3=27/64\). This event requires four total words including the initial word. A three-word cap makes its probability zero for the served output. Observed length frequencies therefore reflect both model stopping probabilities and the serving rule.</p></details>
 </li>
 </ol>

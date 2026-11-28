@@ -13,10 +13,11 @@ note_chapter: 22
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish learning from AI feedback from changes to the software running Claude, and design a comparison that measures each contribution.</p>
 
-<p>An <em>AI judge</em> can be used while building a training dataset, as a learned reward during optimization, or as an evaluator after training. These uses create different statistical dependencies. In Figure 1 of the Constitutional AI paper, follow a single prompt through supervised revision and then follow one pair of answers through the feedback phase. In the Claude system-card example later on this page, follow a test task through repeated runs instead. <a href="#source-cai">[1]</a> <a href="#source-claude4">[4]</a></p>
+<p>An <em>AI judge</em> can enter at different points in an experiment. It might supply a preference label \(y_w\succ y_l\) while building a training set. A reward model fitted to those labels might then supply a score \(r(x,y)\) during training. A grader used after training can supply a test outcome \(C\in\{0,1\}\). Which of those observations can affect the trained weights?</p>
+<p>Follow a training prompt through Figure 1 of the Constitutional AI paper. Later, follow one test task through repeated runs in the Claude 4 system card. <a href="#source-cai">[1]</a> <a href="#source-claude4">[4]</a></p>
 
 <h3 id="how-a-written-principle-becomes-a-learning-signal">How a written principle becomes a learning signal</h3>
-<p>The Constitutional AI paper describes an experiment with two phases. First sample an initial response \(y_0\) for prompt \(x\), generate a critique using a principle \(c\), and generate a revision \(y_1\). <strong>Supervised fine-tuning uses revised answers as targets.</strong> Second, obtain AI comparisons between pairs of candidate responses, fit a preference model, and use its predicted preferences as a reward for reinforcement learning. The policy then samples responses and updates their probabilities using that reward, as in chapter 15. When reading a later Claude card, look for that release’s own description of its post-training procedure. <a href="#source-cai" aria-label="Source 1">[1]</a> <a href="#source-cards" aria-label="Source 3">[3]</a></p>
+<p>The Constitutional AI paper describes an experiment with two phases. First sample an initial response \(y_0\) for prompt \(x\), use a principle \(c\) to generate a critique \(u\), then generate a revision \(y_1\). <strong>The SFT target is the revised answer \(y_1\).</strong> Second, obtain AI comparisons between pairs of candidate responses, fit a preference model, and use its predicted preferences as a reward for reinforcement learning. The policy then samples responses and updates their probabilities using that reward, as in chapter 15. When reading a later Claude card, look for that release’s own description of its post-training procedure. <a href="#source-cai" aria-label="Source 1">[1]</a> <a href="#source-cards" aria-label="Source 3">[3]</a></p>
 
 <div class="math-statement definition" id="revision-distribution" data-result-number="22.1">
 <p><span class="statement-title"><a class="note-permalink" href="#revision-distribution">Definition 22.1 (A conditional view of supervised revision).</a></span> For fixed \(x,c\), let \(q_0(y_0\mid x)\) generate an initial answer, \(k(u\mid x,y_0,c)\) a critique, and \(s(y_1\mid x,y_0,u,c)\) a revision. The induced distribution of targets is
@@ -26,10 +27,14 @@ q_{\rm rev}(y_1\mid x,c)=\sum_{y_0,u}q_0(y_0\mid x)\,k(u\mid x,y_0,c)\,s(y_1\mid
 Sampling a revision approximates training on this distribution. In the preference phase, a label chooses between two candidates. A comparison therefore conveys relative information even when neither answer is supplied as the demonstration to imitate.</p>
 </div>
 
-<p>What information does drawing a critique add? In a two-type illustration, 30% of initial answers contain an error. Suppose revision corrects 80% of erroneous answers and introduces an error in 5% of initially correct ones. Marginalizing over the unobserved initial answer gives a revised error rate \(0.30(1-0.80)+0.70(0.05)=0.095\). Keeping only the revision as an SFT target gives the student an example of the resulting answer. A binary preference label between the original and revision would instead tell it which was favored; it would not identify a target token at every position. The two rates here are illustrative. In the paper's RL stage, AI comparisons for harmlessness and human comparisons for helpfulness inform a preference model. <a href="#source-cai">[1]</a></p>
+<p>In a numerical illustration, let \(E_0\) mean that the initial answer contains an error and \(E_1\) that the revision contains one. Suppose \(P(E_0)=0.30\). Revision corrects 80% of initially wrong answers, so \(P(E_1\mid E_0)=0.20\), and introduces an error with probability \(P(E_1\mid E_0^c)=0.05\). The revised error rate is
+\[
+P(E_1)=0.30(0.20)+0.70(0.05)=0.095.
+\]
+Keeping \(y_1\) gives the student a demonstration at every token. A binary judgment \(y_1\succ y_0\) tells it which complete answer was preferred. The rates above illustrate that distinction. In the paper's RL stage, AI comparisons for harmlessness and human comparisons for helpfulness inform a preference model. <a href="#source-cai">[1]</a></p>
 
 <h3 id="where-a-product-intervention-lives">Where a product intervention lives</h3>
-<p>Anthropic’s April 2026 Managed Agents account describes the session history, the loop that calls Claude and routes tool requests, and the environment in which actions execute. In the authors’ example, the software inserted context resets to address a behavior observed in one model, and they reconsidered the resets with a different model. This suggests a directly testable interaction between a model and its operating software. <a href="#source-agents" aria-label="Source 2">[2]</a></p>
+<p>Anthropic’s April 2026 Managed Agents account describes the session history, the loop that calls Claude and routes tool requests, and the environment in which actions execute. In the authors’ example, the software inserted context resets to address a behavior observed in one model, and they reconsidered the resets with a different model. This raises a testable question. If the controller changes from \(h=0\) to \(h=1\), is its effect on success the same for both checkpoints \(m=0,1\)? <a href="#source-agents" aria-label="Source 2">[2]</a></p>
 
 <div class="math-statement example" id="harness-factorial" data-result-number="22.2">
 <p><span class="statement-title"><a class="note-permalink" href="#harness-factorial">Worked example 22.2 (A crossed design for an agent evaluation).</a></span> Let \(S_{mh}\) denote success probability with checkpoint \(m\in\{0,1\}\) and controller \(h\in\{0,1\}\), at fixed task, tool access and time budget. Suppose a replication obtains the illustrative rates \(S_{00}=0.50,S_{01}=0.60,S_{10}=0.70,S_{11}=0.72\). Then
@@ -41,15 +46,21 @@ The new controller helps by 10 points with the older checkpoint and 2 with the n
 </div>
 
 <h3 id="read-a-system-card-at-the-level-of-its-protocol">Read a system card at the level of its protocol</h3>
-<p>In §7.3.1 of the Claude 4 system card, the authors selected 42 SWE-bench Verified tasks estimated to require over an hour of human software-engineering work. A grader checks a proposed solution. The criterion in this evaluation is an average pass rate strictly above 50% over ten runs. Before calculating, identify the denominator of “16.6 tasks solved”: could a single run solve a fraction of one task? <a href="#source-claude4">[4]</a></p>
-<p>Let \(C_{ir}=1\) when run \(r\) solves task \(i\). The average count per run is \(10^{-1}\sum_r\sum_i C_{ir}\) and the rate divides this by 42. For Opus 4 the reported average count is 16.6, giving \(16.6/42\simeq39.5\%\). For Sonnet 4 it is 15.4, giving \(36.7\%\). The observed difference is \(1.2/42\simeq2.86\) percentage points. Both means fall below the stated threshold. The denominator defines a selected hard subset; applying these rates to all software tasks would require information about task selection. The 42 task-level paired differences would also be needed for a paired task-sampling standard error. <a href="#source-claude4">[4]</a></p>
+<p>In §7.3.1 of the Claude 4 system card the test set contains \(n=42\) selected SWE-bench Verified tasks, each estimated to require over an hour of human software-engineering work. Over \(R=10\) runs a grader checks each proposed solution. The stated criterion is a mean pass rate \(\hat p&gt;0.50\). How can the report give a number such as “16.6 tasks solved” when each run solves a whole number of tasks? <a href="#source-claude4">[4]</a></p>
+<p>Let \(C_{ir}=1\) if run \(r\) solves task \(i\), and zero otherwise. The count \(K_r=\sum_{i=1}^{42} C_{ir}\) is an integer on every run. Its ten-run mean \(\bar K=\frac1{10}\sum_{r=1}^{10}K_r\) can be fractional. Dividing by 42 gives the mean pass rate \(\hat p=\bar K/42\):
+\[
+\hat p_{\rm Opus}=16.6/42\simeq0.395,\qquad
+\hat p_{\rm Sonnet}=15.4/42\simeq0.367.
+\]
+The gap is \(100(16.6-15.4)/42\simeq2.86\) percentage points. Both rates are below the specified 50% threshold.</p>
+<p>These 42 tasks form a selected hard subset. A claim about all software tasks requires information about selection. A paired standard error across tasks requires the 42 task-level differences or an equivalent summary of their variation. <a href="#source-claude4">[4]</a></p>
 <p>For a second reading, apply the same calculation to a result in the November 2026 Fable 5.2 and Mythos 5.2 system card. Record its checkpoint, tasks, tools, stopping rule and grader. Check whether a timeout receives zero or is excluded. Excluding it changes \(P(\mathrm{success})\) to \(P(\mathrm{success}\mid\mathrm{finished})\) when success requires finishing. <a href="#source-cards">[3]</a></p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-judge-errors">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-judge-errors">Exercise 22.1.</a></strong> An automatic preference judge agrees with a human preference 90% of the time, with a symmetric error rate independent of which answer the human picks. Humans prefer A with probability \(p=0.7\). What proportion of AI labels favor A?</p>
-<details class="note-hint"><summary>Hint</summary><p>Condition on the human’s binary judgment.</p></details>
+<details class="note-hint"><summary>Hint</summary><p>Let \(H\) be the human choice and \(J\) the judge's label. Split the event \(J=A\) according to \(H=A\) or \(H=B\).</p></details>
 <details><summary>Solution</summary><p>Let \(H\) be the human winner and \(J\) the judge's label. An AI vote for A can arise in two disjoint ways. A human chooses A and the judge agrees, with probability \(p(0.9)\), or the human chooses B and the judge reverses the choice, with probability \((1-p)(0.1)\). Hence
 
 \[
@@ -66,7 +77,11 @@ Human preferences are pulled toward an apparent tie. Inverting the formula gives
 <li id="exercise-judge-asymmetry">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-judge-asymmetry">Exercise 22.3.</a></strong> Suppose human preferences favor A 70% of the time and a judge agrees with humans on 90% of all comparisons. Can the AI preference share be determined from those two facts? Construct two different confusion tables using 100 comparisons.</p>
 <details class="note-hint"><summary>Hint</summary><p>Allocate all ten disagreements to human-A cases, then allocate them all to human-B cases.</p></details>
-<details><summary>Solution</summary><p>With 70 human-A and 30 human-B cases, let the judge reverse ten A cases and no B cases. There are 90 agreements and 60 AI-A votes. Now reverse no A cases and ten B cases. There are still 90 agreements but 80 AI-A votes. The symmetric-error solution of 66 AI-A votes in expectation makes an additional conditional assumption. Report the two directions of disagreement when using an automated judge to estimate a preference share.</p></details>
+<details><summary>Solution</summary><p>Use the human label \(H\) and judge label \(J\) from exercise 22.1. Of 100 comparisons, 70 have \(H=A\) and 30 have \(H=B\). Let \(n_{A\to B}\) and \(n_{B\to A}\) count the two directions of disagreement. The reported agreement supplies only their sum:
+\[
+n_{A\to B}+n_{B\to A}=10,\qquad \#\{J=A\}=70-n_{A\to B}+n_{B\to A}.
+\]
+The counts \((10,0)\) give 60 judge votes for A. The counts \((0,10)\) give 80. Both have 90 agreements. The expected 66 votes in exercise 22.1 used the additional assumption of equal conditional error rates.</p></details>
 </li>
 </ol>
 

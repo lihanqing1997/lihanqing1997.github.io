@@ -11,12 +11,12 @@ note_kind: chapter
 note_chapter: 3
 ---
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Derive the gradient from a categorical loss back to a token embedding and follow one numerical update.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Trace one categorical loss \(\ell\) backward to the gradient \(\nabla_{e_i}\ell\) of a token embedding \(e_i\), then follow a numerical update.</p>
 
-<p>In regression you specify the covariates and fit coefficients. <strong>Here one likelihood updates both the coefficients that read a feature and the earlier weights that constructed it.</strong> Consider a token that regularly precedes an unexpected outcome. How can its stored embedding change when the loss is measured at the output? Start with a single input vector, then trace the dependence of one scalar loss backward. All vectors on this page are columns.</p>
+<p>How can an error at the output change a token's stored <em>embedding</em> \(e_i\)? Start with one scalar loss \(\ell\) for the observed next token. <strong>The same loss \(\ell\) can update both the readout weights \(U\) and the earlier weights \(W\) that construct its features.</strong> To find \(\nabla_{e_i}\ell\), we will trace the calculation backward. All vectors on this page are columns.</p>
 
 <h3 id="building-a-feature-from-an-embedding">Building a feature from an embedding</h3>
-<p>Let \(e_i\in\mathbb R^d\) be the column vector looked up for token \(i\). A simple network constructs \(a=We_i+b\), \(h=\phi(a)\), and \(z=Uh+c\), where \(W\in\mathbb R^{m\times d}\) and \(U\in\mathbb R^{V\times m}\). Here \(V\) is the number of vocabulary classes, \(d\) the embedding width, and \(m\) the number of hidden features. An <em>activation</em> is a scalar function applied to each coordinate of the linear score vector. A rectified linear unit (ReLU) keeps positive inputs and maps negative ones to zero. For \(\operatorname{ReLU}(a)=\max(a,0)\), use derivative zero at zero as a computational convention. Without a nonlinearity, the two linear maps compose to a single affine map. <a href="#source-book" aria-label="Source 1">[1]</a></p>
+<p>Let \(e_i\in\mathbb R^d\) be the column vector looked up for token \(i\). A simple network constructs \(a=We_i+b\), \(h=\phi(a)\), and \(z=Uh+c\), where \(W\in\mathbb R^{m\times d}\) and \(U\in\mathbb R^{V\times m}\). Here \(V\) is the number of vocabulary classes, \(d\) the embedding width, and \(m\) the number of hidden features. The preactivation \(a\) is the affine score vector. The <em>activation function</em> \(\phi\) acts on each coordinate to give a feature \(h_k=\phi(a_k)\). One choice for \(\phi\) is the rectified linear unit (ReLU). For \(\operatorname{ReLU}(a)=\max(a,0)\), use derivative zero at zero as a computational convention. Without a nonlinearity, the two linear maps compose to a single affine map. <a href="#source-book" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement definition" id="token-loss" data-result-number="3.1">
 <p><span class="statement-title"><a class="note-permalink" href="#token-loss">Definition 3.1 (Categorical negative log likelihood).</a></span> For observed class \(y\), let \(p=\operatorname{softmax}(z)\) and let \(u_y\) be its <em>one-hot target vector</em>: entry \(y\) is one and all other entries are zero. Then
@@ -36,13 +36,13 @@ Evaluation can subtract \(\max_j z_j\) from all logits before exponentiating, be
 \]
 
 Here \(a\) in the subscript \(U_{ab}\) indexes a class. Stacking these scalar derivatives puts the class index along rows and the feature index along columns, so \(\nabla_U\ell=\delta_z h^\top\) has shape \(V\times m\).</p>
-<p>Now hold \(U\) fixed and change one feature \(h_b\). Every class whose \(U_{jb}\) is nonzero can respond:
+<p>Collect the class errors in \(\delta_z=(\delta_1,\ldots,\delta_V)^\top=p-u_y\). Now hold \(U\) fixed and change one feature \(h_b\). Every class whose \(U_{jb}\) is nonzero can respond:
 
 \[
 \frac{\partial\ell}{\partial h_b}=\sum_{j=1}^V\delta_j U_{jb},\qquad \nabla_h\ell=U^\top\delta_z.
 \]
 
-For the preceding stage \(h_b=\phi(a_b)\), the derivative picks up the single multiplier \(\phi'(a_b)\). A ReLU with negative input gives zero here. <strong>A feature can receive a strong output signal and still pass no gradient through that particular inactive branch.</strong></p>
+For the preceding stage \(h_b=\phi(a_b)\), the derivative picks up the single multiplier \(\phi'(a_b)\). With ReLU, \(a_b&lt;0\) gives \(\phi'(a_b)=0\), so \(\partial\ell/\partial a_b=0\) even if \(\partial\ell/\partial h_b\ne0\). <strong>A feature can receive a strong output signal and still pass no gradient through that particular inactive branch.</strong></p>
 
 <h3 id="reverse-the-graph-one-map-at-a-time">Reverse the graph one map at a time</h3>
 <p>Write \(\delta_z=p-u_y\). From \(\mathrm{d}\ell=\delta_z^\top\mathrm{d}z\) and \(\mathrm{d}z=(\mathrm{d}U)h+U\,\mathrm{d}h+\mathrm{d}c\), collect the coefficients of each differential:
@@ -80,7 +80,7 @@ Descent therefore increases \(c_B\). The observed label determines the sign. Had
 <ol class="note-exercises">
 <li id="exercise-softmax-shift">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-softmax-shift">Exercise 3.1.</a></strong> Show that a common increase in all logits gives zero directional derivative of the loss. Use it to check the gradient above.</p>
-<details class="note-hint"><summary>Hint</summary><p>The direction is the all-ones vector. Sum the coordinates of \(\delta_z\).</p></details>
+<details class="note-hint"><summary>Hint</summary><p>The common-shift direction is the all-ones vector \(\mathbf 1\). What is \(\mathbf 1^\top\delta_z\) when \(\delta_z=p-u_y\)?</p></details>
 <details><summary>Solution</summary><p>Put \(z(s)=z+s\mathbf1\). By the chain rule along this line,
 
 \[

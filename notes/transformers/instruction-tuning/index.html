@@ -11,28 +11,28 @@ note_kind: chapter
 note_chapter: 13
 ---
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Write the supervised instruction-tuning loss for a conversation and identify exactly which tokens contribute gradients.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Calculate an instruction-tuning loss from response probabilities \(p_\theta(y_t\mid x,y_{&lt;t})\) and trace which inputs receive gradients.</p>
 
-<p>A base decoder can continue an interview by writing either participant's next line. An instruction-tuned assistant should produce the answer to the user's question. The mathematical choice is which conditional likelihood to maximize. Keep the same decoder and tokenizer. Change the training examples to demonstrations of desired responses, then specify exactly which next-token predictions incur loss.</p>
+<p>A pretrained decoder can continue an interview by writing either participant's next line. For instruction tuning, each <em>demonstration</em> \((x,y)\) pairs the prompt \(x\) with the desired assistant response \(y\). We want to increase \(p_\theta(y\mid x)\). Which tokens should count in the likelihood if the prompt itself is supplied by the user?</p>
 
 <h3 id="conditional-likelihood-on-demonstrations">Conditional likelihood on demonstrations</h3>
-<p>A pretrained language model can continue many text formats. A demonstration supplies an input \(x\) (instructions and conversation so far) and a desired response \(y=(y_1,\ldots,y_m)\). The tokenizer turns the conversation into one sequence, inserting special tokens to mark where the user and assistant turns begin. Include the response-ending symbol in \(y\) if learning to stop is part of the task. A common <em>supervised fine-tuning</em> (SFT) objective is
+<p>In demonstration \(i\), write \(x_i\) for the instructions and conversation so far, and \(y_i=(y_{i1},\ldots,y_{i m_i})\) for its \(m_i\) response tokens. The tokenizer turns the conversation into one sequence, inserting special tokens to mark where the user and assistant turns begin. Include the end token in \(y_i\) if learning to stop is part of the task. A common <em>supervised fine-tuning</em> (SFT) objective is
 \[
 L_{\rm SFT}(\theta)=-\frac{1}{\sum_i m_i}
 \sum_i\sum_{t=1}^{m_i}\log p_\theta(y_{it}\mid x_i,y_{i,&lt;t}).
 \]
-The starting parameters come from pretraining. The observed response prefix is supplied during training. At deployment the model may condition on its own previous mistakes, creating prefixes with little demonstration coverage. <a href="#source-sft" aria-label="Source 1">[1]</a></p>
+The starting weights \(\theta\) come from pretraining. During SFT the prefix \(y_{i,&lt;t}\) contains observed tokens. At deployment it contains sampled tokens instead. An early error can therefore lead to a prefix that rarely occurred in the demonstrations. <a href="#source-sft" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement example" id="response-mask" data-result-number="13.1">
 <p><span class="statement-title"><a class="note-permalink" href="#response-mask">Worked example 13.1 (Who is being predicted?).</a></span> Consider input/target pairs for the serialized tokens \((B,\mathrm{user},Q,\mathrm{assistant},A,E)\). Use an answer-only loss. The targets are \((\mathrm{user},Q,\mathrm{assistant},A,E)\) and the corresponding loss mask is \((0,0,0,1,1)\). If the model assigns \(0.8\) to \(A\) and \(0.5\) to \(E\) given the correct prefixes, then
 \[
 L=-\tfrac12(\log0.8+\log0.5)=-\tfrac12\log0.4\simeq0.458 .
 \]
-The prompt is still present in attention. <strong>A prompt token’s embedding can receive a gradient through its contribution to the answer representations, even though the prompt positions have zero direct prediction loss.</strong></p>
+The loss mask is zero at prompt targets, but the decoder still conditions on the prompt \(x\). <strong>A prompt token’s embedding can receive a gradient through its contribution to the answer representations, even though the prompt positions have zero direct prediction loss.</strong></p>
 </div>
 
 <h3 id="score-the-response">A response mask as a conditional likelihood</h3>
-<p>Consider two legal one-token answers to the prompt “What is \(6\times7\)?”, labeled \(a\) (42) and \(b\) (48). For this local calculation both share the same stopping convention. Suppose the model probability factors for the observed demonstration are \(p_\theta(x)=0.01\) and \(p_\theta(a\mid x)=0.6\). Scoring the full serialized prompt and answer would cost \(-\log(0.01)-\log(0.6)\simeq5.116\) nats. Scoring only the answer costs \(-\log(0.6)\simeq0.511\). The term removed is the cost of predicting the user's prompt. All its tokens remain visible when constructing the answer distribution.</p>
+<p>Consider two legal one-token answers to the prompt “What is \(6\times7\)?”, labeled \(a\) (42) and \(b\) (48). For this local calculation both share the same stopping convention. Suppose the model probability factors for the observed demonstration are \(p_\theta(x)=0.01\) and \(p_\theta(a\mid x)=0.6\). Scoring the full serialized prompt and answer would cost \(-\log(0.01)-\log(0.6)\simeq5.116\) nats. Scoring only the answer costs \(-\log(0.6)\simeq0.511\). The removed term is \(-\log p_\theta(x)\), the cost of predicting the user's prompt. All its tokens remain visible when constructing the answer distribution.</p>
 <p>Write an answer logit as \(z=w^\top h(x)\) in a two-class model, with \(p_\theta(a\mid x)=\sigma(z)\). If the target is \(a\), the derivative with respect to a prompt embedding \(e\) is
 
 \[
@@ -52,7 +52,7 @@ This follows by adding and subtracting \(-\sum_y q\log q\), with \(p&gt;0\) wher
 <ol class="note-exercises">
 <li id="exercise-demonstration-weighting">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-demonstration-weighting">Exercise 13.1.</a></strong> Two demonstrations have 1 and 3 response targets. Their response-average losses are 2 and 0.5. Compute token-weighted and conversation-weighted SFT losses. Which objective gives equal total weight to each prompt?</p>
-<details class="note-hint"><summary>Hint</summary><p>Reconstruct each response’s total negative log likelihood first.</p></details>
+<details class="note-hint"><summary>Hint</summary><p>For a response with \(m_i\) targets and mean loss \(\bar\ell_i\), its total loss is \(m_i\bar\ell_i\). Which denominator counts all tokens, and which counts conversations?</p></details>
 <details><summary>Solution</summary><p>The two sums of token losses are \(1(2)=2\) and \(3(0.5)=1.5\). Pooling tokens gives \((2+1.5)/4=0.875\). Its effective weights on the two conversation means are \(1/4\) and \(3/4\). Drawing a conversation uniformly and then one of its targets gives \((2+0.5)/2=1.25\) and equal conversation weights. The latter gives each token in the shorter answer weight \(1/2\) and each token in the longer one weight \(1/6\). The two sampling schemes therefore answer different population questions.</p></details>
 </li>
 <li id="exercise-sft-choice">

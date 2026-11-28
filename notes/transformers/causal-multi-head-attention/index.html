@@ -14,7 +14,11 @@ note_chapter: 7
 <p class="note-learning-goal"><strong>Learning goal.</strong> Construct a causal attention matrix, combine multiple heads, and use a two-head intervention to measure redundancy.</p>
 
 <h3 id="an-information-constraint-encoded-as-a-matrix">An information constraint encoded as a matrix</h3>
-<p>Here <em>causal</em> means that a prediction uses only the present and earlier positions in sequence order. During training the input array contains later tokens because several losses are computed at once. <strong>The vector at position \(t\) predicts \(x_{t+1}\), so its computation may depend only on \(x_{1:t}\).</strong> Add \(M_{tj}=0\) for \(j\le t\) and \(M_{tj}=-\infty\) for \(j&gt;t\) to the scores before rowwise softmax. This sets the forbidden exponential weights to zero while renormalizing the allowed positions. Every row has at least its diagonal available.</p>
+<p>Here <em>causal</em> means that a prediction uses only the present and earlier positions in sequence order. During training the input array contains later tokens because several losses are computed at once. <strong>The vector at position \(t\) predicts \(x_{t+1}\), so its computation may depend only on \(x_{1:t}\).</strong> Chapter 2 used a binary permission \(C_{tj}=\mathbf 1\{j\le t\}\). Here we add a <em>score mask</em> \(M_{tj}\) to each score \(s_{tj}\) before softmax:
+\[
+M_{tj}=\begin{cases}0,&amp; j\le t,\\-\infty,&amp; j&gt;t.\end{cases}
+\]
+For a forbidden position, \(e^{s_{tj}+M_{tj}}=0\). The denominator therefore sums only over allowed positions. Every row has at least its diagonal available.</p>
 
 <div class="math-statement example" id="triangular-mean" data-result-number="7.1">
 <p><span class="statement-title"><a class="note-permalink" href="#triangular-mean">Worked example 7.1 (Three prefix averages).</a></span> For three positions with all unmasked scores zero, the attention matrix and scalar output for \(v=(2,8,5)^\top\) are
@@ -26,7 +30,8 @@ If the last value changes from 5 to 50, the first two outputs stay fixed and the
 </div>
 
 <h3 id="combining-heads">Combining heads</h3>
-<p>A single head uses one set of position weights for all of its value coordinates. Suppose one feature should carry an average over the prefix and another should emphasize the current token. Two heads can assign different position weights and place those features side by side. For the running \(AB\) decoder, retain its uniform head as head 1. As a separate calculation, add a head whose last-row weights are \((1/4,3/4)\), obtained from allowed scores \((0,\log3)\). Give both heads the same two identity value rows. Their last-row outputs are \(o_1=(1/2,1/2)\) and \(o_2=(1/4,3/4)\). A linear output map can read either or both; a four-coordinate concatenation alone has not yet restored the model width of two.</p>
+<p>For a fixed query \(t\), one head uses the same position weights \(a_{tj}\) in every output coordinate. What if one feature needs the prefix average and another should emphasize the current token?</p>
+<p>Return to the prefix \(AB\) at \(t=2\). Give head 1 the uniform weights \(a^{(1)}_{2,:}=(1/2,1/2)\), and head 2 scores \((0,\log 3)\), so \(a^{(2)}_{2,:}=(1/4,3/4)\). Both heads use the same value rows \((1,0)\) and \((0,1)\). Their last-row outputs are \(o_1=(1/2,1/2)\) and \(o_2=(1/4,3/4)\), where the subscript now identifies the head. Concatenating \([o_1\mid o_2]\) gives four features. The output matrix \(W_O\) maps them back to the model width of two.</p>
 
 
 <div class="math-statement definition" id="head-output" data-result-number="7.2">
@@ -43,7 +48,7 @@ Here \(O_r\in\mathbb R^{T\times d_v}\) and \(W_O\in\mathbb R^{Hd_v\times d}\). S
 \[
 L(AB)=0.20,\quad L(A)=0.21,\quad L(B)=0.22,\quad L(\varnothing)=0.80 .
 \]
-Relative to the full pair, the two single ablations cost \(0.02\) and \(0.01\). The double ablation costs \(0.60\). The excess over their additive prediction is \(0.60-0.02-0.01=0.57\). These are illustrative losses. <strong>With an acceptable threshold \(L\le0.25\), every acceptable subset in this experiment retains at least one of the two heads.</strong> Retraining after removal or varying the other heads defines a new experiment. For empirical head-pruning evidence, see Voita et al. <a href="#source-prune" aria-label="Source 2">[2]</a></p>
+Removing head \(A\) costs \(L(B)-L(AB)=0.02\) and removing \(B\) costs \(L(A)-L(AB)=0.01\). Removing both costs \(L(\varnothing)-L(AB)=0.60\). The excess over their additive prediction is \(0.60-0.02-0.01=0.57\). These are illustrative losses. <strong>With an acceptable threshold \(L\le0.25\), every acceptable subset in this experiment retains at least one of the two heads.</strong> Retraining after removal or varying the other heads defines a new experiment. For empirical head-pruning evidence, see Voita et al. <a href="#source-prune" aria-label="Source 2">[2]</a></p>
 
 <h3 id="masking-before-normalizing">Why the mask goes inside the softmax</h3>
 <p>On a three-position extension of the running decoder, all scores are zero. At position 2, normalizing all three masses gives \((1/3,1/3,1/3)\). Multiplying these weights by the causal mask afterward leaves \((1/3,1/3,0)\) with sum \(2/3\). To obtain a proper weighted mean we must renormalize the allowed entries:
@@ -58,7 +63,7 @@ So row 2 is \((1/2,1/2,0)\), exactly as for the two-token prefix. Masking before
 <ol class="note-exercises">
 <li id="exercise-causal-induction">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-causal-induction">Exercise 7.1.</a></strong> Suppose every block uses a causal mask, each feed-forward layer and normalization applies separately at each position, and the initial row depends only on its own token and position. Prove by induction that the final row at position \(t\) is a function of \(x_{1:t}\).</p>
-<details class="note-hint"><summary>Hint</summary><p>First state the dependency set for each row at the input to a block.</p></details>
+<details class="note-hint"><summary>Hint</summary><p>Let \(D_\ell(t)\) be the input positions that can influence row \(t\) after \(\ell\) blocks. Start with \(D_0(t)\), then ask which earlier rows position \(t\) may read.</p></details>
 <details><summary>Solution</summary><p>Fix weights and position labels. Let \(D_\ell(t)\) be the set of input positions whose tokens can influence row \(t\) at depth \(\ell\). The initial lookup gives \(D_0(t)\subseteq\{t\}\). Assume \(D_\ell(j)\subseteq\{1,\ldots,j\}\) for every \(j\). A query at \(t\) reads keys and values only from \(j\le t\). Its score normalization also sums only over those positions. Consequently
 
 \[

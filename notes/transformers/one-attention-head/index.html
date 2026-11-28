@@ -11,20 +11,22 @@ note_kind: chapter
 note_chapter: 6
 ---
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Calculate the scores, weights, and output of one attention head by hand, then predict the effect of changing one score.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Compute an attention score \(s_{tj}\), its normalized weight \(a_{tj}\), and the head output \(o_t\). Predict how changing one score moves the output.</p>
 
 <h3 id="selecting-information-by-content">Selecting information by content</h3>
-<p>Suppose the prefix contains a binding for <em>dax</em> and another for <em>wug</em>. Which color to retrieve depends on the final query. A fixed average of the two colors cannot follow a change from “dax?” to “wug?”. A head makes the averaging weights depend on a comparison between the querying token and each available token.</p>
-<p>Let \(X\in\mathbb R^{T\times d}\) contain one row per token. For learned matrices \(W_Q,W_K\in\mathbb R^{d\times d_k}\) and \(W_V\in\mathbb R^{d\times d_v}\), set \(Q=XW_Q,\ K=XW_K,\ V_m=XW_V\). Write \(q_t,k_s,v_s\) for the transposes of their rows. From the same input row, the <em>query</em> says what to look for, the <em>key</em> says what other queries can match, and the <em>value</em> carries the features to be averaged. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
+<p>Suppose the prefix contains a color for <em>dax</em> and a color for <em>wug</em>. Changing the question from “dax?” to “wug?” should change which color is retrieved. A fixed average cannot do that.</p>
+<p>Let \(a_{tj}\) be the <em>attention weight</em> that the querying position \(t\) assigns to position \(j\), and \(v_j\) the <em>value vector</em> stored there. The head output \(o_t\) averages the accessible \(v_j\) using weights that depend on the question.</p>
+<p>Let \(X\in\mathbb R^{T\times d}\) contain one row per token. For learned matrices \(W_Q,W_K\in\mathbb R^{d\times d_k}\) and \(W_V\in\mathbb R^{d\times d_v}\), set \(Q=XW_Q,\ K=XW_K,\ V_m=XW_V\). Read their rows as columns. The <em>query</em> \(q_t\) at position \(t\) says what to look for. At candidate position \(j\), the <em>key</em> \(k_j\) supplies the features to match, and the <em>value</em> \(v_j\) supplies the features to transmit. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement definition" id="scaled-attention" data-result-number="6.1">
-<p><span class="statement-title"><a class="note-permalink" href="#scaled-attention">Definition 6.1 (Scaled dot-product attention at one position).</a></span> For a nonempty set of accessible positions \(I_t\), compute
+<p><span class="statement-title"><a class="note-permalink" href="#scaled-attention">Definition 6.1 (Scaled dot-product attention at one position).</a></span> Let \(I_t\) be the nonempty set of positions visible from \(t\). Compute the match score \(s_{tj}\), normalize it to an attention weight \(a_{tj}\), and form the weighted output \(o_t\):
 \[
 s_{tj}=\frac{q_t^\top k_j}{\sqrt{d_k}},\qquad
 a_{tj}=\frac{e^{s_{tj}}}{\sum_{i\in I_t} e^{s_{ti}}},\qquad
 o_t=\sum_{j\in I_t}a_{tj}v_j .
 \]
-The first operation compares two \(d_k\)-vectors. The second produces a distribution over <em>positions</em>. The third returns a \(d_v\)-vector, which can later contribute to a distribution over <em>vocabulary items</em>. If the coordinate products of a query and key were independent with mean zero and variance one, the unscaled sum would have variance \(d_k\). Division by \(\sqrt{d_k}\) gives unit variance in that reference calculation.</p>
+For each query, \(\sum_{j\in I_t}a_{tj}=1\): the weights form a probability distribution over <em>positions</em>. The output \(o_t\in\mathbb R^{d_v}\) is a feature vector. Later layers use it to predict a distribution over <em>vocabulary items</em>.</p>
+<p>If the coordinate products of a query and key were independent with mean zero and variance one, the unscaled sum would have variance \(d_k\). Division by \(\sqrt{d_k}\) gives unit variance in that reference calculation.</p>
 </div>
 
 <h3 id="decoder-prefix-mean">One head on the two-token prefix</h3>
@@ -53,7 +55,7 @@ a_{3,:}=(1/3,1/2,1/6),\qquad
 o_3=\tfrac13\binom10+\tfrac12\binom02+\tfrac16\binom21
 =\binom{2/3}{7/6}.
 \]
-Position 2 receives half the weight but contributes zero to the first output coordinate. <strong>An attention weight becomes meaningful only together with the vector being transmitted.</strong></p>
+Position 2 receives weight \(a_{32}=1/2\). Its value is \(v_2=(0,2)^\top\), so its contribution is \(a_{32}v_2=(0,1)^\top\). Why does a position with half the weight contribute nothing to the first coordinate? <strong>The attention weight \(a_{32}\) scales what the value vector \(v_2\) actually contains.</strong></p>
 </div>
 
 <form id="attention-calculator" aria-label="One-head calculation">
@@ -101,7 +103,7 @@ a_{3,:}=(1,4,1)/6,\qquad o_3=(1/6,4/6)^\top .
 The blue component is larger because the query matches the <em>name</em> wug and reads its <em>value</em> blue. Change only the query to “dax?” and the output becomes \((4/6,1/6)^\top\). Restore the wug query and change its binding to “wug=red”: the weights stay \((1,4,1)/6\), but the output becomes \((5/6,0)^\top\). In a trained network these projections and features can be learned. This construction exhibits one solution whose arithmetic we can inspect.</p>
 
 <h3 id="what-a-larger-score-actually-changes">What a larger score actually changes</h3>
-<p>Consider modifying just one score before normalizing. If its exponential doubles, every weight changes because the denominator contains that exponential too. Let \(Z=\sum_k e^{s_k}\) and hold the value vectors fixed. The quotient rule gives
+<p>Fix one query \(t\) and abbreviate \(s_i=s_{ti}\) and \(a_i=a_{ti}\). The normalizer is \(Z=\sum_{k\in I_t}e^{s_k}\). Doubling \(e^{s_j}\) adds \(e^{s_j}\) to \(Z\), so even the weights at other positions change when more than one position is visible. Hold the value vectors fixed. The quotient rule gives
 
 \[
 \frac{\partial(e^{s_i}/Z)}{\partial s_j}
@@ -137,7 +139,7 @@ A geometric check uses the old total mass 6. Adding three units at \(v_2\) gives
 </li>
 <li id="exercise-key-perturbation">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-key-perturbation">Exercise 6.3.</a></strong> In example 6.2, increase the first coordinate of key 2 by \(\varepsilon\) and hold the query and all values fixed. Find \(\mathrm do_3/\mathrm d\varepsilon\) at zero. Would perturbing only the second key coordinate do the same?</p>
-<details class="note-hint"><summary>Hint</summary><p>First work out how fast the scaled score changes. Then use the derivative of the weighted mean with respect to that score.</p></details>
+<details class="note-hint"><summary>Hint</summary><p>First find \(\mathrm ds_{32}/\mathrm d\varepsilon\). Then apply the chain rule to the head output \(o_3\) using \(\partial o_3/\partial s_{32}\).</p></details>
 <details><summary>Solution</summary><p>Here \(q_3=(\sqrt2,0)^\top\) and \(d_k=2\), so adding \((\varepsilon,0)^\top\) to \(k_2\) adds exactly \(\varepsilon\) to \(s_{32}\). At zero,
 
 \[

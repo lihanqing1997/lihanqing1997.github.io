@@ -11,12 +11,13 @@ note_kind: chapter
 note_chapter: 15
 ---
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Derive a policy gradient for answer-level rewards and identify what a group-relative update can learn from a set of sampled solutions.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Derive the gradient of expected reward \(J(x)\) at a fixed prompt \(x\) and interpret group-relative updates on sampled solutions.</p>
 
-<p>Keep the prompt “What is \(6\times7\)?”. Instead of observing a demonstration or a comparison, let the current model sample an answer and let a fixed checker return 1 if the extracted answer is 42 and 0 otherwise. The observed data are now (sampled response, reward). A checker can score a final integer even if it cannot supply a differentiable loss on each word. The model's own log probabilities supply the derivatives we need.</p>
+<p>Keep the prompt \(x=\) “What is \(6\times7\)?” and sample a response \(Y\) from the current policy \(\pi_\theta(\cdot\mid x)\). Let \(a(Y)\) be its extracted final answer. The checker returns the reward \(R(x,Y)=\mathbf 1\{a(Y)=42\}\). Our observation is the pair \((Y,R(x,Y))\).</p>
+<p>A correct final integer earns one reward for the whole response. How can that single number change the probabilities of the tokens that produced it?</p>
 
 <h3 id="learning-when-only-the-answer-can-be-checked">Learning when only the answer can be checked</h3>
-<p>For a fixed problem \(x\), sample a complete response \(Y\sim\pi_\theta(\cdot\mid x)\). A <em>verifier</em> returns \(R(x,Y)\), for example an indicator that a proposed answer equals a known exact answer. Treat the verifier as fixed. Assume a finite horizon and a finite vocabulary with differentiable positive probabilities. Then
+<p>For a fixed problem \(x\) and a fixed <em>verifier</em> \(R\), the expected reward is \(J(x)=\mathbb E_{Y\sim\pi_\theta(\cdot\mid x)}[R(x,Y)]\). Its dependence on \(\theta\) comes from the sampling policy. Assume a finite horizon and a finite vocabulary with differentiable positive probabilities. Then
 \[
 \begin{aligned}
 \nabla_\theta J(x)
@@ -28,17 +29,21 @@ note_chapter: 15
 This is the score-function identity applied to a whole trajectory. A reward on the final answer changes the probability of sampled intermediate tokens. It supplies no individual labels for which reasoning steps were valid. The <a href="/notes/reinforcement-learning/policy-gradient-theorem/">policy gradient theorem</a> develops the sequential formulation.</p>
 
 <h3 id="why-log-probabilities-enter">The two factors in the score-function identity</h3>
-<p>Define \(J(x)=\sum_y\pi_\theta(y\mid x)R(x,y)\). The quantity inside the derivative is the expected reward under the model whose weights are changing. Since \(R\) is fixed, differentiating the finite sum differentiates only the probabilities. For each positive-probability response,
+<p>Expand the expected reward as \(J(x)=\sum_y\pi_\theta(y\mid x)R(x,y)\). Since \(R\) is fixed, differentiating the finite sum differentiates only the probabilities. For each positive-probability response,
 
 \[
 \nabla_\theta\pi_\theta(y\mid x)=\pi_\theta(y\mid x)\nabla_\theta\log\pi_\theta(y\mid x).
 \]
 
 The first factor makes the sum an expectation under the distribution we can sample. The second can be evaluated on the sampled response, since \(\log\pi_\theta(y\mid x)=\sum_t\log\pi_\theta(y_t\mid x,y_{&lt;t})\). <strong>A sampled scalar reward therefore multiplies a sum of token gradients.</strong> For independent on-policy responses \(y_i\), the sample mean of \(R_i\nabla\log\pi_\theta(y_i\mid x)\) is unbiased for this conditional gradient.</p>
-<p>A prompt-dependent constant can be subtracted because the conditional expected score is \(\sum_y\nabla\pi_\theta(y\mid x)=\nabla1=0\). This cancellation requires controlling which random quantities the baseline uses. Exercise 15.2 measures the change if the same sample contributes to its own baseline.</p>
+<p>Let \(S_\theta(Y)=\nabla_\theta\log\pi_\theta(Y\mid x)\) be the score of a sampled response. Its conditional mean is zero:
+\[
+\mathbb E[S_\theta(Y)\mid x]=\sum_y\nabla_\theta\pi_\theta(y\mid x)=\nabla_\theta 1=0.
+\]
+Subtracting a fixed baseline \(b(x)\) from the reward therefore leaves \(\mathbb E[(R-b(x))S_\theta(Y)\mid x]\) unchanged from \(\mathbb E[R S_\theta(Y)\mid x]\). What happens if the same sampled response also helps determine the baseline?</p>
 
 <h3 id="centering-within-a-prompt">Centering within a prompt</h3>
-<p>A baseline \(b(x)\) independent of the sampled response contributes zero in expectation because \(\sum_y\nabla_\theta\pi_\theta(y\mid x)=0\). Sample \(G\) responses to one prompt and calculate their rewards \(r_i\). A common illustrative group-relative advantage is
+<p>Take \(G\) sampled responses \(Y_1,\ldots,Y_G\) at one prompt and record rewards \(r_i=R(x,Y_i)\). Let \(\bar r\) be the group mean and \(s\) its standard deviation with divisor \(G\). With a small \(\epsilon&gt;0\) to handle a group with \(s=0\), the <em>group-relative advantage</em> \(A_i\) measures how far response \(i\) scored above that mean:
 \[
 \bar r=G^{-1}\sum_i r_i,\quad
 s^2=G^{-1}\sum_i(r_i-\bar r)^2,\quad
@@ -88,7 +93,7 @@ At \(p=1/4\) the true derivative is \(3/16\). A four-response batch with no corr
 </li>
 <li id="exercise-verifier-errors">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-verifier-errors">Exercise 15.3.</a></strong> A verifier accepts a genuinely correct answer with probability \(0.9\) and a wrong answer with probability \(0.2\). Assume these conditional rates are fixed as the policy changes. If true correctness is \(p=\sigma(u)\), derive the expected recorded reward and its gradient.</p>
-<details class="note-hint"><summary>Hint</summary><p>Condition on actual correctness before differentiating.</p></details>
+<details class="note-hint"><summary>Hint</summary><p>Let \(C\) denote true correctness and \(R\) the verifier's binary reward. Expand \(P(R=1)\) over \(C=1\) and \(C=0\) before differentiating with respect to \(u\).</p></details>
 <details><summary>Solution</summary><p>The probability of a recorded success is \(0.9p+0.2(1-p)=0.2+0.7p\). Its derivative is \(0.7p(1-p)\), compared with \(p(1-p)\) for perfect grading. In this two-rate model increasing true accuracy still increases recorded reward. If the policy discovers a new class of wrong answers that the verifier accepts more often, the assumed fixed \(0.2\) no longer describes the wrong-answer population. That possibility requires measuring verifier behavior on new outputs.</p></details>
 </li>
 </ol>

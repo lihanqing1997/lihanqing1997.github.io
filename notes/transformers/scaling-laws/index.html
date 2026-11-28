@@ -11,19 +11,20 @@ note_kind: chapter
 note_chapter: 11
 ---
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Use a compute constraint to derive an allocation between parameter count and training tokens, and identify the assumptions behind that allocation.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Given a compute budget \(C\), derive the optimal parameter count \(N^*\) and token count \(D^*\) under a fitted loss model.</p>
 
-<p>Suppose the training budget doubles. One could double the parameter count, double the number of tokens seen, or share the increase between them. The budget alone permits all three. A prediction about which choice reduces held-out loss most requires a model of loss as a function of both resources. We will treat that model as a hypothesis and solve its constrained optimization exactly.</p>
+<p>Let \(C\) be a training budget measured in floating-point operations, \(N\) the dense model's parameter count, and \(D\) the number of training tokens processed. Suppose \(C\) doubles. Should we double \(N\), double \(D\), or increase both?</p>
+<p>To choose among these allocations we need two relationships: a cost for training at \((N,D)\) and a model for the resulting held-out loss \(L(N,D)\). The calculation below gives the optimum under the fitted loss model.</p>
 
 <h3 id="where-a-training-budget-goes">Where a training budget goes</h3>
-<p>Let \(N\) denote the number of active dense weight parameters and \(D\) the total number of training tokens processed, including repetitions. For a dense matrix weight used once per token, the forward multiplication costs about \(2N\) <em>floating-point operations</em> (FLOPs) per token if multiplication and addition count separately. FLOPs measure work. FLOPs per second measure speed. The backward multiplications for weight and input gradients add about \(4N\). This motivates \(C\simeq6ND\) for a dense, matrix-multiplication dominated training run. Attention over long contexts, embedding operations, routing, communication, and hardware utilization can change that accounting. Wall-clock time also depends on the achieved operations per second. <a href="#source-scale" aria-label="Source 1">[1]</a></p>
+<p>Count active dense weights in \(N\), and count repeated token presentations in \(D\). For a dense matrix weight used once per token, the forward multiplication costs about \(2N\) <em>floating-point operations</em> (FLOPs) per token if multiplication and addition count separately. FLOPs measure work. FLOPs per second measure speed. The backward multiplications for weight and input gradients add about \(4N\). This motivates \(C\simeq6ND\) for a dense, matrix-multiplication dominated training run. Attention over long contexts, embedding operations, routing, communication, and hardware utilization can change that accounting. Wall-clock time also depends on the achieved operations per second. <a href="#source-scale" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement definition" id="loss-surface" data-result-number="11.1">
 <p><span class="statement-title"><a class="note-permalink" href="#loss-surface">Definition 11.1 (A fitted scaling law).</a></span> One empirical model for held-out loss is
 \[
 L(N,D)=L_\infty+A N^{-\alpha}+B D^{-\beta},\qquad A,B,\alpha,\beta&gt;0 .
 \]
-The floor and exponents are fitted in a specified family and data regime. We can derive an optimum <em>conditional on the law</em>. Predicting its accuracy outside the fitted range requires evidence. <a href="#source-scale" aria-label="Source 1">[1]</a></p>
+Here \(L_\infty\) is the fitted loss floor. The exponents \(\alpha\) and \(\beta\) describe how the parameter and data terms decay within the measured model family and data regime. We can derive an optimum <em>conditional on the law</em>. Predicting its accuracy outside the fitted range requires evidence. <a href="#source-scale" aria-label="Source 1">[1]</a></p>
 </div>
 
 <h3 id="optimize-along-an-iso-compute-curve">Optimize along an iso-compute curve</h3>
@@ -49,7 +50,7 @@ K^{\beta/(\alpha+\beta)},\qquad D^*=K/N^* .
 \Delta L\ \simeq\big[-\alpha A N^{-\alpha}+\beta B D^{-\beta}\big]\Delta u.
 \]
 
-If the parameter term on the left in magnitude exceeds the data term, moving budget toward parameters is locally beneficial. Differentiating once more gives \(\alpha^2 A N^{-\alpha}+\beta^2 B D^{-\beta}&gt;0\). As \(u\) ranges from \(-\infty\) to \(+\infty\), the derivative goes from negative to positive, which justifies the unique interior optimum in the continuous approximation.</p>
+If \(\alpha A N^{-\alpha}&gt;\beta B D^{-\beta}\), a small positive \(\Delta u\) gives \(\Delta L&lt;0\) to first order. Spending more of the same budget on parameters then helps locally. Differentiating once more gives \(\alpha^2 A N^{-\alpha}+\beta^2 B D^{-\beta}&gt;0\). As \(u\) ranges from \(-\infty\) to \(+\infty\), the derivative goes from negative to positive, which justifies the unique interior optimum in the continuous approximation.</p>
 <p>For numerical units let \(K=64\), \(A=4\), \(B=1\), \(\alpha=\beta=1\), and omit the common floor. Then \(f(N)=4/N+N/64\). At \((N,D)=(8,8)\) the excess loss is \(0.625\). Solving \(4/N=D^{-1}\) with \(ND=64\) gives \((16,4)\) and excess loss \(0.5\). At \((32,2)\) it rises to \(0.625\). Equal exponents imply equal <em>growth rates</em> with budget, whereas the constants can make the optimal absolute allocation quite asymmetric.</p>
 
 <h3 id="how-several-devices-implement-one-update">How several devices implement one update</h3>
@@ -58,7 +59,7 @@ If the parameter term on the left in magnitude exceeds the data term, moving bud
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-unequal-exponents">
-<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-unequal-exponents">Exercise 11.1.</a></strong> Take \(\alpha=0.3,\beta=0.2\). If the budget increases by \(32\), what are the model- and data-growth factors along the optimum?</p>
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-unequal-exponents">Exercise 11.1.</a></strong> Take \(\alpha=0.3,\beta=0.2\). If the budget grows from \(C\) to \(32C\), what are the model- and data-growth factors along the optimum?</p>
 <details class="note-hint"><summary>Hint</summary><p>The exponents of \(K\) must sum to one.</p></details>
 <details><summary>Solution</summary><p>Hold \(A,B,\alpha,\beta\) and the FLOP convention fixed. Then the constants cancel in ratios and
 
@@ -75,7 +76,7 @@ Because \(D^*=K/N^*\), the corresponding data factor is \(32/4=8\), also \(32^{0
 </li>
 <li id="exercise-compute-time">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-compute-time">Exercise 11.3.</a></strong> Two training runs spend the same modeled \(6ND\) FLOPs. A sustains \(100\) trillion FLOPs per second for the relevant arithmetic, B sustains \(80\), and other time is negligible. How do their elapsed times compare? What would change if B spent one fifth of its total time waiting for communication on top of that arithmetic?</p>
-<details class="note-hint"><summary>Hint</summary><p>First use time = work / rate. In the second part arithmetic accounts for only four fifths of B's elapsed time.</p></details>
+<details class="note-hint"><summary>Hint</summary><p>At compute rate \(r\) the arithmetic time is \(C/r\). In the second scenario this is the fraction \(0.8\) of B's total elapsed time.</p></details>
 <details><summary>Solution</summary><p>For common work \(C\), \(t_A=C/(100\cdot10^{12})\) and \(t_{B,\mathrm{arith}}=C/(80\cdot10^{12})\), giving ratio \(1.25\). Under the added waiting assumption, \(0.8t_B=t_{B,\mathrm{arith}}\), so \(t_B/t_A=1.25/0.8=1.5625\). Equal modeled FLOPs alone establish neither equality of time nor equality of validation loss.</p></details>
 </li>
 </ol>

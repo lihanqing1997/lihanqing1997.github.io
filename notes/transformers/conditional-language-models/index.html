@@ -10,15 +10,16 @@ note_kind: chapter
 note_chapter: 1
 ---
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Start with multinomial regression, construct a probability for a whole sequence, and identify exactly what a Transformer must learn.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Derive a next-token law \(p_\theta(x_{t+1}\mid x_{1:t})\) from multinomial regression and use it to score a whole sequence.</p>
 
 <h3 id="a-regression-problem-with-a-prefix-as-the-covariate">A regression problem with a prefix as the covariate</h3>
-<p>Suppose a training document reads “The capital of Canada is Ottawa.” Stop just before <em>Ottawa</em>. Everything to the left is the <em>prefix</em>, the information available to the predictor. The next observed piece of text is the response. We call each piece a <em>token</em>. For now you can imagine one word per token and ignore punctuation. In a multinomial regression, one observation supplies a covariate vector and one observed category. <strong>Here the prefix supplies the covariates, and the next token supplies the category.</strong> The model’s task is to assign a probability to every possible next category.</p>
-<p>Read “The capital of Canada is” and “The capital of France is.” At the last position the observed token is the same. A predictor that sees only <em>is</em> must return the same distribution in both cases. A predictor that sees the whole prefix can change the odds of <em>Ottawa</em> relative to <em>Paris</em>. For this example treat each city as a single token. <a href="../tokenization-and-targets/">Chapter 2</a> removes that simplification.</p>
-<p>Assume a finite vocabulary \(\mathcal V\) of size \(V\). Write \(x_{1:t}=(x_1,\ldots,x_t)\) for the observed prefix. If you know <a href="/notes/linear-algebra/">matrix multiplication</a> and <a href="/notes/probability-theory/">conditional probability</a>, you can begin here. In the next equation, the <em>hidden state</em> is a computed vector of covariates for one prefix. The <em>readout</em> is the last regression that maps this vector to scores for the possible responses. The parameters that construct the covariates can themselves be learned from text.</p>
+<p>Read “The capital of Canada is Ottawa.” Treat each word as one <em>token</em> \(x_j\), and stop before Ottawa. The observed <em>prefix</em> is \(x_{1:5}=(\text{The},\text{capital},\text{of},\text{Canada},\text{is})\). The observed response is \(x_6=\text{Ottawa}\).</p>
+<p><strong>In a multinomial regression, the prefix \(x_{1:t}\) supplies the covariates and the next token \(x_{t+1}\) supplies the observed category.</strong> Before seeing \(x_{t+1}\), we want a probability for each possible continuation.</p>
+<p>Change Canada to France. Both prefixes end in \(x_5=\text{is}\), so a predictor that sees only \(x_5\) must give them the same odds of Ottawa versus Paris. A predictor that sees \(x_{1:5}\) can change those odds. For now each city occupies one token. <a href="../tokenization-and-targets/">Chapter 2</a> shows how to handle words that occupy several.</p>
+<p>Assume a finite vocabulary \(\mathcal V\) of size \(V\). If you know <a href="/notes/linear-algebra/">matrix multiplication</a> and <a href="/notes/probability-theory/">conditional probability</a>, you can begin here. In the next equation, the <em>hidden state</em> \(h_t=f_\theta(x_{1:t})\) is a vector of covariates computed from the prefix. The <em>readout</em> maps \(h_t\) to one score \(z_v\) for each possible response \(v\in\mathcal V\). The parameters that construct the covariates can themselves be learned from text.</p>
 
 <div class="math-statement definition" id="conditional-readout" data-result-number="1.1">
-<p><span class="statement-title"><a class="note-permalink" href="#conditional-readout">Definition 1.1 (Next-token distribution).</a></span> Let \(h_t=f_\theta(x_{1:t})\in\mathbb R^d\) summarize the prefix. Give each candidate \(v\) a weight vector \(w_v\in\mathbb R^d\) and intercept \(b_v\). Its <em>logit</em> is an unrestricted real score. Normalizing the exponentiated logits gives a categorical distribution:
+<p><span class="statement-title"><a class="note-permalink" href="#conditional-readout">Definition 1.1 (Next-token distribution).</a></span> Let \(h_t=f_\theta(x_{1:t})\in\mathbb R^d\) summarize the prefix. Give each candidate \(v\) a weight vector \(w_v\in\mathbb R^d\) and intercept \(b_v\). Its <em>logit</em> \(z_v\in\mathbb R\) is the score before normalization. Normalizing the exponentiated logits gives a categorical distribution:
 \[
 z_v=w_v^\top h_t+b_v,\qquad
 p_\theta(v\mid x_{1:t})=\frac{\exp z_v}{\sum_{u\in\mathcal V}\exp z_u}.
@@ -26,7 +27,7 @@ p_\theta(v\mid x_{1:t})=\frac{\exp z_v}{\sum_{u\in\mathcal V}\exp z_u}.
 The parameter symbol \(\theta\) includes the readout and the parameters that construct \(h_t\). A prediction uses their current values.</p>
 </div>
 
-<p>For a statistical interpretation, choose a reference class \(u\) and write ordinary multinomial log odds as \(\log(p_v/p_u)=\eta_v\) with \(\eta_u=0\). Exponentiating gives \(p_v=p_u e^{\eta_v}\). Since the probabilities sum to one, \(p_u=(\sum_v e^{\eta_v})^{-1}\). This is exactly the softmax formula with \(\eta_v=z_v-z_u\). The sum in its denominator runs over candidate next tokens for <em>one fixed prefix</em>. When the prefix changes, its feature vector and every candidate's score can change together.</p>
+<p>For a statistical interpretation, fix the prefix, abbreviate \(p_v=p_\theta(v\mid x_{1:t})\), and choose a reference class \(u\). Write the multinomial log odds as \(\log(p_v/p_u)=\eta_v\) with \(\eta_u=0\). Exponentiating gives \(p_v=p_u e^{\eta_v}\). Since the probabilities sum to one, \(p_u=(\sum_v e^{\eta_v})^{-1}\). This is exactly the softmax formula with \(\eta_v=z_v-z_u\). The sum in its denominator runs over candidate next tokens for <em>one fixed prefix</em>. When the prefix changes, its feature vector and every candidate's score can change together.</p>
 
 <h3 id="which-part-changes-when-the-country-changes">Which part changes when the country changes?</h3>
 <p>For tokens \(v,u\), the denominator cancels:
@@ -45,7 +46,7 @@ The Ottawa-to-Paris odds change from \(4\) to \(1/4\). We supplied the two hidde
 </div>
 
 <h3 id="turning-a-conditional-model-into-a-sequence-model">Turning a conditional model into a sequence model</h3>
-<p>Take the two-token text “Birds fly” and supply a special starting symbol \(B\). Suppose \(p_\theta(\mathrm{Birds}\mid B)=1/4\) and \(p_\theta(\mathrm{fly}\mid B,\mathrm{Birds})=1/2\). The probability of that two-token prefix is their product, \(1/8\). Its total negative log-likelihood is \(-\log(1/8)=\log 8\). Averaging over its two observed targets gives \((\log 8)/2\). This scores the first two tokens. To score the event that the text also ends here, multiply by the conditional probability of an end marker after “Birds fly.”</p>
+<p>Take the two-token text “Birds fly” and supply a special starting symbol \(B\). Suppose \(p_\theta(\mathrm{Birds}\mid B)=1/4\) and \(p_\theta(\mathrm{fly}\mid B,\mathrm{Birds})=1/2\). The probability of that two-token prefix is their product, \(1/8\). Its total negative log-likelihood is \(-\log(1/8)=\log 8\). Averaging over its two observed targets gives \((\log 8)/2\). This scores the first two tokens. To score the event that the text also ends here, multiply by the conditional probability of an end marker after “Birds fly,” namely \(p_\theta(E\mid B,\mathrm{Birds},\mathrm{fly})\) for an end marker \(E\).</p>
 <p>For a general sequence, condition on the supplied start symbol throughout and suppress it in the notation. The chain rule gives the probability of an observed prefix and the training loss on its \(T\) targets:
 \[
 p_\theta(x_{1:T})=\prod_{t=1}^{T}p_\theta(x_t\mid x_{1:t-1}),\qquad
@@ -67,7 +68,7 @@ The derivative changes sign at \(q=0.7\). Thus the best prediction for this pref
 <ol class="note-exercises">
 <li id="exercise-odds-and-loss">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-odds-and-loss">Exercise 1.1.</a></strong> In the toy readout, move from \(h_C\) to \(h_C+(0,\log 2)^\top\). What happens to the probability of Ottawa and to its loss if Ottawa is the observed token?</p>
-<details class="note-hint"><summary>Hint</summary><p>Compute all three unnormalized weights again. The numerator for Ottawa stays fixed.</p></details>
+<details class="note-hint"><summary>Hint</summary><p>Compute the masses \(e^{z_v}\) for all three classes. Ottawa's numerator \(e^{z_O}\) stays fixed. Which term changes in \(\sum_v e^{z_v}\)?</p></details>
 <details><summary>Solution</summary><p>Only the Paris coordinate of the hidden vector changes. The three new scores are \((\log 4,\log 2,0)\), so the positive masses are \((4,2,1)\). Their sum rises from 6 to 7 while Ottawa's mass stays 4. Its conditional probability falls from \(4/6\) to \(4/7\).</p>
 <p>For an observed Ottawa the change in loss is
 

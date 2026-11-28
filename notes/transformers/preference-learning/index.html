@@ -13,18 +13,19 @@ note_chapter: 14
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Derive the KL-regularized optimal response law and show how a pairwise preference can become a direct optimization loss.</p>
 
-<p>Suppose a rater sees one prompt and two complete candidate answers. They supply one bit of comparative information: which answer they prefer. There is no observed score on an absolute scale. We need a likelihood for that observation and a rule for turning better scores into a distribution over answers. In this chapter a <em>policy</em> is the model's conditional probability law for a response given the prompt. A <em>reference policy</em> is a frozen comparison distribution.</p>
+<p>For one prompt \(x\), a rater compares two complete answers. The observation \(y_w\succ y_l\) records which answer was preferred. How can we learn from a comparison when neither answer has an observed numerical score?</p>
+<p>Write \(\pi_\theta(y\mid x)\) for the <em>policy</em>, the model's distribution over responses, and \(\rho(y\mid x)\) for a frozen <em>reference policy</em>. We will connect two different probabilities: the chance a rater prefers an answer and the chance the policy generates it.</p>
 
 <h3 id="comparisons-as-data">Comparisons as data</h3>
-<p>For the same prompt \(x\), a rater prefers response \(y_w\) to \(y_l\). A Bradley–Terry model assigns
+<p>Assign response \(y\) a reward score \(r(x,y)\). For any candidates \(y_a,y_b\), the Bradley–Terry model gives their preference probability as
 \[
 P(y_a\succ y_b\mid x)=\sigma(r(x,y_a)-r(x,y_b)),\qquad
 \sigma(z)=(1+e^{-z})^{-1}.
 \]
-The log likelihood of an observed preference is \(\log\sigma(r_w-r_l)\). <strong>Adding any prompt-specific constant to every score preserves the comparison probabilities.</strong> In reinforcement learning from human feedback (RLHF), one common procedure fits a reward model to these comparisons, then uses its predicted rewards to train a policy while limiting movement from a reference policy. <a href="#source-sft" aria-label="Source 1">[1]</a></p>
+For the observed winner and loser, write \(r_w=r(x,y_w)\) and \(r_l=r(x,y_l)\). Their comparison contributes \(\log\sigma(r_w-r_l)\) to the log likelihood. <strong>Adding any prompt-specific constant to every score preserves the comparison probabilities.</strong> In reinforcement learning from human feedback (RLHF), one common procedure fits a reward model to these comparisons, then uses its predicted rewards to train a policy while limiting movement from a reference policy. <a href="#source-sft" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement definition" id="regularized-policy" data-result-number="14.1">
-<p><span class="statement-title"><a class="note-permalink" href="#regularized-policy">Definition 14.1 (Reward with a reference penalty).</a></span> Fix \(x\), a finite response set, a full-support reference policy \(\rho\), bounded reward \(r_y\), and \(\beta&gt;0\). Maximize over response distributions \(\pi\)
+<p><span class="statement-title"><a class="note-permalink" href="#regularized-policy">Definition 14.1 (Reward with a reference penalty).</a></span> Fix \(x\) and a finite response set. Abbreviate \(\pi_y=\pi(y\mid x)\), \(\rho_y=\rho(y\mid x)&gt;0\), and \(r_y=r(x,y)\). For bounded rewards and penalty coefficient \(\beta&gt;0\), maximize the objective
 \[
 J(\pi)=\sum_y\pi_y r_y-\beta\sum_y\pi_y\log(\pi_y/\rho_y).
 \]
@@ -40,7 +41,7 @@ Nonnegativity of KL and equality only at \(\pi=q\) give the unique optimum. Cons
 </div>
 
 <h3 id="eliminating-the-unknown-additive-constant">Eliminating the unknown additive constant</h3>
-<p>Substitute the optimal-policy reward expression into the preference model. The log normalizer cancels between responses. Direct preference optimization (DPO) substitutes the trainable policy directly into this contrast. For one observed preference, the formula is
+<p>Take the difference \(r_w-r_l\) using the optimal-policy expression above. Both rewards contain the same \(\beta\log Z\), which cancels for this prompt. Direct preference optimization (DPO) replaces \(\pi^*\) in the remaining log ratios by the trainable \(\pi_\theta\). Denote the difference of those log ratios by \(\Delta_\theta\) and the loss on this pair by \(\ell_{\rm DPO}\):
 \[
 \Delta_\theta=\log\frac{\pi_\theta(y_w\mid x)}{\rho(y_w\mid x)}
 -\log\frac{\pi_\theta(y_l\mid x)}{\rho(y_l\mid x)},\qquad
@@ -78,7 +79,7 @@ For \(\beta=1\) the odds are 4 and \(\pi_w^*=4/(1+4)=0.8\). For \(\beta=2\) the 
 <li id="exercise-reference-shift">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-reference-shift">Exercise 14.2.</a></strong> A reference assigns probabilities \((0.8,0.2)\) to \((a,b)\), and \(a\) wins the observed comparison. At a current policy \((0.8,0.2)\) with \(\beta=2\), find the implied preference probability. Find the policy odds needed to move that probability to \(0.8\).</p>
 <details class="note-hint"><summary>Hint</summary><p>The logistic argument is \(\beta\) times the difference between policy and reference log odds.</p></details>
-<details><summary>Solution</summary><p>Initially the log odds difference is \(\log4-\log4=0\), giving preference probability \(1/2\). A preference probability \(0.8\) has log odds \(\log4\). Thus \(2(\log O_\pi-\log4)=\log4\), or \(O_\pi=4\sqrt4=8\). This corresponds to \(\pi(a)=8/9\) on the two-answer space. The predicted rater probability and the model's generation probability live in different sample spaces.</p></details>
+<details><summary>Solution</summary><p>Initially the log odds difference is \(\log4-\log4=0\), giving preference probability \(1/2\). A preference probability \(0.8\) has log odds \(\log4\). Thus \(2(\log O_\pi-\log4)=\log4\), or \(O_\pi=4\sqrt4=8\). This corresponds to \(\pi(a)=8/9\) on the two-answer space. The two answers to the exercise describe different events. \(P(a\succ b\mid x)=0.8\) describes a rater comparing the pair, while \(\pi(a\mid x)=8/9\) describes a draw from the policy.</p></details>
 </li>
 <li id="exercise-uncompared-response">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-uncompared-response">Exercise 14.3.</a></strong> Use three answers and a uniform reference. Two policies give \((a,b,c)\) probabilities \((0.6,0.2,0.2)\) and \((0.3,0.1,0.6)\). Compare their DPO losses for the preference \(a\succ b\) at \(\beta=1\) and their SFT losses for the demonstration \(a\).</p>

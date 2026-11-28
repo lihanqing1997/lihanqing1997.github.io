@@ -13,13 +13,14 @@ note_chapter: 16
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish three ways to spend a test-time budget and calculate the success rates of independent sampling and majority voting.</p>
 
-<p>Training is over and the model weights are fixed. On one difficult problem you have enough compute for three attempts. Do you benefit from sampling all three? The answer depends on what you do with them. A mathematician with the correct answer can ask whether it appeared anywhere. A deployed assistant has to choose which answer to present. Those two events have different probabilities even when they use exactly the same generated attempts.</p>
+<p>Fix a trained model and one problem \(x\). You can afford three attempts. Let \(C_i=1\) if attempt \(i\) is correct and \(C_i=0\) otherwise. After seeing the attempts, a selector returns the answer at index \(I\in\{1,2,3\}\).</p>
+<p>Two events now matter. A correct answer was <em>available</em> if \(\max_i C_i=1\). A correct answer was <em>returned</em> if \(C_I=1\). With outcomes \((C_1,C_2,C_3)=(0,1,0)\), only a selector choosing \(I=2\) succeeds. How much does sampling three times gain under each criterion?</p>
 
 <h3 id="one-long-attempt-several-attempts-or-a-search">One long attempt, several attempts, or a search</h3>
-<p>A <em>trajectory</em> is one realization of the token sequence from the prompt until generation stops. Even with the weights fixed, repeated sampling can give different trajectories. A system can allow each trajectory more reasoning tokens, sample several fresh trajectories, or expand partial solutions and score them. These create different response procedures at fixed model weights. For \(k\) attempts with generated lengths \(m_i\), \(\sum_i m_i\) counts generated tokens. Shared prompt processing, parallelism, and verification costs complicate the conversion to latency or money.</p>
+<p>A <em>trajectory</em> \(Y_i=(Y_{i1},\ldots,Y_{i m_i})\) is one generated token sequence from the prompt until stopping, with length \(m_i\). Even with fixed weights \(\theta\), repeated sampling from \(\pi_\theta(\cdot\mid x)\) can produce different \(Y_i\). A system can allow each trajectory more reasoning tokens, sample several fresh trajectories, or expand partial solutions and score them. These create different response procedures at fixed model weights. For \(k\) attempts with generated lengths \(m_i\), \(\sum_i m_i\) counts generated tokens. Shared prompt processing, parallelism, and verification costs complicate the conversion to latency or money.</p>
 
 <div class="math-statement definition" id="oracle-coverage" data-result-number="16.1">
-<p><span class="statement-title"><a class="note-permalink" href="#oracle-coverage">Definition 16.1 (At-least-one success on one prompt).</a></span> For independent attempts with single-attempt success probability \(p_x\),
+<p><span class="statement-title"><a class="note-permalink" href="#oracle-coverage">Definition 16.1 (At-least-one success on one prompt).</a></span> For \(k\) attempts independent conditional on \(x\), let \(p_x=P(C_i=1\mid x)\) be the common single-attempt success probability. The complement of coverage is \(k\) failures, each with probability \(1-p_x\), so
 \[
 P(\text{at least one success}\mid x)=1-(1-p_x)^k.
 \]
@@ -36,7 +37,7 @@ Majority voting can be executed without ground truth. The oracle figure answers 
 </div>
 
 <h3 id="candidate-versus-selection">Separating generation from selection</h3>
-<p>On a fixed prompt \(x\), let \(C_i\) indicate a correct candidate on attempt \(i\). For two i.i.d. attempts with success probability \(p\), the number of correct candidates has probabilities \((1-p)^2\), \(2p(1-p)\) and \(p^2\) for zero, one and two successes. Suppose a selector has probability \(s\) of choosing the correct answer when exactly one candidate is correct. It always returns one of the two. Then
+<p>Return to the correctness indicators \(C_i\) on a fixed prompt \(x\), and write \(p=p_x\). For two i.i.d. attempts, the number correct is \(N=C_1+C_2\). Its probabilities for \(N=0,1,2\) are \((1-p)^2\), \(2p(1-p)\), and \(p^2\). Let \(s=P(C_I=1\mid N=1,x)\) be the selector's accuracy on a mixed pair. It always returns one of the two. Then
 
 \[
 P(\text{returned answer correct}\mid x)=p^2+2p(1-p)s.
@@ -64,7 +65,7 @@ Substitution at \(\mu=0.5\) gives \(0.75\). Both attempts in the experiment face
 </li>
 <li id="exercise-infer-selector">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-infer-selector">Exercise 16.2.</a></strong> Two independent attempts at a fixed prompt each succeed with probability \(0.4\). A selection system returns a correct answer with probability \(0.52\). Estimate its success rate when exactly one candidate is correct. Could any selector returning only one of those two candidates achieve \(0.7\)?</p>
-<details class="note-hint"><summary>Hint</summary><p>Separate the event of two correct answers from the mixed pair.</p></details>
+<details class="note-hint"><summary>Hint</summary><p>Use \(p^2\) for the probability of two correct candidates and \(2p(1-p)\) for the probability of a mixed pair. Which term depends on the selector's accuracy \(s\)?</p></details>
 <details><summary>Solution</summary><p>Both are correct with probability \(0.4^2=0.16\) and a mixed pair occurs with probability \(2(0.4)(0.6)=0.48\). Solve \(0.52=0.16+0.48s\) to get \(s=0.75\). Even a perfect selector succeeds on only \(0.16+0.48=0.64\) of cases. A claim of \(0.7\) would require changing an assumption, such as allowing the selector to produce a new answer.</p></details>
 </li>
 <li id="exercise-third-attempt">

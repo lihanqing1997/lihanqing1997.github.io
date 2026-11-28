@@ -11,16 +11,17 @@ note_kind: chapter
 note_chapter: 10
 ---
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Write the objective induced by a pretraining corpus and quantify how sampling and duplication change what the model is rewarded for predicting.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Derive the pretraining loss \(L_\alpha(\theta)\) for a mixture of sources with token shares \(\alpha_j\), then quantify the effect of repeating a document.</p>
 
-<p>During <em>pretraining</em> the ordinary next token in a large text collection supplies the prediction target, as in chapter 2. Suppose two laboratories train the same decoder with the same optimizer and number of tokens, but one reads mostly prose and the other mostly code. Even with unlimited data they can be minimizing different population losses. To write down the experiment, imagine drawing one target token at random and keeping the prefix that preceded it. The source, prefix and target are all part of that draw.</p>
+<p>During <em>pretraining</em>, imagine sampling one prediction position from the corpus. Record its source \(J\) (say, prose or code), its prefix \(X\), and the observed next token \(Y\). The loss of that observation is \(-\log p_\theta(Y\mid X)\).</p>
+<p>Two laboratories can use the same decoder, optimizer, and token budget, yet train toward different predictions. What changes if one draws most of its tokens from prose and the other from code?</p>
 
 <h3 id="sampling-distributions-are-modeling-decisions">Sampling distributions are modeling decisions</h3>
-<p>Let \(P_j\) be the distribution of a prefix–target pair from source \(j\), sampled at the token level. Define \(L_j(\theta)=\mathbb E_{P_j}[-\log p_\theta(Y\mid X)]\). Drawing a source with probabilities \(\alpha_j\) and then a pair from that source gives
+<p>For \(K\) sources let \(\alpha_j=P(J=j)\) be the token share of source \(j\), and \(P_j\) the law of \((X,Y)\) given \(J=j\). Its mean loss is \(L_j(\theta)=\mathbb E_{P_j}[-\log p_\theta(Y\mid X)]\). Averaging over the source gives the mixture loss
 \[
-L_\alpha(\theta)=\sum_{j=1}^J\alpha_j L_j(\theta),\qquad \sum_j\alpha_j=1 .
+L_\alpha(\theta)=\sum_{j=1}^K\alpha_j L_j(\theta),\qquad \sum_j\alpha_j=1 .
 \]
-Filtering changes a component \(P_j\). Oversampling changes a mixture weight \(\alpha_j\). If sources have different risks, the validation ranking depends on the population over which the risk is averaged. The scalar training loss averages over sources. To see whether each source benefited, evaluate the source-specific losses separately. Document quality filtering, near-duplicate removal, and source mixtures are empirical design choices. <a href="#source-data" aria-label="Source 1">[1]</a> <a href="#source-gpt3" aria-label="Source 2">[2]</a></p>
+Filtering changes a component \(P_j\). Oversampling changes a mixture weight \(\alpha_j\). If sources have different risks, the validation ranking depends on the population over which the risk is averaged. A fall in \(L_\alpha\) can conceal a rise in one \(L_j\). Evaluate each source separately to find out. Document quality filtering, near-duplicate removal, and source mixtures are empirical design choices. <a href="#source-data" aria-label="Source 1">[1]</a> <a href="#source-gpt3" aria-label="Source 2">[2]</a></p>
 
 <div class="math-statement example" id="mixture-ranking" data-result-number="10.1">
 <p><span class="statement-title"><a class="note-permalink" href="#mixture-ranking">Worked example 10.1 (A ranking that reverses).</a></span> For prose and code, suppose held-out mean losses are \((1.0,2.0)\) for model A and \((1.2,1.4)\) for B. Let \(a\) be the prose share of target tokens. Then
@@ -31,15 +32,19 @@ A wins when \(a&gt;0.75\). At \(a=0.9\) the losses are \(1.10\) and \(1.22\). At
 </div>
 
 <h3 id="source-given-prefix">Which conditional distribution does the mixture favor?</h3>
-<p>Let \(J\) be the source, \(X\) the prefix and \(Y\) the next token, all discrete here. If the predictor sees only \(X=x\), its ideal conditional distribution for log loss is the data conditional. To obtain that conditional, first update the mixture weights after seeing the prefix. For \(P(X=x)&gt;0\),
+<p>Return to a particular prefix \(X=x\). Suppose the predictor sees \(x\) but does not see the source label \(J\). Under log loss its target is \(P(Y=y\mid X=x)\). The relevant source share is now \(w_j(x)=P(J=j\mid X=x)\), which can differ from the corpus share \(\alpha_j\). All variables here are discrete. For \(P(X=x)&gt;0\),
 
 \[
 w_j(x)=P(J=j\mid X=x)=\frac{\alpha_j P_j(X=x)}{\sum_i\alpha_iP_i(X=x)},\qquad
 P(Y=y\mid x)=\sum_j w_j(x)P_j(Y=y\mid x).
 \]
 
-Suppose prose and code each provide half the training tokens. A prefix occurs with probability \(0.01\) in prose and \(0.09\) in code. Among occurrences of that prefix the source weights are \((0.1,0.9)\). If the next token is a closing parenthesis with probabilities \(0.2\) and \(0.8\) respectively, its mixture probability is \(0.1(0.2)+0.9(0.8)=0.74\). A naive half-and-half average gives \(0.50\) because it discards the evidence about source in the observed prefix.</p>
-<p>To see why the log-loss target is this conditional, call the true law \(q\) and any proposed full-support distribution \(p\). Their expected loss difference at \(x\) is \(\sum_y q_y\log(q_y/p_y)\ge0\), the KL divergence. Thus a model with sufficient capacity and separate parameters for every prefix would fit \(q\). A finite shared network may also trade off approximation errors across sources.</p>
+For example, let \(\alpha_{\rm prose}=\alpha_{\rm code}=1/2\). If \(P_{\rm prose}(X=x)=0.01\) and \(P_{\rm code}(X=x)=0.09\), then \(w_{\rm code}(x)=0.09/(0.01+0.09)=0.9\). If the next token is a closing parenthesis with probabilities \(0.2\) and \(0.8\) respectively, its mixture probability is \(0.1(0.2)+0.9(0.8)=0.74\). A naive half-and-half average gives \(0.50\) because it discards the evidence about source in the observed prefix.</p>
+<p>At this prefix write \(q_y=P(Y=y\mid X=x)\) for the true next-token law, and \(p_y\) for a proposed probability with \(p_y&gt;0\) wherever \(q_y&gt;0\). The increase in expected loss over using \(q\) is
+\[
+\sum_{y:q_y&gt;0}q_y(-\log p_y+\log q_y)=D_{\rm KL}(q\Vert p)\ge0.
+\]
+Equality holds at \(p=q\). A model that can fit each prefix freely would learn this conditional law. A finite network with shared weights \(\theta\) may have to trade accuracy at one prefix for accuracy at another.</p>
 
 <h3 id="duplicates-act-as-weights">Duplicates act as weights</h3>
 <p>If document \(i\) contributes \(n_i\) tokens, mean loss \(\ell_i\), and appears \(m_i\) times, the corpus objective is \(\sum_i m_i n_i\ell_i/\sum_i m_i n_i\). A frequently mirrored page can influence estimation as strongly as many independently authored pages. <strong>Deduplicating exact copies changes the objective.</strong> Grouping near-duplicates before splitting also reduces the chance that validation contains paraphrases of training examples. <a href="#source-data" aria-label="Source 1">[1]</a></p>
@@ -55,7 +60,7 @@ For \(a=0.8,m=5\), this is \(0.672\). An independently randomized split of rows 
 <ol class="note-exercises">
 <li id="exercise-weight-per-document">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-weight-per-document">Exercise 10.1.</a></strong> Two documents have 100 and 900 tokens, with mean losses 1 and 3. Compare equal-token and equal-document weighting. How many total copies of the first document produce equal document contributions under token weighting?</p>
-<details class="note-hint"><summary>Hint</summary><p>Look at the total token mass assigned to each distinct document.</p></details>
+<details class="note-hint"><summary>Hint</summary><p>Document \(i\) contributes \(m_i n_i\) scored tokens if its \(n_i\) targets appear in \(m_i\) copies. Normalize those counts to find the document weights.</p></details>
 <details><summary>Solution</summary><p>Choose a token uniformly from the 1,000 tokens. The probabilities of landing in the documents are \(100/1000\) and \(900/1000\), giving mean loss \(0.1(1)+0.9(3)=2.8\). Choosing a document uniformly and averaging its token loss instead gives \(0.5(1)+0.5(3)=2\).</p>
 <p>With \(m\) total copies of the short document, its token share becomes \(100m/(100m+900)\). Setting that share equal to \(1/2\) yields \(100m=900\), hence \(m=9\): eight added copies. This equalizes objective weights while repeating exactly the same content.</p></details>
 </li>
