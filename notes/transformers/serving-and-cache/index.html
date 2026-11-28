@@ -13,6 +13,8 @@ note_chapter: 18
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Derive the size of a decoder’s key–value cache and distinguish first-token latency from the cost of generating additional tokens.</p>
 
+<p>A prompt of length \(T\) has already passed through the model, and one new token is appended. Is it necessary to recompute the first \(T\) rows? At fixed weights and with causal attention they have exactly the same inputs as before. The useful stored objects are the old <em>keys</em> and <em>values</em> at each layer. The next query is new and must still decide how to weight those old values.</p>
+
 <h3 id="why-the-old-rows-can-be-reused">Why the old rows can be reused</h3>
 <p>At layer \(\ell\) of a deterministic causal decoder, appending token \(T+1\) leaves the representations of the prefix \(1{:}T\) unchanged. This follows by the causal induction in <a href="../causal-multi-head-attention/#exercise-causal-induction">chapter 7</a>, with fixed weights and consistent position IDs. Store each old key and value. For a newly constructed query \(q\), one head computes
 \[
@@ -20,6 +22,16 @@ o_{T+1}=\frac{\sum_{j=1}^{T+1}e^{q^\top k_j/\sqrt{d_k}}v_j}
 {\sum_{j=1}^{T+1}e^{q^\top k_j/\sqrt{d_k}}}.
 \]
 Past queries are unnecessary for this new row. Its weights still depend on all accessible keys. A cache for one prefix cannot simply be reused for an edited prefix after the first differing position.</p>
+
+<h3 id="one-cached-step">One cached step, with actual rows</h3>
+<p>Take the miniature decoder on the prefix \(AB\). Its final prompt row has already supplied the probabilities for the first generated token. Suppose that token is \(B\). In the single layer the cached keys are two zero vectors and the values are \((1,0),(0,1)\). Compute the new row's query and key (both zero) and append its value \((0,1)\). All three accessible scores are now zero, so
+
+\[
+o_3=\tfrac13[(1,0)+(0,1)+(0,1)]=(1/3,2/3),\qquad h_3=o_3+(0,1)=(1/3,5/3).
+\]
+
+This agrees with rerunning <a href="../from-prompt-to-probabilities/#exercise-capacity-of-the-decoder">the entire \(ABB\) prefix</a>. We reused the first two keys and values, but none of the row-2 attention weights. Those weights sum over two positions, whereas row 3 has a new denominator over three. With nonzero score projections even the relative weighting of two old keys can change for the new query.</p>
+<p>Now append another token. At this point the cache contains three keys and three values per head. A fourth query compares against four keys including its own. For \(m\) emitted tokens the initial prompt computation supplies the first token's distribution, so only \(m-1\) additional decoder calls are needed to obtain the other \(m-1\) distributions when stopping at that horizon.</p>
 
 <div class="math-statement definition" id="kv-memory" data-result-number="18.1">
 <p><span class="statement-title"><a class="note-permalink" href="#kv-memory">Definition 18.1 (KV cache size for conventional attention).</a></span> For batch size \(B\), \(L\) layers, \(T\) cached tokens per sequence, \(H_{\rm kv}\) key–value heads, key and value widths both \(d_h\), and \(b\) bytes per scalar, the uncompressed payload is
@@ -45,7 +57,17 @@ The factor 2 counts keys and values. This excludes model weights, allocator over
 <li id="exercise-prefill-versus-decode">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-prefill-versus-decode">Exercise 18.1.</a></strong> Server A needs \(0.8\) s for the first token and \(0.02\) s per later token. Server B needs \(0.2\) s and \(0.04\) s respectively. At what response length do their completion times agree?</p>
 <details class="note-hint"><summary>Hint</summary><p>Equate the two affine functions of \(m-1\).</p></details>
-<details><summary>Solution</summary><p>Solving \(0.8+0.02(m-1)=0.2+0.04(m-1)\) gives \(m=31\). B wins for shorter responses, and A for longer ones. A speed claim needs the prompt and response length distribution as well as the metric.</p></details>
+<details><summary>Solution</summary><p>Write \(t_A=0.8+0.02(m-1)\) and \(t_B=0.2+0.04(m-1)\). The first-token difference is \(0.6\) seconds in B's favor, while each later token saves \(0.02\) seconds on A. Equality requires \(0.02(m-1)=0.6\), so \(m-1=30\) and \(m=31\). Both take \(1.4\) seconds there. A single-token response favors B, whereas for \(m=101\) the times are \(2.8\) and \(4.2\) seconds. The model assumes constant average subsequent-token times and excludes queueing variation.</p></details>
+</li>
+<li id="exercise-cache-budget">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-cache-budget">Exercise 18.2.</a></strong> One device has exactly 2 GiB available for cache payload after reserving space for everything else. Use the dimensions in example 18.2. How many equally long 4,096-token sequences fit? What if context length doubles and \(H_{\rm kv}\) halves simultaneously?</p>
+<details class="note-hint"><summary>Hint</summary><p>First find bytes per sequence, then inspect the product \(TH_{\rm kv}\).</p></details>
+<details><summary>Solution</summary><p>At one sequence the stated cache uses 512 MiB; 2 GiB is 2,048 MiB. The largest integer batch size is therefore 4. Doubling \(T\) and halving \(H_{\rm kv}\) leaves the product \(TH_{\rm kv}\) constant, so the ideal cache payload per sequence and this batch bound are unchanged. The number of query-to-position comparisons can still increase. Memory capacity alone gives no guarantee about latency.</p></details>
+</li>
+<li id="exercise-prefix-edit">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-prefix-edit">Exercise 18.3.</a></strong> Two requests start with \(A,B,A\) and \(A,B,B\). At which positions can their conventional per-layer keys and values safely be shared without examining numerical coincidences? What extra condition is needed if position IDs differ?</p>
+<details class="note-hint"><summary>Hint</summary><p>Use the causal dependency set of each cached row and find the common prefix.</p></details>
+<details><summary>Solution</summary><p>Positions 1 and 2 have the same histories in both requests. With the same deterministic model, attention mask and position convention, their states match layer by layer, so their keys and values can be reused. Position 3 has a different input and must be recomputed. If position IDs differ, identical text alone does not imply identical position-dependent cached keys. Reuse then requires a justified transformation or exact agreement in the effective position encoding.</p></details>
 </li>
 </ol>
 

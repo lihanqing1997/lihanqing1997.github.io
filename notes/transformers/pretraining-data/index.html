@@ -13,12 +13,14 @@ note_chapter: 10
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Write the objective induced by a pretraining corpus and quantify how sampling and duplication change what the model is rewarded for predicting.</p>
 
+<p>During <em>pretraining</em> the ordinary next token in a large text collection supplies the prediction target, as in chapter 2. Suppose two laboratories train the same decoder with the same optimizer and number of tokens, but one reads mostly prose and the other mostly code. Even with unlimited data they can be minimizing different population losses. To write down the experiment, imagine drawing one target token at random and keeping the prefix that preceded it. The source, prefix and target are all part of that draw.</p>
+
 <h3 id="sampling-distributions-are-modeling-decisions">Sampling distributions are modeling decisions</h3>
 <p>Let \(P_j\) be the distribution of a prefix–target pair from source \(j\), sampled at the token level. Define \(L_j(\theta)=\mathbb E_{P_j}[-\log p_\theta(Y\mid X)]\). Drawing a source with probabilities \(\alpha_j\) and then a pair from that source gives
 \[
 L_\alpha(\theta)=\sum_{j=1}^J\alpha_j L_j(\theta),\qquad \sum_j\alpha_j=1 .
 \]
-Filtering changes a component \(P_j\). Oversampling changes a mixture weight \(\alpha_j\). If sources have different risks, the validation ranking depends on the population over which the risk is averaged. A single lower training loss cannot identify which sources benefited. Document quality filtering, near-duplicate removal, and source mixtures are empirical design choices. <a href="#source-data" aria-label="Source 1">[1]</a> <a href="#source-gpt3" aria-label="Source 2">[2]</a></p>
+Filtering changes a component \(P_j\). Oversampling changes a mixture weight \(\alpha_j\). If sources have different risks, the validation ranking depends on the population over which the risk is averaged. The scalar training loss averages over sources. To see whether each source benefited, evaluate the source-specific losses separately. Document quality filtering, near-duplicate removal, and source mixtures are empirical design choices. <a href="#source-data" aria-label="Source 1">[1]</a> <a href="#source-gpt3" aria-label="Source 2">[2]</a></p>
 
 <div class="math-statement example" id="mixture-ranking" data-result-number="10.1">
 <p><span class="statement-title"><a class="note-permalink" href="#mixture-ranking">Worked example 10.1 (A ranking that reverses).</a></span> For prose and code, suppose held-out mean losses are \((1.0,2.0)\) for model A and \((1.2,1.4)\) for B. Let \(a\) be the prose share of target tokens. Then
@@ -27,6 +29,17 @@ L_A(a)=2-a,\qquad L_B(a)=1.4-0.2a,\qquad L_A-L_B=0.6-0.8a.
 \]
 A wins when \(a&gt;0.75\). At \(a=0.9\) the losses are \(1.10\) and \(1.22\). At \(a=0.5\) they are \(1.50\) and \(1.30\). Specifying the deployment mixture gives the comparison a target.</p>
 </div>
+
+<h3 id="source-given-prefix">Which conditional distribution does the mixture favor?</h3>
+<p>Let \(J\) be the source, \(X\) the prefix and \(Y\) the next token, all discrete here. If the predictor sees only \(X=x\), its ideal conditional distribution for log loss is the data conditional. To obtain that conditional, first update the mixture weights after seeing the prefix. For \(P(X=x)&gt;0\),
+
+\[
+w_j(x)=P(J=j\mid X=x)=\frac{\alpha_j P_j(X=x)}{\sum_i\alpha_iP_i(X=x)},\qquad
+P(Y=y\mid x)=\sum_j w_j(x)P_j(Y=y\mid x).
+\]
+
+Suppose prose and code each provide half the training tokens. A prefix occurs with probability \(0.01\) in prose and \(0.09\) in code. Among occurrences of that prefix the source weights are \((0.1,0.9)\). If the next token is a closing parenthesis with probabilities \(0.2\) and \(0.8\) respectively, its mixture probability is \(0.1(0.2)+0.9(0.8)=0.74\). A naive half-and-half average gives \(0.50\) because it discards the evidence about source in the observed prefix.</p>
+<p>To see why the log-loss target is this conditional, call the true law \(q\) and any proposed full-support distribution \(p\). Their expected loss difference at \(x\) is \(\sum_y q_y\log(q_y/p_y)\ge0\), the KL divergence. Thus a model with sufficient capacity and separate parameters for every prefix would fit \(q\). A finite shared network may also trade off approximation errors across sources.</p>
 
 <h3 id="duplicates-act-as-weights">Duplicates act as weights</h3>
 <p>If document \(i\) contributes \(n_i\) tokens, mean loss \(\ell_i\), and appears \(m_i\) times, the corpus objective is \(\sum_i m_i n_i\ell_i/\sum_i m_i n_i\). A frequently mirrored page can influence estimation as strongly as many independently authored pages. Deduplicating exact copies changes the objective. Grouping near-duplicates before splitting also reduces the chance that validation contains paraphrases of training examples. <a href="#source-data" aria-label="Source 1">[1]</a></p>
@@ -43,7 +56,18 @@ For \(a=0.8,m=5\), this is \(0.672\). An independently randomized split of rows 
 <li id="exercise-weight-per-document">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-weight-per-document">Exercise 10.1.</a></strong> Two documents have 100 and 900 tokens, with mean losses 1 and 3. Compare equal-token and equal-document weighting. How many total copies of the first document produce equal document contributions under token weighting?</p>
 <details class="note-hint"><summary>Hint</summary><p>Look at the total token mass assigned to each distinct document.</p></details>
-<details><summary>Solution</summary><p>The token-weighted loss is \((100+2700)/1000=2.8\). Equal-document weighting gives 2. Nine copies in total of the 100-token document contribute 900 tokens, matching the single 900-token document. Exact duplication induces that weight without supplying new independent content.</p></details>
+<details><summary>Solution</summary><p>Choose a token uniformly from the 1,000 tokens. The probabilities of landing in the documents are \(100/1000\) and \(900/1000\), giving mean loss \(0.1(1)+0.9(3)=2.8\). Choosing a document uniformly and averaging its token loss instead gives \(0.5(1)+0.5(3)=2\).</p>
+<p>With \(m\) total copies of the short document, its token share becomes \(100m/(100m+900)\). Setting that share equal to \(1/2\) yields \(100m=900\), hence \(m=9\): eight added copies. This equalizes objective weights while repeating exactly the same content.</p></details>
+</li>
+<li id="exercise-change-mixture">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-change-mixture">Exercise 10.2.</a></strong> In the prefix example, reduce the code share to \(1/4\). Compute the new posterior code share at that prefix and the new probability of a closing parenthesis. Which inputs to the calculation were held fixed?</p>
+<details class="note-hint"><summary>Hint</summary><p>Multiply each source share by its prefix probability before normalizing.</p></details>
+<details><summary>Solution</summary><p>The two joint masses are \(0.75(0.01)=0.0075\) for prose and \(0.25(0.09)=0.0225\) for code. The posterior code share is \(0.0225/0.03=0.75\). The closing probability becomes \(0.25(0.2)+0.75(0.8)=0.65\). Only the source proportions changed. The within-source prefix frequencies and target laws remained fixed, and the rarer code source still supplies most occurrences of this prefix.</p></details>
+</li>
+<li id="exercise-duplicate-split">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-duplicate-split">Exercise 10.3.</a></strong> Split copies independently, with training probability \(a=0.8\). For a family of two identical copies, find the probability the family appears on both sides. Given that a specified copy is in validation, find the probability its twin is in training. Why are the two answers different?</p>
+<details class="note-hint"><summary>Hint</summary><p>Enumerate the two possible orders of a split family. In the conditional question the side of one copy is already known.</p></details>
+<details><summary>Solution</summary><p>The disjoint orders (train, validation) and (validation, train) each have probability \(0.8(0.2)\), summing to \(0.32\). Conditioning on the specified copy being in validation leaves its twin's independent assignment untouched, so the conditional probability is \(0.8\). The first denominator includes all families, the second includes only cases in which the specified copy is evaluated. Assigning the family as one unit makes both kinds of cross-split leakage impossible for this pair.</p></details>
 </li>
 </ol>
 

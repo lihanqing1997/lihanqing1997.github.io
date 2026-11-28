@@ -22,6 +22,8 @@ note_chapter: 2
 <p><span class="statement-title"><a class="note-permalink" href="#merge-rule">Definition 2.1 (A byte-pair merge).</a></span> Start with elementary symbols. A learned ordered merge rule replaces adjacent occurrences of a particular pair \((a,b)\) with the symbol \(ab\). In a basic BPE training algorithm the next pair is chosen by its frequency in the current segmentation. At prediction time the learned rules and their ranks are fixed. Byte-level implementations start from bytes, often with additional pretokenization conventions. <a href="#source-bpe" aria-label="Source 1">[1]</a></p>
 </div>
 
+<p>Here is one way a merge rule can be learned. In a toy training corpus the word <code>low</code> occurs three times and <code>lot</code> twice. Count adjacent pairs inside each word, starting from single letters. The pair \((l,o)\) occurs \(3+2=5\) times, \((o,w)\) occurs 3 times, and \((o,t)\) occurs twice. Merging the most common pair saves one token on each of five occurrences. After forming <code>lo</code>, the new candidate pairs are \((lo,w)\) with count 3 and \((lo,t)\) with count 2. The example below follows an already chosen list of rules, which is what happens when a trained tokenizer reads new text.</p>
+
 <div class="math-statement example" id="toy-merges" data-result-number="2.2">
 <p><span class="statement-title"><a class="note-permalink" href="#toy-merges">Worked example 2.2 (One word at two resolutions).</a></span> Use characters as initial symbols and the ordered rules \((l,o)\mapsto lo\), \((lo,w)\mapsto low\), \((e,r)\mapsto er\). Then
 \[
@@ -32,10 +34,10 @@ If \(\mathrm{id}(low)=7\), \(\mathrm{id}(er)=9\), the network receives the integ
 
 <h3 id="the-shift-that-creates-supervision">How does a document supply its own training answers?</h3>
 <p>Keep the document <em>lower</em>. Put a special beginning token \(B\) before it and a special end token \(E\) after it. We now have a single observed sequence, \((B,7,9,E)\). Cover up everything after \(B\). What came next in the document? It was 7. Now uncover 7. The next observed token was 9. Uncover 9 and the next token was \(E\). Each revealed token supplies a categorical response for the prefix immediately before it.</p>
-<table><thead><tr><th>Prediction position</th><th>Input at that position</th><th>Entire prefix available</th><th>Observed next token (target)</th></tr></thead>
+<div class="note-table-scroll"><table><thead><tr><th>Prediction position</th><th>Input at that position</th><th>Entire prefix available</th><th>Observed next token (target)</th></tr></thead>
 <tbody><tr><td>1</td><td>\(B\)</td><td>\(B\)</td><td>7 (<code>low</code>)</td></tr>
 <tr><td>2</td><td>7</td><td>\(B,7\)</td><td>9 (<code>er</code>)</td></tr>
-<tr><td>3</td><td>9</td><td>\(B,7,9\)</td><td>\(E\) (end)</td></tr></tbody></table>
+<tr><td>3</td><td>9</td><td>\(B,7,9\)</td><td>\(E\) (end)</td></tr></tbody></table></div>
 <p>Read the input and target columns downward. The input is \((B,7,9)\) and the target is \((7,9,E)\). This one-position offset is the <em>shift</em>. During training each row receives the actual preceding tokens, even if the model guessed incorrectly on the previous row. This is called <em>teacher forcing</em>. During generation the next prefix contains the token the model actually generated.</p>
 <h3 id="reading-a-causal-mask">How can the model compute all three predictions together?</h3>
 <p>Token 9 has two jobs. It is the answer at position 2 and an input at position 3. To compute the rows together, we must let row 3 read token 9 while preventing row 2 from reading it. <em>Attention</em> lets one position use information from other positions. A <em>causal mask</em> specifies which positions it can use. Read across each row of this matrix, with columns in input order \((B,7,9)\). A 1 grants access and a 0 blocks it.</p>
@@ -47,9 +49,9 @@ C=\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}.
 <details><summary>Check yourself: if we replace 9 by a different token, which prediction stays the same?</summary><p>With fixed model parameters and the same prefix, the entire distribution at position 2 stays the same. Its score can change because we evaluate the probability of a different target. The distribution at position 3 can change because its prefix now contains the replacement.</p></details>
 <h3 id="which-positions-enter-the-average">Which positions enter the average?</h3>
 <p>Train on two documents, <em>lower</em> and <em>low</em>. With our tokenizer their marked sequences are \((B,7,9,E)\) and \((B,7,E)\). A batch is a group of examples processed together. To put both examples in one rectangular array, fill the shorter row’s empty slot with a placeholder \(P\), called <em>padding</em>.</p>
-<table><thead><tr><th>Document</th><th>Inputs</th><th>Shifted targets</th><th>Count this loss?</th></tr></thead><tbody>
+<div class="note-table-scroll"><table><thead><tr><th>Document</th><th>Inputs</th><th>Shifted targets</th><th>Count this loss?</th></tr></thead><tbody>
 <tr><td><em>lower</em></td><td>\((B,7,9)\)</td><td>\((7,9,E)\)</td><td>\((1,1,1)\)</td></tr>
-<tr><td><em>low</em></td><td>\((B,7,P)\)</td><td>\((7,E,P)\)</td><td>\((1,1,0)\)</td></tr></tbody></table>
+<tr><td><em>low</em></td><td>\((B,7,P)\)</td><td>\((7,E,P)\)</td><td>\((1,1,0)\)</td></tr></tbody></table></div>
 <p>We formed the input and target lists for each document first, then padded each list. The prediction of \(E\) after <code>low</code> counts because this document really ended there. The last slot in the second row contributes nothing. Let \(m_{it}\) be the entry in the last column for document \(i\), position \(t\). If \(y_{it}\) is its target, the mean negative log-likelihood per observed target is</p>
 \[
 \widehat L=-\frac{1}{M}\sum_{(i,t):\,m_{it}=1}\log p_\theta(y_{it}\mid x_{i,1:t}),
@@ -66,12 +68,25 @@ C=\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}.
 \mathrm{PPL}=2^{S/T},\qquad \text{bits per byte}=S/N.
 \]
 
+<p>In <a href="../learning-features/#decoder-readout-gradient">the two-token decoder calculation</a>, we will keep only two ordinary vocabulary entries. We will call ID 7 (\(\mathtt{low}\)) class \(A\) and ID 9 (\(\mathtt{er}\)) class \(B\), and ask for the next ordinary class after that pair. There \(B\) is a class label. The beginning marker used on this page is omitted from that reduced experiment. Conditioning on a two-choice vocabulary keeps every softmax small enough to compute by hand.</p>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-perplexity-units">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-perplexity-units">Exercise 2.1.</a></strong> Two tokenizers encode the same eight-byte string in two and four tokens. Suppose each model assigns its encoded string probability \(1/16\) along its canonical tokenization, using the same boundary convention. Compute per-token perplexity and bits per byte.</p>
 <details class="note-hint"><summary>Hint</summary><p>Perplexity is \(\exp(-\log p/T)\). Bits per byte divides the base-two negative log probability by the byte length.</p></details>
-<details><summary>Solution</summary><p>The probability of the observed token sequence is \(2^{-4}\) under either model, so each assigns it 4 bits of surprisal. Spread across two tokens that is 2 bits per token. Across four tokens it is 1. Exponentiating gives \(16^{1/2}=4\) and \(16^{1/4}=2\). Both scores give \(4/8=0.5\) bits per byte. The difference in per-token perplexity comes entirely from the unit of measurement.</p></details>
+<details><summary>Solution</summary><p>The scored sequence has probability \(p=1/16=2^{-4}\) under either model, so both incur total surprisal \(S=-\log_2 p=4\) bits. Model A made two token predictions and its average is \(4/2=2\) bits per token. Model B made four predictions and its average is \(4/4=1\) bit per token. Their perplexities are therefore \(2^2=4\) and \(2^1=2\).</p>
+<p>One possible allocation of conditional probabilities illustrates the result: \((1/4)^2=(1/2)^4=1/16\). The exercise fixes only the products, so the individual probabilities need not in fact be equal. The common byte denominator gives \(4/8=0.5\) bits per byte. A per-token comparison alone would suggest an advantage even though the two encoded sequences received identical likelihoods.</p></details>
+</li>
+<li id="exercise-padding-by-hand">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-padding-by-hand">Exercise 2.2.</a></strong> Use \(A\) for <code>low</code>, \(D\) for <code>er</code>, \(B\) for the start and \(E\) for the end. In a batch containing \(\,(B,A,D,E)\,\) and \(\,(B,A,E)\,\), suppose every scored target has probability \(1/2\), except \(D\) after \((B,A)\), which has probability \(1/4\). Compute mean loss in bits. Why can the same prefix be scored against two different targets?</p>
+<details class="note-hint"><summary>Hint</summary><p>Count the three targets in the first document and the two in the second. Score the observed target at each position.</p></details>
+<details><summary>Solution</summary><p>The first row contributes \(1+2+1=4\) bits, the second \(1+1=2\) bits. The denominator is the number of scored targets, \(3+2=5\), hence the mean is \(6/5=1.2\) bits. Both documents share \((B,A)\), so they receive the same predicted distribution at that position. One observes \(D\) and the other observes \(E\). A distribution can assign \(1/4\) to \(D\) and \(1/2\) to \(E\) simultaneously. The empty padding slot contributes to neither sum.</p></details>
+</li>
+<li id="exercise-packed-boundary">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-packed-boundary">Exercise 2.3.</a></strong> A training program packs \((B,A,E,\ B,D,E)\) and grades every adjacent pair under an ordinary causal mask. Which target would you remove, and which prediction would still be wrong as an independent-document experiment even after that removal?</p>
+<details class="note-hint"><summary>Hint</summary><p>Inspect the last token of the first document and the first input of the second separately.</p></details>
+<details><summary>Solution</summary><p>Shifting all six entries produces five targets \((A,E,B,D,E)\). Remove the third target, the second document's supplied start symbol. Four targets remain, matching two predictions per document when encoded separately. But at the second \(B\) the ordinary mask still permits access to the first three positions, so the network can calculate \(p(D\mid B,A,E,B)\) where the intended quantity is \(p(D\mid B)\). Block cross-document attention throughout the network and use the same within-document position convention as when processing each document alone. The two interventions control different arguments of the loss.</p></details>
 </li>
 </ol>
 

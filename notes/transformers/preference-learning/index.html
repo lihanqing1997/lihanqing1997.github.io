@@ -13,13 +13,15 @@ note_chapter: 14
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Derive the KL-regularized optimal response law and show how a pairwise preference can become a direct optimization loss.</p>
 
+<p>Suppose a rater sees one prompt and two complete candidate answers. They supply one bit of comparative information: which answer they prefer. There is no observed score on an absolute scale. We need a likelihood for that observation and a rule for turning better scores into a distribution over answers. In this chapter a <em>policy</em> is the model's conditional probability law for a response given the prompt. A <em>reference policy</em> is a frozen comparison distribution.</p>
+
 <h3 id="comparisons-as-data">Comparisons as data</h3>
 <p>For the same prompt \(x\), a rater prefers response \(y_w\) to \(y_l\). A Bradley–Terry model assigns
 \[
 P(y_a\succ y_b\mid x)=\sigma(r(x,y_a)-r(x,y_b)),\qquad
 \sigma(z)=(1+e^{-z})^{-1}.
 \]
-The log likelihood of an observed preference is \(\log\sigma(r_w-r_l)\). Adding any prompt-specific constant to every score preserves the comparison probabilities. In a typical RLHF pipeline, fit a reward model to such pairs and use it to train a policy while limiting movement from a reference policy. <a href="#source-sft" aria-label="Source 1">[1]</a></p>
+The log likelihood of an observed preference is \(\log\sigma(r_w-r_l)\). Adding any prompt-specific constant to every score preserves the comparison probabilities. In reinforcement learning from human feedback (RLHF), one common procedure fits a reward model to these comparisons, then uses its predicted rewards to train a policy while limiting movement from a reference policy. <a href="#source-sft" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement definition" id="regularized-policy" data-result-number="14.1">
 <p><span class="statement-title"><a class="note-permalink" href="#regularized-policy">Definition 14.1 (Reward with a reference penalty).</a></span> Fix \(x\), a finite response set, a full-support reference policy \(\rho\), bounded reward \(r_y\), and \(\beta&gt;0\). Maximize over response distributions \(\pi\)
@@ -38,7 +40,7 @@ Nonnegativity of KL and equality only at \(\pi=q\) give the unique optimum. Cons
 </div>
 
 <h3 id="eliminating-the-unknown-additive-constant">Eliminating the unknown additive constant</h3>
-<p>Substitute the optimal-policy reward expression into the preference model. The log normalizer cancels between responses. DPO uses a parameterized policy in the resulting contrast:
+<p>Substitute the optimal-policy reward expression into the preference model. The log normalizer cancels between responses. Direct preference optimization (DPO) substitutes the trainable policy directly into this contrast. For one observed preference, the formula is
 \[
 \Delta_\theta=\log\frac{\pi_\theta(y_w\mid x)}{\rho(y_w\mid x)}
 -\log\frac{\pi_\theta(y_l\mid x)}{\rho(y_l\mid x)},\qquad
@@ -50,12 +52,38 @@ Each sequence log probability is the sum of its autoregressive token log probabi
 <p><span class="statement-title"><a class="note-permalink" href="#preference-odds">Worked example 14.2 (The same preference under two references).</a></span> Take two answers, with \(\rho_w=\rho_l=0.5\), \(\pi_w=0.75,\pi_l=0.25,\beta=1\). The relative log odds are \(\log3\), predicting a preference probability \(3/4\) and loss \(-\log(3/4)\). If instead \(\rho=(0.75,0.25)=\pi\), both log ratios are zero and the implied probability is \(1/2\). The contrast measures a change in odds relative to the chosen reference.</p>
 </div>
 
+<h3 id="one-comparison-update">From one preference label to one policy update</h3>
+<p>Use the two answers to \(6\times7\) from <a href="../instruction-tuning/#score-the-response">chapter 13</a>. The rater prefers \(a=42\) to \(b=48\). With full response probabilities and a reference that assigns both answers \(1/2\), parameterize the policy by \(\pi(a)=\sigma(u)\), \(\pi(b)=1-\sigma(u)\). Set \(\beta=1\). Then the relative log-odds contrast is exactly \(\Delta=u\), since \(\log[\pi(a)/\pi(b)]=u\) and the reference log odds are zero. The observed preference loss becomes
+
+\[
+\ell(u)=-\log\sigma(u),\qquad \ell'(u)=\sigma(u)-1.
+\]
+
+At \(u=0\), one descent step of size \(0.4\) gives \(u'=0.2\) and \(\pi'(a)\simeq0.550\). This calculation exhibits a policy change from a comparative label without first fitting a separate scalar reward to each answer.</p>
+<p>The agreement of this formula with binary imitation here depends on two available responses, equal reference probabilities and \(\beta=1\). With a third candidate \(c\), a single \(a\) versus \(b\) comparison constrains their relative odds. One can redistribute total mass between the pair and \(c\) without changing those odds. A demonstration of \(a\) scores its absolute probability \(\pi(a)\) and can distinguish those alternatives.</p>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-reward-temperature">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-reward-temperature">Exercise 14.1.</a></strong> For equal reference probabilities and \(r_w-r_l=\log4\), find the optimal policy odds and the winning response probability for \(\beta=1\) and \(\beta=2\).</p>
 <details class="note-hint"><summary>Hint</summary><p>Form the ratio of the two Gibbs probabilities so the partition function cancels.</p></details>
-<details><summary>Solution</summary><p>The odds equal \(\exp((r_w-r_l)/\beta)\). At \(\beta=1\) they are \(4:1\), giving \(4/5\). At \(\beta=2\) they are \(2:1\), giving \(2/3\). A larger penalty keeps the odds closer to those of the reference.</p></details>
+<details><summary>Solution</summary><p>At the optimum the normalizer is common to both responses, so
+
+\[
+\frac{\pi^*_w}{\pi^*_l}=\frac{\rho_w}{\rho_l}\frac{e^{r_w/\beta}}{e^{r_l/\beta}}=e^{(\log4)/\beta}.
+\]
+
+For \(\beta=1\) the odds are 4 and \(\pi_w^*=4/(1+4)=0.8\). For \(\beta=2\) the odds are \(\sqrt4=2\), giving \(2/3\). The calculation of a probability from odds assumes these are the only two responses. As \(\beta\) increases without bound the optimal policy returns to the equal reference probabilities.</p></details>
+</li>
+<li id="exercise-reference-shift">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-reference-shift">Exercise 14.2.</a></strong> A reference assigns probabilities \((0.8,0.2)\) to \((a,b)\), and \(a\) wins the observed comparison. At a current policy \((0.8,0.2)\) with \(\beta=2\), find the implied preference probability. Find the policy odds needed to move that probability to \(0.8\).</p>
+<details class="note-hint"><summary>Hint</summary><p>The logistic argument is \(\beta\) times the difference between policy and reference log odds.</p></details>
+<details><summary>Solution</summary><p>Initially the log odds difference is \(\log4-\log4=0\), giving preference probability \(1/2\). A preference probability \(0.8\) has log odds \(\log4\). Thus \(2(\log O_\pi-\log4)=\log4\), or \(O_\pi=4\sqrt4=8\). This corresponds to \(\pi(a)=8/9\) on the two-answer space. The predicted rater probability and the model's generation probability live in different sample spaces.</p></details>
+</li>
+<li id="exercise-uncompared-response">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-uncompared-response">Exercise 14.3.</a></strong> Use three answers and a uniform reference. Two policies give \((a,b,c)\) probabilities \((0.6,0.2,0.2)\) and \((0.3,0.1,0.6)\). Compare their DPO losses for the preference \(a\succ b\) at \(\beta=1\) and their SFT losses for the demonstration \(a\).</p>
+<details class="note-hint"><summary>Hint</summary><p>First form the two \(a:b\) odds. Then inspect the separate masses on \(a\).</p></details>
+<details><summary>Solution</summary><p>Both odds are 3, so both preference probabilities are \(\sigma(\log3)=3/4\) and both comparison losses are \(\log(4/3)\). The demonstration losses are \(-\log0.6\) and \(-\log0.3\), differing by \(\log2\). The third response gets much more mass in the second policy. Additional comparisons involving \(c\) or demonstrations can supply information missing from the single pair.</p></details>
 </li>
 </ol>
 

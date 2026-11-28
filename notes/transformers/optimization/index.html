@@ -11,10 +11,22 @@ note_kind: chapter
 note_chapter: 4
 ---
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Compute one optimizer step and distinguish a change in the training objective from uncertainty in a validation score.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Calculate a parameter update, combine token gradients across batches, and interpret a change in validation loss.</p>
+
+<p>A gradient describes a local slope at the current parameters. An <em>optimizer</em> turns that slope and possibly a history of slopes into the next parameter value. We need to specify both the examples used to estimate the slope and the rule used to move. A <em>minibatch</em> is the subset processed for a single update. A <em>microbatch</em> is a smaller part processed separately, for instance to fit in memory.</p>
 
 <h3 id="from-one-document-to-a-minibatch">From one document to a minibatch</h3>
 <p>Let \(s_i(\theta)\) be the sum of negative token log likelihoods in document \(i\), with \(n_i\) real targets. For a batch \(B\), optimizing the average over tokens gives \(g=\sum_{i\in B}\nabla s_i/\sum_{i\in B}n_i\). If two devices process 40 and 120 targets and return token-average gradients \(g_1,g_2\), the combined gradient is \((g_1+3g_2)/4\). Giving both devices equal weight silently changes the objective if their target counts differ.</p>
+
+<h3 id="decoder-first-step">Taking one step on the decoder bias</h3>
+<p>Continue the <a href="../learning-features/#decoder-readout-gradient">two-class readout</a>. The frozen features and weights supply initial odds \(2:1\) for \(B\). After adding a bias \(c_B\), its probability and the loss on the target \(B\) become
+
+\[
+p_B(c_B)=\frac{2e^{c_B}}{1+2e^{c_B}},\qquad \ell(c_B)=\log(1+2e^{c_B})-\log 2-c_B.
+\]
+
+The gradient at zero is \(-1/3\). Plain gradient descent with learning rate \(\eta=0.3\) yields \(c_B^{(1)}=0-0.3(-1/3)=0.1\). The new probability is about \(0.6885\), up from \(2/3\), and the loss falls from about \(0.4055\) to \(0.3732\) nats. This update used one example and varied a single scalar. You can reproduce it in <a href="../from-prompt-to-probabilities/#trace-decoder">the decoder calculation</a>. Changing a shared bias also changes the predictions on other prefixes, whose targets might differ.</p>
+<p>In many dimensions the gradients can alternate sign or have very different scales. Adam uses two running averages to adjust its step. For a constant mean gradient \(g\), initializing the first average at zero gives \(\mathbb E[m_t]=(1-\beta_1)\sum_{s=1}^t\beta_1^{t-s}g=(1-\beta_1^t)g\). This explains the first bias correction below. The same sum applies to the raw second moment under a constant expected squared gradient.</p>
 
 <div class="math-statement definition" id="adamw-step" data-result-number="4.1">
 <p><span class="statement-title"><a class="note-permalink" href="#adamw-step">Definition 4.1 (AdamW update).</a></span> Let \(g_t\) be a gradient of the data loss, with \(m_0=v_0=0\), \(0\le\beta_1,\beta_2&lt;1\), and \(\epsilon&gt;0\). Products, square roots, and division below act coordinatewise:
@@ -26,7 +38,7 @@ v_t&amp;=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\\
 \theta_t&amp;=(1-\eta_t\lambda)\theta_{t-1}-\eta_t\hat m_t/(\sqrt{\hat v_t}+\epsilon).
 \end{aligned}
 \]
-Momentum averages gradients. The second moment changes the units of a step in each coordinate. AdamW applies weight decay separately from that rescaling. <a href="#source-adam" aria-label="Source 1">[1]</a> <a href="#source-adamw" aria-label="Source 2">[2]</a></p>
+AdamW combines adaptive moment estimates with decoupled weight decay. The learning rate \(\eta_t\) sets the step scale, \(\lambda\) controls shrinkage, and \(\epsilon\) keeps division well defined when a second moment is small. The first moment averages signed gradients. The second moment changes the units of a step in each coordinate. AdamW applies weight decay separately from that rescaling. <a href="#source-adam" aria-label="Source 1">[1]</a> <a href="#source-adamw" aria-label="Source 2">[2]</a></p>
 </div>
 
 <div class="math-statement example" id="first-update" data-result-number="4.2">
@@ -41,7 +53,18 @@ Momentum averages gradients. The second moment changes the units of a step in ea
 <li id="exercise-averaging-batches">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-averaging-batches">Exercise 4.1.</a></strong> One microbatch has 2 targets with average gradient 3. Another has 6 targets with average gradient 1. Find the gradient for the combined batch and explain how to accumulate it with one optimizer update.</p>
 <details class="note-hint"><summary>Hint</summary><p>Recover the sum over real targets in each microbatch.</p></details>
-<details><summary>Solution</summary><p>The summed gradient is \(2(3)+6(1)=12\); division by 8 gives \(1.5\). Backpropagate the two sum losses scaled by \(1/8\), accumulate their gradients, and update once. Taking two AdamW steps would change the parameters and moment estimates between the microbatches.</p></details>
+<details><summary>Solution</summary><p>Hold \(\theta\) at the same value for both microbatches. Recover the two gradient sums, \(2\cdot3=6\) and \(6\cdot1=6\). The full token-average gradient is \((6+6)/(2+6)=1.5\). Averaging the two reported means instead would give \((3+1)/2=2\), giving each of the two targets in the first group three times the weight of a target in the second.</p>
+<p>Accumulate \(\nabla s_1/8\) and \(\nabla s_2/8\), then call the optimizer once. An update after the first microbatch evaluates the second gradient at new weights. For AdamW it also advances both running moments twice.</p></details>
+</li>
+<li id="exercise-bias-correction">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-bias-correction">Exercise 4.2.</a></strong> Take one scalar with \(\theta_0=2\), \(g_1=4\), \(\beta_1=0.9\), \(\beta_2=0.99\), \(\lambda=0.1\) and \(\eta=0.01\). Compute the first AdamW update ignoring \(\epsilon\) here. What if \(g_1\) is multiplied by 10?</p>
+<details class="note-hint"><summary>Hint</summary><p>Separate uncorrected moments, bias correction, the adaptive step and the decay term.</p></details>
+<details><summary>Solution</summary><p>The raw moments are \(m_1=0.4\) and \(v_1=0.16\). Divide by \(0.1\) and \(0.01\) respectively to get \(\hat m_1=4\), \(\hat v_1=16\). The new value is \((1-0.001)2-0.01(4/\sqrt{16})=1.988\). Scaling the gradient by 10 multiplies the numerator and the square root by 10, so the data step is again \(-0.01\) under the stated approximation. In later iterations the ratio depends on the history of gradients.</p></details>
+</li>
+<li id="exercise-validation-probability">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-validation-probability">Exercise 4.3.</a></strong> A validation set contains one binary prediction with observed class \(B\). Two checkpoints assign \(B\) probabilities \(0.6\) and \(0.8\). Compute their accuracy, their losses, and the improvement on the probability scale.</p>
+<details class="note-hint"><summary>Hint</summary><p>Accuracy checks which class ranks first. Negative log-likelihood uses the actual probability of the observation.</p></details>
+<details><summary>Solution</summary><p>In both cases \(B\) is the more probable class, so each accuracy is 1. The losses are \(-\log0.6\simeq0.511\) and \(-\log0.8\simeq0.223\) nats. Exponentiating their difference gives \(e^{0.511-0.223}\simeq1.33\), the ratio \(0.8/0.6\). On a single item this says exactly how its probability changed. Generalizing to unseen documents requires a validation sample that represents those documents.</p></details>
 </li>
 </ol>
 

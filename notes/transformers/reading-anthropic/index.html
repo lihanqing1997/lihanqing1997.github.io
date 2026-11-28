@@ -13,8 +13,10 @@ note_chapter: 22
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish learning from AI feedback from changes to the software running Claude, and design a comparison that measures each contribution.</p>
 
+<p>An AI judge can be used while building a training dataset, as a learned reward during optimization, or as an evaluator after training. These uses create different statistical dependencies. In Figure 1 of the Constitutional AI paper, follow a single prompt through supervised revision and then follow one pair of answers through the feedback phase. In the Claude system-card example later on this page, follow a test task through repeated runs instead. <a href="#source-cai">[1]</a> <a href="#source-claude4">[4]</a></p>
+
 <h3 id="how-a-written-principle-becomes-a-learning-signal">How a written principle becomes a learning signal</h3>
-<p>The Constitutional AI paper describes an experiment with two phases. First sample an initial response \(y_0\) for prompt \(x\), generate a critique using a principle \(c\), and generate a revision \(y_1\). Supervised fine-tuning uses revised answers as targets. Second, obtain AI comparisons between pairs of candidate responses, fit a preference model, and use its signal in RL. This is a documented experimental method. When reading a later Claude card, look for that release’s own description of its post-training procedure. <a href="#source-cai" aria-label="Source 1">[1]</a> <a href="#source-cards" aria-label="Source 3">[3]</a></p>
+<p>The Constitutional AI paper describes an experiment with two phases. First sample an initial response \(y_0\) for prompt \(x\), generate a critique using a principle \(c\), and generate a revision \(y_1\). Supervised fine-tuning uses revised answers as targets. Second, obtain AI comparisons between pairs of candidate responses, fit a preference model, and use its predicted preferences as a reward for reinforcement learning. The policy then samples responses and updates their probabilities using that reward, as in chapter 15. When reading a later Claude card, look for that release’s own description of its post-training procedure. <a href="#source-cai" aria-label="Source 1">[1]</a> <a href="#source-cards" aria-label="Source 3">[3]</a></p>
 
 <div class="math-statement definition" id="revision-distribution" data-result-number="22.1">
 <p><span class="statement-title"><a class="note-permalink" href="#revision-distribution">Definition 22.1 (A conditional view of supervised revision).</a></span> For fixed \(x,c\), let \(q_0(y_0\mid x)\) generate an initial answer, \(k(u\mid x,y_0,c)\) a critique, and \(s(y_1\mid x,y_0,u,c)\) a revision. The induced distribution of targets is
@@ -23,6 +25,8 @@ q_{\rm rev}(y_1\mid x,c)=\sum_{y_0,u}q_0(y_0\mid x)\,k(u\mid x,y_0,c)\,s(y_1\mid
 \]
 Sampling a revision approximates training on this distribution. In the preference phase, a label chooses between two candidates. A comparison therefore conveys relative information even when neither answer is supplied as the demonstration to imitate.</p>
 </div>
+
+<p>What information does drawing a critique add? In a two-type illustration, 30% of initial answers contain an error. Suppose revision corrects 80% of erroneous answers and introduces an error in 5% of initially correct ones. Marginalizing over the unobserved initial answer gives a revised error rate \(0.30(1-0.80)+0.70(0.05)=0.095\). Keeping only the revision as an SFT target gives the student an example of the resulting answer. A binary preference label between the original and revision would instead tell it which was favored; it would not identify a target token at every position. The two rates here are illustrative. In the paper's RL stage, AI comparisons for harmlessness and human comparisons for helpfulness inform a preference model. <a href="#source-cai">[1]</a></p>
 
 <h3 id="where-a-product-intervention-lives">Where a product intervention lives</h3>
 <p>Anthropic’s April 2026 Managed Agents account describes the session history, the loop that calls Claude and routes tool requests, and the environment in which actions execute. In the authors’ example, the software inserted context resets to address a behavior observed in one model, and they reconsidered the resets with a different model. This suggests a directly testable interaction between a model and its operating software. <a href="#source-agents" aria-label="Source 2">[2]</a></p>
@@ -37,22 +41,41 @@ The new controller helps by 10 points with the older checkpoint and 2 with the n
 </div>
 
 <h3 id="read-a-system-card-at-the-level-of-its-protocol">Read a system card at the level of its protocol</h3>
-<p>Choose a result in Anthropic’s November 2026 Fable 5.2 and Mythos 5.2 system card. Record the specific checkpoint, tasks, tool permissions, stopping conditions, and grading method the card discloses. If any is unspecified, mark it as unknown. For long tasks, also ask how a timeout counts. Dropping timed-out trials changes \(P(\mathrm{success})\) to \(P(\mathrm{success}\mid\mathrm{finished})\). These answer different deployment questions. <a href="#source-cards" aria-label="Source 3">[3]</a></p>
+<p>In §7.3.1 of the Claude 4 system card, the authors selected 42 SWE-bench Verified tasks estimated to require over an hour of human software-engineering work. A grader checks a proposed solution. The criterion in this evaluation is an average pass rate strictly above 50% over ten runs. Before calculating, identify the denominator of “16.6 tasks solved”: could a single run solve a fraction of one task? <a href="#source-claude4">[4]</a></p>
+<p>Let \(C_{ir}=1\) when run \(r\) solves task \(i\). The average count per run is \(10^{-1}\sum_r\sum_i C_{ir}\) and the rate divides this by 42. For Opus 4 the reported average count is 16.6, giving \(16.6/42\simeq39.5\%\). For Sonnet 4 it is 15.4, giving \(36.7\%\). The observed difference is \(1.2/42\simeq2.86\) percentage points. Both means fall below the stated threshold. The denominator defines a selected hard subset; applying these rates to all software tasks would require information about task selection. The 42 task-level paired differences would also be needed for a paired task-sampling standard error. <a href="#source-claude4">[4]</a></p>
+<p>For a second reading, apply the same calculation to a result in the November 2026 Fable 5.2 and Mythos 5.2 system card. Record its checkpoint, tasks, tools, stopping rule and grader. Check whether a timeout receives zero or is excluded. Excluding it changes \(P(\mathrm{success})\) to \(P(\mathrm{success}\mid\mathrm{finished})\) when success requires finishing. <a href="#source-cards">[3]</a></p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-judge-errors">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-judge-errors">Exercise 22.1.</a></strong> An automatic preference judge agrees with a human preference 90% of the time, with a symmetric error rate independent of which answer the human picks. Humans prefer A with probability \(p=0.7\). What proportion of AI labels favor A?</p>
 <details class="note-hint"><summary>Hint</summary><p>Condition on the human’s binary judgment.</p></details>
-<details><summary>Solution</summary><p>The rate is \(0.9p+0.1(1-p)=0.1+0.8p=0.66\). Under this symmetric model the signal is attenuated toward \(0.5\). With direction-dependent error, one agreement rate cannot recover both error probabilities or the true preference share.</p></details>
+<details><summary>Solution</summary><p>Let \(H\) be the human winner and \(J\) the judge's label. An AI vote for A can arise in two disjoint ways. A human chooses A and the judge agrees, with probability \(p(0.9)\), or the human chooses B and the judge reverses the choice, with probability \((1-p)(0.1)\). Hence
+
+\[
+P(J=A)=0.1+0.8p=0.66,\qquad P(J=A)-0.5=0.8(p-0.5).
+\]
+
+Human preferences are pulled toward an apparent tie. Inverting the formula gives \((0.66-0.1)/0.8=0.7\) only if the two conditional error rates really are both \(0.1\). Overall agreement alone cannot justify that inversion.</p></details>
+</li>
+<li id="exercise-claude-timeout">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-claude-timeout">Exercise 22.2.</a></strong> In a separate illustrative 100-task evaluation, a system finishes 80 tasks and solves 48. Another finishes all 100 and solves 55. Rank them by solve rate per attempted task and per finished task. What does this teach you to look up in a system card?</p>
+<details class="note-hint"><summary>Hint</summary><p>Use the same numerator for each system twice and change only the denominator.</p></details>
+<details><summary>Solution</summary><p>Across attempted tasks the rates are \(48/100=48\%\) and \(55/100=55\%\), favoring the second system. Among finished tasks they are \(48/80=60\%\) and \(55/100=55\%\), favoring the first. Completion selects a different set of tasks for each system. For deployment with a hard timeout, count a timeout as a failure if the user receives no solution. To interpret a reported rate, locate both the stop rule and the treatment of unfinished runs.</p></details>
+</li>
+<li id="exercise-judge-asymmetry">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-judge-asymmetry">Exercise 22.3.</a></strong> Suppose human preferences favor A 70% of the time and a judge agrees with humans on 90% of all comparisons. Can the AI preference share be determined from those two facts? Construct two different confusion tables using 100 comparisons.</p>
+<details class="note-hint"><summary>Hint</summary><p>Allocate all ten disagreements to human-A cases, then allocate them all to human-B cases.</p></details>
+<details><summary>Solution</summary><p>With 70 human-A and 30 human-B cases, let the judge reverse ten A cases and no B cases. There are 90 agreements and 60 AI-A votes. Now reverse no A cases and ten B cases. There are still 90 agreements but 80 AI-A votes. The symmetric-error solution of 66 AI-A votes in expectation makes an additional conditional assumption. Report the two directions of disagreement when using an automated judge to estimate a preference share.</p></details>
 </li>
 </ol>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
 <ol>
-<li id="source-cai"><a href="https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback">Bai et al. (2022), Constitutional AI, supervised and RL phases</a></li>
-<li id="source-agents"><a href="https://www.anthropic.com/engineering/managed-agents">Anthropic Engineering (April 2026), “Scaling Managed Agents,” sections on session, harness and sandbox</a></li>
+<li id="source-cai"><a href="https://arxiv.org/abs/2212.08073">Bai et al. (2022), Constitutional AI, §1.2 and Figure 1, supervised and RL phases</a></li>
+<li id="source-agents"><a href="https://www.anthropic.com/research/managed-agents">Anthropic Engineering (April 2026), “Scaling Managed Agents,” sections on session, harness and sandbox</a></li>
 <li id="source-cards"><a href="https://www.anthropic.com/system-cards">Anthropic, model system cards, including Fable 5.2 and Mythos 5.2 (November 2026)</a></li>
+<li id="source-claude4"><a href="https://assets.claude.com/6be99a52cb68eb70eb9572b4cafad13df32ed995.pdf#page=106">Anthropic (2025), Claude 4 system card, §7.3.1, selected SWE-bench Verified tasks and ten-run threshold</a></li>
 </ol>
 </section>

@@ -19,7 +19,7 @@ note_chapter: 8
 B=X+\operatorname{Attn}(\operatorname{Norm}_1(X)),\qquad
 Y=B+\operatorname{FF}(\operatorname{Norm}_2(B)).
 \]
-Each summand has shape \(T\times d\). Two different normalization modules can learn different scales. The original Transformer placed normalization after the residual sums. These equations specify the convention for this lesson. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
+Each summand has shape \(T\times d\). A residual connection adds the original input to a computed update, so both must have the same width. “Pre-normalized” means each branch receives a normalized row before computing its update. Two different normalization modules can learn different scales. The original Transformer placed normalization after the residual sums. These equations specify the convention for this lesson. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement definition" id="row-normalization" data-result-number="8.1">
 <p><span class="statement-title"><a class="note-permalink" href="#row-normalization">Definition 8.1 (RMS normalization).</a></span> For a row written as a column \(x\in\mathbb R^d\), scale coordinates \(g\in\mathbb R^d\), and \(\epsilon&gt;0\),
@@ -28,6 +28,16 @@ Each summand has shape \(T\times d\). Two different normalization modules can le
 \]
 Layer normalization also subtracts the row mean and divides by a centered standard deviation. Both operate over features at that position. For unit \(g\), ignoring \(\epsilon\), positive rescaling \(x\mapsto cx\) leaves the normalized row fixed. In a residual block the original \(x\) still travels on the skip connection. <a href="#source-rms" aria-label="Source 2">[2]</a></p>
 </div>
+
+<h3 id="decoder-skip">Where the last token survives the averaging</h3>
+<p>Return to \(AB\) with one head and identity value and output projections from <a href="../one-attention-head/#decoder-prefix-mean">chapter 6</a>. For the small decoder use the identity for both normalization maps and zero for the feed-forward branch. This is a choice of simplified model. The pre-normalized equation above describes the more general block. Its two rows now give
+
+\[
+X=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix},\qquad O=\begin{pmatrix}1&amp;0\\1/2&amp;1/2\end{pmatrix},\qquad
+H=X+O=\begin{pmatrix}2&amp;0\\1/2&amp;3/2\end{pmatrix}.
+\]
+
+The last row contains two contributions: \((0,1)\) records which token is current and \((1/2,1/2)\) records context. For \(BA\), the average over the last row's accessible tokens is again \((1/2,1/2)\), but the residual adds \((1,0)\), giving \((3/2,1/2)\). This explains why the small decoder distinguishes these two orders even without explicit position vectors. It also suggests a limitation: rearranging earlier tokens while keeping the final token and prefix counts fixed leaves this particular last row unchanged.</p>
 
 <h3 id="why-add-the-input-back">Why add the input back?</h3>
 <p>For a map \(y=x+F(x)\), the Jacobian is \(I+J_F(x)\). If an upstream loss supplies gradient \(v\), the incoming gradient is \(v+J_F(x)^\top v\). There is a direct path even when the derivative through \(F\) is small. The two terms can also cancel, so the identity alone gives no uniform lower bound on the gradient norm. If a block learns a small correction, it preserves most of its input while permitting later blocks to refine it.</p>
@@ -44,12 +54,31 @@ A gated alternative uses \([\operatorname{SiLU}(bW_g)\odot(bW_u)]W_d\), where \(
 <p><span class="statement-title"><a class="note-permalink" href="#numerical-residual">Worked example 8.2 (One complete row after attention).</a></span> Let the input be \(x=(1,0)\) and the attention branch return \((0,1)\). Thus \(b=(1,1)\). For hand arithmetic take \(\epsilon=0,g=(1,1)\) on this nonzero row and zero biases. Then \(\operatorname{RMSNorm}(b)=(1,1)\). Choose \(W_1=(1,1)^\top,\ W_2=(1,-1)\) and a ReLU. The hidden scalar is 2, the feed-forward update is \((2,-2)\), and the block returns \((3,-1)\). The second coordinate can decrease even though the intermediate activation was positive.</p>
 </div>
 
+<h3 id="normalization-and-the-skip">Which branch sees the size of a vector?</h3>
+<p>To isolate normalization, take the residual map \(y=x+\mathrm{RMSNorm}(x)\) on a nonzero row, with unit gain and \(\epsilon=0\) for this calculation. For \(x=(3,4)\) the root mean square is \(5/\sqrt2\), so the update is \((3\sqrt2/5,4\sqrt2/5)\). If the input becomes \(2x\), both its numerator and its root mean square double. The update stays the same, while the residual contribution doubles:
+
+\[
+y(2x)-y(x)=2x+\mathrm{RMSNorm}(x)-[x+\mathrm{RMSNorm}(x)]=x.
+\]
+
+Thus scale information can travel through the block even when a branch uses only relative feature magnitudes. At finite \(\epsilon\) the invariance of that branch is approximate. The same calculation uses different numbers for LayerNorm because it first subtracts the feature mean.</p>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-feed-forward-count">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-feed-forward-count">Exercise 8.1.</a></strong> For a bias-free block with \(d=8,m=24\), count the parameters in the two-matrix feed-forward network and in the three-matrix gated alternative. What dimension is the same in both outputs?</p>
 <details class="note-hint"><summary>Hint</summary><p>Count entries in each projection matrix.</p></details>
-<details><summary>Solution</summary><p>The two-matrix network uses \(2dm=384\). The gated network uses \(3dm=576\) at the same hidden width. Both return an 8-vector at each position. Comparing parameter counts across actual models also requires their chosen hidden widths.</p></details>
+<details><summary>Solution</summary><p>In the plain network the first projection maps 8 features to 24, using \(8\cdot24=192\) weights. The second maps 24 back to 8, using another 192. The total is 384. In the gated network both the gate and the up projection map 8 to 24. Multiplying their outputs coordinatewise leaves 24 entries. The down projection again uses 192 weights, so the total is \(3\cdot192=576\). The projections share the same output width 8, a requirement for adding the original residual row. Equal output widths do not force equal parameter counts.</p></details>
+</li>
+<li id="exercise-residual-symmetry">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-residual-symmetry">Exercise 8.2.</a></strong> In the running decoder on \(AB\) and \(BA\), temporarily remove the skip connection. Use the same readout columns \((\log2,0)^\top,(0,\log2)^\top\). What happens to both next-token distributions?</p>
+<details class="note-hint"><summary>Hint</summary><p>Calculate the last-row average first. Check the two logits before normalizing.</p></details>
+<details><summary>Solution</summary><p>The average of \((1,0)\) and \((0,1)\) is \((1/2,1/2)\) for either order. Both logits are \((\log2)/2\), and each class receives mass \(\sqrt2\). Dividing by \(2\sqrt2\) gives probabilities \((1/2,1/2)\) for both prefixes. Restoring the skip introduces the current token, causing opposite preferences on \(AB\) and \(BA\). This calculation relies on a single uniformly weighted head and the stated choices of parameters.</p></details>
+</li>
+<li id="exercise-residual-derivative">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-residual-derivative">Exercise 8.3.</a></strong> In one dimension set \(y=x+ax\) and \(\ell=y^2/2\). Compute \(\partial\ell/\partial x\). What happens for \(a=0\), \(a=-1\) and \(a=-2\)?</p>
+<details class="note-hint"><summary>Hint</summary><p>Compute the two factors \(\partial\ell/\partial y\) and \(\partial y/\partial x\) separately.</p></details>
+<details><summary>Solution</summary><p>Since \(y=(1+a)x\), the upstream derivative is \(y\) and the local derivative is \(1+a\). Thus \(\partial_x\ell=y(1+a)=(1+a)^2x\). At \(a=0\) the gradient is \(x\). At \(a=-1\) cancellation makes the output and gradient both zero. At \(a=-2\) the output reverses sign but its derivative also reverses sign, giving gradient \(x\) again. An identity path permits signal flow, yet it cannot guarantee a positive lower bound for the total derivative.</p></details>
 </li>
 </ol>
 

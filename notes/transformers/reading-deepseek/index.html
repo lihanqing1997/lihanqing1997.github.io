@@ -13,12 +13,14 @@ note_chapter: 23
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Reconcile total and active parameter counts, interpret a reported training cost, and trace the distinct pipelines for R1-Zero, R1, and distilled students.</p>
 
+<p>Read two primary sources side by side. In the V3 report ask which quantities are paid once per stored model, once per processed token, and once per cached position. In the R1 report ask what feedback is observed during training and how a final answer is chosen at evaluation. The papers share a base-model lineage, but their headline numbers measure different experiments. <a href="#source-v3">[1]</a> <a href="#source-r1">[2]</a></p>
+
 <h3 id="v3-answers-an-architecture-and-systems-question">V3 answers an architecture and systems question</h3>
-<p>DeepSeek-V3 reports 671 billion parameters, with 37 billion activated for a token. Its sparse expert layers route tokens to subsets of the available expert weights. It also uses multi-head latent attention to reduce the representation retained for previous tokens. Expert routing controls which feed-forward parameters are applied. Attention caching controls which past-token states are stored for future queries. These address different costs. <a href="#source-v3" aria-label="Source 1">[1]</a></p>
+<p>DeepSeek-V3 reports 671 billion parameters, with 37 billion activated for a token. Its sparse expert layers route tokens to subsets of the available expert weights. It also uses multi-head latent attention (MLA) to reduce the representation retained for previous tokens. Expert routing controls which feed-forward parameters are applied. Attention caching controls which past-token states are stored for future queries. These address different costs. <a href="#source-v3" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement example" id="v3-resources" data-result-number="23.1">
 <p><span class="statement-title"><a class="note-permalink" href="#v3-resources">Worked example 23.1 (Two denominators for resource claims).</a></span> The activated fraction from the reported counts is \(37/671\simeq5.51\%\). In a hypothetical uncompressed two-byte-per-parameter representation, all weights occupy about \(671\times10^9\times2=1.342\) TB in decimal units, independent of which experts one token visits. This calculation omits caches and other allocations. The fraction \(5.51\%\) gives neither a measured latency ratio nor a proportional reduction in end-to-end cost.</p>
-<p>The V3 report also gives 2.788 million H800 GPU-hours for its official training run. At the authors’ assumed rental rate of two US dollars per GPU-hour, the arithmetic is \(2.788\times10^6\cdot2=5.576\times10^6\) US dollars. The report excludes prior research and ablation experiments from this calculation. Reproducing the arithmetic and identifying the cost boundary are separate parts of reading the result. <a href="#source-v3" aria-label="Source 1">[1]</a></p>
+<p>Reconstruct Table 1 of the V3 report. The entries are in thousands of H800 GPU-hours: 2,664 for pretraining, 119 for context extension and 5 for post-training. Adding gives \((2664+119+5)\cdot1000=2{,}788{,}000\) GPU-hours. An H800 is the model of graphics processing unit (GPU) used for the reported run. A GPU-hour is one such processor operating for one hour, so this quantity alone does not specify how long the wall clock ran. At the authors' assumed rental price of two US dollars per GPU-hour, the implied amount is 5.576 million US dollars. This applies to the official V3 training stages. The authors exclude earlier research and ablations. Pricing the R1 pipeline from this table would require additional measurements. <a href="#source-v3">[1]</a></p>
 </div>
 
 <h3 id="how-a-low-dimensional-cache-can-serve-many-heads">How a low-dimensional cache can serve many heads</h3>
@@ -29,12 +31,24 @@ q_{jt}^\top k_{js}=\big((U_j^K)^\top q_{jt}\big)^\top c_s,\qquad
 \]
 The first identity moves the key up-projection onto the query. The second moves the value up-projection outside the weighted sum. Both permit reuse of \(c_s\) across heads. A conventional content cache with \(H\) heads of width \(d_h\) would store \(2Hd_h\) scalars per past position. Here the shared content latent uses \(r\). V3 also handles rotary positional information with a distinct key component. Its full memory accounting includes that extra component, precision, layers, and batch size. <a href="#source-v3" aria-label="Source 1">[1]</a></p>
 
+<p>Use the dimensions in §4.2.1 and the cache construction in §2.1.1 to make a storage prediction. In the main decoder, 512 content coordinates plus 64 positional-key coordinates give 576 cached scalars per position per layer. The separate query compression dimension 1,536 belongs to the current query computation. With 61 layers and a hypothetical two-byte cache, the payload for one additional position in one sequence is
+
+\[
+61(512+64)2=70{,}272\ \text{bytes}.
+\]
+
+The per-token unit makes it possible to scale this number to other batch sizes and prompt lengths. An actual implementation can change precision or layout and allocate additional buffers. This calculation and the 5.51% active-parameter fraction describe two different resources. <a href="#source-v3">[1]</a></p>
+
 <h3 id="r1-changes-the-way-a-pretrained-model-is-trained">R1 changes the way a pretrained model is trained</h3>
 <p>Both lines of work start from pretrained capability. In R1-Zero, DeepSeek applies reasoning-oriented RL directly to V3-Base without a preliminary supervised reasoning fine-tuning stage. For R1, the report describes supervised cold-start data, reasoning-focused RL, rejection sampling to construct further supervised data, and a final RL phase spanning additional tasks. In the supervised stage after rejection sampling the authors fine-tune V3-Base on the collected examples. Treating the entire diagram as a single uninterrupted sequence of gradient updates would miss that restart. <a href="#source-r1" aria-label="Source 2">[2]</a></p>
 
 <div class="note-table-scroll"><table class="note-comparison"><thead><tr><th>Procedure in the report</th><th>Observation furnishing a training signal</th><th>Question it helps answer</th></tr></thead><tbody><tr><td>R1-Zero reasoning RL</td><td>Rewards on sampled responses from the pretrained base</td><td>What behavior develops under outcome-based RL from that base?</td></tr><tr><td>R1 multi-stage pipeline</td><td>Demonstrations, verifiable outcomes, filtered samples, and additional preference signals</td><td>How does the released multi-stage model perform?</td></tr><tr><td>Distilled student</td><td>Token targets from selected teacher-generated responses</td><td>How much of this behavior can a smaller starting model acquire by supervised learning?</td></tr></tbody></table></div>
 
 <p>For an event \(A=\{\text{verifier accepts }Y\}\), the idealized distribution of retained responses is \(q(y\mid x,A)=q(y\mid x)\mathbf1_A(y)/P_q(A\mid x)\) when \(P_q(A\mid x)&gt;0\). Filtering changes the teacher distribution a student fits. A fallible verifier can retain fluent mistakes. Read the report’s descriptions of how samples are selected before interpreting a distillation result. <a href="#source-r1" aria-label="Source 2">[2]</a></p>
+
+<h3 id="training-or-more-samples">Two improvements on the same AIME problems</h3>
+<p>In the original R1 report, read Figure 2 together with Table 2. The R1-Zero trajectory goes from 15.6% to 71.0% pass@1 on AIME 2024. The figure estimates single-draw accuracy using repeated samples per problem. Table 2 reports 71.0% pass@1 and 86.7% consensus over 64 samples for R1-Zero. Which subtraction compares training checkpoints, and which compares answer rules on a fixed checkpoint? <a href="#source-r1">[2]</a></p>
+<p>Along the reported training trajectory the gain is \(71.0-15.6=55.4\) percentage points at the same type of score. For the final model, changing the answer rule gives \(86.7-71.0=15.7\) points. The first contrast concerns behavior across training. The second can arise with fixed model weights: draw many candidates, extract final answers, and vote. To assess whether consensus itself gains more after training, the missing cell is consensus on the starting checkpoint under the same protocol. To estimate a compute advantage one must also measure the lengths of the sampled outputs. The figure and table support the two descriptive contrasts without establishing that any one design choice caused the whole gain.</p>
 
 <h3 id="transfer-the-calculation-to-a-later-release">Transfer the calculation to a later release</h3>
 <p>The April 2026 V4 preview lists 1.6 trillion total and 49 billion active parameters for V4-Pro and describes changes for long-context inference. Its activated fraction is about \(49/1600=3.06\%\). The smaller fraction accompanies a larger active count than V3’s 37 billion. To compare long-context efficiency, ask for matched prompt lengths, cache precision, batch sizes, and measured latency or memory. <a href="#source-v4" aria-label="Source 4">[4]</a></p>
@@ -44,15 +58,32 @@ The first identity moves the key up-projection onto the query. The second moves 
 <li id="exercise-accepted-cost">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-accepted-cost">Exercise 23.1.</a></strong> A teacher can generate 200 candidate solutions per hour and an exact verifier accepts each with probability \(0.25\). If acceptance falls to \(0.10\) on a harder prompt distribution, what happens to expected generation time per accepted solution?</p>
 <details class="note-hint"><summary>Hint</summary><p>Start with candidates per accepted solution for independent trials.</p></details>
-<details><summary>Solution</summary><p>Expected candidates rise from \(1/0.25=4\) to \(1/0.10=10\). At constant throughput, expected generation time rises from \(4/200=0.02\) hours to \(10/200=0.05\) hours. The factor is \(2.5\). Verifier time, length-dependent throughput, and human filtering would require additional accounting.</p></details>
+<details><summary>Solution</summary><p>For i.i.d. candidate acceptance with probability \(p&gt;0\), let \(N\) count candidates up to and including the first acceptance. Then \(P(N&gt;k)=(1-p)^k\) and
+
+\[
+\mathbb E[N]=\sum_{k=0}^{\infty}(1-p)^k=1/p.
+\]
+
+At 200 candidates per hour this gives \(4/200=0.02\) hours (1.2 minutes) at \(p=0.25\) and \(10/200=0.05\) hours (3 minutes) at \(p=0.10\). The ratio is \(2.5\) under fixed throughput.</p>
+<p>If instead one first chooses a prompt with acceptance \(p_X\) and keeps sampling that same prompt until it passes, the expected number is \(\mathbb E[1/p_X]\) for positive rates. A mean rate of \(0.10\) across heterogeneous prompts alone does not determine that time. The experiment must specify whether each retry keeps or redraws the prompt.</p></details>
+</li>
+<li id="exercise-v3-latent-cache">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-v3-latent-cache">Exercise 23.2.</a></strong> At 4,096 positions in a single sequence, compute the ideal two-byte KV payload for the main V3 decoder under the latent-cache convention above. Which measured claim would require timing on real hardware?</p>
+<details class="note-hint"><summary>Hint</summary><p>Multiply the per-position bytes by the sequence length and divide by \(2^{20}\) for MiB.</p></details>
+<details><summary>Solution</summary><p>Each position requires \(61(576)(2)=70{,}272\) bytes across the 61 main layers. At 4,096 positions this is \(287{,}834{,}112\) bytes, or \(274.5\) MiB. Doubling the number of such sequences doubles the payload. To claim a speedup from this compression one would need elapsed times under matched hardware, batch size, prompt length, output length and precision. Byte counts capture neither reconstruction cost nor the achieved memory bandwidth.</p></details>
+</li>
+<li id="exercise-filtered-teacher">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-filtered-teacher">Exercise 23.3.</a></strong> A teacher is correct on 40% of attempts at one prompt. Its verifier accepts 90% of correct attempts and 10% of wrong ones. If accepted solutions become demonstration targets, what fraction of targets are wrong? What observation could estimate this fraction in practice?</p>
+<details class="note-hint"><summary>Hint</summary><p>Use the joint masses for “wrong and accepted” and “correct and accepted.”</p></details>
+<details><summary>Solution</summary><p>Per candidate the accepted-correct mass is \(0.4(0.9)=0.36\) and the accepted-wrong mass is \(0.6(0.1)=0.06\). Conditioning on acceptance gives \(P(\mathrm{wrong}\mid\mathrm{accepted})=0.06/0.42=1/7\). Training on retained outputs therefore exposes the student to some incorrect demonstrations even with high verifier sensitivity. To estimate their fraction, independently grade a random sample of retained solutions with a trustworthy answer key or expert review.</p></details>
 </li>
 </ol>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
 <ol>
-<li id="source-v3"><a href="https://arxiv.org/abs/2412.19437">DeepSeek-AI (2024), DeepSeek-V3 technical report, §§2–5 and Table 1</a></li>
-<li id="source-r1"><a href="https://arxiv.org/abs/2501.12948">DeepSeek-AI (2025), DeepSeek-R1, §§2.2–2.4</a></li>
+<li id="source-v3"><a href="https://arxiv.org/html/2412.19437v2">DeepSeek-AI (2024), DeepSeek-V3 technical report, §§2–5 and Table 1</a></li>
+<li id="source-r1"><a href="https://arxiv.org/html/2501.12948v1">DeepSeek-AI (2025), DeepSeek-R1 (original report), §§2.2–2.4, Figure 2 and Table 2</a></li>
 <li id="source-grpo"><a href="https://arxiv.org/abs/2402.03300">Shao et al. (2024), DeepSeekMath, §4 on group-relative policy optimization</a></li>
 <li id="source-v4"><a href="https://deepseek.com/en/news/v4-preview/">DeepSeek (April 2026), V4 preview, model sizes and long-context design</a></li>
 </ol>

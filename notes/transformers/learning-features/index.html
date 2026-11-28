@@ -13,17 +13,36 @@ note_chapter: 3
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Derive the gradient from a categorical loss back to a token embedding and follow one numerical update.</p>
 
+<p>In regression you specify the covariates and fit coefficients. Here one likelihood updates both the coefficients that read a feature and the earlier weights that constructed it. Consider a token that regularly precedes an unexpected outcome. How can its stored embedding change when the loss is measured at the output? Start with a single input vector, then trace the dependence of one scalar loss backward. All vectors on this page are columns.</p>
+
 <h3 id="building-a-feature-from-an-embedding">Building a feature from an embedding</h3>
-<p>Let \(e_i\in\mathbb R^d\) be the column vector looked up for token \(i\). A simple network constructs \(a=We_i+b\), \(h=\phi(a)\), and \(z=Uh+c\), where \(W\in\mathbb R^{m\times d}\) and \(U\in\mathbb R^{V\times m}\). The activation \(\phi\) acts separately on each coordinate. For \(\operatorname{ReLU}(a)=\max(a,0)\), use derivative zero at zero as a computational convention. Without a nonlinearity, the two linear maps compose to a single affine map. <a href="#source-book" aria-label="Source 1">[1]</a></p>
+<p>Let \(e_i\in\mathbb R^d\) be the column vector looked up for token \(i\). A simple network constructs \(a=We_i+b\), \(h=\phi(a)\), and \(z=Uh+c\), where \(W\in\mathbb R^{m\times d}\) and \(U\in\mathbb R^{V\times m}\). Here \(V\) is the number of vocabulary classes, \(d\) the embedding width, and \(m\) the number of hidden features. An <em>activation</em> is a scalar function applied to each coordinate of the linear score vector. A rectified linear unit (ReLU) keeps positive inputs and maps negative ones to zero. For \(\operatorname{ReLU}(a)=\max(a,0)\), use derivative zero at zero as a computational convention. Without a nonlinearity, the two linear maps compose to a single affine map. <a href="#source-book" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement definition" id="token-loss" data-result-number="3.1">
-<p><span class="statement-title"><a class="note-permalink" href="#token-loss">Definition 3.1 (Categorical negative log likelihood).</a></span> For observed class \(y\), let \(p=\operatorname{softmax}(z)\) and let \(u_y\) be its one-hot target vector. Then
+<p><span class="statement-title"><a class="note-permalink" href="#token-loss">Definition 3.1 (Categorical negative log likelihood).</a></span> For observed class \(y\), let \(p=\operatorname{softmax}(z)\) and let \(u_y\) be its one-hot target vector: entry \(y\) is one and all other entries are zero. Then
 \[
 \ell=-\log p_y=\log\sum_v e^{z_v}-z_y,\qquad
 \frac{\partial\ell}{\partial z_j}=\frac{e^{z_j}}{\sum_v e^{z_v}}-\mathbf1\{j=y\}=p_j-(u_y)_j .
 \]
 Evaluation can subtract \(\max_j z_j\) from all logits before exponentiating, because the common factor cancels.</p>
 </div>
+
+<h3 id="readout-coordinate">Backpropagation for one weight</h3>
+<p>Hold the hidden vector \(h\) fixed for a moment. The score for class \(j\) is \(z_j=\sum_{k=1}^m U_{jk}h_k+c_j\). If we increase the one entry \(U_{ab}\) by a small amount, only score \(a\) changes, at rate \(h_b\). With \(\delta_j=\partial\ell/\partial z_j=p_j-\mathbf1\{j=y\}\), the chain rule gives
+
+\[
+\frac{\partial z_j}{\partial U_{ab}}=\mathbf1\{j=a\}h_b,\qquad
+\frac{\partial \ell}{\partial U_{ab}}=\sum_{j=1}^V\delta_j\mathbf1\{j=a\}h_b=\delta_a h_b.
+\]
+
+Here \(a\) in the subscript \(U_{ab}\) indexes a class. Stacking these scalar derivatives puts the class index along rows and the feature index along columns, so \(\nabla_U\ell=\delta_z h^\top\) has shape \(V\times m\).</p>
+<p>Now hold \(U\) fixed and change one feature \(h_b\). Every class whose \(U_{jb}\) is nonzero can respond:
+
+\[
+\frac{\partial\ell}{\partial h_b}=\sum_{j=1}^V\delta_j U_{jb},\qquad \nabla_h\ell=U^\top\delta_z.
+\]
+
+For the preceding stage \(h_b=\phi(a_b)\), the derivative picks up the single multiplier \(\phi'(a_b)\). A ReLU with negative input gives zero here. A feature can receive a strong output signal and still pass no gradient through that particular inactive branch.</p>
 
 <h3 id="reverse-the-graph-one-map-at-a-time">Reverse the graph one map at a time</h3>
 <p>Write \(\delta_z=p-u_y\). From \(\mathrm{d}\ell=\delta_z^\top\mathrm{d}z\) and \(\mathrm{d}z=(\mathrm{d}U)h+U\,\mathrm{d}h+\mathrm{d}c\), collect the coefficients of each differential:
@@ -47,12 +66,44 @@ With an untied lookup table, unused rows receive no gradient through this input 
 Holding the other parameters fixed and taking a small positive step decreases the first logit. Probability moves toward the observed second class. In a full update, \(U,W,b,c\) would also move.</p>
 </div>
 
+<h3 id="decoder-readout-gradient">The two-token decoder, viewed from its output</h3>
+<p>Use \(A=\mathtt{low}\) and \(B=\mathtt{er}\) for the two possible classes. Take the observed prefix \((A,B)\) and an illustrative next target \(B\). The miniature decoder in <a href="../from-prompt-to-probabilities/#two-token-decoder">chapter 9</a> will produce \(h=(1/2,3/2)^\top\) for this prefix. For now take \(h\) as given. Keep \(U=(\log 2)I_2\) fixed, set both output biases to zero, and allow the bias \(c_B\) to change. The initial odds and derivative are
+
+\[
+\frac{p_B}{p_A}=\exp\!\left[(3/2-1/2)\log 2\right]=2,\qquad
+p=(1/3,2/3)^\top,\qquad \frac{\partial\ell}{\partial c_B}=\frac23-1=-\frac13.
+\]
+
+Descent therefore increases \(c_B\). The observed label determines the sign. Had the next target been \(A\), \(p\) before the update would be the same, but the derivative for \(c_B\) would be \(+2/3\). <a href="../optimization/#decoder-first-step">Chapter 4</a> takes the step. Chapters 5–9 will derive the feature vector itself.</p>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-softmax-shift">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-softmax-shift">Exercise 3.1.</a></strong> Show that a common increase in all logits gives zero directional derivative of the loss. Use it to check the gradient above.</p>
 <details class="note-hint"><summary>Hint</summary><p>The direction is the all-ones vector. Sum the coordinates of \(\delta_z\).</p></details>
-<details><summary>Solution</summary><p>The derivative is \(\mathbf1^\top(p-u_y)=1-1=0\). Directly, replacing \(z_j\) by \(z_j+s\) adds \(s\) to both \(\log\sum_j e^{z_j}\) and \(z_y\). The loss is invariant for every real \(s\).</p></details>
+<details><summary>Solution</summary><p>Put \(z(s)=z+s\mathbf1\). By the chain rule along this line,
+
+\[
+\frac{\mathrm d}{\mathrm ds}\ell(z(s))=\sum_j (p_j(s)-\mathbf1\{j=y\})=1-1=0.
+\]
+
+There is also a finite-change check. Every mass in softmax gets multiplied by \(e^s\), so the factor cancels in \(p_y(s)\). Thus the loss is constant along the whole line. If a computed vector of logit derivatives has a nonzero sum, it fails this check even before a numerical gradient test.</p></details>
+</li>
+<li id="exercise-entry-gradient">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-entry-gradient">Exercise 3.2.</a></strong> At the decoder readout above, let all four entries of \(U\) vary. Find the \(2\times2\) gradient and predict the effect of perturbing \(U_{B,2}\) alone by a small positive \(\varepsilon\).</p>
+<details class="note-hint"><summary>Hint</summary><p>Write one column for each feature. The target is \(B\), so the error vector has signs \((+,-)\).</p></details>
+<details><summary>Solution</summary><p>The error is \((1/3,-1/3)^\top\) and the feature row is \((1/2,3/2)\). Their outer product is
+
+\[
+\nabla_U\ell=\begin{pmatrix}1/6&amp;1/2\\-1/6&amp;-1/2\end{pmatrix}.
+\]
+
+A perturbation of \(U_{B,2}\) increases \(z_B\) by \((3/2)\varepsilon\) while leaving \(z_A\) fixed. The loss changes by \(-\varepsilon/2+O(\varepsilon^2)\). The negative sign agrees with increasing the odds of the observed class.</p></details>
+</li>
+<li id="exercise-inactive-path">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-inactive-path">Exercise 3.3.</a></strong> In the scalar network of example 3.2 change the hidden bias from 0 to \(-2\), so \(a=-1\). For target class 2, which of \(e_i,W,U,c\) receive a nonzero data gradient on this example?</p>
+<details class="note-hint"><summary>Hint</summary><p>Work from \(h=\max(a,0)\) toward the logits first, then carry the error backward.</p></details>
+<details><summary>Solution</summary><p>The hidden activation is zero. With both output biases initially zero, the logits are \((0,0)\) and \(\delta_z=(1/2,-1/2)^\top\). The output bias gradient equals this vector. The output weight gradient is \(\delta_z h^\top=0\). Although \(U^\top\delta_z\) may be nonzero, \(\phi'(-1)=0\) sets \(\delta_a=0\). Both \(W\) and \(e_i\) therefore have zero data gradient. An optimizer with weight decay could still move a parameter that has zero data gradient.</p></details>
 </li>
 </ol>
 

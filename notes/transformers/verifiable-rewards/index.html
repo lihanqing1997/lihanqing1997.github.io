@@ -13,6 +13,8 @@ note_chapter: 15
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Derive a policy gradient for answer-level rewards and identify what a group-relative update can learn from a set of sampled solutions.</p>
 
+<p>Keep the prompt “What is \(6\times7\)?”. Instead of observing a demonstration or a comparison, let the current model sample an answer and let a fixed checker return 1 if the extracted answer is 42 and 0 otherwise. The observed data are now (sampled response, reward). A checker can score a final integer even if it cannot supply a differentiable loss on each word. The model's own log probabilities supply the derivatives we need.</p>
+
 <h3 id="learning-when-only-the-answer-can-be-checked">Learning when only the answer can be checked</h3>
 <p>For a fixed problem \(x\), sample a complete response \(Y\sim\pi_\theta(\cdot\mid x)\). A verifier returns \(R(x,Y)\), for example an indicator that a proposed answer equals a known exact answer. Treat the verifier as fixed. Assume a finite horizon and a finite vocabulary with differentiable positive probabilities. Then
 \[
@@ -25,6 +27,16 @@ note_chapter: 15
 \]
 This is the score-function identity applied to a whole trajectory. A reward on the final answer changes the probability of sampled intermediate tokens. It supplies no individual labels for which reasoning steps were valid. The <a href="/notes/reinforcement-learning/policy-gradient-theorem/">policy gradient theorem</a> develops the sequential formulation.</p>
 
+<h3 id="why-log-probabilities-enter">The two factors in the score-function identity</h3>
+<p>Define \(J(x)=\sum_y\pi_\theta(y\mid x)R(x,y)\). The quantity inside the derivative is the expected reward under the model whose weights are changing. Since \(R\) is fixed, differentiating the finite sum differentiates only the probabilities. For each positive-probability response,
+
+\[
+\nabla_\theta\pi_\theta(y\mid x)=\pi_\theta(y\mid x)\nabla_\theta\log\pi_\theta(y\mid x).
+\]
+
+The first factor makes the sum an expectation under the distribution we can sample. The second can be evaluated on the sampled response, since \(\log\pi_\theta(y\mid x)=\sum_t\log\pi_\theta(y_t\mid x,y_{&lt;t})\). A sampled scalar reward therefore multiplies a sum of token gradients. For independent on-policy responses \(y_i\), the sample mean of \(R_i\nabla\log\pi_\theta(y_i\mid x)\) is unbiased for this conditional gradient.</p>
+<p>A prompt-dependent constant can be subtracted because the conditional expected score is \(\sum_y\nabla\pi_\theta(y\mid x)=\nabla1=0\). This cancellation requires controlling which random quantities the baseline uses. Exercise 15.2 measures the change if the same sample contributes to its own baseline.</p>
+
 <h3 id="centering-within-a-prompt">Centering within a prompt</h3>
 <p>A baseline \(b(x)\) independent of the sampled response contributes zero in expectation because \(\sum_y\nabla_\theta\pi_\theta(y\mid x)=0\). Sample \(G\) responses to one prompt and calculate their rewards \(r_i\). A common illustrative group-relative advantage is
 \[
@@ -32,7 +44,7 @@ This is the score-function identity applied to a whole trajectory. A reward on t
 s^2=G^{-1}\sum_i(r_i-\bar r)^2,\quad
 A_i=(r_i-\bar r)/(s+\epsilon).
 \]
-This within-group normalization supplies a relative training signal without a learned value function. A baseline containing the same response and division by a random \(s\) change the finite-sample estimator. Full GRPO also specifies likelihood ratios to an old policy, clipping, and a reference-policy penalty. <a href="#source-grpo" aria-label="Source 1">[1]</a></p>
+This within-group normalization supplies a relative training signal without a learned value function. A baseline containing the same response and division by a random \(s\) change the finite-sample estimator. Group relative policy optimization (GRPO) also compares each response’s probability under the current and previous policies. It limits the effect of large probability-ratio changes through clipping and uses a penalty for departure from a reference policy. <a href="#source-grpo" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement example" id="group-rewards" data-result-number="15.1">
 <p><span class="statement-title"><a class="note-permalink" href="#group-rewards">Worked example 15.1 (Which trajectories get reinforced?).</a></span> For four outcomes \(r=(1,0,1,0)\), \(\bar r=0.5,s=0.5\), giving advantages approximately \((1,-1,1,-1)\). Increasing the log probability of a positive-advantage sampled solution locally increases the unclipped reward surrogate. If a prompt is so easy that \(r=(1,1,1,1)\), every centered advantage is zero. A dataset with only such groups gives no group-relative outcome signal, even at high measured accuracy.</p>
@@ -61,7 +73,23 @@ u=0.2/0.4=0.5,\qquad \min(-0.5,-0.8)=-0.8 .
 <li id="exercise-binary-policy-gradient">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-binary-policy-gradient">Exercise 15.1.</a></strong> A policy emits a correct answer with probability \(p=\sigma(u)\) and earns reward 1 only for that answer. Derive \(\mathrm{d}J/\mathrm{d}u\) directly and using the score identity.</p>
 <details class="note-hint"><summary>Hint</summary><p>Use \(\mathrm d\log p/\mathrm du=1-p\).</p></details>
-<details><summary>Solution</summary><p>Directly \(J=p\), so \(\mathrm dJ/\mathrm du=p(1-p)\). In the score calculation the correct outcome contributes \(p\cdot1\cdot(1-p)\) and an incorrect one contributes zero. Both agree. If all sampled answers happen to be wrong, the empirical uncentered reward gradient in this batch is zero even when the population gradient is positive.</p></details>
+<details><summary>Solution</summary><p>Set \(p=\sigma(u)\). The expected reward is \(p(1)+(1-p)0=p\), so \(J'(u)=p(1-p)\). For a correct sample the score is \(\mathrm d\log p/\mathrm du=1-p\) and for an incorrect sample the score is \(\mathrm d\log(1-p)/\mathrm du=-p\). Averaging the reward times the score gives
+
+\[
+p\cdot1\cdot(1-p)+(1-p)\cdot0\cdot(-p)=p(1-p).
+\]
+
+At \(p=1/4\) the true derivative is \(3/16\). A four-response batch with no correct sample nevertheless gives empirical reward gradient zero; it occurs with probability \((3/4)^4\) under independent draws. A zero sample gradient is compatible with a positive population gradient.</p></details>
+</li>
+<li id="exercise-own-baseline">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-own-baseline">Exercise 15.2.</a></strong> At a fixed prompt let \((R_i,S_i)\) be i.i.d. reward and score pairs, with \(\mathbb E[S_i]=0\) and \(\mathbb E[R_iS_i]=g\). For \(G&gt;1\), derive the expectation of \(G^{-1}\sum_i(R_i-\bar R)S_i\). What happens with a mean that excludes response \(i\)? Ignore variance normalization.</p>
+<details class="note-hint"><summary>Hint</summary><p>Expand \(\mathbb E[\bar R S_i]\) into the term with index \(i\) and the other \(G-1\) terms.</p></details>
+<details><summary>Solution</summary><p>The own-index term contributes \(g/G\). For \(j\ne i\), independence gives \(\mathbb E[R_jS_i]=\mathbb E[R_j]\mathbb E[S_i]=0\). Thus \(\mathbb E[(R_i-\bar R)S_i]=(1-1/G)g\) and averaging over \(i\) preserves that factor. The leave-one-out mean uses only \(R_j\) with \(j\ne i\); its product with \(S_i\) has mean zero. The centered estimator then has expectation \(g\). Division by a random group standard deviation changes the argument and is outside this calculation.</p></details>
+</li>
+<li id="exercise-verifier-errors">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-verifier-errors">Exercise 15.3.</a></strong> A verifier accepts a genuinely correct answer with probability \(0.9\) and a wrong answer with probability \(0.2\). Assume these conditional rates are fixed as the policy changes. If true correctness is \(p=\sigma(u)\), derive the expected recorded reward and its gradient.</p>
+<details class="note-hint"><summary>Hint</summary><p>Condition on actual correctness before differentiating.</p></details>
+<details><summary>Solution</summary><p>The probability of a recorded success is \(0.9p+0.2(1-p)=0.2+0.7p\). Its derivative is \(0.7p(1-p)\), compared with \(p(1-p)\) for perfect grading. In this two-rate model increasing true accuracy still increases recorded reward. If the policy discovers a new class of wrong answers that the verifier accepts more often, the assumed fixed \(0.2\) no longer describes the wrong-answer population. That possibility requires measuring verifier behavior on new outputs.</p></details>
 </li>
 </ol>
 

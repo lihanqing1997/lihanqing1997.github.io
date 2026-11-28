@@ -27,6 +27,17 @@ o_t=\sum_{j\in I_t}a_{tj}v_j .
 The first operation compares two \(d_k\)-vectors. The second produces a distribution over <em>positions</em>. The third returns a \(d_v\)-vector, which can later contribute to a distribution over <em>vocabulary items</em>. If the coordinate products of a query and key were independent with mean zero and variance one, the unscaled sum would have variance \(d_k\). Division by \(\sqrt{d_k}\) gives unit variance in that reference calculation.</p>
 </div>
 
+<h3 id="decoder-prefix-mean">One head on the two-token prefix</h3>
+<p>Use the two rows \(X=I_2\) from <a href="../embeddings-and-position/#decoder-embedding-rows">the \(AB\) lookup</a>. Choose \(W_Q=W_K=0\) and \(W_V=I_2\). These choices keep the numbers simple. The position-2 query has zero dot product with both keys, so the two allowed scores are \((0,0)\). Exponentiation produces masses \((1,1)\), and normalization gives attention weights \((1/2,1/2)\). Position 1 can read only itself. The complete output before the residual addition is
+
+\[
+O=\underbrace{\begin{pmatrix}1&amp;0\\1/2&amp;1/2\end{pmatrix}}_{\text{positions weighting positions}}
+\underbrace{\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}}_{\text{value features}}
+=\begin{pmatrix}1&amp;0\\1/2&amp;1/2\end{pmatrix}.
+\]
+
+With prefix \(BB\) both values equal \((0,1)\), so the last output becomes \((0,1)\) even though the weights are still \((1/2,1/2)\). We have built a context-sensitive feature using only an average. For lookup by name, the weights themselves must respond to the query. The next two examples first vary those weights and then construct the projections that implement a lookup.</p>
+
 <h3 id="three-positions-every-arithmetic-step">Three positions, every arithmetic step</h3>
 
 
@@ -90,6 +101,15 @@ a_{3,:}=(1,4,1)/6,\qquad o_3=(1/6,4/6)^\top .
 The blue component is larger because the query matches the <em>name</em> wug and reads its <em>value</em> blue. Change only the query to “dax?” and the output becomes \((4/6,1/6)^\top\). Restore the wug query and change its binding to “wug=red”: the weights stay \((1,4,1)/6\), but the output becomes \((5/6,0)^\top\). In a trained network these projections and features can be learned. This construction exhibits one solution whose arithmetic we can inspect.</p>
 
 <h3 id="what-a-larger-score-actually-changes">What a larger score actually changes</h3>
+<p>Consider modifying just one score before normalizing. If its exponential doubles, every weight changes because the denominator contains that exponential too. Let \(Z=\sum_k e^{s_k}\) and hold the value vectors fixed. The quotient rule gives
+
+\[
+\frac{\partial(e^{s_i}/Z)}{\partial s_j}
+=\frac{\mathbf1\{i=j\}e^{s_i} Z-e^{s_i}e^{s_j}}{Z^2}.
+\]
+
+The second term subtracts a share \(a_i a_j\) from every position. Those subtractions add up to \(a_j\), exactly the amount added by the first term at position \(j\). Thus the weight derivatives sum to zero as required by a probability distribution.</p>
+
 <p>Hold all value vectors fixed and vary \(s_{tj}\) alone. Suppress the query index and differentiate the normalized weights:
 \[
 \frac{\partial a_i}{\partial s_j}=a_i(\mathbf1\{i=j\}-a_j),\qquad
@@ -102,12 +122,29 @@ Thus raising the score moves the output toward \(v_j\). At the worked values, th
 <li id="exercise-double-position-two">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-double-position-two">Exercise 6.1.</a></strong> Double the unnormalized weight of position 2 from 3 to 6. Compute the new output before moving the slider.</p>
 <details class="note-hint"><summary>Hint</summary><p>The other masses remain 2 and 1. Recompute their common denominator.</p></details>
-<details><summary>Solution</summary><p>The weights become \((2/9,6/9,1/9)\). The first coordinate is \(2/9+2/9=4/9\). The second is \(12/9+1/9=13/9\). The output moves toward \((0,2)^\top\), as the derivative predicted.</p></details>
+<details><summary>Solution</summary><p>The masses are \((2,6,1)\) with sum 9. Multiply each value by its new weight before adding:
+
+\[
+o'=\tfrac29(1,0)^\top+\tfrac69(0,2)^\top+\tfrac19(2,1)^\top=(4/9,13/9)^\top.
+\]
+
+A geometric check uses the old total mass 6. Adding three units at \(v_2\) gives \(o'=(6o+3v_2)/9=(2/3)o+(1/3)v_2\). The point must lie one third of the way from the old point toward \(v_2\).</p></details>
 </li>
 <li id="exercise-constant-values">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-constant-values">Exercise 6.2.</a></strong> Suppose \(v_1=v_2=v_3=v\). Can this head transmit a different output by changing the query alone?</p>
 <details class="note-hint"><summary>Hint</summary><p>Use the sum of the normalized weights.</p></details>
-<details><summary>Solution</summary><p>For every query, \(\sum_j a_jv_j=(\sum_j a_j)v=v\). The weights can move substantially while the output stays exactly fixed. This is one reason a heat map by itself gives an incomplete picture of a head’s contribution.</p></details>
+<details><summary>Solution</summary><p>Write the output as \(o=\sum_j a_jv\). Factor out the common vector and use \(\sum_j a_j=1\) to obtain \(o=v\). For two different queries with weights \(a\) and \(a'\), their output difference is \(\sum_j(a'_j-a_j)v=(1-1)v=0\). The derivative formula checks this locally: \(a_j(v_j-o)=0\) for every score. Distinct attention maps can therefore transmit exactly the same vector.</p></details>
+</li>
+<li id="exercise-key-perturbation">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-key-perturbation">Exercise 6.3.</a></strong> In example 6.2, increase the first coordinate of key 2 by \(\varepsilon\) and hold the query and all values fixed. Find \(\mathrm do_3/\mathrm d\varepsilon\) at zero. Would perturbing only the second key coordinate do the same?</p>
+<details class="note-hint"><summary>Hint</summary><p>First work out how fast the scaled score changes. Then use the derivative of the weighted mean with respect to that score.</p></details>
+<details><summary>Solution</summary><p>Here \(q_3=(\sqrt2,0)^\top\) and \(d_k=2\), so adding \((\varepsilon,0)^\top\) to \(k_2\) adds exactly \(\varepsilon\) to \(s_{32}\). At zero,
+
+\[
+\frac{\mathrm do_3}{\mathrm d\varepsilon}=a_{32}(v_2-o_3)=\tfrac12\big((0,2)^\top-(2/3,7/6)^\top\big)=(-1/3,5/12)^\top.
+\]
+
+A perturbation \((0,\varepsilon)^\top\) has zero dot product with this query. In that direction the score, all weights, and the output stay fixed for every \(\varepsilon\).</p></details>
 </li>
 </ol>
 

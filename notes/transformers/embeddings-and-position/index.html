@@ -17,6 +17,24 @@ note_chapter: 5
 <p>Let \(E\in\mathbb R^{V\times d}\). If \(u_i\in\mathbb R^V\) is the one-hot column for token \(i\), its embedding is \(E^\top u_i\). For a sequence, stack the embedding transposes into the rows of \(X\in\mathbb R^{T\times d}\). This is the row convention used in the architecture chapters. A linear readout \(XU\), \(U\in\mathbb R^{d\times V}\), produces a vocabulary score at each position.</p>
 <p>In a lookup-only model the logit matrix for all previous-token types is \(EU\), of rank at most \(d\). For \(V=50{,}000,d=512\), this factorization uses \(2Vd=51.2\) million scalar parameters instead of \(V^2=2.5\) billion before biases. The rank argument applies to this linear bigram baseline. A contextual network reuses a token embedding in many different nonlinear contexts.</p>
 
+<h3 id="decoder-embedding-rows">Building the two input rows</h3>
+<p>For the running decoder take ID 7 (\(A\)) and ID 9 (\(B\)). Read just their two rows from the full embedding table. For arithmetic choose \(e_A=(1,0)^\top\), \(e_B=(0,1)^\top\). The following matrices use local class order \((A,B)\), even if the tokenizer's original IDs are 7 and 9. With a row of indicators for each position,
+
+\[
+S_{AB}=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix},\quad
+S_{BB}=\begin{pmatrix}0&amp;1\\0&amp;1\end{pmatrix},\quad
+X_{AB}=S_{AB}E_*,\quad X_{BB}=S_{BB}E_*,
+\]
+
+where \(E_*\) stacks the two chosen embeddings as rows. Here \(E_*=I_2\). In \(BB\) both positions read the same row. In \(AB\) the last row also represents \(B\); a lookup at that last position alone therefore cannot distinguish the two prefixes. <a href="../one-attention-head/#decoder-prefix-mean">Chapter 6</a> will construct a last-row vector that can. This decoder uses no explicit position embedding. The rotary construction below studies an additional way to encode order.</p>
+<p>If a loss supplies a matrix of input gradients \(G_{tj}=\partial\ell/\partial X_{tj}\), the update direction on the table has a simple interpretation. From \(X_{tj}=\sum_i S_{ti}(E_*)_{ij}\), differentiation gives
+
+\[
+\frac{\partial\ell}{\partial(E_*)_{ij}}=\sum_t S_{ti}G_{tj},\qquad \nabla_{E_*}\ell=S^\top G.
+\]
+
+Thus the forward lookup gathers a row and its backward derivative adds contributions from all positions that used that row.</p>
+
 <h3 id="word-order-as-an-input">Word order as an input</h3>
 <p>A collection of embeddings alone records token identities. For a function that sums their rows, \(e_{\rm dogs}+e_{\rm chase}+e_{\rm cats}\) is identical for “dogs chase cats” and “cats chase dogs.” A classic Transformer supplies an absolute position vector \(p_t\), so its initial row becomes \(e_{x_t}^\top+p_t^\top\). Causal masking, introduced in chapter 7, also distinguishes accessible prefixes. A position encoding provides an explicit signal for where within them a token occurs. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
 
@@ -32,6 +50,8 @@ Rotate \(q_t\) and \(k_s\) before comparing them. The identities \(R_t^\top=R_{-
 The relative offset enters the score even when the unrotated query and key stay fixed. A full rotary encoding uses several coordinate pairs and frequencies. <a href="#source-rope" aria-label="Source 2">[2]</a></p>
 </div>
 
+<p>Why rotate both vectors? A two-dimensional rotation preserves length. If both vectors rotate by the same angle, it also preserves their dot product. Assigning angles proportional to position makes the difference of angles carry the offset. For \(q=k=(1,0)^\top\) the rotated vectors are \((\cos t\omega,\sin t\omega)^\top\) and \((\cos s\omega,\sin s\omega)^\top\). Their dot product equals \(\cos(t\omega)\cos(s\omega)+\sin(t\omega)\sin(s\omega)=\cos((s-t)\omega)\). This special case explains the rotation-matrix identity and the cover figure. In the full multi-frequency encoding each coordinate pair contributes its own dot product to the score.</p>
+
 <div class="math-statement example" id="quarter-turn" data-result-number="5.2">
 <p><span class="statement-title"><a class="note-permalink" href="#quarter-turn">Worked example 5.2 (Equal tokens at two offsets).</a></span> Let \(q=k=(1,0)^\top\) and \(\omega=\pi/2\). The comparison is 1 for \(s=t\), 0 for \(s=t-1\), and \(-1\) for \(s=t-2\). Shifting both indices by 5 leaves all three values unchanged. This identity describes the positional part of a single dot product. Changing the text can also change \(q\) and \(k\).</p>
 </div>
@@ -43,7 +63,17 @@ The relative offset enters the score even when the unrotated query and key stay 
 <li id="exercise-order-and-permutation">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-order-and-permutation">Exercise 5.1.</a></strong> For a sequence permutation matrix \(P\), compare \(P(X+H)\) with \(PX+H\), where row \(t\) of \(H\) is its absolute position vector. When are they identical?</p>
 <details class="note-hint"><summary>Hint</summary><p>Expand the first product. The token term is the same on both sides.</p></details>
-<details><summary>Solution</summary><p>Equality requires \(PH=H\). Swapping two tokens while keeping position labels fixed changes their position–token pairing whenever the two position rows differ. Swapping both tokens and labels simply reorders the original input rows.</p></details>
+<details><summary>Solution</summary><p>Distribute the permutation to obtain \(P(X+H)=PX+PH\). Subtract \(PX+H\). The difference is \(PH-H\), which vanishes precisely when the permutation leaves the position table invariant. For a swap of rows 1 and 2 with position vectors \(h_1,h_2\), the differences are \(h_2-h_1\) in the first row and \(h_1-h_2\) in the second. Equal vectors make that swap invisible. Distinct position vectors distinguish the two arrangements.</p></details>
+</li>
+<li id="exercise-repeated-lookup">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-repeated-lookup">Exercise 5.2.</a></strong> For the prefix \(BB\), suppose the loss gradients at its two embedding inputs are \((2,-1)\) and \((-1,4)\). Compute the gradient on each row of \(E_*\) through this lookup, with a separate output matrix.</p>
+<details class="note-hint"><summary>Hint</summary><p>Write \(S_{BB}\) and multiply \(S_{BB}^\top G\).</p></details>
+<details><summary>Solution</summary><p>Column one of \(S_{BB}\) is zero, so the \(A\) row receives \((0,0)\). The two ones in column two select both gradient rows for \(B\), giving \((2,-1)+(-1,4)=(1,3)\). Equivalently, changing the first coordinate of \(e_B\) perturbs both first-coordinate inputs by the same amount, and their directional derivatives add.</p></details>
+</li>
+<li id="exercise-rotary-sign">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-rotary-sign">Exercise 5.3.</a></strong> Take \(q=(1,0)^\top\), \(k=(0,1)^\top\) and \(\omega=\pi/2\). Evaluate \((R_tq)^\top(R_sk)\) at \(t=2,s=1\) and after shifting both positions by three. What happens if only \(s\) changes to 2 in the original pair?</p>
+<details class="note-hint"><summary>Hint</summary><p>For a phase difference \(\delta=(s-t)\omega\), compute the first coordinate of \(R(\delta)k\).</p></details>
+<details><summary>Solution</summary><p>Rotating \((0,1)^\top\) gives \((-\sin\delta,\cos\delta)^\top\). Dotting with \(q\) extracts \(-\sin\delta\). For \((2,1)\) the difference is \(-\pi/2\), giving 1. At \((5,4)\) it is still \(-\pi/2\), giving 1 again. At \((2,2)\) the difference is zero, giving 0. This choice of unequal vectors detects the sign convention in \(s-t\), which a cosine-only example would hide.</p></details>
 </li>
 </ol>
 

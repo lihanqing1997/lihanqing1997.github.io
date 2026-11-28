@@ -13,6 +13,8 @@ note_chapter: 20
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> State the estimand of a benchmark score, compute pass@k, and estimate uncertainty for two systems evaluated on the same questions.</p>
 
+<p>A report says a system solved 70% of a benchmark. To turn that number into a statistical observation, follow one problem all the way to its score. Was there one sampled answer, did a judge pick one from several, or did an evaluator count the problem as solved whenever any candidate passed? Then identify what is being averaged: questions, answers, or repeated runs. Those choices determine the estimand, the quantity the experiment is designed to measure.</p>
+
 <h3 id="which-random-variables-enter-the-score">Which random variables enter the score?</h3>
 <p>Let \(X\sim P\) be a task, \(U\) the randomness of the deployed procedure \(a\), and \(C(M,X,U,a)\in\{0,1\}\) its judged correctness. The target for a single submitted answer is
 \[
@@ -28,6 +30,10 @@ Tools, prompts, time limits and grading rules are part of \(a\). A fixed publish
 with a zero numerator if \(n-c&lt;k\). Each subset of \(k\) independent draws has success probability \(1-(1-p_x)^k\). Taking expectations over subsets proves unbiasedness for that per-problem quantity. Average the estimates over problems. For \(n=5,c=2,k=2\), the estimate is \(1-3/10=0.7\). <a href="#source-pass" aria-label="Source 1">[1]</a></p>
 </div>
 
+<h3 id="five-completions">Count subsets before averaging over problems</h3>
+<p>Label five sampled completions \(1,\dots,5\). Suppose 1 and 2 are correct and 3, 4, 5 are wrong. Among the ten unordered pairs, exactly \((3,4),(3,5),(4,5)\) fail together. Seven pairs contain a correct answer. This gives \(7/10\) without pretending to know the true \(p_x\). In contrast, inserting the empirical success rate \(2/5\) into \(1-(1-p_x)^2\) gives \(0.64\). That second calculation samples indices <em>with</em> replacement and allows one observed completion to be chosen twice.</p>
+<p>For i.i.d. sampled completions each distinct pair has probability \(1-(1-p_x)^2\) of containing a success before the data are drawn. The expectation of their average is therefore that same quantity, even though pairs drawn from the same five observations overlap. A per-problem pass@2 of \(0.7\) describes availability of a correct candidate. Converting it into the accuracy of a returned answer requires a selection rule from <a href="../inference-time-reasoning/#candidate-versus-selection">chapter 16</a>.</p>
+
 <h3 id="comparing-systems-question-by-question">Comparing systems question by question</h3>
 <p>For paired outcomes define \(D_i=C_{Ai}-C_{Bi}\). The mean change is \(\bar D\). If questions are independent draws from the target population, an estimated standard error is \(s_D/\sqrt n\), where \(s_D^2=\sum_i(D_i-\bar D)^2/(n-1)\). For correlated variants of a shared problem, resample problem families together. If only aggregate scores are published, you generally cannot reconstruct \(s_D\) because you do not know the overlap of successes.</p>
 
@@ -40,12 +46,43 @@ s_D^2=(19-100\cdot0.05^2)/99\simeq0.1894 .
 The standard error is approximately \(0.0435\), and an illustrative normal interval is \(0.05\pm0.085\). If 5 are solved by A alone and zero by B alone, the same five-point difference has a much smaller standard error, about \(0.0219\). For sparse discordance use an appropriate paired exact test or inspect the underlying item counts when making a claim.</p>
 </div>
 
+<h3 id="estimating-an-interaction">Four systems on the same question</h3>
+<p>The company chapters compare both model checkpoints and answer procedures. To prepare, let \(C_{i,m,a}\) be the score on question \(i\) for checkpoint \(m\in\{0,1\}\) and procedure \(a\in\{0,1\}\). Average repeated draws within the question and cell if they are available. The interaction on this question is
+
+\[
+D_i=(C_{i,1,1}-C_{i,1,0})-(C_{i,0,1}-C_{i,0,0}).
+\]
+
+Its sample mean estimates how the procedural gain differs by checkpoint. If questions are independent draws from a target population, \(s_D/\sqrt n\) gives an estimated standard error for this paired mean under independent question-level evaluations. With just four aggregate cell means we can compute \(\bar D\) for common question weights. We still need within-question outcomes or equivalent covariance information to compute \(s_D\). This is the distinction you will encounter in the <a href="../reading-openai/#matched-o1">OpenAI comparison</a>.</p>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-unmatched-budgets">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-unmatched-budgets">Exercise 20.1.</a></strong> A report compares A with a verifier selecting from 16 attempts and B with one attempt. Express the observed difference as the sum of a matched one-attempt model contrast and an inference-procedure contrast. Identify the missing measurement.</p>
 <details class="note-hint"><summary>Hint</summary><p>Add and subtract model A’s one-attempt score on the same tasks.</p></details>
-<details><summary>Solution</summary><p>Write \(S(A,a_{16})-S(B,a_1)=[S(A,a_1)-S(B,a_1)]+[S(A,a_{16})-S(A,a_1)]\). Measuring \(S(A,a_1)\) identifies both terms for this decomposition. How well B would use 16 attempts is a further question requiring \(S(B,a_{16})\).</p></details>
+<details><summary>Solution</summary><p>Let \(a_1\) return one sampled response and \(a_{16}\) select among sixteen using the specified verifier. Hold task weights and grading fixed. Add zero as \(-S(A,a_1)+S(A,a_1)\):
+
+\[
+S(A,a_{16})-S(B,a_1)=[S(A,a_{16})-S(A,a_1)]+[S(A,a_1)-S(B,a_1)].
+\]
+
+The first bracket changes only the answer procedure on A; the second compares models at one attempt. The missing measurement is A with \(a_1\). The alternate decomposition through B at sixteen attempts requires \(S(B,a_{16})\). To estimate the interaction and ask whether the two models benefit equally, all four cells are needed.</p></details>
+</li>
+<li id="exercise-paired-uncertainty">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-paired-uncertainty">Exercise 20.2.</a></strong> Two models each solve 70 of the same 100 questions. In one dataset they agree everywhere. In another they both solve 50, and each solves 20 that the other misses. Calculate the paired mean difference and its usual estimated standard error in each dataset.</p>
+<details class="note-hint"><summary>Hint</summary><p>For \(D=C_A-C_B\), agreements have \(D=0\) and disagreements have \(D=\pm1\).</p></details>
+<details><summary>Solution</summary><p>The marginal scores give \(\bar D=0\) in both cases. In the first dataset every observed difference is zero, giving estimated standard error zero. In the second \(\sum_iD_i^2=40\), so \(s_D^2=40/99\) and \(\mathrm{SE}(\bar D)=\sqrt{40/(99\cdot100)}\simeq0.0636\). Identical aggregate scores can hide substantial disagreement. A zero sample estimate in the first dataset alone does not prove equality on new questions.</p></details>
+</li>
+<li id="exercise-repeats-versus-tasks">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-repeats-versus-tasks">Exercise 20.3.</a></strong> A suite samples \(n\) independent questions and obtains \(r\) conditionally i.i.d. binary answers per question with success probability \(p_X\). Derive the variance of the grand mean when all questions use the same \(r\). Which part can more samples on the same questions reduce?</p>
+<details class="note-hint"><summary>Hint</summary><p>Condition on the questions. Use the law of total variance on one question's mean before averaging the \(n\) independent groups.</p></details>
+<details><summary>Solution</summary><p>For the question-specific average \(\bar C_i\), its conditional mean is \(p_{X_i}\) and its conditional variance is \(p_{X_i}(1-p_{X_i})/r\). Thus
+
+\[
+\operatorname{Var}(\bar C)=\frac{\operatorname{Var}(p_X)}{n}+\frac{\mathbb E[p_X(1-p_X)]}{nr}.
+\]
+
+As \(r\) increases only the second term shrinks. More questions reduce both under this sampling model. If the target is the fixed published suite rather than a population of new questions, condition on those questions; the between-question sampling term then has a different interpretation.</p></details>
 </li>
 </ol>
 

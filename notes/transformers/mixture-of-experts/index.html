@@ -13,8 +13,10 @@ note_chapter: 12
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Follow one token through a sparse expert layer and distinguish the costs associated with active weights, total weights, and routing.</p>
 
+<p>A dense feed-forward layer applies the same two weight matrices to every token. Suppose we can store several such functions but can afford to evaluate only two on a given token. A mixture-of-experts (MoE) layer learns which functions to apply and how to combine their outputs. Track three objects separately as you compute: the router's scores, the selected expert indices, and the vectors returned by those experts.</p>
+
 <h3 id="replacing-the-feed-forward-sublayer">Replacing the feed-forward sublayer</h3>
-<p>Recall the rowwise feed-forward map in <a href="../a-decoder-block/">chapter 8</a>. Keep the attention sublayer and replace one feed-forward map by \(E\) alternatives \(f_1,\ldots,f_E:\mathbb R^d\to\mathbb R^d\). For a token vector \(x\), a router computes scores \(s=W_rx\). An expert is a trainable subnetwork. Different tokens in one sentence can use different experts. <a href="#source-moe" aria-label="Source 1">[1]</a></p>
+<p>Recall the rowwise feed-forward map in <a href="../a-decoder-block/">chapter 8</a>. Keep the attention sublayer and replace one feed-forward map by \(E\) alternatives \(f_1,\ldots,f_E:\mathbb R^d\to\mathbb R^d\). Each \(f_e\) is an <em>expert</em>, a trainable feed-forward network. Write the token vector \(x\in\mathbb R^d\) as a column. A <em>router</em> with weight matrix \(W_r\in\mathbb R^{E\times d}\) computes \(s=W_rx\). Entry \(s_e\) is the score for sending this token to expert \(e\). Different tokens in one sentence can use different experts. <a href="#source-moe" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement definition" id="top-k-routing" data-result-number="12.1">
 <p><span class="statement-title"><a class="note-permalink" href="#top-k-routing">Definition 12.1 (A top-\(k\) expert layer).</a></span> For \(I(x)\) the indices of the \(k\) highest scores, one routing convention normalizes within that set:
@@ -29,6 +31,16 @@ Actual architectures can use different scores, gate normalization, and always-ac
 <p><span class="statement-title"><a class="note-permalink" href="#routing-arithmetic">Worked example 12.2 (Two of three experts).</a></span> Let the exponentiated router scores be \((4,2,1)\), \(k=2\), \(f_1(x)=(3,0)\), \(f_2(x)=(0,3)\). The selected gates are \(2/3\) and \(1/3\), so \(F(x)=(2,1)\). The third expert’s weights can be stored even though this token triggers no evaluation of \(f_3\). If every token selects the same two experts, the unused capacity contributes little and the busiest devices can dominate latency.</p>
 </div>
 
+<h3 id="differentiate-selected-router">What does a selected router score learn?</h3>
+<p>Consider a region of score space on which the selected indices stay the same, with no tie at the boundary. Hold expert outputs fixed. For \(j\) in the selected set, differentiating the normalized sum gives
+
+\[
+\frac{\partial F}{\partial s_j}=\sum_{e\in I} f_e(x)g_e(\mathbf1\{e=j\}-g_j)=g_j\big(f_j(x)-F(x)\big).
+\]
+
+This has the same form as the <a href="../one-attention-head/#what-a-larger-score-actually-changes">attention derivative</a>. A larger score moves the layer output toward that expert. In the numerical example \(F=(2,1)\) and \(g_1=2/3\), so the direction is \((2/3,-2/3)\). If the loss gradient on \(F\) is \(u\), the scalar score gradient is the dot product of \(u\) with that direction.</p>
+<p>An unselected score has zero local derivative through this particular output while the selected set remains fixed. For top-1 with normalization restricted to the single selected expert, the sole gate is identically 1. The selection can still change at a boundary. Practical routing rules may preserve the full softmax gate or add training signals for load balancing; this calculation applies to the displayed rule.</p>
+
 <h3 id="counting-capacity-and-compute">Counting capacity and compute</h3>
 <p>Suppose all experts have \(P_e\) weights and all remaining components together have \(P_s\) weights used by every token. A simplified count gives
 \[
@@ -41,7 +53,23 @@ For \(P_s=2\) billion, \(E=8,k=2,P_e=1\) billion, the model stores 10 billion pa
 <li id="exercise-batch-expert-coverage">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-batch-expert-coverage">Exercise 12.1.</a></strong> For four tokens independently choosing one of eight equiprobable experts, compute the expected number of distinct experts used.</p>
 <details class="note-hint"><summary>Hint</summary><p>For each expert, introduce an indicator for receiving at least one token.</p></details>
-<details><summary>Solution</summary><p>A given expert is missed with probability \((7/8)^4\). Linearity gives \(8[1-(7/8)^4]\simeq3.31\) distinct experts. Independence across experts is unnecessary for the expectation. Real routers can show much more concentrated or correlated traffic.</p></details>
+<details><summary>Solution</summary><p>For expert \(e\) define \(I_e=1\) if at least one of the four tokens chooses it. Each token misses \(e\) with probability \(7/8\), and their choices are independent, so \(P(I_e=1)=1-(7/8)^4\). Sum indicators rather than enumerating ordered assignments:
+
+\[
+\mathbb E\!\left[\sum_{e=1}^8 I_e\right]=8\big[1-(7/8)^4\big]\simeq3.31.
+\]
+
+This is below 4 because some tokens collide. Linearity permits dependent indicators across experts. Independence <em>across tokens</em> was used to raise \(7/8\) to the fourth power.</p></details>
+</li>
+<li id="exercise-routing-boundary">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-routing-boundary">Exercise 12.2.</a></strong> A token has exponentiated scores \((4,2,1)\) with \(k=2\). Give the third expert output \((0,-3)\). Raise only its mass to 3, holding the expert outputs in example 12.2 fixed. Find the new output and explain why a local derivative at mass 1 misses this change.</p>
+<details class="note-hint"><summary>Hint</summary><p>Find the selected indices again before renormalizing.</p></details>
+<details><summary>Solution</summary><p>At masses \((4,2,3)\) the selected indices are 1 and 3, with gates \(4/7\) and \(3/7\). The result is \((4/7)(3,0)+(3/7)(0,-3)=(12/7,-9/7)\). Starting at mass 1, small changes to the third score do not affect either selected mass. Increasing it past 2 crosses a routing boundary and changes the function being evaluated.</p></details>
+</li>
+<li id="exercise-expert-hotspot">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-expert-hotspot">Exercise 12.3.</a></strong> Two devices hold one expert each. In a 100-token batch each token chooses one expert. Each device can process ten tokens per time unit and both start together. Compare a 50/50 split with a 90/10 split, ignoring communication.</p>
+<details class="note-hint"><summary>Hint</summary><p>Compute the finishing time of each device. The batch finishes when the slower device finishes.</p></details>
+<details><summary>Solution</summary><p>At 50/50 each device needs five time units, giving completion time 5. At 90/10 the times are 9 and 1, giving completion time 9. Both batches evaluate exactly 100 token–expert pairs. The ratio \(9/5=1.8\) comes from the busiest device. Counts of active weights per token cannot by themselves predict this elapsed time.</p></details>
 </li>
 </ol>
 

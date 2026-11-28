@@ -13,8 +13,10 @@ note_chapter: 19
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Trace a request through retrieval, model generation, and tool execution, and decompose a system’s error into measurable conditional rates.</p>
 
+<p>Two assistants can share exactly the same decoder weights. One answers from the prompt alone. The other searches a document collection, adds a passage to the prompt, calls a calculator, and then answers. Their output laws can differ. To evaluate such a system, extend the probability model to include the information and actions supplied between model calls.</p>
+
 <h3 id="conditioning-on-retrieved-material">Conditioning on retrieved material</h3>
-<p>A retrieval system maps a question \(x\) to passages \(d\) from a corpus. One construction marginalizes over passages:
+<p>In retrieval-augmented generation (RAG), a program searches a collection of documents and gives the generator passages as additional input. The retrieval system maps a question \(x\) to passages \(d\) from a corpus. One construction marginalizes over passages:
 \[
 p(y\mid x)\approx\sum_{d\in \mathcal D_k(x)}\tilde p_\eta(d\mid x)\,p_\theta(y\mid x,d),
 \]
@@ -27,6 +29,11 @@ P(C)=0.7(0.9)+0.3(0.2)=0.69 .
 \]
 Raising retrieval success to 0.8 with both conditional rates fixed would yield 0.76. This is a conditional projection. A different retriever might change the quality of the retrieved contexts within \(H\), so its achieved improvement needs measurement.</p>
 </div>
+
+<h3 id="retrieval-as-a-random-variable">One missing document as a latent variable</h3>
+<p>Let a retriever draw one passage \(D\) before asking the model to answer. For a fixed question \(x\) it returns \(d_1\) with probability \(0.7\) and \(d_2\) with probability \(0.3\). Suppose \(P(Y=a\mid x,d_1)=0.9\) and \(P(Y=a\mid x,d_2)=0.2\). Before observing the passage the answer probability is \(0.7(0.9)+0.3(0.2)=0.69\). If we learn that this call returned \(d_2\), the relevant probability becomes \(0.2\). This calculation averages over a real source of randomness in the specified procedure.</p>
+<p>If another system always concatenates both passages, the model receives a different input. Neither \(0.69\) nor the two individual conditional probabilities determine \(P(Y=a\mid x,d_1,d_2)\). To estimate that quantity, run the model with both passages present. Their evidence can complement or contradict each other.</p>
+<p>The same distinction matters for a tool call. A calculator can be deterministic given the expression while the model's choice of expression remains random. Even a perfect evaluator of arithmetic cannot repair a correctly evaluated but incorrectly chosen expression without an additional check.</p>
 
 <h3 id="a-calculator-call-step-by-step">A calculator call, step by step</h3>
 <p>For “What is \(137\times29\)?”, suppose the model emits a structured calculator request with expression \(137\times29\). An external program returns \(3973\), and the application appends that observation to the conversation. The next model call conditions on the observation and writes the answer. In symbols, with history \(H_t\),
@@ -44,7 +51,18 @@ The model can choose the wrong expression, the environment can return an error, 
 <li id="exercise-conditional-tool-success">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-conditional-tool-success">Exercise 19.1.</a></strong> Suppose correct tool selection, correct arguments given that selection, and a faithful final answer given both occur at rates \(0.9,0.8,0.95\). What is the probability all three succeed? Would that number alone determine overall answer accuracy?</p>
 <details class="note-hint"><summary>Hint</summary><p>Apply the conditional chain rule. Consider whether an answer could be correct by coincidence on another path.</p></details>
-<details><summary>Solution</summary><p>The joint success probability is \(0.9(0.8)(0.95)=0.684\). No independence assumption is needed for those conditional rates. Overall accuracy also includes correct outputs along other paths. Counting them requires their frequencies and conditional success rates.</p></details>
+<details><summary>Solution</summary><p>Let \(S\) denote correct tool selection, \(A\) correct arguments and \(F\) faithful transcription on the fully correct path. The three reported numbers are \(P(S)\), \(P(A\mid S)\) and \(P(F\mid S,A)\). Multiplying the conditional factors gives \(P(S,A,F)=0.9(0.8)(0.95)=0.684\). This is an application of the chain rule.</p>
+<p>If this path guarantees correctness and \(q\) is the probability of a correct answer on all other paths combined, then \(P(C)=0.684+0.316q\). Without \(q\) the compatible accuracy ranges from \(0.684\) to 1. For example, a model might solve the problem mentally following a failed tool call.</p></details>
+</li>
+<li id="exercise-retriever-reversal">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-retriever-reversal">Exercise 19.2.</a></strong> A new retriever raises \(P(H)\) from \(0.7\) to \(0.8\) but lowers \(P(C\mid H)\) from \(0.9\) to \(0.8\) by returning more distracting text along with the evidence. Keep \(P(C\mid H^c)=0.2\). Compare overall accuracy to example 19.1.</p>
+<details class="note-hint"><summary>Hint</summary><p>Write the law of total probability for the old and new retrievers separately.</p></details>
+<details><summary>Solution</summary><p>The original accuracy is \(0.7(0.9)+0.3(0.2)=0.69\). With the new retriever it is \(0.8(0.8)+0.2(0.2)=0.68\). Evidence availability increased, but success conditional on having evidence fell. With the new hit rate fixed at 0.8, breaking even would require \(0.8q+0.2(0.2)=0.69\), or \(q=0.8125\). Measuring only retrieval recall would miss the loss on the downstream task.</p></details>
+</li>
+<li id="exercise-loop-cost">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-loop-cost">Exercise 19.3.</a></strong> A calculator call succeeds independently with probability \(0.8\). Permit one retry after failure and stop after the first success. Compute the probability of obtaining a result and the expected number of calls. What if a formatting error forces a retry to repeat the same failure?</p>
+<details class="note-hint"><summary>Hint</summary><p>A second call is made only after the first fails. Check separately where independence enters.</p></details>
+<details><summary>Solution</summary><p>A first-call failure has probability \(0.2\), so the expected call count is \(1+0.2=1.2\). Under independent failures the chance of no result is \(0.2^2=0.04\), giving success probability \(0.96\). With perfectly repeated failures the expected count is still 1.2 but success stays at \(0.8\). A retry rule changes cost even when it supplies no new chance of success.</p></details>
 </li>
 </ol>
 

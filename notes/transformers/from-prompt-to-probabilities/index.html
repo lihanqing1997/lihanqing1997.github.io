@@ -30,8 +30,55 @@ p(A\mid A,B)=1/3,\qquad p(B\mid A,B)=2/3.
 With prefix \((B,B)\), the last input token is unchanged but \(h_2=(0,2)^\top\) and \(p(B\mid B,B)=4/5\). The output head is the same regression in both calculations.</p>
 </div>
 
+<h3 id="trace-decoder">Check a prediction and update one shared bias</h3>
+<p>Read the computation in sequence. The inputs are two ordinary tokens \(x_1,x_2\in\{A,B\}\). The head receives their table rows \(e_1,e_2\) and produces the last-row mean \(o=(e_1+e_2)/2\). The residual gives \(h=e_2+o\). Readout and loss for target \(y\) are
+
+\[
+z_A=h_1\log2,\quad z_B=h_2\log2+c_B,\quad
+\ell=\log(e^{z_A}+e^{z_B})-z_y,\quad
+\partial_{c_B}\ell=p_B-\mathbf1\{y=B\}.
+\]
+
+The subscripts on \(h\) here denote its two feature coordinates. Start at \(c_B=0\) and prefix \(AB\). Predict what will happen if you replace the first token by \(B\). Then restore \(AB\), leave the target at \(B\), and apply one step of size \(0.3\). Changing a token recomputes the state using the current bias. Taking a step changes the shared bias used on every subsequent prefix.</p>
+
+<div id="decoder-trace">
+<p><label>First token <select id="trace-first"><option selected>A</option><option>B</option></select></label>
+<label>Second token <select id="trace-second"><option>A</option><option selected>B</option></select></label>
+<label>Observed target <select id="trace-target"><option>A</option><option selected>B</option></select></label></p>
+<p><button id="trace-step" type="button" disabled>Take one gradient step</button>
+<button id="trace-reset" type="button" disabled>Reset bias to zero</button></p>
+<div class="note-table-scroll"><table aria-label="Two-token decoder computation"><thead><tr><th>Quantity</th><th>Value at the selected prefix</th></tr></thead>
+<tbody><tr><td>Attention output \(o\)</td><td id="trace-head">(0.5000, 0.5000)</td></tr>
+<tr><td>State after residual addition \(h\)</td><td id="trace-hidden">(0.5000, 1.5000)</td></tr>
+<tr><td>Bias \(c_B\)</td><td id="trace-bias">0.0000</td></tr>
+<tr><td>Logits \((z_A,z_B)\)</td><td id="trace-logits">(0.3466, 1.0397)</td></tr>
+<tr><td>Probabilities \((p_A,p_B)\)</td><td id="trace-probs">(0.3333, 0.6667)</td></tr>
+<tr><td>Loss (nats)</td><td id="trace-loss">0.4055</td></tr>
+<tr><td>Bias gradient</td><td id="trace-grad">−0.3333</td></tr></tbody></table></div>
+<output id="trace-status" aria-live="polite"></output>
+</div>
+<script src="../decoder-trace.js" defer></script>
+
+
+<details id="decoder-embedding-update"><summary>Carry the same loss back to both embedding rows</summary>
+<p>Return to \(AB\), target \(B\) and zero bias. Now freeze the readout and allow only the two input embeddings to move. The last state is \(h=\tfrac12 e_A+\tfrac32 e_B\) as a column. The factor \(3/2\) includes one full copy of the current token on the skip connection and half a copy through attention. With readout \(W_{\rm out}=(\log2)I_2\), the hidden-state gradient and the two input gradients are
+
+\[
+g_h=W_{\rm out}(p-u_B)=\tfrac{\log2}{3}(1,-1)^\top,\quad
+g_{e_A}=\tfrac12 g_h,\quad g_{e_B}=\tfrac32 g_h.
+\]
+
+An input-table step \(e_i'=e_i-\eta g_{e_i}\) changes the last state of this same prefix to \(h'=h-\eta[(1/2)^2+(3/2)^2]g_h=h-\tfrac52\eta g_h\). Its \(B:A\) log odds become
+
+\[
+z'_B-z'_A=\log2+\tfrac53\,\eta(\log2)^2.
+\]
+
+For positive \(\eta\) this increases the probability of the observed class. The identity here holds exactly because the chosen query and key projections keep the attention coefficients fixed and the readout is linear. The other calculation above changes only the bias. They are two different parameter updates on the same observed loss.</p>
+</details>
+
 <h3 id="train-a-decoder-to-read-a-dictionary">Train a decoder to read a dictionary</h3>
-<p>Each prompt contains three binding tokens, one per key (<em>dax</em>, <em>wug</em>, <em>zep</em>), followed by a query token. A binding such as <em>wug=green</em> is one vocabulary entry. The four possible values have IDs \(0,1,2,3\). Each key is paired with every value in training. Hold out complete assignments for which the sum of the three value IDs is divisible by 4. The 48 training dictionaries and 16 held-out dictionaries are therefore disjoint.</p>
+<p>Each prompt contains three binding tokens, one per key (<em>dax</em>, <em>wug</em>, <em>zep</em>), followed by a query token. A binding such as <em>wug=green</em> is one vocabulary entry. Index the four possible colors locally by \(0,1,2,3\) to construct the split. The model’s answer tokens occupy four distinct entries in its full vocabulary. Each key is paired with every value in training. Hold out complete assignments for which the sum of the three value IDs is divisible by 4. The 48 training dictionaries and 16 held-out dictionaries are therefore disjoint.</p>
 <p>The program learns token embeddings, one causal attention head, a residual feed-forward network, and a vocabulary readout. It computes the response loss at the query. Binding order is randomized and the model uses no position embedding because these bindings form an unordered set. To compare predictions, train once and then change the queried binding. That second operation holds the weights fixed. The experiment runs locally with a fixed random seed. Its measured accuracy refers only to this lookup task.</p>
 
 <div id="lookup-lab">
@@ -47,12 +94,30 @@ With prefix \((B,B)\), the last input token is unchanged but \(h_2=(0,2)^\top\) 
 
 <p>The <a href="../lookup-model.js">model source</a> contains the forward and backward operations and runs without external packages. The readout scores all vocabulary items. The display lists the four color probabilities and combines the remaining mass under “other tokens.” A uniform guess over the four possible answers is correct \(1/4\) of the time.</p>
 
+<p>To connect the two experiments, locate the binding rows, the query row and the final readout in the <a href="../lookup-model.js">lab implementation</a>. In the hand calculation every accessible position had the same score. In the dictionary task a useful score depends on which name was queried. Changing the value bound to that name tests whether the model reads the supplied context. Training on a different set of dictionaries would also change its parameters. Keep the trained checkpoint fixed while changing the binding to isolate the first effect.</p>
+
+<div class="note-table-scroll"><table><thead><tr><th>Operation</th><th>Hand calculation</th><th>Trained dictionary decoder</th></tr></thead><tbody>
+<tr><td>Input and target</td><td>Two positions, two candidate classes</td><td>Three bindings and a query. The target is one of four color tokens within a 19-token vocabulary.</td></tr>
+<tr><td>Attend and add</td><td>Two-dimensional rows, zero query and key projections, identity value projection</td><td>Width 12. In <code>forward</code>, the last query scores all four keys, then <code>context</code> averages their values and <code>residual</code> adds the query row.</td></tr>
+<tr><td>Predict and learn</td><td>Zero feed-forward branch. The calculator updates one output bias.</td><td>A 24-unit ReLU branch updates the residual. The vocabulary scores give a response loss whose gradient flows through all learned matrices and used embeddings.</td></tr>
+</tbody></table></div>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-loss-of-the-toy-model">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-loss-of-the-toy-model">Exercise 9.1.</a></strong> For the hand-built two-token decoder, the training target after \((A,B)\) is \(B\). Compute the loss and both logit derivatives. Which direction does gradient descent move each logit if they can be adjusted independently?</p>
 <details class="note-hint"><summary>Hint</summary><p>Use \(\nabla_z\ell=p-u_B\) from chapter 3.</p></details>
-<details><summary>Solution</summary><p>The loss is \(-\log(2/3)=\log(3/2)\). The derivatives are \(1/3\) and \(-1/3\), so descent lowers the score of \(A\) and raises the score of \(B\). In the trained decoder, the chain rule distributes this signal among shared parameters.</p></details>
+<details><summary>Solution</summary><p>The residual gives logit odds \(p_B/p_A=2\), hence \(p_A=1/3,p_B=2/3\). For target \(B\) the loss is \(\log(3/2)\). In coordinates the derivative is \((p_A-0,p_B-1)=(1/3,-1/3)\). A descent step on independent logits lowers \(z_A\) and raises \(z_B\), so it increases the winning log odds \(z_B-z_A\). In the calculator only \(c_B\) is trainable. With step size \(0.3\) it increases by \(0.1\), and the new odds are \(2e^{0.1}:1\).</p></details>
+</li>
+<li id="exercise-capacity-of-the-decoder">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-capacity-of-the-decoder">Exercise 9.2.</a></strong> Extend the same uniformly weighted head to three input tokens. Compute \(p(B)\) for \(ABB\) and \(BAB\) with zero bias. Could this decoder answer “what was the first token?” correctly on both prefixes from its last state?</p>
+<details class="note-hint"><summary>Hint</summary><p>The last state is the current embedding plus the mean of the three embeddings.</p></details>
+<details><summary>Solution</summary><p>Both strings contain one \(A\) and two \(B\)s and end in \(B\). Thus \(o=(1/3,2/3)\) and \(h=(1/3,5/3)\) in both cases. Their \(B:A\) odds are \(2^{5/3-1/3}=2^{4/3}\) and \(p(B)=2^{4/3}/(1+2^{4/3})\). Since the last states coincide, every deterministic readout of those states gives the same answer. Their first tokens differ. A feature sensitive to within-prefix order would be needed to solve both.</p></details>
+</li>
+<li id="exercise-readout-lab">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-readout-lab">Exercise 9.3.</a></strong> In the dictionary lab, suppose on a held-out query the assigned color is green. Two checkpoints give green probabilities \(0.45\) and \(0.55\) and both rank it first. Compute the loss improvement. Describe a change to the prompt that tests binding use with training held fixed.</p>
+<details class="note-hint"><summary>Hint</summary><p>Score the observed color using the full vocabulary distribution. Then hold the queried name fixed and change only its stored value.</p></details>
+<details><summary>Solution</summary><p>The improvement is \(-\log0.45-(-\log0.55)=\log(0.55/0.45)\simeq0.201\) nats. Both predictions count as one correct under top-1 accuracy. With the same weights and query <em>wug?</em>, change the binding from <em>wug=green</em> to <em>wug=gold</em> while leaving the other bindings fixed. A successful conditional lookup shifts probability toward gold and picks the newly assigned value. Check this across multiple held-out assignments before summarizing generalization.</p></details>
 </li>
 </ol>
 

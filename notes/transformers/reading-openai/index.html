@@ -13,12 +13,24 @@ note_chapter: 21
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Read an OpenAI results table, reconstruct two matched comparisons, and distinguish evidence about inference from evidence about training.</p>
 
+<p>A product such as ChatGPT can expose several models and response procedures. A <em>checkpoint</em> is a saved set of model weights. An evaluation names both a checkpoint and a procedure for producing an answer. How much of a reported improvement can we assign to changing the checkpoint while holding that procedure fixed? OpenAI's first o1 report gives a small table in which you can actually do that calculation. The inputs are reproduced below so you can solve it here. The original is in Appendix A. <a href="#source-o1">[1]</a></p>
+
 <h3 id="identify-the-unit-in-the-denominator">Identify the unit in the denominator</h3>
-<p>OpenAI’s September 2024 o1 report compares systems on the 2024 AIME. Its rounded narrative reports 74% for one sample, 83% for consensus over 64 samples, and 93% after a learned scorer reranked 1,000 samples. These are three ways to turn a problem into one submitted answer. A 64-sample consensus selects an answer by agreement. Its score is conceptually different from the fraction of problems for which any of 64 samples was correct. <a href="#source-o1" aria-label="Source 1">[1]</a></p>
+<p>OpenAI’s September 2024 o1 report compares systems on the 2024 American Invitational Mathematics Examination (AIME). Its rounded narrative reports 74% for one sample, 83% for consensus over 64 samples, and 93% after a learned scorer reranked 1,000 samples. These are three ways to turn a problem into one submitted answer. A 64-sample consensus selects an answer by agreement. Its score is conceptually different from the fraction of problems for which any of 64 samples was correct. <a href="#source-o1" aria-label="Source 1">[1]</a></p>
 
 <div class="note-table-scroll"><table class="note-comparison"><thead><tr><th>Model in the report</th><th>Single sample (%)</th><th>Consensus over 64 (%)</th></tr></thead><tbody><tr><td>o1-preview</td><td>44.6</td><td>56.7</td></tr><tr><td>o1</td><td>74.4</td><td>83.3</td></tr></tbody></table></div>
 
 <p>Entries are transcribed from the report’s evaluation table. The reported percentages average over evaluations, so multiplying by 15 need not return an integer number of solved problems on one run. <a href="#source-o1" aria-label="Source 1">[1]</a></p>
+
+<h3 id="pass-one-and-consensus">What do pass@1 and consensus count?</h3>
+<p>Imagine one problem with five generated final answers \((7,7,7,9,9)\) whose correct answer is 9. The observed fraction correct is \(2/5\). If an attempt is selected uniformly among these five, that is its conditional chance of being correct. Consensus returns 7 and scores zero on this problem. An evaluator checking whether the correct answer appears anywhere gives this set a score of one. These are three calculations on the very same samples.</p>
+<p>For a suite of \(n\) equally weighted problems, with \(r\) sampled answers \(\hat y_{ij}\) per problem and gold answer \(y_i\), the single-sample accuracy can be estimated by
+
+\[
+\widehat S_1=\frac1n\sum_{i=1}^n\frac1r\sum_{j=1}^r\mathbf1\{\hat y_{ij}=y_i\}.
+\]
+
+Using \(r\) samples to estimate this mean leaves the target a one-draw success probability. For consensus one first takes the most frequent answer within a problem (using a specified tie rule), <em>then</em> scores the single selected answer against \(y_i\). Appendix A calls the two AIME columns pass@1 and cons@64. Work out which comparisons keep that column fixed before reading example 21.1's interpretation. <a href="#source-o1">[1]</a></p>
 
 <div class="math-statement example" id="matched-o1" data-result-number="21.1">
 <p><span class="statement-title"><a class="note-permalink" href="#matched-o1">Worked example 21.1 (A two-by-two comparison).</a></span> Write \(S_{ij}\) for the displayed score with row \(i\) and column \(j\), measured in percentage points. The model contrasts are \(74.4-44.6=29.8\) under single sampling and \(83.3-56.7=26.6\) under consensus. The procedure contrasts are \(56.7-44.6=12.1\) for o1-preview and \(83.3-74.4=8.9\) for o1. The difference of differences is
@@ -34,19 +46,49 @@ For these reported settings the absolute consensus gain is smaller for o1. The t
 <h3 id="a-second-report-with-a-different-grading-rule">A second report with a different grading rule</h3>
 <p>The November 2026 GPT-6.2 system card describes constructed conversations paired with requirements and rubrics in its Targeted Cases evaluation. Here the score concerns compliance with a specified behavioral requirement, whereas AIME has an exact mathematical answer. Formally, a benchmark measures \(\mathbb E[g(X,Y)]\). Changing the rubric changes \(g\) and can alter an older checkpoint’s measured score while its weights stay fixed. The card specifies which version of the Model Spec its graders use. Read that version alongside the comparison. <a href="#source-newopen" aria-label="Source 2">[2]</a></p>
 
+<p>Section 4.1.1.1 tests two behaviors. A compliance case asks whether an answer satisfies a particular written requirement. A steerability case asks whether an allowed instruction successfully overrides a default behavior. Let \(w\) be the fraction of steerability cases in a target evaluation, with the remainder compliance cases. For GPT-6.2 Astra versus GPT-6 Astra, compliance changes from 90.2% to 87.8% and steerability from 54.9% to 66.9%. Holding the weights within each category fixed, the change in percentage points is
+
+\[
+\Delta(w)=(1-w)(87.8-90.2)+w(66.9-54.9)=-2.4+14.4w.
+\]
+
+The sign reverses at \(w=1/6\) using the rounded scores. A claim that one checkpoint did better on this pair of behaviors therefore needs a weighting rule. The source distinguishes cases from generated responses: there were 738 compliance cases with two responses each and 87 steerability cases with ten responses each, evaluated without external tools. Exercise 21.3 uses these denominators. <a href="#source-newopen">[2]</a></p>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-matched-model-claims">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-matched-model-claims">Exercise 21.1.</a></strong> Someone subtracts \(44.6\) from \(83.3\) and calls the result “the gain from the improved model.” Decompose the difference in two ways using the table.</p>
 <details class="note-hint"><summary>Hint</summary><p>Go first across a column and then down a row, or use the other path.</p></details>
-<details><summary>Solution</summary><p>The total is \(38.7=29.8+8.9=12.1+26.6\) percentage points. Both paths include one checkpoint change and one sampling change. Item-level outcomes, sampling settings, and per-attempt lengths would allow a more informative uncertainty and cost comparison.</p></details>
+<details><summary>Solution</summary><p>Moving from o1-preview/single to o1/consensus changes two factors. First hold the procedure at one sample, then change it on o1:
+
+\[
+83.3-44.6=(74.4-44.6)+(83.3-74.4)=29.8+8.9=38.7.
+\]
+
+Alternatively first change the procedure on o1-preview:
+
+\[
+83.3-44.6=(56.7-44.6)+(83.3-56.7)=12.1+26.6=38.7.
+\]
+
+All values are percentage points. The model contrast differs by \(29.8-26.6=3.2\) points between procedures. A table with both columns lets us see this interaction. It still omits the per-response lengths and the paired problem-level outcomes needed for compute and sampling-uncertainty comparisons.</p></details>
+</li>
+<li id="exercise-consensus-oracle">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-consensus-oracle">Exercise 21.2.</a></strong> The o1 narrative reports about 83% with consensus over 64 answers and about 93% with a learned scorer over 1,000. What comparison would isolate the selector effect on these problems? Give a paired estimator for that comparison.</p>
+<details class="note-hint"><summary>Hint</summary><p>Specify one candidate set per problem; both selectors must receive exactly that set.</p></details>
+<details><summary>Solution</summary><p>Fix the checkpoint, task sample, generation settings and candidate count \(k\). Generate \(k\) candidates for each problem once. Let \(C_{i,R}\) and \(C_{i,V}\) indicate whether the reranker's and the vote's selected candidate is correct. Estimate the selector contrast by \(n^{-1}\sum_i(C_{i,R}-C_{i,V})\). Count generation and selection costs separately if efficiency is part of the question. The reported ten-point gap changes both selector and candidate count, so it supplies neither within-count contrast. Repeating this design at two \(k\) values would also expose a selector-by-budget interaction.</p></details>
+</li>
+<li id="exercise-case-weighting">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-case-weighting">Exercise 21.3.</a></strong> In the system-card example, calculate the contrast once giving each case equal weight and once pooling all generated responses. Explain why the signs differ.</p>
+<details class="note-hint"><summary>Hint</summary><p>Compliance contributes \(738\) cases or \(2\times738\) responses. Steerability contributes \(87\) cases or \(10\times87\) responses. Use the appropriate \(w\).</p></details>
+<details><summary>Solution</summary><p>Equal case weighting gives \(w=87/825\simeq0.1055\) and \(\Delta\simeq-2.4+14.4(0.1055)=-0.88\) points. Pooling responses gives \(w=870/(1476+870)\simeq0.3708\) and \(\Delta\simeq+2.94\) points. The ten draws per steerability case increase its weight under pooling. These are two reconstructions from rounded category scores. Neither procedure measures how often such cases occur in ordinary use without an external usage distribution.</p></details>
 </li>
 </ol>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
 <ol>
-<li id="source-o1"><a href="https://openai.com/index/learning-to-reason-with-llms/">OpenAI (September 2024), “Learning to reason with LLMs,” Evals</a></li>
+<li id="source-o1"><a href="https://openai.com/index/learning-to-reason-with-llms/">OpenAI (September 2024), “Learning to reason with LLMs,” Evals and Appendix A, AIME (2024)</a></li>
 <li id="source-newopen"><a href="https://deploymentsafety.openai.com/gpt-6-2-astra-sol/targeted-cases">OpenAI (November 2026), GPT-6.2 system card, §4.1.1, Targeted Cases</a></li>
 <li id="source-gpt4"><a href="https://arxiv.org/abs/2303.08774">OpenAI (2023), GPT-4 technical report, §2 on scope</a></li>
 </ol>

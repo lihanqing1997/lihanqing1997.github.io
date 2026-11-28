@@ -15,7 +15,7 @@ note_chapter: 1
 <h3 id="a-regression-problem-with-a-prefix-as-the-covariate">A regression problem with a prefix as the covariate</h3>
 <p>Suppose a training document reads “The capital of Canada is Ottawa.” Stop just before <em>Ottawa</em>. Everything to the left is the <em>prefix</em>, the information available to the predictor. The next observed piece of text is the response. We call each piece a <em>token</em>. For now you can imagine one word per token and ignore punctuation. In a multinomial regression, one observation supplies a covariate vector and one observed category. Here the prefix supplies the covariates, and the next token supplies the category. The model’s task is to assign a probability to every possible next category.</p>
 <p>Read “The capital of Canada is” and “The capital of France is.” At the last position the observed token is the same. A predictor that sees only <em>is</em> must return the same distribution in both cases. A predictor that sees the whole prefix can change the odds of <em>Ottawa</em> relative to <em>Paris</em>. For this example treat each city as a single token. <a href="../tokenization-and-targets/">Chapter 2</a> removes that simplification.</p>
-<p>Assume a finite vocabulary \(\mathcal V\) of size \(V\). Write \(x_{1:t}=(x_1,\ldots,x_t)\) for the observed prefix. If you know <a href="/notes/linear-algebra/">matrix multiplication</a> and <a href="/notes/probability-theory/">conditional probability</a>, you can begin here. The only neural-network ingredient in the following regression is how its covariates are obtained.</p>
+<p>Assume a finite vocabulary \(\mathcal V\) of size \(V\). Write \(x_{1:t}=(x_1,\ldots,x_t)\) for the observed prefix. If you know <a href="/notes/linear-algebra/">matrix multiplication</a> and <a href="/notes/probability-theory/">conditional probability</a>, you can begin here. In the next equation, the <em>hidden state</em> is a computed vector of covariates for one prefix. The <em>readout</em> is the last regression that maps this vector to scores for the possible responses. The parameters that construct the covariates can themselves be learned from text.</p>
 
 <div class="math-statement definition" id="conditional-readout" data-result-number="1.1">
 <p><span class="statement-title"><a class="note-permalink" href="#conditional-readout">Definition 1.1 (Next-token distribution).</a></span> Let \(h_t=f_\theta(x_{1:t})\in\mathbb R^d\) summarize the prefix. Give each candidate \(v\) a weight vector \(w_v\in\mathbb R^d\) and intercept \(b_v\). Its <em>logit</em> is an unrestricted real score. Normalizing the exponentiated logits gives a categorical distribution:
@@ -25,6 +25,8 @@ p_\theta(v\mid x_{1:t})=\frac{\exp z_v}{\sum_{u\in\mathcal V}\exp z_u}.
 \]
 The parameter symbol \(\theta\) includes the readout and the parameters that construct \(h_t\). A prediction uses their current values.</p>
 </div>
+
+<p>For a statistical interpretation, choose a reference class \(u\) and write ordinary multinomial log odds as \(\log(p_v/p_u)=\eta_v\) with \(\eta_u=0\). Exponentiating gives \(p_v=p_u e^{\eta_v}\). Since the probabilities sum to one, \(p_u=(\sum_v e^{\eta_v})^{-1}\). This is exactly the softmax formula with \(\eta_v=z_v-z_u\). The sum in its denominator runs over candidate next tokens for <em>one fixed prefix</em>. When the prefix changes, its feature vector and every candidate's score can change together.</p>
 
 <h3 id="which-part-changes-when-the-country-changes">Which part changes when the country changes?</h3>
 <p>For tokens \(v,u\), the denominator cancels:
@@ -49,14 +51,47 @@ The Ottawa-to-Paris odds change from \(4\) to \(1/4\). We supplied the two hidde
 p_\theta(x_{1:T})=\prod_{t=1}^{T}p_\theta(x_t\mid x_{1:t-1}),\qquad
 L(\theta)=-\frac1T\sum_{t=1}^T\log p_\theta(x_t\mid x_{1:t-1}).
 \]
-To score an explicitly terminated sequence, include its end-of-sequence symbol as the last target. No independence between positions is assumed. Training observes the earlier tokens in each factor. Generation samples a token and includes it in the next prefix. This is the autoregressive objective used in GPT-style language models. <a href="#source-gpt3" aria-label="Source 1">[1]</a></p>
+To score an explicitly terminated sequence, include its end-of-sequence symbol as the last target. No independence between positions is assumed. Training observes the earlier tokens in each factor. Generation samples a token and includes it in the next prefix. Throughout the note a plain logarithm is natural and its negative log-probability is measured in <em>nats</em>. Using base two measures the same information in bits. This is the autoregressive objective used in GPT-style language models. <a href="#source-gpt3" aria-label="Source 1">[1]</a></p>
+
+<h3 id="what-the-parameters-learn">What does fitting a language model estimate?</h3>
+<p>Suppose ten training prefixes are identical and have just two observed continuations, seven instances of \(A\) and three of \(B\). Temporarily give this prefix its own unrestricted probability \(q\) for \(A\). Its negative log-likelihood per target is
+
+\[
+L(q)=-\tfrac7{10}\log q-\tfrac3{10}\log(1-q),\qquad L'(q)=\frac{q-0.7}{q(1-q)}.
+\]
+
+The derivative changes sign at \(q=0.7\). Thus the best prediction for this prefix is a distribution, even though each training row has a single observed answer. Most long prefixes occur too rarely for such separate estimates. A Transformer shares the map \(f_\theta\) across prefixes, so an update from one example can change other predictions. In <a href="../learning-features/#readout-coordinate">chapter 3</a> we compute one such update.</p>
+<p>For the calculations ahead, a <em>decoder</em> will mean a network that reads an ordered prefix and predicts the next token. A parameter persists across examples, such as the weight \(w_v\). A hidden vector is computed anew from each prefix, such as \(h_t\). First ask which quantities are observed, then which are computed at the current parameters, and finally which are updated during training.</p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-odds-and-loss">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-odds-and-loss">Exercise 1.1.</a></strong> In the toy readout, move from \(h_C\) to \(h_C+(0,\log 2)^\top\). What happens to the probability of Ottawa and to its loss if Ottawa is the observed token?</p>
 <details class="note-hint"><summary>Hint</summary><p>Compute all three unnormalized weights again. The numerator for Ottawa stays fixed.</p></details>
-<details><summary>Solution</summary><p>The weights become \((4,2,1)\), so \(p_O=4/7\). The loss rises from \(-\log(4/6)\) to \(-\log(4/7)\), an increase of \(\log(7/6)\). A candidate can lose probability when only a competing logit changes.</p></details>
+<details><summary>Solution</summary><p>Only the Paris coordinate of the hidden vector changes. The three new scores are \((\log 4,\log 2,0)\), so the positive masses are \((4,2,1)\). Their sum rises from 6 to 7 while Ottawa's mass stays 4. Its conditional probability falls from \(4/6\) to \(4/7\).</p>
+<p>For an observed Ottawa the change in loss is
+
+\[
+-\log(4/7)+\log(4/6)=\log\!\left(\frac{4/6}{4/7}\right)=\log(7/6)&gt;0.
+\]
+
+Had Paris been observed, the direction would differ. Its probability rises from \(1/6\) to \(2/7\). The observed category determines which component the likelihood scores.</p></details>
+</li>
+<li id="exercise-reading-a-prefix">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-reading-a-prefix">Exercise 1.2.</a></strong> A two-token prefix \((A,B)\) has probability \(0.12\). The model gives \(P(A)=0.4\). Recover \(P(B\mid A)\). If this prefix is followed by an end marker with conditional probability \(0.5\), what is the probability of the terminated document?</p>
+<details class="note-hint"><summary>Hint</summary><p>Write the chain rule twice, including the end marker only in the second product.</p></details>
+<details><summary>Solution</summary><p>Let \(q=P(B\mid A)\). The two-token event has probability \(0.4q=0.12\), hence \(q=0.3\). Requiring the document to stop imposes one more condition:
+
+\[
+P(A,B,E)=P(A)P(B\mid A)P(E\mid A,B)=0.4(0.3)(0.5)=0.06.
+\]
+
+The remaining \(0.06\) of prefix probability belongs to continuations that begin with the same two tokens and continue past them.</p></details>
+</li>
+<li id="exercise-sharing-a-feature">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-sharing-a-feature">Exercise 1.3.</a></strong> Two prefixes have different last words but produce the same \(h\). Can a fixed linear softmax readout give them different next-token distributions? Does observing the same probability vector imply their hidden vectors are equal?</p>
+<details class="note-hint"><summary>Hint</summary><p>Check the forward implication in the softmax equation. For the converse, try a two-dimensional vector and weights that read only its first coordinate.</p></details>
+<details><summary>Solution</summary><p>For every candidate \(v\), equal hidden vectors give the same \(w_v^\top h+b_v\), so every normalized probability is identical. To examine the converse, take two classes with \(w_A=(1,0)^\top\), \(w_B=(0,0)^\top\) and zero biases. Both \((1,0)^\top\) and \((1,7)^\top\) give logits \((1,0)\) and hence \(p_A=e/(e+1)\). The second coordinate is invisible to this readout. More generally, the odds see only projections onto differences \(w_v-w_u\).</p></details>
 </li>
 </ol>
 

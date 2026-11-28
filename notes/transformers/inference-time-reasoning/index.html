@@ -13,8 +13,10 @@ note_chapter: 16
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish three ways to spend a test-time budget and calculate the success rates of independent sampling and majority voting.</p>
 
+<p>Training is over and the model weights are fixed. On one difficult problem you have enough compute for three attempts. Do you benefit from sampling all three? The answer depends on what you do with them. A mathematician with the correct answer can ask whether it appeared anywhere. A deployed assistant has to choose which answer to present. Those two events have different probabilities even when they use exactly the same generated attempts.</p>
+
 <h3 id="one-long-attempt-several-attempts-or-a-search">One long attempt, several attempts, or a search</h3>
-<p>A fixed trained model defines a distribution over generated trajectories. A system can allow each trajectory more reasoning tokens, sample several fresh trajectories, or expand partial solutions and score them. These create different response procedures at fixed model weights. For \(k\) attempts with generated lengths \(m_i\), \(\sum_i m_i\) counts generated tokens. Shared prompt processing, parallelism, and verification costs complicate the conversion to latency or money.</p>
+<p>A trajectory is one realization of the token sequence from the prompt until generation stops. Even with the weights fixed, repeated sampling can give different trajectories. A system can allow each trajectory more reasoning tokens, sample several fresh trajectories, or expand partial solutions and score them. These create different response procedures at fixed model weights. For \(k\) attempts with generated lengths \(m_i\), \(\sum_i m_i\) counts generated tokens. Shared prompt processing, parallelism, and verification costs complicate the conversion to latency or money.</p>
 
 <div class="math-statement definition" id="oracle-coverage" data-result-number="16.1">
 <p><span class="statement-title"><a class="note-permalink" href="#oracle-coverage">Definition 16.1 (At-least-one success on one prompt).</a></span> For independent attempts with single-attempt success probability \(p_x\),
@@ -33,6 +35,16 @@ P(\text{majority correct})=3(0.6)^2(0.4)+(0.6)^3=0.648.
 Majority voting can be executed without ground truth. The oracle figure answers a coverage question. For open-ended strings, a voting procedure must also specify how to extract and canonicalize answers and break ties.</p>
 </div>
 
+<h3 id="candidate-versus-selection">Separating generation from selection</h3>
+<p>On a fixed prompt \(x\), let \(C_i\) indicate a correct candidate on attempt \(i\). For two i.i.d. attempts with success probability \(p\), the number of correct candidates has probabilities \((1-p)^2\), \(2p(1-p)\) and \(p^2\) for zero, one and two successes. Suppose a selector has probability \(s\) of choosing the correct answer when exactly one candidate is correct. It always returns one of the two. Then
+
+\[
+P(\text{returned answer correct}\mid x)=p^2+2p(1-p)s.
+\]
+
+With \(p=0.6\), random selection (\(s=1/2\)) gives \(0.60\), a selector with \(s=0.75\) gives \(0.72\), and a perfect selector gives \(0.84=1-(1-0.6)^2\). This isolates the mechanism behind the gain. A better generator changes \(p\). A better selector changes \(s\). A report giving only final accuracy may be consistent with many pairs \((p,s)\).</p>
+<p>If two attempts have the same marginal \(p\) but are dependent even conditional on \(x\), the general coverage identity is \(2p-P(C_1=C_2=1\mid x)\). Perfectly duplicated attempts give coverage \(p\). Reusing a sampled prefix or a deterministic solution may therefore change the interpretation of “two attempts.”</p>
+
 <h3 id="what-a-comparison-must-hold-fixed">What a comparison must hold fixed</h3>
 <p>Let \(S(M,a,B)\) denote the score of model \(M\) under answer procedure \(a\) and budget \(B\). A same-model comparison varies \(a\) or \(B\). A matched model comparison uses the same \(a,B\) across models. With performance and cost measured for several configurations, keep configurations for which another configuration cannot improve one quantity without worsening the other. OpenAI’s o1 evaluation provides a concrete single-sample, consensus, and reranking comparison in <a href="../reading-openai/">chapter 21</a>. <a href="#source-o1" aria-label="Source 1">[1]</a></p>
 
@@ -41,7 +53,24 @@ Majority voting can be executed without ground truth. The oracle figure answers 
 <li id="exercise-different-difficulties">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-different-difficulties">Exercise 16.1.</a></strong> Half the questions have \(p_x=0.2\) and half have \(p_x=0.8\). Calculate the expected two-attempt coverage. Compare with inserting the mean \(p\) into the formula.</p>
 <details class="note-hint"><summary>Hint</summary><p>Evaluate the failure probability conditionally before averaging over questions.</p></details>
-<details><summary>Solution</summary><p>The two conditional coverage rates are \(1-0.8^2=0.36\) and \(1-0.2^2=0.96\). Their mean is \(0.66\). Substituting \(\bar p=0.5\) gives \(0.75\). Algebraically the overestimate for \(k=2\) is \(\mathrm{Var}(p_x)=0.09\).</p></details>
+<details><summary>Solution</summary><p>Fix a question first. If its single-attempt success probability is \(p_x\), two independent attempts both fail with probability \((1-p_x)^2\). Thus \(g(p_x)=1-(1-p_x)^2=2p_x-p_x^2\). Evaluate before averaging: the hard and easy success rates are \(1-0.8^2=0.36\) and \(1-0.2^2=0.96\). Their mean is \(0.66\).</p>
+<p>Now let \(\mu=\mathbb E[p_X]\). Replacing every question by one of average difficulty gives \(g(\mu)=2\mu-\mu^2\), whereas the actual mean coverage is \(2\mu-\mathbb E[p_X^2]\). The difference is
+
+\[
+g(\mu)-\mathbb E[g(p_X)]=\mathbb E[p_X^2]-\mu^2=\operatorname{Var}(p_X)=0.09.
+\]
+
+Substitution at \(\mu=0.5\) gives \(0.75\). Both attempts in the experiment face the same question. A first failure is evidence that this particular question was difficult. Independent draws of a fresh question for each attempt would instead justify the pooled calculation.</p></details>
+</li>
+<li id="exercise-infer-selector">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-infer-selector">Exercise 16.2.</a></strong> Two independent attempts at a fixed prompt each succeed with probability \(0.4\). A selection system returns a correct answer with probability \(0.52\). Estimate its success rate when exactly one candidate is correct. Could any selector returning only one of those two candidates achieve \(0.7\)?</p>
+<details class="note-hint"><summary>Hint</summary><p>Separate the event of two correct answers from the mixed pair.</p></details>
+<details><summary>Solution</summary><p>Both are correct with probability \(0.4^2=0.16\) and a mixed pair occurs with probability \(2(0.4)(0.6)=0.48\). Solve \(0.52=0.16+0.48s\) to get \(s=0.75\). Even a perfect selector succeeds on only \(0.16+0.48=0.64\) of cases. A claim of \(0.7\) would require changing an assumption, such as allowing the selector to produce a new answer.</p></details>
+</li>
+<li id="exercise-third-attempt">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-third-attempt">Exercise 16.3.</a></strong> Derive the incremental gain in ideal coverage when increasing from \(k\) to \(k+1\) independent attempts on the same prompt. Compare the third attempt at \(p=0.2\) and \(p=0.8\).</p>
+<details class="note-hint"><summary>Hint</summary><p>An extra success changes coverage only if every earlier attempt failed.</p></details>
+<details><summary>Solution</summary><p>The event of new coverage is \(k\) failures followed by one success. Its probability is \((1-p)^k p\), also the difference between \(1-(1-p)^{k+1}\) and \(1-(1-p)^k\). At \(k=2\) this is \(0.8^2(0.2)=0.128\) for the harder question and \(0.2^2(0.8)=0.032\) for the easier one. This comparison assumes a selector capable of recognizing a correct candidate; it does not directly give the marginal gain of majority voting.</p></details>
 </li>
 </ol>
 

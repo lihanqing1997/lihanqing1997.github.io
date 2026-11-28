@@ -13,8 +13,10 @@ note_chapter: 13
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Write the supervised instruction-tuning loss for a conversation and identify exactly which tokens contribute gradients.</p>
 
+<p>A base decoder can continue an interview by writing either participant's next line. An instruction-tuned assistant should produce the answer to the user's question. The mathematical choice is which conditional likelihood to maximize. Keep the same decoder and tokenizer. Change the training examples to demonstrations of desired responses, then specify exactly which next-token predictions incur loss.</p>
+
 <h3 id="conditional-likelihood-on-demonstrations">Conditional likelihood on demonstrations</h3>
-<p>A pretrained language model can continue many text formats. A demonstration supplies an input \(x\) (instructions and conversation so far) and a desired response \(y=(y_1,\ldots,y_m)\). Serialize role boundaries and include the response-ending symbol in \(y\) if learning to stop is part of the task. A common supervised fine-tuning (SFT) objective is
+<p>A pretrained language model can continue many text formats. A demonstration supplies an input \(x\) (instructions and conversation so far) and a desired response \(y=(y_1,\ldots,y_m)\). The tokenizer turns the conversation into one sequence, inserting special tokens to mark where the user and assistant turns begin. Include the response-ending symbol in \(y\) if learning to stop is part of the task. A common supervised fine-tuning (SFT) objective is
 \[
 L_{\rm SFT}(\theta)=-\frac{1}{\sum_i m_i}
 \sum_i\sum_{t=1}^{m_i}\log p_\theta(y_{it}\mid x_i,y_{i,&lt;t}).
@@ -29,6 +31,16 @@ L=-\tfrac12(\log0.8+\log0.5)=-\tfrac12\log0.4\simeq0.458 .
 The prompt is still present in attention. Its embedding can receive a gradient through its contribution to the answer representations, even though the prompt positions have zero direct prediction loss.</p>
 </div>
 
+<h3 id="score-the-response">A response mask as a conditional likelihood</h3>
+<p>Consider two legal one-token answers to the prompt “What is \(6\times7\)?”, labeled \(a\) (42) and \(b\) (48). For this local calculation both share the same stopping convention. Suppose the model probability factors for the observed demonstration are \(p_\theta(x)=0.01\) and \(p_\theta(a\mid x)=0.6\). Scoring the full serialized prompt and answer would cost \(-\log(0.01)-\log(0.6)\simeq5.116\) nats. Scoring only the answer costs \(-\log(0.6)\simeq0.511\). The term removed is the cost of predicting the user's prompt. All its tokens remain visible when constructing the answer distribution.</p>
+<p>Write an answer logit as \(z=w^\top h(x)\) in a two-class model, with \(p_\theta(a\mid x)=\sigma(z)\). If the target is \(a\), the derivative with respect to a prompt embedding \(e\) is
+
+\[
+\nabla_e[-\log \sigma(z)]=(\sigma(z)-1)J_{h,e}^\top w,
+\]
+
+where \(J_{h,e}\) is the Jacobian of the answer state with respect to that embedding. This path can carry gradient even when all losses for predicting the prompt itself have weight zero. In <a href="../preference-learning/#one-comparison-update">chapter 14</a> the same two candidate answers give a different kind of observation: which one a rater preferred.</p>
+
 <h3 id="what-probability-does-imitation-learn">What probability does imitation learn?</h3>
 <p>Fix \(x\) and let \(q(y\mid x)\) be the demonstrator’s response law. In a finite response space, the population cross-entropy decomposes as
 \[
@@ -41,7 +53,23 @@ This follows by adding and subtracting \(-\sum_y q\log q\), with \(p&gt;0\) wher
 <li id="exercise-demonstration-weighting">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-demonstration-weighting">Exercise 13.1.</a></strong> Two demonstrations have 1 and 3 response targets. Their response-average losses are 2 and 0.5. Compute token-weighted and conversation-weighted SFT losses. Which objective gives equal total weight to each prompt?</p>
 <details class="note-hint"><summary>Hint</summary><p>Reconstruct each response’s total negative log likelihood first.</p></details>
-<details><summary>Solution</summary><p>Token weighting gives \((1\cdot2+3\cdot0.5)/4=0.875\). Averaging conversations gives \((2+0.5)/2=1.25\), so each prompt carries half the weight under the second objective. The difference matters when response length correlates with difficulty or domain.</p></details>
+<details><summary>Solution</summary><p>The two sums of token losses are \(1(2)=2\) and \(3(0.5)=1.5\). Pooling tokens gives \((2+1.5)/4=0.875\). Its effective weights on the two conversation means are \(1/4\) and \(3/4\). Drawing a conversation uniformly and then one of its targets gives \((2+0.5)/2=1.25\) and equal conversation weights. The latter gives each token in the shorter answer weight \(1/2\) and each token in the longer one weight \(1/6\). The two sampling schemes therefore answer different population questions.</p></details>
+</li>
+<li id="exercise-sft-choice">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-sft-choice">Exercise 13.2.</a></strong> At a fixed prompt, eight independent demonstrations choose \(a\) six times and \(b\) twice. Give the two choices probabilities \(\sigma(u)\) and \(1-\sigma(u)\). Find the derivative of average response loss and the optimal log odds.</p>
+<details class="note-hint"><summary>Hint</summary><p>Treat each observed choice as a Bernoulli response with empirical mean \(6/8\).</p></details>
+<details><summary>Solution</summary><p>Writing \(p=\sigma(u)\) and \(\mathrm dp/\mathrm du=p(1-p)\) gives
+
+\[
+L=-\tfrac68\log p-\tfrac28\log(1-p),\qquad L'(u)=p-\tfrac68.
+\]
+
+The stationary point has \(p=3/4\), hence \(u=\log[(3/4)/(1/4)]=\log3\). Since \(L''=p(1-p)&gt;0\), it is the unique finite minimum. The fitted frequency reflects what the demonstrations contain, even if an expert would always select \(a\).</p></details>
+</li>
+<li id="exercise-stop-loss">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-stop-loss">Exercise 13.3.</a></strong> Two response models both assign the correct first token probability \(0.8\). Given that token, they assign the end marker probabilities \(0.9\) and \(0.3\). Compare their mean losses per target when the observed response contains one word followed by an end marker. What if the end marker is masked?</p>
+<details class="note-hint"><summary>Hint</summary><p>Write a product of two conditional probabilities, then divide its negative log by two.</p></details>
+<details><summary>Solution</summary><p>The terminated-response probabilities are \(0.8(0.9)=0.72\) and \(0.8(0.3)=0.24\). Their mean losses are \(-\log(0.72)/2\simeq0.164\) and \(-\log(0.24)/2\simeq0.714\) nats. The gap is \((\log3)/2\). If the end target is masked only one target remains, so both losses equal \(-\log0.8\simeq0.223\). The choice of scored targets determines whether the evaluation measures stopping behavior.</p></details>
 </li>
 </ol>
 
