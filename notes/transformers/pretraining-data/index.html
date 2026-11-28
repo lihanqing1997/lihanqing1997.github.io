@@ -27,7 +27,7 @@ Filtering changes a component \(P_j\). Oversampling changes a mixture weight \(\
 \[
 L_A(a)=2-a,\qquad L_B(a)=1.4-0.2a,\qquad L_A-L_B=0.6-0.8a.
 \]
-A wins when \(a&gt;0.75\). At \(a=0.9\) the losses are \(1.10\) and \(1.22\). At \(a=0.5\) they are \(1.50\) and \(1.30\). Specifying the deployment mixture gives the comparison a target.</p>
+A wins when \(a&gt;0.75\). At \(a=0.9\) the losses are \(1.10\) and \(1.22\). At \(a=0.5\) they are \(1.50\) and \(1.30\). <strong>Changing the fraction of prose tokens reverses which model has the lower average loss.</strong></p>
 </div>
 
 <h3 id="source-given-prefix">Which conditional distribution does the mixture favor?</h3>
@@ -42,7 +42,7 @@ Suppose prose and code each provide half the training tokens. A prefix occurs wi
 <p>To see why the log-loss target is this conditional, call the true law \(q\) and any proposed full-support distribution \(p\). Their expected loss difference at \(x\) is \(\sum_y q_y\log(q_y/p_y)\ge0\), the KL divergence. Thus a model with sufficient capacity and separate parameters for every prefix would fit \(q\). A finite shared network may also trade off approximation errors across sources.</p>
 
 <h3 id="duplicates-act-as-weights">Duplicates act as weights</h3>
-<p>If document \(i\) contributes \(n_i\) tokens, mean loss \(\ell_i\), and appears \(m_i\) times, the corpus objective is \(\sum_i m_i n_i\ell_i/\sum_i m_i n_i\). A frequently mirrored page can influence estimation as strongly as many independently authored pages. Deduplicating exact copies changes the objective. Grouping near-duplicates before splitting also reduces the chance that validation contains paraphrases of training examples. <a href="#source-data" aria-label="Source 1">[1]</a></p>
+<p>If document \(i\) contributes \(n_i\) tokens, mean loss \(\ell_i\), and appears \(m_i\) times, the corpus objective is \(\sum_i m_i n_i\ell_i/\sum_i m_i n_i\). A frequently mirrored page can influence estimation as strongly as many independently authored pages. <strong>Deduplicating exact copies changes the objective.</strong> Grouping near-duplicates before splitting also reduces the chance that validation contains paraphrases of training examples. <a href="#source-data" aria-label="Source 1">[1]</a></p>
 
 <h3 id="leakage-in-an-apparently-random-split">Leakage in an apparently random split</h3>
 <p>Assign each copy independently to training with probability \(a\). For a cluster of \(m\) copies, the probability that the cluster appears on both sides is

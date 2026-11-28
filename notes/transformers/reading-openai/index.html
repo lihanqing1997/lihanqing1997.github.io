@@ -13,7 +13,7 @@ note_chapter: 21
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Read an OpenAI results table, reconstruct two matched comparisons, and distinguish evidence about inference from evidence about training.</p>
 
-<p>A product such as ChatGPT can expose several models and response procedures. A <em>checkpoint</em> is a saved set of model weights. An evaluation names both a checkpoint and a procedure for producing an answer. How much of a reported improvement can we assign to changing the checkpoint while holding that procedure fixed? OpenAI's first o1 report gives a small table in which you can actually do that calculation. The inputs are reproduced below so you can solve it here. The original is in Appendix A. <a href="#source-o1">[1]</a></p>
+<p>A product such as ChatGPT can expose several models and response procedures. A <em>checkpoint</em> is a saved set of model weights. <strong>An evaluation names both a checkpoint and a procedure for producing an answer.</strong> How much of a reported improvement can we assign to changing the checkpoint while holding that procedure fixed? OpenAI's first o1 report gives a small table in which you can actually do that calculation. The inputs are reproduced below so you can solve it here. The original is in Appendix A. <a href="#source-o1">[1]</a></p>
 
 <h3 id="identify-the-unit-in-the-denominator">Identify the unit in the denominator</h3>
 <p>OpenAI’s September 2024 o1 report compares systems on the 2024 American Invitational Mathematics Examination (AIME). Its rounded narrative reports 74% for one sample, 83% for consensus over 64 samples, and 93% after a learned scorer reranked 1,000 samples. These are three ways to turn a problem into one submitted answer. A 64-sample consensus selects an answer by agreement. Its score is conceptually different from the fraction of problems for which any of 64 samples was correct. <a href="#source-o1" aria-label="Source 1">[1]</a></p>
@@ -37,7 +37,7 @@ Using \(r\) samples to estimate this mean leaves the target a one-draw success p
 \[
 (83.3-74.4)-(56.7-44.6)=-3.2\ \text{percentage points}.
 \]
-For these reported settings the absolute consensus gain is smaller for o1. The table alone supplies neither itemwise covariance nor token counts. It cannot establish that either model is more efficient per unit of compute.</p>
+<strong>For these reported settings the absolute consensus gain is smaller for o1.</strong> The table alone supplies neither itemwise covariance nor token counts. It cannot establish that either model is more efficient per unit of compute.</p>
 </div>
 
 <h3 id="why-attribution-requires-another-experiment">Why attribution requires another experiment</h3>

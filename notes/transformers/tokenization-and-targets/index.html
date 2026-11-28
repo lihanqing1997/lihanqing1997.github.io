@@ -33,7 +33,7 @@ If \(\mathrm{id}(low)=7\), \(\mathrm{id}(er)=9\), the network receives the integ
 </div>
 
 <h3 id="the-shift-that-creates-supervision">How does a document supply its own training answers?</h3>
-<p>Keep the document <em>lower</em>. Put a special beginning token \(B\) before it and a special end token \(E\) after it. We now have a single observed sequence, \((B,7,9,E)\). Cover up everything after \(B\). What came next in the document? It was 7. Now uncover 7. The next observed token was 9. Uncover 9 and the next token was \(E\). Each revealed token supplies a categorical response for the prefix immediately before it.</p>
+<p>Keep the document <em>lower</em>. Put a special beginning token \(B\) before it and a special end token \(E\) after it. We now have a single observed sequence, \((B,7,9,E)\). Cover up everything after \(B\). What came next in the document? It was 7. Now uncover 7. The next observed token was 9. Uncover 9 and the next token was \(E\). The next observed token is the <em>target</em> for that row. <strong>The same document supplies both the prefix used to make a prediction and the answer used to score it.</strong></p>
 <div class="note-table-scroll"><table><thead><tr><th>Prediction position</th><th>Input at that position</th><th>Entire prefix available</th><th>Observed next token (target)</th></tr></thead>
 <tbody><tr><td>1</td><td>\(B\)</td><td>\(B\)</td><td>7 (<code>low</code>)</td></tr>
 <tr><td>2</td><td>7</td><td>\(B,7\)</td><td>9 (<code>er</code>)</td></tr>
@@ -57,7 +57,7 @@ C=\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}.
 \widehat L=-\frac{1}{M}\sum_{(i,t):\,m_{it}=1}\log p_\theta(y_{it}\mid x_{i,1:t}),
 \qquad M=\sum_{i,t}m_{it}=3+2=5.
 \]
-<p>The loss mask selects which predictions to grade. The attention mask determines which inputs a prediction can read. Padding positions can be excluded from attention as well.</p>
+<p><strong>The loss mask selects which predictions to grade. The attention mask determines which inputs a prediction can read.</strong> Padding positions can be excluded from attention as well.</p>
 <details><summary>What if we pack independent documents into one row?</summary>
 <p>Packing places documents end to end to use the empty space. Our two documents would give \((B,7,9,E,\ B,7,E)\). A mechanical shift would ask the first \(E\) to predict the second \(B\). Exclude that target: \(B\) was supplied as the starting condition for each document. Keep the prediction of 7 from the second \(B\), but allow it to see only that \(B\). A causal mask alone would let it read the first document too. The within-document rule is \(C_{tj}=\mathbf 1\{j\le t\}\mathbf 1\{d_j=d_t\}\), where \(d_j\) identifies the document at position \(j\). With positions numbered from the start of each document, the five intended prediction tasks match the padded example.</p></details>
 <h3 id="measuring-surprise">How much probability did the model assign to the text?</h3>

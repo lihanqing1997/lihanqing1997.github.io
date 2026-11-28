@@ -16,7 +16,7 @@ note_chapter: 13
 <p>A base decoder can continue an interview by writing either participant's next line. An instruction-tuned assistant should produce the answer to the user's question. The mathematical choice is which conditional likelihood to maximize. Keep the same decoder and tokenizer. Change the training examples to demonstrations of desired responses, then specify exactly which next-token predictions incur loss.</p>
 
 <h3 id="conditional-likelihood-on-demonstrations">Conditional likelihood on demonstrations</h3>
-<p>A pretrained language model can continue many text formats. A demonstration supplies an input \(x\) (instructions and conversation so far) and a desired response \(y=(y_1,\ldots,y_m)\). The tokenizer turns the conversation into one sequence, inserting special tokens to mark where the user and assistant turns begin. Include the response-ending symbol in \(y\) if learning to stop is part of the task. A common supervised fine-tuning (SFT) objective is
+<p>A pretrained language model can continue many text formats. A demonstration supplies an input \(x\) (instructions and conversation so far) and a desired response \(y=(y_1,\ldots,y_m)\). The tokenizer turns the conversation into one sequence, inserting special tokens to mark where the user and assistant turns begin. Include the response-ending symbol in \(y\) if learning to stop is part of the task. A common <em>supervised fine-tuning</em> (SFT) objective is
 \[
 L_{\rm SFT}(\theta)=-\frac{1}{\sum_i m_i}
 \sum_i\sum_{t=1}^{m_i}\log p_\theta(y_{it}\mid x_i,y_{i,&lt;t}).
@@ -28,7 +28,7 @@ The starting parameters come from pretraining. The observed response prefix is s
 \[
 L=-\tfrac12(\log0.8+\log0.5)=-\tfrac12\log0.4\simeq0.458 .
 \]
-The prompt is still present in attention. Its embedding can receive a gradient through its contribution to the answer representations, even though the prompt positions have zero direct prediction loss.</p>
+The prompt is still present in attention. <strong>A prompt token’s embedding can receive a gradient through its contribution to the answer representations, even though the prompt positions have zero direct prediction loss.</strong></p>
 </div>
 
 <h3 id="score-the-response">A response mask as a conditional likelihood</h3>

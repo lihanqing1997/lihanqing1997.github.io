@@ -16,7 +16,7 @@ note_chapter: 4
 <p>A gradient describes a local slope at the current parameters. An <em>optimizer</em> turns that slope and possibly a history of slopes into the next parameter value. We need to specify both the examples used to estimate the slope and the rule used to move. A <em>minibatch</em> is the subset processed for a single update. A <em>microbatch</em> is a smaller part processed separately, for instance to fit in memory.</p>
 
 <h3 id="from-one-document-to-a-minibatch">From one document to a minibatch</h3>
-<p>Let \(s_i(\theta)\) be the sum of negative token log likelihoods in document \(i\), with \(n_i\) real targets. For a batch \(B\), optimizing the average over tokens gives \(g=\sum_{i\in B}\nabla s_i/\sum_{i\in B}n_i\). If two devices process 40 and 120 targets and return token-average gradients \(g_1,g_2\), the combined gradient is \((g_1+3g_2)/4\). Giving both devices equal weight silently changes the objective if their target counts differ.</p>
+<p>Let \(s_i(\theta)\) be the sum of negative token log likelihoods in document \(i\), with \(n_i\) real targets. For a batch \(B\), optimizing the average over tokens gives \(g=\sum_{i\in B}\nabla s_i/\sum_{i\in B}n_i\). If two devices process 40 and 120 targets and return token-average gradients \(g_1,g_2\), the combined gradient is \((g_1+3g_2)/4\). <strong>Giving both devices equal weight silently changes the objective if their target counts differ.</strong></p>
 
 <h3 id="decoder-first-step">Taking one step on the decoder bias</h3>
 <p>Continue the <a href="../learning-features/#decoder-readout-gradient">two-class readout</a>. The frozen features and weights supply initial odds \(2:1\) for \(B\). After adding a bias \(c_B\), its probability and the loss on the target \(B\) become
@@ -25,7 +25,7 @@ note_chapter: 4
 p_B(c_B)=\frac{2e^{c_B}}{1+2e^{c_B}},\qquad \ell(c_B)=\log(1+2e^{c_B})-\log 2-c_B.
 \]
 
-The gradient at zero is \(-1/3\). Plain gradient descent with learning rate \(\eta=0.3\) yields \(c_B^{(1)}=0-0.3(-1/3)=0.1\). The new probability is about \(0.6885\), up from \(2/3\), and the loss falls from about \(0.4055\) to \(0.3732\) nats. This update used one example and varied a single scalar. You can reproduce it in <a href="../from-prompt-to-probabilities/#trace-decoder">the decoder calculation</a>. Changing a shared bias also changes the predictions on other prefixes, whose targets might differ.</p>
+The gradient at zero is \(-1/3\). Plain gradient descent with learning rate \(\eta=0.3\) yields \(c_B^{(1)}=0-0.3(-1/3)=0.1\). The new probability is about \(0.6885\), up from \(2/3\), and the loss falls from about \(0.4055\) to \(0.3732\) nats. This update used one example and varied a single scalar. You can reproduce it in <a href="../from-prompt-to-probabilities/#trace-decoder">the decoder calculation</a>. <strong>Changing a shared bias also changes the predictions on other prefixes, whose targets might differ.</strong></p>
 <p>In many dimensions the gradients can alternate sign or have very different scales. Adam uses two running averages to adjust its step. For a constant mean gradient \(g\), initializing the first average at zero gives \(\mathbb E[m_t]=(1-\beta_1)\sum_{s=1}^t\beta_1^{t-s}g=(1-\beta_1^t)g\). This explains the first bias correction below. The same sum applies to the raw second moment under a constant expected squared gradient.</p>
 
 <div class="math-statement definition" id="adamw-step" data-result-number="4.1">

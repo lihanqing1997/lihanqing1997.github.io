@@ -16,7 +16,7 @@ note_chapter: 15
 <p>Keep the prompt “What is \(6\times7\)?”. Instead of observing a demonstration or a comparison, let the current model sample an answer and let a fixed checker return 1 if the extracted answer is 42 and 0 otherwise. The observed data are now (sampled response, reward). A checker can score a final integer even if it cannot supply a differentiable loss on each word. The model's own log probabilities supply the derivatives we need.</p>
 
 <h3 id="learning-when-only-the-answer-can-be-checked">Learning when only the answer can be checked</h3>
-<p>For a fixed problem \(x\), sample a complete response \(Y\sim\pi_\theta(\cdot\mid x)\). A verifier returns \(R(x,Y)\), for example an indicator that a proposed answer equals a known exact answer. Treat the verifier as fixed. Assume a finite horizon and a finite vocabulary with differentiable positive probabilities. Then
+<p>For a fixed problem \(x\), sample a complete response \(Y\sim\pi_\theta(\cdot\mid x)\). A <em>verifier</em> returns \(R(x,Y)\), for example an indicator that a proposed answer equals a known exact answer. Treat the verifier as fixed. Assume a finite horizon and a finite vocabulary with differentiable positive probabilities. Then
 \[
 \begin{aligned}
 \nabla_\theta J(x)
@@ -34,7 +34,7 @@ This is the score-function identity applied to a whole trajectory. A reward on t
 \nabla_\theta\pi_\theta(y\mid x)=\pi_\theta(y\mid x)\nabla_\theta\log\pi_\theta(y\mid x).
 \]
 
-The first factor makes the sum an expectation under the distribution we can sample. The second can be evaluated on the sampled response, since \(\log\pi_\theta(y\mid x)=\sum_t\log\pi_\theta(y_t\mid x,y_{&lt;t})\). A sampled scalar reward therefore multiplies a sum of token gradients. For independent on-policy responses \(y_i\), the sample mean of \(R_i\nabla\log\pi_\theta(y_i\mid x)\) is unbiased for this conditional gradient.</p>
+The first factor makes the sum an expectation under the distribution we can sample. The second can be evaluated on the sampled response, since \(\log\pi_\theta(y\mid x)=\sum_t\log\pi_\theta(y_t\mid x,y_{&lt;t})\). <strong>A sampled scalar reward therefore multiplies a sum of token gradients.</strong> For independent on-policy responses \(y_i\), the sample mean of \(R_i\nabla\log\pi_\theta(y_i\mid x)\) is unbiased for this conditional gradient.</p>
 <p>A prompt-dependent constant can be subtracted because the conditional expected score is \(\sum_y\nabla\pi_\theta(y\mid x)=\nabla1=0\). This cancellation requires controlling which random quantities the baseline uses. Exercise 15.2 measures the change if the same sample contributes to its own baseline.</p>
 
 <h3 id="centering-within-a-prompt">Centering within a prompt</h3>

@@ -16,14 +16,14 @@ note_chapter: 16
 <p>Training is over and the model weights are fixed. On one difficult problem you have enough compute for three attempts. Do you benefit from sampling all three? The answer depends on what you do with them. A mathematician with the correct answer can ask whether it appeared anywhere. A deployed assistant has to choose which answer to present. Those two events have different probabilities even when they use exactly the same generated attempts.</p>
 
 <h3 id="one-long-attempt-several-attempts-or-a-search">One long attempt, several attempts, or a search</h3>
-<p>A trajectory is one realization of the token sequence from the prompt until generation stops. Even with the weights fixed, repeated sampling can give different trajectories. A system can allow each trajectory more reasoning tokens, sample several fresh trajectories, or expand partial solutions and score them. These create different response procedures at fixed model weights. For \(k\) attempts with generated lengths \(m_i\), \(\sum_i m_i\) counts generated tokens. Shared prompt processing, parallelism, and verification costs complicate the conversion to latency or money.</p>
+<p>A <em>trajectory</em> is one realization of the token sequence from the prompt until generation stops. Even with the weights fixed, repeated sampling can give different trajectories. A system can allow each trajectory more reasoning tokens, sample several fresh trajectories, or expand partial solutions and score them. These create different response procedures at fixed model weights. For \(k\) attempts with generated lengths \(m_i\), \(\sum_i m_i\) counts generated tokens. Shared prompt processing, parallelism, and verification costs complicate the conversion to latency or money.</p>
 
 <div class="math-statement definition" id="oracle-coverage" data-result-number="16.1">
 <p><span class="statement-title"><a class="note-permalink" href="#oracle-coverage">Definition 16.1 (At-least-one success on one prompt).</a></span> For independent attempts with single-attempt success probability \(p_x\),
 \[
 P(\text{at least one success}\mid x)=1-(1-p_x)^k.
 \]
-This is the probability that a perfect selector could return a correct candidate. To achieve it in deployment one needs a reliable way to identify a correct candidate. When \(x\) varies, the benchmark quantity is \(\mathbb E_x[1-(1-p_x)^k]\).</p>
+<strong>The formula counts a problem as solved whenever any attempt is correct. Returning a correct answer also requires selecting one of those successful attempts.</strong> When \(x\) varies, the benchmark quantity is \(\mathbb E_x[1-(1-p_x)^k]\).</p>
 </div>
 
 <div class="math-statement example" id="vote-three" data-result-number="16.2">

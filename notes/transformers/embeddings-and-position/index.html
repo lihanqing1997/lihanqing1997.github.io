@@ -33,10 +33,10 @@ where \(E_*\) stacks the two chosen embeddings as rows. Here \(E_*=I_2\). In \(B
 \frac{\partial\ell}{\partial(E_*)_{ij}}=\sum_t S_{ti}G_{tj},\qquad \nabla_{E_*}\ell=S^\top G.
 \]
 
-Thus the forward lookup gathers a row and its backward derivative adds contributions from all positions that used that row.</p>
+<strong>The forward lookup reads one embedding row per position. In the backward pass, every position that used the same row contributes to its gradient.</strong></p>
 
 <h3 id="word-order-as-an-input">Word order as an input</h3>
-<p>A collection of embeddings alone records token identities. For a function that sums their rows, \(e_{\rm dogs}+e_{\rm chase}+e_{\rm cats}\) is identical for “dogs chase cats” and “cats chase dogs.” A classic Transformer supplies an absolute position vector \(p_t\), so its initial row becomes \(e_{x_t}^\top+p_t^\top\). Causal masking, introduced in chapter 7, also distinguishes accessible prefixes. A position encoding provides an explicit signal for where within them a token occurs. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
+<p>A collection of embeddings alone records token identities. For a function that sums their rows, \(e_{\rm dogs}+e_{\rm chase}+e_{\rm cats}\) is identical for “dogs chase cats” and “cats chase dogs.” A classic Transformer supplies an absolute position vector \(p_t\), so its initial row becomes \(e_{x_t}^\top+p_t^\top\). Causal masking, introduced in chapter 7, also distinguishes accessible prefixes. A <em>position encoding</em> provides an explicit signal for where within them a token occurs. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement definition" id="rotary-positions" data-result-number="5.1">
 <p><span class="statement-title"><a class="note-permalink" href="#rotary-positions">Definition 5.1 (A two-dimensional rotary pair).</a></span> A query \(q_t\) specifies what a position seeks. A key \(k_s\) describes a candidate position. Their dot product measures compatibility. For one coordinate pair with angular frequency \(\omega\), let
@@ -47,7 +47,7 @@ Rotate \(q_t\) and \(k_s\) before comparing them. The identities \(R_t^\top=R_{-
 \[
 (R_tq_t)^\top(R_sk_s)=q_t^\top R_{s-t}k_s .
 \]
-The relative offset enters the score even when the unrotated query and key stay fixed. A full rotary encoding uses several coordinate pairs and frequencies. <a href="#source-rope" aria-label="Source 2">[2]</a></p>
+<strong>The relative offset enters the score even when the unrotated query and key stay fixed.</strong> A full rotary encoding uses several coordinate pairs and frequencies. <a href="#source-rope" aria-label="Source 2">[2]</a></p>
 </div>
 
 <p>Why rotate both vectors? A two-dimensional rotation preserves length. If both vectors rotate by the same angle, it also preserves their dot product. Assigning angles proportional to position makes the difference of angles carry the offset. For \(q=k=(1,0)^\top\) the rotated vectors are \((\cos t\omega,\sin t\omega)^\top\) and \((\cos s\omega,\sin s\omega)^\top\). Their dot product equals \(\cos(t\omega)\cos(s\omega)+\sin(t\omega)\sin(s\omega)=\cos((s-t)\omega)\). This special case explains the rotation-matrix identity and the cover figure. In the full multi-frequency encoding each coordinate pair contributes its own dot product to the score.</p>

@@ -13,7 +13,7 @@ note_chapter: 18
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Derive the size of a decoder’s key–value cache and distinguish first-token latency from the cost of generating additional tokens.</p>
 
-<p>A prompt of length \(T\) has already passed through the model, and one new token is appended. Is it necessary to recompute the first \(T\) rows? At fixed weights and with causal attention they have exactly the same inputs as before. The useful stored objects are the old <em>keys</em> and <em>values</em> at each layer. The next query is new and must still decide how to weight those old values.</p>
+<p>A prompt of length \(T\) has already passed through the model, and one new token is appended. Is it necessary to recompute the first \(T\) rows? At fixed weights and with causal attention they have exactly the same inputs as before. The useful stored objects are the old <em>keys</em> and <em>values</em> at each layer. <strong>The next query is new and must still decide how to weight those old values.</strong></p>
 
 <h3 id="why-the-old-rows-can-be-reused">Why the old rows can be reused</h3>
 <p>At layer \(\ell\) of a deterministic causal decoder, appending token \(T+1\) leaves the representations of the prefix \(1{:}T\) unchanged. This follows by the causal induction in <a href="../causal-multi-head-attention/#exercise-causal-induction">chapter 7</a>, with fixed weights and consistent position IDs. Store each old key and value. For a newly constructed query \(q\), one head computes
@@ -50,7 +50,7 @@ The factor 2 counts keys and values. This excludes model weights, allocator over
 <p>If the first token appears after \(a\) seconds and subsequent tokens average \(d\) seconds each, an \(m\)-token response takes about \(a+(m-1)d\). A faster prefill helps long prompts. Faster per-token decoding helps long outputs. Batching can raise aggregate throughput while changing the waiting time of individual requests.</p>
 
 <h3 id="precision-changes-the-byte-count">Precision changes the byte count</h3>
-<p>Storing \(N\) weights in \(b_w\) bits ideally uses \(Nb_w/8\) bytes. A seven-billion-weight model uses 14 GB at 16 bits and 3.5 GB at 4 bits in this idealized count. An affine quantizer approximates a scalar weight by \(w\simeq s(q-z_0)\), with scale \(s\), integer code \(q\), and zero point \(z_0\). Actual formats also store scales and may keep some arrays at higher precision. Quantizing weights alone leaves the KV-cache formula unchanged. To evaluate the trade-off, measure accuracy, memory, and latency at the same sequence length and batch size.</p>
+<p>Storing \(N\) weights in \(b_w\) bits ideally uses \(Nb_w/8\) bytes. A seven-billion-weight model uses 14 GB at 16 bits and 3.5 GB at 4 bits in this idealized count. An affine quantizer approximates a scalar weight by \(w\simeq s(q-z_0)\), with scale \(s\), integer code \(q\), and zero point \(z_0\). Actual formats also store scales and may keep some arrays at higher precision. <strong>Quantizing weights alone leaves the KV-cache formula unchanged.</strong> To evaluate the trade-off, measure accuracy, memory, and latency at the same sequence length and batch size.</p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">

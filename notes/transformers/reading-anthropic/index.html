@@ -13,10 +13,10 @@ note_chapter: 22
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish learning from AI feedback from changes to the software running Claude, and design a comparison that measures each contribution.</p>
 
-<p>An AI judge can be used while building a training dataset, as a learned reward during optimization, or as an evaluator after training. These uses create different statistical dependencies. In Figure 1 of the Constitutional AI paper, follow a single prompt through supervised revision and then follow one pair of answers through the feedback phase. In the Claude system-card example later on this page, follow a test task through repeated runs instead. <a href="#source-cai">[1]</a> <a href="#source-claude4">[4]</a></p>
+<p>An <em>AI judge</em> can be used while building a training dataset, as a learned reward during optimization, or as an evaluator after training. These uses create different statistical dependencies. In Figure 1 of the Constitutional AI paper, follow a single prompt through supervised revision and then follow one pair of answers through the feedback phase. In the Claude system-card example later on this page, follow a test task through repeated runs instead. <a href="#source-cai">[1]</a> <a href="#source-claude4">[4]</a></p>
 
 <h3 id="how-a-written-principle-becomes-a-learning-signal">How a written principle becomes a learning signal</h3>
-<p>The Constitutional AI paper describes an experiment with two phases. First sample an initial response \(y_0\) for prompt \(x\), generate a critique using a principle \(c\), and generate a revision \(y_1\). Supervised fine-tuning uses revised answers as targets. Second, obtain AI comparisons between pairs of candidate responses, fit a preference model, and use its predicted preferences as a reward for reinforcement learning. The policy then samples responses and updates their probabilities using that reward, as in chapter 15. When reading a later Claude card, look for that release’s own description of its post-training procedure. <a href="#source-cai" aria-label="Source 1">[1]</a> <a href="#source-cards" aria-label="Source 3">[3]</a></p>
+<p>The Constitutional AI paper describes an experiment with two phases. First sample an initial response \(y_0\) for prompt \(x\), generate a critique using a principle \(c\), and generate a revision \(y_1\). <strong>Supervised fine-tuning uses revised answers as targets.</strong> Second, obtain AI comparisons between pairs of candidate responses, fit a preference model, and use its predicted preferences as a reward for reinforcement learning. The policy then samples responses and updates their probabilities using that reward, as in chapter 15. When reading a later Claude card, look for that release’s own description of its post-training procedure. <a href="#source-cai" aria-label="Source 1">[1]</a> <a href="#source-cards" aria-label="Source 3">[3]</a></p>
 
 <div class="math-statement definition" id="revision-distribution" data-result-number="22.1">
 <p><span class="statement-title"><a class="note-permalink" href="#revision-distribution">Definition 22.1 (A conditional view of supervised revision).</a></span> For fixed \(x,c\), let \(q_0(y_0\mid x)\) generate an initial answer, \(k(u\mid x,y_0,c)\) a critique, and \(s(y_1\mid x,y_0,u,c)\) a revision. The induced distribution of targets is
@@ -37,7 +37,7 @@ Sampling a revision approximates training on this distribution. In the preferenc
 S_{11}-S_{00}=0.22,\qquad
 (S_{11}-S_{10})-(S_{01}-S_{00})=0.02-0.10=-0.08 .
 \]
-The new controller helps by 10 points with the older checkpoint and 2 with the newer one. The numbers illustrate experimental design and are not Anthropic measurements. Paired tasks across all four cells allow uncertainty to be estimated from within-task contrasts.</p>
+The new controller helps by 10 points with the older checkpoint and 2 with the newer one. The numbers illustrate experimental design and are not Anthropic measurements. <strong>Paired tasks across all four cells allow uncertainty to be estimated from within-task contrasts.</strong></p>
 </div>
 
 <h3 id="read-a-system-card-at-the-level-of-its-protocol">Read a system card at the level of its protocol</h3>

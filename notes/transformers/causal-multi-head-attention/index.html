@@ -14,7 +14,7 @@ note_chapter: 7
 <p class="note-learning-goal"><strong>Learning goal.</strong> Construct a causal attention matrix, combine multiple heads, and use a two-head intervention to measure redundancy.</p>
 
 <h3 id="an-information-constraint-encoded-as-a-matrix">An information constraint encoded as a matrix</h3>
-<p>Here “causal” means that a prediction uses only the present and earlier positions in sequence order. During training the input array contains later tokens because several losses are computed at once. The vector at position \(t\) predicts \(x_{t+1}\), so its computation may depend only on \(x_{1:t}\). Add \(M_{tj}=0\) for \(j\le t\) and \(M_{tj}=-\infty\) for \(j&gt;t\) to the scores before rowwise softmax. This sets the forbidden exponential weights to zero while renormalizing the allowed positions. Every row has at least its diagonal available.</p>
+<p>Here <em>causal</em> means that a prediction uses only the present and earlier positions in sequence order. During training the input array contains later tokens because several losses are computed at once. <strong>The vector at position \(t\) predicts \(x_{t+1}\), so its computation may depend only on \(x_{1:t}\).</strong> Add \(M_{tj}=0\) for \(j\le t\) and \(M_{tj}=-\infty\) for \(j&gt;t\) to the scores before rowwise softmax. This sets the forbidden exponential weights to zero while renormalizing the allowed positions. Every row has at least its diagonal available.</p>
 
 <div class="math-statement example" id="triangular-mean" data-result-number="7.1">
 <p><span class="statement-title"><a class="note-permalink" href="#triangular-mean">Worked example 7.1 (Three prefix averages).</a></span> For three positions with all unmasked scores zero, the attention matrix and scalar output for \(v=(2,8,5)^\top\) are
@@ -43,7 +43,7 @@ Here \(O_r\in\mathbb R^{T\times d_v}\) and \(W_O\in\mathbb R^{Hd_v\times d}\). S
 \[
 L(AB)=0.20,\quad L(A)=0.21,\quad L(B)=0.22,\quad L(\varnothing)=0.80 .
 \]
-Relative to the full pair, the two single ablations cost \(0.02\) and \(0.01\). The double ablation costs \(0.60\). The excess over their additive prediction is \(0.60-0.02-0.01=0.57\). These are illustrative losses. With an acceptable threshold \(L\le0.25\), every acceptable subset in this experiment retains at least one of the two heads. Retraining after removal or varying the other heads defines a new experiment. For empirical head-pruning evidence, see Voita et al. <a href="#source-prune" aria-label="Source 2">[2]</a></p>
+Relative to the full pair, the two single ablations cost \(0.02\) and \(0.01\). The double ablation costs \(0.60\). The excess over their additive prediction is \(0.60-0.02-0.01=0.57\). These are illustrative losses. <strong>With an acceptable threshold \(L\le0.25\), every acceptable subset in this experiment retains at least one of the two heads.</strong> Retraining after removal or varying the other heads defines a new experiment. For empirical head-pruning evidence, see Voita et al. <a href="#source-prune" aria-label="Source 2">[2]</a></p>
 
 <h3 id="masking-before-normalizing">Why the mask goes inside the softmax</h3>
 <p>On a three-position extension of the running decoder, all scores are zero. At position 2, normalizing all three masses gives \((1/3,1/3,1/3)\). Multiplying these weights by the causal mask afterward leaves \((1/3,1/3,0)\) with sum \(2/3\). To obtain a proper weighted mean we must renormalize the allowed entries:

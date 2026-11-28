@@ -16,7 +16,7 @@ note_chapter: 11
 <p>Suppose the training budget doubles. One could double the parameter count, double the number of tokens seen, or share the increase between them. The budget alone permits all three. A prediction about which choice reduces held-out loss most requires a model of loss as a function of both resources. We will treat that model as a hypothesis and solve its constrained optimization exactly.</p>
 
 <h3 id="where-a-training-budget-goes">Where a training budget goes</h3>
-<p>Let \(N\) denote the number of active dense weight parameters and \(D\) the total number of training tokens processed, including repetitions. For a dense matrix weight used once per token, the forward multiplication costs about \(2N\) floating-point operations (FLOPs) per token if multiplication and addition count separately. FLOPs measure work. FLOPs per second measure speed. The backward multiplications for weight and input gradients add about \(4N\). This motivates \(C\simeq6ND\) for a dense, matrix-multiplication dominated training run. Attention over long contexts, embedding operations, routing, communication, and hardware utilization can change that accounting. Wall-clock time also depends on the achieved operations per second. <a href="#source-scale" aria-label="Source 1">[1]</a></p>
+<p>Let \(N\) denote the number of active dense weight parameters and \(D\) the total number of training tokens processed, including repetitions. For a dense matrix weight used once per token, the forward multiplication costs about \(2N\) <em>floating-point operations</em> (FLOPs) per token if multiplication and addition count separately. FLOPs measure work. FLOPs per second measure speed. The backward multiplications for weight and input gradients add about \(4N\). This motivates \(C\simeq6ND\) for a dense, matrix-multiplication dominated training run. Attention over long contexts, embedding operations, routing, communication, and hardware utilization can change that accounting. Wall-clock time also depends on the achieved operations per second. <a href="#source-scale" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement definition" id="loss-surface" data-result-number="11.1">
 <p><span class="statement-title"><a class="note-permalink" href="#loss-surface">Definition 11.1 (A fitted scaling law).</a></span> One empirical model for held-out loss is
@@ -36,7 +36,7 @@ Differentiating with respect to \(\log N\) gives \(-\alpha A N^{-\alpha}+\beta B
 N^*=\left(\frac{\alpha A}{\beta B}\right)^{1/(\alpha+\beta)}
 K^{\beta/(\alpha+\beta)},\qquad D^*=K/N^* .
 \]
-The balanced quantities are the <em>marginal loss reductions per log unit</em>. The two loss terms themselves need not be equal.</p>
+<strong>At the optimum, the marginal loss reductions per log unit of parameters and tokens are equal.</strong> The two loss terms themselves need not be equal.</p>
 
 <div class="math-statement example" id="quadruple-compute" data-result-number="11.2">
 <p><span class="statement-title"><a class="note-permalink" href="#quadruple-compute">Worked example 11.2 (A fourfold increase).</a></span> For \(\alpha=\beta\), both optimal quantities grow as \(C^{1/2}\). Increasing compute by a factor of 4 doubles \(N^*\) and \(D^*\). Increasing only \(N\) fourfold at fixed \(D\) spends the same compute but follows a different point on the assumed loss surface. Fitting with only one \(D\) cannot establish the token exponent.</p>

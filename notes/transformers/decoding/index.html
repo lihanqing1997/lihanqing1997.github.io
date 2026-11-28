@@ -20,7 +20,7 @@ note_chapter: 17
 \[
 \log\frac{p_\tau(v)}{p_\tau(u)}=\frac{z_v-z_u}{\tau}.
 \]
-The ordering is unchanged for finite \(\tau&gt;0\). Lowering \(\tau\) increases the odds of the higher-logit token. If the maximum is unique, its probability tends to one as \(\tau\downarrow0\). At \(\tau\to\infty\), all finite-logit tokens become equiprobable. An interface that calls greedy decoding “temperature zero” implements a limiting rule.</p>
+The ordering is unchanged for finite \(\tau&gt;0\). <strong>Lowering \(\tau\) increases the odds of the higher-logit token.</strong> If the maximum is unique, its probability tends to one as \(\tau\downarrow0\). At \(\tau\to\infty\), all finite-logit tokens become equiprobable. An interface that calls greedy decoding “temperature zero” implements a limiting rule.</p>
 
 <p>A <em>nucleus</em> is the smallest set obtained by taking candidates in descending probability order until their cumulative mass reaches the threshold. Truncation discards the others and renormalizes the retained mass. This can remove a positive-probability continuation entirely even if the model weights are unchanged.</p>
 <div class="math-statement example" id="nucleus-sampling" data-result-number="17.1">
@@ -28,7 +28,7 @@ The ordering is unchanged for finite \(\tau&gt;0\). Lowering \(\tau\) increases 
 </div>
 
 <h3 id="a-local-maximum-can-lead-to-a-weaker-continuation">A local maximum can lead to a weaker continuation</h3>
-<p>Suppose \(P(A)=0.6,P(B)=0.4\). After \(A\), the largest next-token probability is \(0.51\). After \(B\), one next token has probability \(0.95\). For a horizon of two tokens, the best sequence beginning with \(A\) has probability \(0.306\), whereas the best sequence beginning with \(B\) has probability \(0.38\). Greedy decoding chooses \(A\) at the first step. Maximizing a product over paths requires accounting for later factors. A search procedure or a task-dependent verifier can therefore return a different output.</p>
+<p>Suppose \(P(A)=0.6,P(B)=0.4\). After \(A\), the largest next-token probability is \(0.51\). After \(B\), one next token has probability \(0.95\). For a horizon of two tokens, the best sequence beginning with \(A\) has probability \(0.306\), whereas the best sequence beginning with \(B\) has probability \(0.38\). Greedy decoding chooses \(A\) at the first step. <strong>The most probable first token can begin a less probable sequence.</strong> A search procedure or a task-dependent verifier can therefore return a different output.</p>
 
 <h3 id="temperature-on-a-path">Two draws from the miniature decoder</h3>
 <p>The <a href="../from-prompt-to-probabilities/#two-token-decoder">uniform-head decoder</a> uses the current token plus the prefix average. Starting from \(AB\), its \(B:A\) odds are \(2:1\). At temperature \(\tau=1/2\) the odds are squared to \(4:1\), hence the probability of drawing \(B\) becomes \(4/5\). If \(B\) is drawn, the prefix is now \(ABB\) and its final state is \((1/3,5/3)\). Its untempered \(B:A\) odds are \(2^{4/3}\); the same temperature squares them to \(2^{8/3}\). Therefore

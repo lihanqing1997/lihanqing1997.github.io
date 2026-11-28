@@ -21,7 +21,7 @@ note_chapter: 14
 P(y_a\succ y_b\mid x)=\sigma(r(x,y_a)-r(x,y_b)),\qquad
 \sigma(z)=(1+e^{-z})^{-1}.
 \]
-The log likelihood of an observed preference is \(\log\sigma(r_w-r_l)\). Adding any prompt-specific constant to every score preserves the comparison probabilities. In reinforcement learning from human feedback (RLHF), one common procedure fits a reward model to these comparisons, then uses its predicted rewards to train a policy while limiting movement from a reference policy. <a href="#source-sft" aria-label="Source 1">[1]</a></p>
+The log likelihood of an observed preference is \(\log\sigma(r_w-r_l)\). <strong>Adding any prompt-specific constant to every score preserves the comparison probabilities.</strong> In reinforcement learning from human feedback (RLHF), one common procedure fits a reward model to these comparisons, then uses its predicted rewards to train a policy while limiting movement from a reference policy. <a href="#source-sft" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement definition" id="regularized-policy" data-result-number="14.1">
 <p><span class="statement-title"><a class="note-permalink" href="#regularized-policy">Definition 14.1 (Reward with a reference penalty).</a></span> Fix \(x\), a finite response set, a full-support reference policy \(\rho\), bounded reward \(r_y\), and \(\beta&gt;0\). Maximize over response distributions \(\pi\)
@@ -49,7 +49,7 @@ Nonnegativity of KL and equality only at \(\pi=q\) give the unique optimum. Cons
 Each sequence log probability is the sum of its autoregressive token log probabilities. This objective trains directly on labeled pairs. Its derivation depends on the preference model and the chosen reference. <a href="#source-dpo" aria-label="Source 2">[2]</a></p>
 
 <div class="math-statement example" id="preference-odds" data-result-number="14.2">
-<p><span class="statement-title"><a class="note-permalink" href="#preference-odds">Worked example 14.2 (The same preference under two references).</a></span> Take two answers, with \(\rho_w=\rho_l=0.5\), \(\pi_w=0.75,\pi_l=0.25,\beta=1\). The relative log odds are \(\log3\), predicting a preference probability \(3/4\) and loss \(-\log(3/4)\). If instead \(\rho=(0.75,0.25)=\pi\), both log ratios are zero and the implied probability is \(1/2\). The contrast measures a change in odds relative to the chosen reference.</p>
+<p><span class="statement-title"><a class="note-permalink" href="#preference-odds">Worked example 14.2 (The same preference under two references).</a></span> Take two answers, with \(\rho_w=\rho_l=0.5\), \(\pi_w=0.75,\pi_l=0.25,\beta=1\). The relative log odds are \(\log3\), predicting a preference probability \(3/4\) and loss \(-\log(3/4)\). If instead \(\rho=(0.75,0.25)=\pi\), both log ratios are zero and the implied probability is \(1/2\). <strong>The contrast measures a change in odds relative to the chosen reference.</strong></p>
 </div>
 
 <h3 id="one-comparison-update">From one preference label to one policy update</h3>

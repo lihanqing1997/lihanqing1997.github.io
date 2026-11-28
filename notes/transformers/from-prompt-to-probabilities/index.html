@@ -39,7 +39,7 @@ z_A=h_1\log2,\quad z_B=h_2\log2+c_B,\quad
 \partial_{c_B}\ell=p_B-\mathbf1\{y=B\}.
 \]
 
-The subscripts on \(h\) here denote its two feature coordinates. Start at \(c_B=0\) and prefix \(AB\). Predict what will happen if you replace the first token by \(B\). Then restore \(AB\), leave the target at \(B\), and apply one step of size \(0.3\). Changing a token recomputes the state using the current bias. Taking a step changes the shared bias used on every subsequent prefix.</p>
+The subscripts on \(h\) here denote its two feature coordinates. Start at \(c_B=0\) and prefix \(AB\). Predict what will happen if you replace the first token by \(B\). Then restore \(AB\), leave the target at \(B\), and apply one step of size \(0.3\). <strong>Changing a token recomputes the state using the current bias. Taking a step changes the shared bias used on every subsequent prefix.</strong></p>
 
 <div id="decoder-trace">
 <p><label>First token <select id="trace-first"><option selected>A</option><option>B</option></select></label>

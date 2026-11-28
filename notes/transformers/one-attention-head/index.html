@@ -15,7 +15,7 @@ note_chapter: 6
 
 <h3 id="selecting-information-by-content">Selecting information by content</h3>
 <p>Suppose the prefix contains a binding for <em>dax</em> and another for <em>wug</em>. Which color to retrieve depends on the final query. A fixed average of the two colors cannot follow a change from “dax?” to “wug?”. A head makes the averaging weights depend on a comparison between the querying token and each available token.</p>
-<p>Let \(X\in\mathbb R^{T\times d}\) contain one row per token. For learned matrices \(W_Q,W_K\in\mathbb R^{d\times d_k}\) and \(W_V\in\mathbb R^{d\times d_v}\), set \(Q=XW_Q,\ K=XW_K,\ V_m=XW_V\). Write \(q_t,k_s,v_s\) for the transposes of their rows. The same input row produces three different vectors because a token can ask for one feature, advertise another, and transmit a third. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
+<p>Let \(X\in\mathbb R^{T\times d}\) contain one row per token. For learned matrices \(W_Q,W_K\in\mathbb R^{d\times d_k}\) and \(W_V\in\mathbb R^{d\times d_v}\), set \(Q=XW_Q,\ K=XW_K,\ V_m=XW_V\). Write \(q_t,k_s,v_s\) for the transposes of their rows. From the same input row, the <em>query</em> says what to look for, the <em>key</em> says what other queries can match, and the <em>value</em> carries the features to be averaged. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement definition" id="scaled-attention" data-result-number="6.1">
 <p><span class="statement-title"><a class="note-permalink" href="#scaled-attention">Definition 6.1 (Scaled dot-product attention at one position).</a></span> For a nonempty set of accessible positions \(I_t\), compute
@@ -53,7 +53,7 @@ a_{3,:}=(1/3,1/2,1/6),\qquad
 o_3=\tfrac13\binom10+\tfrac12\binom02+\tfrac16\binom21
 =\binom{2/3}{7/6}.
 \]
-Position 2 receives half the weight but contributes zero to the first output coordinate. An attention weight becomes meaningful only together with the vector being transmitted.</p>
+Position 2 receives half the weight but contributes zero to the first output coordinate. <strong>An attention weight becomes meaningful only together with the vector being transmitted.</strong></p>
 </div>
 
 <form id="attention-calculator" aria-label="One-head calculation">

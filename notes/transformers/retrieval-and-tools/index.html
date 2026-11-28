@@ -16,11 +16,11 @@ note_chapter: 19
 <p>Two assistants can share exactly the same decoder weights. One answers from the prompt alone. The other searches a document collection, adds a passage to the prompt, calls a calculator, and then answers. Their output laws can differ. To evaluate such a system, extend the probability model to include the information and actions supplied between model calls.</p>
 
 <h3 id="conditioning-on-retrieved-material">Conditioning on retrieved material</h3>
-<p>In retrieval-augmented generation (RAG), a program searches a collection of documents and gives the generator passages as additional input. The retrieval system maps a question \(x\) to passages \(d\) from a corpus. One construction marginalizes over passages:
+<p>In <em>retrieval-augmented generation</em> (RAG), a program searches a collection of documents and gives the generator passages as additional input. The retrieval system maps a question \(x\) to passages \(d\) from a corpus. One construction marginalizes over passages:
 \[
 p(y\mid x)\approx\sum_{d\in \mathcal D_k(x)}\tilde p_\eta(d\mid x)\,p_\theta(y\mid x,d),
 \]
-where \(\mathcal D_k(x)\) is a retrieved set and the weights sum to one on that set. Another common system concatenates the returned passages and calls \(p_\theta(y\mid x,d_1,\ldots,d_k)\) once. These are different conditioning mechanisms. In both, updating the external corpus can change an answer immediately with \(\theta\) fixed. <a href="#source-rag" aria-label="Source 1">[1]</a></p>
+where \(\mathcal D_k(x)\) is a retrieved set and the weights sum to one on that set. Another common system concatenates the returned passages and calls \(p_\theta(y\mid x,d_1,\ldots,d_k)\) once. These are different conditioning mechanisms. <strong>Updating the external corpus can change an answer even when the model weights \(\theta\) stay fixed.</strong> <a href="#source-rag" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement example" id="retrieval-decomposition" data-result-number="19.1">
 <p><span class="statement-title"><a class="note-permalink" href="#retrieval-decomposition">Worked example 19.1 (Finding evidence and using it).</a></span> Let \(H\) be the event that the retrieved context contains the needed evidence and \(C\) a correct answer. If \(P(H)=0.7,P(C\mid H)=0.9,P(C\mid H^c)=0.2\), then

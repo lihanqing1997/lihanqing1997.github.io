@@ -14,7 +14,7 @@ note_chapter: 8
 <p class="note-learning-goal"><strong>Learning goal.</strong> Trace the two residual updates in a decoder block, identify which operations mix positions, and compute a normalized residual update.</p>
 
 <h3 id="two-operations-on-different-axes">Two operations on different axes</h3>
-<p>Attention lets a row read other rows. A feed-forward network transforms the features inside each row with parameters shared across positions. Let \(X\in\mathbb R^{T\times d}\). One common <em>pre-normalized</em> decoder block is
+<p><strong>Attention lets a row read other rows. A feed-forward network transforms the features inside each row with parameters shared across positions.</strong> Let \(X\in\mathbb R^{T\times d}\). One common <em>pre-normalized</em> decoder block is
 \[
 B=X+\operatorname{Attn}(\operatorname{Norm}_1(X)),\qquad
 Y=B+\operatorname{FF}(\operatorname{Norm}_2(B)).
@@ -40,7 +40,7 @@ H=X+O=\begin{pmatrix}2&amp;0\\1/2&amp;3/2\end{pmatrix}.
 The last row contains two contributions: \((0,1)\) records which token is current and \((1/2,1/2)\) records context. For \(BA\), the average over the last row's accessible tokens is again \((1/2,1/2)\), but the residual adds \((1,0)\), giving \((3/2,1/2)\). This explains why the small decoder distinguishes these two orders even without explicit position vectors. It also suggests a limitation: rearranging earlier tokens while keeping the final token and prefix counts fixed leaves this particular last row unchanged.</p>
 
 <h3 id="why-add-the-input-back">Why add the input back?</h3>
-<p>For a map \(y=x+F(x)\), the Jacobian is \(I+J_F(x)\). If an upstream loss supplies gradient \(v\), the incoming gradient is \(v+J_F(x)^\top v\). There is a direct path even when the derivative through \(F\) is small. The two terms can also cancel, so the identity alone gives no uniform lower bound on the gradient norm. If a block learns a small correction, it preserves most of its input while permitting later blocks to refine it.</p>
+<p>For a map \(y=x+F(x)\), the Jacobian is \(I+J_F(x)\). If an upstream loss supplies gradient \(v\), the incoming gradient is \(v+J_F(x)^\top v\). <strong>There is a direct path even when the derivative through \(F\) is small.</strong> The two terms can also cancel, so the identity alone gives no uniform lower bound on the gradient norm. If a block learns a small correction, it preserves most of its input while permitting later blocks to refine it.</p>
 
 <h3 id="expanding-and-contracting-the-feature-dimension">Expanding and contracting the feature dimension</h3>
 <p>For row vectors, a simple feed-forward network is
