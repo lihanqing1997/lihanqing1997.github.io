@@ -3,7 +3,6 @@ layout: default
 ---
 
 {% assign languages = "en,fr,zh" | split: "," %}
-{% assign cox = site.data.research_projects.group_cox %}
 <div class="research-page research-overview top-level-page">
     {% for topic_id in site.data.research_topics.order %}
         {% assign topic = site.data.research_topics[topic_id] %}
@@ -11,47 +10,22 @@ layout: default
             {% for lang in languages %}
                 <div data-lang="{{ lang }}" lang="{{ lang }}">
                     <h2>{{ topic.title[lang] }}</h2>
-                    {% if topic.introduction %}
-                        <p class="research-lead">{{ topic.introduction[lang] }}</p>
-                    {% endif %}
-                    {% for project_id in topic.projects %}
-                        {% assign project = site.data.research_projects[project_id] %}
-                        <article class="research-entry">
-                            <h3><a href="{{ project.url | relative_url }}">{{ project.question[lang] }}</a></h3>
-                            <p>{{ project.summary[lang] }}</p>
-                            <p class="research-links">
-                                {% if project.arxiv %}
-                                    <a href="https://arxiv.org/abs/{{ project.arxiv }}" lang="en"><cite>{{ project.title.en }}</cite></a>
-                                    {% if project.code %}
-                                        <a href="{{ project.code }}">{% if lang == "zh" %}代码{% else %}Code{% endif %}</a>
-                                    {% endif %}
-                                {% else %}
-                                    {% for paper in project.publications %}
-                                        <a href="{{ paper.url }}" lang="en"><cite>{{ paper.label }}</cite></a>
-                                    {% endfor %}
-                                {% endif %}
-                            </p>
-                            {% if project_id == "adaptive_mixture" %}
-                                <p class="research-meta">
-                                    {% case lang %}
-                                    {% when "en" %}<em>Work in progress.</em> In the ABIS project, I study how to estimate joint inclusion probabilities for groups of correlated predictors.
-                                    {% when "fr" %}<em>Travail en cours.</em> Dans le projet ABIS, j’étudie comment estimer les probabilités d’inclusion conjointe de variables corrélées.
-                                    {% when "zh" %}<em>在研项目。</em> 我在 ABIS 项目中研究如何估计一组相关变量的联合入选概率。
-                                    {% endcase %}
-                                </p>
-                            {% endif %}
-                        </article>
-                    {% endfor %}
-                    {% if topic_id == "bayesian_variable_selection" %}
-                        <p class="research-related">
-                            {% case lang %}
-                            {% when "en" %}<em>Related project.</em> <a href="{{ cox.url | relative_url }}">{{ cox.title.en }}</a> extends the selection problem to groups of predictors and censored survival times (SSC presentation, 2025).
-                            {% when "fr" %}<em>Projet connexe.</em> Le <a href="{{ cox.url | relative_url }}">lasso spike-and-slab groupé pour la régression de Cox</a> étend la sélection aux groupes de variables et aux durées de survie censurées (communication à la SSC, 2025).
-                            {% when "zh" %}<em>相关项目。</em> <a href="{{ cox.url | relative_url }}">{{ cox.title.zh }}</a>研究生存时间存在删失时如何整组选择变量（2025 年加拿大统计学会年会报告）。
-                            {% endcase %}
-                        </p>
-                    {% endif %}
+                    {% if topic.introduction %}<p class="research-lead">{{ topic.introduction[lang] }}</p>{% endif %}
+                    {% if topic.projects %}{% include research-entries.html projects=topic.projects lang=lang %}{% endif %}
                 </div>
+            {% endfor %}
+
+            {% for pair in topic.subtopics %}
+                {% assign subtopic = pair[1] %}
+                <section class="research-subtopic" id="{{ subtopic.url | split: '#' | last }}">
+                    {% for lang in languages %}
+                        <div data-lang="{{ lang }}" lang="{{ lang }}">
+                            <h3>{{ subtopic.title[lang] }}</h3>
+                            <p>{{ subtopic.question[lang] }}</p>
+                            {% include research-entries.html projects=subtopic.projects lang=lang nested="true" %}
+                        </div>
+                    {% endfor %}
+                </section>
             {% endfor %}
         </section>
     {% endfor %}

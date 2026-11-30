@@ -1,0 +1,18 @@
+{% assign entry_lang = include.lang %}
+{% for project_id in include.projects %}
+    {% assign project = site.data.research_projects[project_id] %}
+    <article class="research-entry">
+        {% if include.nested %}
+            <h4><a href="{{ project.url | relative_url }}">{{ project.short_title[entry_lang] | default: project.title[entry_lang] }}</a></h4>
+        {% else %}
+            <h3><a href="{{ project.url | relative_url }}">{{ project.question[entry_lang] }}</a></h3>
+        {% endif %}
+        <p>{{ project.summary[entry_lang] }}</p>
+        <p class="research-links">
+            {% if project.status %}<em class="research-meta">{{ project.status[entry_lang] }}</em>{% endif %}
+            {% if project.arxiv %}<a href="https://arxiv.org/abs/{{ project.arxiv }}">arXiv:{{ project.arxiv }}</a>{% endif %}
+            {% if project.code %}<a href="{{ project.code }}">{% if entry_lang == "zh" %}代码{% else %}Code{% endif %}</a>{% endif %}
+            {% for paper in project.publications %}<a href="{{ paper.url }}" lang="en"><cite>{{ paper.label }}</cite></a>{% endfor %}
+        </p>
+    </article>
+{% endfor %}

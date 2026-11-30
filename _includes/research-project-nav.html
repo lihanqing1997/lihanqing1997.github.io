@@ -1,5 +1,10 @@
 {% assign current_project = site.data.research_projects[page.research_project] %}
 {% assign current_topic = site.data.research_topics[current_project.topic] %}
+{% assign back_url = current_topic.url %}
+{% if current_project.subtopic %}
+    {% assign current_subtopic = current_topic.subtopics[current_project.subtopic] %}
+    {% assign back_url = current_subtopic.url %}
+{% endif %}
 {% if current_project.previous %}
     {% assign previous_project = site.data.research_projects[current_project.previous] %}
 {% endif %}
@@ -24,9 +29,13 @@
     {% assign next_label = "Next project" %}
     {% assign nav_aria = "Research project navigation" %}
 {% endcase %}
+{% if current_subtopic %}
+    {% assign nav_lang = include.lang %}
+    {% assign back_label = current_subtopic.nav_title[nav_lang] %}
+{% endif %}
 
 <nav class="note-nav" aria-label="{{ nav_aria }}">
-    <a href="{{ current_topic.url | relative_url }}">{{ back_label }}</a>
+    <a href="{{ back_url | relative_url }}">{{ back_label }}</a>
     {% if previous_project %}
         <a href="{{ previous_project.url | relative_url }}">{{ previous_label }}</a>
     {% endif %}

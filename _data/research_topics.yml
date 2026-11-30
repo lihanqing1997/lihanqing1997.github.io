@@ -9,13 +9,45 @@ bayesian_variable_selection:
     fr: Sélection bayésienne de variables et incertitude sur les modèles
     zh: 贝叶斯变量选择与模型不确定性
   introduction:
-    en: Two predictors can explain the same signal equally well. Which variables do the data actually distinguish? I study the posterior distribution \(\Pi(S\mid y)\) of the set of selected variables \(S\) given the data \(y\).
-    fr: Deux variables peuvent expliquer le même signal aussi bien l’une que l’autre. Lesquelles les données permettent-elles de distinguer ? J’étudie la loi a posteriori \(\Pi(S\mid y)\) de l’ensemble des variables retenues \(S\), sachant les données \(y\).
-    zh: 两个变量可能同样好地解释同一个信号。数据究竟能把哪些变量区分开？我研究给定数据 \(y\) 时，入选变量集合 \(S\) 的后验分布 \(\Pi(S\mid y)\)。
-  projects:
-    - sparse_bvm
-    - adaptive_mixture
-    - posterior_compression
+    en: Given data \(D\), I study which sets of predictors \(S\) are plausible and how much uncertainty remains about their coefficients \(\beta_S\).
+    fr: À partir des données \(D\), j’étudie quels ensembles de variables \(S\) sont plausibles et quelle incertitude subsiste sur leurs coefficients \(\beta_S\).
+    zh: 给定数据 \(D\)，我研究哪些变量集合 \(S\) 得到数据支持，以及对应的系数 \(\beta_S\) 还有多大的不确定性。
+  subtopics:
+    posterior_asymptotics:
+      url: /research/#posterior-asymptotics
+      title:
+        en: Posterior asymptotics in high-dimensional models
+        fr: Asymptotique a posteriori en grande dimension
+        zh: 高维模型的后验渐近理论
+      nav_title:
+        en: Posterior asymptotics
+        fr: Asymptotique a posteriori
+        zh: 后验渐近理论
+      question:
+        en: When does the posterior recover the true active set \(S_0\)? When does the posterior for its coefficients \(\beta_{S_0}\) approach the Gaussian law we would obtain if \(S_0\) were known?
+        fr: Quand la loi a posteriori retrouve-t-elle le vrai support \(S_0\) ? Quand la loi des coefficients \(\beta_{S_0}\) s’approche-t-elle de la loi gaussienne que l’on obtiendrait si \(S_0\) était connu ?
+        zh: 什么时候后验分布能识别出真实活跃集合 \(S_0\)？什么时候 \(\beta_{S_0}\) 的后验分布会逼近事先知道 \(S_0\) 时得到的高斯分布？
+      projects:
+        - sparse_bvm
+        - sparse_cox
+    posterior_computation:
+      url: /research/#posterior-computation
+      title:
+        en: Computing and summarizing joint model uncertainty
+        fr: Calcul et synthèse de l’incertitude conjointe sur les modèles
+        zh: 模型联合不确定性的计算与概括
+      nav_title:
+        en: Posterior computation
+        fr: Calcul a posteriori
+        zh: 后验计算
+      question:
+        en: When correlated predictors can explain the same signal, which combinations does the posterior support, and how can we summarize the alternatives?
+        fr: Lorsque des variables corrélées peuvent expliquer le même signal, quelles combinaisons la loi a posteriori privilégie-t-elle et comment résumer ces possibilités ?
+        zh: 当相关变量都能解释同一个信号时，后验分布支持哪些变量组合？怎样把这些可能性概括出来？
+      projects:
+        - adaptive_mixture
+        - abis
+        - posterior_compression
 
 robust_inference:
   url: /research/#robust-inference

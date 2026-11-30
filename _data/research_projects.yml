@@ -1,15 +1,17 @@
 order:
   - sparse_bvm
+  - sparse_cox
   - adaptive_mixture
+  - abis
   - posterior_compression
-  - group_cox
   - robust_serial_correlation
   - variance_components
 
 sparse_bvm:
   topic: bayesian_variable_selection
+  subtopic: posterior_asymptotics
   url: /research/bayesian-asymptotics/bernstein-von-mises-theorem/
-  next: adaptive_mixture
+  next: sparse_cox
   arxiv: '2605.27137'
   year: 2026
   authors:
@@ -19,20 +21,47 @@ sparse_bvm:
     en: Bernstein-von Mises theorem for sparse generalized linear models
     fr: Théorème de Bernstein–von Mises pour les modèles linéaires généralisés parcimonieux
     zh: 稀疏广义线性模型的 Bernstein–von Mises 定理
-  question:
-    en: When can the data identify one model?
-    fr: Quand les données permettent-elles d’identifier un seul modèle ?
-    zh: 什么时候能从数据中识别出一个模型？
+  short_title:
+    en: Sparse generalized linear models
+    fr: Modèles linéaires généralisés parcimonieux
+    zh: 稀疏广义线性模型
   summary:
-    en: Under the paper’s signal, design, and prior conditions, the posterior probability of the true set \(S_0\) tends to one. Uncertainty about its coefficients then approaches the Gaussian law we would obtain if we knew \(S_0\) in advance.
-    fr: Sous les conditions de l’article sur les signaux, le plan et la loi a priori, la probabilité a posteriori du vrai support \(S_0\) tend vers un. La loi des coefficients actifs s’approche alors de la loi gaussienne que l’on obtiendrait si \(S_0\) était connu.
-    zh: 在论文给出的条件下，当信号足够强、设计矩阵足以区分竞争模型时，真实变量集合 \(S_0\) 的后验概率趋于 1。此时，活跃系数的后验分布趋近于预先知道 \(S_0\) 时得到的高斯分布。
+    en: For a fully parametric generalized linear model, we give conditions under which the posterior selects \(S_0\) and the active coefficients have an asymptotically Gaussian posterior.
+    fr: Dans un modèle linéaire généralisé entièrement paramétrique, nous donnons des conditions sous lesquelles la loi a posteriori sélectionne \(S_0\) et devient asymptotiquement gaussienne pour les coefficients actifs.
+    zh: 在全参数广义线性模型中，我们给出后验分布识别 \(S_0\)、且活跃系数的后验分布渐近高斯的条件。
+
+sparse_cox:
+  topic: bayesian_variable_selection
+  subtopic: posterior_asymptotics
+  url: /research/group-sparse-cox-models/
+  previous: sparse_bvm
+  next: adaptive_mixture
+  authors:
+    - {given: Hanqing, family: Li}
+    - {given: Xuewen, family: Lu}
+  title:
+    en: Bernstein–von Mises theorem for sparse Cox proportional hazards models
+    fr: Théorème de Bernstein–von Mises pour les modèles de Cox parcimonieux à risques proportionnels
+    zh: 稀疏 Cox 比例风险模型的 Bernstein–von Mises 定理
+  status:
+    en: Working manuscript
+    fr: Manuscrit de travail
+    zh: 工作论文
+  short_title:
+    en: Group-sparse Cox proportional hazards models
+    fr: Modèles de Cox à risques proportionnels avec parcimonie par groupes
+    zh: 具有分组稀疏结构的 Cox 比例风险模型
+  summary:
+    en: In the semiparametric Cox model, we study when the partial posterior recovers the active groups and admits a Gaussian approximation despite censoring and an unknown baseline hazard.
+    fr: Dans le modèle semi-paramétrique de Cox, nous étudions quand la loi a posteriori fondée sur la vraisemblance partielle retrouve les groupes actifs et admet une approximation gaussienne malgré la censure et le risque de base inconnu.
+    zh: 在半参数 Cox 模型中，我们研究当生存时间存在删失、基准风险未知时，基于偏似然的后验分布何时能识别活跃变量组并得到高斯近似。
 
 adaptive_mixture:
   topic: bayesian_variable_selection
+  subtopic: posterior_computation
   url: /research/adaptive-mixture-variational-inference/
-  previous: sparse_bvm
-  next: posterior_compression
+  previous: sparse_cox
+  next: abis
   arxiv: '2609.38656'
   year: 2026
   authors:
@@ -43,20 +72,47 @@ adaptive_mixture:
     en: Adaptive mixture variational inference for spike-and-slab regression
     fr: Inférence variationnelle par mélanges adaptatifs pour la régression spike-and-slab
     zh: 尖峰–平板回归的自适应混合变分推断
-  question:
-    en: How can we compute uncertainty when several models are plausible?
-    fr: Comment calculer l’incertitude lorsque plusieurs modèles sont plausibles ?
-    zh: 当多个模型都有可能时，怎样计算这种不确定性？
+  short_title:
+    en: Adaptive mixture variational inference (AMVI)
+    fr: Inférence variationnelle par mélanges adaptatifs (AMVI)
+    zh: 自适应混合变分推断（AMVI）
   summary:
-    en: Two predictors can each have a 50% chance of inclusion yet almost never appear together. An adaptive mixture of product distributions can represent this dependence and estimate which combinations of variables the data support.
-    fr: Deux variables peuvent avoir chacune une probabilité d’inclusion de 50 % et n’être presque jamais retenues ensemble. Un mélange adaptatif de lois produits permet de représenter cette dépendance et d’estimer quelles combinaisons de variables les données soutiennent.
-    zh: 两个变量各自的入选概率都可能是 50%，却几乎从不同时入选。用多个乘积分布构成自适应混合，可以表示这种依赖关系，进而估计数据支持哪些变量组合。
+    en: A mixture of product distributions approximates the selection posterior and can represent competing models in which correlated predictors substitute for one another.
+    fr: Un mélange de lois produits approche la loi a posteriori des modèles et peut représenter des modèles concurrents où des variables corrélées se substituent les unes aux autres.
+    zh: 用多个乘积分布的混合来近似模型选择的后验分布，可以表示相关变量相互替代的竞争模型。
+
+abis:
+  topic: bayesian_variable_selection
+  subtopic: posterior_computation
+  url: /research/adaptive-blockwise-importance-sampling/
+  previous: adaptive_mixture
+  next: posterior_compression
+  authors:
+    - {given: Hanqing, family: Li}
+    - {given: Xuewen, family: Lu}
+  title:
+    en: Adaptive blockwise importance sampling for Bayesian variable selection
+    fr: Échantillonnage d’importance adaptatif par blocs pour la sélection bayésienne de variables
+    zh: 贝叶斯变量选择的自适应分块重要性采样
+  status:
+    en: Work in progress
+    fr: Travail en cours
+    zh: 在研项目
+  short_title:
+    en: Adaptive blockwise importance sampling (ABIS)
+    fr: Échantillonnage d’importance adaptatif par blocs (ABIS)
+    zh: 自适应分块重要性采样（ABIS）
+  summary:
+    en: An adaptive importance sampler proposes sets of correlated variables in blocks and estimates how often a group contributes exactly one predictor, several, or none.
+    fr: Un échantillonneur d’importance adaptatif propose des variables corrélées par blocs et estime la probabilité que, dans un groupe donné, une seule variable soit retenue, plusieurs ou aucune.
+    zh: 该方法对相关变量分块生成候选模型，用重要性权重估计一组变量中恰有一个、多个或没有变量入选的后验概率。
 
 posterior_compression:
   topic: bayesian_variable_selection
+  subtopic: posterior_computation
   url: /research/bayesian-asymptotics/posterior-compression/
-  previous: adaptive_mixture
-  next: group_cox
+  previous: abis
+  next: robust_serial_correlation
   arxiv: '2606.21080'
   year: 2026
   authors:
@@ -68,20 +124,15 @@ posterior_compression:
     en: Regional summaries of Bayesian model uncertainty
     fr: Résumés de l’incertitude bayésienne sur les modèles par régions
     zh: 贝叶斯模型不确定性的区域概括
-  question:
-    en: How can we report what plausible models have in common?
-    fr: Comment décrire ce que les modèles plausibles ont en commun ?
-    zh: 怎样概括这些模型的共同之处？
   summary:
-    en: A region groups models that share a pattern, such as selecting exactly one predictor from a given pair. We seek the simplest collection of regions that retains a specified posterior probability, for example 95%.
-    fr: Une région regroupe les modèles qui partagent une propriété, par exemple retenir exactement une variable d’une paire donnée. Nous cherchons l’ensemble de régions le plus simple qui conserve une masse a posteriori fixée, par exemple 95 %.
-    zh: 一个区域可以把具有共同特征的模型归在一起，例如「两个指定变量中恰有一个入选」。给定目标后验概率（如 95%），我们寻找能保留这部分概率、同时又最易描述的一组区域。
+    en: Given posterior model probabilities, we seek a simple collection of regions that retains a specified probability mass and describes shared patterns in variable selection or networks.
+    fr: À partir des probabilités a posteriori des modèles, nous cherchons une collection simple de régions qui conserve une masse de probabilité donnée et décrit des motifs communs en sélection de variables ou dans des réseaux.
+    zh: 给定各模型的后验概率，我们寻找一组简单的区域，使其覆盖指定的后验概率，并揭示变量选择或网络模型中的共同结构。
 
 group_cox:
   topic: bayesian_variable_selection
+  subtopic: posterior_asymptotics
   url: /research/high-dimensional-inference/group-spike-and-slab-cox/
-  previous: posterior_compression
-  next: robust_serial_correlation
   title:
     en: Group spike-and-slab lasso for Cox regression
     fr: Lasso spike-and-slab groupé pour la régression de Cox
@@ -90,7 +141,7 @@ group_cox:
 robust_serial_correlation:
   topic: robust_inference
   url: /research/robust-inference/robust-serial-correlation/
-  previous: group_cox
+  previous: posterior_compression
   next: variance_components
   title:
     en: Robust serial-correlation inference

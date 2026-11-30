@@ -1,0 +1,59 @@
+---
+layout: research-preprint
+research_project: sparse_cox
+---
+
+<p class="research-lead" data-lang="en" lang="en">In our <a href="{{ site.data.research_projects.sparse_bvm.url | relative_url }}">sparse GLM project</a>, the likelihood is fully parametric. In a Cox model, a patient’s risk also depends on an unknown baseline hazard. With censored follow-up, when can we still identify the active groups of predictors and quantify uncertainty about their effects?</p>
+<p class="research-lead" data-lang="fr" lang="fr">Dans notre <a href="{{ site.data.research_projects.sparse_bvm.url | relative_url }}">projet sur les modèles linéaires généralisés parcimonieux</a>, la vraisemblance est entièrement paramétrique. Dans le modèle de Cox, le risque dépend aussi d’un risque de base inconnu. Lorsque le suivi est censuré, quand peut-on encore identifier les groupes de variables actifs et quantifier l’incertitude sur leurs effets ?</p>
+<p class="research-lead" data-lang="zh" lang="zh">在<a href="{{ site.data.research_projects.sparse_bvm.url | relative_url }}">稀疏广义线性模型项目</a>中，似然是全参数的。Cox 模型还包含一个未知的基准风险函数。随访时间存在删失时，我们在什么条件下仍能识别活跃变量组，并量化其效应的不确定性？</p>
+
+<h3 data-lang="en" lang="en">What a failure time tells us</h3>
+<h3 data-lang="fr" lang="fr">Ce qu’apprend un temps de défaillance</h3>
+<h3 data-lang="zh" lang="zh">一次失效事件提供什么信息</h3>
+
+<p data-lang="en" lang="en">For patient \(i\), observe the follow-up time \(T_i\), event indicator \(\delta_i\), and predictors \(x_i\). The hazard is \(\lambda(t\mid x_i)=\lambda_0(t)\exp(x_i^\top\beta)\). At a failure time \(T_i\), the comparison is among patients still at risk, \(R(T_i)=\{j:T_j\ge T_i\}\). With no tied failure times, the common baseline \(\lambda_0(T_i)\) cancels from the probability that patient \(i\) is the one who fails. Multiplying these probabilities gives the partial likelihood</p>
+<p data-lang="fr" lang="fr">Pour le patient \(i\), on observe le temps de suivi \(T_i\), l’indicateur d’événement \(\delta_i\) et les covariables \(x_i\). Le risque instantané vaut \(\lambda(t\mid x_i)=\lambda_0(t)\exp(x_i^\top\beta)\). Lors d’une défaillance à \(T_i\), on compare les patients encore à risque, \(R(T_i)=\{j:T_j\ge T_i\}\). En l’absence d’ex æquo, le risque de base commun \(\lambda_0(T_i)\) s’élimine de la probabilité que ce soit le patient \(i\) qui subisse l’événement. Le produit de ces probabilités donne la vraisemblance partielle</p>
+<p data-lang="zh" lang="zh">对个体 \(i\)，观测到随访时间 \(T_i\)、事件指示变量 \(\delta_i\) 和协变量 \(x_i\)。风险函数为 \(\lambda(t\mid x_i)=\lambda_0(t)\exp(x_i^\top\beta)\)。在失效时刻 \(T_i\)，参与比较的是仍处于风险集 \(R(T_i)=\{j:T_j\ge T_i\}\) 中的个体。若失效时间无并列，计算此时发生事件的恰好是个体 \(i\) 的条件概率时，共同的基准风险 \(\lambda_0(T_i)\) 会抵消。将各次事件的条件概率相乘，得到偏似然</p>
+
+<p class="research-equation">\[
+    L_{\mathrm{part}}(\beta)
+    = \prod_{i:\delta_i=1}
+      \frac{\exp(x_i^\top\beta)}
+           {\sum_{j\in R(T_i)}\exp(x_j^\top\beta)}.
+\]</p>
+
+<p data-lang="en" lang="en">Each failure or censoring time changes who can enter later comparisons. The score and information therefore depend on a changing sequence of risk sets.</p>
+<p data-lang="fr" lang="fr">Chaque défaillance ou censure modifie l’ensemble des patients qui peuvent entrer dans les comparaisons suivantes. Le score et l’information dépendent ainsi d’une succession d’ensembles à risque aléatoires.</p>
+<p data-lang="zh" lang="zh">每一次失效或删失都会改变后续比较所涉及的个体。因此，得分函数和信息矩阵都取决于一系列随时间变化的风险集。</p>
+
+<h3 data-lang="en" lang="en">From group recovery to a Gaussian law</h3>
+<h3 data-lang="fr" lang="fr">De la sélection des groupes à une loi gaussienne</h3>
+<h3 data-lang="zh" lang="zh">从变量组的识别到高斯近似</h3>
+
+<p data-lang="en" lang="en">Write \(D\) for the observed data and \(S\) for a set of active groups. We combine a group spike-and-slab prior with \(L_{\mathrm{part}}^\alpha\). The choice \(\alpha=1\) gives the ordinary partial posterior and \(0&lt;\alpha&lt;1\) gives a fractional partial posterior.</p>
+<p data-lang="fr" lang="fr">Notons \(D\) les données et \(S\) un ensemble de groupes actifs. Nous combinons une loi a priori spike-and-slab par groupes avec \(L_{\mathrm{part}}^\alpha\). Le choix \(\alpha=1\) donne la loi a posteriori partielle ordinaire et \(0&lt;\alpha&lt;1\) donne sa version fractionnaire.</p>
+<p data-lang="zh" lang="zh">记 \(D\) 为观测数据，\(S\) 为活跃变量组的集合。我们把分组尖峰–平板先验与 \(L_{\mathrm{part}}^\alpha\) 结合。\(\alpha=1\) 给出通常的偏后验分布，\(0&lt;\alpha&lt;1\) 给出分数偏后验分布。</p>
+
+<p data-lang="en" lang="en">Suppose first that the true groups \(S_0\) were known. A local quadratic expansion gives a Gaussian approximation \(G_{0,\alpha}\) for their coefficients. Learning \(S_0\) is a separate difficulty. A competing model can omit a group yet mimic much of its effect with the remaining predictors. Recovery depends on how much signal those predictors leave unexplained.</p>
+<p data-lang="fr" lang="fr">Supposons d’abord les vrais groupes \(S_0\) connus. Un développement quadratique local donne une approximation gaussienne \(G_{0,\alpha}\) pour leurs coefficients. Identifier \(S_0\) pose une difficulté supplémentaire. Un modèle concurrent peut omettre un groupe tout en reproduisant une partie de son effet avec les variables restantes. La sélection dépend du signal que ces variables laissent inexpliqué.</p>
+<p data-lang="zh" lang="zh">先假设真实变量组 \(S_0\) 已知。局部二次展开给出其系数的高斯近似 \(G_{0,\alpha}\)。识别 \(S_0\) 还要处理另一个困难。竞争模型即使漏掉一个活跃组，也可能用其余变量解释该组的大部分效应。能否找回这个组，取决于其余变量无法解释的信号有多强。</p>
+
+<p data-lang="en" lang="en">Let \(\Pi_\alpha^\beta\) denote the partial posterior of the full coefficient vector, with inactive coefficients set to zero. Extend \(G_{0,\alpha}\) by zeros in the same coordinates. The total variation distance \(d_{\mathrm{TV}}\) then separates the two errors</p>
+<p data-lang="fr" lang="fr">Notons \(\Pi_\alpha^\beta\) la loi a posteriori partielle du vecteur entier des coefficients, les coefficients inactifs valant zéro. Prolongeons \(G_{0,\alpha}\) par des zéros aux mêmes coordonnées. La distance en variation totale \(d_{\mathrm{TV}}\) permet alors de séparer les deux erreurs</p>
+<p data-lang="zh" lang="zh">记 \(\Pi_\alpha^\beta\) 为完整系数向量的偏后验分布，把模型外的系数设为零，并将 \(G_{0,\alpha}\) 在非活跃坐标上补零。总变差距离 \(d_{\mathrm{TV}}\) 的上界由以下两项组成</p>
+
+<p class="research-equation">\[
+    \begin{aligned}
+    d_{\mathrm{TV}}\!\left(\Pi_\alpha^\beta(\cdot\mid D),G_{0,\alpha}\right)
+    &\le 1-\Pi_\alpha(S=S_0\mid D)\\
+    &\quad +d_{\mathrm{TV}}\!\left(\Pi_\alpha^\beta(\cdot\mid S_0,D),G_{0,\alpha}\right).
+    \end{aligned}
+\]</p>
+
+<p data-lang="en" lang="en">The first term is the posterior mass on incorrect group sets. The second is the Gaussian approximation error on the true groups. Under the manuscript’s selection and approximation conditions, both vanish.</p>
+<p data-lang="fr" lang="fr">Le premier terme est la masse a posteriori des ensembles de groupes incorrects. Le second est l’erreur d’approximation gaussienne sur les vrais groupes. Sous les conditions de sélection et d’approximation du manuscrit, les deux tendent vers zéro.</p>
+<p data-lang="zh" lang="zh">第一项是错误变量组集合占据的后验概率，第二项是在真实变量组上的高斯近似误差。在工作论文给出的选择与近似条件下，两项都趋于零。</p>
+
+<p class="research-meta" data-lang="en" lang="en">An earlier project used a group spike-and-slab lasso to fit Cox models. <a href="{{ site.data.research_projects.group_cox.url | relative_url }}">Project description</a> · <a href="https://ssc.ca/en/meeting/annual/presentation/group-spike-and-slab-lasso-high-dimensional-cox-proportional-hazards">SSC 2025 abstract</a></p>
+<p class="research-meta" data-lang="fr" lang="fr">Un projet antérieur utilisait un lasso spike-and-slab par groupes pour ajuster des modèles de Cox. <a href="{{ site.data.research_projects.group_cox.url | relative_url }}">Présentation du projet</a> · <a href="https://ssc.ca/en/meeting/annual/presentation/group-spike-and-slab-lasso-high-dimensional-cox-proportional-hazards">Résumé de la communication à la SSC en 2025</a></p>
+<p class="research-meta" data-lang="zh" lang="zh">较早的一个项目用分组尖峰–厚尾 Lasso 拟合 Cox 模型。<a href="{{ site.data.research_projects.group_cox.url | relative_url }}">项目介绍</a> · <a href="https://ssc.ca/en/meeting/annual/presentation/group-spike-and-slab-lasso-high-dimensional-cox-proportional-hazards">2025 年加拿大统计学会年会报告摘要</a></p>

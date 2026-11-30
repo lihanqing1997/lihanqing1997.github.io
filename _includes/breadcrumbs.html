@@ -21,6 +21,9 @@
     {% if page.research_project %}
         {% assign research_project = site.data.research_projects[page.research_project] %}
         {% assign research_topic = site.data.research_topics[research_project.topic] %}
+        {% if research_project.subtopic %}
+            {% assign research_subtopic = research_topic.subtopics[research_project.subtopic] %}
+        {% endif %}
         {% assign parent_url = research_topic.url %}
         {% assign parent_label_en = research_topic.title.en %}
         {% assign parent_label_fr = research_topic.title.fr %}
@@ -253,13 +256,13 @@
 {% if page.research_project %}{% assign separator = "›" %}{% endif %}
 <nav class="breadcrumb-title" aria-label="Page hierarchy">
     <span data-lang="en">
-        <a href="{{ section_url | relative_url }}">{{ section_label_en }}</a><span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ parent_url | relative_url }}">{{ parent_label_en }}</a>{% if child_url != "" and page.research_project == nil %}<span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ child_url | relative_url }}">{{ child_label_en }}</a>{% endif %}
+        <a href="{{ section_url | relative_url }}">{{ section_label_en }}</a><span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ parent_url | relative_url }}">{{ parent_label_en }}</a>{% if research_subtopic %}<span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ research_subtopic.url | relative_url }}">{{ research_subtopic.nav_title.en }}</a>{% endif %}{% if child_url != "" and page.research_project == nil %}<span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ child_url | relative_url }}">{{ child_label_en }}</a>{% endif %}
     </span>
     <span data-lang="fr">
-        <a href="{{ section_url | relative_url }}">{{ section_label_fr }}</a><span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ parent_url | relative_url }}">{{ parent_label_fr }}</a>{% if child_url != "" and page.research_project == nil %}<span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ child_url | relative_url }}">{{ child_label_fr }}</a>{% endif %}
+        <a href="{{ section_url | relative_url }}">{{ section_label_fr }}</a><span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ parent_url | relative_url }}">{{ parent_label_fr }}</a>{% if research_subtopic %}<span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ research_subtopic.url | relative_url }}">{{ research_subtopic.nav_title.fr }}</a>{% endif %}{% if child_url != "" and page.research_project == nil %}<span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ child_url | relative_url }}">{{ child_label_fr }}</a>{% endif %}
     </span>
     <span data-lang="zh">
-        <a href="{{ section_url | relative_url }}">{{ section_label_zh }}</a><span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ parent_url | relative_url }}">{{ parent_label_zh }}</a>{% if child_url != "" and page.research_project == nil %}<span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ child_url | relative_url }}">{{ child_label_zh }}</a>{% endif %}
+        <a href="{{ section_url | relative_url }}">{{ section_label_zh }}</a><span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ parent_url | relative_url }}">{{ parent_label_zh }}</a>{% if research_subtopic %}<span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ research_subtopic.url | relative_url }}">{{ research_subtopic.nav_title.zh }}</a>{% endif %}{% if child_url != "" and page.research_project == nil %}<span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ child_url | relative_url }}">{{ child_label_zh }}</a>{% endif %}
     </span>
 </nav>
 {% if page.research_project %}
