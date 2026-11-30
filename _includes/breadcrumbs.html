@@ -251,7 +251,7 @@
 {% if section_url != "" and parent_url != "" %}
 {% assign separator = "&gt;&gt;" %}
 {% if page.research_project %}{% assign separator = "›" %}{% endif %}
-<nav class="breadcrumb-title{% if page.research_project %} research-trail{% endif %}" aria-label="Page hierarchy">
+<nav class="breadcrumb-title" aria-label="Page hierarchy">
     <span data-lang="en">
         <a href="{{ section_url | relative_url }}">{{ section_label_en }}</a><span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ parent_url | relative_url }}">{{ parent_label_en }}</a>{% if child_url != "" and page.research_project == nil %}<span class="breadcrumb-separator" aria-hidden="true">{{ separator }}</span><a href="{{ child_url | relative_url }}">{{ child_label_en }}</a>{% endif %}
     </span>
