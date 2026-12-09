@@ -1,0 +1,68 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "24. Natural gradients, TRPO and PPO"
+breadcrumb_child_label_fr: "24. Gradient naturel, TRPO et PPO"
+breadcrumb_child_label_zh: "24. 自然梯度、TRPO 与 PPO"
+note_back_url: "/notes/reinforcement-learning/"
+note_prev_url: "/notes/reinforcement-learning/generalized-advantage-estimation/"
+note_next_url: "/notes/reinforcement-learning/entropy-regularized-reinforcement-learning/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 24
+---
+
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Derive a policy update from a local approximation, calculate which samples PPO clips, and diagnose when the approximation has become unreliable.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/labs/#lab-5">Lab 5</a></nav>
+<h3 id="lesson-1">How far should the actor move?</h3>
+<p>A good action has probability \(0.2\) under yesterday’s policy and estimated advantage \(3\). Under a candidate policy its probability rises to \(0.3\). Relative to the data-collecting policy that is a \(50\%\) increase. If we keep optimizing on yesterday’s trajectories, how much of that apparent improvement should we trust?</p>
+<p>Let \(\pi_0\) be the frozen policy that generated the batch, \(d_{0,S}\) its normalized discounted state occupancy, and \(A_0\) its advantage. For the discounted objective \(J\), telescoping \(R_{t+1}+\gamma V_0(S_{t+1})-V_0(S_t)\) under the candidate gives</p>
+<p>\[
+ (1-\gamma)\{J(\pi_\theta)-J(\pi_0)\}=\mathbb E_{s\sim d_{\theta,S},a\sim\pi_\theta} A_0(s,a).
+\]</p>
+<p>Replace \(d_{\theta,S}\) by \(d_{0,S}\) and change the action measure. With support wherever the candidate puts mass, the resulting <strong>surrogate</strong> is</p>
+<p>\[
+ L(\theta)=\mathbb E_{d_{0,S},\pi_0}[r_\theta A_0],\qquad r_\theta=\frac{\pi_\theta(a\mid s)}{\pi_0(a\mid s)}.
+\]</p>
+<p>At \(\theta_0\) the ignored derivative of the state weights multiplies \(\sum_a\pi_0(a\mid s)A_0(s,a)=0\). Thus the gradients agree locally for the scaled objective. Farther away the policy can visit states that the batch scarcely represents. <a href="/notes/reinforcement-learning/actor-critic-methods/">Chapter 22</a> quantifies this approximation error.</p>
+<h3 id="lesson-2">From a distance constraint to the natural gradient</h3>
+<p>Trust region policy optimization (TRPO) limits the average forward KL divergence \(\mathbb E_{d_{0,S}}D_{\rm KL}(\pi_0\Vert\pi_\theta)\). Its first derivative vanishes at equality. Under smoothness and fixed support its Hessian there is the Fisher matrix \(F=\mathbb E_{d_{0,S},\pi_0}[zz^\top]\), with \(z=\nabla\log\pi_0(a\mid s)\) evaluated at the old parameters.</p>
+<p>Write \(g=\nabla L(\theta_0)\). Linearize the gain and keep the quadratic term in KL. For positive definite \(F\) and \(g\ne0\),</p>
+<p>\[
+\max_u g^\top u\quad\text{subject to}\quad \tfrac12u^\top Fu\le d.
+\]</p>
+<p>The Lagrange equation is \(g=\eta Fu\). Substitution into the active constraint gives</p>
+<p>\[
+u=\sqrt{\frac{2d}{g^\top F^{-1}g}}\,F^{-1}g.
+\]</p>
+<p>The direction is the <strong>natural gradient</strong>. For a scalar Bernoulli logit with \(p=0.2\), \(F=p(1-p)=0.16\). When \(g&gt;0\) and \(d=0.005\), the local step is \(0.25\) logit units. The true KL must still be checked. In practice TRPO approximately solves the linear system using matrix-vector products and backtracks if the sampled improvement or KL check fails. Damping changes the metric.</p>
+<h3 id="lesson-3">Why the minimum in PPO matters</h3>
+<p>Proximal policy optimization (PPO) replaces the constrained step in its clipped variant by the sample contribution</p>
+<p>\[
+\ell(r,A)=\min\{rA,\operatorname{clip}(r,1-\epsilon,1+\epsilon)A\}.
+\]</p>
+<p>For \(A&gt;0\) this is \(A\min(r,1+\epsilon)\). For \(A&lt;0\) multiplication reverses the ordering, giving \(A\max(r,1-\epsilon)\). A change that makes the surrogate worse still produces a corrective gradient outside the interval.</p>
+<p>At \(\epsilon=0.2\), the opening example contributes \(\min(4.5,3.6)=3.6\). With \(A=-3\) at the same ratio the answer is \(-4.5\). Simply clipping the ratio before multiplication would give \(-3.6\) and remove the corrective gradient.</p>
+<div class="rl-interactive" data-model="ppo"></div>
+<section class="rl-alg"><h4>One iteration of clipped PPO</h4><ol><li>Make an immutable copy of the actor. Collect trajectories and save actions, old log probabilities, rewards, termination flags and old critic values.</li>
+<li>Compute advantages as in <a href="/notes/reinforcement-learning/generalized-advantage-estimation/">Chapter 23</a> and value targets once, using the proper final-state bootstrap. Detach both from the gradient graph.</li>
+<li>Shuffle the batch for a small number of epochs. Recompute current log probabilities and use \(r=\exp(\log\pi_\theta-\log\pi_0)\) for the same sampled actions.</li>
+<li>Minimize \(-\overline\ell+c_V\overline{(V_\phi-\widehat V)^2}-c_H\overline{\mathcal H(\pi_\theta)}\) with chosen nonnegative weights. Monitor KL and stop the actor epochs early if needed.</li>
+<li>Discard the batch for policy updates. Refresh the old policy and sample again.</li></ol></section>
+<h3 id="lesson-4">What to check in an implementation</h3>
+<p>Before the first update all ratios should be one. Afterward track the mean of \(\log\pi_0-\log\pi_\theta\) on the old actions, the fraction with \(|r-1|&gt;\epsilon\), and fresh evaluation returns. The sample KL estimate can be negative. The ratio diagnostic counts both sides even when the minimum leaves the term active. Shared parameters can move one action while optimizing another.</p>
+<p>The exact formula uses discounted occupancy. Uniformly averaging all time steps in fixed-length rollouts changes the weighting unless the sampling scheme reproduces that occupancy. Log the choice along with advantage normalization and the number of epochs when comparing implementations.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-24-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-24-1">Exercise 24.1.</a></strong> With \(\epsilon=0.2\), \(A=-2\) and \(r=0.6\), compute both terms and the local derivative with respect to \(r\).</p><details class="note-hint"><summary>Hint</summary><p>A smaller probability is favorable for a negative advantage.</p></details><details><summary>Solution</summary><p>The raw term is \(-1.2\) and the clipped term is \(-1.6\). The minimum is \(-1.6\), constant for \(r&lt;0.8\), so the derivative is zero.</p></details></li>
+<li id="exercise-24-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-24-2">Exercise 24.2.</a></strong> The old probabilities are \((0.2,0.8)\) and the new ones \((0.3,0.7)\). Find both ratios and the forward KL.</p><details class="note-hint"><summary>Hint</summary><p>Weight the negative log ratios by the old probabilities.</p></details><details><summary>Solution</summary><p>The ratios are \(1.5\) and \(0.875\). The KL is \(-0.2\log 1.5-0.8\log 0.875\approx0.0257\) nats. A single outlying ratio does not determine the average divergence.</p></details></li>
+<li id="exercise-24-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-24-3">Exercise 24.3.</a></strong> Show that the local TRPO step has predicted gain \(\sqrt{2d\,g^\top F^{-1}g}\). What if \(g=0\)?</p><details class="note-hint"><summary>Hint</summary><p>Use the active constraint only if a gain is possible.</p></details><details><summary>Solution</summary><p>Set \(q=g^\top F^{-1}g\). Multiplying the step by \(g^\top\) gives \(q\sqrt{2d/q}=\sqrt{2dq}\). If \(g=0\) every feasible step has zero linear gain and the normalized formula is undefined. Zero is a feasible choice.</p></details></li>
+<li id="exercise-24-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-24-4">Exercise 24.4.</a></strong> An implementation sets the denominator to the current actor and differentiates through both log probabilities. Why does the policy loss stop learning?</p><details class="note-hint"><summary>Hint</summary><p>Differentiate the log ratio.</p></details><details><summary>Solution</summary><p>The same log probability cancels itself, so \(r\equiv1\) and \(\nabla r=0\). Store detached log probabilities at collection and reuse those exact numbers for every epoch. A detached copy refreshed every minibatch also loses the intended reference point.</p></details></li>
+</ol>
+<p class="rl-next">Clipping moderates the use of old samples. A different question is whether the objective itself should reward a policy for retaining uncertainty. <a href="/notes/reinforcement-learning/entropy-regularized-reinforcement-learning/">Entropy-regularized reinforcement learning →</a></p>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul><li><a href="https://arxiv.org/abs/1502.05477">TRPO</a></li>
+<li><a href="https://arxiv.org/abs/1707.06347">PPO</a></li></ul>
+</section>
+<script src="/notes/reinforcement-learning/explore.js" defer></script>

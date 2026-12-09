@@ -1,21 +1,29 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "22. Model-based reinforcement learning"
-breadcrumb_child_label_fr: "22. Apprentissage par renforcement fondé sur un modèle"
-breadcrumb_child_label_zh: "22. 基于模型的强化学习"
+breadcrumb_child_label_en: "36. Model-based reinforcement learning"
+breadcrumb_child_label_fr: "36. Apprentissage par renforcement fondé sur un modèle"
+breadcrumb_child_label_zh: "36. 基于模型的强化学习"
 note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/offline-reinforcement-learning/"
-note_next_url: "/notes/reinforcement-learning/partially-observable-problems/"
+note_prev_url: "/notes/reinforcement-learning/dpo-and-grpo/"
+note_next_url: "/notes/reinforcement-learning/monte-carlo-tree-search/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 22
+note_chapter: 36
 ---
 
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
 <p class="note-learning-goal"><strong>Learning goal.</strong> Quantify how model error changes value and policy quality, then identify what a learned latent state must preserve.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">Which prediction errors matter to a planner?</h3>
+<p>A simulator predicts the average trip time accurately across all routes. It badly underestimates travel time through one narrow street. Once the planner discovers that apparent shortcut, almost every simulated route uses it. Average predictive performance on yesterday’s traffic has become a poor measure of decision quality.</p>
+<p>For a fixed policy, subtract the two Bellman equations and collect the value difference on the left. The inverse on that side propagates a <strong>local model error</strong> along future visits. This explains the appearance of an occupancy measure in the identity below.</p>
+<section class="rl-alg"><h4>One cycle of model-based planning</h4><ol><li>Fit transition and reward models to real transitions. Preserve a validation set of independent trajectories.</li>
+<li>Plan in the fitted model, using dynamic programming or short candidate rollouts with a terminal value estimate.</li>
+<li>Execute the first action, compare predicted and realized outcomes, append the transition and replan. Track errors specifically on routes selected by the planner.</li></ol></section>
 <h3 id="learning-a-model-and-planning-in-it">Learning a model and planning in it</h3>
 <p>Let \(M=(r,P)\) and \(\widehat M=(\widehat r,\widehat P)\) share finite state/action spaces and \(0\le\gamma&lt;1\). Assume \(|r|,|\widehat r|\le R_{\max}\). A learned model supports simulated Bellman backups, policy search, or short model rollouts. Its usefulness depends on prediction errors at state-action pairs the planner will use.</p>
-<div class="math-statement theorem" id="theorem-discounted-simulation-bound" data-result-number="22.1">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-discounted-simulation-bound" aria-label="Link to theorem 22.1">Theorem 22.1 (discounted simulation bound).</a></span>
+<div class="math-statement theorem" id="theorem-discounted-simulation-bound" data-result-number="36.1">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-discounted-simulation-bound" aria-label="Link to theorem 36.1">Theorem 36.1 (discounted simulation bound).</a></span>
 If \(\|r-\widehat r\|_\infty\le\varepsilon_r\) and
 \(\sup_{s,a}\|P(\cdot\mid s,a)-\widehat P(\cdot\mid s,a)\|_1\le\varepsilon_P\),
 then every stationary policy satisfies
@@ -56,8 +64,8 @@ Multiplying proves the bound. These are uniform inequalities, so the conclusion 
 \]
 This separates estimation and planning error. It requires model accuracy beyond the fitted policy alone because the comparator policy also appears.</p>
 <h3 id="an-occupancy-weighted-error-identity">An occupancy-weighted error identity</h3>
-<div class="math-statement proposition" id="proposition-where-model-error-matters" data-result-number="22.2">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-where-model-error-matters" aria-label="Link to proposition 22.2">Proposition 22.2 (where model error matters).</a></span>
+<div class="math-statement proposition" id="proposition-where-model-error-matters" data-result-number="36.2">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-where-model-error-matters" aria-label="Link to proposition 36.2">Proposition 36.2 (where model error matters).</a></span>
 For a fixed policy, define
 \(e^\pi(s,a)=r(s,a)-\widehat r(s,a)+
 \gamma(P-\widehat P)V_{\widehat M}^\pi(s,a)\).
@@ -96,8 +104,8 @@ To verify this, write \(D_h\le\varepsilon_r+(H-h)R_{\max}\varepsilon_P+D_{h+1}\)
  \quad\text{for every }z'.
 \]
 These equalities define a well-defined latent reward and transition kernel. For any \(v\) on latent states, the ground Bellman backup of \(v\circ\phi\) equals \((T_{\rm latent}v)\circ\phi\), by substitution into the displayed sums. Iterating from zero and taking the uniform contraction limit proves \(V^*=V_{\rm latent}^*\circ\phi\), and a latent greedy policy is optimal in the original MDP. Predicting observations well does not imply these reward-and-control identities.</p>
-<div class="math-statement example" id="example-small-transition-error-long-horizon-effect" data-result-number="22.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-small-transition-error-long-horizon-effect" aria-label="Link to worked example 22.3">Worked example 22.3 (small transition error, long-horizon effect).</a></span>
+<div class="math-statement example" id="example-small-transition-error-long-horizon-effect" data-result-number="36.3">
+<p><span class="statement-title"><a class="note-permalink" href="#example-small-transition-error-long-horizon-effect" aria-label="Link to worked example 36.3">Worked example 36.3 (small transition error, long-horizon effect).</a></span>
 State \(g\) gives reward one and stays in \(g\) with probability \(1-p\), otherwise entering a zero-reward absorbing state. A model incorrectly sets \(p=0\). Then
 \[
  V_M(g)=\frac1{1-\gamma+\gamma p},\qquad
@@ -111,10 +119,13 @@ The row \(\ell^1\) error is \(2p\). For \(p\ll1-\gamma\), the actual value error
 </div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-22-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-22-1">Exercise 22.1.</a></strong> Two states share a latent label but have action rewards \((1,0)\) and \((0,1)\). Can a policy using only that label be optimal in both states?</p><details class="note-hint"><summary>Hint</summary><p>Write the two expected rewards as functions of the same action probability.</p></details><details><summary>Solution</summary><p>No. The first state requires the first action, the second requires the second. A shared randomized action probability \(q\) gives rewards \(q\) and \(1-q\); at least one is at most \(1/2\). The abstraction violates reward consistency.</p></details></li>
-<li id="exercise-22-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-22-2">Exercise 22.2.</a></strong> If \(\gamma=0.9\), \(R_{\max}=1\), \(\varepsilon_r=0.01\), and \(\varepsilon_P=0.001\), evaluate the uniform planning-loss guarantee.</p><details class="note-hint"><summary>Hint</summary><p>Compute the reward and transition contributions to the simulation bound, then account for policy selection.</p></details><details><summary>Solution</summary><p>\(\varepsilon_{\rm val}=0.01/0.1+0.9(0.001)/0.1^2=0.19\). Exact planning gives a policy-loss bound \(2\varepsilon_{\rm val}=0.38\).</p></details></li>
+<li id="exercise-36-1"><span id="exercise-22-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-36-1">Exercise 36.1.</a></strong> Two states share a latent label but have action rewards \((1,0)\) and \((0,1)\). Can a policy using only that label be optimal in both states?</p><details class="note-hint"><summary>Hint</summary><p>Write the two expected rewards as functions of the same action probability.</p></details><details><summary>Solution</summary><p>No. The first state requires the first action, the second requires the second. A shared randomized action probability \(q\) gives rewards \(q\) and \(1-q\); at least one is at most \(1/2\). The abstraction violates reward consistency.</p></details></li>
+<li id="exercise-36-2"><span id="exercise-22-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-36-2">Exercise 36.2.</a></strong> If \(\gamma=0.9\), \(R_{\max}=1\), \(\varepsilon_r=0.01\), and \(\varepsilon_P=0.001\), evaluate the uniform planning-loss guarantee.</p><details class="note-hint"><summary>Hint</summary><p>Compute the reward and transition contributions to the simulation bound, then account for policy selection.</p></details><details><summary>Solution</summary><p>\(\varepsilon_{\rm val}=0.01/0.1+0.9(0.001)/0.1^2=0.19\). Exact planning gives a policy-loss bound \(2\varepsilon_{\rm val}=0.38\).</p></details></li>
+<li id="exercise-36-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-36-3">Exercise 36.3.</a></strong> If each reward is overestimated by \(0.1\) and transitions are exact, what is the value error at \(\gamma=0.98\) in a continuing chain?</p><details class="note-hint"><summary>Hint</summary><p>Add the discounted shifts.</p></details><details><summary>Solution</summary><p>Each time contributes \(0.1\gamma^t\), so the total is \(0.1/(1-0.98)=5\). A small per-step error can matter at long horizons.</p></details></li>
+<li id="exercise-36-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-36-4">Exercise 36.4.</a></strong> In a one-step task true rewards are \((2,1)\) and modeled rewards are \((2,3)\). Decompose the regret of optimizing the model.</p><details class="note-hint"><summary>Hint</summary><p>Insert the modeled values of both actions.</p></details><details><summary>Solution</summary><p>The true optimal action has model error zero. The model prefers the second by one, contributing \(-1\) to the decomposition. Its overestimate on the selected action is two. The total is \(0-1+2=1\).</p></details></li>
 </ol>
-
+<p class="rl-next">Even with accurate dynamics, evaluating every branch may be impossible. Tree search chooses where to spend simulations. <a href="/notes/reinforcement-learning/monte-carlo-tree-search/">Monte Carlo tree search and AlphaZero →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
 <p><a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>; <a href="https://arxiv.org/abs/2301.04104">Hafner and coauthors, DreamerV3</a> as a modern learned-world-model example. Neural latent-model experiments do not inherit the exact abstraction theorem without its consistency conditions.</p>
 </section>
+

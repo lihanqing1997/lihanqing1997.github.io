@@ -1,17 +1,26 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "21. Offline reinforcement learning"
-breadcrumb_child_label_fr: "21. Apprentissage par renforcement hors ligne"
-breadcrumb_child_label_zh: "21. 离线强化学习"
+breadcrumb_child_label_en: "31. Offline reinforcement learning"
+breadcrumb_child_label_fr: "31. Apprentissage par renforcement hors ligne"
+breadcrumb_child_label_zh: "31. 离线强化学习"
 note_back_url: "/notes/reinforcement-learning/"
 note_prev_url: "/notes/reinforcement-learning/off-policy-evaluation/"
-note_next_url: "/notes/reinforcement-learning/model-based-reinforcement-learning/"
+note_next_url: "/notes/reinforcement-learning/imitation-learning/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 21
+note_chapter: 31
 ---
 
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
 <p class="note-learning-goal"><strong>Learning goal.</strong> Prove a concrete impossibility without coverage and a policy-selection guarantee from simultaneous pessimistic bounds.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">Why the largest fitted value is suspicious</h3>
+<p>An offline learner estimates two actions at \(0.70\) and \(0.85\) with uncertainty radii \(0.03\) and \(0.40\). Ranking lower bounds gives \(0.67\) versus \(0.45\). The choice reverses because the second estimate is compatible with much worse performance. A guarantee after selection requires a bound that survives comparison across actions or policies.</p>
+<section class="rl-alg"><h4>Pessimistic policy selection in a finite class</h4><ol><li>Specify the candidate policies before using the evaluation data, or reserve an independent evaluation split.</li>
+<li>Build lower bounds simultaneously, for example by assigning failure probability \(\delta/M\) to each of \(M\) policies. Exclude candidates without the coverage required by the bound.</li>
+<li>Choose the largest lower bound and report its radius and comparator. If no candidate is covered, state what additional data would be needed.</li></ol></section>
+<h3 id="lesson-2">A practical penalty on unsupported actions</h3>
+<p>A discrete-action conservative Q-learning penalty adds a multiple of \(\mathbb E_s[\log\sum_a\exp Q(s,a)-\mathbb E_{a\sim b(\cdot\mid s)}Q(s,a)]\) to a Bellman regression loss. Its derivative with respect to a logit-like value is \(\operatorname{softmax}(Q)_a-b(a\mid s)\). Descent pushes down actions with high implied mass relative to their data frequency. This surrogate does not by itself give the finite-class confidence intervals below.</p>
 <h3 id="a-fixed-dataset-changes-the-statistical-question">A fixed dataset changes the statistical question</h3>
 <p>Offline RL chooses a policy without further interaction. Specify whether the data are iid transitions, independent behavior episodes, or one dependent/adaptively collected trajectory: these experiments support different concentration arguments. For a transition sampling law \(\nu\) and normalized discounted occupancy \(d_\rho^\pi\), define
 \[
@@ -20,8 +29,8 @@ note_chapter: 21
 \]
 with \(C=\infty\) if a denominator is zero. Coverage is a relation between the data and a policy, not a property of dataset size alone.</p>
 <h3 id="an-indistinguishable-pair-of-mdps">An indistinguishable pair of MDPs</h3>
-<div class="math-statement theorem" id="theorem-a-coverage-obstruction" data-result-number="21.1">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-a-coverage-obstruction" aria-label="Link to theorem 21.1">Theorem 21.1 (a coverage obstruction).</a></span>
+<div class="math-statement theorem" id="theorem-a-coverage-obstruction" data-result-number="31.1">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-a-coverage-obstruction" aria-label="Link to theorem 31.1">Theorem 31.1 (a coverage obstruction).</a></span>
 For any offline algorithm, there are two one-state discounted MDPs with identical dataset laws such that its expected suboptimality is at least \(1/[4(1-\gamma)]\) in one of them, regardless of the number of observations.</p>
 </div>
 <div class="math-statement proof" id="proof-1" data-proof-status="proof">
@@ -42,8 +51,8 @@ Taking expectations and adding yields \(1/[2(1-\gamma)]\); their maximum is at l
 \]
 The functions and the selected policy may be data dependent; simultaneity is what makes selection valid. Put \(\underline J(\pi)=\widehat J(\pi)-b(\pi)\), and choose \(\widehat\pi\) satisfying
 \(\underline J(\widehat\pi)\ge\sup_{\pi\in\Pi}\underline J(\pi)-\eta\).</p>
-<div class="math-statement proposition" id="proposition-pessimistic-policy-selection" data-result-number="21.2">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-pessimistic-policy-selection" aria-label="Link to proposition 21.2">Proposition 21.2 (pessimistic policy selection).</a></span>
+<div class="math-statement proposition" id="proposition-pessimistic-policy-selection" data-result-number="31.2">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-pessimistic-policy-selection" aria-label="Link to proposition 31.2">Proposition 31.2 (pessimistic policy selection).</a></span>
 On \(\mathcal E\), for every comparator \(\pi\in\Pi\),
 \[
  J(\pi)-J(\widehat\pi)\le2b(\pi)+\eta.
@@ -79,8 +88,8 @@ Rearrange. The bound depends on the uncertainty of the chosen comparator, not di
 \]
 Terms with \(\nu=0\) have \(d=0\) and contribute zero. This explains how an estimation error under the data law can become a policy-return error. Without coverage, even zero training error leaves unobserved values unrestricted.</p>
 <p><em>Realizability</em> asks whether the desired value belongs to the function class. <em>Bellman completeness</em> asks whether applying the relevant Bellman operator keeps functions in the class. They are different: a class containing just \(Q^*\) is realizable for control, but need not support policy-evaluation backups for every other policy. Fitted iteration proofs need the closure property they actually use. Conservative value penalties, behavior-constrained policy search, and implicit policy improvement are different responses to distribution shift; none abolishes the indistinguishability example without an additional assumption.</p>
-<div class="math-statement example" id="example-a-pessimistic-choice" data-result-number="21.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-a-pessimistic-choice" aria-label="Link to worked example 21.3">Worked example 21.3 (a pessimistic choice).</a></span>
+<div class="math-statement example" id="example-a-pessimistic-choice" data-result-number="31.3">
+<p><span class="statement-title"><a class="note-permalink" href="#example-a-pessimistic-choice" aria-label="Link to worked example 31.3">Worked example 31.3 (a pessimistic choice).</a></span>
 Two candidate policies have estimates \(\widehat J(\pi_1)=8\), \(\widehat J(\pi_2)=10\), and radii \(b(\pi_1)=1\), \(b(\pi_2)=4\). Their lower bounds are \(7,6\), so pessimistic selection chooses \(\pi_1\). On the common confidence event,
 \[
  J(\pi_2)-J(\pi_1)\le2b(\pi_2)=8.
@@ -89,10 +98,14 @@ The guarantee is weak for the poorly covered comparator; a high estimated value 
 </div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-21-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-21-1">Exercise 21.1.</a></strong> Under the same confidence event, derive a lower bound on improvement over a known baseline policy \(\pi_b\).</p><details class="note-hint"><summary>Hint</summary><p>Compare a lower confidence value for the selected policy with an upper confidence value for the baseline.</p></details><details><summary>Solution</summary><p>\(J(\widehat\pi)-J(\pi_b)\ge\underline J(\widehat\pi)-[\widehat J(\pi_b)+b(\pi_b)]\). A positive right-hand side certifies improvement; merely maximizing a lower bound does not automatically certify improvement over the true baseline value.</p></details></li>
-<li id="exercise-21-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-21-2">Exercise 21.2.</a></strong> If \(b(\pi)\le B\sqrt{C(\pi;\nu)/n}\), how large must \(n\) be for the theorem to give comparator loss at most \(\varepsilon\), with exact optimization?</p><details class="note-hint"><summary>Hint</summary><p>Insert the proposed radius into the comparator guarantee and solve for the sample count.</p></details><details><summary>Solution</summary><p>It suffices that \(2B\sqrt{C(\pi;\nu)/n}\le\varepsilon\), or \(n\ge4B^2C(\pi;\nu)/\varepsilon^2\). This deduction is conditional on a valid simultaneous radius; it is not a derivation of that radius.</p></details></li>
+<li id="exercise-31-1"><span id="exercise-21-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-31-1">Exercise 31.1.</a></strong> Under the same confidence event, derive a lower bound on improvement over a known baseline policy \(\pi_b\).</p><details class="note-hint"><summary>Hint</summary><p>Compare a lower confidence value for the selected policy with an upper confidence value for the baseline.</p></details><details><summary>Solution</summary><p>\(J(\widehat\pi)-J(\pi_b)\ge\underline J(\widehat\pi)-[\widehat J(\pi_b)+b(\pi_b)]\). A positive right-hand side certifies improvement; merely maximizing a lower bound does not automatically certify improvement over the true baseline value.</p></details></li>
+<li id="exercise-31-2"><span id="exercise-21-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-31-2">Exercise 31.2.</a></strong> If \(b(\pi)\le B\sqrt{C(\pi;\nu)/n}\), how large must \(n\) be for the theorem to give comparator loss at most \(\varepsilon\), with exact optimization?</p><details class="note-hint"><summary>Hint</summary><p>Insert the proposed radius into the comparator guarantee and solve for the sample count.</p></details><details><summary>Solution</summary><p>It suffices that \(2B\sqrt{C(\pi;\nu)/n}\le\varepsilon\), or \(n\ge4B^2C(\pi;\nu)/\varepsilon^2\). This deduction is conditional on a valid simultaneous radius; it is not a derivation of that radius.</p></details></li>
+<li id="exercise-31-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-31-3">Exercise 31.3.</a></strong> With \(100\) fixed candidates and desired failure probability \(0.05\), what per-policy error suffices?</p><details class="note-hint"><summary>Hint</summary><p>Use a union bound.</p></details><details><summary>Solution</summary><p>Choose \(0.05/100=0.0005\). Summing the individual failure bounds gives at most \(0.05\) without an independence assumption across candidates.</p></details></li>
+<li id="exercise-31-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-31-4">Exercise 31.4.</a></strong> For equal Q-values and behavior probabilities \((0.9,0.1)\) compute the conservative penalty gradient.</p><details class="note-hint"><summary>Hint</summary><p>The softmax is uniform.</p></details><details><summary>Solution</summary><p>The gradient is \((0.5,0.5)-(0.9,0.1)=(-0.4,0.4)\). A descent step raises the frequent action relative to the rare one. The gradient sums to zero, reflecting invariance to a common shift.</p></details></li>
 </ol>
-
+<p class="rl-next">Offline reinforcement learning assumes some reward information. Demonstrations can supply actions even when a numerical reward is unavailable. <a href="/notes/reinforcement-learning/imitation-learning/">Imitation learning and DAgger →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
 <p><a href="https://arxiv.org/abs/2510.04088">Jiang–Xie, <em>Offline Reinforcement Learning in Large State Spaces: Algorithms and Guarantees</em> (2025)</a>; <a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>. The survey separates coverage and function-class assumptions; the elementary impossibility and selection arguments are proved here.</p>
+<ul><li><a href="https://arxiv.org/abs/2006.04779">CQL</a></li></ul>
 </section>
+

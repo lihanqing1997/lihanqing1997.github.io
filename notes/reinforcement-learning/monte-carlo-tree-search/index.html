@@ -1,0 +1,52 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "37. Monte Carlo tree search and AlphaZero"
+breadcrumb_child_label_fr: "37. Recherche arborescente de Monte-Carlo et AlphaZero"
+breadcrumb_child_label_zh: "37. 蒙特卡洛树搜索与 AlphaZero"
+note_back_url: "/notes/reinforcement-learning/"
+note_prev_url: "/notes/reinforcement-learning/model-based-reinforcement-learning/"
+note_next_url: "/notes/reinforcement-learning/partially-observable-problems/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 37
+---
+
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Carry out a tree-search simulation, track whose value is stored on an edge and derive the policy and value targets used in self-play.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/research-directions-and-reading/">Core continues at 43</a></nav>
+<h3 id="lesson-1">Spend simulations near the decision</h3>
+<p>A game with \(30\) legal moves at each of ten turns already has \(30^{10}\) action sequences. The immediate question is which move to play at the root. Monte Carlo tree search (MCTS) maintains a partial tree, repeatedly selecting a path and backing up a leaf evaluation. Different root moves receive different numbers of simulations.</p>
+<p>For each edge keep a visit count \(N\), total value \(W\) and mean \(Q=W/N\) for visited edges. In single-agent UCT, a typical selection score is \(Q+c\sqrt{\log N_{\rm parent}/N}\) after trying unvisited actions. A policy prior \(P(s,a)\) can direct exploration. One common PUCT rule selects the largest</p>
+<p>\[
+Q(s,a)+cP(s,a)\frac{\sqrt{\sum_b N(s,b)}}{1+N(s,a)}.
+\]</p>
+<p>For unvisited edges choose a defined initial \(Q\), here zero. Break an all-zero first tie by the prior. This score allocates simulations. The real move can be chosen by visit counts.</p>
+<h3 id="lesson-2">Work one selection by hand</h3>
+<p>Suppose counts are \((9,1)\), means \((0.6,0.4)\), priors \((0.6,0.4)\) and \(c=1\). The scores are \(0.6+0.6\sqrt{10}/10\approx0.790\) and \(0.4+0.4\sqrt{10}/2\approx1.032\). The second branch receives the next simulation despite its lower current estimate.</p>
+<section class="rl-alg"><h4>One simulation in an alternating zero-sum game</h4><ol><li>Start at the root. At each expanded nonterminal node select the highest scoring legal edge and follow the game rules.</li>
+<li>At a terminal state use the game outcome. Otherwise expand the leaf, mask illegal moves, normalize its policy prior and obtain a value for the player to move.</li>
+<li>Walk the path backward. For terminal-payoff games with alternating players, negate the child value once per change of player. Add the resulting parent value to \(W\), increment \(N\) and recompute \(Q\).</li>
+<li>Repeat to the search budget. Play from normalized powered visit counts, or take the largest count for a deterministic decision.</li></ol></section>
+<p>A leaf worth \(+0.8\) to the opponent contributes \(-0.8\) to the parent edge. In the example the second mean becomes \((0.4-0.8)/2=-0.2\). For a single-agent discounted control problem, use \(r+\gamma v\) on backup instead of changing signs.</p>
+<h3 id="lesson-3">What AlphaZero learns</h3>
+<p>A shared network outputs a prior \(p_\theta\) and value \(v_\theta\). Search improves the move distribution at visited positions. Save the search distribution \(\pi_{\rm search}(a\mid s)\propto N(s,a)^{1/\tau}\) at positive temperature and the final outcome \(z\) from the perspective of the player at \(s\). A typical training loss is</p>
+<p>\[
+ (z-v_\theta(s))^2-\sum_a\pi_{\rm search}(a\mid s)\log p_\theta(a\mid s)+c_{\rm reg}\|\theta\|^2.
+\]</p>
+<p>The value target comes from the game result. The policy target summarizes a search, even when the played move was only one sample. Future searches reuse the learned predictions. This loop needs a transition mechanism and a way to evaluate terminal positions.</p>
+<h3 id="lesson-4">Why the visit counts are not confidence intervals</h3>
+<p>The sampling policy changes after each simulation. Deeper search changes the continuation policy and frontier as well. Returns along an edge need not form an iid sample from a fixed policy. Compare algorithms at equal simulation budgets and report the evaluation rule separately from training-time exploration.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-37-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-37-1">Exercise 37.1.</a></strong> At counts \((9,1)\) compute the search distribution at temperatures one and two.</p><details class="note-hint"><summary>Hint</summary><p>Raise counts to the inverse temperature.</p></details><details><summary>Solution</summary><p>At one, normalize \(9,1\) to \((0.9,0.1)\). At two, normalize \(3,1\) to \((0.75,0.25)\). Higher temperature flattens this distribution.</p></details></li>
+<li id="exercise-37-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-37-2">Exercise 37.2.</a></strong> A two-edge path ends with value \(-1\) for the player to move. Which values enter the two edges?</p><details class="note-hint"><summary>Hint</summary><p>Reverse the player perspective after each move.</p></details><details><summary>Solution</summary><p>The last parent receives \(+1\), and the root receives \(-1\). If a rule grants an extra turn, negate only on an actual change of perspective.</p></details></li>
+<li id="exercise-37-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-37-3">Exercise 37.3.</a></strong> In a single-agent tree with rewards \(1,2\), leaf value \(4\) and discount \(0.5\), back up to the root.</p><details class="note-hint"><summary>Hint</summary><p>Work from the leaf.</p></details><details><summary>Solution</summary><p>The second edge receives \(2+0.5(4)=4\). The root receives \(1+0.5(4)=3\). Negating either would incorrectly introduce an opponent.</p></details></li>
+<li id="exercise-37-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-37-4">Exercise 37.4.</a></strong> Why is a policy prior of exactly zero risky for a legal move?</p><details class="note-hint"><summary>Hint</summary><p>Inspect the exploration term.</p></details><details><summary>Solution</summary><p>Its bonus stays zero regardless of the parent visit count. With initial mean zero and competitors above zero, it can remain unvisited. Positive smoothing on legal moves or explicit initial exploration prevents that particular exclusion.</p></details></li>
+</ol>
+<p class="rl-next">Search assumes that the node contains enough information to predict the future. Hidden states require a different representation. <a href="/notes/reinforcement-learning/partially-observable-problems/">Partially observable problems →</a></p>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul><li><a href="https://arxiv.org/abs/1712.01815">AlphaZero</a></li>
+<li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Reinforcement Learning: An Introduction, second edition</a></li></ul>
+</section>
+

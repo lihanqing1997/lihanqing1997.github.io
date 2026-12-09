@@ -1,0 +1,50 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "32. Imitation learning and DAgger"
+breadcrumb_child_label_fr: "32. Apprentissage par imitation et DAgger"
+breadcrumb_child_label_zh: "32. 模仿学习与 DAgger"
+note_back_url: "/notes/reinforcement-learning/"
+note_prev_url: "/notes/reinforcement-learning/offline-reinforcement-learning/"
+note_next_url: "/notes/reinforcement-learning/reward-modeling/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 32
+---
+
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Fit a policy to expert actions, quantify the effect of distribution shift and explain how DAgger changes the training data.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">A driver who has never recovered</h3>
+<p>An expert keeps a vehicle near the center of a lane. A classifier can predict the expert’s steering on almost every recorded frame and still fail after drifting toward the edge. The training set may contain no example of how to get back. The learner changes its own future inputs.</p>
+<p>In <strong>behavior cloning</strong>, sample expert trajectories and minimize</p>
+<p>\[
+\widehat L(\theta)=-\frac1N\sum_{i=1}^N\log\pi_\theta(a_i^E\mid s_i).
+\]</p>
+<p>At a fixed state the population cross-entropy is the expert entropy plus \(D_{\rm KL}(\pi_E\Vert\pi_\theta)\). With unrestricted probabilities, minimizing it reproduces the expert distribution at observed states. States of zero expert probability do not enter that objective.</p>
+<h3 id="lesson-2">Why errors can compound</h3>
+<p>Assume a deterministic expert, horizon \(H\), and per-stage costs in \([0,1]\). Couple expert and learner with the same initial state and environment randomness until the first different action. If the learner’s disagreement probability under the expert state distribution at each stage is at most \(\varepsilon\), the chance of any disagreement by stage \(t\) is at most \(t\varepsilon\) by a union bound.</p>
+<p>\[
+J_{\rm cost}(\pi)-J_{\rm cost}(\pi_E)\le\sum_{t=1}^H\min(1,t\varepsilon)\le\min\{H,\varepsilon H(H+1)/2\}.
+\]</p>
+<p>At \(H=100\) and \(\varepsilon=0.01\) this allows \(50.5\) excess cost. The calculation is a worst-case upper bound. A recoverable error need not damage every subsequent step.</p>
+<h3 id="lesson-3">Collect the missing labels</h3>
+<p>Dataset aggregation (<strong>DAgger</strong>) asks the expert what to do at states reached by the learner. The query and the executed action can differ. For the drifting vehicle, the expert may recommend left while the learner continues right in a simulator. The supervised target is left.</p>
+<section class="rl-alg"><h4>DAgger in a simulator</h4><ol><li>Fit an initial actor to expert demonstrations. Start an aggregate dataset with those labeled states.</li>
+<li>At round \(k\) roll out the learner, optionally executing the expert with a scheduled probability \(\beta_k\) that decreases toward zero.</li>
+<li>Ask the expert to label visited states, append those pairs and refit on the accumulated data. Keep earlier recovery examples.</li>
+<li>Evaluate candidate policies without expert intervention on new initial states. Report task cost and expert queries as separate resources.</li></ol></section>
+<p>If one disagreement raises expected future cost by at most \(u\) when followed by expert recovery, telescoping the expert cost-to-go under the learner bounds excess cost by \(uH\) times its average disagreement under its own states. This explains the benefit of changing distributions. A small \(u\), reliable labels and successful fitting still matter.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-32-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-32-1">Exercise 32.1.</a></strong> The expert chooses left three times and right once at a state. Find the unconstrained cloning optimum.</p><details class="note-hint"><summary>Hint</summary><p>Minimize the Bernoulli negative log likelihood.</p></details><details><summary>Solution</summary><p>Its derivative is \(-3/p+1/(1-p)\). Setting it to zero gives \(p=3/4\) and the positive second derivative confirms a minimum.</p></details></li>
+<li id="exercise-32-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-32-2">Exercise 32.2.</a></strong> For \(H=10\) and \(\varepsilon=0.02\) compute the coupling bound.</p><details class="note-hint"><summary>Hint</summary><p>Sum the ten probabilities.</p></details><details><summary>Solution</summary><p>The sum is \(0.02(10)(11)/2=1.1\) cost units. The final disagreement probability alone is bounded by \(0.2\), a different quantity.</p></details></li>
+<li id="exercise-32-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-32-3">Exercise 32.3.</a></strong> A dataset records only states and learner actions after the learner leaves the lane. Is appending it a DAgger update?</p><details class="note-hint"><summary>Hint</summary><p>Identify who provided the labels.</p></details><details><summary>Solution</summary><p>The learner would train on its own recovery attempts, including mistakes. DAgger needs the expert’s proposed action at each queried state. The label can be obtained after the rollout if the state contains enough context.</p></details></li>
+<li id="exercise-32-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-32-4">Exercise 32.4.</a></strong> How can random frame-level splitting overstate performance?</p><details class="note-hint"><summary>Hint</summary><p>Think of neighboring video frames.</p></details><details><summary>Solution</summary><p>Adjacent frames from one trajectory are close substitutes. A test frame may nearly repeat a training frame. Split by independently generated trajectories or routes, then also test closed-loop rollouts where the learner controls the state distribution.</p></details></li>
+</ol>
+<p class="rl-next">Expert actions tell us what a demonstrator did. To compare unfamiliar behaviors we may want to infer the preferences behind those decisions. <a href="/notes/reinforcement-learning/reward-modeling/">Inverse reinforcement learning and reward modeling →</a></p>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul><li><a href="https://arxiv.org/abs/1011.0686">DAgger</a></li>
+<li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Reinforcement Learning: An Introduction, second edition</a></li></ul>
+</section>
+

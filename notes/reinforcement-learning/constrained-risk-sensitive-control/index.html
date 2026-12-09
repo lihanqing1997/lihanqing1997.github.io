@@ -1,17 +1,22 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "25. Constrained and risk-sensitive control"
-breadcrumb_child_label_fr: "25. Contrôle contraint et sensible au risque"
-breadcrumb_child_label_zh: "25. 约束与风险敏感控制"
+breadcrumb_child_label_en: "40. Constrained and risk-sensitive control"
+breadcrumb_child_label_fr: "40. Contrôle contraint et sensible au risque"
+breadcrumb_child_label_zh: "40. 约束与风险敏感控制"
 note_back_url: "/notes/reinforcement-learning/"
 note_prev_url: "/notes/reinforcement-learning/linear-quadratic-control/"
 note_next_url: "/notes/reinforcement-learning/average-reward-ergodic-control/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 25
+note_chapter: 40
 ---
 
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
 <p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish expectation constraints, tail risk, and robustness; derive their finite-dimensional identities without mixing cost and reward signs.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/research-directions-and-reading/">Core continues at 43</a></nav>
+<h3 id="lesson-1">Two routes with the same average loss</h3>
+<p>Route A always costs one. Route B costs \(100\) with probability \(0.01\) and zero otherwise. Their mean costs agree. Among the worst one percent of outcomes the average costs are one and \(100\). A mean constraint alone cannot distinguish these routes.</p>
+<p>Three questions lead to different mathematics. Can the <strong>expected</strong> resource use stay within a budget? How large is the <strong>tail</strong> of the loss under a specified law? How badly can the decision perform if the <strong>law</strong> itself is uncertain? The decision variable and the order of optimization matter in each case.</p>
 <h3 id="expected-constraints-and-occupancy-measures">Expected constraints and occupancy measures</h3>
 <p>Return to the finite discounted reward-maximization problem. Let \(d(s,a)\) be normalized occupancy from \(\rho\), and let \(\mathcal D\) be the flow polytope proved in the policies chapter:
 \[
@@ -55,8 +60,8 @@ Projected descent therefore increases the multiplier when a cost exceeds its bud
 <p>Now let \(C\) denote a <em>cost</em> on a finite outcome space with probabilities \(p_i&gt;0\). For \(\eta\ne0\), define
 \(\mathcal R_\eta(C)=\eta^{-1}\log\sum_i p_i e^{\eta C_i}\).
 Positive \(\eta\) penalizes upper-tail cost; negative \(\eta\) has the opposite tilt.</p>
-<div class="math-statement proposition" id="proposition-entropic-variational-identity" data-result-number="25.1">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-entropic-variational-identity" aria-label="Link to proposition 25.1">Proposition 25.1 (entropic variational identity).</a></span>
+<div class="math-statement proposition" id="proposition-entropic-variational-identity" data-result-number="40.1">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-entropic-variational-identity" aria-label="Link to proposition 40.1">Proposition 40.1 (entropic variational identity).</a></span>
 \[
  \mathcal R_\eta(C)=
  \begin{cases}
@@ -120,8 +125,8 @@ This proof includes atoms at the quantile, where “average above the quantile�
 \]
 For all probability vectors \(p\),
 \(|p^\top(V-W)|\le\|V-W\|_\infty\); taking maxima and then minima preserves this bound. Thus \(T_{\rm rob}\) is a \(\gamma\)-contraction. Its sequential game interpretation assumes <em>rectangularity</em>: nature can choose each admissible row independently at each visited state-action pair. A single unknown model with coupled row restrictions is a different uncertainty model and need not obey this Bellman recursion.</p>
-<div class="math-statement example" id="example-randomization-and-tail-cost" data-result-number="25.2">
-<p><span class="statement-title"><a class="note-permalink" href="#example-randomization-and-tail-cost" aria-label="Link to worked example 25.2">Worked example 25.2 (randomization and tail cost).</a></span>
+<div class="math-statement example" id="example-randomization-and-tail-cost" data-result-number="40.2">
+<p><span class="statement-title"><a class="note-permalink" href="#example-randomization-and-tail-cost" aria-label="Link to worked example 40.2">Worked example 40.2 (randomization and tail cost).</a></span>
 One state has actions \(a,b\) with rewards \(0,1\) and costs \(0,2\). Under normalized budget \(b_1=1\), choosing \(b\) with probability \(q\) requires \(2q\le1\), so the optimal constrained policy uses \(q=1/2\). Neither deterministic policy attains this feasible reward. Separately, a cost that is \(10\) with probability \(0.1\) and \(0\) otherwise has mean \(1\), but
 \(\operatorname{CVaR}_{0.9}=10\) and
 \(\mathcal R_\eta=\eta^{-1}\log(0.9+0.1e^{10\eta})\).
@@ -129,10 +134,13 @@ An expectation budget and a tail-risk budget constrain different behavior.</p>
 </div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-25-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-25-1">Exercise 25.1.</a></strong> Compute the entropic-risk derivative at \(\eta=0\) for the worked cost distribution.</p><details class="note-hint"><summary>Hint</summary><p>Compute the cost variance and use the local expansion of entropic risk.</p></details><details><summary>Solution</summary><p>Its second moment is \(10\), mean is \(1\), and variance is \(9\). The Taylor coefficient is \(\operatorname{Var}(C)/2=4.5\).</p></details></li>
-<li id="exercise-25-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-25-2">Exercise 25.2.</a></strong> Find a multiplier certifying the constrained one-state optimum.</p><details class="note-hint"><summary>Hint</summary><p>Write the two actionwise Lagrangian values and find where their upper envelope is minimized.</p></details><details><summary>Solution</summary><p>The dual is \(g(\lambda)=\lambda+\max\{0,1-2\lambda\}\), \(\lambda\ge0\). It decreases to \(1/2\) on \([0,1/2]\) and increases afterward, so \(\lambda_*=1/2\), matching primal reward \(q=1/2\).</p></details></li>
+<li id="exercise-40-1"><span id="exercise-25-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-40-1">Exercise 40.1.</a></strong> Compute the entropic-risk derivative at \(\eta=0\) for the worked cost distribution.</p><details class="note-hint"><summary>Hint</summary><p>Compute the cost variance and use the local expansion of entropic risk.</p></details><details><summary>Solution</summary><p>Its second moment is \(10\), mean is \(1\), and variance is \(9\). The Taylor coefficient is \(\operatorname{Var}(C)/2=4.5\).</p></details></li>
+<li id="exercise-40-2"><span id="exercise-25-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-40-2">Exercise 40.2.</a></strong> Find a multiplier certifying the constrained one-state optimum.</p><details class="note-hint"><summary>Hint</summary><p>Write the two actionwise Lagrangian values and find where their upper envelope is minimized.</p></details><details><summary>Solution</summary><p>The dual is \(g(\lambda)=\lambda+\max\{0,1-2\lambda\}\), \(\lambda\ge0\). It decreases to \(1/2\) on \([0,1/2]\) and increases afterward, so \(\lambda_*=1/2\), matching primal reward \(q=1/2\).</p></details></li>
+<li id="exercise-40-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-40-3">Exercise 40.3.</a></strong> Compute the worst-five-percent mean for route B.</p><details class="note-hint"><summary>Hint</summary><p>Fill the tail with the worst one percent, then four percent of zeros.</p></details><details><summary>Solution</summary><p>The mass-weighted tail loss is \(0.01(100)+0.04(0)=1\). Divide by \(0.05\) to obtain \(20\). Averaging only outcomes strictly above the quantile would mishandle the atom at zero.</p></details></li>
+<li id="exercise-40-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-40-4">Exercise 40.4.</a></strong> A fast action costs three and pays six. A slow action costs zero and pays two. What mixture maximizes reward under a mean cost budget of one?</p><details class="note-hint"><summary>Hint</summary><p>Let \(p\) be the probability of the fast action.</p></details><details><summary>Solution</summary><p>Cost \(3p\le1\) gives \(p\le1/3\). Reward \(2+4p\) increases with \(p\), so choose \(1/3\) and obtain \(10/3\). A pathwise budget would rule out the fast action altogether.</p></details></li>
 </ol>
-
+<p class="rl-next">A different modeling decision concerns time. For a continuing service, long-run reward per step may be the quantity of interest. <a href="/notes/reinforcement-learning/average-reward-ergodic-control/">Average reward and ergodic control →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
 <p><a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>; <a href="https://www.sciencedirect.com/science/article/pii/S0378426602002716">Rockafellar–Uryasev, conditional value-at-risk for general loss distributions</a>. LP strong duality is imported explicitly; the risk identities and robust contraction are derived here.</p>
 </section>
+

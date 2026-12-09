@@ -1,25 +1,30 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "5. Bellman optimality equations"
-breadcrumb_child_label_fr: "5. Équations d’optimalité de Bellman"
-breadcrumb_child_label_zh: "5. 贝尔曼最优方程"
+breadcrumb_child_label_en: "6. Bellman optimality equations"
+breadcrumb_child_label_fr: "6. Équations d’optimalité de Bellman"
+breadcrumb_child_label_zh: "6. 贝尔曼最优方程"
 note_back_url: "/notes/reinforcement-learning/"
 note_prev_url: "/notes/reinforcement-learning/contraction-and-fixed-points/"
 note_next_url: "/notes/reinforcement-learning/policy-evaluation/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 5
+note_chapter: 6
 ---
 
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
 <p class="note-learning-goal"><strong>Learning goal.</strong> Identify the optimal Bellman fixed point with the supremum over all policies, and derive its occupancy linear-program dual.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">Can we commit to the best action separately at each state?</h3>
+<p>Consider a charged robot choosing between a guaranteed \(5\) and a delivery worth \(8\) with probability \(0.8\). The best expected payoff is \(6.4\). Looking ahead from low charge gives \(\max\{4,-1+0.9(6.4)\}=4.76\). We solve the later decision first because its value determines the earlier choice.</p>
+<p>In a cyclic problem there is no last decision. Replace each continuation payoff by a candidate vector \(v\) and maximize the expected one-step return. The fixed point makes every continuation consistent with the same greedy rule.</p>
 <h3 id="verification-against-history-dependent-policies">Verification against history-dependent policies</h3>
 <p>Define \(V^*(s)=\sup_\pi\mathbb E_s^\pi G\), where the supremum includes randomized history-dependent policies. The preceding chapter gives a unique fixed point \(U=TU\) and a finite bound \(\|U\|_\infty\le R_{\max}/(1-\gamma)\), since
 \[
 \|U\|_\infty=\|TU\|_\infty\le R_{\max}+\gamma\|U\|_\infty.
 \]
 The remaining issue is to show that this algebraic object is the optimal value.</p>
-<div class="math-statement theorem" id="theorem-bellman-verification" data-result-number="5.1">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-bellman-verification" aria-label="Link to theorem 5.1">Theorem 5.1 (Bellman verification).</a></span> In a finite discounted MDP, \(V^*=TV^*\). A stationary deterministic policy selecting a maximizing action at every state is optimal simultaneously from every initial state. More generally, any vector \(W\) satisfying
+<div class="math-statement theorem" id="theorem-bellman-verification" data-result-number="6.1">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-bellman-verification" aria-label="Link to theorem 6.1">Theorem 6.1 (Bellman verification).</a></span> In a finite discounted MDP, \(V^*=TV^*\). A stationary deterministic policy selecting a maximizing action at every state is optimal simultaneously from every initial state. More generally, any vector \(W\) satisfying
 \[
 W(s)\ge r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)W(s')
 \quad\text{for every }s,a
@@ -59,8 +64,8 @@ V^*(s)=\max_a Q^*(s,a),\qquad
 Q^*(s,a)=r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)\max_bQ^*(s',b).
 \]
 The action-value operator is a \(\gamma\)-contraction by the same maximum inequality and stochastic-row bound already proved.</p>
-<div class="math-statement proposition" id="proposition-optimality-on-visited-states" data-result-number="5.2">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-optimality-on-visited-states" aria-label="Link to proposition 5.2">Proposition 5.2 (optimality on visited states).</a></span> Let
+<div class="math-statement proposition" id="proposition-optimality-on-visited-states" data-result-number="6.2">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-optimality-on-visited-states" aria-label="Link to proposition 6.2">Proposition 6.2 (optimality on visited states).</a></span> Let
 \(g(s,a)=V^*(s)-r(s,a)-\gamma P_aV^*(s)\ge0\). For every policy,
 \[
 J_\rho^*-J_\rho(\pi)=\frac{\langle d_\rho^\pi,g\rangle}{1-\gamma}.
@@ -83,8 +88,8 @@ Optimality for a single initial distribution places no restriction on actions at
 </div>
 
 <h3 id="linear-programming-and-complementary-slackness">Linear programming and complementary slackness</h3>
-<div class="math-statement theorem" id="theorem-occupancybellman-duality" data-result-number="5.3">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-occupancybellman-duality" aria-label="Link to theorem 5.3">Theorem 5.3 (occupancy–Bellman duality).</a></span> Let \(\mathcal D_\rho\) be the nonnegative arrays satisfying discounted flow. Then
+<div class="math-statement theorem" id="theorem-occupancybellman-duality" data-result-number="6.3">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-occupancybellman-duality" aria-label="Link to theorem 6.3">Theorem 6.3 (occupancy–Bellman duality).</a></span> Let \(\mathcal D_\rho\) be the nonnegative arrays satisfying discounted flow. Then
 \[
 \max_{d\in\mathcal D_\rho}\frac{\langle d,r\rangle}{1-\gamma}
 =\min_{W:\ W(s)\ge r(s,a)+\gamma P_aW(s)}\langle\rho,W\rangle
@@ -109,8 +114,8 @@ Their gap is zero. This constructs optimizers and proves strong duality directly
 </div>
 
 <h3 id="finite-horizons">Finite horizons</h3>
-<div class="math-statement proposition" id="proposition-backward-induction" data-result-number="5.4">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-backward-induction" aria-label="Link to proposition 5.4">Proposition 5.4 (backward induction).</a></span> For stages \(h=1,\ldots,H\), terminal reward zero, and stage-dependent kernels and rewards,
+<div class="math-statement proposition" id="proposition-backward-induction" data-result-number="6.4">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-backward-induction" aria-label="Link to proposition 6.4">Proposition 6.4 (backward induction).</a></span> For stages \(h=1,\ldots,H\), terminal reward zero, and stage-dependent kernels and rewards,
 \[
 V_{H+1}^*=0,\qquad
 V_h^*(s)=\max_a\left[r_h(s,a)+\sum_{s'}P_h(s'\mid s,a)V_{h+1}^*(s')\right].
@@ -127,8 +132,8 @@ At \(h=H+1\), all continuation returns equal zero. Suppose every policy tail fro
 \]
 Choose an action attaining the finite maximum and then the optimal tail. Both inequalities become equalities. Induction from \(H\) down to \(1\) proves the claim; no infinite limit or contraction is needed.</p>
 </div>
-<div class="math-statement example" id="example-waiting-for-a-future-payoff" data-result-number="5.5">
-<p><span class="statement-title"><a class="note-permalink" href="#example-waiting-for-a-future-payoff" aria-label="Link to worked example 5.5">Worked example 5.5 (waiting for a future payoff).</a></span>
+<div class="math-statement example" id="example-waiting-for-a-future-payoff" data-result-number="6.5">
+<p><span class="statement-title"><a class="note-permalink" href="#example-waiting-for-a-future-payoff" aria-label="Link to worked example 6.5">Worked example 6.5 (waiting for a future payoff).</a></span>
 At state \(s\), action stay yields reward \(1\) and returns to \(s\); action go yields \(0\) and moves to absorbing \(g\), whose reward is always \(2\). With \(\gamma=1/2\),
 \[
 V^*(g)=4,\quad V^*(s)=\max\{1+V^*(s)/2,2\}=2.
@@ -137,10 +142,13 @@ Both actions at \(s\) are optimal. With \(\gamma=0.9\), \(V^*(g)=20\), go gives 
 </div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-5-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-5-1">Exercise 5.1.</a></strong> In the worked example with \(\gamma=0.9\) and \(\rho=\delta_s\), compute the occupancy of the policy that immediately goes.</p><details class="note-hint"><summary>Hint</summary><p>Separate the initial visit from the absorbing-state visits, using normalized discounted weights.</p></details><details><summary>Solution</summary><p>\(d(s,\mathrm{go})=1-\gamma=0.1\), \(d(g)=\gamma=0.9\). Its discounted value is \(\langle d,r\rangle/(1-\gamma)=1.8/0.1=18\).</p></details></li>
-<li id="exercise-5-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-5-2">Exercise 5.2.</a></strong> Why can a dual-optimal \(W\) differ from \(V^*\) at an unreachable state?</p><details class="note-hint"><summary>Hint</summary><p>Consider a state that no action can reach from the initial distribution.</p></details><details><summary>Solution</summary><p>The objective weights \(W\) only through \(\rho\). If a state is unreachable from \(\rho\) under every action and has a self-loop of reward zero, any nonnegative value at that state satisfies its Bellman inequality without changing the objective. The minimal feasible vector is \(V^*\), but the LP minimizer need not be unique.</p></details></li>
+<li id="exercise-6-1"><span id="exercise-5-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-1">Exercise 6.1.</a></strong> In the worked example with \(\gamma=0.9\) and \(\rho=\delta_s\), compute the occupancy of the policy that immediately goes.</p><details class="note-hint"><summary>Hint</summary><p>Separate the initial visit from the absorbing-state visits, using normalized discounted weights.</p></details><details><summary>Solution</summary><p>\(d(s,\mathrm{go})=1-\gamma=0.1\), \(d(g)=\gamma=0.9\). Its discounted value is \(\langle d,r\rangle/(1-\gamma)=1.8/0.1=18\).</p></details></li>
+<li id="exercise-6-2"><span id="exercise-5-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-2">Exercise 6.2.</a></strong> Why can a dual-optimal \(W\) differ from \(V^*\) at an unreachable state?</p><details class="note-hint"><summary>Hint</summary><p>Consider a state that no action can reach from the initial distribution.</p></details><details><summary>Solution</summary><p>The objective weights \(W\) only through \(\rho\). If a state is unreachable from \(\rho\) under every action and has a self-loop of reward zero, any nonnegative value at that state satisfies its Bellman inequality without changing the objective. The minimal feasible vector is \(V^*\), but the LP minimizer need not be unique.</p></details></li>
+<li id="exercise-6-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-3">Exercise 6.3.</a></strong> What value would an agent with perfect advance knowledge of delivery success assign at the charged state?</p><details class="note-hint"><summary>Hint</summary><p>Maximize separately in the success and failure worlds.</p></details><details><summary>Solution</summary><p>It would choose \(8\) on success and \(5\) on failure, for \(0.8(8)+0.2(5)=7.4\). The actual agent must choose before seeing the outcome and gets at most \(6.4\). This is why the maximum is outside the transition expectation.</p></details></li>
+<li id="exercise-6-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-4">Exercise 6.4.</a></strong> If \(Q^*(s,a)\) is tied for two actions, must the optimal policy be deterministic?</p><details class="note-hint"><summary>Hint</summary><p>Average two equal maxima.</p></details><details><summary>Solution</summary><p>Any mixture supported on maximizing actions has the same Bellman backup at \(V^*\). Its policy operator has a unique fixed point, hence that policy also attains \(V^*\). A deterministic maximizer exists but need not be unique.</p></details></li>
 </ol>
-
+<p class="rl-next">Dynamic programming starts with a simpler computational task. Evaluate a supplied policy accurately enough to improve it. <a href="/notes/reinforcement-learning/policy-evaluation/">Policy evaluation →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
 <p><a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>, Bellman optimality and linear programming; <a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, <em>Reinforcement Learning: An Introduction</em>, second edition</a>, Chapter 4. The fixed-point argument depends on the preceding contraction chapter; the verification inequalities cover all policy histories.</p>
 </section>
+

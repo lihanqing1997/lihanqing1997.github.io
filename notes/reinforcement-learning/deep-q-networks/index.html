@@ -1,0 +1,52 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "17. Deep Q-networks"
+breadcrumb_child_label_fr: "17. Réseaux Q profonds"
+breadcrumb_child_label_zh: "17. 深度 Q 网络"
+note_back_url: "/notes/reinforcement-learning/"
+note_prev_url: "/notes/reinforcement-learning/approximate-dynamic-programming/"
+note_next_url: "/notes/reinforcement-learning/deep-value-methods/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 17
+---
+
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Build a deep Q-network (DQN) update, trace a minibatch through it and separate the roles of replay, target parameters and evaluation.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/labs/#lab-4">Lab 4</a><a href="/notes/reinforcement-learning/policy-gradient-theorem/">Core continues at 19</a></nav>
+<h3 id="lesson-1">Why a Q-network needs two sets of weights</h3>
+<p>In CartPole a small displacement of the pole should usually change the estimated action values smoothly. A table assigns unrelated entries to nearby measurements. A network can read position, velocity, angle and angular velocity and output two values, one for each push.</p>
+<p>If a network supplies its own regression labels, changing a weight changes the predictions and the next labels. DQN holds a second copy fixed for a while. Denote the trainable weights by \(w\) and the target copy by \(\bar w\). Let \(D\) indicate true termination and \(\mathcal B\) denote a replay buffer of transitions.</p>
+<p>\[
+Y=R+\gamma(1-D)\max_b Q_{\bar w}(S',b),\qquad L(w)=\tfrac12\mathbb E_{\mathcal B}(Q_w(S,A)-Y)^2.
+\]</p>
+<p>During one fit the target is a constant for differentiation. By the chain rule,</p>
+<p>\[
+\nabla L(w)=\mathbb E_{\mathcal B}[(Q_w(S,A)-Y)\nabla_w Q_w(S,A)].
+\]</p>
+<p>The output for the recorded action receives the direct derivative. Shared hidden layers can still change other outputs. This is the same sharing mechanism as in <a href="/notes/reinforcement-learning/function-approximation/">Chapter 15</a>, now with features that also learn.</p>
+<h3 id="lesson-2">Follow two transitions</h3>
+<p>For the first row take \(R=1\), \(\gamma=0.9\), \(D=0\), target outputs \((2,4)\) and selected prediction \(3\). Then \(Y=4.6\). For a second, terminal row take \(R=-1\) and prediction \(1\). Its target is \(-1\) regardless of the next outputs. The batch loss is \((1.6^2+2^2)/4=1.64\). The derivatives with respect to the two selected predictions are \(-0.8\) and \(1\).</p>
+<section class="rl-alg"><h4>Train a DQN</h4><ol><li>Initialize \(w\), copy it to \(\bar w\) and create a finite buffer. Collect exploratory transitions, retaining the true next observation before any reset.</li>
+<li>After a warm-up, sample a random minibatch. Gather one output per observed action and compute the masked target under frozen weights.</li>
+<li>Descend the batch loss. Every \(C\) optimizer steps copy \(w\) into \(\bar w\). Count optimizer steps separately from environment steps.</li>
+<li>Periodically evaluate the greedy policy in separate episodes with no updates. Repeat training with independent seeds and retain each run’s curve.</li></ol></section>
+<h3 id="lesson-3">Two different interventions</h3>
+<p><strong>Replay</strong> changes which transitions enter a minibatch. Consecutive frames are often redundant. Mixing frames from many episodes can help, but sampling a stored transition twice supplies no new environmental evidence. <strong>Target copies</strong> change how quickly labels move. A long interval leaves stale targets. An interval of one removes the lag while retaining the stopped gradient.</p>
+<p>A time limit in a continuing task is a data cutoff. Bootstrap from the actual final observation. If the deadline defines the task, include remaining time in the state and use zero continuation when it expires.</p>
+<h3 id="lesson-4">An experiment that distinguishes them</h3>
+<p>Compare uniform replay with chronological updates, then vary the copy interval while holding the number of sampled transitions and optimizer steps fixed. Track median absolute TD error, the upper tail of predicted values and independent evaluation returns. If rewards are bounded by one in magnitude and \(\gamma=0.95\), any prediction above \(20\) in magnitude already exceeds the theoretical return range.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-17-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-17-1">Exercise 17.1.</a></strong> A minibatch has \(32\) rows and four actions. What shape should the prediction and target arrays have after selecting actions?</p><details class="note-hint"><summary>Hint</summary><p>There is only one observed reward per row.</p></details><details><summary>Solution</summary><p>The raw network output has shape \((32,4)\). Gathering one column per row gives \((32,)\). Use the same shape for targets. Combining \((32,1)\) with \((32,)\) can silently broadcast to \((32,32)\).</p></details></li>
+<li id="exercise-17-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-17-2">Exercise 17.2.</a></strong> At a time cutoff \(R=2\), \(\gamma=0.9\) and the maximum continuation is \(5\). Compare the two possible masks.</p><details class="note-hint"><summary>Hint</summary><p>Determine whether the task itself ended.</p></details><details><summary>Solution</summary><p>For truncation alone the target is \(2+0.9(5)=6.5\). For true termination it is \(2\). Treating the cutoff as terminal loses \(4.5\) on this sample.</p></details></li>
+<li id="exercise-17-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-17-3">Exercise 17.3.</a></strong> For a linear selected output \(w^\top x\), let \(x=(1,-2)^\top\), \(Y=4\), \(Q=1\) and step \(0.1\). Find the one-row weight change.</p><details class="note-hint"><summary>Hint</summary><p>Use the negative gradient of the half-squared loss.</p></details><details><summary>Solution</summary><p>The change is \(0.1(4-1)x=(0.3,-0.6)^\top\). The prediction rises by \(x^\top\Delta w=1.5\), so the new prediction is \(2.5\).</p></details></li>
+<li id="exercise-17-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-17-4">Exercise 17.4.</a></strong> Why can a low replay loss coexist with a poor greedy policy?</p><details class="note-hint"><summary>Hint</summary><p>Construct an action absent from the buffer.</p></details><details><summary>Solution</summary><p>A terminal action paying one is fitted exactly. An unseen action paying zero is assigned value ten. The replay loss is zero and the greedy policy always picks the unseen action. Target copying cannot supply missing observations.</p></details></li>
+</ol>
+<p class="rl-next">The maximum in the target still lets noisy estimates select their own winners. Other design choices affect what is sampled and even what is predicted. <a href="/notes/reinforcement-learning/deep-value-methods/">Beyond DQN: selection, replay and return distributions →</a></p>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul><li><a href="https://arxiv.org/abs/1312.5602">DQN</a></li>
+<li><a href="https://www.nature.com/articles/nature14236">Mnih et al., Human-level control through deep reinforcement learning</a></li></ul>
+</section>
+

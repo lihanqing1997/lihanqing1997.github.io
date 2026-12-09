@@ -1,0 +1,52 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "14. Stochastic approximation"
+breadcrumb_child_label_fr: "14. Approximation stochastique"
+breadcrumb_child_label_zh: "14. 随机逼近"
+note_back_url: "/notes/reinforcement-learning/"
+note_prev_url: "/notes/reinforcement-learning/eligibility-traces-and-td-lambda/"
+note_next_url: "/notes/reinforcement-learning/function-approximation/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 14
+---
+
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Separate bias, sampling noise and step-size effects in a stochastic recursion, then connect the scalar calculation to asynchronous TD.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">Why should a noisy iteration settle?</h3>
+<p>For observations \(Y_k=\mu+\xi_k\) with independent centered noise of variance \(\sigma^2\), consider \(x_k=x_{k-1}+a_k(Y_k-x_{k-1})\). With \(a_k=1/k\) this is exactly the sample mean. A small constant step instead remembers recent observations more heavily.</p>
+<p>Write \(e_k=x_k-\mu\). Expanding one square conditional on the past gives</p>
+<p>\[
+\mathbb E[e_k^2\mid\mathcal F_{k-1}]=(1-a_k)^2 e_{k-1}^2+a_k^2\sigma^2.
+\]</p>
+<p>For \(a_k=a\in(0,1]\) and deterministic initialization the mean error is \((1-a)^ke_0\). Summing the geometric variance series gives</p>
+<p>\[
+\mathbb E e_k^2=(1-a)^{2k}e_0^2+\frac{a\sigma^2}{2-a}\{1-(1-a)^{2k}\}.
+\]</p>
+<p>At \(a=0.1\), the limiting variance is \(\sigma^2/19\). A moving target may justify this finite memory. Estimation of a fixed mean often benefits from diminishing steps.</p>
+<h3 id="lesson-2">A root seen through noise</h3>
+<p>In Robbins–Monro form the increment divided by the step is \(h(x_k)+M_{k+1}\), with zero conditional mean for \(M_{k+1}\). Suppose \(e=x-x^*\), \(e h(x)\le-c e^2\) for \(c&gt;0\), \(|h(x)|\le L|e|\) and the conditional noise variance is bounded by \(C\). For deterministic positive steps eventually satisfying \(a_kL^2\le c\),</p>
+<p>\[
+\mathbb E[e_{k+1}^2\mid\mathcal F_k]\le(1-ca_k)e_k^2+Ca_k^2.
+\]</p>
+<p>With square-integrable initialization and \(\sum a_k^2&lt;\infty\), add \(C\sum_{j\ge k}a_j^2\) to the squared error. The resulting nonnegative process is eventually a supermartingale, so it converges almost surely. Summing expectations shows \(\sum a_ke_k^2\) is finite almost surely. If \(\sum a_k=\infty\), the limiting squared error can only be zero.</p>
+<h3 id="lesson-3">What changes for TD?</h3>
+<p>In tabular TD, \(h(v)=T^\pi v-v\) couples states. A visit updates just one coordinate. The sup-norm contraction argument in <a href="/notes/reinforcement-learning/temporal-difference-learning/">Chapter 11</a> replaces the scalar drift condition above. For Q-learning the current action is already chosen when centering transition noise. For a policy evaluation update it may still be random. Conditioning at the wrong instant changes the drift.</p>
+<section class="rl-alg"><h4>Audit a proposed convergence argument</h4><ol><li>Pick the information available just before the random draw. Express the conditional mean increment and identify its zeros.</li>
+<li>Check stability, the conditional second moment and the step sequence along visits to each coordinate.</li>
+<li>Check whether noise is centered given the full history. If it is only centered under a stationary distribution, an additional dependence argument is needed.</li></ol></section>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-14-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-1">Exercise 14.1.</a></strong> At \(a=0.2\) how many observations have the same variance as the limiting constant-step estimate of an iid mean?</p><details class="note-hint"><summary>Hint</summary><p>Equate \(\sigma^2/n\) to the limiting variance.</p></details><details><summary>Solution</summary><p>Solving \(1/n=0.2/1.8\) gives \(n=9\). Equal variance does not imply identical weights or identical transient bias.</p></details></li>
+<li id="exercise-14-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-2">Exercise 14.2.</a></strong> A state is visited at global times \(2^j\), \(j\ge1\). Does the global step \(1/t\) suffice for the usual local step condition?</p><details class="note-hint"><summary>Hint</summary><p>Sum only over actual visits.</p></details><details><summary>Solution</summary><p>The total is \(\sum_{j\ge1}2^{-j}=1\). Even infinite visits supply finite adjustment. Using \(1/j\) on visit \(j\) restores a divergent sum with square-summable squares.</p></details></li>
+<li id="exercise-14-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-3">Exercise 14.3.</a></strong> Why can a persistent conditional bias change the answer? Take \(h(x)=\mu-x\) and mean perturbation \(b\).</p><details class="note-hint"><summary>Hint</summary><p>Solve for zero expected increment.</p></details><details><summary>Solution</summary><p>The actual drift is \(\mu+b-x\). Its unique stable zero is \(\mu+b\). Smaller steps suppress fluctuations but the displacement \(b\) remains.</p></details></li>
+<li id="exercise-14-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-4">Exercise 14.4.</a></strong> Let \(h(x)=x\) and start at one with no noise and steps \(1/k\) for \(k\ge1\). Does square summability rescue the iteration?</p><details class="note-hint"><summary>Hint</summary><p>Multiply the successive factors.</p></details><details><summary>Solution</summary><p>After \(n\) updates \(x_n=\prod_{k=1}^n(1+1/k)=n+1\). The root is repelling. Step-size conditions alone cannot establish convergence.</p></details></li>
+</ol>
+<p class="rl-next">When many states share parameters, the update at one state can move every prediction. We must identify the new fixed point. <a href="/notes/reinforcement-learning/function-approximation/">Function approximation →</a></p>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul><li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Reinforcement Learning: An Introduction, second edition</a></li>
+<li><a href="https://rltheorybook.github.io/">Agarwal et al., Reinforcement Learning: Theory and Algorithms</a></li></ul>
+</section>
+

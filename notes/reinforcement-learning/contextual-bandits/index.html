@@ -1,0 +1,54 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "28. Contextual bandits"
+breadcrumb_child_label_fr: "28. Bandits contextuels"
+breadcrumb_child_label_zh: "28. 上下文老虎机"
+note_back_url: "/notes/reinforcement-learning/"
+note_prev_url: "/notes/reinforcement-learning/multi-armed-bandits/"
+note_next_url: "/notes/reinforcement-learning/exploration-and-regret/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 28
+---
+
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Fit a linear reward model under adaptive action choice, derive an optimistic decision and identify what makes a contextual bandit different from an MDP.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">Choose after seeing the context</h3>
+<p>Two equally common route types are urban and rural. A bicycle succeeds with probabilities \((0.9,0.3)\) and a van with \((0.5,0.8)\). The better fixed choice is the van with mean \(0.65\). Choosing the bicycle for urban routes and the van otherwise yields \(0.85\). Context is worth \(0.20\) per round here.</p>
+<p>In a contextual bandit the action determines the observed reward, while future contexts are exogenous to that action. If choosing the van depletes fuel needed tomorrow, immediate expected reward is an incomplete objective. Only the chosen action’s reward is observed in either formulation.</p>
+<h3 id="lesson-2">Ridge regression with adaptive design</h3>
+<p>Let \(x_t(a)\) encode the current context and candidate action, and let \(x_t=x_t(A_t)\) be chosen before observing \(Y_t=x_t^\top\theta_*+\varepsilon_t\). Assume the error is conditionally centered given the past, current context and choice. With penalty \(\lambda&gt;0\) the ridge minimizer from rounds before \(t\) solves</p>
+<p>\[
+V_t\widehat\theta_t=b_t,\qquad V_t=\lambda I+\sum_{i&lt;t}x_ix_i^\top,\qquad b_t=\sum_{i&lt;t}x_iY_i.
+\]</p>
+<p>Subtraction gives \(V_t(\widehat\theta_t-\theta_*)=\sum_{i&lt;t}x_i\varepsilon_i-\lambda\theta_*\). The sum has predictable multipliers. Conditioning on the entire final design can disclose earlier rewards through later actions, so a fixed-design Gaussian interval needs justification.</p>
+<h3 id="lesson-3">An optimistic prediction is a support function</h3>
+<p>Suppose \(\|\widehat\theta_t-\theta_*\|_{V_t}\le\beta_t\), with \(\|u\|_V^2=u^\top Vu\). Cauchy–Schwarz gives</p>
+<p>\[
+\sup_{\|\theta-\widehat\theta_t\|_{V_t}\le\beta_t}x^\top\theta=x^\top\widehat\theta_t+\beta_t\sqrt{x^\top V_t^{-1}x}.
+\]</p>
+<p>For \(x\ne0\) equality holds in direction \(V_t^{-1}x\). With conditionally \(R\)-sub-Gaussian errors, predictable features and \(\|\theta_*\|_2\le S\), a self-normalized martingale inequality from the reading below supplies a simultaneous radius for \(0&lt;\delta&lt;1\) in dimension \(d\),</p>
+<p>\[
+\beta_t=R\sqrt{2\log\frac{\det(V_t)^{1/2}}{\lambda^{d/2}\delta}}+\sqrt{\lambda}S.
+\]</p>
+<p>The second term bounds regularization bias. A manually tuned coefficient is also common, but the same confidence statement then requires a separate argument.</p>
+<section class="rl-alg"><h4>Linear upper confidence bound (LinUCB) with shared features</h4><ol><li>Set \(V=\lambda I\) and \(b=0\). Observe every available action’s features.</li>
+<li>Solve \(V\widehat\theta=b\) and \(Vu_a=x(a)\) for each candidate. Maximize \(x(a)^\top\widehat\theta+\beta\sqrt{x(a)^\top u_a}\).</li>
+<li>Observe the selected reward only and add \(xx^\top\) to \(V\) and \(xY\) to \(b\). Record the action rule for later evaluation.</li></ol></section>
+<p>For \(V=\operatorname{diag}(100,4)\), estimates \((0.7,0.5)\), unit coordinate actions and \(\beta=1\), scores are \(0.8\) and \(1\). The second action wins on uncertainty. With \(\beta=0.25\) its score drops to \(0.625\) and the first wins.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-28-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-28-1">Exercise 28.1.</a></strong> Why can a single context vector repeated for all actions fail?</p><details class="note-hint"><summary>Hint</summary><p>Write both terms of the index.</p></details><details><summary>Solution</summary><p>Identical features give identical predicted means and identical bonuses. Include action indicators or interactions so that the model can represent different conditional rewards.</p></details></li>
+<li id="exercise-28-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-28-2">Exercise 28.2.</a></strong> With \(V=I\), \(b=0\), \(x=(1,1)^\top\) and reward one, find the updated ridge estimate.</p><details class="note-hint"><summary>Hint</summary><p>The updated matrix has diagonal two and off-diagonal one.</p></details><details><summary>Solution</summary><p>The new right-hand side is \((1,1)^\top\). Equal coordinates \(q\) solve \(3q=1\), giving \((1/3,1/3)^\top\). The fitted reward along \(x\) is \(2/3\).</p></details></li>
+<li id="exercise-28-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-28-3">Exercise 28.3.</a></strong> On the confidence event, bound the instantaneous gap of the selected action by twice its bonus.</p><details class="note-hint"><summary>Hint</summary><p>Compare the two optimistic indices.</p></details><details><summary>Solution</summary><p>The optimal true mean is at most its own index, which is at most the selected index. The selected true mean is at least its estimate minus its bonus. Subtract to get \(2\beta_t\|x_t\|_{V_t^{-1}}\).</p></details></li>
+<li id="exercise-28-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-28-4">Exercise 28.4.</a></strong> A policy assigns every rural job to a van. Is the rural bicycle mean identified from these logs without a structural model?</p><details class="note-hint"><summary>Hint</summary><p>Change only an unobserved reward law.</p></details><details><summary>Solution</summary><p>Any rural bicycle probability in \([0,1]\) gives the same observation law. A linear model could transport information only by imposing assumptions linking observed contexts to the missing action.</p></details></li>
+</ol>
+<p class="rl-next">When actions change future contexts, uncertainty has to propagate through transitions as well as rewards. <a href="/notes/reinforcement-learning/exploration-and-regret/">Exploration, regret and sample complexity →</a></p>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul><li><a href="https://arxiv.org/abs/1003.0146">LinUCB</a></li>
+<li><a href="https://arxiv.org/abs/1102.2670">Abbasi-Yadkori et al., Online least squares estimation with self-normalized processes</a></li>
+<li><a href="https://tor-lattimore.com/downloads/book/book.pdf">Lattimore and Szepesvári, Bandit Algorithms</a></li></ul>
+</section>
+

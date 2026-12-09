@@ -1,18 +1,31 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "28. Research directions and further reading"
-breadcrumb_child_label_fr: "28. Directions de recherche et lectures complémentaires"
-breadcrumb_child_label_zh: "28. 研究方向与延伸阅读"
+breadcrumb_child_label_en: "43. Alignment, evaluation and research directions"
+breadcrumb_child_label_fr: "43. Alignement, évaluation et pistes de recherche"
+breadcrumb_child_label_zh: "43. 对齐、评估与研究方向"
 note_back_url: "/notes/reinforcement-learning/"
 note_prev_url: "/notes/reinforcement-learning/stochastic-games-multi-agent-learning/"
 note_template: unified-v1
 note_kind: research
-note_chapter: 28
+note_chapter: 43
 ---
 
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
 <p class="note-learning-goal"><strong>Learning goal.</strong> Use the preceding results to read research claims critically: identify the objective, data law, comparator, approximation class, and kind of guarantee before comparing algorithms.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">When the reward rises and the task gets worse</h3>
+<p>A tutor earns a point whenever a response contains the expected answer. It can list several incompatible guesses and score well while confusing the student. On a held-out set, suppose two tutors receive proxy scores \((0.80,0.95)\) and independently verified correctness \((0.78,0.65)\). The policy ranking reverses. This is an observable failure of the proxy on this pair.</p>
+<p>Formally, a reversal occurs if \(J_{\rm proxy}(\pi_2)&gt;J_{\rm proxy}(\pi_1)\) while \(J_{\rm task}(\pi_2)&lt;J_{\rm task}(\pi_1)\). High correlation on historical policies does not rule out such a pair after optimization. A reward used for training and an outcome used for evaluation need separate definitions.</p>
+<h3 id="lesson-2">Design a comparison before seeing the result</h3>
+<p>Specify the target users, task distribution, acceptable failure modes and computation budget. Freeze a test set at the level of independent tasks or users. Pair methods on the same prompts, randomize answer order, retain ties and record missing evaluations. For repeated generations per prompt, first average within each prompt if the estimand weights prompts equally.</p>
+<p>For \(m\) independent test prompts with paired score differences \(D_i\), estimate the mean difference by \(\bar D\) and its standard error by \(s_D/\sqrt m\). This estimates prompt-level variability for fixed trained systems under the evaluation design. To assess variation across training runs, repeat training and report the separate sources of uncertainty.</p>
+<p><strong>A reporting example.</strong> With \(100\) prompts, \(\bar D=0.04\) and \(s_D=0.30\), the estimated standard error is \(0.03\). The approximate normal interval \([-0.019,0.099]\) includes zero. Look at subgroup failures as well as the average. A grader trained on the same proxy may reproduce the original defect.</p>
+<section class="rl-alg"><h4>Audit a claim about an RL system</h4><ol><li>State the deployment objective and record which reward or preference labels were optimized. Identify who supplied them and whose outcomes remain unmeasured.</li>
+<li>Fix both training and inference budgets, choose meaningful baselines and document any tuning on development data.</li>
+<li>Evaluate with independent task measures. Check reward exploitation, subgroup errors, privacy exposure and the consequences of abstaining.</li>
+<li>Report the unit of replication, paired uncertainty and unresolved failure modes. Specify what new observation would change the conclusion.</li></ol></section>
 <h3 id="research-map">Research map</h3>
-<p>The preceding chapters establish a finite discounted core, then make each change of regime explicit. The table below is a selective research map, with references checked on 31 October 2026. It is not an exhaustive survey or a ranking of the newest methods. A proof for a tabular MDP, a simulation experiment, and a deployment guarantee answer different questions.</p>
+<p>The preceding chapters establish a finite discounted core, then make each change of regime explicit. The table pairs each research area with a question to ask when reading a paper. A proof for a tabular MDP, a simulation experiment, and a deployment guarantee answer different questions.</p>
 <div class="note-table-scroll"><table>
 <thead><tr><th>Direction</th><th>Connection to this note</th><th>Question to carry into the paper</th></tr></thead>
 <tbody>
@@ -35,7 +48,7 @@ note_chapter: 28
 <h4 id="verifying-learned-policies">Verifying learned policies</h4>
 <p><a href="https://ijcai.org/proceedings/2026/883">Marzari–Bartocci–Marchesini (IJCAI 2026), <em>A Survey on the Verification of Reinforcement Learning Policies</em></a>, provides an entry to verification questions beyond expected return. Compare the modeled environment and specification with the guarantee: a one-step bound, a multi-step property, and a probabilistic statement over trajectories require different evidence.</p>
 <h4 id="world-models-as-a-continuing-research-program">World models as a continuing research program</h4>
-<p><a href="https://arxiv.org/abs/2301.04104">Hafner and coauthors, <em>Mastering Diverse Domains through World Models</em> (DreamerV3)</a>, is a foundational modern example rather than a newly released 2026 paper. Read it alongside the model-error identity and belief-state chapter. A productive question is how model errors and representation errors interact with the policy's changing visitation distribution.</p>
+<p><a href="https://arxiv.org/abs/2301.04104">Hafner and coauthors, <em>Mastering Diverse Domains through World Models</em> (DreamerV3)</a>, illustrates how to plan using a learned world model. Read it alongside the model-error identity and belief-state chapter. A productive question is how model errors and representation errors interact with the policy's changing visitation distribution.</p>
 
 <h3 id="how-to-read-a-theorem-or-an-experimental-claim">How to read a theorem or an experimental claim</h3>
 <p>Before comparing rates, record the horizon convention, reward normalization, state/action assumptions, sampling access, comparator, and confidence level. For example, a generative model supplying independent samples from any requested state-action pair is stronger access than a single online trajectory. A bound for a fixed target policy is weaker than a simultaneous guarantee supporting data-dependent policy selection. “Converges” must specify the object and mode: parameters, values, average regret, empirical policy distributions, almost sure limits, or finite-sample probabilities.</p>
@@ -46,7 +59,14 @@ note_chapter: 28
 <li><p><strong>A coverage stress test.</strong> Use the one-state offline counterexample with a small, nonzero behavior probability for the uncertain action. Compare importance sampling, a fitted direct estimate, and pessimistic selection as the sample count changes.</p><details><summary>Suggested checks</summary><p>The probability of never seeing that action in \(n\) independent observations is \((1-p)^n\). Plot performance conditional on this event and overall. Explain why two datasets of equal size can support very different guarantees when their coverage differs.</p></details></li>
 <li><p><strong>From contraction to a research assumption.</strong> Reproduce the periodic average-reward counterexample, then replace \(P\) by \(P_\epsilon=(1-\epsilon)P+\epsilon\mathbf1\nu^\top\). Compare relative-value iteration for several \(\epsilon&gt;0\).</p><details><summary>Suggested checks</summary><p>Measure span error, not absolute error under an arbitrary additive normalization. The proved contraction factor is at most \(1-\epsilon\). As \(\epsilon\downarrow0\), the guarantee deteriorates; this makes the role of mixing visible before reading weaker-assumption results.</p></details></li>
 </ol>
-
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-43-1"><span id="exercise-28-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-43-1">Exercise 43.1.</a></strong> Use the tutor example to calculate the two changes. Can rescaling the proxy by a positive constant fix the ordering?</p><details class="note-hint"><summary>Hint</summary><p>Subtract the first score from the second.</p></details><details><summary>Solution</summary><p>The proxy gains \(0.15\) and correctness loses \(0.13\). A positive rescaling preserves every ranking and cannot reverse this discrepancy.</p></details></li>
+<li id="exercise-43-2"><span id="exercise-28-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-43-2">Exercise 43.2.</a></strong> Ten prompts have twenty responses each. Why might a standard error based on \(200\) independent responses be too small?</p><details class="note-hint"><summary>Hint</summary><p>Consider perfect correlation within a prompt.</p></details><details><summary>Solution</summary><p>If all responses to each prompt agree, there are ten independent values. Treating duplicates as independent can shrink the standard error by roughly \(\sqrt{20}\). Aggregate or resample at the prompt level.</p></details></li>
+<li id="exercise-43-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-43-3">Exercise 43.3.</a></strong> A verifier agrees with humans on \(99\%\) of old outputs. Construct a policy that fails after optimization.</p><details class="note-hint"><summary>Hint</summary><p>Concentrate the new distribution on the disagreement set.</p></details><details><summary>Solution</summary><p>Suppose the remaining one percent are wrong answers the verifier always accepts. A policy that generates only those answers obtains perfect verifier reward and zero correctness. Historical average agreement did not control the shifted distribution.</p></details></li>
+<li id="exercise-43-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-43-4">Exercise 43.4.</a></strong> Two systems have the same average score. What information could change a deployment decision?</p><details class="note-hint"><summary>Hint</summary><p>Consider who bears the errors and how much each attempt costs.</p></details><details><summary>Solution</summary><p>One system may fail systematically on an underrepresented group or require ten times as many attempts. Compare conditional outcomes and costs at the same budget, and specify acceptable risks before choosing. The mean alone does not identify these quantities.</p></details></li>
+</ol>
+<p class="rl-next">For a final project, reproduce one claim, vary one assumption and explain which conclusion survives. <a href="/notes/reinforcement-learning/labs/">Computational labs →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
 <ul>
 <li><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, <em>Reinforcement Learning: An Introduction</em>, second edition</a>: algorithmic intuition and the classical learning methods.</li>
@@ -55,4 +75,6 @@ note_chapter: 28
 <li>The chapter-specific source links: use the original papers for assumptions hidden by a short algorithm description, especially two-time-scale convergence, deep actor-critic approximations, and non-discounted control.</li>
 </ul>
 <p><strong>Scope boundary.</strong> This note supplies a proof-based route through the main classical foundations and selected extensions. Sharp sample-complexity bounds for broad function classes, general two-time-scale stochastic approximation, continuous-state control, and large-scale neural training are further subjects. Their references are starting points for study, not claims that the finite proofs here already establish their guarantees.</p>
+<ul><li><a href="https://arxiv.org/abs/2209.13085">Skalse et al., Defining and characterizing reward hacking</a></li></ul>
 </section>
+

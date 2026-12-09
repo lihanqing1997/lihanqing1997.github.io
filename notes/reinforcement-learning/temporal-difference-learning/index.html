@@ -1,17 +1,40 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "9. Temporal-difference learning"
-breadcrumb_child_label_fr: "9. Apprentissage par différence temporelle"
-breadcrumb_child_label_zh: "9. 时序差分学习"
+breadcrumb_child_label_en: "11. Temporal-difference learning"
+breadcrumb_child_label_fr: "11. Apprentissage par différence temporelle"
+breadcrumb_child_label_zh: "11. 时序差分学习"
 note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/value-iteration/"
+note_prev_url: "/notes/reinforcement-learning/monte-carlo-methods/"
 note_next_url: "/notes/reinforcement-learning/q-learning/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 9
+note_chapter: 11
 ---
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Write TD as an adapted stochastic recursion and prove its tabular convergence, including the argument that accumulated noise disappears.</p>
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Compute a temporal-difference (TD) update, compare its target with a completed return and prove convergence of the tabular estimates.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/labs/#lab-2">Lab 2</a></nav>
+<h3 id="lesson-1">Why update before the episode ends?</h3>
+<p>In <a href="/notes/reinforcement-learning/monte-carlo-methods/">Chapter 10</a> the robot had to finish a shift before we could score its first decision. Suppose it moves from \(A\) to \(B\) for zero reward. Earlier shifts have already taught us something about \(B\). Why throw away that information while we wait for the current shift to finish?</p>
+<p><strong>Temporal difference (TD)</strong> compares two predictions of the same return made one transition apart. Before the move we have \(V_t(A)\). Afterward we have the observed reward plus a discounted prediction starting at \(B\). Using an estimate inside a target is called <strong>bootstrapping</strong>.</p>
+<p>\[
+\underbrace{\delta_t}_{\text{TD error}}=\underbrace{R_{t+1}+\gamma V_t(S_{t+1})}_{\text{one-step target}}-V_t(S_t).
+\]</p>
+<h3 id="lesson-2">One trajectory, two answers</h3>
+<p>Take \(\gamma=0.9\), step size \(\alpha=0.5\), \(V(A)=2\) and \(V(B)=4\). The trajectory is \(A\xrightarrow{0}B\xrightarrow{6}\mathrm{end}\). At the first transition, TD(0) already has target \(3.6\). Its error is \(1.6\), so it raises \(V(A)\) to \(2.8\). At the second transition \(V(B)\) becomes \(4+0.5(6-4)=5\).</p>
+<p>Monte Carlo (MC) waits. With the same step size it uses \(G_0=5.4\), so \(V(A)\) becomes \(3.7\). Both methods update \(B\) to \(5\). The difference at \(A\) is exactly the cost, on this sample, of substituting the old estimate of \(B\) for its realized return.</p>
+<section class="rl-alg"><h4>Tabular TD(0) for a fixed policy</h4><ol><li>Initialize a table and a visit count for every nonterminal state. Start a trajectory under \(\pi\).</li>
+<li>At \(s\), draw \(a\) from \(\pi(\cdot\mid s)\) and observe \((r,s',d)\), where \(d\) indicates true termination.</li>
+<li>Form \(y=r\) if terminal and \(y=r+\gamma V(s')\) otherwise. Increment \(N(s)\) and set \(V(s)\gets V(s)+\alpha_{s,N(s)}(y-V(s))\).</li>
+<li>Continue from \(s'\) or reset after termination. At a data cutoff with a valid continuation state, retain its bootstrap value.</li></ol></section>
+<h3 id="lesson-3">What is the target unbiased for?</h3>
+<p>Freeze the current table. A single target estimates the <strong>Bellman update</strong> \(T^\pi V_t\). Its conditional bias for the <strong>true value</strong> at \(s\) is</p>
+<p>\[
+ (T^\pi V_t)(s)-V^\pi(s)=\gamma\sum_{s'}P_\pi(s,s')\{V_t(s')-V^\pi(s')\}.
+\]</p>
+<p>For the deterministic move to \(B\), suppose its last reward is equally likely to be \(2\) or \(10\). Then \(V^\pi(B)=6\). The MC target is \(1.8\) or \(9\) with equal probability, mean \(5.4\) and variance \(12.96\). With \(V_t(B)=4\), the TD target is always \(3.6\). Its squared bias is \(3.24\) and its conditional variance is zero. With \(V_t(B)=0\) its squared bias rises to \(29.16\). Which target has smaller mean squared error now?</p>
+<div class="rl-interactive" data-model="walk"></div>
+<p>The argument below lets the estimates evolve. Look for two pieces in the update, a drift toward a fixed point and a fluctuation with conditional mean zero. The convergence proof must control both, even when visits occur at random times.</p>
 <p>Initialize the value table at a fixed finite vector.</p>
 <h3 id="condition-on-the-information-actually-available">Condition on the information actually available</h3>
 <p>Fix a stationary policy \(\pi\) in the finite bounded-reward model. Let \(\mathcal F_t\) contain the trajectory through \(S_t\), before drawing \(A_t\), and the current vector \(V_t\). All estimates and step sizes used at time \(t\) are \(\mathcal F_t\)-measurable. Define
@@ -35,8 +58,8 @@ M_{t+1}=R_{t+1}+\gamma V_t(S_{t+1})-(T^\pi V_t)(S_t),
 \]</p>
 <h3 id="a-stochastic-contraction-theorem">A stochastic contraction theorem</h3>
 <p>The proof uses the prerequisite theorem that a nonnegative supermartingale converges almost surely to a finite limit. Its proof is in the <a href="/notes/probability-theory/doob-inequalities-martingale-convergence/">martingale-convergence chapter</a>. The rest of the argument is developed here.</p>
-<div class="math-statement theorem" id="theorem-bounded-asynchronous-stochastic-contraction" data-result-number="9.1">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-bounded-asynchronous-stochastic-contraction" aria-label="Link to theorem 9.1">Theorem 9.1 (bounded asynchronous stochastic contraction).</a></span> Let \(F:\mathbb R^d\to\mathbb R^d\) be a sup-norm \(\gamma\)-contraction with fixed point \(x^*\). At time \(n\), an \(\mathcal F_n\)-measurable coordinate \(i_n\) is updated:
+<div class="math-statement theorem" id="theorem-bounded-asynchronous-stochastic-contraction" data-result-number="11.1">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-bounded-asynchronous-stochastic-contraction" aria-label="Link to theorem 11.1">Theorem 11.1 (bounded asynchronous stochastic contraction).</a></span> Let \(F:\mathbb R^d\to\mathbb R^d\) be a sup-norm \(\gamma\)-contraction with fixed point \(x^*\). At time \(n\), an \(\mathcal F_n\)-measurable coordinate \(i_n\) is updated:
 \[
 X_{n+1}(i)=X_n(i)+a_n(i)[F(X_n)(i)-X_n(i)+M_{n+1}(i)].
 \]
@@ -106,8 +129,8 @@ Finally let \(\epsilon\downarrow0\). Since \(\gamma&lt;1\), \(L=0\), so \(E_n\to
 </div>
 
 <h3 id="apply-the-theorem-to-tabular-td">Apply the theorem to tabular TD</h3>
-<div class="math-statement theorem" id="theorem-on-policy-td-convergence" data-result-number="9.2">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-on-policy-td-convergence" aria-label="Link to theorem 9.2">Theorem 9.2 (on-policy TD convergence).</a></span> Assume bounded rewards, finite states and actions, \(0\le\gamma&lt;1\), every state visited infinitely often almost surely, and the local step-size conditions just stated. Then tabular TD converges to \(V^\pi\) almost surely.</p>
+<div class="math-statement theorem" id="theorem-on-policy-td-convergence" data-result-number="11.2">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-on-policy-td-convergence" aria-label="Link to theorem 11.2">Theorem 11.2 (on-policy TD convergence).</a></span> Assume bounded rewards, finite states and actions, \(0\le\gamma&lt;1\), every state visited infinitely often almost surely, and the local step-size conditions just stated. Then tabular TD converges to \(V^\pi\) almost surely.</p>
 </div>
 <div class="math-statement proof" id="proof-2" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
@@ -128,8 +151,8 @@ Use \(F=T^\pi\), selected coordinate \(S_t\), and set noise at unselected coordi
 </div>
 
 <p>Irreducibility of a finite policy chain is one sufficient way to obtain infinite visitation; aperiodicity is not needed for this proof. The step-size conditions concern the visits to each coordinate, not just a single global sum. Constant steps do not satisfy the theorem and generally leave persistent noise.</p>
-<div class="math-statement example" id="example-deterministic-td-still-has-gradual-convergence" data-result-number="9.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-deterministic-td-still-has-gradual-convergence" aria-label="Link to worked example 9.3">Worked example 9.3 (deterministic TD still has gradual convergence).</a></span>
+<div class="math-statement example" id="example-deterministic-td-still-has-gradual-convergence" data-result-number="11.3">
+<p><span class="statement-title"><a class="note-permalink" href="#example-deterministic-td-still-has-gradual-convergence" aria-label="Link to worked example 11.3">Worked example 11.3 (deterministic TD still has gradual convergence).</a></span>
 In one state with reward \(1\), \(\gamma=1/2\), \(V_0=0\), and local step \(\alpha_k=1/k\), the first estimates are
 \[
 V_1=1,\qquad V_2=1+\tfrac12(1-\tfrac12)=\tfrac54,\qquad
@@ -144,10 +167,13 @@ Noise is absent here; diminishing steps alone make the recursion slower than exa
 </div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-9-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-1">Exercise 9.1.</a></strong> For \(\alpha_k=k^{-p}\), which exponents satisfy both step-size requirements?</p><details class="note-hint"><summary>Hint</summary><p>Apply the power-series convergence criterion separately to the steps and their squares.</p></details><details><summary>Solution</summary><p>The series \(\sum k^{-p}\) diverges for \(p\le1\), while \(\sum k^{-2p}\) converges for \(2p&gt;1\). Thus \(1/2&lt;p\le1\).</p></details></li>
-<li id="exercise-9-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-2">Exercise 9.2.</a></strong> At \(\gamma=0\), one state, and independent reward noise of variance \(\sigma^2\), find the limiting variance with constant step \(\alpha\in(0,1)\).</p><details class="note-hint"><summary>Hint</summary><p>Center the scalar recursion and derive a recurrence for its variance.</p></details><details><summary>Solution</summary><p>The centered recursion is \(e_{n+1}=(1-\alpha)e_n+\alpha\xi_{n+1}\). Hence \(v_{n+1}=(1-\alpha)^2v_n+\alpha^2\sigma^2\), and \(v_\infty=\alpha\sigma^2/(2-\alpha)&gt;0\). A vanishing mean error does not imply almost-sure convergence of the noisy iterates.</p></details></li>
+<li id="exercise-11-1"><span id="exercise-9-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-11-1">Exercise 11.1.</a></strong> For \(\alpha_k=k^{-p}\), which exponents satisfy both step-size requirements?</p><details class="note-hint"><summary>Hint</summary><p>Apply the power-series convergence criterion separately to the steps and their squares.</p></details><details><summary>Solution</summary><p>The series \(\sum k^{-p}\) diverges for \(p\le1\), while \(\sum k^{-2p}\) converges for \(2p&gt;1\). Thus \(1/2&lt;p\le1\).</p></details></li>
+<li id="exercise-11-2"><span id="exercise-9-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-11-2">Exercise 11.2.</a></strong> At \(\gamma=0\), one state, and independent reward noise of variance \(\sigma^2\), find the limiting variance with constant step \(\alpha\in(0,1)\).</p><details class="note-hint"><summary>Hint</summary><p>Center the scalar recursion and derive a recurrence for its variance.</p></details><details><summary>Solution</summary><p>The centered recursion is \(e_{n+1}=(1-\alpha)e_n+\alpha\xi_{n+1}\). Hence \(v_{n+1}=(1-\alpha)^2v_n+\alpha^2\sigma^2\), and \(v_\infty=\alpha\sigma^2/(2-\alpha)&gt;0\). A vanishing mean error does not imply almost-sure convergence of the noisy iterates.</p></details></li>
+<li id="exercise-11-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-11-3">Exercise 11.3.</a></strong> Repeat the two-transition calculation with a zero table. Why does the first state stay at zero after one online TD sweep?</p><details class="note-hint"><summary>Hint</summary><p>Write down the table at the instant the first target is formed.</p></details><details><summary>Solution</summary><p>At \(A\) both the immediate reward and old \(V(B)\) are zero. At \(B\) the terminal reward lifts \(V(B)\) to \(3\). On the next identical visit the target at \(A\) is \(2.7\) and \(V(A)\) becomes \(1.35\). A backward sweep using the updated table would be a different algorithm.</p></details></li>
+<li id="exercise-11-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-11-4">Exercise 11.4.</a></strong> For the random final reward above, which frozen estimates \(v\) at \(B\) give TD smaller target MSE than MC?</p><details class="note-hint"><summary>Hint</summary><p>Compare squared bias with \(12.96\).</p></details><details><summary>Solution</summary><p>The inequality is \(0.9^2(v-6)^2&lt;12.96\). Taking square roots gives \(|v-6|&lt;4\), hence \(2&lt;v&lt;10\). This comparison conditions on the table and concerns one target, not the final estimator.</p></details></li>
 </ol>
-
+<p class="rl-next">Learning the value of a fixed policy leaves a decision unanswered. Which action should replace the one it currently takes? <a href="/notes/reinforcement-learning/q-learning/">SARSA, Q-learning and Double Q-learning →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
 <p><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, <em>Reinforcement Learning: An Introduction</em>, second edition</a>, Chapter 6; the <a href="/notes/probability-theory/doob-inequalities-martingale-convergence/">nonnegative supermartingale convergence theorem</a>. The bounded tabular stochastic-contraction argument is proved in full above; linear function approximation requires a different geometry.</p>
 </section>
+<script src="/notes/reinforcement-learning/explore.js" defer></script>

@@ -1,17 +1,25 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "16. Actor-critic methods"
-breadcrumb_child_label_fr: "16. Méthodes acteur-critique"
-breadcrumb_child_label_zh: "16. 演员-评论家方法"
+breadcrumb_child_label_en: "22. Actor-critic methods"
+breadcrumb_child_label_fr: "22. Méthodes acteur-critique"
+breadcrumb_child_label_zh: "22. 演员-评论家方法"
 note_back_url: "/notes/reinforcement-learning/"
 note_prev_url: "/notes/reinforcement-learning/baselines-and-variance-reduction/"
-note_next_url: "/notes/reinforcement-learning/entropy-regularized-reinforcement-learning/"
+note_next_url: "/notes/reinforcement-learning/generalized-advantage-estimation/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 16
+note_chapter: 22
 ---
 
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
 <p class="note-learning-goal"><strong>Learning goal.</strong> Connect critic error to actor bias, derive compatible features, and distinguish a local policy surrogate from a global improvement guarantee.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">What does the critic tell the actor?</h3>
+<p>An actor chooses an action. A critic predicts what usually happens from this state. Suppose the reward is \(1\), the next value estimate is \(4\), the current estimate is \(3\) and \(\gamma=0.9\). The surprise is \(1+0.9(4)-3=1.6\). If the sampled action has Bernoulli score \(0.3\), its contribution before occupancy weighting is \(0.48\).</p>
+<p>With the exact value function, conditioning this TD error on the state and action gives \(Q^\pi(s,a)-V^\pi(s)\). Error in the current state baseline cancels in the mean score product. Error at a successor can depend on the action and survive that averaging.</p>
+<section class="rl-alg"><h4>An episodic one-step actor–critic update</h4><ol><li>Freeze the current actor and critic for a rollout. Initialize the time weight at one.</li>
+<li>Compute each masked one-step error using the frozen critic. Accumulate the actor direction \(\gamma^t\delta_t\nabla\log\pi_\theta(A_t\mid S_t)\), treating the error as fixed.</li>
+<li>Accumulate the critic direction \(\delta_t\nabla V_\phi(S_t)\). Average episode sums and update actor and critic with separate step sizes.</li></ol></section>
 <h3 id="which-distribution-does-the-actor-need">Which distribution does the actor need?</h3>
 <p>For \(J_\rho(\theta)=\rho^\top V^{\pi_\theta}\), the gradient uses discounted occupancy \(d_\rho^{\pi_\theta}\), not an arbitrary replay or stationary distribution. An exact sampling construction is to draw \(T\), independently of a trajectory from \(\rho\), with \(\Pr(T=t)=(1-\gamma)\gamma^t\). Then
 \[
@@ -27,8 +35,8 @@ Equivalently one can weight all trajectory terms by \(\gamma^t\). A continuing-c
 \]
 Indeed, \(\mathbb E[\delta^{\widetilde V}\mid s,a]=A^\pi(s,a)+\gamma Pe(s,a)-e(s)\), and \(\sum_a\pi(a\mid s)z(s,a)e(s)=0\). Hence the bias norm is at most \(\gamma L\|e\|_\infty/(1-\gamma)\) when \(\|z\|\le L\). Training and evaluation on a dependent sample require conditioning on the full history; this fixed-critic identity cannot silently treat a fitted random critic as independent.</p>
 <h3 id="compatible-function-approximation">Compatible function approximation</h3>
-<div class="math-statement proposition" id="proposition-compatible-least-squares" data-result-number="16.1">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-compatible-least-squares" aria-label="Link to proposition 16.1">Proposition 16.1 (compatible least squares).</a></span>
+<div class="math-statement proposition" id="proposition-compatible-least-squares" data-result-number="22.1">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-compatible-least-squares" aria-label="Link to proposition 22.1">Proposition 22.1 (compatible least squares).</a></span>
 Fix \(\theta\), let \(F=\mathbb E_d[zz^\top]\), and choose any minimizer \(w\) of
 \(\mathbb E_d[(Q^\pi(s,a)-b(s)-z(s,a)^\top w)^2]\).
 Then
@@ -71,8 +79,8 @@ This is the precise reduction to the limiting actor field. It does not identify 
  \mathcal L_\pi(\pi')=J_\rho(\pi)+\frac{d^\top f}{1-\gamma},
  \qquad \epsilon=\max_s\sum_a|\pi'(a\mid s)-\pi(a\mid s)|.
 \]</p>
-<div class="math-statement proposition" id="proposition-surrogate-error" data-result-number="16.2">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-surrogate-error" aria-label="Link to proposition 16.2">Proposition 16.2 (surrogate error).</a></span>
+<div class="math-statement proposition" id="proposition-surrogate-error" data-result-number="22.2">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-surrogate-error" aria-label="Link to proposition 22.2">Proposition 22.2 (surrogate error).</a></span>
 \[
  |J_\rho(\pi')-\mathcal L_\pi(\pi')|
  \le\frac{\gamma\epsilon\|f\|_\infty}{(1-\gamma)^2}.
@@ -108,8 +116,8 @@ and Hölder's inequality proves the bound. In particular, a surrogate gain excee
  \qquad r_\theta=\frac{\pi_\theta(A\mid S)}{\pi_{\rm old}(A\mid S)}.
 \]
 Clipping this sampled objective does not enforce a uniform statewise policy-distance constraint; the preceding theorem is not automatically a monotonic-improvement theorem for PPO.</p>
-<div class="math-statement example" id="example-a-critic-can-be-wrong-without-biasing-this-actor" data-result-number="16.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-a-critic-can-be-wrong-without-biasing-this-actor" aria-label="Link to worked example 16.3">Worked example 16.3 (a critic can be wrong without biasing this actor).</a></span>
+<div class="math-statement example" id="example-a-critic-can-be-wrong-without-biasing-this-actor" data-result-number="22.3">
+<p><span class="statement-title"><a class="note-permalink" href="#example-a-critic-can-be-wrong-without-biasing-this-actor" aria-label="Link to worked example 22.3">Worked example 22.3 (a critic can be wrong without biasing this actor).</a></span>
 In the one-state two-action example, let \(\widetilde V=V^\pi+c\). Since \(Pe=c\) for both actions,
 \[
  \mathbb E[z\,\delta^{\widetilde V}]
@@ -120,10 +128,13 @@ The actor mean is correct for any constant \(c\), although its variance can chan
 </div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-16-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-16-1">Exercise 16.1.</a></strong> Why does a replay buffer drawn from a different state law invalidate the exact compatible-gradient conclusion for \(J_\rho\)?</p><details class="note-hint"><summary>Hint</summary><p>Compare the distribution in the regression normal equation with the distribution in the policy-gradient theorem.</p></details><details><summary>Solution</summary><p>The normal equation then uses the replay-weighted matrix and right-hand side, whereas the gradient theorem uses \(d_\rho^\pi\). Equality requires matching that law or a valid density-ratio correction, in addition to action corrections.</p></details></li>
-<li id="exercise-16-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-16-2">Exercise 16.2.</a></strong> Let \(\gamma=1/2\), \(\epsilon=0.1\), and \(\|A^\pi\|_\infty\le2\). What surrogate gain suffices to certify strict improvement?</p><details class="note-hint"><summary>Hint</summary><p>Use the quadratic surrogate-error bound and require a strictly larger surrogate gain.</p></details><details><summary>Solution</summary><p>The quadratic error is at most \(\gamma\epsilon^2\|A^\pi\|_\infty/(1-\gamma)^2=0.04\). A gain strictly larger than \(0.04\) suffices.</p></details></li>
+<li id="exercise-22-1"><span id="exercise-16-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-22-1">Exercise 22.1.</a></strong> Why does a replay buffer drawn from a different state law invalidate the exact compatible-gradient conclusion for \(J_\rho\)?</p><details class="note-hint"><summary>Hint</summary><p>Compare the distribution in the regression normal equation with the distribution in the policy-gradient theorem.</p></details><details><summary>Solution</summary><p>The normal equation then uses the replay-weighted matrix and right-hand side, whereas the gradient theorem uses \(d_\rho^\pi\). Equality requires matching that law or a valid density-ratio correction, in addition to action corrections.</p></details></li>
+<li id="exercise-22-2"><span id="exercise-16-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-22-2">Exercise 22.2.</a></strong> Let \(\gamma=1/2\), \(\epsilon=0.1\), and \(\|A^\pi\|_\infty\le2\). What surrogate gain suffices to certify strict improvement?</p><details class="note-hint"><summary>Hint</summary><p>Use the quadratic surrogate-error bound and require a strictly larger surrogate gain.</p></details><details><summary>Solution</summary><p>The quadratic error is at most \(\gamma\epsilon^2\|A^\pi\|_\infty/(1-\gamma)^2=0.04\). A gain strictly larger than \(0.04\) suffices.</p></details></li>
+<li id="exercise-22-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-22-3">Exercise 22.3.</a></strong> If the critic overestimates both current and next values by \(2\) in a nonterminal transition, how does the TD error change at \(\gamma=0.9\)?</p><details class="note-hint"><summary>Hint</summary><p>Compute the error in the difference.</p></details><details><summary>Solution</summary><p>It changes by \(0.9(2)-2=-0.2\). If this shift is shared by every action at the state, its score product averages to zero. Action-dependent termination can break that symmetry.</p></details></li>
+<li id="exercise-22-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-22-4">Exercise 22.4.</a></strong> Two equally probable actions lead to states with value errors \(+1\) and \(-1\) respectively. Compute the scalar actor bias from those errors if their scores are \(+1/2\) and \(-1/2\).</p><details class="note-hint"><summary>Hint</summary><p>Average the products of score and successor error.</p></details><details><summary>Solution</summary><p>The average is \(\gamma[(1/2)(1/2)(1)+(1/2)(-1/2)(-1)]=\gamma/2\). Opposite value errors reinforce each other after multiplication by opposite scores.</p></details></li>
 </ol>
-
+<p class="rl-next">One-step feedback relies heavily on the critic. Longer returns let us control that reliance. <a href="/notes/reinforcement-learning/generalized-advantage-estimation/">Generalized advantage estimation →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
 <p><a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>; <a href="https://doi.org/10.1016/S0167-6911(97)90015-3">Borkar, stochastic approximation with two time scales</a>; <a href="https://proceedings.mlr.press/v37/schulman15.html">TRPO</a>; <a href="https://arxiv.org/abs/1707.06347">PPO</a>. The two-time-scale tracking theory is an external input, not a claim proved by the actor-bias calculation.</p>
 </section>
+

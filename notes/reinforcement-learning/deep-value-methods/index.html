@@ -1,0 +1,61 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "18. Beyond DQN: selection, replay and return distributions"
+breadcrumb_child_label_fr: "18. Au-delà de DQN : sélection, rejeu et lois des rendements"
+breadcrumb_child_label_zh: "18. 超越 DQN：选择、回放与回报分布"
+note_back_url: "/notes/reinforcement-learning/"
+note_prev_url: "/notes/reinforcement-learning/deep-q-networks/"
+note_next_url: "/notes/reinforcement-learning/policy-gradient-theorem/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 18
+---
+
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish four modifications of DQN by identifying which part of the estimator each changes.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">Selection and evaluation</h3>
+<p>At the next state the online network predicts \((5,4)\) and its target copy predicts \((2,6)\). Ordinary DQN uses \(6\). <strong>Double DQN</strong> selects the first action online and reads its value \(2\) from the target copy.</p>
+<p>\[
+b^*=\arg\max_bQ_w(s',b),\qquad Y=r+\gamma(1-d)Q_{\bar w}(s',b^*).
+\]</p>
+<p>If evaluation noise is conditionally mean zero given the selected action, the expected readout equals the expected true value of that selected action. This may be below the true maximum when selection errs. Online and target networks share training history, so the conditional centering is an idealization.</p>
+<h3 id="lesson-2">Separate state quality from action differences</h3>
+<p>On a straight road many actions may be equally good. A <strong>dueling network</strong> learns a scalar \(v(s)\) and a vector \(u(s,\cdot)\) with the combination</p>
+<p>\[
+Q(s,a)=v(s)+u(s,a)-\frac1m\sum_{b=1}^m u(s,b).
+\]</p>
+<p>The action mean of \(Q\) equals \(v\). This makes the scalar interpretable as a uniform-action mean. It need not equal the value of a greedy policy. Adding the same constant to all raw \(u\) outputs changes nothing.</p>
+<h3 id="lesson-3">Change the sampling law</h3>
+<p>With priorities \(p_i=|\delta_i|+\eta\) for \(\eta&gt;0\), draw stored index \(i\) with probability \(q_i=p_i^\alpha/\sum_jp_j^\alpha\). For a buffer of size \(N\), the weighted update \((Nq_i)^{-\beta}g_i\) has the uniform-buffer mean at \(\beta=1\), since</p>
+<p>\[
+\sum_i q_i\frac{g_i}{Nq_i}=\frac1N\sum_i g_i.
+\]</p>
+<p>At \(\beta&lt;1\) the correction is partial. This calculation conditions on the buffer and priorities. It does not correct an off-policy trajectory distribution. Extremely noisy rewards can also produce persistently high priorities.</p>
+<h3 id="lesson-4">Predict the distribution of returns</h3>
+<p>Two actions may both have mean zero, one paying zero for sure and the other paying \(-10\) or \(10\) equally often. <strong>Distributional RL</strong> models a random return \(Z\). For a fixed policy its distribution satisfies</p>
+<p>\[
+Z(s,a)\overset{d}{=}R+\gamma Z(S',A'),\qquad A'\sim\pi(\cdot\mid S').
+\]</p>
+<p>Draw the continuation from its conditional law after the transition. Taking expectations recovers the familiar Bellman equation. In categorical control choose the next action by mean return, shift and discount each support atom, then project the mass back onto a fixed grid.</p>
+<section class="rl-alg"><h4>One categorical update</h4><ol><li>Take the next distribution for the selected action. For each atom \(z\) compute \(y=r+\gamma(1-d)z\) and clip to the grid endpoints.</li>
+<li>For \(z_j\le y\le z_{j+1}\) put fraction \((y-z_j)/(z_{j+1}-z_j)\) on the upper atom and the rest on the lower. At an exact atom deposit the full mass once.</li>
+<li>Sum contributions and minimize cross-entropy with the predicted probabilities for the sampled action.</li></ol></section>
+<p>On the grid \((0,2,4)\), a shifted atom at \(3\) splits evenly between \(2\) and \(4\). Its mean is preserved. An atom at \(7\) collapses to \(4\), losing three units. Support selection has become a source of approximation bias.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-18-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-1">Exercise 18.1.</a></strong> When do the two DQN targets agree despite different output vectors?</p><details class="note-hint"><summary>Hint</summary><p>Compare the selected indices.</p></details><details><summary>Solution</summary><p>Agreement holds if the online maximizer also maximizes the target network, including ties, or if the continuation is masked. The two networks need not agree on the numerical scale.</p></details></li>
+<li id="exercise-18-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-2">Exercise 18.2.</a></strong> For \(v=4\) and \(u=(1,2,6)\) find \(Q\).</p><details class="note-hint"><summary>Hint</summary><p>Subtract the mean before adding the scalar.</p></details><details><summary>Solution</summary><p>The raw action mean is three, so \(Q=(2,3,7)\). Its mean is four and its maximum is seven. The centering leaves action rankings unchanged.</p></details></li>
+<li id="exercise-18-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-3">Exercise 18.3.</a></strong> Two samples have probabilities \(0.8,0.2\) and scalar gradients \(1,5\). Compare full correction with no correction.</p><details class="note-hint"><summary>Hint</summary><p>Compute the mean under the actual draw probabilities.</p></details><details><summary>Solution</summary><p>The raw mean is \(1.8\). With weights \(1/1.6\) and \(1/0.4\), the expected update is \(0.5+2.5=3\), the uniform average. The rare sample can now make a large individual contribution.</p></details></li>
+<li id="exercise-18-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-4">Exercise 18.4.</a></strong> Project equal masses at \(1\) and \(3\) onto \((0,2,4)\). Compare the first two moments.</p><details class="note-hint"><summary>Hint</summary><p>Split each mass across its neighbors.</p></details><details><summary>Solution</summary><p>The result is \((1/4,1/2,1/4)\). The mean stays two. The second moment changes from \((1+9)/2=5\) to \(0+2+4=6\). Preserving the mean does not preserve the distribution.</p></details></li>
+</ol>
+<p class="rl-next">All these methods still need a way to choose actions from predictions. We can instead optimize the parameters of an action distribution directly. <a href="/notes/reinforcement-learning/policy-gradient-theorem/">Policy gradient theorem →</a></p>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul><li><a href="https://arxiv.org/abs/1509.06461">Double DQN</a></li>
+<li><a href="https://arxiv.org/abs/1511.06581">Dueling networks</a></li>
+<li><a href="https://arxiv.org/abs/1511.05952">Prioritized replay</a></li>
+<li><a href="https://arxiv.org/abs/1707.06887">Distributional RL</a></li>
+<li><a href="https://arxiv.org/abs/1710.02298">Rainbow</a></li></ul>
+</section>
+

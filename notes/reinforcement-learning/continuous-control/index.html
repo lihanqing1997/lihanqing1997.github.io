@@ -1,0 +1,55 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "26. Continuous control with DDPG, TD3 and SAC"
+breadcrumb_child_label_fr: "26. Contrôle continu avec DDPG, TD3 et SAC"
+breadcrumb_child_label_zh: "26. 连续控制：DDPG、TD3 与 SAC"
+note_back_url: "/notes/reinforcement-learning/"
+note_prev_url: "/notes/reinforcement-learning/entropy-regularized-reinforcement-learning/"
+note_next_url: "/notes/reinforcement-learning/multi-armed-bandits/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 26
+---
+
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Derive the actor update in continuous control and compare DDPG, TD3 and SAC using a common replay transition.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">Why a maximization can be expensive</h3>
+<p>A pendulum accepts any torque in \([-2,2]\). Discretizing each of \(m\) actuators into \(101\) choices creates \(101^m\) combinations. A learned actor instead outputs one candidate action or a distribution over actions. The critic supplies a differentiable local signal.</p>
+<p>With a deterministic actor \(\mu_\theta\), replay states drawn from \(\nu\) and a frozen critic \(Q_w\), the empirical objective is \(J_\nu=\mathbb E_\nu Q_w(S,\mu_\theta(S))\). The chain rule gives</p>
+<p>\[
+\nabla_\theta J_\nu=\mathbb E_\nu[D_\theta\mu_\theta(S)^\top\nabla_a Q_w(S,a)|_{a=\mu_\theta(S)}].
+\]</p>
+<p>This derivative is exact for the fixed surrogate. The start-state performance gradient in <a href="/notes/reinforcement-learning/policy-gradient-theorem/">Chapter 19</a> uses a particular occupancy and the true continuation values. Replay and critic error can change the direction.</p>
+<h3 id="lesson-2">DDPG and TD3</h3>
+<p><strong>Deep deterministic policy gradient (DDPG)</strong> adds noise for data collection and fits a critic to \(y=r+\gamma(1-d)Q_{\bar w}(s',\mu_{\bar\theta}(s'))\). Bars denote slowly updated copies. A greedy actor can learn to chase narrow, spurious peaks in this critic.</p>
+<p><strong>Twin delayed DDPG (TD3)</strong> trains two critics, smooths the target action and updates the actor less frequently. For clipped Gaussian noise \(\xi\), set \(a'=\operatorname{clip}_{\mathcal A}(\mu_{\bar\theta}(s')+\xi)\) and use</p>
+<p>\[
+y=r+\gamma(1-d)\min_{i=1,2}Q_{\bar w_i}(s',a').
+\]</p>
+<p>If the estimates are \(7\) and \(4\), \(r=1\) and \(\gamma=0.9\), the nonterminal target is \(4.6\). The smaller estimate can itself be too low. With equal means, the identity \(\min(X,Y)=(X+Y-|X-Y|)/2\) quantifies this downward effect.</p>
+<h3 id="lesson-3">SAC and a change of variables</h3>
+<p><strong>Soft actor–critic (SAC)</strong> optimizes expected reward plus entropy. In the twin-critic version draw \(a'\sim\pi_\theta(\cdot\mid s')\) and subtract \(\tau\log\pi_\theta(a'\mid s')\) inside the continuation estimate. The actor minimizes</p>
+<p>\[
+\mathbb E_{s\sim\nu,\epsilon}\left[\tau\log\pi_\theta(a\mid s)-\min_i Q_{w_i}(s,a)\right],\quad a=f_\theta(s,\epsilon).
+\]</p>
+<p>For one normalized action, take \(u=m_\theta(s)+\sigma_\theta(s)\epsilon\), \(\epsilon\sim N(0,1)\), and \(a=\tanh u\). Since \(da/du=1-a^2\), the log density is \(\log p_U(u\mid s)-\log(1-a^2)\). For torque \(2a\) subtract another \(\log2\). Sum corrections over independent coordinates. Continuous entropy depends on the action units.</p>
+<section class="rl-alg"><h4>One replay iteration</h4><ol><li>Collect a transition using an exploratory deterministic actor or a sampled stochastic actor. Store the executed bounded action.</li>
+<li>Form a detached masked target using the chosen algorithm. Fit each critic by squared error on replay actions.</li>
+<li>On scheduled actor updates maximize the first critic for TD3 or minimize the reparameterized SAC loss. Keep the derivative through the action when holding critic weights fixed.</li>
+<li>Blend target weights as \(\bar w\gets(1-\kappa)\bar w+\kappa w\) with small \(\kappa&gt;0\). Apply the same rule to target actors when used.</li></ol></section>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-26-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-26-1">Exercise 26.1.</a></strong> Let \(Q(a)=-(a-1)^2\) and \(\mu_\theta=\tanh\theta\). Compute the actor derivative at zero.</p><details class="note-hint"><summary>Hint</summary><p>Differentiate the critic and the action separately.</p></details><details><summary>Solution</summary><p>At \(\theta=0\) the action is zero, \(Q'(0)=2\) and the derivative of \(\tanh\) is one. The product is two, so ascent increases the action.</p></details></li>
+<li id="exercise-26-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-26-2">Exercise 26.2.</a></strong> Two unbiased critics independently return \(3\) or \(5\) with equal probability. Find the expected minimum.</p><details class="note-hint"><summary>Hint</summary><p>Both must be high for the minimum to be high.</p></details><details><summary>Solution</summary><p>The minimum is \(5\) with probability \(1/4\) and \(3\) otherwise. Its mean is \(3.5\), below the common mean \(4\) by half a unit.</p></details></li>
+<li id="exercise-26-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-26-3">Exercise 26.3.</a></strong> At normalized action \(0.8\), how large is the log-Jacobian correction to the Gaussian log density?</p><details class="note-hint"><summary>Hint</summary><p>Evaluate \(-\log(1-a^2)\).</p></details><details><summary>Solution</summary><p>It is \(-\log(0.36)\approx1.022\) nats. Omitting it changes both the reported entropy and its parameter derivative.</p></details></li>
+<li id="exercise-26-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-26-4">Exercise 26.4.</a></strong> Hold the online scalar weight at \(10\) with initial target zero and \(\kappa=0.1\). Find the target after two steps and after \(k\) steps.</p><details class="note-hint"><summary>Hint</summary><p>The remaining distance shrinks geometrically.</p></details><details><summary>Solution</summary><p>The first two targets are \(1\) and \(1.9\). The difference from ten is multiplied by \(0.9\) each step, giving \(10(1-0.9^k)\). The lag damps rapid changes but also delays new information.</p></details></li>
+</ol>
+<p class="rl-next">So far exploration has often meant adding noise. A bandit isolates the question of where a new observation is most valuable. <a href="/notes/reinforcement-learning/multi-armed-bandits/">Multi-armed bandits →</a></p>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul><li><a href="https://arxiv.org/abs/1509.02971">DDPG</a></li>
+<li><a href="https://arxiv.org/abs/1802.09477">TD3</a></li>
+<li><a href="https://arxiv.org/abs/1812.05905">SAC</a></li></ul>
+</section>
+

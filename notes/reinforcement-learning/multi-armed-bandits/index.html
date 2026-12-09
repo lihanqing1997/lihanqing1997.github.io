@@ -1,20 +1,29 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "18. Multi-armed bandits"
-breadcrumb_child_label_fr: "18. Bandits manchots"
-breadcrumb_child_label_zh: "18. 多臂老虎机"
+breadcrumb_child_label_en: "27. Multi-armed bandits"
+breadcrumb_child_label_fr: "27. Bandits manchots"
+breadcrumb_child_label_zh: "27. 多臂老虎机"
 note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/entropy-regularized-reinforcement-learning/"
-note_next_url: "/notes/reinforcement-learning/exploration-and-regret/"
+note_prev_url: "/notes/reinforcement-learning/continuous-control/"
+note_next_url: "/notes/reinforcement-learning/contextual-bandits/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 18
+note_chapter: 27
 ---
 
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
 <p class="note-learning-goal"><strong>Learning goal.</strong> Prove an adaptive-sampling UCB bound and understand why a change of measure forces logarithmic exploration.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">Would you spend one more trial on the weaker arm?</h3>
+<p>One arm has succeeded \(60\) times in \(100\) trials. Another has succeeded once in two. Ranking sample means favors the first. A confidence index can favor the second because its uncertainty is larger. A Bayesian method instead asks how often each arm wins under a posterior draw.</p>
+<section class="rl-alg"><h4>Bernoulli Thompson sampling</h4><ol><li>Assign independent \(\operatorname{Beta}(a_i,b_i)\) priors to arm success probabilities.</li>
+<li>Draw one probability independently from each current posterior, then pull the arm with the largest draw.</li>
+<li>Increment only that arm’s \(a_i\) on success or \(b_i\) on failure. Repeat with new draws.</li></ol></section>
+<div class="rl-interactive" data-model="bandit"></div>
+<p>The ε-greedy policy chooses uniformly with probability ε and otherwise takes the empirical best arm. UCB1 adds \(\sqrt{2\log t/N_i}\) to each empirical mean after \(N_i\) pulls of that arm. Each policy in the experiment sees the same underlying sequence per arm, consumed in order of pulls. Compare a single random path with the average over seeds. A confidence index and a posterior draw quantify uncertainty differently, even when their recommended actions coincide.</p>
 <h3 id="reward-streams-and-the-regret-convention">Reward streams and the regret convention</h3>
-<div class="math-statement definition" id="definition-stochastic-bandit-and-pseudo-regret" data-result-number="18.1">
-<p><span class="statement-title"><a class="note-permalink" href="#definition-stochastic-bandit-and-pseudo-regret" aria-label="Link to definition 18.1">Definition 18.1 (Stochastic bandit and pseudo-regret).</a></span></p>
+<div class="math-statement definition" id="definition-stochastic-bandit-and-pseudo-regret" data-result-number="27.1">
+<p><span class="statement-title"><a class="note-permalink" href="#definition-stochastic-bandit-and-pseudo-regret" aria-label="Link to definition 27.1">Definition 27.1 (Stochastic bandit and pseudo-regret).</a></span></p>
 <p>There are \(K\) arms. Arm \(a\) has an iid stream \(X_{a,1},X_{a,2},\ldots\in[0,1]\), with mean \(\mu_a\); all streams are independent. At round \(t\), the algorithm chooses \(A_t\) from past observations and fresh internal randomness, then observes the next unused sample from that arm. Write
 \[
  N_a(T)=\sum_{t=1}^T\mathbf1_{\{A_t=a\}},\quad
@@ -35,8 +44,8 @@ It also equals \(T\mu_*-\mathbb E\sum_t X_t\), by conditional expectation. The r
 \]
 The external concentration input is Hoeffding's inequality for a <em>fixed</em> sample count:
 \(\Pr(\widehat\mu_{a,n}-\mu_a\ge x)\le e^{-2nx^2}\), and the same for the lower tail. It cannot be applied by pretending the adaptively selected \(n_a\) is deterministic.</p>
-<div class="math-statement theorem" id="theorem-logarithmic-ucb-bound" data-result-number="18.2">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-logarithmic-ucb-bound" aria-label="Link to theorem 18.2">Theorem 18.2 (logarithmic UCB bound).</a></span>
+<div class="math-statement theorem" id="theorem-logarithmic-ucb-bound" data-result-number="27.2">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-logarithmic-ucb-bound" aria-label="Link to theorem 27.2">Theorem 27.2 (logarithmic UCB bound).</a></span>
 For \(T\ge K\) and each arm with \(\Delta_a&gt;0\),
 \[
  \mathbb E N_a(T)\le \left\lceil\frac{8\log T}{\Delta_a^2}\right\rceil+4,
@@ -87,8 +96,8 @@ This simple proof has a logarithmic overhead relative to sharp minimax results.<
 <p>For Bernoulli means in \((0,1)\), define
 \(\operatorname{kl}(p,q)=p\log(p/q)+(1-p)\log[(1-p)/(1-q)]\).
 Call an algorithm uniformly efficient if its expected regret is \(o(T^\alpha)\) for every \(\alpha&gt;0\) on every such fixed instance.</p>
-<div class="math-statement theorem" id="theorem-bernoulli-information-lower-bound" data-result-number="18.3">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-bernoulli-information-lower-bound" aria-label="Link to theorem 18.3">Theorem 18.3 (Bernoulli information lower bound).</a></span>
+<div class="math-statement theorem" id="theorem-bernoulli-information-lower-bound" data-result-number="27.3">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-bernoulli-information-lower-bound" aria-label="Link to theorem 27.3">Theorem 27.3 (Bernoulli information lower bound).</a></span>
 On an instance with a unique best arm and \(0&lt;\mu_a&lt;\mu_*&lt;1\),
 \[
  \liminf_{T\to\infty}\frac{\mathbb E N_a(T)}{\log T}
@@ -124,8 +133,8 @@ First let \(\alpha\downarrow0\) for fixed \(q\); then let \(q\downarrow\mu_*\), 
 </div>
 
 <p>Thompson sampling chooses an arm by drawing a model from a posterior and acting optimally for that draw. Its analysis is different from the confidence-event proof above. Contextual bandits add observed covariates before the action; adversarial bandits allow a non-stochastic reward sequence and compare against a fixed comparator. Their assumptions and regret guarantees should not be interchanged.</p>
-<div class="math-statement example" id="example-posterior-and-confidence-calculations" data-result-number="18.4">
-<p><span class="statement-title"><a class="note-permalink" href="#example-posterior-and-confidence-calculations" aria-label="Link to worked example 18.4">Worked example 18.4 (posterior and confidence calculations).</a></span>
+<div class="math-statement example" id="example-posterior-and-confidence-calculations" data-result-number="27.4">
+<p><span class="statement-title"><a class="note-permalink" href="#example-posterior-and-confidence-calculations" aria-label="Link to worked example 27.4">Worked example 27.4 (posterior and confidence calculations).</a></span>
 For a Bernoulli arm with a \(\mathrm{Beta}(1,1)\) prior, one success and two failures give
 \[
  p(\mu\mid X)\propto \mu(1-\mu)^2,\qquad
@@ -135,10 +144,13 @@ This posterior mean differs from the empirical mean \(1/3\). A Thompson step dra
 </div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-18-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-1">Exercise 18.1.</a></strong> Explain why conditioning on \(N_a(t-1)=n\) does not justify a fixed-\(n\) Hoeffding bound.</p><details class="note-hint"><summary>Hint</summary><p>The event specifying a pull count depends on earlier rewards; compare it with a union over fixed counts.</p></details><details><summary>Solution</summary><p>That event depends on earlier rewards. Conditional on it, the first \(n\) samples need not retain their original iid distribution. Instead, bound each fixed-count deviation under the original stream law and take a union over all possible counts, as in the proof.</p></details></li>
-<li id="exercise-18-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-2">Exercise 18.2.</a></strong> For means \(0.4,0.6\), express the leading information lower bound on regret.</p><details class="note-hint"><summary>Hint</summary><p>Evaluate the Bernoulli divergence, then multiply the sample lower bound by the suboptimality gap.</p></details><details><summary>Solution</summary><p>Only the first arm is suboptimal, with gap \(0.2\). Therefore \(\liminf_T\mathcal R_T/\log T\ge0.2/\operatorname{kl}(0.4,0.6)\), where \(\operatorname{kl}(0.4,0.6)=0.2\log(3/2)\); the ratio equals \(1/\log(3/2)\approx2.466\).</p></details></li>
+<li id="exercise-27-1"><span id="exercise-18-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-27-1">Exercise 27.1.</a></strong> Explain why conditioning on \(N_a(t-1)=n\) does not justify a fixed-\(n\) Hoeffding bound.</p><details class="note-hint"><summary>Hint</summary><p>The event specifying a pull count depends on earlier rewards; compare it with a union over fixed counts.</p></details><details><summary>Solution</summary><p>That event depends on earlier rewards. Conditional on it, the first \(n\) samples need not retain their original iid distribution. Instead, bound each fixed-count deviation under the original stream law and take a union over all possible counts, as in the proof.</p></details></li>
+<li id="exercise-27-2"><span id="exercise-18-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-27-2">Exercise 27.2.</a></strong> For means \(0.4,0.6\), express the leading information lower bound on regret.</p><details class="note-hint"><summary>Hint</summary><p>Evaluate the Bernoulli divergence, then multiply the sample lower bound by the suboptimality gap.</p></details><details><summary>Solution</summary><p>Only the first arm is suboptimal, with gap \(0.2\). Therefore \(\liminf_T\mathcal R_T/\log T\ge0.2/\operatorname{kl}(0.4,0.6)\), where \(\operatorname{kl}(0.4,0.6)=0.2\log(3/2)\); the ratio equals \(1/\log(3/2)\approx2.466\).</p></details></li>
+<li id="exercise-27-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-27-3">Exercise 27.3.</a></strong> With uniform priors compute the posterior means in the opening example.</p><details class="note-hint"><summary>Hint</summary><p>Add one prior success and one prior failure.</p></details><details><summary>Solution</summary><p>The posteriors are \(\operatorname{Beta}(61,41)\) and \(\operatorname{Beta}(2,2)\). The means are \(61/102\) and \(1/2\). Thompson sampling can still choose the second because it compares draws, not means.</p></details></li>
+<li id="exercise-27-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-27-4">Exercise 27.4.</a></strong> An arm with gap \(0.08\) is pulled \(125\) times. What is its pseudo-regret contribution? Can realized reward beat the best fixed mean times the horizon?</p><details class="note-hint"><summary>Hint</summary><p>Separate the mean gap from noise.</p></details><details><summary>Solution</summary><p>The contribution is \(125(0.08)=10\). Realized rewards can fluctuate upward and exceed the benchmark on a particular run. Pseudo-regret uses mean gaps and stays nonnegative.</p></details></li>
 </ol>
-
+<p class="rl-next">The same job can be easy for one robot and hard for another. Context changes which action is best. <a href="/notes/reinforcement-learning/contextual-bandits/">Contextual bandits →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
 <p><a href="https://people.eecs.berkeley.edu/~russell/classes/cs294/s11/readings/Auer%2Bal:2002.pdf">Auer–Cesa-Bianchi–Fischer, finite-time bandit analysis</a>; <a href="https://tor-lattimore.com/downloads/book/book.pdf">Lattimore–Szepesvári, <em>Bandit Algorithms</em></a>. Hoeffding and the log-sum inequality are the probability/information inputs; the adaptive counting and change-of-measure steps are shown above.</p>
 </section>
+<script src="/notes/reinforcement-learning/explore.js" defer></script>

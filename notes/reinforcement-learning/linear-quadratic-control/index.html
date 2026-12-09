@@ -1,17 +1,25 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "24. Linear-quadratic control and continuous actions"
-breadcrumb_child_label_fr: "24. Contrôle linéaire-quadratique et actions continues"
-breadcrumb_child_label_zh: "24. 线性二次控制与连续动作"
+breadcrumb_child_label_en: "39. Linear-quadratic control and continuous actions"
+breadcrumb_child_label_fr: "39. Contrôle linéaire-quadratique et actions continues"
+breadcrumb_child_label_zh: "39. 线性二次控制与连续动作"
 note_back_url: "/notes/reinforcement-learning/"
 note_prev_url: "/notes/reinforcement-learning/partially-observable-problems/"
 note_next_url: "/notes/reinforcement-learning/constrained-risk-sensitive-control/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 24
+note_chapter: 39
 ---
 
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
 <p class="note-learning-goal"><strong>Learning goal.</strong> Derive the discounted Riccati equation, prove the infinite-horizon limit under a stated stability assumption, and differentiate a stabilizing policy's cost.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/research-directions-and-reading/">Core continues at 43</a></nav>
+<h3 id="lesson-1">Why does linear feedback appear?</h3>
+<p>Suppose \(x\) is a deviation from a target and \(u\) is a corrective input. The next deviation is \(x+u\). With current cost \(x^2+u^2\) and quadratic continuation \(p(x+u)^2\), the derivative of \(u^2+\gamma p(x+u)^2\) is \(2(1+\gamma p)u+2\gamma px\).</p>
+<p>The minimizer is \(u^*=-\gamma px/(1+\gamma p)\). It is proportional to the current deviation. Substituting it back leaves a multiple of \(x^2\). This closure under minimization is the reason a matrix recursion can replace a search over functions. Below, \(A\) and \(B\) describe the dynamics, \(Q\) and \(R\) weight the state and control costs, \(P\) represents the future quadratic cost and \(K\) is the feedback gain.</p>
+<section class="rl-alg"><h4>Finite-horizon Riccati calculation</h4><ol><li>Initialize the continuation matrix at the specified terminal cost.</li>
+<li>At each backward step solve \((R+\gamma B^\top P B)K=\gamma B^\top PA\). Store the gain for that time.</li>
+<li>Replace \(P\) by \(Q+K^\top RK+\gamma(A-BK)^\top P(A-BK)\) using the old continuation on the right. Apply stored gains in forward time.</li></ol></section>
 <h3 id="quadratic-cost-and-discounted-stability">Quadratic cost and discounted stability</h3>
 <p>Here we <em>minimize cost</em>. Let \(x_t\in\mathbb R^d\), \(u_t\in\mathbb R^m\),
 \[
@@ -21,17 +29,16 @@ note_chapter: 24
 where \(0&lt;\gamma&lt;1\), \(Q\succ0\), \(R\succ0\), and all matrices are real with compatible dimensions. A feedback \(u=-Kx\) is <em>discount-stable</em> if the spectral radius
 \(\rho(\sqrt\gamma(A-BK))&lt;1\). Assume at least one such \(K_0\) exists. This is the stability hypothesis used below; undiscounted stability \(\rho(A-BK)&lt;1\) is stronger.</p>
 <h3 id="complete-the-square-before-taking-a-limit">Complete the square before taking a limit</h3>
-<div class="math-statement proposition" id="proposition-one-riccati-step" data-result-number="24.1">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-one-riccati-step" aria-label="Link to proposition 24.1">Proposition 24.1 (one Riccati step).</a></span>
+<div class="math-statement proposition" id="proposition-one-riccati-step" data-result-number="39.1">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-one-riccati-step" aria-label="Link to proposition 39.1">Proposition 39.1 (one Riccati step).</a></span>
 If the continuation cost is \(x^\top Px\), \(P\succeq0\), then
 \[
- \begin{aligned}
- \min_u\{x^\top Qx+u^\top Ru+\gamma(Ax+Bu)^\top P(Ax+Bu)\}
- &amp;=x^\top\mathcal R(P)x,\\
- K(P)&amp;=(R+\gamma B^\top PB)^{-1}\gamma B^\top PA,\\
- \mathcal R(P)&amp;=Q+\gamma A^\top PA-
- \gamma^2A^\top PB(R+\gamma B^\top PB)^{-1}B^\top PA.
- \end{aligned}
+\begin{gathered}
+ \min_u\{x^\top Qx+u^\top Ru+\gamma(Ax+Bu)^\top P(Ax+Bu)\}\\
+ =x^\top\mathcal R(P)x,\\
+ K(P)=(R+\gamma B^\top PB)^{-1}\gamma B^\top PA,\\
+ \mathcal R(P)=Q+\gamma A^\top PA-\gamma A^\top PBK(P).
+ \end{gathered}
 \]
 The unique minimizing control is \(u=-K(P)x\).</p>
 </div>
@@ -50,8 +57,8 @@ the nonnegative square is uniquely minimized at \(u=-M^{-1}Nx\). Substitution yi
 </div>
 
 <h3 id="existence-convergence-and-verification">Existence, convergence, and verification</h3>
-<div class="math-statement theorem" id="theorem-infinite-horizon-discounted-lqr" data-result-number="24.2">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-infinite-horizon-discounted-lqr" aria-label="Link to theorem 24.2">Theorem 24.2 (infinite-horizon discounted LQR).</a></span>
+<div class="math-statement theorem" id="theorem-infinite-horizon-discounted-lqr" data-result-number="39.2">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-infinite-horizon-discounted-lqr" aria-label="Link to theorem 39.2">Theorem 39.2 (infinite-horizon discounted LQR).</a></span>
 Under the assumptions above, \(P_0=0,\ P_{n+1}=\mathcal R(P_n)\) converges to a positive definite matrix \(P_*\) solving \(P_*=\mathcal R(P_*)\). The feedback \(K_*=K(P_*)\) is discount-stable and has optimal cost \(x^\top P_*x\) among all control sequences.</p>
 </div>
 <div class="math-statement proof" id="proof-2" data-proof-status="proof">
@@ -106,9 +113,11 @@ Let \(S_0=\mathbb E[x_0x_0^\top]\) be finite, and define the unnormalized discou
 Discount-stable matrices form an open set. On it, the linear map
 \(\mathcal A_K(X)=X-\gamma F^\top XF\) is invertible by its norm-convergent series inverse, so \(P_K\) is differentiable in \(K\). Differentiate its finite Lyapunov equation, using \(\mathrm dF=-B\,\mathrm dK\):
 \[
- \mathrm dP_K-\gamma F^\top(\mathrm dP_K)F
- =(\mathrm dK)^\top E_K+E_K^\top\mathrm dK,\quad
+\begin{gathered}
+\mathrm dP_K-\gamma F^\top(\mathrm dP_K)F
+ =(\mathrm dK)^\top E_K+E_K^\top\mathrm dK,\\
  E_K=(R+\gamma B^\top P_KB)K-\gamma B^\top P_KA.
+\end{gathered}
 \]
 Multiply by \(\Sigma_K\), take traces, and use cyclicity and
 \(\Sigma_K-\gamma F\Sigma_KF^\top=S_0\):
@@ -120,8 +129,10 @@ Multiply by \(\Sigma_K\), take traces, and use cyclicity and
 \]
 If \(S_0\succ0\), then \(\Sigma_K\succeq S_0\succ0\); a stationary point satisfies \(E_K=0\), so \(K=K(P_K)\). Its Lyapunov equation is then the Riccati equation. Completing the square gives, for every control,
 \[
- x^\top Qx+u^\top Ru+\gamma(Ax+Bu)^\top P_K(Ax+Bu)-x^\top P_Kx
+\begin{gathered}
+x^\top Qx+u^\top Ru+\gamma(Ax+Bu)^\top P_K(Ax+Bu)-x^\top P_Kx\\
  =(u+Kx)^\top(R+\gamma B^\top P_KB)(u+Kx)\ge0.
+\end{gathered}
 \]
 For any competing control of finite cost, \(Q\succ0\) implies
 \(\sum_t\gamma^t\|x_t\|^2&lt;\infty\), hence
@@ -138,8 +149,8 @@ For any competing control of finite cost, \(Q\succ0\) implies
 The constant solves \(c=\gamma c+\gamma\operatorname{tr}(P_*W)\), hence
 \(c=\gamma\operatorname{tr}(P_*W)/(1-\gamma)\).
 Partially observed linear-Gaussian control additionally uses a Kalman filter; its separation principle is an external control-theory result, not a consequence of square completion alone.</p>
-<div class="math-statement example" id="example-a-scalar-discounted-riccati-equation" data-result-number="24.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-a-scalar-discounted-riccati-equation" aria-label="Link to worked example 24.3">Worked example 24.3 (a scalar discounted Riccati equation).</a></span>
+<div class="math-statement example" id="example-a-scalar-discounted-riccati-equation" data-result-number="39.3">
+<p><span class="statement-title"><a class="note-permalink" href="#example-a-scalar-discounted-riccati-equation" aria-label="Link to worked example 39.3">Worked example 39.3 (a scalar discounted Riccati equation).</a></span>
 Take \(A=B=Q=R=1\), \(\gamma=1/2\). The equation becomes
 \[
  P=1+\frac{P}{2}-\frac{P^2/4}{1+P/2}
@@ -155,10 +166,13 @@ The first finite-horizon matrices are \(P_0=0,P_1=1,P_2=4/3,P_3=7/5\), increasin
 </div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-24-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-24-1">Exercise 24.1.</a></strong> Give a scalar system that is discount-stable but not stable without discounting.</p><details class="note-hint"><summary>Hint</summary><p>Choose a scalar closed-loop factor larger than one whose discounted square is smaller than one.</p></details><details><summary>Solution</summary><p>Let \(F=1.1\), \(\gamma=1/2\). Then \(|F|&gt;1\), but \(\sqrt\gamma|F|\approx0.778&lt;1\); the discounted quadratic series converges although the unscaled state grows.</p></details></li>
-<li id="exercise-24-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-24-2">Exercise 24.2.</a></strong> In the worked example, with scalar noise variance \(W=1\), compute the additional optimal cost.</p><details class="note-hint"><summary>Hint</summary><p>Insert the noise covariance and Riccati solution into the constant term of the value.</p></details><details><summary>Solution</summary><p>The constant is \(\gamma P_*W/(1-\gamma)=\sqrt2\). Thus \(V(x)=\sqrt2 x^2+\sqrt2\).</p></details></li>
+<li id="exercise-39-1"><span id="exercise-24-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-39-1">Exercise 39.1.</a></strong> Give a scalar system that is discount-stable but not stable without discounting.</p><details class="note-hint"><summary>Hint</summary><p>Choose a scalar closed-loop factor larger than one whose discounted square is smaller than one.</p></details><details><summary>Solution</summary><p>Let \(F=1.1\), \(\gamma=1/2\). Then \(|F|&gt;1\), but \(\sqrt\gamma|F|\approx0.778&lt;1\); the discounted quadratic series converges although the unscaled state grows.</p></details></li>
+<li id="exercise-39-2"><span id="exercise-24-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-39-2">Exercise 39.2.</a></strong> In the worked example, with scalar noise variance \(W=1\), compute the additional optimal cost.</p><details class="note-hint"><summary>Hint</summary><p>Insert the noise covariance and Riccati solution into the constant term of the value.</p></details><details><summary>Solution</summary><p>The constant is \(\gamma P_*W/(1-\gamma)=\sqrt2\). Thus \(V(x)=\sqrt2 x^2+\sqrt2\).</p></details></li>
+<li id="exercise-39-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-39-3">Exercise 39.3.</a></strong> Take \(\gamma=1/2\), \(p=2\) and \(x=4\). Compute the optimum and cost.</p><details class="note-hint"><summary>Hint</summary><p>Substitute into the scalar gain.</p></details><details><summary>Solution</summary><p>The gain is \(1/2\) so \(u=-2\). The cost is \(16+4+(1/2)2(4-2)^2=24\). Taking no action would cost \(32\).</p></details></li>
+<li id="exercise-39-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-39-4">Exercise 39.4.</a></strong> For scalar closed-loop multiplier \(1.1\) and \(\gamma=0.8\), can the discounted quadratic cost be finite as the state grows?</p><details class="note-hint"><summary>Hint</summary><p>Check the geometric ratio for squared states.</p></details><details><summary>Solution</summary><p>The ratio is \(0.8(1.1)^2=0.968&lt;1\). The discounted sum converges although the magnitude grows as \(1.1^t\). Discounted stability is weaker than convergence of the physical state to zero.</p></details></li>
 </ol>
-
+<p class="rl-next">Minimizing a single average cost can conceal constraints and tail losses that matter to the decision maker. <a href="/notes/reinforcement-learning/constrained-risk-sensitive-control/">Constrained and risk-sensitive control →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
 <p><a href="https://proceedings.mlr.press/v80/fazel18a.html">Fazel–Ge–Kakade–Mesbahi, global convergence of LQR policy-gradient methods</a>; <a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>. The derivations here use the discounted convention explicitly. Global step-size/convergence results and LQG filtering require additional results beyond the stationary-point calculation.</p>
 </section>
+

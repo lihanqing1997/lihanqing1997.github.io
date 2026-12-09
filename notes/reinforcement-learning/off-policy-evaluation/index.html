@@ -1,20 +1,28 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "20. Off-policy evaluation"
-breadcrumb_child_label_fr: "20. Évaluation hors politique"
-breadcrumb_child_label_zh: "20. 离策略评估"
+breadcrumb_child_label_en: "30. Off-policy evaluation"
+breadcrumb_child_label_fr: "30. Évaluation hors politique"
+breadcrumb_child_label_zh: "30. 离策略评估"
 note_back_url: "/notes/reinforcement-learning/"
 note_prev_url: "/notes/reinforcement-learning/exploration-and-regret/"
 note_next_url: "/notes/reinforcement-learning/offline-reinforcement-learning/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 20
+note_chapter: 30
 ---
 
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
 <p class="note-learning-goal"><strong>Learning goal.</strong> Derive importance weighting and doubly robust evaluation, and identify precisely which independence and overlap conditions they need.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">Which logged events represent the target?</h3>
+<p>A dispatcher charged on \(10\%\) of shifts, while the proposed rule charges on \(50\%\). A logged charging shift stands for five times as much target probability. A noncharging shift has weight \(0.5/0.9\). The identity behind importance sampling is a change of measure, and its cost is concentrated in those rare high-weight observations.</p>
+<section class="rl-alg"><h4>One-step doubly robust evaluation</h4><ol><li>Split independent records into folds. On other folds estimate a reward regression \(\widehat m\) and, if needed, the behavior probabilities \(\widehat b\).</li>
+<li>For each held-out context compute \(\sum_a\pi(a\mid x)\widehat m(x,a)\) and add \(\pi(A\mid x)(Y-\widehat m(x,A))/\widehat b(A\mid x)\).</li>
+<li>Average the scores. Inspect overlap, the largest weights and the independent sampling unit before reporting uncertainty.</li></ol></section>
+<p>In a trajectory the early actions determine the future contexts. One-step weighting alone generally misses this change. The sequential version below keeps track of the relevant history.</p>
 <h3 id="finite-horizon-change-of-measure">Finite-horizon change of measure</h3>
-<div class="math-statement definition" id="definition-importance-ratios-and-overlap" data-result-number="20.1">
-<p><span class="statement-title"><a class="note-permalink" href="#definition-importance-ratios-and-overlap" aria-label="Link to definition 20.1">Definition 20.1 (Importance ratios and overlap).</a></span></p>
+<div class="math-statement definition" id="definition-importance-ratios-and-overlap" data-result-number="30.1">
+<p><span class="statement-title"><a class="note-permalink" href="#definition-importance-ratios-and-overlap" aria-label="Link to definition 30.1">Definition 30.1 (Importance ratios and overlap).</a></span></p>
 <p>Use stages \(t=0,\ldots,H-1\), discount \(0\le\gamma\le1\), target policy \(\pi_t\), and known behavior policy \(\mu_t\). Initial laws and environment kernels are identical. Assume overlap:
 \(\pi_t(a\mid s)&gt;0\Rightarrow\mu_t(a\mid s)&gt;0\) on target-reachable histories. Under behavior data define
 \[
@@ -23,8 +31,8 @@ note_chapter: 20
 \]
 Policies may be history dependent if the ratios use those same histories. We display Markov notation for readability.</p>
 </div>
-<div class="math-statement proposition" id="proposition-per-decision-importance-sampling" data-result-number="20.2">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-per-decision-importance-sampling" aria-label="Link to proposition 20.2">Proposition 20.2 (per-decision importance sampling).</a></span>
+<div class="math-statement proposition" id="proposition-per-decision-importance-sampling" data-result-number="30.2">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-per-decision-importance-sampling" aria-label="Link to proposition 30.2">Proposition 30.2 (per-decision importance sampling).</a></span>
 For integrable \(f_t\) measurable through \((S_t,A_t,R_{t+1},S_{t+1})\),
 \[
  \mathbb E_\mu[W_tf_t]=\mathbb E_\pi[f_t],\qquad
@@ -93,8 +101,8 @@ It remains zero after multiplication by any integrable \(\mathcal F_t\)-measurab
 \]
 This algebra explains the product of nuisance errors. Cauchy–Schwarz bounds its averaged magnitude by the product of the corresponding \(L^2\) norms, with the inverse propensity included in the first factor.</p>
 <p>Cross-fitting trains nuisance functions on other independent episodes and evaluates each held-out episode with those fixed functions. Conditional on training data, the preceding identities apply. Splitting transitions from one dependent trajectory does not create independent folds. Likewise, selecting the target policy on evaluation data requires additional uniform or held-out analysis. A classical iid central limit theorem needs a finite second moment; weights having mean one alone do not ensure it.</p>
-<div class="math-statement example" id="example-rare-behavior-actions" data-result-number="20.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-rare-behavior-actions" aria-label="Link to worked example 20.3">Worked example 20.3 (rare behavior actions).</a></span>
+<div class="math-statement example" id="example-rare-behavior-actions" data-result-number="30.3">
+<p><span class="statement-title"><a class="note-permalink" href="#example-rare-behavior-actions" aria-label="Link to worked example 30.3">Worked example 30.3 (rare behavior actions).</a></span>
 In a one-step problem, the target always takes action \(b\), the behavior takes it with probability \(0.1\), and its deterministic reward is one. The importance-sampling estimate is \(10\) with probability \(0.1\) and \(0\) otherwise. Thus
 \[
  \mathbb E\widehat J_{\rm IS}=1,\qquad
@@ -104,10 +112,13 @@ For \(n\) independent episodes the mean has variance \(9/n\). With exact \(\wide
 </div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-20-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-20-1">Exercise 20.1.</a></strong> Derive the bias from clipping a nonnegative one-step weight \(W\) at \(c\), when \(|R|\le R_{\max}\).</p><details class="note-hint"><summary>Hint</summary><p>Subtract the unclipped estimator and isolate the positive excess of the weight over the clipping threshold.</p></details><details><summary>Solution</summary><p>\(\mathbb E[\min(W,c)R]-J=-\mathbb E[(W-c)_+R]\). Hence the absolute bias is at most \(R_{\max}\mathbb E[(W-c)_+]\). It is downward for nonnegative rewards, but has no fixed sign for signed rewards.</p></details></li>
-<li id="exercise-20-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-20-2">Exercise 20.2.</a></strong> If behavior takes the target action with probability \(p\) independently at every stage, what is \(\mathbb E W_{H-1}^2\) for a deterministic target action sequence?</p><details class="note-hint"><summary>Hint</summary><p>List the probability and the weight of the sole action sequence that agrees with the target.</p></details><details><summary>Solution</summary><p>The sequence occurs with probability \(p^H\), and its weight is \(p^{-H}\); other paths have weight zero. Thus \(\mathbb EW_{H-1}^2=p^{-H}\), exposing exponential horizon dependence despite \(\mathbb EW_{H-1}=1\).</p></details></li>
+<li id="exercise-30-1"><span id="exercise-20-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-30-1">Exercise 30.1.</a></strong> Derive the bias from clipping a nonnegative one-step weight \(W\) at \(c\), when \(|R|\le R_{\max}\).</p><details class="note-hint"><summary>Hint</summary><p>Subtract the unclipped estimator and isolate the positive excess of the weight over the clipping threshold.</p></details><details><summary>Solution</summary><p>\(\mathbb E[\min(W,c)R]-J=-\mathbb E[(W-c)_+R]\). Hence the absolute bias is at most \(R_{\max}\mathbb E[(W-c)_+]\). It is downward for nonnegative rewards, but has no fixed sign for signed rewards.</p></details></li>
+<li id="exercise-30-2"><span id="exercise-20-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-30-2">Exercise 30.2.</a></strong> If behavior takes the target action with probability \(p\) independently at every stage, what is \(\mathbb E W_{H-1}^2\) for a deterministic target action sequence?</p><details class="note-hint"><summary>Hint</summary><p>List the probability and the weight of the sole action sequence that agrees with the target.</p></details><details><summary>Solution</summary><p>The sequence occurs with probability \(p^H\), and its weight is \(p^{-H}\); other paths have weight zero. Thus \(\mathbb EW_{H-1}^2=p^{-H}\), exposing exponential horizon dependence despite \(\mathbb EW_{H-1}=1\).</p></details></li>
+<li id="exercise-30-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-30-3">Exercise 30.3.</a></strong> In the example let reward equal one on charging and zero otherwise. Compute the variance of a single ordinary importance-weighted observation.</p><details class="note-hint"><summary>Hint</summary><p>It is five or zero.</p></details><details><summary>Solution</summary><p>The mean is \(0.1(5)=0.5\). The second moment is \(0.1(25)=2.5\), hence variance \(2.25\). Direct sampling under the target has variance \(0.25\).</p></details></li>
+<li id="exercise-30-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-30-4">Exercise 30.4.</a></strong> Cap the weight at two in the same example. What is the bias?</p><details class="note-hint"><summary>Hint</summary><p>The reward is zero on noncharging shifts.</p></details><details><summary>Solution</summary><p>The capped expectation is \(0.1(2)=0.2\). Subtracting \(0.5\) gives bias \(-0.3\). More observations alone cannot remove this fixed clipping bias.</p></details></li>
 </ol>
-
+<p class="rl-next">Choosing the best policy using the same noisy estimates adds a selection problem to policy evaluation. <a href="/notes/reinforcement-learning/offline-reinforcement-learning/">Offline reinforcement learning →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
 <p><a href="https://proceedings.mlr.press/v48/jiang16.html">Jiang–Li, doubly robust off-policy value evaluation</a>; <a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>. The proof uses finite-path change of measure, absolute \(L^1\) summability, and conditional expectation. Asymptotic inference requires additional moment and sampling assumptions.</p>
 </section>
+

@@ -1,17 +1,25 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "19. Exploration and regret"
-breadcrumb_child_label_fr: "19. Exploration et regret"
-breadcrumb_child_label_zh: "19. 探索与遗憾"
+breadcrumb_child_label_en: "29. Exploration, regret and sample complexity"
+breadcrumb_child_label_fr: "29. Exploration, regret et complexité en échantillons"
+breadcrumb_child_label_zh: "29. 探索、遗憾与样本复杂度"
 note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/multi-armed-bandits/"
+note_prev_url: "/notes/reinforcement-learning/contextual-bandits/"
 note_next_url: "/notes/reinforcement-learning/off-policy-evaluation/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 19
+note_chapter: 29
 ---
 
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
 <p class="note-learning-goal"><strong>Learning goal.</strong> Extend optimism from arms to finite-horizon MDPs and keep statistical, planning, and trajectory errors visible in the regret calculation.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">How many bad episodes can a regret bound hide?</h3>
+<p>Suppose a learner incurs cumulative expected-value gaps of at most \(B_K\) over \(K\) episodes on a specified event. Each episode with gap greater than \(\varepsilon\) consumes more than \(\varepsilon\) of this total. There are at most \(B_K/\varepsilon\) such episodes. The bound says little about whether the <strong>last</strong> episode is good.</p>
+<p>If we draw a policy uniformly from the recorded sequence, its conditional expected gap is the average gap. For \(B_K=C\sqrt K\), an average gap at most \(\varepsilon\) follows from \(K\ge(C/\varepsilon)^2\). A fixed-confidence guarantee on the selected policy itself requires another step.</p>
+<section class="rl-alg"><h4>Optimism over an episode</h4><ol><li>Using only previous episodes, estimate each stage’s reward and transition law and form bonuses for poorly observed pairs.</li>
+<li>Plan backward, adding the bonus to each empirical backup and capping by the remaining possible reward.</li>
+<li>Execute the resulting policy for an episode, record transitions by stage and update the counts before planning again.</li></ol></section>
 <h3 id="episodic-regret">Episodic regret</h3>
 <p>This chapter uses an undiscounted horizon \(H\), stages \(h=1,\ldots,H\), \(S\) states, \(A\) actions, rewards in \([0,1]\), and stage-dependent kernels \(P_h\). Episodes start at a fixed state \(s_1\); \(K\) episodes contain \(T=KH\) transitions. Before episode \(k\), the learner chooses a policy \(\pi_k\) using previous data. Its pseudo-regret is
 \[
@@ -22,9 +30,11 @@ Each summand compares <em>expected total episode returns</em>, not an optimal va
 <h3 id="a-concrete-confidence-event">A concrete confidence event</h3>
 <p>Index a model row by \(x=(h,s,a)\), so there are \(D=HSA\) rows. The \(n\) outcomes of any fixed row can be represented by the first \(n\) draws of its independent environment stream. Let \(\widehat r_{x,n}\), \(\widehat P_{x,n}\) be their means. For confidence \(\delta\in(0,1)\), put
 \[
- L=\log\frac{2D(S+1)K}{\delta},\quad
- u_n=\sqrt{\frac{L}{2n}}\ (n\ge1),\quad
+\begin{gathered}
+L=\log\frac{2D(S+1)K}{\delta},\\
+ u_n=\sqrt{\frac{L}{2n}}\ (n\ge1),\\
  \beta_r(n)=\min(1,u_n),\quad \beta_P(n)=\min(2,Su_n).
+\end{gathered}
 \]
 For \(n=0\), choose any empirical probability vector and mean in \([0,1]\), and set \(\beta_r(0)=1,\beta_P(0)=2\). Applying Hoeffding to the reward and each next-state indicator and union-bounding over rows and \(1\le n\le K\) proves an event \(\mathcal E\) of probability at least \(1-\delta\) on which
 \[
@@ -40,10 +50,12 @@ for all counts. The coordinate union gives \(Su_n\); the deterministic distance 
 \]
 Starting with \(\widehat V_{k,H+1}=0\), define
 \[
- \widehat Q_{k,h}(s,a)=\min\{H-h+1,\,
-       \widehat r_{k,h}(s,a)+\widehat P_{k,h}\widehat V_{k,h+1}(s,a)
-       +b_{k,h}(s,a)\},\quad
- \widehat V_{k,h}=\max_a\widehat Q_{k,h},
+\begin{aligned}
+ U_{k,h}(s,a)&amp;=\widehat r_{k,h}(s,a)+b_{k,h}(s,a)\\
+ &amp;\quad + \widehat P_{k,h}\widehat V_{k,h+1}(s,a),\\
+ \widehat Q_{k,h}(s,a)&amp;=\min\{H-h+1,U_{k,h}(s,a)\},\\
+ \widehat V_{k,h}(s)&amp;=\max_a\widehat Q_{k,h}(s,a),
+ \end{aligned}
 \]
 and let \(\pi_{k,h}\) choose a maximizing action. All these values lie in \([0,H-h+1]\).</p>
 <div class="math-statement proof" id="proof-1" data-proof-status="proof">
@@ -63,8 +75,8 @@ Since \(Q_h^*\le H-h+1\), clipping preserves this inequality. Maximizing and ind
 </div>
 
 <h3 id="the-pathwise-regret-decomposition">The pathwise regret decomposition</h3>
-<div class="math-statement proposition" id="proposition-bonus-plus-martingale-bound" data-result-number="19.1">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-bonus-plus-martingale-bound" aria-label="Link to proposition 19.1">Proposition 19.1 (bonus plus martingale bound).</a></span>
+<div class="math-statement proposition" id="proposition-bonus-plus-martingale-bound" data-result-number="29.1">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-bonus-plus-martingale-bound" aria-label="Link to proposition 29.1">Proposition 29.1 (bonus plus martingale bound).</a></span>
 With probability at least \(1-2\delta\),
 \[
  \operatorname{Reg}_K
@@ -115,17 +127,20 @@ Consequently, Cauchy–Schwarz and \(\sum_xn_x=KH\) give
  \le C\sqrt{2L}\,[HSA+2\sqrt{HSA\cdot KH}].
 \]
 This proves sublinear regret in \(K\) for fixed \(H,S,A\). It is deliberately not a sharp minimax bound: coordinatewise transition confidence loses state factors, and a range bound loses variance information. Variance-aware UCBVI and its lower-bound comparisons refine exactly these steps.</p>
-<div class="math-statement example" id="example-why-immediate-optimism-is-insufficient" data-result-number="19.2">
-<p><span class="statement-title"><a class="note-permalink" href="#example-why-immediate-optimism-is-insufficient" aria-label="Link to worked example 19.2">Worked example 19.2 (why immediate optimism is insufficient).</a></span>
+<div class="math-statement example" id="example-why-immediate-optimism-is-insufficient" data-result-number="29.2">
+<p><span class="statement-title"><a class="note-permalink" href="#example-why-immediate-optimism-is-insufficient" aria-label="Link to worked example 29.2">Worked example 29.2 (why immediate optimism is insufficient).</a></span>
 At stage one, action “safe” gives reward \(1/2\) and terminates. Action “test” gives zero and reaches a second-stage state with an unknown reward in \([0,1]\). A bonus applied only to the immediate reward of “test” can miss the uncertainty of its successor value. Backward optimism propagates the second-stage upper confidence value into
 \(\widehat Q_1(\text{test})=0+\widehat V_2\), allowing exploration when that value exceeds \(1/2\).</p>
 </div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-19-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-1">Exercise 19.1.</a></strong> Where would the count argument fail if one used a single stage-independent row count frozen for the whole episode?</p><details class="note-hint"><summary>Hint</summary><p>Count how often a single model row can be revisited before the frozen count is refreshed.</p></details><details><summary>Solution</summary><p>The same row could be visited up to \(H\) times before its count is updated. The sequence of denominators is then not simply \(0,1,\ldots,n_x-1\). One needs an additional within-episode count argument or a delayed-update bound. Stage-specific rows avoid this issue here.</p></details></li>
-<li id="exercise-19-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-2">Exercise 19.2.</a></strong> Why not condition all martingale calculations on the confidence event \(\mathcal E\)?</p><details class="note-hint"><summary>Hint</summary><p>Ask whether the confidence event is measurable before the next transition.</p></details><details><summary>Solution</summary><p>The event depends on future observations. Conditioning on it can destroy the zero conditional mean of \(M_{k,h}\). Prove the concentration statement under the original law, then intersect the two high-probability events by a union bound.</p></details></li>
+<li id="exercise-29-1"><span id="exercise-19-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-29-1">Exercise 29.1.</a></strong> Where would the count argument fail if one used a single stage-independent row count frozen for the whole episode?</p><details class="note-hint"><summary>Hint</summary><p>Count how often a single model row can be revisited before the frozen count is refreshed.</p></details><details><summary>Solution</summary><p>The same row could be visited up to \(H\) times before its count is updated. The sequence of denominators is then not simply \(0,1,\ldots,n_x-1\). One needs an additional within-episode count argument or a delayed-update bound. Stage-specific rows avoid this issue here.</p></details></li>
+<li id="exercise-29-2"><span id="exercise-19-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-29-2">Exercise 29.2.</a></strong> Why not condition all martingale calculations on the confidence event \(\mathcal E\)?</p><details class="note-hint"><summary>Hint</summary><p>Ask whether the confidence event is measurable before the next transition.</p></details><details><summary>Solution</summary><p>The event depends on future observations. Conditioning on it can destroy the zero conditional mean of \(M_{k,h}\). Prove the concentration statement under the original law, then intersect the two high-probability events by a union bound.</p></details></li>
+<li id="exercise-29-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-29-3">Exercise 29.3.</a></strong> A regret bound of \(200\) holds for \(10{,}000\) episodes. Bound the fraction with gap above \(0.5\).</p><details class="note-hint"><summary>Hint</summary><p>Compare with the total gap budget.</p></details><details><summary>Solution</summary><p>At most \(200/0.5=400\) episodes can exceed the threshold. Dividing by \(10{,}000\) gives an upper bound of \(0.04\) for a uniform draw on that event.</p></details></li>
+<li id="exercise-29-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-29-4">Exercise 29.4.</a></strong> Construct a sequence with vanishing average gap but infinitely many unit gaps.</p><details class="note-hint"><summary>Hint</summary><p>Make poor episodes increasingly sparse.</p></details><details><summary>Solution</summary><p>Use gap one at powers of two and zero elsewhere. By episode \(K\) there are at most \(1+\log_2K\) poor episodes, so their fraction vanishes, although the individual gaps do not converge to zero.</p></details></li>
 </ol>
-
+<p class="rl-next">Sometimes the data have already been collected. We then need to evaluate a new policy without choosing which observations to gather. <a href="/notes/reinforcement-learning/off-policy-evaluation/">Off-policy evaluation →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
 <p><a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>; <a href="https://proceedings.mlr.press/v70/azar17a.html">Azar–Osband–Munos, minimax regret bounds and UCBVI</a>. Hoeffding's inequality and its conditional exponential-moment form are the concentration inputs. The displayed rate is the elementary bound proved here, not the sharper rate of the cited algorithm.</p>
 </section>
+

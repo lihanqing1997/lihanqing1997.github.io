@@ -1,0 +1,44 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "10. Monte Carlo methods"
+breadcrumb_child_label_fr: "10. Méthodes de Monte-Carlo"
+breadcrumb_child_label_zh: "10. 蒙特卡洛方法"
+note_back_url: "/notes/reinforcement-learning/"
+note_prev_url: "/notes/reinforcement-learning/value-iteration/"
+note_next_url: "/notes/reinforcement-learning/temporal-difference-learning/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 10
+---
+
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Estimate a policy value from complete trajectories, distinguish first visits from repeated visits and explain what changes when the policy improves.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">A label arrives at the end</h3>
+<p>At the beginning of a shift we observe the battery level and the chosen job. The training label for its long-run value arrives only when we know the subsequent rewards. We can then work backward using \(G_T=0\) and \(G_t=R_{t+1}+\gamma G_{t+1}\). A backward pass computes every return in linear time.</p>
+<p>In an episodic process with two nonterminal states, consider \(A\xrightarrow{1}B\xrightarrow{0}A\xrightarrow{4}\mathrm{end}\) with \(\gamma=1/2\). The three returns in chronological order are \(2,2,4\). Which one should represent \(A\)?</p>
+<h3 id="lesson-2">The unit of replication</h3>
+<p>Let \(\tau\) be the first visit to \(A\) in a shift under a fixed stationary policy. By the Markov property at this stopping time, \(\mathbb E[G_\tau\mid\tau&lt;T]=V^\pi(A)\) for a time-homogeneous state description including any relevant clock. Across independent shifts that reach \(A\), the first-visit returns give independent observations from this conditional law.</p>
+<p>The first-visit estimate from the example is \(2\). The every-visit estimate is \((2+4)/2=3\). The second return at \(A\) appears inside the first one. Counting both as independent observations would generally give the wrong uncertainty estimate.</p>
+<p>If episode \(i\) contains \(N_i\) visits and sum of associated returns \(Y_i\), the every-visit estimate is \(\sum_iY_i/\sum_iN_i\). For independent identically distributed episodes with \(0&lt;\mathbb E N_i&lt;\infty\) and bounded returns, conditioning on each visit gives \(\mathbb E Y_i=V^\pi(A)\mathbb E N_i\). The strong law applied twice proves consistency. The finite-sample ratio need not be unbiased.</p>
+<section class="rl-alg"><h4>First-visit Monte Carlo prediction</h4><ol><li>For each independent episode record states and rewards in time order. Mark the earliest index of each visited state.</li>
+<li>Set \(G=0\). Traverse indices in reverse, updating \(G\gets R_{t+1}+\gamma G\).</li>
+<li>At each marked index increment the state’s episode count \(n\) and update \(V(s)\gets V(s)+(G-V(s))/n\).</li>
+<li>Keep counts beside the estimates. States with count zero have no empirical mean.</li></ol></section>
+<h3 id="lesson-3">From prediction to control</h3>
+<p>Apply the same update to state-action pairs. After each episode choose the current largest \(Q(s,a)\) with probability \(1-\varepsilon\) and draw uniformly otherwise. For two actions and \(\varepsilon=0.1\), a unique greedy action is selected with probability \(0.95\). Thus a suboptimal action remains observable at any repeatedly visited state.</p>
+<p>The policy is now changing. Returns pooled across iterations no longer form the fixed-policy iid sample used above. Persistent action exploration also cannot make an unreachable state observable. For a clean evaluation, freeze the learned policy and run fresh episodes. For a continuing task, a finite cutoff leaves the tail error quantified in <a href="/notes/reinforcement-learning/policy-evaluation/">Chapter 7</a>.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-10-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-10-1">Exercise 10.1.</a></strong> Compute both estimates for \(A\) on the displayed path at \(\gamma=1\).</p><details class="note-hint"><summary>Hint</summary><p>This episode is finite, so no infinite sum is needed.</p></details><details><summary>Solution</summary><p>The last visit returns \(4\), and the first returns \(1+0+4=5\). First-visit MC gives \(5\) and every-visit MC gives \(4.5\).</p></details></li>
+<li id="exercise-10-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-10-2">Exercise 10.2.</a></strong> Why does testing for an unseen state inside a reverse loop pick the wrong visit?</p><details class="note-hint"><summary>Hint</summary><p>Track \(A\) from right to left.</p></details><details><summary>Solution</summary><p>The reverse pass encounters the last \(A\) first, attaching \(4\) instead of \(2\). Precompute earliest indices or store every return and scan forward afterward.</p></details></li>
+<li id="exercise-10-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-10-3">Exercise 10.3.</a></strong> Three shifts have \((Y_i,N_i)=(6,2),(0,0),(9,1)\). Compare pooling visits with averaging the means of nonempty shifts.</p><details class="note-hint"><summary>Hint</summary><p>Identify the weight assigned to each shift.</p></details><details><summary>Solution</summary><p>Pooling gives \((6+9)/(2+1)=5\). Equal weighting gives \((3+9)/2=6\). The second statistic gives one vote per nonempty episode, even if the number of visits is informative.</p></details></li>
+<li id="exercise-10-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-10-4">Exercise 10.4.</a></strong> For iid episodes with finite second moments derive an asymptotic standard error for the pooled estimator \(\hat v\).</p><details class="note-hint"><summary>Hint</summary><p>Write the centered ratio using \(Y_i-vN_i\).</p></details><details><summary>Solution</summary><p>With \(m\) shifts, \(\sqrt m(\hat v-v)=\sqrt m\,\overline{(Y-vN)}/\bar N\). The central limit theorem and Slutsky’s theorem give variance \(\operatorname{Var}(Y-vN)/(\mathbb E N)^2\). Use the sample standard deviation of \(Y_i-\hat vN_i\) divided by \(\sqrt m\,\bar N\). Keep zero-visit shifts in this calculation.</p></details></li>
+</ol>
+<p class="rl-next">Complete returns can be slow to arrive. An estimate of the remaining return lets us update after one transition. <a href="/notes/reinforcement-learning/temporal-difference-learning/">Temporal-difference learning →</a></p>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul><li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Reinforcement Learning: An Introduction, second edition</a></li>
+<li><a href="https://rltheorybook.github.io/">Agarwal et al., Reinforcement Learning: Theory and Algorithms</a></li></ul>
+</section>
+

@@ -1,20 +1,25 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "4. Contraction and fixed points"
-breadcrumb_child_label_fr: "4. Contraction et points fixes"
-breadcrumb_child_label_zh: "4. 压缩映射与不动点"
+breadcrumb_child_label_en: "5. Contraction and fixed points"
+breadcrumb_child_label_fr: "5. Contraction et points fixes"
+breadcrumb_child_label_zh: "5. 压缩映射与不动点"
 note_back_url: "/notes/reinforcement-learning/"
 note_prev_url: "/notes/reinforcement-learning/bellman-expectation-equations/"
 note_next_url: "/notes/reinforcement-learning/bellman-optimality-equations/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 4
+note_chapter: 5
 ---
 
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
 <p class="note-learning-goal"><strong>Learning goal.</strong> Prove contraction convergence with its error bounds before using it to establish optimal control.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">When is a small change convincing?</h3>
+<p>An iteration changes every value by at most \(0.01\). At discount \(0.5\) the old table is within \(0.02\) of the fixed point. At discount \(0.999\) the same evidence certifies only \(10\). To see why, stack the possible future movements \(0.01,0.01\gamma,0.01\gamma^2,\ldots\).</p>
+<p>The sup norm protects the worst starting state. A transition matrix averages errors within its rows, so it cannot enlarge the largest absolute error. Discounting then shrinks that bound strictly.</p>
 <h3 id="a-complete-proof-of-the-contraction-theorem">A complete proof of the contraction theorem</h3>
-<div class="math-statement theorem" id="theorem-banach" data-result-number="4.1">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-banach" aria-label="Link to theorem 4.1">Theorem 4.1 (Banach).</a></span> Let \((\mathcal X,d)\) be a nonempty complete metric space and \(F:\mathcal X\to\mathcal X\) satisfy \(d(Fx,Fy)\le\gamma d(x,y)\), \(0\le\gamma&lt;1\). Then \(F\) has a unique fixed point \(x^*\), and for \(x_n=F^nx_0\),
+<div class="math-statement theorem" id="theorem-banach" data-result-number="5.1">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-banach" aria-label="Link to theorem 5.1">Theorem 5.1 (Banach).</a></span> Let \((\mathcal X,d)\) be a nonempty complete metric space and \(F:\mathcal X\to\mathcal X\) satisfy \(d(Fx,Fy)\le\gamma d(x,y)\), \(0\le\gamma&lt;1\). Then \(F\) has a unique fixed point \(x^*\), and for \(x_n=F^nx_0\),
 \[
 d(x_n,x^*)\le\gamma^nd(x_0,x^*),\qquad
 d(x_n,x^*)\le\frac{\gamma^n}{1-\gamma}d(x_1,x_0).
@@ -46,8 +51,8 @@ which forces \(y=x^*\). Repeated contraction against \(x^*\) gives the first rat
 (TV)(s)=\max_{a\in\mathsf A(s)}\left[r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V(s')\right].
 \]
 This is a map on a complete finite-dimensional space. At this stage, its fixed point is simply a vector; the next chapter identifies it with the optimal return.</p>
-<div class="math-statement proposition" id="proposition-why-bellman-operators-contract" data-result-number="4.2">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-why-bellman-operators-contract" aria-label="Link to proposition 4.2">Proposition 4.2 (Why Bellman operators contract).</a></span> Both \(T\) and \(T^\pi\) are monotone \(\gamma\)-contractions. They satisfy \(T(V+c\mathbf1)=TV+\gamma c\mathbf1\), and similarly for \(T^\pi\).</p>
+<div class="math-statement proposition" id="proposition-why-bellman-operators-contract" data-result-number="5.2">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-why-bellman-operators-contract" aria-label="Link to proposition 5.2">Proposition 5.2 (Why Bellman operators contract).</a></span> Both \(T\) and \(T^\pi\) are monotone \(\gamma\)-contractions. They satisfy \(T(V+c\mathbf1)=TV+\gamma c\mathbf1\), and similarly for \(T^\pi\).</p>
 </div>
 <div class="math-statement proof" id="proof-2" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
@@ -73,8 +78,8 @@ because each transition row sums to one, proving the translation identity.</p>
 </div>
 
 <h3 id="residuals-and-perturbed-iterations">Residuals and perturbed iterations</h3>
-<div class="math-statement proposition" id="proposition-residual-certificate" data-result-number="4.3">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-residual-certificate" aria-label="Link to proposition 4.3">Proposition 4.3 (residual certificate).</a></span> If \(F\) is a \(\gamma\)-contraction with fixed point \(x^*\), then
+<div class="math-statement proposition" id="proposition-residual-certificate" data-result-number="5.3">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-residual-certificate" aria-label="Link to proposition 5.3">Proposition 5.3 (residual certificate).</a></span> If \(F\) is a \(\gamma\)-contraction with fixed point \(x^*\), then
 \[
 d(x,x^*)\le\frac{d(x,Fx)}{1-\gamma}.
 \]
@@ -96,8 +101,8 @@ d(\tilde x,F\tilde x)=d(\widetilde F\tilde x,F\tilde x).
 \]
 No contraction assumption on \(\widetilde F\) is needed once its fixed point is supplied.</p>
 </div>
-<div class="math-statement proposition" id="proposition-accumulated-error" data-result-number="4.4">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-accumulated-error" aria-label="Link to proposition 4.4">Proposition 4.4 (accumulated error).</a></span> If \(d(x_{k+1},Fx_k)\le\epsilon_k\), then
+<div class="math-statement proposition" id="proposition-accumulated-error" data-result-number="5.4">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-accumulated-error" aria-label="Link to proposition 5.4">Proposition 5.4 (accumulated error).</a></span> If \(d(x_{k+1},Fx_k)\le\epsilon_k\), then
 \[
 d(x_n,x^*)\le\gamma^nd(x_0,x^*)+
 \sum_{j=0}^{n-1}\gamma^{n-1-j}\epsilon_j.
@@ -119,8 +124,8 @@ Substitution, or induction on \(n\), gives the displayed finite convolution. A u
 \]
 First let \(n\to\infty\) with \(N\) fixed, and then \(\eta\downarrow0\). This order of limits proves \(e_n\to0\). For \(\gamma=0\), the direct inequality \(e_{k+1}\le\epsilon_k\) suffices.</p>
 </div>
-<div class="math-statement example" id="example-a-computable-error-certificate" data-result-number="4.5">
-<p><span class="statement-title"><a class="note-permalink" href="#example-a-computable-error-certificate" aria-label="Link to worked example 4.5">Worked example 4.5 (a computable error certificate).</a></span>
+<div class="math-statement example" id="example-a-computable-error-certificate" data-result-number="5.5">
+<p><span class="statement-title"><a class="note-permalink" href="#example-a-computable-error-certificate" aria-label="Link to worked example 5.5">Worked example 5.5 (a computable error certificate).</a></span>
 For \(F(x)=1+0.8x\), the fixed point is \(5\). At \(x=4.9\),
 \[
 |F(x)-x|=|4.92-4.9|=0.02,\qquad
@@ -130,10 +135,13 @@ The horizon factor is sharp. A Bellman residual of \(0.02\) cannot be read as a 
 </div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-4-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-4-1">Exercise 4.1.</a></strong> Give a nonexpansive map with no fixed point, and another with many fixed points.</p><details class="note-hint"><summary>Hint</summary><p>Try a translation of the real line and the identity map.</p></details><details><summary>Solution</summary><p>On \(\mathbb R\), \(F(x)=x+1\) has none and \(F(x)=x\) has every point fixed. Both have Lipschitz constant one. The strict inequality \(\gamma&lt;1\) is essential.</p></details></li>
-<li id="exercise-4-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-4-2">Exercise 4.2.</a></strong> If every backup has error at most \(10^{-3}\), compare the guaranteed asymptotic value error at discounts \(0.9\) and \(0.99\).</p><details class="note-hint"><summary>Hint</summary><p>Divide the common backup error by one minus each discount.</p></details><details><summary>Solution</summary><p>The bounds are \(0.01\) and \(0.1\). A longer effective horizon amplifies persistent local error; it does not merely require more iterations.</p></details></li>
+<li id="exercise-5-1"><span id="exercise-4-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-5-1">Exercise 5.1.</a></strong> Give a nonexpansive map with no fixed point, and another with many fixed points.</p><details class="note-hint"><summary>Hint</summary><p>Try a translation of the real line and the identity map.</p></details><details><summary>Solution</summary><p>On \(\mathbb R\), \(F(x)=x+1\) has none and \(F(x)=x\) has every point fixed. Both have Lipschitz constant one. The strict inequality \(\gamma&lt;1\) is essential.</p></details></li>
+<li id="exercise-5-2"><span id="exercise-4-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-5-2">Exercise 5.2.</a></strong> If every backup has error at most \(10^{-3}\), compare the guaranteed asymptotic value error at discounts \(0.9\) and \(0.99\).</p><details class="note-hint"><summary>Hint</summary><p>Divide the common backup error by one minus each discount.</p></details><details><summary>Solution</summary><p>The bounds are \(0.01\) and \(0.1\). A longer effective horizon amplifies persistent local error; it does not merely require more iterations.</p></details></li>
+<li id="exercise-5-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-5-3">Exercise 5.3.</a></strong> At \(\gamma=0.95\), what residual certifies accuracy \(0.1\) for the table being tested?</p><details class="note-hint"><summary>Hint</summary><p>Multiply the desired error by \(1-\gamma\).</p></details><details><summary>Solution</summary><p>The bound is \(\|v-v^*\|_\infty\le\|Tv-v\|_\infty/(1-\gamma)\). Thus a residual of at most \(0.005\) suffices. A larger residual does not by itself disprove the desired accuracy.</p></details></li>
+<li id="exercise-5-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-5-4">Exercise 5.4.</a></strong> Why can Euclidean distance increase under a stochastic matrix?</p><details class="note-hint"><summary>Hint</summary><p>Send every row to the same coordinate.</p></details><details><summary>Solution</summary><p>For the matrix with two rows \((1,0)\), the vector \((1,0)^\top\) maps to \((1,1)^\top\). Its Euclidean norm grows from \(1\) to \(\sqrt2\), although its maximum absolute entry stays one.</p></details></li>
 </ol>
-
+<p class="rl-next">Contraction also survives maximization over actions. That fact lets us optimize without enumerating policies. <a href="/notes/reinforcement-learning/bellman-optimality-equations/">Bellman optimality equations →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
 <p><a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>, discounted dynamic programming; <a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, <em>Reinforcement Learning: An Introduction</em>, second edition</a>, Chapter 4. Completeness is automatic for finite vectors; general-state extensions require an invariant complete function space.</p>
 </section>
+

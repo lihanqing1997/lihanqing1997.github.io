@@ -1,0 +1,49 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "33. Inverse reinforcement learning and reward modeling"
+breadcrumb_child_label_fr: "33. Apprentissage par renforcement inverse et modélisation des récompenses"
+breadcrumb_child_label_zh: "33. 逆强化学习与奖励建模"
+note_back_url: "/notes/reinforcement-learning/"
+note_prev_url: "/notes/reinforcement-learning/imitation-learning/"
+note_next_url: "/notes/reinforcement-learning/rlhf/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 33
+---
+
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish recovering a reward from demonstrations from learning to rank response pairs, and identify which aspects of a reward the data leave undetermined.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">Can behavior reveal a unique objective?</h3>
+<p>An expert always takes the short road. She might dislike time, fuel use or rough pavement. If these attributes vary together, the route alone cannot tell us which matters. <strong>Inverse reinforcement learning</strong> starts from behavior and asks which reward functions make it plausible.</p>
+<p>For bounded \(\Phi\) and discount below one, change each reward to \(r'=r+\gamma\Phi(s')-\Phi(s)\). Summing the discounted changes leaves \(-\Phi(s_0)\) after the tail vanishes. Every policy from the same start receives the same shift. Even exact optimal behavior cannot identify the original reward in this class.</p>
+<h3 id="lesson-2">A likelihood over candidate routes</h3>
+<p>Consider a finite set of feasible paths from a fixed start with known positive base weights \(q(\tau)\) and feature totals \(f(\tau)\). A maximum-entropy model relative to these weights has</p>
+<p>\[
+p_w(\tau)=\frac{q(\tau)e^{w^\top f(\tau)}}{Z(w)},\qquad Z(w)=\sum_u q(u)e^{w^\top f(u)}.
+\]</p>
+<p>The average log likelihood has gradient \(\bar f_{\rm expert}-\mathbb E_w f\) and Hessian \(-\operatorname{Cov}_w(f)\). Differentiate the finite sum to see both identities. A feature constant across routes gives zero curvature. This path model is particularly simple for deterministic routes. In a stochastic environment a feasible controller must respect the transition law and cannot tilt chance outcomes arbitrarily.</p>
+<h3 id="lesson-3">A likelihood over pairs</h3>
+<p>Consider the prompt “What is \(6\times7\)?” Let \(y_+\) be a concise correct answer and \(y_-\) a plausible incorrect answer. A label tells us which response was preferred. For prompt \(x\), a Bradley–Terry model with unit scale uses a scalar score \(r_\phi\) and</p>
+<p>\[
+\Delta=r_\phi(x,y_+)-r_\phi(x,y_-),\quad \Pr(y_+\succ y_-\mid x)=\sigma(\Delta).
+\]</p>
+<p>For a pair ordered winner first the loss is \(\log(1+e^{-\Delta})\) with derivative \(\sigma(\Delta)-1\). A predicted win probability \(0.8\) corresponds to \(\Delta=\log4\). Adding \(c(x)\) to both scores leaves the likelihood unchanged. Fixing the logistic scale sets the units of the fitted gap.</p>
+<section class="rl-alg"><h4>Fit and audit a preference model</h4><ol><li>Group comparisons by prompt before splitting. Randomize display order when collecting judgments and retain which response won.</li>
+<li>Score both responses with the same model and minimize the stable softplus of the negative winner-minus-loser gap.</li>
+<li>Check held-out log loss, calibration and win rates stratified by response length and order. Test pairs where verbosity conflicts with correctness.</li></ol></section>
+<p>A deterministic correctness test and a human preference are different observations. If every correct answer in the training pairs is longer, a length-only model may rank perfectly while learning the wrong rule.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-33-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-33-1">Exercise 33.1.</a></strong> For scores \(2\) and \(1\), compute the first response’s win probability and loss if it wins.</p><details class="note-hint"><summary>Hint</summary><p>Only the gap matters.</p></details><details><summary>Solution</summary><p>The gap is one. The probability is \(1/(1+e^{-1})\approx0.731\) and the loss is \(\log(1+e^{-1})\approx0.313\).</p></details></li>
+<li id="exercise-33-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-33-2">Exercise 33.2.</a></strong> Eight of ten independent comparisons favor the first response. Find the unrestricted gap MLE.</p><details class="note-hint"><summary>Hint</summary><p>The fitted Bernoulli probability matches the sample proportion.</p></details><details><summary>Solution</summary><p>The fitted probability is \(0.8\). Applying the logit gives \(\log(8/2)=\log4\). With ten wins the likelihood increases toward an infinite gap, motivating regularization.</p></details></li>
+<li id="exercise-33-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-33-3">Exercise 33.3.</a></strong> Two sets of responses are compared only within their own set. Which shifts remain invisible?</p><details class="note-hint"><summary>Hint</summary><p>View responses as vertices and comparisons as edges.</p></details><details><summary>Solution</summary><p>Each connected component has its own additive constant. Every observed edge difference stays fixed if its endpoints shift together. Comparing a response across components adds information about their relative offset.</p></details></li>
+<li id="exercise-33-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-33-4">Exercise 33.4.</a></strong> For two equally weighted routes with features \(0,1\), find the likelihood gradient at \(w=0\) when \(70\%\) of experts take route one.</p><details class="note-hint"><summary>Hint</summary><p>Subtract the model feature mean from the empirical one.</p></details><details><summary>Solution</summary><p>At zero both paths have probability one half. The gradient is \(0.7-0.5=0.2\), so increasing \(w\) raises the likelihood. At the optimum \(\sigma(w)=0.7\).</p></details></li>
+</ol>
+<p class="rl-next">Once a score is available, we must decide how far the policy may move to increase it. <a href="/notes/reinforcement-learning/rlhf/">Reinforcement learning from human feedback →</a></p>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul><li><a href="https://www.cs.cmu.edu/~bziebart/publications/maxentirl-bziebart.pdf">Ziebart et al., Maximum entropy inverse reinforcement learning</a></li>
+<li><a href="https://arxiv.org/abs/1706.03741">Preferences</a></li></ul>
+</section>
+

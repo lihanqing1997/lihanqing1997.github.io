@@ -1,17 +1,26 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "8. Value iteration"
-breadcrumb_child_label_fr: "8. Itération de valeur"
-breadcrumb_child_label_zh: "8. 价值迭代"
+breadcrumb_child_label_en: "9. Value iteration"
+breadcrumb_child_label_fr: "9. Itération de valeur"
+breadcrumb_child_label_zh: "9. 价值迭代"
 note_back_url: "/notes/reinforcement-learning/"
 note_prev_url: "/notes/reinforcement-learning/policy-iteration/"
-note_next_url: "/notes/reinforcement-learning/temporal-difference-learning/"
+note_next_url: "/notes/reinforcement-learning/monte-carlo-methods/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 8
+note_chapter: 9
 ---
 
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
 <p class="note-learning-goal"><strong>Learning goal.</strong> Turn a value approximation into a certified policy and establish a precise asynchronous convergence result.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/labs/#lab-1">Lab 1</a></nav>
+<h3 id="lesson-1">Watch a reward travel across a grid</h3>
+<p>In a corridor with reward one only on entering the goal, a zero table knows nothing about distant rewards. One synchronous sweep updates the cells adjacent to the goal. Two sweeps reach cells two moves away. A cell at distance \(d\) first receives \(\gamma^{d-1}\) on sweep \(d\) if the shortest route is available.</p>
+<div class="rl-interactive" data-model="grid"></div>
+<section class="rl-alg"><h4>Value iteration with an explicit stopping test</h4><ol><li>Set terminal continuation values to zero. Initialize all other entries and choose tolerance \(\eta\).</li>
+<li>For each state compute every action’s expected reward plus discounted old continuation. Store the largest in a separate table \(w\).</li>
+<li>If \(\|w-v\|_\infty\le(1-\gamma)\eta\), return the tested table \(v\) and its greedy policy. Otherwise swap tables and repeat.</li></ol></section>
+<p>This test certifies the <strong>value approximation</strong>. To certify the performance of a policy extracted from it we need the additional inequality below.</p>
 <h3 id="value-convergence-and-stopping">Value convergence and stopping</h3>
 <p>Value iteration is \(V_{k+1}=TV_k\). The contraction theorem gives
 \[
@@ -24,8 +33,8 @@ k\ge\frac{\log(R_{\max}/[(1-\gamma)\epsilon])}{-\log\gamma},
 \]
 or immediately if the requested tolerance already exceeds the initial bound.</p>
 <h3 id="extracting-a-good-policy">Extracting a good policy</h3>
-<div class="math-statement theorem" id="theorem-greedy-policy-loss" data-result-number="8.1">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-greedy-policy-loss" aria-label="Link to theorem 8.1">Theorem 8.1 (greedy-policy loss).</a></span> If \(\pi_V\) is greedy with respect to \(V\), then
+<div class="math-statement theorem" id="theorem-greedy-policy-loss" data-result-number="9.1">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-greedy-policy-loss" aria-label="Link to theorem 9.1">Theorem 9.1 (greedy-policy loss).</a></span> If \(\pi_V\) is greedy with respect to \(V\), then
 \[
 \|V^*-V^{\pi_V}\|_\infty
 \le\frac{2\gamma}{1-\gamma}\|V-V^*\|_\infty
@@ -51,8 +60,8 @@ Thus \((1-\gamma)L\le2\gamma e\). Substitute \(e\le\|TV-V\|_\infty/(1-\gamma)\).
 </div>
 
 <h3 id="asynchronous-updates-without-delays">Asynchronous updates without delays</h3>
-<div class="math-statement theorem" id="theorem-fair-asynchronous-iteration" data-result-number="8.2">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-fair-asynchronous-iteration" aria-label="Link to theorem 8.2">Theorem 8.2 (fair asynchronous iteration).</a></span> Update one state \(i_k\) at each step:
+<div class="math-statement theorem" id="theorem-fair-asynchronous-iteration" data-result-number="9.2">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-fair-asynchronous-iteration" aria-label="Link to theorem 9.2">Theorem 9.2 (fair asynchronous iteration).</a></span> Update one state \(i_k\) at each step:
 \[
 V_{k+1}(i_k)=(TV_k)(i_k),\qquad V_{k+1}(s)=V_k(s)\quad(s\ne i_k).
 \]
@@ -72,8 +81,8 @@ For all \(k\ge n_j\), \(E_k\le E_{n_j}\). Given \(\epsilon&gt;0\), choose \(j\) 
 </div>
 
 <p>Gauss–Seidel sweeps use newly updated values and satisfy this theorem. Stale parallel reads require a separate delay assumption and proof; infinite updates alone do not control arbitrarily old information. The factors \((1-\gamma)^{-1}\) in the error bounds explain why high-discount problems need especially accurate backups.</p>
-<div class="math-statement example" id="example-propagating-a-delayed-reward" data-result-number="8.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-propagating-a-delayed-reward" aria-label="Link to worked example 8.3">Worked example 8.3 (propagating a delayed reward).</a></span>
+<div class="math-statement example" id="example-propagating-a-delayed-reward" data-result-number="9.3">
+<p><span class="statement-title"><a class="note-permalink" href="#example-propagating-a-delayed-reward" aria-label="Link to worked example 9.3">Worked example 9.3 (propagating a delayed reward).</a></span>
 Use the stay/go model with \(\gamma=0.9\). From \(V_0=0\), the greedy scores at \(s\) are \(1\) for stay and \(0\) for go. The first backup gives \(V_1=(1,2)\), whose scores are \(1.9\) and \(1.8\), still favoring stay. Next, \(V_2=(1.9,3.8)\), so
 \[
 1+0.9(1.9)=2.71&lt;0.9(3.8)=3.42.
@@ -82,10 +91,13 @@ Go now becomes greedy. Each sweep propagates continuation rewards one transition
 </div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-8-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-8-1">Exercise 8.1.</a></strong> At \(\gamma=0.9\), what residual tolerance guarantees greedy-policy loss at most \(0.1\) by this theorem?</p><details class="note-hint"><summary>Hint</summary><p>Solve the greedy-policy residual certificate for the allowed residual.</p></details><details><summary>Solution</summary><p>Require \(2(0.9)\epsilon/(0.1)^2\le0.1\), so \(\epsilon\le1/1800\). This sufficient bound can be conservative when action gaps are large.</p></details></li>
-<li id="exercise-8-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-8-2">Exercise 8.2.</a></strong> Explain failure if a state is never updated.</p><details class="note-hint"><summary>Hint</summary><p>Use an absorbing state whose initial estimate is wrong and whose coordinate never changes.</p></details><details><summary>Solution</summary><p>Take two absorbing states with zero reward. Initialize the unvisited state's value at \(1\), although its true value is \(0\). Updating only the other state leaves this error unchanged forever.</p></details></li>
+<li id="exercise-9-1"><span id="exercise-8-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-1">Exercise 9.1.</a></strong> At \(\gamma=0.9\), what residual tolerance guarantees greedy-policy loss at most \(0.1\) by this theorem?</p><details class="note-hint"><summary>Hint</summary><p>Solve the greedy-policy residual certificate for the allowed residual.</p></details><details><summary>Solution</summary><p>Require \(2(0.9)\epsilon/(0.1)^2\le0.1\), so \(\epsilon\le1/1800\). This sufficient bound can be conservative when action gaps are large.</p></details></li>
+<li id="exercise-9-2"><span id="exercise-8-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-2">Exercise 9.2.</a></strong> Explain failure if a state is never updated.</p><details class="note-hint"><summary>Hint</summary><p>Use an absorbing state whose initial estimate is wrong and whose coordinate never changes.</p></details><details><summary>Solution</summary><p>Take two absorbing states with zero reward. Initialize the unvisited state's value at \(1\), although its true value is \(0\). Updating only the other state leaves this error unchanged forever.</p></details></li>
+<li id="exercise-9-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-3">Exercise 9.3.</a></strong> At distance four and \(\gamma=0.8\), what value appears after three and four synchronous sweeps?</p><details class="note-hint"><summary>Hint</summary><p>Count the transitions to the reward.</p></details><details><summary>Solution</summary><p>After three sweeps it is still zero. On the fourth, the last transition pays one and the preceding three discount it to \(0.8^3=0.512\).</p></details></li>
+<li id="exercise-9-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-4">Exercise 9.4.</a></strong> Why might an in-place implementation propagate the reward in one sweep?</p><details class="note-hint"><summary>Hint</summary><p>Choose an order starting at the goal’s neighbors.</p></details><details><summary>Solution</summary><p>Update cells in order of increasing distance. Each newly updated value is available to its predecessor immediately. This changes intermediate iterates even though fair discounted updates converge to the same fixed point.</p></details></li>
 </ol>
-
+<p class="rl-next">All of these sweeps assume access to the environment law. With only trajectories, the next operation is a sample average. <a href="/notes/reinforcement-learning/monte-carlo-methods/">Monte Carlo methods →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
 <p><a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>, value iteration and policy-loss bounds; <a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, <em>Reinforcement Learning: An Introduction</em>, second edition</a>, §4.4. The delay-free asynchronous statement is proved above; delayed distributed updates need additional hypotheses.</p>
 </section>
+<script src="/notes/reinforcement-learning/explore.js" defer></script>

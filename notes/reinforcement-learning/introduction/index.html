@@ -1,0 +1,56 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "1. Introduction to reinforcement learning"
+breadcrumb_child_label_fr: "1. Introduction à l’apprentissage par renforcement"
+breadcrumb_child_label_zh: "1. 强化学习导论"
+note_back_url: "/notes/reinforcement-learning/"
+note_next_url: "/notes/reinforcement-learning/markov-decision-processes/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 1
+---
+
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Decide when a prediction problem becomes a control problem, write down the objective and solve a first example by hand.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">Should the robot recharge?</h3>
+<p>A robot has one unit of charge. It can deliver a small parcel now for a reward of \(4\), ending its shift. Or it can spend this step recharging, at a cost of \(1\), and attempt a larger delivery next step. That delivery pays \(8\) with probability \(p\) and zero otherwise. Both outcomes end the shift.</p>
+<p>Suppose \(p=0.8\). A model that knows each action’s expected immediate reward will rank \(4\) above \(-1\). Would you follow its recommendation?</p>
+<h3 id="lesson-2">Price the delay</h3>
+<p>Let \(S_t\) be the state before decision \(t\), \(A_t\) the chosen action and \(R_{t+1}\) the reward that arrives with the next state. A <strong>policy</strong> \(\pi\) specifies how to choose actions. A <strong>return</strong> adds the rewards following a decision, with discount factor \(\gamma\) per step. For a shift ending at \(T\),</p>
+<p>\[
+G_t=\sum_{k=0}^{T-t-1}\gamma^kR_{t+k+1},\qquad J(\pi)=\mathbb E_\pi[G_0].
+\]</p>
+<p>At \(\gamma=0.9\) write \(Q(s,a)\) for the expected return from taking action \(a\) in state \(s\) and following the prescribed continuation. The two choices give</p>
+<p>\[
+Q(\text{low},\text{deliver})=4,\qquad Q(\text{low},\text{charge})=-1+0.9(0.8)(8)=4.76.
+\]</p>
+<p>The first action changes which opportunities exist tomorrow. Charging wins exactly when \(8\gamma p&gt;5\). At \(\gamma=0.7\) the same robot with the same success probability should deliver now. Changing the objective can reverse the decision even with perfect knowledge of the environment.</p>
+<div class="rl-interactive" data-model="robot"></div>
+<h3 id="lesson-3">Where does learning enter?</h3>
+<p>If \(p\) is known, the calculation is <strong>planning</strong>. If we observe \(k\) successes in \(n\) independent charging trials, a natural plug-in estimate is \(\widehat Q=-1+8\gamma k/n\). Its variance is \((8\gamma)^2p(1-p)/n\). At \(n=10\) with eight successes the estimated standard error is about \(0.91\), larger than the estimated advantage \(0.76\).</p>
+<p>What if every recorded shift took the small parcel? Then \(n=0\). Any value of \(p\) gives the same recorded data. Collecting ten thousand more such shifts still cannot distinguish \(p=0.2\) from \(p=0.8\). An agent that occasionally tries charging sacrifices a known opportunity to learn about the other action. This is <strong>exploration</strong>.</p>
+<section class="rl-alg"><h4>One possible learning policy</h4><ol><li>Try each action once on separate shifts. Keep a count and sum of returns for each initial action.</li>
+<li>On each subsequent shift, draw a uniform action with probability \(\varepsilon\) and otherwise take the action with the larger sample mean. Break ties uniformly.</li>
+<li>Finish the shift, compute the entire discounted return and update only the selected initial action’s count and sum.</li>
+<li>To measure performance, freeze the resulting rule and evaluate it on fresh shifts. Report whether exploration remains enabled.</li></ol></section>
+<h3 id="lesson-4">One decision or many?</h3>
+<p>With the second action forced, we can treat each complete shift as a single pull of a two-armed bandit. Now let a charged robot choose between an immediate local job and a longer route. The value of charging depends on what it will do next. Estimating an average under an old routing policy and then changing the routing policy can invalidate that estimate.</p>
+<p>The identity \(G_t=R_{t+1}+\gamma G_{t+1}\) is the starting point for this book. If a model supplies the distribution of the next step, average over it. If only samples are available, either wait for \(G_t\) or estimate the unfinished part. If the action set is too large to search, learn a distribution over actions directly.</p>
+<h3 id="lesson-5">How to use these notes</h3>
+<p>For a first pass, follow the <strong>Core</strong> links, compute the examples before opening the solutions and run the linked labs. On a second pass follow the numbered chapters, including the convergence arguments. You will need conditional expectation, matrix algebra and basic differentiation. Martingales enter in <a href="/notes/reinforcement-learning/temporal-difference-learning/">Chapter 11</a>. Neural methods use gradients of scalar losses and the chain rule.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-1-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-1-1">Exercise 1.1.</a></strong> For \(p=0.8\), find the break-even discount. What happens at equality?</p><details class="note-hint"><summary>Hint</summary><p>Set the two expected returns equal.</p></details><details><summary>Solution</summary><p>Solve \(-1+6.4\gamma=4\), giving \(\gamma=5/6.4=0.78125\). At that value every mixture of the two actions has expected return four, although their variances differ.</p></details></li>
+<li id="exercise-1-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-1-2">Exercise 1.2.</a></strong> A policy charges with probability \(q\). Compute the derivative of its expected return at the original parameters.</p><details class="note-hint"><summary>Hint</summary><p>Average over the first decision.</p></details><details><summary>Solution</summary><p>\(J(q)=4(1-q)+4.76q\). Thus \(J'(q)=0.76\). Shifting ten percentage points toward charging adds \(0.076\) expected reward per shift.</p></details></li>
+<li id="exercise-1-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-1-3">Exercise 1.3.</a></strong> Does an observed return of \(-1\) disprove the estimate \(4.76\)?</p><details class="note-hint"><summary>Hint</summary><p>Distinguish a draw from its mean.</p></details><details><summary>Solution</summary><p>Failure occurs with probability \(0.2\). The possible returns are \(-1\) and \(6.2\). Their weighted mean is \(0.2(-1)+0.8(6.2)=4.76\). A single failed delivery is compatible with this model.</p></details></li>
+<li id="exercise-1-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-1-4">Exercise 1.4.</a></strong> Suppose success depends on unrecorded battery age, which also affects the dispatcher’s choice. Can we use the charged shifts to predict the result of forcing every robot to charge?</p><details class="note-hint"><summary>Hint</summary><p>Compare the age distributions.</p></details><details><summary>Solution</summary><p>The logs estimate a mean weighted by the ages of robots selected to charge. The target averages over all ages. Randomized assignment or measured age with conditional comparability and action coverage would allow that change of weights.</p></details></li>
+</ol>
+<p class="rl-next">To use the same calculation after any history, we need to decide which information belongs in the state. <a href="/notes/reinforcement-learning/markov-decision-processes/">Markov decision processes →</a></p>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul><li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Reinforcement Learning: An Introduction, second edition</a></li>
+<li><a href="https://web.stanford.edu/class/cs234/">Stanford CS234, Reinforcement Learning</a></li>
+<li><a href="https://web.stanford.edu/class/cs224r/">Stanford CS224R, Deep Reinforcement Learning</a></li></ul>
+</section>
+<script src="/notes/reinforcement-learning/explore.js" defer></script>

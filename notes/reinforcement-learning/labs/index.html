@@ -1,0 +1,67 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "Computational labs"
+breadcrumb_child_label_fr: "Travaux pratiques"
+breadcrumb_child_label_zh: "计算实验"
+note_back_url: "/notes/reinforcement-learning/"
+note_template: unified-v1
+note_kind: labs
+---
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<div class="rl-labs">
+<p class="note-learning-goal"><strong>Six experiments in NumPy.</strong> Each lab starts with a prediction you can check. The same download contains all six reference implementations, including the simulators and neural network gradients. No GPU, datasets or accounts are needed.</p>
+<p><a download href="rl_labs.py"><strong>Download rl_labs.py</strong></a> · <a href="https://github.com/lihanqing1997/lihanqing1997.github.io/blob/master/notes/reinforcement-learning/labs/rl_labs.py">Read the Python source</a></p>
+<p>Use Python 3.9 or later and NumPy 1.22 or later. Run the commands in the folder containing the download. In a fresh environment, install NumPy first. Omit the lab number to run all six. Redirect the CSV output to a different file for each comparison.</p>
+<pre><code>python -m pip install "numpy&gt;=1.22"
+python rl_labs.py --help
+python rl_labs.py 2 --runs 10 &gt; walk.csv</code></pre>
+<nav class="rl-jump" aria-label="Labs"><a href="#lab-1">1 · Gridworld</a><a href="#lab-2">2 · Random walk</a><a href="#lab-3">3 · Cliff walking</a><a href="#lab-4">4 · DQN</a><a href="#lab-5">5 · Policy gradients</a><a href="#lab-6">6 · Preferences</a></nav>
+<details><summary>How to compare runs and plot a learning curve</summary><p>The seed identifies one run. A checkpoint is a measurement from that same run. Pair methods by seed and form a mean and standard error across independent runs at a fixed checkpoint. For lab 2, save the file above and run this optional plotting example in Python with Matplotlib installed.</p><pre><code>import csv
+from collections import defaultdict
+import numpy as np
+import matplotlib.pyplot as plt
+
+curves = defaultdict(lambda: defaultdict(list))
+with open("walk.csv", newline="") as f:
+    for row in csv.DictReader(f):
+        curves[row["method"]][int(row["step"])].append(float(row["value"]))
+
+for method, data in curves.items():
+    x = sorted(data)
+    y = np.array([data[t] for t in x])
+    mean = y.mean(axis=1)
+    se = y.std(axis=1, ddof=1) / np.sqrt(y.shape[1])
+    line, = plt.plot(x, mean, label=method)
+    plt.fill_between(x, mean-se, mean+se, color=line.get_color(), alpha=.13)
+plt.xlabel("Episodes")
+plt.ylabel("RMSE")
+plt.legend()
+plt.show()</code></pre><p>The shaded bands are pointwise ± one standard error across runs. For a paired comparison, compute the standard error of the within-seed differences. Overlap of the two bands is a different question.</p></details>
+<section id="lab-1"><h3>1. Gridworld and the speed of planning</h3>
+<p>Chapters <a href="/notes/reinforcement-learning/policy-evaluation/">7</a> · <a href="/notes/reinforcement-learning/policy-iteration/">8</a> · <a href="/notes/reinforcement-learning/value-iteration/">9</a></p><p>Reproduce the four-by-five grid in <a href="/notes/reinforcement-learning/value-iteration/">Chapter 9</a>. The goal is at the top right, the wall is in the second row and third column, and the start is at the bottom left. An invalid move leaves the agent in place. Only entering the goal pays one.</p><p><strong>Experiment.</strong> Predict when the start first acquires a positive value. Compare the numbers of greedy improvements and Bellman sweeps. Then move the wall, update the distance check in the code and explain which states change.</p>
+<pre><code>python rl_labs.py 1 --seed 7 &gt; lab1-1.csv</code></pre><details><summary>Reference results and interpretation</summary><p>The shortest path needs seven moves, so the value is \(0.9^6=0.531441\). The value first appears on sweep seven. Both methods agree on the whole final table. Policy iteration solves a linear system per round, so its round count alone does not measure computational effort.</p></details></section>
+<section id="lab-2"><h3>2. Random walk and credit assignment</h3>
+<p>Chapters <a href="/notes/reinforcement-learning/monte-carlo-methods/">10</a> · <a href="/notes/reinforcement-learning/temporal-difference-learning/">11</a> · <a href="/notes/reinforcement-learning/eligibility-traces-and-td-lambda/">13</a> · <a href="/notes/reinforcement-learning/stochastic-approximation/">14</a></p><p>Use the same five nonterminal states as the interactive walk in <a href="/notes/reinforcement-learning/temporal-difference-learning/">Chapter 11</a>. A fair coin chooses the direction. Compute root mean squared error against a linear solve after each episode. All three estimators see the same random paths within a run.</p><p><strong>Experiment.</strong> Run the zero-trace check, then compare \(\lambda=0.7\) with \(\lambda=1\) across seeds at 10 and 100 episodes. Pair differences by seed. Explain why online accumulating traces need not equal every-visit Monte Carlo at \(\lambda=1\).</p>
+<pre><code>python rl_labs.py 2 --trace 0 --runs 3 &gt; lab2-1.csv
+python rl_labs.py 2 --trace 0.7 --runs 30 &gt; lab2-2.csv
+python rl_labs.py 2 --trace 1 --runs 30 &gt; lab2-3.csv</code></pre><details><summary>Reference results and interpretation</summary><p>At zero trace the two TD tables agree after every episode, a property checked in the code. At the default trace, seed 7 gives final errors of about \(0.075\), \(0.039\) and \(0.029\) for TD(0), MC and TD(λ). On seed 8, TD(0) wins instead. The changing table during an episode breaks the fixed-value identity. The browser and Python use different random generators.</p></details></section>
+<section id="lab-3"><h3>3. Cliff walking under exploration</h3>
+<p>Chapters <a href="/notes/reinforcement-learning/temporal-difference-learning/">11</a> · <a href="/notes/reinforcement-learning/q-learning/">12</a></p><p>The bottom edge of a four-by-twelve grid contains the start and goal with ten cliff cells between them. Each ordinary move costs one. A fall costs 100 and returns the agent to the start. Episodes are capped at 1,000 moves. Compare SARSA, Q-learning and Double Q-learning.</p><p><strong>Experiment.</strong> Average behavior returns over episodes 401–500 within each run. Separately inspect the greedy rollout at episode 500. Vary exploration and inspect a greedy path when a rollout hits its cap. Explain any reversal in method rankings.</p>
+<pre><code>python rl_labs.py 3 --epsilon 0.1 --runs 3 &gt; lab3-1.csv
+python rl_labs.py 3 --epsilon 0.02 --runs 3 &gt; lab3-2.csv</code></pre><details><summary>Reference results and interpretation</summary><p>The best safe route with exploration disabled takes 13 moves. On seeds 7–9, Q-learning’s final greedy returns were all \(-13\), yet its mean exploratory returns over the last 100 episodes were about \(-53,-42,-54\). SARSA’s corresponding training means were \(-21,-24,-43\). Its greedy policy reached the cap on two seeds. Tie-breaking, finite training and constant steps can leave a loop. A capped score is a diagnostic, not proof of convergence.</p></details></section>
+<section id="lab-4"><h3>4. DQN on a cart and pole</h3>
+<p>Chapters <a href="/notes/reinforcement-learning/function-approximation/">15</a> · <a href="/notes/reinforcement-learning/approximate-dynamic-programming/">16</a> · <a href="/notes/reinforcement-learning/deep-q-networks/">17</a> · <a href="/notes/reinforcement-learning/deep-value-methods/">18</a></p><p>The included simulator uses a frictionless cart and a uniform pole. Two pushes are available, and each step pays one. Failure occurs beyond 2.4 position units or 12 degrees. A 200-step cutoff resets the simulator but preserves the final bootstrap. A two-hidden-layer ReLU network learns with an explicit backward pass and Adam.</p><p><strong>Experiment.</strong> Change only the target-copy interval, then only the replay sampling rule. Plot mean balance time versus environment steps. Compare the final checkpoint and the variability across checkpoints. Use the same initial evaluation states within a run.</p>
+<pre><code>python rl_labs.py 4 --runs 3 &gt; lab4-1.csv
+python rl_labs.py 4 --copy 1 --runs 3 &gt; lab4-2.csv
+python rl_labs.py 4 --recent --runs 3 &gt; lab4-3.csv</code></pre><details><summary>Reference results and interpretation</summary><p>With the default interval of 100 optimizer updates, example final means over 12 starting states were \(199.25\), \(197.58\) and \(176.33\) steps for seeds 7–9. Training can vary by machine and numerical library. The recent-window version uses the last 64 transitions, so it changes temporal correlation and data age together. The evaluation horizon limits the reported score to 200.</p></details></section>
+<section id="lab-5"><h3>5. REINFORCE, actor–critic and PPO</h3>
+<p>Chapters <a href="/notes/reinforcement-learning/policy-gradient-theorem/">19</a> · <a href="/notes/reinforcement-learning/reinforce/">20</a> · <a href="/notes/reinforcement-learning/baselines-and-variance-reduction/">21</a> · <a href="/notes/reinforcement-learning/actor-critic-methods/">22</a> · <a href="/notes/reinforcement-learning/generalized-advantage-estimation/">23</a> · <a href="/notes/reinforcement-learning/trust-regions-and-ppo/">24</a></p><p>A two-step policy first chooses a branch. On the left, action zero earns one. On the right, action one earns two. Other choices pay zero. With Bernoulli probabilities \(p_0,p_1,p_2\) for action one, the exact objective is \((1-p_0)(1-p_1)+2p_0p_2\).</p><p><strong>Experiment.</strong> Derive the exact gradient at zero logits and verify it by finite differences. Compare the three algorithms at the same rollout count. Repeat with one PPO epoch in the source. Track how often a clipped sample stops contributing.</p>
+<pre><code>python rl_labs.py 5 --runs 10 &gt; lab5-1.csv
+python rl_labs.py 5 --clip 0.05 --runs 10 &gt; lab5-2.csv</code></pre><details><summary>Reference results and interpretation</summary><p>All methods start at \(0.75\). The exact initial logit derivatives are \((1/8,-1/8,1/4)\). Apply the chain rule with \(p(1-p)=1/4\). The supremum is two. PPO reuses each batch for six epochs, so matching rollout counts does not match gradient evaluations. Change one parameter at a time to attribute differences.</p></details></section>
+<section id="lab-6"><h3>6. A two-token language model and preference learning</h3>
+<p>Chapters <a href="/notes/reinforcement-learning/entropy-regularized-reinforcement-learning/">25</a> · <a href="/notes/reinforcement-learning/reward-modeling/">33</a> · <a href="/notes/reinforcement-learning/rlhf/">34</a> · <a href="/notes/reinforcement-learning/dpo-and-grpo/">35</a></p><p>For each addition prompt modulo four, a tiny conditional model emits “answer” or “result”, then a digit from 0 to 3 conditional on the first token and prompt. A table of logits represents each conditional distribution. Offline DPO sees matched pairs with the same first token. GRPO samples groups and checks the digit. It uses two clipped epochs and no reference penalty.</p><p><strong>Experiment.</strong> Run a group of size one before trying eight. Track the fraction of groups with no score variation. Explain why the first-token probabilities cancel from each DPO margin. Then deliberately replace the verifier with one rewarding the word “result” and keep the original accuracy metric.</p>
+<pre><code>python rl_labs.py 6 --group 1 &gt; lab6-1.csv
+python rl_labs.py 6 --group 8 --runs 3 &gt; lab6-2.csv
+python rl_labs.py 6 --beta 0.3 &gt; lab6-3.csv</code></pre><details><summary>Reference results and interpretation</summary><p>All initial digit probabilities are \(1/4\). With one response per prompt every centered reward is zero, so GRPO stays at \(0.25\). At group size eight, seed 7 finishes near \(0.979\) and DPO near \(0.910\). The methods use different amounts and kinds of supervision. These are exact probabilities on the 16 training prompts, so neither result measures generalization or ranks large language models.</p></details></section>
+<p class="rl-next">For the cart dynamics, see <a href="https://coneural.org/florian/papers/05_cart_pole.pdf">Florian’s derivation</a>. Compare the <a href="https://gymnasium.farama.org/environments/classic_control/cart_pole/">CartPole task description</a>. This implementation has its own evaluation protocol.</p>
+<p><a href="/notes/reinforcement-learning/">Return to the chapters</a></p></div>

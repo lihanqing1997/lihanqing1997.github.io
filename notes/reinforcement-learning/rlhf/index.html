@@ -1,0 +1,56 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "34. Reinforcement learning from human feedback"
+breadcrumb_child_label_fr: "34. Apprentissage par renforcement à partir de retours humains"
+breadcrumb_child_label_zh: "34. 基于人类反馈的强化学习"
+note_back_url: "/notes/reinforcement-learning/"
+note_prev_url: "/notes/reinforcement-learning/reward-modeling/"
+note_next_url: "/notes/reinforcement-learning/dpo-and-grpo/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 34
+---
+
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Translate autoregressive generation into an episodic decision problem and account separately for the reward model, reference policy, rollout policy and critic.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">From one response to many token decisions</h3>
+<p>In reinforcement learning from human feedback (RLHF), the policy learns from a signal based on people’s judgments. For a prompt \(x\), write a response as \(y=(y_1,\ldots,y_T)\), including the stop token when sampled. The state is the prompt and generated prefix, the action is the next token and the transition appends it. The policy probability factorizes as</p>
+<p>\[
+\pi_\theta(y\mid x)=\prod_{t=1}^T\pi_\theta(y_t\mid x,y_{&lt;t}).
+\]</p>
+<p>Use an undiscounted finite generation budget with a specified stopping rule. A reward model from <a href="/notes/reinforcement-learning/reward-modeling/">Chapter 33</a> may score only the final response. Which earlier decisions deserve credit? This is the same delayed-reward problem as the robot’s first move.</p>
+<h3 id="lesson-2">A regularized objective</h3>
+<p>Let \(q\) be a frozen reference with support on generated responses. For a fixed prompt, maximize</p>
+<p>\[
+\mathcal J(\pi)=\mathbb E_\pi r_\phi(x,Y)-\beta D_{\rm KL}(\pi(\cdot\mid x)\Vert q(\cdot\mid x)),\quad \beta&gt;0.
+\]</p>
+<p>Over a finite response space, set \(Z=\sum_y q(y\mid x)e^{r_\phi(x,y)/\beta}\). Expanding the KL to \(\pi^*(y\mid x)=q(y\mid x)e^{r_\phi(x,y)/\beta}/Z\) gives \(\mathcal J(\pi)=\beta\log Z-\beta D_{\rm KL}(\pi\Vert\pi^*)\). This is the Gibbs calculation from <a href="/notes/reinforcement-learning/entropy-regularized-reinforcement-learning/">Chapter 25</a>. The optimum is a property of unrestricted distributions. A shared neural model need not realize it at every prompt.</p>
+<p>For the two responses in <a href="/notes/reinforcement-learning/reward-modeling/">Chapter 33</a>, let the reference assign the correct one probability \(1/3\). A gap \(\log4\) at \(\beta=1\) multiplies its odds \(1/2\) by four, producing probability \(2/3\). A biased scorer would tilt the policy just as efficiently in the wrong direction.</p>
+<h3 id="lesson-3">Three policies and one critic</h3>
+<p>The <strong>reference</strong> \(q\) anchors the objective over training. The <strong>old actor</strong> \(\pi_{\rm old}\) generates the current batch. The <strong>current actor</strong> \(\pi_\theta\) changes during optimization. A <strong>critic</strong> estimates expected future regularized return from a prefix. It predicts a different quantity from the final response score.</p>
+<p>The response log ratio is a sum of token log ratios. On rollouts from the old actor, define</p>
+<p>\[
+r_t^{\rm batch}=-\beta\log\frac{\pi_{\rm old}(y_t\mid s_t)}{q(y_t\mid s_t)}+\mathbf1_{\{t=T\}}r_\phi(x,y).
+\]</p>
+<p>Its expected sum is the regularized objective at the old policy. Individual log ratios may be negative. When the policy is updated, these frozen rewards support a local policy-gradient step. They do not evaluate the new policy globally.</p>
+<section class="rl-alg"><h4>One PPO-based RLHF pipeline</h4><ol><li>Fit a supervised actor on demonstrations. Freeze a reference copy and fit a preference scorer on comparisons.</li>
+<li>Sample responses from an old actor snapshot. Save actual sampling log probabilities, token masks, values and the reference log probabilities on the same tokens.</li>
+<li>Build the regularized token rewards, compute advantages backward and exclude prompt and padding positions from the action loss.</li>
+<li>Use the current-to-old ratios for the clipped updates in <a href="/notes/reinforcement-learning/trust-regions-and-ppo/">Chapter 24</a>. Evaluate fresh responses against blinded preferences and independent task checks before refreshing rollouts.</li></ol></section>
+<h3 id="lesson-4">A check for shifted labels</h3>
+<p>With context \((x,y_1,y_2)\) the distribution after \(x\) scores \(y_1\), and the distribution after \(y_1\) scores \(y_2\). Using logits at the position already containing the answer token leaks the target. If a sampler changes the distribution by temperature or truncation, its logged probabilities and the target support must be accounted for consistently.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-34-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-34-1">Exercise 34.1.</a></strong> Two generated tokens have old probabilities \((0.4,0.5)\) and reference probabilities \((0.2,0.5)\). At \(\beta=0.1\) and final score two, find the regularized return.</p><details class="note-hint"><summary>Hint</summary><p>Add log ratios before multiplying by the penalty.</p></details><details><summary>Solution</summary><p>The ratio product is two. The return is \(2-0.1\log2\approx1.9307\). The first token contributes the whole penalty even though the reward arrives at the second.</p></details></li>
+<li id="exercise-34-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-34-2">Exercise 34.2.</a></strong> At the beginning of a PPO batch the actor equals the old actor. Must its KL to the reference vanish?</p><details class="note-hint"><summary>Hint</summary><p>Identify each denominator.</p></details><details><summary>Solution</summary><p>The current-to-old ratios all equal one. The reference can be the initial supervised policy from many iterations earlier, so its distribution can differ. Only equality with that reference forces its KL to zero.</p></details></li>
+<li id="exercise-34-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-34-3">Exercise 34.3.</a></strong> Why can a sampled log ratio be negative even though KL is nonnegative?</p><details class="note-hint"><summary>Hint</summary><p>Take a token more probable under the reference.</p></details><details><summary>Solution</summary><p>If its actor probability is \(0.1\) and reference probability is \(0.2\), the log ratio is \(-\log2\). KL averages log ratios under the actor over all outcomes and is nonnegative by Gibbs’ inequality.</p></details></li>
+<li id="exercise-34-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-34-4">Exercise 34.4.</a></strong> Why does subtracting a prompt-dependent constant from every final reward leave the ideal policy unchanged?</p><details class="note-hint"><summary>Hint</summary><p>Factor the constant out of the normalization.</p></details><details><summary>Solution</summary><p>Each unnormalized weight receives the same multiplier \(e^{-c(x)/\beta}\). The normalizer absorbs it. Predicted values shift, so a critic trained on the original rewards may need adjustment.</p></details></li>
+</ol>
+<p class="rl-next">Preferences can also enter the policy loss directly. With a verifier, several responses to one prompt can supply a different comparison signal. <a href="/notes/reinforcement-learning/dpo-and-grpo/">DPO, GRPO and verifiable rewards →</a></p>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul><li><a href="https://arxiv.org/abs/2203.02155">InstructGPT</a></li>
+<li><a href="https://arxiv.org/abs/1706.03741">Preferences</a></li></ul>
+</section>
+

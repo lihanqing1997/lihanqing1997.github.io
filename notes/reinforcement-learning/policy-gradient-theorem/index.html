@@ -1,20 +1,30 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "14. Policy gradient theorem"
-breadcrumb_child_label_fr: "14. Théorème du gradient de politique"
-breadcrumb_child_label_zh: "14. 策略梯度定理"
+breadcrumb_child_label_en: "19. Policy gradient theorem"
+breadcrumb_child_label_fr: "19. Théorème du gradient de politique"
+breadcrumb_child_label_zh: "19. 策略梯度定理"
 note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/approximate-dynamic-programming/"
-note_next_url: "/notes/reinforcement-learning/baselines-and-variance-reduction/"
+note_prev_url: "/notes/reinforcement-learning/deep-value-methods/"
+note_next_url: "/notes/reinforcement-learning/reinforce/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 14
+note_chapter: 19
 ---
 
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
 <p class="note-learning-goal"><strong>Learning goal.</strong> Derive the gradient from a finite Bellman system, then justify its trajectory representation without differentiating an undefined infinite product.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">Can we differentiate a sampled decision?</h3>
+<p>For a real-valued parameter (logit) \(\theta\), choose action one with probability \(p=\sigma(\theta)=1/(1+e^{-\theta})\) and action zero otherwise. If their mean rewards are \(5\) and \(1\), then \(J=1+4p\) and \(J'=4p(1-p)\). At \(p=1/2\) this derivative is one. A sampled action is a discrete number. What should we differentiate?</p>
+<p>Differentiate its <strong>probability</strong>. For binary \(A\), the score \(\partial_\theta\log\pi_\theta(A)=A-p\). Hence</p>
+<p>\[
+\mathbb E[(A-p)R]=p(1-p)5-(1-p)p=4p(1-p).
+\]</p>
+<div class="rl-interactive" data-model="gradient"></div>
+<p>In a trajectory, today's policy also changes tomorrow's states. The Bellman derivation below sums these downstream effects into the occupancy measure. This is what allows a local score to represent a long-run derivative.</p>
 <h3 id="a-differentiable-policy-family">A differentiable policy family</h3>
-<div class="math-statement definition" id="definition-policy-family-and-score" data-result-number="14.1">
-<p><span class="statement-title"><a class="note-permalink" href="#definition-policy-family-and-score" aria-label="Link to definition 14.1">Definition 14.1 (Policy family and score).</a></span></p>
+<div class="math-statement definition" id="definition-policy-family-and-score" data-result-number="19.1">
+<p><span class="statement-title"><a class="note-permalink" href="#definition-policy-family-and-score" aria-label="Link to definition 19.1">Definition 19.1 (Policy family and score).</a></span></p>
 <p>Keep the finite discounted MDP and a fixed initial distribution \(\rho\). Let \(\theta\in U\subset\mathbb R^p\), with \(U\) open, and let each \(\pi_\theta(a\mid s)&gt;0\) be continuously differentiable. The environment and \(\rho\) do not depend on \(\theta\). Write
 \[
  z_\theta(s,a)=\nabla_\theta\log\pi_\theta(a\mid s),\qquad
@@ -22,8 +32,8 @@ note_chapter: 14
 \]
 Here \(d_\theta\) is the normalized <em>state-action</em> occupancy. On a sufficiently small compact neighborhood of any parameter, finiteness and positivity give a uniform bound \(\|z_\theta(s,a)\|\le L\). This is a local assumption; a softmax score need not be bounded for arbitrary feature families on infinite spaces.</p>
 </div>
-<div class="math-statement theorem" id="theorem-policy-gradient" data-result-number="14.2">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-policy-gradient" aria-label="Link to theorem 14.2">Theorem 14.2 (policy gradient).</a></span>
+<div class="math-statement theorem" id="theorem-policy-gradient" data-result-number="19.2">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-policy-gradient" aria-label="Link to theorem 19.2">Theorem 19.2 (policy gradient).</a></span>
 \[
  \nabla J(\theta)=\frac1{1-\gamma}
    \sum_{s,a}d_\theta(s,a)z_\theta(s,a)Q_\theta(s,a).
@@ -104,9 +114,11 @@ The conditional-return limit is valid in \(L^1\), since its tail is bounded by \
 \(Q_\theta(s,a)=r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V_\theta(s')\).
 Differentiating the finite Bellman system by the chain rule gives
 \[
- g(s)=D_\theta\mu_\theta(s)^\top
-       \nabla_a Q_\theta(s,a)\big|_{a=\mu_\theta(s)},\qquad
+\begin{gathered}
+g(s)=D_\theta\mu_\theta(s)^\top
+       \nabla_a Q_\theta(s,a)\big|_{a=\mu_\theta(s)},\\
  \partial_jV_\theta(s)=g_j(s)+\gamma\sum_{s'}P_{\mu_\theta}(s,s')\partial_jV_\theta(s').
+\end{gathered}
 \]
 In vector form, \((I-\gamma P_{\mu_\theta})\partial_jV_\theta=g_j\).
 Multiplication by the same resolvent therefore proves
@@ -114,8 +126,8 @@ Multiplication by the same resolvent therefore proves
  \nabla J(\theta)=\frac1{1-\gamma}\mathbb E_{s\sim d_{\rho,S}^{\mu_\theta}}[g(s)].
 \]
 Infinite state spaces require additional differentiability and domination hypotheses; this finite-state derivation does not supply them.</p>
-<div class="math-statement example" id="example-one-state-softmax" data-result-number="14.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-one-state-softmax" aria-label="Link to worked example 14.3">Worked example 14.3 (one-state softmax).</a></span>
+<div class="math-statement example" id="example-one-state-softmax" data-result-number="19.3">
+<p><span class="statement-title"><a class="note-permalink" href="#example-one-state-softmax" aria-label="Link to worked example 19.3">Worked example 19.3 (one-state softmax).</a></span>
 Actions have rewards \(0,1\), both return to the same state, and \(p=\pi_\theta(1)=1/(1+e^{-\theta})\). Then
 \[
  J=\frac p{1-\gamma},\quad z(1)=1-p,\quad z(0)=-p,\quad F=p(1-p).
@@ -130,10 +142,13 @@ The natural-gradient direction is \(1/(1-\gamma)\), although the ordinary gradie
 </div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-14-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-1">Exercise 14.1.</a></strong> Show that any state baseline \(b(s)\) can replace \(Q\) by \(Q-b\) in the theorem.</p><details class="note-hint"><summary>Hint</summary><p>Condition on the state and differentiate the normalization of its action probabilities.</p></details><details><summary>Solution</summary><p>\(\sum_a\pi(a\mid s)z(s,a)b(s)=b(s)\nabla\sum_a\pi(a\mid s)=0\) at every state. On the finite state space any finite baseline is integrable.</p></details></li>
-<li id="exercise-14-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-2">Exercise 14.2.</a></strong> Bound the gradient error caused by truncating at horizon \(H\).</p><details class="note-hint"><summary>Hint</summary><p>Bound the omitted double sum and evaluate the tail of a geometrically weighted arithmetic sequence.</p></details><details><summary>Solution</summary><p>The proof gives \[\|\nabla J-\nabla J_H\|\le LR_{\max}\gamma^H\left[\frac{H+1}{1-\gamma}+\frac{\gamma}{(1-\gamma)^2}\right].\] Obtain the sum by writing \(t=H+j\) and using \(\sum_jj\gamma^j=\gamma/(1-\gamma)^2\).</p></details></li>
+<li id="exercise-19-1"><span id="exercise-14-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-1">Exercise 19.1.</a></strong> Show that any state baseline \(b(s)\) can replace \(Q\) by \(Q-b\) in the theorem.</p><details class="note-hint"><summary>Hint</summary><p>Condition on the state and differentiate the normalization of its action probabilities.</p></details><details><summary>Solution</summary><p>\(\sum_a\pi(a\mid s)z(s,a)b(s)=b(s)\nabla\sum_a\pi(a\mid s)=0\) at every state. On the finite state space any finite baseline is integrable.</p></details></li>
+<li id="exercise-19-2"><span id="exercise-14-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-2">Exercise 19.2.</a></strong> Bound the gradient error caused by truncating at horizon \(H\).</p><details class="note-hint"><summary>Hint</summary><p>Bound the omitted double sum and evaluate the tail of a geometrically weighted arithmetic sequence.</p></details><details><summary>Solution</summary><p>The proof gives \[\|\nabla J-\nabla J_H\|\le LR_{\max}\gamma^H\left[\frac{H+1}{1-\gamma}+\frac{\gamma}{(1-\gamma)^2}\right].\] Obtain the sum by writing \(t=H+j\) and using \(\sum_jj\gamma^j=\gamma/(1-\gamma)^2\).</p></details></li>
+<li id="exercise-19-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-3">Exercise 19.3.</a></strong> What is the derivative at \(p=0.99\)? Does this imply that the two rewards are close?</p><details class="note-hint"><summary>Hint</summary><p>Keep the difference of means separate from the logistic derivative.</p></details><details><summary>Solution</summary><p>The derivative is \(4(0.99)(0.01)=0.0396\). The mean gap is still four. A saturated parameterization can produce a small gradient despite a large gap.</p></details></li>
+<li id="exercise-19-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-4">Exercise 19.4.</a></strong> Why can an action-independent constant be added to both rewards without changing the derivative here?</p><details class="note-hint"><summary>Hint</summary><p>Average the score over the two actions.</p></details><details><summary>Solution</summary><p>The added term is \(c\mathbb E(A-p)=c(p-p)=0\). Equivalently, adding \(c\) to \(J\) leaves its derivative unchanged in this one-step problem.</p></details></li>
 </ol>
-
+<p class="rl-next">The theorem uses unknown action values. A completed trajectory can estimate them without fitting a critic. <a href="/notes/reinforcement-learning/reinforce/">REINFORCE and Monte Carlo policy gradients →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
 <p><a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>. The finite-state matrix proof and the uniform derivative-tail argument above are self-contained given elementary multivariable calculus and the earlier occupancy identities.</p>
 </section>
+<script src="/notes/reinforcement-learning/explore.js" defer></script>

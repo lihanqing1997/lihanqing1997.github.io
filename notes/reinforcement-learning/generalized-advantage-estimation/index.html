@@ -1,0 +1,49 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "23. Generalized advantage estimation"
+breadcrumb_child_label_fr: "23. Estimation généralisée de l’avantage"
+breadcrumb_child_label_zh: "23. 广义优势估计"
+note_back_url: "/notes/reinforcement-learning/"
+note_prev_url: "/notes/reinforcement-learning/actor-critic-methods/"
+note_next_url: "/notes/reinforcement-learning/trust-regions-and-ppo/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 23
+---
+
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Derive generalized advantage estimation (GAE) and implement a reverse pass that handles termination, truncation and batch boundaries.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">One critic, many possible horizons</h3>
+<p>An actor wants \(Q^\pi(s,a)-V^\pi(s)\). Given a frozen critic \(v\), subtract its current prediction from an \(n\)-step return to obtain</p>
+<p>\[
+A_t^{(n)}=\sum_{j=0}^{n-1}\gamma^jR_{t+j+1}+\gamma^n v(S_{t+n})-v(S_t).
+\]</p>
+<p>Write \(\delta_t=R_{t+1}+\gamma v(S_{t+1})-v(S_t)\), with zero continuation on termination. Expanding the sum \(\sum_{j=0}^{n-1}\gamma^j\delta_{t+j}\) cancels every intermediate value and gives \(A_t^{(n)}\).</p>
+<h3 id="lesson-2">Mix horizons without computing each one</h3>
+<p>With \(K\) available steps, give \(n&lt;K\) weight \((1-\lambda)\lambda^{n-1}\) and the last horizon weight \(\lambda^{K-1}\). Residual \(j\) appears in all horizons \(n&gt;j\), whose total weight is \(\lambda^j\). Hence</p>
+<p>\[
+\widehat A_t=\sum_{j=0}^{K-1}(\gamma\lambda)^j\delta_{t+j}=\delta_t+\gamma\lambda\widehat A_{t+1}.
+\]</p>
+<p>The last equality assumes the following residual belongs to the same available trajectory. This is the trace identity from <a href="/notes/reinforcement-learning/eligibility-traces-and-td-lambda/">Chapter 13</a> used to estimate an actor’s advantage. At \(\lambda=0\) we have a one-step TD error. At \(\lambda=1\) we have the observed return minus the baseline, with a final bootstrap if the path was cut short.</p>
+<h3 id="lesson-3">Two masks with different jobs</h3>
+<p>Let \(b_t=0\) at genuine termination and one otherwise. Let \(c_t=1\) only when the following residual is available in the same episode. At a time-limit cutoff of a continuing task \(b_t=1\) and \(c_t=0\). Use the final observation before the reset.</p>
+<section class="rl-alg"><h4>Reverse pass for each environment stream</h4><ol><li>Save old values, rewards, final observations and both masks. Initialize \(a=0\) at the batch end.</li>
+<li>For decreasing \(t\), set \(\delta=R_{t+1}+\gamma b_t v(S_{t+1})-v(S_t)\) and \(a\gets\delta+\gamma\lambda c_t a\).</li>
+<li>Store \(\widehat A_t=a\) and the critic target \(a+v(S_t)\). Detach these quantities before the actor and critic fits.</li></ol></section>
+<p>For rewards \((0,6)\), old values \((2,4)\), true termination, \(\gamma=0.9\) and \(\lambda=0.5\), the residuals are \((1.6,2)\). Working backward gives advantages \((2.5,2)\) and targets \((4.5,6)\). Changing a reward in the next episode must leave both pairs unchanged.</p>
+<h3 id="lesson-4">Where can bias enter?</h3>
+<p>Write \(v=V^\pi+e\). Relative to the exact-critic \(n\)-step expression the change is \(\gamma^ne(S_{t+n})-e(S_t)\). The current error is a state baseline. The future error can be correlated with the first action. A longer horizon discounts that term but introduces more realized rewards. No universal ordering of variances follows from the identity.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-23-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-23-1">Exercise 23.1.</a></strong> For residuals \((1,-2,3)\) and \(\gamma\lambda=0.5\) compute every advantage.</p><details class="note-hint"><summary>Hint</summary><p>Work from the last index.</p></details><details><summary>Solution</summary><p>The last is \(3\), then \(-2+1.5=-0.5\), then \(1-0.25=0.75\). The first also equals \(1-1+0.75\) by direct summation.</p></details></li>
+<li id="exercise-23-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-23-2">Exercise 23.2.</a></strong> A rollout stops with reward \(1\), current value \(3\), next value \(5\) and \(\gamma=0.9\). Compare truncation and termination.</p><details class="note-hint"><summary>Hint</summary><p>The trace stops in either case.</p></details><details><summary>Solution</summary><p>For truncation the last advantage is \(1+4.5-3=2.5\). For termination it is \(1-3=-2\). The target difference is \(4.5\).</p></details></li>
+<li id="exercise-23-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-23-3">Exercise 23.3.</a></strong> Prove the finite mixture weights sum to one, including \(\lambda=1\).</p><details class="note-hint"><summary>Hint</summary><p>Use a telescoping difference.</p></details><details><summary>Solution</summary><p>Sum \(\lambda^{n-1}-\lambda^n\) through \(K-1\) to get \(1-\lambda^{K-1}\). The final weight supplies the rest. At one all mass is on the last horizon.</p></details></li>
+<li id="exercise-23-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-23-4">Exercise 23.4.</a></strong> If \(\|e\|_\infty\le B\), bound the successor-error contribution for the infinite geometric mixture at \(\lambda&lt;1\).</p><details class="note-hint"><summary>Hint</summary><p>Sum the weighted powers of \(\gamma\).</p></details><details><summary>Solution</summary><p>The absolute contribution is bounded by \(B(1-\lambda)\sum_{n\ge1}\lambda^{n-1}\gamma^n=B\gamma(1-\lambda)/(1-\gamma\lambda)\). The baseline error is separate and need not shrink.</p></details></li>
+</ol>
+<p class="rl-next">Once advantages are estimated, how many updates can we take before the data describe the wrong policy? <a href="/notes/reinforcement-learning/trust-regions-and-ppo/">Natural gradients, TRPO and PPO →</a></p>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul><li><a href="https://arxiv.org/abs/1506.02438">GAE</a></li></ul>
+</section>
+

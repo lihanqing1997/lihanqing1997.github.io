@@ -1,0 +1,39 @@
+/* Scoped to the reinforcement learning notes. */
+.rl-jump,.rl-guide nav,.rl-key {display:flex;flex-wrap:wrap;gap:.45em 1.2em;align-items:baseline}
+.rl-jump,.rl-key,.rl-guide nav {font-size:.92em}
+.rl-jump {margin:.55em 0 1.2em}
+.rl-guide {line-height:1.48;max-width:640px}
+.rl-guide p {margin:.6em 0}
+.rl-guide details,.rl-labs details {margin:.8em 0}
+.rl-guide summary,.rl-labs summary {cursor:pointer;color:#173f72}
+.rl-guide nav {margin:.85em 0}
+.rl-guide .rl-path {display:inline-block;margin:.2em 1em .15em 0}
+.rl-guide .rl-path a {white-space:nowrap}
+.rl-alg {border-block:1px solid #ccdadb;margin:1.25em 0;padding:.1em .9em .35em;background:#f7faf9}
+.rl-alg h4 {color:#164845;margin:.55em 0}
+.rl-alg ol {padding-left:1.35em;margin:.6em 0}
+.rl-next {margin:1.3em 0 .8em;border-left:3px solid #397773;padding:.35em .9em;line-height:1.55}
+.rl-interactive:empty {display:none}
+.rl-interactive {clear:both;max-width:740px;margin:1.55em auto;padding:1em 1.15em;border:1px solid #bccfd6;background:#fcfdfc;color:#202c37;line-height:1.45}
+.rl-interactive h4 {margin:0 0 .35em;font-size:1.12em;color:#173f60}
+.rl-interactive p {margin:.4em 0}
+.rl-chart {max-width:610px;margin:.65em auto .35em}
+.rl-chart svg {width:100%;height:auto;display:block;overflow:visible}
+.rl-chart text {font-family:inherit;font-size:16px;fill:#344a59;font-variant-numeric:tabular-nums}
+.rl-controls {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr));gap:.5em 1.6em;margin:.8em 0}
+.rl-controls input {accent-color:#126761;display:block;width:100%;margin:.45em 0;min-height:24px;cursor:pointer}
+.rl-controls label {display:block;font-size:.95em}
+.rl-controls output {float:right;padding-left:.5em;color:#155452;font-weight:bold;font-variant-numeric:tabular-nums}
+.rl-key span {display:inline-flex;gap:.4em;align-items:center}
+.rl-key i {width:1.4em;border-top:3px solid currentColor}
+.rl-interactive .rl-read {display:block;min-height:2.9em;padding-top:.55em;border-top:1px solid #d5e1df;font-variant-numeric:tabular-nums}
+.rl-interactive button {cursor:pointer;font:inherit;font-size:.86em;border:1px solid #a7bfbd;color:#155452;padding:.24em .75em;background:white;margin:.4em .6em 0 0}
+.rl-interactive button:hover {background:#e9f3f1}
+.rl-interactive :focus-visible {outline:2px solid #805518;outline-offset:3px}
+.rl-labs section {border-top:1px solid #c7d4db;margin-top:1.7em}
+.rl-labs code {overflow-wrap:anywhere}
+@media(max-width:540px){.rl-interactive {padding:.65em .7em}.rl-chart text {font-size:19px}.rl-controls {gap:.12em}.rl-controls input {margin:.25em 0}.rl-interactive .rl-read {min-height:0}.rl-jump {gap:.3em .85em}}
+@media print {.rl-controls,.rl-interactive button,.rl-jump {display:none}.rl-interactive {break-inside:avoid}}
+
+.note-page mjx-container[jax="CHTML"]:not([display="true"]) {max-width:100%;vertical-align:baseline}
+@media(max-width:620px){.note-page mjx-container[jax="CHTML"]:not([display="true"]) {display:inline-block;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:.18em 0}.note-page .rl-alg {padding-inline:.6em}.note-page {overflow-wrap:break-word}}

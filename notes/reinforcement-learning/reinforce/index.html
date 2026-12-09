@@ -1,0 +1,50 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "20. REINFORCE and Monte Carlo policy gradients"
+breadcrumb_child_label_fr: "20. REINFORCE et gradients de politique par Monte-Carlo"
+breadcrumb_child_label_zh: "20. REINFORCE 与蒙特卡洛策略梯度"
+note_back_url: "/notes/reinforcement-learning/"
+note_prev_url: "/notes/reinforcement-learning/policy-gradient-theorem/"
+note_next_url: "/notes/reinforcement-learning/baselines-and-variance-reduction/"
+note_template: unified-v1
+note_kind: chapter
+note_chapter: 20
+---
+
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<p class="note-learning-goal"><strong>Learning goal.</strong> Derive REINFORCE from the trajectory likelihood, compute an update by hand and test it against an exact gradient.</p>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
+<h3 id="lesson-1">Which decisions deserve credit?</h3>
+<p>A robot chooses a route and later decides whether to accept a delivery. Its acceptance decision cannot change fuel already spent. A gradient estimator that credits every decision with the full return assigns that cost to the acceptance decision anyway. Removing the irrelevant term preserves the mean.</p>
+<h3 id="lesson-2">Differentiate a finite rollout</h3>
+<p>For horizon \(H\), let \(\tau\) be a trajectory, \(p_\theta\) its probability under a parameterized policy and \(G_0\) its discounted return. Assume finite spaces, positive differentiable action probabilities and fixed environment and initial laws. Only the policy factors in the trajectory likelihood depend on \(\theta\). Write \(z_t=\nabla_\theta\log\pi_\theta(A_t\mid S_t)\).</p>
+<p>\[
+\nabla J=\sum_\tau G_0(\tau)\nabla p_\theta(\tau)=\mathbb E_\theta\left[G_0\sum_{t=0}^{H-1}z_t\right].
+\]</p>
+<p>For general rewards replace the sum by integration under the corresponding domination conditions. Conditional on the history before \(A_t\), the score has mean zero by differentiating the sum of action probabilities. Earlier rewards are measurable there, so their product with \(z_t\) averages to zero. The remaining terms are</p>
+<p>\[
+\nabla J=\mathbb E_\theta\sum_{t=0}^{H-1}\gamma^t z_tG_t,\qquad G_t=\sum_{k=t}^{H-1}\gamma^{k-t}R_{k+1}.
+\]</p>
+<p>The outer \(\gamma^t\) puts the return back on the initial clock. Dropping it generally changes the expected update for a discounted start-state objective.</p>
+<h3 id="lesson-3">Follow a two-action episode</h3>
+<p>Use a shared Bernoulli logit at both times with \(p=0.5\). Suppose the sampled actions are \((1,0)\), rewards \((2,4)\) and \(\gamma=0.5\). The scores are \((0.5,-0.5)\) and the returns are \((4,4)\). The gradient sample is \(0.5(4)+0.5(-0.5)(4)=1\). The full-return sample is \(4(0.5-0.5)=0\). The estimators agree in expectation while individual samples differ.</p>
+<section class="rl-alg"><h4>REINFORCE with a batch of episodes</h4><ol><li>Collect independent trajectories from the same frozen actor. Save each state and sampled action.</li>
+<li>Accumulate returns backward, resetting at episode boundaries. Treat returns as constants during differentiation.</li>
+<li>For each episode sum \(-\gamma^tG_t\log\pi_\theta(A_t\mid S_t)\). Average those sums over episodes and minimize the result.</li>
+<li>Sample a fresh batch under the updated actor. Compare with a finite-difference derivative on a tiny model with known expected return.</li></ol></section>
+<h3 id="lesson-4">Which denominator?</h3>
+<p>If trajectory lengths vary, averaging per trajectory after dividing each sum by its own length downweights long episodes. Dividing the total by the pooled number of decisions also produces a random denominator. For an expectation of episode sums, the direct Monte Carlo denominator is the number of episodes. Estimate uncertainty using independent episode contributions.</p>
+
+<h3 id="exercises">Exercises</h3>
+<ol class="note-exercises">
+<li id="exercise-20-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-20-1">Exercise 20.1.</a></strong> When \(p=1/4\), the two deterministic rewards are \(5\) and \(1\). What are the possible gradient samples and their mean?</p><details class="note-hint"><summary>Hint</summary><p>Use the score \(A-p\).</p></details><details><summary>Solution</summary><p>The samples are \((3/4)5=3.75\) and \(-1/4\). Their weighted mean is \((1/4)3.75-(3/4)0.25=0.75\), matching \(4p(1-p)\).</p></details></li>
+<li id="exercise-20-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-20-2">Exercise 20.2.</a></strong> For the displayed two-step path, recompute the sample after omitting the outer discount.</p><details class="note-hint"><summary>Hint</summary><p>Hold both returns fixed.</p></details><details><summary>Solution</summary><p>The altered sum is \(0.5(4)-0.5(4)=0\). The second decision receives twice its intended weight. In general its expected contribution need not vanish.</p></details></li>
+<li id="exercise-20-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-20-3">Exercise 20.3.</a></strong> Why does drawing the largest-probability action at every step spoil the argument?</p><details class="note-hint"><summary>Hint</summary><p>Check the conditional score mean under the actual sampler.</p></details><details><summary>Solution</summary><p>With \(p=0.7\), always choosing one yields a score of \(0.3\) every time. It no longer averages to zero. An action with positive target probability is never sampled, so even ordinary importance weighting cannot recover its contribution.</p></details></li>
+<li id="exercise-20-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-20-4">Exercise 20.4.</a></strong> Suppose a random reward \(U\) arrives before an independent fair Bernoulli action. How much variance does the term \(U(A-1/2)\) have when \(\mathbb E U^2=16\)?</p><details class="note-hint"><summary>Hint</summary><p>Use independence and the zero mean of the score.</p></details><details><summary>Solution</summary><p>Its mean is zero and its second moment is \(16(1/4)=4\). Removing it deletes a zero-mean term with positive variance. The total variance change also depends on covariance with the retained terms.</p></details></li>
+</ol>
+<p class="rl-next">Returns can fluctuate even when the action has little effect. A baseline can remove part of that fluctuation. <a href="/notes/reinforcement-learning/baselines-and-variance-reduction/">Baselines and variance reduction →</a></p>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
+<ul><li><a href="https://link.springer.com/article/10.1007/BF00992696">Williams, Simple statistical gradient-following algorithms for connectionist reinforcement learning</a></li>
+<li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Reinforcement Learning: An Introduction, second edition</a></li></ul>
+</section>
+
