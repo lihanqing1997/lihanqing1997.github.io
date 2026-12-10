@@ -12,10 +12,10 @@ note_chapter: 22
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Connect critic error to actor bias, derive compatible features, and distinguish a local policy surrogate from a global improvement guarantee.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Track how one observed reward updates both an actor and a critic, and determine which errors in the critic can change the actor’s mean update.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">What does the critic tell the actor?</h3>
-<p>An actor chooses an action. A critic predicts what usually happens from this state. Suppose the reward is \(1\), the next value estimate is \(4\), the current estimate is \(3\) and \(\gamma=0.9\). The surprise is \(1+0.9(4)-3=1.6\). If the sampled action has Bernoulli score \(0.3\), its contribution before occupancy weighting is \(0.48\).</p>
+<p>At an intersection the <strong>actor</strong> chooses a turn. The <strong>critic</strong> predicts a return of \(3\) from that intersection. After the turn the robot earns \(1\) and reaches a state the critic values at \(4\). With \(\gamma=0.9\), the new evidence is worth \(1+0.9(4)=4.6\), or \(1.6\) more than predicted. The critic uses this difference to raise its estimate at the intersection. The actor uses the same difference to make the sampled turn more likely. If the turn’s logit score is \(+0.3\), its contribution in that parameter direction is \(1.6(0.3)=0.48\) before time weighting.</p>
 <p>With the exact value function, conditioning this TD error on the state and action gives \(Q^\pi(s,a)-V^\pi(s)\). Error in the current state baseline cancels in the mean score product. Error at a successor can depend on the action and survive that averaging.</p>
 <section class="rl-alg"><h4>An episodic one-step actor–critic update</h4><ol><li>Freeze the current actor and critic for a rollout. Initialize the time weight at one.</li>
 <li>Compute each masked one-step error using the frozen critic. Accumulate the actor direction \(\gamma^t\delta_t\nabla\log\pi_\theta(A_t\mid S_t)\), treating the error as fixed.</li>
@@ -35,6 +35,7 @@ Equivalently one can weight all trajectory terms by \(\gamma^t\). A continuing-c
 \]
 Indeed, \(\mathbb E[\delta^{\widetilde V}\mid s,a]=A^\pi(s,a)+\gamma Pe(s,a)-e(s)\), and \(\sum_a\pi(a\mid s)z(s,a)e(s)=0\). Hence the bias norm is at most \(\gamma L\|e\|_\infty/(1-\gamma)\) when \(\|z\|\le L\). Training and evaluation on a dependent sample require conditioning on the full history; this fixed-critic identity cannot silently treat a fitted random critic as independent.</p>
 <h3 id="compatible-function-approximation">Compatible function approximation</h3>
+<p>How accurate must the critic be for the actor to move in the correct direction <em>on average</em>? Only the part of its prediction error correlated with the policy score can alter that direction. Using the score components themselves as regression features makes the least-squares residual orthogonal to each score. This explains the word “compatible” and the choice of features in the proposition.</p>
 <div class="math-statement proposition" id="proposition-compatible-least-squares" data-result-number="22.1">
 <p><span class="statement-title"><a class="note-permalink" href="#proposition-compatible-least-squares" aria-label="Link to proposition 22.1">Proposition 22.1 (compatible least squares).</a></span>
 Fix \(\theta\), let \(F=\mathbb E_d[zz^\top]\), and choose any minimizer \(w\) of
@@ -56,6 +57,7 @@ Its normal equation is \(Fw=\mathbb E_d[z(Q^\pi-b)]\). The baseline term is zero
 </div>
 
 <h3 id="two-time-scales-what-must-be-established">Two time scales: what must be established</h3>
+<p>If the actor changes its rule faster than the critic can evaluate it, a value prediction may describe a policy the robot has already abandoned. The idea is to let the critic make sizeable progress while the actor moves only a little. The ratio of their step sizes below formalizes this idea. Proving that the critic actually tracks the moving solution also requires stability and assumptions on the data.</p>
 <p>A typical recursion has a critic step \(\beta_n\) and a slower actor step \(\alpha_n\):
 \[
  w_{n+1}=w_n+\beta_n\{h(w_n,\theta_n)+M_{n+1}\},\qquad
@@ -73,6 +75,7 @@ For example, \(\beta_n=n^{-0.6}\), \(\alpha_n=n^{-0.9}\) satisfy them. These con
 \]
 This is the precise reduction to the limiting actor field. It does not identify that field with \(\nabla J_\rho\) unless the critic and sampling identities above also hold. Nor does convergence to stationary points imply global optimality for arbitrary neural policies. We use the general tracking theorem as a sourced input, rather than omit its stability hypotheses in a purported short proof.</p>
 <h3 id="a-quantitative-policy-surrogate-bound">A quantitative policy-surrogate bound</h3>
+<p>We have trips from the current policy \(\pi\) and want to predict the gain from a proposed policy \(\pi'\). Reweight the actions at the states in those trips and average the estimated gains. This is a computable approximation, or <em>surrogate</em>, if we know the old-policy advantages. Its missing ingredient is the new frequency of visiting each state. The bound measures the error caused by retaining the old frequencies.</p>
 <p>For two stationary policies define \(d=d_{\rho,S}^\pi\), \(d'=d_{\rho,S}^{\pi'}\),
 \(f(s)=\sum_a\pi'(a\mid s)A^\pi(s,a)\), and
 \[

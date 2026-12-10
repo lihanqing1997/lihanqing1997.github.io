@@ -12,16 +12,20 @@ note_chapter: 15
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish three approximation targets, prove on-policy stability, and derive the correct off-policy gradient-TD moments.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Find out what TD learns when several states share parameters, and how the answer changes when the data come from a different policy.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/deep-q-networks/">Core continues at 17</a></nav>
 <h3 id="lesson-1">When two states share a prediction</h3>
-<p>Imagine compressing a table with values \((0,10)\) into a single constant \(w\). Under state weights \((0.9,0.1)\) the squared-error minimizer is \(1\). Under uniform weights it is \(5\). The data distribution has become part of the definition of a good approximation.</p>
+<p>Suppose memory allows just one number \(w\) for two locations. Their true values are \(0\) at the depot and \(10\) at the destination. If 90% of predictions are for the depot, the mean squared error is \(0.9w^2+0.1(w-10)^2\). Setting its derivative \(2w-2\) to zero gives \(w=1\). If both locations are equally frequent, the best compromise is \(5\). Before asking how to fit a shared value, specify where its errors will be measured.</p>
 <p>For linear predictions \(V_w(s)=\phi(s)^\top w\), a TD step is \(w\gets w+\alpha\delta_t\phi(S_t)\). The change at another state \(u\) is \(\alpha\delta_t\phi(u)^\top\phi(S_t)\). One-hot orthogonal features recover the table. Similar features share information, including errors.</p>
-<section class="rl-alg"><h4>Linear TD prediction</h4><ol><li>Fix a feature map, policy and starting weights. For each on-policy transition use zero next features at termination.</li>
-<li>Compute \(\delta=r+\gamma\phi(s')^\top w-\phi(s)^\top w\) using the old weights.</li>
-<li>Update in the direction \(\delta\phi(s)\). For a batch comparison, accumulate the products \(\phi(s)(\phi(s)-\gamma\phi(s'))^\top\) and \(\phi(s)r\) and solve the resulting moment equation if nonsingular.</li></ol></section>
+<section class="rl-alg"><h4>Updating shared value predictions from a single move</h4>
+<ol>
+<li>Choose a feature vector \(\phi(s)\) describing each state and weights \(w\). Follow the policy being evaluated and record \(s,r,s'\). Compute today’s and tomorrow’s predictions with the <em>same</em> old weights. Use the zero vector for \(\phi(s')\) if the move ends the episode, so both the online and batch calculations give it zero continuation.</li>
+<li>Their one-step discrepancy is \(\delta=r+\gamma\phi(s')^\top w-\phi(s)^\top w\). Adjust the weights by \(w\gets w+\alpha\delta\phi(s)\). This moves the prediction in the direction indicated by the observed reward and continuation.</li>
+<li>For the batch version, save \(\phi(s)(\phi(s)-\gamma\phi(s'))^\top\) and \(\phi(s)r\) for each move. Average the two sets of quantities to get \(\widehat A\) and \(\widehat b\). Solve \(\widehat A w=\widehat b\) when it is nonsingular. The derivation below shows why these are the products to average.</li>
+</ol></section>
 <p>The instrument in that equation is the current feature vector. Multiplying the residual by the noisy feature difference instead gives a different moment. This is why the projection geometry matters.</p>
 <h3 id="projection-geometry">Projection geometry</h3>
+<p>Think of \(\Pi_D\) as a weighted regression fit. Given a target for every state, it returns the closest table our features can represent. There are now three different questions. Which table best fits the <em>true values</em>? Which table reproduces itself after a Bellman update followed by regression? Which table has the smallest raw discrepancy from its own Bellman update? These questions give the three expressions below. Ordinary linear TD aims at the second.</p>
 <p>Let \(\Phi\in\mathbb R^{|\mathsf S|\times d}\) have full column rank, with row \(\phi(s)^\top\). Let \(D=\operatorname{diag}(d(s))\), where \(d(s)&gt;0\), and write
 \[
 \langle u,v\rangle_D=u^\top Dv,\quad C=\Phi^\top D\Phi\succ0,\quad
@@ -82,6 +86,7 @@ Therefore \((1-\gamma^2)\|e\|_D^2\le\|b_0\|_D^2\). Taking square roots proves th
 </div>
 
 <h3 id="least-squares-td-and-consistency">Least-squares TD and consistency</h3>
+<p>What can we compute from one observed move \(s\to s'\)? Its TD error is \(r-(\phi(s)-\gamma\phi(s'))^\top w\). At the population TD solution its product with the current feature vector averages to zero. Summing those products over recorded moves gives a linear system for \(w\). This is how least-squares TD (LSTD) estimates the projected fixed point from data.</p>
 <p>For transitions generated under \(\pi\) with stationary state marginal \(d\), set
 \[
 \widehat A_n=\frac1n\sum_{t=1}^n\phi_t(\phi_t-\gamma\phi'_t)^\top,\qquad
@@ -152,6 +157,7 @@ For one on-policy Markov trajectory, the tuple is not independent of \(w_n\), so
 </div>
 
 <h3 id="off-policy-correction-and-gradient-td">Off-policy correction and gradient TD</h3>
+<p>Suppose the behavior rule picks an action on half its visits to \(s\), while the target rule always picks it. Give that action’s sampled contribution weight \(1/(1/2)=2\) and the alternative weight zero. This changes the action average at \(s\) to the target-policy average. States are still sampled with the behavior frequencies \(d_\mu\), which explains why those weights appear in the matrices below.</p>
 <p>Let behavior \(\mu\) generate states with positive distribution \(d_\mu\), and assume \(\mu(a\mid s)&gt;0\) whenever \(\pi(a\mid s)&gt;0\). Define \(\rho_t=\pi(A_t\mid S_t)/\mu(A_t\mid S_t)\), \(D_\mu=\operatorname{diag}(d_\mu)\), and the ordinary TD error \(\delta_t=R_{t+1}+\gamma{\phi'_t}^\top w-\phi_t^\top w\). The target moments are
 \[
 \begin{gathered}
@@ -176,6 +182,7 @@ h_{t+1}=h_t+\beta_t[\rho_t\delta_t-\phi_t^\top h_t]\phi_t,\qquad
 w_{t+1}=w_t+\alpha_t\rho_t(\phi_t-\gamma\phi'_t)(\phi_t^\top h_t).
 \]
 For fixed \(w,h\) and a fresh tuple, their mean increments are \(b-Aw-Ch\) and \(A^\top h\). At \(h=C^{-1}(b-Aw)\), the latter equals minus half the MSPBE gradient. These identities explain the algorithm; convergence of coupled recursions further requires step-size, sampling, rank, and stability assumptions.</p>
+<p>The auxiliary vector \(h\) estimates \(C^{-1}(b-Aw)\), the projected Bellman error in feature coordinates. For fixed \(w\), its mean update stops where \(Ch=b-Aw\). The main update then uses \(A^\top h\), which points down the gradient of the squared error above. This division of work explains why both vectors appear in the algorithm.</p>
 <div class="math-statement example" id="example-three-different-approximations" data-result-number="15.4">
 <p><span class="statement-title"><a class="note-permalink" href="#example-three-different-approximations" aria-label="Link to worked example 15.4">Worked example 15.4 (three different approximations).</a></span>
 Take \(P_\pi=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\), \(d=(1/2,1/2)\), \(\gamma=1/2\), \(r=(0,1)^\top\), and \(\Phi=(1,0)^\top\). Solving Bellman gives \(V^\pi=(2/3,4/3)^\top\). The best projection is \((2/3,0)^\top\). But

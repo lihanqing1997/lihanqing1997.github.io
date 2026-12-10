@@ -12,14 +12,15 @@ note_chapter: 31
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Prove a concrete impossibility without coverage and a policy-selection guarantee from simultaneous pessimistic bounds.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Use logged data to choose a policy with a defensible lower bound on return, and identify a choice the log can never settle.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">Why the largest fitted value is suspicious</h3>
-<p>An offline learner estimates two actions at \(0.70\) and \(0.85\) with uncertainty radii \(0.03\) and \(0.40\). Ranking lower bounds gives \(0.67\) versus \(0.45\). The choice reverses because the second estimate is compatible with much worse performance. A guarantee after selection requires a bound that survives comparison across actions or policies.</p>
+<p>The dispatcher must choose a rule using only past records. One action has estimated return \(0.70\) with uncertainty radius \(0.03\). Another looks better at \(0.85\), but its radius is \(0.40\). If the two intervals are jointly valid, the lower limits are \(0.70-0.03=0.67\) for the first action and \(0.85-0.40=0.45\) for the second. Choosing the larger <em>lower</em> bound favors the first action. This is the idea of pessimism when the dispatcher cannot run another trial.</p>
 <section class="rl-alg"><h4>Pessimistic policy selection in a finite class</h4><ol><li>Specify the candidate policies before using the evaluation data, or reserve an independent evaluation split.</li>
 <li>Build lower bounds simultaneously, for example by assigning failure probability \(\delta/M\) to each of \(M\) policies. Exclude candidates without the coverage required by the bound.</li>
 <li>Choose the largest lower bound and report its radius and comparator. If no candidate is covered, state what additional data would be needed.</li></ol></section>
 <h3 id="lesson-2">A practical penalty on unsupported actions</h3>
+<p>Imagine the log chose the side road on only one trip in ten, yet a fitted Q-table now assigns it a very high value. A greedy policy could send everyone there on the strength of that one prediction. Conservative Q-learning adds a training penalty. When the value table gives an action more weight through its softmax than the data gave it through actual choices, the penalty pushes its value down. The derivative below shows the size and sign of this adjustment.</p>
 <p>A discrete-action conservative Q-learning penalty adds a multiple of \(\mathbb E_s[\log\sum_a\exp Q(s,a)-\mathbb E_{a\sim b(\cdot\mid s)}Q(s,a)]\) to a Bellman regression loss. Its derivative with respect to a logit-like value is \(\operatorname{softmax}(Q)_a-b(a\mid s)\). Descent pushes down actions with high implied mass relative to their data frequency. This surrogate does not by itself give the finite-class confidence intervals below.</p>
 <h3 id="a-fixed-dataset-changes-the-statistical-question">A fixed dataset changes the statistical question</h3>
 <p>Offline RL chooses a policy without further interaction. Specify whether the data are iid transitions, independent behavior episodes, or one dependent/adaptively collected trajectory: these experiments support different concentration arguments. For a transition sampling law \(\nu\) and normalized discounted occupancy \(d_\rho^\pi\), define
@@ -29,6 +30,7 @@ note_chapter: 31
 \]
 with \(C=\infty\) if a denominator is zero. Coverage is a relation between the data and a policy, not a property of dataset size alone.</p>
 <h3 id="an-indistinguishable-pair-of-mdps">An indistinguishable pair of MDPs</h3>
+<p>Suppose every old shift took the same job. Its observed reward can be identical in two towns, even if an untried job pays handsomely in one and nothing in the other. Any algorithm receives exactly the same evidence in both towns and must make the same distribution of recommendations. The proof quantifies how much at least one of those recommendations can cost.</p>
 <div class="math-statement theorem" id="theorem-a-coverage-obstruction" data-result-number="31.1">
 <p><span class="statement-title"><a class="note-permalink" href="#theorem-a-coverage-obstruction" aria-label="Link to theorem 31.1">Theorem 31.1 (a coverage obstruction).</a></span>
 For any offline algorithm, there are two one-state discounted MDPs with identical dataset laws such that its expected suboptimality is at least \(1/[4(1-\gamma)]\) in one of them, regardless of the number of observations.</p>
@@ -45,6 +47,7 @@ Taking expectations and adding yields \(1/[2(1-\gamma)]\); their maximum is at l
 </div>
 
 <h3 id="pessimism-and-a-comparator-specific-guarantee">Pessimism and a comparator-specific guarantee</h3>
+<p>Choose a comparator, such as the dispatcher’s current rule. Suppose its estimated return lies in a narrow interval because it is well represented in the logs. The algorithm can always select a lower bound at least as large as that rule’s lower bound, up to numerical error. Thus the width of <em>the comparator’s</em> interval controls how far the selected policy can fall below it.</p>
 <p>Suppose a policy class \(\Pi\) has simultaneous confidence bounds, on one event \(\mathcal E\) of probability at least \(1-\delta\):
 \[
  |\widehat J(\pi)-J(\pi)|\le b(\pi)\qquad\text{for every }\pi\in\Pi.

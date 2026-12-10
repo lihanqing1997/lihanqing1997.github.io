@@ -12,15 +12,18 @@ note_chapter: 9
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Turn a value approximation into a certified policy and establish a precise asynchronous convergence result.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Compute how reward information travels across a grid and use the change between two value tables to bound the loss of the policy you extract.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/labs/#lab-1">Lab 1</a></nav>
 <h3 id="lesson-1">Watch a reward travel across a grid</h3>
-<p>In a corridor with reward one only on entering the goal, a zero table knows nothing about distant rewards. One synchronous sweep updates the cells adjacent to the goal. Two sweeps reach cells two moves away. A cell at distance \(d\) first receives \(\gamma^{d-1}\) on sweep \(d\) if the shortest route is available.</p>
+<p>Line up three cells \(A,B,C\) followed by a goal. Moving right pays zero until the move from \(C\) into the goal, which pays \(1\) and ends the trip. Start all values at zero and use \(\gamma=0.8\). After one simultaneous update the row \((A,B,C)\) is \((0,0,1)\). After two it is \((0,0.8,1)\). After three it is \((0.64,0.8,1)\). Each cell reads the <em>previous</em> table, so the news of the reward travels one cell per sweep. At distance \(d\) its first contribution is \(\gamma^{d-1}\) on sweep \(d\).</p>
 <div class="rl-interactive" data-model="grid"></div>
-<section class="rl-alg"><h4>Value iteration with an explicit stopping test</h4><ol><li>Set terminal continuation values to zero. Initialize all other entries and choose tolerance \(\eta\).</li>
-<li>For each state compute every action’s expected reward plus discounted old continuation. Store the largest in a separate table \(w\).</li>
-<li>If \(\|w-v\|_\infty\le(1-\gamma)\eta\), return the tested table \(v\) and its greedy policy. Otherwise swap tables and repeat.</li></ol></section>
-<p>This test certifies the <strong>value approximation</strong>. To certify the performance of a policy extracted from it we need the additional inequality below.</p>
+<section class="rl-alg"><h4>How to sweep the grid and decide when to stop</h4>
+<ol>
+<li>Choose an initial table \(v\), set terminal continuations to zero, and choose the desired accuracy \(\eta\) for the values.</li>
+<li>For each cell, try every legal move on paper. Add its mean immediate reward to the discounted average of the old values of its possible destinations. In a fresh table \(w\), store the highest score at that cell and remember which move earned it.</li>
+<li>The largest change \(\|w-v\|_\infty\) is the residual of the table \(v\). If it is at most \((1-\gamma)\eta\), return \(v\) and the moves just selected from it. Otherwise replace \(v\) with \(w\) and sweep again.</li>
+</ol></section>
+<p>If the largest change is \(0.002\) and \(\gamma=0.8\), the table you tested is within \(0.002/(1-0.8)=0.01\) of the optimal value at every state. What if two actions differ by less than the uncertainty in their scores? A small table error can still change which action wins. The greedy-policy bound below answers how costly that choice can be.</p>
 <h3 id="value-convergence-and-stopping">Value convergence and stopping</h3>
 <p>Value iteration is \(V_{k+1}=TV_k\). The contraction theorem gives
 \[
@@ -60,6 +63,7 @@ Thus \((1-\gamma)L\le2\gamma e\). Substitute \(e\le\|TV-V\|_\infty/(1-\gamma)\).
 </div>
 
 <h3 id="asynchronous-updates-without-delays">Asynchronous updates without delays</h3>
+<p>Can the dispatcher update just one busy intersection now and a different one later? An updated entry contracts relative to the largest error in the table at the start of the update. Entries waiting their turn keep their current errors. The proof groups updates into stretches long enough for <em>every</em> state to have had at least one turn. Only then can we guarantee that the largest error has shrunk.</p>
 <div class="math-statement theorem" id="theorem-fair-asynchronous-iteration" data-result-number="9.2">
 <p><span class="statement-title"><a class="note-permalink" href="#theorem-fair-asynchronous-iteration" aria-label="Link to theorem 9.2">Theorem 9.2 (fair asynchronous iteration).</a></span> Update one state \(i_k\) at each step:
 \[

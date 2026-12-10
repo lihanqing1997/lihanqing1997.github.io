@@ -12,10 +12,10 @@ note_chapter: 18
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish four modifications of DQN by identifying which part of the estimator each changes.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Trace how Double DQN chooses its next action, how dueling networks form a value, what prioritized replay samples, and what a distributional critic predicts.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">Selection and evaluation</h3>
-<p>At the next state the online network predicts \((5,4)\) and its target copy predicts \((2,6)\). Ordinary DQN uses \(6\). <strong>Double DQN</strong> selects the first action online and reads its value \(2\) from the target copy.</p>
+<p>Suppose the next choice is left or right. The online network rates them \(5\) and \(4\). The target copy rates them \(2\) and \(6\). Which number goes into the continuation? Ordinary DQN asks the target copy to choose <em>and</em> score the move, so it uses \(6\) for right. Double DQN asks the online network to choose left, then reads the target copy’s number for that particular move, \(2\). In the equation below \(b^*\) is the chosen action and \(d\) marks true termination.</p>
 <p>\[
 b^*=\arg\max_bQ_w(s',b),\qquad Y=r+\gamma(1-d)Q_{\bar w}(s',b^*).
 \]</p>
@@ -26,7 +26,9 @@ b^*=\arg\max_bQ_w(s',b),\qquad Y=r+\gamma(1-d)Q_{\bar w}(s',b^*).
 Q(s,a)=v(s)+u(s,a)-\frac1m\sum_{b=1}^m u(s,b).
 \]</p>
 <p>The action mean of \(Q\) equals \(v\). This makes the scalar interpretable as a uniform-action mean. It need not equal the value of a greedy policy. Adding the same constant to all raw \(u\) outputs changes nothing.</p>
+<p>For instance, a state output of \(4\) and raw action outputs \((1,3)\) give a mean raw output of \(2\). Centering them produces adjustments \((-1,+1)\), hence final predictions \((3,5)\). The network can improve both predictions together by changing its state output or change the gap through its action outputs.</p>
 <h3 id="lesson-3">Change the sampling law</h3>
+<p>Suppose two past moves are in memory and we sample the more surprising one 80% of the time. Its gradient now enters training four times as often as the other’s. If our objective still gives the two moves equal weight, each draw of the common move should count \(0.5/0.8\) and each draw of the rare one \(0.5/0.2\). Prioritized replay generalizes this calculation to an entire buffer.</p>
 <p>With priorities \(p_i=|\delta_i|+\eta\) for \(\eta&gt;0\), draw stored index \(i\) with probability \(q_i=p_i^\alpha/\sum_jp_j^\alpha\). For a buffer of size \(N\), the weighted update \((Nq_i)^{-\beta}g_i\) has the uniform-buffer mean at \(\beta=1\), since</p>
 <p>\[
 \sum_i q_i\frac{g_i}{Nq_i}=\frac1N\sum_i g_i.
@@ -38,7 +40,8 @@ Q(s,a)=v(s)+u(s,a)-\frac1m\sum_{b=1}^m u(s,b).
 Z(s,a)\overset{d}{=}R+\gamma Z(S',A'),\qquad A'\sim\pi(\cdot\mid S').
 \]</p>
 <p>Draw the continuation from its conditional law after the transition. Taking expectations recovers the familiar Bellman equation. In categorical control choose the next action by mean return, shift and discount each support atom, then project the mass back onto a fixed grid.</p>
-<section class="rl-alg"><h4>One categorical update</h4><ol><li>Take the next distribution for the selected action. For each atom \(z\) compute \(y=r+\gamma(1-d)z\) and clip to the grid endpoints.</li>
+<section class="rl-alg"><h4>One categorical update</h4>
+<p>A categorical predictor stores probabilities at a fixed set of return values, called atoms. A Bellman update moves the atoms: receiving a reward shifts their locations, and discounting rescales their spacing. To train the same output units again, we need to put the moved probability mass back onto the original grid.</p><ol><li>Take the next distribution for the selected action. For each atom \(z\) compute \(y=r+\gamma(1-d)z\) and clip to the grid endpoints.</li>
 <li>For \(z_j\le y\le z_{j+1}\) put fraction \((y-z_j)/(z_{j+1}-z_j)\) on the upper atom and the rest on the lower. At an exact atom deposit the full mass once.</li>
 <li>Sum contributions and minimize cross-entropy with the predicted probabilities for the sampled action.</li></ol></section>
 <p>On the grid \((0,2,4)\), a shifted atom at \(3\) splits evenly between \(2\) and \(4\). Its mean is preserved. An atom at \(7\) collapses to \(4\), losing three units. Support selection has become a source of approximation bias.</p>

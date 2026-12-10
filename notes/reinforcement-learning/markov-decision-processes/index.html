@@ -12,13 +12,14 @@ note_chapter: 2
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Specify the probability law behind an algorithm, distinguish the policy from the environment, and justify infinite discounted returns.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Specify what the robot and the environment each choose, calculate the probability of a shift, and bound the rewards left beyond a time cutoff.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">Which histories can share a state?</h3>
 <p>Two shifts begin with a low battery. On one shift a delivery is still possible, on the other the deadline has passed. If both are labeled “low,” the same dispatch decision can succeed or fail for a reason present in the history. A useful state retains the remaining time as well as the charge.</p>
-<p>For the two-step robot in <a href="/notes/reinforcement-learning/introduction/">Chapter 1</a>, take states low, charged and finished. The action “charge” produces the pair \((-1,\text{charged})\) with probability one. Attempting the large job produces \((8,\text{finished})\) with probability \(p\) and \((0,\text{finished})\) otherwise. A finished shift can be extended by zero rewards forever.</p>
+<p>For the original robot that always attempts the large parcel after charging in <a href="/notes/reinforcement-learning/introduction/">Chapter 1</a>, take states low, charged and finished. The action “charge” produces the pair \((-1,\text{charged})\) with probability one. Attempting the large job produces \((8,\text{finished})\) with probability \(p\) and \((0,\text{finished})\) otherwise. A finished shift can be extended by zero rewards forever.</p>
 <p><strong>A modeling test.</strong> Hold the proposed state and action fixed. Could an earlier observation still change the conditional law of the reward or next state? If so, try augmenting the state. The policy can still remember the past even when the environment depends on it only through the state.</p>
-<h3 id="a-common-model-and-notation">A common model and notation</h3>
+<h3 id="a-common-model-and-notation">Who chooses the action, and who determines its outcome?</h3>
+<p>Imagine simulating a shift on paper. Draw its starting state from \(\rho\). Draw an action from the policy. Finally draw a <em>pair</em>, the reward and next state, from the environment for that state and action. Choosing the small parcel yields \((4,\text{finished})\) together. Repeat the last two draws to generate a trajectory. The factors in Definition 2.1 represent these draws in chronological order.</p>
 <div class="math-statement definition" id="definition-finite-discounted-mdp-and-trajectory-law" data-result-number="2.1">
 <p><span class="statement-title"><a class="note-permalink" href="#definition-finite-discounted-mdp-and-trajectory-law" aria-label="Link to definition 2.1">Definition 2.1 (Finite discounted MDP and trajectory law).</a></span></p>
 <p>The core chapters use a finite state set \(\mathsf S\), finite nonempty action sets \(\mathsf A(s)\), an initial distribution \(\rho\), and \(0\le\gamma&lt;1\). The environment is a joint kernel \(K(\mathrm{d}r,s'\mid s,a)\) for the reward \(R_{t+1}\) and next state \(S_{t+1}\). Its transition marginal and reward mean are
@@ -41,6 +42,7 @@ For example, the law of a finite trajectory is the iterated product
 These compatible finite laws define the infinite trajectory law by the standard extension theorem for kernels. A stationary Markov policy has \(\pi_t(a\mid H_t)=\pi(a\mid S_t)\); a deterministic one chooses a single action at each state.</p>
 </div>
 <h3 id="from-a-policy-to-a-markov-chain">From a policy to a Markov chain</h3>
+<p>Suppose a low-battery robot charges with probability \(1/4\) and takes the small parcel otherwise. From low, the next state is charged with probability \(1/4\) and finished with probability \(3/4\). Its mean <em>immediate</em> reward there is \((1/4)(-1)+(3/4)(4)=2.75\). One row of \(P_\pi\) records those transition probabilities. One entry of \(r_\pi\) records the mean reward.</p>
 <div class="math-statement proposition" id="proposition-from-a-policy-to-a-markov-chain" data-result-number="2.2">
 <p><span class="statement-title"><a class="note-permalink" href="#proposition-from-a-policy-to-a-markov-chain" aria-label="Link to proposition 2.2">Proposition 2.2 (From a policy to a Markov chain).</a></span> Under a stationary Markov policy,
 \[
@@ -68,7 +70,7 @@ Thus the conditional law depends only on \(S_t\). Likewise,
 Both calculations use the environment kernel; the policy does not change \(K\).</p>
 </div>
 
-<h3 id="discounting-and-legitimate-limiting-operations">Discounting and legitimate limiting operations</h3>
+<h3 id="discounting-and-legitimate-limiting-operations">How much return can we miss by stopping after a finite number of steps?</h3>
 <div class="math-statement proposition" id="proposition-return-and-truncation" data-result-number="2.3">
 <p><span class="statement-title"><a class="note-permalink" href="#proposition-return-and-truncation" aria-label="Link to proposition 2.3">Proposition 2.3 (return and truncation).</a></span> For every policy, define
 \[
@@ -100,10 +102,11 @@ Hence partial sums are Cauchy and the same bound holds for the infinite tail. In
 =\sum_{t=0}^{n-1}\gamma^t\mathbb E R_{t+1}
 =\sum_{t=0}^{n-1}\gamma^t\mathbb E r(S_t,A_t).
 \]
-The left side tends to \(\mathbb E G\) in \(L^1\); the right side is an absolutely convergent numerical series since \(|r|\le R_{\max}\). This proves the identity without exchanging an uncontrolled infinite sum and expectation.</p>
+The bound \(|\mathbb E G^{(n)}-\mathbb E G|\le\mathbb E|G^{(n)}-G|\) shows that the left side tends to \(\mathbb E G\); the right side is an absolutely convergent numerical series since \(|r|\le R_{\max}\). This proves the identity without exchanging an uncontrolled infinite sum and expectation.</p>
 </div>
 
-<h3 id="history-dependence-and-markovization">History dependence and Markovization</h3>
+<h3 id="history-dependence-and-markovization">Can we reproduce the mean return using only the current state and time?</h3>
+<p>Consider all shifts that reach a particular state at time \(t\). If the original policy charges on 30% of them, let a new policy charge there with probability \(0.3\), regardless of earlier events. Doing this at every state sends the same fractions of robots into each next state. Repeating the construction at each time preserves the expected reward at each step.</p>
 <div class="math-statement theorem" id="theorem-history-dependence-and-markovization" data-result-number="2.4">
 <p><span class="statement-title"><a class="note-permalink" href="#theorem-history-dependence-and-markovization" aria-label="Link to theorem 2.4">Theorem 2.4 (History dependence and Markovization).</a></span> For any history-dependent policy \(\pi\), there is a possibly time-dependent Markov policy \(\bar\pi_t(a\mid s)\) with the same joint law of \((S_t,A_t)\) at every time. Consequently \(J_\rho(\bar\pi)=J_\rho(\pi)\).</p>
 </div>
@@ -142,7 +145,7 @@ For \(p=1/2\) and \(\gamma=0.9\), this is \(20/11\), rather than the upper bound
 <p>Finite-horizon problems use a time index and backward recursion. Average reward requires recurrence assumptions rather than setting \(\gamma=1\) in the results above. On standard Borel spaces, sums become kernel integrals; measurable selection and integrability must be checked before asserting optimal policies. Continuous-state LQR and belief-state control appear later with their own assumptions. The general-space discussion is an extension, not an implicit hypothesis change in the finite core.</p>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-2-1"><span id="exercise-1-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-2-1">Exercise 2.1.</a></strong> If \(R_{\max}=1\) and \(\gamma=0.9\), how many terms guarantee return truncation error at most \(0.01\)?</p><details class="note-hint"><summary>Hint</summary><p>Insert the reward and discount values into the deterministic tail bound and solve the geometric inequality.</p></details><details><summary>Solution</summary><p>Solve \(10(0.9)^n\le0.01\). Thus \(n\ge\log(0.001)/\log(0.9)\), and \(n=66\) suffices. This is a deterministic bound, not a confidence statement.</p></details></li>
+<li id="exercise-2-1"><span id="exercise-1-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-2-1">Exercise 2.1.</a></strong> If \(R_{\max}=1\) and \(\gamma=0.9\), how many terms guarantee return truncation error at most \(0.01\)?</p><details class="note-hint"><summary>Hint</summary><p>Insert the reward and discount values into the deterministic tail bound and solve the geometric inequality.</p></details><details><summary>Solution</summary><p>The absolute error after \(n\) terms is at most \(0.9^n/(1-0.9)=10(0.9)^n\). Requiring \(10(0.9)^n\le0.01\) gives \(0.9^n\le0.001\). Since \(\log(0.9)&lt;0\), division reverses the inequality: \(n\ge\log(0.001)/\log(0.9)\approx65.56\). Taking \(66\) terms guarantees the requested accuracy for every permitted reward path.</p></details></li>
 <li id="exercise-2-2"><span id="exercise-1-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-2-2">Exercise 2.2.</a></strong> Can Markovization preserve all correlations between actions at different times?</p><details class="note-hint"><summary>Hint</summary><p>Compare a single persistent random choice with fresh independent choices at each time.</p></details><details><summary>Solution</summary><p>No. In a one-state MDP, choose a fair bit at time zero and repeat it forever. Markovization uses a fresh fair action at each time. Both have the same one-time marginals, but the original has \(\mathbb P(A_1=A_0)=1\) and the new policy has probability \(1/2\). Additive expected returns agree despite different path laws.</p></details></li>
 <li id="exercise-2-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-2-3">Exercise 2.3.</a></strong> A corridor has the same appearance at every location. Only the last cell pays for moving right. Is the appearance a Markov state?</p><details class="note-hint"><summary>Hint</summary><p>Compare the next reward at two locations.</p></details><details><summary>Solution</summary><p>Just before the exit the next right move pays, while at the start it does not. Identical observations imply different conditional reward laws given the position history. Position, or a sufficient belief about it, supplies missing information.</p></details></li>
 <li id="exercise-2-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-2-4">Exercise 2.4.</a></strong> An action succeeds with probability \(0.7\), paying \(3\) and moving to \(B\), or pays \(-1\) and stays at \(A\). Find its mean reward and the chance of receiving \(3\) and staying.</p><details class="note-hint"><summary>Hint</summary><p>Keep rewards and transitions paired.</p></details><details><summary>Solution</summary><p>The mean is \(0.7(3)+0.3(-1)=1.8\). The joint event has probability zero. Multiplying the marginal probabilities would give \(0.21\) and describe a different environment.</p></details></li>

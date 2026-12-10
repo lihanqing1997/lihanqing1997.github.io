@@ -12,13 +12,14 @@ note_chapter: 25
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Derive the Gibbs policy and soft Bellman operator, including the reference-measure convention and the zero-temperature limit.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Calculate how a reward advantage changes an action’s probability when departing from a reference policy carries a penalty.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/multi-armed-bandits/">Core continues at 27</a></nav>
 <h3 id="lesson-1">How much should a policy trust its reference?</h3>
-<p>Suppose a reference chooses a rare action with probability \(0.1\). The action gains \(\Delta\) over the alternative. An optimum penalized by the Kullback–Leibler (KL) divergence from the reference multiplies the reference odds by \(\exp(\Delta/\tau)\), where \(\tau\) is the penalty strength. To move from odds \(1:9\) to even odds requires \(\Delta=\tau\log 9\).</p>
+<p>Suppose the usual dispatcher chooses a side road on 10% of trips and the main road on the other 90%. You want a new rule that earns more, but you must pay a penalty for departing from these reference probabilities. How large a reward advantage \(\Delta\) would put the two roads on equal footing? At penalty strength \(\tau\), the optimal side-road odds equal the old odds \(1/9\) multiplied by \(e^{\Delta/\tau}\). Equal probabilities require odds \(1\), so the side road must gain \(\tau\log9\). The calculation below derives this rule for any number of choices.</p>
 <p>This same calculation applies to two possible language-model responses. The reference distribution determines what a given reward gap must overcome. With a nonuniform reference the penalty expresses more than a preference for random actions.</p>
 <div class="rl-interactive" data-model="tokens"></div>
 <h3 id="relative-entropy-fixes-the-convention">Relative entropy fixes the convention</h3>
+<p>Here \(p_a\) is the probability we are free to change, \(\mu_a\) is the reference probability, and \(q_a\) is the return assigned to action \(a\). The term \(p^\top q\) is the expected payoff from drawing an action under \(p\). The KL term averages the log change in action probability under that same proposed rule. The maximization balances these two quantities.</p>
 <p>For each state choose a reference distribution \(\mu(a\mid s)&gt;0\), and let \(\tau&gt;0\). Define
 \[
  \mathrm{KL}(p\|\mu)=\sum_a p_a\log\frac{p_a}{\mu_a},
@@ -53,6 +54,7 @@ Since \(p^*\) is strictly positive, equality requires full support and equality 
 </div>
 
 <h3 id="soft-dynamic-programming">Soft dynamic programming</h3>
+<p>We can now return to a sequence of decisions. For each action at a state, first compute its usual one-step score: immediate reward plus discounted continuation. Feed these scores into the one-state optimization we just solved. Its optimal probabilities give the next policy and its optimized objective gives the new value estimate. Repeating across states produces the soft Bellman operator.</p>
 <p>Set
 \[
  (T_\tau V)(s)=\tau\log\sum_a\mu(a\mid s)
@@ -62,6 +64,7 @@ Since \(p^*\) is strictly positive, equality requires full support and equality 
  T_{\pi,\tau}V=r_\pi-\tau\,\mathrm{KL}(\pi\|\mu)+\gamma P_\pi V.
 \]
 The variational formula gives \(T_\tau V=\max_\pi T_{\pi,\tau}V\), state by state.</p>
+<p>Iterating \(T_\tau\) converges to a unique value table \(V_\tau\). At each state, apply the Gibbs formula to the action scores computed from that table. The resulting policy attains the maximum discounted reward with the stated KL penalty. To verify this, first show that soft updates shrink differences between tables, then compare the fixed point with what any policy can earn.</p>
 <div class="math-statement proof" id="proof-2" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 If \(\|V-W\|_\infty\le e\), each action score differs by at most \(\gamma e\). Therefore
@@ -91,6 +94,7 @@ Passing to the limit proves optimality among these policies, with equality for \
 <p>Soft policy iteration evaluates \(V_\tau^\pi\), then takes its Gibbs policy \(\pi'\). Since
 \(T_{\pi',\tau}V_\tau^\pi=T_\tau V_\tau^\pi\ge T_{\pi,\tau}V_\tau^\pi=V_\tau^\pi\),
 monotonicity and repeated evaluation imply \(V_\tau^{\pi'}\ge V_\tau^\pi\). The KL gap above quantifies the improvement at each state.</p>
+<p>What happens as the penalty shrinks? Committing to a single action \(a\) costs \(\tau\log(1/\mu_a)\) at that step. Even a deterministic optimal policy can lose at most the largest such cost per step. Summing its discounted costs gives the following bound, where \(\mu_{\min}\) is the smallest reference probability over admissible state–action pairs.</p>
 <div class="math-statement proposition" id="proposition-zero-temperature-value-limit" data-result-number="25.2">
 <p><span class="statement-title"><a class="note-permalink" href="#proposition-zero-temperature-value-limit" aria-label="Link to proposition 25.2">Proposition 25.2 (zero-temperature value limit).</a></span>
 \[

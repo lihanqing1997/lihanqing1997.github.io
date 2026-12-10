@@ -12,12 +12,13 @@ note_chapter: 40
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish expectation constraints, tail risk, and robustness; derive their finite-dimensional identities without mixing cost and reward signs.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Compare two routes under a mean budget, a worst-tail loss criterion, and uncertainty about the transition probabilities.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/research-directions-and-reading/">Core continues at 43</a></nav>
 <h3 id="lesson-1">Two routes with the same average loss</h3>
 <p>Route A always costs one. Route B costs \(100\) with probability \(0.01\) and zero otherwise. Their mean costs agree. Among the worst one percent of outcomes the average costs are one and \(100\). A mean constraint alone cannot distinguish these routes.</p>
 <p>Three questions lead to different mathematics. Can the <strong>expected</strong> resource use stay within a budget? How large is the <strong>tail</strong> of the loss under a specified law? How badly can the decision perform if the <strong>law</strong> itself is uncertain? The decision variable and the order of optimization matter in each case.</p>
 <h3 id="expected-constraints-and-occupancy-measures">Expected constraints and occupancy measures</h3>
+<p>Imagine that a dispatcher may use one unit of fuel per shift <em>on average</em>. A job using two units can still be taken on half the shifts if the other half use zero. Once actions and states are weighted by their visit frequencies, both mean fuel use and mean reward are linear in those frequencies. The occupancy formulation searches over frequencies that are feasible for the robot’s dynamics.</p>
 <p>Return to the finite discounted reward-maximization problem. Let \(d(s,a)\) be normalized occupancy from \(\rho\), and let \(\mathcal D\) be the flow polytope proved in the policies chapter:
 \[
  d\ge0,\qquad \sum_a d(s,a)=(1-\gamma)\rho(s)+
@@ -57,6 +58,7 @@ Projected descent therefore increases the multiplier when a cost exceeds its bud
 </div>
 
 <h3 id="entropic-risk-the-sign-of-the-parameter-matters">Entropic risk: the sign of the parameter matters</h3>
+<p>Return to the two routes. For a constant cost of one, taking \(\eta^{-1}\log e^\eta\) always gives \(1\). On the risky route, the 1% event with cost \(100\) contributes \(0.01e^{100\eta}\) inside the logarithm. A positive \(\eta\) can make that rare event dominate the assessment. The probability tilt in the proposition below expresses exactly how much extra weight each high cost receives.</p>
 <p>Now let \(C\) denote a <em>cost</em> on a finite outcome space with probabilities \(p_i&gt;0\). For \(\eta\ne0\), define
 \(\mathcal R_\eta(C)=\eta^{-1}\log\sum_i p_i e^{\eta C_i}\).
 Positive \(\eta\) penalizes upper-tail cost; negative \(\eta\) has the opposite tilt.</p>
@@ -93,6 +95,7 @@ Nonnegativity of KL proves the supremum for \(\eta&gt;0\) and the infimum for \(
 \]
 Thus \(\mathcal R_0(C)\) is defined continuously as \(\mathbb EC\). For a discounted <em>total</em> cost, the effective future exponential parameter becomes \(\eta\gamma^t\); a stationary recursion with an unchanged parameter generally represents a different, nested risk criterion. Time consistency must be specified rather than assumed.</p>
 <h3 id="cvar-and-a-finite-dual-representation">CVaR and a finite dual representation</h3>
+<p>Suppose the dispatcher asks for the <em>mean cost among the worst 2% of trips</em>. On route B, only 1% of trips cost \(100\). The other 1% needed to fill this tail cost zero. The tail average is \([0.01(100)+0.01(0)]/0.02=50\). The threshold \(v\) below lets us compute this average even when many trips tie at the cutoff.</p>
 <p>For upper-tail cost and \(0&lt;\alpha&lt;1\), define
 \[
  \operatorname{CVaR}_\alpha(C)
@@ -102,6 +105,7 @@ The convex objective has subgradients between
 \(1-\Pr(C\ge v)/(1-\alpha)\) and
 \(1-\Pr(C&gt;v)/(1-\alpha)\). A minimizing \(v\) therefore satisfies
 \(\Pr(C&gt;v)\le1-\alpha\le\Pr(C\ge v)\), the quantile condition.</p>
+<p>The same tail average can be calculated by changing the weights on the outcomes. You may increase each outcome’s probability by a factor of at most \(1/(1-\alpha)\), while keeping the total probability at one. The largest mean cost under such weights is exactly \(\operatorname{CVaR}_\alpha(C)\). The cap forces even the worst outcomes to share weight with others when their original probability is too small to fill the tail.</p>
 <div class="math-statement proof" id="proof-3" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 For any random weight \(Z\) with \(0\le Z\le1/(1-\alpha)\) and \(\mathbb EZ=1\),
@@ -118,6 +122,7 @@ This proof includes atoms at the quantile, where “average above the quantile�
 </div>
 
 <h3 id="rectangular-robust-control">Rectangular robust control</h3>
+<p>Suppose we know the cost of a flooded road but are uncertain about its flood probability. At each state and action, list the plausible transition distributions. The inner maximization asks which of those distributions gives the largest future cost. The outer minimization then chooses the action with the smallest such worst-case cost. Choosing the adverse distribution separately at each pair is the assumption called <em>rectangularity</em>.</p>
 <p>For cost minimization with an adversarial transition row in a nonempty compact set \(\mathcal P_{s,a}\), define
 \[
  (T_{\rm rob}V)(s)=\min_a\{c(s,a)+

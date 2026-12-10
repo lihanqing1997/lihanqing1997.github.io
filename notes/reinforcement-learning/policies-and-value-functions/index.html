@@ -12,10 +12,10 @@ note_chapter: 3
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Relate state values, action values, advantages, and discounted occupancy measures using one consistent normalization.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Calculate what a policy earns, what one change of action would gain, and how often the robot reaches the places where those gains matter.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">Is a good action better than the policy?</h3>
-<p>Suppose that after the first decision the robot follows a fixed rule. Two first actions have expected returns \(4\) and \(4.76\). A policy taking the second with probability \(1/4\) has value \(4.19\). The advantages are \(-0.19\) and \(0.57\). The weighted average vanishes even though neither action has zero advantage.</p>
+<p>Suppose a low-battery robot always attempts the large parcel after charging, as in Chapter 1. From the low-battery state it chooses to charge with probability \(1/4\). A shift started by delivering has expected return \(4\), and one started by charging has expected return \(4.76\). Before the first action is drawn, the expected return is \((3/4)4+(1/4)4.76=4.19\). If we choose charging ourselves for this one decision and then resume the policy, we gain \(4.76-4.19=0.57\) in expectation. Delivering gives \(4-4.19=-0.19\). These gains relative to following the policy are the two <strong>advantages</strong>.</p>
 <p>\[
 V^\pi(s)=\sum_a\pi(a\mid s)Q^\pi(s,a),\qquad A^\pi(s,a)=Q^\pi(s,a)-V^\pi(s).
 \]</p>
@@ -63,6 +63,7 @@ Finally,
 </div>
 
 <h3 id="discounted-occupancy-and-the-flow-equation">Discounted occupancy and the flow equation</h3>
+<p>Imagine watching a shift at one randomly chosen time. Look at time zero with probability \(1-\gamma\). If you skip it, apply the same rule one step later. The chance of looking at time \(t\) is \((1-\gamma)\gamma^t\). Which state and action will you see? Their joint distribution is the <strong>discounted occupancy</strong>. For a robot that starts at the depot, leaves after one step and never returns, the depot has mass \(1-\gamma\). All later locations share the remaining mass \(\gamma\).</p>
 <div class="math-statement definition" id="definition-normalized-discounted-occupancy" data-result-number="3.3">
 <p><span class="statement-title"><a class="note-permalink" href="#definition-normalized-discounted-occupancy" aria-label="Link to definition 3.3">Definition 3.3 (Normalized discounted occupancy).</a></span></p>
 <p>For any policy, including a history-dependent one, define the normalized state-action occupancy and its state marginal by
@@ -110,6 +111,7 @@ Under stationarity, substitute \(\mathbb P(S_t=s,A_t=a)=\mathbb P(S_t=s)\pi(a\mi
 </div>
 
 <h3 id="which-arrays-are-realizable-occupancies">Which arrays are realizable occupancies?</h3>
+<p>Someone hands you a table of proposed visit probabilities. Could a robot actually produce it? At each state the proposed mass must equal the mass that starts there plus the discounted mass arriving from other state–action pairs, including moves that return to the same state. When these balances hold, recover the choice probabilities by dividing each action’s entry by its state’s row total wherever that total is positive.</p>
 <div class="math-statement theorem" id="theorem-finite-occupancy-polytope" data-result-number="3.5">
 <p><span class="statement-title"><a class="note-permalink" href="#theorem-finite-occupancy-polytope" aria-label="Link to theorem 3.5">Theorem 3.5 (finite occupancy polytope).</a></span> An array \(d\ge0\) is the occupancy of a stationary randomized policy if and only if its state marginal \(d_S\) satisfies the flow equations above. A realizing policy is \(\pi(a\mid s)=d(s,a)/d_S(s)\) whenever \(d_S(s)&gt;0\).</p>
 </div>
@@ -136,6 +138,7 @@ Because \(\gamma&lt;1\), \(z=0\); hence \(d=d_\rho^\pi\). In particular, any his
 </div>
 
 <h3 id="a-precise-comparison-between-policies">A precise comparison between policies</h3>
+<p>Suppose a new dispatch rule sends many more robots to the depot. An improvement at the depot now matters more often. In the formula below the old rule \(\pi\) supplies the benchmark for judging each action, \(A^\pi\). The new rule \(\pi'\) supplies the frequencies with which those gains or losses occur, \(d_\rho^{\pi'}\).</p>
 <div class="math-statement theorem" id="theorem-performance-difference" data-result-number="3.6">
 <p><span class="statement-title"><a class="note-permalink" href="#theorem-performance-difference" aria-label="Link to theorem 3.6">Theorem 3.6 (performance difference).</a></span> For stationary policies \(\pi,\pi'\),
 \[
@@ -179,7 +182,7 @@ The advantage measures one-step improvement; occupancy and the horizon factor ac
 <ol class="note-exercises">
 <li id="exercise-3-1"><span id="exercise-2-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-3-1">Exercise 3.1.</a></strong> In the example, take \(p=1/4,q=3/4,\gamma=1/2\). Compute both values and the performance difference.</p><details class="note-hint"><summary>Hint</summary><p>Evaluate the one-state geometric returns and check the occupancy advantage independently.</p></details><details><summary>Solution</summary><p>\(V^\pi=1/2\), \(V^{\pi'}=3/2\), and the difference is \(1\). The occupancy advantage is \(q-p=1/2\), divided by \(1-\gamma=1/2\).</p></details></li>
 <li id="exercise-3-2"><span id="exercise-2-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-3-2">Exercise 3.2.</a></strong> Show directly from the flow equations that \(\langle d,r\rangle/(1-\gamma)\) is a linear objective over a compact polytope.</p><details class="note-hint"><summary>Hint</summary><p>Sum the flow equations to obtain total mass, then use closedness and finite-dimensional boundedness.</p></details><details><summary>Solution</summary><p>The constraints are finitely many linear equalities and inequalities. Summing flow shows \(\sum d=1\), so the feasible set is closed and bounded, hence compact. Nonemptiness follows from any stationary policy. The objective is linear, so its maximum is attained. Bellman duality is established in the optimality chapter.</p></details></li>
-<li id="exercise-3-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-3-3">Exercise 3.3.</a></strong> Increase the charging probability from \(1/4\) to \(1/2\). Find the gain two ways.</p><details class="note-hint"><summary>Hint</summary><p>Average either the returns or the old advantages under the new policy.</p></details><details><summary>Solution</summary><p>The new value is \((4+4.76)/2=4.38\), a gain of \(0.19\). The new mean old advantage is \((-0.19+0.57)/2=0.19\). Here the state is visited exactly once.</p></details></li>
+<li id="exercise-3-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-3-3">Exercise 3.3.</a></strong> Increase the charging probability from \(1/4\) to \(1/2\). Find the gain two ways.</p><details class="note-hint"><summary>Hint</summary><p>Average either the returns or the old advantages under the new policy.</p></details><details><summary>Solution</summary><p>The original value is \(4.19\). Averaging the two action values with the new probabilities gives \((4+4.76)/2=4.38\), a gain of \(0.19\). Alternatively, only the initial low-battery decision changes, and it occurs once per shift. Their mean under the new action probabilities is \(\tfrac12(-0.19)+\tfrac12(0.57)=0.19\). The two calculations therefore agree.</p></details></li>
 <li id="exercise-3-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-3-4">Exercise 3.4.</a></strong> A chain starts at \(A\), moves to \(B\) and stays there. Compute its normalized discounted state weights.</p><details class="note-hint"><summary>Hint</summary><p>Separate the first time from the geometric tail.</p></details><details><summary>Solution</summary><p>The weight at \(A\) is \(1-\gamma\). The rest is \((1-\gamma)\sum_{t\ge1}\gamma^t=\gamma\) at \(B\). The weights sum to one, although ordinary visit counts at \(B\) diverge.</p></details></li>
 </ol>
 <p class="rl-next">A return involves an entire trajectory. Splitting off one step turns it into an equation in state values. <a href="/notes/reinforcement-learning/bellman-expectation-equations/">Bellman expectation equations →</a></p>

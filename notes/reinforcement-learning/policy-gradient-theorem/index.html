@@ -12,17 +12,18 @@ note_chapter: 19
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Derive the gradient from a finite Bellman system, then justify its trajectory representation without differentiating an undefined infinite product.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Calculate how changing an action probability changes expected return, including the effect of that choice on the states visited later.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">Can we differentiate a sampled decision?</h3>
 <p>For a real-valued parameter (logit) \(\theta\), choose action one with probability \(p=\sigma(\theta)=1/(1+e^{-\theta})\) and action zero otherwise. If their mean rewards are \(5\) and \(1\), then \(J=1+4p\) and \(J'=4p(1-p)\). At \(p=1/2\) this derivative is one. A sampled action is a discrete number. What should we differentiate?</p>
-<p>Differentiate its <strong>probability</strong>. For binary \(A\), the score \(\partial_\theta\log\pi_\theta(A)=A-p\). Hence</p>
+<p>Change \(\theta\) a little and the fraction of trials on which action one is drawn changes smoothly. The derivative of the log probability of the observed action is its <strong>score</strong>. For \(A=1\) this is \(\partial_\theta\log p=1-p\), and for \(A=0\) it is \(\partial_\theta\log(1-p)=-p\). Both cases are \(A-p\). Multiplying the observed reward by this signed number produces a sample whose mean equals the derivative:</p>
 <p>\[
 \mathbb E[(A-p)R]=p(1-p)5-(1-p)p=4p(1-p).
 \]</p>
 <div class="rl-interactive" data-model="gradient"></div>
 <p>In a trajectory, today's policy also changes tomorrow's states. The Bellman derivation below sums these downstream effects into the occupancy measure. This is what allows a local score to represent a long-run derivative.</p>
 <h3 id="a-differentiable-policy-family">A differentiable policy family</h3>
+<p>On a long shift, the robot’s first turn changes which intersections it will visit. At any visited intersection we need three quantities: how often the policy gets there and takes that action, how sensitive its action probability is to the parameter, and how much return follows. The theorem multiplies those quantities and sums over all state–action pairs. Its proof explains how the effect on later visits gets counted.</p>
 <div class="math-statement definition" id="definition-policy-family-and-score" data-result-number="19.1">
 <p><span class="statement-title"><a class="note-permalink" href="#definition-policy-family-and-score" aria-label="Link to definition 19.1">Definition 19.1 (Policy family and score).</a></span></p>
 <p>Keep the finite discounted MDP and a fixed initial distribution \(\rho\). Let \(\theta\in U\subset\mathbb R^p\), with \(U\) open, and let each \(\pi_\theta(a\mid s)&gt;0\) be continuously differentiable. The environment and \(\rho\) do not depend on \(\theta\). Write
@@ -69,6 +70,7 @@ Thus the multiplication and summation are justified. Finally
 </div>
 
 <h3 id="why-the-likelihood-ratio-derivation-is-legitimate">Why the likelihood-ratio derivation is legitimate</h3>
+<p>There is a second way to calculate the same gradient. Write the probability of each complete path, differentiate that probability, and weight by the return on the path. On a finite rollout the log of the product of action probabilities is a sum, so each decision contributes one score. To extend this argument to an infinite shift, we also need to bound the total contribution of decisions beyond the cutoff.</p>
 <p>Define \(J_H=\mathbb E_\theta\sum_{t=0}^{H-1}\gamma^tR_{t+1}\). A finite state-action path has policy factor \(\prod_{k=0}^{H-1}\pi_\theta(a_k\mid s_k)\); the environment factors have zero derivative. If rewards have a non-discrete law, integrate them first conditional on the finite path. The resulting finite sum can be differentiated term by term.</p>
 <div class="math-statement proof" id="proof-2" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
@@ -109,6 +111,7 @@ The conditional-return limit is valid in \(L^1\), since its tail is bounded by \
 </div>
 
 <h3 id="natural-and-deterministic-policy-gradients">Natural and deterministic policy gradients</h3>
+<p>Two questions lead to different extensions. If a small change in one parameter alters action probabilities much more than the same change in another, how should we scale the step? The Fisher matrix measures that local sensitivity. If the actor outputs an action directly, such as a steering angle, how does moving that output change return? Then the derivative of \(Q\) with respect to the action supplies the next link in the chain rule.</p>
 <p>The occupancy-weighted Fisher matrix is \(F=\mathbb E_{d_\theta}[zz^\top]\succeq0\). If \(F\succ0\), maximizing \(g^\top v-\tfrac12v^\top Fv\) gives \(v=F^{-1}g\). When \(F\) is singular, \(g=\nabla J\) still lies in its range: for \(u\in\ker F\), \(\mathbb E(u^\top z)^2=0\), so \(u^\top g=\mathbb E[(u^\top z)Q]/(1-\gamma)=0\). The solutions are \(F^\dagger g+\ker F\); \(F^\dagger g\) is the minimum Euclidean norm solution. This is a local metric statement, not a global convergence theorem.</p>
 <p>For a deterministic policy \(\mu_\theta(s)\) with continuous actions, retain finite states, and assume \(r(s,a)\), \(P(s'\mid s,a)\), and \(\mu_\theta\) are \(C^1\) on the relevant neighborhoods. Define
 \(Q_\theta(s,a)=r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V_\theta(s')\).
@@ -144,7 +147,7 @@ The natural-gradient direction is \(1/(1-\gamma)\), although the ordinary gradie
 <ol class="note-exercises">
 <li id="exercise-19-1"><span id="exercise-14-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-1">Exercise 19.1.</a></strong> Show that any state baseline \(b(s)\) can replace \(Q\) by \(Q-b\) in the theorem.</p><details class="note-hint"><summary>Hint</summary><p>Condition on the state and differentiate the normalization of its action probabilities.</p></details><details><summary>Solution</summary><p>\(\sum_a\pi(a\mid s)z(s,a)b(s)=b(s)\nabla\sum_a\pi(a\mid s)=0\) at every state. On the finite state space any finite baseline is integrable.</p></details></li>
 <li id="exercise-19-2"><span id="exercise-14-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-2">Exercise 19.2.</a></strong> Bound the gradient error caused by truncating at horizon \(H\).</p><details class="note-hint"><summary>Hint</summary><p>Bound the omitted double sum and evaluate the tail of a geometrically weighted arithmetic sequence.</p></details><details><summary>Solution</summary><p>The proof gives \[\|\nabla J-\nabla J_H\|\le LR_{\max}\gamma^H\left[\frac{H+1}{1-\gamma}+\frac{\gamma}{(1-\gamma)^2}\right].\] Obtain the sum by writing \(t=H+j\) and using \(\sum_jj\gamma^j=\gamma/(1-\gamma)^2\).</p></details></li>
-<li id="exercise-19-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-3">Exercise 19.3.</a></strong> What is the derivative at \(p=0.99\)? Does this imply that the two rewards are close?</p><details class="note-hint"><summary>Hint</summary><p>Keep the difference of means separate from the logistic derivative.</p></details><details><summary>Solution</summary><p>The derivative is \(4(0.99)(0.01)=0.0396\). The mean gap is still four. A saturated parameterization can produce a small gradient despite a large gap.</p></details></li>
+<li id="exercise-19-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-3">Exercise 19.3.</a></strong> What is the derivative at \(p=0.99\)? Does this imply that the two rewards are close?</p><details class="note-hint"><summary>Hint</summary><p>Keep the difference of means separate from the logistic derivative.</p></details><details><summary>Solution</summary><p>For the opening one-decision example the parameter being differentiated is the logit \(\theta\), with \(p=\sigma(\theta)\). Thus \(\mathrm dJ/\mathrm d\theta=4p(1-p)=4(0.99)(0.01)=0.0396\). The mean reward gap is still \(5-1=4\). Near \(p=1\), moving the logit by a small amount barely changes the probability of the better action.</p></details></li>
 <li id="exercise-19-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-4">Exercise 19.4.</a></strong> Why can an action-independent constant be added to both rewards without changing the derivative here?</p><details class="note-hint"><summary>Hint</summary><p>Average the score over the two actions.</p></details><details><summary>Solution</summary><p>The added term is \(c\mathbb E(A-p)=c(p-p)=0\). Equivalently, adding \(c\) to \(J\) leaves its derivative unchanged in this one-step problem.</p></details></li>
 </ol>
 <p class="rl-next">The theorem uses unknown action values. A completed trajectory can estimate them without fitting a critic. <a href="/notes/reinforcement-learning/reinforce/">REINFORCE and Monte Carlo policy gradients →</a></p>

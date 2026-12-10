@@ -12,12 +12,13 @@ note_chapter: 6
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Identify the optimal Bellman fixed point with the supremum over all policies, and derive its occupancy linear-program dual.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Find a best action at every state and prove that following these choices achieves the largest possible expected return.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">Can we commit to the best action separately at each state?</h3>
-<p>Consider a charged robot choosing between a guaranteed \(5\) and a delivery worth \(8\) with probability \(0.8\). The best expected payoff is \(6.4\). Looking ahead from low charge gives \(\max\{4,-1+0.9(6.4)\}=4.76\). We solve the later decision first because its value determines the earlier choice.</p>
+<p>If the robot is already charged, should it take a guaranteed \(5\) or try the large parcel? It must decide before learning whether delivery succeeds. Trying the parcel is worth \(0.8(8)+0.2(0)=6.4\), so the robot chooses it. Step back to the low-battery state. Charging now buys access to that \(6.4\) next step, giving \(-1+0.9(6.4)=4.76\) today. The small parcel gives \(4\). Solving the later choice first tells us what to do at the earlier one.</p>
 <p>In a cyclic problem there is no last decision. Replace each continuation payoff by a candidate vector \(v\) and maximize the expected one-step return. The fixed point makes every continuation consistent with the same greedy rule.</p>
 <h3 id="verification-against-history-dependent-policies">Verification against history-dependent policies</h3>
+<p>A vector can solve an equation on paper. Why does that certify what a robot can earn? Look for a table \(U\) whose entry at each state covers today’s reward plus its own discounted prediction of tomorrow’s value for <em>every</em> action. Following any policy spends at most this allowance in expectation. If one action achieves equality at each state, choosing it every time attains the allowance. These are the two parts of verification.</p>
 <p>Define \(V^*(s)=\sup_\pi\mathbb E_s^\pi G\), where the supremum includes randomized history-dependent policies. The preceding chapter gives a unique fixed point \(U=TU\) and a finite bound \(\|U\|_\infty\le R_{\max}/(1-\gamma)\), since
 \[
 \|U\|_\infty=\|TU\|_\infty\le R_{\max}+\gamma\|U\|_\infty.
@@ -64,6 +65,7 @@ V^*(s)=\max_a Q^*(s,a),\qquad
 Q^*(s,a)=r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)\max_bQ^*(s',b).
 \]
 The action-value operator is a \(\gamma\)-contraction by the same maximum inequality and stochastic-row bound already proved.</p>
+<p>How much does choosing a worse action cost? At the charged state, choosing the certain \(5\) sacrifices \(6.4-5=1.4\) in expected return from there. If the robot never gets charged, this decision costs nothing on its actual shifts. If it does reach that state, the loss is discounted according to when it gets there. The gap \(g\) below records the loss per choice, and occupancy weights it by the times and places it actually occurs.</p>
 <div class="math-statement proposition" id="proposition-optimality-on-visited-states" data-result-number="6.2">
 <p><span class="statement-title"><a class="note-permalink" href="#proposition-optimality-on-visited-states" aria-label="Link to proposition 6.2">Proposition 6.2 (optimality on visited states).</a></span> Let
 \(g(s,a)=V^*(s)-r(s,a)-\gamma P_aV^*(s)\ge0\). For every policy,
@@ -88,6 +90,7 @@ Optimality for a single initial distribution places no restriction on actions at
 </div>
 
 <h3 id="linear-programming-and-complementary-slackness">Linear programming and complementary slackness</h3>
+<p>There are two ways to certify a dispatch plan. Exhibit a feasible pattern of visits and calculate the reward it earns. Then exhibit a table of upper bounds valid for every possible action. If these two numbers meet, you have both a policy and a proof of optimality. The term “complementary slackness” describes what must happen on visited pairs: an action used with positive frequency must attain its upper bound.</p>
 <div class="math-statement theorem" id="theorem-occupancybellman-duality" data-result-number="6.3">
 <p><span class="statement-title"><a class="note-permalink" href="#theorem-occupancybellman-duality" aria-label="Link to theorem 6.3">Theorem 6.3 (occupancy–Bellman duality).</a></span> Let \(\mathcal D_\rho\) be the nonnegative arrays satisfying discounted flow. Then
 \[
@@ -114,6 +117,7 @@ Their gap is zero. This constructs optimizers and proves strong duality directly
 </div>
 
 <h3 id="finite-horizons">Finite horizons</h3>
+<p>With exactly one move left, choose the action with the largest immediate mean reward. With two moves left, add what you can earn on the final move from the resulting state. The subscript \(h\) below keeps track of which decision is being made, since the best choice at the same location can change as the deadline approaches.</p>
 <div class="math-statement proposition" id="proposition-backward-induction" data-result-number="6.4">
 <p><span class="statement-title"><a class="note-permalink" href="#proposition-backward-induction" aria-label="Link to proposition 6.4">Proposition 6.4 (backward induction).</a></span> For stages \(h=1,\ldots,H\), terminal reward zero, and stage-dependent kernels and rewards,
 \[

@@ -12,10 +12,10 @@ note_chapter: 29
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Extend optimism from arms to finite-horizon MDPs and keep statistical, planning, and trajectory errors visible in the regret calculation.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Plan a whole episode using optimistic estimates, then derive how the uncertainty at visited states limits cumulative regret.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">How many bad episodes can a regret bound hide?</h3>
-<p>Suppose a learner incurs cumulative expected-value gaps of at most \(B_K\) over \(K\) episodes on a specified event. Each episode with gap greater than \(\varepsilon\) consumes more than \(\varepsilon\) of this total. There are at most \(B_K/\varepsilon\) such episodes. The bound says little about whether the <strong>last</strong> episode is good.</p>
+<p>Suppose the robot has run 100 shifts. Before each shift it picked a policy. Adding up how much expected return those policies lost compared with the optimal policy gives a total gap of \(5\). Could half the shifts have used a policy worse by more than \(0.25\)? That alone would cost more than \(50(0.25)=12.5\). At most \(5/0.25=20\) shifts could have such a gap. In general a cumulative bound \(B_K\) allows at most \(B_K/\varepsilon\) episodes worse by more than \(\varepsilon\). It leaves open whether the last shift was one of them.</p>
 <p>If we draw a policy uniformly from the recorded sequence, its conditional expected gap is the average gap. For \(B_K=C\sqrt K\), an average gap at most \(\varepsilon\) follows from \(K\ge(C/\varepsilon)^2\). A fixed-confidence guarantee on the selected policy itself requires another step.</p>
 <section class="rl-alg"><h4>Optimism over an episode</h4><ol><li>Using only previous episodes, estimate each stage’s reward and transition law and form bonuses for poorly observed pairs.</li>
 <li>Plan backward, adding the bonus to each empirical backup and capping by the remaining possible reward.</li>
@@ -28,6 +28,7 @@ note_chapter: 29
 \]
 Each summand compares <em>expected total episode returns</em>, not an optimal value with a single immediate reward. Exploration is difficult because actions determine which future states become observable.</p>
 <h3 id="a-concrete-confidence-event">A concrete confidence event</h3>
+<p>Picture a separate logbook for each stage, state and action. The page for “second move, depot, charge” contains only the rewards and destinations observed on that move. It might fill slowly because earlier decisions rarely brought the robot there. We want intervals that cover <em>every</em> row at <em>every</em> possible count, so the planner can use an interval even after choosing which rows to sample.</p>
 <p>Index a model row by \(x=(h,s,a)\), so there are \(D=HSA\) rows. The \(n\) outcomes of any fixed row can be represented by the first \(n\) draws of its independent environment stream. Let \(\widehat r_{x,n}\), \(\widehat P_{x,n}\) be their means. For confidence \(\delta\in(0,1)\), put
 \[
 \begin{gathered}
@@ -43,6 +44,7 @@ For \(n=0\), choose any empirical probability vector and mean in \([0,1]\), and 
 \]
 for all counts. The coordinate union gives \(Su_n\); the deterministic distance between two probability vectors is at most two. This construction is conservative but valid under adaptive visitation.</p>
 <h3 id="optimistic-backward-induction">Optimistic backward induction</h3>
+<p>Why does a transition error need its own bonus? With just one move left, only the immediate reward matters. Three moves before the end, sending too much probability to the wrong next state can miscount as many as three later units of reward, one per remaining step. The factor \(H-h\) prices that remaining opportunity. At the last stage it becomes zero.</p>
 <p>At the start of episode \(k\), freeze the row counts \(N_{k,h}(s,a)\) and empirical model. Write
 \[
  b_{k,h}(s,a)=\beta_r(N_{k,h}(s,a))
@@ -58,6 +60,7 @@ Starting with \(\widehat V_{k,H+1}=0\), define
  \end{aligned}
 \]
 and let \(\pi_{k,h}\) choose a maximizing action. All these values lie in \([0,H-h+1]\).</p>
+<p>On the simultaneous confidence event, each of these estimates is an <em>upper bound</em> on the corresponding optimal state value. The cap is safe because even a perfect policy can earn at most one per remaining stage. The proof starts at the last stage and carries that upper bound one step back at a time.</p>
 <div class="math-statement proof" id="proof-1" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 On \(\mathcal E\), for every vector \(v\in[0,H-h]^S\), including a vector chosen from the same data,
@@ -75,6 +78,7 @@ Since \(Q_h^*\le H-h+1\), clipping preserves this inequality. Maximizing and ind
 </div>
 
 <h3 id="the-pathwise-regret-decomposition">The pathwise regret decomposition</h3>
+<p>The planner can be optimistic at many locations it never reaches. To bound actual regret, follow the route its policy takes. At each step charge part of the gap to the uncertainty bonus at the visited pair. Moving from the expected next location to the one actually observed introduces a centered fluctuation. Summing the bonuses and controlling those fluctuations yields the two terms below.</p>
 <div class="math-statement proposition" id="proposition-bonus-plus-martingale-bound" data-result-number="29.1">
 <p><span class="statement-title"><a class="note-permalink" href="#proposition-bonus-plus-martingale-bound" aria-label="Link to proposition 29.1">Proposition 29.1 (bonus plus martingale bound).</a></span>
 With probability at least \(1-2\delta\),

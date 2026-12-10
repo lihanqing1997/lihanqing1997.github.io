@@ -12,15 +12,18 @@ note_chapter: 8
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Prove policy improvement and finite termination, and define partial policy evaluation without conflicting conventions.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Use the value of the current policy to improve its decisions, and see why repeating this procedure eventually finds an optimal policy in a finite discounted model.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">Change one decision and then repeat it</h3>
-<p>At a state with current value \(5\), an alternative action pays \(1\) and returns to this state with certainty. At discount \(0.9\), trying it once and reverting is worth \(5.5\). Committing to it forever is worth \(10\). The one-step comparison gives a direction of improvement, not its full magnitude.</p>
-<section class="rl-alg"><h4>Exact policy iteration</h4><ol><li>Start with any deterministic policy and solve \((I-\gamma P_\pi)v=r_\pi\).</li>
-<li>At each state compare \(r(s,a)+\gamma P_a v\) across actions, where \(P_a v\) denotes the row expectation there. Keep the current action when it is tied for best.</li>
-<li>If no action changes, stop. Otherwise install the new policy, evaluate it and repeat.</li></ol></section>
+<p>Suppose the robot’s current policy is worth \(5\) at the depot. An alternative job pays \(1\) and brings it straight back. If it tries that job <em>once</em> and then resumes the old policy, it expects \(1+0.9(5)=5.5\). That one trial is already preferable to the old decision. What if the dispatcher changes the rule every time the robot is at the depot? Now the value satisfies \(v=1+0.9v\), giving \(v=10\). Policy iteration uses the first comparison to choose the change and the second calculation to evaluate the resulting policy.</p>
+<section class="rl-alg"><h4>How to turn one-step comparisons into a new policy</h4>
+<ol>
+<li>Write down one action per state. Evaluate what happens if the robot follows that rule on every visit by solving \((I-\gamma P_\pi)v=r_\pi\).</li>
+<li>At each state \(s\), ask what would happen if the robot changed only today’s action to \(a\). Score it by \(r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)v(s')\). Keep the current action if it is tied for best. Otherwise replace it with a best-scoring action.</li>
+<li>If you changed any actions, the old values describe the old rule. Evaluate the new rule from scratch and repeat the comparisons. If every incumbent was already best, stop.</li>
+</ol></section>
 <h3 id="the-exact-improvement-identity">The exact improvement identity</h3>
-<p>Given \(\pi\), let \(g=T^{\pi'}V^\pi-V^\pi\). It is the advantage of changing the first action distribution while using \(V^\pi\) as continuation value.</p>
+<p>At each state compare two first actions while assigning tomorrow the same value \(V^\pi\) in both cases. Write the difference as \(g=T^{\pi'}V^\pi-V^\pi\). At the depot above it is \(5.5-5=0.5\). The new rule earns that gain on the first visit, then again on the next visit with discount \(0.9\), and so on. Their sum \(0.5/(1-0.9)=5\) accounts for the whole increase from \(5\) to \(10\). In a multistate problem the transition matrix below weights which gains can be reached.</p>
 <div class="math-statement theorem" id="theorem-policy-improvement" data-result-number="8.1">
 <p><span class="statement-title"><a class="note-permalink" href="#theorem-policy-improvement" aria-label="Link to theorem 8.1">Theorem 8.1 (policy improvement).</a></span>
 \[
@@ -47,7 +50,7 @@ under the stated condition. At \(\gamma=0\), only immediate improvement matters.
 </div>
 
 <h3 id="an-algorithm-that-terminates">An algorithm that terminates</h3>
-<p>Start with a deterministic stationary policy. Evaluate \(V^{\pi_k}\) exactly and choose \(\pi_{k+1}\) greedily. Keep \(\pi_k(s)\) whenever it already maximizes the score; otherwise select a maximizer by a fixed ordering. Stop when the policy is unchanged.</p>
+<p>Why keep the current action when two scores tie? If two delivery jobs are identical, switching their labels changes the recorded policy while achieving zero gain. Keeping the current action in a tie means that every recorded switch produces a strict improvement somewhere. A fixed ordering resolves a tie among better alternatives.</p>
 <div class="math-statement theorem" id="theorem-finite-termination" data-result-number="8.2">
 <p><span class="statement-title"><a class="note-permalink" href="#theorem-finite-termination" aria-label="Link to theorem 8.2">Theorem 8.2 (finite termination).</a></span> This algorithm terminates after finitely many policy changes, at an optimal policy.</p>
 </div>
@@ -75,6 +78,7 @@ Uniqueness of the optimal fixed point proves \(V^{\pi_k}=V^*\). Without the tie 
 </div>
 
 <h3 id="modified-policy-iteration">Modified policy iteration</h3>
+<p>Suppose solving a new policy’s linear system exactly is expensive. How many times should we update values before reconsidering the actions? With \(m_k=2\), choose the greedy actions once, hold them fixed for <em>two</em> evaluation sweeps, and only then choose new actions. Setting \(m_k=1\) or letting it grow explains the two familiar algorithms below.</p>
 <p>Our convention is
 \[
 \pi_{k+1}\in\operatorname{Greedy}(V_k),\qquad

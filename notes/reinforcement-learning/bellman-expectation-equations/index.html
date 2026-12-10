@@ -12,12 +12,13 @@ note_chapter: 4
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Derive policy evaluation as a linear equation, prove the resolvent representation, and control the tails behind reward shaping.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Calculate a fixed policy’s return by solving one equation per state, then use the same equations to see which changes to the rewards preserve action rankings.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">Remove one reward from an infinite sum</h3>
-<p>Start at \(A\), receive \(1\) and move to \(B\). At \(B\) receive \(2\) and stay there forever. For \(\gamma=1/2\), summing directly gives \(V(B)=4\) and \(V(A)=3\). Alternatively write \(V(A)=1+V(B)/2\) and \(V(B)=2+V(B)/2\). Both routes work because the future starting at \(B\) has the same conditional law each time we arrive.</p>
+<p>Start at \(A\), receive \(1\) and move to \(B\). At \(B\) receive \(2\) every step and stay there. With \(\gamma=1/2\), starting at \(B\) is worth \(2+1+1/2+\cdots=4\). Starting at \(A\) is worth the first \(1\) plus half of that \(4\), for a total of \(3\). We can also recover both numbers without summing either series. After one step from \(B\) we face the same future again, so \(V(B)=2+\tfrac12 V(B)\). Once we know \(V(B)\), the other equation gives \(V(A)=1+\tfrac12 V(B)\).</p>
 <p>This is the useful content of the Bellman equation. <strong>Condition once</strong>, replace the remaining random sum by its conditional expectation, then average over the action and the next state. The matrix formula below performs that calculation for all starting states at once.</p>
 <h3 id="the-policy-bellman-equation">The policy Bellman equation</h3>
+<p>Start with a guess for tomorrow’s values, say \(v(A)=v(B)=0\). One <strong>backup</strong> calculates today’s values from that guess. At \(A\) it gives \(1+\tfrac12(0)=1\), and at \(B\) it gives \(2+\tfrac12(0)=2\). The operator \(T^\pi\) takes the input table \((0,0)\) to the output \((1,2)\). At the true table \((3,4)\) a backup reproduces both entries. This is what it means for the value to be a fixed point.</p>
 <div class="math-statement definition" id="definition-policy-bellman-operator" data-result-number="4.1">
 <p><span class="statement-title"><a class="note-permalink" href="#definition-policy-bellman-operator" aria-label="Link to definition 4.1">Definition 4.1 (Policy Bellman operator).</a></span></p>
 <p>Retain the finite discounted model and use column vectors for values and rewards. For a fixed stationary policy, define
@@ -60,6 +61,7 @@ Finally, the Markov property gives \((P_\pi^tr_\pi)(s)=\mathbb E_s^\pi r(S_t,A_t
 </div>
 
 <h3 id="action-values-and-a-lifted-transition-matrix">Action values and a lifted transition matrix</h3>
+<p>For a table indexed by \((s,a)\), which entry comes next? First the environment draws \(s'\) given \((s,a)\). Then the policy draws \(a'\) at \(s'\). Multiplying these two probabilities gives one transition between <em>pairs</em>. We can now use the same matrix calculation on the larger table.</p>
 <p>Index vectors by admissible state-action pairs and set
 \[
 P_Q^\pi((s,a),(s',a'))=P(s'\mid s,a)\pi(a'\mid s').
@@ -90,6 +92,7 @@ All series converge in sup norm by the previous theorem.</p>
 </div>
 
 <h3 id="potential-based-reward-shaping">Potential-based reward shaping</h3>
+<p>Can an intermediate reward tell the robot it is closer to its destination while preserving its preferred route? Assign each location a number \(\Phi(s)\). On each move add the discounted number at the destination and subtract the number at the departure. When we add two successive discounted rewards, the two contributions from the middle location cancel. The proof follows this cancellation along a whole path.</p>
 <div class="math-statement proposition" id="proposition-potential-based-reward-shaping" data-result-number="4.4">
 <p><span class="statement-title"><a class="note-permalink" href="#proposition-potential-based-reward-shaping" aria-label="Link to proposition 4.4">Proposition 4.4 (Potential-based reward shaping).</a></span> Let \(\Phi:\mathsf S\to\mathbb R\) be bounded and define the shaped reward
 \[
@@ -133,7 +136,7 @@ which independently verifies the matrix solution.</p>
 <li id="exercise-4-1"><span id="exercise-3-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-4-1">Exercise 4.1.</a></strong> For the example, shape with \(\Phi=(1,0)^\top\). Compute the new mean reward and value.</p><details class="note-hint"><summary>Hint</summary><p>Apply the shaping transformation to the mean reward and subtract the potential from the value.</p></details><details><summary>Solution</summary><p>\(r'_\pi=r_\pi+\gamma P_\pi\Phi-\Phi=(1/4,2)^\top\). Thus \(V'^\pi=(5/3,4)^\top=V^\pi-\Phi\).</p></details></li>
 <li id="exercise-4-2"><span id="exercise-3-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-4-2">Exercise 4.2.</a></strong> If \(\|\tilde r_\pi-r_\pi\|_\infty\le\epsilon\) with the same transition matrix, bound the value change.</p><details class="note-hint"><summary>Hint</summary><p>Apply the policy resolvent to the reward difference and bound its operator norm.</p></details><details><summary>Solution</summary><p>Use the resolvent: \(\|\widetilde V^\pi-V^\pi\|_\infty\le\sum_{t\ge0}\gamma^t\epsilon=\epsilon/(1-\gamma)\). Equality is possible for a constant reward shift.</p></details></li>
 <li id="exercise-4-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-4-3">Exercise 4.3.</a></strong> Suppose \(B\) pays \(2\) with probability \(1/2\) and zero otherwise on each step. Recompute both values.</p><details class="note-hint"><summary>Hint</summary><p>Replace the immediate reward by its conditional mean.</p></details><details><summary>Solution</summary><p>At \(B\), \(V(B)=1+V(B)/2\) gives \(2\). Hence \(V(A)=1+2/2=2\). The mean calculation does not assert that the realized return is constant.</p></details></li>
-<li id="exercise-4-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-4-4">Exercise 4.4.</a></strong> In the original example compute the residual \(T^\pi v-v\) at \(v=(2,3)\). Is it the value error?</p><details class="note-hint"><summary>Hint</summary><p>Apply one backup first.</p></details><details><summary>Solution</summary><p>The backup gives \((2.5,3.5)\) and the residual is \((0.5,0.5)\). The true error is \((1,1)\). Repeated propagation multiplies this constant residual by \(1/(1-\gamma)=2\).</p></details></li>
+<li id="exercise-4-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-4-4">Exercise 4.4.</a></strong> In the opening example with a certain move from \(A\) to \(B\), compute the residual \(T^\pi v-v\) at \(v=(2,3)\). Is it the value error?</p><details class="note-hint"><summary>Hint</summary><p>Apply one backup first.</p></details><details><summary>Solution</summary><p>The backup gives \((2.5,3.5)\) and the residual is \((0.5,0.5)\). The true error is \((1,1)\). Repeated propagation multiplies this constant residual by \(1/(1-\gamma)=2\).</p></details></li>
 </ol>
 <p class="rl-next">The equations identify a solution. We still need to know why repeated substitution finds it. <a href="/notes/reinforcement-learning/contraction-and-fixed-points/">Contraction and fixed points →</a></p>
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

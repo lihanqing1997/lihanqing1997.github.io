@@ -15,23 +15,24 @@ note_chapter: 23
 <p class="note-learning-goal"><strong>Learning goal.</strong> Derive generalized advantage estimation (GAE) and implement a reverse pass that handles termination, truncation and batch boundaries.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">One critic, many possible horizons</h3>
-<p>An actor wants \(Q^\pi(s,a)-V^\pi(s)\). Given a frozen critic \(v\), subtract its current prediction from an \(n\)-step return to obtain</p>
+<p>The actor chose an action. Was it better than the usual choice at that state? We want its advantage \(Q^\pi(s,a)-V^\pi(s)\), but both expected values are unknown. Hold a critic \(v\) fixed. Watch the next \(n\) rewards, use the critic to estimate what is still to come, and subtract what the critic predicted before the action. This gives the following \(n\)-step estimate.</p>
 <p>\[
 A_t^{(n)}=\sum_{j=0}^{n-1}\gamma^jR_{t+j+1}+\gamma^n v(S_{t+n})-v(S_t).
 \]</p>
 <p>Write \(\delta_t=R_{t+1}+\gamma v(S_{t+1})-v(S_t)\), with zero continuation on termination. Expanding the sum \(\sum_{j=0}^{n-1}\gamma^j\delta_{t+j}\) cancels every intermediate value and gives \(A_t^{(n)}\).</p>
 <h3 id="lesson-2">Mix horizons without computing each one</h3>
+<p>Suppose there are just two transitions left. With \(\lambda=1/2\) we can average the one-step and two-step advantage estimates. The first TD error appears in both estimates, so it receives full weight. The second error appears only in the two-step estimate, so it receives half weight as well as one time discount. This gives \(\delta_t+\tfrac12\gamma\delta_{t+1}\). The same accounting works for any number of available transitions.</p>
 <p>With \(K\) available steps, give \(n&lt;K\) weight \((1-\lambda)\lambda^{n-1}\) and the last horizon weight \(\lambda^{K-1}\). Residual \(j\) appears in all horizons \(n&gt;j\), whose total weight is \(\lambda^j\). Hence</p>
 <p>\[
 \widehat A_t=\sum_{j=0}^{K-1}(\gamma\lambda)^j\delta_{t+j}=\delta_t+\gamma\lambda\widehat A_{t+1}.
 \]</p>
 <p>The last equality assumes the following residual belongs to the same available trajectory. This is the trace identity from <a href="/notes/reinforcement-learning/eligibility-traces-and-td-lambda/">Chapter 13</a> used to estimate an actor’s advantage. At \(\lambda=0\) we have a one-step TD error. At \(\lambda=1\) we have the observed return minus the baseline, with a final bootstrap if the path was cut short.</p>
 <h3 id="lesson-3">Two masks with different jobs</h3>
-<p>Let \(b_t=0\) at genuine termination and one otherwise. Let \(c_t=1\) only when the following residual is available in the same episode. At a time-limit cutoff of a continuing task \(b_t=1\) and \(c_t=0\). Use the final observation before the reset.</p>
+<p>Ask two questions about the last record. <em>Could the task have continued?</em> If the answer is yes, use \(b_t=1\) so the final state’s value enters this step’s TD error. At genuine termination use \(b_t=0\). <em>Do we actually have the next TD error from this same episode?</em> Only then set \(c_t=1\) and carry the reverse sum across the boundary. For example, when a time limit cuts off a continuing run and resets the simulator, use \(b_t=1,c_t=0\). Bootstrap from the observation just before reset, and start a separate sum for the new episode.</p>
 <section class="rl-alg"><h4>Reverse pass for each environment stream</h4><ol><li>Save old values, rewards, final observations and both masks. Initialize \(a=0\) at the batch end.</li>
 <li>For decreasing \(t\), set \(\delta=R_{t+1}+\gamma b_t v(S_{t+1})-v(S_t)\) and \(a\gets\delta+\gamma\lambda c_t a\).</li>
 <li>Store \(\widehat A_t=a\) and the critic target \(a+v(S_t)\). Detach these quantities before the actor and critic fits.</li></ol></section>
-<p>For rewards \((0,6)\), old values \((2,4)\), true termination, \(\gamma=0.9\) and \(\lambda=0.5\), the residuals are \((1.6,2)\). Working backward gives advantages \((2.5,2)\) and targets \((4.5,6)\). Changing a reward in the next episode must leave both pairs unchanged.</p>
+<p>Take rewards \((0,6)\), old values \((2,4)\), \(\gamma=0.9\) and \(\lambda=0.5\). The last move ends the task, so its TD error and advantage both equal \(6-4=2\). One step earlier the error is \(0+0.9(4)-2=1.6\). Carry back \(0.9(0.5)(2)=0.9\) from the final move to get advantage \(1.6+0.9=2.5\). Adding the old values gives critic targets \(4.5\) and \(6\). This entire calculation uses just the two moves from that episode.</p>
 <h3 id="lesson-4">Where can bias enter?</h3>
 <p>Write \(v=V^\pi+e\). Relative to the exact-critic \(n\)-step expression the change is \(\gamma^ne(S_{t+n})-e(S_t)\). The current error is a state baseline. The future error can be correlated with the first action. A longer horizon discounts that term but introduces more realized rewards. No universal ordering of variances follows from the identity.</p>
 

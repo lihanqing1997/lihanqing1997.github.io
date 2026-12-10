@@ -20,12 +20,13 @@ note_chapter: 24
 <p>\[
  (1-\gamma)\{J(\pi_\theta)-J(\pi_0)\}=\mathbb E_{s\sim d_{\theta,S},a\sim\pi_\theta} A_0(s,a).
 \]</p>
-<p>Replace \(d_{\theta,S}\) by \(d_{0,S}\) and change the action measure. With support wherever the candidate puts mass, the resulting <strong>surrogate</strong> is</p>
+<p>Yesterday’s trips tell us which actions yesterday’s policy took in the states it visited. To approximate the candidate’s gain, give each observed action a weight equal to its new probability divided by its old one. The opening action gets weight \(0.3/0.2=1.5\). This adjusts the action frequencies <em>within</em> an observed state. We are still averaging over yesterday’s states, so the result is a surrogate for the gain. It requires positive old probability wherever the candidate uses an action.</p>
 <p>\[
  L(\theta)=\mathbb E_{d_{0,S},\pi_0}[r_\theta A_0],\qquad r_\theta=\frac{\pi_\theta(a\mid s)}{\pi_0(a\mid s)}.
 \]</p>
 <p>At \(\theta_0\) the ignored derivative of the state weights multiplies \(\sum_a\pi_0(a\mid s)A_0(s,a)=0\). Thus the gradients agree locally for the scaled objective. Farther away the policy can visit states that the batch scarcely represents. <a href="/notes/reinforcement-learning/actor-critic-methods/">Chapter 22</a> quantifies this approximation error.</p>
 <h3 id="lesson-2">From a distance constraint to the natural gradient</h3>
+<p>We want the largest predicted gain we can obtain without moving the action probabilities too far from those that produced the data. There are two approximations at the old parameter: gain grows approximately linearly with a small step \(u\), while the KL distance starts at zero and grows quadratically. The constrained calculation below chooses a direction from these two approximations and scales its length to the allowed distance \(d\).</p>
 <p>Trust region policy optimization (TRPO) limits the average forward KL divergence \(\mathbb E_{d_{0,S}}D_{\rm KL}(\pi_0\Vert\pi_\theta)\). Its first derivative vanishes at equality. Under smoothness and fixed support its Hessian there is the Fisher matrix \(F=\mathbb E_{d_{0,S},\pi_0}[zz^\top]\), with \(z=\nabla\log\pi_0(a\mid s)\) evaluated at the old parameters.</p>
 <p>Write \(g=\nabla L(\theta_0)\). Linearize the gain and keep the quadratic term in KL. For positive definite \(F\) and \(g\ne0\),</p>
 <p>\[
@@ -42,7 +43,7 @@ u=\sqrt{\frac{2d}{g^\top F^{-1}g}}\,F^{-1}g.
 \ell(r,A)=\min\{rA,\operatorname{clip}(r,1-\epsilon,1+\epsilon)A\}.
 \]</p>
 <p>For \(A&gt;0\) this is \(A\min(r,1+\epsilon)\). For \(A&lt;0\) multiplication reverses the ordering, giving \(A\max(r,1-\epsilon)\). A change that makes the surrogate worse still produces a corrective gradient outside the interval.</p>
-<p>At \(\epsilon=0.2\), the opening example contributes \(\min(4.5,3.6)=3.6\). With \(A=-3\) at the same ratio the answer is \(-4.5\). Simply clipping the ratio before multiplication would give \(-3.6\) and remove the corrective gradient.</p>
+<p>Take \(\epsilon=0.2\). Raising a helpful action’s probability from \(0.2\) to \(0.3\) gives ratio \(1.5\) and raw contribution \(1.5(3)=4.5\). PPO counts only \(1.2(3)=3.6\), so this sample supplies no incentive for a further increase. Now suppose the action was harmful, with \(A=-3\). The same increase gives \(-4.5\), worse than the clipped \(-3.6\). The minimum retains \(-4.5\), so decreasing its probability can still improve the objective. This is why the sign of the advantage matters.</p>
 <div class="rl-interactive" data-model="ppo"></div>
 <section class="rl-alg"><h4>One iteration of clipped PPO</h4><ol><li>Make an immutable copy of the actor. Collect trajectories and save actions, old log probabilities, rewards, termination flags and old critic values.</li>
 <li>Compute advantages as in <a href="/notes/reinforcement-learning/generalized-advantage-estimation/">Chapter 23</a> and value targets once, using the proper final-state bootstrap. Detach both from the gradient graph.</li>
@@ -51,6 +52,7 @@ u=\sqrt{\frac{2d}{g^\top F^{-1}g}}\,F^{-1}g.
 <li>Discard the batch for policy updates. Refresh the old policy and sample again.</li></ol></section>
 <h3 id="lesson-4">What to check in an implementation</h3>
 <p>Before the first update all ratios should be one. Afterward track the mean of \(\log\pi_0-\log\pi_\theta\) on the old actions, the fraction with \(|r-1|&gt;\epsilon\), and fresh evaluation returns. The sample KL estimate can be negative. The ratio diagnostic counts both sides even when the minimum leaves the term active. Shared parameters can move one action while optimizing another.</p>
+<p>For instance, suppose every sampled action started at probability \(0.2\). Before optimization the stored and current log probabilities agree, so \(r=1\). If the implementation already reports clipped samples then, check that it uses the very same actions, observations, and collection policy in the numerator and denominator.</p>
 <p>The exact formula uses discounted occupancy. Uniformly averaging all time steps in fixed-length rollouts changes the weighting unless the sampling scheme reproduces that occupancy. Log the choice along with advantage normalization and the number of epochs when comparing implementations.</p>
 
 <h3 id="exercises">Exercises</h3>

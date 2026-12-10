@@ -12,12 +12,13 @@ note_chapter: 5
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Prove contraction convergence with its error bounds before using it to establish optimal control.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Decide when a small change in a value table is enough to stop iterating, and prove the error bound behind that decision.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">When is a small change convincing?</h3>
-<p>An iteration changes every value by at most \(0.01\). At discount \(0.5\) the old table is within \(0.02\) of the fixed point. At discount \(0.999\) the same evidence certifies only \(10\). To see why, stack the possible future movements \(0.01,0.01\gamma,0.01\gamma^2,\ldots\).</p>
+<p>Suppose you update a table once and its largest change is \(0.01\). Can you stop? If the next update can move at most half as far, and the one after that half as far again, the total distance from the <em>old</em> table to the limit is at most \(0.01+0.005+0.0025+\cdots=0.02\). At a contraction factor of \(0.999\) the same sum is \(0.01/(1-0.999)=10\). To use a small update as a stopping rule we need to know how rapidly later updates shrink.</p>
 <p>The sup norm protects the worst starting state. A transition matrix averages errors within its rows, so it cannot enlarge the largest absolute error. Discounting then shrinks that bound strictly.</p>
 <h3 id="a-complete-proof-of-the-contraction-theorem">A complete proof of the contraction theorem</h3>
+<p>Here \(F\) is one update and \(d(x,y)\) measures how far two candidate answers are apart. A contraction shrinks this distance by a factor of at most \(\gamma\) whenever both candidates are updated. The proof bounds the total distance still to travel. Completeness ensures that the sequence has a limit in the space. Applying \(F\) to that limit shows it solves the original equation.</p>
 <div class="math-statement theorem" id="theorem-banach" data-result-number="5.1">
 <p><span class="statement-title"><a class="note-permalink" href="#theorem-banach" aria-label="Link to theorem 5.1">Theorem 5.1 (Banach).</a></span> Let \((\mathcal X,d)\) be a nonempty complete metric space and \(F:\mathcal X\to\mathcal X\) satisfy \(d(Fx,Fy)\le\gamma d(x,y)\), \(0\le\gamma&lt;1\). Then \(F\) has a unique fixed point \(x^*\), and for \(x_n=F^nx_0\),
 \[
@@ -46,6 +47,7 @@ which forces \(y=x^*\). Repeated contraction against \(x^*\) gives the first rat
 </div>
 
 <h3 id="why-bellman-operators-contract">Why Bellman operators contract</h3>
+<p>Suppose two estimates of tomorrow’s value differ by at most \(2\) at every state. Under any action their expected future values also differ by at most \(2\), since each expectation uses the same probabilities. At discount \(0.8\) the two action scores today differ by at most \(1.6\). Even if a different action wins under each table, neither winning score can exceed the other by more than \(1.6\).</p>
 <p>In \(\mathbb R^{|\mathsf S|}\) with sup norm, define
 \[
 (TV)(s)=\max_{a\in\mathsf A(s)}\left[r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V(s')\right].
@@ -78,6 +80,7 @@ because each transition row sums to one, proving the translation identity.</p>
 </div>
 
 <h3 id="residuals-and-perturbed-iterations">Residuals and perturbed iterations</h3>
+<p>The <em>error</em> compares your table to the unknown answer. The <em>residual</em> compares it to the result of one more update, which you can compute. The next result converts the second distance into a guarantee for the first. The following result asks what happens if each update itself is only approximate.</p>
 <div class="math-statement proposition" id="proposition-residual-certificate" data-result-number="5.3">
 <p><span class="statement-title"><a class="note-permalink" href="#proposition-residual-certificate" aria-label="Link to proposition 5.3">Proposition 5.3 (residual certificate).</a></span> If \(F\) is a \(\gamma\)-contraction with fixed point \(x^*\), then
 \[

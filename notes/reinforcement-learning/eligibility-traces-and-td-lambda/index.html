@@ -12,16 +12,20 @@ note_chapter: 13
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Derive the lambda-return, its limiting cases, and the precise fixed-value forward–backward identity.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Follow one late reward back to earlier decisions and prove when that trace gives the same credit as averaging returns of different lengths.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/function-approximation/">Core continues at 15</a></nav>
 <h3 id="lesson-1">How far back should a surprise travel?</h3>
-<p>Return to \(A\xrightarrow{0}B\xrightarrow{6}\mathrm{end}\) with \(V(A)=2\), \(V(B)=4\) and \(\gamma=0.9\). The one-step target at \(A\) is \(3.6\) and the completed return is \(5.4\). With \(\lambda=0.5\) the forward mixture is \(4.5\). Its error is \(2.5\).</p>
-<p>The same error can be computed as \(\delta_0+\gamma\lambda\delta_1=1.6+0.45(2)=2.5\). The later surprise contributes to \(A\) because we remember visiting it. This weighted memory is an <strong>eligibility trace</strong>.</p>
-<section class="rl-alg"><h4>Accumulating traces for one episode</h4><ol><li>Set every trace to zero on reset. Compute the next TD error before changing the table.</li>
-<li>Decay all entries by \(\gamma\lambda\) and add one at the current state.</li>
-<li>Add \(\alpha\delta_t e_t(s)\) to each value with nonzero trace. Clear traces at an episode boundary.</li></ol></section>
+<p>Revisit \(A\xrightarrow{0}B\xrightarrow{6}\mathrm{end}\), with \(V(A)=2\), \(V(B)=4\) and \(\gamma=0.9\). What target should update \(A\)? Looking one step ahead gives \(0+0.9(4)=3.6\). Waiting until the end gives \(0+0.9(6)=5.4\). Here \(\lambda=0.5\) assigns half the weight to each, so the target is \(0.5(3.6)+0.5(5.4)=4.5\). Relative to the old \(2\), the correction is \(2.5\).</p>
+<p>Now follow the trip in time order. The first step reveals a TD error of \(3.6-2=1.6\) at \(A\). The second reveals an error of \(6-4=2\) at \(B\). How much of this later surprise belongs to \(A\)? Give a state visited one step ago weight \(\gamma\lambda=0.45\). Its total correction is then \(1.6+0.45(2)=2.5\), exactly the correction above. The running weights that remember earlier visits are called <strong>eligibility traces</strong>.</p>
+<section class="rl-alg"><h4>How one observed error updates several states</h4>
+<ol>
+<li>At the start of each episode set all traces to zero. On a move from \(s\) to \(s'\) compute the TD error \(\delta_t=r+\gamma V(s')-V(s)\), using the values from before this update and zero continuation at a terminal state.</li>
+<li>Multiply every trace by \(\gamma\lambda\) to age earlier visits, then add \(1\) to the trace at \(s\). A state visited on consecutive steps now has weight \(1+\gamma\lambda\).</li>
+<li>Use the same observed error for every remembered state \(u\), adding \(\alpha\delta_t e_t(u)\) to \(V(u)\). A larger trace gives that state more of today’s credit. Clear the traces when this episode ends.</li>
+</ol></section>
 <p>The calculation above freezes \(V\). The online procedure changes it. The distinction matters when revisiting a state, as the exact identity below makes precise.</p>
 <h3 id="longer-returns-and-their-limits">Longer returns and their limits</h3>
+<p>The parameter \(\lambda\) controls how long to wait before using a value estimate. In a continuing episode, put weight \(1-\lambda\) on stopping after one observed reward. Of the weight left, put the same fraction on stopping after two. This produces weights \(1-\lambda,(1-\lambda)\lambda,\ldots\). If the episode ends, every longer target equals the completed return, so all remaining weight belongs there.</p>
 <div class="math-statement definition" id="definition-multistep-and-lambda-returns" data-result-number="13.1">
 <p><span class="statement-title"><a class="note-permalink" href="#definition-multistep-and-lambda-returns" aria-label="Link to definition 13.1">Definition 13.1 (Multistep and lambda returns).</a></span></p>
 <p>Fix a bounded value vector \(V\) throughout the calculation, and assume bounded rewards and \(\gamma&lt;1\). Define
@@ -97,6 +101,7 @@ Its norm is at most \(\kappa_\lambda\|V-W\|_\infty\). Substituting \(V^\pi\) in 
 </div>
 
 <h3 id="forward-and-backward-credit-assignment">Forward and backward credit assignment</h3>
+<p>Fix a particular visit to \(A\). Looking forward, we can collect later rewards and form a target for that visit. Looking backward from each later TD error, we can send a discounted portion to \(A\) whenever its trace is positive. The identity below shows that these two ways of adding the contributions agree when every error uses the same value table.</p>
 <div class="math-statement proposition" id="proposition-td-error-expansion" data-result-number="13.4">
 <p><span class="statement-title"><a class="note-permalink" href="#proposition-td-error-expansion" aria-label="Link to proposition 13.4">Proposition 13.4 (TD-error expansion).</a></span> For fixed \(V\), put \(\delta_t=R_{t+1}+\gamma V(S_{t+1})-V(S_t)\). Then
 \[
@@ -161,7 +166,7 @@ For distinct state indicators \(e_0,e_1\), the last trace is \(z_1=\tfrac14e_0+e
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-13-1"><span id="exercise-11-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-13-1">Exercise 13.1.</a></strong> Compute \(\kappa_\lambda\) at \(\gamma=0.9\) for \(\lambda=0,1/2,0.9\).</p><details class="note-hint"><summary>Hint</summary><p>Substitute each trace parameter into the contraction coefficient before comparing the values.</p></details><details><summary>Solution</summary><p>The values are \(0.9\), \(0.45/0.55=9/11\), and \(0.09/0.19=9/19\). Longer expected backups contract more strongly, although sampled returns can have more noise.</p></details></li>
-<li id="exercise-13-2"><span id="exercise-11-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-13-2">Exercise 13.2.</a></strong> In the two-step example, replace \(\lambda\) by 1. What are the forward credits?</p><details class="note-hint"><summary>Hint</summary><p>Use the Monte Carlo endpoint and the finite trace recursion.</p></details><details><summary>Solution</summary><p>Define the endpoint by the Monte Carlo return. The credits are \(G_0=1/2\) and \(G_1=1\); the trace is \(z_1=(1/2)e_0+e_1\). The finite-episode identity remains valid at \(\lambda=1\).</p></details></li>
+<li id="exercise-13-2"><span id="exercise-11-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-13-2">Exercise 13.2.</a></strong> In Worked example 13.6 with rewards \(0,1\), replace \(\lambda\) by 1. What are the forward credits?</p><details class="note-hint"><summary>Hint</summary><p>Use the Monte Carlo endpoint and the finite trace recursion.</p></details><details><summary>Solution</summary><p>Define the endpoint by the Monte Carlo return. The credits are \(G_0=1/2\) and \(G_1=1\); the trace is \(z_1=(1/2)e_0+e_1\). The finite-episode identity remains valid at \(\lambda=1\).</p></details></li>
 <li id="exercise-13-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-13-3">Exercise 13.3.</a></strong> For a three-step episode give the weights of the one-, two- and three-step targets when \(\lambda=0.8\).</p><details class="note-hint"><summary>Hint</summary><p>Collect the entire remaining tail at termination.</p></details><details><summary>Solution</summary><p>They are \(1-\lambda=0.2\), \((1-\lambda)\lambda=0.16\) and \(\lambda^2=0.64\). The last weight includes all longer targets, which equal the completed return.</p></details></li>
 <li id="exercise-13-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-13-4">Exercise 13.4.</a></strong> Two consecutive visits to \(A\) start with zero trace. Compute its accumulating trace after the second visit at \(\gamma=0.9,\lambda=0.8\).</p><details class="note-hint"><summary>Hint</summary><p>The first unit has decayed once.</p></details><details><summary>Solution</summary><p>The first visit gives one, the second gives \(0.72+1=1.72\). Replacing the trace by one on every visit would implement a different weighting.</p></details></li>
 </ol>

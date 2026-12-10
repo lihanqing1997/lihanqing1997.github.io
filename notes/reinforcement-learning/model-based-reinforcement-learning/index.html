@@ -16,11 +16,12 @@ note_chapter: 36
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">Which prediction errors matter to a planner?</h3>
 <p>A simulator predicts the average trip time accurately across all routes. It badly underestimates travel time through one narrow street. Once the planner discovers that apparent shortcut, almost every simulated route uses it. Average predictive performance on yesterday’s traffic has become a poor measure of decision quality.</p>
-<p>For a fixed policy, subtract the two Bellman equations and collect the value difference on the left. The inverse on that side propagates a <strong>local model error</strong> along future visits. This explains the appearance of an occupancy measure in the identity below.</p>
+<p>Keep a particular dispatch rule fixed and ask why its simulated reward differs from its real reward. On each road, the simulator can get the immediate cost wrong. It can also send the robot to the wrong next street, which changes what it expects to earn from then on. To find the total error, add these two discrepancies over the streets the rule actually visits, discounting later visits. Subtracting the two Bellman equations carries out this calculation.</p>
 <section class="rl-alg"><h4>One cycle of model-based planning</h4><ol><li>Fit transition and reward models to real transitions. Preserve a validation set of independent trajectories.</li>
 <li>Plan in the fitted model, using dynamic programming or short candidate rollouts with a terminal value estimate.</li>
 <li>Execute the first action, compare predicted and realized outcomes, append the transition and replan. Track errors specifically on routes selected by the planner.</li></ol></section>
 <h3 id="learning-a-model-and-planning-in-it">Learning a model and planning in it</h3>
+<p>How much confidence in simulated values is enough to choose a route? Suppose every route’s value in the simulator is within \(0.2\) of its real value. A real competitor can be underrated by \(0.2\) while the chosen route is overrated by \(0.2\). Consequently an exact winner in the simulator can be at most \(0.4\) behind the real winner. The theorem first derives the single-policy error from reward and transition errors. The calculation after it explains the factor of two for planning.</p>
 <p>Let \(M=(r,P)\) and \(\widehat M=(\widehat r,\widehat P)\) share finite state/action spaces and \(0\le\gamma&lt;1\). Assume \(|r|,|\widehat r|\le R_{\max}\). A learned model supports simulated Bellman backups, policy search, or short model rollouts. Its usefulness depends on prediction errors at state-action pairs the planner will use.</p>
 <div class="math-statement theorem" id="theorem-discounted-simulation-bound" data-result-number="36.1">
 <p><span class="statement-title"><a class="note-permalink" href="#theorem-discounted-simulation-bound" aria-label="Link to theorem 36.1">Theorem 36.1 (discounted simulation bound).</a></span>
@@ -96,7 +97,8 @@ All terms are bounded by a constant times \(\gamma^t\); no uncontrolled limit ex
 \]
 To verify this, write \(D_h\le\varepsilon_r+(H-h)R_{\max}\varepsilon_P+D_{h+1}\), with \(D_{H+1}=0\), and sum the arithmetic series. The quadratic horizon factor is the explicit accumulation of transition error.</p>
 <h3 id="latent-states-and-planning-consistency">Latent states and planning consistency</h3>
-<p>A representation \(z=\phi(s)\) is an exact controlled abstraction if, whenever \(\phi(s)=\phi(\widetilde s)\), for every action \(a\),
+<p>Suppose a map merges two intersections into a single label, “depot.” What must agree for a planner using that label? Taking a particular turn must have the same mean reward at either intersection. It must also give the same probabilities of the <em>next labels</em>. The two physical streets reached can differ if the map merges them too. Under these conditions every value prediction made at the label level gives a consistent one-step calculation at both intersections.</p>
+<p>Assume states sharing a label have the same available actions. A representation \(z=\phi(s)\) is an exact controlled abstraction if, whenever \(\phi(s)=\phi(\widetilde s)\), for every action \(a\),
 \[
  r(s,a)=r(\widetilde s,a),\qquad
  \sum_{s':\phi(s')=z'}P(s'\mid s,a)

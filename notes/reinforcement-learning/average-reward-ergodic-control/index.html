@@ -12,15 +12,16 @@ note_chapter: 41
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Replace discounted contraction by a Poisson equation, and prove average-reward control and a vanishing-discount limit under an explicit mixing condition.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Compute the long-run reward per shift and the advantage of starting in one state, then establish when relative value iteration recovers an optimal rule.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/research-directions-and-reading/">Core continues at 43</a></nav>
 <h3 id="lesson-1">What survives when the discount disappears?</h3>
 <p>A robot earns two on every working shift and zero on alternating maintenance shifts. Its undiscounted sum diverges. Its long-run average is one, regardless of which phase comes first. Starting with work still has a short-term advantage, recorded by a relative value.</p>
-<p>Starting with work gives discounted value \(2/(1-\gamma^2)\) and starting with maintenance gives \(2\gamma/(1-\gamma^2)\). Multiplying either by \(1-\gamma\) gives a limit of one. Their difference tends to one as well, for a different reason. It measures a phase advantage in reward units.</p>
+<p>Write the two reward sequences one above the other. Starting with work gives \(2,0,2,0,\ldots\), so its discounted value is \(V_W=2+2\gamma^2+\cdots=2/(1-\gamma^2)\). Starting with maintenance delays that sequence one step, so \(V_M=\gamma V_W\). Multiplying either value by \(1-\gamma\) and letting \(\gamma\uparrow1\) recovers the average of one per shift. Subtracting instead gives \(V_W-V_M=2/(1+\gamma)\to1\). That difference prices the head start from working first. It motivates keeping both an average reward and a relative value.</p>
 <section class="rl-alg"><h4>Relative value iteration under the mixing condition below</h4><ol><li>Choose a reference state \(s_0\) and initialize \(h=0\). Compute the undiscounted optimality backup \(u=Th\).</li>
 <li>Subtract \(u(s_0)\) from every entry to fix the arbitrary additive constant.</li>
 <li>Monitor the span of \(u-h\) before replacing \(h\). Use the span contraction only when its mixing hypothesis holds.</li></ol></section>
 <h3 id="a-finite-irreducible-policy-chain">A finite irreducible policy chain</h3>
+<p>Call the long-run reward per step the <em>gain</em> \(g\). Once we subtract \(g\) from each reward, a good starting state can still accumulate a temporary surplus before the chain settles into its usual pattern. Denote this relative value by \(h(s)\). The Poisson equation says that today’s relative value is today’s excess reward \(r(s)-g\) plus the expected relative value tomorrow. Adding a constant to every \(h(s)\) preserves that balance, so we may set one reference state’s value to zero.</p>
 <div class="math-statement definition" id="definition-invariant-law-and-gain" data-result-number="41.1">
 <p><span class="statement-title"><a class="note-permalink" href="#definition-invariant-law-and-gain" aria-label="Link to definition 41.1">Definition 41.1 (Invariant law and gain).</a></span></p>
 <p>Fix a stationary policy with transition matrix \(P\) and bounded mean reward vector \(r\). This chapter uses no discount in the average-reward objective. Let \(d\) be its invariant probability vector, \(d^\top P=d^\top\), and define \(g=d^\top r\). Here \(d\) is a stationary distribution, not the discounted occupancy used earlier.</p>
@@ -63,6 +64,7 @@ The right-hand side has absolute value at most \(2\|h\|_\infty\). Division by \(
 </div>
 
 <h3 id="bias-as-a-stopped-centered-return">Bias as a stopped centered return</h3>
+<p>Choose the depot as the reference state and set \(h(\text{depot})=0\). Start the robot elsewhere, add up the rewards <em>above or below the usual rate</em> until it first reaches the depot, and stop there. The expected total is \(h(s)\). In this chapter “bias” means this advantage of a starting state, measured in reward units.</p>
 <p>Normalize \(h(s_0)=0\), and let \(\tau=\inf\{t\ge0:S_t=s_0\}\). Finite irreducibility supplies integers \(m\) and \(\epsilon&gt;0\) such that, from every state, the chance of hitting \(s_0\) within \(m\) steps is at least \(\epsilon\): choose a positive-probability path for each state and take the minimum of finitely many path probabilities. The Markov property gives
 \(\Pr_s(\tau&gt;km)\le(1-\epsilon)^k\), hence \(\mathbb E_s\tau&lt;\infty\).</p>
 <div class="math-statement proof" id="proof-2" data-proof-status="proof">
@@ -82,6 +84,7 @@ For \(s=s_0\), \(\tau=0\) and both sides are zero. The hitting-time convention i
 </div>
 
 <h3 id="control-under-a-uniform-minorization-condition">Control under a uniform minorization condition</h3>
+<p>Imagine every move has an \(\epsilon\) chance of sending the robot to a fresh location drawn from the same distribution \(\nu\), regardless of where it started or which action it chose. On this shared part of the transition, differences between starting locations disappear. Only the remaining fraction \(1-\epsilon\) can preserve such differences. This is what makes the <em>span</em>, the largest value minus the smallest, contract in the following argument. The alternating shifts in the opening lack this shared component.</p>
 <p>For the next results assume a finite controlled model and a common probability vector \(\nu\), with \(0&lt;\epsilon\le1\), such that
 \[
  P(s'\mid s,a)\ge\epsilon\nu(s')\qquad\text{for every }s,a,s'.
@@ -122,6 +125,7 @@ With \(T_\gamma v=\max_a(r+\gamma Pv)\), the Bellman equation becomes
 \[
  g_\gamma\mathbf1+h_\gamma=T_\gamma h_\gamma.
 \]</p>
+<p>As the discount approaches one, the centered table \(h_\gamma\) converges to the average-reward relative value \(h_*\), while \(g_\gamma\) converges to the optimal gain \(g_*\). The common mixing component gives a contraction factor bounded away from one for the centered updates even as \(\gamma\) rises. The proof compares the two fixed points using that factor.</p>
 <div class="math-statement proof" id="proof-4" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 The normalized discounted map has span contraction coefficient \(\gamma(1-\epsilon)\). Moreover, each difference of corresponding action scores for \(T_\gamma h_*\) and \(Th_*\) lies between

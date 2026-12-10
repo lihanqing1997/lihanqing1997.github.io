@@ -15,15 +15,17 @@ note_chapter: 28
 <p class="note-learning-goal"><strong>Learning goal.</strong> Fit a linear reward model under adaptive action choice, derive an optimistic decision and identify what makes a contextual bandit different from an MDP.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">Choose after seeing the context</h3>
-<p>Two equally common route types are urban and rural. A bicycle succeeds with probabilities \((0.9,0.3)\) and a van with \((0.5,0.8)\). The better fixed choice is the van with mean \(0.65\). Choosing the bicycle for urban routes and the van otherwise yields \(0.85\). Context is worth \(0.20\) per round here.</p>
+<p>A dispatcher sees whether a job is urban or rural before choosing a vehicle. Half the jobs are urban. A bicycle succeeds on 90% of urban jobs but only 30% of rural jobs. A van succeeds on 50% and 80%, respectively. Always sending the bike gives \((0.9+0.3)/2=0.60\). Always sending the van gives \(0.65\). Seeing the route type lets us send the bike in town and the van elsewhere. The success rate rises to \((0.9+0.8)/2=0.85\), a gain of \(0.20\) per job over the best fixed choice.</p>
 <p>In a contextual bandit the action determines the observed reward, while future contexts are exogenous to that action. If choosing the van depletes fuel needed tomorrow, immediate expected reward is an incomplete objective. Only the chosen action’s reward is observed in either formulation.</p>
 <h3 id="lesson-2">Ridge regression with adaptive design</h3>
+<p>One row of data is the feature vector for the vehicle actually sent and its observed outcome. If we saw an urban job and sent a bike, we can compute features for both candidates, but we have only one success or failure to train on. Tomorrow’s vehicle choice may depend on today’s result. That timing matters when attaching an uncertainty interval to the fitted reward.</p>
 <p>Let \(x_t(a)\) encode the current context and candidate action, and let \(x_t=x_t(A_t)\) be chosen before observing \(Y_t=x_t^\top\theta_*+\varepsilon_t\). Assume the error is conditionally centered given the past, current context and choice. With penalty \(\lambda&gt;0\) the ridge minimizer from rounds before \(t\) solves</p>
 <p>\[
 V_t\widehat\theta_t=b_t,\qquad V_t=\lambda I+\sum_{i&lt;t}x_ix_i^\top,\qquad b_t=\sum_{i&lt;t}x_iY_i.
 \]</p>
 <p>Subtraction gives \(V_t(\widehat\theta_t-\theta_*)=\sum_{i&lt;t}x_i\varepsilon_i-\lambda\theta_*\). The sum has predictable multipliers. Conditioning on the entire final design can disclose earlier rewards through later actions, so a fixed-design Gaussian interval needs justification.</p>
-<h3 id="lesson-3">An optimistic prediction is a support function</h3>
+<h3 id="lesson-3">How high could this action’s mean reward plausibly be?</h3>
+<p>A confidence ellipsoid contains plausible coefficient vectors. For a given vehicle’s features \(x\), each vector \(\theta\) in it gives a possible mean \(x^\top\theta\). To score that vehicle optimistically, pick the largest of these means. A well-observed feature direction gives a narrow range and a small bonus. A poorly observed direction can give a wider range even if its fitted mean is lower.</p>
 <p>Suppose \(\|\widehat\theta_t-\theta_*\|_{V_t}\le\beta_t\), with \(\|u\|_V^2=u^\top Vu\). Cauchy–Schwarz gives</p>
 <p>\[
 \sup_{\|\theta-\widehat\theta_t\|_{V_t}\le\beta_t}x^\top\theta=x^\top\widehat\theta_t+\beta_t\sqrt{x^\top V_t^{-1}x}.

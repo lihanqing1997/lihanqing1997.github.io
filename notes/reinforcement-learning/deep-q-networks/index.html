@@ -16,7 +16,7 @@ note_chapter: 17
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/labs/#lab-4">Lab 4</a><a href="/notes/reinforcement-learning/policy-gradient-theorem/">Core continues at 19</a></nav>
 <h3 id="lesson-1">Why a Q-network needs two sets of weights</h3>
 <p>In CartPole a small displacement of the pole should usually change the estimated action values smoothly. A table assigns unrelated entries to nearby measurements. A network can read position, velocity, angle and angular velocity and output two values, one for each push.</p>
-<p>If a network supplies its own regression labels, changing a weight changes the predictions and the next labels. DQN holds a second copy fixed for a while. Denote the trainable weights by \(w\) and the target copy by \(\bar w\). Let \(D\) indicate true termination and \(\mathcal B\) denote a replay buffer of transitions.</p>
+<p>Suppose the cart was pushed left. We want to train the network’s <em>left</em> output toward the reward from that push plus the best predicted continuation at the new position. But the continuation is itself a network prediction. If every weight update also changes the label, what exactly are we fitting? DQN copies the current weights \(w\) to a second network with weights \(\bar w\). For several training steps the copy supplies the labels while the first network learns. A <strong>replay buffer</strong> \(\mathcal B\) stores observed transitions so they can be used in these fits. \(D=1\) marks the true end of an episode.</p>
 <p>\[
 Y=R+\gamma(1-D)\max_b Q_{\bar w}(S',b),\qquad L(w)=\tfrac12\mathbb E_{\mathcal B}(Q_w(S,A)-Y)^2.
 \]</p>
@@ -26,15 +26,18 @@ Y=R+\gamma(1-D)\max_b Q_{\bar w}(S',b),\qquad L(w)=\tfrac12\mathbb E_{\mathcal B
 \]</p>
 <p>The output for the recorded action receives the direct derivative. Shared hidden layers can still change other outputs. This is the same sharing mechanism as in <a href="/notes/reinforcement-learning/function-approximation/">Chapter 15</a>, now with features that also learn.</p>
 <h3 id="lesson-2">Follow two transitions</h3>
-<p>For the first row take \(R=1\), \(\gamma=0.9\), \(D=0\), target outputs \((2,4)\) and selected prediction \(3\). Then \(Y=4.6\). For a second, terminal row take \(R=-1\) and prediction \(1\). Its target is \(-1\) regardless of the next outputs. The batch loss is \((1.6^2+2^2)/4=1.64\). The derivatives with respect to the two selected predictions are \(-0.8\) and \(1\).</p>
-<section class="rl-alg"><h4>Train a DQN</h4><ol><li>Initialize \(w\), copy it to \(\bar w\) and create a finite buffer. Collect exploratory transitions, retaining the true next observation before any reset.</li>
-<li>After a warm-up, sample a random minibatch. Gather one output per observed action and compute the masked target under frozen weights.</li>
-<li>Descend the batch loss. Every \(C\) optimizer steps copy \(w\) into \(\bar w\). Count optimizer steps separately from environment steps.</li>
-<li>Periodically evaluate the greedy policy in separate episodes with no updates. Repeat training with independent seeds and retain each run’s curve.</li></ol></section>
-<h3 id="lesson-3">Two different interventions</h3>
+<p>Consider two stored pushes. After the first the pole is still up, the reward is \(1\), and the target network scores the next pushes at \(2\) and \(4\). At \(\gamma=0.9\) its label is \(1+0.9\max(2,4)=4.6\). The trainable network currently predicts \(3\) for the push actually taken, so it should raise that output. The second push ends the episode with reward \(-1\). Its label is simply \(-1\), so the current prediction \(1\) should fall. Averaging the two half-squared errors gives \([(3-4.6)^2+(1-(-1))^2]/4=1.64\). Differentiating gives \(-0.8\) and \(1\), the signs needed for gradient descent to make those two changes.</p>
+<section class="rl-alg"><h4>How one replay batch trains the two-action network</h4>
+<ol>
+<li>Copy the trainable weights into the target network. Let the cart take exploratory actions and store each observed state, push, reward, next observation and termination flag. Save the actual next observation even when the simulator resets.</li>
+<li>Once you have enough records, sample a minibatch. For each row read the trainable network’s prediction for the recorded push. Build its label from the reward and the target copy’s largest next prediction, as in the two rows above. At true termination the label is just the reward.</li>
+<li>Take a gradient step on the mean half-squared error, holding those labels fixed. Every \(C\) optimizer steps refresh the target copy. One interaction with the cart can supply data for several optimizer steps, so count the two separately.</li>
+<li>To measure control performance, run fresh episodes using the larger predicted push value at each step. Repeat training with independent seeds and compare how long the cart balances.</li>
+</ol></section>
+<h3 id="lesson-3">Why shuffle the data and why hold the targets fixed?</h3>
 <p><strong>Replay</strong> changes which transitions enter a minibatch. Consecutive frames are often redundant. Mixing frames from many episodes can help, but sampling a stored transition twice supplies no new environmental evidence. <strong>Target copies</strong> change how quickly labels move. A long interval leaves stale targets. An interval of one removes the lag while retaining the stopped gradient.</p>
 <p>A time limit in a continuing task is a data cutoff. Bootstrap from the actual final observation. If the deadline defines the task, include remaining time in the state and use zero continuation when it expires.</p>
-<h3 id="lesson-4">An experiment that distinguishes them</h3>
+<h3 id="lesson-4">How would we tell whether replay or the target copy helped?</h3>
 <p>Compare uniform replay with chronological updates, then vary the copy interval while holding the number of sampled transitions and optimizer steps fixed. Track median absolute TD error, the upper tail of predicted values and independent evaluation returns. If rewards are bounded by one in magnitude and \(\gamma=0.95\), any prediction above \(20\) in magnitude already exceeds the theoretical return range.</p>
 
 <h3 id="exercises">Exercises</h3>

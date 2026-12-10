@@ -12,7 +12,7 @@ note_chapter: 34
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Translate autoregressive generation into an episodic decision problem and account separately for the reward model, reference policy, rollout policy and critic.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Follow one generated token from sampling to its PPO update and identify what the reference model, old policy, reward model, and critic each contribute.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">From one response to many token decisions</h3>
 <p>In reinforcement learning from human feedback (RLHF), the policy learns from a signal based on people’s judgments. For a prompt \(x\), write a response as \(y=(y_1,\ldots,y_T)\), including the stop token when sampled. The state is the prompt and generated prefix, the action is the next token and the transition appends it. The policy probability factorizes as</p>
@@ -20,6 +20,7 @@ note_chapter: 34
 \pi_\theta(y\mid x)=\prod_{t=1}^T\pi_\theta(y_t\mid x,y_{&lt;t}).
 \]</p>
 <p>Use an undiscounted finite generation budget with a specified stopping rule. A reward model from <a href="/notes/reinforcement-learning/reward-modeling/">Chapter 33</a> may score only the final response. Which earlier decisions deserve credit? This is the same delayed-reward problem as the robot’s first move.</p>
+<p>For example, suppose a model answering “six times seven?” first emits a token for “42” with probability \(0.4\), then a stop token with probability \(0.5\). This particular two-token response has probability \(0.4(0.5)=0.2\). A final correctness score arrives after stopping. A trajectory records both choices, so that final score can provide a learning signal for both token probabilities.</p>
 <h3 id="lesson-2">A regularized objective</h3>
 <p>Let \(q\) be a frozen reference with support on generated responses. For a fixed prompt, maximize</p>
 <p>\[
@@ -28,7 +29,7 @@ note_chapter: 34
 <p>Over a finite response space, set \(Z=\sum_y q(y\mid x)e^{r_\phi(x,y)/\beta}\). Expanding the KL to \(\pi^*(y\mid x)=q(y\mid x)e^{r_\phi(x,y)/\beta}/Z\) gives \(\mathcal J(\pi)=\beta\log Z-\beta D_{\rm KL}(\pi\Vert\pi^*)\). This is the Gibbs calculation from <a href="/notes/reinforcement-learning/entropy-regularized-reinforcement-learning/">Chapter 25</a>. The optimum is a property of unrestricted distributions. A shared neural model need not realize it at every prompt.</p>
 <p>For the two responses in <a href="/notes/reinforcement-learning/reward-modeling/">Chapter 33</a>, let the reference assign the correct one probability \(1/3\). A gap \(\log4\) at \(\beta=1\) multiplies its odds \(1/2\) by four, producing probability \(2/3\). A biased scorer would tilt the policy just as efficiently in the wrong direction.</p>
 <h3 id="lesson-3">Three policies and one critic</h3>
-<p>The <strong>reference</strong> \(q\) anchors the objective over training. The <strong>old actor</strong> \(\pi_{\rm old}\) generates the current batch. The <strong>current actor</strong> \(\pi_\theta\) changes during optimization. A <strong>critic</strong> estimates expected future regularized return from a prefix. It predicts a different quantity from the final response score.</p>
+<p>Follow one token through training. The <em>reference</em> \(q\) says how likely that token was under the policy we want to stay close to. The <em>old actor</em> \(\pi_{\rm old}\) supplies the probability under which we actually sampled it. These two numbers determine its KL reward contribution. During training the <em>current actor</em> \(\pi_\theta\) supplies a third number. Dividing it by the old probability tells PPO how much the sampled action has become more or less likely. The <em>critic</em> answers a separate question at that prefix: how much regularized return do we expect from the remaining tokens?</p>
 <p>The response log ratio is a sum of token log ratios. On rollouts from the old actor, define</p>
 <p>\[
 r_t^{\rm batch}=-\beta\log\frac{\pi_{\rm old}(y_t\mid s_t)}{q(y_t\mid s_t)}+\mathbf1_{\{t=T\}}r_\phi(x,y).
@@ -39,6 +40,7 @@ r_t^{\rm batch}=-\beta\log\frac{\pi_{\rm old}(y_t\mid s_t)}{q(y_t\mid s_t)}+\mat
 <li>Build the regularized token rewards, compute advantages backward and exclude prompt and padding positions from the action loss.</li>
 <li>Use the current-to-old ratios for the clipped updates in <a href="/notes/reinforcement-learning/trust-regions-and-ppo/">Chapter 24</a>. Evaluate fresh responses against blinded preferences and independent task checks before refreshing rollouts.</li></ol></section>
 <h3 id="lesson-4">A check for shifted labels</h3>
+<p>In the “42, stop” example we need two rows of model output. The row after reading the prompt assigns the probability to “42.” The row after reading the prompt plus “42” assigns the probability to stopping. Align each row with the token <em>that follows it</em> before summing log probabilities. This is the token-level version of recording the chosen action at the state where the decision was made.</p>
 <p>With context \((x,y_1,y_2)\) the distribution after \(x\) scores \(y_1\), and the distribution after \(y_1\) scores \(y_2\). Using logits at the position already containing the answer token leaks the target. If a sampler changes the distribution by temperature or truncation, its logged probabilities and the target support must be accounted for consistently.</p>
 
 <h3 id="exercises">Exercises</h3>

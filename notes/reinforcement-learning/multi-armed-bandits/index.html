@@ -12,16 +12,20 @@ note_chapter: 27
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Prove an adaptive-sampling UCB bound and understand why a change of measure forces logarithmic exploration.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Decide when an uncertain arm deserves another trial, bound the resulting regret, and explain why even a well-performing learner must sometimes try a worse arm.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">Would you spend one more trial on the weaker arm?</h3>
-<p>One arm has succeeded \(60\) times in \(100\) trials. Another has succeeded once in two. Ranking sample means favors the first. A confidence index can favor the second because its uncertainty is larger. A Bayesian method instead asks how often each arm wins under a posterior draw.</p>
-<section class="rl-alg"><h4>Bernoulli Thompson sampling</h4><ol><li>Assign independent \(\operatorname{Beta}(a_i,b_i)\) priors to arm success probabilities.</li>
-<li>Draw one probability independently from each current posterior, then pull the arm with the largest draw.</li>
-<li>Increment only that arm’s \(a_i\) on success or \(b_i\) on failure. Repeat with new draws.</li></ol></section>
+<p>One delivery route has succeeded on \(60\) of \(100\) attempts. A new route has succeeded once in two. If you dispatch solely by the observed rates, \(0.60\) beats \(0.50\), and the new route gets no more trials. Yet one more success there would raise its rate to \(2/3\). How should the dispatcher value that uncertainty? UCB adds a larger bonus to poorly sampled routes. Thompson sampling draws a plausible success probability for each route and chooses the winner of that draw.</p>
+<section class="rl-alg"><h4>How a posterior draw chooses the next route</h4>
+<ol>
+<li>Start with an independent \(\operatorname{Beta}(a_i,b_i)\) distribution for each route’s unknown success probability. With a uniform \(\operatorname{Beta}(1,1)\) prior, the opening counts give \(\operatorname{Beta}(61,41)\) and \(\operatorname{Beta}(2,2)\).</li>
+<li>Before dispatch, draw one plausible success probability from each current distribution. If today’s draws are \(0.58\) and \(0.72\), try the second route. Draw afresh on the next dispatch. Each draw represents a possible success probability. The delivery itself produces one observed success or failure.</li>
+<li>For the selected route, add one to \(a_i\) after a success or to \(b_i\) after a failure. Its new distribution will enter the next comparison. An untried route supplies no new outcome.</li>
+</ol></section>
 <div class="rl-interactive" data-model="bandit"></div>
 <p>The ε-greedy policy chooses uniformly with probability ε and otherwise takes the empirical best arm. UCB1 adds \(\sqrt{2\log t/N_i}\) to each empirical mean after \(N_i\) pulls of that arm. Each policy in the experiment sees the same underlying sequence per arm, consumed in order of pulls. Compare a single random path with the average over seeds. A confidence index and a posterior draw quantify uncertainty differently, even when their recommended actions coincide.</p>
 <h3 id="reward-streams-and-the-regret-convention">Reward streams and the regret convention</h3>
+<p>Imagine a separate stack of covered reward cards for each route. Dispatching to a route reveals its next card. You see nothing from the other stacks that round. If route A has mean \(0.6\) and route B mean \(0.4\), each trial of B costs \(0.2\) in <em>expected</em> reward relative to always choosing A. Adding those gaps, then averaging over the algorithm’s random choices, gives expected pseudo-regret.</p>
 <div class="math-statement definition" id="definition-stochastic-bandit-and-pseudo-regret" data-result-number="27.1">
 <p><span class="statement-title"><a class="note-permalink" href="#definition-stochastic-bandit-and-pseudo-regret" aria-label="Link to definition 27.1">Definition 27.1 (Stochastic bandit and pseudo-regret).</a></span></p>
 <p>There are \(K\) arms. Arm \(a\) has an iid stream \(X_{a,1},X_{a,2},\ldots\in[0,1]\), with mean \(\mu_a\); all streams are independent. At round \(t\), the algorithm chooses \(A_t\) from past observations and fresh internal randomness, then observes the next unused sample from that arm. Write
@@ -93,12 +97,13 @@ Choosing \(\delta=\sqrt{8K\log T/T}\) when it is at most one yields
 \(\mathcal R_T\le2\sqrt{8KT\log T}+5K\).
 This simple proof has a logarithmic overhead relative to sharp minimax results.</p>
 <h3 id="why-suboptimal-arms-must-be-sampled">Why suboptimal arms must be sampled</h3>
+<p>Consider two possible dispatch systems. In both, the familiar route succeeds 60% of the time. The other succeeds 40% in the first system and 70% in the second. Ten thousand observations of the familiar route look identical under both systems. Only sampling the other route provides evidence about which system we face. A method that performs well in both must gather enough of that evidence even in the system where those trials cost reward.</p>
 <p>For Bernoulli means in \((0,1)\), define
 \(\operatorname{kl}(p,q)=p\log(p/q)+(1-p)\log[(1-p)/(1-q)]\).
 Call an algorithm uniformly efficient if its expected regret is \(o(T^\alpha)\) for every \(\alpha&gt;0\) on every such fixed instance.</p>
 <div class="math-statement theorem" id="theorem-bernoulli-information-lower-bound" data-result-number="27.3">
 <p><span class="statement-title"><a class="note-permalink" href="#theorem-bernoulli-information-lower-bound" aria-label="Link to theorem 27.3">Theorem 27.3 (Bernoulli information lower bound).</a></span>
-On an instance with a unique best arm and \(0&lt;\mu_a&lt;\mu_*&lt;1\),
+For any uniformly efficient algorithm, on an instance with a unique best arm and \(0&lt;\mu_a&lt;\mu_*&lt;1\),
 \[
  \liminf_{T\to\infty}\frac{\mathbb E N_a(T)}{\log T}
  \ge\frac1{\operatorname{kl}(\mu_a,\mu_*)}.

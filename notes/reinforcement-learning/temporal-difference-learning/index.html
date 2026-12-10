@@ -22,7 +22,7 @@ note_chapter: 11
 \]</p>
 <h3 id="lesson-2">One trajectory, two answers</h3>
 <p>Take \(\gamma=0.9\), step size \(\alpha=0.5\), \(V(A)=2\) and \(V(B)=4\). The trajectory is \(A\xrightarrow{0}B\xrightarrow{6}\mathrm{end}\). At the first transition, TD(0) already has target \(3.6\). Its error is \(1.6\), so it raises \(V(A)\) to \(2.8\). At the second transition \(V(B)\) becomes \(4+0.5(6-4)=5\).</p>
-<p>Monte Carlo (MC) waits. With the same step size it uses \(G_0=5.4\), so \(V(A)\) becomes \(3.7\). Both methods update \(B\) to \(5\). The difference at \(A\) is exactly the cost, on this sample, of substituting the old estimate of \(B\) for its realized return.</p>
+<p>Monte Carlo (MC) waits to see what the robot actually earns at \(B\). On this shift it earns \(6\), so the target at \(A\) is \(0+0.9(6)=5.4\) and the update gives \(2+0.5(5.4-2)=3.7\). Why did TD raise the same entry only to \(2.8\)? At the time of its update, the best estimate it had for the remaining return was \(4\). It could use that earlier estimate immediately. At the last state both methods see the full reward and update \(B\) to \(5\).</p>
 <section class="rl-alg"><h4>Tabular TD(0) for a fixed policy</h4><ol><li>Initialize a table and a visit count for every nonterminal state. Start a trajectory under \(\pi\).</li>
 <li>At \(s\), draw \(a\) from \(\pi(\cdot\mid s)\) and observe \((r,s',d)\), where \(d\) indicates true termination.</li>
 <li>Form \(y=r\) if terminal and \(y=r+\gamma V(s')\) otherwise. Increment \(N(s)\) and set \(V(s)\gets V(s)+\alpha_{s,N(s)}(y-V(s))\).</li>
@@ -35,7 +35,7 @@ note_chapter: 11
 <p>For the deterministic move to \(B\), suppose its last reward is equally likely to be \(2\) or \(10\). Then \(V^\pi(B)=6\). The MC target is \(1.8\) or \(9\) with equal probability, mean \(5.4\) and variance \(12.96\). With \(V_t(B)=4\), the TD target is always \(3.6\). Its squared bias is \(3.24\) and its conditional variance is zero. With \(V_t(B)=0\) its squared bias rises to \(29.16\). Which target has smaller mean squared error now?</p>
 <div class="rl-interactive" data-model="walk"></div>
 <p>The argument below lets the estimates evolve. Look for two pieces in the update, a drift toward a fixed point and a fluctuation with conditional mean zero. The convergence proof must control both, even when visits occur at random times.</p>
-<p>Initialize the value table at a fixed finite vector.</p>
+<p>For the convergence analysis, start from any fixed finite value table. Imagine pausing a recording just before the robot chooses its next action. The state and the current estimates are visible. The action, reward and next state are still random. The following conditional expectation averages over precisely those unknowns.</p>
 <h3 id="condition-on-the-information-actually-available">Condition on the information actually available</h3>
 <p>Fix a stationary policy \(\pi\) in the finite bounded-reward model. Let \(\mathcal F_t\) contain the trajectory through \(S_t\), before drawing \(A_t\), and the current vector \(V_t\). All estimates and step sizes used at time \(t\) are \(\mathcal F_t\)-measurable. Define
 \[
@@ -57,6 +57,7 @@ M_{t+1}=R_{t+1}+\gamma V_t(S_{t+1})-(T^\pi V_t)(S_t),
 \qquad \mathbb E[M_{t+1}\mid\mathcal F_t]=0.
 \]</p>
 <h3 id="a-stochastic-contraction-theorem">A stochastic contraction theorem</h3>
+<p>An individual TD update can move a value farther from the answer. What can still converge is the sequence of estimates across repeated visits. The theorem separates a noisy update into its conditional mean (one contracting Bellman step) and a fluctuation around that mean. Track how much fluctuation survives past each update, then apply the contraction argument to what remains.</p>
 <p>The proof uses the prerequisite theorem that a nonnegative supermartingale converges almost surely to a finite limit. Its proof is in the <a href="/notes/probability-theory/doob-inequalities-martingale-convergence/">martingale-convergence chapter</a>. The rest of the argument is developed here.</p>
 <div class="math-statement theorem" id="theorem-bounded-asynchronous-stochastic-contraction" data-result-number="11.1">
 <p><span class="statement-title"><a class="note-permalink" href="#theorem-bounded-asynchronous-stochastic-contraction" aria-label="Link to theorem 11.1">Theorem 11.1 (bounded asynchronous stochastic contraction).</a></span> Let \(F:\mathbb R^d\to\mathbb R^d\) be a sup-norm \(\gamma\)-contraction with fixed point \(x^*\). At time \(n\), an \(\mathcal F_n\)-measurable coordinate \(i_n\) is updated:
@@ -129,6 +130,7 @@ Finally let \(\epsilon\downarrow0\). Since \(\gamma&lt;1\), \(L=0\), so \(E_n\to
 </div>
 
 <h3 id="apply-the-theorem-to-tabular-td">Apply the theorem to tabular TD</h3>
+<p>To use the abstract result, identify its coordinate with a state, its map \(F\) with \(T^\pi\), and its noisy observation with the sampled target. We still need to check that the table stays bounded and each state receives enough updates. The proof bounds the entries. The visitation and step-size hypotheses handle the second question.</p>
 <div class="math-statement theorem" id="theorem-on-policy-td-convergence" data-result-number="11.2">
 <p><span class="statement-title"><a class="note-permalink" href="#theorem-on-policy-td-convergence" aria-label="Link to theorem 11.2">Theorem 11.2 (on-policy TD convergence).</a></span> Assume bounded rewards, finite states and actions, \(0\le\gamma&lt;1\), every state visited infinitely often almost surely, and the local step-size conditions just stated. Then tabular TD converges to \(V^\pi\) almost surely.</p>
 </div>

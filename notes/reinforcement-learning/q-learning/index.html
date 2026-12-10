@@ -12,18 +12,21 @@ note_chapter: 12
 ---
 
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Derive off-policy Bellman targets, prove tabular Q-learning convergence, and distinguish maximization bias from sampling-policy bias.</p>
+<p class="note-learning-goal"><strong>Learning goal.</strong> Use the same observed move to calculate SARSA and Q-learning targets, then determine what coverage and step sizes allow Q-learning’s table to converge.</p>
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/labs/#lab-3">Lab 3</a></nav>
 <h3 id="lesson-1">Which action ends the target?</h3>
-<p>Imagine a path beside a cliff. The <strong>behavior policy</strong> generates the observations. The <strong>target policy</strong> specifies the continuation whose value we learn. When the policies coincide, the update is on-policy. Otherwise it is off-policy. At the next cell the safe action has estimated value \(5\) and a misstep has value \(-15\). A behavior policy choosing the misstep with probability \(0.1\) has expected continuation \(3\). A greedy rule has continuation \(5\). With immediate reward \(-1\) and \(\gamma=0.9\), the corresponding expected targets are \(1.7\) and \(3.5\).</p>
-<p><strong>SARSA</strong> takes its name from the tuple \((S,A,R,S',A')\). It uses the next action actually drawn, including exploratory missteps. <strong>Expected SARSA</strong> averages over that draw. <strong>Q-learning</strong> replaces the draw by a maximum. An exploratory agent trained with the latter may still fall off the cliff while executing its behavior policy.</p>
-<section class="rl-alg"><h4>Choose the backup before updating</h4><ol><li>Collect \((s,a,r,s')\) and set \(y=r\) on true termination. Otherwise draw \(a'\) from the behavior policy at \(s'\).</li>
-<li>For SARSA add \(\gamma Q(s',a')\) to \(r\) and carry that same action forward. For Q-learning add \(\gamma\max_b Q(s',b)\) instead.</li>
-<li>Set \(Q(s,a)\gets Q(s,a)+\alpha(y-Q(s,a))\). Continue exploring, recording visits to each pair.</li></ol></section>
+<p>The robot takes a step along a cliff, pays \(1\), and reaches a cell where its table gives \(5\) for the safe move and \(-15\) for a misstep. What value should this step teach it? That depends on what we assume it will do next. The <strong>behavior policy</strong> generates the trip we observe. The <strong>target policy</strong> is the rule whose continuation we want to evaluate. Learning about the behavior rule itself is called <em>on-policy</em> learning. Learning about a different rule from the same trip is <em>off-policy</em> learning.</p>
+<p>Suppose the behavior policy chooses the safe move with probability \(0.9\), and \(\gamma=0.9\). <strong>SARSA</strong> uses the actual next action in the recorded tuple \((S,A,R,S',A')\). Its target is \(-1+0.9(5)=3.5\) on a safe move and \(-1+0.9(-15)=-14.5\) on a misstep. <strong>Expected SARSA</strong> averages those targets to get \(0.9(3.5)+0.1(-14.5)=1.7\). <strong>Q-learning</strong> assumes a greedy next move and uses \(3.5\) on either sample. That last target evaluates a safe continuation even on a trip where the exploring robot actually falls.</p>
+<section class="rl-alg"><h4>How to update the action that brought the robot here</h4>
+<ol>
+<li>Record the state \(s\), action \(a\), reward \(r\), and next state \(s'\). If the trip ended, the target is \(y=r\) under all three methods.</li>
+<li>If the trip continues, choose the continuation for the method being used. For SARSA draw the next action \(a'\), use \(y=r+\gamma Q(s',a')\), and actually take that same action. For Expected SARSA use \(y=r+\gamma\sum_b\pi(b\mid s')Q(s',b)\), where \(\pi\) is the rule being evaluated. For Q-learning use \(y=r+\gamma\max_b Q(s',b)\).</li>
+<li>Move the old estimate partway toward the target by setting \(Q(s,a)\gets Q(s,a)+\alpha[y-Q(s,a)]\). This sample teaches us about the move <em>already taken</em>. Record its visit count and continue gathering exploratory trips.</li>
+</ol></section>
 <h3 id="lesson-2">Why keep a second table?</h3>
 <p>Suppose two noisy estimates of the same two actions are \(Q^A=(7,4)\) and \(Q^B=(3,6)\). Using \(A\) to select and evaluate gives \(7\). Using \(A\) to select and \(B\) to evaluate gives \(3\). This separates selection from evaluation, although one realized answer can still be far from the truth.</p>
 <p><strong>Double Q-learning</strong> flips a fair coin at each update. When updating \(A\), choose \(b^*\in\arg\max_b Q^A(s',b)\) and use \(r+\gamma Q^B(s',b^*)\). When updating \(B\), swap the roles. Use a behavior rule such as exploration around the maximizer of \(Q^A+Q^B\). Shared experience can correlate the two tables. Independence is an illustrative bias calculation, not a property guaranteed by the coin flip.</p>
-<p>Initialize the action-value table at a fixed finite vector.</p>
+<p>Return to ordinary Q-learning with one table initialized at any fixed finite vector. To see what it estimates after many visits, freeze today’s table and average its target over all rewards and next cells possible after the chosen move. This produces the operator below.</p>
 <h3 id="the-action-value-optimality-operator">The action-value optimality operator</h3>
 <p>For a vector on admissible state-action pairs, define
 \[
@@ -101,6 +104,7 @@ This is a genuine conditional-expectation variance reduction with its conditioni
 </div>
 
 <h3 id="maximization-bias-and-double-estimation">Maximization bias and double estimation</h3>
+<p>Even if each action estimate is centered at its true value, selecting the largest favors estimates that happened to err upward. For two equally good actions, an overestimate of either can win. An underestimate wins only if the other estimate is even lower. The proposition formalizes this selection effect, and the example counts the outcomes.</p>
 <div class="math-statement proposition" id="proposition-maximization-bias-and-double-estimation" data-result-number="12.3">
 <p><span class="statement-title"><a class="note-permalink" href="#proposition-maximization-bias-and-double-estimation" aria-label="Link to proposition 12.3">Proposition 12.3 (Maximization bias and double estimation).</a></span> If \(\widehat q_a=q_a+\epsilon_a\) are integrable and \(\mathbb E\epsilon_a=0\), then \(\mathbb E\max_a\widehat q_a\ge\max_aq_a\).</p>
 </div>

@@ -16,6 +16,7 @@ note_chapter: 26
 <nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
 <h3 id="lesson-1">Why a maximization can be expensive</h3>
 <p>A pendulum accepts any torque in \([-2,2]\). Discretizing each of \(m\) actuators into \(101\) choices creates \(101^m\) combinations. A learned actor instead outputs one candidate action or a distribution over actions. The critic supplies a differentiable local signal.</p>
+<p>Suppose the actor currently commands zero torque and the critic’s action slope there is \(+2\). Increasing torque by \(0.01\) would raise predicted return by about \(0.02\). The actor also knows how changing one of its parameters changes the torque. Multiplying these two sensitivities tells it which way to move that parameter. The chain rule below does this for all parameters and then averages over replay states.</p>
 <p>With a deterministic actor \(\mu_\theta\), replay states drawn from \(\nu\) and a frozen critic \(Q_w\), the empirical objective is \(J_\nu=\mathbb E_\nu Q_w(S,\mu_\theta(S))\). The chain rule gives</p>
 <p>\[
 \nabla_\theta J_\nu=\mathbb E_\nu[D_\theta\mu_\theta(S)^\top\nabla_a Q_w(S,a)|_{a=\mu_\theta(S)}].
@@ -23,18 +24,19 @@ note_chapter: 26
 <p>This derivative is exact for the fixed surrogate. The start-state performance gradient in <a href="/notes/reinforcement-learning/policy-gradient-theorem/">Chapter 19</a> uses a particular occupancy and the true continuation values. Replay and critic error can change the direction.</p>
 <h3 id="lesson-2">DDPG and TD3</h3>
 <p><strong>Deep deterministic policy gradient (DDPG)</strong> adds noise for data collection and fits a critic to \(y=r+\gamma(1-d)Q_{\bar w}(s',\mu_{\bar\theta}(s'))\). Bars denote slowly updated copies. A greedy actor can learn to chase narrow, spurious peaks in this critic.</p>
-<p><strong>Twin delayed DDPG (TD3)</strong> trains two critics, smooths the target action and updates the actor less frequently. For clipped Gaussian noise \(\xi\), set \(a'=\operatorname{clip}_{\mathcal A}(\mu_{\bar\theta}(s')+\xi)\) and use</p>
+<p>Twin Delayed DDPG (TD3) fits two critics to the same target. When evaluating the next torque, perturb the target actor’s proposal slightly and clip it to the action range. This smooths out narrow spikes in the predicted return. Take the smaller of the critics’ predictions at that torque, and update the actor less often than the critics. With \(\xi\) a clipped Gaussian perturbation and \(a'=\operatorname{clip}_{\mathcal A}(\mu_{\bar\theta}(s')+\xi)\), the critic target is</p>
 <p>\[
 y=r+\gamma(1-d)\min_{i=1,2}Q_{\bar w_i}(s',a').
 \]</p>
-<p>If the estimates are \(7\) and \(4\), \(r=1\) and \(\gamma=0.9\), the nonterminal target is \(4.6\). The smaller estimate can itself be too low. With equal means, the identity \(\min(X,Y)=(X+Y-|X-Y|)/2\) quantifies this downward effect.</p>
+<p>Follow one nonterminal replay row with reward \(1\) and discount \(0.9\). At the smoothed next action, suppose the two target critics predict \(7\) and \(4\). TD3 uses \(1+0.9\min(7,4)=4.6\). Reading \(7\) alone would give \(7.3\). A large optimistic error in one critic can therefore be screened out by the other. The minimum can also be too low. In fact,  \(\min(X,Y)=(X+Y-|X-Y|)/2\), so disagreement lowers its mean even when both critics are unbiased.</p>
 <h3 id="lesson-3">SAC and a change of variables</h3>
+<p>For the same stored move, SAC changes how we choose and score the next torque. Draw the next action from the stochastic actor. In addition to its predicted return, count the entropy contribution \(-\tau\log\pi(a'\mid s')\). Computing that term requires the probability density of the torque actually applied. A Gaussian passed through a nonlinear torque bound acquires a different density, which is why the change of variables below is necessary.</p>
 <p><strong>Soft actor–critic (SAC)</strong> optimizes expected reward plus entropy. In the twin-critic version draw \(a'\sim\pi_\theta(\cdot\mid s')\) and subtract \(\tau\log\pi_\theta(a'\mid s')\) inside the continuation estimate. The actor minimizes</p>
 <p>\[
 \mathbb E_{s\sim\nu,\epsilon}\left[\tau\log\pi_\theta(a\mid s)-\min_i Q_{w_i}(s,a)\right],\quad a=f_\theta(s,\epsilon).
 \]</p>
 <p>For one normalized action, take \(u=m_\theta(s)+\sigma_\theta(s)\epsilon\), \(\epsilon\sim N(0,1)\), and \(a=\tanh u\). Since \(da/du=1-a^2\), the log density is \(\log p_U(u\mid s)-\log(1-a^2)\). For torque \(2a\) subtract another \(\log2\). Sum corrections over independent coordinates. Continuous entropy depends on the action units.</p>
-<section class="rl-alg"><h4>One replay iteration</h4><ol><li>Collect a transition using an exploratory deterministic actor or a sampled stochastic actor. Store the executed bounded action.</li>
+<section class="rl-alg"><h4>Which action trains the critic, and which action trains the actor?</h4><ol><li>Collect a transition using an exploratory deterministic actor or a sampled stochastic actor. Store the executed bounded action.</li>
 <li>Form a detached masked target using the chosen algorithm. Fit each critic by squared error on replay actions.</li>
 <li>On scheduled actor updates maximize the first critic for TD3 or minimize the reparameterized SAC loss. Keep the derivative through the action when holding critic weights fixed.</li>
 <li>Blend target weights as \(\bar w\gets(1-\kappa)\bar w+\kappa w\) with small \(\kappa&gt;0\). Apply the same rule to target actors when used.</li></ol></section>

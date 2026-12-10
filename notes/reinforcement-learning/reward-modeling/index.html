@@ -18,19 +18,21 @@ note_chapter: 33
 <p>An expert always takes the short road. She might dislike time, fuel use or rough pavement. If these attributes vary together, the route alone cannot tell us which matters. <strong>Inverse reinforcement learning</strong> starts from behavior and asks which reward functions make it plausible.</p>
 <p>For bounded \(\Phi\) and discount below one, change each reward to \(r'=r+\gamma\Phi(s')-\Phi(s)\). Summing the discounted changes leaves \(-\Phi(s_0)\) after the tail vanishes. Every policy from the same start receives the same shift. Even exact optimal behavior cannot identify the original reward in this class.</p>
 <h3 id="lesson-2">A likelihood over candidate routes</h3>
+<p>Imagine two routes with equally likely starting weights. The short route has feature value \(1\) and the long route \(0\). If the fitted coefficient is \(w\), their relative weights become \(e^w\) and \(1\). When expert trips use the short route more often than the current model predicts, increasing \(w\) puts more probability on it. The feature difference in the likelihood gradient expresses that same comparison for many routes and features.</p>
 <p>Consider a finite set of feasible paths from a fixed start with known positive base weights \(q(\tau)\) and feature totals \(f(\tau)\). A maximum-entropy model relative to these weights has</p>
 <p>\[
 p_w(\tau)=\frac{q(\tau)e^{w^\top f(\tau)}}{Z(w)},\qquad Z(w)=\sum_u q(u)e^{w^\top f(u)}.
 \]</p>
-<p>The average log likelihood has gradient \(\bar f_{\rm expert}-\mathbb E_w f\) and Hessian \(-\operatorname{Cov}_w(f)\). Differentiate the finite sum to see both identities. A feature constant across routes gives zero curvature. This path model is particularly simple for deterministic routes. In a stochastic environment a feasible controller must respect the transition law and cannot tilt chance outcomes arbitrarily.</p>
+<p>For a recorded path \(\tau\), the log likelihood is \(\log q(\tau)+w^\top f(\tau)-\log Z(w)\). The middle term contributes the observed features to its derivative. Differentiating the normalizer gives \(\nabla\log Z(w)=\sum_u p_w(u)f(u)\), the features expected under the current model. Averaging gives gradient \(\bar f_{\rm expert}-\mathbb E_w f\) and differentiating again gives Hessian \(-\operatorname{Cov}_w(f)\). A feature shared by every route cannot help distinguish them. In a stochastic environment a controller must also respect the probabilities of outcomes it cannot choose.</p>
 <h3 id="lesson-3">A likelihood over pairs</h3>
 <p>Consider the prompt “What is \(6\times7\)?” Let \(y_+\) be a concise correct answer and \(y_-\) a plausible incorrect answer. A label tells us which response was preferred. For prompt \(x\), a Bradley–Terry model with unit scale uses a scalar score \(r_\phi\) and</p>
 <p>\[
 \Delta=r_\phi(x,y_+)-r_\phi(x,y_-),\quad \Pr(y_+\succ y_-\mid x)=\sigma(\Delta).
 \]</p>
 <p>For a pair ordered winner first the loss is \(\log(1+e^{-\Delta})\) with derivative \(\sigma(\Delta)-1\). A predicted win probability \(0.8\) corresponds to \(\Delta=\log4\). Adding \(c(x)\) to both scores leaves the likelihood unchanged. Fixing the logistic scale sets the units of the fitted gap.</p>
+<p>For example, scores \((2,1)\) and \((102,101)\) predict exactly the same judgments for this prompt because both have gap \(1\). If someone hands you the number \(102\) for a single answer, the comparison data alone do not tell you how good that answer is on an absolute scale. They tell you how often it should beat another answer whose score you also know.</p>
 <section class="rl-alg"><h4>Fit and audit a preference model</h4><ol><li>Group comparisons by prompt before splitting. Randomize display order when collecting judgments and retain which response won.</li>
-<li>Score both responses with the same model and minimize the stable softplus of the negative winner-minus-loser gap.</li>
+<li>Score both responses with the same model and minimize \(\log(1+\exp(-\Delta))\), using a numerically stable softplus routine. If the model scores the loser higher, then \(\Delta&lt;0\) and reducing this loss pushes the scores apart in the winner’s favor.</li>
 <li>Check held-out log loss, calibration and win rates stratified by response length and order. Test pairs where verbosity conflicts with correctness.</li></ol></section>
 <p>A deterministic correctness test and a human preference are different observations. If every correct answer in the training pairs is longer, a length-only model may rank perfectly while learning the wrong rule.</p>
 
