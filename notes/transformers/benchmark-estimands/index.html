@@ -12,6 +12,7 @@ note_chapter: 20
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Define the target of a benchmark score, calculate pass@\(k\) for \(k\) sampled answers, and estimate uncertainty in a paired comparison.</p>
+{% include transformers-study-links.html lab="evaluate" lab_label="Lab 6 · Paired evaluation" %}
 
 <p>A report says a system solved 70% of a benchmark. Let \(C_i=1\) if the system's <em>returned answer</em> to question \(i\) passes, and \(C_i=0\) otherwise. If it answered each of \(n\) questions once, its reported fraction could be \(\bar C=n^{-1}\sum_{i=1}^n C_i=0.70\).</p>
 <p>Now suppose the model generates several candidates per question. Does \(C_i\) grade the answer a judge selected or count a success whenever any candidate passes? The <em>estimand</em> is the quantity we want the score to estimate. To define it we need both an answer procedure and a distribution over questions.</p>
@@ -56,6 +57,14 @@ D_i=(C_{i,1,1}-C_{i,1,0})-(C_{i,0,1}-C_{i,0,0}).
 
 Here \(\bar D=n^{-1}\sum_i D_i\) estimates the change in the procedural gain when moving from checkpoint 0 to checkpoint 1. If questions are independent draws from a target population, \(s_D/\sqrt n\) gives an estimated standard error for this paired mean under independent question-level evaluations. With just four aggregate cell means we can compute \(\bar D\) for common question weights. We still need within-question outcomes or equivalent covariance information to compute \(s_D\). This is the distinction you will encounter in the <a href="../reading-openai/#matched-o1">OpenAI comparison</a>.</p>
 
+<h3 id="allocate-evaluation">Should the next dollar buy another question or another answer?</h3>
+<p>A new evaluation question costs \(c_0\) units to prepare, and each generated answer costs \(c_1\). Suppose we care about average single-draw accuracy on a population of questions. Let \(p_X\) be the success probability on a sampled question, \(A=\operatorname{Var}(p_X)&gt;0\), and \(B=\mathbb E[p_X(1-p_X)]&gt;0\). With \(n\) independently sampled questions and \(r\) conditionally independent answers per question, the average has variance \((A+B/r)/n\). Sampling new questions reduces both terms. Extra answers on existing questions reduce the second.</p>
+<p>With budget \(C\), write \(n=C/(c_0+c_1r)\) temporarily ignoring integer constraints. Multiplying the variance by \(C\) gives
+\[
+A c_0+B c_1+A c_1r+B c_0/r .
+\]
+The last two terms are minimized at \(r^*=\sqrt{Bc_0/(Ac_1)}\). The second derivative \(2Bc_0/r^3&gt;0\) verifies a minimum. Require \(r\ge1\) and compare feasible integer allocations. When most variability is across problems, spending on repetitions has a small return. For an estimand defined on a fixed suite, the across-question term and the design question change.</p>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-unmatched-budgets">
@@ -85,12 +94,20 @@ The first bracket changes only the answer procedure on A; the second compares mo
 
 As \(r\) increases only the second term shrinks. More questions reduce both under this sampling model. If the target is the fixed published suite rather than a population of new questions, condition on those questions; the between-question sampling term then has a different interpretation.</p></details>
 </li>
+<li id="exercise-spending-the-budget">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-spending-the-budget">Exercise 20.4.</a></strong> Half of the target problems have \(p=0.2\) and half \(p=0.8\). A new question costs nine draws to prepare. With a budget of 1,300 draw-equivalents, compare one, four, and eleven answers per question as designs for estimating population single-draw accuracy.</p>
+<details class="note-hint"><summary>Hint</summary><p>Find the between-question variance and the average conditional variance. Count how many complete questions the budget buys at each repetition count.</p></details>
+<details><summary>Solution</summary><p>The mean is \(0.5\), \(A=0.09\), and \(B=0.16\). Taking \(c_0=9,c_1=1\) gives \(r^*=\sqrt{0.16(9)/0.09}=4\). The budgets allow \(130,100,65\) questions. The respective variances are \(0.25/130\simeq0.001923\), \(0.13/100=0.001300\), and \((0.09+0.16/11)/65\simeq0.001608\). Four answers have the smallest variance here. The calculation assumes representative tasks and independent attempts conditional on a task.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">The company reports publish some quantities in this design and omit others. Start by reconstructing exactly what an aggregate score identifies. <a href="../reading-openai/">Reading OpenAI’s reasoning evaluations →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
 <ol>
 <li id="source-pass"><a href="https://arxiv.org/abs/2107.03374">Chen et al. (2021), evaluating language models trained on code, §2.1 and Appendix A</a></li>
 <li id="source-o1"><a href="https://openai.com/index/learning-to-reason-with-llms/">OpenAI (September 2024), “Learning to reason with LLMs,” Evals</a></li>
+<li id="source-cme295"><a href="https://cme295.stanford.edu/slides/fall26-cme295-lecture7.pdf">Amidi and Amidi, Stanford CME 295 (Autumn 2026), lecture 7 on evaluation design</a></li>
 </ol>
 </section>

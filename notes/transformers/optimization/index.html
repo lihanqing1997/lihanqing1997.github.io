@@ -12,6 +12,7 @@ note_chapter: 4
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Calculate a parameter update, combine token gradients across batches, and interpret a change in validation loss.</p>
+{% include transformers-study-links.html lab="attention" lab_label="Lab 2 · Attention" %}
 
 <p>Let \(\theta_{t-1}\) be the parameters before update \(t\). A <em>minibatch</em> \(B\) supplies a loss \(L_B(\theta)\) and a gradient \(g_t=\nabla_\theta L_B(\theta_{t-1})\). An <em>optimizer</em> uses \(g_t\) and possibly earlier gradients to choose the new parameters \(\theta_t\).</p>
 <p>If \(B\) exceeds available memory, split it into smaller <em>microbatches</em> \(B_1,\ldots,B_K\). What weights should their gradients receive to reproduce the update from all of \(B\)?</p>
@@ -49,11 +50,15 @@ AdamW combines adaptive moment estimates with decoupled weight decay. The learni
 <h3 id="interpreting-a-learning-curve">Interpreting a learning curve</h3>
 <p>On a fixed validation set with the same tokenizer, write \(p_j\) for the model probability of observed target \(j\) among \(N\) scored positions. The mean validation loss and the geometric mean assigned probability are
 \[
-L_{\rm val}=-\frac1N\sum_{j=1}^N\log p_j,\qquad
-G=\left(\prod_{j=1}^N p_j\right)^{1/N}=e^{-L_{\rm val}}.
+L_{\mathrm{val}}=-\frac1N\sum_{j=1}^N\log p_j,\qquad
+G=\left(\prod_{j=1}^N p_j\right)^{1/N}=e^{-L_{\mathrm{val}}}.
 \]
-A drop from \(2.0\) to \(1.8\) nats gives \(G_{\rm new}/G_{\rm old}=e^{0.2}\simeq1.22\). A token's probability can rise while its rank stays the same, so this ratio alone cannot determine the change in top-1 accuracy.</p>
-<p>Separate validation documents from training data and keep duplicate families together when forming splits. If you tune the learning rate \(\eta\) using \(L_{\rm val}\), that set participates in model selection. Reserve independent data for the final comparison.</p>
+A drop from \(2.0\) to \(1.8\) nats gives \(G_{\mathrm{new}}/G_{\mathrm{old}}=e^{0.2}\simeq1.22\). A token's probability can rise while its rank stays the same, so this ratio alone cannot determine the change in top-1 accuracy.</p>
+<p>Separate validation documents from training data and keep duplicate families together when forming splits. If you tune the learning rate \(\eta\) using \(L_{\mathrm{val}}\), that set participates in model selection. Reserve independent data for the final comparison.</p>
+
+<h3 id="gradient-accumulation">Can four small batches reproduce one large update?</h3>
+<p>Suppose memory can hold one microbatch at a time. For microbatch \(j\), let \(n_j\) be the number of scored tokens and \(g_j\) its gradient averaged over those tokens. Accumulate the <em>sums</em> \(n_j g_j\) at the same parameter values. Divide once by \(\sum_j n_j\), then update AdamW’s moments and take one parameter step. With matching stochastic choices and the same token-level forward computations this gives the large-batch gradient, up to arithmetic rounding.</p>
+<p>A scalar example shows why the ordering matters. Two equally sized microbatches give gradients \(3\) and \(-1\). The full gradient is \(1\). Clipping its absolute value at \(1\) leaves \(1\). Clipping each gradient first gives \(1\) and \(-1\), whose average is zero. Both runs processed exactly the same examples. Only one updates the model. Stepping the optimizer after each microbatch also changes the weights used for the following gradient and advances the moment estimates twice.</p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
@@ -73,7 +78,14 @@ A drop from \(2.0\) to \(1.8\) nats gives \(G_{\rm new}/G_{\rm old}=e^{0.2}\sime
 <details class="note-hint"><summary>Hint</summary><p>Accuracy checks which class ranks first. Negative log-likelihood uses the actual probability of the observation.</p></details>
 <details><summary>Solution</summary><p>In both cases \(B\) is the more probable class, so each accuracy is 1. The losses are \(-\log0.6\simeq0.511\) and \(-\log0.8\simeq0.223\) nats. Exponentiating their difference gives \(e^{0.511-0.223}\simeq1.33\), the ratio \(0.8/0.6\). On a single item this says exactly how its probability changed. Generalizing to unseen documents requires a validation sample that represents those documents.</p></details>
 </li>
+<li id="exercise-accumulate-clipping">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-accumulate-clipping">Exercise 4.4.</a></strong> Two microbatches contain 10 and 30 scored targets. Their mean gradients are \(4\) and \(-1\). With a scalar clipping threshold of \(1\), calculate the update direction if you clip after accumulation and if you clip each mean first.</p>
+<details class="note-hint"><summary>Hint</summary><p>Restore the two token sums before averaging. Apply the clipping rule at the indicated stage.</p></details>
+<details><summary>Solution</summary><p>The true batch gradient is \((10\cdot4+30(-1))/40=0.25\), so global clipping keeps it. Clipping first gives \((10\cdot1+30(-1))/40=-0.5\). Descent therefore moves the parameter in opposite directions. A log reporting only the number of processed tokens would miss this implementation difference.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">We can now learn the parameters. What information is present in an embedding row before learning a predictor? <a href="../embeddings-and-position/">Token embeddings and position →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>

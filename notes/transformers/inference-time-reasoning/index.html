@@ -12,6 +12,7 @@ note_chapter: 16
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish three ways to spend a test-time budget and calculate the success rates of independent sampling and majority voting.</p>
+{% include transformers-study-links.html lab="evaluate" lab_label="Lab 6 · Paired evaluation" experiment="stopping-explorer" experiment_label="Try a stopping rule" %}
 
 <p>Fix a trained model and one problem \(x\). You can afford three attempts. Let \(C_i=1\) if attempt \(i\) is correct and \(C_i=0\) otherwise. After seeing the attempts, a selector returns the answer at index \(I\in\{1,2,3\}\).</p>
 <p>Two events now matter. A correct answer was <em>available</em> if \(\max_i C_i=1\). A correct answer was <em>returned</em> if \(C_I=1\). With outcomes \((C_1,C_2,C_3)=(0,1,0)\), only a selector choosing \(I=2\) succeeds. How much does sampling three times gain under each criterion?</p>
@@ -49,6 +50,26 @@ With \(p=0.6\), random selection (\(s=1/2\)) gives \(0.60\), a selector with \(s
 <h3 id="what-a-comparison-must-hold-fixed">What a comparison must hold fixed</h3>
 <p>Let \(S(M,a,B)\) denote the score of model \(M\) under answer procedure \(a\) and budget \(B\). A same-model comparison varies \(a\) or \(B\). A matched model comparison uses the same \(a,B\) across models. With performance and cost measured for several configurations, keep configurations for which another configuration cannot improve one quantity without worsening the other. OpenAI’s o1 evaluation provides a concrete single-sample, consensus, and reranking comparison in <a href="../reading-openai/">chapter 21</a>. <a href="#source-o1" aria-label="Source 1">[1]</a></p>
 
+<h3 id="stopping-budget">What does early stopping buy when an answer can be checked?</h3>
+<p>For a fixed problem, make independent attempts of equal cost, each correct with probability \(p&gt;0\). A perfect verifier lets us stop at the first success. Cap the search at \(k\) attempts, recording failure if none succeeds. Running all \(k\) attempts has the same chance of finding an answer. Does it have the same cost?</p>
+<p>Let \(N\) be the number of attempts actually made. Attempt \(j\) is reached exactly when the preceding \(j-1\) attempts failed. Therefore
+\[
+P(\text{success})=1-(1-p)^k,\qquad
+\mathbb E N=\sum_{j=1}^k P(N\ge j)
+=\frac{1-(1-p)^k}{p}.
+\]
+At \(p=1/4,\ k=4\), success probability is \(175/256\simeq0.684\) and expected cost is \(175/64\simeq2.734\) attempts. The fourth attempt is bought only on the \((3/4)^3\) fraction of problems still unresolved. If the checker accepts incorrect solutions, an early stop can discard a later correct answer.</p>
+<section class="tf-experiment" data-tf-experiment="stopping" id="stopping-explorer" aria-labelledby="stopping-title" hidden>
+<h4 id="stopping-title">Follow the attempts that reach the verifier</h4>
+<p>The verifier accepts every correct answer. Start with a perfect verifier, then give a wrong answer a chance of passing. Predict which rows later attempts lose.</p>
+<div class="tf-controls">
+<label>Correct per draw <select name="success"><option>0</option><option>0.1</option><option selected>0.25</option><option>0.5</option><option>0.75</option><option>1</option></select></label>
+<label>False acceptance <select name="false-accept"><option selected>0</option><option>0.1</option><option value="0.3333333333333333">1/3</option><option>0.5</option><option>1</option></select></label>
+<label>Attempt cap <select name="cap"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>8</option></select></label></div>
+<table><caption>Probabilities per original request</caption><thead><tr><th scope="col">Attempt</th><th scope="col">Reaches it</th><th scope="col">Stops correct</th><th scope="col">Stops wrong</th></tr></thead><tbody></tbody></table>
+<output aria-live="polite"></output></section>
+<script type="module" src="../study.js"></script>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-different-difficulties">
@@ -73,7 +94,14 @@ Substitution at \(\mu=0.5\) gives \(0.75\). Both attempts in the experiment face
 <details class="note-hint"><summary>Hint</summary><p>An extra success changes coverage only if every earlier attempt failed.</p></details>
 <details><summary>Solution</summary><p>The event of new coverage is \(k\) failures followed by one success. Its probability is \((1-p)^k p\), also the difference between \(1-(1-p)^{k+1}\) and \(1-(1-p)^k\). At \(k=2\) this is \(0.8^2(0.2)=0.128\) for the harder question and \(0.2^2(0.8)=0.032\) for the easier one. This comparison assumes a selector capable of recognizing a correct candidate; it does not directly give the marginal gain of majority voting.</p></details>
 </li>
+<li id="exercise-search-or-retry">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-search-or-retry">Exercise 16.4.</a></strong> A verifier always accepts a correct solution and accepts a wrong solution with probability \(1/3\). Attempts are independent, \(p=1/4\), and a rejected last attempt counts as failure. Stop on the first acceptance or after two attempts. Compute true returned accuracy, coverage of two pre-generated attempts, and expected attempts used.</p>
+<details class="note-hint"><summary>Hint</summary><p>For one attempt, split the outcomes into correct acceptance, false acceptance and rejection.</p></details>
+<details><summary>Solution</summary><p>The probabilities are \(1/4,\ (3/4)(1/3)=1/4,\ 1/2\). A correct answer is returned on the first attempt or after a rejection, giving \(1/4+(1/2)(1/4)=3/8\). Coverage of two pre-generated attempts is \(1-(3/4)^2=7/16\). Expected attempts used are \(1+1/2=3/2\). The difference in accuracy includes paths where the first wrong answer is accepted and the unused second attempt would have been correct.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">Each attempt is a sequence of token draws. Changing how those draws are made can alter the answer distribution or just its sampling cost. <a href="../decoding/">Sampling, sequence probabilities, and speculative decoding →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>

@@ -12,6 +12,7 @@ note_chapter: 22
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Distinguish learning from AI feedback from changes to the software running Claude, and design a comparison that measures each contribution.</p>
+{% include transformers-study-links.html lab="evaluate" lab_label="Lab 6 · Paired evaluation" %}
 
 <p>An <em>AI judge</em> can enter at different points in an experiment. It might supply a preference label \(y_w\succ y_l\) while building a training set. A reward model fitted to those labels might then supply a score \(r(x,y)\) during training. A grader used after training can supply a test outcome \(C\in\{0,1\}\). Which of those observations can affect the trained weights?</p>
 <p>Follow a training prompt through Figure 1 of the Constitutional AI paper. Later, follow one test task through repeated runs in the Claude 4 system card. <a href="#source-cai">[1]</a> <a href="#source-claude4">[4]</a></p>
@@ -22,7 +23,7 @@ note_chapter: 22
 <div class="math-statement definition" id="revision-distribution" data-result-number="22.1">
 <p><span class="statement-title"><a class="note-permalink" href="#revision-distribution">Definition 22.1 (A conditional view of supervised revision).</a></span> For fixed \(x,c\), let \(q_0(y_0\mid x)\) generate an initial answer, \(k(u\mid x,y_0,c)\) a critique, and \(s(y_1\mid x,y_0,u,c)\) a revision. The induced distribution of targets is
 \[
-q_{\rm rev}(y_1\mid x,c)=\sum_{y_0,u}q_0(y_0\mid x)\,k(u\mid x,y_0,c)\,s(y_1\mid x,y_0,u,c).
+q_{\mathrm{rev}}(y_1\mid x,c)=\sum_{y_0,u}q_0(y_0\mid x)\,k(u\mid x,y_0,c)\,s(y_1\mid x,y_0,u,c).
 \]
 Sampling a revision approximates training on this distribution. In the preference phase, a label chooses between two candidates. A comparison therefore conveys relative information even when neither answer is supplied as the demonstration to imitate.</p>
 </div>
@@ -49,12 +50,16 @@ The new controller helps by 10 points with the older checkpoint and 2 with the n
 <p>In §7.3.1 of the Claude 4 system card the test set contains \(n=42\) selected SWE-bench Verified tasks, each estimated to require over an hour of human software-engineering work. Over \(R=10\) runs a grader checks each proposed solution. The stated criterion is a mean pass rate \(\hat p&gt;0.50\). How can the report give a number such as “16.6 tasks solved” when each run solves a whole number of tasks? <a href="#source-claude4">[4]</a></p>
 <p>Let \(C_{ir}=1\) if run \(r\) solves task \(i\), and zero otherwise. The count \(K_r=\sum_{i=1}^{42} C_{ir}\) is an integer on every run. Its ten-run mean \(\bar K=\frac1{10}\sum_{r=1}^{10}K_r\) can be fractional. Dividing by 42 gives the mean pass rate \(\hat p=\bar K/42\):
 \[
-\hat p_{\rm Opus}=16.6/42\simeq0.395,\qquad
-\hat p_{\rm Sonnet}=15.4/42\simeq0.367.
+\hat p_{\mathrm{Opus}}=16.6/42\simeq0.395,\qquad
+\hat p_{\mathrm{Sonnet}}=15.4/42\simeq0.367.
 \]
 The gap is \(100(16.6-15.4)/42\simeq2.86\) percentage points. Both rates are below the specified 50% threshold.</p>
 <p>These 42 tasks form a selected hard subset. A claim about all software tasks requires information about selection. A paired standard error across tasks requires the 42 task-level differences or an equivalent summary of their variation. <a href="#source-claude4">[4]</a></p>
 <p>For a second reading, apply the same calculation to a result in the November 2026 Fable 5.2 and Mythos 5.2 system card. Record its checkpoint, tasks, tools, stopping rule and grader. Check whether a timeout receives zero or is excluded. Excluding it changes \(P(\mathrm{success})\) to \(P(\mathrm{success}\mid\mathrm{finished})\) when success requires finishing. <a href="#source-cards">[3]</a></p>
+
+<h3 id="judge-order">Would a judge still choose the same answer if it appeared second?</h3>
+<p>To check an AI preference judge, present the same two answers in both orders. Translate both verdicts back to answer identities. Suppose the judge picks answer \(A\) on \(70\%\) of prompts when \(A\) is shown first and on \(50\%\) when it is shown second. With a fair random presentation order, the estimated preference for \(A\) is \(0.5(0.70+0.50)=0.60\). The 20-point difference measures order sensitivity for this set of answers and this judge. It says nothing by itself about which answer a human would prefer.</p>
+<p>Record both verdicts for each prompt. If a judge always chooses the first answer, random order gives each answer half the wins even though <em>every</em> doubled judgment changes identity under a swap. A judge that always chooses the same answer for each prompt can have the same aggregate win rate and no swaps at all. Report the paired flip rate as well as the randomized-order mean. Use independently adjudicated prompts to study agreement with the intended preference standard. <a href="#source-judge">Zheng et al., §3</a></p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
@@ -83,7 +88,14 @@ n_{A\to B}+n_{B\to A}=10,\qquad \#\{J=A\}=70-n_{A\to B}+n_{B\to A}.
 \]
 The counts \((10,0)\) give 60 judge votes for A. The counts \((0,10)\) give 80. Both have 90 agreements. The expected 66 votes in exercise 22.1 used the additional assumption of equal conditional error rates.</p></details>
 </li>
+<li id="exercise-order-flips">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-order-flips">Exercise 22.4.</a></strong> Across 100 paired prompts, 45 choose \(A\) in both orders, 15 choose \(B\) in both, 30 choose the first answer in both, and 10 choose the second answer in both. Find \(A\)’s two order-specific win rates, its randomized-order win rate, and the flip rate.</p>
+<details class="note-hint"><summary>Hint</summary><p>The last two groups change answer identity when order is swapped.</p></details>
+<details><summary>Solution</summary><p>When \(A\) is first it wins \(45+30=75\) times. When it is second it wins \(45+10=55\) times. Randomizing order gives \((0.75+0.55)/2=0.65\). The fraction that flip is \((30+10)/100=0.40\). The 20-point signed order effect allows 40% individual flips because the two flip directions partly cancel.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">When a judge or verifier selects training examples, its decisions can change the distribution the next model learns from. <a href="../reading-deepseek/">Reading DeepSeek-V3 and DeepSeek-R1 together →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
@@ -92,5 +104,7 @@ The counts \((10,0)\) give 60 judge votes for A. The counts \((0,10)\) give 80. 
 <li id="source-agents"><a href="https://www.anthropic.com/research/managed-agents">Anthropic Engineering (April 2026), “Scaling Managed Agents,” sections on session, harness and sandbox</a></li>
 <li id="source-cards"><a href="https://www.anthropic.com/system-cards">Anthropic, model system cards, including Fable 5.2 and Mythos 5.2 (November 2026)</a></li>
 <li id="source-claude4"><a href="https://assets.claude.com/6be99a52cb68eb70eb9572b4cafad13df32ed995.pdf#page=106">Anthropic (2025), Claude 4 system card, §7.3.1, selected SWE-bench Verified tasks and ten-run threshold</a></li>
+<li id="source-judge"><a href="https://arxiv.org/abs/2306.05685">Zheng et al. (2023), Judging LLM-as-a-Judge, §3 on position bias</a></li>
+<li id="source-cme295"><a href="https://cme295.stanford.edu/slides/fall26-cme295-lecture7.pdf">Amidi and Amidi, Stanford CME 295 (Autumn 2026), lecture 7 on judge biases and protocols</a></li>
 </ol>
 </section>

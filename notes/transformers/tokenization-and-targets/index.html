@@ -12,10 +12,11 @@ note_chapter: 2
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Turn a string into token IDs and construct each target \(y_t=x_{t+1}\), its visible prefix, and its loss mask.</p>
+{% include transformers-study-links.html lab="pack" lab_label="Lab 1 · Packed targets" experiment="mask-explorer" experiment_label="Inspect the mask" %}
 
 <h3 id="a-tokenizer-fixes-the-sample-space">What does the model receive when you type a word?</h3>
 <p>Suppose you type <em>lower</em>. A tokenizer breaks text into pieces called <em>tokens</em> and looks up each piece in a fixed vocabulary. Suppose its pieces for this word are <code>low</code> and <code>er</code>, with vocabulary IDs 7 and 9. The input sequence is then \((x_1,x_2)=(7,9)\). There are two positions because there are two pieces. The subscript in \(x_2=9\) tells us <em>where</em> we are in this text. The number 9 tells us <em>which piece</em> occurs there.</p>
-<p>The <em>embedding matrix</em> \(W_{\rm emb}\) is a table with one row per vocabulary ID. Take two-dimensional rows \(W_{\rm emb}[7,:]=(0.3,-0.2)\) and \(W_{\rm emb}[9,:]=(0.8,0.1)\). The text <em>lower</em> supplies row 7 followed by row 9. If a different tokenizer assigns <code>er</code> the ID 7, the lookup returns the vector learned for <code>low</code>. This is why the tokenizer and the model must agree on the ID map.</p>
+<p>The <em>embedding matrix</em> \(W_{\mathrm{emb}}\) is a table with one row per vocabulary ID. Take two-dimensional rows \(W_{\mathrm{emb}}[7,:]=(0.3,-0.2)\) and \(W_{\mathrm{emb}}[9,:]=(0.8,0.1)\). The text <em>lower</em> supplies row 7 followed by row 9. If a different tokenizer assigns <code>er</code> the ID 7, the lookup returns the vector learned for <code>low</code>. This is why the tokenizer and the model must agree on the ID map.</p>
 <p>Why split a word at all? A finite vocabulary can reuse <code>low</code> in <em>lower</em> and <code>er</code> in other words. If the whole word <code>the</code> has its own ID, encoding it takes one position. For <em>lower</em> in our vocabulary it takes two. Which pieces become vocabulary entries depends partly on their frequency in the training text.</p>
 <p>Token count can change while the text is preserved. If \(\operatorname{enc}(s)\) is the list of IDs for a string \(s\), a lossless tokenizer satisfies \(\operatorname{dec}(\operatorname{enc}(s))=s\), including spaces.</p>
 
@@ -65,9 +66,23 @@ C=\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}.
 \qquad M=\sum_{i,t}m_{it}=3+2=5.
 \]
 <p><strong>The loss mask \(m_{it}\) selects which predictions to grade. The attention mask \(C_{tj}\) determines which inputs row \(t\) can read.</strong> Padding positions can also be blocked as attention inputs.</p>
-<details><summary>What if we pack independent documents into one row?</summary>
-<p><em>Packing</em> places the documents in a single row, \(x_{1:7}=(B,7,9,E,\ B,7,E)\). At the boundary, \(x_4=E\) would be asked to predict \(x_5=B\). Both starts were supplied, so set the packed loss mask \(m_4=0\). Keep \(m_5=1\): the second document really does begin with 7 after \(B\).</p>
-<p>Now ask what position 5 can read. Its intended prediction is \(p_\theta(7\mid B)\), whereas a causal mask alone allows \(p_\theta(7\mid B,7,9,E,B)\). If \(d_j\) is the document containing position \(j\), use \(C_{tj}=\mathbf 1\{j\le t\}\mathbf 1\{d_j=d_t\}\). With position IDs restarted in each document, the same five targets and prefixes enter the loss as in the padded batch.</p></details>
+<h3 id="packed-documents">What exactly crosses a document boundary?</h3>
+<p>Put two marked documents on one row, \((B,A,E,B,C,E)\), where \(B\) starts a document and \(E\) ends it. At the second \(B\), the next-token target is \(C\). A triangular attention mask alone lets that row read the preceding \(A\). A model can then learn a dependence on a document that will be absent when we present the second document on its own.</p>
+<p>To reproduce two separate forward passes, give position \(t\) a document label \(d_t\). Allow a key at position \(j\) when \(j\le t\) and \(d_j=d_t\). Reset the position IDs to the same values as in the separate runs whenever the position encoding requires it. For the loss, keep the shifted prediction \(t\to t+1\) only when both positions belong to the same document. Writing \(C_{tj}=\mathbf1\{j\le t\}\mathbf1\{d_j=d_t\}\) gives a block-triangular mask. In the example the scored transitions are \(B\to A,\ A\to E,\ B\to C,\ C\to E\). Both endings count. The transition \(E\to B\) crosses a boundary.</p>
+<p>These choices answer two different questions. The attention mask says which inputs reach a prediction. The loss mask says whether that prediction contributes a term to the objective. A deliberately continuous training stream defines a different objective. The equivalence above concerns independently presented documents.</p>
+<section class="tf-experiment" data-tf-experiment="mask" id="mask-explorer" aria-labelledby="mask-title" hidden>
+<h4 id="mask-title">Inspect a row of the packed batch</h4>
+<p>At row 4 the input is the second start token. Predict what it can see, then let it read across the boundary.</p>
+<div class="tf-controls">
+<label>Inspect row <select name="row"><option value="1">1 · B</option><option value="2">2 · A</option><option value="3">3 · E</option><option value="4" selected>4 · B</option><option value="5">5 · C</option></select></label>
+<label><input type="checkbox" name="cross"> Allow cross-document attention</label>
+<label><input type="checkbox" name="boundary"> Score the boundary target</label>
+</div>
+<table><caption>1 means the input key is visible to the query. Numbers in the headers are positions.</caption>
+<thead><tr><th scope="col">Query</th><th scope="col">1 B</th><th scope="col">2 A</th><th scope="col">3 E</th><th scope="col">4 B</th><th scope="col">5 C</th><th scope="col">Target</th></tr></thead><tbody></tbody></table>
+<output aria-live="polite"></output></section>
+<script type="module" src="../study.js"></script>
+
 <h3 id="measuring-surprise">How much probability did the model assign to the text?</h3>
 <p>Suppose a model assigns probabilities \(1/2\) and \(1/4\) to two successive observed tokens. By the chain rule their joint probability is \(p=(1/2)(1/4)=1/8\). Taking the negative base-two logarithm converts multiplication to addition. The first token contributes 1 bit of <em>surprisal</em>, the second contributes 2 bits, and the pair contributes \(S=-\log_2 p=3\) bits. A smaller assigned probability means more surprise.</p>
 <p>Divide by the number \(T\) of scored tokens to get mean surprisal. Raising 2 to this mean gives <em>per-token perplexity</em>. Here \(\mathrm{PPL}=2^{3/2}=\sqrt{8}\). Its reciprocal \(1/\sqrt{8}\) is the geometric mean of the two assigned probabilities. If a model assigned probability \(1/k\) to every observed next token, its perplexity would be exactly \(k\).</p>
@@ -101,7 +116,14 @@ The exponents are the mean surprisals, respectively 2 and 1 bits per token.</p>
 <details class="note-hint"><summary>Hint</summary><p>Inspect the last token of the first document and the first input of the second separately.</p></details>
 <details><summary>Solution</summary><p>Shifting all six entries produces five targets \((A,E,B,D,E)\). Remove the third target, the second document's supplied start symbol. Four targets remain, matching two predictions per document when encoded separately. But at the second \(B\) the ordinary mask still permits access to the first three positions, so the network can calculate \(p(D\mid B,A,E,B)\) where the intended quantity is \(p(D\mid B)\). Block cross-document attention throughout the network and use the same within-document position convention as when processing each document alone. The two interventions control different arguments of the loss.</p></details>
 </li>
+<li id="exercise-boundary-leak">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-boundary-leak">Exercise 2.4.</a></strong> A training set always packs an \(A\)-document immediately before a \(C\)-document. A model assigns \(P(C\mid B)=1/2\) in isolation and \(P(C\mid A,E,B)=0.9\) across the boundary. You drop the \(E\to B\) loss and leave triangular attention alone. By how much can the loss on \(C\) improve spuriously?</p>
+<details class="note-hint"><summary>Hint</summary><p>Compare the two conditionals at the second start token. Both protocols still score that token’s prediction.</p></details>
+<details><summary>Solution</summary><p>The target is \(C\) in each case. Its apparent improvement is \(-\log(1/2)+\log(0.9)=\log(1.8)\simeq0.588\) nats. Dropping the boundary target removes the cost of predicting \(B\). It does nothing to the information available at \(B\) when predicting \(C\). Blocking earlier-document keys restores the isolated conditional for this example.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">With the inputs and targets aligned, we can follow one prediction error back to a weight. <a href="../learning-features/">Learned features and backpropagation →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
@@ -109,5 +131,6 @@ The exponents are the mean surprisals, respectively 2 and 1 bits per token.</p>
 <li id="source-bpe"><a href="https://arxiv.org/abs/1508.07909">Sennrich, Haddow and Birch (2016), subword units and Algorithm 1</a></li>
 <li id="source-gpt3"><a href="https://arxiv.org/abs/2005.14165">Brown et al. (2020), “Language models are few-shot learners,” §2</a></li>
 <li id="source-stanford"><a href="https://cs336.stanford.edu/">Stanford CS336, Language Modeling from Scratch, assignments on training, systems and evaluation</a></li>
+<li id="source-cme295"><a href="https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf">Amidi and Amidi, Stanford CME 295 (Autumn 2026), lecture 1 on tokenization</a></li>
 </ol>
 </section>

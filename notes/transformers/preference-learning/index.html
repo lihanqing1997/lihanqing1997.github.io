@@ -12,6 +12,7 @@ note_chapter: 14
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Derive the KL-regularized optimal response law and show how a pairwise preference can become a direct optimization loss.</p>
+{% include transformers-study-links.html lab="preference" lab_label="Lab 4 · Preferences" %}
 
 <p>For one prompt \(x\), a rater compares two complete answers. The observation \(y_w\succ y_l\) records which answer was preferred. How can we learn from a comparison when neither answer has an observed numerical score?</p>
 <p>Write \(\pi_\theta(y\mid x)\) for the <em>policy</em>, the model's distribution over responses, and \(\rho(y\mid x)\) for a frozen <em>reference policy</em>. We will connect two different probabilities: the chance a rater prefers an answer and the chance the policy generates it.</p>
@@ -35,17 +36,17 @@ Increasing the reward of a response favors it. The second term attaches a cost t
 <div class="math-statement proof" id="gibbs-policy" data-proof-status="derivation">
 <p><span class="statement-title">Derivation.</span> Let \(Z=\sum_y\rho_y e^{r_y/\beta}\), \(q_y=\rho_y e^{r_y/\beta}/Z\). Substituting \(\log q_y=\log\rho_y+r_y/\beta-\log Z\) gives
 \[
-J(\pi)=\beta\log Z-\beta D_{\rm KL}(\pi\Vert q).
+J(\pi)=\beta\log Z-\beta D_{\mathrm{KL}}(\pi\Vert q).
 \]
 Nonnegativity of KL and equality only at \(\pi=q\) give the unique optimum. Consequently \(r_y=\beta\log(\pi_y^*/\rho_y)+\beta\log Z\).</p>
 </div>
 
 <h3 id="eliminating-the-unknown-additive-constant">Eliminating the unknown additive constant</h3>
-<p>Take the difference \(r_w-r_l\) using the optimal-policy expression above. Both rewards contain the same \(\beta\log Z\), which cancels for this prompt. Direct preference optimization (DPO) replaces \(\pi^*\) in the remaining log ratios by the trainable \(\pi_\theta\). Denote the difference of those log ratios by \(\Delta_\theta\) and the loss on this pair by \(\ell_{\rm DPO}\):
+<p>Take the difference \(r_w-r_l\) using the optimal-policy expression above. Both rewards contain the same \(\beta\log Z\), which cancels for this prompt. Direct preference optimization (DPO) replaces \(\pi^*\) in the remaining log ratios by the trainable \(\pi_\theta\). Denote the difference of those log ratios by \(\Delta_\theta\) and the loss on this pair by \(\ell_{\mathrm{DPO}}\):
 \[
 \Delta_\theta=\log\frac{\pi_\theta(y_w\mid x)}{\rho(y_w\mid x)}
 -\log\frac{\pi_\theta(y_l\mid x)}{\rho(y_l\mid x)},\qquad
-\ell_{\rm DPO}=-\log\sigma(\beta\Delta_\theta).
+\ell_{\mathrm{DPO}}=-\log\sigma(\beta\Delta_\theta).
 \]
 Each sequence log probability is the sum of its autoregressive token log probabilities. This objective trains directly on labeled pairs. Its derivation depends on the preference model and the chosen reference. <a href="#source-dpo" aria-label="Source 2">[2]</a></p>
 
@@ -62,6 +63,15 @@ Each sequence log probability is the sum of its autoregressive token log probabi
 
 At \(u=0\), one descent step of size \(0.4\) gives \(u'=0.2\) and \(\pi'(a)\simeq0.550\). This calculation exhibits a policy change from a comparative label without first fitting a separate scalar reward to each answer.</p>
 <p>The agreement of this formula with binary imitation here depends on two available responses, equal reference probabilities and \(\beta=1\). With a third candidate \(c\), a single \(a\) versus \(b\) comparison constrains their relative odds. One can redistribute total mass between the pair and \(c\) without changing those odds. A demonstration of \(a\) scores its absolute probability \(\pi(a)\) and can distinguish those alternatives.</p>
+
+<h3 id="conflicting-raters">What if seven raters prefer one answer and three prefer the other?</h3>
+<p>Imagine ten independent comparisons of the same two answers to the same prompt. Seven favor \(a\). Let \(u=\log[\pi(a)/\pi(b)]\) be the policy log odds, \(u_0\) the corresponding reference log odds and \(\beta&gt;0\) the DPO coefficient. The preference model predicts a rater will choose \(a\) with probability \(s=\sigma(\beta(u-u_0))\). Its mean loss is \(-0.7\log s-0.3\log(1-s)\).</p>
+<p>Differentiating with respect to \(u\) gives \(\beta(s-0.7)\), and the curvature is \(\beta^2s(1-s)&gt;0\) for finite \(u\). Thus \(s=0.7\) at the unique minimum, yielding
+\[
+u^*=u_0+\frac{1}{\beta}\log\frac{7}{3}.
+\]
+With an even reference and \(\beta=2\), the policy selects \(a\) with probability \(\sqrt{7/3}/(1+\sqrt{7/3})\simeq0.604\). Its <em>predicted rater preference</em> is \(0.7\). The first describes a draw from the policy. The second describes a rater comparing a fixed pair. With unanimous comparisons, the unregularized empirical pair likelihood instead approaches its infimum as the log-odds difference diverges.</p>
+<p>The <a href="/notes/reinforcement-learning/rlhf/">RL chapter on feedback</a> derives the policy for a given reward and reference. Here the observed quantities are the pair labels. Solving the same relation in the other direction lets us fit a policy directly.</p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
@@ -86,7 +96,14 @@ For \(\beta=1\) the odds are 4 and \(\pi_w^*=4/(1+4)=0.8\). For \(\beta=2\) the 
 <details class="note-hint"><summary>Hint</summary><p>First form the two \(a:b\) odds. Then inspect the separate masses on \(a\).</p></details>
 <details><summary>Solution</summary><p>Both odds are 3, so both preference probabilities are \(\sigma(\log3)=3/4\) and both comparison losses are \(\log(4/3)\). The demonstration losses are \(-\log0.6\) and \(-\log0.3\), differing by \(\log2\). The third response gets much more mass in the second policy. Additional comparisons involving \(c\) or demonstrations can supply information missing from the single pair.</p></details>
 </li>
+<li id="exercise-reference-offset">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-reference-offset">Exercise 14.4.</a></strong> The reference chooses \(a\) one quarter of the time. Three quarters of raters prefer it to \(b\). For \(\beta=1\) and then \(\beta=2\), find the fitted policy probability. Why can a majority of raters prefer \(a\) while the policy still selects it less than half the time?</p>
+<details class="note-hint"><summary>Hint</summary><p>Multiply the reference odds by the preference odds raised to the power \(1/\beta\).</p></details>
+<details><summary>Solution</summary><p>Reference odds are \(1/3\) and preference odds are \(3\). At \(\beta=1\), the fitted odds are \(1\), hence probability \(1/2\). At \(\beta=2\) they are \(1/\sqrt3\), hence probability \(1/(1+\sqrt3)\simeq0.366\). The preference labels determine the increase over the reference log odds. The starting odds and the coefficient determine whether that increase crosses zero.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">A numerical reward provides another way to change a policy. Its training signal depends on which answers the current policy samples. <a href="../verifiable-rewards/">Policy gradients and verifiable rewards →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
@@ -94,5 +111,6 @@ For \(\beta=1\) the odds are 4 and \(\pi_w^*=4/(1+4)=0.8\). For \(\beta=2\) the 
 <li id="source-sft"><a href="https://arxiv.org/abs/2203.02155">Ouyang et al. (2022), InstructGPT, Figure 2 and §3</a></li>
 <li id="source-dpo"><a href="https://arxiv.org/abs/2305.18290">Rafailov et al. (2023), direct preference optimization, §§3–4</a></li>
 <li id="source-cai"><a href="https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback">Bai et al. (2022), Constitutional AI, supervised and RL phases</a></li>
+<li id="source-cme295"><a href="https://cme295.stanford.edu/syllabus/">Amidi and Amidi, Stanford CME 295 (Autumn 2026), lecture 3 on preference tuning</a></li>
 </ol>
 </section>

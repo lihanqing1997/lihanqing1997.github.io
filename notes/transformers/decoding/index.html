@@ -1,8 +1,8 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "17. Temperature, truncation, and sequence probabilities"
-breadcrumb_child_label_fr: "17. Température, troncature et probabilités des séquences"
-breadcrumb_child_label_zh: "17. 温度、截断与序列概率"
+breadcrumb_child_label_en: "17. Sampling, sequence probabilities, and speculative decoding"
+breadcrumb_child_label_fr: "17. Échantillonnage, probabilités des séquences et décodage spéculatif"
+breadcrumb_child_label_zh: "17. 采样、序列概率与推测解码"
 note_back_url: "/notes/transformers/"
 note_prev_url: "/notes/transformers/inference-time-reasoning/"
 note_next_url: "/notes/transformers/serving-and-cache/"
@@ -12,6 +12,7 @@ note_chapter: 17
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Transform a vector of logits into a sampling distribution and show why greedy decoding can miss the most probable sequence.</p>
+{% include transformers-study-links.html lab="cache" lab_label="Lab 5 · Caching" %}
 
 <p>At a fixed prefix \(x_{1:t}\), the model gives each candidate \(v\) a logit \(z_v\) and a probability \(p_\theta(v\mid x_{1:t})\). A <em>decoding rule</em> takes those scores and selects the next token \(x_{t+1}\). The model is then evaluated on the longer prefix \(x_{1:t+1}\). How does a choice made at one position affect the chances of an entire sequence?</p>
 
@@ -47,6 +48,16 @@ The second denominator belongs to the prefix \(ABB\). Had \(A\) been drawn first
 <h3 id="stopping-and-reproducibility">Stopping and reproducibility</h3>
 <p>Let \(T_E\) be the first position at which the end token \(E\) is drawn, with \(T_E=\infty\) if it is never drawn. With a cap of \(m\) generated tokens, the sampler stops after \(\min(T_E,m)\) draws. Thus the observed stopping position depends on both the model and the cap. Sampling temperature, stopping rules, chat template, checkpoint, and seed all affect a reproducibility claim. Holding sampling fixed across methods is especially important when a benchmark evaluates just one answer per prompt.</p>
 
+<h3 id="speculative-correction">Can a cheaper model propose the next token without biasing the draw?</h3>
+<p>At a fixed prefix let \(p\) be the target next-token distribution and \(q\) the cheaper draft distribution on the same vocabulary. Draw \(v\sim q\). Accept it with probability \(\min(1,p_v/q_v)\) for \(q_v&gt;0\). A proposed \(v\) is accepted with joint probability \(\min(p_v,q_v)\). The missing target mass at \(v\) is \((p_v-q_v)_+=\max(p_v-q_v,0)\).</p>
+<div class="math-statement proposition" id="exact-draft-law" data-result-number="17.2">
+<p><span class="statement-title"><a class="note-permalink" href="#exact-draft-law">Proposition 17.2 (One-token speculative correction).</a></span> On a rejection, draw a replacement in proportion to \((p_v-q_v)_+\). The returned token then has law \(p\). The rejection probability equals the total variation distance \(\frac12\sum_v|p_v-q_v|\).</p>
+</div>
+<div class="math-statement proof" id="proof-speculative-correction" data-proof-status="proof">
+<p><span class="statement-title">Proof.</span> Put \(r=1-\sum_v\min(p_v,q_v)\). Both distributions sum to one, so \(r=\sum_v(p_v-q_v)_+=\frac12\sum_v|p_v-q_v|\). If \(r&gt;0\), the output mass is \(\min(p_v,q_v)+r(p_v-q_v)_+/r=p_v\). If \(r=0\), every token is accepted and the distributions coincide.</p>
+</div>
+<p>For \(p=(0.2,0.5,0.3)\) and \(q=(0.6,0.3,0.1)\), the accepted masses are \((0.2,0.3,0.1)\). Rejection occurs with probability \(0.4\). The correction splits equally between the last two tokens. Several draft tokens can be verified in a parallel target-model pass, discarding later proposals after the first rejection. Whether this saves time depends on acceptance, hardware, and the draft cost. <a href="#source-speculative">Leviathan et al., Algorithm 1</a></p>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-temperature-from-odds">
@@ -64,12 +75,21 @@ The second denominator belongs to the prefix \(ABB\). Had \(A\) been drawn first
 <details class="note-hint"><summary>Hint</summary><p>Let \(W\) be the total word count including the first word. The event is \(W\ge4\). How many consecutive decisions to continue are needed?</p></details>
 <details><summary>Solution</summary><p>Each continuation has conditional probability \(3/4\), so the likelihood of at least three more words is \((3/4)^3=27/64\). This event requires four total words including the initial word. A three-word cap makes its probability zero for the served output. Observed length frequencies therefore reflect both model stopping probabilities and the serving rule.</p></details>
 </li>
+<li id="exercise-draft-support">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-draft-support">Exercise 17.4.</a></strong> Suppose \(p=(0.4,0.4,0.2)\) and \(q=(0.5,0.5,0)\). Can the corrected sampler return the third token? Explain exactly how often it does so. What would redrawing from \(q\) on a rejection do?</p>
+<details class="note-hint"><summary>Hint</summary><p>Account for the accepted mass and the residual mass at each of the three tokens.</p></details>
+<details><summary>Solution</summary><p>Each proposed token is accepted with probability \(0.4/0.5=0.8\), contributing \(0.4\) to each of the first two classes. All residual mass is on class 3, so every rejection returns class 3. Its probability is \(0.2\), exactly the target value. Drawing from \(q\) again can never return that class and therefore cannot implement \(p\).</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">A fast sampler still needs target-model scores. How can the server compute them without rebuilding every old row? <a href="../serving-and-cache/">Prefill, KV caching, and efficient attention →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
 <ol>
 <li id="source-nucleus"><a href="https://arxiv.org/abs/1904.09751">Holtzman et al. (2020), nucleus sampling</a></li>
 <li id="source-gpt3"><a href="https://arxiv.org/abs/2005.14165">Brown et al. (2020), “Language models are few-shot learners,” §2</a></li>
+<li id="source-speculative"><a href="https://arxiv.org/abs/2211.17192">Leviathan, Kalman and Matias (2023), speculative decoding, Algorithm 1 and Appendix A</a></li>
+<li id="source-cme295"><a href="https://cme295.stanford.edu/slides/fall26-cme295-lecture5.pdf">Amidi and Amidi, Stanford CME 295 (Autumn 2026), lecture 5 on speculative decoding</a></li>
 </ol>
 </section>

@@ -1,8 +1,8 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "7. Causal masking and multiple heads"
-breadcrumb_child_label_fr: "7. Masquage causal et attention multi-têtes"
-breadcrumb_child_label_zh: "7. 因果掩码与多头注意力"
+breadcrumb_child_label_en: "7. Causal masking, multiple heads, and cross-attention"
+breadcrumb_child_label_fr: "7. Masquage causal, têtes multiples et attention croisée"
+breadcrumb_child_label_zh: "7. 因果掩码、多头注意力与交叉注意力"
 note_back_url: "/notes/transformers/"
 note_prev_url: "/notes/transformers/one-attention-head/"
 note_next_url: "/notes/transformers/a-decoder-block/"
@@ -12,6 +12,7 @@ note_chapter: 7
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Construct a causal attention matrix, combine multiple heads, and use a two-head intervention to measure redundancy.</p>
+{% include transformers-study-links.html lab="attention" lab_label="Lab 2 · Attention" %}
 
 <h3 id="an-information-constraint-encoded-as-a-matrix">An information constraint encoded as a matrix</h3>
 <p>Here <em>causal</em> means that a prediction uses only the present and earlier positions in sequence order. During training the input array contains later tokens because several losses are computed at once. <strong>The vector at position \(t\) predicts \(x_{t+1}\), so its computation may depend only on \(x_{1:t}\).</strong> Chapter 2 used a binary permission \(C_{tj}=\mathbf 1\{j\le t\}\). Here we add a <em>score mask</em> \(M_{tj}\) to each score \(s_{tj}\) before softmax:
@@ -37,7 +38,7 @@ If the last value changes from 5 to 50, the first two outputs stay fixed and the
 <div class="math-statement definition" id="head-output" data-result-number="7.2">
 <p><span class="statement-title"><a class="note-permalink" href="#head-output">Definition 7.2 (Multi-head self-attention).</a></span> Head \(r\) has its own \(Q_r,K_r,V_r\) projected from \(X\). For \(H\) heads of value width \(d_v\), write
 \[
-O_r=\operatorname{softmax}_{\rm row}(Q_rK_r^\top/\sqrt{d_k}+M)V_r,\qquad
+O_r=\operatorname{softmax}_{\mathrm{row}}(Q_rK_r^\top/\sqrt{d_k}+M)V_r,\qquad
 Y=[O_1|\cdots|O_H]W_O .
 \]
 Here \(O_r\in\mathbb R^{T\times d_v}\) and \(W_O\in\mathbb R^{Hd_v\times d}\). Split \(W_O\) into row blocks \(W_{O,r}\). Then \(Y=\sum_{r=1}^H O_rW_{O,r}\). This identity shows where a head can be removed experimentally: set its summand to zero. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
@@ -58,6 +59,15 @@ a_{tj}=\frac{\mathbf1\{j\le t\}\exp s_{tj}}{\sum_{i\le t}\exp s_{ti}}.
 \]
 
 So row 2 is \((1/2,1/2,0)\), exactly as for the two-token prefix. Masking before softmax is one way to implement this formula. In <a href="../a-decoder-block/#decoder-skip">the next chapter</a> we return to one head and carry its output back into the residual stream.</p>
+
+<h3 id="three-attention-patterns">Which words can a translator see?</h3>
+<p>Suppose the complete English source is “the cat sleeps.” We want its French translation “le chat dort.” When predicting <em>chat</em>, the model may read <em>sleeps</em>, which is already in the supplied source. Reading <em>dort</em> would reveal part of the answer. The distinction is easiest to see by asking where each row gets its query and its keys.</p>
+<div class="note-table-scroll"><table><caption>Information available to one prediction</caption><thead><tr><th scope="col">Architecture</th><th scope="col">Query and visible keys</th><th scope="col">Example target</th></tr></thead><tbody>
+<tr><th scope="row">Encoder only</th><td>A row of the corrupted source can read both sides in that source.</td><td>Recover the hidden word in “the [MASK] sleeps.”</td></tr>
+<tr><th scope="row">Decoder only</th><td>A target row reads the supplied prefix through its own position.</td><td>Predict the next token after “le.”</td></tr>
+<tr><th scope="row">Encoder–decoder</th><td>Target self-attention reads the target prefix. Cross-attention reads every encoded source row.</td><td>Predict the next French token given the English sentence and “le.”</td></tr>
+</tbody></table></div>
+<p>For cross-attention, let \(H_y\) hold \(m\) target-prefix rows and \(H_x\) hold \(n\) encoded source rows. Form \(Q=H_y W_Q,\ K=H_xW_K,\ V=H_xW_V\). The score matrix \(QK^\top\) has shape \(m\times n\). For one target row, source masses \((1,3,1)\) and scalar values \((0,2,0)\) give output \((0+6+0)/5=1.2\). Each target row can read all three English tokens, including the last one. The French prefix was built causally before it supplied the query. Decoder-only translation can instead place the English sentence before the French answer in one causal sequence. <a href="#source-attn">Vaswani et al., §3.2.3</a> · <a href="#source-bert">Devlin et al., §3</a></p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
@@ -82,12 +92,21 @@ Adding the old row, normalizing its features, and transforming it positionwise l
 <details class="note-hint"><summary>Hint</summary><p>List all four subsets and retain only those below the threshold.</p></details>
 <details><summary>Solution</summary><p>The acceptable subsets are \(\{A\}\), \(\{B\}\) and \(\{A,B\}\). Each has probability \(1/3\) under the specified law. Hence \(P(A\text{ kept})=P(B\text{ kept})=2/3\), while \(P(\text{neither})=0\). Independence at those marginals would give \((1-2/3)^2=1/9\) to an unacceptable subset. The joint exclusion event exposes the constraint that either single-head inclusion probability misses. These frequencies depend on the chosen distribution over subsets.</p></details>
 </li>
+<li id="exercise-rectangular-attention">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-rectangular-attention">Exercise 7.4.</a></strong> Take three real source tokens and two real target input positions. Count the permissible score entries for one head in encoder self-attention, target self-attention, and cross-attention. Which count changes if a fourth source token is appended?</p>
+<details class="note-hint"><summary>Hint</summary><p>Mark source–source, target–target and target–source pairs separately. Only one of the three grids is triangular.</p></details>
+<details><summary>Solution</summary><p>The counts are \(3^2=9,\ 1+2=3,\ 2\cdot3=6\). With four source tokens they become \(16,3,8\). A target query can read the new source token at either target position. The target–target dependency still uses the same two-position triangle.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">After a head chooses its inputs, the block must decide how much of its update to add to the current representation. <a href="../a-decoder-block/">Residual connections, normalization, and feed-forward layers →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
 <ol>
 <li id="source-attn"><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017), “Attention is all you need,” §§3.1–3.5</a></li>
 <li id="source-prune"><a href="https://arxiv.org/abs/1905.09418">Voita et al. (2019), experiments on attention-head specialization and pruning</a></li>
+<li id="source-bert"><a href="https://arxiv.org/abs/1810.04805">Devlin et al. (2019), BERT, §3 on bidirectional masked-language modeling</a></li>
+<li id="source-cme295"><a href="https://cme295.stanford.edu/slides/fall26-cme295-lecture2.pdf">Amidi and Amidi, Stanford CME 295 (Autumn 2026), lecture 2 on encoder and decoder model families</a></li>
 </ol>
 </section>

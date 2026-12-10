@@ -12,6 +12,7 @@ note_chapter: 6
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Compute an attention score \(s_{tj}\), its normalized weight \(a_{tj}\), and the head output \(o_t\). Predict how changing one score moves the output.</p>
+{% include transformers-study-links.html lab="attention" lab_label="Lab 2 · Attention" experiment="attention-mass" experiment_label="Move an attention weight" %}
 
 <h3 id="selecting-information-by-content">Selecting information by content</h3>
 <p>Suppose the prefix contains a color for <em>dax</em> and a color for <em>wug</em>. Changing the question from “dax?” to “wug?” should change which color is retrieved. A fixed average cannot do that.</p>
@@ -119,6 +120,26 @@ The second term subtracts a share \(a_i a_j\) from every position. Those subtrac
 \]
 Thus raising the score moves the output toward \(v_j\). At the worked values, the derivative for score 2 is \((-1/3,5/12)^\top\). A larger score reduces the first coordinate while increasing the second. This is a partial derivative in score space. Changing a learned key or an input may affect several scores or values simultaneously.</p>
 
+<h3 id="backward-through-attention">What makes a useful key more attractive on the next update?</h3>
+<p>Let a scalar loss send a gradient \(g=\nabla_o\ell\) to the output \(o=\sum_j a_jv_j\) of one query. Treat \(q,k_j,v_j\) as separate inputs for this derivative and sum only over allowed keys. If an upstream weight contributes to several of these inputs, its gradient adds the corresponding paths.</p>
+<div class="math-statement proposition" id="attention-backward" data-result-number="6.3">
+<p><span class="statement-title"><a class="note-permalink" href="#attention-backward">Proposition 6.3 (Gradient of one attention row).</a></span> For \(s_j=q^\top k_j/\sqrt{d_k}\) and \(a=\operatorname{softmax}(s)\), put \(b_j=a_j g^\top(v_j-o)\). Then
+\[
+\nabla_{v_j}\ell=a_j g,\qquad \nabla_{k_j}\ell=b_j q/\sqrt{d_k},\qquad
+\nabla_q\ell=\sum_j b_j k_j/\sqrt{d_k}.
+\]</p></div>
+<div class="math-statement proof" id="proof-attention-backward" data-proof-status="proof">
+<p><span class="statement-title">Proof.</span> Holding the scores fixed, a change \(\mathrm dv_j\) contributes \(a_j\,\mathrm dv_j\) to \(o\). Holding the values fixed, the softmax derivative gives \(\partial o/\partial s_j=a_j(v_j-o)\), so the derivative of the loss with respect to \(s_j\) is \(b_j\). Finally \(\mathrm ds_j=(k_j^\top\mathrm dq+q^\top\mathrm dk_j)/\sqrt{d_k}\). Substitution in \(\mathrm d\ell=g^\top\mathrm do\) gives the three gradients.</p></div>
+<p>For scalar values \(0,2\), equal weights and loss \(\ell=(o-2)^2/2\), the current output is \(o=1\) and \(g=-1\). The two score derivatives are \(+1/2,-1/2\). A descent step on the scores raises the second relative to the first. If both values were identical, the score derivatives would vanish. The value gradients could still change what each key carries.</p>
+
+<h3 id="score-scale">How large must a score be to retrieve one token?</h3>
+<p>The factor \(1/\sqrt{d_k}\) has a statistical motivation. For this calculation alone, suppose the \(d_k\) pairs of query and key coordinates are independent across coordinates, with \(q_i,k_i\) independent, centered, and of unit variance within each pair. Then \(\mathbb E[q_i k_i]=0\) and \(\operatorname{Var}(q_i k_i)=1\). Summing gives \(\operatorname{Var}(q^\top k)=d_k\). Division by \(\sqrt{d_k}\) keeps the score variance at one as the width grows. Trained queries and keys need not obey this initialization model.</p>
+<p>Now fix the scaled scores. Suppose exactly one useful key has score \(s\), and \(n\) distractors each have score zero. Its attention weight is
+\[
+a=\frac{e^s}{e^s+n},\qquad \log\frac{a}{1-a}=s-\log n .
+\]
+At \(s=\log 9\), one distractor leaves \(90\%\) of the mass on the useful key. Nine distractors leave only half. Doubling the distractor count costs \(\log 2\) in log odds, even though no key became a better match. In a lookup task with distinct correct and incorrect values, changing the number of distractors is a direct test of a learned score gap.</p>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-double-position-two">
@@ -148,11 +169,19 @@ A geometric check uses the old total mass 6. Adding three units at \(v_2\) gives
 
 A perturbation \((0,\varepsilon)^\top\) has zero dot product with this query. In that direction the score, all weights, and the output stay fixed for every \(\varepsilon\).</p></details>
 </li>
+<li id="exercise-longer-prompt">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-longer-prompt">Exercise 6.4.</a></strong> A head must put at least \(90\%\) of its weight on a matching key. Each of 99 distractors has score zero. How large must the matching score be? What changes if every score, including the distractors’, is raised by 5?</p>
+<details class="note-hint"><summary>Hint</summary><p>A weight of 90% gives odds of 9 to 1 against all distractors combined.</p></details>
+<details><summary>Solution</summary><p>The useful key needs \(e^s/99\ge9\), hence \(s\ge\log 891\simeq6.792\). Adding 5 to every score multiplies every mass by \(e^5\), which cancels on normalization. The required <em>gap</em> above the distractor score stays \(\log891\).</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">Which keys can compete at all depends on the task. A translator and a next-token decoder see different evidence. <a href="../causal-multi-head-attention/">Causal masking, multiple heads, and cross-attention →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
 <ol>
 <li id="source-attn"><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017), “Attention is all you need,” §§3.1–3.5</a></li>
+<li id="source-cme295"><a href="https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf">Amidi and Amidi, Stanford CME 295 (Autumn 2026), lecture 1 on scaled dot-product attention</a></li>
 </ol>
 </section>

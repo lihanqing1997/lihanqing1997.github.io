@@ -12,6 +12,7 @@ note_chapter: 5
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Write an embedding lookup as a matrix product and show how the position difference \(s-t\) enters a rotary attention score.</p>
+{% include transformers-study-links.html lab="attention" lab_label="Lab 2 · Attention" %}
 
 <h3 id="a-matrix-for-token-identity">A matrix for token identity</h3>
 <p>Let \(E\in\mathbb R^{V\times d}\) be the <em>embedding matrix</em>, with one row for each of the \(V\) vocabulary IDs and \(d\) features per row. If \(u_i\) is the one-hot column for ID \(i\), its embedding is the column \(e_i=E^\top u_i\).</p>
@@ -37,7 +38,7 @@ where \(E_*\) stacks the two chosen embeddings as rows. Here \(E_*=I_2\). In \(B
 <strong>The forward lookup reads one embedding row per position. In the backward pass, every position that used the same row contributes to its gradient.</strong></p>
 
 <h3 id="word-order-as-an-input">Word order as an input</h3>
-<p>A collection of embeddings alone records token identities. For a function that sums their rows, \(e_{\rm dogs}+e_{\rm chase}+e_{\rm cats}\) is identical for “dogs chase cats” and “cats chase dogs.” A classic Transformer supplies an absolute position vector \(p_t\), so its initial row becomes \(e_{x_t}^\top+p_t^\top\). Causal masking, introduced in chapter 7, also distinguishes accessible prefixes. A <em>position encoding</em> provides an explicit signal for where within them a token occurs. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
+<p>A collection of embeddings alone records token identities. For a function that sums their rows, \(e_{\mathrm{dogs}}+e_{\mathrm{chase}}+e_{\mathrm{cats}}\) is identical for “dogs chase cats” and “cats chase dogs.” A classic Transformer supplies an absolute position vector \(p_t\), so its initial row becomes \(e_{x_t}^\top+p_t^\top\). Causal masking, introduced in chapter 7, also distinguishes accessible prefixes. A <em>position encoding</em> provides an explicit signal for where within them a token occurs. <a href="#source-attn" aria-label="Source 1">[1]</a></p>
 
 <div class="math-statement definition" id="rotary-positions" data-result-number="5.1">
 <p><span class="statement-title"><a class="note-permalink" href="#rotary-positions">Definition 5.1 (A two-dimensional rotary pair).</a></span> A query \(q_t\) specifies what a position seeks. A key \(k_s\) describes a candidate position. Their dot product measures compatibility. For one coordinate pair with angular frequency \(\omega\), let
@@ -59,6 +60,14 @@ Rotate \(q_t\) and \(k_s\) before comparing them. The identities \(R_t^\top=R_{-
 
 <p id="rotary-cover">On the <a href="{{ '/assets/img/note-themes/transformers-rotary-positions.svg' | relative_url }}">cover drawing</a>, each dot marks an integer token position \(t=0,\ldots,12\). Follow the outer blue edge: its angle advances by \(\pi/4\) per token. The inner ochre edge advances by \(\pi/2\). Across a gap of four tokens the blue pair makes half a turn and the ochre pair makes one full turn. For \(q=k=(1,0)^\top\), their contributions to the dot product at that gap are therefore \(\cos\pi=-1\) and \(\cos 2\pi=1\). The two coordinate planes share an axis in the drawing so their phases can be compared.</p>
 
+<h3 id="recurrent-memory">How did earlier sequence models carry a word forward?</h3>
+<p>To see the problem an attention layer solves, first pass one scalar state along a sentence. Start at \(r_0=0\) and set \(r_t=\lambda r_{t-1}+e(x_t)\), with \(0&lt;\lambda&lt;1\) and a scalar token feature \(e\). Two substitutions give \(r_2=\lambda e(x_1)+e(x_2)\). Continuing yields \(r_t=\sum_{j=1}^t\lambda^{t-j}e(x_j)\). A word ten positions back has coefficient \(\lambda^{10}\), whatever word the sentence ends with. A real recurrent network can learn gates and nonlinear transitions. This linear case isolates what goes wrong when a fixed decay forgets the country before predicting the capital. In <a href="../one-attention-head/">attention</a> the current row compares its query with individual earlier keys. An earlier word can then receive a large weight specifically for the prediction that needs it.</p>
+
+<h3 id="position-frequency">How does a repeated token tell where it is?</h3>
+<p>Read “the cat chased the bird.” The two occurrences of <em>the</em> look up the same embedding row. It makes no difference whether that row was learned from a million occurrences or ten. Frequency affects how often the row receives a training signal. It never supplies the position of this particular occurrence. Position indices \(1\) and \(4\) arrive separately.</p>
+<p>Consider one rotary coordinate pair with angular frequency \(\omega\), and hold both unrotated content vectors fixed at \((1,0)^\top\). A query at \(t\) and a key at \(j\) have score proportional to \(\cos((j-t)\omega)\). Shifting both positions by 10 leaves that number unchanged. Shifting only the key by one generally changes it. Actual content vectors can change the score even at a fixed offset.</p>
+<p>There is a limit to what one rotating pair distinguishes. With \(\omega=\pi/2\), offsets \(0\) and \(4\) have the same phase. A second pair rotating at \(\pi/4\) has opposite phases at those offsets. The learned dot product can combine the pairs. Distinguishing these two offsets shows what the representation permits. Accurate prediction at lengths beyond training still requires an empirical check.</p>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-order-and-permutation">
@@ -76,12 +85,20 @@ Rotate \(q_t\) and \(k_s\) before comparing them. The identities \(R_t^\top=R_{-
 <details class="note-hint"><summary>Hint</summary><p>For a phase difference \(\delta=(s-t)\omega\), compute the first coordinate of \(R(\delta)k\).</p></details>
 <details><summary>Solution</summary><p>Rotating \((0,1)^\top\) gives \((-\sin\delta,\cos\delta)^\top\). Dotting with \(q\) extracts \(-\sin\delta\). For \((2,1)\) the difference is \(-\pi/2\), giving 1. At \((5,4)\) it is still \(-\pi/2\), giving 1 again. At \((2,2)\) the difference is zero, giving 0. This choice of unequal vectors detects the sign convention in \(s-t\), which a cosine-only example would hide.</p></details>
 </li>
+<li id="exercise-position-intervention">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-position-intervention">Exercise 5.4.</a></strong> At \(\omega=\pi/4\), take \(q=k=(1,0)^\top\). Compute the unscaled rotated dot product for \((t,j)=(5,3),(15,13),(5,1)\). Can this one scalar recover the two absolute positions?</p>
+<details class="note-hint"><summary>Hint</summary><p>Replace each ordered pair by its signed difference before taking a cosine.</p></details>
+<details><summary>Solution</summary><p>The three offsets are \(-2,-2,-4\). Their scores are \(\cos(-\pi/2)=0,\ 0,\ \cos(-\pi)=-1\). The first two scores agree because a common shift cancels. Different offsets can also share a cosine. Recovering an absolute position or even every signed offset from this scalar is impossible.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">Position and content now enter the score. Its scale and the number of competing tokens determine the resulting weight. <a href="../one-attention-head/">One attention head, worked by hand →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
 <ol>
 <li id="source-attn"><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017), “Attention is all you need,” §§3.1–3.5</a></li>
 <li id="source-rope"><a href="https://arxiv.org/abs/2104.09864">Su et al., RoFormer, §3 on rotary position embeddings</a></li>
+<li id="source-cme295"><a href="https://cme295.stanford.edu/slides/fall26-cme295-lecture2.pdf">Amidi and Amidi, Stanford CME 295 (Autumn 2026), lecture 2 on rotary position embeddings</a></li>
 </ol>
 </section>

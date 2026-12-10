@@ -2,11 +2,19 @@
 layout: note-index
 note_template: unified-v1
 ---
+<link rel="stylesheet" href="./study.css">
 
 <div class="note-index-page" data-lang="en">
     <h2><a href="{{ '/notes/transformers/' | relative_url }}">Transformers</a></h2>
 
     {% include transformers-main-figure.html alt="Two ribbons trace rotary position embeddings. The ochre ribbon turns twice as fast as the blue one." link_title="How to read the cover" %}
+    <div class="tf-guide">
+<nav aria-label="Start studying"><a href="./conditional-language-models/"><strong>Start with a prediction →</strong></a><a href="./labs/">Six Python labs</a><a href="./research-and-reading/#stanford-reading">CME 295 reading guide</a></nav>
+<details><summary>Reading paths and notation</summary><dl>
+<dt>First pass</dt><dd>Why does “The capital of Canada is …” favor Ottawa when “The capital of France is …” has the same last word? Follow <a href="./conditional-language-models/">chapters 1–9</a> from a categorical regression to a small decoder you can train. Then follow one answer through <a href="./instruction-tuning/">instruction and preference tuning</a>, <a href="./decoding/">generation</a>, and <a href="./benchmark-estimands/">evaluation</a>.</dd>
+<dt>Full mathematical route</dt><dd>Read all 24 chapters in order. Chapters 10–12 derive the effects of the data mix, compute budget, and sparse routing. Chapters 21–24 apply the earlier calculations to primary reports. Each numbered exercise has a hint and a worked solution.</dd>
+<dt>Notation</dt><dd>\(x_t\) is the token ID at position \(t\), \(h_t\) its contextual representation, and \(p_\theta(v\mid x_{1:t})\) the probability of candidate \(v\) after the prefix. Conditional probability, matrix multiplication, and elementary differentiation are enough to start.</dd>
+</dl></details></div>
     <section class="note-part">
         <h3>From regression to language models</h3>
         <ol class="note-links" start="1">
@@ -21,7 +29,7 @@ note_template: unified-v1
         <ol class="note-links" start="5">
             <li><a href="{{ '/notes/transformers/embeddings-and-position/' | relative_url }}">Token embeddings and position</a></li>
             <li><a href="{{ '/notes/transformers/one-attention-head/' | relative_url }}">One attention head, worked by hand</a></li>
-            <li><a href="{{ '/notes/transformers/causal-multi-head-attention/' | relative_url }}">Causal masking and multiple heads</a></li>
+            <li><a href="{{ '/notes/transformers/causal-multi-head-attention/' | relative_url }}">Causal masking, multiple heads, and cross-attention</a></li>
             <li><a href="{{ '/notes/transformers/a-decoder-block/' | relative_url }}">Residual connections, normalization, and feed-forward layers</a></li>
             <li><a href="{{ '/notes/transformers/from-prompt-to-probabilities/' | relative_url }}">From a prompt to its next-token probabilities</a></li>
         </ol>
@@ -37,7 +45,7 @@ note_template: unified-v1
     <section class="note-part">
         <h3>From a base model to a reasoning assistant</h3>
         <ol class="note-links" start="13">
-            <li><a href="{{ '/notes/transformers/instruction-tuning/' | relative_url }}">Instruction tuning and response masks</a></li>
+            <li><a href="{{ '/notes/transformers/instruction-tuning/' | relative_url }}">Instruction tuning, response masks, and LoRA</a></li>
             <li><a href="{{ '/notes/transformers/preference-learning/' | relative_url }}">Preference models, RLHF, and DPO</a></li>
             <li><a href="{{ '/notes/transformers/verifiable-rewards/' | relative_url }}">Policy gradients and verifiable rewards</a></li>
             <li><a href="{{ '/notes/transformers/inference-time-reasoning/' | relative_url }}">Inference-time computation and answer selection</a></li>
@@ -46,8 +54,8 @@ note_template: unified-v1
     <section class="note-part">
         <h3>What happens after you press Send?</h3>
         <ol class="note-links" start="17">
-            <li><a href="{{ '/notes/transformers/decoding/' | relative_url }}">Temperature, truncation, and sequence probabilities</a></li>
-            <li><a href="{{ '/notes/transformers/serving-and-cache/' | relative_url }}">Prefill, decoding, and the key–value cache</a></li>
+            <li><a href="{{ '/notes/transformers/decoding/' | relative_url }}">Sampling, sequence probabilities, and speculative decoding</a></li>
+            <li><a href="{{ '/notes/transformers/serving-and-cache/' | relative_url }}">Prefill, KV caching, and efficient attention</a></li>
             <li><a href="{{ '/notes/transformers/retrieval-and-tools/' | relative_url }}">Retrieval, tool calls, and the agent loop</a></li>
         </ol>
     </section>
@@ -67,6 +75,13 @@ note_template: unified-v1
     <h2><a href="{{ '/notes/transformers/' | relative_url }}">Transformers</a></h2>
 
     {% include transformers-main-figure.html alt="Deux rubans tracent des plongements positionnels rotatifs. Le ruban ocre tourne deux fois plus vite que le bleu." link_title="Lire la figure de couverture" %}
+    <div class="tf-guide">
+<nav aria-label="Commencer la lecture"><a href="./conditional-language-models/"><strong>Commencer par une prédiction →</strong></a><a href="./labs/">Six travaux pratiques en Python</a><a href="./research-and-reading/#stanford-reading">Guide du cours CME 295</a></nav>
+<details><summary>Parcours et notation</summary><dl>
+<dt>Première lecture</dt><dd>Pourquoi le nom du pays change-t-il la capitale prédite alors que le dernier mot reste le même ? Les <a href="./conditional-language-models/">chapitres 1 à 9</a> vont de la régression multinomiale à un décodeur que vous pouvez entraîner. Suivez ensuite une réponse de <a href="./instruction-tuning/">l’ajustement sur instructions et préférences</a> à <a href="./decoding/">la génération</a>, puis à <a href="./benchmark-estimands/">l’évaluation</a>.</dd>
+<dt>Parcours mathématique complet</dt><dd>Lisez les 24 chapitres dans l’ordre. Les chapitres 10 à 12 étudient les données, le calcul et le routage. Les chapitres 21 à 24 reprennent des résultats publiés. Les chapitres sont en anglais. Chaque exercice numéroté propose un indice et une solution détaillée.</dd>
+<dt>Notation</dt><dd>\(x_t\) est l’identifiant du jeton à la position \(t\), \(h_t\) sa représentation en contexte, et \(p_\theta(v\mid x_{1:t})\) la probabilité du prochain jeton \(v\). Les premiers chapitres utilisent les probabilités conditionnelles, le calcul matriciel et les dérivées.</dd>
+</dl></details></div>
     <section class="note-part">
         <h3>De la régression aux modèles de langage</h3>
         <ol class="note-links" start="1">
@@ -81,7 +96,7 @@ note_template: unified-v1
         <ol class="note-links" start="5">
             <li><a href="{{ '/notes/transformers/embeddings-and-position/' | relative_url }}">Plongements de jetons et position</a></li>
             <li><a href="{{ '/notes/transformers/one-attention-head/' | relative_url }}">Une tête d’attention, calculée à la main</a></li>
-            <li><a href="{{ '/notes/transformers/causal-multi-head-attention/' | relative_url }}">Masquage causal et attention multi-têtes</a></li>
+            <li><a href="{{ '/notes/transformers/causal-multi-head-attention/' | relative_url }}">Masquage causal, têtes multiples et attention croisée</a></li>
             <li><a href="{{ '/notes/transformers/a-decoder-block/' | relative_url }}">Connexions résiduelles, normalisation et couches à propagation avant</a></li>
             <li><a href="{{ '/notes/transformers/from-prompt-to-probabilities/' | relative_url }}">D’une invite aux probabilités du prochain jeton</a></li>
         </ol>
@@ -97,7 +112,7 @@ note_template: unified-v1
     <section class="note-part">
         <h3>Du modèle de base à l’assistant de raisonnement</h3>
         <ol class="note-links" start="13">
-            <li><a href="{{ '/notes/transformers/instruction-tuning/' | relative_url }}">Ajustement sur instructions et masques de réponse</a></li>
+            <li><a href="{{ '/notes/transformers/instruction-tuning/' | relative_url }}">Ajustement sur instructions, masques de réponse et LoRA</a></li>
             <li><a href="{{ '/notes/transformers/preference-learning/' | relative_url }}">Modèles de préférences, RLHF et DPO</a></li>
             <li><a href="{{ '/notes/transformers/verifiable-rewards/' | relative_url }}">Gradients de politique et récompenses vérifiables</a></li>
             <li><a href="{{ '/notes/transformers/inference-time-reasoning/' | relative_url }}">Calcul à l’inférence et sélection des réponses</a></li>
@@ -106,8 +121,8 @@ note_template: unified-v1
     <section class="note-part">
         <h3>Que se passe-t-il après l’envoi ?</h3>
         <ol class="note-links" start="17">
-            <li><a href="{{ '/notes/transformers/decoding/' | relative_url }}">Température, troncature et probabilités des séquences</a></li>
-            <li><a href="{{ '/notes/transformers/serving-and-cache/' | relative_url }}">Préremplissage, décodage et cache clés-valeurs</a></li>
+            <li><a href="{{ '/notes/transformers/decoding/' | relative_url }}">Échantillonnage, probabilités des séquences et décodage spéculatif</a></li>
+            <li><a href="{{ '/notes/transformers/serving-and-cache/' | relative_url }}">Préremplissage, cache clés-valeurs et calcul efficace de l’attention</a></li>
             <li><a href="{{ '/notes/transformers/retrieval-and-tools/' | relative_url }}">Recherche documentaire, appels d’outils et boucle de l’agent</a></li>
         </ol>
     </section>
@@ -127,6 +142,13 @@ note_template: unified-v1
     <h2><a href="{{ '/notes/transformers/' | relative_url }}">变形金刚</a></h2>
 
     {% include transformers-main-figure.html alt="两条丝带描绘旋转位置编码，赭色丝带的转速是蓝色丝带的两倍。" link_title="封面图的数学含义" %}
+    <div class="tf-guide">
+<nav aria-label="开始学习"><a href="./conditional-language-models/"><strong>从一次预测开始 →</strong></a><a href="./labs/">六个 Python 实验</a><a href="./research-and-reading/#stanford-reading">CME 295 导读</a></nav>
+<details><summary>阅读路线与符号</summary><dl>
+<dt>初次阅读</dt><dd>“The capital of Canada is …” 和 “The capital of France is …” 的最后一个词相同，为什么预测的首都不同？<a href="./conditional-language-models/">第 1–9 章</a>从多项逻辑回归讲到一个可以亲手训练的小型解码器。之后跟着一个回答走过<a href="./instruction-tuning/">指令微调与偏好学习</a>、<a href="./decoding/">生成</a>和<a href="./benchmark-estimands/">评测</a>。</dd>
+<dt>完整数学路线</dt><dd>按顺序阅读全部 24 章。第 10–12 章推导数据混合、计算预算与稀疏路由的影响；第 21–24 章用前面的工具解读研究报告。章节正文为英文，每道编号练习均附提示和详细解答。</dd>
+<dt>符号</dt><dd>\(x_t\) 是位置 \(t\) 上的词元编号，\(h_t\) 是它在当前上下文中的表示，\(p_\theta(v\mid x_{1:t})\) 是给定前缀后下一个词元为 \(v\) 的概率。具备条件概率、矩阵乘法和基本求导知识即可开始。</dd>
+</dl></details></div>
     <section class="note-part">
         <h3>从回归到语言模型</h3>
         <ol class="note-links" start="1">
@@ -141,7 +163,7 @@ note_template: unified-v1
         <ol class="note-links" start="5">
             <li><a href="{{ '/notes/transformers/embeddings-and-position/' | relative_url }}">词元嵌入与位置</a></li>
             <li><a href="{{ '/notes/transformers/one-attention-head/' | relative_url }}">手算一个注意力头</a></li>
-            <li><a href="{{ '/notes/transformers/causal-multi-head-attention/' | relative_url }}">因果掩码与多头注意力</a></li>
+            <li><a href="{{ '/notes/transformers/causal-multi-head-attention/' | relative_url }}">因果掩码、多头注意力与交叉注意力</a></li>
             <li><a href="{{ '/notes/transformers/a-decoder-block/' | relative_url }}">残差连接、归一化与前馈层</a></li>
             <li><a href="{{ '/notes/transformers/from-prompt-to-probabilities/' | relative_url }}">从提示到下一词元的概率</a></li>
         </ol>
@@ -157,7 +179,7 @@ note_template: unified-v1
     <section class="note-part">
         <h3>从基础模型到推理助手</h3>
         <ol class="note-links" start="13">
-            <li><a href="{{ '/notes/transformers/instruction-tuning/' | relative_url }}">指令微调与回答掩码</a></li>
+            <li><a href="{{ '/notes/transformers/instruction-tuning/' | relative_url }}">指令微调、回答掩码与 LoRA</a></li>
             <li><a href="{{ '/notes/transformers/preference-learning/' | relative_url }}">偏好模型、RLHF 与 DPO</a></li>
             <li><a href="{{ '/notes/transformers/verifiable-rewards/' | relative_url }}">策略梯度与可验证奖励</a></li>
             <li><a href="{{ '/notes/transformers/inference-time-reasoning/' | relative_url }}">推理时计算与答案选择</a></li>
@@ -166,8 +188,8 @@ note_template: unified-v1
     <section class="note-part">
         <h3>按下发送后会发生什么？</h3>
         <ol class="note-links" start="17">
-            <li><a href="{{ '/notes/transformers/decoding/' | relative_url }}">温度、截断与序列概率</a></li>
-            <li><a href="{{ '/notes/transformers/serving-and-cache/' | relative_url }}">预填充、解码与键值缓存</a></li>
+            <li><a href="{{ '/notes/transformers/decoding/' | relative_url }}">采样、序列概率与推测解码</a></li>
+            <li><a href="{{ '/notes/transformers/serving-and-cache/' | relative_url }}">预填充、键值缓存与高效注意力</a></li>
             <li><a href="{{ '/notes/transformers/retrieval-and-tools/' | relative_url }}">检索、工具调用与智能体循环</a></li>
         </ol>
     </section>

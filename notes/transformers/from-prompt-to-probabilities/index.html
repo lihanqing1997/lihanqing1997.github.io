@@ -12,6 +12,7 @@ note_chapter: 9
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Compute a complete toy next-token prediction and train a small causal decoder on new key–value assignments in your browser.</p>
+{% include transformers-study-links.html lab="attention" lab_label="Lab 2 · Attention" experiment="decoder-trace" experiment_label="Step through the decoder" %}
 
 <h3 id="a-complete-forward-pass">A complete forward pass</h3>
 <p>For a prefix \(x_{1:T}\), let \(H^{(0)}\in\mathbb R^{T\times d}\) be its embedding rows. Each decoder block updates all \(T\) rows. After \(L\) blocks the last position supplies a hidden vector \(h_T\), and the readout gives logits \(z\) and probabilities \(p\):
@@ -61,10 +62,10 @@ Start at \(c_B=0\) and prefix \(AB\). Predict what will happen if you replace th
 
 
 <details id="decoder-embedding-update"><summary>Carry the same loss back to both embedding rows</summary>
-<p>Return to \(AB\), target \(B\) and zero bias. Now freeze the readout and allow only the two input embeddings to move. The last state is \(h=\tfrac12 e_A+\tfrac32 e_B\) as a column. The factor \(3/2\) includes one full copy of the current token on the skip connection and half a copy through attention. With readout \(W_{\rm out}=(\log2)I_2\), the hidden-state gradient and the two input gradients are
+<p>Return to \(AB\), target \(B\) and zero bias. Now freeze the readout and allow only the two input embeddings to move. The last state is \(h=\tfrac12 e_A+\tfrac32 e_B\) as a column. The factor \(3/2\) includes one full copy of the current token on the skip connection and half a copy through attention. With readout \(W_{\mathrm{out}}=(\log2)I_2\), the hidden-state gradient and the two input gradients are
 
 \[
-g_h=W_{\rm out}(p-u_B)=\tfrac{\log2}{3}(1,-1)^\top,\quad
+g_h=W_{\mathrm{out}}(p-u_B)=\tfrac{\log2}{3}(1,-1)^\top,\quad
 g_{e_A}=\tfrac12 g_h,\quad g_{e_B}=\tfrac32 g_h.
 \]
 
@@ -105,6 +106,14 @@ For positive \(\eta\) this increases the probability of the observed class. The 
 <tr><td>Predict and learn</td><td>Zero feed-forward branch. The calculator updates one output bias.</td><td>A 24-unit ReLU branch updates the residual. The vocabulary scores give a response loss whose gradient flows through all learned matrices and used embeddings.</td></tr>
 </tbody></table></div>
 
+<h3 id="frozen-context-test">Did the model learn during this prompt?</h3>
+<p>In the dictionary experiment above, train the decoder once and leave its weights fixed. Keep the question “wug?” Change only the binding from <em>wug=green</em> to <em>wug=gold</em>. The correct answer changes with that single input token. If the model follows the edit, its output is sensitive to the binding even though the optimizer took no step. Training learned a rule across dictionaries. Prediction applies that rule to the dictionary on the screen.</p>
+<p>We can ask a sharper question than whether the most probable color flips. Let \(h_g,h_o\) be the hidden vectors for the green and gold prompts, and \(u_g,u_o\) the corresponding readout columns. The difference in green-to-gold log odds between prompts is
+\[
+\Delta=(u_g-u_o)^\top(h_g-h_o).
+\]
+The vocabulary-wide softmax denominators cancel within each prompt. The fixed readout bias, if present, cancels between prompts. If \(\Delta&gt;0\), the edit moved the odds in the expected direction even if some third token leads on both prompts. Use all held-out dictionaries to estimate how often the rule works. One edited pair establishes sensitivity on that pair.</p>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-loss-of-the-toy-model">
@@ -120,9 +129,16 @@ For positive \(\eta\) this increases the probability of the observed class. The 
 <li id="exercise-readout-lab">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-readout-lab">Exercise 9.3.</a></strong> In the dictionary lab, suppose on a held-out query the assigned color is green. Two checkpoints give green probabilities \(0.45\) and \(0.55\) and both rank it first. Compute the loss improvement. Describe a change to the prompt that tests binding use with training held fixed.</p>
 <details class="note-hint"><summary>Hint</summary><p>Score the observed color using the full vocabulary distribution. Then hold the queried name fixed and change only its stored value.</p></details>
-<details><summary>Solution</summary><p>Let \(\ell_{\rm old}\) and \(\ell_{\rm new}\) be the two losses on the observed green token. The improvement is \(\ell_{\rm old}-\ell_{\rm new}=-\log0.45+\log0.55\simeq0.201\) nats. Both predictions count as one correct under top-1 accuracy. With the same weights and query <em>wug?</em>, change the binding from <em>wug=green</em> to <em>wug=gold</em> while leaving the other bindings fixed. A successful conditional lookup shifts probability toward gold and picks the newly assigned value. Check this across multiple held-out assignments before summarizing generalization.</p></details>
+<details><summary>Solution</summary><p>Let \(\ell_{\mathrm{old}}\) and \(\ell_{\mathrm{new}}\) be the two losses on the observed green token. The improvement is \(\ell_{\mathrm{old}}-\ell_{\mathrm{new}}=-\log0.45+\log0.55\simeq0.201\) nats. Both predictions count as one correct under top-1 accuracy. With the same weights and query <em>wug?</em>, change the binding from <em>wug=green</em> to <em>wug=gold</em> while leaving the other bindings fixed. A successful conditional lookup shifts probability toward gold and picks the newly assigned value. Check this across multiple held-out assignments before summarizing generalization.</p></details>
+</li>
+<li id="exercise-permuting-bindings">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-permuting-bindings">Exercise 9.4.</a></strong> The browser decoder has one layer, no position encoding, and a final query that can see every binding. Permute the three binding tokens while leaving the query last. Prove that its answer probabilities stay the same at fixed weights, even before training. Would exchanging the colors assigned to two keys be the same test?</p>
+<details class="note-hint"><summary>Hint</summary><p>Follow one fixed query through the sum of weighted values. A permutation moves each key together with its own value.</p></details>
+<details><summary>Solution</summary><p>Permuting binding rows permutes their score masses and value vectors together. Their denominator is a sum, and their weighted numerator is a sum of the same terms in a different order. The query’s own term and residual stay fixed. The downstream feed-forward map and readout therefore see the same input, up to floating-point order. Exchanging assigned colors changes binding token identities. The multiset of key–color pairs can then change, and a learned lookup rule should follow that change.</p></details>
 </li>
 </ol>
+
+<p class="tf-onward">The dictionary lab defines which prompts count as held out. At corpus scale that choice determines what validation loss measures. <a href="../pretraining-data/">Data mixtures, duplication, and leakage →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
@@ -130,5 +146,6 @@ For positive \(\eta\) this increases the probability of the observed class. The 
 <li id="source-attn"><a href="https://arxiv.org/abs/1706.03762">Vaswani et al. (2017), “Attention is all you need,” §§3.1–3.5</a></li>
 <li id="source-bert"><a href="https://arxiv.org/abs/1810.04805">Devlin et al. (2019), BERT, §3 on masked language models</a></li>
 <li id="source-stanford"><a href="https://cs336.stanford.edu/">Stanford CS336, Language Modeling from Scratch, assignments on training, systems and evaluation</a></li>
+<li id="source-cme295"><a href="https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf">Amidi and Amidi, Stanford CME 295 (Autumn 2026), lecture 1 on the end-to-end example</a></li>
 </ol>
 </section>

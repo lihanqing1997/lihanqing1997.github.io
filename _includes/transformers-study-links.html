@@ -1,0 +1,7 @@
+<link rel="stylesheet" href="{{ '/notes/transformers/study.css' | relative_url }}">
+<nav class="tf-links" aria-label="Chapter study links">
+    <a href="{{ '/notes/transformers/' | relative_url }}">Contents</a>
+    {% if page.note_kind == 'research' %}<a href="#self-study-projects">Projects</a>{% else %}<a href="#exercises">Exercises</a>{% endif %}
+    {% if include.experiment %}<a href="#{{ include.experiment }}">{{ include.experiment_label }}</a>{% endif %}
+    {% if include.lab %}<a href="{{ '/notes/transformers/labs/' | relative_url }}#{{ include.lab }}">{{ include.lab_label }}</a>{% endif %}
+</nav>

@@ -12,6 +12,7 @@ note_chapter: 19
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Trace a request through retrieval, model generation, and tool execution, and decompose a system’s error into measurable conditional rates.</p>
+{% include transformers-study-links.html lab="evaluate" lab_label="Lab 6 · Paired evaluation" %}
 
 <p>Fix the decoder weights \(\theta\) and a user question \(x\). One assistant answers directly from \(p_\theta(y\mid x)\). Another retrieves a passage \(d\) and answers from \(p_\theta(y\mid x,d)\). Even with the same weights, supplying a different input can change the answer.</p>
 <p>Before the search runs, the passage itself may be uncertain. How do we obtain the probability of an answer \(y\) when we know the question but do not yet know which passage the system will return?</p>
@@ -39,13 +40,21 @@ Raising retrieval success to 0.8 with both conditional rates fixed would yield 0
 <h3 id="a-calculator-call-step-by-step">A calculator call, step by step</h3>
 <p>For “What is \(137\times29\)?”, suppose the model emits a structured calculator request with expression \(137\times29\). An external program returns \(3973\), and the application appends that observation to the conversation. The next model call conditions on the observation and writes the answer. Let \(H_t\) be the conversation history before the call. In the general case the tool can also be random. The selected action, returned observation, and updated history are
 \[
-A_t\sim\pi_\theta(\cdot\mid H_t),\quad O_t\sim P_{\rm tool}(\cdot\mid A_t),\quad
+A_t\sim\pi_\theta(\cdot\mid H_t),\quad O_t\sim P_{\mathrm{tool}}(\cdot\mid A_t),\quad
 H_{t+1}=(H_t,A_t,O_t).
 \]
 The model can choose the wrong expression, the environment can return an error, or the final response can mistranscribe the returned value. Logging the action, observation, and final answer identifies different failure stages. A controller runs this loop, supplies context, and decides when the task is finished. <a href="#source-agents" aria-label="Source 2">[2]</a></p>
 
 <h3 id="extending-the-input-beyond-text">Extending the input beyond text</h3>
 <p>A simple visual-language interface maps image patches through a vision encoder and a learned projection \(W\). If patch features form \(Z\in\mathbb R^{m\times d_v}\), then \(ZW\in\mathbb R^{m\times d}\) can be concatenated with \(T\) text embeddings of width \(d\). The language model conditions on \(m+T\) input positions in this construction. Model families differ in how they encode and fuse modalities. This projection model is documented in visual instruction tuning. <a href="#source-vision" aria-label="Source 3">[3]</a></p>
+
+<h3 id="when-to-retrieve">Which questions are worth a retrieval call?</h3>
+<p>Suppose a direct answer and a retrieval-assisted answer can both be tested on each question. Let \(s_0(x)\) and \(s_1(x)\) be their success probabilities, \(c(x)\) the extra cost of retrieval, and \(\lambda&gt;0\) the price of one cost unit measured in expected correct answers. For the same question, the extra expected success must pay for the call. Comparing the two utilities gives
+\[
+\text{retrieve at }x\quad\Longleftrightarrow\quad s_1(x)-s_0(x)&gt;\lambda c(x).
+\]
+A question the model finds difficult is a good candidate only when the available documents can actually help.</p>
+<p>For a worked example, let routine and specialist questions be equally common. Direct success is \(0.9\) and \(0.3\), respectively. Retrieval gives \(0.92\) and \(0.65\) and costs \(0.08\) in utility in each case. Retrieve only for specialist questions. Expected utility is then \((0.90+0.65-0.08)/2=0.735\), compared with \(0.60\) for direct answers throughout and \(0.705\) for always retrieving. To estimate the conditional gains, evaluate both procedures on common questions or randomize tool access within question type.</p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
@@ -65,7 +74,14 @@ The model can choose the wrong expression, the environment can return an error, 
 <details class="note-hint"><summary>Hint</summary><p>A second call is made only after the first fails. Check separately where independence enters.</p></details>
 <details><summary>Solution</summary><p>A first-call failure has probability \(0.2\), so the expected call count is \(1+0.2=1.2\). Under independent failures the chance of no result is \(0.2^2=0.04\), giving success probability \(0.96\). With perfectly repeated failures the expected count is still 1.2 but success stays at \(0.8\). A retry rule changes cost even when it supplies no new chance of success.</p></details>
 </li>
+<li id="exercise-tool-selection">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-tool-selection">Exercise 19.4.</a></strong> In the system above, deployed logs show \(65\%\) accuracy among questions sent to retrieval and \(90\%\) among questions answered directly. Does subtracting the observed rates estimate the effect of retrieval on specialist questions? Compute that effect and the overall change relative to answering every question directly.</p>
+<details class="note-hint"><summary>Hint</summary><p>List the type of question in each logged group, then compare potential procedures within one type.</p></details>
+<details><summary>Solution</summary><p>All retrieved questions are specialist and all direct questions are routine. The observed difference \(0.65-0.90=-0.25\) mixes two procedure choices with two difficulty levels. On specialist questions the gain is \(0.65-0.30=0.35\). The deployment accuracy rises from \(0.60\) to \((0.90+0.65)/2=0.775\), a gain of \(0.175\). Its increase in utility is smaller by \(0.5(0.08)=0.04\).</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">A tool policy changes which questions enter each group. The evaluation chapter specifies the unit before comparing systems. <a href="../benchmark-estimands/">Benchmark estimands and paired uncertainty →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
@@ -73,5 +89,6 @@ The model can choose the wrong expression, the environment can return an error, 
 <li id="source-rag"><a href="https://arxiv.org/abs/2005.11401">Lewis et al. (2020), retrieval-augmented generation, §2</a></li>
 <li id="source-agents"><a href="https://www.anthropic.com/engineering/managed-agents">Anthropic Engineering (April 2026), “Scaling Managed Agents,” sections on session, harness and sandbox</a></li>
 <li id="source-vision"><a href="https://arxiv.org/abs/2304.08485">Liu et al. (2023), visual instruction tuning, §4 on the projection into language-model inputs</a></li>
+<li id="source-cme295"><a href="https://cme295.stanford.edu/syllabus/">Amidi and Amidi, Stanford CME 295 (Autumn 2026), lecture 6 on tool use and retrieval</a></li>
 </ol>
 </section>

@@ -12,6 +12,7 @@ note_chapter: 10
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Derive the pretraining loss \(L_\alpha(\theta)\) for a mixture of sources with token shares \(\alpha_j\), then quantify the effect of repeating a document.</p>
+{% include transformers-study-links.html lab="allocation" lab_label="Lab 3 · Compute allocation" %}
 
 <p>During <em>pretraining</em>, imagine sampling one prediction position from the corpus. Record its source \(J\) (say, prose or code), its prefix \(X\), and the observed next token \(Y\). The loss of that observation is \(-\log p_\theta(Y\mid X)\).</p>
 <p>Two laboratories can use the same decoder, optimizer, and token budget, yet train toward different predictions. What changes if one draws most of its tokens from prose and the other from code?</p>
@@ -39,10 +40,10 @@ w_j(x)=P(J=j\mid X=x)=\frac{\alpha_j P_j(X=x)}{\sum_i\alpha_iP_i(X=x)},\qquad
 P(Y=y\mid x)=\sum_j w_j(x)P_j(Y=y\mid x).
 \]
 
-For example, let \(\alpha_{\rm prose}=\alpha_{\rm code}=1/2\). If \(P_{\rm prose}(X=x)=0.01\) and \(P_{\rm code}(X=x)=0.09\), then \(w_{\rm code}(x)=0.09/(0.01+0.09)=0.9\). If the next token is a closing parenthesis with probabilities \(0.2\) and \(0.8\) respectively, its mixture probability is \(0.1(0.2)+0.9(0.8)=0.74\). A naive half-and-half average gives \(0.50\) because it discards the evidence about source in the observed prefix.</p>
+For example, let \(\alpha_{\mathrm{prose}}=\alpha_{\mathrm{code}}=1/2\). If \(P_{\mathrm{prose}}(X=x)=0.01\) and \(P_{\mathrm{code}}(X=x)=0.09\), then \(w_{\mathrm{code}}(x)=0.09/(0.01+0.09)=0.9\). If the next token is a closing parenthesis with probabilities \(0.2\) and \(0.8\) respectively, its mixture probability is \(0.1(0.2)+0.9(0.8)=0.74\). A naive half-and-half average gives \(0.50\) because it discards the evidence about source in the observed prefix.</p>
 <p>At this prefix write \(q_y=P(Y=y\mid X=x)\) for the true next-token law, and \(p_y\) for a proposed probability with \(p_y&gt;0\) wherever \(q_y&gt;0\). The increase in expected loss over using \(q\) is
 \[
-\sum_{y:q_y&gt;0}q_y(-\log p_y+\log q_y)=D_{\rm KL}(q\Vert p)\ge0.
+\sum_{y:q_y&gt;0}q_y(-\log p_y+\log q_y)=D_{\mathrm{KL}}(q\Vert p)\ge0.
 \]
 Equality holds at \(p=q\). A model that can fit each prefix freely would learn this conditional law. A finite network with shared weights \(\theta\) may have to trade accuracy at one prefix for accuracy at another.</p>
 
@@ -55,6 +56,14 @@ Equality holds at \(p=q\). A model that can fit each prefix freely would learn t
 1-a^m-(1-a)^m .
 \]
 For \(a=0.8,m=5\), this is \(0.672\). An independently randomized split of rows can therefore yield substantially dependent train and test content. A cluster-level split places all copies on one side. The appropriate cluster depends on the deployment question, for example a document family, author, or time period.</p>
+
+<h3 id="reweight-validation">Can a validation sample answer a different deployment question?</h3>
+<p>Suppose the validation tokens are three quarters prose and one quarter code, while deployment is half of each. Keep the within-source token distributions fixed. A plain validation mean estimates performance under the first set of shares. To estimate the second risk, multiply a prose token’s loss by \(0.5/0.75=2/3\) and a code token’s loss by \(0.5/0.25=2\), then average over validation tokens.</p>
+<p>More generally, let \(a_j\) and \(b_j\) be the validation and deployment probabilities for source \(j\), and \(L_j\) its common conditional mean loss. If \(a_j&gt;0\) wherever \(b_j&gt;0\), then
+\[
+\mathbb E_{\mathrm{val}}\!\left[\frac{b_J}{a_J}\ell\right]=\sum_j a_j\frac{b_j}{a_j}L_j=\sum_j b_jL_j .
+\]
+The equality justifies reweighting when only the mix changes. A source absent from validation has no measured \(L_j\). A source that appears in one long document can receive a large weight while supplying very little independent evidence.</p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
@@ -74,7 +83,14 @@ For \(a=0.8,m=5\), this is \(0.672\). An independently randomized split of rows 
 <details class="note-hint"><summary>Hint</summary><p>Enumerate the two possible orders of a split family. In the conditional question the side of one copy is already known.</p></details>
 <details><summary>Solution</summary><p>The disjoint orders (train, validation) and (validation, train) each have probability \(0.8(0.2)\), summing to \(0.32\). Conditioning on the specified copy being in validation leaves its twin's independent assignment untouched, so the conditional probability is \(0.8\). The first denominator includes all families, the second includes only cases in which the specified copy is evaluated. Assigning the family as one unit makes both kinds of cross-split leakage impossible for this pair.</p></details>
 </li>
+<li id="exercise-missing-domain">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-missing-domain">Exercise 10.4.</a></strong> You observe losses of 1 nat on prose and 2 nats on code, and have no medical documents. Deployment is \(40\%\) prose, \(40\%\) code and \(20\%\) medical text. If an external study justifies \(1\le L_{\mathrm{med}}\le4\) for this same model and population, bound deployment loss. What happens without that upper bound?</p>
+<details class="note-hint"><summary>Hint</summary><p>Split the target risk into a measured contribution and a term containing the unobserved conditional mean.</p></details>
+<details><summary>Solution</summary><p>Treat the first two domain means as given. Their weighted contribution is \(0.4(1)+0.4(2)=1.2\). Adding the external interval gives \(1.2+0.2[1,4]=[1.4,2.0]\) nats. With no finite upper bound, probabilities assigned to medical targets can approach zero, so the upper bound on mean log loss disappears. More prose observations cannot estimate the missing conditional risk.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">Once the data mix is specified, how should a fixed training budget be divided between tokens and parameters? <a href="../scaling-laws/">Compute budgets and scaling laws →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>

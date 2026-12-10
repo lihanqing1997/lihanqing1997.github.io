@@ -11,6 +11,7 @@ note_chapter: 1
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Derive a next-token law \(p_\theta(x_{t+1}\mid x_{1:t})\) from multinomial regression and use it to score a whole sequence.</p>
+{% include transformers-study-links.html lab="pack" lab_label="Lab 1 · Packed targets" %}
 
 <h3 id="a-regression-problem-with-a-prefix-as-the-covariate">A regression problem with a prefix as the covariate</h3>
 <p>Read “The capital of Canada is Ottawa.” Treat each word as one <em>token</em> \(x_j\), and stop before Ottawa. The observed <em>prefix</em> is \(x_{1:5}=(\text{The},\text{capital},\text{of},\text{Canada},\text{is})\). The observed response is \(x_6=\text{Ottawa}\).</p>
@@ -64,6 +65,17 @@ L(q)=-\tfrac7{10}\log q-\tfrac3{10}\log(1-q),\qquad L'(q)=\frac{q-0.7}{q(1-q)}.
 The derivative changes sign at \(q=0.7\). Thus the best prediction for this prefix is a distribution, even though each training row has a single observed answer. Most long prefixes occur too rarely for such separate estimates. <strong>A Transformer shares the map \(f_\theta\) across prefixes, so an update from one example can change other predictions.</strong> In <a href="../learning-features/#readout-coordinate">chapter 3</a> we compute one such update.</p>
 <p>For the calculations ahead, a <em>decoder</em> will mean a network that reads an ordered prefix and predicts the next token. A parameter persists across examples, such as the weight \(w_v\). A hidden vector is computed anew from each prefix, such as \(h_t\). First ask which quantities are observed, then which are computed at the current parameters, and finally which are updated during training.</p>
 
+<p><strong>Reading the examples.</strong> First cover the next token and predict how its probability will change if you edit one earlier word. Then trace the change through the equations. Chapters 1–4 fit a categorical predictor, chapters 5–9 construct its features, and the <a href="../from-prompt-to-probabilities/#decoder-trace">two-token decoder</a> lets you change a token or take a gradient step. The <a href="../labs/">six Python labs</a> reproduce selected calculations from the chapters.</p>
+
+<h3 id="value-of-context">How much is the country name worth?</h3>
+<p>Imagine training on just these two prefixes, equally often. Give the next word only two possibilities. After “Canada is,” Ottawa occurs four times in five. After “France is,” it occurs once in five. A model that reads only the last word sees “is” in both groups. Which probability should it report?</p>
+<p>Let \(q\) be its probability for Ottawa. Pooling the groups gives five Ottawas per ten observations, so the fitted value is \(q=1/2\). Its average loss is \(\log 2\). With the country visible, we can fit \(4/5\) and \(1/5\) separately. Write \(H(p)=-p\log p-(1-p)\log(1-p)\). Both groups now contribute \(H(4/5)\). The reduction is \(\log 2-H(4/5)\simeq0.193\) nats per prediction. Almost one fifth of a nat is lost by discarding a single earlier word in this corpus.</p>
+<p>For readers familiar with entropy, the same calculation works for any finite prefix \(X\), its last token \(W\), and the next token \(Y\). At the two true conditional laws, subtract their expected log losses to obtain
+\[
+H(Y\mid W)-H(Y\mid X)=\mathbb E\!\left[\log\frac{P(Y\mid X)}{P(Y\mid W)}\right]=I(Y;X\mid W).
+\]
+The last equality uses the fact that \(W\) is determined by \(X\). This <em>conditional mutual information</em> is the gain available from context. A fitted model can realize less of it. Chapters 5–9 build the mechanism that carries the earlier word to the prediction.</p>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-odds-and-loss">
@@ -94,12 +106,20 @@ The remaining \(0.06\) of prefix probability belongs to continuations that begin
 <details class="note-hint"><summary>Hint</summary><p>Check the forward implication in the softmax equation. For the converse, try a two-dimensional vector and weights that read only its first coordinate.</p></details>
 <details><summary>Solution</summary><p>For every candidate \(v\), equal hidden vectors give the same \(w_v^\top h+b_v\), so every normalized probability is identical. To examine the converse, take two classes with \(w_A=(1,0)^\top\), \(w_B=(0,0)^\top\) and zero biases. Both \((1,0)^\top\) and \((1,7)^\top\) give logits \((1,0)\) and hence \(p_A=e/(e+1)\). The second coordinate is invisible to this readout. More generally, the odds see only projections onto differences \(w_v-w_u\).</p></details>
 </li>
+<li id="exercise-unequal-countries">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-unequal-countries">Exercise 1.4.</a></strong> Three quarters of the prefixes now mention Canada. The continuation probabilities stay \(4/5\) and \(1/5\). What should the predictor that sees only “is” do, and how much is the missing country worth now?</p>
+<details class="note-hint"><summary>Hint</summary><p>Pool next-token counts before taking logarithms. Condition on the country for the second loss.</p></details>
+<details><summary>Solution</summary><p>The pooled Ottawa probability is \((3/4)(4/5)+(1/4)(1/5)=13/20\). Its optimal loss is \(H(13/20)\simeq0.6474\). Reading the country still gives loss \(H(4/5)\simeq0.5004\), since the binary entropies of \(4/5\) and \(1/5\) agree. The gain falls to about \(0.1470\) nats. The country is easier to guess from its overall frequency, so observing it adds less information.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">One sentence supplies several such predictions. Which input belongs to each response? <a href="../tokenization-and-targets/">Tokenization and shifted targets →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
 <ol>
 <li id="source-gpt3"><a href="https://arxiv.org/abs/2005.14165">Brown et al. (2020), “Language models are few-shot learners,” §2</a></li>
 <li id="source-book"><a href="https://www.deeplearningbook.org/contents/mlp.html">Goodfellow, Bengio and Courville (2016), Deep Learning, ch. 6, especially §6.5</a></li>
+<li id="source-cme295"><a href="https://cme295.stanford.edu/slides/fall26-cme295-lecture1.pdf">Amidi and Amidi, Stanford CME 295 (Autumn 2026), lecture 1 on tokenization, embeddings, and the end-to-end example</a></li>
 </ol>
 </section>

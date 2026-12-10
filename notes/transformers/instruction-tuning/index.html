@@ -1,8 +1,8 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "13. Instruction tuning and response masks"
-breadcrumb_child_label_fr: "13. Ajustement sur instructions et masques de réponse"
-breadcrumb_child_label_zh: "13. 指令微调与回答掩码"
+breadcrumb_child_label_en: "13. Instruction tuning, response masks, and LoRA"
+breadcrumb_child_label_fr: "13. Ajustement sur instructions, masques de réponse et LoRA"
+breadcrumb_child_label_zh: "13. 指令微调、回答掩码与 LoRA"
 note_back_url: "/notes/transformers/"
 note_prev_url: "/notes/transformers/mixture-of-experts/"
 note_next_url: "/notes/transformers/preference-learning/"
@@ -12,13 +12,14 @@ note_chapter: 13
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Calculate an instruction-tuning loss from response probabilities \(p_\theta(y_t\mid x,y_{&lt;t})\) and trace which inputs receive gradients.</p>
+{% include transformers-study-links.html lab="preference" lab_label="Lab 4 · Preferences" %}
 
 <p>A pretrained decoder can continue an interview by writing either participant's next line. For instruction tuning, each <em>demonstration</em> \((x,y)\) pairs the prompt \(x\) with the desired assistant response \(y\). We want to increase \(p_\theta(y\mid x)\). Which tokens should count in the likelihood if the prompt itself is supplied by the user?</p>
 
 <h3 id="conditional-likelihood-on-demonstrations">Conditional likelihood on demonstrations</h3>
 <p>In demonstration \(i\), write \(x_i\) for the instructions and conversation so far, and \(y_i=(y_{i1},\ldots,y_{i m_i})\) for its \(m_i\) response tokens. The tokenizer turns the conversation into one sequence, inserting special tokens to mark where the user and assistant turns begin. Include the end token in \(y_i\) if learning to stop is part of the task. A common <em>supervised fine-tuning</em> (SFT) objective is
 \[
-L_{\rm SFT}(\theta)=-\frac{1}{\sum_i m_i}
+L_{\mathrm{SFT}}(\theta)=-\frac{1}{\sum_i m_i}
 \sum_i\sum_{t=1}^{m_i}\log p_\theta(y_{it}\mid x_i,y_{i,&lt;t}).
 \]
 The starting weights \(\theta\) come from pretraining. During SFT the prefix \(y_{i,&lt;t}\) contains observed tokens. At deployment it contains sampled tokens instead. An early error can therefore lead to a prefix that rarely occurred in the demonstrations. <a href="#source-sft" aria-label="Source 1">[1]</a></p>
@@ -44,9 +45,17 @@ where \(J_{h,e}\) is the Jacobian of the answer state with respect to that embed
 <h3 id="what-probability-does-imitation-learn">What probability does imitation learn?</h3>
 <p>Fix \(x\) and let \(q(y\mid x)\) be the demonstrator’s response law. In a finite response space, the population cross-entropy decomposes as
 \[
--\sum_y q(y\mid x)\log p(y\mid x)=H(q)+D_{\rm KL}(q\Vert p).
+-\sum_y q(y\mid x)\log p(y\mid x)=H(q)+D_{\mathrm{KL}}(q\Vert p).
 \]
 This follows by adding and subtracting \(-\sum_y q\log q\), with \(p&gt;0\) wherever \(q&gt;0\). An unrestricted conditional model minimizes expected demonstration loss at \(p=q\). If good answers are rare in the demonstrations, the objective supplies correspondingly little signal for them. InstructGPT combines demonstrations with a later, separately trained preference signal. <a href="#source-sft" aria-label="Source 1">[1]</a></p>
+
+<h3 id="low-rank-adaptation">How many weights does a LoRA adapter train?</h3>
+<p>Suppose a frozen layer maps a hidden row \(h\) to \(hW_0\), with \(W_0\) of shape \(d_{\mathrm{in}}\times d_{\mathrm{out}}\). We want a domain-specific change to this prediction while keeping one shared copy of the base weights. In low-rank adaptation (LoRA), write the effective matrix as \(W=W_0+AB\) with \(A\in\mathbb R^{d_{\mathrm{in}}\times r}\) and \(B\in\mathbb R^{r\times d_{\mathrm{out}}}\). Absorb any fixed scaling into the factors. Then
+\[
+hW=hW_0+(hA)B,\qquad \operatorname{rank}(W-W_0)\le r .
+\]
+Every correction passes through \(r\) numbers. For \(512\) input and \(768\) output features, rank \(8\) trains \(8(512+768)=10{,}240\) scalars in place of a free update with \(393{,}216\) entries. The frozen matrix still takes space and still participates in the forward pass. <a href="#source-lora">Hu et al., §4</a></p>
+<p>The response mask and the adapter make independent choices. The mask selects which prediction errors enter the loss. The factorization selects which changes to the model those errors can produce. You can use the same response-only likelihood with either full fine-tuning or LoRA.</p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
@@ -71,12 +80,21 @@ The stationary point has \(p=3/4\), hence \(u=\log[(3/4)/(1/4)]=\log3\). Since \
 <details class="note-hint"><summary>Hint</summary><p>Write a product of two conditional probabilities, then divide its negative log by two.</p></details>
 <details><summary>Solution</summary><p>The terminated-response probabilities are \(0.8(0.9)=0.72\) and \(0.8(0.3)=0.24\). Their mean losses are \(-\log(0.72)/2\simeq0.164\) and \(-\log(0.24)/2\simeq0.714\) nats. The gap is \((\log3)/2\). If the end target is masked only one target remains, so both losses equal \(-\log0.8\simeq0.223\). The choice of scored targets determines whether the evaluation measures stopping behavior.</p></details>
 </li>
+<li id="exercise-adapter-first-step">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-adapter-first-step">Exercise 13.4.</a></strong> Why initialize one LoRA factor to zero and the other to a nonzero matrix? Let \(G=\partial L/\partial W\) be the response-loss gradient. Derive both factor gradients and compare the first step with initializing both factors to zero.</p>
+<details class="note-hint"><summary>Hint</summary><p>Write \(\mathrm dW=(\mathrm dA)B+A\,\mathrm dB\). Match coefficients in \(\mathrm dL=\operatorname{tr}(G^\top\mathrm dW)\).</p></details>
+<details><summary>Solution</summary><p>The factor gradients are \(\nabla_A L=GB^\top\) and \(\nabla_B L=A^\top G\). With nonzero \(A\) and \(B=0\), the model begins exactly at \(W_0\). The first gradient on \(A\) vanishes, but the gradient on \(B\) can be nonzero. With both factors zero, both gradients vanish for every \(G\). Ordinary gradient descent on this loss cannot leave that initialization.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">A demonstration supplies one response. What can a comparison between two responses identify? <a href="../preference-learning/">Preference models, RLHF, and DPO →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
 <ol>
 <li id="source-sft"><a href="https://arxiv.org/abs/2203.02155">Ouyang et al. (2022), InstructGPT, Figure 2 and §3</a></li>
 <li id="source-gpt3"><a href="https://arxiv.org/abs/2005.14165">Brown et al. (2020), “Language models are few-shot learners,” §2</a></li>
+<li id="source-lora"><a href="https://arxiv.org/abs/2106.09685">Hu et al. (2022), LoRA, §4.1 on low-rank weight updates and initialization</a></li>
+<li id="source-cme295"><a href="https://cme295.stanford.edu/syllabus/">Amidi and Amidi, Stanford CME 295 (Autumn 2026), lecture 3 on supervised and parameter-efficient tuning</a></li>
 </ol>
 </section>

@@ -12,6 +12,7 @@ note_chapter: 12
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Follow one token through a sparse expert layer and distinguish the costs associated with active weights, total weights, and routing.</p>
+{% include transformers-study-links.html %}
 
 <p>A dense feed-forward layer applies one function to every token vector \(x\). Suppose we can store \(E\) functions \(f_1,\ldots,f_E\) but can evaluate only \(k=2\) for a given \(x\). Which two should we use?</p>
 <p>A <em>mixture-of-experts</em> (MoE) layer learns a routing score \(s_e\) for each expert \(e\). The scores choose a set \(I(x)\) of experts, whose returned vectors \(f_e(x)\) are combined. Two tokens in the same sentence can choose different sets.</p>
@@ -45,9 +46,13 @@ This has the same form as the <a href="../one-attention-head/#what-a-larger-scor
 <h3 id="counting-capacity-and-compute">Counting capacity and compute</h3>
 <p>Suppose all experts have \(P_e\) weights and all remaining components together have \(P_s\) weights used by every token. A simplified count gives
 \[
-P_{\rm total}=P_s+EP_e,\qquad P_{\rm active}=P_s+kP_e .
+P_{\mathrm{total}}=P_s+EP_e,\qquad P_{\mathrm{active}}=P_s+kP_e .
 \]
 For \(P_s=2\) billion, \(E=8,k=2,P_e=1\) billion, the model stores 10 billion parameters and uses 4 billion per token under this accounting. Serving still incurs attention, moving each token to its selected experts, and loading the weights. <strong>Each token uses only \(k\) routed experts, but a batch of tokens can use many more.</strong> DeepSeek-V3 gives a real case in <a href="../reading-deepseek/">chapter 23</a>. <a href="#source-v3" aria-label="Source 2">[2]</a></p>
+
+<h3 id="capacity-overflow">Can a balanced router still overload an expert?</h3>
+<p>Four tokens arrive together. Each independently chooses expert 1 or 2 with equal probability, and each expert has capacity for exactly two tokens in this batch. Both expected loads are two. How often does a token actually exceed capacity?</p>
+<p>If \(N\sim\mathrm{Binomial}(4,1/2)\) goes to expert 1, the loads are \(N\) and \(4-N\). The total excess above capacity is \((N-2)_++(2-N)_+=|N-2|\), with \(a_+=\max(a,0)\). The five possible values of \(N\) have probabilities \((1,4,6,4,1)/16\). Thus \(P(\text{any excess})=10/16\) and \(\mathbb E|N-2|=12/16\) token per batch. Perfectly balanced expected usage coexists with frequent overflow. A real implementation must specify whether excess tokens wait, take an alternative route, or skip expert processing.</p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
@@ -72,12 +77,20 @@ This is below 4 because some tokens collide. Linearity permits dependent indicat
 <details class="note-hint"><summary>Hint</summary><p>Compute the finishing time of each device. The batch finishes when the slower device finishes.</p></details>
 <details><summary>Solution</summary><p>Let \(n_1,n_2\) be the token counts on the two devices. Their finishing times are \(n_1/10\) and \(n_2/10\), so the batch time is \(t(n_1,n_2)=\max(n_1,n_2)/10\). The two splits give \(t(50,50)=5\) and \(t(90,10)=9\). Both evaluate \(n_1+n_2=100\) token–expert pairs. The \(9/5=1.8\) time ratio arises from the busiest device.</p></details>
 </li>
+<li id="exercise-correlated-routing">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-correlated-routing">Exercise 12.4.</a></strong> Keep the two experts and the marginal \(1/2\) assignment probabilities above. Now suppose all four tokens in each batch share the same topic and always choose the same expert. How do mean load and expected excess change?</p>
+<details class="note-hint"><summary>Hint</summary><p>Enumerate the two possible load vectors before averaging.</p></details>
+<details><summary>Solution</summary><p>The load vectors are \((4,0)\) and \((0,4)\), equally likely. Each expert still averages two tokens, but every batch exceeds capacity by two. Expected excess rises from \(0.75\) to \(2\). Recording only long-run expert shares would hide this difference in batch-level routing dependence.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">Pretraining determines a base model. The next chapter asks which parts of a conversation should teach it how to answer. <a href="../instruction-tuning/">Instruction tuning, response masks, and LoRA →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
 <ol>
 <li id="source-moe"><a href="https://arxiv.org/abs/2101.03961">Fedus, Zoph and Shazeer, Switch Transformers, §2</a></li>
 <li id="source-v3"><a href="https://arxiv.org/abs/2412.19437">DeepSeek-AI (2024), DeepSeek-V3 technical report, §§2–5 and Table 1</a></li>
+<li id="source-cme295"><a href="https://cme295.stanford.edu/slides/fall26-cme295-lecture2.pdf">Amidi and Amidi, Stanford CME 295 (Autumn 2026), lecture 2 on mixtures of experts</a></li>
 </ol>
 </section>

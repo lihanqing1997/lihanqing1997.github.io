@@ -1,0 +1,38 @@
+/* Reading aids and experiments for the Transformer chapters. */
+.tf-guide { max-width: 48rem; margin: .8rem 0 1.35rem; line-height: 1.5; }
+.tf-guide nav, .tf-links { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; align-items: baseline; }
+.tf-guide nav { margin: .65rem 0; }
+.tf-guide summary, .tf-labs summary { cursor: pointer; color: #17445b; }
+.tf-guide dl { margin: .5rem 0 1rem; }
+.tf-guide dt { font-weight: 650; margin-top: .6rem; }
+.tf-guide dd { margin: .15rem 0 .45rem; }
+.tf-links { font-size: .92em; margin: .5rem 0 1.15rem; }
+.tf-onward { border-left: 3px solid #598089; margin: 1.35rem 0 .9rem; padding: .35rem .8rem; }
+.tf-labs section { border-top: 1px solid #c3d1d5; margin-top: 1.5rem; }
+.tf-labs details { margin: .7rem 0; }
+.tf-labs code { overflow-wrap: anywhere; }
+.tf-experiment { clear: both; border: 1px solid #bacbd0; margin: 1.2rem 0; padding: .8rem 1rem; background: #f9fbfa; line-height: 1.45; }
+.tf-experiment h4 { margin: 0 0 .35rem; color: #224959; }
+.tf-experiment p { margin: .45rem 0; }
+.tf-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; margin: .75rem 0; }
+.tf-controls label { display: inline-flex; gap: .35rem; align-items: center; }
+.tf-controls input, .tf-controls select { font: inherit; accent-color: #296373; }
+.tf-experiment table { width: 100%; max-width: 36rem; border-collapse: collapse; font-size: .9em; font-variant-numeric: tabular-nums; }
+.tf-experiment th, .tf-experiment td { border: 1px solid #c0ced1; padding: .25rem .35rem; text-align: center; }
+.tf-experiment th { background: #eff3f3; }
+.tf-experiment caption { text-align: left; padding: .25rem 0 .5rem; }
+.tf-experiment .tf-visible { background: #ddedeb; color: #164944; }
+.tf-experiment .tf-blocked { color: #626a6e; }
+.tf-experiment .tf-selected { outline: 2px solid #476c80; outline-offset: -2px; }
+.tf-experiment output { display: block; margin: .65rem 0 0; font-variant-numeric: tabular-nums; }
+.tf-experiment :focus-visible, .tf-guide :focus-visible { outline: 2px solid #81531c; outline-offset: 2px; }
+.tf-experiment [hidden] { display: none !important; }
+@media (max-width: 620px) {
+    .note-page:has(.tf-links), .tf-labs { overflow-wrap: break-word; }
+    .note-page:has(.tf-links) mjx-container[jax="CHTML"]:not([display="true"]),
+    .tf-labs mjx-container[jax="CHTML"]:not([display="true"]) { max-width: 100%; display: inline-block; vertical-align: middle; overflow-x: auto; overflow-y: hidden; padding-block: .15em; }
+    .tf-experiment { padding: .6rem; }
+    .tf-experiment th, .tf-experiment td { padding: .2rem; }
+    .tf-guide nav, .tf-links { gap: .3rem .9rem; }
+}
+@media print { .tf-controls, .tf-links { display: none; } }

@@ -12,6 +12,7 @@ note_chapter: 11
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Given a compute budget \(C\), derive the optimal parameter count \(N^*\) and token count \(D^*\) under a fitted loss model.</p>
+{% include transformers-study-links.html lab="allocation" lab_label="Lab 3 · Compute allocation" %}
 
 <p>Let \(C\) be a training budget measured in floating-point operations, \(N\) the dense model's parameter count, and \(D\) the number of training tokens processed. Suppose \(C\) doubles. Should we double \(N\), double \(D\), or increase both?</p>
 <p>To choose among these allocations we need two relationships: a cost for training at \((N,D)\) and a model for the resulting held-out loss \(L(N,D)\). The calculation below gives the optimum under the fitted loss model.</p>
@@ -56,6 +57,14 @@ If \(\alpha A N^{-\alpha}&gt;\beta B D^{-\beta}\), a small positive \(\Delta u\)
 <h3 id="how-several-devices-implement-one-update">How several devices implement one update</h3>
 <p>With data parallelism, \(J\) devices process different samples with the same weights. For equally many targets per device, the global gradient is \(J^{-1}\sum_j g_j\). Tensor parallelism instead partitions one matrix multiplication across devices, e.g. \(X[W_1|W_2]=[XW_1|XW_2]\). Both can shorten training time, but neither changes \(N\) or \(D\) by itself. Higher throughput is an engineering result, measured at a specified batch size, precision, and hardware configuration.</p>
 
+<h3 id="flat-optimum">How much precision does a compute-optimal recommendation deserve?</h3>
+<p>Suppose the fitted model-size and data terms have the same exponent \(\alpha&gt;0\). At the interior optimum on a fixed-compute curve they have equal size, say \(u\) each. Increase parameter count by a factor \(r\) and divide token count by the same factor. Compute stays fixed. The ratio of the new <em>reducible</em> loss to its minimum is
+\[
+\frac{u r^{-\alpha}+u r^\alpha}{2u}=\cosh(\alpha\log r).
+\]
+Equivalently, the first derivative in \(\log r\) vanishes at zero, leaving a quadratic local cost. For \(\alpha=1/3\) and \(r=2\) the ratio is about \(1.027\). Doubling the proposed model size increases this fitted component by only \(2.7\%\). The irreducible term \(L_\infty\) must be added back when predicting total validation loss.</p>
+<p>This gives a way to read a fitted optimum in a report. Plot held-out residuals against the predicted loss difference between nearby allocations. If run-to-run variation is comparable to that difference, the measurements may support a range of allocations. The arithmetic here assumes the separable fitted law and the dense compute approximation.</p>
+
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-unequal-exponents">
@@ -79,7 +88,14 @@ Because \(D^*=K/N^*\), the corresponding data factor is \(32/4=8\), also \(32^{0
 <details class="note-hint"><summary>Hint</summary><p>At compute rate \(r\) the arithmetic time is \(C/r\). In the second scenario this is the fraction \(0.8\) of B's total elapsed time.</p></details>
 <details><summary>Solution</summary><p>For common work \(C\), \(t_A=C/(100\cdot10^{12})\) and \(t_{B,\mathrm{arith}}=C/(80\cdot10^{12})\), giving ratio \(1.25\). Under the added waiting assumption, \(0.8t_B=t_{B,\mathrm{arith}}\), so \(t_B/t_A=1.25/0.8=1.5625\). Equal modeled FLOPs alone establish neither equality of time nor equality of validation loss.</p></details>
 </li>
+<li id="exercise-scaling-uncertainty">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-scaling-uncertainty">Exercise 11.4.</a></strong> At the fitted optimum each reducible term is \(0.15\) nat and \(L_\infty=1.2\). Use \(\alpha=1/3\). What difference in <em>total</em> loss should a paired validation comparison resolve between the optimum and double its parameter count at the same compute?</p>
+<details class="note-hint"><summary>Hint</summary><p>Multiply the reducible-loss ratio by the original sum of the two terms. The constant floor cancels in the difference.</p></details>
+<details><summary>Solution</summary><p>At the optimum the predicted total is \(1.2+0.3=1.5\). At \(r=2\) it is \(1.2+0.15(2^{1/3}+2^{-1/3})\simeq1.5080\). The gap is about \(0.0080\) nat per token. Comparing that number with variation across training runs and held-out documents is more informative than rounding two large parameter counts.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">Sparse expert layers change which weights a token actually uses, so the dense budget calculation needs another count. <a href="../mixture-of-experts/">Sparse routing and mixture-of-experts models →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>

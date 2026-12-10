@@ -12,6 +12,7 @@ note_chapter: 3
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Trace one categorical loss \(\ell\) backward to the gradient \(\nabla_{e_i}\ell\) of a token embedding \(e_i\), then follow a numerical update.</p>
+{% include transformers-study-links.html lab="attention" lab_label="Lab 2 · Attention" %}
 
 <p>How can an error at the output change a token's stored <em>embedding</em> \(e_i\)? Start with one scalar loss \(\ell\) for the observed next token. <strong>The same loss \(\ell\) can update both the readout weights \(U\) and the earlier weights \(W\) that construct its features.</strong> To find \(\nabla_{e_i}\ell\), we will trace the calculation backward. All vectors on this page are columns.</p>
 
@@ -61,7 +62,7 @@ With an untied lookup table, unused rows receive no gradient through this input 
 <div class="math-statement example" id="one-backward-pass" data-result-number="3.2">
 <p><span class="statement-title"><a class="note-permalink" href="#one-backward-pass">Worked example 3.2 (From prediction error to an embedding update).</a></span> Take one scalar embedding \(e_i=1\), \(W=1\), \(b=c=0\), and output weights \(U=(\log 3,0)^\top\). Thus \(h=1\), \(p=(3/4,1/4)^\top\). If the observed class is the second, \(\delta_z=(3/4,-3/4)^\top\). Hence
 \[
-\partial_{e_i}\ell=(3/4)\log 3,\qquad e_i^{\rm new}=1-\eta(3/4)\log 3 .
+\partial_{e_i}\ell=(3/4)\log 3,\qquad e_i^{\mathrm{new}}=1-\eta(3/4)\log 3 .
 \]
 Holding the other parameters fixed and taking a small positive step decreases the first logit. Probability moves toward the observed second class. In a full update, \(U,W,b,c\) would also move.</p>
 </div>
@@ -75,6 +76,13 @@ p=(1/3,2/3)^\top,\qquad \frac{\partial\ell}{\partial c_B}=\frac23-1=-\frac13.
 \]
 
 Descent therefore increases \(c_B\). The observed label determines the sign. Had the next target been \(A\), \(p\) before the update would be the same, but the derivative for \(c_B\) would be \(+2/3\). <a href="../optimization/#decoder-first-step">Chapter 4</a> takes the step. Chapters 5–9 will derive the feature vector itself.</p>
+
+<h3 id="update-transfer">Why can one training example change a different prediction?</h3>
+<p>Freeze the network that produces a feature vector \(h\) and fit just one binary readout \(p(h)=\sigma(w^\top h)\), where \(\sigma(u)=1/(1+e^{-u})\). For an observed label \(y\in\{0,1\}\), the readout gradient is \((p(h)-y)h\). If the step size is \(\eta\), a second prefix with feature vector \(u\) experiences the following <em>exact</em> change in its log odds:</p>
+<p>\[
+u^\top(w_{\mathrm{new}}-w)=\eta\{y-p(h)\}\,u^\top h .
+\]</p>
+<p>For \(h=(1,1)^\top,\ y=1,\ p(h)=1/2\) and \(\eta=0.2\), the update is \((0.1,0.1)^\top\). A second prefix with \(u=(2,0)^\top\) gains \(0.2\) in log odds. One with \(u=(1,-1)^\top\) sees no change. Generalization in this example has a direction that we can measure before fitting. If we also update the embedding network, the features themselves move and additional terms enter.</p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
@@ -105,7 +113,14 @@ A perturbation of \(U_{B,2}\) increases \(z_B\) by \((3/2)\varepsilon\) while le
 <details class="note-hint"><summary>Hint</summary><p>Work from \(h=\max(a,0)\) toward the logits first, then carry the error backward.</p></details>
 <details><summary>Solution</summary><p>The hidden activation is zero. With both output biases initially zero, the logits are \((0,0)\) and \(\delta_z=(1/2,-1/2)^\top\). The output bias gradient equals this vector. The output weight gradient is \(\delta_z h^\top=0\). Although \(U^\top\delta_z\) may be nonzero, \(\phi'(-1)=0\) sets \(\delta_a=0\). Both \(W\) and \(e_i\) therefore have zero data gradient. An optimizer with weight decay could still move a parameter that has zero data gradient.</p></details>
 </li>
+<li id="exercise-unobserved-prefix">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-unobserved-prefix">Exercise 3.4.</a></strong> Two evaluation prefixes have features \(u=h\) and \(v=-h\), with \(\|h\|=1\). Start at \(w=0\), observe \(y=1\) at \(h\), and take a step of size \(0.4\). Find both new probabilities. Does seeing a positive label make the model more confident everywhere?</p>
+<details class="note-hint"><summary>Hint</summary><p>First compute the change in the weight vector, then take the two inner products.</p></details>
+<details><summary>Solution</summary><p>The starting probability is \(1/2\), so the new weight is \(0.4(1-1/2)h=0.2h\). The logits are \(0.2\) and \(-0.2\). The corresponding probabilities are about \(0.550\) and \(0.450\). The same update transfers in opposite directions because the two prefixes point in opposite feature directions.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">Real batches combine many of these gradients. Their weights and the order of operations matter. <a href="../optimization/">Minibatches, AdamW, and validation loss →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>

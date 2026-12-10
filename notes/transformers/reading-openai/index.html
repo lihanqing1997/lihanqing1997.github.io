@@ -12,6 +12,7 @@ note_chapter: 21
 ---
 
 <p class="note-learning-goal"><strong>Learning goal.</strong> Read an OpenAI results table, reconstruct two matched comparisons, and distinguish evidence about inference from evidence about training.</p>
+{% include transformers-study-links.html lab="evaluate" lab_label="Lab 6 · Paired evaluation" %}
 
 <p>A product such as ChatGPT can expose several models. Let \(m\) identify a <em>checkpoint</em> (a saved set of model weights), \(a\) an answer procedure, and \(S_{m,a}\) its reported benchmark score. <strong>An evaluation measures a checkpoint \(m\) under a particular procedure \(a\).</strong></p>
 <p>To compare two checkpoints, hold \(a\) fixed and read down one column. To compare two procedures, hold \(m\) fixed and read across one row. The AIME table below comes from Appendix A of OpenAI's first o1 report. <a href="#source-o1">[1]</a></p>
@@ -32,7 +33,7 @@ note_chapter: 21
 \widehat S_1=\frac1n\sum_{i=1}^n\frac1r\sum_{j=1}^r\mathbf1\{\hat y_{ij}=y_i\}.
 \]
 
-Using \(r\) samples to estimate this mean leaves the target a one-draw success probability. For consensus, first choose the modal answer \(\tilde y_i=\operatorname{mode}_j(\hat y_{ij})\) using the specified tie rule, <em>then</em> score it. The consensus score is \(\widehat S_{\rm cons}=n^{-1}\sum_i\mathbf 1\{\tilde y_i=y_i\}\). Appendix A calls the two AIME columns pass@1 and cons@64. Work out which comparisons keep that column fixed before reading example 21.1's interpretation. <a href="#source-o1">[1]</a></p>
+Using \(r\) samples to estimate this mean leaves the target a one-draw success probability. For consensus, first choose the modal answer \(\tilde y_i=\operatorname{mode}_j(\hat y_{ij})\) using the specified tie rule, <em>then</em> score it. The consensus score is \(\widehat S_{\mathrm{cons}}=n^{-1}\sum_i\mathbf 1\{\tilde y_i=y_i\}\). Appendix A calls the two AIME columns pass@1 and cons@64. Work out which comparisons keep that column fixed before reading example 21.1's interpretation. <a href="#source-o1">[1]</a></p>
 
 <div class="math-statement example" id="matched-o1" data-result-number="21.1">
 <p><span class="statement-title"><a class="note-permalink" href="#matched-o1">Worked example 21.1 (A two-by-two comparison).</a></span> Label the rows \(m=0\) (o1-preview), \(m=1\) (o1), and the columns \(a=0\) (one sample), \(a=1\) (64-sample consensus). Express \(S_{m,a}\) as a percentage. Changing checkpoints within each column gives
@@ -60,6 +61,11 @@ Now change the procedure within each row. Its gain is \(\Delta_m=S_{m,1}-S_{m,0}
 \]
 
 The sign reverses at \(w=1/6\) using the rounded scores. A claim that one checkpoint did better on this pair of behaviors therefore needs a weighting rule. The source distinguishes cases from generated responses: there were 738 compliance cases with two responses each and 87 steerability cases with ten responses each, evaluated without external tools. Exercise 21.3 uses these denominators. <a href="#source-newopen">[2]</a></p>
+
+<h3 id="unknown-pairing">What can we infer from two published percentages alone?</h3>
+<p>Suppose an illustrative report gives \(60\%\) and \(70\%\) accuracy for two systems on the same 100 questions, with one binary verdict per system per question. These are invented numbers for an exercise in reading reports. The ten-point difference is determined. How many previously correct answers did the newer system lose?</p>
+<p>Let \(h\) count questions both answered correctly. Then the numbers of gains, losses, and joint failures are \(70-h,\ 60-h,\ h-30\). Nonnegativity forces \(30\le h\le60\). At \(h=60\), the newer system gains ten and loses none. At \(h=30\), it gains forty and loses thirty. Both tables reproduce the same published accuracies. A change in mean accuracy can hide substantial turnover in which questions a system solves.</p>
+<p>For question-level differences \(D_i\in\{-1,0,1\}\), \(D_i^2\) is one exactly at a disagreement. To estimate a paired standard error across independently sampled questions, we need their disagreement rate in addition to the means. The AIME scores above include sampling and selection procedures. Applying the binary-table argument there would first require specifying one paired observation per question.</p>
 
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
@@ -90,7 +96,14 @@ All values are percentage points. The model contrast differs by \(29.8-26.6=3.2\
 <details class="note-hint"><summary>Hint</summary><p>Compliance contributes \(738\) cases or \(2\times738\) responses. Steerability contributes \(87\) cases or \(10\times87\) responses. Use the appropriate \(w\).</p></details>
 <details><summary>Solution</summary><p>Equal case weighting gives \(w=87/825\simeq0.1055\) and \(\Delta\simeq-2.4+14.4(0.1055)=-0.88\) points. Pooling responses gives \(w=870/(1476+870)\simeq0.3708\) and \(\Delta\simeq+2.94\) points. The ten draws per steerability case increase its weight under pooling. These are two reconstructions from rounded category scores. Neither procedure measures how often such cases occur in ordinary use without an external usage distribution.</p></details>
 </li>
+<li id="exercise-range-of-paired-se">
+<p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-range-of-paired-se">Exercise 21.4.</a></strong> For these hypothetical 100 independent questions, what are the smallest and largest possible estimated standard errors of the mean improvement over the target population?</p>
+<details class="note-hint"><summary>Hint</summary><p>Let \(d\) be the fraction of disagreements. Express the sample variance of the paired differences using \(d\) and the known mean \(0.10\).</p></details>
+<details><summary>Solution</summary><p>The disagreement fraction ranges from \(10/100\) to \(70/100\). Since \(\sum_iD_i^2=100d\), the usual squared standard error is \((d-0.1^2)/99\). Its square root ranges from \(0.0302\) to \(0.0835\), or 3.02 to 8.35 percentage points. The sample mean is identical in both cases. For those 100 fixed observed verdict pairs, the descriptive ten-point gain itself is known.</p></details>
+</li>
 </ol>
+
+<p class="tf-onward">A numerical answer usually has an external key. An evaluator that judges two written responses introduces another source of variation. <a href="../reading-anthropic/">Reading Anthropic on feedback and agents →</a></p>
 
 <section class="note-sources" aria-labelledby="sources-and-further-reading">
 <h3 id="sources-and-further-reading">Sources and further reading</h3>
