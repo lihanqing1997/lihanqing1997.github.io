@@ -1,8 +1,28 @@
 ---
-layout: research-redirect
-redirect_to: /research/
-hide_breadcrumbs: true
-redirect_label_en: Research
-redirect_label_fr: Recherche
-redirect_label_zh: 研究
+layout: default
+breadcrumb_child_label_en: "Interpretable Machine Learning"
+breadcrumb_child_label_fr: "Apprentissage automatique interprétable"
+breadcrumb_child_label_zh: "可解释机器学习"
 ---
+<link rel="stylesheet" href="/assets/research-gallery/gallery.css">
+<article class="rg-area">
+<div data-lang="en" lang="en">
+<h2>Which components does a prediction depend on?</h2>
+<p>Suppose removing one attention head barely changes a model’s accuracy. The head might contribute little, or another head might carry the same information. Removing components in combinations lets us distinguish these explanations in ways that individual ablations cannot.</p><p>I am exploring how to describe families of subnetworks that retain a given level of performance on a specified task. A useful summary would identify what every successful configuration needs and where several configurations can substitute for one another.</p></div>
+<div data-lang="fr" lang="fr">
+<h2>De quels composants dépend une prédiction ?</h2>
+<p>Si la suppression d’une tête d’attention change à peine la précision, elle peut être peu utile ou une autre tête peut transmettre la même information. Supprimer des combinaisons de composants permet de distinguer ces explications.</p><p>J’explore comment décrire les familles de sous-réseaux qui conservent un niveau de performance donné pour une tâche précise. Un tel résumé indiquerait ce qui est nécessaire dans chaque configuration et quels composants peuvent se remplacer.</p></div>
+<div data-lang="zh" lang="zh">
+<h2>一次预测依赖哪些组件？</h2>
+<p>移除一个注意力头后，模型准确率几乎没变。也许这个头贡献很小，也许另一个头传递着同样的信息。联合移除多个组件，可以区分单独移除时看起来相同的情形。</p><p>我正在探索如何描述在特定任务上达到指定性能水平的一组子网络。我希望这样的描述能指出哪些条件对所有可行配置都必不可少，以及哪些组件之间可以相互替代。</p></div>
+<section class="rg-experiment">
+<h3><span data-lang="en" lang="en">Find two minimal circuits</span><span data-lang="fr" lang="fr">Trouver deux circuits minimaux</span><span data-lang="zh" lang="zh">找出两个最小电路</span></h3><p><span data-lang="en" lang="en">Four switches control a toy circuit for choosing the verb in a sentence. Disable heads, test the circuit, and record a successful configuration. Can you find both working configurations that use the fewest heads? A letter labels an artificial component in this puzzle.</span><span data-lang="fr" lang="fr">Quatre interrupteurs contrôlent un circuit simplifié qui choisit le verbe d’une phrase. Désactivez des têtes et testez le circuit pour enregistrer une configuration réussie. Pouvez-vous trouver les deux solutions utilisant le moins de têtes ? Chaque lettre désigne un composant fictif.</span><span data-lang="zh" lang="zh">四个开关控制一个为句子选择动词的简化电路。关闭一些注意力头，测试并记录成功的配置。你能找出两种使用最少组件的可行配置吗？这里的每个字母都代表一个为谜题设定的组件。</span></p>
+<div data-research-experiment="networks"></div>
+<p class="rg-result" role="status" aria-live="polite" aria-atomic="true"></p>
+<noscript><p><span data-lang="en" lang="en">Enable JavaScript to try the experiment.</span><span data-lang="fr" lang="fr">Activez JavaScript pour essayer l’expérience.</span><span data-lang="zh" lang="zh">请启用 JavaScript 以体验互动实验。</span></p></noscript>
+</section>
+<h3><span data-lang="en" lang="en">From a working subset to an explanation</span><span data-lang="fr" lang="fr">D’un sous-ensemble efficace à une explication</span><span data-lang="zh" lang="zh">从可行子集走向解释</span></h3><p><span data-lang="en" lang="en">Finding one working pair shows that it suffices in this circuit. To test whether a member is individually necessary, try removing it while restoring other components. A second working pair that omits it settles that question. For a trained network the analogous experiment requires a task, a performance tolerance, and evaluation on held-out examples.</span><span data-lang="fr" lang="fr">Trouver une paire qui fonctionne établit qu’elle suffit dans ce circuit. Pour savoir si un de ses membres est indispensable, retirez-le tout en rétablissant d’autres composants. Une autre paire qui fonctionne sans lui tranche la question. Sur un réseau entraîné, il faudrait définir la tâche, la tolérance de performance et des exemples de test indépendants.</span><span data-lang="zh" lang="zh">找到一个可行的二元组合，只说明它在这个电路中已经足够。要判断某个成员是否必不可少，可以移除它并恢复其他组件。若另一个不含它的组合也能工作，就得到了答案。对真实网络做同类实验，还需明确任务、可容许的性能损失，并用留出的样本评价。</span></p>
+<footer><p><a href="/research/bayesian-asymptotics/posterior-compression/"><span data-lang="en" lang="en">Related work on competing explanations</span><span data-lang="fr" lang="fr">Travaux sur les explications concurrentes</span><span data-lang="zh" lang="zh">关于竞争性解释的相关研究</span></a> · <a href="/notes/"><span data-lang="en" lang="en">Study notes</span><span data-lang="fr" lang="fr">Notes de lecture</span><span data-lang="zh" lang="zh">学习笔记</span></a></p>
+<p><a href="/research/">← <span data-lang="en" lang="en">Research</span><span data-lang="fr" lang="fr">Recherche</span><span data-lang="zh" lang="zh">研究</span></a> · <a href="/papers/"><span data-lang="en" lang="en">All papers</span><span data-lang="fr" lang="fr">Toutes les publications</span><span data-lang="zh" lang="zh">全部论文</span></a></p></footer>
+</article>
+<script defer src="/assets/research-gallery/experiments.js"></script>
