@@ -30,10 +30,18 @@ Q(\text{low},\text{deliver})=4,\qquad Q(\text{low},\text{charge})=-1+0.9(0.8)(8)
 <h3 id="lesson-3">Where does learning enter?</h3>
 <p>If \(p\) is known, the calculation is <strong>planning</strong>. If we observe \(k\) successes in \(n\) independent charging trials, a natural plug-in estimate is \(\widehat Q=-1+8\gamma k/n\). Its variance is \((8\gamma)^2p(1-p)/n\). At \(n=10\) with eight successes the estimated standard error is about \(0.91\), larger than the estimated advantage \(0.76\).</p>
 <p>What if every recorded shift took the small parcel? Then \(n=0\). Any value of \(p\) gives the same recorded data. Collecting ten thousand more such shifts still cannot distinguish \(p=0.2\) from \(p=0.8\). An agent that occasionally tries charging sacrifices a known opportunity to learn about the other action. This is <strong>exploration</strong>.</p>
-<section class="rl-alg"><h4>One possible learning policy</h4><ol><li>Try each action once on separate shifts. Keep a count and sum of returns for each initial action.</li>
-<li>On each subsequent shift, draw a uniform action with probability \(\varepsilon\) and otherwise take the action with the larger sample mean. Break ties uniformly.</li>
-<li>Finish the shift, compute the entire discounted return and update only the selected initial action’s count and sum.</li>
-<li>To measure performance, freeze the resulting rule and evaluate it on fresh shifts. Report whether exploration remains enabled.</li></ol></section>
+<section class="rl-alg">
+<h4 id="learning-policy">How can the robot learn whether charging is worth it?</h4>
+<p>The robot knows the small parcel pays \(4\). It doesn’t know how often the large delivery will succeed. Suppose it takes the small parcel on Monday and earns \(4\). On Tuesday it tries charging, but the large delivery fails. Its return for Tuesday is \(-1\), the cost of charging. What should it do on Wednesday?</p>
+<p>Delivering looks better so far, but Tuesday might have been unlucky. If the robot takes the small parcel every day from now on, it will never get a second observation of what happens when it charges. Here is one rule it can use at the start of each shift:</p>
+<ul>
+<li>With probability \(0.9\), choose the action with the higher average return so far. If the averages are tied, flip a fair coin.</li>
+<li>With probability \(0.1\), flip a fair coin between delivering and charging.</li>
+</ul>
+<p>This is an <strong>\(\varepsilon\)-greedy policy</strong>. Here \(\varepsilon=0.1\) is the probability of using the second rule. On Wednesday the robot will charge only if it uses that rule and the coin lands on charging, so its chance of charging is \(0.1\times\tfrac12=0.05\).</p>
+<p>Each time the robot tries an action, it records the return for the whole shift. Suppose its next charging attempt succeeds. It pays \(1\) now and earns \(8\) one step later. With discount factor \(\gamma=0.9\), the return is \(-1+0.9(8)=6.2\). Across the two charging attempts, its average is now \((-1+6.2)/2=2.6\), still below \(4\). If the next two charging attempts also succeed, the average rises to \((-1+3(6.2))/4=4.4\). Now the same rule favors <em>charging</em>.</p>
+</section>
+<p><strong>Evaluating the policy.</strong> After training, hold the two estimated averages fixed and measure the mean return on fresh shifts. State whether the robot still uses the coin-flip rule with probability \(0.1\) or always chooses the action with the higher estimated return.</p>
 <h3 id="lesson-4">One decision or many?</h3>
 <p>With the second action forced, we can treat each complete shift as a single pull of a two-armed bandit. Now let a charged robot choose between an immediate local job and a longer route. The value of charging depends on what it will do next. Estimating an average under an old routing policy and then changing the routing policy can invalidate that estimate.</p>
 <p>The identity \(G_t=R_{t+1}+\gamma G_{t+1}\) is the starting point for this book. If a model supplies the distribution of the next step, average over it. If only samples are available, either wait for \(G_t\) or estimate the unfinished part. If the action set is too large to search, learn a distribution over actions directly.</p>
