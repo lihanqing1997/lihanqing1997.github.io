@@ -1,48 +1,8 @@
 ---
-layout: research-preprint
-research_project: abis
+layout: research-redirect
+redirect_to: "/research/bayesian-computation/#computing-alternatives"
+hide_breadcrumbs: true
+redirect_label_en: "Computing alternative explanations"
+redirect_label_fr: "Calcul des explications possibles"
+redirect_label_zh: "计算不同解释的支持度"
 ---
-
-<p class="research-lead" data-lang="en" lang="en">Imagine two measurements of the same trait. Each enters a regression with posterior probability \(1/2\). Do they usually substitute for each other, or do they enter and leave together? Adaptive blockwise importance sampling (ABIS) estimates the probability of each selection pattern.</p>
-<p class="research-lead" data-lang="fr" lang="fr">Imaginons deux mesures du même caractère. Chacune entre dans une régression avec une probabilité a posteriori de \(1/2\). Ont-elles tendance à se remplacer ou à entrer et sortir ensemble ? L’échantillonnage d’importance adaptatif par blocs (ABIS) estime la probabilité de chaque configuration.</p>
-<p class="research-lead" data-lang="zh" lang="zh">设有两个测量同一特征的指标，各自入选回归模型的后验概率都是 \(1/2\)。它们是相互替代，还是同时入选、同时落选？自适应分块重要性采样（ABIS）估计每一种入选模式的概率。</p>
-
-<h3 data-lang="en" lang="en">What we estimate</h3>
-<h3 data-lang="fr" lang="fr">Les probabilités à estimer</h3>
-<h3 data-lang="zh" lang="zh">要估计的概率</h3>
-
-<p data-lang="en" lang="en">Let \(S\) be the selected predictors and \(D\) the data. Choose a group \(G\) of scientific interest. For each subset \(A\subseteq G\), the target is</p>
-<p data-lang="fr" lang="fr">Notons \(S\) l’ensemble des variables retenues et \(D\) les données. Pour un groupe d’intérêt \(G\) et chacun de ses sous-ensembles \(A\subseteq G\), nous estimons</p>
-<p data-lang="zh" lang="zh">记 \(S\) 为入选变量的集合，\(D\) 为数据。对研究者关心的一组变量 \(G\) 及其每个子集 \(A\subseteq G\)，我们估计</p>
-
-<p class="research-equation">\[
-    \theta_G(A)=\Pi(S\cap G=A\mid D).
-\]</p>
-
-<p data-lang="en" lang="en">For \(G=\{j,k\}\), the event “exactly one enters” has probability \(\theta_G(\{j\})+\theta_G(\{k\})\). If the two predictors always substitute, this sum is one. If they always move together, the sum is zero. Both cases are compatible with the same two marginal probabilities of \(1/2\).</p>
-<p data-lang="fr" lang="fr">Pour \(G=\{j,k\}\), la probabilité qu’exactement une variable soit retenue vaut \(\theta_G(\{j\})+\theta_G(\{k\})\). Si les variables se remplacent toujours, cette somme vaut un. Si elles entrent et sortent toujours ensemble, elle vaut zéro. Les deux cas sont compatibles avec les mêmes probabilités marginales de \(1/2\).</p>
-<p data-lang="zh" lang="zh">若 \(G=\{j,k\}\)，「恰有一个入选」的概率为 \(\theta_G(\{j\})+\theta_G(\{k\})\)。若两者总是相互替代，这个和等于 1。若两者总是同进同出，这个和等于 0。两种情形下，每个变量的边际入选概率都可以是 \(1/2\)。</p>
-
-<h3 data-lang="en" lang="en">How the sampler uses blocks</h3>
-<h3 data-lang="fr" lang="fr">Le rôle des blocs dans l’échantillonnage</h3>
-<h3 data-lang="zh" lang="zh">采样时为什么要分块</h3>
-
-<p data-lang="en" lang="en">ABIS forms proposal blocks by spectral clustering of the absolute correlations among predictors. Within each block it learns which subsets to propose together. At iteration \(t\), it combines these draws into a full model \(S\) from a proposal \(r_t\). A reporting group \(G\) can cross block boundaries.</p>
-<p data-lang="fr" lang="fr">ABIS forme des blocs de proposition par classification spectrale des corrélations en valeur absolue entre variables. Dans chaque bloc, l’algorithme apprend quels sous-ensembles proposer ensemble. À l’itération \(t\), il combine ces tirages en un modèle complet \(S\) issu d’une loi de proposition \(r_t\). Un groupe d’intérêt \(G\) peut chevaucher plusieurs blocs.</p>
-<p data-lang="zh" lang="zh">ABIS 根据变量之间相关系数的绝对值，用谱聚类构造采样的分块，再在每一块内学习哪些子集应当一起提出。在第 \(t\) 轮，各块的抽样结果组成一个来自提议分布 \(r_t\) 的完整模型 \(S\)。研究者关心的变量组 \(G\) 可以跨越多个采样块。</p>
-
-<p data-lang="en" lang="en">In Gaussian regression with a conjugate prior, we integrate out the coefficients to obtain the marginal likelihood \(m(D\mid S)\). If \(\pi(S)\) is the prior model probability, the importance weight for a proposed model is</p>
-<p data-lang="fr" lang="fr">En régression gaussienne avec une loi a priori conjuguée, l’intégration des coefficients donne la vraisemblance marginale \(m(D\mid S)\). Si \(\pi(S)\) est la probabilité a priori du modèle, son poids d’importance vaut</p>
-<p data-lang="zh" lang="zh">在使用共轭先验的高斯回归中，可以把回归系数积分掉，得到边际似然 \(m(D\mid S)\)。若 \(\pi(S)\) 是模型的先验概率，一个候选模型的重要性权重为</p>
-
-<p class="research-equation">\[
-    w_t(S)=\frac{\pi(S)\,m(D\mid S)}{r_t(S)}.
-\]</p>
-
-<p data-lang="en" lang="en">The numerator evaluates all selected predictors jointly, including predictors from different blocks. Normalizing the weights and averaging the indicator \(\mathbf{1}\{S\cap G=A\}\) estimates \(\theta_G(A)\). In logistic regression, the method also samples coefficients to account for their uncertainty.</p>
-<p data-lang="fr" lang="fr">Le numérateur évalue conjointement toutes les variables retenues, y compris celles de blocs différents. La moyenne de l’indicatrice \(\mathbf{1}\{S\cap G=A\}\), pondérée par les poids normalisés, estime \(\theta_G(A)\). En régression logistique, la méthode échantillonne aussi les coefficients pour tenir compte de leur incertitude.</p>
-<p data-lang="zh" lang="zh">分子同时评估所有入选变量，包括来自不同块的变量。把权重归一化后，对指示变量 \(\mathbf{1}\{S\cap G=A\}\) 求加权平均，即可估计 \(\theta_G(A)\)。在逻辑回归中，方法还对系数进行采样，以计入系数的不确定性。</p>
-
-<p class="research-meta" data-lang="en" lang="en"><a href="{{ site.data.research_projects.adaptive_mixture.url | relative_url }}">AMVI</a> approximates the joint posterior with a variational mixture. <a href="{{ site.data.research_projects.posterior_compression.url | relative_url }}">Regional summaries</a> describe patterns shared by many plausible models.</p>
-<p class="research-meta" data-lang="fr" lang="fr">L’<a href="{{ site.data.research_projects.adaptive_mixture.url | relative_url }}">AMVI</a> approche la loi a posteriori conjointe par un mélange variationnel. Les <a href="{{ site.data.research_projects.posterior_compression.url | relative_url }}">résumés par régions</a> décrivent les configurations que partagent de nombreux modèles plausibles.</p>
-<p class="research-meta" data-lang="zh" lang="zh"><a href="{{ site.data.research_projects.adaptive_mixture.url | relative_url }}">AMVI</a> 用变分混合分布近似联合后验。<a href="{{ site.data.research_projects.posterior_compression.url | relative_url }}">区域概括</a>描述多个合理模型共有的结构。</p>

@@ -1,0 +1,16 @@
+{% assign languages = "en,fr,zh" | split: "," %}
+<footer class="rg-footer">
+<nav aria-label="Research">
+<p class="rg-index-links"><a href="{{ '/research/' | relative_url }}"><span data-lang="en" lang="en">Research overview</span><span data-lang="fr" lang="fr">Vue d’ensemble</span><span data-lang="zh" lang="zh">研究概览</span></a> · <a href="{{ '/papers/' | relative_url }}"><span data-lang="en" lang="en">All papers</span><span data-lang="fr" lang="fr">Toutes les publications</span><span data-lang="zh" lang="zh">全部论文</span></a></p>
+<div class="rg-neighbors">
+{% for area in site.data.research_areas %}
+  {% if area.key == page.area_key %}
+    {% unless forloop.first %}{% assign before = forloop.index0 | minus: 1 %}{% assign previous = site.data.research_areas[before] %}
+    <p class="rg-previous"><a rel="prev" href="{{ previous.url | relative_url }}">← {% for lang in languages %}<span data-lang="{{ lang }}" lang="{{ lang }}">{{ previous.title[lang] }}</span>{% endfor %}</a></p>{% endunless %}
+    {% unless forloop.last %}{% assign after = forloop.index0 | plus: 1 %}{% assign following = site.data.research_areas[after] %}
+    <p class="rg-next"><a rel="next" href="{{ following.url | relative_url }}">{% for lang in languages %}<span data-lang="{{ lang }}" lang="{{ lang }}">{{ following.title[lang] }}</span>{% endfor %} →</a></p>{% endunless %}
+  {% endif %}
+{% endfor %}
+</div>
+</nav>
+</footer>

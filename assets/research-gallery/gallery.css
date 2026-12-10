@@ -49,3 +49,8 @@
   .rg-experiment {gap:.4rem;}
 }
 @media(pointer:coarse){.rg-experiment button,.rg-experiment select{min-height:44px;}}
+
+.rg-neighbors { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1.5rem; }
+.rg-previous { grid-column: 1; }
+.rg-next { grid-column: 2; text-align: right; }
+@media(max-width:700px) { .rg-neighbors { display:block; } .rg-next { text-align:left; } }

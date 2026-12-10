@@ -1,49 +1,8 @@
 ---
-layout: research-preprint
-research_project: adaptive_mixture
+layout: research-redirect
+redirect_to: "/research/bayesian-computation/#computing-alternatives"
+hide_breadcrumbs: true
+redirect_label_en: "Computing alternative explanations"
+redirect_label_fr: "Calcul des explications possibles"
+redirect_label_zh: "计算不同解释的支持度"
 ---
-
-<p class="research-lead" data-lang="en" lang="en">Two correlated predictors can stand in for each other. In spike-and-slab regression, the joint posterior tells us how often either predictor enters a model alone and how often both enter together. Adaptive mixture variational inference (AMVI) approximates that joint distribution.</p>
-<p class="research-lead" data-lang="fr" lang="fr">Deux variables corrélées peuvent se substituer l’une à l’autre. En régression spike-and-slab, la loi jointe a posteriori donne la probabilité de retenir chacune seule ou les deux ensemble. L’inférence variationnelle par mélanges adaptatifs (AMVI) approxime cette loi jointe.</p>
-<p class="research-lead" data-lang="zh" lang="zh">两个相关变量可能彼此替代。在尖峰–平板回归中，联合后验分布告诉我们，两个变量各自单独入选、以及同时入选的概率。自适应混合变分推断（AMVI）要近似的就是这个联合分布。</p>
-
-<h3 data-lang="en" lang="en">What do two 50% probabilities leave out?</h3>
-<h3 data-lang="fr" lang="fr">Que manque-t-il à deux probabilités de 50 % ?</h3>
-<h3 data-lang="zh" lang="zh">两个 50% 的概率遗漏了什么？</h3>
-
-<p data-lang="en" lang="en">Let \(\gamma_j=1\) mean that predictor \(j\) is included. In this illustrative posterior, each predictor has marginal inclusion probability \(0.50\). The last row gives the distribution obtained by multiplying those same marginals.</p>
-<p data-lang="fr" lang="fr">L’indicateur \(\gamma_j=1\) signifie que la variable \(j\) est retenue. Dans cet exemple, chaque probabilité marginale d’inclusion vaut \(0{,}50\). La dernière ligne donne le produit de ces mêmes lois marginales.</p>
-<p data-lang="zh" lang="zh">用 \(\gamma_j=1\) 表示第 \(j\) 个变量入选。在这个示例后验中，两个变量各自的边际入选概率都是 \(0.50\)。表格最后一行是将这两个边际分布相乘的结果。</p>
-
-<div class="research-table-scroll">
-    <table>
-        <caption><span data-lang="en">Probability of each inclusion pattern</span><span data-lang="fr">Probabilité de chaque configuration</span><span data-lang="zh">每种入选组合的概率</span></caption>
-        <thead><tr><th scope="col">\((\gamma_1,\gamma_2)\)</th><th scope="col">\((0,0)\)</th><th scope="col">\((1,0)\)</th><th scope="col">\((0,1)\)</th><th scope="col">\((1,1)\)</th></tr></thead>
-        <tbody>
-            <tr><th scope="row"><span data-lang="en">Joint posterior</span><span data-lang="fr">Loi jointe</span><span data-lang="zh">联合后验</span></th><td>0.01</td><td>0.49</td><td>0.49</td><td>0.01</td></tr>
-            <tr><th scope="row"><span data-lang="en">Product of marginals</span><span data-lang="fr">Produit des marginales</span><span data-lang="zh">边际分布之积</span></th><td>0.25</td><td>0.25</td><td>0.25</td><td>0.25</td></tr>
-        </tbody>
-    </table>
-</div>
-
-<p data-lang="en" lang="en">The probability of selecting <em>exactly one</em> predictor is \(0.49+0.49=0.98\). The product distribution gives \(0.25+0.25=0.50\). Both marginal probabilities are correct, yet the product misses how strongly the predictors substitute for each other.</p>
-<p data-lang="fr" lang="fr">La probabilité de retenir <em>exactement une</em> variable vaut \(0{,}49+0{,}49=0{,}98\). Le produit donne \(0{,}25+0{,}25=0{,}50\). Les deux marginales sont exactes, mais leur produit perd l’information sur la substitution entre variables.</p>
-<p data-lang="zh" lang="zh"><em>恰有一个</em>变量入选的后验概率是 \(0.49+0.49=0.98\)。边际相乘后得到的是 \(0.25+0.25=0.50\)。两个边际概率都完全正确，而乘积模型丢掉了两者相互替代的信息。</p>
-
-<h3 data-lang="en" lang="en">How mixing introduces dependence</h3>
-<h3 data-lang="fr" lang="fr">Comment le mélange restitue la dépendance</h3>
-<h3 data-lang="zh" lang="zh">为什么混合分布能表示依赖关系</h3>
-
-<p data-lang="en" lang="en">For \(p\) predictors, let \(K\) be the number of mixture components, \(w_k\) their weights, and \(r_{kj}\) the inclusion probability of variable \(j\) in component \(k\). The approximation has inclusion marginal</p>
-<p data-lang="fr" lang="fr">Pour \(p\) variables, notons \(K\) le nombre de composantes du mélange, \(w_k\) leurs poids et \(r_{kj}\) la probabilité d’inclusion de la variable \(j\) dans la composante \(k\). La loi approchée des indicateurs s’écrit</p>
-<p data-lang="zh" lang="zh">对 \(p\) 个变量，设混合分布含 \(K\) 个分量，第 \(k\) 个分量的权重为 \(w_k\)，变量 \(j\) 在其中的入选概率为 \(r_{kj}\)。近似分布关于入选指标的边际为</p>
-
-<p class="research-equation">\[
-    q(\gamma)=\sum_{k=1}^{K} w_k
-    \prod_{j=1}^{p}r_{kj}^{\gamma_j}(1-r_{kj})^{1-\gamma_j},
-    \qquad w_k\geq0,\quad \sum_{k=1}^{K}w_k=1.
-\]</p>
-
-<p data-lang="en" lang="en">One component can favor \((1,0)\) and another \((0,1)\). The indicators are independent within each component, but their shared component label induces dependence after mixing. AMVI adds components adaptively and refines their parameters and weights by minimizing reverse Kullback–Leibler divergence to the joint posterior of the indicators and active regression coefficients.</p>
-<p data-lang="fr" lang="fr">Une composante peut favoriser \((1,0)\), une autre \((0,1)\). Les indicateurs sont indépendants dans chaque composante, mais partager la même composante les rend dépendants dans le mélange. AMVI ajoute des composantes de façon adaptative et ajuste leurs paramètres et leurs poids en minimisant la divergence de Kullback–Leibler de l’approximation vers la loi a posteriori jointe des indicateurs et des coefficients actifs.</p>
-<p data-lang="zh" lang="zh">一个分量可以偏向 \((1,0)\)，另一个偏向 \((0,1)\)。各指标在给定分量时相互独立，但它们共享同一个分量标签，混合后便可以相关。AMVI 自适应地添加分量，并通过最小化从近似分布到入选指标及活跃系数联合后验的 KL 散度，调整分量参数与权重。</p>

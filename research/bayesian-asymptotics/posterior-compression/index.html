@@ -1,62 +1,8 @@
 ---
-layout: research-preprint
-research_project: posterior_compression
+layout: research-redirect
+redirect_to: "/research/bayesian-computation/#reporting-model-uncertainty"
+hide_breadcrumbs: true
+redirect_label_en: "Reporting model uncertainty"
+redirect_label_fr: "Résumé de l’incertitude sur les modèles"
+redirect_label_zh: "模型不确定性的概括"
 ---
-
-<p class="research-lead" data-lang="en" lang="en">Suppose the data support the statement “exactly one of these two predictors matters,” but give little guidance about which one. The individual model probabilities can look unremarkable even when their sum is large. A <em>region</em> makes that shared statement the unit of reporting.</p>
-<p class="research-lead" data-lang="fr" lang="fr">Supposons que les données indiquent qu’exactement une des deux variables est pertinente, sans permettre de dire laquelle. Chaque modèle peut recevoir peu de masse a posteriori alors que leur réunion en reçoit beaucoup. Une <em>région</em> permet de décrire directement leur propriété commune.</p>
-<p class="research-lead" data-lang="zh" lang="zh">假设数据很支持「这两个变量中恰有一个起作用」，却很难分辨究竟是哪一个。各个模型的后验概率都可能不高，但它们的概率之和可能很大。<em>区域</em>把这一共同特征作为报告后验不确定性的单位。</p>
-
-<figure class="research-project-figure" data-lang="en" lang="en">
-    {% include research-compression-figure.html aria_label="Many individual models represented by a few regions" %}
-    <figcaption>Each dot denotes a model. Grouping models by a shared feature lets a single region describe several alternatives.</figcaption>
-</figure>
-<figure class="research-project-figure" data-lang="fr" lang="fr">
-    {% include research-compression-figure.html aria_label="Plusieurs modèles individuels représentés par quelques régions" %}
-    <figcaption>Chaque point représente un modèle. Une région rassemble plusieurs modèles qui partagent une propriété.</figcaption>
-</figure>
-<figure class="research-project-figure" data-lang="zh" lang="zh">
-    {% include research-compression-figure.html aria_label="用少量区域表示许多单独的模型" %}
-    <figcaption>每个点代表一个模型。具有共同特征的多个备选模型可以用一个区域来描述。</figcaption>
-</figure>
-
-<h3 data-lang="en" lang="en">How short can a 95% summary be?</h3>
-<h3 data-lang="fr" lang="fr">Quelle taille pour un résumé couvrant 95 % de la masse ?</h3>
-<h3 data-lang="zh" lang="zh">保留 95% 的后验概率，需要多长的摘要？</h3>
-
-<p data-lang="en" lang="en">Choose a partition of model space into interpretable regions \(R_1,\ldots,R_m\). For example, one region consists of all selected sets \(S\) satisfying \(|S\cap\{1,2\}|=1\). Assign region \(R_j\) a description cost \(c_j\). A summary chooses an index set \(J\) and retains the union \(A_J=\bigcup_{j\in J}R_j\).</p>
-<p data-lang="fr" lang="fr">On partage l’espace des modèles en régions interprétables \(R_1,\ldots,R_m\). Par exemple, une région réunit les supports \(S\) vérifiant \(|S\cap\{1,2\}|=1\). On attribue un coût de description \(c_j\) à chaque région \(R_j\). Un résumé choisit un ensemble d’indices \(J\) et retient la réunion \(A_J=\bigcup_{j\in J}R_j\).</p>
-<p data-lang="zh" lang="zh">将模型空间划分为若干个有明确含义的区域 \(R_1,\ldots,R_m\)。例如，一个区域可由所有满足 \(|S\cap\{1,2\}|=1\) 的变量集合 \(S\) 构成。给每个区域 \(R_j\) 一个描述成本 \(c_j\)。选择指标集 \(J\)，就保留了并集 \(A_J=\bigcup_{j\in J}R_j\)。</p>
-
-<p data-lang="en" lang="en">For a posterior \(\Pi(\cdot\mid y)\) and tolerated omitted mass \(\varepsilon\), the target is</p>
-<p data-lang="fr" lang="fr">Pour la loi a posteriori \(\Pi(\cdot\mid y)\) et une masse omise tolérée \(\varepsilon\), l’objectif est</p>
-<p data-lang="zh" lang="zh">给定后验分布 \(\Pi(\cdot\mid y)\) 和可容许的遗漏概率 \(\varepsilon\)，目标为</p>
-
-<p class="research-equation">\[
-    \min_{\substack{J\subseteq\{1,\ldots,m\}\\ \Pi(A_J\mid y)\,\geq\, 1-\varepsilon}}
-    \sum_{j\in J}c_j.
-\]</p>
-
-<p data-lang="en" lang="en">With \(c_j=1\) and \(\varepsilon=0.05\), this asks for the fewest regions covering at least 95% of the posterior. Every model inside a retained region keeps its relative weight.</p>
-<p data-lang="fr" lang="fr">Pour \(c_j=1\) et \(\varepsilon=0{,}05\), on cherche le plus petit nombre de régions couvrant au moins 95 % de la masse a posteriori. Les poids relatifs des modèles retenus restent les mêmes.</p>
-<p data-lang="zh" lang="zh">取 \(c_j=1\)、\(\varepsilon=0.05\)，问题就是用尽可能少的区域覆盖至少 95% 的后验概率。被保留模型之间的相对权重保持不变。</p>
-
-<h3 data-lang="en" lang="en">What the retained mass guarantees</h3>
-<h3 data-lang="fr" lang="fr">Ce que garantit la masse retenue</h3>
-<h3 data-lang="zh" lang="zh">保留概率给出了什么保证</h3>
-
-<p data-lang="en" lang="en">Write \(P=\Pi(\cdot\mid y)\) and let \(P_J=P(\cdot\mid A_J)\) be its renormalization on a union with positive mass. The total-variation distance is exactly the omitted probability,</p>
-<p data-lang="fr" lang="fr">Notons \(P=\Pi(\cdot\mid y)\) et \(P_J=P(\cdot\mid A_J)\) la loi renormalisée sur une réunion de masse positive. La distance en variation totale est exactement la probabilité omise,</p>
-<p data-lang="zh" lang="zh">记 \(P=\Pi(\cdot\mid y)\)。当 \(P(A_J)>0\) 时，在 \(A_J\) 上重新归一化得到 \(P_J=P(\cdot\mid A_J)\)。新旧两分布的全变差距离恰好等于遗漏概率，</p>
-
-<p class="research-equation">\[
-    d_{\mathrm{TV}}(P_J,P)=1-P(A_J).
-\]</p>
-
-<p data-lang="en" lang="en">Regional probabilities can be expensive to compute. Adaptive regional selection (ARS) explores the partition and refines bounds on those probabilities. With valid bounds, a conservative choice certifies the retained mass. An optimistic optimization bounds the minimum possible cost. If the two costs meet, the summary is optimal for the chosen partition.</p>
-<p data-lang="fr" lang="fr">Les probabilités des régions peuvent être coûteuses à calculer. La sélection régionale adaptative (ARS) explore la partition et affine les bornes sur ces probabilités. Lorsque les bornes sont valides, une sélection prudente garantit la masse retenue. Une optimisation optimiste borne le coût minimal par le bas. Si les deux coûts coïncident, le résumé est optimal pour la partition choisie.</p>
-<p data-lang="zh" lang="zh">精确计算各区域的概率可能代价很高。自适应区域选择（ARS）探索给定的划分，逐步收紧各区域概率的界。在界有效时，保守的选择能保证保留所需的概率，乐观的优化问题则给出最低成本的下界。两者的成本相等时，所得摘要在给定划分下最优。</p>
-
-<p data-lang="en" lang="en">The paper applies the same criterion to groups of Tecator wavelengths in regression and to adjacency patterns in Bayesian networks fitted to the Sachs data.</p>
-<p data-lang="fr" lang="fr">L’article applique ce critère aux groupes de longueurs d’onde de Tecator en régression, puis aux configurations d’adjacence des réseaux bayésiens ajustés aux données de Sachs.</p>
-<p data-lang="zh" lang="zh">论文将同一个准则用于两类问题：在 Tecator 光谱回归中概括波长组的入选模式，以及在 Sachs 数据拟合的贝叶斯网络中概括节点间的邻接模式。</p>
