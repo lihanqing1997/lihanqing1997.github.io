@@ -29,6 +29,8 @@
 .tf-experiment [hidden] { display: none !important; }
 @media (max-width: 620px) {
     .note-page:has(.tf-links), .tf-labs { overflow-wrap: break-word; }
+    /* Keep the visually clipped MathML copy from widening an inline formula. */
+    mjx-container[jax="CHTML"]:not([display]) > mjx-assistive-mml { max-width: 1px; }
     .note-page:has(.tf-links) .note-table-scroll :is(th, td) { min-width: 5em; padding: .45em; }
     .tf-experiment { padding: .6rem; }
     .tf-experiment th, .tf-experiment td { padding: .2rem; }
