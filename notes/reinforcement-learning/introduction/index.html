@@ -39,6 +39,16 @@ Q(\text{low},\text{deliver})=4,\qquad Q(\text{low},\text{charge})=-1+0.9(0.8)(8)
 <li>With probability \(0.1\), flip a fair coin between delivering and charging.</li>
 </ul>
 <p>This is an <strong>\(\varepsilon\)-greedy policy</strong>. Here \(\varepsilon=0.1\) is the probability of using the second rule. On Wednesday the robot will charge only if it uses that rule and the coin lands on charging, so its chance of charging is \(0.1\times\tfrac12=0.05\).</p>
+<p id="policy-as-a-distribution">Freeze Wednesday’s estimates. At low battery, the two action probabilities are</p>
+\[
+\begin{aligned}
+\pi(\text{charge}\mid\text{low}) &= 0.05,\\
+\pi(\text{small parcel}\mid\text{low}) &= 0.95.
+\end{aligned}
+\]
+<p>These two numbers sum to one. Together they give the distribution \(\pi(\cdot\mid\text{low})\). The dot leaves the action open. Filling it with “charge” picks out one probability, \(0.05\).</p>
+<p>A <strong>Markov policy</strong> gives an action distribution for every state. At decision time \(t\), if the robot is in state \(s\), it draws \(A_t\) from \(\pi_t(\cdot\mid s)\). Thus \(\pi_t(a\mid s)\) is the conditional probability of choosing action \(a\) given \(S_t=s\). If the same rule applies at every decision time, the policy is <strong>stationary</strong> and we write \(\pi(a\mid s)\).</p>
+<p>What varies across shifts even when the policy stays fixed? The robot can draw different actions, and the environment can return different outcomes. Together with the starting-state distribution, these draws generate a stochastic process. One recorded shift is a <em>trajectory</em>, one realization of that process.</p>
 <p>Each time the robot tries an action, it records the return for the whole shift. Suppose its next charging attempt succeeds. It pays \(1\) now and earns \(8\) one step later. With discount factor \(\gamma=0.9\), the return is \(-1+0.9(8)=6.2\). Across the two charging attempts, its average is now \((-1+6.2)/2=2.6\), still below \(4\). If the next two charging attempts also succeed, the average rises to \((-1+3(6.2))/4=4.4\). Now the same rule favors <em>charging</em>.</p>
 </section>
 <p><strong>Evaluating the policy.</strong> After training, hold the two estimated averages fixed and measure the mean return on fresh shifts. State whether the robot still uses the coin-flip rule with probability \(0.1\) or always chooses the action with the higher estimated return.</p>
