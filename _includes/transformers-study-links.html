@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="{{ '/notes/transformers/study.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/notes/transformers/study.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 <nav class="tf-links" aria-label="Chapter study links">
     <a href="{{ '/notes/transformers/' | relative_url }}">Contents</a>
     {% if page.note_kind == 'research' %}<a href="#self-study-projects">Projects</a>{% else %}<a href="#exercises">Exercises</a>{% endif %}
