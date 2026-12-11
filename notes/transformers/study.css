@@ -29,8 +29,7 @@
 .tf-experiment [hidden] { display: none !important; }
 @media (max-width: 620px) {
     .note-page:has(.tf-links), .tf-labs { overflow-wrap: break-word; }
-    .note-page:has(.tf-links) mjx-container[jax="CHTML"]:not([display="true"]),
-    .tf-labs mjx-container[jax="CHTML"]:not([display="true"]) { max-width: 100%; display: inline-block; vertical-align: middle; overflow-x: auto; overflow-y: hidden; padding-block: .15em; }
+    .note-page:has(.tf-links) .note-table-scroll :is(th, td) { min-width: 5em; padding: .45em; }
     .tf-experiment { padding: .6rem; }
     .tf-experiment th, .tf-experiment td { padding: .2rem; }
     .tf-guide nav, .tf-links { gap: .3rem .9rem; }
