@@ -119,7 +119,7 @@ The exponents are the mean surprisals, respectively 2 and 1 bits per token.</p>
 <li id="exercise-boundary-leak">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-boundary-leak">Exercise 2.4.</a></strong> A training set always packs an \(A\)-document immediately before a \(C\)-document. A model assigns \(P(C\mid B)=1/2\) in isolation and \(P(C\mid A,E,B)=0.9\) across the boundary. You drop the \(E\to B\) loss and leave triangular attention alone. By how much can the loss on \(C\) improve spuriously?</p>
 <details class="note-hint"><summary>Hint</summary><p>Compare the two conditionals at the second start token. Both protocols still score that token’s prediction.</p></details>
-<details><summary>Solution</summary><p>The target is \(C\) in each case. Its apparent improvement is \(-\log(1/2)+\log(0.9)=\log(1.8)\simeq0.588\) nats. Dropping the boundary target removes the cost of predicting \(B\). It does nothing to the information available at \(B\) when predicting \(C\). Blocking earlier-document keys restores the isolated conditional for this example.</p></details>
+<details><summary>Solution</summary><p>The target is \(C\) in each case. Seeing the earlier document lowers the loss on \(C\) from \(-\log(1/2)\) to \(-\log(0.9)\). The apparent gain is \(\log(0.9/0.5)=\log(1.8)\), about \(0.588\) nats. Dropping the boundary target removes the cost of predicting \(B\). It does nothing to the information available at \(B\) when predicting \(C\). Blocking earlier-document keys restores the isolated conditional for this example.</p></details>
 </li>
 </ol>
 

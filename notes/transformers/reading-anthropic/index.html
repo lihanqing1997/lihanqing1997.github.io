@@ -38,7 +38,7 @@ Keeping \(y_1\) gives the student a demonstration at every token. A binary judgm
 <p>Anthropic’s April 2026 Managed Agents account describes the session history, the loop that calls Claude and routes tool requests, and the environment in which actions execute. In the authors’ example, the software inserted context resets to address a behavior observed in one model, and they reconsidered the resets with a different model. This raises a testable question. If the controller changes from \(h=0\) to \(h=1\), is its effect on success the same for both checkpoints \(m=0,1\)? <a href="#source-agents" aria-label="Source 2">[2]</a></p>
 
 <div class="math-statement example" id="harness-factorial" data-result-number="22.2">
-<p><span class="statement-title"><a class="note-permalink" href="#harness-factorial">Worked example 22.2 (A crossed design for an agent evaluation).</a></span> Let \(S_{mh}\) denote success probability with checkpoint \(m\in\{0,1\}\) and controller \(h\in\{0,1\}\), at fixed task, tool access and time budget. Suppose a replication obtains the illustrative rates \(S_{00}=0.50,S_{01}=0.60,S_{10}=0.70,S_{11}=0.72\). Then
+<p><span class="statement-title"><a class="note-permalink" href="#harness-factorial">Worked example 22.2 (A crossed design for an agent evaluation).</a></span> Let \(S_{mh}\) denote success probability with checkpoint \(m\in\{0,1\}\) and controller \(h\in\{0,1\}\), at fixed task, tool access and time budget. Suppose checkpoint 0 gives \(S_{00}=0.50\) and \(S_{01}=0.60\) under the two controllers. For checkpoint 1, take \(S_{10}=0.70\) and \(S_{11}=0.72\). Then
 \[
 S_{11}-S_{00}=0.22,\qquad
 (S_{11}-S_{10})-(S_{01}-S_{00})=0.02-0.10=-0.08 .

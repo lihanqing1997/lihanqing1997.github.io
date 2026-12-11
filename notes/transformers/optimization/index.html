@@ -18,7 +18,7 @@ note_chapter: 4
 <p>If \(B\) exceeds available memory, split it into smaller <em>microbatches</em> \(B_1,\ldots,B_K\). What weights should their gradients receive to reproduce the update from all of \(B\)?</p>
 
 <h3 id="from-one-document-to-a-minibatch">From one document to a minibatch</h3>
-<p>Let \(s_i(\theta)\) be the sum of negative token log likelihoods in document \(i\), with \(n_i\) real targets. For a batch \(B\), optimizing the average over tokens gives \(g=\sum_{i\in B}\nabla s_i/\sum_{i\in B}n_i\). If two devices return mean gradients \(g^{(1)},g^{(2)}\) from 40 and 120 targets, respectively, then \(g=(40g^{(1)}+120g^{(2)})/160=(g^{(1)}+3g^{(2)})/4\). <strong>Giving both devices equal weight silently changes the objective if their target counts differ.</strong></p>
+<p>Let \(s_i(\theta)\) be the sum of negative token log likelihoods in document \(i\), with \(n_i\) real targets. For a batch \(B\), optimizing the average over tokens gives \(g=\sum_{i\in B}\nabla s_i/\sum_{i\in B}n_i\). If two devices return mean gradients \(g^{(1)},g^{(2)}\) from 40 and 120 targets, respectively, their shares of the 160 targets are \(40/160=1/4\) and \(120/160=3/4\). The pooled gradient is \(g=\tfrac14 g^{(1)}+\tfrac34 g^{(2)}\). <strong>Giving both devices equal weight silently changes the objective if their target counts differ.</strong></p>
 
 <h3 id="decoder-first-step">Taking one step on the decoder bias</h3>
 <p>Continue the <a href="../learning-features/#decoder-readout-gradient">two-class readout</a>. The frozen features and weights supply initial odds \(2:1\) for \(B\). After adding a bias \(c_B\), its probability and the loss on the target \(B\) become

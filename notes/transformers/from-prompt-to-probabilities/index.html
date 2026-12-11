@@ -69,7 +69,7 @@ g_h=W_{\mathrm{out}}(p-u_B)=\tfrac{\log2}{3}(1,-1)^\top,\quad
 g_{e_A}=\tfrac12 g_h,\quad g_{e_B}=\tfrac32 g_h.
 \]
 
-An input-table step \(e_i'=e_i-\eta g_{e_i}\) changes the last state of this same prefix to \(h'=h-\eta[(1/2)^2+(3/2)^2]g_h=h-\tfrac52\eta g_h\). Its \(B:A\) log odds become
+Update each input row by \(e_i'=e_i-\eta g_{e_i}\). Substituting both rows into the last state gives \(h'=h-\tfrac52\eta g_h\), since \((1/2)^2+(3/2)^2=5/2\). Its \(B:A\) log odds become
 
 \[
 z'_B-z'_A=\log2+\tfrac53\,\eta(\log2)^2.
@@ -129,7 +129,7 @@ The vocabulary-wide softmax denominators cancel within each prompt. The fixed re
 <li id="exercise-readout-lab">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-readout-lab">Exercise 9.3.</a></strong> In the dictionary lab, suppose on a held-out query the assigned color is green. Two checkpoints give green probabilities \(0.45\) and \(0.55\) and both rank it first. Compute the loss improvement. Describe a change to the prompt that tests binding use with training held fixed.</p>
 <details class="note-hint"><summary>Hint</summary><p>Score the observed color using the full vocabulary distribution. Then hold the queried name fixed and change only its stored value.</p></details>
-<details><summary>Solution</summary><p>Let \(\ell_{\mathrm{old}}\) and \(\ell_{\mathrm{new}}\) be the two losses on the observed green token. The improvement is \(\ell_{\mathrm{old}}-\ell_{\mathrm{new}}=-\log0.45+\log0.55\simeq0.201\) nats. Both predictions count as one correct under top-1 accuracy. With the same weights and query <em>wug?</em>, change the binding from <em>wug=green</em> to <em>wug=gold</em> while leaving the other bindings fixed. A successful conditional lookup shifts probability toward gold and picks the newly assigned value. Check this across multiple held-out assignments before summarizing generalization.</p></details>
+<details><summary>Solution</summary><p>Let \(\ell_{\mathrm{old}}\) and \(\ell_{\mathrm{new}}\) be the two losses on the observed green token. Subtracting their negative log probabilities gives \(\ell_{\mathrm{old}}-\ell_{\mathrm{new}}=\log(0.55/0.45)\), about \(0.201\) nats. Both predictions count as one correct under top-1 accuracy. With the same weights and query <em>wug?</em>, change the binding from <em>wug=green</em> to <em>wug=gold</em> while leaving the other bindings fixed. A successful conditional lookup shifts probability toward gold and picks the newly assigned value. Check this across multiple held-out assignments before summarizing generalization.</p></details>
 </li>
 <li id="exercise-permuting-bindings">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-permuting-bindings">Exercise 9.4.</a></strong> The browser decoder has one layer, no position encoding, and a final query that can see every binding. Permute the three binding tokens while leaving the query last. Prove that its answer probabilities stay the same at fixed weights, even before training. Would exchanging the colors assigned to two keys be the same test?</p>

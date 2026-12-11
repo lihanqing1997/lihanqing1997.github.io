@@ -30,7 +30,7 @@ Actual architectures can use different scores, gate normalization, and always-ac
 </div>
 
 <div class="math-statement example" id="routing-arithmetic" data-result-number="12.2">
-<p><span class="statement-title"><a class="note-permalink" href="#routing-arithmetic">Worked example 12.2 (Two of three experts).</a></span> Let the exponentiated router scores be \((4,2,1)\), \(k=2\), \(f_1(x)=(3,0)\), \(f_2(x)=(0,3)\). Here \(I(x)=\{1,2\}\) and \((g_1,g_2)=(4/6,2/6)\). Hence \(F(x)=(2/3)(3,0)+(1/3)(0,3)=(2,1)\). The third expert’s weights can be stored even though this token triggers no evaluation of \(f_3\). If every token selects the same two experts, the unused capacity contributes little and the busiest devices can dominate latency.</p>
+<p><span class="statement-title"><a class="note-permalink" href="#routing-arithmetic">Worked example 12.2 (Two of three experts).</a></span> Let the exponentiated router scores be \((4,2,1)\), \(k=2\), \(f_1(x)=(3,0)\), \(f_2(x)=(0,3)\). Here \(I(x)=\{1,2\}\) and \((g_1,g_2)=(4/6,2/6)\). The first expert contributes \((2/3)(3,0)=(2,0)\) and the second contributes \((1/3)(0,3)=(0,1)\). Adding the two vectors gives \(F(x)=(2,1)\). The third expert’s weights can be stored even though this token triggers no evaluation of \(f_3\). If every token selects the same two experts, the unused capacity contributes little and the busiest devices can dominate latency.</p>
 </div>
 
 <h3 id="differentiate-selected-router">What does a selected router score learn?</h3>
@@ -70,7 +70,7 @@ This is below 4 because some tokens collide. Linearity permits dependent indicat
 <li id="exercise-routing-boundary">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-routing-boundary">Exercise 12.2.</a></strong> A token has exponentiated scores \((4,2,1)\) with \(k=2\). Give the third expert output \((0,-3)\). Raise only its mass to 3, holding the expert outputs in example 12.2 fixed. Find the new output and explain why a local derivative at mass 1 misses this change.</p>
 <details class="note-hint"><summary>Hint</summary><p>Find the selected indices again before renormalizing.</p></details>
-<details><summary>Solution</summary><p>At masses \((4,2,3)\) the selected indices are 1 and 3, with gates \(4/7\) and \(3/7\). The result is \((4/7)(3,0)+(3/7)(0,-3)=(12/7,-9/7)\). Starting at mass 1, small changes to the third score do not affect either selected mass. Increasing it past 2 crosses a routing boundary and changes the function being evaluated.</p></details>
+<details><summary>Solution</summary><p>At masses \((4,2,3)\) the selected indices are 1 and 3, with gates \(4/7\) and \(3/7\). Expert 1 contributes \((4/7)(3,0)=(12/7,0)\). Expert 3 contributes \((3/7)(0,-3)=(0,-9/7)\). Their sum is \((12/7,-9/7)\). Starting at mass 1, small changes to the third score do not affect either selected mass. Increasing it past 2 crosses a routing boundary and changes the function being evaluated.</p></details>
 </li>
 <li id="exercise-expert-hotspot">
 <p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-expert-hotspot">Exercise 12.3.</a></strong> Two devices hold one expert each. In a 100-token batch each token chooses one expert. Each device can process ten tokens per time unit and both start together. Compare a 50/50 split with a 90/10 split, ignoring communication.</p>

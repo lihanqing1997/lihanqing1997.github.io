@@ -44,7 +44,7 @@ The factor 2 counts keys and values. This excludes model weights, allocator over
 </div>
 
 <div class="math-statement example" id="cache-bytes" data-result-number="18.2">
-<p><span class="statement-title"><a class="note-permalink" href="#cache-bytes">Worked example 18.2 (Halving or multiplying a resource).</a></span> Take \(B=1,L=32,T=4096,H_{\mathrm{kv}}=8,d_h=128,b=2\). Then \(M_{\mathrm{KV}}=536{,}870{,}912\) bytes \(=512\) MiB. Doubling the context length \(T\) doubles \(M_{\mathrm{KV}}\). Holding \(T=4096\) and changing \(H_{\mathrm{kv}}\) from 8 to 32 instead multiplies \(M_{\mathrm{KV}}\) by four, giving 2 GiB. This counts a conventional cache. Latent-attention designs such as DeepSeek’s retain a different representation. <a href="#source-v3" aria-label="Source 3">[3]</a></p>
+<p><span class="statement-title"><a class="note-permalink" href="#cache-bytes">Worked example 18.2 (Halving or multiplying a resource).</a></span> For one sequence (\(B=1\)), take \(L=32\) layers, \(T=4096\) cached positions, and \(H_{\mathrm{kv}}=8\) key–value heads. Each head has width \(d_h=128\), and each scalar occupies \(b=2\) bytes. Then \(M_{\mathrm{KV}}=536{,}870{,}912\) bytes \(=512\) MiB. Doubling the context length \(T\) doubles \(M_{\mathrm{KV}}\). Holding \(T=4096\) and changing \(H_{\mathrm{kv}}\) from 8 to 32 instead multiplies \(M_{\mathrm{KV}}\) by four, giving 2 GiB. This counts a conventional cache. Latent-attention designs such as DeepSeek’s retain a different representation. <a href="#source-v3" aria-label="Source 3">[3]</a></p>
 </div>
 
 <h3 id="prefill-decode-and-two-measures-of-speed">Prefill, decode, and two measures of speed</h3>
