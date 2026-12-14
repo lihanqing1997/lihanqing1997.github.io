@@ -1,118 +1,33 @@
----
-layout: note-detail
-breadcrumb_child_label_en: "7. Policy evaluation"
-breadcrumb_child_label_fr: "7. Évaluation de politique"
-breadcrumb_child_label_zh: "7. 策略评估"
-note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/bellman-optimality-equations/"
-note_next_url: "/notes/reinforcement-learning/policy-iteration/"
-note_template: unified-v1
-note_kind: chapter
-note_chapter: 7
----
-
-<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Evaluate a fixed policy from a known model or independent simulated episodes, separating sampling error from return truncation.</p>
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
-<h3 id="lesson-1">How much is one fixed rule worth?</h3>
-<p>Suppose a dispatcher fixes a rule for the entire week. How much does a shift starting at the depot earn under that rule? If we know the reward and transition probabilities, we can compute an expectation at every step. If we have a log of independent shifts, we can average their observed returns instead. Both calculations target \(V^\pi(\text{depot})\). We can improve the first calculation by taking more update steps and the second by observing more shifts.</p>
-<section class="rl-alg"><h4>How to evaluate the same policy one sweep at a time</h4>
-<ol>
-<li>Fix the robot’s rule \(\pi\). For each state record its mean immediate reward \(r_\pi(s)\) and next-state probabilities \(P_\pi(s,s')\). Write an initial guess \(v(s)\) in one column for every state. Choose the largest value error \(\eta\) you are willing to accept.</li>
-<li>Make a new column. In row \(s\) write \(w(s)=r_\pi(s)+\gamma\sum_{s'}P_\pi(s,s')v(s')\). Read every continuation from the old column, including when a move returns to the same state. Now one sweep has the same meaning in every row.</li>
-<li>Compare the two columns. If the largest absolute difference is at most \((1-\gamma)\eta\), the old column \(v\) is within \(\eta\) of the true values. Return it. Otherwise use \(w\) as your new guess and sweep again.</li>
-</ol></section>
-<p>Try the update at one state that pays \(1\) every step with \(\gamma=0.8\). Starting from \(v=0\), the first sweep gives \(1\), the second \(1+0.8(1)=1.8\), and the third \(1+0.8(1.8)=2.44\). Each sweep includes one more reward. The full value is \(1/(1-0.8)=5\), so after three sweeps \(2.56\) is still missing. Even a million shifts observed for only three steps would omit this same tail.</p>
-<h3 id="exact-and-iterative-evaluation">Exact and iterative evaluation</h3>
-<p>For a stationary policy in a finite discounted MDP,
-\[
-(I-\gamma P_\pi)V^\pi=r_\pi.
-\]
-A direct linear solve obtains the value without explicitly computing a matrix inverse. Alternatively, iterate \(V_{k+1}=T^\pi V_k\).</p>
-<div class="math-statement theorem" id="theorem-evaluation-error" data-result-number="7.1">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-evaluation-error" aria-label="Link to theorem 7.1">Theorem 7.1 (evaluation error).</a></span>
-\[
-V_k-V^\pi=\gamma^kP_\pi^k(V_0-V^\pi),\qquad
-\|V_k-V^\pi\|_\infty\le\gamma^k\|V_0-V^\pi\|_\infty.
-\]
-At any iterate, \(\|V_k-V^\pi\|_\infty\le\|T^\pi V_k-V_k\|_\infty/(1-\gamma)\).</p>
-</div>
-<div class="math-statement proof" id="proof-1" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-Subtract the fixed-point equation from one update:
-\[
-V_{k+1}-V^\pi
-=(r_\pi+\gamma P_\pi V_k)-(r_\pi+\gamma P_\pi V^\pi)
-=\gamma P_\pi(V_k-V^\pi).
-\]
-Induction yields the exact error identity. Since \(\|P_\pi^k\|_{\infty\to\infty}\le1\), taking norms gives the bound. For the residual,
-\[
-V^\pi-V_k=(I-\gamma P_\pi)^{-1}(T^\pi V_k-V_k).
-\]
-Its norm is at most \(\sum_{t\ge0}\gamma^t\|T^\pi V_k-V_k\|_\infty\), which equals the stated certificate.</p>
-</div>
-
-<h3 id="monte-carlo-with-an-explicit-sampling-law">Monte Carlo with an explicit sampling law</h3>
-<p>In a simulation study you choose how many shifts to run (\(n\)), and how far into each shift to observe (\(H\)). Doubling \(n\) reduces uncertainty about the mean of the recorded returns. Increasing \(H\) captures rewards that came after the old cutoff. The two terms in the confidence bound below correspond to these two choices.</p>
-<p>Suppose the environment can be restarted independently at state \(s\). Generate independent episodes under the same policy, with full discounted returns \(G_i\). Then
-\[
-\widehat V_n(s)=\frac1n\sum_{i=1}^nG_i,\quad
-\mathbb E G_i=V^\pi(s),\quad |G_i|\le B:=\frac{R_{\max}}{1-\gamma}.
-\]
-The strong law gives \(\widehat V_n(s)\to V^\pi(s)\) almost surely. Returns from overlapping visits along one trajectory are generally dependent; this independent-episode statement does not cover them.</p>
-<div class="math-statement proposition" id="proposition-truncation-and-confidence" data-result-number="7.2">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-truncation-and-confidence" aria-label="Link to proposition 7.2">Proposition 7.2 (truncation and confidence).</a></span> Use only \(H\) rewards of each episode and set \(\widehat V_{n,H}=n^{-1}\sum_iG_i^{(H)}\). For \(0&lt;\delta&lt;1\), with probability at least \(1-\delta\),
-\[
-|\widehat V_{n,H}(s)-V^\pi(s)|
-\le B\gamma^H+B\sqrt{\frac{2\log(2/\delta)}n}.
-\]</p>
-</div>
-<div class="math-statement proof" id="proof-2" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-Let \(m_H=\mathbb E_s^\pi G^{(H)}\). The deterministic tail bound gives
-\[
-|m_H-V^\pi(s)|\le\mathbb E|G^{(H)}-G|\le B\gamma^H.
-\]
-The independent variables \(G_i^{(H)}\) lie in \([-B,B]\), an interval of length \(2B\). Hoeffding's inequality gives
-\[
-\mathbb P(|\widehat V_{n,H}-m_H|&gt;u)
-\le2\exp\left(-\frac{2nu^2}{(2B)^2}\right).
-\]
-Set \(u=B\sqrt{2\log(2/\delta)/n}\). On the complementary event,
-\[
-|\widehat V_{n,H}-V^\pi(s)|
-\le|\widehat V_{n,H}-m_H|+|m_H-V^\pi(s)|\le u+B\gamma^H.
-\]
-For all states simultaneously, allocate failure probability \(\delta/|\mathsf S|\) to each state and take a union bound.</p>
-</div>
-
-<h3 id="what-one-trajectory-changes">What one trajectory changes</h3>
-<p>A continuing trajectory may support consistency through an ergodic theorem, but its sample size is not a count of independent returns. Finite-sample bounds need explicit mixing or martingale arguments. TD below handles dependence by conditioning on history. Least-squares TD appears after function approximation is defined.</p>
-<p>For a stationary scalar sequence \((Y_t)\) with finite second moments, expansion gives
-\[
-\operatorname{Var}\left(\frac1n\sum_{t=1}^nY_t\right)
-=\frac{\operatorname{Var}(Y_0)}n+
-\frac2{n^2}\sum_{k=1}^{n-1}(n-k)\operatorname{Cov}(Y_0,Y_k).
-\]
-Indeed, expand the variance as \(n^{-2}\sum_{i,j}\operatorname{Cov}(Y_i,Y_j)\): there are \(n\) diagonal pairs and \(2(n-k)\) ordered pairs at lag \(k\). Dropping the covariance terms requires a reason such as independence.</p>
-<div class="math-statement example" id="example-a-computable-stopping-decision" data-result-number="7.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-a-computable-stopping-decision" aria-label="Link to worked example 7.3">Worked example 7.3 (a computable stopping decision).</a></span>
-Let \(\gamma=1/2\), \(P_\pi=\begin{pmatrix}1/2&amp;1/2\\0&amp;1\end{pmatrix}\), \(r_\pi=(1,2)^\top\), and \(V_0=0\). Then
-\[
-V_1=(1,2)^\top,\quad V_2=(7/4,3)^\top,\quad
-T^\pi V_2=(35/16,7/2)^\top.
-\]
-The residual is \((7/16,1/2)^\top\), giving error certificate \(1\). The exact value \((8/3,4)^\top\) has error \(\max\{11/12,1\}=1\), so the certificate is attained.</p>
-</div>
-<h3 id="exercises">Exercises</h3>
-<ol class="note-exercises">
-<li id="exercise-7-1"><span id="exercise-6-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-7-1">Exercise 7.1.</a></strong> If rewards lie in \([0,1]\), improve the sampling constant.</p><details class="note-hint"><summary>Hint</summary><p>Use the length of the smaller interval containing each return in Hoeffding’s inequality.</p></details><details><summary>Solution</summary><p>Returns lie in \([0,B]\), an interval of length \(B\). Hoeffding gives \(B\sqrt{\log(2/\delta)/(2n)}\), half the previous radius. Truncation is unchanged.</p></details></li>
-<li id="exercise-7-2"><span id="exercise-6-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-7-2">Exercise 7.2.</a></strong> For \(\gamma=1/2,R_{\max}=1\), choose \(H,n\) making the stated bound at most \(0.1\) with confidence \(0.95\), allocating half to each error.</p><details class="note-hint"><summary>Hint</summary><p>Allocate the tolerance between the geometric truncation term and the sampling term, then solve each inequality.</p></details><details><summary>Solution</summary><p>Here \(B=2\). Require \(2(1/2)^H\le0.05\), so \(H=6\). Require \(2\sqrt{2\log40/n}\le0.05\), so \(n\ge3200\log40\); \(n=11805\) suffices.</p></details></li>
-<li id="exercise-7-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-7-3">Exercise 7.3.</a></strong> Can two simulations with identical first three rewards have different infinite returns?</p><details class="note-hint"><summary>Hint</summary><p>Change the fourth reward onward.</p></details><details><summary>Solution</summary><p>With discount \(0.8\), let both pay one for three steps. Let one stop and the other continue paying one. The difference is exactly \(2.56\). Observed agreement through the cutoff says nothing about the missing tail without assumptions.</p></details></li>
-<li id="exercise-7-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-7-4">Exercise 7.4.</a></strong> How many sweeps from zero give error at most \(0.05\) in this one-state example?</p><details class="note-hint"><summary>Hint</summary><p>Solve \(5(0.8)^k\le0.05\).</p></details><details><summary>Solution</summary><p>The missing tail after \(k\) sweeps is \(0.8^k/(1-0.8)=5(0.8)^k\). Requiring this to be at most \(0.05\) gives \(0.8^k\le0.01\). The logarithm of \(0.8\) is negative, so dividing reverses the inequality and gives \(k\ge\log(0.01)/\log(0.8)\approx20.64\). Stop after \(21\) sweeps.</p></details></li>
-</ol>
-<p class="rl-next">Once the continuation values are known, we can test alternative actions without solving a separate system for each one. <a href="/notes/reinforcement-learning/policy-iteration/">Policy iteration →</a></p>
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
-<p><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, <em>Reinforcement Learning: An Introduction</em>, second edition</a>, Chapters 4–5; <a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>, policy evaluation. Review the <a href="/notes/probability-theory/strong-law-of-large-numbers/">strong law</a> for independent-sample consistency.</p>
-</section>
-
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optimality and dynamic programming</title>
+<link rel="canonical" href="https://lihanqing1997.github.io/notes/reinforcement-learning/bellman-optimality-equations/">
+<script>
+(function () {
+  const sections = {
+  "theorem-evaluation-error": "/notes/reinforcement-learning/bellman-optimality-equations/#theorem-evaluation-error",
+  "proof-1": "/notes/reinforcement-learning/bellman-optimality-equations/#proof-theorem-evaluation-error",
+  "proposition-truncation-and-confidence": "/notes/reinforcement-learning/temporal-difference-learning/#proposition-truncation-and-confidence",
+  "proof-2": "/notes/reinforcement-learning/temporal-difference-learning/#proof-proposition-truncation-and-confidence",
+  "exercise-6-1": "/notes/reinforcement-learning/temporal-difference-learning/#exercise-6-3",
+  "exercise-7-1": "/notes/reinforcement-learning/temporal-difference-learning/#exercise-6-3",
+  "exercise-6-2": "/notes/reinforcement-learning/temporal-difference-learning/#exercise-6-4",
+  "exercise-7-2": "/notes/reinforcement-learning/temporal-difference-learning/#exercise-6-4",
+  "exercise-7-3": "/notes/reinforcement-learning/temporal-difference-learning/#monte-carlo",
+  "exercise-7-4": "/notes/reinforcement-learning/bellman-optimality-equations/#evaluation",
+  "lesson-1": "/notes/reinforcement-learning/bellman-optimality-equations/#evaluation",
+  "exact-and-iterative-evaluation": "/notes/reinforcement-learning/bellman-optimality-equations/#evaluation",
+  "monte-carlo-with-an-explicit-sampling-law": "/notes/reinforcement-learning/temporal-difference-learning/#monte-carlo",
+  "what-one-trajectory-changes": "/notes/reinforcement-learning/temporal-difference-learning/#td",
+  "example-a-computable-stopping-decision": "/notes/reinforcement-learning/bellman-optimality-equations/#evaluation",
+  "exercises": "/notes/reinforcement-learning/bellman-optimality-equations/#exercises",
+  "sources-and-further-reading": "/notes/reinforcement-learning/bellman-optimality-equations/#sources-and-further-reading"
+};
+  const key = location.hash.slice(1);
+  location.replace(Object.prototype.hasOwnProperty.call(sections,key) ? sections[key] : "/notes/reinforcement-learning/bellman-optimality-equations/#evaluation");
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/notes/reinforcement-learning/bellman-optimality-equations/#evaluation"></noscript>
+</head><body><p><a href="/notes/reinforcement-learning/bellman-optimality-equations/#evaluation">Optimality and dynamic programming</a></p></body></html>

@@ -2,237 +2,182 @@
 layout: note-index
 note_template: unified-v1
 ---
-<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
 <div class="note-index-page" data-lang="en">
 <h2><a href="/notes/reinforcement-learning/">Reinforcement learning</a></h2>
 {% include reinforcement-learning-main-figure.html %}
-<div class="rl-guide"><p>How much is a decision worth when it changes what happens next? Start with a robot choosing between a small parcel now and a larger one after charging. First calculate what the choice is worth when the success probability is known. Then hide that probability and let the robot learn from its shifts. Later chapters ask the same questions about choosing a route, a game move, or the next token in an answer.</p><nav><a href="/notes/reinforcement-learning/introduction/"><strong>Start reading →</strong></a><a href="/notes/reinforcement-learning/labs/">Six Python labs</a></nav>
-<p><strong>Core route</strong>　<a href="/notes/reinforcement-learning/introduction/">1–13</a> · <a href="/notes/reinforcement-learning/function-approximation/">15</a> · <a href="/notes/reinforcement-learning/deep-q-networks/">17</a> · <a href="/notes/reinforcement-learning/policy-gradient-theorem/">19–25</a> · <a href="/notes/reinforcement-learning/multi-armed-bandits/">27–37</a> · <a href="/notes/reinforcement-learning/research-directions-and-reading/">43</a></p><p><strong>Advanced route</strong>　Read all 43 chapters in order, including the proofs. Revisit the six labs to test the assumptions behind the results.</p>
-<details><summary>Notation and prerequisites</summary><p>In Chapter 1, read a shift in time order: observe the state, choose an action, then receive the next reward. The return adds up what follows that choice. Later chapters use conditional expectation to average over possible shifts, matrices to track many states at once, and gradients to adjust a policy. The convergence chapters link to the relevant probability notes.</p><span class="rl-path">\(\pi\) Policy</span> <span class="rl-path">\(S_t,A_t\) State and action</span> <span class="rl-path">\(R_{t+1}\) Next reward</span> <span class="rl-path">\(\gamma\) Discount</span> <span class="rl-path">\(G_t\) Return</span> <span class="rl-path">\(V^\pi\) State value</span> <span class="rl-path">\(Q^\pi\) Action value</span> <span class="rl-path">\(A^\pi\) Advantage</span> <span class="rl-path">\(d_\rho^\pi\) Normalized state–action occupancy</span></details></div>
-<section class="note-part" id="part-1"><h3>Foundations</h3>
+<nav class="rl-jump rl-index-links" aria-label="Reinforcement learning"><a href="#part-1">Chapters</a><a href="#topics">Advanced topics</a><a href="#appendices">Appendices</a><a href="labs/">Six Python labs</a><a href="./research-directions-and-reading/">Research and projects</a></nav>
+<section class="note-part" id="part-1"><h3>I. Mathematical foundations</h3>
 <ol class="note-links" start="1">
-<li><a href="/notes/reinforcement-learning/introduction/">Introduction to reinforcement learning</a></li>
 <li><a href="/notes/reinforcement-learning/markov-decision-processes/">Markov decision processes</a></li>
-<li><a href="/notes/reinforcement-learning/policies-and-value-functions/">Policies and value functions</a></li>
-<li><a href="/notes/reinforcement-learning/bellman-expectation-equations/">Bellman expectation equations</a></li>
-<li><a href="/notes/reinforcement-learning/contraction-and-fixed-points/">Contraction and fixed points</a></li>
-<li><a href="/notes/reinforcement-learning/bellman-optimality-equations/">Bellman optimality equations</a></li>
+<li><a href="/notes/reinforcement-learning/bellman-optimality-equations/">Optimality and dynamic programming</a></li>
+<li><a href="/notes/reinforcement-learning/occupancy-measures-and-duality/">Occupancy measures and duality</a></li>
 </ol></section>
-<section class="note-part" id="part-7"><h3>Dynamic programming</h3>
-<ol class="note-links" start="7">
-<li><a href="/notes/reinforcement-learning/policy-evaluation/">Policy evaluation</a></li>
-<li><a href="/notes/reinforcement-learning/policy-iteration/">Policy iteration</a></li>
-<li><a href="/notes/reinforcement-learning/value-iteration/">Value iteration</a></li>
-</ol></section>
-<section class="note-part" id="part-10"><h3>Model-free learning</h3>
-<ol class="note-links" start="10">
-<li><a href="/notes/reinforcement-learning/monte-carlo-methods/">Monte Carlo methods</a></li>
-<li><a href="/notes/reinforcement-learning/temporal-difference-learning/">Temporal-difference learning</a></li>
-<li><a href="/notes/reinforcement-learning/q-learning/">SARSA, Q-learning and Double Q-learning</a></li>
-<li><a href="/notes/reinforcement-learning/eligibility-traces-and-td-lambda/">Multi-step learning, eligibility traces and TD(λ)</a></li>
-<li><a href="/notes/reinforcement-learning/stochastic-approximation/">Stochastic approximation</a></li>
-</ol></section>
-<section class="note-part" id="part-15"><h3>Function approximation and deep RL</h3>
-<ol class="note-links" start="15">
+<span class="rl-anchor" id="part-7"></span>
+<section class="note-part" id="part-4"><h3>II. Statistical foundations</h3>
+<ol class="note-links" start="4">
+<li><a href="/notes/reinforcement-learning/sampling-models/">Sampling models and sample complexity</a></li>
+<li><a href="/notes/reinforcement-learning/model-based-reinforcement-learning/">Model-based estimation</a></li>
+<li><a href="/notes/reinforcement-learning/temporal-difference-learning/">Monte Carlo and temporal-difference learning</a></li>
+<li><a href="/notes/reinforcement-learning/q-learning/">Model-free control</a></li>
 <li><a href="/notes/reinforcement-learning/function-approximation/">Function approximation</a></li>
-<li><a href="/notes/reinforcement-learning/approximate-dynamic-programming/">Approximate dynamic programming</a></li>
-<li><a href="/notes/reinforcement-learning/deep-q-networks/">Deep Q-networks</a></li>
-<li><a href="/notes/reinforcement-learning/deep-value-methods/">Beyond DQN: selection, replay and return distributions</a></li>
-</ol></section>
-<section class="note-part" id="part-19"><h3>Policy optimization</h3>
-<ol class="note-links" start="19">
-<li><a href="/notes/reinforcement-learning/policy-gradient-theorem/">Policy gradient theorem</a></li>
-<li><a href="/notes/reinforcement-learning/reinforce/">REINFORCE and Monte Carlo policy gradients</a></li>
-<li><a href="/notes/reinforcement-learning/baselines-and-variance-reduction/">Baselines and variance reduction</a></li>
-<li><a href="/notes/reinforcement-learning/actor-critic-methods/">Actor-critic methods</a></li>
-<li><a href="/notes/reinforcement-learning/generalized-advantage-estimation/">Generalized advantage estimation</a></li>
-<li><a href="/notes/reinforcement-learning/trust-regions-and-ppo/">Natural gradients, TRPO and PPO</a></li>
-<li><a href="/notes/reinforcement-learning/entropy-regularized-reinforcement-learning/">Entropy-regularized reinforcement learning</a></li>
-<li><a href="/notes/reinforcement-learning/continuous-control/">Continuous control with DDPG, TD3 and SAC</a></li>
-</ol></section>
-<section class="note-part" id="part-27"><h3>Exploration and statistical learning</h3>
-<ol class="note-links" start="27">
-<li><a href="/notes/reinforcement-learning/multi-armed-bandits/">Multi-armed bandits</a></li>
-<li><a href="/notes/reinforcement-learning/contextual-bandits/">Contextual bandits</a></li>
-<li><a href="/notes/reinforcement-learning/exploration-and-regret/">Exploration, regret and sample complexity</a></li>
-<li><a href="/notes/reinforcement-learning/off-policy-evaluation/">Off-policy evaluation</a></li>
 <li><a href="/notes/reinforcement-learning/offline-reinforcement-learning/">Offline reinforcement learning</a></li>
 </ol></section>
-<section class="note-part" id="part-32"><h3>Demonstrations and preferences</h3>
-<ol class="note-links" start="32">
-<li><a href="/notes/reinforcement-learning/imitation-learning/">Imitation learning and DAgger</a></li>
-<li><a href="/notes/reinforcement-learning/reward-modeling/">Inverse reinforcement learning and reward modeling</a></li>
-<li><a href="/notes/reinforcement-learning/rlhf/">Reinforcement learning from human feedback</a></li>
-<li><a href="/notes/reinforcement-learning/dpo-and-grpo/">DPO, GRPO and verifiable rewards</a></li>
+<span class="rl-anchor" id="part-27"></span>
+<section class="note-part" id="part-10"><h3>III. Exploration and generalization</h3>
+<ol class="note-links" start="10">
+<li><a href="/notes/reinforcement-learning/multi-armed-bandits/">Multi-armed and linear bandits</a></li>
+<li><a href="/notes/reinforcement-learning/exploration-and-regret/">Exploration in tabular MDPs</a></li>
+<li><a href="/notes/reinforcement-learning/linear-mdps/">Linear Markov decision processes</a></li>
+<li><a href="/notes/reinforcement-learning/general-function-approximation/">General function approximation and Bellman rank</a></li>
 </ol></section>
-<section class="note-part" id="part-36"><h3>Planning and advanced control</h3>
-<ol class="note-links" start="36">
-<li><a href="/notes/reinforcement-learning/model-based-reinforcement-learning/">Model-based reinforcement learning</a></li>
-<li><a href="/notes/reinforcement-learning/monte-carlo-tree-search/">Monte Carlo tree search and AlphaZero</a></li>
-<li><a href="/notes/reinforcement-learning/partially-observable-problems/">Partially observable problems</a></li>
-<li><a href="/notes/reinforcement-learning/linear-quadratic-control/">Linear-quadratic control and continuous actions</a></li>
-<li><a href="/notes/reinforcement-learning/constrained-risk-sensitive-control/">Constrained and risk-sensitive control</a></li>
-<li><a href="/notes/reinforcement-learning/average-reward-ergodic-control/">Average reward and ergodic control</a></li>
+<span class="rl-anchor" id="part-19"></span>
+<section class="note-part" id="part-14"><h3>IV. Policy optimization</h3>
+<ol class="note-links" start="14">
+<li><a href="/notes/reinforcement-learning/policy-gradient-theorem/">Policy gradient methods</a></li>
+<li><a href="/notes/reinforcement-learning/actor-critic-methods/">Actor–critic methods</a></li>
+<li><a href="/notes/reinforcement-learning/policy-gradient-convergence/">Global convergence and natural gradients</a></li>
+<li><a href="/notes/reinforcement-learning/trust-regions-and-ppo/">Regularized and constrained policy optimization</a></li>
 </ol></section>
-<section class="note-part" id="part-42"><h3>Multi-agent learning and research</h3>
-<ol class="note-links" start="42">
-<li><a href="/notes/reinforcement-learning/stochastic-games-multi-agent-learning/">Stochastic games and multi-agent learning</a></li>
-<li><a href="/notes/reinforcement-learning/research-directions-and-reading/">Alignment, evaluation and research directions</a></li>
+<span class="rl-anchor" id="part-15"></span>
+<span class="rl-anchor" id="part-32"></span>
+<section class="note-part" id="part-18"><h3>V. Modern reinforcement learning</h3>
+<ol class="note-links" start="18">
+<li><a href="/notes/reinforcement-learning/deep-q-networks/">Deep reinforcement learning</a></li>
+<li><a href="/notes/reinforcement-learning/imitation-learning/">Imitation and preference learning</a></li>
+<li><a href="/notes/reinforcement-learning/rlhf/">Reinforcement learning for language models</a></li>
 </ol></section>
-</div>
-
+<span class="rl-anchor" id="part-36"></span>
+<span class="rl-anchor" id="part-42"></span>
+<section class="note-part" id="topics"><h3>Advanced topics</h3>
+<ul class="note-links rl-supplements">
+<li><span>T1.</span> <a href="./monte-carlo-tree-search/">Monte Carlo tree search and self-play</a></li>
+<li><span>T2.</span> <a href="./partially-observable-problems/">Partial observability and belief states</a></li>
+<li><span>T3.</span> <a href="./linear-quadratic-control/">Linear–quadratic control</a></li>
+<li><span>T4.</span> <a href="./constrained-risk-sensitive-control/">Constraints, risk and robust control</a></li>
+<li><span>T5.</span> <a href="./average-reward-ergodic-control/">Average reward and ergodic control</a></li>
+<li><span>T6.</span> <a href="./stochastic-games-multi-agent-learning/">Stochastic games and multi-agent learning</a></li>
+</ul></section>
+<section class="note-part" id="appendices"><h3>Mathematical appendices</h3>
+<ul class="note-links rl-supplements">
+<li><span>A.</span> <a href="./concentration-inequalities/">Concentration inequalities and martingales</a></li>
+<li><span>B.</span> <a href="./stochastic-approximation/">Stochastic approximation</a></li>
+<li><span>C.</span> <a href="./convex-optimization-and-duality/">Convex optimization and duality</a></li>
+<li><span>D.</span> <a href="./information-theoretic-lower-bounds/">Information-theoretic lower bounds</a></li>
+<li><span>E.</span> <a href="./matrix-analysis-and-fixed-points/">Matrix analysis and fixed points</a></li>
+</ul></section>
+<div class="rl-reading"><a href="./research-directions-and-reading/">Research directions and reading</a><p>Primary text · <a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade &amp; Sun, <em>Reinforcement Learning: Theory and Algorithms</em></a> (2026).</p></div></div>
 <div class="note-index-page" data-lang="fr">
 <h2><a href="/notes/reinforcement-learning/">Apprentissage par renforcement</a></h2>
 {% include reinforcement-learning-main-figure.html %}
-<div class="rl-guide"><p>Comment évaluer une décision qui modifie les possibilités futures ? Un robot peut livrer un petit colis maintenant ou se recharger pour tenter une livraison plus rentable. Calculez d’abord la valeur de chaque choix quand la probabilité de réussite est connue. Puis cherchez comment le robot peut l’estimer au fil des livraisons. Vous retrouverez ces questions dans les modèles de langue et la recherche arborescente. Les chapitres sont en anglais.</p><nav><a href="/notes/reinforcement-learning/introduction/"><strong>Commencer →</strong></a><a href="/notes/reinforcement-learning/labs/">Six travaux pratiques en Python</a></nav>
-<p><strong>Parcours essentiel</strong>　<a href="/notes/reinforcement-learning/introduction/">1–13</a> · <a href="/notes/reinforcement-learning/function-approximation/">15</a> · <a href="/notes/reinforcement-learning/deep-q-networks/">17</a> · <a href="/notes/reinforcement-learning/policy-gradient-theorem/">19–25</a> · <a href="/notes/reinforcement-learning/multi-armed-bandits/">27–37</a> · <a href="/notes/reinforcement-learning/research-directions-and-reading/">43</a></p><p><strong>Parcours approfondi</strong>　Lisez les 43 chapitres dans l’ordre, preuves comprises. Reprenez les six travaux pratiques pour étudier les hypothèses.</p>
-<details><summary>Notations et prérequis</summary><p>Revoir l’espérance conditionnelle, l’algèbre linéaire et les gradients. Les chapitres sur la convergence renvoient aux notes de probabilités.</p><span class="rl-path">\(\pi\) Politique</span> <span class="rl-path">\(S_t,A_t\) État et action</span> <span class="rl-path">\(R_{t+1}\) Récompense suivante</span> <span class="rl-path">\(\gamma\) Actualisation</span> <span class="rl-path">\(G_t\) Rendement</span> <span class="rl-path">\(V^\pi\) Valeur d’état</span> <span class="rl-path">\(Q^\pi\) Valeur d’action</span> <span class="rl-path">\(A^\pi\) Avantage</span> <span class="rl-path">\(d_\rho^\pi\) Occupation normalisée des couples état-action</span></details></div>
-<section class="note-part" id="fr-part-1"><h3>Fondements</h3>
+<nav class="rl-jump rl-index-links" aria-label="Apprentissage par renforcement"><a href="#fr-part-1">Chapitres</a><a href="#fr-topics">Sujets avancés</a><a href="#fr-appendices">Annexes</a><a href="labs/">Six travaux pratiques Python</a><a href="./research-directions-and-reading/">Recherche et projets</a></nav>
+<section class="note-part" id="fr-part-1"><h3>I. Fondements mathématiques</h3>
 <ol class="note-links" start="1">
-<li><a href="/notes/reinforcement-learning/introduction/">Introduction à l’apprentissage par renforcement</a></li>
 <li><a href="/notes/reinforcement-learning/markov-decision-processes/">Processus de décision markoviens</a></li>
-<li><a href="/notes/reinforcement-learning/policies-and-value-functions/">Politiques et fonctions de valeur</a></li>
-<li><a href="/notes/reinforcement-learning/bellman-expectation-equations/">Équations d’espérance de Bellman</a></li>
-<li><a href="/notes/reinforcement-learning/contraction-and-fixed-points/">Contraction et points fixes</a></li>
-<li><a href="/notes/reinforcement-learning/bellman-optimality-equations/">Équations d’optimalité de Bellman</a></li>
+<li><a href="/notes/reinforcement-learning/bellman-optimality-equations/">Optimalité et programmation dynamique</a></li>
+<li><a href="/notes/reinforcement-learning/occupancy-measures-and-duality/">Mesures d’occupation et dualité</a></li>
 </ol></section>
-<section class="note-part" id="fr-part-7"><h3>Programmation dynamique</h3>
-<ol class="note-links" start="7">
-<li><a href="/notes/reinforcement-learning/policy-evaluation/">Évaluation de politique</a></li>
-<li><a href="/notes/reinforcement-learning/policy-iteration/">Itération de politique</a></li>
-<li><a href="/notes/reinforcement-learning/value-iteration/">Itération de valeur</a></li>
-</ol></section>
-<section class="note-part" id="fr-part-10"><h3>Apprentissage sans modèle</h3>
-<ol class="note-links" start="10">
-<li><a href="/notes/reinforcement-learning/monte-carlo-methods/">Méthodes de Monte-Carlo</a></li>
-<li><a href="/notes/reinforcement-learning/temporal-difference-learning/">Apprentissage par différence temporelle</a></li>
-<li><a href="/notes/reinforcement-learning/q-learning/">SARSA, Q-apprentissage et double Q-apprentissage</a></li>
-<li><a href="/notes/reinforcement-learning/eligibility-traces-and-td-lambda/">Apprentissage à plusieurs pas, traces et TD(λ)</a></li>
-<li><a href="/notes/reinforcement-learning/stochastic-approximation/">Approximation stochastique</a></li>
-</ol></section>
-<section class="note-part" id="fr-part-15"><h3>Approximation fonctionnelle et apprentissage profond</h3>
-<ol class="note-links" start="15">
-<li><a href="/notes/reinforcement-learning/function-approximation/">Approximation fonctionnelle</a></li>
-<li><a href="/notes/reinforcement-learning/approximate-dynamic-programming/">Programmation dynamique approchée</a></li>
-<li><a href="/notes/reinforcement-learning/deep-q-networks/">Réseaux Q profonds</a></li>
-<li><a href="/notes/reinforcement-learning/deep-value-methods/">Au-delà de DQN : sélection, rejeu et lois des rendements</a></li>
-</ol></section>
-<section class="note-part" id="fr-part-19"><h3>Optimisation des politiques</h3>
-<ol class="note-links" start="19">
-<li><a href="/notes/reinforcement-learning/policy-gradient-theorem/">Théorème du gradient de politique</a></li>
-<li><a href="/notes/reinforcement-learning/reinforce/">REINFORCE et gradients de politique par Monte-Carlo</a></li>
-<li><a href="/notes/reinforcement-learning/baselines-and-variance-reduction/">Références et réduction de variance</a></li>
-<li><a href="/notes/reinforcement-learning/actor-critic-methods/">Méthodes acteur-critique</a></li>
-<li><a href="/notes/reinforcement-learning/generalized-advantage-estimation/">Estimation généralisée de l’avantage</a></li>
-<li><a href="/notes/reinforcement-learning/trust-regions-and-ppo/">Gradient naturel, TRPO et PPO</a></li>
-<li><a href="/notes/reinforcement-learning/entropy-regularized-reinforcement-learning/">Apprentissage par renforcement régularisé par entropie</a></li>
-<li><a href="/notes/reinforcement-learning/continuous-control/">Contrôle continu avec DDPG, TD3 et SAC</a></li>
-</ol></section>
-<section class="note-part" id="fr-part-27"><h3>Exploration et apprentissage statistique</h3>
-<ol class="note-links" start="27">
-<li><a href="/notes/reinforcement-learning/multi-armed-bandits/">Bandits manchots</a></li>
-<li><a href="/notes/reinforcement-learning/contextual-bandits/">Bandits contextuels</a></li>
-<li><a href="/notes/reinforcement-learning/exploration-and-regret/">Exploration, regret et complexité en échantillons</a></li>
-<li><a href="/notes/reinforcement-learning/off-policy-evaluation/">Évaluation hors politique</a></li>
+<section class="note-part" id="fr-part-4"><h3>II. Fondements statistiques</h3>
+<ol class="note-links" start="4">
+<li><a href="/notes/reinforcement-learning/sampling-models/">Modèles d’échantillonnage et complexité en échantillons</a></li>
+<li><a href="/notes/reinforcement-learning/model-based-reinforcement-learning/">Estimation fondée sur un modèle</a></li>
+<li><a href="/notes/reinforcement-learning/temporal-difference-learning/">Méthodes de Monte-Carlo et différences temporelles</a></li>
+<li><a href="/notes/reinforcement-learning/q-learning/">Contrôle sans modèle</a></li>
+<li><a href="/notes/reinforcement-learning/function-approximation/">Approximation de fonctions</a></li>
 <li><a href="/notes/reinforcement-learning/offline-reinforcement-learning/">Apprentissage par renforcement hors ligne</a></li>
 </ol></section>
-<section class="note-part" id="fr-part-32"><h3>Démonstrations et préférences</h3>
-<ol class="note-links" start="32">
-<li><a href="/notes/reinforcement-learning/imitation-learning/">Apprentissage par imitation et DAgger</a></li>
-<li><a href="/notes/reinforcement-learning/reward-modeling/">Apprentissage par renforcement inverse et modélisation des récompenses</a></li>
-<li><a href="/notes/reinforcement-learning/rlhf/">Apprentissage par renforcement à partir de retours humains</a></li>
-<li><a href="/notes/reinforcement-learning/dpo-and-grpo/">DPO, GRPO et récompenses vérifiables</a></li>
+<section class="note-part" id="fr-part-10"><h3>III. Exploration et généralisation</h3>
+<ol class="note-links" start="10">
+<li><a href="/notes/reinforcement-learning/multi-armed-bandits/">Bandits à plusieurs bras et bandits linéaires</a></li>
+<li><a href="/notes/reinforcement-learning/exploration-and-regret/">Exploration dans les processus de décision tabulaires</a></li>
+<li><a href="/notes/reinforcement-learning/linear-mdps/">Processus de décision markoviens linéaires</a></li>
+<li><a href="/notes/reinforcement-learning/general-function-approximation/">Approximation générale et rang de Bellman</a></li>
 </ol></section>
-<section class="note-part" id="fr-part-36"><h3>Planification et contrôle avancé</h3>
-<ol class="note-links" start="36">
-<li><a href="/notes/reinforcement-learning/model-based-reinforcement-learning/">Apprentissage par renforcement fondé sur un modèle</a></li>
-<li><a href="/notes/reinforcement-learning/monte-carlo-tree-search/">Recherche arborescente de Monte-Carlo et AlphaZero</a></li>
-<li><a href="/notes/reinforcement-learning/partially-observable-problems/">Problèmes partiellement observables</a></li>
-<li><a href="/notes/reinforcement-learning/linear-quadratic-control/">Contrôle linéaire-quadratique et actions continues</a></li>
-<li><a href="/notes/reinforcement-learning/constrained-risk-sensitive-control/">Contrôle contraint et sensible au risque</a></li>
-<li><a href="/notes/reinforcement-learning/average-reward-ergodic-control/">Récompense moyenne et contrôle ergodique</a></li>
+<section class="note-part" id="fr-part-14"><h3>IV. Optimisation de politiques</h3>
+<ol class="note-links" start="14">
+<li><a href="/notes/reinforcement-learning/policy-gradient-theorem/">Méthodes du gradient de politique</a></li>
+<li><a href="/notes/reinforcement-learning/actor-critic-methods/">Méthodes acteur-critique</a></li>
+<li><a href="/notes/reinforcement-learning/policy-gradient-convergence/">Convergence globale et gradients naturels</a></li>
+<li><a href="/notes/reinforcement-learning/trust-regions-and-ppo/">Optimisation de politiques avec régularisation et contraintes</a></li>
 </ol></section>
-<section class="note-part" id="fr-part-42"><h3>Apprentissage multi-agent et recherche</h3>
-<ol class="note-links" start="42">
-<li><a href="/notes/reinforcement-learning/stochastic-games-multi-agent-learning/">Jeux stochastiques et apprentissage multi-agent</a></li>
-<li><a href="/notes/reinforcement-learning/research-directions-and-reading/">Alignement, évaluation et pistes de recherche</a></li>
+<section class="note-part" id="fr-part-18"><h3>V. Apprentissage par renforcement moderne</h3>
+<ol class="note-links" start="18">
+<li><a href="/notes/reinforcement-learning/deep-q-networks/">Apprentissage par renforcement profond</a></li>
+<li><a href="/notes/reinforcement-learning/imitation-learning/">Apprentissage par imitation et par préférences</a></li>
+<li><a href="/notes/reinforcement-learning/rlhf/">Apprentissage par renforcement pour les modèles de langue</a></li>
 </ol></section>
-</div>
-
+<section class="note-part" id="fr-topics"><h3>Sujets avancés</h3>
+<ul class="note-links rl-supplements">
+<li><span>T1.</span> <a href="./monte-carlo-tree-search/">Recherche arborescente de Monte-Carlo et autojeu</a></li>
+<li><span>T2.</span> <a href="./partially-observable-problems/">Observabilité partielle et états de croyance</a></li>
+<li><span>T3.</span> <a href="./linear-quadratic-control/">Commande linéaire-quadratique</a></li>
+<li><span>T4.</span> <a href="./constrained-risk-sensitive-control/">Contraintes, risque et commande robuste</a></li>
+<li><span>T5.</span> <a href="./average-reward-ergodic-control/">Récompense moyenne et contrôle ergodique</a></li>
+<li><span>T6.</span> <a href="./stochastic-games-multi-agent-learning/">Jeux stochastiques et apprentissage multi-agents</a></li>
+</ul></section>
+<section class="note-part" id="fr-appendices"><h3>Annexes mathématiques</h3>
+<ul class="note-links rl-supplements">
+<li><span>A.</span> <a href="./concentration-inequalities/">Inégalités de concentration et martingales</a></li>
+<li><span>B.</span> <a href="./stochastic-approximation/">Approximation stochastique</a></li>
+<li><span>C.</span> <a href="./convex-optimization-and-duality/">Optimisation convexe et dualité</a></li>
+<li><span>D.</span> <a href="./information-theoretic-lower-bounds/">Bornes inférieures informationnelles</a></li>
+<li><span>E.</span> <a href="./matrix-analysis-and-fixed-points/">Analyse matricielle et points fixes</a></li>
+</ul></section>
+<div class="rl-reading"><a href="./research-directions-and-reading/">Pistes de recherche et lectures</a><p>Texte de référence · <a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade &amp; Sun, <em>Reinforcement Learning: Theory and Algorithms</em></a> (2026).</p></div></div>
 <div class="note-index-page" data-lang="zh">
 <h2><a href="/notes/reinforcement-learning/">强化学习</a></h2>
 {% include reinforcement-learning-main-figure.html %}
-<div class="rl-guide"><p>当一个决定会改变未来的选择时，如何衡量它的价值？机器人可以立刻配送一个小包裹，也可以先充电，再尝试配送报酬更高的大包裹。先在成功概率已知时算出两种选择的价值，再看机器人如何从一次次配送中学习。后面的章节把同样的问题用于语言模型和树搜索。章节正文为英文。</p><nav><a href="/notes/reinforcement-learning/introduction/"><strong>开始阅读 →</strong></a><a href="/notes/reinforcement-learning/labs/">六个 Python 实验</a></nav>
-<p><strong>核心路线</strong>　<a href="/notes/reinforcement-learning/introduction/">1–13</a> · <a href="/notes/reinforcement-learning/function-approximation/">15</a> · <a href="/notes/reinforcement-learning/deep-q-networks/">17</a> · <a href="/notes/reinforcement-learning/policy-gradient-theorem/">19–25</a> · <a href="/notes/reinforcement-learning/multi-armed-bandits/">27–37</a> · <a href="/notes/reinforcement-learning/research-directions-and-reading/">43</a></p><p><strong>进阶路线</strong>　按顺序阅读全部 43 章及其证明，通过六个实验检验理论假设。</p>
-<details><summary>记号与预备知识</summary><p>建议先复习条件期望、线性代数和梯度。收敛性章节附有概率论笔记的链接。</p><span class="rl-path">\(\pi\) 策略</span> <span class="rl-path">\(S_t,A_t\) 状态与动作</span> <span class="rl-path">\(R_{t+1}\) 下一步奖励</span> <span class="rl-path">\(\gamma\) 折扣因子</span> <span class="rl-path">\(G_t\) 回报</span> <span class="rl-path">\(V^\pi\) 状态价值</span> <span class="rl-path">\(Q^\pi\) 动作价值</span> <span class="rl-path">\(A^\pi\) 优势</span> <span class="rl-path">\(d_\rho^\pi\) 归一化状态动作占用分布</span></details></div>
-<section class="note-part" id="zh-part-1"><h3>强化学习基础</h3>
+<nav class="rl-jump rl-index-links" aria-label="强化学习"><a href="#zh-part-1">章节</a><a href="#zh-topics">进阶专题</a><a href="#zh-appendices">附录</a><a href="labs/">六个 Python 实验</a><a href="./research-directions-and-reading/">研究与课题</a></nav>
+<section class="note-part" id="zh-part-1"><h3>I. 数学基础</h3>
 <ol class="note-links" start="1">
-<li><a href="/notes/reinforcement-learning/introduction/">强化学习导论</a></li>
 <li><a href="/notes/reinforcement-learning/markov-decision-processes/">马尔可夫决策过程</a></li>
-<li><a href="/notes/reinforcement-learning/policies-and-value-functions/">策略与价值函数</a></li>
-<li><a href="/notes/reinforcement-learning/bellman-expectation-equations/">贝尔曼期望方程</a></li>
-<li><a href="/notes/reinforcement-learning/contraction-and-fixed-points/">压缩映射与不动点</a></li>
-<li><a href="/notes/reinforcement-learning/bellman-optimality-equations/">贝尔曼最优方程</a></li>
+<li><a href="/notes/reinforcement-learning/bellman-optimality-equations/">最优性与动态规划</a></li>
+<li><a href="/notes/reinforcement-learning/occupancy-measures-and-duality/">占用测度与对偶性</a></li>
 </ol></section>
-<section class="note-part" id="zh-part-7"><h3>动态规划</h3>
-<ol class="note-links" start="7">
-<li><a href="/notes/reinforcement-learning/policy-evaluation/">策略评估</a></li>
-<li><a href="/notes/reinforcement-learning/policy-iteration/">策略迭代</a></li>
-<li><a href="/notes/reinforcement-learning/value-iteration/">价值迭代</a></li>
-</ol></section>
-<section class="note-part" id="zh-part-10"><h3>无模型学习</h3>
-<ol class="note-links" start="10">
-<li><a href="/notes/reinforcement-learning/monte-carlo-methods/">蒙特卡洛方法</a></li>
-<li><a href="/notes/reinforcement-learning/temporal-difference-learning/">时序差分学习</a></li>
-<li><a href="/notes/reinforcement-learning/q-learning/">SARSA、Q 学习与双 Q 学习</a></li>
-<li><a href="/notes/reinforcement-learning/eligibility-traces-and-td-lambda/">多步学习、资格迹与 TD(λ)</a></li>
-<li><a href="/notes/reinforcement-learning/stochastic-approximation/">随机逼近</a></li>
-</ol></section>
-<section class="note-part" id="zh-part-15"><h3>函数逼近与深度强化学习</h3>
-<ol class="note-links" start="15">
+<section class="note-part" id="zh-part-4"><h3>II. 统计基础</h3>
+<ol class="note-links" start="4">
+<li><a href="/notes/reinforcement-learning/sampling-models/">采样模型与样本复杂度</a></li>
+<li><a href="/notes/reinforcement-learning/model-based-reinforcement-learning/">基于模型的估计</a></li>
+<li><a href="/notes/reinforcement-learning/temporal-difference-learning/">蒙特卡洛与时序差分学习</a></li>
+<li><a href="/notes/reinforcement-learning/q-learning/">无模型控制</a></li>
 <li><a href="/notes/reinforcement-learning/function-approximation/">函数逼近</a></li>
-<li><a href="/notes/reinforcement-learning/approximate-dynamic-programming/">近似动态规划</a></li>
-<li><a href="/notes/reinforcement-learning/deep-q-networks/">深度 Q 网络</a></li>
-<li><a href="/notes/reinforcement-learning/deep-value-methods/">超越 DQN：选择、回放与回报分布</a></li>
-</ol></section>
-<section class="note-part" id="zh-part-19"><h3>策略优化</h3>
-<ol class="note-links" start="19">
-<li><a href="/notes/reinforcement-learning/policy-gradient-theorem/">策略梯度定理</a></li>
-<li><a href="/notes/reinforcement-learning/reinforce/">REINFORCE 与蒙特卡洛策略梯度</a></li>
-<li><a href="/notes/reinforcement-learning/baselines-and-variance-reduction/">基线与方差缩减</a></li>
-<li><a href="/notes/reinforcement-learning/actor-critic-methods/">演员-评论家方法</a></li>
-<li><a href="/notes/reinforcement-learning/generalized-advantage-estimation/">广义优势估计</a></li>
-<li><a href="/notes/reinforcement-learning/trust-regions-and-ppo/">自然梯度、TRPO 与 PPO</a></li>
-<li><a href="/notes/reinforcement-learning/entropy-regularized-reinforcement-learning/">熵正则化强化学习</a></li>
-<li><a href="/notes/reinforcement-learning/continuous-control/">连续控制：DDPG、TD3 与 SAC</a></li>
-</ol></section>
-<section class="note-part" id="zh-part-27"><h3>探索与统计学习</h3>
-<ol class="note-links" start="27">
-<li><a href="/notes/reinforcement-learning/multi-armed-bandits/">多臂老虎机</a></li>
-<li><a href="/notes/reinforcement-learning/contextual-bandits/">上下文老虎机</a></li>
-<li><a href="/notes/reinforcement-learning/exploration-and-regret/">探索、遗憾与样本复杂度</a></li>
-<li><a href="/notes/reinforcement-learning/off-policy-evaluation/">离策略评估</a></li>
 <li><a href="/notes/reinforcement-learning/offline-reinforcement-learning/">离线强化学习</a></li>
 </ol></section>
-<section class="note-part" id="zh-part-32"><h3>示范与偏好学习</h3>
-<ol class="note-links" start="32">
-<li><a href="/notes/reinforcement-learning/imitation-learning/">模仿学习与 DAgger</a></li>
-<li><a href="/notes/reinforcement-learning/reward-modeling/">逆强化学习与奖励建模</a></li>
-<li><a href="/notes/reinforcement-learning/rlhf/">基于人类反馈的强化学习</a></li>
-<li><a href="/notes/reinforcement-learning/dpo-and-grpo/">DPO、GRPO 与可验证奖励</a></li>
+<section class="note-part" id="zh-part-10"><h3>III. 探索与泛化</h3>
+<ol class="note-links" start="10">
+<li><a href="/notes/reinforcement-learning/multi-armed-bandits/">多臂老虎机与线性老虎机</a></li>
+<li><a href="/notes/reinforcement-learning/exploration-and-regret/">表格型马尔可夫决策过程中的探索</a></li>
+<li><a href="/notes/reinforcement-learning/linear-mdps/">线性马尔可夫决策过程</a></li>
+<li><a href="/notes/reinforcement-learning/general-function-approximation/">一般函数逼近与贝尔曼秩</a></li>
 </ol></section>
-<section class="note-part" id="zh-part-36"><h3>规划与高级控制</h3>
-<ol class="note-links" start="36">
-<li><a href="/notes/reinforcement-learning/model-based-reinforcement-learning/">基于模型的强化学习</a></li>
-<li><a href="/notes/reinforcement-learning/monte-carlo-tree-search/">蒙特卡洛树搜索与 AlphaZero</a></li>
-<li><a href="/notes/reinforcement-learning/partially-observable-problems/">部分可观测问题</a></li>
-<li><a href="/notes/reinforcement-learning/linear-quadratic-control/">线性二次控制与连续动作</a></li>
-<li><a href="/notes/reinforcement-learning/constrained-risk-sensitive-control/">约束与风险敏感控制</a></li>
-<li><a href="/notes/reinforcement-learning/average-reward-ergodic-control/">平均奖励与遍历控制</a></li>
+<section class="note-part" id="zh-part-14"><h3>IV. 策略优化</h3>
+<ol class="note-links" start="14">
+<li><a href="/notes/reinforcement-learning/policy-gradient-theorem/">策略梯度方法</a></li>
+<li><a href="/notes/reinforcement-learning/actor-critic-methods/">演员–评论家方法</a></li>
+<li><a href="/notes/reinforcement-learning/policy-gradient-convergence/">全局收敛性与自然梯度</a></li>
+<li><a href="/notes/reinforcement-learning/trust-regions-and-ppo/">正则化与约束策略优化</a></li>
 </ol></section>
-<section class="note-part" id="zh-part-42"><h3>多智能体学习与研究</h3>
-<ol class="note-links" start="42">
-<li><a href="/notes/reinforcement-learning/stochastic-games-multi-agent-learning/">随机博弈与多智能体学习</a></li>
-<li><a href="/notes/reinforcement-learning/research-directions-and-reading/">对齐、评估与研究方向</a></li>
+<section class="note-part" id="zh-part-18"><h3>V. 现代强化学习</h3>
+<ol class="note-links" start="18">
+<li><a href="/notes/reinforcement-learning/deep-q-networks/">深度强化学习</a></li>
+<li><a href="/notes/reinforcement-learning/imitation-learning/">模仿学习与偏好学习</a></li>
+<li><a href="/notes/reinforcement-learning/rlhf/">语言模型的强化学习</a></li>
 </ol></section>
-</div>
+<section class="note-part" id="zh-topics"><h3>进阶专题</h3>
+<ul class="note-links rl-supplements">
+<li><span>T1.</span> <a href="./monte-carlo-tree-search/">蒙特卡洛树搜索与自我对弈</a></li>
+<li><span>T2.</span> <a href="./partially-observable-problems/">部分可观测性与信念状态</a></li>
+<li><span>T3.</span> <a href="./linear-quadratic-control/">线性二次控制</a></li>
+<li><span>T4.</span> <a href="./constrained-risk-sensitive-control/">约束、风险与鲁棒控制</a></li>
+<li><span>T5.</span> <a href="./average-reward-ergodic-control/">平均奖励与遍历控制</a></li>
+<li><span>T6.</span> <a href="./stochastic-games-multi-agent-learning/">随机博弈与多智能体学习</a></li>
+</ul></section>
+<section class="note-part" id="zh-appendices"><h3>数学附录</h3>
+<ul class="note-links rl-supplements">
+<li><span>A.</span> <a href="./concentration-inequalities/">集中不等式与鞅</a></li>
+<li><span>B.</span> <a href="./stochastic-approximation/">随机逼近</a></li>
+<li><span>C.</span> <a href="./convex-optimization-and-duality/">凸优化与对偶性</a></li>
+<li><span>D.</span> <a href="./information-theoretic-lower-bounds/">信息论下界</a></li>
+<li><span>E.</span> <a href="./matrix-analysis-and-fixed-points/">矩阵分析与不动点</a></li>
+</ul></section>
+<div class="rl-reading"><a href="./research-directions-and-reading/">研究方向与阅读</a><p>主要参考书 · <a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade &amp; Sun, <em>Reinforcement Learning: Theory and Algorithms</em></a> (2026).</p></div></div>

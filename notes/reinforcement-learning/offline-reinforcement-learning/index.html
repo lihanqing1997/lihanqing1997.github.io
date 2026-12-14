@@ -1,41 +1,26 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "31. Offline reinforcement learning"
-breadcrumb_child_label_fr: "31. Apprentissage par renforcement hors ligne"
-breadcrumb_child_label_zh: "31. 离线强化学习"
+breadcrumb_child_label_en: "9. Offline reinforcement learning"
+breadcrumb_child_label_fr: "9. Apprentissage par renforcement hors ligne"
+breadcrumb_child_label_zh: "9. 离线强化学习"
 note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/off-policy-evaluation/"
-note_next_url: "/notes/reinforcement-learning/imitation-learning/"
+note_prev_url: "/notes/reinforcement-learning/function-approximation/"
+note_next_url: "/notes/reinforcement-learning/multi-armed-bandits/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 31
+note_chapter: 9
 ---
 
-<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Use logged data to choose a policy with a defensible lower bound on return, and identify a choice the log can never settle.</p>
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
-<h3 id="lesson-1">Why the largest fitted value is suspicious</h3>
-<p>The dispatcher must choose a rule using only past records. One action has estimated return \(0.70\) with uncertainty radius \(0.03\). Another looks better at \(0.85\), but its radius is \(0.40\). If the two intervals are jointly valid, the lower limits are \(0.70-0.03=0.67\) for the first action and \(0.85-0.40=0.45\) for the second. Choosing the larger <em>lower</em> bound favors the first action. This is the idea of pessimism when the dispatcher cannot run another trial.</p>
-<section class="rl-alg"><h4>Pessimistic policy selection in a finite class</h4><ol><li>Specify the candidate policies before using the evaluation data, or reserve an independent evaluation split.</li>
-<li>Build lower bounds simultaneously, for example by assigning failure probability \(\delta/M\) to each of \(M\) policies. Exclude candidates without the coverage required by the bound.</li>
-<li>Choose the largest lower bound and report its radius and comparator. If no candidate is covered, state what additional data would be needed.</li></ol></section>
-<h3 id="lesson-2">A practical penalty on unsupported actions</h3>
-<p>Imagine the log chose the side road on only one trip in ten, yet a fitted Q-table now assigns it a very high value. A greedy policy could send everyone there on the strength of that one prediction. Conservative Q-learning adds a training penalty. When the value table gives an action more weight through its softmax than the data gave it through actual choices, the penalty pushes its value down. The derivative below shows the size and sign of this adjustment.</p>
-<p>A discrete-action conservative Q-learning penalty adds a multiple of \(\mathbb E_s[\log\sum_a\exp Q(s,a)-\mathbb E_{a\sim b(\cdot\mid s)}Q(s,a)]\) to a Bellman regression loss. Its derivative with respect to a logit-like value is \(\operatorname{softmax}(Q)_a-b(a\mid s)\). Descent pushes down actions with high implied mass relative to their data frequency. This surrogate does not by itself give the finite-class confidence intervals below.</p>
-<h3 id="a-fixed-dataset-changes-the-statistical-question">A fixed dataset changes the statistical question</h3>
-<p>Offline RL chooses a policy without further interaction. Specify whether the data are iid transitions, independent behavior episodes, or one dependent/adaptively collected trajectory: these experiments support different concentration arguments. For a transition sampling law \(\nu\) and normalized discounted occupancy \(d_\rho^\pi\), define
-\[
- C(\pi;\nu)=\max_{(s,a):\,d_\rho^\pi(s,a)&gt;0}
-                  \frac{d_\rho^\pi(s,a)}{\nu(s,a)},
-\]
-with \(C=\infty\) if a denominator is zero. Coverage is a relation between the data and a policy, not a property of dataset size alone.</p>
-<h3 id="an-indistinguishable-pair-of-mdps">An indistinguishable pair of MDPs</h3>
-<p>Suppose every old shift took the same job. Its observed reward can be identical in two towns, even if an untried job pays handsomely in one and nothing in the other. Any algorithm receives exactly the same evidence in both towns and must make the same distribution of recommendations. The proof quantifies how much at least one of those recommendations can cost.</p>
-<div class="math-statement theorem" id="theorem-a-coverage-obstruction" data-result-number="31.1">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-a-coverage-obstruction" aria-label="Link to theorem 31.1">Theorem 31.1 (a coverage obstruction).</a></span>
-For any offline algorithm, there are two one-state discounted MDPs with identical dataset laws such that its expected suboptimality is at least \(1/[4(1-\gamma)]\) in one of them, regardless of the number of observations.</p>
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<details class="rl-sections"><summary>Sections</summary><ol><li><a href="#coverage">Identifiability and coverage</a></li><li><a href="#evaluation">Off-policy evaluation</a></li><li><a href="#dr">Doubly robust estimation</a></li><li><a href="#fitted-q">Fitted Q-iteration with independent batches</a></li><li><a href="#pessimism">Pessimistic policy selection</a></li></ol></details>
+<span class="rl-anchor" id="lesson-1"></span><span class="rl-anchor" id="a-fixed-dataset-changes-the-statistical-question"></span><span class="rl-anchor" id="an-indistinguishable-pair-of-mdps"></span><span class="rl-anchor" id="example-a-pessimistic-choice"></span><h3 id="coverage">9.1  Identifiability and coverage</h3>
+<p>A fixed log is generated under a behavior policy \(\mu\). A target policy \(\pi\) may assign mass to actions absent from the log. The first question is whether the data law identifies its value.</p>
+<div class="math-statement theorem" id="theorem-a-coverage-obstruction" data-result-number="9.1">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-a-coverage-obstruction">Theorem 9.1 (a coverage obstruction).</a></span>
+For any offline algorithm returning a fixed Markov policy, there are two one-state discounted MDPs with identical dataset laws such that its expected suboptimality is at least \(1/[4(1-\gamma)]\) in one of them, regardless of the number of observations.</p>
 </div>
-<div class="math-statement proof" id="proof-1" data-proof-status="proof">
+<span class="rl-anchor" id="proof-1"></span><div class="math-statement proof" id="proof-theorem-a-coverage-obstruction" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 Both actions return to the only state. The behavior always chooses \(a\), whose reward is \(1/2\). In model \(M_0\), action \(b\) has reward \(0\); in \(M_1\), it has reward \(1\). All rewards are deterministic. Every dataset, of any size, consists only of observed action \(a\) and reward \(1/2\), so its law is identical in the two models.
 For a returned stationary policy, let \(q\in[0,1]\) be its probability of \(b\), including algorithmic randomness. The law of \(q\) is the same in both models. Direct evaluation gives
@@ -43,25 +28,146 @@ For a returned stationary policy, let \(q\in[0,1]\) be its probability of \(b\),
  J_0^*-J_0(\pi)=\frac{q}{2(1-\gamma)},\qquad
  J_1^*-J_1(\pi)=\frac{1-q}{2(1-\gamma)}.
 \]
-Taking expectations and adding yields \(1/[2(1-\gamma)]\); their maximum is at least half that sum. For a returned time-dependent policy, replace \(q\) by its normalized discounted frequency of action \(b\); the same calculation applies if the policy cannot learn from new deployment rewards. Allowing such new information is an online/adaptive-deployment problem, outside the fixed-policy offline claim.</p>
+Taking expectations and adding yields \(1/[2(1-\gamma)]\); their maximum is at least half that sum. For a returned time-dependent Markov policy, replace \(q\) by its normalized discounted frequency of action \(b\); the same calculation applies if the policy cannot learn from new deployment rewards. Allowing such new information is an online/adaptive-deployment problem, outside the fixed-policy offline claim.</p>
 </div>
-
-<h3 id="pessimism-and-a-comparator-specific-guarantee">Pessimism and a comparator-specific guarantee</h3>
-<p>Choose a comparator, such as the dispatcher’s current rule. Suppose its estimated return lies in a narrow interval because it is well represented in the logs. The algorithm can always select a lower bound at least as large as that rule’s lower bound, up to numerical error. Thus the width of <em>the comparator’s</em> interval controls how far the selected policy can fall below it.</p>
+<div class="math-statement proposition" id="proposition-coverage-transfer" data-result-number="9.2">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-coverage-transfer">Proposition 9.2 (coverage transfer).</a></span> For state-action laws \(\nu,\xi\) with \(\xi\ll\nu\) and \(\|\mathrm{d}\xi/\mathrm{d}\nu\|_\infty\le C\),
+\[
+\|e\|_{L_2(\xi)}\le\sqrt C\,\|e\|_{L_2(\nu)},\qquad
+\mathbb E_\xi|e|\le\sqrt C\,\|e\|_{L_2(\nu)}.
+\]</p>
+</div>
+<div class="math-statement proof" id="proof-proposition-coverage-transfer" data-proof-status="proof">
+<p><span class="statement-title">Proof.</span>
+Let \(w=\mathrm{d}\xi/\mathrm{d}\nu\). Since \(0\le w\le C\),
+\[
+\int e^2\,\mathrm{d}\xi=\int we^2\,\mathrm{d}\nu
+\le C\int e^2\,\mathrm{d}\nu.
+\]
+Take square roots. Cauchy–Schwarz under the probability law \(\xi\) gives
+\[
+\int|e|\,\mathrm{d}\xi
+\le\left(\int e^2\,\mathrm{d}\xi\right)^{1/2}
+\left(\int1\,\mathrm{d}\xi\right)^{1/2}.
+\]
+For control, the needed \(\xi\)'s are occupancies induced by the relevant policies or sequences of policies; specifying only a convenient training distribution is insufficient.</p>
+</div>
+<div class="math-statement example" id="example-small-training-error-large-policy-error" data-result-number="9.3">
+<p><span class="statement-title"><a class="note-permalink" href="#example-small-training-error-large-policy-error">Worked example 9.3 (small training error, large policy error).</a></span>
+Consider a one-step problem with two actions, rewards \(r(a)=0,r(b)=1\), and data law \(\nu(a)=1\). Let \(Q(a)=0,Q(b)=-M\) for \(M&gt;0\). Then
+\[
+\|Q-Q^*\|_{L_2(\nu)}=0,
+\]
+but the greedy policy chooses \(a\) and loses reward \(1\). The missing action has zero data mass, so no finite coverage coefficient transfers the training norm to the optimal action distribution.</p>
+</div>
+<h3 id="evaluation">9.2  Off-policy evaluation</h3>
+<div class="math-statement definition" id="definition-importance-ratios-and-overlap" data-result-number="9.4">
+<p><span class="statement-title"><a class="note-permalink" href="#definition-importance-ratios-and-overlap">Definition 9.4 (Importance ratios and overlap).</a></span></p>
+<p>Use stages \(t=0,\ldots,H-1\), discount \(0\le\gamma\le1\), target policy \(\pi_t\), and known behavior policy \(\mu_t\). Initial laws and environment kernels are identical. Assume overlap:
+\(\pi_t(a\mid s)&gt;0\Rightarrow\mu_t(a\mid s)&gt;0\) on target-reachable histories. Under behavior data define
+\[
+ \rho_t=\frac{\pi_t(A_t\mid S_t)}{\mu_t(A_t\mid S_t)},\quad
+ W_t=\prod_{j=0}^t\rho_j,\quad W_{-1}=1.
+\]
+Policies may be history dependent if the ratios use those same histories. We display Markov notation for readability.</p>
+</div>
+<div class="math-statement proposition" id="proposition-per-decision-importance-sampling" data-result-number="9.5">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-per-decision-importance-sampling">Proposition 9.5 (per-decision importance sampling).</a></span>
+For integrable \(f_t\) measurable through \((S_t,A_t,R_{t+1},S_{t+1})\),
+\[
+ \mathbb E_\mu[W_tf_t]=\mathbb E_\pi[f_t],\qquad
+ J_\pi=\mathbb E_\mu\sum_{t=0}^{H-1}\gamma^tW_tR_{t+1}.
+\]</p>
+</div>
+<div class="math-statement proof" id="proof-proposition-per-decision-importance-sampling" data-proof-status="proof">
+<p><span class="statement-title">Proof.</span>
+For a finite prefix, its probability/kernel product under \(\mu\) has factors
+\[
+ \rho_{\mathrm{init}}(s_0)
+ \prod_{j=0}^{t}\mu_j(a_j\mid s_j)
+       K_j(\mathrm dr_{j+1},s_{j+1}\mid s_j,a_j).
+\]
+Multiplying by \(W_t\) cancels each behavior action factor and replaces it by \(\pi_j(a_j\mid s_j)\). Overlap ensures that every target-positive path is represented. Summing states/actions and integrating rewards therefore yields the target expectation, first for nonnegative \(f_t\), then for integrable signed \(f_t\) by positive and negative parts. Taking \(f_t=R_{t+1}\) and summing the finite horizon proves the value identity. In particular \(\mathbb E_\mu W_t=1\).</p>
+</div>
+<p>For bounded rewards and \(\gamma&lt;1\), the infinite-horizon extension is justified in \(L^1\), even without uniformly bounded ratios:
+\[
+ \sum_{t=0}^\infty\mathbb E_\mu|\gamma^tW_tR_{t+1}|
+ \le\sum_{t=0}^\infty\gamma^tR_{\max}\mathbb E_\mu W_t
+ =\frac{R_{\max}}{1-\gamma}&lt;\infty.
+\]
+Finite variance is a separate requirement: \(\mathbb E W_t^2\) can grow exponentially. Self-normalizing weights may reduce instability but generally sacrifices finite-sample unbiasedness.</p>
+<h3 id="dr">9.3  Doubly robust estimation</h3>
+<p>Choose fixed approximations \(\widehat Q_t\), set
+\(\widehat V_t(s)=\sum_a\pi_t(a\mid s)\widehat Q_t(s,a)\), and \(\widehat V_H=0\). Define
+\[
+ \widehat J_{\mathrm{DR}}=\widehat V_0(S_0)+
+ \sum_{t=0}^{H-1}\gamma^t W_t
+ [R_{t+1}+\gamma\widehat V_{t+1}(S_{t+1})-\widehat Q_t(S_t,A_t)].
+\]</p>
+<p>Why “doubly robust”? The mean equals the target value if the path weights are correct, even when the value predictions are imperfect. It also equals the target if the predictions are exact, with integrable correction terms whose weights are known before the next outcome. In the first argument intermediate predicted values cancel across time. In the second each prediction error has conditional mean zero.</p>
+<div class="math-statement proof" id="proof-4" data-proof-status="proof">
+<p><span class="statement-title">Proof.</span>
+With true weights, the change-of-measure identity and action averaging give
+\[
+ \begin{aligned}
+ \mathbb E_\mu\widehat J_{\mathrm{DR}}
+ &amp;=\mathbb E_\pi\widehat V_0(S_0)+
+ \sum_{t=0}^{H-1}\gamma^t
+ \mathbb E_\pi[R_{t+1}+\gamma\widehat V_{t+1}(S_{t+1})
+                            -\widehat V_t(S_t)]\\
+ &amp;=J_\pi+\gamma^H\mathbb E_\pi\widehat V_H(S_H)=J_\pi.
+ \end{aligned}
+\]
+Every intermediate value term cancels with the adjacent time step. Alternatively, if \(\widehat Q_t=Q_t^\pi\), the bracket has conditional mean zero given the history through \(A_t\):
+\[
+ \mathbb E_\mu[R_{t+1}+\gamma V_{t+1}^\pi(S_{t+1})
+                  -Q_t^\pi(S_t,A_t)\mid\mathcal F_t]=0.
+\]
+It remains zero after multiplication by any integrable \(\mathcal F_t\)-measurable weight (with the product integrable). Therefore exact \(Q^\pi\) yields unbiasedness even for misspecified predictable weights, provided the initial value is also exact. These are the two separate robustness statements. They do not imply unbiasedness when both components are wrong.</p>
+</div>
+<p>For a contextual bandit let \(q(s,a)=\mathbb E[R\mid s,a]\), and use a positive fitted propensity \(\widehat\mu\). With fixed fitted functions, the conditional DR bias at state \(s\) is exactly
+\[
+ \begin{aligned}
+ &amp;\sum_a\pi(a\mid s)\widehat q(s,a)
+ +\sum_a\mu(a\mid s)\frac{\pi(a\mid s)}{\widehat\mu(a\mid s)}
+           [q(s,a)-\widehat q(s,a)]
+ -\sum_a\pi(a\mid s)q(s,a)\\
+ &amp;=\sum_a\pi(a\mid s)
+   \frac{\widehat\mu(a\mid s)-\mu(a\mid s)}{\widehat\mu(a\mid s)}
+           [\widehat q(s,a)-q(s,a)].
+ \end{aligned}
+\]
+This algebra explains the product of nuisance errors. Cauchy–Schwarz bounds its averaged magnitude by the product of the corresponding \(L^2\) norms, with the inverse propensity included in the first factor.</p>
+<p>Cross-fitting trains nuisance functions on other independent episodes and evaluates each held-out episode with those fixed functions. Conditional on training data, the preceding identities apply. Splitting transitions from one dependent trajectory does not create independent folds. Likewise, selecting the target policy on evaluation data requires additional uniform or held-out analysis. A classical iid central limit theorem needs a finite second moment; weights having mean one alone do not ensure it.</p>
+<div class="math-statement example" id="example-rare-behavior-actions" data-result-number="9.6">
+<p><span class="statement-title"><a class="note-permalink" href="#example-rare-behavior-actions">Worked example 9.6 (rare behavior actions).</a></span>
+In a one-step problem, the target always takes action \(b\), the behavior takes it with probability \(0.1\), and its deterministic reward is one. The importance-sampling estimate is \(10\) with probability \(0.1\) and \(0\) otherwise. Thus
+\[
+ \mathbb E\widehat J_{\mathrm{IS}}=1,\qquad
+ \operatorname{Var}(\widehat J_{\mathrm{IS}})=0.1(10)^2-1=9.
+\]
+For \(n\) independent episodes the mean has variance \(9/n\). With exact \(\widehat q(b)=1\), the DR correction is zero and its estimate is identically one.</p>
+</div>
+<span class="rl-anchor" id="what-function-approximation-must-control"></span><h3 id="fitted-q">9.4  Fitted Q-iteration with independent batches</h3>
+<p>Use \(H\) stages, reward in \([0,1]\) and \(n\) independent tuples \((S,A,R,S')\) per stage with \((S,A)\sim\nu_h\) and the true conditional kernel. Assume independent batches across stages. Use classes \(\mathcal F_h\) of at most \(M\) functions taking values in \([0,H-h+1]\). Set \(\widehat V_{H+1}=0\) and work backward, \[\widehat Q_h\in\arg\min_{f\in\mathcal F_h}\sum_{i=1}^n(f(S_i,A_i)-R_i-\widehat V_{h+1}(S_i'))^2,\qquad \widehat V_h=\max_a\widehat Q_h(\cdot,a).\]</p>
+<div class="math-statement theorem" id="fitted-q-bound" data-result-number="9.7"><p><span class="statement-title"><a class="note-permalink" href="#fitted-q-bound">Theorem 9.7 (A finite-class guarantee).</a></span> Assume Bellman completeness. Suppose stage occupancies \(d_h^\pi\) from the specified initial law satisfy \(d_h^\pi\le C\nu_h\) for every deterministic Markov policy. For the greedy \(\widehat\pi\), with probability at least \(1-\delta\), \[J^*-J(\widehat\pi)\le 2H^2\sqrt{\frac{10C\log(HM/\delta)}{n}}.\]</p></div>
+<div class="math-statement proof" data-proof-status="proof" id="proof-fitted-q-bound"><p><span class="statement-title">Proof.</span> Condition on later batches. The conditional mean of \(Y=R+\widehat V_{h+1}(S')\) is \(g=r_h+P_h\widehat V_{h+1}\in\mathcal F_h\). For \(u=f-g\), the excess squared loss \(Z=(f-Y)^2-(g-Y)^2\) has mean \(m=\mathbb E_{\nu_h}u^2\). Since \(Z=u(f+g-2Y)\), \(\mathbb E Z^2\le4H^2m\) and \(|Z-m|\le2H^2\).</p><p>Applying Bernstein to the event \(\bar Z\le0\) for \(m&gt;0\) gives probability at most \(\exp[-nm/(10H^2)]\). Taking a union over stages and functions bounds the selected residual \(e_h=\widehat Q_h-g\) by \(\|e_h\|_{L_2(\nu_h)}\le H\sqrt{10\log(HM/\delta)/n}\).</p><p>For any \(\pi\), telescoping \(\widehat V_h(S_h)-R_h-\widehat V_{h+1}(S_{h+1})\) gives \(\mathbb E\widehat V_1-J(\pi)\ge\sum_h\mathbb E_{d_h^\pi}e_h\), with equality for \(\widehat\pi\). Subtract at \(\pi^*\) and \(\widehat\pi\) and transfer each residual using \(\sqrt C\). This gives the claimed bound.</p></div>
+<p>This proof uses a fresh regression sample for each random target. With a shared log, one must justify uniform control of the targets or exploit the dependence structure.</p>
+<span class="rl-anchor" id="lesson-2"></span><span class="rl-anchor" id="pessimism-and-a-comparator-specific-guarantee"></span><h3 id="pessimism">9.5  Pessimistic policy selection</h3>
 <p>Suppose a policy class \(\Pi\) has simultaneous confidence bounds, on one event \(\mathcal E\) of probability at least \(1-\delta\):
 \[
  |\widehat J(\pi)-J(\pi)|\le b(\pi)\qquad\text{for every }\pi\in\Pi.
 \]
 The functions and the selected policy may be data dependent; simultaneity is what makes selection valid. Put \(\underline J(\pi)=\widehat J(\pi)-b(\pi)\), and choose \(\widehat\pi\) satisfying
 \(\underline J(\widehat\pi)\ge\sup_{\pi\in\Pi}\underline J(\pi)-\eta\).</p>
-<div class="math-statement proposition" id="proposition-pessimistic-policy-selection" data-result-number="31.2">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-pessimistic-policy-selection" aria-label="Link to proposition 31.2">Proposition 31.2 (pessimistic policy selection).</a></span>
+<div class="math-statement proposition" id="proposition-pessimistic-policy-selection" data-result-number="9.8">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-pessimistic-policy-selection">Proposition 9.8 (pessimistic policy selection).</a></span>
 On \(\mathcal E\), for every comparator \(\pi\in\Pi\),
 \[
  J(\pi)-J(\widehat\pi)\le2b(\pi)+\eta.
 \]</p>
 </div>
-<div class="math-statement proof" id="proof-2" data-proof-status="proof">
+<span class="rl-anchor" id="proof-2"></span><div class="math-statement proof" id="proof-proposition-pessimistic-policy-selection" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 On the common confidence event,
 \[
@@ -75,40 +181,21 @@ On the common confidence event,
 \]
 Rearrange. The bound depends on the uncertainty of the chosen comparator, not directly on \(b(\widehat\pi)\). Simultaneous validity is still needed even if some policies have very large or vacuous bounds.</p>
 </div>
-
 <p>A model-based version uses a confidence set \(\mathcal M\) containing the true model and \(\underline J(\pi)=\inf_{M\in\mathcal M}J_M(\pi)\). The same proof replaces \(2b(\pi)\) by \(J(\pi)-\inf_{M\in\mathcal M}J_M(\pi)\). To make this algorithm concrete, one must specify a statistically valid model set and solve or approximate the resulting optimization; writing an infimum alone is not an efficient algorithm.</p>
-<h3 id="what-function-approximation-must-control">What function approximation must control</h3>
-<p>For finite state-action spaces and \(d=d_\rho^\pi\le C\nu\), every function \(f\) obeys
-\[
- \begin{aligned}
- \mathbb E_d|f|
- &amp;=\sum_{s,a}\nu(s,a)\sqrt{\frac{d(s,a)}{\nu(s,a)}}\,
-                           \sqrt{\frac{d(s,a)}{\nu(s,a)}}|f(s,a)|\\
- &amp;\le\sqrt{\mathbb E_\nu[d/\nu]}\,
-       \sqrt{\mathbb E_\nu[(d/\nu)f^2]}
- \le\sqrt C\,\|f\|_{L^2(\nu)}.
- \end{aligned}
-\]
-Terms with \(\nu=0\) have \(d=0\) and contribute zero. This explains how an estimation error under the data law can become a policy-return error. Without coverage, even zero training error leaves unobserved values unrestricted.</p>
-<p><em>Realizability</em> asks whether the desired value belongs to the function class. <em>Bellman completeness</em> asks whether applying the relevant Bellman operator keeps functions in the class. They are different: a class containing just \(Q^*\) is realizable for control, but need not support policy-evaluation backups for every other policy. Fitted iteration proofs need the closure property they actually use. Conservative value penalties, behavior-constrained policy search, and implicit policy improvement are different responses to distribution shift; none abolishes the indistinguishability example without an additional assumption.</p>
-<div class="math-statement example" id="example-a-pessimistic-choice" data-result-number="31.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-a-pessimistic-choice" aria-label="Link to worked example 31.3">Worked example 31.3 (a pessimistic choice).</a></span>
-Two candidate policies have estimates \(\widehat J(\pi_1)=8\), \(\widehat J(\pi_2)=10\), and radii \(b(\pi_1)=1\), \(b(\pi_2)=4\). Their lower bounds are \(7,6\), so pessimistic selection chooses \(\pi_1\). On the common confidence event,
-\[
- J(\pi_2)-J(\pi_1)\le2b(\pi_2)=8.
-\]
-The guarantee is weak for the poorly covered comparator; a high estimated value is not a certificate of a useful policy.</p>
-</div>
+<p>A discrete-action conservative Q-learning penalty adds a multiple of \(\mathbb E_s[\log\sum_a\exp Q(s,a)-\mathbb E_{a\sim b(\cdot\mid s)}Q(s,a)]\) to a Bellman regression loss. Its derivative with respect to a logit-like value is \(\operatorname{softmax}(Q)_a-b(a\mid s)\). Descent pushes down actions with high implied mass relative to their data frequency. This surrogate does not by itself give the finite-class confidence intervals below.</p>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-31-1"><span id="exercise-21-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-31-1">Exercise 31.1.</a></strong> Under the same confidence event, derive a lower bound on improvement over a known baseline policy \(\pi_b\).</p><details class="note-hint"><summary>Hint</summary><p>Compare a lower confidence value for the selected policy with an upper confidence value for the baseline.</p></details><details><summary>Solution</summary><p>\(J(\widehat\pi)-J(\pi_b)\ge\underline J(\widehat\pi)-[\widehat J(\pi_b)+b(\pi_b)]\). A positive right-hand side certifies improvement; merely maximizing a lower bound does not automatically certify improvement over the true baseline value.</p></details></li>
-<li id="exercise-31-2"><span id="exercise-21-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-31-2">Exercise 31.2.</a></strong> If \(b(\pi)\le B\sqrt{C(\pi;\nu)/n}\), how large must \(n\) be for the theorem to give comparator loss at most \(\varepsilon\), with exact optimization?</p><details class="note-hint"><summary>Hint</summary><p>Insert the proposed radius into the comparator guarantee and solve for the sample count.</p></details><details><summary>Solution</summary><p>It suffices that \(2B\sqrt{C(\pi;\nu)/n}\le\varepsilon\), or \(n\ge4B^2C(\pi;\nu)/\varepsilon^2\). This deduction is conditional on a valid simultaneous radius; it is not a derivation of that radius.</p></details></li>
-<li id="exercise-31-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-31-3">Exercise 31.3.</a></strong> With \(100\) fixed candidates and desired failure probability \(0.05\), what per-policy error suffices?</p><details class="note-hint"><summary>Hint</summary><p>Use a union bound.</p></details><details><summary>Solution</summary><p>Choose \(0.05/100=0.0005\). Summing the individual failure bounds gives at most \(0.05\) without an independence assumption across candidates.</p></details></li>
-<li id="exercise-31-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-31-4">Exercise 31.4.</a></strong> For equal Q-values and behavior probabilities \((0.9,0.1)\) compute the conservative penalty gradient.</p><details class="note-hint"><summary>Hint</summary><p>The softmax is uniform.</p></details><details><summary>Solution</summary><p>The gradient is \((0.5,0.5)-(0.9,0.1)=(-0.4,0.4)\). A descent step raises the frequent action relative to the rare one. The gradient sums to zero, reflecting invariance to a common shift.</p></details></li>
+<li id="exercise-9-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-1">Exercise 9.1.</a></strong> Derive the bias from clipping a nonnegative one-step weight \(W\) at \(c\), when \(|R|\le R_{\max}\).</p><details class="note-hint"><summary>Hint</summary><p>Subtract the unclipped estimator and isolate the positive excess of the weight over the clipping threshold.</p></details><details><summary>Solution</summary><p>\(\mathbb E[\min(W,c)R]-J=-\mathbb E[(W-c)_+R]\). Hence the absolute bias is at most \(R_{\max}\mathbb E[(W-c)_+]\). It is downward for nonnegative rewards, but has no fixed sign for signed rewards.</p></details></li>
+<li id="exercise-9-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-2">Exercise 9.2.</a></strong> If behavior takes the target action with probability \(p\) independently at every stage, what is \(\mathbb E W_{H-1}^2\) for a deterministic target action sequence?</p><details class="note-hint"><summary>Hint</summary><p>List the probability and the weight of the sole action sequence that agrees with the target.</p></details><details><summary>Solution</summary><p>The sequence occurs with probability \(p^H\), and its weight is \(p^{-H}\); other paths have weight zero. Thus \(\mathbb EW_{H-1}^2=p^{-H}\), exposing exponential horizon dependence despite \(\mathbb EW_{H-1}=1\).</p></details></li>
+<li id="exercise-9-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-3">Exercise 9.3.</a></strong> Suppose the evaluation density ratio relative to training is at most \(9\). Bound evaluation RMSE by training RMSE.</p><details class="note-hint"><summary>Hint</summary><p>Insert the ratio into the second moment.</p></details><details><summary>Solution</summary><p>For error \(e\), \(\mathbb E_{\mathrm{eval}}e^2=\mathbb E_{\mathrm{train}}[we^2]\le9\mathbb E_{\mathrm{train}}e^2\). Taking square roots gives a factor of three. Missing support can make the ratio infinite.</p></details></li>
+<li id="exercise-9-4"><span class="rl-anchor" id="exercise-31-1"></span><span class="rl-anchor" id="exercise-21-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-4">Exercise 9.4.</a></strong> Under the same confidence event, derive a lower bound on improvement over a known baseline policy \(\pi_b\).</p><details class="note-hint"><summary>Hint</summary><p>Compare a lower confidence value for the selected policy with an upper confidence value for the baseline.</p></details><details><summary>Solution</summary><p>\(J(\widehat\pi)-J(\pi_b)\ge\underline J(\widehat\pi)-[\widehat J(\pi_b)+b(\pi_b)]\). A positive right-hand side certifies improvement; merely maximizing a lower bound does not automatically certify improvement over the true baseline value.</p></details></li>
+<li id="exercise-9-5"><span class="rl-anchor" id="exercise-31-2"></span><span class="rl-anchor" id="exercise-21-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-5">Exercise 9.5.</a></strong> If \(b(\pi)\le B\sqrt{C(\pi;\nu)/n}\), how large must \(n\) be for the theorem to give comparator loss at most \(\varepsilon\), with exact optimization?</p><details class="note-hint"><summary>Hint</summary><p>Insert the proposed radius into the comparator guarantee and solve for the sample count.</p></details><details><summary>Solution</summary><p>It suffices that \(2B\sqrt{C(\pi;\nu)/n}\le\varepsilon\), or \(n\ge4B^2C(\pi;\nu)/\varepsilon^2\). This deduction is conditional on a valid simultaneous radius; it is not a derivation of that radius.</p></details></li>
+<li id="exercise-9-6"><span class="rl-anchor" id="exercise-31-3"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-6">Exercise 9.6.</a></strong> With \(100\) fixed candidates and desired failure probability \(0.05\), what per-policy error suffices?</p><details class="note-hint"><summary>Hint</summary><p>Use a union bound.</p></details><details><summary>Solution</summary><p>Choose \(0.05/100=0.0005\). Summing the individual failure bounds gives at most \(0.05\) without an independence assumption across candidates.</p></details></li>
+<li id="exercise-9-7"><span class="rl-anchor" id="exercise-31-4"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-7">Exercise 9.7.</a></strong> For equal Q-values and behavior probabilities \((0.9,0.1)\) compute the conservative penalty gradient.</p><details class="note-hint"><summary>Hint</summary><p>The softmax is uniform.</p></details><details><summary>Solution</summary><p>The gradient is \((0.5,0.5)-(0.9,0.1)=(-0.4,0.4)\). A descent step raises the frequent action relative to the rare one. The gradient sums to zero, reflecting invariance to a common shift.</p></details></li>
 </ol>
-<p class="rl-next">Offline reinforcement learning assumes some reward information. Demonstrations can supply actions even when a numerical reward is unavailable. <a href="/notes/reinforcement-learning/imitation-learning/">Imitation learning and DAgger →</a></p>
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
-<p><a href="https://arxiv.org/abs/2510.04088">Jiang–Xie, <em>Offline Reinforcement Learning in Large State Spaces: Algorithms and Guarantees</em> (2025)</a>; <a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>. The survey separates coverage and function-class assumptions; the elementary impossibility and selection arguments are proved here.</p>
-<ul><li><a href="https://arxiv.org/abs/2006.04779">CQL</a></li></ul>
-</section>
-
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<li><a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade and Sun, Reinforcement Learning: Theory and Algorithms (June 27, 2026), Ch. 4</a></li>
+<li><a href="https://arxiv.org/abs/2510.04088">Jiang–Xie, Offline Reinforcement Learning in Large State Spaces: Algorithms and Guarantees (2025)</a></li>
+<li><a href="https://arxiv.org/abs/2006.04779">CQL</a></li>
+<li><a href="https://proceedings.mlr.press/v48/jiang16.html">Jiang–Li, doubly robust off-policy value evaluation</a></li>
+</ul></section>

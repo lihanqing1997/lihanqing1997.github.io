@@ -1,42 +1,52 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "11. Temporal-difference learning"
-breadcrumb_child_label_fr: "11. Apprentissage par différence temporelle"
-breadcrumb_child_label_zh: "11. 时序差分学习"
+breadcrumb_child_label_en: "6. Monte Carlo and temporal-difference learning"
+breadcrumb_child_label_fr: "6. Méthodes de Monte-Carlo et différences temporelles"
+breadcrumb_child_label_zh: "6. 蒙特卡洛与时序差分学习"
 note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/monte-carlo-methods/"
+note_prev_url: "/notes/reinforcement-learning/model-based-reinforcement-learning/"
 note_next_url: "/notes/reinforcement-learning/q-learning/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 11
+note_chapter: 6
 ---
 
-<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Compute a temporal-difference (TD) update, compare its target with a completed return and prove convergence of the tabular estimates.</p>
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/labs/#lab-2">Lab 2</a></nav>
-<h3 id="lesson-1">Why update before the episode ends?</h3>
-<p>In <a href="/notes/reinforcement-learning/monte-carlo-methods/">Chapter 10</a> the robot had to finish a shift before we could score its first decision. Suppose it moves from \(A\) to \(B\) for zero reward. Earlier shifts have already taught us something about \(B\). Why throw away that information while we wait for the current shift to finish?</p>
-<p><strong>Temporal difference (TD)</strong> compares two predictions of the same return made one transition apart. Before the move we have \(V_t(A)\). Afterward we have the observed reward plus a discounted prediction starting at \(B\). Using an estimate inside a target is called <strong>bootstrapping</strong>.</p>
-<p>\[
-\underbrace{\delta_t}_{\text{TD error}}=\underbrace{R_{t+1}+\gamma V_t(S_{t+1})}_{\text{one-step target}}-V_t(S_t).
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
+<script>(function(){const targets={"theorem-bounded-asynchronous-stochastic-contraction":"/notes/reinforcement-learning/stochastic-approximation/#theorem-bounded-asynchronous-stochastic-contraction","proof-1":"/notes/reinforcement-learning/stochastic-approximation/#proof-theorem-bounded-asynchronous-stochastic-contraction","exercise-11-2":"/notes/reinforcement-learning/stochastic-approximation/#recursions","a-stochastic-contraction-theorem":"/notes/reinforcement-learning/stochastic-approximation/#asynchronous"};const key=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(targets,key))location.replace(targets[key]);})();</script>
+<script src="/notes/reinforcement-learning/explore.js" defer></script>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="/notes/reinforcement-learning/labs/#lab-2">Lab 2</a><a href="/notes/reinforcement-learning/labs/#lab-3">Lab 3</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<details class="rl-sections"><summary>Sections</summary><ol><li><a href="#monte-carlo">Estimation from complete trajectories</a></li><li><a href="#td">Temporal differences</a></li><li><a href="#convergence">Almost sure convergence</a></li><li><a href="#traces">Multistep returns and eligibility traces</a></li></ol></details>
+<h3 id="monte-carlo">6.1  Estimation from complete trajectories</h3>
+<p>Fix a stationary policy \(\pi\). The return at \(t\) is \(G_t=\sum_{j\ge0}\gamma^jR_{t+j+1}\), with rewards set to zero after termination. A Monte Carlo (MC) estimate averages observed returns. In an episode ending at \(T\), let \(\tau\) be the first visit to state \(s\). For \(\mathbb P(\tau&lt;T)&gt;0\), the strong Markov property gives \(\mathbb E[G_\tau\mid\tau&lt;T]=V^\pi(s)\) provided the state includes any relevant clock.</p>
+<p>Fix a state \(A\). If episode \(i\) contains \(N_i\) visits and sum of associated returns \(Y_i\), the every-visit estimate is \(\sum_iY_i/\sum_iN_i\). For independent identically distributed episodes with \(0&lt;\mathbb E N_i&lt;\infty\) and bounded returns, conditioning on each visit gives \(\mathbb E Y_i=V^\pi(A)\mathbb E N_i\). The strong law applied twice proves consistency. The finite-sample ratio need not be unbiased.</p>
+<p>For independent trajectories starting at \(s\), put \(B=R_{\max}/(1-\gamma)\) and \(G_i^{(H)}=\sum_{t=0}^{H-1}\gamma^tR_{i,t+1}\).</p>
+<div class="math-statement proposition" id="proposition-truncation-and-confidence" data-result-number="6.1">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-truncation-and-confidence">Proposition 6.1 (truncation and confidence).</a></span> Use only \(H\) rewards of each episode and set \(\widehat V_{n,H}=n^{-1}\sum_iG_i^{(H)}\). For \(0&lt;\delta&lt;1\), with probability at least \(1-\delta\),
+\[
+|\widehat V_{n,H}(s)-V^\pi(s)|
+\le B\gamma^H+B\sqrt{\frac{2\log(2/\delta)}n}.
 \]</p>
-<h3 id="lesson-2">One trajectory, two answers</h3>
-<p>Take \(\gamma=0.9\), step size \(\alpha=0.5\), \(V(A)=2\) and \(V(B)=4\). The trajectory is \(A\xrightarrow{0}B\xrightarrow{6}\mathrm{end}\). At the first transition, TD(0) already has target \(3.6\). Its error is \(1.6\), so it raises \(V(A)\) to \(2.8\). At the second transition \(V(B)\) becomes \(4+0.5(6-4)=5\).</p>
-<p>Monte Carlo (MC) waits to see what the robot actually earns at \(B\). On this shift it earns \(6\), so the target at \(A\) is \(0+0.9(6)=5.4\) and the update gives \(2+0.5(5.4-2)=3.7\). Why did TD raise the same entry only to \(2.8\)? At the time of its update, the best estimate it had for the remaining return was \(4\). It could use that earlier estimate immediately. At the last state both methods see the full reward and update \(B\) to \(5\).</p>
-<section class="rl-alg"><h4>Tabular TD(0) for a fixed policy</h4><ol><li>Initialize a table and a visit count for every nonterminal state. Start a trajectory under \(\pi\).</li>
-<li>At \(s\), draw \(a\) from \(\pi(\cdot\mid s)\) and observe \((r,s',d)\), where \(d\) indicates true termination.</li>
-<li>Form \(y=r\) if terminal and \(y=r+\gamma V(s')\) otherwise. Increment \(N(s)\) and set \(V(s)\gets V(s)+\alpha_{s,N(s)}(y-V(s))\).</li>
-<li>Continue from \(s'\) or reset after termination. At a data cutoff with a valid continuation state, retain its bootstrap value.</li></ol></section>
-<h3 id="lesson-3">What is the target unbiased for?</h3>
-<p>Freeze the current table. A single target estimates the <strong>Bellman update</strong> \(T^\pi V_t\). Its conditional bias for the <strong>true value</strong> at \(s\) is</p>
-<p>\[
- (T^\pi V_t)(s)-V^\pi(s)=\gamma\sum_{s'}P_\pi(s,s')\{V_t(s')-V^\pi(s')\}.
-\]</p>
-<p>For the deterministic move to \(B\), suppose its last reward is equally likely to be \(2\) or \(10\). Then \(V^\pi(B)=6\). The MC target is \(1.8\) or \(9\) with equal probability, mean \(5.4\) and variance \(12.96\). With \(V_t(B)=4\), the TD target is always \(3.6\). Its squared bias is \(3.24\) and its conditional variance is zero. With \(V_t(B)=0\) its squared bias rises to \(29.16\). Which target has smaller mean squared error now?</p>
-<div class="rl-interactive" data-model="walk"></div>
-<p>The argument below lets the estimates evolve. Look for two pieces in the update, a drift toward a fixed point and a fluctuation with conditional mean zero. The convergence proof must control both, even when visits occur at random times.</p>
-<p>For the convergence analysis, start from any fixed finite value table. Imagine pausing a recording just before the robot chooses its next action. The state and the current estimates are visible. The action, reward and next state are still random. The following conditional expectation averages over precisely those unknowns.</p>
-<h3 id="condition-on-the-information-actually-available">Condition on the information actually available</h3>
+</div>
+<div class="math-statement proof" id="proof-proposition-truncation-and-confidence" data-proof-status="proof">
+<p><span class="statement-title">Proof.</span>
+Let \(m_H=\mathbb E_s^\pi G^{(H)}\). The deterministic tail bound gives
+\[
+|m_H-V^\pi(s)|\le\mathbb E|G^{(H)}-G|\le B\gamma^H.
+\]
+The independent variables \(G_i^{(H)}\) lie in \([-B,B]\), an interval of length \(2B\). Hoeffding's inequality gives
+\[
+\mathbb P(|\widehat V_{n,H}-m_H|&gt;u)
+\le2\exp\left(-\frac{2nu^2}{(2B)^2}\right).
+\]
+Set \(u=B\sqrt{2\log(2/\delta)/n}\). On the complementary event,
+\[
+|\widehat V_{n,H}-V^\pi(s)|
+\le|\widehat V_{n,H}-m_H|+|m_H-V^\pi(s)|\le u+B\gamma^H.
+\]
+For all states simultaneously, allocate failure probability \(\delta/|\mathsf S|\) to each state and take a union bound.</p>
+</div>
+<span class="rl-anchor" id="lesson-1"></span><span class="rl-anchor" id="lesson-2"></span><span class="rl-anchor" id="lesson-3"></span><span class="rl-anchor" id="condition-on-the-information-actually-available"></span><h3 id="td">6.2  Temporal differences</h3>
+<p><strong>Temporal-difference learning (TD)</strong> updates an estimate using the reward and a current estimate of continuation value. The difference between this one-step target and the value at the present state is the TD error.</p>
 <p>Fix a stationary policy \(\pi\) in the finite bounded-reward model. Let \(\mathcal F_t\) contain the trajectory through \(S_t\), before drawing \(A_t\), and the current vector \(V_t\). All estimates and step sizes used at time \(t\) are \(\mathcal F_t\)-measurable. Define
 \[
 \delta_t=R_{t+1}+\gamma V_t(S_{t+1})-V_t(S_t),\qquad
@@ -56,85 +66,18 @@ Conditioning only on \(S_t\) would still leave the data-dependent \(V_t\) random
 M_{t+1}=R_{t+1}+\gamma V_t(S_{t+1})-(T^\pi V_t)(S_t),
 \qquad \mathbb E[M_{t+1}\mid\mathcal F_t]=0.
 \]</p>
-<h3 id="a-stochastic-contraction-theorem">A stochastic contraction theorem</h3>
-<p>An individual TD update can move a value farther from the answer. What can still converge is the sequence of estimates across repeated visits. The theorem separates a noisy update into its conditional mean (one contracting Bellman step) and a fluctuation around that mean. Track how much fluctuation survives past each update, then apply the contraction argument to what remains.</p>
-<p>The proof uses the prerequisite theorem that a nonnegative supermartingale converges almost surely to a finite limit. Its proof is in the <a href="/notes/probability-theory/doob-inequalities-martingale-convergence/">martingale-convergence chapter</a>. The rest of the argument is developed here.</p>
-<div class="math-statement theorem" id="theorem-bounded-asynchronous-stochastic-contraction" data-result-number="11.1">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-bounded-asynchronous-stochastic-contraction" aria-label="Link to theorem 11.1">Theorem 11.1 (bounded asynchronous stochastic contraction).</a></span> Let \(F:\mathbb R^d\to\mathbb R^d\) be a sup-norm \(\gamma\)-contraction with fixed point \(x^*\). At time \(n\), an \(\mathcal F_n\)-measurable coordinate \(i_n\) is updated:
-\[
-X_{n+1}(i)=X_n(i)+a_n(i)[F(X_n)(i)-X_n(i)+M_{n+1}(i)].
-\]
-Here \(a_n(i)=\mathbf1_{\{i_n=i\}}\alpha_{i,N_n(i)+1}\), where \(N_n(i)\) counts updates of \(i\) before time \(n\). Assume every coordinate is updated infinitely often almost surely; the deterministic local step sequences satisfy
-\[
-0&lt;\alpha_{i,k}\le1,\qquad \sum_k\alpha_{i,k}=\infty,\qquad
-\sum_k\alpha_{i,k}^2&lt;\infty;
-\]
-the noise satisfies
-\[
-\mathbb E[M_{n+1}(i)\mid\mathcal F_n]=0,\qquad
-\mathbb E[M_{n+1}(i)^2\mid\mathcal F_n]\le C;
-\]
-and \(\sup_n\|X_n\|_\infty&lt;\infty\) almost surely. Then \(X_n\to x^*\) almost surely.</p>
+<section class="rl-alg"><h4>Tabular TD(0) for a fixed policy</h4><ol><li>Initialize a table and a visit count for every nonterminal state. Start a trajectory under \(\pi\).</li>
+<li>At \(s\), draw \(a\) from \(\pi(\cdot\mid s)\) and observe \((r,s',d)\), where \(d\) indicates true termination.</li>
+<li>Form \(y=r\) if terminal and \(y=r+\gamma V(s')\) otherwise. Increment \(N(s)\) and set \(V(s)\gets V(s)+\alpha_{s,N(s)}(y-V(s))\).</li>
+<li>Continue from \(s'\) or reset after termination. At a data cutoff with a valid continuation state, retain its bootstrap value.</li></ol></section>
+<p>Define \(M_{t+1}=\delta_t-\mathbb E[\delta_t\mid\mathcal F_t]\). The noise has zero conditional mean at every iterate. The TD error itself has zero conditional mean when \(V_t=V^\pi\).</p>
+<span class="rl-anchor" id="exercise-11-3"></span><div class="math-statement example" id="target-mse" data-result-number="6.2"><p><span class="statement-title"><a class="note-permalink" href="#target-mse">Example 6.2 (Target mean squared error).</a></span> Start in \(A\), move to \(B\) with reward zero, then receive \(2\) or \(10\) with equal probabilities and terminate. At \(\gamma=0.9\), \(V^\pi(B)=6\) and \(V^\pi(A)=5.4\). With a frozen estimate \(v\) at \(B\), the MC target is \(1.8\) or \(9\), while the TD target is \(0.9v\). Their mean squared errors for \(V^\pi(A)\) are \[\mathrm{MSE}_{\mathrm{MC}}=0.9^2\cdot16=12.96,\qquad \mathrm{MSE}_{\mathrm{TD}}=0.81(v-6)^2.\] A random estimate of \(v\) introduces an additional source of variance.</p></div>
+<span class="rl-anchor" id="apply-the-theorem-to-tabular-td"></span><h3 id="convergence">6.3  Almost sure convergence</h3>
+<p>At the \(k\)th visit to \(s\), let \(a_t(s)=\alpha_{s,k}\in(0,1]\) be deterministic in \((s,k)\) with \(\sum_k\alpha_{s,k}=\infty\) and \(\sum_k\alpha_{s,k}^2&lt;\infty\). The underlying stochastic approximation theorem is proved in <a href="/notes/reinforcement-learning/stochastic-approximation/#asynchronous">Appendix B</a>.</p>
+<div class="math-statement theorem" id="theorem-on-policy-td-convergence" data-result-number="6.3">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-on-policy-td-convergence">Theorem 6.3 (on-policy TD convergence).</a></span> Assume bounded rewards, finite states and actions, \(0\le\gamma&lt;1\), every state visited infinitely often almost surely, and the local step-size conditions just stated. Then tabular TD converges to \(V^\pi\) almost surely.</p>
 </div>
-<div class="math-statement proof" id="proof-1" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-<strong>1. Filter out the noise.</strong> For each coordinate, define \(Z_0(i)=0\) and
-\[
-Z_{n+1}(i)=(1-a_n(i))Z_n(i)+a_n(i)M_{n+1}(i).
-\]
-Suppress \(i\) for the next calculation. Since \(a_n,Z_n\) are measurable at time \(n\), the cross term has conditional mean zero. Thus
-\[
-\begin{aligned}
-\mathbb E[Z_{n+1}^2\mid\mathcal F_n]
-&amp;=(1-a_n)^2Z_n^2+a_n^2\mathbb E[M_{n+1}^2\mid\mathcal F_n]\\
-&amp;\le Z_n^2-a_nZ_n^2+Ca_n^2,
-\end{aligned}
-\]
-using \((1-a)^2\le1-a\) for \(0\le a\le1\). Add the remaining deterministic local squared-step budget:
-\[
-U_n=Z_n^2+C\sum_{k&gt;N_n(i)}\alpha_{i,k}^2.
-\]
-Updating coordinate \(i\) removes exactly \(Ca_n^2\) from this tail; otherwise both tail and coordinate are unchanged. Therefore
-\[
-\mathbb E[U_{n+1}\mid\mathcal F_n]\le U_n-a_nZ_n^2.
-\]
-The nonnegative supermartingale \(U_n\) has finite initial expectation and converges almost surely. Taking expectations, summing to \(m-1\), and then using monotone convergence gives
-\[
-\mathbb E\sum_{n=0}^{\infty}a_nZ_n^2\le\mathbb E U_0&lt;\infty.
-\]
-Hence this nonnegative series is finite almost surely. Infinite visitation implies \(N_n(i)\to\infty\), so the squared-step tail tends to zero and \(Z_n^2\) has an almost-sure limit. A positive limit would force \(\sum_n a_nZ_n^2=\infty\), since \(\sum_n a_n=\sum_k\alpha_{i,k}=\infty\). Thus \(Z_n(i)\to0\). There are finitely many coordinates, so \(\|Z_n\|_\infty\to0\) on one common probability-one event.</p><p>
-<strong>2. Control the remaining deterministic error.</strong> Set \(E_n=X_n-x^*-Z_n\). Subtract the two recursions:
-\[
-E_{n+1}(i)=(1-a_n(i))E_n(i)+a_n(i)[F(X_n)(i)-F(x^*)(i)].
-\]
-On the probability-one event above, \(L=\limsup_n\|E_n\|_\infty&lt;\infty\), by boundedness of \(X_n\) and convergence of \(Z_n\). Fix \(\epsilon&gt;0\). For some finite \(N\), all \(n\ge N\) have \(\|E_n\|_\infty\le L+\epsilon\) and \(\|Z_n\|_\infty\le\epsilon\). Consequently
-\[
-|E_{n+1}(i)|
-\le(1-a_n(i))|E_n(i)|+a_n(i)\gamma(L+2\epsilon).
-\]
-Iterating this scalar inequality yields
-\[
-|E_n(i)|\le q_{N,n}(i)|E_N(i)|+
-[1-q_{N,n}(i)]\gamma(L+2\epsilon),
-\quad q_{N,n}(i)=\prod_{t=N}^{n-1}(1-a_t(i)).
-\]
-If one factor is zero, the product is zero thereafter; otherwise
-\[
-0\le q_{N,n}(i)\le\exp\left(-\sum_{t=N}^{n-1}a_t(i)\right)\longrightarrow0.
-\]
-Take \(n\to\infty\), then the maximum over finitely many coordinates:
-\[
-L\le\gamma(L+2\epsilon).
-\]
-Finally let \(\epsilon\downarrow0\). Since \(\gamma&lt;1\), \(L=0\), so \(E_n\to0\). Together with \(Z_n\to0\), this proves \(X_n\to x^*\).</p>
-</div>
-
-<h3 id="apply-the-theorem-to-tabular-td">Apply the theorem to tabular TD</h3>
-<p>To use the abstract result, identify its coordinate with a state, its map \(F\) with \(T^\pi\), and its noisy observation with the sampled target. We still need to check that the table stays bounded and each state receives enough updates. The proof bounds the entries. The visitation and step-size hypotheses handle the second question.</p>
-<div class="math-statement theorem" id="theorem-on-policy-td-convergence" data-result-number="11.2">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-on-policy-td-convergence" aria-label="Link to theorem 11.2">Theorem 11.2 (on-policy TD convergence).</a></span> Assume bounded rewards, finite states and actions, \(0\le\gamma&lt;1\), every state visited infinitely often almost surely, and the local step-size conditions just stated. Then tabular TD converges to \(V^\pi\) almost surely.</p>
-</div>
-<div class="math-statement proof" id="proof-2" data-proof-status="proof">
+<span class="rl-anchor" id="proof-2"></span><div class="math-statement proof" id="proof-theorem-on-policy-td-convergence" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 Choose a deterministic
 \[
@@ -151,10 +94,9 @@ T^\pi V^\pi=V^\pi.
 \]
 Use \(F=T^\pi\), selected coordinate \(S_t\), and set noise at unselected coordinates to zero. Every hypothesis of the stochastic contraction theorem is now verified.</p>
 </div>
-
 <p>Irreducibility of a finite policy chain is one sufficient way to obtain infinite visitation; aperiodicity is not needed for this proof. The step-size conditions concern the visits to each coordinate, not just a single global sum. Constant steps do not satisfy the theorem and generally leave persistent noise.</p>
-<div class="math-statement example" id="example-deterministic-td-still-has-gradual-convergence" data-result-number="11.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-deterministic-td-still-has-gradual-convergence" aria-label="Link to worked example 11.3">Worked example 11.3 (deterministic TD still has gradual convergence).</a></span>
+<div class="math-statement example" id="example-deterministic-td-still-has-gradual-convergence" data-result-number="6.4">
+<p><span class="statement-title"><a class="note-permalink" href="#example-deterministic-td-still-has-gradual-convergence">Worked example 6.4 (deterministic TD still has gradual convergence).</a></span>
 In one state with reward \(1\), \(\gamma=1/2\), \(V_0=0\), and local step \(\alpha_k=1/k\), the first estimates are
 \[
 V_1=1,\qquad V_2=1+\tfrac12(1-\tfrac12)=\tfrac54,\qquad
@@ -167,15 +109,154 @@ e_k=(1-\alpha_k/2)e_{k-1},\qquad
 \]
 Noise is absent here; diminishing steps alone make the recursion slower than exact value iteration.</p>
 </div>
-<h3 id="exercises">Exercises</h3>
+<div class="rl-interactive" data-model="walk"></div>
+<h3 id="traces">6.4  Multistep returns and eligibility traces</h3>
+<div class="math-statement definition" id="definition-multistep-and-lambda-returns" data-result-number="6.5">
+<p><span class="statement-title"><a class="note-permalink" href="#definition-multistep-and-lambda-returns">Definition 6.5 (Multistep and lambda returns).</a></span></p>
+<p>Fix a bounded value vector \(V\) throughout the calculation, and assume bounded rewards and \(\gamma&lt;1\). Define
+\[
+G_t^{(n)}=\sum_{k=0}^{n-1}\gamma^kR_{t+k+1}+\gamma^nV(S_{t+n}),\qquad
+G_t^\lambda=(1-\lambda)\sum_{n=1}^\infty\lambda^{n-1}G_t^{(n)}
+\]
+for \(0\le\lambda&lt;1\). At \(\lambda=0\), interpret the weights as unit mass at \(n=1\).</p>
+</div>
+<div class="math-statement proposition" id="proposition-controlled-monte-carlo-limit" data-result-number="6.6">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-controlled-monte-carlo-limit">Proposition 6.6 (controlled Monte Carlo limit).</a></span> Let \(C=\|V\|_\infty+R_{\max}/(1-\gamma)\). Then
+\[
+|G_t^{(n)}-G_t|\le C\gamma^n,\qquad
+|G_t^\lambda-G_t|\le
+C\frac{\gamma(1-\lambda)}{1-\gamma\lambda}.
+\]
+Consequently \(G_t^\lambda\to G_t\) uniformly over paths, and hence in \(L^1\), as \(\lambda\uparrow1\).</p>
+</div>
+<div class="math-statement proof" id="proof-proposition-controlled-monte-carlo-limit" data-proof-status="proof">
+<p><span class="statement-title">Proof.</span>
+Subtract the infinite return, leaving a bootstrap term and a discounted reward tail:
+\[
+G_t^{(n)}-G_t
+=\gamma^nV(S_{t+n})-\sum_{k=n}^\infty\gamma^kR_{t+k+1}.
+\]
+Their absolute values sum to at most \(C\gamma^n\). The lambda weights are nonnegative and sum to one, so
+\[
+\begin{aligned}
+|G_t^\lambda-G_t|
+&amp;\le(1-\lambda)\sum_{n\ge1}\lambda^{n-1}|G_t^{(n)}-G_t|\\
+&amp;\le C(1-\lambda)\sum_{n\ge1}\lambda^{n-1}\gamma^n
+=C\frac{\gamma(1-\lambda)}{1-\gamma\lambda}.
+\end{aligned}
+\]
+The denominator tends to \(1-\gamma&gt;0\). The deterministic upper bound proves both pathwise and \(L^1\) convergence, without an unspecified Abelian-limit argument.</p>
+</div>
+<div class="math-statement proposition" id="proposition-lambda-resolvent" data-result-number="6.7">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-lambda-resolvent">Proposition 6.7 (lambda resolvent).</a></span> For a fixed stationary policy,
+\[
+T_\lambda^\pi V=(1-\lambda)\sum_{n\ge1}\lambda^{n-1}(T^\pi)^nV
+=V+(I-\gamma\lambda P_\pi)^{-1}(T^\pi V-V).
+\]
+Its fixed point is \(V^\pi\), and its sup-norm Lipschitz constant is at most
+\(\kappa_\lambda=\gamma(1-\lambda)/(1-\gamma\lambda)&lt;1\).</p>
+</div>
+<div class="math-statement proof" id="proof-proposition-lambda-resolvent" data-proof-status="proof">
+<p><span class="statement-title">Proof.</span>
+Induction on \(n\) gives
+\[
+(T^\pi)^nV-V
+=\sum_{k=0}^{n-1}\gamma^kP_\pi^k(T^\pi V-V).
+\]
+The weighted double sum of norms is bounded by
+\[
+(1-\lambda)\sum_{n\ge1}\lambda^{n-1}
+\sum_{k=0}^{n-1}\gamma^k\|T^\pi V-V\|_\infty
+\le\frac{\|T^\pi V-V\|_\infty}{1-\gamma}.
+\]
+Thus rearrangement is justified by absolute convergence. For a fixed \(k\),
+\((1-\lambda)\sum_{n=k+1}^\infty\lambda^{n-1}=\lambda^k\). Hence
+\[
+T_\lambda^\pi V-V
+=\sum_{k\ge0}(\gamma\lambda)^kP_\pi^k(T^\pi V-V).
+\]
+This is the resolvent formula. Taking differences cancels rewards:
+\[
+T_\lambda^\pi V-T_\lambda^\pi W
+=(1-\lambda)\sum_{n\ge1}\lambda^{n-1}\gamma^nP_\pi^n(V-W).
+\]
+Its norm is at most \(\kappa_\lambda\|V-W\|_\infty\). Substituting \(V^\pi\) in the resolvent yields a fixed point; contraction proves uniqueness.</p>
+</div>
+<div class="math-statement proposition" id="proposition-td-error-expansion" data-result-number="6.8">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-td-error-expansion">Proposition 6.8 (TD-error expansion).</a></span> For fixed \(V\), put \(\delta_t=R_{t+1}+\gamma V(S_{t+1})-V(S_t)\). Then
+\[
+G_t^\lambda-V(S_t)=\sum_{k=0}^\infty(\gamma\lambda)^k\delta_{t+k}.
+\]</p>
+</div>
+<div class="math-statement proof" id="proof-proposition-td-error-expansion" data-proof-status="proof">
+<p><span class="statement-title">Proof.</span>
+For each finite \(n\), expand and cancel the intermediate value terms:
+\[
+\begin{aligned}
+\sum_{k=0}^{n-1}\gamma^k\delta_{t+k}
+&amp;=\sum_{k=0}^{n-1}\gamma^kR_{t+k+1}
++\sum_{k=0}^{n-1}\gamma^{k+1}V(S_{t+k+1})
+-\sum_{k=0}^{n-1}\gamma^kV(S_{t+k})\\
+&amp;=G_t^{(n)}-V(S_t).
+\end{aligned}
+\]
+Since \(|\delta_t|\le D:=R_{\max}+(1+\gamma)\|V\|_\infty\), the weighted sum of absolute terms is at most \(D/(1-\gamma)\). Weight by \((1-\lambda)\lambda^{n-1}\), rearrange the absolutely convergent double sum, and use the same weight identity:
+\[
+(1-\lambda)\sum_{n\ge1}\lambda^{n-1}\sum_{k=0}^{n-1}\gamma^k\delta_{t+k}
+=\sum_{k\ge0}(\gamma\lambda)^k\delta_{t+k}.
+\]</p>
+</div>
+<div class="math-statement theorem" id="theorem-offline-forwardbackward-equivalence" data-result-number="6.9">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-offline-forwardbackward-equivalence">Theorem 6.9 (offline forward–backward equivalence).</a></span> For a finite episode ending at time \(H\), take terminal value zero and extend rewards and values by zero thereafter. Hold \(V\) fixed during the episode. Let features be \(\phi_t=\phi(S_t)\) and \(z_{-1}=0,\ z_t=\gamma\lambda z_{t-1}+\phi_t\). With a common step \(\alpha\), the total forward and backward updates agree:
+\[
+\alpha\sum_{t=0}^{H-1}[G_t^\lambda-V(S_t)]\phi_t
+=\alpha\sum_{k=0}^{H-1}\delta_k z_k.
+\]</p>
+</div>
+<div class="math-statement proof" id="proof-theorem-offline-forwardbackward-equivalence" data-proof-status="proof">
+<p><span class="statement-title">Proof.</span>
+The preceding identity terminates at \(H-1\) because all later TD errors are zero. Expanding the trace recursively gives
+\[
+z_k=\sum_{t=0}^k(\gamma\lambda)^{k-t}\phi_t.
+\]
+All sums are finite, so their order can be exchanged directly:
+\[
+\begin{aligned}
+\sum_{t=0}^{H-1}[G_t^\lambda-V(S_t)]\phi_t
+&amp;=\sum_{t=0}^{H-1}\sum_{k=t}^{H-1}
+(\gamma\lambda)^{k-t}\delta_k\phi_t\\
+&amp;=\sum_{k=0}^{H-1}\delta_k
+\sum_{t=0}^k(\gamma\lambda)^{k-t}\phi_t
+=\sum_{k=0}^{H-1}\delta_kz_k.
+\end{aligned}
+\]
+If \(V\) changes within the episode, the telescoping calculation no longer uses one fixed function; ordinary online accumulating traces are then not exactly this offline forward view. True-online TD uses a corrected trace to obtain a corresponding online identity.</p>
+</div>
+<div class="math-statement example" id="example-two-rewards-and-two-credits" data-result-number="6.10">
+<p><span class="statement-title"><a class="note-permalink" href="#example-two-rewards-and-two-credits">Worked example 6.10 (two rewards and two credits).</a></span>
+Let an episode have rewards \(R_1=0,R_2=1\), terminal state at time 2, \(V=0\), and \(\gamma=\lambda=1/2\). Then \(\delta_0=0,\delta_1=1\), and
+\[
+G_0^\lambda=(\gamma\lambda)\delta_1=\tfrac14,\qquad G_1^\lambda=1.
+\]
+For distinct state indicators \(e_0,e_1\), the last trace is \(z_1=\tfrac14e_0+e_1\). The backward update \(\alpha\delta_1z_1\) therefore assigns exactly the same credits as the two forward errors.</p>
+</div>
+<p>At \(\lambda=1\) in a finite episode, define the forward target by the full return. The telescoping sum is finite, so the offline identity also holds at this endpoint. Updating the weights during the rollout no longer keeps the forward targets fixed.</p>
+<span class="rl-anchor" id="exercise-9-2"></span><h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-11-1"><span id="exercise-9-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-11-1">Exercise 11.1.</a></strong> For \(\alpha_k=k^{-p}\), which exponents satisfy both step-size requirements?</p><details class="note-hint"><summary>Hint</summary><p>Apply the power-series convergence criterion separately to the steps and their squares.</p></details><details><summary>Solution</summary><p>The series \(\sum k^{-p}\) diverges for \(p\le1\), while \(\sum k^{-2p}\) converges for \(2p&gt;1\). Thus \(1/2&lt;p\le1\).</p></details></li>
-<li id="exercise-11-2"><span id="exercise-9-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-11-2">Exercise 11.2.</a></strong> At \(\gamma=0\), one state, and independent reward noise of variance \(\sigma^2\), find the limiting variance with constant step \(\alpha\in(0,1)\).</p><details class="note-hint"><summary>Hint</summary><p>Center the scalar recursion and derive a recurrence for its variance.</p></details><details><summary>Solution</summary><p>The centered recursion is \(e_{n+1}=(1-\alpha)e_n+\alpha\xi_{n+1}\). Hence \(v_{n+1}=(1-\alpha)^2v_n+\alpha^2\sigma^2\), and \(v_\infty=\alpha\sigma^2/(2-\alpha)&gt;0\). A vanishing mean error does not imply almost-sure convergence of the noisy iterates.</p></details></li>
-<li id="exercise-11-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-11-3">Exercise 11.3.</a></strong> Repeat the two-transition calculation with a zero table. Why does the first state stay at zero after one online TD sweep?</p><details class="note-hint"><summary>Hint</summary><p>Write down the table at the instant the first target is formed.</p></details><details><summary>Solution</summary><p>At \(A\) both the immediate reward and old \(V(B)\) are zero. At \(B\) the terminal reward lifts \(V(B)\) to \(3\). On the next identical visit the target at \(A\) is \(2.7\) and \(V(A)\) becomes \(1.35\). A backward sweep using the updated table would be a different algorithm.</p></details></li>
-<li id="exercise-11-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-11-4">Exercise 11.4.</a></strong> For the random final reward above, which frozen estimates \(v\) at \(B\) give TD smaller target MSE than MC?</p><details class="note-hint"><summary>Hint</summary><p>Compare squared bias with \(12.96\).</p></details><details><summary>Solution</summary><p>The inequality is \(0.9^2(v-6)^2&lt;12.96\). Taking square roots gives \(|v-6|&lt;4\), hence \(2&lt;v&lt;10\). This comparison conditions on the table and concerns one target, not the final estimator.</p></details></li>
+<li id="exercise-6-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-1">Exercise 6.1.</a></strong> Three episodes have \((Y_i,N_i)=(6,2),(0,0),(9,1)\). Compare pooling visits with averaging the means of nonempty episodes.</p><details class="note-hint"><summary>Hint</summary><p>Identify the weight assigned to each episode.</p></details><details><summary>Solution</summary><p>Pooling gives \((6+9)/(2+1)=5\). Equal weighting gives \((3+9)/2=6\). The second statistic gives one vote per nonempty episode, even if the number of visits is informative.</p></details></li>
+<li id="exercise-6-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-2">Exercise 6.2.</a></strong> For iid episodes with finite second moments derive an asymptotic standard error for the pooled estimator \(\hat v\).</p><details class="note-hint"><summary>Hint</summary><p>Write the centered ratio using \(Y_i-vN_i\).</p></details><details><summary>Solution</summary><p>With \(m\) episodes, \(\sqrt m(\hat v-v)=\sqrt m\,\overline{(Y-vN)}/\bar N\). The central limit theorem and Slutsky’s theorem give variance \(\operatorname{Var}(Y-vN)/(\mathbb E N)^2\). Use the sample standard deviation of \(Y_i-\hat vN_i\) divided by \(\sqrt m\,\bar N\). Keep zero-visit episodes in this calculation.</p></details></li>
+<li id="exercise-6-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-3">Exercise 6.3.</a></strong> If rewards lie in \([0,1]\), improve the sampling constant.</p><details class="note-hint"><summary>Hint</summary><p>Use the length of the smaller interval containing each return in Hoeffding’s inequality.</p></details><details><summary>Solution</summary><p>Returns lie in \([0,B]\), an interval of length \(B\). Hoeffding gives \(B\sqrt{\log(2/\delta)/(2n)}\), half the previous radius. Truncation is unchanged.</p></details></li>
+<li id="exercise-6-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-4">Exercise 6.4.</a></strong> For \(\gamma=1/2,R_{\max}=1\), choose \(H,n\) making the stated bound at most \(0.1\) with confidence \(0.95\), allocating half to each error.</p><details class="note-hint"><summary>Hint</summary><p>Allocate the tolerance between the geometric truncation term and the sampling term, then solve each inequality.</p></details><details><summary>Solution</summary><p>Here \(B=2\). Require \(2(1/2)^H\le0.05\), so \(H=6\). Require \(2\sqrt{2\log40/n}\le0.05\), so \(n\ge3200\log40\); \(n=11805\) suffices.</p></details></li>
+<li id="exercise-6-5"><span class="rl-anchor" id="exercise-11-1"></span><span class="rl-anchor" id="exercise-9-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-5">Exercise 6.5.</a></strong> For \(\alpha_k=k^{-p}\), which exponents satisfy both step-size requirements?</p><details class="note-hint"><summary>Hint</summary><p>Apply the power-series convergence criterion separately to the steps and their squares.</p></details><details><summary>Solution</summary><p>The series \(\sum k^{-p}\) diverges for \(p\le1\), while \(\sum k^{-2p}\) converges for \(2p&gt;1\). Thus \(1/2&lt;p\le1\).</p></details></li>
+<li id="exercise-6-6"><span class="rl-anchor" id="exercise-11-4"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-6">Exercise 6.6.</a></strong> For the random final reward above, which frozen estimates \(v\) at \(B\) give TD smaller target MSE than MC?</p><details class="note-hint"><summary>Hint</summary><p>Compare squared bias with \(12.96\).</p></details><details><summary>Solution</summary><p>The inequality is \(0.9^2(v-6)^2&lt;12.96\). Taking square roots gives \(|v-6|&lt;4\), hence \(2&lt;v&lt;10\). This comparison conditions on the table and concerns one target, not the final estimator.</p></details></li>
+<li id="exercise-6-7"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-7">Exercise 6.7.</a></strong> Compute \(\kappa_\lambda\) at \(\gamma=0.9\) for \(\lambda=0,1/2,0.9\).</p><details class="note-hint"><summary>Hint</summary><p>Substitute each trace parameter into the contraction coefficient before comparing the values.</p></details><details><summary>Solution</summary><p>The values are \(0.9\), \(0.45/0.55=9/11\), and \(0.09/0.19=9/19\). Longer expected backups contract more strongly, although sampled returns can have more noise.</p></details></li>
+<li id="exercise-6-8"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-8">Exercise 6.8.</a></strong> In Worked example 6.10 with rewards \(0,1\), replace \(\lambda\) by 1. What are the forward credits?</p><details class="note-hint"><summary>Hint</summary><p>Use the Monte Carlo endpoint and the finite trace recursion.</p></details><details><summary>Solution</summary><p>Define the endpoint by the Monte Carlo return. The credits are \(G_0=1/2\) and \(G_1=1\); the trace is \(z_1=(1/2)e_0+e_1\). The finite-episode identity remains valid at \(\lambda=1\).</p></details></li>
+<li id="exercise-6-9"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-9">Exercise 6.9.</a></strong> For a three-step episode give the weights of the one-, two- and three-step targets when \(\lambda=0.8\).</p><details class="note-hint"><summary>Hint</summary><p>Collect the entire remaining tail at termination.</p></details><details><summary>Solution</summary><p>They are \(1-\lambda=0.2\), \((1-\lambda)\lambda=0.16\) and \(\lambda^2=0.64\). The last weight includes all longer targets, which equal the completed return.</p></details></li>
+<li id="exercise-6-10"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-10">Exercise 6.10.</a></strong> Two consecutive visits to \(A\) start with zero trace. Compute its accumulating trace after the second visit at \(\gamma=0.9,\lambda=0.8\).</p><details class="note-hint"><summary>Hint</summary><p>The first unit has decayed once.</p></details><details><summary>Solution</summary><p>The first visit gives one, the second gives \(0.72+1=1.72\). Replacing the trace by one on every visit would implement a different weighting.</p></details></li>
 </ol>
-<p class="rl-next">Learning the value of a fixed policy leaves a decision unanswered. Which action should replace the one it currently takes? <a href="/notes/reinforcement-learning/q-learning/">SARSA, Q-learning and Double Q-learning →</a></p>
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
-<p><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, <em>Reinforcement Learning: An Introduction</em>, second edition</a>, Chapter 6; the <a href="/notes/probability-theory/doob-inequalities-martingale-convergence/">nonnegative supermartingale convergence theorem</a>. The bounded tabular stochastic-contraction argument is proved in full above; linear function approximation requires a different geometry.</p>
-</section>
-<script src="/notes/reinforcement-learning/explore.js" defer></script>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<li><a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade and Sun, Reinforcement Learning: Theory and Algorithms (June 27, 2026), Ch. 3</a></li>
+<li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Reinforcement Learning: An Introduction, second edition</a></li>
+<li><a href="/notes/probability-theory/strong-law-of-large-numbers/">strong law</a></li>
+<li><a href="/notes/probability-theory/doob-inequalities-martingale-convergence/">nonnegative supermartingale convergence theorem</a></li>
+</ul></section>

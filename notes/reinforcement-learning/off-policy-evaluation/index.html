@@ -1,127 +1,33 @@
----
-layout: note-detail
-breadcrumb_child_label_en: "30. Off-policy evaluation"
-breadcrumb_child_label_fr: "30. Évaluation hors politique"
-breadcrumb_child_label_zh: "30. 离策略评估"
-note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/exploration-and-regret/"
-note_next_url: "/notes/reinforcement-learning/offline-reinforcement-learning/"
-note_template: unified-v1
-note_kind: chapter
-note_chapter: 30
----
-
-<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Derive importance weighting and doubly robust evaluation, and identify precisely which independence and overlap conditions they need.</p>
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
-<h3 id="lesson-1">Which logged events represent the target?</h3>
-<p>Suppose a dispatcher charged on 10% of shifts. We want the mean return under a proposed dispatcher that would charge on 50%, in the same starting conditions. Out of 100 old shifts we expect about 10 charging records, yet charging should account for half of the new-policy average. Give each charging record weight \(0.5/0.1=5\), and each delivery record weight \(0.5/0.9\). The expected total weight for each action is now \(50\). If almost nobody charged, a few outcomes carry much of the estimate. If nobody could charge, there is no charging outcome to reweight.</p>
-<section class="rl-alg"><h4>One-step doubly robust evaluation</h4>
-<p>Can a prediction model help when large weights make the estimate noisy? First predict a reward for each possible action and average those predictions under the proposed rule. Then check the prediction for the action actually taken and add its <em>weighted error</em>. If a charging record earned \(6\) where the model predicted \(4\), its correction is \(5(6-4)=10\) before averaging over records. Only model errors receive the large weights.</p><ol><li>Split independent records into folds. On other folds estimate a reward regression \(\widehat m\) and, if needed, the behavior probabilities \(\widehat b\).</li>
-<li>For each held-out context compute \(\sum_a\pi(a\mid x)\widehat m(x,a)\) and add \(\pi(A\mid x)(Y-\widehat m(x,A))/\widehat b(A\mid x)\).</li>
-<li>Average the scores. Inspect overlap, the largest weights and the independent sampling unit before reporting uncertainty.</li></ol></section>
-<p>In a trajectory the early actions determine the future contexts. One-step weighting alone generally misses this change. The sequential version below keeps track of the relevant history.</p>
-<h3 id="finite-horizon-change-of-measure">Finite-horizon change of measure</h3>
-<div class="math-statement definition" id="definition-importance-ratios-and-overlap" data-result-number="30.1">
-<p><span class="statement-title"><a class="note-permalink" href="#definition-importance-ratios-and-overlap" aria-label="Link to definition 30.1">Definition 30.1 (Importance ratios and overlap).</a></span></p>
-<p>Use stages \(t=0,\ldots,H-1\), discount \(0\le\gamma\le1\), target policy \(\pi_t\), and known behavior policy \(\mu_t\). Initial laws and environment kernels are identical. Assume overlap:
-\(\pi_t(a\mid s)&gt;0\Rightarrow\mu_t(a\mid s)&gt;0\) on target-reachable histories. Under behavior data define
-\[
- \rho_t=\frac{\pi_t(A_t\mid S_t)}{\mu_t(A_t\mid S_t)},\quad
- W_t=\prod_{j=0}^t\rho_j,\quad W_{-1}=1.
-\]
-Policies may be history dependent if the ratios use those same histories. We display Markov notation for readability.</p>
-</div>
-<div class="math-statement proposition" id="proposition-per-decision-importance-sampling" data-result-number="30.2">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-per-decision-importance-sampling" aria-label="Link to proposition 30.2">Proposition 30.2 (per-decision importance sampling).</a></span>
-For integrable \(f_t\) measurable through \((S_t,A_t,R_{t+1},S_{t+1})\),
-\[
- \mathbb E_\mu[W_tf_t]=\mathbb E_\pi[f_t],\qquad
- J_\pi=\mathbb E_\mu\sum_{t=0}^{H-1}\gamma^tW_tR_{t+1}.
-\]</p>
-</div>
-<div class="math-statement proof" id="proof-1" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-For a finite prefix, its probability/kernel product under \(\mu\) has factors
-\[
- \rho_{\rm init}(s_0)
- \prod_{j=0}^{t}\mu_j(a_j\mid s_j)
-       K_j(\mathrm dr_{j+1},s_{j+1}\mid s_j,a_j).
-\]
-Multiplying by \(W_t\) cancels each behavior action factor and replaces it by \(\pi_j(a_j\mid s_j)\). Overlap ensures that every target-positive path is represented. Summing states/actions and integrating rewards therefore yields the target expectation, first for nonnegative \(f_t\), then for integrable signed \(f_t\) by positive and negative parts. Taking \(f_t=R_{t+1}\) and summing the finite horizon proves the value identity. In particular \(\mathbb E_\mu W_t=1\).</p>
-</div>
-
-<p>For bounded rewards and \(\gamma&lt;1\), the infinite-horizon extension is justified in \(L^1\), even without uniformly bounded ratios:
-\[
- \sum_{t=0}^\infty\mathbb E_\mu|\gamma^tW_tR_{t+1}|
- \le\sum_{t=0}^\infty\gamma^tR_{\max}\mathbb E_\mu W_t
- =\frac{R_{\max}}{1-\gamma}&lt;\infty.
-\]
-Finite variance is a separate requirement: \(\mathbb E W_t^2\) can grow exponentially. Self-normalizing weights may reduce instability but generally sacrifices finite-sample unbiasedness.</p>
-<h3 id="a-telescoping-doubly-robust-estimator">A telescoping doubly robust estimator</h3>
-<p>A whole shift allows a similar correction after every move. Begin with the model’s predicted starting value. At each observed move compare what the model predicted for the chosen action with what we earned plus its prediction for the next state. Correct that discrepancy using the probability ratio for the path <em>up to that move</em>. The terms in brackets below are these one-step discrepancies.</p>
-<p>Choose fixed approximations \(\widehat Q_t\), set
-\(\widehat V_t(s)=\sum_a\pi_t(a\mid s)\widehat Q_t(s,a)\), and \(\widehat V_H=0\). Define
-\[
- \widehat J_{\rm DR}=\widehat V_0(S_0)+
- \sum_{t=0}^{H-1}\gamma^t W_t
- [R_{t+1}+\gamma\widehat V_{t+1}(S_{t+1})-\widehat Q_t(S_t,A_t)].
-\]</p>
-<p>Why “doubly robust”? The mean equals the target value if the path weights are correct, even when the value predictions are imperfect. It also equals the target if the predictions are exact, with integrable correction terms whose weights are known before the next outcome. In the first argument intermediate predicted values cancel across time. In the second each prediction error has conditional mean zero.</p>
-<div class="math-statement proof" id="proof-2" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-With true weights, the change-of-measure identity and action averaging give
-\[
- \begin{aligned}
- \mathbb E_\mu\widehat J_{\rm DR}
- &amp;=\mathbb E_\pi\widehat V_0(S_0)+
- \sum_{t=0}^{H-1}\gamma^t
- \mathbb E_\pi[R_{t+1}+\gamma\widehat V_{t+1}(S_{t+1})
-                            -\widehat V_t(S_t)]\\
- &amp;=J_\pi+\gamma^H\mathbb E_\pi\widehat V_H(S_H)=J_\pi.
- \end{aligned}
-\]
-Every intermediate value term cancels with the adjacent time step. Alternatively, if \(\widehat Q_t=Q_t^\pi\), the bracket has conditional mean zero given the history through \(A_t\):
-\[
- \mathbb E_\mu[R_{t+1}+\gamma V_{t+1}^\pi(S_{t+1})
-                  -Q_t^\pi(S_t,A_t)\mid\mathcal F_t]=0.
-\]
-It remains zero after multiplication by any integrable \(\mathcal F_t\)-measurable weight (with the product integrable). Therefore exact \(Q^\pi\) yields unbiasedness even for misspecified predictable weights, provided the initial value is also exact. These are the two separate robustness statements. They do not imply unbiasedness when both components are wrong.</p>
-</div>
-
-<h3 id="the-product-error-in-the-one-step-case">The product error in the one-step case</h3>
-<p>For a contextual bandit let \(q(s,a)=\mathbb E[R\mid s,a]\), and use a positive fitted propensity \(\widehat\mu\). With fixed fitted functions, the conditional DR bias at state \(s\) is exactly
-\[
- \begin{aligned}
- &amp;\sum_a\pi(a\mid s)\widehat q(s,a)
- +\sum_a\mu(a\mid s)\frac{\pi(a\mid s)}{\widehat\mu(a\mid s)}
-           [q(s,a)-\widehat q(s,a)]
- -\sum_a\pi(a\mid s)q(s,a)\\
- &amp;=\sum_a\pi(a\mid s)
-   \frac{\widehat\mu(a\mid s)-\mu(a\mid s)}{\widehat\mu(a\mid s)}
-           [\widehat q(s,a)-q(s,a)].
- \end{aligned}
-\]
-This algebra explains the product of nuisance errors. Cauchy–Schwarz bounds its averaged magnitude by the product of the corresponding \(L^2\) norms, with the inverse propensity included in the first factor.</p>
-<p>Cross-fitting trains nuisance functions on other independent episodes and evaluates each held-out episode with those fixed functions. Conditional on training data, the preceding identities apply. Splitting transitions from one dependent trajectory does not create independent folds. Likewise, selecting the target policy on evaluation data requires additional uniform or held-out analysis. A classical iid central limit theorem needs a finite second moment; weights having mean one alone do not ensure it.</p>
-<div class="math-statement example" id="example-rare-behavior-actions" data-result-number="30.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-rare-behavior-actions" aria-label="Link to worked example 30.3">Worked example 30.3 (rare behavior actions).</a></span>
-In a one-step problem, the target always takes action \(b\), the behavior takes it with probability \(0.1\), and its deterministic reward is one. The importance-sampling estimate is \(10\) with probability \(0.1\) and \(0\) otherwise. Thus
-\[
- \mathbb E\widehat J_{\rm IS}=1,\qquad
- \operatorname{Var}(\widehat J_{\rm IS})=0.1(10)^2-1=9.
-\]
-For \(n\) independent episodes the mean has variance \(9/n\). With exact \(\widehat q(b)=1\), the DR correction is zero and its estimate is identically one.</p>
-</div>
-<h3 id="exercises">Exercises</h3>
-<ol class="note-exercises">
-<li id="exercise-30-1"><span id="exercise-20-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-30-1">Exercise 30.1.</a></strong> Derive the bias from clipping a nonnegative one-step weight \(W\) at \(c\), when \(|R|\le R_{\max}\).</p><details class="note-hint"><summary>Hint</summary><p>Subtract the unclipped estimator and isolate the positive excess of the weight over the clipping threshold.</p></details><details><summary>Solution</summary><p>\(\mathbb E[\min(W,c)R]-J=-\mathbb E[(W-c)_+R]\). Hence the absolute bias is at most \(R_{\max}\mathbb E[(W-c)_+]\). It is downward for nonnegative rewards, but has no fixed sign for signed rewards.</p></details></li>
-<li id="exercise-30-2"><span id="exercise-20-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-30-2">Exercise 30.2.</a></strong> If behavior takes the target action with probability \(p\) independently at every stage, what is \(\mathbb E W_{H-1}^2\) for a deterministic target action sequence?</p><details class="note-hint"><summary>Hint</summary><p>List the probability and the weight of the sole action sequence that agrees with the target.</p></details><details><summary>Solution</summary><p>The sequence occurs with probability \(p^H\), and its weight is \(p^{-H}\); other paths have weight zero. Thus \(\mathbb EW_{H-1}^2=p^{-H}\), exposing exponential horizon dependence despite \(\mathbb EW_{H-1}=1\).</p></details></li>
-<li id="exercise-30-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-30-3">Exercise 30.3.</a></strong> In the opening example (10% charging in the log, 50% under the target), let reward equal one on charging and zero otherwise. Compute the variance of a single ordinary importance-weighted observation.</p><details class="note-hint"><summary>Hint</summary><p>It is five or zero.</p></details><details><summary>Solution</summary><p>The mean is \(0.1(5)=0.5\). The second moment is \(0.1(25)=2.5\), hence variance \(2.25\). Direct sampling under the target has variance \(0.25\).</p></details></li>
-<li id="exercise-30-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-30-4">Exercise 30.4.</a></strong> Cap the weight at two in the same example. What is the bias?</p><details class="note-hint"><summary>Hint</summary><p>The reward is zero on noncharging shifts.</p></details><details><summary>Solution</summary><p>The capped expectation is \(0.1(2)=0.2\). Subtracting \(0.5\) gives bias \(-0.3\). More observations alone cannot remove this fixed clipping bias.</p></details></li>
-</ol>
-<p class="rl-next">Choosing the best policy using the same noisy estimates adds a selection problem to policy evaluation. <a href="/notes/reinforcement-learning/offline-reinforcement-learning/">Offline reinforcement learning →</a></p>
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
-<p><a href="https://proceedings.mlr.press/v48/jiang16.html">Jiang–Li, doubly robust off-policy value evaluation</a>; <a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>. The proof uses finite-path change of measure, absolute \(L^1\) summability, and conditional expectation. Asymptotic inference requires additional moment and sampling assumptions.</p>
-</section>
-
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline reinforcement learning</title>
+<link rel="canonical" href="https://lihanqing1997.github.io/notes/reinforcement-learning/offline-reinforcement-learning/">
+<script>
+(function () {
+  const sections = {
+  "definition-importance-ratios-and-overlap": "/notes/reinforcement-learning/offline-reinforcement-learning/#definition-importance-ratios-and-overlap",
+  "proposition-per-decision-importance-sampling": "/notes/reinforcement-learning/offline-reinforcement-learning/#proposition-per-decision-importance-sampling",
+  "proof-1": "/notes/reinforcement-learning/offline-reinforcement-learning/#proof-proposition-per-decision-importance-sampling",
+  "proof-2": "/notes/reinforcement-learning/offline-reinforcement-learning/#proof-4",
+  "example-rare-behavior-actions": "/notes/reinforcement-learning/offline-reinforcement-learning/#example-rare-behavior-actions",
+  "exercise-20-1": "/notes/reinforcement-learning/offline-reinforcement-learning/#exercise-9-1",
+  "exercise-30-1": "/notes/reinforcement-learning/offline-reinforcement-learning/#exercise-9-1",
+  "exercise-20-2": "/notes/reinforcement-learning/offline-reinforcement-learning/#exercise-9-2",
+  "exercise-30-2": "/notes/reinforcement-learning/offline-reinforcement-learning/#exercise-9-2",
+  "exercise-30-3": "/notes/reinforcement-learning/offline-reinforcement-learning/#evaluation",
+  "exercise-30-4": "/notes/reinforcement-learning/offline-reinforcement-learning/#evaluation",
+  "lesson-1": "/notes/reinforcement-learning/offline-reinforcement-learning/#evaluation",
+  "finite-horizon-change-of-measure": "/notes/reinforcement-learning/offline-reinforcement-learning/#evaluation",
+  "a-telescoping-doubly-robust-estimator": "/notes/reinforcement-learning/offline-reinforcement-learning/#dr",
+  "the-product-error-in-the-one-step-case": "/notes/reinforcement-learning/offline-reinforcement-learning/#dr",
+  "exercises": "/notes/reinforcement-learning/offline-reinforcement-learning/#exercises",
+  "sources-and-further-reading": "/notes/reinforcement-learning/offline-reinforcement-learning/#sources-and-further-reading"
+};
+  const key = location.hash.slice(1);
+  location.replace(Object.prototype.hasOwnProperty.call(sections,key) ? sections[key] : "/notes/reinforcement-learning/offline-reinforcement-learning/#evaluation");
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/notes/reinforcement-learning/offline-reinforcement-learning/#evaluation"></noscript>
+</head><body><p><a href="/notes/reinforcement-learning/offline-reinforcement-learning/#evaluation">Offline reinforcement learning</a></p></body></html>

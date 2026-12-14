@@ -1,26 +1,22 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "22. Actor-critic methods"
-breadcrumb_child_label_fr: "22. Méthodes acteur-critique"
-breadcrumb_child_label_zh: "22. 演员-评论家方法"
+breadcrumb_child_label_en: "15. Actor–critic methods"
+breadcrumb_child_label_fr: "15. Méthodes acteur-critique"
+breadcrumb_child_label_zh: "15. 演员–评论家方法"
 note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/baselines-and-variance-reduction/"
-note_next_url: "/notes/reinforcement-learning/generalized-advantage-estimation/"
+note_prev_url: "/notes/reinforcement-learning/policy-gradient-theorem/"
+note_next_url: "/notes/reinforcement-learning/policy-gradient-convergence/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 22
+note_chapter: 15
 ---
 
-<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Track how one observed reward updates both an actor and a critic, and determine which errors in the critic can change the actor’s mean update.</p>
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
-<h3 id="lesson-1">What does the critic tell the actor?</h3>
-<p>At an intersection the <strong>actor</strong> chooses a turn. The <strong>critic</strong> predicts a return of \(3\) from that intersection. After the turn the robot earns \(1\) and reaches a state the critic values at \(4\). With \(\gamma=0.9\), the new evidence is worth \(1+0.9(4)=4.6\), or \(1.6\) more than predicted. The critic uses this difference to raise its estimate at the intersection. The actor uses the same difference to make the sampled turn more likely. If the turn’s logit score is \(+0.3\), its contribution in that parameter direction is \(1.6(0.3)=0.48\) before time weighting.</p>
-<p>With the exact value function, conditioning this TD error on the state and action gives \(Q^\pi(s,a)-V^\pi(s)\). Error in the current state baseline cancels in the mean score product. Error at a successor can depend on the action and survive that averaging.</p>
-<section class="rl-alg"><h4>An episodic one-step actor–critic update</h4><ol><li>Freeze the current actor and critic for a rollout. Initialize the time weight at one.</li>
-<li>Compute each masked one-step error using the frozen critic. Accumulate the actor direction \(\gamma^t\delta_t\nabla\log\pi_\theta(A_t\mid S_t)\), treating the error as fixed.</li>
-<li>Accumulate the critic direction \(\delta_t\nabla V_\phi(S_t)\). Average episode sums and update actor and critic with separate step sizes.</li></ol></section>
-<h3 id="which-distribution-does-the-actor-need">Which distribution does the actor need?</h3>
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
+<script>(function(){const targets={"proposition-surrogate-error":"/notes/reinforcement-learning/trust-regions-and-ppo/#proposition-surrogate-error","proof-2":"/notes/reinforcement-learning/trust-regions-and-ppo/#proof-proposition-surrogate-error","exercise-16-2":"/notes/reinforcement-learning/trust-regions-and-ppo/#exercise-17-5","exercise-22-2":"/notes/reinforcement-learning/trust-regions-and-ppo/#exercise-17-5","a-quantitative-policy-surrogate-bound":"/notes/reinforcement-learning/trust-regions-and-ppo/#surrogate"};const key=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(targets,key))location.replace(targets[key]);})();</script>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="/notes/reinforcement-learning/labs/#lab-5">Lab 5</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<details class="rl-sections"><summary>Sections</summary><ol><li><a href="#critic">Actor updates and the critic error</a></li><li><a href="#compatible">Compatible regression</a></li><li><a href="#gae">Generalized advantage estimation</a></li><li><a href="#boundaries">Termination and trajectory boundaries</a></li><li><a href="#timescales">Two time scales</a></li></ol></details>
+<span class="rl-anchor" id="lesson-1"></span><span class="rl-anchor" id="which-distribution-does-the-actor-need"></span><h3 id="critic">15.1  Actor updates and the critic error</h3>
+<p>A policy \(\pi_\theta\) is the actor. A value estimate \(v_w\) is the critic. Fix \(\theta\) and write \(z_\theta=\nabla_\theta\log\pi_\theta\), \(\pi=\pi_\theta\), \(d=d_\rho^\pi\) and \((Pe)(s,a)=\sum_xP(x\mid s,a)e(x)\). Let \(\delta_t^v=R_{t+1}+\gamma v(S_{t+1})-v(S_t)\).</p>
 <p>For \(J_\rho(\theta)=\rho^\top V^{\pi_\theta}\), the gradient uses discounted occupancy \(d_\rho^{\pi_\theta}\), not an arbitrary replay or stationary distribution. An exact sampling construction is to draw \(T\), independently of a trajectory from \(\rho\), with \(\Pr(T=t)=(1-\gamma)\gamma^t\). Then
 \[
  \Pr(S_T=s,A_T=a)=\sum_{t\ge0}(1-\gamma)\gamma^t
@@ -34,10 +30,19 @@ Equivalently one can weight all trajectory terms by \(\gamma^t\). A continuing-c
            [z_\theta(S,A)(P e)(S,A)].
 \]
 Indeed, \(\mathbb E[\delta^{\widetilde V}\mid s,a]=A^\pi(s,a)+\gamma Pe(s,a)-e(s)\), and \(\sum_a\pi(a\mid s)z(s,a)e(s)=0\). Hence the bias norm is at most \(\gamma L\|e\|_\infty/(1-\gamma)\) when \(\|z\|\le L\). Training and evaluation on a dependent sample require conditioning on the full history; this fixed-critic identity cannot silently treat a fitted random critic as independent.</p>
-<h3 id="compatible-function-approximation">Compatible function approximation</h3>
-<p>How accurate must the critic be for the actor to move in the correct direction <em>on average</em>? Only the part of its prediction error correlated with the policy score can alter that direction. Using the score components themselves as regression features makes the least-squares residual orthogonal to each score. This explains the word “compatible” and the choice of features in the proposition.</p>
-<div class="math-statement proposition" id="proposition-compatible-least-squares" data-result-number="22.1">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-compatible-least-squares" aria-label="Link to proposition 22.1">Proposition 22.1 (compatible least squares).</a></span>
+<div class="math-statement example" id="example-a-critic-can-be-wrong-without-biasing-this-actor" data-result-number="15.1">
+<p><span class="statement-title"><a class="note-permalink" href="#example-a-critic-can-be-wrong-without-biasing-this-actor">Worked example 15.1 (a critic can be wrong without biasing this actor).</a></span>
+In a one-state MDP with two actions, let \(\widetilde V=V^\pi+c\). Since \(Pe=c\) for both actions,
+\[
+ \mathbb E[z\,\delta^{\widetilde V}]
+ =\mathbb E[zA^\pi]+(\gamma-1)c\,\mathbb E[z]
+ =\mathbb E[zA^\pi].
+\]
+The actor mean is correct for any constant \(c\), although its variance can change. In multiple states an action-dependent next-state error \(Pe(s,a)\) need not cancel.</p>
+</div>
+<span class="rl-anchor" id="compatible-function-approximation"></span><h3 id="compatible">15.2  Compatible regression</h3>
+<div class="math-statement proposition" id="proposition-compatible-least-squares" data-result-number="15.2">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-compatible-least-squares">Proposition 15.2 (compatible least squares).</a></span>
 Fix \(\theta\), let \(F=\mathbb E_d[zz^\top]\), and choose any minimizer \(w\) of
 \(\mathbb E_d[(Q^\pi(s,a)-b(s)-z(s,a)^\top w)^2]\).
 Then
@@ -46,7 +51,7 @@ Then
 \]
 Thus the fitted advantage gives the exact population gradient, even if its pointwise approximation is imperfect.</p>
 </div>
-<div class="math-statement proof" id="proof-1" data-proof-status="proof">
+<span class="rl-anchor" id="proof-1"></span><div class="math-statement proof" id="proof-proposition-compatible-least-squares" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 The loss is the finite quadratic
 \[
@@ -55,9 +60,64 @@ The loss is the finite quadratic
 Its normal equation is \(Fw=\mathbb E_d[z(Q^\pi-b)]\). The baseline term is zero. If \(u\in\ker F\), then \(u^\top z=0\) \(d\)-almost surely, so \(u^\top\mathbb E_d[z(Q^\pi-b)]=0\). The right-hand side lies in \(\operatorname{range}F\), ensuring that solutions exist even if \(F\) is singular. Therefore
 \(\mathbb E_d[z(z^\top w)]=Fw=\mathbb E_d[zQ^\pi]\), as claimed.</p>
 </div>
-
-<h3 id="two-time-scales-what-must-be-established">Two time scales: what must be established</h3>
-<p>If the actor changes its rule faster than the critic can evaluate it, a value prediction may describe a policy the robot has already abandoned. The idea is to let the critic make sizeable progress while the actor moves only a little. The ratio of their step sizes below formalizes this idea. Proving that the critic actually tracks the moving solution also requires stability and assumptions on the data.</p>
+<h3 id="gae">15.3  Generalized advantage estimation</h3>
+<p>Let \(\widetilde V=V^\pi+e\), \(\|e\|_\infty\le\varepsilon\), and \(0\le\lambda\le1\). Along an on-policy trajectory set
+\[
+ \delta_t^{\widetilde V}=R_{t+1}+\gamma\widetilde V(S_{t+1})-\widetilde V(S_t),
+ \qquad
+ \widehat A_t^\lambda=\sum_{\ell=0}^\infty(\gamma\lambda)^\ell
+                         \delta_{t+\ell}^{\widetilde V}.
+\]
+Bounded rewards and values make this series absolutely convergent, with a deterministic summable bound. This permits conditional expectation term by term.</p>
+<div class="math-statement proposition" id="proposition-exact-conditional-gae-bias" data-result-number="15.3">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-exact-conditional-gae-bias">Proposition 15.3 (exact conditional GAE bias).</a></span>
+For \(\gamma&lt;1\),
+\[
+ \mathbb E[\widehat A_t^\lambda\mid S_t=s,A_t=a]
+ =A^\pi(s,a)-e(s)+
+ \gamma(1-\lambda)\sum_{j=1}^\infty(\gamma\lambda)^{j-1}
+       \mathbb E[e(S_{t+j})\mid s,a].
+\]
+In particular the target is conditionally unbiased for the advantage if \(e=0\).</p>
+</div>
+<div class="math-statement proof" id="proof-proposition-exact-conditional-gae-bias" data-proof-status="proof">
+<p><span class="statement-title">Proof.</span>
+For the exact value, \(\mathbb E[\delta_t^{V^\pi}\mid s,a]=A^\pi(s,a)\). If \(\ell\ge1\), the tower property through the history before action \(A_{t+\ell}\) gives
+\[
+ \mathbb E[\delta_{t+\ell}^{V^\pi}\mid H_{t+\ell}]
+ =(T_\pi V^\pi-V^\pi)(S_{t+\ell})=0.
+\]
+Also \(\delta_{t+\ell}^{\widetilde V}-\delta_{t+\ell}^{V^\pi}
+=\gamma e(S_{t+\ell+1})-e(S_{t+\ell})\). For a finite sum through \(n-1\), reindexing yields
+\[
+ \begin{aligned}
+ \sum_{\ell=0}^{n-1}(\gamma\lambda)^\ell
+       [\gamma e(S_{t+\ell+1})-e(S_{t+\ell})]
+ &amp;=-e(S_t)+\gamma(1-\lambda)
+       \sum_{j=1}^{n-1}(\gamma\lambda)^{j-1}e(S_{t+j})\\
+ &amp;\quad+\gamma(\gamma\lambda)^{n-1}e(S_{t+n}).
+ \end{aligned}
+\]
+The last term has magnitude at most \(\gamma\varepsilon(\gamma\lambda)^{n-1}\to0\). The middle series is absolutely bounded by \(\gamma(1-\lambda)\varepsilon/(1-\gamma\lambda)\). Taking conditional expectations and then \(n\to\infty\) proves the formula (the case \(\gamma\lambda=0\) follows directly from the first TD error).</p>
+</div>
+<p>The term \(-e(s)\) is a state baseline and disappears after multiplying by the policy score and averaging actions. If \(\|z\|\le L\), the bias of the normalized occupancy gradient is therefore at most
+\[
+ \frac{L\varepsilon}{1-\gamma}\,
+       \frac{\gamma(1-\lambda)}{1-\gamma\lambda}.
+\]
+At \(\lambda=1\), an infinite-horizon return minus any fixed state baseline preserves the gradient mean. Finite rollout truncation leaves a terminal term and must be analyzed separately; \(\lambda=1\) does not remove that error.</p>
+<p>In a finite rollout, \(G_t^{(n)}-\widetilde V(S_t)=\sum_{j=0}^{n-1}\gamma^j\delta_{t+j}^{\widetilde V}\). Generalized advantage estimation (GAE) mixes these \(n\)-step estimates.</p>
+<p>With \(K\) available steps, give \(n&lt;K\) weight \((1-\lambda)\lambda^{n-1}\) and the last horizon weight \(\lambda^{K-1}\). Residual \(j\) appears in all horizons \(n&gt;j\), whose total weight is \(\lambda^j\). Hence</p>
+<p>\[
+\widehat A_t=\sum_{j=0}^{K-1}(\gamma\lambda)^j\delta_{t+j}=\delta_t+\gamma\lambda\widehat A_{t+1}.
+\]</p>
+<h3 id="boundaries">15.4  Termination and trajectory boundaries</h3>
+<p>Set \(b_t=0\) at genuine termination and \(b_t=1\) when the continuation value is defined, including time-limit truncation of a continuing task. Set \(c_t=1\) only when the next recorded residual belongs to the same episode and batch. At an external cutoff use the final observation before any reset.</p>
+<section class="rl-alg"><h4>Reverse pass for each environment stream</h4><ol><li>Save old values, rewards, final observations and both masks. Initialize \(a=0\) at the batch end.</li>
+<li>For decreasing \(t\), set \(\delta=R_{t+1}+\gamma b_t v(S_{t+1})-v(S_t)\) and \(a\gets\delta+\gamma\lambda c_t a\).</li>
+<li>Store \(\widehat A_t=a\) and the critic target \(a+v(S_t)\). Detach these quantities before the actor and critic fits.</li></ol></section>
+<p>Take rewards \((0,6)\), old values \((2,4)\), \(\gamma=0.9\) and \(\lambda=0.5\). The last move ends the task, so its TD error and advantage both equal \(6-4=2\). One step earlier the error is \(0+0.9(4)-2=1.6\). Carry back \(0.9(0.5)(2)=0.9\) from the final move to get advantage \(1.6+0.9=2.5\). Adding the old values gives critic targets \(4.5\) and \(6\). This entire calculation uses just the two moves from that episode.</p>
+<span class="rl-anchor" id="two-time-scales-what-must-be-established"></span><h3 id="timescales">15.5  Two time scales</h3>
 <p>A typical recursion has a critic step \(\beta_n\) and a slower actor step \(\alpha_n\):
 \[
  w_{n+1}=w_n+\beta_n\{h(w_n,\theta_n)+M_{n+1}\},\qquad
@@ -67,77 +127,27 @@ The usual step requirements are
 \(\sum\alpha_n=\sum\beta_n=\infty\),
 \(\sum(\alpha_n^2+\beta_n^2)&lt;\infty\), and \(\alpha_n/\beta_n\to0\).
 For example, \(\beta_n=n^{-0.6}\), \(\alpha_n=n^{-0.9}\) satisfy them. These conditions alone do not prove convergence.</p>
-<p class="note-external-input"><strong>External theorem input.</strong> Two-time-scale stochastic approximation additionally needs appropriate stability of the iterates, regularity of the mean fields, controlled noise, and an attracting critic equilibrium \(w_*(\theta)\); Markov sampling needs its own mixing/Poisson-equation conditions. Under a theorem that establishes
+<p class="note-external-input"><strong>Conditions for two-time-scale convergence.</strong> Two-time-scale stochastic approximation additionally needs appropriate stability of the iterates, regularity of the mean fields, controlled noise, and an attracting critic equilibrium \(w_*(\theta)\); Markov sampling needs its own mixing/Poisson-equation conditions. Under a theorem that establishes
 \(\|w_n-w_*(\theta_n)\|\to0\), a locally Lipschitz actor field satisfies, on a compact set,
 \[
  \|g(w_n,\theta_n)-g(w_*(\theta_n),\theta_n)\|
  \le C\|w_n-w_*(\theta_n)\|\longrightarrow0.
 \]
 This is the precise reduction to the limiting actor field. It does not identify that field with \(\nabla J_\rho\) unless the critic and sampling identities above also hold. Nor does convergence to stationary points imply global optimality for arbitrary neural policies. We use the general tracking theorem as a sourced input, rather than omit its stability hypotheses in a purported short proof.</p>
-<h3 id="a-quantitative-policy-surrogate-bound">A quantitative policy-surrogate bound</h3>
-<p>We have trips from the current policy \(\pi\) and want to predict the gain from a proposed policy \(\pi'\). Reweight the actions at the states in those trips and average the estimated gains. This is a computable approximation, or <em>surrogate</em>, if we know the old-policy advantages. Its missing ingredient is the new frequency of visiting each state. The bound measures the error caused by retaining the old frequencies.</p>
-<p>For two stationary policies define \(d=d_{\rho,S}^\pi\), \(d'=d_{\rho,S}^{\pi'}\),
-\(f(s)=\sum_a\pi'(a\mid s)A^\pi(s,a)\), and
-\[
- \mathcal L_\pi(\pi')=J_\rho(\pi)+\frac{d^\top f}{1-\gamma},
- \qquad \epsilon=\max_s\sum_a|\pi'(a\mid s)-\pi(a\mid s)|.
-\]</p>
-<div class="math-statement proposition" id="proposition-surrogate-error" data-result-number="22.2">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-surrogate-error" aria-label="Link to proposition 22.2">Proposition 22.2 (surrogate error).</a></span>
-\[
- |J_\rho(\pi')-\mathcal L_\pi(\pi')|
- \le\frac{\gamma\epsilon\|f\|_\infty}{(1-\gamma)^2}.
-\]</p>
-</div>
-<div class="math-statement proof" id="proof-2" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-Subtract the occupancy flow equations to obtain, as row vectors,
-\[
- (d'-d)^\top=\gamma(d'-d)^\top P_{\pi'}
-             +\gamma d^\top(P_{\pi'}-P_\pi).
-\]
-A stochastic matrix does not increase the \(\ell^1\) norm of a signed row vector, and
-\[
- \sum_{s'}|P_{\pi'}(s,s')-P_\pi(s,s')|
- \le\sum_a|\pi'(a\mid s)-\pi(a\mid s)|
-             \sum_{s'}P(s'\mid s,a)\le\epsilon.
-\]
-Therefore \((1-\gamma)\|d'-d\|_1\le\gamma\epsilon\).
-The performance-difference identity gives
-\[
- J_\rho(\pi')-\mathcal L_\pi(\pi')=\frac{(d'-d)^\top f}{1-\gamma},
-\]
-and Hölder's inequality proves the bound. In particular, a surrogate gain exceeding the displayed error certifies improvement. Moreover
-\(\|f\|_\infty=\|\sum_a(\pi'-\pi)A^\pi\|_\infty
-\le\epsilon\|A^\pi\|_\infty\), giving a quadratic bound in \(\epsilon\).</p>
-</div>
-
-<p>TRPO motivates a policy-distance constraint using this type of argument. PPO instead optimizes the empirical clipped expression
-\[
- \mathbb E\!\left[\min\left\{r_\theta\widehat A,\,
-       \operatorname{clip}(r_\theta,1-\epsilon_c,1+\epsilon_c)\widehat A\right\}\right],
- \qquad r_\theta=\frac{\pi_\theta(A\mid S)}{\pi_{\rm old}(A\mid S)}.
-\]
-Clipping this sampled objective does not enforce a uniform statewise policy-distance constraint; the preceding theorem is not automatically a monotonic-improvement theorem for PPO.</p>
-<div class="math-statement example" id="example-a-critic-can-be-wrong-without-biasing-this-actor" data-result-number="22.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-a-critic-can-be-wrong-without-biasing-this-actor" aria-label="Link to worked example 22.3">Worked example 22.3 (a critic can be wrong without biasing this actor).</a></span>
-In the one-state two-action example, let \(\widetilde V=V^\pi+c\). Since \(Pe=c\) for both actions,
-\[
- \mathbb E[z\,\delta^{\widetilde V}]
- =\mathbb E[zA^\pi]+(\gamma-1)c\,\mathbb E[z]
- =\mathbb E[zA^\pi].
-\]
-The actor mean is correct for any constant \(c\), although its variance can change. In multiple states an action-dependent next-state error \(Pe(s,a)\) need not cancel.</p>
-</div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-22-1"><span id="exercise-16-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-22-1">Exercise 22.1.</a></strong> Why does a replay buffer drawn from a different state law invalidate the exact compatible-gradient conclusion for \(J_\rho\)?</p><details class="note-hint"><summary>Hint</summary><p>Compare the distribution in the regression normal equation with the distribution in the policy-gradient theorem.</p></details><details><summary>Solution</summary><p>The normal equation then uses the replay-weighted matrix and right-hand side, whereas the gradient theorem uses \(d_\rho^\pi\). Equality requires matching that law or a valid density-ratio correction, in addition to action corrections.</p></details></li>
-<li id="exercise-22-2"><span id="exercise-16-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-22-2">Exercise 22.2.</a></strong> Let \(\gamma=1/2\), \(\epsilon=0.1\), and \(\|A^\pi\|_\infty\le2\). What surrogate gain suffices to certify strict improvement?</p><details class="note-hint"><summary>Hint</summary><p>Use the quadratic surrogate-error bound and require a strictly larger surrogate gain.</p></details><details><summary>Solution</summary><p>The quadratic error is at most \(\gamma\epsilon^2\|A^\pi\|_\infty/(1-\gamma)^2=0.04\). A gain strictly larger than \(0.04\) suffices.</p></details></li>
-<li id="exercise-22-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-22-3">Exercise 22.3.</a></strong> If the critic overestimates both current and next values by \(2\) in a nonterminal transition, how does the TD error change at \(\gamma=0.9\)?</p><details class="note-hint"><summary>Hint</summary><p>Compute the error in the difference.</p></details><details><summary>Solution</summary><p>It changes by \(0.9(2)-2=-0.2\). If this shift is shared by every action at the state, its score product averages to zero. Action-dependent termination can break that symmetry.</p></details></li>
-<li id="exercise-22-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-22-4">Exercise 22.4.</a></strong> Two equally probable actions lead to states with value errors \(+1\) and \(-1\) respectively. Compute the scalar actor bias from those errors if their scores are \(+1/2\) and \(-1/2\).</p><details class="note-hint"><summary>Hint</summary><p>Average the products of score and successor error.</p></details><details><summary>Solution</summary><p>The average is \(\gamma[(1/2)(1/2)(1)+(1/2)(-1/2)(-1)]=\gamma/2\). Opposite value errors reinforce each other after multiplication by opposite scores.</p></details></li>
+<li id="exercise-15-1"><span class="rl-anchor" id="exercise-22-1"></span><span class="rl-anchor" id="exercise-16-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-15-1">Exercise 15.1.</a></strong> Why does a replay buffer drawn from a different state law invalidate the exact compatible-gradient conclusion for \(J_\rho\)?</p><details class="note-hint"><summary>Hint</summary><p>Compare the distribution in the regression normal equation with the distribution in the policy-gradient theorem.</p></details><details><summary>Solution</summary><p>The normal equation then uses the replay-weighted matrix and right-hand side, whereas the gradient theorem uses \(d_\rho^\pi\). Equality requires matching that law or a valid density-ratio correction, in addition to action corrections.</p></details></li>
+<li id="exercise-15-2"><span class="rl-anchor" id="exercise-22-3"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-15-2">Exercise 15.2.</a></strong> If the critic overestimates both current and next values by \(2\) in a nonterminal transition, how does the TD error change at \(\gamma=0.9\)?</p><details class="note-hint"><summary>Hint</summary><p>Compute the error in the difference.</p></details><details><summary>Solution</summary><p>It changes by \(0.9(2)-2=-0.2\). If this shift is shared by every action at the state, its score product averages to zero. Action-dependent termination can break that symmetry.</p></details></li>
+<li id="exercise-15-3"><span class="rl-anchor" id="exercise-22-4"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-15-3">Exercise 15.3.</a></strong> Two equally probable actions lead to states with value errors \(+1\) and \(-1\) respectively. Compute the scalar actor bias from those errors if their scores are \(+1/2\) and \(-1/2\).</p><details class="note-hint"><summary>Hint</summary><p>Average the products of score and successor error.</p></details><details><summary>Solution</summary><p>The average is \(\gamma[(1/2)(1/2)(1)+(1/2)(-1/2)(-1)]=\gamma/2\). Opposite value errors reinforce each other after multiplication by opposite scores.</p></details></li>
+<li id="exercise-15-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-15-4">Exercise 15.4.</a></strong> For a single TD error (\(\lambda=0\)), identify the conditional advantage bias and the policy-gradient bias.</p><details class="note-hint"><summary>Hint</summary><p>Set the trace parameter to zero in the bias identity and use the zero-mean score.</p></details><details><summary>Solution</summary><p>The advantage bias is \(\gamma\mathbb E[e(S_{t+1})\mid s,a]-e(s)\). After score averaging only \(\gamma\mathbb E[z_t e(S_{t+1})]\) remains. The normalized gradient bias is bounded by \(\gamma L\varepsilon/(1-\gamma)\).</p></details></li>
+<li id="exercise-15-5"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-15-5">Exercise 15.5.</a></strong> For residuals \((1,-2,3)\) and \(\gamma\lambda=0.5\) compute every advantage.</p><details class="note-hint"><summary>Hint</summary><p>Work from the last index.</p></details><details><summary>Solution</summary><p>The last is \(3\), then \(-2+1.5=-0.5\), then \(1-0.25=0.75\). The first also equals \(1-1+0.75\) by direct summation.</p></details></li>
+<li id="exercise-15-6"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-15-6">Exercise 15.6.</a></strong> A rollout stops with reward \(1\), current value \(3\), next value \(5\) and \(\gamma=0.9\). Compare truncation and termination.</p><details class="note-hint"><summary>Hint</summary><p>The trace stops in either case.</p></details><details><summary>Solution</summary><p>For truncation the last advantage is \(1+4.5-3=2.5\). For termination it is \(1-3=-2\). The target difference is \(4.5\).</p></details></li>
+<li id="exercise-15-7"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-15-7">Exercise 15.7.</a></strong> Prove the finite mixture weights sum to one, including \(\lambda=1\).</p><details class="note-hint"><summary>Hint</summary><p>Use a telescoping difference.</p></details><details><summary>Solution</summary><p>Sum \(\lambda^{n-1}-\lambda^n\) through \(K-1\) to get \(1-\lambda^{K-1}\). The final weight supplies the rest. At one all mass is on the last horizon.</p></details></li>
+<li id="exercise-15-8"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-15-8">Exercise 15.8.</a></strong> If \(\|e\|_\infty\le B\), bound the successor-error contribution for the infinite geometric mixture at \(\lambda&lt;1\).</p><details class="note-hint"><summary>Hint</summary><p>Sum the weighted powers of \(\gamma\).</p></details><details><summary>Solution</summary><p>The absolute contribution is bounded by \(B(1-\lambda)\sum_{n\ge1}\lambda^{n-1}\gamma^n=B\gamma(1-\lambda)/(1-\gamma\lambda)\). The baseline error is separate and need not shrink.</p></details></li>
 </ol>
-<p class="rl-next">One-step feedback relies heavily on the critic. Longer returns let us control that reliance. <a href="/notes/reinforcement-learning/generalized-advantage-estimation/">Generalized advantage estimation →</a></p>
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
-<p><a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>; <a href="https://doi.org/10.1016/S0167-6911(97)90015-3">Borkar, stochastic approximation with two time scales</a>; <a href="https://proceedings.mlr.press/v37/schulman15.html">TRPO</a>; <a href="https://arxiv.org/abs/1707.06347">PPO</a>. The two-time-scale tracking theory is an external input, not a claim proved by the actor-bias calculation.</p>
-</section>
-
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<li><a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade and Sun, Reinforcement Learning: Theory and Algorithms (June 27, 2026), Ch. 9, 11</a></li>
+<li><a href="https://doi.org/10.1016/S0167-6911(97)90015-3">Borkar, stochastic approximation with two time scales</a></li>
+<li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, Reinforcement Learning: An Introduction, second edition</a></li>
+<li><a href="https://arxiv.org/abs/1506.02438">Schulman and coauthors, generalized advantage estimation</a></li>
+</ul></section>

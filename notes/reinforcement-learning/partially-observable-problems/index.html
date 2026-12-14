@@ -1,29 +1,22 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "38. Partially observable problems"
-breadcrumb_child_label_fr: "38. Problèmes partiellement observables"
-breadcrumb_child_label_zh: "38. 部分可观测问题"
+breadcrumb_child_label_en: "T2. Partial observability and belief states"
+breadcrumb_child_label_fr: "T2. Observabilité partielle et états de croyance"
+breadcrumb_child_label_zh: "T2. 部分可观测性与信念状态"
 note_back_url: "/notes/reinforcement-learning/"
 note_prev_url: "/notes/reinforcement-learning/monte-carlo-tree-search/"
 note_next_url: "/notes/reinforcement-learning/linear-quadratic-control/"
 note_template: unified-v1
-note_kind: chapter
-note_chapter: 38
+note_kind: topic
 ---
 
-<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Update the probability of a hidden state after a sensor reading, choose an action from that belief, and derive the shape of the finite-horizon value function.</p>
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/research-directions-and-reading/">Core continues at 43</a></nav>
-<h3 id="lesson-1">When an observation is valuable without paying a reward</h3>
-<p>A parcel is hidden in one of two equally likely lockers. A correct guess earns \(1\) and a wrong guess earns \(0\). Opening either locker immediately succeeds half the time. Now imagine a sensor that points to the correct locker on 80% of trials whichever locker contains the parcel. Opening the locker it indicates now succeeds on 80% of trials. For this undiscounted guess the information is worth \(0.8-0.5=0.3\) in expected reward, so using the sensor pays off if its cost is below \(0.3\).</p>
-<p>The physical location is hidden. The observable state for planning is a <strong>belief</strong>, a probability vector over locations. Prediction transports that vector through the transition matrix. Conditioning then reweights it by observation likelihoods. The probability of an observation is exactly the normalizing constant.</p>
-<p>For example, after a left signal, the joint mass on “parcel left, signal left” is \(0.5(0.8)=0.4\). The mass on “parcel right, signal left” is \(0.5(0.2)=0.1\). The total probability of this signal is \(0.5\). Dividing the two masses by \(0.5\) gives the new belief \((0.8,0.2)\). A planning rule can use that pair as its input.</p>
-<section class="rl-alg"><h4>Belief filter</h4><ol><li>Start from the prior belief. After an action sum over the old hidden state to predict the next one.</li>
-<li>For a sensor whose signal depends on the new state and action, multiply each predicted mass by the likelihood of the observed signal there. With a general joint kernel, instead sum \(b(s)K_a(s',y\mid s)\) over the old states for each candidate \(s'\).</li>
-<li>Normalize if the total mass is positive. An observation with zero modeled probability calls for a model check.</li></ol></section>
-<h3 id="beliefs-as-controlled-sufficient-statistics">Beliefs as controlled sufficient statistics</h3>
-<div class="math-statement definition" id="definition-observation-model-and-belief-update" data-result-number="38.1">
-<p><span class="statement-title"><a class="note-permalink" href="#definition-observation-model-and-belief-update" aria-label="Link to definition 38.1">Definition 38.1 (Observation model and belief update).</a></span></p>
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<details class="rl-sections"><summary>Sections</summary><ol><li><a href="#filtering">Filtering a hidden state</a></li><li><a href="#planning">Dynamic programming on beliefs</a></li><li><a href="#signal">Value of information</a></li></ol></details>
+<span class="rl-anchor" id="beliefs-as-controlled-sufficient-statistics"></span><h3 id="filtering">T2.1  Filtering a hidden state</h3>
+<p>A partially observable Markov decision process (POMDP) has a latent state \(S_t\). The agent uses the posterior law of \(X_t\) conditional on its observations and previous actions. Include the observed reward in the observation whenever it carries information.</p>
+<div class="math-statement definition" id="definition-observation-model-and-belief-update" data-result-number="T2.1">
+<p><span class="statement-title"><a class="note-permalink" href="#definition-observation-model-and-belief-update">Definition T2.1 (Observation model and belief update).</a></span></p>
 <p>Let the hidden state space \(\mathcal S\), action space \(\mathcal A\), and observation alphabet \(\mathcal Y\) be finite. Use a joint kernel \(K_a(s',y\mid s)\) for next state and observation, with nonnegative entries summing to one for each \((s,a)\). Let the observed reward be a bounded function \(g(a,y)\), so
 \(r(s,a)=\sum_{s',y}K_a(s',y\mid s)g(a,y)\).
 The observation includes any reward information available to the agent. If a separate reward signal is informative, it must be included in the filtering update rather than silently ignored.</p>
@@ -36,7 +29,7 @@ The observation includes any reward information available to the agent. If a sep
 when the denominator is positive; choose any probability vector when it is zero.</p>
 </div>
 <p>The claim is that the posterior after observing \(y\) equals \(\tau(b,a,y)\) and that the law of this next belief depends on past observations only through the current belief \(b\) and action \(a\). This is what allows a planner to use the belief as a state. For a general joint kernel, sum over the previous hidden state in the numerator before normalizing.</p>
-<div class="math-statement proof" id="proof-1" data-proof-status="proof">
+<span class="rl-anchor" id="proof-1"></span><div class="math-statement proof" id="proof-definition-observation-model-and-belief-update" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 The agent's randomized action is conditionally independent of the hidden state given its observed history. Therefore
 \[
@@ -56,9 +49,7 @@ Summing over \(s'\) gives \(p(y\mid b_t,a)\); division gives Bayes' formula for 
 \]
 Both quantities depend on the history only through \(b_t\). Values assigned at zero-probability observations are multiplied by zero and have no effect. This proves the controlled Markov property of the belief process.</p>
 </div>
-
-<h3 id="dynamic-programming-on-the-probability-simplex">Dynamic programming on the probability simplex</h3>
-<p>With one guess left, a belief \(b=(p,1-p)\) is enough to compare the available plans. “Guess left” earns \(p\) on average, and “guess right” earns \(1-p\). Each plan gives a straight line as \(p\) varies. Choosing the better one gives the upper envelope \(\max(p,1-p)\). With more steps, a plan can also say what to do after each possible sensor reading. Each such plan has a vector of payoffs, one per initial hidden state. Averaging that vector under \(b\) explains the linear pieces in the theorem.</p>
+<span class="rl-anchor" id="dynamic-programming-on-the-probability-simplex"></span><h3 id="planning">T2.2  Dynamic programming on beliefs</h3>
 <p>Let \(V_n(b)\) be the optimal expected discounted reward for the next \(n\) steps, with \(V_0=0\). Finite-horizon conditioning gives
 \[
  V_{n+1}(b)=\max_a\left\{\sum_s b(s)r(s,a)+
@@ -67,15 +58,15 @@ Both quantities depend on the history only through \(b_t\). Values assigned at z
 For bounded functions on the simplex, this operator is a \(\gamma\)-contraction: the continuation weights are nonnegative and sum to one, and the difference of maxima is bounded by the maximum difference. Thus for \(\gamma&lt;1\) it has a unique bounded fixed point, and
 \(\|V_\infty-V_n\|_\infty\le R_{\max}\gamma^n/(1-\gamma)\).
 The finite-horizon policies achieve the truncated values, and the same uniform tail bound identifies the fixed point with the supremum over infinite observation-history policies.</p>
-<div class="math-statement theorem" id="theorem-finite-horizon-alpha-vectors" data-result-number="38.2">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-finite-horizon-alpha-vectors" aria-label="Link to theorem 38.2">Theorem 38.2 (finite-horizon alpha vectors).</a></span>
+<div class="math-statement theorem" id="theorem-finite-horizon-alpha-vectors" data-result-number="T2.2">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-finite-horizon-alpha-vectors">Theorem T2.2 (finite-horizon alpha vectors).</a></span>
 For each finite \(n\), there is a finite set \(\Gamma_n\subset\mathbb R^{|\mathcal S|}\) such that
 \[
  V_n(b)=\max_{\alpha\in\Gamma_n}b^\top\alpha.
 \]
 In particular \(V_n\) is piecewise linear and convex in the belief.</p>
 </div>
-<div class="math-statement proof" id="proof-2" data-proof-status="proof">
+<span class="rl-anchor" id="proof-2"></span><div class="math-statement proof" id="proof-theorem-finite-horizon-alpha-vectors" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 Take \(\Gamma_0=\{0\}\). Suppose the representation holds at \(n\). For any \(a,y\) with positive observation probability,
 \[
@@ -101,31 +92,34 @@ The collection of these vectors is finite, completing the induction. For \(u\in[
 \]
 which proves convexity. Uniform convergence preserves this inequality for \(V_\infty\), but need not leave a finite alpha-vector representation at infinite horizon.</p>
 </div>
-
 <p>The belief space is continuous even when the hidden state space is finite. Alpha-vector sets can grow combinatorially; point-based planning approximates their effect on selected reachable beliefs. A recurrent neural state is not automatically a sufficient statistic: it must retain the distinctions needed to predict controlled future rewards and observations.</p>
-<div class="math-statement example" id="example-the-value-of-observing" data-result-number="38.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-the-value-of-observing" aria-label="Link to worked example 38.3">Worked example 38.3 (the value of observing).</a></span>
+<span class="rl-anchor" id="lesson-1"></span><h3 id="signal">T2.3  Value of information</h3>
+<p>A parcel is hidden in one of two equally likely lockers. A correct guess earns \(1\) and a wrong guess earns \(0\). Opening either locker immediately succeeds half the time. Now imagine a sensor that points to the correct locker on 80% of trials whichever locker contains the parcel. Opening the locker it indicates now succeeds on 80% of trials. For this undiscounted guess the information is worth \(0.8-0.5=0.3\) in expected reward, so using the sensor pays off if its cost is below \(0.3\).</p>
+<p>For example, after a left signal, the joint mass on “parcel left, signal left” is \(0.5(0.8)=0.4\). The mass on “parcel right, signal left” is \(0.5(0.2)=0.1\). The total probability of this signal is \(0.5\). Dividing the two masses by \(0.5\) gives the new belief \((0.8,0.2)\). A planning rule can use that pair as its input.</p>
+<p>With one guess left, a belief \(b=(p,1-p)\) is enough to compare the available plans. “Guess left” earns \(p\) on average, and “guess right” earns \(1-p\). Each plan gives a straight line as \(p\) varies. Choosing the better one gives the upper envelope \(\max(p,1-p)\). With more steps, a plan can also say what to do after each possible sensor reading. Each such plan has a vector of payoffs, one per initial hidden state. Averaging that vector under \(b\) explains the linear pieces in the theorem.</p>
+<div class="math-statement example" id="example-the-value-of-observing" data-result-number="T2.3">
+<p><span class="statement-title"><a class="note-permalink" href="#example-the-value-of-observing">Worked example T2.3 (the value of observing).</a></span>
 The hidden state is \(L\) or \(R\), with belief \(b(L)=p\). A final guess gives reward one if correct, zero otherwise, so
 \[
- V_{\rm guess}(p)=\max\{p,1-p\},
+ V_{\mathrm{guess}}(p)=\max\{p,1-p\},
  \qquad \Gamma=\{(1,0),(0,1)\}.
 \]
 At an earlier decision with exactly one future guess, compare “observe,” which costs \(c\) and perfectly reveals the state, with “wait,” which gives no information and no reward. Their values are
 \[
- Q_{\rm observe}(p)=-c+\gamma,\qquad
- Q_{\rm wait}(p)=\gamma\max\{p,1-p\}.
+ Q_{\mathrm{observe}}(p)=-c+\gamma,\qquad
+ Q_{\mathrm{wait}}(p)=\gamma\max\{p,1-p\}.
 \]
 Observing is preferred precisely when \(c&lt;\gamma\min\{p,1-p\}\). Information has the greatest value near the ambiguous belief \(p=1/2\).</p>
 </div>
+<div class="math-statement proposition" id="signal-gain" data-result-number="T2.4"><p><span class="statement-title"><a class="note-permalink" href="#signal-gain">Proposition T2.4 (A free signal).</a></span> For a fixed decision epoch let \(B'\) be the posterior belief after an optional costless signal about the same latent state. For any convex continuation value \(V\), \(\mathbb E[V(B')\mid b]\ge V(b)\).</p></div>
+<div class="math-statement proof" data-proof-status="proof" id="proof-signal-gain"><p><span class="statement-title">Proof.</span> For each latent state the tower property gives \(\mathbb E[B'(x)\mid b]=b(x)\). Apply conditional Jensen. The claim compares decisions at the same time, with no physical state change or discount cost for the signal.</p></div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-38-1"><span id="exercise-23-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-38-1">Exercise 38.1.</a></strong> A static hidden bit has prior probability \(1/2\) and a sensor reports the correct bit with probability \(0.8\). Compute the posterior after observing \(L\).</p><details class="note-hint"><summary>Hint</summary><p>Write the two joint probabilities of the hidden state and observed sensor report before normalizing.</p></details><details><summary>Solution</summary><p>Bayes gives \(b'(L)=(0.5\cdot0.8)/(0.5\cdot0.8+0.5\cdot0.2)=0.8\). The posterior probability of \(R\) is \(0.2\).</p></details></li>
-<li id="exercise-38-2"><span id="exercise-23-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-38-2">Exercise 38.2.</a></strong> Why is belief value convex for reward maximization, while analogous cost-minimization diagrams are often concave?</p><details class="note-hint"><summary>Hint</summary><p>Each fixed policy tree gives a linear function of the initial belief; examine its upper or lower envelope.</p></details><details><summary>Solution</summary><p>A fixed finite policy tree has value linear in the initial belief. Maximizing over trees gives an upper envelope of linear functions, hence convexity. Minimizing their costs gives a lower envelope, hence concavity.</p></details></li>
-<li id="exercise-38-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-38-3">Exercise 38.3.</a></strong> The prior probability of the left locker is \(0.75\). Compute the posterior after a left signal.</p><details class="note-hint"><summary>Hint</summary><p>Compare the two joint masses.</p></details><details><summary>Solution</summary><p>Compare two explanations for a left signal. “Parcel left and sensor correct” has probability \(0.75(0.8)=0.60\). “Parcel right and sensor wrong” has probability \(0.25(0.2)=0.05\). Among trials with a left signal, the share from the first explanation is \(0.60/(0.60+0.05)=12/13\). The stronger prior makes that same signal more convincing than with even prior odds.</p></details></li>
-<li id="exercise-38-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-38-4">Exercise 38.4.</a></strong> With that prior and a free signal, what is the improvement in success probability?</p><details class="note-hint"><summary>Hint</summary><p>Maximize the two joint masses separately for each signal.</p></details><details><summary>Solution</summary><p>A left signal contributes \(0.6\) for choosing left. A right signal contributes \(\max(0.15,0.2)=0.2\) for choosing right. Total success \(0.8\) improves on \(0.75\) by only \(0.05\).</p></details></li>
+<li id="exercise-T2-1"><span class="rl-anchor" id="exercise-38-1"></span><span class="rl-anchor" id="exercise-23-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T2-1">Exercise T2.1.</a></strong> A static hidden bit has prior probability \(1/2\) and a sensor reports the correct bit with probability \(0.8\). Compute the posterior after observing \(L\).</p><details class="note-hint"><summary>Hint</summary><p>Write the two joint probabilities of the hidden state and observed sensor report before normalizing.</p></details><details><summary>Solution</summary><p>Bayes gives \(b'(L)=(0.5\cdot0.8)/(0.5\cdot0.8+0.5\cdot0.2)=0.8\). The posterior probability of \(R\) is \(0.2\).</p></details></li>
+<li id="exercise-T2-2"><span class="rl-anchor" id="exercise-38-2"></span><span class="rl-anchor" id="exercise-23-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T2-2">Exercise T2.2.</a></strong> Why is belief value convex for reward maximization, while analogous cost-minimization diagrams are often concave?</p><details class="note-hint"><summary>Hint</summary><p>Each fixed policy tree gives a linear function of the initial belief; examine its upper or lower envelope.</p></details><details><summary>Solution</summary><p>A fixed finite policy tree has value linear in the initial belief. Maximizing over trees gives an upper envelope of linear functions, hence convexity. Minimizing their costs gives a lower envelope, hence concavity.</p></details></li>
+<li id="exercise-T2-3"><span class="rl-anchor" id="exercise-38-3"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T2-3">Exercise T2.3.</a></strong> The prior probability of the left locker is \(0.75\). Compute the posterior after a left signal.</p><details class="note-hint"><summary>Hint</summary><p>Compare the two joint masses.</p></details><details><summary>Solution</summary><p>Compare two explanations for a left signal. “Parcel left and sensor correct” has probability \(0.75(0.8)=0.60\). “Parcel right and sensor wrong” has probability \(0.25(0.2)=0.05\). Among trials with a left signal, the share from the first explanation is \(0.60/(0.60+0.05)=12/13\). The stronger prior makes that same signal more convincing than with even prior odds.</p></details></li>
+<li id="exercise-T2-4"><span class="rl-anchor" id="exercise-38-4"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T2-4">Exercise T2.4.</a></strong> With that prior and a free signal, what is the improvement in success probability?</p><details class="note-hint"><summary>Hint</summary><p>Maximize the two joint masses separately for each signal.</p></details><details><summary>Solution</summary><p>A left signal contributes \(0.6\) for choosing left. A right signal contributes \(\max(0.15,0.2)=0.2\) for choosing right. Total success \(0.8\) improves on \(0.75\) by only \(0.05\).</p></details></li>
 </ol>
-<p class="rl-next">Beliefs can be continuous even with a finite hidden space. A different continuous model admits an exact solution because its value stays quadratic. <a href="/notes/reinforcement-learning/linear-quadratic-control/">Linear-quadratic control and continuous actions →</a></p>
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
-<p><a href="https://doi.org/10.1287/opre.21.5.1071">Smallwood–Sondik, finite-horizon partially observable control</a>; <a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>. Conditional probability, finite-horizon induction, and the earlier contraction theorem provide the proof inputs.</p>
-</section>
-
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<li><a href="https://doi.org/10.1287/opre.21.5.1071">Smallwood–Sondik, finite-horizon partially observable control</a></li>
+</ul></section>

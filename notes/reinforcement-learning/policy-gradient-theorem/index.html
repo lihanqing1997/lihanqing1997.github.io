@@ -1,31 +1,24 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "19. Policy gradient theorem"
-breadcrumb_child_label_fr: "19. Théorème du gradient de politique"
-breadcrumb_child_label_zh: "19. 策略梯度定理"
+breadcrumb_child_label_en: "14. Policy gradient methods"
+breadcrumb_child_label_fr: "14. Méthodes du gradient de politique"
+breadcrumb_child_label_zh: "14. 策略梯度方法"
 note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/deep-value-methods/"
-note_next_url: "/notes/reinforcement-learning/reinforce/"
+note_prev_url: "/notes/reinforcement-learning/general-function-approximation/"
+note_next_url: "/notes/reinforcement-learning/actor-critic-methods/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 19
+note_chapter: 14
 ---
 
-<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Calculate how changing an action probability changes expected return, including the effect of that choice on the states visited later.</p>
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
-<h3 id="lesson-1">Can we differentiate a sampled decision?</h3>
-<p>For a real-valued parameter (logit) \(\theta\), choose action one with probability \(p=\sigma(\theta)=1/(1+e^{-\theta})\) and action zero otherwise. If their mean rewards are \(5\) and \(1\), then \(J=1+4p\) and \(J'=4p(1-p)\). At \(p=1/2\) this derivative is one. A sampled action is a discrete number. What should we differentiate?</p>
-<p>Change \(\theta\) a little and the fraction of trials on which action one is drawn changes smoothly. The derivative of the log probability of the observed action is its <strong>score</strong>. For \(A=1\) this is \(\partial_\theta\log p=1-p\), and for \(A=0\) it is \(\partial_\theta\log(1-p)=-p\). Both cases are \(A-p\). Multiplying the observed reward by this signed number produces a sample whose mean equals the derivative:</p>
-<p>\[
-\mathbb E[(A-p)R]=p(1-p)5-(1-p)p=4p(1-p).
-\]</p>
-<div class="rl-interactive" data-model="gradient"></div>
-<p>In a trajectory, today's policy also changes tomorrow's states. The Bellman derivation below sums these downstream effects into the occupancy measure. This is what allows a local score to represent a long-run derivative.</p>
-<h3 id="a-differentiable-policy-family">A differentiable policy family</h3>
-<p>On a long shift, the robot’s first turn changes which intersections it will visit. At any visited intersection we need three quantities: how often the policy gets there and takes that action, how sensitive its action probability is to the parameter, and how much return follows. The theorem multiplies those quantities and sums over all state–action pairs. Its proof explains how the effect on later visits gets counted.</p>
-<div class="math-statement definition" id="definition-policy-family-and-score" data-result-number="19.1">
-<p><span class="statement-title"><a class="note-permalink" href="#definition-policy-family-and-score" aria-label="Link to definition 19.1">Definition 19.1 (Policy family and score).</a></span></p>
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
+<script>(function(){const targets={"natural-and-deterministic-policy-gradients":"/notes/reinforcement-learning/policy-gradient-convergence/#fisher"};const key=location.hash.slice(1);if(Object.prototype.hasOwnProperty.call(targets,key))location.replace(targets[key]);})();</script>
+<script src="/notes/reinforcement-learning/explore.js" defer></script>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="/notes/reinforcement-learning/labs/#lab-5">Lab 5</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<details class="rl-sections"><summary>Sections</summary><ol><li><a href="#gradient">The policy gradient theorem</a></li><li><a href="#likelihood">Differentiation of a finite trajectory law</a></li><li><a href="#reinforce">REINFORCE and reward-to-go</a></li><li><a href="#baselines">Variance and baselines</a></li><li><a href="#softmax">A Bernoulli policy</a></li></ol></details>
+<span class="rl-anchor" id="lesson-1"></span><span class="rl-anchor" id="a-differentiable-policy-family"></span><h3 id="gradient">14.1  The policy gradient theorem</h3>
+<div class="math-statement definition" id="definition-policy-family-and-score" data-result-number="14.1">
+<p><span class="statement-title"><a class="note-permalink" href="#definition-policy-family-and-score">Definition 14.1 (Policy family and score).</a></span></p>
 <p>Keep the finite discounted MDP and a fixed initial distribution \(\rho\). Let \(\theta\in U\subset\mathbb R^p\), with \(U\) open, and let each \(\pi_\theta(a\mid s)&gt;0\) be continuously differentiable. The environment and \(\rho\) do not depend on \(\theta\). Write
 \[
  z_\theta(s,a)=\nabla_\theta\log\pi_\theta(a\mid s),\qquad
@@ -33,15 +26,15 @@ note_chapter: 19
 \]
 Here \(d_\theta\) is the normalized <em>state-action</em> occupancy. On a sufficiently small compact neighborhood of any parameter, finiteness and positivity give a uniform bound \(\|z_\theta(s,a)\|\le L\). This is a local assumption; a softmax score need not be bounded for arbitrary feature families on infinite spaces.</p>
 </div>
-<div class="math-statement theorem" id="theorem-policy-gradient" data-result-number="19.2">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-policy-gradient" aria-label="Link to theorem 19.2">Theorem 19.2 (policy gradient).</a></span>
+<div class="math-statement theorem" id="theorem-policy-gradient" data-result-number="14.2">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-policy-gradient">Theorem 14.2 (policy gradient).</a></span>
 \[
  \nabla J(\theta)=\frac1{1-\gamma}
    \sum_{s,a}d_\theta(s,a)z_\theta(s,a)Q_\theta(s,a).
 \]
 The formula accounts for the dependence of the state distribution on the policy; it does not assume that distribution is fixed.</p>
 </div>
-<div class="math-statement proof" id="proof-1" data-proof-status="proof">
+<span class="rl-anchor" id="proof-1"></span><div class="math-statement proof" id="proof-theorem-policy-gradient" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 Put \(P_\theta=P_{\pi_\theta}\), \(r_\theta=r_{\pi_\theta}\). Since \(\|\gamma P_\theta\|_\infty&lt;1\),
 \[
@@ -68,10 +61,9 @@ The matrix series converges in operator norm, and
 Thus the multiplication and summation are justified. Finally
 \(d_\theta(s,a)=d_{\rho,S}^{\pi_\theta}(s)\pi_\theta(a\mid s)\).</p>
 </div>
-
-<h3 id="why-the-likelihood-ratio-derivation-is-legitimate">Why the likelihood-ratio derivation is legitimate</h3>
-<p>There is a second way to calculate the same gradient. Write the probability of each complete path, differentiate that probability, and weight by the return on the path. On a finite rollout the log of the product of action probabilities is a sum, so each decision contributes one score. To extend this argument to an infinite shift, we also need to bound the total contribution of decisions beyond the cutoff.</p>
+<span class="rl-anchor" id="why-the-likelihood-ratio-derivation-is-legitimate"></span><h3 id="likelihood">14.2  Differentiation of a finite trajectory law</h3>
 <p>Define \(J_H=\mathbb E_\theta\sum_{t=0}^{H-1}\gamma^tR_{t+1}\). A finite state-action path has policy factor \(\prod_{k=0}^{H-1}\pi_\theta(a_k\mid s_k)\); the environment factors have zero derivative. If rewards have a non-discrete law, integrate them first conditional on the finite path. The resulting finite sum can be differentiated term by term.</p>
+<p>The derivative of the finite-horizon objective can be computed by summing, for each reward, the scores of the actions up to that reward. For bounded scores the discounted gradients converge to the infinite-horizon gradient.</p>
 <div class="math-statement proof" id="proof-2" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 With \(z_k=z_\theta(S_k,A_k)\), finite differentiation yields
@@ -109,28 +101,63 @@ Continuity of \(g\) now gives \(J(\theta+h)-J(\theta)=g(\theta)^\top h+o(\|h\|)\
 \]
 The conditional-return limit is valid in \(L^1\), since its tail is bounded by \(R_{\max}\gamma^{H-k}/(1-\gamma)\).</p>
 </div>
-
-<h3 id="natural-and-deterministic-policy-gradients">Natural and deterministic policy gradients</h3>
-<p>Two questions lead to different extensions. If a small change in one parameter alters action probabilities much more than the same change in another, how should we scale the step? The Fisher matrix measures that local sensitivity. If the actor outputs an action directly, such as a steering angle, how does moving that output change return? Then the derivative of \(Q\) with respect to the action supplies the next link in the chain rule.</p>
-<p>The occupancy-weighted Fisher matrix is \(F=\mathbb E_{d_\theta}[zz^\top]\succeq0\). If \(F\succ0\), maximizing \(g^\top v-\tfrac12v^\top Fv\) gives \(v=F^{-1}g\). When \(F\) is singular, \(g=\nabla J\) still lies in its range: for \(u\in\ker F\), \(\mathbb E(u^\top z)^2=0\), so \(u^\top g=\mathbb E[(u^\top z)Q]/(1-\gamma)=0\). The solutions are \(F^\dagger g+\ker F\); \(F^\dagger g\) is the minimum Euclidean norm solution. This is a local metric statement, not a global convergence theorem.</p>
-<p>For a deterministic policy \(\mu_\theta(s)\) with continuous actions, retain finite states, and assume \(r(s,a)\), \(P(s'\mid s,a)\), and \(\mu_\theta\) are \(C^1\) on the relevant neighborhoods. Define
-\(Q_\theta(s,a)=r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V_\theta(s')\).
-Differentiating the finite Bellman system by the chain rule gives
+<h3 id="reinforce">14.3  REINFORCE and reward-to-go</h3>
+<p>A single trajectory gives two unbiased estimators for the finite-horizon gradient. Put \(G_t=\sum_{j=t}^{H-1}\gamma^{j-t}R_{j+1}\) and \(z_t=z_\theta(S_t,A_t)\). The two estimators are \[\widehat g_{\mathrm{full}}=G_0\sum_{t=0}^{H-1}z_t,\qquad \widehat g_{\mathrm{rtg}}=\sum_{t=0}^{H-1}\gamma^t z_t G_t.\] Their difference has expectation zero because the rewards preceding \(A_t\) are measurable given \(H_t\) and \(\mathbb E[z_t\mid H_t]=0\). REINFORCE performs stochastic ascent \(\theta\gets\theta+\alpha\widehat g\).</p>
+<p>The outer \(\gamma^t\) puts the return back on the initial clock. Dropping it generally changes the expected update for a discounted start-state objective.</p>
+<div class="math-statement example" id="example-a-variance-counterexample" data-result-number="14.3">
+<p><span class="statement-title"><a class="note-permalink" href="#example-a-variance-counterexample">Worked example 14.3 (reward-to-go and variance).</a></span>
+Take two time steps. The first action is fixed, \(R_1=-\gamma\); the second action is Bernoulli with probability \(p=\sigma(\theta)\), but \(R_2=1\) for both actions. The total discounted return is identically zero. At \(p=1/2\), the second-action score \(Z=A-1/2\) has variance \(1/4\). Thus
 \[
-\begin{gathered}
-g(s)=D_\theta\mu_\theta(s)^\top
-       \nabla_a Q_\theta(s,a)\big|_{a=\mu_\theta(s)},\\
- \partial_jV_\theta(s)=g_j(s)+\gamma\sum_{s'}P_{\mu_\theta}(s,s')\partial_jV_\theta(s').
-\end{gathered}
+ \widehat g_{\mathrm{full}}=Z(R_1+\gamma R_2)=0,\qquad
+ \widehat g_{\mathrm{to\ go}}=\gamma ZR_2=\gamma Z,
 \]
-In vector form, \((I-\gamma P_{\mu_\theta})\partial_jV_\theta=g_j\).
-Multiplication by the same resolvent therefore proves
 \[
- \nabla J(\theta)=\frac1{1-\gamma}\mathbb E_{s\sim d_{\rho,S}^{\mu_\theta}}[g(s)].
+ \mathbb E\widehat g_{\mathrm{full}}=\mathbb E\widehat g_{\mathrm{to\ go}}=0,
+ \qquad
+ \operatorname{Var}(\widehat g_{\mathrm{to\ go}})=\gamma^2/4&gt;
+ \operatorname{Var}(\widehat g_{\mathrm{full}})=0
 \]
-Infinite state spaces require additional differentiability and domination hypotheses; this finite-state derivation does not supply them.</p>
-<div class="math-statement example" id="example-one-state-softmax" data-result-number="19.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-one-state-softmax" aria-label="Link to worked example 19.3">Worked example 19.3 (one-state softmax).</a></span>
+when \(\gamma&gt;0\). Removing irrelevant random terms often helps in practice, but covariance with retained terms matters.</p>
+</div>
+<span class="rl-anchor" id="exercise-19-4"></span><h3 id="baselines">14.4  Variance and baselines</h3>
+<p>At a fixed state \(s\), let \(A\sim\pi_\theta(\cdot\mid s)\), \(Z=\nabla\log\pi_\theta(A\mid s)\), and let \(Y\) be an integrable return target with \(\mathbb E[Y\mid s,A]=Q^\pi(s,A)\). Assume \(\mathbb E[\|Z\|^2Y^2\mid s]&lt;\infty\). The variance criterion below is the trace of the conditional covariance, \(\mathbb E\|X-\mathbb E X\|^2\).</p>
+<div class="math-statement proposition" id="proposition-optimal-scalar-state-baseline" data-result-number="14.4">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-optimal-scalar-state-baseline">Proposition 14.4 (optimal scalar state baseline).</a></span>
+For every finite \(b=b(s)\), \(\mathbb E[Z(Y-b)\mid s]=\mathbb E[ZY\mid s]\). If \(c(s)=\mathbb E[\|Z\|^2\mid s]&gt;0\), the variance-minimizing baseline is
+\[
+ b_*(s)=\frac{\mathbb E[\|Z\|^2Y\mid s]}{\mathbb E[\|Z\|^2\mid s]}.
+\]
+If \(c(s)=0\), then \(Z=0\) almost surely and every baseline is equivalent.</p>
+</div>
+<div class="math-statement proof" id="proof-proposition-optimal-scalar-state-baseline" data-proof-status="proof">
+<p><span class="statement-title">Proof.</span>
+Normalization of the policy gives \(\mathbb E[Z\mid s]=\sum_a\nabla\pi_\theta(a\mid s)=0\). The mean is therefore independent of \(b\). Subtracting its squared norm from the second moment does not change the minimizer. Expand
+\[
+ \mathbb E[\|Z\|^2(Y-b)^2\mid s]
+ =\mathbb E[\|Z\|^2Y^2\mid s]
+  -2b\,\mathbb E[\|Z\|^2Y\mid s]+b^2c(s).
+\]
+Completing the square gives \(M(b)=M(b_*)+c(s)(b-b_*)^2\). This proves both optimality and the exact variance penalty for a non-optimal baseline.</p>
+</div>
+<p>In general \(b_*\ne V^\pi(s)\): the optimal baseline weights actions by squared score length. A baseline fitted using the very same action/return can also become action dependent. To preserve the displayed conditional argument, treat the fitted baseline as fixed using independent data, or condition on training data independent of the current action sample. An action-dependent \(b(s,a)\) requires the correction
+\[
+ Z(Y-b(s,A))+\sum_a\pi_\theta(a\mid s)z_\theta(s,a)b(s,a),
+\]
+whose expectation is \(\mathbb E[ZY\mid s]\); simply subtracting \(Zb(s,A)\) is generally biased.</p>
+<div class="math-statement example" id="example-the-best-baseline-is-not-the-value" data-result-number="14.5">
+<p><span class="statement-title"><a class="note-permalink" href="#example-the-best-baseline-is-not-the-value">Worked example 14.5 (a zero-variance baseline).</a></span>
+In a one-step Bernoulli bandit with reward \(Y=A\), let \(p=1/4\). The logit score is \(Z=A-p\), so
+\[
+ V=p=\tfrac14,\qquad b_*=
+ \frac{p(1-p)^2}{p(1-p)^2+(1-p)p^2}=1-p=\tfrac34.
+\]
+With \(b=b_*\), both action outcomes give \(Z(Y-b)=p(1-p)=3/16\). The gradient estimator has zero variance; using the value baseline does not attain this.</p>
+</div>
+<p>The minimizing baseline above concerns one score term. For an entire trajectory the variance also includes cross-time covariances. If a baseline is learned on the same data, the zero-mean argument requires conditional independence from the sampled action given the history, or a separate justification.</p>
+<span class="rl-anchor" id="exercise-19-3"></span><h3 id="softmax">14.5  A Bernoulli policy</h3>
+<p>Write \(F=\mathbb E_{d_\theta}[z_\theta z_\theta^\top]\) for the Fisher information under the discounted occupancy.</p>
+<div class="math-statement example" id="example-one-state-softmax" data-result-number="14.6">
+<p><span class="statement-title"><a class="note-permalink" href="#example-one-state-softmax">Worked example 14.6 (one-state softmax).</a></span>
 Actions have rewards \(0,1\), both return to the same state, and \(p=\pi_\theta(1)=1/(1+e^{-\theta})\). Then
 \[
  J=\frac p{1-\gamma},\quad z(1)=1-p,\quad z(0)=-p,\quad F=p(1-p).
@@ -143,15 +170,20 @@ Since \(Q(1)-Q(0)=1\),
 \]
 The natural-gradient direction is \(1/(1-\gamma)\), although the ordinary gradient vanishes as \(p\to0\) or \(1\).</p>
 </div>
+<p>The interactive calculation below uses the one-step variant with rewards \(1,5\). Its expected reward is \(1+4p\) and the derivative with respect to the logit is \(4p(1-p)\).</p>
+<div class="rl-interactive" data-model="gradient"></div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-19-1"><span id="exercise-14-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-1">Exercise 19.1.</a></strong> Show that any state baseline \(b(s)\) can replace \(Q\) by \(Q-b\) in the theorem.</p><details class="note-hint"><summary>Hint</summary><p>Condition on the state and differentiate the normalization of its action probabilities.</p></details><details><summary>Solution</summary><p>\(\sum_a\pi(a\mid s)z(s,a)b(s)=b(s)\nabla\sum_a\pi(a\mid s)=0\) at every state. On the finite state space any finite baseline is integrable.</p></details></li>
-<li id="exercise-19-2"><span id="exercise-14-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-2">Exercise 19.2.</a></strong> Bound the gradient error caused by truncating at horizon \(H\).</p><details class="note-hint"><summary>Hint</summary><p>Bound the omitted double sum and evaluate the tail of a geometrically weighted arithmetic sequence.</p></details><details><summary>Solution</summary><p>The proof gives \[\|\nabla J-\nabla J_H\|\le LR_{\max}\gamma^H\left[\frac{H+1}{1-\gamma}+\frac{\gamma}{(1-\gamma)^2}\right].\] Obtain the sum by writing \(t=H+j\) and using \(\sum_jj\gamma^j=\gamma/(1-\gamma)^2\).</p></details></li>
-<li id="exercise-19-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-3">Exercise 19.3.</a></strong> What is the derivative at \(p=0.99\)? Does this imply that the two rewards are close?</p><details class="note-hint"><summary>Hint</summary><p>Keep the difference of means separate from the logistic derivative.</p></details><details><summary>Solution</summary><p>For the opening one-decision example the parameter being differentiated is the logit \(\theta\), with \(p=\sigma(\theta)\). Thus \(\mathrm dJ/\mathrm d\theta=4p(1-p)=4(0.99)(0.01)=0.0396\). The mean reward gap is still \(5-1=4\). Near \(p=1\), moving the logit by a small amount barely changes the probability of the better action.</p></details></li>
-<li id="exercise-19-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-4">Exercise 19.4.</a></strong> Why can an action-independent constant be added to both rewards without changing the derivative here?</p><details class="note-hint"><summary>Hint</summary><p>Average the score over the two actions.</p></details><details><summary>Solution</summary><p>The added term is \(c\mathbb E(A-p)=c(p-p)=0\). Equivalently, adding \(c\) to \(J\) leaves its derivative unchanged in this one-step problem.</p></details></li>
+<li id="exercise-14-1"><span class="rl-anchor" id="exercise-19-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-1">Exercise 14.1.</a></strong> Show that any state baseline \(b(s)\) can replace \(Q\) by \(Q-b\) in the theorem.</p><details class="note-hint"><summary>Hint</summary><p>Condition on the state and differentiate the normalization of its action probabilities.</p></details><details><summary>Solution</summary><p>\(\sum_a\pi(a\mid s)z(s,a)b(s)=b(s)\nabla\sum_a\pi(a\mid s)=0\) at every state. On the finite state space any finite baseline is integrable.</p></details></li>
+<li id="exercise-14-2"><span class="rl-anchor" id="exercise-19-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-2">Exercise 14.2.</a></strong> Bound the gradient error caused by truncating at horizon \(H\).</p><details class="note-hint"><summary>Hint</summary><p>Bound the omitted double sum and evaluate the tail of a geometrically weighted arithmetic sequence.</p></details><details><summary>Solution</summary><p>The proof gives \[\|\nabla J-\nabla J_H\|\le LR_{\max}\gamma^H\left[\frac{H+1}{1-\gamma}+\frac{\gamma}{(1-\gamma)^2}\right].\] Obtain the sum by writing \(t=H+j\) and using \(\sum_jj\gamma^j=\gamma/(1-\gamma)^2\).</p></details></li>
+<li id="exercise-14-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-3">Exercise 14.3.</a></strong> For a single Bernoulli action with logit parameter and \(p=1/4\), action one earns \(5\) and action zero earns \(1\). What are the possible gradient samples and their mean?</p><details class="note-hint"><summary>Hint</summary><p>Use the score \(A-p\).</p></details><details><summary>Solution</summary><p>The samples are \((3/4)5=3.75\) and \(-1/4\). Their weighted mean is \((1/4)3.75-(3/4)0.25=0.75\), matching \(4p(1-p)\).</p></details></li>
+<li id="exercise-14-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-4">Exercise 14.4.</a></strong> Why does drawing the largest-probability action at every step spoil the argument?</p><details class="note-hint"><summary>Hint</summary><p>Check the conditional score mean under the actual sampler.</p></details><details><summary>Solution</summary><p>With \(p=0.7\), always choosing one yields a score of \(0.3\) every time. It no longer averages to zero. An action with positive target probability is never sampled, so even ordinary importance weighting cannot recover its contribution.</p></details></li>
+<li id="exercise-14-5"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-5">Exercise 14.5.</a></strong> Suppose a random reward \(U\) arrives before an independent fair Bernoulli action. How much variance does the term \(U(A-1/2)\) have when \(\mathbb E U^2=16\)?</p><details class="note-hint"><summary>Hint</summary><p>Use independence and the zero mean of the score.</p></details><details><summary>Solution</summary><p>Its mean is zero and its second moment is \(16(1/4)=4\). Removing it deletes a zero-mean term with positive variance. The total variance change also depends on covariance with the retained terms.</p></details></li>
+<li id="exercise-14-6"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-6">Exercise 14.6.</a></strong> If all actions have the same score norm at a state, show that \(b_*=V^\pi(s)\).</p><details class="note-hint"><summary>Hint</summary><p>Cancel the common squared-score factor in the optimal-baseline ratio.</p></details><details><summary>Solution</summary><p>When \(\|Z\|^2=c&gt;0\) almost surely, the common factor cancels: \(b_*=\mathbb E[Y\mid s]=\sum_a\pi(a\mid s)Q^\pi(s,a)=V^\pi(s)\).</p></details></li>
+<li id="exercise-14-7"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-7">Exercise 14.7.</a></strong> A programmer uses the same one-sample return as its own baseline. Is the update unbiased?</p><details class="note-hint"><summary>Hint</summary><p>Evaluate the actual product before taking expectations.</p></details><details><summary>Solution</summary><p>The product is \(z(G-G)=0\) on every draw. A baseline estimated using that action need not be conditionally independent of it. Fitting on independent data or leaving that trajectory out avoids this particular dependence.</p></details></li>
 </ol>
-<p class="rl-next">The theorem uses unknown action values. A completed trajectory can estimate them without fitting a critic. <a href="/notes/reinforcement-learning/reinforce/">REINFORCE and Monte Carlo policy gradients →</a></p>
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
-<p><a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>. The finite-state matrix proof and the uniform derivative-tail argument above are self-contained given elementary multivariable calculus and the earlier occupancy identities.</p>
-</section>
-<script src="/notes/reinforcement-learning/explore.js" defer></script>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<li><a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade and Sun, Reinforcement Learning: Theory and Algorithms (June 27, 2026), Ch. 9</a></li>
+<li><a href="https://doi.org/10.1007/BF00992696">Williams, Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning</a></li>
+<li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Reinforcement Learning: An Introduction, second edition</a></li>
+</ul></section>

@@ -1,33 +1,21 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "12. SARSA, Q-learning and Double Q-learning"
-breadcrumb_child_label_fr: "12. SARSA, Q-apprentissage et double Q-apprentissage"
-breadcrumb_child_label_zh: "12. SARSA、Q 学习与双 Q 学习"
+breadcrumb_child_label_en: "7. Model-free control"
+breadcrumb_child_label_fr: "7. Contrôle sans modèle"
+breadcrumb_child_label_zh: "7. 无模型控制"
 note_back_url: "/notes/reinforcement-learning/"
 note_prev_url: "/notes/reinforcement-learning/temporal-difference-learning/"
-note_next_url: "/notes/reinforcement-learning/eligibility-traces-and-td-lambda/"
+note_next_url: "/notes/reinforcement-learning/function-approximation/"
 note_template: unified-v1
 note_kind: chapter
-note_chapter: 12
+note_chapter: 7
 ---
 
-<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Use the same observed move to calculate SARSA and Q-learning targets, then determine what coverage and step sizes allow Q-learning’s table to converge.</p>
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/labs/#lab-3">Lab 3</a></nav>
-<h3 id="lesson-1">Which action ends the target?</h3>
-<p>The robot takes a step along a cliff, pays \(1\), and reaches a cell where its table gives \(5\) for the safe move and \(-15\) for a misstep. What value should this step teach it? That depends on what we assume it will do next. The <strong>behavior policy</strong> generates the trip we observe. The <strong>target policy</strong> is the rule whose continuation we want to evaluate. Learning about the behavior rule itself is called <em>on-policy</em> learning. Learning about a different rule from the same trip is <em>off-policy</em> learning.</p>
-<p>Suppose the behavior policy chooses the safe move with probability \(0.9\), and \(\gamma=0.9\). <strong>SARSA</strong> uses the actual next action in the recorded tuple \((S,A,R,S',A')\). Its target is \(-1+0.9(5)=3.5\) on a safe move and \(-1+0.9(-15)=-14.5\) on a misstep. <strong>Expected SARSA</strong> averages those targets to get \(0.9(3.5)+0.1(-14.5)=1.7\). <strong>Q-learning</strong> assumes a greedy next move and uses \(3.5\) on either sample. That last target evaluates a safe continuation even on a trip where the exploring robot actually falls.</p>
-<section class="rl-alg"><h4>How to update the action that brought the robot here</h4>
-<ol>
-<li>Record the state \(s\), action \(a\), reward \(r\), and next state \(s'\). If the trip ended, the target is \(y=r\) under all three methods.</li>
-<li>If the trip continues, choose the continuation for the method being used. For SARSA draw the next action \(a'\), use \(y=r+\gamma Q(s',a')\), and actually take that same action. For Expected SARSA use \(y=r+\gamma\sum_b\pi(b\mid s')Q(s',b)\), where \(\pi\) is the rule being evaluated. For Q-learning use \(y=r+\gamma\max_b Q(s',b)\).</li>
-<li>Move the old estimate partway toward the target by setting \(Q(s,a)\gets Q(s,a)+\alpha[y-Q(s,a)]\). This sample teaches us about the move <em>already taken</em>. Record its visit count and continue gathering exploratory trips.</li>
-</ol></section>
-<h3 id="lesson-2">Why keep a second table?</h3>
-<p>Suppose two noisy estimates of the same two actions are \(Q^A=(7,4)\) and \(Q^B=(3,6)\). Using \(A\) to select and evaluate gives \(7\). Using \(A\) to select and \(B\) to evaluate gives \(3\). This separates selection from evaluation, although one realized answer can still be far from the truth.</p>
-<p><strong>Double Q-learning</strong> flips a fair coin at each update. When updating \(A\), choose \(b^*\in\arg\max_b Q^A(s',b)\) and use \(r+\gamma Q^B(s',b^*)\). When updating \(B\), swap the roles. Use a behavior rule such as exploration around the maximizer of \(Q^A+Q^B\). Shared experience can correlate the two tables. Independence is an illustrative bias calculation, not a property guaranteed by the coin flip.</p>
-<p>Return to ordinary Q-learning with one table initialized at any fixed finite vector. To see what it estimates after many visits, freeze today’s table and average its target over all rewards and next cells possible after the chosen move. This produces the operator below.</p>
-<h3 id="the-action-value-optimality-operator">The action-value optimality operator</h3>
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="/notes/reinforcement-learning/labs/#lab-3">Lab 3</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<details class="rl-sections"><summary>Sections</summary><ol><li><a href="#q-learning">The optimal action-value operator</a></li><li><a href="#updates">Behavior, sampling and convergence</a></li><li><a href="#sarsa">SARSA and expected SARSA</a></li><li><a href="#double">Maximization bias and Double Q-learning</a></li><li><a href="#multistep">Off-policy multistep targets</a></li></ol></details>
+<span class="rl-anchor" id="the-action-value-optimality-operator"></span><h3 id="q-learning">7.1  The optimal action-value operator</h3>
+<p>The behavior policy determines which \((S_t,A_t)\) are sampled. The target determines which continuation appears in the backup. A control algorithm seeks an optimal policy with no transition matrix as input.</p>
 <p>For a vector on admissible state-action pairs, define
 \[
 (\mathcal TQ)(s,a)=r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)\max_bQ(s',b).
@@ -41,8 +29,8 @@ Its unique fixed point is \(Q^*\). The maximum inequality proves
 &amp;\le\gamma\|Q-U\|_\infty.
 \end{aligned}
 \]
-Thus the same stochastic-contraction theorem can act on state-action coordinates.</p>
-<h3 id="behavior-information-and-the-update">Behavior, information, and the update</h3>
+Thus the <a href="/notes/reinforcement-learning/stochastic-approximation/#asynchronous">stochastic contraction theorem in Appendix B</a> can act on state-action coordinates.</p>
+<span class="rl-anchor" id="behavior-information-and-the-update"></span><h3 id="updates">7.2  Behavior, sampling and convergence</h3>
 <p>Let \(\mathcal F_t\) contain the observed history, \(Q_t\), and the already chosen action \(A_t\). The behavior policy can depend on the past. The environment still samples from \(K(\cdot\mid S_t,A_t)\). Update only \((S_t,A_t)\):
 \[
 Q_{t+1}(S_t,A_t)
@@ -55,10 +43,10 @@ Since \(Q_t,S_t,A_t\) are measurable at time \(t\),
 =(\mathcal TQ_t)(S_t,A_t).
 \]
 No next-action likelihood ratio is needed: the next action is maximized inside the target, not sampled from the behavior policy.</p>
-<div class="math-statement theorem" id="theorem-bounded-tabular-convergence" data-result-number="12.1">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-bounded-tabular-convergence" aria-label="Link to theorem 12.1">Theorem 12.1 (bounded tabular convergence).</a></span> Assume a finite discounted MDP with \(|R_{t+1}|\le R_{\max}\); every state-action pair is sampled infinitely often almost surely; and the step on its \(k\)-th visit is a deterministic \(\alpha_{s,a,k}\in(0,1]\) with divergent sum and square-summable squares. Then \(Q_t\to Q^*\) almost surely.</p>
+<div class="math-statement theorem" id="theorem-bounded-tabular-convergence" data-result-number="7.1">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-bounded-tabular-convergence">Theorem 7.1 (bounded tabular convergence).</a></span> Assume a finite discounted MDP with \(|R_{t+1}|\le R_{\max}\); every state-action pair is sampled infinitely often almost surely; and the step on its \(k\)-th visit is a deterministic \(\alpha_{s,a,k}\in(0,1]\) with divergent sum and square-summable squares. Then \(Q_t\to Q^*\) almost surely.</p>
 </div>
-<div class="math-statement proof" id="proof-1" data-proof-status="proof">
+<span class="rl-anchor" id="proof-1"></span><div class="math-statement proof" id="proof-theorem-bounded-tabular-convergence" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 Take \(B=\max\{\|Q_0\|_\infty,R_{\max}/(1-\gamma)\}\). If \(\|Q_t\|_\infty\le B\), then
 \[
@@ -76,18 +64,17 @@ The conditional-mean identity implies \(\mathbb E[M_{t+1}\mid\mathcal F_t]=0\). 
 \]
 Apply the stochastic-contraction theorem from TD with \(F=\mathcal T\), selected coordinate \((S_t,A_t)\), and zero noise at unselected coordinates. Boundedness, noise moments, contraction, local steps, and infinite coordinate coverage have all been checked.</p>
 </div>
-
-<p>The theorem says what follows from infinite coverage; it does not supply an exploration algorithm. A behavior rule that stops visiting a relevant action invalidates the result, even if its global step-size sum diverges. Bounded-variance unbounded rewards can also be treated, but then boundedness of the iterates requires an additional argument not covered by this proof.</p>
-<h3 id="sarsa-and-expected-sarsa">SARSA and expected SARSA</h3>
+<span class="rl-anchor" id="lesson-1"></span><span class="rl-anchor" id="sarsa-and-expected-sarsa"></span><h3 id="sarsa">7.3  SARSA and expected SARSA</h3>
+<p>Write \((T_Q^\pi Q)(s,a)=r(s,a)+\gamma\sum_{x,b}P(x\mid s,a)\pi(b\mid x)Q(x,b)\). A SARSA observation is the tuple \((S_t,A_t,R_{t+1},S_{t+1},A_{t+1})\).</p>
 <p>For a fixed policy \(\pi\), SARSA replaces the maximum by \(Q_t(S_{t+1},A_{t+1})\), where the next action is drawn from \(\pi\). Expected SARSA uses its conditional mean:
 \[
 Y_t^{\mathrm{ES}}=R_{t+1}+\gamma\sum_b\pi(b\mid S_{t+1})Q_t(S_{t+1},b).
 \]
 With fixed \(\pi\), the mean operator is \(T_Q^\pi\), whose fixed point is \(Q^\pi\). Control with an evolving policy additionally requires control of that evolving mean operator. Greedy-in-the-limit with infinite exploration is a condition on both approximation to greediness and visitation; neither condition follows from the other.</p>
-<div class="math-statement proposition" id="proposition-conditional-variance-for-expected-sarsa" data-result-number="12.2">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-conditional-variance-for-expected-sarsa" aria-label="Link to proposition 12.2">Proposition 12.2 (conditional variance for expected SARSA).</a></span> For a fixed \(Q_t\) and policy, replacing the sampled next action by its conditional average preserves the mean target and cannot increase its conditional variance.</p>
+<div class="math-statement proposition" id="proposition-conditional-variance-for-expected-sarsa" data-result-number="7.2">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-conditional-variance-for-expected-sarsa">Proposition 7.2 (conditional variance for expected SARSA).</a></span> For a fixed \(Q_t\) and policy, replacing the sampled next action by its conditional average preserves the mean target and cannot increase its conditional variance.</p>
 </div>
-<div class="math-statement proof" id="proof-2" data-proof-status="proof">
+<span class="rl-anchor" id="proof-2"></span><div class="math-statement proof" id="proof-proposition-conditional-variance-for-expected-sarsa" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 Let \(\mathcal G_t=\sigma(\mathcal F_t,R_{t+1},S_{t+1})\), and let \(Y_t=R_{t+1}+\gamma Q_t(S_{t+1},A_{t+1})\). Then
 \[
@@ -102,13 +89,13 @@ The tower property preserves the mean conditional on \(\mathcal F_t\). The condi
 \]
 This is a genuine conditional-expectation variance reduction with its conditioning fields specified.</p>
 </div>
-
-<h3 id="maximization-bias-and-double-estimation">Maximization bias and double estimation</h3>
-<p>Even if each action estimate is centered at its true value, selecting the largest favors estimates that happened to err upward. For two equally good actions, an overestimate of either can win. An underestimate wins only if the other estimate is even lower. The proposition formalizes this selection effect, and the example counts the outcomes.</p>
-<div class="math-statement proposition" id="proposition-maximization-bias-and-double-estimation" data-result-number="12.3">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-maximization-bias-and-double-estimation" aria-label="Link to proposition 12.3">Proposition 12.3 (Maximization bias and double estimation).</a></span> If \(\widehat q_a=q_a+\epsilon_a\) are integrable and \(\mathbb E\epsilon_a=0\), then \(\mathbb E\max_a\widehat q_a\ge\max_aq_a\).</p>
+<p>For tabular control, use the same assignment \(Q(s,a)\gets Q(s,a)+\alpha[Y-Q(s,a)]\) with each method’s target \(Y\). At true termination use \(Y=R\). For SARSA the sampled successor action must be the action actually taken on the next step.</p>
+<div class="math-statement example" id="cliff" data-result-number="7.3"><p><span class="statement-title"><a class="note-permalink" href="#cliff">Example 7.3 (Behavior and greedy continuation).</a></span> Let \(r=-1,\gamma=0.9\) and next-state action values be \((5,-15)\). If behavior chooses the second action with probability \(0.1\), Q-learning uses \(3.5\). Expected SARSA uses \(-1+0.9(0.9\cdot5-0.1\cdot15)=1.7\). SARSA uses \(3.5\) or \(-14.5\).</p></div>
+<span class="rl-anchor" id="lesson-2"></span><span class="rl-anchor" id="maximization-bias-and-double-estimation"></span><h3 id="double">7.4  Maximization bias and Double Q-learning</h3>
+<div class="math-statement proposition" id="proposition-maximization-bias-and-double-estimation" data-result-number="7.4">
+<p><span class="statement-title"><a class="note-permalink" href="#proposition-maximization-bias-and-double-estimation">Proposition 7.4 (Maximization bias and double estimation).</a></span> If \(\widehat q_a=q_a+\epsilon_a\) are integrable and \(\mathbb E\epsilon_a=0\), then \(\mathbb E\max_a\widehat q_a\ge\max_aq_a\).</p>
 </div>
-<div class="math-statement proof" id="proof-3" data-proof-status="proof">
+<span class="rl-anchor" id="proof-3"></span><div class="math-statement proof" id="proof-proposition-maximization-bias-and-double-estimation" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 Choose \(a^*\in\arg\max_aq_a\). Pointwise, \(\max_a\widehat q_a\ge\widehat q_{a^*}\), so
 \[
@@ -121,23 +108,32 @@ For an independent evaluation vector \(\widetilde q\) with \(\mathbb E\widetilde
 \]
 Independent selection and evaluation remove this upward same-noise bias, but can introduce loss by selecting the wrong action. Online double-Q estimates are not generally independent, so this identity is an explanatory idealization, not a blanket finite-sample guarantee.</p>
 </div>
-<div class="math-statement example" id="example-two-noisy-tied-actions" data-result-number="12.4">
-<p><span class="statement-title"><a class="note-permalink" href="#example-two-noisy-tied-actions" aria-label="Link to worked example 12.4">Worked example 12.4 (two noisy tied actions).</a></span>
+<div class="math-statement example" id="example-two-noisy-tied-actions" data-result-number="7.5">
+<p><span class="statement-title"><a class="note-permalink" href="#example-two-noisy-tied-actions">Worked example 7.5 (two noisy tied actions).</a></span>
 Let \(q_1=q_2=0\), and let the estimation errors be independent fair signs. Their maximum is \(-1\) with probability \(1/4\), and \(1\) with probability \(3/4\). Therefore
 \[
 \mathbb E\max(\widehat q_1,\widehat q_2)=-\tfrac14+\tfrac34=\tfrac12.
 \]
 Evaluating the selected action with an independent fair-sign estimate gives mean zero. In a discounted target, the upward contribution from this example is \(\gamma/2\).</p>
 </div>
+<p>Suppose two noisy estimates of the same two actions are \(Q^A=(7,4)\) and \(Q^B=(3,6)\). Using \(A\) to select and evaluate gives \(7\). Using \(A\) to select and \(B\) to evaluate gives \(3\). This separates selection from evaluation, although one realized answer can still be far from the truth.</p>
+<p><strong>Double Q-learning</strong> flips a fair coin at each update. When updating \(A\), choose \(b^*\in\arg\max_b Q^A(s',b)\) and use \(r+\gamma Q^B(s',b^*)\). When updating \(B\), swap the roles. Use a behavior rule such as exploration around the maximizer of \(Q^A+Q^B\). Shared experience can correlate the two tables. Independence is an illustrative bias calculation, not a property guaranteed by the coin flip.</p>
+<h3 id="multistep">7.5  Off-policy multistep targets</h3>
+<p>For fixed target \(\pi\) and behavior \(\mu\) with \(\pi(\cdot\mid s)\ll\mu(\cdot\mid s)\), define \(w_j=\pi(A_j\mid S_j)/\mu(A_j\mid S_j)\) and \(W_k=\prod_{j=1}^kw_j\), with \(W_0=1\). Conditional on the initial pair, an unbiased sample of \((T_Q^\pi)^nQ\) for fixed \(Q\) is \[\sum_{k=0}^{n-1}\gamma^kW_k R_{k+1}+\gamma^n W_n Q(S_n,A_n).\]</p>
+<div class="math-statement proof" data-proof-status="proof" id="proof-example-two-noisy-tied-actions"><p><span class="statement-title">Proof.</span> The law of the initial pair is fixed. For each successive action the factor \(w_j\) changes its conditional law to \(\pi\). All environment factors cancel. Each summand therefore has its target-policy expectation. Iterating the Bellman equation \(n\) times proves the formula.</p></div>
+<p>Importance ratios \(\rho_t=\pi(A_t\mid S_t)/\mu(A_t\mid S_t)\) correct the target policy, but their products can have large variance. Retrace and V-trace truncate some coefficients. Their fixed points depend on which ratios are clipped: clipping trace propagation need not introduce the same bias as clipping the policy correction in the TD residual. Specify the entire operator before claiming either exactness or bias. The unweighted on-policy proof above does not establish an off-policy theorem.</p>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-12-1"><span id="exercise-10-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-12-1">Exercise 12.1.</a></strong> In a one-state two-action problem, can Q-learning identify both values if one action is never sampled?</p><details class="note-hint"><summary>Hint</summary><p>Compare two environments that agree on all sampled actions and differ on the unsampled one.</p></details><details><summary>Solution</summary><p>No. Its untouched Q entry retains its initialization and may dominate the max target. Two reward models agreeing on the sampled action but differing on the other generate identical data, yet can have different optimal policies.</p></details></li>
-<li id="exercise-12-2"><span id="exercise-10-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-12-2">Exercise 12.2.</a></strong> For fixed \(\pi\), bound the mean-target difference between the max backup and the expected-SARSA backup if \(\pi\) puts mass at least \(1-\epsilon\) on greedy actions and \(\|Q\|_\infty\le B\).</p><details class="note-hint"><summary>Hint</summary><p>Separate the probability mass on maximizing actions from the remaining mass.</p></details><details><summary>Solution</summary><p>At each state, \(0\le\max_bQ(s,b)-\sum_b\pi(b\mid s)Q(s,b)\le2B\epsilon\). Multiplying by \(\gamma\) and averaging over the transition gives a bound \(2\gamma B\epsilon\).</p></details></li>
-<li id="exercise-12-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-12-3">Exercise 12.3.</a></strong> Compute the variance of the SARSA target in the cliff example conditional on this transition and table.</p><details class="note-hint"><summary>Hint</summary><p>Only the next action is random.</p></details><details><summary>Solution</summary><p>The two continuations differ by \(20\). Their variance is \(0.1(0.9)20^2=36\). Multiplying by \(\gamma^2\) gives \(29.16\). Expected SARSA removes this component of variation.</p></details></li>
-<li id="exercise-12-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-12-4">Exercise 12.4.</a></strong> Use the two displayed tables, \(r=1\) and \(\gamma=0.5\). Find both Double Q targets.</p><details class="note-hint"><summary>Hint</summary><p>The selecting table is the table being updated.</p></details><details><summary>Solution</summary><p>When updating \(A\), select the first action and evaluate it at \(3\), giving \(2.5\). When updating \(B\), select the second and evaluate it at \(4\), giving \(3\). The other table stays unchanged on each update.</p></details></li>
+<li id="exercise-7-1"><span class="rl-anchor" id="exercise-12-1"></span><span class="rl-anchor" id="exercise-10-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-7-1">Exercise 7.1.</a></strong> In a one-state two-action problem, can Q-learning identify both values if one action is never sampled?</p><details class="note-hint"><summary>Hint</summary><p>Compare two environments that agree on all sampled actions and differ on the unsampled one.</p></details><details><summary>Solution</summary><p>No. Its untouched Q entry retains its initialization and may dominate the max target. Two reward models agreeing on the sampled action but differing on the other generate identical data, yet can have different optimal policies.</p></details></li>
+<li id="exercise-7-2"><span class="rl-anchor" id="exercise-12-2"></span><span class="rl-anchor" id="exercise-10-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-7-2">Exercise 7.2.</a></strong> For fixed \(\pi\), bound the mean-target difference between the max backup and the expected-SARSA backup if \(\pi\) puts mass at least \(1-\epsilon\) on greedy actions and \(\|Q\|_\infty\le B\).</p><details class="note-hint"><summary>Hint</summary><p>Separate the probability mass on maximizing actions from the remaining mass.</p></details><details><summary>Solution</summary><p>At each state, \(0\le\max_bQ(s,b)-\sum_b\pi(b\mid s)Q(s,b)\le2B\epsilon\). Multiplying by \(\gamma\) and averaging over the transition gives a bound \(2\gamma B\epsilon\).</p></details></li>
+<li id="exercise-7-3"><span class="rl-anchor" id="exercise-12-4"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-7-3">Exercise 7.3.</a></strong> Use the two displayed tables, \(r=1\) and \(\gamma=0.5\). Find both Double Q targets.</p><details class="note-hint"><summary>Hint</summary><p>The selecting table is the table being updated.</p></details><details><summary>Solution</summary><p>When updating \(A\), select the first action and evaluate it at \(3\), giving \(2.5\). When updating \(B\), select the second and evaluate it at \(4\), giving \(3\). The other table stays unchanged on each update.</p></details></li>
+<li id="exercise-7-4"><span class="rl-anchor" id="exercise-12-3"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-7-4">Exercise 7.4.</a></strong> Compute the SARSA target variance in the two-action example conditional on the observed transition and current table.</p><details class="note-hint"><summary>Hint</summary><p>Use the two-point variance formula.</p></details><details><summary>Solution</summary><p>The two values differ by \(18\). The conditional variance is \(0.9\cdot0.1\cdot18^2=29.16\). Expected SARSA removes this part of the variance, while the environment may still be random.</p></details></li>
+<li id="exercise-7-5"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-7-5">Exercise 7.5.</a></strong> When does an unweighted two-step behavior backup followed by a maximum have the optimal two-step mean?</p><details class="note-hint"><summary>Hint</summary><p>Condition on the intermediate state.</p></details><details><summary>Solution</summary><p>Its mean is \(T_Q^\mu\mathcal T Q\). Equality with \(\mathcal T^2 Q\) holds for \(\gamma&gt;0\) at a given initial pair exactly when \(\mu\) is supported on maximizers of \((\mathcal T Q)(x,\cdot)\) at every successor of positive probability. The expected nonnegative gap then vanishes. At \(\gamma=0\) the continuation has zero weight.</p></details></li>
 </ol>
-<p class="rl-next">One-step targets pass information back one transition at a time. A trace can distribute a surprise over several earlier decisions. <a href="/notes/reinforcement-learning/eligibility-traces-and-td-lambda/">Multi-step learning, eligibility traces and TD(λ) →</a></p>
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
-<p><a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, <em>Reinforcement Learning: An Introduction</em>, second edition</a>, Chapters 6 and 11; the full convergence argument uses the preceding TD theorem. For the original result see <a href="https://doi.org/10.1007/BF00992698">Watkins–Dayan, Q-learning (1992)</a>.</p>
-</section>
-
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<li><a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade and Sun, Reinforcement Learning: Theory and Algorithms (June 27, 2026), Ch. 2–3</a></li>
+<li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, Reinforcement Learning: An Introduction, second edition</a></li>
+<li><a href="https://doi.org/10.1007/BF00992698">Watkins–Dayan, Q-learning (1992)</a></li>
+<li><a href="https://arxiv.org/abs/1606.02647">Munos et al., Safe and efficient off-policy reinforcement learning</a></li>
+<li><a href="https://proceedings.mlr.press/v80/espeholt18a.html">Espeholt et al., IMPALA</a></li>
+</ul></section>

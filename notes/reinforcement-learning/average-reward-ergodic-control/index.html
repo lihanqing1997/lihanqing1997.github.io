@@ -1,33 +1,25 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "41. Average reward and ergodic control"
-breadcrumb_child_label_fr: "41. Récompense moyenne et contrôle ergodique"
-breadcrumb_child_label_zh: "41. 平均奖励与遍历控制"
+breadcrumb_child_label_en: "T5. Average reward and ergodic control"
+breadcrumb_child_label_fr: "T5. Récompense moyenne et contrôle ergodique"
+breadcrumb_child_label_zh: "T5. 平均奖励与遍历控制"
 note_back_url: "/notes/reinforcement-learning/"
 note_prev_url: "/notes/reinforcement-learning/constrained-risk-sensitive-control/"
 note_next_url: "/notes/reinforcement-learning/stochastic-games-multi-agent-learning/"
 note_template: unified-v1
-note_kind: chapter
-note_chapter: 41
+note_kind: topic
 ---
 
-<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Compute the long-run reward per shift and the advantage of starting in one state, then establish when relative value iteration recovers an optimal rule.</p>
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/research-directions-and-reading/">Core continues at 43</a></nav>
-<h3 id="lesson-1">What survives when the discount disappears?</h3>
-<p>A robot earns two on every working shift and zero on alternating maintenance shifts. Its undiscounted sum diverges. Its long-run average is one, regardless of which phase comes first. Starting with work still has a short-term advantage, recorded by a relative value.</p>
-<p>Write the two reward sequences one above the other. Starting with work gives \(2,0,2,0,\ldots\), so its discounted value is \(V_W=2+2\gamma^2+\cdots=2/(1-\gamma^2)\). Starting with maintenance delays that sequence one step, so \(V_M=\gamma V_W\). Multiplying either value by \(1-\gamma\) and letting \(\gamma\uparrow1\) recovers the average of one per shift. Subtracting instead gives \(V_W-V_M=2/(1+\gamma)\to1\). That difference prices the head start from working first. It motivates keeping both an average reward and a relative value.</p>
-<section class="rl-alg"><h4>Relative value iteration under the mixing condition below</h4><ol><li>Choose a reference state \(s_0\) and initialize \(h=0\). Compute the undiscounted optimality backup \(u=Th\).</li>
-<li>Subtract \(u(s_0)\) from every entry to fix the arbitrary additive constant.</li>
-<li>Monitor the span of \(u-h\) before replacing \(h\). Use the span contraction only when its mixing hypothesis holds.</li></ol></section>
-<h3 id="a-finite-irreducible-policy-chain">A finite irreducible policy chain</h3>
-<p>Call the long-run reward per step the <em>gain</em> \(g\). Once we subtract \(g\) from each reward, a good starting state can still accumulate a temporary surplus before the chain settles into its usual pattern. Denote this relative value by \(h(s)\). The Poisson equation says that today’s relative value is today’s excess reward \(r(s)-g\) plus the expected relative value tomorrow. Adding a constant to every \(h(s)\) preserves that balance, so we may set one reference state’s value to zero.</p>
-<div class="math-statement definition" id="definition-invariant-law-and-gain" data-result-number="41.1">
-<p><span class="statement-title"><a class="note-permalink" href="#definition-invariant-law-and-gain" aria-label="Link to definition 41.1">Definition 41.1 (Invariant law and gain).</a></span></p>
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<details class="rl-sections"><summary>Sections</summary><ol><li><a href="#gain">Average reward and the Poisson equation</a></li><li><a href="#bias">Bias as a hitting-time expectation</a></li><li><a href="#mixing">Relative value iteration</a></li><li><a href="#limit">Vanishing discount</a></li></ol></details>
+<span class="rl-anchor" id="lesson-1"></span><span class="rl-anchor" id="a-finite-irreducible-policy-chain"></span><h3 id="gain">T5.1  Average reward and the Poisson equation</h3>
+<div class="math-statement definition" id="definition-invariant-law-and-gain" data-result-number="T5.1">
+<p><span class="statement-title"><a class="note-permalink" href="#definition-invariant-law-and-gain">Definition T5.1 (Invariant law and gain).</a></span></p>
 <p>Fix a stationary policy with transition matrix \(P\) and bounded mean reward vector \(r\). This chapter uses no discount in the average-reward objective. Let \(d\) be its invariant probability vector, \(d^\top P=d^\top\), and define \(g=d^\top r\). Here \(d\) is a stationary distribution, not the discounted occupancy used earlier.</p>
 </div>
-<div class="math-statement theorem" id="theorem-poisson-equation-and-gain" data-result-number="41.2">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-poisson-equation-and-gain" aria-label="Link to theorem 41.2">Theorem 41.2 (Poisson equation and gain).</a></span>
+<div class="math-statement theorem" id="theorem-poisson-equation-and-gain" data-result-number="T5.2">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-poisson-equation-and-gain">Theorem T5.2 (Poisson equation and gain).</a></span>
 If \(P\) is finite and irreducible, there is \(h\in\mathbb R^S\) satisfying
 \[
  g\mathbf1+h=r+Ph.
@@ -38,7 +30,7 @@ The scalar \(g\) is unique, \(h\) is unique up to constants, and for every initi
 \]
 Periodicity does not obstruct this expected-average conclusion.</p>
 </div>
-<div class="math-statement proof" id="proof-1" data-proof-status="proof">
+<span class="rl-anchor" id="proof-1"></span><div class="math-statement proof" id="proof-theorem-poisson-equation-and-gain" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 First, an invariant distribution exists: the Cesàro averages
 \(d_n^\top=n^{-1}\sum_{t=0}^{n-1}e_s^\top P^t\) lie in a compact simplex, and
@@ -62,11 +54,10 @@ Multiplication of any Poisson equation by \(d^\top\) identifies \(g\); subtracti
 \]
 The right-hand side has absolute value at most \(2\|h\|_\infty\). Division by \(n\) and passage to the limit prove the gain formula.</p>
 </div>
-
-<h3 id="bias-as-a-stopped-centered-return">Bias as a stopped centered return</h3>
-<p>Choose the depot as the reference state and set \(h(\text{depot})=0\). Start the robot elsewhere, add up the rewards <em>above or below the usual rate</em> until it first reaches the depot, and stop there. The expected total is \(h(s)\). In this chapter “bias” means this advantage of a starting state, measured in reward units.</p>
+<span class="rl-anchor" id="bias-as-a-stopped-centered-return"></span><h3 id="bias">T5.2  Bias as a hitting-time expectation</h3>
 <p>Normalize \(h(s_0)=0\), and let \(\tau=\inf\{t\ge0:S_t=s_0\}\). Finite irreducibility supplies integers \(m\) and \(\epsilon&gt;0\) such that, from every state, the chance of hitting \(s_0\) within \(m\) steps is at least \(\epsilon\): choose a positive-probability path for each state and take the minimum of finitely many path probabilities. The Markov property gives
 \(\Pr_s(\tau&gt;km)\le(1-\epsilon)^k\), hence \(\mathbb E_s\tau&lt;\infty\).</p>
+<p>The normalized bias has the representation \[h(s)=\mathbb E_s\sum_{t=0}^{\tau-1}(r(S_t)-g).\]</p>
 <div class="math-statement proof" id="proof-2" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 For the bounded stopping time \(\tau\wedge n\), sum the conditional identity
@@ -82,9 +73,8 @@ The sum is dominated by \(\|r-g\mathbf1\|_\infty\tau\), which is integrable. Als
 \]
 For \(s=s_0\), \(\tau=0\) and both sides are zero. The hitting-time convention is explicit; replacing it with a positive return time without explanation changes the representation being used.</p>
 </div>
-
-<h3 id="control-under-a-uniform-minorization-condition">Control under a uniform minorization condition</h3>
-<p>Imagine every move has an \(\epsilon\) chance of sending the robot to a fresh location drawn from the same distribution \(\nu\), regardless of where it started or which action it chose. On this shared part of the transition, differences between starting locations disappear. Only the remaining fraction \(1-\epsilon\) can preserve such differences. This is what makes the <em>span</em>, the largest value minus the smallest, contract in the following argument. The alternating shifts in the opening lack this shared component.</p>
+<p>For a deterministic alternation between work paying two and maintenance paying zero, \(g=1\). The normalized bias is \(h(\mathrm{work})=1\), \(h(\mathrm{maintenance})=0\). Even though the reward sequence oscillates, its average converges.</p>
+<span class="rl-anchor" id="control-under-a-uniform-minorization-condition"></span><h3 id="mixing">T5.3  Relative value iteration</h3>
 <p>For the next results assume a finite controlled model and a common probability vector \(\nu\), with \(0&lt;\epsilon\le1\), such that
 \[
  P(s'\mid s,a)\ge\epsilon\nu(s')\qquad\text{for every }s,a,s'.
@@ -116,8 +106,7 @@ Summing \(n\) steps and dividing by \(n\) bounds its expected average reward by
 \(g_*+[h_*(s)-\mathbb E h_*(S_n)]/n\).
 The remainder tends to zero. A stationary maximizing selector gives equality at every step, hence average reward \(g_*\). This proves optimality and supplies a convergent relative-value iteration under the stated condition.</p>
 </div>
-
-<h3 id="a-justified-vanishing-discount-limit">A justified vanishing-discount limit</h3>
+<span class="rl-anchor" id="a-justified-vanishing-discount-limit"></span><h3 id="limit">T5.4  Vanishing discount</h3>
 <p>Let \(V_\gamma^*\) be the discounted optimal value for this same uniformly minorized model, and put
 \(h_\gamma=V_\gamma^*-V_\gamma^*(s_0)\mathbf1\),
 \(g_\gamma=(1-\gamma)V_\gamma^*(s_0)\).
@@ -149,10 +138,9 @@ Finally
 \]
 uniformly in \(s\). This proves convergence of the entire normalized family under the stated minorization, without an unsupported compactness or subsequence assertion.</p>
 </div>
-
 <p>General average-reward theory weakens this condition using recurrence classes, bias spans, and communicating structure. In multichain models the gain may depend on the initial state. Ordinary relative-value iteration may oscillate in periodic models, so the discounted contraction proof cannot simply be reused at \(\gamma=1\).</p>
-<div class="math-statement example" id="example-a-periodic-chain-and-an-oscillating-iteration" data-result-number="41.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-a-periodic-chain-and-an-oscillating-iteration" aria-label="Link to worked example 41.3">Worked example 41.3 (a periodic chain and an oscillating iteration).</a></span>
+<div class="math-statement example" id="example-a-periodic-chain-and-an-oscillating-iteration" data-result-number="T5.3">
+<p><span class="statement-title"><a class="note-permalink" href="#example-a-periodic-chain-and-an-oscillating-iteration">Worked example T5.3 (a periodic chain and an oscillating iteration).</a></span>
 Let \(P=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\), \(r=(1,0)^\top\). Then \(d=(1/2,1/2)^\top\), \(g=1/2\), and with \(h(1)=0\), the Poisson equation gives \(h=(0,-1/2)^\top\). The gain exists despite periodicity. But relative iteration from zero gives
 \[
  (0,0)\ \mapsto\ (0,-1)\ \mapsto\ (0,0)\ \mapsto\cdots .
@@ -161,13 +149,11 @@ The common-row minorization with \(\epsilon&gt;0\) fails, so this example does n
 </div>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-41-1"><span id="exercise-26-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-41-1">Exercise 41.1.</a></strong> Verify the hitting-time representation of \(h(2)\) in the worked chain.</p><details class="note-hint"><summary>Hint</summary><p>Determine the first hitting time and sum the centered rewards before that hit.</p></details><details><summary>Solution</summary><p>Starting at state \(2\), the first hit of state \(1\) occurs at time one. The centered reward is \(r(2)-g=-1/2\), so \(h(2)=-1/2\).</p></details></li>
-<li id="exercise-41-2"><span id="exercise-26-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-41-2">Exercise 41.2.</a></strong> If \(P(\cdot\mid s,a)=\nu\) for every row, what does relative iteration do?</p><details class="note-hint"><summary>Hint</summary><p>The continuation term is identical at every state; inspect what normalization subtracts.</p></details><details><summary>Solution</summary><p>Here \(\epsilon=1\). Since \(Th(s)=\max_a r(s,a)+\nu^\top h\), normalization removes the common continuation term. One iteration gives \(h_*(s)=\max_a r(s,a)-\max_a r(s_0,a)\), independently of the initial vector.</p></details></li>
-<li id="exercise-41-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-41-3">Exercise 41.3.</a></strong> Solve the Poisson equations for the alternating process with \(h(\text{maintenance})=0\).</p><details class="note-hint"><summary>Hint</summary><p>Write one equation for each phase.</p></details><details><summary>Solution</summary><p>The equations are \(g+h_W=2\) and \(g=h_W\). Thus \(g=1\) and \(h_W=1\). Adding the same constant to both biases gives another solution without the normalization.</p></details></li>
-<li id="exercise-41-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-41-4">Exercise 41.4.</a></strong> For a chain with two absorbing states paying zero and one, can one scalar gain describe both starts?</p><details class="note-hint"><summary>Hint</summary><p>Test the Poisson equation in each state.</p></details><details><summary>Solution</summary><p>At either absorbing state the relative value cancels itself. The first equation demands \(g=0\) and the second \(g=1\). A shared gain needs additional structure.</p></details></li>
+<li id="exercise-T5-1"><span class="rl-anchor" id="exercise-41-1"></span><span class="rl-anchor" id="exercise-26-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T5-1">Exercise T5.1.</a></strong> Verify the hitting-time representation of \(h(2)\) in the worked chain.</p><details class="note-hint"><summary>Hint</summary><p>Determine the first hitting time and sum the centered rewards before that hit.</p></details><details><summary>Solution</summary><p>Starting at state \(2\), the first hit of state \(1\) occurs at time one. The centered reward is \(r(2)-g=-1/2\), so \(h(2)=-1/2\).</p></details></li>
+<li id="exercise-T5-2"><span class="rl-anchor" id="exercise-41-2"></span><span class="rl-anchor" id="exercise-26-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T5-2">Exercise T5.2.</a></strong> If \(P(\cdot\mid s,a)=\nu\) for every row, what does relative iteration do?</p><details class="note-hint"><summary>Hint</summary><p>The continuation term is identical at every state; inspect what normalization subtracts.</p></details><details><summary>Solution</summary><p>Here \(\epsilon=1\). Since \(Th(s)=\max_a r(s,a)+\nu^\top h\), normalization removes the common continuation term. One iteration gives \(h_*(s)=\max_a r(s,a)-\max_a r(s_0,a)\), independently of the initial vector.</p></details></li>
+<li id="exercise-T5-3"><span class="rl-anchor" id="exercise-41-3"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T5-3">Exercise T5.3.</a></strong> Solve the Poisson equations for the alternating process with \(h(\text{maintenance})=0\).</p><details class="note-hint"><summary>Hint</summary><p>Write one equation for each phase.</p></details><details><summary>Solution</summary><p>The equations are \(g+h_W=2\) and \(g=h_W\). Thus \(g=1\) and \(h_W=1\). Adding the same constant to both biases gives another solution without the normalization.</p></details></li>
+<li id="exercise-T5-4"><span class="rl-anchor" id="exercise-41-4"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T5-4">Exercise T5.4.</a></strong> For a chain with two absorbing states paying zero and one, can one scalar gain describe both starts?</p><details class="note-hint"><summary>Hint</summary><p>Test the Poisson equation in each state.</p></details><details><summary>Solution</summary><p>At either absorbing state the relative value cancels itself. The first equation demands \(g=0\) and the second \(g=1\). A shared gain needs additional structure.</p></details></li>
 </ol>
-<p class="rl-next">Until now the environment has followed fixed rules. Another learner can adapt strategically to our policy. <a href="/notes/reinforcement-learning/stochastic-games-multi-agent-learning/">Stochastic games and multi-agent learning →</a></p>
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
-<p><a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>; <a href="https://arxiv.org/abs/2506.20904">Zurek–Zamir–Chen, average-reward offline RL and transient coverage</a> for a modern extension. The core proofs here deliberately use finite irreducibility for evaluation and common minorization for control; they do not assert the same conclusions under arbitrary recurrence assumptions.</p>
-</section>
-
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<li><a href="https://arxiv.org/abs/2506.20904">Zurek–Zamir–Chen, average-reward offline RL and transient coverage</a></li>
+</ul></section>

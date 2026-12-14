@@ -1,145 +1,37 @@
----
-layout: note-detail
-breadcrumb_child_label_en: "4. Bellman expectation equations"
-breadcrumb_child_label_fr: "4. Équations d’espérance de Bellman"
-breadcrumb_child_label_zh: "4. 贝尔曼期望方程"
-note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/policies-and-value-functions/"
-note_next_url: "/notes/reinforcement-learning/contraction-and-fixed-points/"
-note_template: unified-v1
-note_kind: chapter
-note_chapter: 4
----
-
-<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Calculate a fixed policy’s return by solving one equation per state, then use the same equations to see which changes to the rewards preserve action rankings.</p>
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
-<h3 id="lesson-1">Remove one reward from an infinite sum</h3>
-<p>Start at \(A\), receive \(1\) and move to \(B\). At \(B\) receive \(2\) every step and stay there. With \(\gamma=1/2\), starting at \(B\) is worth \(2+1+1/2+\cdots=4\). Starting at \(A\) is worth the first \(1\) plus half of that \(4\), for a total of \(3\). We can also recover both numbers without summing either series. After one step from \(B\) we face the same future again, so \(V(B)=2+\tfrac12 V(B)\). Once we know \(V(B)\), the other equation gives \(V(A)=1+\tfrac12 V(B)\).</p>
-<p>This is the useful content of the Bellman equation. <strong>Condition once</strong>, replace the remaining random sum by its conditional expectation, then average over the action and the next state. The matrix formula below performs that calculation for all starting states at once.</p>
-<h3 id="the-policy-bellman-equation">The policy Bellman equation</h3>
-<p>Start with a guess for tomorrow’s values, say \(v(A)=v(B)=0\). One <strong>backup</strong> calculates today’s values from that guess. At \(A\) it gives \(1+\tfrac12(0)=1\), and at \(B\) it gives \(2+\tfrac12(0)=2\). The operator \(T^\pi\) takes the input table \((0,0)\) to the output \((1,2)\). At the true table \((3,4)\) a backup reproduces both entries. This is what it means for the value to be a fixed point.</p>
-<div class="math-statement definition" id="definition-policy-bellman-operator" data-result-number="4.1">
-<p><span class="statement-title"><a class="note-permalink" href="#definition-policy-bellman-operator" aria-label="Link to definition 4.1">Definition 4.1 (Policy Bellman operator).</a></span></p>
-<p>Retain the finite discounted model and use column vectors for values and rewards. For a fixed stationary policy, define
-\[
-T^\pi V=r_\pi+\gamma P_\pi V.
-\]
-The one-step identities in the previous chapter give \(V^\pi=T^\pi V^\pi\). We also write \(P_aV(s):=\sum_{s'}P(s'\mid s,a)V(s')\) for a single action backup. The operator is affine, not linear unless \(r_\pi=0\).</p>
-</div>
-<div class="math-statement theorem" id="theorem-resolvent-and-uniqueness" data-result-number="4.2">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-resolvent-and-uniqueness" aria-label="Link to theorem 4.2">Theorem 4.2 (resolvent and uniqueness).</a></span>
-\[
-(I-\gamma P_\pi)^{-1}=\sum_{t=0}^{\infty}\gamma^tP_\pi^t,
-\qquad V^\pi=\sum_{t=0}^{\infty}\gamma^tP_\pi^tr_\pi.
-\]
-The matrix series converges in the operator norm induced by \(\|\cdot\|_\infty\), and the value series converges uniformly.</p>
-</div>
-<div class="math-statement proof" id="proof-1" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-For any vector \(z\),
-\[
-|(P_\pi z)(s)|\le\sum_{s'}P_\pi(s,s')|z(s')|
-\le\|z\|_\infty,\quad\text{so }\|P_\pi^t\|_{\infty\to\infty}\le1.
-\]
-Let \(B_n=\sum_{t=0}^{n-1}\gamma^tP_\pi^t\). For \(m&gt;n\),
-\[
-\|B_m-B_n\|_{\infty\to\infty}
-\le\sum_{t=n}^{m-1}\gamma^t\le\frac{\gamma^n}{1-\gamma}.
-\]
-Thus \(B_n\to B\) in matrix norm. Finite telescoping gives both identities
-\[
-(I-\gamma P_\pi)B_n=B_n(I-\gamma P_\pi)
-=I-\gamma^nP_\pi^n.
-\]
-The remainder norm is at most \(\gamma^n\to0\). Continuity of matrix multiplication implies \((I-\gamma P_\pi)B=B(I-\gamma P_\pi)=I\). Hence the inverse exists. Moreover,
-\[
-\left\|V^\pi-B_nr_\pi\right\|_\infty
-\le\frac{\gamma^n\|r_\pi\|_\infty}{1-\gamma}.
-\]
-Finally, the Markov property gives \((P_\pi^tr_\pi)(s)=\mathbb E_s^\pi r(S_t,A_t)\), so this series agrees with the expected return already defined. Invertibility also proves uniqueness of the Bellman solution.</p>
-</div>
-
-<h3 id="action-values-and-a-lifted-transition-matrix">Action values and a lifted transition matrix</h3>
-<p>For a table indexed by \((s,a)\), which entry comes next? First the environment draws \(s'\) given \((s,a)\). Then the policy draws \(a'\) at \(s'\). Multiplying these two probabilities gives one transition between <em>pairs</em>. We can now use the same matrix calculation on the larger table.</p>
-<p>Index vectors by admissible state-action pairs and set
-\[
-P_Q^\pi((s,a),(s',a'))=P(s'\mid s,a)\pi(a'\mid s').
-\]
-Every row sums to one. The same calculation therefore gives
-\[
-Q^\pi=r+\gamma P_Q^\pi Q^\pi,
-\qquad Q^\pi=(I-\gamma P_Q^\pi)^{-1}r.
-\]
-In operator notation, \((\Pi_\pi Q)(s)=\sum_a\pi(a\mid s)Q(s,a)\), so \(V^\pi=\Pi_\pi Q^\pi\) and \(Q^\pi=r+\gamma PV^\pi\). The two equations describe the same prediction problem at different points in the action cycle.</p>
-<h3 id="order-subsolutions-and-supersolutions">Order, subsolutions, and supersolutions</h3>
-<div class="math-statement proposition" id="proposition-order-subsolutions-and-supersolutions" data-result-number="4.3">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-order-subsolutions-and-supersolutions" aria-label="Link to proposition 4.3">Proposition 4.3 (Order, subsolutions, and supersolutions).</a></span> If \(U\le T^\pi U\), then \(U\le V^\pi\). If \(U\ge T^\pi U\), then \(U\ge V^\pi\). Increasing \(r_\pi\) while keeping \(P_\pi\) fixed increases the value.</p>
-</div>
-<div class="math-statement proof" id="proof-2" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-Let \(e=T^\pi U-U\). Subtract \((I-\gamma P_\pi)U=r_\pi-e\) from the equation for \(V^\pi\):
-\[
-V^\pi-U=(I-\gamma P_\pi)^{-1}e
-=\sum_{t\ge0}\gamma^tP_\pi^te.
-\]
-If \(e\ge0\), every term is nonnegative; if \(e\le0\), every term is nonpositive. For rewards \(\tilde r_\pi\ge r_\pi\),
-\[
-\widetilde V^\pi-V^\pi
-=\sum_{t\ge0}\gamma^tP_\pi^t(\tilde r_\pi-r_\pi)\ge0.
-\]
-All series converge in sup norm by the previous theorem.</p>
-</div>
-
-<h3 id="potential-based-reward-shaping">Potential-based reward shaping</h3>
-<p>Can an intermediate reward tell the robot it is closer to its destination while preserving its preferred route? Assign each location a number \(\Phi(s)\). On each move add the discounted number at the destination and subtract the number at the departure. When we add two successive discounted rewards, the two contributions from the middle location cancel. The proof follows this cancellation along a whole path.</p>
-<div class="math-statement proposition" id="proposition-potential-based-reward-shaping" data-result-number="4.4">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-potential-based-reward-shaping" aria-label="Link to proposition 4.4">Proposition 4.4 (Potential-based reward shaping).</a></span> Let \(\Phi:\mathsf S\to\mathbb R\) be bounded and define the shaped reward
-\[
-R'_{t+1}=R_{t+1}+\gamma\Phi(S_{t+1})-\Phi(S_t).
-\]
-Then \(V'^\pi(s)=V^\pi(s)-\Phi(s)\) and \(Q'^\pi(s,a)=Q^\pi(s,a)-\Phi(s)\); advantages and action rankings are unchanged.</p>
-</div>
-<div class="math-statement proof" id="proof-3" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-For every path and finite \(n\),
-\[
-\begin{aligned}
-\sum_{t=0}^{n-1}\gamma^t(R'_{t+1}-R_{t+1})
-&amp;=\sum_{t=0}^{n-1}\gamma^{t+1}\Phi(S_{t+1})
--\sum_{t=0}^{n-1}\gamma^t\Phi(S_t)\\
-&amp;=-\Phi(S_0)+\gamma^n\Phi(S_n).
-\end{aligned}
-\]
-The last term is bounded in absolute value by \(\gamma^n\|\Phi\|_\infty\to0\), both pathwise and in \(L^1\). Taking limits and then expectations under a specified initial state or forced first action gives
-\[
-V'^\pi=V^\pi-\Phi,\qquad Q'^\pi(s,a)=Q^\pi(s,a)-\Phi(s).
-\]
-Subtract the two identities to get \(A'^\pi=A^\pi\). The subtraction in \(Q\) is independent of the action, so it preserves each greedy set.</p>
-</div>
-<div class="math-statement example" id="example-solve-the-system-and-check-the-series" data-result-number="4.5">
-<p><span class="statement-title"><a class="note-permalink" href="#example-solve-the-system-and-check-the-series" aria-label="Link to worked example 4.5">Worked example 4.5 (solve the system and check the series).</a></span>
-Take \(\gamma=1/2\), \(P_\pi=\begin{pmatrix}1/2&amp;1/2\\0&amp;1\end{pmatrix}\), and \(r_\pi=(1,2)^\top\). Then
-\[
-V_2=2+\tfrac12V_2=4,\quad
-V_1=1+\tfrac14V_1+\tfrac14V_2,
-\quad V_1=\tfrac83.
-\]
-Starting from state 1, the expected reward at time \(t\) is \(2-2^{-t}\). Hence
-\[
-\sum_{t\ge0}2^{-t}(2-2^{-t})=4-\frac4{3}=\frac83,
-\]
-which independently verifies the matrix solution.</p>
-</div>
-<h3 id="exercises">Exercises</h3>
-<ol class="note-exercises">
-<li id="exercise-4-1"><span id="exercise-3-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-4-1">Exercise 4.1.</a></strong> For the example, shape with \(\Phi=(1,0)^\top\). Compute the new mean reward and value.</p><details class="note-hint"><summary>Hint</summary><p>Apply the shaping transformation to the mean reward and subtract the potential from the value.</p></details><details><summary>Solution</summary><p>\(r'_\pi=r_\pi+\gamma P_\pi\Phi-\Phi=(1/4,2)^\top\). Thus \(V'^\pi=(5/3,4)^\top=V^\pi-\Phi\).</p></details></li>
-<li id="exercise-4-2"><span id="exercise-3-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-4-2">Exercise 4.2.</a></strong> If \(\|\tilde r_\pi-r_\pi\|_\infty\le\epsilon\) with the same transition matrix, bound the value change.</p><details class="note-hint"><summary>Hint</summary><p>Apply the policy resolvent to the reward difference and bound its operator norm.</p></details><details><summary>Solution</summary><p>Use the resolvent: \(\|\widetilde V^\pi-V^\pi\|_\infty\le\sum_{t\ge0}\gamma^t\epsilon=\epsilon/(1-\gamma)\). Equality is possible for a constant reward shift.</p></details></li>
-<li id="exercise-4-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-4-3">Exercise 4.3.</a></strong> Suppose \(B\) pays \(2\) with probability \(1/2\) and zero otherwise on each step. Recompute both values.</p><details class="note-hint"><summary>Hint</summary><p>Replace the immediate reward by its conditional mean.</p></details><details><summary>Solution</summary><p>At \(B\), \(V(B)=1+V(B)/2\) gives \(2\). Hence \(V(A)=1+2/2=2\). The mean calculation does not assert that the realized return is constant.</p></details></li>
-<li id="exercise-4-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-4-4">Exercise 4.4.</a></strong> In the opening example with a certain move from \(A\) to \(B\), compute the residual \(T^\pi v-v\) at \(v=(2,3)\). Is it the value error?</p><details class="note-hint"><summary>Hint</summary><p>Apply one backup first.</p></details><details><summary>Solution</summary><p>The backup gives \((2.5,3.5)\) and the residual is \((0.5,0.5)\). The true error is \((1,1)\). Repeated propagation multiplies this constant residual by \(1/(1-\gamma)=2\).</p></details></li>
-</ol>
-<p class="rl-next">The equations identify a solution. We still need to know why repeated substitution finds it. <a href="/notes/reinforcement-learning/contraction-and-fixed-points/">Contraction and fixed points →</a></p>
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
-<p><a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>, policy evaluation; <a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, <em>Reinforcement Learning: An Introduction</em>, second edition</a>, Chapters 3–4. The proof uses only conditional expectation, geometric series, and finite-dimensional matrix norms.</p>
-</section>
-
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markov decision processes</title>
+<link rel="canonical" href="https://lihanqing1997.github.io/notes/reinforcement-learning/markov-decision-processes/">
+<script>
+(function () {
+  const sections = {
+  "definition-policy-bellman-operator": "/notes/reinforcement-learning/markov-decision-processes/#definition-policy-bellman-operator",
+  "theorem-resolvent-and-uniqueness": "/notes/reinforcement-learning/markov-decision-processes/#theorem-resolvent-and-uniqueness",
+  "proof-1": "/notes/reinforcement-learning/markov-decision-processes/#proof-theorem-resolvent-and-uniqueness",
+  "proposition-order-subsolutions-and-supersolutions": "/notes/reinforcement-learning/markov-decision-processes/#proposition-order-subsolutions-and-supersolutions",
+  "proof-2": "/notes/reinforcement-learning/markov-decision-processes/#proof-proposition-order-subsolutions-and-supersolutions",
+  "example-solve-the-system-and-check-the-series": "/notes/reinforcement-learning/markov-decision-processes/#example-solve-the-system-and-check-the-series",
+  "proposition-potential-based-reward-shaping": "/notes/reinforcement-learning/markov-decision-processes/#proposition-potential-based-reward-shaping",
+  "proof-3": "/notes/reinforcement-learning/markov-decision-processes/#proof-proposition-potential-based-reward-shaping",
+  "exercise-3-1": "/notes/reinforcement-learning/markov-decision-processes/#exercise-1-4",
+  "exercise-4-1": "/notes/reinforcement-learning/markov-decision-processes/#exercise-1-4",
+  "exercise-3-2": "/notes/reinforcement-learning/markov-decision-processes/#exercise-1-5",
+  "exercise-4-2": "/notes/reinforcement-learning/markov-decision-processes/#exercise-1-5",
+  "exercise-4-3": "/notes/reinforcement-learning/markov-decision-processes/#example-solve-the-system-and-check-the-series",
+  "exercise-4-4": "/notes/reinforcement-learning/markov-decision-processes/#evaluation",
+  "lesson-1": "/notes/reinforcement-learning/markov-decision-processes/#evaluation",
+  "the-policy-bellman-equation": "/notes/reinforcement-learning/markov-decision-processes/#evaluation",
+  "action-values-and-a-lifted-transition-matrix": "/notes/reinforcement-learning/markov-decision-processes/#evaluation",
+  "order-subsolutions-and-supersolutions": "/notes/reinforcement-learning/markov-decision-processes/#evaluation",
+  "potential-based-reward-shaping": "/notes/reinforcement-learning/markov-decision-processes/#shaping",
+  "exercises": "/notes/reinforcement-learning/markov-decision-processes/#exercises",
+  "sources-and-further-reading": "/notes/reinforcement-learning/markov-decision-processes/#sources-and-further-reading"
+};
+  const key = location.hash.slice(1);
+  location.replace(Object.prototype.hasOwnProperty.call(sections,key) ? sections[key] : "/notes/reinforcement-learning/markov-decision-processes/#evaluation");
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/notes/reinforcement-learning/markov-decision-processes/#evaluation"></noscript>
+</head><body><p><a href="/notes/reinforcement-learning/markov-decision-processes/#evaluation">Markov decision processes</a></p></body></html>

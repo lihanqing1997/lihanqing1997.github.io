@@ -1,22 +1,20 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "14. Stochastic approximation"
-breadcrumb_child_label_fr: "14. Approximation stochastique"
-breadcrumb_child_label_zh: "14. 随机逼近"
+breadcrumb_child_label_en: "B. Stochastic approximation"
+breadcrumb_child_label_fr: "B. Approximation stochastique"
+breadcrumb_child_label_zh: "B. 随机逼近"
 note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/eligibility-traces-and-td-lambda/"
-note_next_url: "/notes/reinforcement-learning/function-approximation/"
+note_prev_url: "/notes/reinforcement-learning/concentration-inequalities/"
+note_next_url: "/notes/reinforcement-learning/convex-optimization-and-duality/"
 note_template: unified-v1
-note_kind: chapter
-note_chapter: 14
+note_kind: appendix
 ---
 
-<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Determine when repeated noisy updates learn a fixed value, and check whether a rarely visited state receives enough weight to learn its own value.</p>
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
-<h3 id="lesson-1">Why should a noisy iteration settle?</h3>
+<link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="/notes/reinforcement-learning/labs/#lab-2">Lab 2</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<details class="rl-sections"><summary>Sections</summary><ol><li><a href="#recursions">Stochastic recursions</a></li><li><a href="#drift">A scalar drift argument</a></li><li><a href="#asynchronous">Stochastic approximation of a contraction</a></li><li><a href="#applications">State and state–action updates</a></li></ol></details>
+<span class="rl-anchor" id="lesson-1"></span><h3 id="recursions">B.1  Stochastic recursions</h3>
 <p>For observations \(Y_k=\mu+\xi_k\) with independent centered noise of variance \(\sigma^2\), consider \(x_k=x_{k-1}+a_k(Y_k-x_{k-1})\). With \(a_k=1/k\) this is exactly the sample mean. A small constant step instead remembers recent observations more heavily.</p>
-<p>For instance, take \(x_0=0\) and observations \(2,6,4\). With steps \(1,1/2,1/3\), the estimates are \(2,4,4\): each is the mean of all observations so far. With constant step \(1/2\), they are \(1,3.5,3.75\). Even late in the run, the newest observation still gets half the weight. That responsiveness explains why a constant-step estimate of a fixed mean continues to fluctuate.</p>
 <p>Write \(e_k=x_k-\mu\). Expanding one square conditional on the past gives</p>
 <p>\[
 \mathbb E[e_k^2\mid\mathcal F_{k-1}]=(1-a_k)^2 e_{k-1}^2+a_k^2\sigma^2.
@@ -26,30 +24,93 @@ note_chapter: 14
 \mathbb E e_k^2=(1-a)^{2k}e_0^2+\frac{a\sigma^2}{2-a}\{1-(1-a)^{2k}\}.
 \]</p>
 <p>At \(a=0.1\), the limiting variance is \(\sigma^2/19\). A moving target may justify this finite memory. Estimation of a fixed mean often benefits from diminishing steps.</p>
-<h3 id="lesson-2">A root seen through noise</h3>
-<p>In the sample-mean example the mean update direction at \(x\) is \(h(x)=\mu-x\). At \(x=\mu\) it vanishes, below \(\mu\) it points up, and above \(\mu\) it points down. Hence \((x-\mu)h(x)=-(x-\mu)^2\). The abstract drift condition below asks for this same pull toward a solution, even when we can observe only a noisy version of \(h\).</p>
+<span class="rl-anchor" id="lesson-2"></span><h3 id="drift">B.2  A scalar drift argument</h3>
+<p>For the recursion \(x_{k+1}=x_k+a_k(h(x_k)+M_{k+1})\), write \(x^*\) for the target root of \(h\) and \(e_k=x_k-x^*\).</p>
 <p>In Robbins–Monro form the increment divided by the step is \(h(x_k)+M_{k+1}\), with zero conditional mean for \(M_{k+1}\). Suppose \(e=x-x^*\), \(e h(x)\le-c e^2\) for \(c&gt;0\), \(|h(x)|\le L|e|\) and the conditional noise variance is bounded by \(C\). For deterministic positive steps eventually satisfying \(a_kL^2\le c\),</p>
 <p>\[
 \mathbb E[e_{k+1}^2\mid\mathcal F_k]\le(1-ca_k)e_k^2+Ca_k^2.
 \]</p>
 <p>With square-integrable initialization and \(\sum a_k^2&lt;\infty\), add \(C\sum_{j\ge k}a_j^2\) to the squared error. The resulting nonnegative process is eventually a supermartingale, so it converges almost surely. Summing expectations shows \(\sum a_ke_k^2\) is finite almost surely. If \(\sum a_k=\infty\), the limiting squared error can only be zero.</p>
-<h3 id="lesson-3">What changes for TD?</h3>
-<p>In tabular TD, \(h(v)=T^\pi v-v\) couples states. A visit updates just one coordinate. The sup-norm contraction argument in <a href="/notes/reinforcement-learning/temporal-difference-learning/">Chapter 11</a> replaces the scalar drift condition above. For Q-learning the current action is already chosen when centering transition noise. For a policy evaluation update it may still be random. Conditioning at the wrong instant changes the drift.</p>
-<section class="rl-alg"><h4>Audit a proposed convergence argument</h4>
-<p>Suppose a rare state is visited at times \(2,4,8,16,\ldots\). A global step \(1/t\) gives its entries steps \(1/2,1/4,1/8,\ldots\), whose sum is only one. Counting infinitely many observations therefore misses a crucial detail. Count on the state’s own clock to see whether its total opportunity to correct an initial error grows without bound.</p><ol><li>Pick the information available just before the random draw. Express the conditional mean increment and identify its zeros.</li>
-<li>Check stability, the conditional second moment and the step sequence along visits to each coordinate.</li>
-<li>Check whether noise is centered given the full history. If it is only centered under a stationary distribution, an additional dependence argument is needed.</li></ol></section>
-
+<span class="rl-anchor" id="lesson-3"></span><h3 id="asynchronous">B.3  Stochastic approximation of a contraction</h3>
+<div class="math-statement theorem" id="theorem-bounded-asynchronous-stochastic-contraction" data-result-number="B.1">
+<p><span class="statement-title"><a class="note-permalink" href="#theorem-bounded-asynchronous-stochastic-contraction">Theorem B.1 (bounded asynchronous stochastic contraction).</a></span> Let \(F:\mathbb R^d\to\mathbb R^d\) be a sup-norm \(\gamma\)-contraction with fixed point \(x^*\). At time \(n\), an \(\mathcal F_n\)-measurable coordinate \(i_n\) is updated:
+\[
+X_{n+1}(i)=X_n(i)+a_n(i)[F(X_n)(i)-X_n(i)+M_{n+1}(i)].
+\]
+Here \(a_n(i)=\mathbf1_{\{i_n=i\}}\alpha_{i,N_n(i)+1}\), where \(N_n(i)\) counts updates of \(i\) before time \(n\). Assume every coordinate is updated infinitely often almost surely; the deterministic local step sequences satisfy
+\[
+0&lt;\alpha_{i,k}\le1,\qquad \sum_k\alpha_{i,k}=\infty,\qquad
+\sum_k\alpha_{i,k}^2&lt;\infty;
+\]
+the noise satisfies
+\[
+\mathbb E[M_{n+1}(i)\mid\mathcal F_n]=0,\qquad
+\mathbb E[M_{n+1}(i)^2\mid\mathcal F_n]\le C;
+\]
+and \(\sup_n\|X_n\|_\infty&lt;\infty\) almost surely. Then \(X_n\to x^*\) almost surely.</p>
+</div>
+<div class="math-statement proof" id="proof-theorem-bounded-asynchronous-stochastic-contraction" data-proof-status="proof">
+<p><span class="statement-title">Proof.</span>
+<strong>1. Filter out the noise.</strong> For each coordinate, define \(Z_0(i)=0\) and
+\[
+Z_{n+1}(i)=(1-a_n(i))Z_n(i)+a_n(i)M_{n+1}(i).
+\]
+Suppress \(i\) for the next calculation. Since \(a_n,Z_n\) are measurable at time \(n\), the cross term has conditional mean zero. Thus
+\[
+\begin{aligned}
+\mathbb E[Z_{n+1}^2\mid\mathcal F_n]
+&amp;=(1-a_n)^2Z_n^2+a_n^2\mathbb E[M_{n+1}^2\mid\mathcal F_n]\\
+&amp;\le Z_n^2-a_nZ_n^2+Ca_n^2,
+\end{aligned}
+\]
+using \((1-a)^2\le1-a\) for \(0\le a\le1\). Add the remaining deterministic local squared-step budget:
+\[
+U_n=Z_n^2+C\sum_{k&gt;N_n(i)}\alpha_{i,k}^2.
+\]
+Updating coordinate \(i\) removes exactly \(Ca_n^2\) from this tail; otherwise both tail and coordinate are unchanged. Therefore
+\[
+\mathbb E[U_{n+1}\mid\mathcal F_n]\le U_n-a_nZ_n^2.
+\]
+The nonnegative supermartingale \(U_n\) has finite initial expectation and converges almost surely. Taking expectations, summing to \(m-1\), and then using monotone convergence gives
+\[
+\mathbb E\sum_{n=0}^{\infty}a_nZ_n^2\le\mathbb E U_0&lt;\infty.
+\]
+Hence this nonnegative series is finite almost surely. Infinite visitation implies \(N_n(i)\to\infty\), so the squared-step tail tends to zero and \(Z_n^2\) has an almost-sure limit. A positive limit would force \(\sum_n a_nZ_n^2=\infty\), since \(\sum_n a_n=\sum_k\alpha_{i,k}=\infty\). Thus \(Z_n(i)\to0\). There are finitely many coordinates, so \(\|Z_n\|_\infty\to0\) on one common probability-one event.</p><p>
+<strong>2. Control the remaining deterministic error.</strong> Set \(E_n=X_n-x^*-Z_n\). Subtract the two recursions:
+\[
+E_{n+1}(i)=(1-a_n(i))E_n(i)+a_n(i)[F(X_n)(i)-F(x^*)(i)].
+\]
+On the probability-one event above, \(L=\limsup_n\|E_n\|_\infty&lt;\infty\), by boundedness of \(X_n\) and convergence of \(Z_n\). Fix \(\epsilon&gt;0\). For some finite \(N\), all \(n\ge N\) have \(\|E_n\|_\infty\le L+\epsilon\) and \(\|Z_n\|_\infty\le\epsilon\). Consequently
+\[
+|E_{n+1}(i)|
+\le(1-a_n(i))|E_n(i)|+a_n(i)\gamma(L+2\epsilon).
+\]
+Iterating this scalar inequality yields
+\[
+|E_n(i)|\le q_{N,n}(i)|E_N(i)|+
+[1-q_{N,n}(i)]\gamma(L+2\epsilon),
+\quad q_{N,n}(i)=\prod_{t=N}^{n-1}(1-a_t(i)).
+\]
+If one factor is zero, the product is zero thereafter; otherwise
+\[
+0\le q_{N,n}(i)\le\exp\left(-\sum_{t=N}^{n-1}a_t(i)\right)\longrightarrow0.
+\]
+Take \(n\to\infty\), then the maximum over finitely many coordinates:
+\[
+L\le\gamma(L+2\epsilon).
+\]
+Finally let \(\epsilon\downarrow0\). Since \(\gamma&lt;1\), \(L=0\), so \(E_n\to0\). Together with \(Z_n\to0\), this proves \(X_n\to x^*\).</p>
+</div>
+<h3 id="applications">B.4  State and state–action updates</h3>
+<p>In <a href="/notes/reinforcement-learning/temporal-difference-learning/#convergence">TD prediction</a> the coordinate is \(S_t\) and the map is \(T^\pi\). Condition before drawing the action. In <a href="/notes/reinforcement-learning/q-learning/#q-learning">Q-learning</a> the coordinate is \((S_t,A_t)\) and the map is \(\mathcal T\). Condition after the action and before observing the outcome. These choices make the updated coordinate measurable while retaining the correct conditional mean of the target.</p>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
-<li id="exercise-14-1"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-1">Exercise 14.1.</a></strong> At \(a=0.2\) how many observations have the same variance as the limiting constant-step estimate of an iid mean?</p><details class="note-hint"><summary>Hint</summary><p>Equate \(\sigma^2/n\) to the limiting variance.</p></details><details><summary>Solution</summary><p>Solving \(1/n=0.2/1.8\) gives \(n=9\). Equal variance does not imply identical weights or identical transient bias.</p></details></li>
-<li id="exercise-14-2"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-2">Exercise 14.2.</a></strong> A state is visited at global times \(2^j\), \(j\ge1\). Does the global step \(1/t\) suffice for the usual local step condition?</p><details class="note-hint"><summary>Hint</summary><p>Sum only over actual visits.</p></details><details><summary>Solution</summary><p>The total is \(\sum_{j\ge1}2^{-j}=1\). Even infinite visits supply finite adjustment. Using \(1/j\) on visit \(j\) restores a divergent sum with square-summable squares.</p></details></li>
-<li id="exercise-14-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-3">Exercise 14.3.</a></strong> Why can a persistent conditional bias change the answer? Take \(h(x)=\mu-x\) and mean perturbation \(b\).</p><details class="note-hint"><summary>Hint</summary><p>Solve for zero expected increment.</p></details><details><summary>Solution</summary><p>The actual drift is \(\mu+b-x\). Its unique stable zero is \(\mu+b\). Smaller steps suppress fluctuations but the displacement \(b\) remains.</p></details></li>
-<li id="exercise-14-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-4">Exercise 14.4.</a></strong> Let \(h(x)=x\) and start at one with no noise and steps \(1/k\) for \(k\ge1\). Does square summability rescue the iteration?</p><details class="note-hint"><summary>Hint</summary><p>Multiply the successive factors.</p></details><details><summary>Solution</summary><p>After \(n\) updates \(x_n=\prod_{k=1}^n(1+1/k)=n+1\). The root is repelling. Step-size conditions alone cannot establish convergence.</p></details></li>
+<li id="exercise-B-1"><span class="rl-anchor" id="exercise-14-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-B-1">Exercise B.1.</a></strong> At \(a=0.2\) how many observations have the same variance as the limiting constant-step estimate of an iid mean?</p><details class="note-hint"><summary>Hint</summary><p>Equate \(\sigma^2/n\) to the limiting variance.</p></details><details><summary>Solution</summary><p>Solving \(1/n=0.2/1.8\) gives \(n=9\). Equal variance does not imply identical weights or identical transient bias.</p></details></li>
+<li id="exercise-B-2"><span class="rl-anchor" id="exercise-14-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-B-2">Exercise B.2.</a></strong> A state is visited at global times \(2^j\), \(j\ge1\). Does the global step \(1/t\) suffice for the usual local step condition?</p><details class="note-hint"><summary>Hint</summary><p>Sum only over actual visits.</p></details><details><summary>Solution</summary><p>The total is \(\sum_{j\ge1}2^{-j}=1\). Even infinite visits supply finite adjustment. Using \(1/j\) on visit \(j\) restores a divergent sum with square-summable squares.</p></details></li>
+<li id="exercise-B-3"><span class="rl-anchor" id="exercise-14-3"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-B-3">Exercise B.3.</a></strong> Why can a persistent conditional bias change the answer? Take \(h(x)=\mu-x\) and mean perturbation \(b\).</p><details class="note-hint"><summary>Hint</summary><p>Solve for zero expected increment.</p></details><details><summary>Solution</summary><p>The actual drift is \(\mu+b-x\). Its unique stable zero is \(\mu+b\). Smaller steps suppress fluctuations but the displacement \(b\) remains.</p></details></li>
+<li id="exercise-B-4"><span class="rl-anchor" id="exercise-14-4"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-B-4">Exercise B.4.</a></strong> Let \(h(x)=x\) and start at one with no noise and steps \(1/k\) for \(k\ge1\). Does square summability rescue the iteration?</p><details class="note-hint"><summary>Hint</summary><p>Multiply the successive factors.</p></details><details><summary>Solution</summary><p>After \(n\) updates \(x_n=\prod_{k=1}^n(1+1/k)=n+1\). The root is repelling. Step-size conditions alone cannot establish convergence.</p></details></li>
 </ol>
-<p class="rl-next">When many states share parameters, the update at one state can move every prediction. We must identify the new fixed point. <a href="/notes/reinforcement-learning/function-approximation/">Function approximation →</a></p>
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
-<ul><li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Reinforcement Learning: An Introduction, second edition</a></li>
-<li><a href="https://rltheorybook.github.io/">Agarwal et al., Reinforcement Learning: Theory and Algorithms</a></li></ul>
-</section>
-
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Reinforcement Learning: An Introduction, second edition</a></li>
+<li><a href="/notes/probability-theory/doob-inequalities-martingale-convergence/">nonnegative supermartingale convergence theorem</a></li>
+</ul></section>

@@ -34,6 +34,26 @@
 .rl-labs code {overflow-wrap:anywhere}
 @media(max-width:540px){.rl-interactive {padding:.65em .7em}.rl-chart text {font-size:19px}.rl-controls {gap:.12em}.rl-controls input {margin:.25em 0}.rl-interactive .rl-read {min-height:0}.rl-jump {gap:.3em .85em}}
 @media print {.rl-controls,.rl-interactive button,.rl-jump {display:none}.rl-interactive {break-inside:avoid}}
-
-.note-page mjx-container[jax="CHTML"]:not([display="true"]) {max-width:100%;vertical-align:baseline}
-@media(max-width:620px){.note-page mjx-container[jax="CHTML"]:not([display="true"]) {display:inline-block;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:.18em 0}.note-page .rl-alg {padding-inline:.6em}.note-page {overflow-wrap:break-word}}
+.rl-anchor {display:block;height:0;scroll-margin-top:1em}
+.rl-index-links {max-width:40em;line-height:1.55;margin-block:.9em 1.3em}
+.note-index-page .rl-supplements {padding:0;list-style:none}
+.rl-supplements span {display:inline-block;min-width:1.85em;font-variant-numeric:tabular-nums}
+.rl-reading {clear:both;line-height:1.55;margin-top:1.8em;padding-top:1em;border-top:1px solid #d1d6da}
+.rl-reading p {font-size:.92em}
+.rl-sections {margin:-.45em 0 1.4em;color:#244461;line-height:1.55;font-size:.94em}
+.rl-sections summary {cursor:pointer;width:max-content}
+.rl-sections ol {margin:.5em 0 0;padding-left:1.35em}
+.rl-sections li {margin:.15em 0}
+.note-page .math-statement, .note-page .note-exercises li {min-width:0;overflow-wrap:break-word}
+.note-page .math-statement.proof {background:transparent;border-left:1px solid #aab4bd;padding-block:.15em}
+.note-page mjx-container[jax="CHTML"]:not([display="true"]) {max-width:100%}
+.note-page mjx-container[jax="CHTML"] > mjx-assistive-mml {max-width:1px}
+.note-page .note-table-scroll {overscroll-behavior-inline:contain}
+@media(max-width:680px){
+  .note-page .rl-alg {padding-inline:.6em}
+  .note-page {overflow-wrap:break-word}
+  .note-page .math-statement {padding-inline:.65em}
+  .note-page mjx-container[jax="CHTML"]:not([display="true"]) {display:inline-block;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:.18em 0;scrollbar-width:none}
+  .note-page mjx-container[jax="CHTML"]:not([display="true"])::-webkit-scrollbar {height:0}
+}
+@media print {.rl-sections,.rl-jump {display:none}}

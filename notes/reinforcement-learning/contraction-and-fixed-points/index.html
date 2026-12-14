@@ -1,150 +1,37 @@
----
-layout: note-detail
-breadcrumb_child_label_en: "5. Contraction and fixed points"
-breadcrumb_child_label_fr: "5. Contraction et points fixes"
-breadcrumb_child_label_zh: "5. 压缩映射与不动点"
-note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/bellman-expectation-equations/"
-note_next_url: "/notes/reinforcement-learning/bellman-optimality-equations/"
-note_template: unified-v1
-note_kind: chapter
-note_chapter: 5
----
-
-<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Decide when a small change in a value table is enough to stop iterating, and prove the error bound behind that decision.</p>
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a></nav>
-<h3 id="lesson-1">When is a small change convincing?</h3>
-<p>Suppose you update a table once and its largest change is \(0.01\). Can you stop? If the next update can move at most half as far, and the one after that half as far again, the total distance from the <em>old</em> table to the limit is at most \(0.01+0.005+0.0025+\cdots=0.02\). At a contraction factor of \(0.999\) the same sum is \(0.01/(1-0.999)=10\). To use a small update as a stopping rule we need to know how rapidly later updates shrink.</p>
-<p>The sup norm protects the worst starting state. A transition matrix averages errors within its rows, so it cannot enlarge the largest absolute error. Discounting then shrinks that bound strictly.</p>
-<h3 id="a-complete-proof-of-the-contraction-theorem">A complete proof of the contraction theorem</h3>
-<p>Here \(F\) is one update and \(d(x,y)\) measures how far two candidate answers are apart. A contraction shrinks this distance by a factor of at most \(\gamma\) whenever both candidates are updated. The proof bounds the total distance still to travel. Completeness ensures that the sequence has a limit in the space. Applying \(F\) to that limit shows it solves the original equation.</p>
-<div class="math-statement theorem" id="theorem-banach" data-result-number="5.1">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-banach" aria-label="Link to theorem 5.1">Theorem 5.1 (Banach).</a></span> Let \((\mathcal X,d)\) be a nonempty complete metric space and \(F:\mathcal X\to\mathcal X\) satisfy \(d(Fx,Fy)\le\gamma d(x,y)\), \(0\le\gamma&lt;1\). Then \(F\) has a unique fixed point \(x^*\), and for \(x_n=F^nx_0\),
-\[
-d(x_n,x^*)\le\gamma^nd(x_0,x^*),\qquad
-d(x_n,x^*)\le\frac{\gamma^n}{1-\gamma}d(x_1,x_0).
-\]</p>
-</div>
-<div class="math-statement proof" id="proof-1" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-Induction gives \(d(x_{k+1},x_k)\le\gamma^kd(x_1,x_0)\). For any \(m&gt;n\),
-\[
-d(x_m,x_n)\le\sum_{k=n}^{m-1}d(x_{k+1},x_k)
-\le\frac{\gamma^n}{1-\gamma}d(x_1,x_0).
-\]
-The upper bound tends to zero uniformly in \(m&gt;n\), so \((x_n)\) is Cauchy. Completeness supplies \(x_n\to x^*\). Rather than assuming the limit is fixed, calculate
-\[
-d(Fx^*,x^*)\le d(Fx^*,Fx_n)+d(x_{n+1},x^*)
-\le\gamma d(x^*,x_n)+d(x_{n+1},x^*)\longrightarrow0.
-\]
-Thus \(Fx^*=x^*\). If \(Fy=y\),
-\[
-d(y,x^*)=d(Fy,Fx^*)\le\gamma d(y,x^*),
-\quad(1-\gamma)d(y,x^*)\le0,
-\]
-which forces \(y=x^*\). Repeated contraction against \(x^*\) gives the first rate. Letting \(m\to\infty\) in the Cauchy bound gives the second. When \(\gamma=0\), the map is constant and all iterates after the first equal \(x^*\).</p>
-</div>
-
-<h3 id="why-bellman-operators-contract">Why Bellman operators contract</h3>
-<p>Suppose two estimates of tomorrow’s value differ by at most \(2\) at every state. Under any action their expected future values also differ by at most \(2\), since each expectation uses the same probabilities. At discount \(0.8\) the two action scores today differ by at most \(1.6\). Even if a different action wins under each table, neither winning score can exceed the other by more than \(1.6\).</p>
-<p>In \(\mathbb R^{|\mathsf S|}\) with sup norm, define
-\[
-(TV)(s)=\max_{a\in\mathsf A(s)}\left[r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)V(s')\right].
-\]
-This is a map on a complete finite-dimensional space. At this stage, its fixed point is simply a vector; the next chapter identifies it with the optimal return.</p>
-<div class="math-statement proposition" id="proposition-why-bellman-operators-contract" data-result-number="5.2">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-why-bellman-operators-contract" aria-label="Link to proposition 5.2">Proposition 5.2 (Why Bellman operators contract).</a></span> Both \(T\) and \(T^\pi\) are monotone \(\gamma\)-contractions. They satisfy \(T(V+c\mathbf1)=TV+\gamma c\mathbf1\), and similarly for \(T^\pi\).</p>
-</div>
-<div class="math-statement proof" id="proof-2" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-For finite vectors \((f_a),(g_a)\), choose \(a_f\in\arg\max_a f_a\). Then
-\[
-\max_a f_a-\max_a g_a=f_{a_f}-\max_a g_a
-\le f_{a_f}-g_{a_f}\le\max_a|f_a-g_a|.
-\]
-Exchange \(f\) and \(g\) to obtain the absolute-value inequality. Apply it to Bellman scores:
-\[
-\begin{aligned}
-|TV(s)-TW(s)|
-&amp;\le\gamma\max_a\left|\sum_{s'}P(s'\mid s,a)(V-W)(s')\right|\\
-&amp;\le\gamma\max_a\sum_{s'}P(s'\mid s,a)\|V-W\|_\infty
-=\gamma\|V-W\|_\infty.
-\end{aligned}
-\]
-For \(T^\pi\), replace the maximum by averaging over \(\pi\), which yields the same bound. If \(V\le W\), every conditional average and every action score for \(V\) is at most its counterpart for \(W\); this proves monotonicity. Finally,
-\[
-\sum_{s'}P(s'\mid s,a)(V(s')+c)=P_aV(s)+c
-\]
-because each transition row sums to one, proving the translation identity.</p>
-</div>
-
-<h3 id="residuals-and-perturbed-iterations">Residuals and perturbed iterations</h3>
-<p>The <em>error</em> compares your table to the unknown answer. The <em>residual</em> compares it to the result of one more update, which you can compute. The next result converts the second distance into a guarantee for the first. The following result asks what happens if each update itself is only approximate.</p>
-<div class="math-statement proposition" id="proposition-residual-certificate" data-result-number="5.3">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-residual-certificate" aria-label="Link to proposition 5.3">Proposition 5.3 (residual certificate).</a></span> If \(F\) is a \(\gamma\)-contraction with fixed point \(x^*\), then
-\[
-d(x,x^*)\le\frac{d(x,Fx)}{1-\gamma}.
-\]
-If \(\widetilde F\tilde x=\tilde x\), then
-\[
-d(x^*,\tilde x)\le\frac{d(F\tilde x,\widetilde F\tilde x)}{1-\gamma}.
-\]</p>
-</div>
-<div class="math-statement proof" id="proof-3" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-The triangle inequality and contraction yield
-\[
-d(x,x^*)\le d(x,Fx)+d(Fx,Fx^*)
-\le d(x,Fx)+\gamma d(x,x^*).
-\]
-Therefore \((1-\gamma)d(x,x^*)\le d(x,Fx)\). For the second statement substitute \(x=\tilde x\) and use
-\[
-d(\tilde x,F\tilde x)=d(\widetilde F\tilde x,F\tilde x).
-\]
-No contraction assumption on \(\widetilde F\) is needed once its fixed point is supplied.</p>
-</div>
-<div class="math-statement proposition" id="proposition-accumulated-error" data-result-number="5.4">
-<p><span class="statement-title"><a class="note-permalink" href="#proposition-accumulated-error" aria-label="Link to proposition 5.4">Proposition 5.4 (accumulated error).</a></span> If \(d(x_{k+1},Fx_k)\le\epsilon_k\), then
-\[
-d(x_n,x^*)\le\gamma^nd(x_0,x^*)+
-\sum_{j=0}^{n-1}\gamma^{n-1-j}\epsilon_j.
-\]
-In particular, \(\epsilon_j\le\epsilon\) gives \(\limsup_n d(x_n,x^*)\le\epsilon/(1-\gamma)\); if \(\epsilon_j\to0\), then \(x_n\to x^*\).</p>
-</div>
-<div class="math-statement proof" id="proof-4" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-Set \(e_k=d(x_k,x^*)\). Then
-\[
-e_{k+1}\le d(x_{k+1},Fx_k)+d(Fx_k,Fx^*)\le\epsilon_k+\gamma e_k.
-\]
-Substitution, or induction on \(n\), gives the displayed finite convolution. A uniform \(\epsilon\) bounds it by \(\epsilon(1-\gamma^n)/(1-\gamma)\). For vanishing errors, fix \(\eta&gt;0\) and choose \(N\) with \(\epsilon_j\le\eta\) for \(j\ge N\). Split
-\[
-\sum_{j=0}^{n-1}\gamma^{n-1-j}\epsilon_j
-=\underbrace{\sum_{j=0}^{N-1}\gamma^{n-1-j}\epsilon_j}_{\longrightarrow0}
-+\sum_{j=N}^{n-1}\gamma^{n-1-j}\epsilon_j
-\le o(1)+\frac\eta{1-\gamma}.
-\]
-First let \(n\to\infty\) with \(N\) fixed, and then \(\eta\downarrow0\). This order of limits proves \(e_n\to0\). For \(\gamma=0\), the direct inequality \(e_{k+1}\le\epsilon_k\) suffices.</p>
-</div>
-<div class="math-statement example" id="example-a-computable-error-certificate" data-result-number="5.5">
-<p><span class="statement-title"><a class="note-permalink" href="#example-a-computable-error-certificate" aria-label="Link to worked example 5.5">Worked example 5.5 (a computable error certificate).</a></span>
-For \(F(x)=1+0.8x\), the fixed point is \(5\). At \(x=4.9\),
-\[
-|F(x)-x|=|4.92-4.9|=0.02,\qquad
-\frac{0.02}{1-0.8}=0.1=|x-5|.
-\]
-The horizon factor is sharp. A Bellman residual of \(0.02\) cannot be read as a value error of \(0.02\).</p>
-</div>
-<h3 id="exercises">Exercises</h3>
-<ol class="note-exercises">
-<li id="exercise-5-1"><span id="exercise-4-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-5-1">Exercise 5.1.</a></strong> Give a nonexpansive map with no fixed point, and another with many fixed points.</p><details class="note-hint"><summary>Hint</summary><p>Try a translation of the real line and the identity map.</p></details><details><summary>Solution</summary><p>On \(\mathbb R\), \(F(x)=x+1\) has none and \(F(x)=x\) has every point fixed. Both have Lipschitz constant one. The strict inequality \(\gamma&lt;1\) is essential.</p></details></li>
-<li id="exercise-5-2"><span id="exercise-4-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-5-2">Exercise 5.2.</a></strong> If every backup has error at most \(10^{-3}\), compare the guaranteed asymptotic value error at discounts \(0.9\) and \(0.99\).</p><details class="note-hint"><summary>Hint</summary><p>Divide the common backup error by one minus each discount.</p></details><details><summary>Solution</summary><p>The bounds are \(0.01\) and \(0.1\). A longer effective horizon amplifies persistent local error; it does not merely require more iterations.</p></details></li>
-<li id="exercise-5-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-5-3">Exercise 5.3.</a></strong> At \(\gamma=0.95\), what residual certifies accuracy \(0.1\) for the table being tested?</p><details class="note-hint"><summary>Hint</summary><p>Multiply the desired error by \(1-\gamma\).</p></details><details><summary>Solution</summary><p>The bound is \(\|v-v^*\|_\infty\le\|Tv-v\|_\infty/(1-\gamma)\). Thus a residual of at most \(0.005\) suffices. A larger residual does not by itself disprove the desired accuracy.</p></details></li>
-<li id="exercise-5-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-5-4">Exercise 5.4.</a></strong> Why can Euclidean distance increase under a stochastic matrix?</p><details class="note-hint"><summary>Hint</summary><p>Send every row to the same coordinate.</p></details><details><summary>Solution</summary><p>For the matrix with two rows \((1,0)\), the vector \((1,0)^\top\) maps to \((1,1)^\top\). Its Euclidean norm grows from \(1\) to \(\sqrt2\), although its maximum absolute entry stays one.</p></details></li>
-</ol>
-<p class="rl-next">Contraction also survives maximization over actions. That fact lets us optimize without enumerating policies. <a href="/notes/reinforcement-learning/bellman-optimality-equations/">Bellman optimality equations →</a></p>
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
-<p><a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>, discounted dynamic programming; <a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, <em>Reinforcement Learning: An Introduction</em>, second edition</a>, Chapter 4. Completeness is automatic for finite vectors; general-state extensions require an invariant complete function space.</p>
-</section>
-
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optimality and dynamic programming</title>
+<link rel="canonical" href="https://lihanqing1997.github.io/notes/reinforcement-learning/bellman-optimality-equations/">
+<script>
+(function () {
+  const sections = {
+  "proposition-why-bellman-operators-contract": "/notes/reinforcement-learning/bellman-optimality-equations/#proposition-why-bellman-operators-contract",
+  "proof-2": "/notes/reinforcement-learning/bellman-optimality-equations/#proof-proposition-why-bellman-operators-contract",
+  "proposition-residual-certificate": "/notes/reinforcement-learning/bellman-optimality-equations/#proposition-residual-certificate",
+  "proof-3": "/notes/reinforcement-learning/bellman-optimality-equations/#proof-proposition-residual-certificate",
+  "proposition-accumulated-error": "/notes/reinforcement-learning/bellman-optimality-equations/#proposition-accumulated-error",
+  "proof-4": "/notes/reinforcement-learning/bellman-optimality-equations/#proof-proposition-accumulated-error",
+  "example-a-computable-error-certificate": "/notes/reinforcement-learning/bellman-optimality-equations/#example-a-computable-error-certificate",
+  "exercise-4-2": "/notes/reinforcement-learning/bellman-optimality-equations/#exercise-2-1",
+  "exercise-5-2": "/notes/reinforcement-learning/bellman-optimality-equations/#exercise-2-1",
+  "exercise-5-3": "/notes/reinforcement-learning/bellman-optimality-equations/#exercise-2-2",
+  "theorem-banach": "/notes/reinforcement-learning/matrix-analysis-and-fixed-points/#theorem-banach",
+  "proof-1": "/notes/reinforcement-learning/matrix-analysis-and-fixed-points/#proof-theorem-banach",
+  "exercise-4-1": "/notes/reinforcement-learning/matrix-analysis-and-fixed-points/#exercise-E-1",
+  "exercise-5-1": "/notes/reinforcement-learning/matrix-analysis-and-fixed-points/#exercise-E-1",
+  "exercise-5-4": "/notes/reinforcement-learning/matrix-analysis-and-fixed-points/#exercise-E-2",
+  "lesson-1": "/notes/reinforcement-learning/bellman-optimality-equations/#contraction",
+  "a-complete-proof-of-the-contraction-theorem": "/notes/reinforcement-learning/matrix-analysis-and-fixed-points/#contractions",
+  "why-bellman-operators-contract": "/notes/reinforcement-learning/bellman-optimality-equations/#contraction",
+  "residuals-and-perturbed-iterations": "/notes/reinforcement-learning/bellman-optimality-equations/#evaluation",
+  "exercises": "/notes/reinforcement-learning/bellman-optimality-equations/#exercises",
+  "sources-and-further-reading": "/notes/reinforcement-learning/bellman-optimality-equations/#sources-and-further-reading"
+};
+  const key = location.hash.slice(1);
+  location.replace(Object.prototype.hasOwnProperty.call(sections,key) ? sections[key] : "/notes/reinforcement-learning/bellman-optimality-equations/#contraction");
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/notes/reinforcement-learning/bellman-optimality-equations/#contraction"></noscript>
+</head><body><p><a href="/notes/reinforcement-learning/bellman-optimality-equations/#contraction">Optimality and dynamic programming</a></p></body></html>

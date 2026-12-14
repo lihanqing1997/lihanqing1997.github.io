@@ -1,107 +1,33 @@
----
-layout: note-detail
-breadcrumb_child_label_en: "9. Value iteration"
-breadcrumb_child_label_fr: "9. Itération de valeur"
-breadcrumb_child_label_zh: "9. 价值迭代"
-note_back_url: "/notes/reinforcement-learning/"
-note_prev_url: "/notes/reinforcement-learning/policy-iteration/"
-note_next_url: "/notes/reinforcement-learning/monte-carlo-methods/"
-note_template: unified-v1
-note_kind: chapter
-note_chapter: 9
----
-
-<link rel="stylesheet" href="/notes/reinforcement-learning/study.css">
-<p class="note-learning-goal"><strong>Learning goal.</strong> Compute how reward information travels across a grid and use the change between two value tables to bound the loss of the policy you extract.</p>
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="/notes/reinforcement-learning/labs/#lab-1">Lab 1</a></nav>
-<h3 id="lesson-1">Watch a reward travel across a grid</h3>
-<p>Line up three cells \(A,B,C\) followed by a goal. Moving right pays zero until the move from \(C\) into the goal, which pays \(1\) and ends the trip. Start all values at zero and use \(\gamma=0.8\). After one simultaneous update the row \((A,B,C)\) is \((0,0,1)\). After two it is \((0,0.8,1)\). After three it is \((0.64,0.8,1)\). Each cell reads the <em>previous</em> table, so the news of the reward travels one cell per sweep. At distance \(d\) its first contribution is \(\gamma^{d-1}\) on sweep \(d\).</p>
-<div class="rl-interactive" data-model="grid"></div>
-<section class="rl-alg"><h4>How to sweep the grid and decide when to stop</h4>
-<ol>
-<li>Choose an initial table \(v\), set terminal continuations to zero, and choose the desired accuracy \(\eta\) for the values.</li>
-<li>For each cell, try every legal move on paper. Add its mean immediate reward to the discounted average of the old values of its possible destinations. In a fresh table \(w\), store the highest score at that cell and remember which move earned it.</li>
-<li>The largest change \(\|w-v\|_\infty\) is the residual of the table \(v\). If it is at most \((1-\gamma)\eta\), return \(v\) and the moves just selected from it. Otherwise replace \(v\) with \(w\) and sweep again.</li>
-</ol></section>
-<p>If the largest change is \(0.002\) and \(\gamma=0.8\), the table you tested is within \(0.002/(1-0.8)=0.01\) of the optimal value at every state. What if two actions differ by less than the uncertainty in their scores? A small table error can still change which action wins. The greedy-policy bound below answers how costly that choice can be.</p>
-<h3 id="value-convergence-and-stopping">Value convergence and stopping</h3>
-<p>Value iteration is \(V_{k+1}=TV_k\). The contraction theorem gives
-\[
-\|V_k-V^*\|_\infty\le\gamma^k\|V_0-V^*\|_\infty,\qquad
-\|V_k-V^*\|_\infty\le\frac{\|V_{k+1}-V_k\|_\infty}{1-\gamma}.
-\]
-The residual is computable with one extra backup. With \(V_0=0\), the first bound is \(\gamma^kR_{\max}/(1-\gamma)\). For \(0&lt;\gamma&lt;1\), error at most \(\epsilon\) is guaranteed when
-\[
-k\ge\frac{\log(R_{\max}/[(1-\gamma)\epsilon])}{-\log\gamma},
-\]
-or immediately if the requested tolerance already exceeds the initial bound.</p>
-<h3 id="extracting-a-good-policy">Extracting a good policy</h3>
-<div class="math-statement theorem" id="theorem-greedy-policy-loss" data-result-number="9.1">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-greedy-policy-loss" aria-label="Link to theorem 9.1">Theorem 9.1 (greedy-policy loss).</a></span> If \(\pi_V\) is greedy with respect to \(V\), then
-\[
-\|V^*-V^{\pi_V}\|_\infty
-\le\frac{2\gamma}{1-\gamma}\|V-V^*\|_\infty
-\le\frac{2\gamma}{(1-\gamma)^2}\|TV-V\|_\infty.
-\]</p>
-</div>
-<div class="math-statement proof" id="proof-1" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-Let \(e=\|V-V^*\|_\infty\) and \(L=\|V^*-V^{\pi_V}\|_\infty\). Since \(TV=T^{\pi_V}V\),
-\[
-\begin{aligned}
-V^*-V^{\pi_V}
-&amp;=TV^*-T^{\pi_V}V^{\pi_V}\\
-&amp;=(TV^*-TV)+(T^{\pi_V}V-T^{\pi_V}V^{\pi_V}).
-\end{aligned}
-\]
-Contraction and the triangle inequality imply
-\[
-L\le\gamma e+\gamma\|V-V^{\pi_V}\|_\infty
-\le\gamma e+\gamma(e+L).
-\]
-Thus \((1-\gamma)L\le2\gamma e\). Substitute \(e\le\|TV-V\|_\infty/(1-\gamma)\). At \(\gamma=0\), immediate-reward greediness is already optimal and the loss is zero.</p>
-</div>
-
-<h3 id="asynchronous-updates-without-delays">Asynchronous updates without delays</h3>
-<p>Can the dispatcher update just one busy intersection now and a different one later? An updated entry contracts relative to the largest error in the table at the start of the update. Entries waiting their turn keep their current errors. The proof groups updates into stretches long enough for <em>every</em> state to have had at least one turn. Only then can we guarantee that the largest error has shrunk.</p>
-<div class="math-statement theorem" id="theorem-fair-asynchronous-iteration" data-result-number="9.2">
-<p><span class="statement-title"><a class="note-permalink" href="#theorem-fair-asynchronous-iteration" aria-label="Link to theorem 9.2">Theorem 9.2 (fair asynchronous iteration).</a></span> Update one state \(i_k\) at each step:
-\[
-V_{k+1}(i_k)=(TV_k)(i_k),\qquad V_{k+1}(s)=V_k(s)\quad(s\ne i_k).
-\]
-If every state is selected infinitely often, then \(V_k\to V^*\) in sup norm.</p>
-</div>
-<div class="math-statement proof" id="proof-2" data-proof-status="proof">
-<p><span class="statement-title">Proof.</span>
-Put \(E_k=\|V_k-V^*\|_\infty\). The changed component satisfies
-\[
-|V_{k+1}(i_k)-V^*(i_k)|\le\gamma E_k;
-\]
-all others retain their errors, so \(E_{k+1}\le E_k\). Set \(n_0=0\). Choose \(n_{j+1}&gt;n_j\) so every state is updated at least once in \([n_j,n_{j+1})\). These finite times exist by infinite visitation and finiteness of the state set. Every update in that interval sees error at most \(E_{n_j}\), hence leaves its coordinate with error at most \(\gamma E_{n_j}\). Therefore
-\[
-E_{n_{j+1}}\le\gamma E_{n_j}\le\gamma^{j+1}E_0.
-\]
-For all \(k\ge n_j\), \(E_k\le E_{n_j}\). Given \(\epsilon&gt;0\), choose \(j\) with \(\gamma^jE_0&lt;\epsilon\); then every \(k\ge n_j\) satisfies \(E_k&lt;\epsilon\). No uniform update frequency is needed.</p>
-</div>
-
-<p>Gauss–Seidel sweeps use newly updated values and satisfy this theorem. Stale parallel reads require a separate delay assumption and proof; infinite updates alone do not control arbitrarily old information. The factors \((1-\gamma)^{-1}\) in the error bounds explain why high-discount problems need especially accurate backups.</p>
-<div class="math-statement example" id="example-propagating-a-delayed-reward" data-result-number="9.3">
-<p><span class="statement-title"><a class="note-permalink" href="#example-propagating-a-delayed-reward" aria-label="Link to worked example 9.3">Worked example 9.3 (propagating a delayed reward).</a></span>
-Use the stay/go model with \(\gamma=0.9\). From \(V_0=0\), the greedy scores at \(s\) are \(1\) for stay and \(0\) for go. The first backup gives \(V_1=(1,2)\), whose scores are \(1.9\) and \(1.8\), still favoring stay. Next, \(V_2=(1.9,3.8)\), so
-\[
-1+0.9(1.9)=2.71&lt;0.9(3.8)=3.42.
-\]
-Go now becomes greedy. Each sweep propagates continuation rewards one transition farther.</p>
-</div>
-<h3 id="exercises">Exercises</h3>
-<ol class="note-exercises">
-<li id="exercise-9-1"><span id="exercise-8-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-1">Exercise 9.1.</a></strong> At \(\gamma=0.9\), what residual tolerance guarantees greedy-policy loss at most \(0.1\) by this theorem?</p><details class="note-hint"><summary>Hint</summary><p>Solve the greedy-policy residual certificate for the allowed residual.</p></details><details><summary>Solution</summary><p>Require \(2(0.9)\epsilon/(0.1)^2\le0.1\), so \(\epsilon\le1/1800\). This sufficient bound can be conservative when action gaps are large.</p></details></li>
-<li id="exercise-9-2"><span id="exercise-8-2"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-2">Exercise 9.2.</a></strong> Explain failure if a state is never updated.</p><details class="note-hint"><summary>Hint</summary><p>Use an absorbing state whose initial estimate is wrong and whose coordinate never changes.</p></details><details><summary>Solution</summary><p>Take two absorbing states with zero reward. Initialize the unvisited state's value at \(1\), although its true value is \(0\). Updating only the other state leaves this error unchanged forever.</p></details></li>
-<li id="exercise-9-3"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-3">Exercise 9.3.</a></strong> At distance four and \(\gamma=0.8\), what value appears after three and four synchronous sweeps?</p><details class="note-hint"><summary>Hint</summary><p>Count the transitions to the reward.</p></details><details><summary>Solution</summary><p>After three sweeps it is still zero. On the fourth, the last transition pays one and the preceding three discount it to \(0.8^3=0.512\).</p></details></li>
-<li id="exercise-9-4"><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-4">Exercise 9.4.</a></strong> Why might an in-place implementation propagate the reward in one sweep?</p><details class="note-hint"><summary>Hint</summary><p>Choose an order starting at the goal’s neighbors.</p></details><details><summary>Solution</summary><p>Update cells in order of increasing distance. Each newly updated value is available to its predecessor immediately. This changes intermediate iterates even though fair discounted updates converge to the same fixed point.</p></details></li>
-</ol>
-<p class="rl-next">All of these sweeps assume access to the environment law. With only trajectories, the next operation is a sample average. <a href="/notes/reinforcement-learning/monte-carlo-methods/">Monte Carlo methods →</a></p>
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
-<p><a href="https://rltheorybook.github.io/">Agarwal and coauthors, <em>Reinforcement Learning: Theory and Algorithms</em></a>, value iteration and policy-loss bounds; <a href="http://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, <em>Reinforcement Learning: An Introduction</em>, second edition</a>, §4.4. The delay-free asynchronous statement is proved above; delayed distributed updates need additional hypotheses.</p>
-</section>
-<script src="/notes/reinforcement-learning/explore.js" defer></script>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optimality and dynamic programming</title>
+<link rel="canonical" href="https://lihanqing1997.github.io/notes/reinforcement-learning/bellman-optimality-equations/">
+<script>
+(function () {
+  const sections = {
+  "theorem-greedy-policy-loss": "/notes/reinforcement-learning/bellman-optimality-equations/#theorem-greedy-policy-loss",
+  "proof-1": "/notes/reinforcement-learning/bellman-optimality-equations/#proof-theorem-greedy-policy-loss",
+  "theorem-fair-asynchronous-iteration": "/notes/reinforcement-learning/bellman-optimality-equations/#theorem-fair-asynchronous-iteration",
+  "proof-2": "/notes/reinforcement-learning/bellman-optimality-equations/#proof-theorem-fair-asynchronous-iteration",
+  "exercise-8-1": "/notes/reinforcement-learning/bellman-optimality-equations/#exercise-2-6",
+  "exercise-9-1": "/notes/reinforcement-learning/bellman-optimality-equations/#exercise-2-6",
+  "exercise-8-2": "/notes/reinforcement-learning/bellman-optimality-equations/#exercise-2-7",
+  "exercise-9-2": "/notes/reinforcement-learning/bellman-optimality-equations/#exercise-2-7",
+  "exercise-9-3": "/notes/reinforcement-learning/bellman-optimality-equations/#exercise-2-8",
+  "exercise-9-4": "/notes/reinforcement-learning/bellman-optimality-equations/#exercise-2-9",
+  "example-propagating-a-delayed-reward": "/notes/reinforcement-learning/bellman-optimality-equations/#value-iteration",
+  "lesson-1": "/notes/reinforcement-learning/bellman-optimality-equations/#value-iteration",
+  "value-convergence-and-stopping": "/notes/reinforcement-learning/bellman-optimality-equations/#value-iteration",
+  "extracting-a-good-policy": "/notes/reinforcement-learning/bellman-optimality-equations/#value-iteration",
+  "asynchronous-updates-without-delays": "/notes/reinforcement-learning/bellman-optimality-equations/#value-iteration",
+  "exercises": "/notes/reinforcement-learning/bellman-optimality-equations/#exercises",
+  "sources-and-further-reading": "/notes/reinforcement-learning/bellman-optimality-equations/#sources-and-further-reading"
+};
+  const key = location.hash.slice(1);
+  location.replace(Object.prototype.hasOwnProperty.call(sections,key) ? sections[key] : "/notes/reinforcement-learning/bellman-optimality-equations/#value-iteration");
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=/notes/reinforcement-learning/bellman-optimality-equations/#value-iteration"></noscript>
+</head><body><p><a href="/notes/reinforcement-learning/bellman-optimality-equations/#value-iteration">Optimality and dynamic programming</a></p></body></html>
