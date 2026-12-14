@@ -73,7 +73,7 @@ y=r+\gamma(1-d)\min_{i=1,2}Q_{\bar w_i}(s',a').
 <p>\[
 \mathbb E_{s\sim\nu,\epsilon}\left[\tau\log\pi_\theta(a\mid s)-\min_i Q_{w_i}(s,a)\right],\quad a=f_\theta(s,\epsilon).
 \]</p>
-<p>For one normalized action, take \(u=m_\theta(s)+\sigma_\theta(s)\epsilon\), \(\epsilon\sim N(0,1)\), and \(a=\tanh u\). Since \(da/du=1-a^2\), the log density is \(\log p_U(u\mid s)-\log(1-a^2)\). For torque \(2a\) subtract another \(\log2\). Sum corrections over independent coordinates. Continuous entropy depends on the action units.</p>
+<p>For one normalized action, take \(u=m_\theta(s)+\sigma_\theta(s)\epsilon\), \(\epsilon\sim N(0,1)\), and \(a=\tanh u\). Since \(\mathrm{d}a/\mathrm{d}u=1-a^2\), the log density is \(\log p_U(u\mid s)-\log(1-a^2)\). For torque \(2a\) subtract another \(\log2\). Sum corrections over independent coordinates. Continuous entropy depends on the action units.</p>
 <h3 id="exercises">Exercises</h3>
 <ol class="note-exercises">
 <li id="exercise-18-1"><span class="rl-anchor" id="exercise-17-1"></span><p><strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-1">Exercise 18.1.</a></strong> A minibatch has \(32\) rows and four actions. What shape should the prediction and target arrays have after selecting actions?</p><details class="note-hint"><summary>Hint</summary><p>There is only one observed reward per row.</p></details><details><summary>Solution</summary><p>The raw network output has shape \((32,4)\). Gathering one column per row gives \((32,)\). Use the same shape for targets. Combining \((32,1)\) with \((32,)\) can silently broadcast to \((32,32)\).</p></details></li>

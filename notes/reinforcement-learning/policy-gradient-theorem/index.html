@@ -86,8 +86,8 @@ Uniformly on the compact parameter neighborhood,
 \]
 Hence \(\nabla J_H\) converges uniformly to a continuous function \(g\), while \(J_H\to J\) uniformly by the return-tail bound. On any line segment contained in the neighborhood,
 \[
- J_H(\theta+h)-J_H(\theta)=\int_0^1\nabla J_H(\theta+uh)^\top h\,du
- \ \longrightarrow\ \int_0^1g(\theta+uh)^\top h\,du .
+ J_H(\theta+h)-J_H(\theta)=\int_0^1\nabla J_H(\theta+uh)^\top h\,\mathrm{d}u
+ \ \longrightarrow\ \int_0^1g(\theta+uh)^\top h\,\mathrm{d}u .
 \]
 Continuity of \(g\) now gives \(J(\theta+h)-J(\theta)=g(\theta)^\top h+o(\|h\|)\). Thus \(g=\nabla J\). Absolute summability of the double series permits reordering:
 \[
@@ -166,7 +166,7 @@ Since \(Q(1)-Q(0)=1\),
 \[
  \frac{\mathbb E[zQ]}{1-\gamma}
  =\frac{p(1-p)(Q(1)-Q(0))}{1-\gamma}
- =\frac{p(1-p)}{1-\gamma}=\frac{dJ}{d\theta}.
+ =\frac{p(1-p)}{1-\gamma}=\frac{\mathrm{d}J}{\mathrm{d}\theta}.
 \]
 The natural-gradient direction is \(1/(1-\gamma)\), although the ordinary gradient vanishes as \(p\to0\) or \(1\).</p>
 </div>

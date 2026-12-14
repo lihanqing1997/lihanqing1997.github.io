@@ -85,7 +85,7 @@ For a finite prefix, its probability/kernel product under \(\mu\) has factors
 \[
  \rho_{\mathrm{init}}(s_0)
  \prod_{j=0}^{t}\mu_j(a_j\mid s_j)
-       K_j(\mathrm dr_{j+1},s_{j+1}\mid s_j,a_j).
+       K_j(\mathrm{d}r_{j+1},s_{j+1}\mid s_j,a_j).
 \]
 Multiplying by \(W_t\) cancels each behavior action factor and replaces it by \(\pi_j(a_j\mid s_j)\). Overlap ensures that every target-positive path is represented. Summing states/actions and integrating rewards therefore yields the target expectation, first for nonnegative \(f_t\), then for integrable signed \(f_t\) by positive and negative parts. Taking \(f_t=R_{t+1}\) and summing the finite horizon proves the value identity. In particular \(\mathbb E_\mu W_t=1\).</p>
 </div>

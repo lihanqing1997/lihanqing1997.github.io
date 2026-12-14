@@ -105,20 +105,20 @@ Let \(S_0=\mathbb E[x_0x_0^\top]\) be finite, and define the unnormalized discou
 <div class="math-statement proof" id="proof-3" data-proof-status="proof">
 <p><span class="statement-title">Proof.</span>
 Discount-stable matrices form an open set. On it, the linear map
-\(\mathcal A_K(X)=X-\gamma F^\top XF\) is invertible by its norm-convergent series inverse, so \(P_K\) is differentiable in \(K\). Differentiate its finite Lyapunov equation, using \(\mathrm dF=-B\,\mathrm dK\):
+\(\mathcal A_K(X)=X-\gamma F^\top XF\) is invertible by its norm-convergent series inverse, so \(P_K\) is differentiable in \(K\). Differentiate its finite Lyapunov equation, using \(\mathrm{d}F=-B\,\mathrm{d}K\):
 \[
 \begin{gathered}
-\mathrm dP_K-\gamma F^\top(\mathrm dP_K)F
- =(\mathrm dK)^\top E_K+E_K^\top\mathrm dK,\\
+\mathrm{d}P_K-\gamma F^\top(\mathrm{d}P_K)F
+ =(\mathrm{d}K)^\top E_K+E_K^\top\mathrm{d}K,\\
  E_K=(R+\gamma B^\top P_KB)K-\gamma B^\top P_KA.
 \end{gathered}
 \]
 Multiply by \(\Sigma_K\), take traces, and use cyclicity and
 \(\Sigma_K-\gamma F\Sigma_KF^\top=S_0\):
 \[
- \mathrm dJ
- =\operatorname{tr}[(\mathrm dP_K)S_0]
- =2\operatorname{tr}(\Sigma_KE_K^\top\mathrm dK),
+ \mathrm{d}J
+ =\operatorname{tr}[(\mathrm{d}P_K)S_0]
+ =2\operatorname{tr}(\Sigma_KE_K^\top\mathrm{d}K),
  \qquad \nabla_KJ=2E_K\Sigma_K.
 \]
 If \(S_0\succ0\), then \(\Sigma_K\succeq S_0\succ0\); a stationary point satisfies \(E_K=0\), so \(K=K(P_K)\). Its Lyapunov equation is then the Riccati equation. Completing the square gives, for every control,
