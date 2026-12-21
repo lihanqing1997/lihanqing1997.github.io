@@ -1,0 +1,187 @@
+/* Bayesian computation and model uncertainty */
+.bc { --blue:#204e78; --wine:#84324a; --green:#15624f; }
+.bc [hidden] { display:none !important; }
+.bc .bc-opening h2 { font-size:clamp(1.5rem,3vw,1.83rem); line-height:1.2; }
+.bc .rg-study { margin:1.7rem 0; padding-top:1.12rem; }
+.bc .rg-study > h2 { margin-bottom:.85rem; }
+.bc section[id] { scroll-margin-top:1rem; }
+.bc .bc-model {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem 1.5rem;
+  margin:1.1rem auto; font-size:1.06rem;
+}
+.bc .bc-equation { overflow-x:auto; padding:.12rem 0; }
+.bc .bc-equation mjx-container[display="true"] { margin:.47rem auto; min-width:max-content; }
+.bc .bc-sr {
+  position:absolute; width:1px; height:1px; padding:0; border:0;
+  clip-path:inset(50%); white-space:nowrap; overflow:hidden;
+}
+.bc button {
+  font:inherit; padding:.18rem .78rem; min-height:2.25rem;
+  color:var(--site-link); background:white; border:1px solid #98a8b6;
+  border-radius:3px; cursor:pointer;
+}
+.bc button:disabled { cursor:default; }
+.bc button:not(.bc-cell):hover { border-color:var(--blue); text-decoration:underline; text-underline-offset:.16em; }
+.bc .bc-heatmaps {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1.25rem 2.75rem; max-width:48rem; margin:1.4rem auto 1rem;
+}
+.bc .bc-matrix { text-align:center; }
+.bc .bc-matrix h3, .bc .bc-trio h3, .bc .bc-band h3 { font-size:1.13rem; margin-bottom:.3rem; }
+.bc .bc-matrix table { width:100%; border-spacing:4px; table-layout:fixed; font-variant-numeric:tabular-nums; }
+.bc .bc-matrix th { font-size:1rem; font-weight:normal; padding:.1rem 0; }
+.bc .bc-matrix th:first-child { width:22%; }
+.bc .bc-matrix td { position:relative; padding:0; }
+.bc .bc-cell {
+  width:100%; padding:.35rem 0; min-height:3.45rem;
+  background:#edf2f6; color:var(--blue); border:none; border-radius:0;
+  font-size:1.24rem; position:relative;
+}
+.bc .bc-cell.high { color:white; background:var(--blue); }
+.bc #bc-matrix-b .bc-cell { color:var(--wine); background:#f6edf0; }
+.bc #bc-matrix-b .bc-cell.high { color:white; background:var(--wine); }
+.bc .bc-cell[aria-pressed=true] { box-shadow:inset 0 0 0 3px currentColor; }
+.bc .bc-cell.high[aria-pressed=true] { outline:1px solid var(--site-heading); outline-offset:0; }
+.bc .bc-cell[aria-pressed=true]::after {
+  content:""; position:absolute; right:10px; top:8px; width:.23em; height:.48em;
+  transform:rotate(45deg); border:solid currentColor; border-width:0 2px 2px 0;
+}
+.bc .bc-cell:not(:disabled):hover { text-decoration:underline; text-underline-offset:.16em; }
+.bc .bc-matrix button:focus-visible { outline:2px dashed var(--site-heading); outline-offset:1px; }
+.bc .bc-progress { font-size:.95rem; font-variant-numeric:tabular-nums; color:var(--site-muted); }
+.bc .bc-progress.solved { color:var(--green); font-weight:bold; }
+.bc .bc-challenge { display:flex; align-items:center; gap:1.2rem; margin:.4rem 0 1rem; }
+.bc .bc-challenge p { flex:1; }
+.bc .bc-challenge button { white-space:nowrap; }
+.bc .bc-controls {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:.4rem 2.15rem; margin:1.3rem 0 .32rem;
+}
+.bc .bc-controls label { display:flex; gap:.3rem; align-items:baseline; justify-content:space-between; }
+.bc .bc-controls output, .bc .bc-stat { color:var(--blue); font-variant-numeric:tabular-nums; }
+.bc .bc-controls output { font-weight:bold; }
+.bc input[type=range] { width:100%; height:1.85rem; margin:0; cursor:pointer; accent-color:var(--blue); display:block; }
+.bc .bc-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; margin:.65rem 0 1.4rem; }
+.bc #bc-new { color:white; background:var(--blue); border-color:var(--blue); }
+.bc #bc-reset { border-color:transparent; text-decoration:underline; text-underline-offset:.16em; }
+.bc .bc-trio { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
+.bc .bc-trio h3 { text-align:center; }
+.bc .bc-trio > * { min-width:0; }
+.bc figure { margin:0; }
+.bc .bc-plots .bc-stat { text-align:center; line-height:1.5; font-size:1.055rem; }
+.bc .bc-plots figure:nth-child(2) .bc-stat { color:var(--wine); }
+.bc .bc-plots figure:nth-child(3) .bc-stat { color:var(--green); }
+.bc .bc-plots svg { display:block; width:100%; max-width:24rem; margin:.6rem auto .7rem; }
+.bc figure svg text { font-size:14px; font-variant-numeric:tabular-nums; fill:#39464e; }
+.bc figure svg .bold { fill:var(--site-heading); font-weight:bold; }
+.bc figure svg .inverse { fill:white; font-weight:bold; }
+.bc figcaption, .bc .bc-methods p { font-size:.96rem; line-height:1.47; }
+.bc #bc-summary { margin:1.15rem 0 .9rem; }
+.bc details { margin-top:.5rem; }
+.bc summary { color:var(--site-link); cursor:pointer; width:fit-content; }
+.bc summary:hover { text-decoration:underline; text-underline-offset:.16em; }
+.bc .bc-table-wrap { overflow-x:auto; }
+.bc #bc-values, .bc #bc-patterns { border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.bc #bc-values { width:100%; margin:.85rem auto; }
+.bc #bc-values :is(th,td), .bc #bc-patterns :is(th,td) {
+  padding:.32rem .42rem; text-align:right; border-bottom:1px solid var(--site-rule-soft);
+}
+.bc #bc-values th:first-child { text-align:left; }
+.bc .bc-methods { margin:1.35rem 0 1rem; }
+.bc .bc-sketch { display:block; width:100%; max-width:17rem; margin:.45rem auto 0; }
+.bc .bc-methods .bc-equation { font-size:.93rem; align-self:center; }
+.bc .bc-source { font-style:italic; color:var(--site-muted); margin-top:.85rem; }
+.bc .bc-spectrum { margin:1.45rem 0 1.6rem; }
+.bc .bc-bands { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.25rem; }
+.bc .bc-band { color:var(--blue); }
+.bc .bc-band.group-C { color:var(--wine); }
+.bc .bc-band h3 { display:flex; align-items:baseline; justify-content:space-between; color:currentColor; gap:.2rem; }
+.bc .bc-band h3 > span:last-child { font-variant-numeric:tabular-nums; font-weight:normal; font-size:.97em; }
+.bc .bc-band svg { width:100%; display:block; margin:.65rem auto 0; }
+.bc .bc-band svg text { font-size:13.8px; }
+.bc .bc-spectrum figcaption { margin-top:.5rem; }
+.bc .bc-lookup { display:grid; grid-template-columns:minmax(0,1.34fr) minmax(0,1fr); gap:2.25rem; align-items:start; margin:1.1rem 0; }
+.bc #bc-patterns th { text-align:center; }
+.bc #bc-patterns th:nth-child(n+6) { text-align:right; }
+.bc #bc-patterns tbody td:nth-child(-n+5) { text-align:center; }
+.bc #bc-patterns tbody tr { cursor:pointer; }
+.bc #bc-patterns tbody tr:hover th, .bc #bc-patterns .chosen th { text-decoration:underline; text-underline-offset:.18em; }
+.bc #bc-patterns tr.chosen { color:var(--green); font-weight:bold; box-shadow:inset 2px 0 var(--green); }
+.bc #bc-patterns tbody th { padding:0; font-weight:inherit; }
+.bc #bc-patterns label { cursor:pointer; display:block; padding:.4rem .12rem; }
+.bc #bc-patterns input { margin:0 .4em 0 0; accent-color:var(--green); vertical-align:middle; cursor:pointer; }
+.bc #bc-patterns td:last-child { position:relative; width:31%; }
+.bc .bc-prob-bar {
+  position:absolute; width:calc(100% - 4.35rem); left:.4rem; top:calc(50% - 3px); height:6px;
+  background:linear-gradient(to right,var(--green) var(--mass),#e5efec var(--mass));
+}
+.bc #bc-explanation { padding-top:.28rem; }
+.bc #bc-selected h3 { font-size:1.14rem; color:var(--green); }
+.bc #bc-selected ul { margin:.7rem 0; padding:0; list-style:none; }
+.bc #bc-selected li { display:flex; justify-content:space-between; gap:.4rem; padding:.35rem 0; border-bottom:1px solid var(--site-rule-soft); }
+.bc .bc-product { color:var(--green); font-size:1.14rem; margin:1rem 0; }
+@supports (grid-template-rows:subgrid) {
+  @media(min-width:861px) {
+    .bc .bc-trio > * { display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:0; }
+    .bc .bc-methods > * { grid-row:span 5; }
+    .bc .bc-trio h3 { align-self:end; }
+  }
+}
+@media(max-width:860px) {
+  .bc .bc-model { gap:.5rem 1rem; font-size:1rem; }
+  .bc .bc-controls, .bc .bc-bands { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .bc .bc-trio { grid-template-columns:minmax(0,1fr); gap:1.65rem; }
+  .bc .bc-trio > * { width:100%; max-width:32rem; margin:0 auto; }
+  .bc .bc-band { max-width:17rem; width:100%; margin:auto; }
+  .bc .bc-methods p, .bc figcaption { font-size:1rem; }
+  .bc .bc-lookup { grid-template-columns:minmax(0,1fr); gap:1.25rem; }
+  .bc #bc-patterns, .bc #bc-explanation { width:100%; max-width:36rem; margin:auto; }
+}
+@media(max-width:650px) {
+  .bc .bc-heatmaps { grid-template-columns:minmax(0,1fr); gap:1.6rem; }
+  .bc .bc-matrix { width:100%; max-width:22rem; margin:auto; }
+  .bc .bc-challenge { display:block; }
+  .bc .bc-controls, .bc .bc-bands { gap:.6rem 1rem; }
+  .bc .bc-actions { gap:.3rem; }
+  .bc button:not(.bc-cell) { font-size:.945rem; padding:.2rem .48rem; }
+  .bc .bc-band h3 { font-size:1rem; }
+  .bc #bc-values :is(th,td), .bc #bc-patterns :is(th,td) { padding:.32rem .18rem; font-size:.93rem; }
+  .bc #bc-values, .bc #bc-patterns { white-space:nowrap; }
+  .bc #bc-patterns tbody th { padding:0; }
+  .bc #bc-patterns td:last-child { width:auto; }
+  .bc .bc-prob-bar { display:none; }
+  .bc .bc-equation { font-size:clamp(.82rem,3.7vw,1rem); }
+  .bc details .bc-equation { font-size:clamp(.78rem,3.28vw,1rem); }
+}
+@media(max-width:410px) {
+  .bc .bc-bands { gap:1rem .5rem; }
+  .bc .bc-band h3, .bc .bc-controls label { font-size:.91rem; }
+  .bc #bc-patterns :is(th,td) { font-size:.86rem; }
+  .bc .bc-methods .bc-equation { font-size:.88rem; }
+}
+@media(pointer:coarse) {
+  .bc button, .bc input[type=range] { min-height:44px; }
+  .bc #bc-patterns label { padding:.64rem .1rem; }
+}
+@media print {
+  .bc .bc-actions, .bc input[type=range], .bc .bc-challenge, .bc .bc-progress { display:none; }
+  .bc figure, .bc .bc-methods section, .bc .bc-matrix, .bc .bc-lookup { break-inside:avoid; }
+}
+/* Keep the method name on its own line when the table is narrow. */
+@media(max-width:500px) {
+  .bc #bc-values, .bc #bc-values thead, .bc #bc-values tbody { display:block; }
+  .bc #bc-values tr { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .bc #bc-values :is(th,td) { padding:.22rem .08rem; text-align:center; font-size:.91rem; }
+  .bc #bc-values thead th:first-child { display:none; }
+  .bc #bc-values tbody th:first-child { grid-column:1/-1; text-align:left; border:none; color:var(--blue); padding-top:.45rem; }
+  .bc .bc-bands { grid-template-columns:1fr; row-gap:1rem; }
+  .bc .bc-band { max-width:15.5rem; }
+  .bc .bc-band h3 { font-size:1.085rem; }
+}
+.bc #bc-tie { color:var(--wine); }
+@media(max-width:365px) {
+  .bc #bc-values :is(th,td) { font-size:.845rem; }
+  .bc .bc-controls { column-gap:.7rem; }
+  .bc .bc-controls label { font-size:.865rem; }
+  .bc details .bc-equation { font-size:.734rem; }
+}

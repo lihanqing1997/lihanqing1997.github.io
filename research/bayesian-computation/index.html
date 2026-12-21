@@ -1,37 +1,594 @@
 ---
 layout: default
 area_key: bayesian-computation
-breadcrumb_child_label_en: "Bayesian Computation and Model Uncertainty"
-breadcrumb_child_label_fr: "Calcul bayésien et incertitude sur les modèles"
-breadcrumb_child_label_zh: "贝叶斯计算与模型不确定性"
+research_parent_url: /research/bayesian-computation/
+research_parent_label_en: "Bayesian Computation and Model Uncertainty"
+research_parent_label_fr: "Calcul bayésien et incertitude sur les modèles"
+research_parent_label_zh: "贝叶斯计算与模型不确定性"
 ---
 <link rel="stylesheet" href="/assets/research-gallery/gallery.css?v=area-navigation">
-<article class="rg-area top-level-page">
-<div data-lang="en" lang="en">
-<h2>When several models tell nearly the same story</h2>
-<p>Two correlated measurements can each predict an outcome well. An algorithm that finds just one good model may report whichever measurement it encountered first. Exploring the posterior lets us ask a different question. Does the evidence require a particular measurement, one member of a group, or several together?</p><p>I develop variational and sampling methods that explore these alternatives, and summaries that describe which combinations carry most of the posterior probability. The computational challenge is to find alternatives that are easy to miss. The interpretive challenge is to describe what they agree on.</p></div>
-<div data-lang="fr" lang="fr">
-<h2>Quand plusieurs modèles racontent presque la même histoire</h2>
-<p>Deux mesures corrélées peuvent chacune bien prédire un résultat. Un algorithme qui trouve un seul bon modèle risque de retenir la première mesure rencontrée. Explorer la loi a posteriori permet de demander si les données exigent une mesure précise, au moins une mesure du groupe, ou plusieurs à la fois.</p><p>Je développe des méthodes variationnelles et d’échantillonnage pour explorer ces possibilités, ainsi que des résumés des combinaisons qui portent l’essentiel de la probabilité a posteriori. Il faut à la fois trouver les solutions faciles à manquer et dégager ce qu’elles ont en commun.</p></div>
-<div data-lang="zh" lang="zh">
-<h2>当多个模型都能解释同一现象</h2>
-<p>两个高度相关的测量值可能各自都能很好地预测结果。只找到一个好模型的算法可能恰好报告先遇到的那个变量。考察整个后验分布，可以追问：数据支持某个特定变量、组中至少一个变量，还是多个变量同时出现？</p><p>我研究如何用变分推断和抽样探索这些可能性，以及如何概括承载主要后验质量的变量组合。计算上的难点是找到容易遗漏的替代模型，解释上的难点是说明这些模型究竟在哪些方面一致。</p></div>
-<section class="rg-experiment">
-<div class="rg-instructions">
-<h3><span data-lang="en" lang="en">Cover 90% of the posterior</span><span data-lang="fr" lang="fr">Couvrir 90 % de la probabilité a posteriori</span><span data-lang="zh" lang="zh">用尽量少的模型覆盖 90% 的后验质量</span></h3><p><span data-lang="en" lang="en">Build the smallest collection of models carrying at least 90% probability. Select any cells, then check your collection. Try the second distribution and compare the two answers. Each predictor has exactly 50% marginal inclusion probability in both rounds.</span><span data-lang="fr" lang="fr">Choisissez le moins de modèles possible pour couvrir au moins 90 % de la probabilité. Sélectionnez des cases et vérifiez votre choix, puis essayez la seconde distribution. Dans les deux cas, la probabilité marginale d’inclusion de chaque prédicteur vaut exactement 50 %.</span><span data-lang="zh" lang="zh">选择尽量少的模型，使其概率之和至少为 90%。点击方格后检查答案，再换一种分布比较结果。在两轮里，每个变量的边际入选概率都恰好为 50%。</span></p>
-</div><div class="rg-instrument">
-<div data-research-experiment="models"></div>
-<p class="rg-result" role="status" aria-live="polite" aria-atomic="true"></p>
-<noscript><p><span data-lang="en" lang="en">Enable JavaScript to try the experiment.</span><span data-lang="fr" lang="fr">Activez JavaScript pour essayer l’expérience.</span><span data-lang="zh" lang="zh">请启用 JavaScript 以体验互动实验。</span></p></noscript>
-</div></section>
-<section class="rg-reading" id="reporting-model-uncertainty">
-<h3><span data-lang="en" lang="en">What would you report?</span><span data-lang="fr" lang="fr">Que peut-on en conclure ?</span><span data-lang="zh" lang="zh">应该怎样报告这个结果？</span></h3><p><span data-lang="en" lang="en">If A alone and B alone each carry 45%, the two models together support a simple statement with 90% probability: exactly one predictor is included. If neither and both carry 45% each, the corresponding statement is that the predictors enter or leave together. Reporting 50% for each predictor gives the same answer in both cases.</span><span data-lang="fr" lang="fr">Si A seul et B seul portent chacun 45 %, on peut affirmer avec une probabilité de 90 % qu’exactement un prédicteur est inclus. Si les modèles « aucun » et « les deux » portent chacun 45 %, les prédicteurs entrent ou sortent ensemble avec la même probabilité. Le résumé marginal de 50 % par prédicteur est identique dans les deux cas.</span><span data-lang="zh" lang="zh">如果仅选 A 和仅选 B 的概率各为 45%，那么恰好选一个变量的概率为 90%。如果一个都不选和两个都选的概率各为 45%，那么它们同时进入或同时退出的概率为 90%。仅报告每个变量各有 50% 的入选概率，无法区分这两种情况。</span></p>
+<link rel="stylesheet" href="/assets/research-gallery/computation.css?v=1">
+<article class="rg-area top-level-page bc">
+<section class="bc-opening">
+<h2>
+<span data-lang="en" lang="en">When several models fit the data equally well, what can we conclude?</span>
+<span data-lang="fr" lang="fr">Que peut-on conclure quand plusieurs modèles expliquent aussi bien les données ?</span>
+<span data-lang="zh" lang="zh">当多个模型都能同样好地解释数据时，我们可以得出什么结论？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Two instruments measure the same quantity. A regression using either measurement predicts the response well. The best model includes the first. How much evidence is there for choosing it over the second?</span>
+<span data-lang="fr" lang="fr">Deux instruments mesurent la même grandeur. Chacune des mesures permet de bien prédire la réponse. Le meilleur modèle retient la première. Dans quelle mesure les données justifient-elles ce choix ?</span>
+<span data-lang="zh" lang="zh">两台仪器测量同一个量。用其中任一测量值做回归，都能很好地预测响应。最优模型选择了第一个。数据在多大程度上支持这一选择？</span>
+</p>
+<p>
+<span data-lang="en" lang="en">Let \(X\in\mathbb R^{n\times p}\) be the design matrix and \(y\in\mathbb R^n\) the response. For regression coefficients \(\beta\in\mathbb R^p\), the vector \(\gamma\) records which predictors enter the model.</span>
+<span data-lang="fr" lang="fr">Soient \(X\in\mathbb R^{n\times p}\) la matrice du plan et \(y\in\mathbb R^n\) la réponse. Pour les coefficients de régression \(\beta\in\mathbb R^p\), le vecteur \(\gamma\) indique quels prédicteurs figurent dans le modèle.</span>
+<span data-lang="zh" lang="zh">记设计矩阵为 \(X\in\mathbb R^{n\times p}\)，响应向量为 \(y\in\mathbb R^n\)，回归系数为 \(\beta\in\mathbb R^p\)。二元向量 \(\gamma\) 记录哪些变量进入模型。</span>
+</p>
+<div class="bc-model"><span>\(\gamma_j=\mathbf 1\{\beta_j\ne 0\},\)</span><span>\(\gamma,g\in\{0,1\}^p,\)</span><span>\(\pi(g)=\Pr(\gamma=g\mid y,X).\)</span></div>
+<p>
+<span data-lang="en" lang="en">With \(p=100\), there are \(2^{100}\) models. I study how to find the combinations that carry most of the posterior probability and how to describe what they have in common.</span>
+<span data-lang="fr" lang="fr">Pour \(p=100\), il existe \(2^{100}\) modèles. J’étudie comment repérer les combinaisons qui concentrent la masse a posteriori et comment décrire ce qu’elles ont en commun.</span>
+<span data-lang="zh" lang="zh">当 \(p=100\) 时，共有 \(2^{100}\) 个候选模型。我研究如何找到承载大部分后验概率的变量组合，以及如何概括它们的共同特征。</span>
+</p>
 </section>
-<section class="rg-study"><h3><span data-lang="en" lang="en">How much can two marginals conceal?</span><span data-lang="fr" lang="fr">Que peuvent masquer deux probabilités marginales ?</span><span data-lang="zh" lang="zh">两个边际概率能隐藏多少信息？</span></h3>
-<p><span data-lang="en" lang="en">Let q be the posterior probability that both predictors enter. If each has inclusion probability ½, then A alone and B alone each have probability ½ − q, and neither has probability q. Every value from 0 to ½ is compatible with the same two marginals. Estimating q is what distinguishes substitution from joint selection.</span><span data-lang="fr" lang="fr">Notons q la probabilité a posteriori d’inclure les deux prédicteurs. Si chacun a une probabilité d’inclusion de ½, les modèles « A seul » et « B seul » ont chacun une probabilité de ½ − q, et le modèle vide a une probabilité de q. Toute valeur entre 0 et ½ est compatible avec les mêmes marginales. L’estimation de q distingue la substitution de la sélection conjointe.</span><span data-lang="zh" lang="zh">设 q 为两个变量同时入选的后验概率。若每个变量的入选概率都是 ½，那么仅选 A 和仅选 B 的概率各为 ½ − q，两个都不选的概率则为 q。从 0 到 ½ 的任何 q 都与这两个边际概率相容。估计 q 才能区分相互替代与共同入选。</span></p></section>
-<section class="rg-study" id="computing-alternatives"><h3><span data-lang="en" lang="en">How can an algorithm find both explanations?</span><span data-lang="fr" lang="fr">Comment un algorithme peut-il retrouver les deux explications ?</span><span data-lang="zh" lang="zh">算法怎样找到两种解释？</span></h3>
-<p><span data-lang="en" lang="en">If A and B each enter with probability ½, an approximation that treats them as independent assigns only 50% probability to selecting exactly one. In the first round of the experiment the answer is 90%. One way to recover that dependence is to mix two distributions: one favors A alone and the other favors B alone. My variational work learns the components and their weights from the data.</span><span data-lang="fr" lang="fr">Si A et B ont chacun une probabilité d’inclusion de ½, une approximation qui les traite comme indépendants attribue seulement 50 % de probabilité à la sélection d’exactement un prédicteur. Dans la première distribution de l’expérience, cette probabilité vaut 90 %. Un mélange peut représenter cette dépendance : une composante favorise A seul, l’autre B seul. Mes travaux variationnels estiment les composantes et leurs poids à partir des données.</span><span data-lang="zh" lang="zh">当 A 和 B 的入选概率各为 ½ 时，若近似分布假设二者独立，恰好选一个的概率只有 50%；实验中第一种分布给出的答案是 90%。一种刻画这种依赖的方式是混合两个分布，一个偏向只选 A，另一个偏向只选 B。我的变分推断研究从数据中学习这些分量及其权重。</span></p>
-<p><span data-lang="en" lang="en">My sampling work approaches the same problem by proposing changes to correlated predictors together. For instance, exchanging A for B in a single proposal lets the sampler explore the second explanation directly. Importance weights then account for how often each model was proposed. To report the result, we can add up the probabilities of all models satisfying a statement such as “exactly one of these predictors enters,” even when the models differ on many other variables.</span><span data-lang="fr" lang="fr">Mon travail sur l’échantillonnage propose des changements conjoints pour les prédicteurs corrélés. Échanger A contre B en une seule proposition permet d’explorer directement la seconde explication. Les poids d’importance tiennent ensuite compte de la fréquence des propositions. On peut enfin sommer les probabilités des modèles où un seul de ces prédicteurs entre, même si ces modèles diffèrent sur beaucoup d’autres variables.</span><span data-lang="zh" lang="zh">在抽样方面，我研究如何同时对相关变量提出变动。例如，在一次提议中用 B 替换 A，就能直接探索第二种解释。重要性权重会校正各模型被提议的频率。最后，即使许多模型在其他变量上的取舍不同，也可以把所有满足“这两个变量恰好选一个”的模型概率加起来，报告对这条结论的整体支持。</span></p></section>
-{% include research-area-footer.html %}
+<section class="rg-study" id="joint-selection">
+<h2>
+<span data-lang="en" lang="en">What marginal probabilities conceal</span>
+<span data-lang="fr" lang="fr">Ce que cachent les probabilités marginales</span>
+<span data-lang="zh" lang="zh">边际概率掩盖了什么？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">The posterior inclusion probability of predictor \(j\) is \(\Pr(\gamma_j=1\mid y,X)\). In both tables each predictor has a 50% chance of inclusion. How often does exactly one enter?</span>
+<span data-lang="fr" lang="fr">La probabilité d’inclusion a posteriori du prédicteur \(j\) est \(\Pr(\gamma_j=1\mid y,X)\). Dans les deux tableaux, elle vaut 50 % pour chacun des prédicteurs. Quelle est la probabilité d’en retenir exactement un ?</span>
+<span data-lang="zh" lang="zh">变量 \(j\) 的后验入选概率为 \(\Pr(\gamma_j=1\mid y,X)\)。在下面两个表中，每个变量的入选概率都是 50%。恰好选中一个变量的概率又是多少？</span>
+</p>
+<div class="bc-challenge" hidden>
+<p>
+<span data-lang="en" lang="en"><strong>90% challenge.</strong> In each table, select the fewest cells that cover at least 90% of the posterior.</span>
+<span data-lang="fr" lang="fr"><strong>Défi des 90 %.</strong> Dans chaque tableau, sélectionnez le moins de cases possible pour couvrir au moins 90 % de la masse a posteriori.</span>
+<span data-lang="zh" lang="zh"><strong>90% 挑战。</strong> 在每个表中，用尽可能少的格子覆盖至少 90% 的后验概率。</span>
+</p>
+<button id="bc-clear" type="button"><span data-lang="en" lang="en">Clear selections</span>
+<span data-lang="fr" lang="fr">Tout effacer</span>
+<span data-lang="zh" lang="zh">清空选择</span></button>
+</div>
+<div class="bc-heatmaps">
+<section class="bc-matrix" id="bc-matrix-a">
+<h3>
+<span data-lang="en" lang="en">Posterior A</span>
+<span data-lang="fr" lang="fr">Loi a posteriori A</span>
+<span data-lang="zh" lang="zh">后验分布 A</span>
+</h3>
+<table aria-labelledby="bc-name-a">
+<thead><tr><th><span class="bc-sr" id="bc-name-a"><span data-lang="en" lang="en">Posterior A</span>
+<span data-lang="fr" lang="fr">Loi a posteriori A</span>
+<span data-lang="zh" lang="zh">后验分布 A</span></span></th><th scope="col">γ₂ = 0</th><th scope="col">γ₂ = 1</th></tr></thead><tbody>
+<tr><th scope="row">γ₁ = 0</th>
+<td><button class="bc-cell" type="button" data-mass="5" aria-pressed="false" disabled><span class="bc-sr">γ₁ = 0, γ₂ = 0, </span>5%</button></td>
+<td><button class="bc-cell high" type="button" data-mass="45" aria-pressed="false" disabled><span class="bc-sr">γ₁ = 0, γ₂ = 1, </span>45%</button></td>
+</tr>
+<tr><th scope="row">γ₁ = 1</th>
+<td><button class="bc-cell high" type="button" data-mass="45" aria-pressed="false" disabled><span class="bc-sr">γ₁ = 1, γ₂ = 0, </span>45%</button></td>
+<td><button class="bc-cell" type="button" data-mass="5" aria-pressed="false" disabled><span class="bc-sr">γ₁ = 1, γ₂ = 1, </span>5%</button></td>
+</tr>
+</tbody></table>
+<div class="bc-equation">\[\Pr(\gamma_1+\gamma_2=1\mid y,X)=90\%\]</div>
+<div class="bc-progress" role="status" hidden></div></section>
+<section class="bc-matrix" id="bc-matrix-b">
+<h3>
+<span data-lang="en" lang="en">Posterior B</span>
+<span data-lang="fr" lang="fr">Loi a posteriori B</span>
+<span data-lang="zh" lang="zh">后验分布 B</span>
+</h3>
+<table aria-labelledby="bc-name-b">
+<thead><tr><th><span class="bc-sr" id="bc-name-b"><span data-lang="en" lang="en">Posterior B</span>
+<span data-lang="fr" lang="fr">Loi a posteriori B</span>
+<span data-lang="zh" lang="zh">后验分布 B</span></span></th><th scope="col">γ₂ = 0</th><th scope="col">γ₂ = 1</th></tr></thead><tbody>
+<tr><th scope="row">γ₁ = 0</th>
+<td><button class="bc-cell high" type="button" data-mass="45" aria-pressed="false" disabled><span class="bc-sr">γ₁ = 0, γ₂ = 0, </span>45%</button></td>
+<td><button class="bc-cell" type="button" data-mass="5" aria-pressed="false" disabled><span class="bc-sr">γ₁ = 0, γ₂ = 1, </span>5%</button></td>
+</tr>
+<tr><th scope="row">γ₁ = 1</th>
+<td><button class="bc-cell" type="button" data-mass="5" aria-pressed="false" disabled><span class="bc-sr">γ₁ = 1, γ₂ = 0, </span>5%</button></td>
+<td><button class="bc-cell high" type="button" data-mass="45" aria-pressed="false" disabled><span class="bc-sr">γ₁ = 1, γ₂ = 1, </span>45%</button></td>
+</tr>
+</tbody></table>
+<div class="bc-equation">\[\Pr(\gamma_1+\gamma_2=1\mid y,X)=10\%\]</div>
+<div class="bc-progress" role="status" hidden></div></section>
+</div>
+<p>
+<span data-lang="en" lang="en">In A, the two predictors substitute for each other. In B, they tend to enter or leave together. With both marginals fixed at \(1/2\), the probability of selecting exactly one is determined by the probability \(\pi_{11}\) of selecting both.</span>
+<span data-lang="fr" lang="fr">En A, les deux prédicteurs se substituent l’un à l’autre. En B, ils tendent à entrer ou à sortir ensemble. Lorsque les deux probabilités marginales valent \(1/2\), la probabilité d’en retenir exactement un dépend de la probabilité \(\pi_{11}\) de retenir les deux.</span>
+<span data-lang="zh" lang="zh">在 A 中，两个变量相互替代。在 B 中，它们倾向于同时入选或同时被排除。当两个边际概率均为 \(1/2\) 时，恰好选中一个变量的概率完全由同时选中两者的概率 \(\pi_{11}\) 决定。</span>
+</p>
+
+<div class="bc-equation">\[\Pr(\gamma_1+\gamma_2=1\mid y,X)=1-2\pi_{11}.\]</div>
+</section>
+<section class="rg-study" id="competing-explanations">
+<h2>
+<span data-lang="en" lang="en">Competing explanations</span>
+<span data-lang="fr" lang="fr">Explications concurrentes</span>
+<span data-lang="zh" lang="zh">相互竞争的解释</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">In this experiment \(X_1\) generates the signal. Its competitor \(X_2\) has correlation \(\rho\) with \(X_1\). The other predictors are independent noise. We observe \(n=60\) responses.</span>
+<span data-lang="fr" lang="fr">Dans cette expérience, \(X_1\) produit le signal. Son concurrent \(X_2\) a une corrélation \(\rho\) avec \(X_1\). Les autres prédicteurs sont des variables de bruit indépendantes. On observe \(n=60\) réponses.</span>
+<span data-lang="zh" lang="zh">在本实验中，信号来自 \(X_1\)。与之竞争的 \(X_2\) 和 \(X_1\) 的相关系数为 \(\rho\)。其余变量都是独立噪声。样本量为 \(n=60\)。</span>
+</p>
+<div class="bc-model"><span>\(y=bX_1+\varepsilon,\)</span><span>\(\varepsilon\sim\mathcal N(0,I_n),\)</span><span>\(\operatorname{Corr}(X_1,X_2)=\rho.\)</span></div>
+<p>
+<span data-lang="en" lang="en">Set \(\rho=1\). The two columns are now identical. Does each approximation give equal probability to choosing \(X_1\) alone or \(X_2\) alone from the pair? Lower \(\rho\) and watch the two explanations separate.</span>
+<span data-lang="fr" lang="fr">Fixez \(\rho=1\). Les deux colonnes sont alors identiques. Chaque approximation accorde-t-elle la même probabilité à chacun des deux choix exclusifs ? Diminuez \(\rho\) pour voir les deux explications se différencier.</span>
+<span data-lang="zh" lang="zh">令 \(\rho=1\)，此时两列完全相同。在这对变量中，只选 \(X_1\) 与只选 \(X_2\) 的概率相等吗？比较各方法的答案，再降低 \(\rho\)，观察两种解释如何逐渐分开。</span>
+</p>
+<div id="bc-lab" hidden>
+<div class="bc-controls">
+<div>
+<label for="bc-p"><span><span data-lang="en" lang="en">Predictors</span>
+<span data-lang="fr" lang="fr">Prédicteurs</span>
+<span data-lang="zh" lang="zh">变量数</span> <i>p</i></span>
+<output id="bc-p-value" for="bc-p" aria-live="off">10</output></label>
+<input id="bc-p" type="range" min="4" max="12" step="1" value="10">
+</div>
+<div>
+<label for="bc-rho"><span><span data-lang="en" lang="en">Correlation</span>
+<span data-lang="fr" lang="fr">Corrélation</span>
+<span data-lang="zh" lang="zh">相关系数</span> <i>ρ</i></span>
+<output id="bc-rho-value" for="bc-rho" aria-live="off">0.99</output></label>
+<input id="bc-rho" type="range" min="0" max="1" step="0.01" value="0.99">
+</div>
+<div>
+<label for="bc-b"><span><span data-lang="en" lang="en">Signal</span>
+<span data-lang="fr" lang="fr">Signal</span>
+<span data-lang="zh" lang="zh">信号强度</span> <i>b</i></span>
+<output id="bc-b-value" for="bc-b" aria-live="off">0.7</output></label>
+<input id="bc-b" type="range" min="0.1" max="1.2" step="0.05" value="0.7">
+</div>
+<div>
+<label for="bc-budget"><span><span data-lang="en" lang="en">Sampler draws</span>
+<span data-lang="fr" lang="fr">Tirages</span>
+<span data-lang="zh" lang="zh">采样次数</span> <i>B</i></span>
+<output id="bc-budget-value" for="bc-budget" aria-live="off">256</output></label>
+<input id="bc-budget" type="range" min="5" max="13" step="1" value="8">
+</div>
+</div>
+<div class="bc-actions">
+<button id="bc-new" type="button"><span data-lang="en" lang="en">Generate new data</span>
+<span data-lang="fr" lang="fr">Nouvelles données</span>
+<span data-lang="zh" lang="zh">生成新数据</span></button>
+<button id="bc-sample" type="button"><span data-lang="en" lang="en">Resample</span>
+<span data-lang="fr" lang="fr">Refaire les tirages</span>
+<span data-lang="zh" lang="zh">重新采样</span></button>
+<button id="bc-reset" type="button"><span data-lang="en" lang="en">Reset</span>
+<span data-lang="fr" lang="fr">Réinitialiser</span>
+<span data-lang="zh" lang="zh">重置</span></button>
+</div>
+<div class="bc-trio bc-plots">
+<figure>
+<h3>
+<span data-lang="en" lang="en">Most probable models</span>
+<span data-lang="fr" lang="fr">Modèles les plus probables</span>
+<span data-lang="zh" lang="zh">后验概率最高的模型</span>
+</h3>
+<div class="bc-stat" id="bc-rank-stat"></div>
+<svg viewBox="0 0 302 198" role="img" id="bc-rank"></svg>
+<figcaption>
+<span data-lang="en" lang="en">Each row represents one of the six most probable models. Large dots mark selected predictors. The probabilities come from exact enumeration.</span>
+<span data-lang="fr" lang="fr">Chaque ligne représente l’un des six modèles les plus probables. Les grands points indiquent les prédicteurs retenus. Les probabilités proviennent de l’énumération de tous les modèles.</span>
+<span data-lang="zh" lang="zh">图中列出后验概率最高的六个模型，每行代表一个模型，大圆点表示入选变量。图中概率通过枚举全部模型得到。</span>
+</figcaption>
+</figure>
+<figure>
+<h3>
+<span data-lang="en" lang="en">Which predictor enters?</span>
+<span data-lang="fr" lang="fr">Quel prédicteur entre ?</span>
+<span data-lang="zh" lang="zh">哪一个变量入选？</span>
+</h3>
+<div class="bc-stat" id="bc-joint-stat"></div>
+<svg viewBox="0 0 302 198" role="img" id="bc-joint"></svg>
+<figcaption>
+<span data-lang="en" lang="en">The four colors give the joint probabilities for the pair. TV is the total variation distance from its exact distribution. Only the sampler uses the draw budget \(B\).</span>
+<span data-lang="fr" lang="fr">Les quatre couleurs donnent les probabilités conjointes de la paire. TV désigne la distance en variation totale à la loi exacte. Seul l’échantillonneur utilise les \(B\) tirages.</span>
+<span data-lang="zh" lang="zh">四种颜色表示这对变量的联合入选概率。TV 是与精确联合分布的全变差距离。采样次数 \(B\) 只影响采样估计。</span>
+</figcaption>
+</figure>
+<figure>
+<h3>
+<span data-lang="en" lang="en">Shared patterns</span>
+<span data-lang="fr" lang="fr">Motifs communs</span>
+<span data-lang="zh" lang="zh">共同模式</span>
+</h3>
+<div class="bc-stat" id="bc-regions-stat"></div>
+<svg viewBox="0 0 302 198" role="img" id="bc-regions"></svg>
+<figcaption>
+<span data-lang="en" lang="en">Rows count selected predictors in the pair. Columns count those among the rest. The outlined regions together carry at least 90% of the posterior mass.</span>
+<span data-lang="fr" lang="fr">Les lignes comptent les prédicteurs retenus dans la paire et les colonnes ceux retenus ailleurs. Les régions encadrées réunissent au moins 90 % de la masse a posteriori.</span>
+<span data-lang="zh" lang="zh">行表示这对变量中入选的个数，列表示其余变量中入选的个数。带框的区域合计覆盖至少 90% 的后验概率。</span>
+</figcaption>
+</figure>
+</div>
+<p id="bc-summary" role="status"></p>
+<p id="bc-tie" hidden>
+<span data-lang="en" lang="en">At \(\rho=1\), swapping the two predictors leaves the posterior unchanged. The independent fit can still favor the first predictor it updates. The mixture gives each explanation its own component.</span>
+<span data-lang="fr" lang="fr">À \(\rho=1\), permuter les deux prédicteurs laisse la loi a posteriori inchangée. La loi produit peut tout de même privilégier le premier prédicteur mis à jour. Le mélange réserve une composante à chaque explication.</span>
+<span data-lang="zh" lang="zh">当 \(\rho=1\) 时，交换两个变量不会改变后验分布。独立近似仍可能偏向先更新的变量。混合近似则分别用一个分量刻画每种解释。</span>
+</p>
+<details>
+<summary>
+<span data-lang="en" lang="en">Joint probabilities and approximation errors</span>
+<span data-lang="fr" lang="fr">Probabilités conjointes et erreurs d’approximation</span>
+<span data-lang="zh" lang="zh">联合入选概率与近似误差</span>
+</summary>
+<div class="bc-table-wrap"><table id="bc-values"><thead><tr>
+<th scope="col"><span data-lang="en" lang="en">Method</span>
+<span data-lang="fr" lang="fr">Méthode</span>
+<span data-lang="zh" lang="zh">方法</span></th>
+<th scope="col"><span data-lang="en" lang="en">Only X₁</span>
+<span data-lang="fr" lang="fr">X₁ seul</span>
+<span data-lang="zh" lang="zh">仅 X₁</span></th>
+<th scope="col"><span data-lang="en" lang="en">Only X₂</span>
+<span data-lang="fr" lang="fr">X₂ seul</span>
+<span data-lang="zh" lang="zh">仅 X₂</span></th>
+<th scope="col"><span data-lang="en" lang="en">Both</span>
+<span data-lang="fr" lang="fr">Les deux</span>
+<span data-lang="zh" lang="zh">两者</span></th>
+<th scope="col"><span data-lang="en" lang="en">Neither</span>
+<span data-lang="fr" lang="fr">Aucun</span>
+<span data-lang="zh" lang="zh">都不选</span></th>
+<th scope="col">TV</th></tr></thead><tbody></tbody></table></div>
+<p>
+<span data-lang="en" lang="en">Each column refers to the first two predictors, regardless of which other predictors enter. For their joint law \(\pi_{12}\) and an approximation \(q_{12}\),</span>
+<span data-lang="fr" lang="fr">Les probabilités concernent les deux premiers prédicteurs, quels que soient les autres prédicteurs retenus. Pour leur loi jointe \(\pi_{12}\) et une approximation \(q_{12}\),</span>
+<span data-lang="zh" lang="zh">各列只考察前两个变量，其余变量可任意入选。记两者的联合后验为 \(\pi_{12}\)，近似分布为 \(q_{12}\)，则</span>
+</p>
+<div class="bc-equation">\[d_{\mathrm{TV}}(q_{12},\pi_{12})=\tfrac12\sum_{a,b\in\{0,1\}}\big|q_{12}(a,b)-\pi_{12}(a,b)\big|.\]</div>
+</details>
+</div>
+<noscript>
+<p>
+<span data-lang="en" lang="en">Enable JavaScript to run the experiment and the challenge.</span>
+<span data-lang="fr" lang="fr">Activez JavaScript pour lancer l’expérience et le défi.</span>
+<span data-lang="zh" lang="zh">请启用 JavaScript 以运行实验并参与挑战。</span>
+</p>
+</noscript>
+<details>
+<summary>
+<span data-lang="en" lang="en">How the experiment works</span>
+<span data-lang="fr" lang="fr">Calculs de l’expérience</span>
+<span data-lang="zh" lang="zh">实验的计算方法</span>
+</summary>
+<p>
+<span data-lang="en" lang="en">The design has independent Gaussian rows with standard normal marginals. Only the first two columns can be correlated. Each predictor enters independently with prior probability \(0.2\). Active coefficients have independent \(\mathcal N(0,1)\) priors. The remaining coefficients equal zero.</span>
+<span data-lang="fr" lang="fr">Les lignes du plan sont des vecteurs gaussiens indépendants de marges centrées réduites. Seules les deux premières colonnes peuvent être corrélées. A priori, chaque prédicteur entre indépendamment avec probabilité \(0{,}2\). Les coefficients actifs suivent des lois \(\mathcal N(0,1)\) indépendantes et les autres sont nuls.</span>
+<span data-lang="zh" lang="zh">设计矩阵各行独立服从多元正态分布，边际均为标准正态，仅前两列允许相关。先验下各变量以概率 \(0.2\) 独立入选，活跃系数独立服从 \(\mathcal N(0,1)\)，其余系数为零。</span>
+</p>
+<p>
+<span data-lang="en" lang="en"><strong>Exact posterior.</strong> Let \(S=\{j:\gamma_j=1\}\), \(A=I+X_S^\top X_S\) and \(h=X_S^\top y\). Integrating out the active coefficients gives the model weights</span>
+<span data-lang="fr" lang="fr"><strong>Loi exacte.</strong> Posons \(S=\{j:\gamma_j=1\}\), \(A=I+X_S^\top X_S\) et \(h=X_S^\top y\). En intégrant les coefficients actifs, on obtient les poids</span>
+<span data-lang="zh" lang="zh"><strong>精确后验。</strong> 令 \(S=\{j:\gamma_j=1\}\)，\(A=I+X_S^\top X_S\)，\(h=X_S^\top y\)。对活跃系数积分后，模型权重为</span>
+</p>
+<div class="bc-equation">\[w(S)=4^{-|S|}|A|^{-1/2}\exp\!\left(\tfrac12 h^\top A^{-1}h\right).\]</div>
+<p>
+<span data-lang="en" lang="en"><strong>Variational fits.</strong> Normalize \(w\) over all \(2^p\) supports to obtain \(\pi\). The independent fit updates each Bernoulli probability in order, starting with the first predictor, to reduce \(\mathrm{KL}(q\Vert\pi)\). The mixture fits two products, fixing \(\gamma_1\) at 0 and 1 in turn. Their weights are proportional to \(\exp\{\mathbb E_q[\log w-\log q]\}\) for each component \(q\). Both fits compute expectations by enumeration.</span>
+<span data-lang="fr" lang="fr"><strong>Approximations variationnelles.</strong> On normalise \(w\) sur les \(2^p\) supports pour obtenir \(\pi\). La loi produit ajuste une probabilité de Bernoulli à la fois pour réduire \(\mathrm{KL}(q\Vert\pi)\). Le mélange ajuste deux lois produits en fixant \(\gamma_1\) à 0 puis à 1. Le poids de chaque composante \(q\) est proportionnel à \(\exp\{\mathbb E_q[\log w-\log q]\}\). Les deux méthodes calculent les espérances par énumération.</span>
+<span data-lang="zh" lang="zh"><strong>变分近似。</strong> 将全部 \(2^p\) 个支撑集上的权重归一化得到 \(\pi\)。独立近似逐个更新伯努利概率以降低 \(\mathrm{KL}(q\Vert\pi)\)。混合近似分别固定 \(\gamma_1=0\) 和 \(\gamma_1=1\)，拟合两个乘积分布。各分量 \(q\) 的权重正比于 \(\exp\{\mathbb E_q[\log w-\log q]\}\)。两种近似均通过枚举计算期望。</span>
+</p>
+<p>
+<span data-lang="en" lang="en"><strong>Stratified sampling.</strong> Each of the four settings of \((\gamma_1,\gamma_2)\) receives \(B/4\) draws. Half use the prior for the remaining predictors. Weighted inclusion rates from this pilot, shrunk 10% toward the prior, define a product proposal for the second half. Each draw is weighted by \(w(S)\) divided by its proposal probability. The browser uses simplified examples of the research methods below.</span>
+<span data-lang="fr" lang="fr"><strong>Échantillonnage stratifié.</strong> Chacune des quatre configurations de \((\gamma_1,\gamma_2)\) reçoit \(B/4\) tirages. Pour les autres prédicteurs, la première moitié suit la loi a priori. Les fréquences d’inclusion pondérées, ramenées de 10 % vers l’a priori, définissent une proposition produit pour la seconde moitié. Chaque tirage reçoit un poids égal à \(w(S)\) divisé par sa probabilité de proposition. Ces exemples illustrent sous forme simplifiée les méthodes ci-dessous.</span>
+<span data-lang="zh" lang="zh"><strong>分层采样。</strong> 为 \((\gamma_1,\gamma_2)\) 的四种取值各分配 \(B/4\) 次采样。其余变量在前一半从先验抽取，将加权入选频率向先验概率收缩 10% 后得到后一半使用的乘积提议分布。每次采样的权重等于 \(w(S)\) 除以对应的提议概率。以上实验是下文研究方法的简化示例。</span>
+</p>
+</details>
+</section>
+<section class="rg-study" id="computing-alternatives">
+<h2>
+<span data-lang="en" lang="en">Three questions about the posterior</span>
+<span data-lang="fr" lang="fr">Trois questions sur la loi a posteriori</span>
+<span data-lang="zh" lang="zh">关于后验分布的三个问题</span>
+</h2>
+<div class="bc-trio bc-methods">
+<section>
+<h3>
+<span data-lang="en" lang="en">How can we approximate it?</span>
+<span data-lang="fr" lang="fr">Comment l’approcher ?</span>
+<span data-lang="zh" lang="zh">如何近似后验分布？</span>
+</h3>
+<svg class="bc-sketch" viewBox="0 0 274 94" aria-hidden="true" focusable="false">
+<path d="M16 82H258" stroke="#a7b4bc" fill="none"/>
+<polyline points="16,81.3 18,81.1 20,80.9 22,80.6 24,80.3 26,79.9 28,79.5 30,79.0 32,78.3 34,77.6 36,76.8 38,75.8 40,74.7 42,73.5 44,72.1 46,70.5 48,68.8 50,67.0 52,64.9 54,62.7 56,60.3 58,57.8 60,55.2 62,52.5 64,49.6 66,46.7 68,43.8 70,40.9 72,38.0 74,35.1 76,32.4 78,29.9 80,27.5 82,25.4 84,23.5 86,21.9 88,20.7 90,19.7 92,19.2 94,19.0 96,19.2 98,19.7 100,20.7 102,21.9 104,23.5 106,25.4 108,27.5 110,29.9 112,32.4 114,35.1 116,38.0 118,40.9 120,43.8 122,46.7 124,49.6 126,52.5 128,55.2 130,57.8 132,60.3 134,62.7 136,64.9 138,67.0 140,68.8 142,70.5 144,72.1 146,73.5 148,74.7 150,75.8 152,76.8 154,77.6 156,78.3 158,79.0 160,79.5 162,79.9 164,80.3 166,80.6 168,80.9 170,81.1 172,81.3 174,81.4 176,81.6 178,81.7 180,81.7 182,81.8 184,81.8 186,81.9 188,81.9 190,81.9 192,81.9 194,82.0 196,82.0 198,82.0 200,82.0 202,82.0 204,82.0 206,82.0 208,82.0 210,82.0 212,82.0 214,82.0 216,82.0 218,82.0 220,82.0 222,82.0 224,82.0 226,82.0 228,82.0 230,82.0 232,82.0 234,82.0 236,82.0 238,82.0 240,82.0 242,82.0 244,82.0 246,82.0 248,82.0 250,82.0 252,82.0 254,82.0 256,82.0 258,82.0" fill="none" stroke="#204e78" stroke-width="1.6"/>
+<polyline points="16,82.0 18,82.0 20,82.0 22,82.0 24,82.0 26,82.0 28,82.0 30,82.0 32,82.0 34,82.0 36,82.0 38,82.0 40,82.0 42,82.0 44,82.0 46,82.0 48,82.0 50,82.0 52,82.0 54,82.0 56,82.0 58,82.0 60,82.0 62,82.0 64,82.0 66,81.9 68,81.9 70,81.9 72,81.9 74,81.8 76,81.8 78,81.8 80,81.7 82,81.6 84,81.5 86,81.4 88,81.3 90,81.2 92,81.0 94,80.8 96,80.5 98,80.2 100,79.9 102,79.5 104,79.0 106,78.5 108,77.9 110,77.2 112,76.4 114,75.6 116,74.6 118,73.6 120,72.4 122,71.1 124,69.8 126,68.3 128,66.7 130,65.0 132,63.2 134,61.4 136,59.4 138,57.4 140,55.3 142,53.2 144,51.1 146,48.9 148,46.8 150,44.8 152,42.8 154,40.9 156,39.1 158,37.4 160,35.9 162,34.5 164,33.4 166,32.5 168,31.8 170,31.3 172,31.0 174,31.0 176,31.3 178,31.8 180,32.5 182,33.4 184,34.5 186,35.9 188,37.4 190,39.1 192,40.9 194,42.8 196,44.8 198,46.8 200,48.9 202,51.1 204,53.2 206,55.3 208,57.4 210,59.4 212,61.4 214,63.2 216,65.0 218,66.7 220,68.3 222,69.8 224,71.1 226,72.4 228,73.6 230,74.6 232,75.6 234,76.4 236,77.2 238,77.9 240,78.5 242,79.0 244,79.5 246,79.9 248,80.2 250,80.5 252,80.8 254,81.0 256,81.2 258,81.3" fill="none" stroke="#84324a" stroke-width="1.6"/>
+<polyline points="16,81.3 18,81.1 20,80.9 22,80.6 24,80.3 26,79.9 28,79.5 30,79.0 32,78.3 34,77.6 36,76.8 38,75.8 40,74.7 42,73.5 44,72.1 46,70.5 48,68.8 50,66.9 52,64.9 54,62.7 56,60.3 58,57.8 60,55.2 62,52.4 64,49.6 66,46.7 68,43.7 70,40.8 72,37.8 74,35.0 76,32.2 78,29.6 80,27.2 82,25.0 84,23.0 86,21.3 88,20.0 90,18.9 92,18.2 94,17.8 96,17.7 98,17.9 100,18.5 102,19.4 104,20.5 106,21.8 108,23.4 110,25.1 112,26.8 114,28.7 116,30.6 118,32.4 120,34.2 122,35.9 124,37.4 126,38.7 128,39.9 130,40.9 132,41.6 134,42.1 136,42.3 138,42.3 140,42.1 142,41.7 144,41.2 146,40.4 148,39.5 150,38.6 152,37.5 154,36.5 156,35.4 158,34.3 160,33.4 162,32.5 164,31.7 166,31.1 168,30.7 170,30.4 172,30.3 174,30.5 176,30.8 178,31.4 180,32.2 182,33.2 184,34.4 186,35.8 188,37.3 190,39.0 192,40.8 194,42.7 196,44.7 198,46.8 200,48.9 202,51.1 204,53.2 206,55.3 208,57.4 210,59.4 212,61.4 214,63.2 216,65.0 218,66.7 220,68.3 222,69.8 224,71.1 226,72.4 228,73.6 230,74.6 232,75.6 234,76.4 236,77.2 238,77.9 240,78.5 242,79.0 244,79.5 246,79.9 248,80.2 250,80.5 252,80.8 254,81.0 256,81.2 258,81.3" fill="none" stroke="#15624f" stroke-width="2.1" stroke-dasharray="4 3"/>
+</svg>
+<div class="bc-equation">\[q(\gamma)=\sum_{k=1}^{K}\omega_k\prod_{j=1}^{p}q_{kj}(\gamma_j)\]</div>
+<p>
+<span data-lang="en" lang="en"><strong>Adaptive mixture variational inference (AMVI).</strong> One component may favor \(X_1\), another \(X_2\). Mixing them allows dependence even when the indicators are independent within each component. We grow and refine the mixture by minimizing reverse KL divergence on the indicators and active coefficients.</span>
+<span data-lang="fr" lang="fr"><strong>Inférence variationnelle par mélanges adaptatifs (AMVI).</strong> Une composante peut privilégier \(X_1\), une autre \(X_2\). Le mélange crée une dépendance malgré l’indépendance des indicatrices dans chaque composante. Nous enrichissons et affinons le mélange en minimisant la divergence KL inverse sur les indicatrices et les coefficients actifs.</span>
+<span data-lang="zh" lang="zh"><strong>自适应混合变分推断（AMVI）。</strong> 一个分量可以偏向 \(X_1\)，另一个偏向 \(X_2\)。即使每个分量内的入选指标相互独立，混合后也能产生依赖关系。我们通过最小化入选指标和活跃系数上的反向 KL 散度，逐步增加并优化混合分量。</span>
+</p>
+<p class="bc-source"><a href="https://arxiv.org/abs/2609.38656"><span data-lang="en" lang="en">Preprint</span>
+<span data-lang="fr" lang="fr">Prépublication</span>
+<span data-lang="zh" lang="zh">预印本</span></a></p>
+</section>
+<section>
+<h3>
+<span data-lang="en" lang="en">How likely is a joint event?</span>
+<span data-lang="fr" lang="fr">Quelle probabilité conjointe ?</span>
+<span data-lang="zh" lang="zh">如何估计联合事件的概率？</span>
+</h3>
+<svg class="bc-sketch" viewBox="0 0 274 94" aria-hidden="true" focusable="false">
+<text x="33" y="20" font-size="13" fill="#324355">00</text><path d="M59 16H244" stroke="#dce2e5"/>
+<circle cx="68" cy="16" r="1.8" fill="#738391"/>
+<circle cx="92" cy="16" r="2.4" fill="#738391"/>
+<circle cx="116" cy="16" r="1.7" fill="#738391"/>
+<circle cx="140" cy="16" r="2" fill="#738391"/>
+<circle cx="164" cy="16" r="2.8" fill="#738391"/>
+<circle cx="188" cy="16" r="2.5" fill="#738391"/>
+<circle cx="212" cy="16" r="1.7" fill="#738391"/>
+<circle cx="236" cy="16" r="2" fill="#738391"/>
+<text x="33" y="41" font-size="13" fill="#324355">10</text><path d="M59 37H244" stroke="#dce2e5"/>
+<circle cx="68" cy="37" r="5" fill="#204e78"/>
+<circle cx="92" cy="37" r="7" fill="#204e78"/>
+<circle cx="116" cy="37" r="3" fill="#204e78"/>
+<circle cx="140" cy="37" r="4" fill="#204e78"/>
+<circle cx="164" cy="37" r="5" fill="#204e78"/>
+<circle cx="188" cy="37" r="5" fill="#204e78"/>
+<circle cx="212" cy="37" r="6" fill="#204e78"/>
+<circle cx="236" cy="37" r="4" fill="#204e78"/>
+<text x="33" y="62" font-size="13" fill="#324355">01</text><path d="M59 58H244" stroke="#dce2e5"/>
+<circle cx="68" cy="58" r="3" fill="#84324a"/>
+<circle cx="92" cy="58" r="6" fill="#84324a"/>
+<circle cx="116" cy="58" r="4" fill="#84324a"/>
+<circle cx="140" cy="58" r="5" fill="#84324a"/>
+<circle cx="164" cy="58" r="7" fill="#84324a"/>
+<circle cx="188" cy="58" r="4" fill="#84324a"/>
+<circle cx="212" cy="58" r="5" fill="#84324a"/>
+<circle cx="236" cy="58" r="6" fill="#84324a"/>
+<text x="33" y="83" font-size="13" fill="#324355">11</text><path d="M59 79H244" stroke="#dce2e5"/>
+<circle cx="68" cy="79" r="2" fill="#15624f"/>
+<circle cx="92" cy="79" r="3" fill="#15624f"/>
+<circle cx="116" cy="79" r="2" fill="#15624f"/>
+<circle cx="140" cy="79" r="3" fill="#15624f"/>
+<circle cx="164" cy="79" r="2.4" fill="#15624f"/>
+<circle cx="188" cy="79" r="3" fill="#15624f"/>
+<circle cx="212" cy="79" r="4" fill="#15624f"/>
+<circle cx="236" cy="79" r="2" fill="#15624f"/>
+</svg>
+<div class="bc-equation">\[\widehat\pi(E)=\sum_{i=1}^{B}\bar w_i\,\mathbf 1\{\gamma^{(i)}\in E\}\]</div>
+<p>
+<span data-lang="en" lang="en"><strong>Adaptive blockwise importance sampling (ABIS).</strong> To estimate the probability of an event \(E\), such as selecting exactly one member of a group, we learn a proposal and stratify draws by joint inclusion patterns within blocks. The normalized importance weights \(\bar w_i\) correct for the sampling probabilities.</span>
+<span data-lang="fr" lang="fr"><strong>Échantillonnage préférentiel adaptatif par blocs (ABIS).</strong> Pour estimer la probabilité d’un événement \(E\), comme retenir un seul membre d’un groupe, nous apprenons une loi de proposition et stratifions les tirages selon les configurations d’inclusion dans chaque bloc. Les poids normalisés \(\bar w_i\) corrigent les probabilités de tirage.</span>
+<span data-lang="zh" lang="zh"><strong>自适应分块重要性采样（ABIS）。</strong> 为估计事件 \(E\) 的概率，例如某组中恰好一个变量入选，我们学习提议分布，并按块内的联合入选模式分层采样。归一化重要性权重 \(\bar w_i\) 用于校正采样概率。</span>
+</p>
+<p class="bc-source">
+<span data-lang="en" lang="en">Work in progress</span>
+<span data-lang="fr" lang="fr">Travail en cours</span>
+<span data-lang="zh" lang="zh">研究进行中</span>
+</p>
+</section>
+<section id="reporting-model-uncertainty">
+<h3>
+<span data-lang="en" lang="en">What can we report?</span>
+<span data-lang="fr" lang="fr">Que peut-on rapporter ?</span>
+<span data-lang="zh" lang="zh">如何概括后验不确定性？</span>
+</h3>
+<svg class="bc-sketch" viewBox="0 0 274 94" aria-hidden="true" focusable="false">
+<circle cx="47" cy="18" r="2.2" fill="#bdc6ca"/>
+<circle cx="67" cy="18" r="3.6" fill="#204e78"/>
+<circle cx="87" cy="18" r="3.6" fill="#204e78"/>
+<circle cx="107" cy="18" r="3.6" fill="#204e78"/>
+<circle cx="127" cy="18" r="2.2" fill="#bdc6ca"/>
+<circle cx="147" cy="18" r="2.2" fill="#bdc6ca"/>
+<circle cx="167" cy="18" r="2.2" fill="#bdc6ca"/>
+<circle cx="187" cy="18" r="2.2" fill="#bdc6ca"/>
+<circle cx="207" cy="18" r="2.2" fill="#bdc6ca"/>
+<circle cx="227" cy="18" r="2.2" fill="#bdc6ca"/>
+<circle cx="47" cy="37" r="2.2" fill="#bdc6ca"/>
+<circle cx="67" cy="37" r="3.6" fill="#204e78"/>
+<circle cx="87" cy="37" r="3.6" fill="#204e78"/>
+<circle cx="107" cy="37" r="3.6" fill="#204e78"/>
+<circle cx="127" cy="37" r="2.2" fill="#bdc6ca"/>
+<circle cx="147" cy="37" r="2.2" fill="#bdc6ca"/>
+<circle cx="167" cy="37" r="2.2" fill="#bdc6ca"/>
+<circle cx="187" cy="37" r="2.2" fill="#bdc6ca"/>
+<circle cx="207" cy="37" r="2.2" fill="#bdc6ca"/>
+<circle cx="227" cy="37" r="2.2" fill="#bdc6ca"/>
+<circle cx="47" cy="56" r="2.2" fill="#bdc6ca"/>
+<circle cx="67" cy="56" r="3.6" fill="#204e78"/>
+<circle cx="87" cy="56" r="3.6" fill="#204e78"/>
+<circle cx="107" cy="56" r="3.6" fill="#204e78"/>
+<circle cx="127" cy="56" r="2.2" fill="#bdc6ca"/>
+<circle cx="147" cy="56" r="2.2" fill="#bdc6ca"/>
+<circle cx="167" cy="56" r="3.6" fill="#84324a"/>
+<circle cx="187" cy="56" r="3.6" fill="#84324a"/>
+<circle cx="207" cy="56" r="3.6" fill="#84324a"/>
+<circle cx="227" cy="56" r="2.2" fill="#bdc6ca"/>
+<circle cx="47" cy="75" r="2.2" fill="#bdc6ca"/>
+<circle cx="67" cy="75" r="2.2" fill="#bdc6ca"/>
+<circle cx="87" cy="75" r="2.2" fill="#bdc6ca"/>
+<circle cx="107" cy="75" r="2.2" fill="#bdc6ca"/>
+<circle cx="127" cy="75" r="2.2" fill="#bdc6ca"/>
+<circle cx="147" cy="75" r="2.2" fill="#bdc6ca"/>
+<circle cx="167" cy="75" r="3.6" fill="#84324a"/>
+<circle cx="187" cy="75" r="3.6" fill="#84324a"/>
+<circle cx="207" cy="75" r="3.6" fill="#84324a"/>
+<circle cx="227" cy="75" r="2.2" fill="#bdc6ca"/>
+<rect x="57" y="8" width="60" height="58" rx="5" stroke="#204e78" stroke-width="1.6" fill="none"/><rect x="157" y="46" width="60" height="39" rx="5" stroke="#84324a" stroke-width="1.6" fill="none"/>
+</svg>
+<div class="bc-equation">\[\min_{\mathcal C}\,c(\mathcal C)\quad\text{s.t.}\quad \pi(U_{\mathcal C})\ge 1-\epsilon\]</div>
+<p>
+<span data-lang="en" lang="en"><strong>Adaptive regional selection (ARS).</strong> A region groups models that share a pattern. We minimize the complexity \(c(\mathcal C)\) of a collection of regions whose union \(U_{\mathcal C}\) retains at least \(1-\epsilon\) posterior mass. Bounds on regional mass let us assess coverage and how much simpler the summary could be.</span>
+<span data-lang="fr" lang="fr"><strong>Sélection adaptative de régions (ARS).</strong> Une région regroupe les modèles ayant un motif commun. Nous minimisons la complexité \(c(\mathcal C)\) d’une collection de régions dont l’union \(U_{\mathcal C}\) retient au moins \(1-\epsilon\) de la masse a posteriori. Des bornes sur la masse des régions permettent d’évaluer la couverture et le gain de simplicité encore possible.</span>
+<span data-lang="zh" lang="zh"><strong>自适应区域选择（ARS）。</strong> 一个区域包含具有相同模式的模型。我们要求区域并集 \(U_{\mathcal C}\) 覆盖至少 \(1-\epsilon\) 的后验概率，在此约束下最小化区域集合的复杂度 \(c(\mathcal C)\)。区域概率的上下界可用于评估覆盖程度以及还有多少简化空间。</span>
+</p>
+<p class="bc-source"><a href="https://arxiv.org/abs/2606.21080"><span data-lang="en" lang="en">Preprint</span>
+<span data-lang="fr" lang="fr">Prépublication</span>
+<span data-lang="zh" lang="zh">预印本</span></a> · <a href="https://github.com/lihanqing1997/regional-summaries-of-bayesian-model-uncertainty"><span data-lang="en" lang="en">Code</span>
+<span data-lang="fr" lang="fr">Code</span>
+<span data-lang="zh" lang="zh">代码</span></a></p>
+</section>
+</div>
+</section>
+<section class="rg-study" id="tecator">
+<h2>
+<span data-lang="en" lang="en">Which spectral channels matter?</span>
+<span data-lang="fr" lang="fr">Quels canaux spectraux retenir ?</span>
+<span data-lang="zh" lang="zh">哪些光谱通道重要？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">In the Tecator study, we predict the fat content of meat from near-infrared absorbance measured with the Tecator Infratec Food and Feed Analyzer. We use 16 of the 100 channels and group them by wavelength.</span>
+<span data-lang="fr" lang="fr">Dans l’étude Tecator, nous prédisons la teneur en matières grasses de la viande à partir de l’absorbance dans le proche infrarouge mesurée par le Tecator Infratec Food and Feed Analyzer. Nous retenons 16 des 100 canaux et les regroupons par longueur d’onde.</span>
+<span data-lang="zh" lang="zh">在 Tecator 研究中，我们用 Tecator Infratec Food and Feed Analyzer 测得的近红外吸光度来预测肉类的脂肪含量。从 100 个通道中选取 16 个，按波长分为四组。</span>
+</p>
+<p>
+<span data-lang="en" lang="en">In group C, channel 54 has the highest inclusion probability at <strong>72.07%</strong>. The probability of selecting at least one channel in the group is <strong>99.49%</strong>. The group is almost certainly represented, even though its strongest individual channel is excluded with probability 27.93%.</span>
+<span data-lang="fr" lang="fr">Dans le groupe C, le canal 54 a la plus forte probabilité d’inclusion, soit <strong>72,07 %</strong>. La probabilité de retenir au moins un canal de ce groupe atteint <strong>99,49 %</strong>. Le groupe est presque certainement représenté, même si le canal 54 est exclu avec une probabilité de 27,93 %.</span>
+<span data-lang="zh" lang="zh">C 组中入选概率最高的是通道 54，概率为 <strong>72.07%</strong>。而该组至少一个通道入选的概率达到 <strong>99.49%</strong>。虽然通道 54 仍有 27.93% 的概率不入选，但几乎可以确定该组至少有一个通道入选。</span>
+</p>
+<figure class="bc-spectrum">
+<div class="bc-bands">
+<div class="bc-band group-A"><h3><span data-lang="en" lang="en">Group A</span>
+<span data-lang="fr" lang="fr">Groupe A</span>
+<span data-lang="zh" lang="zh">A 组</span> <span>&gt;99.99%</span></h3>
+<svg viewBox="0 0 225 132" role="img" aria-label="1 12.66% · 8 78.11% · 14 93.73% · 21 38.70%">
+<path d="M3 105.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 65.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 25.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M30 105V94.88" stroke="currentColor" stroke-width="2.3"/><circle cx="30" cy="94.88" r="4" fill="currentColor"/><text x="30" y="85.88" text-anchor="middle">12.66%</text><text x="30" y="124" text-anchor="middle">1</text>
+<path d="M85 105V42.51" stroke="currentColor" stroke-width="2.3"/><circle cx="85" cy="42.51" r="4" fill="currentColor"/><text x="85" y="33.51" text-anchor="middle">78.11%</text><text x="85" y="124" text-anchor="middle">8</text>
+<path d="M140 105V30.01" stroke="currentColor" stroke-width="2.3"/><circle cx="140" cy="30.01" r="4" fill="currentColor"/><text x="140" y="21.01" text-anchor="middle">93.73%</text><text x="140" y="124" text-anchor="middle">14</text>
+<path d="M195 105V74.04" stroke="currentColor" stroke-width="2.3"/><circle cx="195" cy="74.04" r="4" fill="currentColor"/><text x="195" y="65.04" text-anchor="middle">38.70%</text><text x="195" y="124" text-anchor="middle">21</text>
+</svg></div>
+<div class="bc-band group-B"><h3><span data-lang="en" lang="en">Group B</span>
+<span data-lang="fr" lang="fr">Groupe B</span>
+<span data-lang="zh" lang="zh">B 组</span> <span>&gt;99.99%</span></h3>
+<svg viewBox="0 0 225 132" role="img" aria-label="27 12.39% · 34 85.38% · 41 &gt;99.99% · 47 10.21%">
+<path d="M3 105.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 65.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 25.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M30 105V95.09" stroke="currentColor" stroke-width="2.3"/><circle cx="30" cy="95.09" r="4" fill="currentColor"/><text x="30" y="86.09" text-anchor="middle">12.39%</text><text x="30" y="124" text-anchor="middle">27</text>
+<path d="M85 105V36.70" stroke="currentColor" stroke-width="2.3"/><circle cx="85" cy="36.70" r="4" fill="currentColor"/><text x="85" y="27.70" text-anchor="middle">85.38%</text><text x="85" y="124" text-anchor="middle">34</text>
+<path d="M140 105V25.00" stroke="currentColor" stroke-width="2.3"/><circle cx="140" cy="25.00" r="4" fill="currentColor"/><text x="140" y="16.00" text-anchor="middle">&gt;99.99%</text><text x="140" y="124" text-anchor="middle">41</text>
+<path d="M195 105V96.83" stroke="currentColor" stroke-width="2.3"/><circle cx="195" cy="96.83" r="4" fill="currentColor"/><text x="195" y="87.83" text-anchor="middle">10.21%</text><text x="195" y="124" text-anchor="middle">47</text>
+</svg></div>
+<div class="bc-band group-C"><h3><span data-lang="en" lang="en">Group C</span>
+<span data-lang="fr" lang="fr">Groupe C</span>
+<span data-lang="zh" lang="zh">C 组</span> <span>99.49%</span></h3>
+<svg viewBox="0 0 225 132" role="img" aria-label="54 72.07% · 60 20.98% · 67 15.98% · 74 11.07%">
+<path d="M3 105.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 65.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 25.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M30 105V47.35" stroke="currentColor" stroke-width="2.3"/><circle cx="30" cy="47.35" r="4" fill="currentColor"/><text x="30" y="38.35" text-anchor="middle">72.07%</text><text x="30" y="124" text-anchor="middle">54</text>
+<path d="M85 105V88.22" stroke="currentColor" stroke-width="2.3"/><circle cx="85" cy="88.22" r="4" fill="currentColor"/><text x="85" y="79.22" text-anchor="middle">20.98%</text><text x="85" y="124" text-anchor="middle">60</text>
+<path d="M140 105V92.22" stroke="currentColor" stroke-width="2.3"/><circle cx="140" cy="92.22" r="4" fill="currentColor"/><text x="140" y="83.22" text-anchor="middle">15.98%</text><text x="140" y="124" text-anchor="middle">67</text>
+<path d="M195 105V96.15" stroke="currentColor" stroke-width="2.3"/><circle cx="195" cy="96.15" r="4" fill="currentColor"/><text x="195" y="87.15" text-anchor="middle">11.07%</text><text x="195" y="124" text-anchor="middle">74</text>
+</svg></div>
+<div class="bc-band group-D"><h3><span data-lang="en" lang="en">Group D</span>
+<span data-lang="fr" lang="fr">Groupe D</span>
+<span data-lang="zh" lang="zh">D 组</span> <span>31.99%</span></h3>
+<svg viewBox="0 0 225 132" role="img" aria-label="80 7.47% · 87 8.94% · 93 11.26% · 100 9.98%">
+<path d="M3 105.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 65.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 25.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M30 105V99.02" stroke="currentColor" stroke-width="2.3"/><circle cx="30" cy="99.02" r="4" fill="currentColor"/><text x="30" y="90.02" text-anchor="middle">7.47%</text><text x="30" y="124" text-anchor="middle">80</text>
+<path d="M85 105V97.85" stroke="currentColor" stroke-width="2.3"/><circle cx="85" cy="97.85" r="4" fill="currentColor"/><text x="85" y="88.85" text-anchor="middle">8.94%</text><text x="85" y="124" text-anchor="middle">87</text>
+<path d="M140 105V95.99" stroke="currentColor" stroke-width="2.3"/><circle cx="140" cy="95.99" r="4" fill="currentColor"/><text x="140" y="86.99" text-anchor="middle">11.26%</text><text x="140" y="124" text-anchor="middle">93</text>
+<path d="M195 105V97.02" stroke="currentColor" stroke-width="2.3"/><circle cx="195" cy="97.02" r="4" fill="currentColor"/><text x="195" y="88.02" text-anchor="middle">9.98%</text><text x="195" y="124" text-anchor="middle">100</text>
+</svg></div>
+</div>
+<figcaption>
+<span data-lang="en" lang="en">The headings give the probability that at least one channel enters. Each dot gives the marginal probability for the channel numbered below it. Both use the full posterior.</span>
+<span data-lang="fr" lang="fr">Les en-têtes indiquent la probabilité d’inclure au moins un canal. Chaque point indique la probabilité marginale du canal dont le numéro figure en dessous. Les deux proviennent de la loi a posteriori complète.</span>
+<span data-lang="zh" lang="zh">标题中的概率表示组内至少一个通道入选。每个圆点表示下方标注通道的边际入选概率。两者均根据完整后验分布计算。</span>
+</figcaption>
+</figure>
+<h3>
+<span data-lang="en" lang="en">Eight regions covering 15,235 models</span>
+<span data-lang="fr" lang="fr">Huit régions couvrant 15 235 modèles</span>
+<span data-lang="zh" lang="zh">八个区域涵盖 15,235 个模型</span>
+</h3>
+<p>
+<span data-lang="en" lang="en">For each group, record whether zero, one or at least two channels enter. In this fit, eight disjoint patterns cover <strong>91.01%</strong> of the posterior over \(2^{16}=65\,536\) models. Select a row to see how its model count is calculated.</span>
+<span data-lang="fr" lang="fr">Pour chaque groupe, on distingue zéro, un ou au moins deux canaux retenus. Ici, huit motifs disjoints couvrent <strong>91,01 %</strong> de la masse a posteriori sur \(2^{16}=65\,536\) modèles. Sélectionnez une ligne pour voir comment se calcule le nombre de modèles correspondants.</span>
+<span data-lang="zh" lang="zh">每组只记录入选通道数为零、一个或至少两个。在本次分析的 \(2^{16}=65\,536\) 个模型中，八个互不相交的模式覆盖了 <strong>91.01%</strong> 的后验概率。选择一行查看该模式包含的模型数如何计算。</span>
+</p>
+<div class="bc-lookup"><table id="bc-patterns">
+<caption class="bc-sr"><span data-lang="en" lang="en">Selected Tecator regions</span>
+<span data-lang="fr" lang="fr">Régions retenues pour Tecator</span>
+<span data-lang="zh" lang="zh">Tecator 入选区域</span></caption>
+<thead><tr>
+<th scope="col"><span data-lang="en" lang="en">Region</span>
+<span data-lang="fr" lang="fr">Région</span>
+<span data-lang="zh" lang="zh">区域</span></th>
+<th scope="col">A</th>
+<th scope="col">B</th>
+<th scope="col">C</th>
+<th scope="col">D</th>
+<th scope="col"><span data-lang="en" lang="en">Models</span>
+<span data-lang="fr" lang="fr">Modèles</span>
+<span data-lang="zh" lang="zh">模型数</span></th>
+<th scope="col"><span data-lang="en" lang="en">Probability</span>
+<span data-lang="fr" lang="fr">Probabilité</span>
+<span data-lang="zh" lang="zh">概率</span></th>
+</tr></thead>
+<tbody>
+<tr data-pattern="2210" data-models="484" data-prob="0.491374958791082"><th scope="row"><label><input type="radio" name="tecator-region" value="1" checked> 1</label></th>
+<td>2+</td><td>2+</td><td>1</td><td>0</td>
+<td>484</td><td><span class="bc-prob-bar" style="--mass:98.275%"></span>49.14%</td></tr>
+<tr data-pattern="2211" data-models="1936" data-prob="0.161849460073372"><th scope="row"><label><input type="radio" name="tecator-region" value="2"> 2</label></th>
+<td>2+</td><td>2+</td><td>1</td><td>1</td>
+<td>1,936</td><td><span class="bc-prob-bar" style="--mass:32.370%"></span>16.18%</td></tr>
+<tr data-pattern="2220" data-models="1331" data-prob="0.0969930394399045"><th scope="row"><label><input type="radio" name="tecator-region" value="3"> 3</label></th>
+<td>2+</td><td>2+</td><td>2+</td><td>0</td>
+<td>1,331</td><td><span class="bc-prob-bar" style="--mass:19.399%"></span>9.70%</td></tr>
+<tr data-pattern="2221" data-models="5324" data-prob="0.0522829691950709"><th scope="row"><label><input type="radio" name="tecator-region" value="4"> 4</label></th>
+<td>2+</td><td>2+</td><td>2+</td><td>1</td>
+<td>5,324</td><td><span class="bc-prob-bar" style="--mass:10.457%"></span>5.23%</td></tr>
+<tr data-pattern="2110" data-models="176" data-prob="0.0476908536484113"><th scope="row"><label><input type="radio" name="tecator-region" value="5"> 5</label></th>
+<td>2+</td><td>1</td><td>1</td><td>0</td>
+<td>176</td><td><span class="bc-prob-bar" style="--mass:9.538%"></span>4.77%</td></tr>
+<tr data-pattern="2212" data-models="5324" data-prob="0.029140471833156"><th scope="row"><label><input type="radio" name="tecator-region" value="6"> 6</label></th>
+<td>2+</td><td>2+</td><td>1</td><td>2+</td>
+<td>5,324</td><td><span class="bc-prob-bar" style="--mass:5.828%"></span>2.91%</td></tr>
+<tr data-pattern="1210" data-models="176" data-prob="0.0210218830389566"><th scope="row"><label><input type="radio" name="tecator-region" value="7"> 7</label></th>
+<td>1</td><td>2+</td><td>1</td><td>0</td>
+<td>176</td><td><span class="bc-prob-bar" style="--mass:4.204%"></span>2.10%</td></tr>
+<tr data-pattern="2120" data-models="484" data-prob="0.00977718876036536"><th scope="row"><label><input type="radio" name="tecator-region" value="8"> 8</label></th>
+<td>2+</td><td>1</td><td>2+</td><td>0</td>
+<td>484</td><td><span class="bc-prob-bar" style="--mass:1.955%"></span>0.98%</td></tr>
+</tbody>
+</table>
+<div id="bc-explanation" hidden>
+<div id="bc-selected" role="status"></div>
+<p>
+<span data-lang="en" lang="en">In a group of four, there is one way to select none, four ways to select one, and eleven ways to select two or more.</span>
+<span data-lang="fr" lang="fr">Dans un groupe de quatre, il y a une façon de ne rien retenir, quatre façons de retenir un canal et onze façons d’en retenir au moins deux.</span>
+<span data-lang="zh" lang="zh">一组含四个通道。一个也不选有一种方式，恰好选一个有四种方式，选两个及以上有十一种方式。</span>
+</p>
+</div></div>
+<p class="bc-source"><a href="https://github.com/lihanqing1997/regional-summaries-of-bayesian-model-uncertainty/tree/003645866cfd29bd64ffe48a880767e9b07bab51/results/tecator"><span data-lang="en" lang="en">Tecator results</span>
+<span data-lang="fr" lang="fr">Résultats Tecator</span>
+<span data-lang="zh" lang="zh">Tecator 分析结果</span></a> · \(\sigma=0.5,\ \epsilon=0.10\)</p>
+</section>
+<section class="rg-study">
+<h2>
+<span data-lang="en" lang="en">From predictors to attention heads</span>
+<span data-lang="fr" lang="fr">Des prédicteurs aux têtes d’attention</span>
+<span data-lang="zh" lang="zh">从预测变量到注意力头</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Two attention heads may perform similar functions. If removing either one has little effect, what happens when we remove both?</span>
+<span data-lang="fr" lang="fr">Deux têtes d’attention peuvent remplir des fonctions semblables. Si retirer l’une ou l’autre a peu d’effet, que se passe-t-il quand on retire les deux ?</span>
+<span data-lang="zh" lang="zh">两个注意力头可能承担相似的功能。如果单独移除其中任何一个都影响甚微，同时移除两个又会怎样？</span>
+</p>
+</section>
+{% assign prev_area = site.data.research_areas | where: "key", "high-dimensional-inference" | first %}
+{% assign next_area = site.data.research_areas | where: "key", "machine-learning" | first %}
+<footer class="rg-footer">
+<nav class="rg-neighbors" aria-label="Research">
+<p class="rg-previous"><a rel="prev" href="{{ prev_area.url | relative_url }}">← {% for lang in prev_area.title %}<span data-lang="{{ lang[0] }}" lang="{{ lang[0] }}">{{ lang[1] }}</span>{% endfor %}</a></p>
+<p class="rg-next"><a rel="next" href="{{ next_area.url | relative_url }}">{% for lang in next_area.title %}<span data-lang="{{ lang[0] }}" lang="{{ lang[0] }}">{{ lang[1] }}</span>{% endfor %} →</a></p>
+</nav>
+</footer>
 </article>
-<script defer src="/assets/research-gallery/experiments.js?v=f1a7e530"></script>
+<script type="module" src="/assets/research-gallery/computation.js?v=1"></script>
