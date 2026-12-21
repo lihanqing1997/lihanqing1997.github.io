@@ -1,35 +1,442 @@
 ---
 layout: default
 area_key: time-series-financial-econometrics
-breadcrumb_child_label_en: "Time Series and Financial Econometrics"
-breadcrumb_child_label_fr: "Séries temporelles et économétrie financière"
-breadcrumb_child_label_zh: "时间序列与金融计量经济学"
+research_parent_url: /research/time-series-financial-econometrics/
+research_parent_label_en: "Time Series and Financial Econometrics"
+research_parent_label_fr: "Séries temporelles et économétrie financière"
+research_parent_label_zh: "时间序列与金融计量经济学"
 ---
 <link rel="stylesheet" href="/assets/research-gallery/gallery.css?v=area-navigation">
-<article class="rg-area top-level-page">
-<div data-lang="en" lang="en">
-<h2>What survives when you shuffle the days?</h2>
-<p>Two sequences can have exactly the same histogram, mean and variance while describing very different experiences over time. In one sequence, large daily moves arrive together. In a random reordering, yesterday’s large move usually tells you much less about the size of today’s.</p><p>My work uses empirical likelihood to test for residual serial correlation in models with changing volatility, including autoregressive and factor models. The distinction matters because changing volatility can affect the calibration of a test even when successive signed errors are uncorrelated.</p></div>
-<div data-lang="fr" lang="fr">
-<h2>Que reste-t-il quand on mélange les jours ?</h2>
-<p>Deux séries peuvent avoir le même histogramme, la même moyenne et la même variance tout en évoluant très différemment. Dans l’une, les fortes variations arrivent par grappes. Après mélange, une forte variation la veille renseigne généralement beaucoup moins sur l’ampleur de celle du jour.</p><p>J’utilise la vraisemblance empirique pour tester la corrélation sérielle des résidus de modèles autorégressifs ou factoriels à volatilité variable. Les variations de volatilité peuvent modifier l’étalonnage d’un test même lorsque les erreurs signées successives sont non corrélées.</p></div>
-<div data-lang="zh" lang="zh">
-<h2>打乱日期以后，还能看出什么？</h2>
-<p>两个序列的直方图、均值和方差可以完全相同，但随时间的表现截然不同。原序列中，大幅波动可能成群出现。随机打乱以后，昨天的大幅变动通常很难再提示今天的波动大小。</p><p>我的研究利用经验似然检验波动率变化时自回归模型与因子模型中的残差序列相关。即使相邻的带符号误差不相关，波动率的变化也可能影响检验的实际显著性水平。</p></div>
-<section class="rg-experiment">
-<div class="rg-instructions">
-<h3><span data-lang="en" lang="en">Spot the original sequence</span><span data-lang="fr" lang="fr">Retrouver la série d’origine</span><span data-lang="zh" lang="zh">辨认原始序列</span></h3><p><span data-lang="en" lang="en">One strip shows 96 simulated daily returns in their original order. The other contains exactly the same values, shuffled. Pick the original, then compare the lag-one correlations of squared returns. Both strips use the same scale.</span><span data-lang="fr" lang="fr">Une courbe présente 96 rendements journaliers simulés dans leur ordre d’origine. L’autre reprend exactement les mêmes valeurs mélangées. Choisissez la série d’origine, puis comparez les corrélations au retard un des rendements au carré. Les deux échelles sont identiques.</span><span data-lang="zh" lang="zh">两条曲线中，一条按原始顺序展示 96 个模拟日收益率，另一条将完全相同的数值随机打乱。两条曲线使用相同的尺度。选出原序列，再比较收益率平方的一阶相关系数。</span></p>
-</div><div class="rg-instrument">
-<div data-research-experiment="time"></div>
-<p class="rg-result" role="status" aria-live="polite" aria-atomic="true"></p>
-<noscript><p><span data-lang="en" lang="en">Enable JavaScript to try the experiment.</span><span data-lang="fr" lang="fr">Activez JavaScript pour essayer l’expérience.</span><span data-lang="zh" lang="zh">请启用 JavaScript 以体验互动实验。</span></p></noscript>
-</div></section>
-<section class="rg-reading">
-<h3><span data-lang="en" lang="en">Why look at squared returns?</span><span data-lang="fr" lang="fr">Pourquoi utiliser les rendements au carré ?</span><span data-lang="zh" lang="zh">为什么要看收益率的平方？</span></h3><p><span data-lang="en" lang="en">A jump of +3% followed by a fall of −3% produces a negative product of signed returns, although both days were turbulent. Squaring removes the direction and keeps the size. Correlation between successive squared returns is one descriptive clue to volatility clustering. It is a different quantity from the serial correlation of signed residuals tested in my work.</span><span data-lang="fr" lang="fr">Une hausse de 3 % suivie d’une baisse de 3 % donne un produit négatif, alors que les deux journées ont été agitées. Le carré conserve l’amplitude et efface le signe. La corrélation entre carrés successifs renseigne sur le regroupement des fortes fluctuations. Elle se distingue de la corrélation sérielle des résidus signés étudiée dans mes tests.</span><span data-lang="zh" lang="zh">先涨 3% 再跌 3%，两天的带符号收益率乘积为负，但两天都经历了大幅波动。平方去掉了方向，保留了幅度。相邻收益率平方的相关性是识别波动聚集的一条描述性线索，与我的研究所检验的带符号残差的序列相关是两个不同的量。</span></p>
+<link rel="stylesheet" href="/assets/research-gallery/diagnostics.css?v=1">
+<article class="rg-area top-level-page ts">
+<section class="ts-opening">
+<h2>
+<span data-lang="en" lang="en">When can a 5% test reject nearly 25% of the time?</span>
+<span data-lang="fr" lang="fr">Quand un test au seuil de 5 % rejette-t-il près d’une fois sur quatre ?</span>
+<span data-lang="zh" lang="zh">为什么显著性水平为 5% 的检验会有近 25% 的误拒率？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">In one simulation, each sample contained 2,000 observations with highly persistent volatility and serially uncorrelated errors. At a nominal 5% level, the Ljung–Box test rejected the true null hypothesis in <strong>24.79%</strong> of cases. Our weighted empirical likelihood test rejected it in <strong>5.95%</strong>. <a href="#test-size">Compare the rejection rates</a>.</span>
+<span data-lang="fr" lang="fr">Nous avons simulé des échantillons de 2 000 observations avec une forte persistance de la volatilité et des erreurs non corrélées dans le temps. Au seuil de 5 %, le test de Ljung–Box a rejeté à tort l’hypothèse nulle dans <strong>24,79 %</strong> des cas et notre test de vraisemblance empirique pondérée dans <strong>5,95 %</strong> des cas. <a href="#test-size">Comparer les taux de rejet</a>.</span>
+<span data-lang="zh" lang="zh">在我们的一项模拟中，每个样本包含 2,000 个观测，波动率具有高度持续性，误差不存在序列相关。在名义显著性水平为 5% 时，Ljung–Box 检验误拒原假设的比例为 <strong>24.79%</strong>，我们的加权经验似然检验为 <strong>5.95%</strong>。<a href="#test-size">比较不同检验的拒绝率</a>。</span>
+</p>
+<p>
+<span data-lang="en" lang="en">I study how to test for residual serial correlation when volatility changes over time. To see why this matters, start with the order in which returns arrive.</span>
+<span data-lang="fr" lang="fr">J’étudie comment tester la corrélation sérielle des résidus lorsque la volatilité varie. Pour comprendre la difficulté, commençons par l’ordre des rendements.</span>
+<span data-lang="zh" lang="zh">我研究当波动率随时间变化时，如何检验残差的序列相关性。先从收益率的排列顺序来看这个问题。</span>
+</p>
+<noscript><p>
+<span data-lang="en" lang="en">Enable JavaScript for the interactive figures.</span>
+<span data-lang="fr" lang="fr">Activez JavaScript pour les figures interactives.</span>
+<span data-lang="zh" lang="zh">请启用 JavaScript 查看交互图表。</span>
+</p></noscript>
+<p id="ts-error" role="alert" hidden><span data-lang="en" lang="en">The interactive figures could not load. Reload this page to try again.</span>
+<span data-lang="fr" lang="fr">Le chargement des figures a échoué. Rechargez la page pour réessayer.</span>
+<span data-lang="zh" lang="zh">交互图表未能加载，请刷新页面重试。</span></p>
 </section>
-<section class="rg-study" id="residual-diagnostics"><h3><span data-lang="en" lang="en">How does a volatility pattern affect a residual test?</span><span data-lang="fr" lang="fr">Comment la volatilité influe-t-elle sur un test des résidus ?</span><span data-lang="zh" lang="zh">波动率的变化为什么会影响残差检验？</span></h3>
-<p><span data-lang="en" lang="en">After fitting a model, multiply each signed prediction error by the error from the previous day. Under a zero-mean model with no lag-one serial correlation and finite second moments, the expected product is zero. A string of unusually volatile days can still produce large positive and negative products. A test needs to account for that variability when it judges whether the observed average is surprising.</span><span data-lang="fr" lang="fr">Après avoir ajusté un modèle, multiplions chaque erreur de prévision signée par celle de la veille. Si les erreurs sont centrées, de moments d’ordre deux finis et non corrélées au premier retard, l’espérance du produit est nulle. Une succession de jours très volatils peut pourtant produire de grands produits positifs et négatifs. Il faut en tenir compte pour juger si la moyenne observée est surprenante.</span><span data-lang="zh" lang="zh">拟合模型后，把每一天带符号的预测误差与前一天的误差相乘。如果误差均值为零、二阶矩有限，且一阶序列相关为零，那么这个乘积的期望为零。然而，一连串高波动日仍会产生很大的正负乘积。检验在判断样本平均值是否异常时，必须考虑这种变异。</span></p>
-<p><span data-lang="en" lang="en">In my work on autoregressive models with external predictors, profile empirical likelihood fits the model coefficients and the residual moment constraints together. In later factor-model work, weighting reduces the influence of extreme observations and allows settings with very heavy tails. Volatility changes and heavy tails lead to different questions about how reliable the same diagnostic will be.</span><span data-lang="fr" lang="fr">Dans mes travaux sur les modèles autorégressifs avec prédicteurs externes, la vraisemblance empirique profilée tient compte à la fois de l’estimation des coefficients et des contraintes de moments des résidus. Dans les travaux ultérieurs sur les modèles factoriels, une pondération limite l’influence des observations extrêmes et permet de traiter des lois à queues très lourdes. Volatilité variable et queues lourdes soulèvent ainsi deux questions distinctes sur la fiabilité du diagnostic.</span><span data-lang="zh" lang="zh">在含外生变量的自回归模型研究中，我用剖面经验似然同时考虑系数估计和残差矩约束。后续的因子模型工作通过加权减轻极端观测的影响，从而能处理尾部很重的情形。波动率变化和重尾分别从不同角度影响同一个诊断是否可靠。</span></p></section>
-{% include research-area-footer.html %}
+<section class="rg-study" id="shuffle">
+<h2>
+<span data-lang="en" lang="en">Which series is in its original order?</span>
+<span data-lang="fr" lang="fr">Quelle série est dans son ordre initial ?</span>
+<span data-lang="zh" lang="zh">哪一组保留了原来的顺序？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Both series contain the same 96 simulated daily returns. One is shuffled. Look for runs of large moves in either direction, then choose the original series.</span>
+<span data-lang="fr" lang="fr">Ces séries contiennent les mêmes 96 rendements journaliers simulés. L’une a été mélangée. Repérez les fortes variations qui se suivent, quel que soit leur signe, puis choisissez la série initiale.</span>
+<span data-lang="zh" lang="zh">两组数据包含完全相同的 96 个模拟日收益率，其中一组打乱了顺序。观察大幅涨跌是否集中出现，选出原始序列。</span>
+</p>
+<div id="ts-game" class="ts-widget" hidden><div class="ts-duo ts-pair">
+<div class="ts-strip">
+<figure><figcaption><span data-lang="en" lang="en">Series A</span>
+<span data-lang="fr" lang="fr">Série A</span>
+<span data-lang="zh" lang="zh">序列 A</span><span id="ts-series-A-value"></span></figcaption><svg role="img" id="ts-series-A"></svg></figure>
+<button type="button" id="ts-pick-A">
+<span data-lang="en" lang="en">Choose A</span>
+<span data-lang="fr" lang="fr">Choisir A</span>
+<span data-lang="zh" lang="zh">选择 A</span>
+</button>
+</div>
+<div class="ts-strip">
+<figure><figcaption><span data-lang="en" lang="en">Series B</span>
+<span data-lang="fr" lang="fr">Série B</span>
+<span data-lang="zh" lang="zh">序列 B</span><span id="ts-series-B-value"></span></figcaption><svg role="img" id="ts-series-B"></svg></figure>
+<button type="button" id="ts-pick-B">
+<span data-lang="en" lang="en">Choose B</span>
+<span data-lang="fr" lang="fr">Choisir B</span>
+<span data-lang="zh" lang="zh">选择 B</span>
+</button>
+</div>
+</div><div class="ts-line ts-game-answer"><p role="status" aria-atomic="true" id="ts-verdict"></p>
+<button type="button" id="ts-again">
+<span data-lang="en" lang="en">New pair</span>
+<span data-lang="fr" lang="fr">Autre paire</span>
+<span data-lang="zh" lang="zh">换一组</span>
+</button>
+</div><div id="ts-reveal" class="ts-duo" hidden><table class="ts-table" id="ts-summary"><thead><tr><th scope="col"><span data-lang="en" lang="en">Statistic</span>
+<span data-lang="fr" lang="fr">Statistique</span>
+<span data-lang="zh" lang="zh">统计量</span></th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody></tbody></table><div>
+<p>
+<span data-lang="en" lang="en">Shuffling preserves the histogram, mean and standard deviation. It changes which days are neighbors. Squaring the returns lets a large gain and a large loss both register as high volatility.</span>
+<span data-lang="fr" lang="fr">Le mélange conserve l’histogramme, la moyenne et l’écart-type. Il change les jours qui se suivent. Les carrés des rendements font ressortir les fortes hausses comme les fortes baisses.</span>
+<span data-lang="zh" lang="zh">打乱顺序并不改变直方图、均值和标准差，却改变了相邻日期的配对。收益率取平方后，大涨和大跌都会表现为大幅波动。</span>
+</p>
+<p class="ts-note">
+<span data-lang="en" lang="en">This is a visual exercise. The original can have the smaller sample correlation.</span>
+<span data-lang="fr" lang="fr">Cet exercice est visuel. La corrélation observée peut être plus faible dans la série initiale.</span>
+<span data-lang="zh" lang="zh">这只是一个观察练习。原始序列的样本相关系数也可能更小。</span>
+</p>
+</div></div></div>
+</section>
+<section class="rg-study" id="volatility">
+<h2>
+<span data-lang="en" lang="en">Uncorrelated returns, dependent magnitudes</span>
+<span data-lang="fr" lang="fr">Des rendements non corrélés, des amplitudes dépendantes</span>
+<span data-lang="zh" lang="zh">收益率不相关，波动幅度却相依</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Let \(R_t\) be a return and \(\sigma_t\) its conditional standard deviation given the past. In a Gaussian GARCH(1,1) model with independent standard normal shocks \(Z_t\),</span>
+<span data-lang="fr" lang="fr">Soit \(R_t\) le rendement et \(\sigma_t\) son écart-type conditionnel sachant le passé. Dans un modèle GARCH(1,1) à chocs gaussiens standard indépendants \(Z_t\),</span>
+<span data-lang="zh" lang="zh">记 \(R_t\) 为收益率，\(\sigma_t\) 为给定过去信息时的条件标准差。令 \(Z_t\) 为相互独立的标准正态冲击。高斯 GARCH(1,1) 模型为</span>
+</p>
+<div class="ts-math"><span>\(R_t=\sigma_t Z_t,\)</span><span>\(\sigma_t^2=\omega+\alpha R_{t-1}^2+\beta\sigma_{t-1}^2.\)</span></div>
+<p>
+<span data-lang="en" lang="en">The conditional mean is zero, so returns at distinct times are uncorrelated. The conditional second moment is \(\sigma_t^2\). When \(\alpha>0\), a large move raises the next conditional variance even if its sign is unpredictable.</span>
+<span data-lang="fr" lang="fr">La moyenne conditionnelle est nulle. Les rendements à des dates distinctes sont donc non corrélés. Le second moment conditionnel vaut \(\sigma_t^2\). Si \(\alpha>0\), un mouvement de grande amplitude augmente la variance conditionnelle suivante, quel que soit son signe.</span>
+<span data-lang="zh" lang="zh">条件均值为零，因此不同时刻的收益率不相关。条件二阶矩为 \(\sigma_t^2\)。当 \(\alpha>0\) 时，无论涨跌，大幅波动都会提高下一期的条件方差。</span>
+</p>
+<div class="ts-widget" id="ts-sim" hidden><div class="ts-toolbar ts-presets">
+<button type="button" id="ts-constant">
+<span data-lang="en" lang="en">Constant variance</span>
+<span data-lang="fr" lang="fr">Variance constante</span>
+<span data-lang="zh" lang="zh">方差恒定</span>
+</button>
+<button type="button" id="ts-cluster">
+<span data-lang="en" lang="en">Clustering</span>
+<span data-lang="fr" lang="fr">Volatilité groupée</span>
+<span data-lang="zh" lang="zh">波动聚集</span>
+</button>
+<button type="button" id="ts-persistent">
+<span data-lang="en" lang="en">High persistence</span>
+<span data-lang="fr" lang="fr">Forte persistance</span>
+<span data-lang="zh" lang="zh">高持续性</span>
+</button>
+<button type="button" id="ts-redraw">
+<span data-lang="en" lang="en">New shocks</span>
+<span data-lang="fr" lang="fr">Nouveaux chocs</span>
+<span data-lang="zh" lang="zh">重新生成冲击</span>
+</button>
+</div><div class="ts-sliders">
+<div><label for="ts-alpha"><span><span data-lang="en" lang="en">Response to shocks</span>
+<span data-lang="fr" lang="fr">Réaction aux chocs</span>
+<span data-lang="zh" lang="zh">冲击的影响</span> <i>α</i></span><output for="ts-alpha" id="ts-alpha-val" aria-live="off"></output></label><input id="ts-alpha" type="range" min="0" max="999" step="1" value="180"></div>
+<div><label for="ts-beta"><span><span data-lang="en" lang="en">Previous variance</span>
+<span data-lang="fr" lang="fr">Variance passée</span>
+<span data-lang="zh" lang="zh">上一期方差</span> <i>β</i></span><output for="ts-beta" id="ts-beta-val" aria-live="off"></output></label><input id="ts-beta" type="range" min="0" max="999" step="1" value="770"></div>
+<div class="ts-sum"><span><span data-lang="en" lang="en">Persistence</span>
+<span data-lang="fr" lang="fr">Persistance</span>
+<span data-lang="zh" lang="zh">持续性</span> <i>α + β</i></span><strong id="ts-total"></strong></div></div>
+<p class="ts-note">
+<span data-lang="en" lang="en">Both sliders use the same 600 shocks and keep the sum of the coefficients below one. Compare the two autocorrelation plots on their shared scale, then draw new shocks.</span>
+<span data-lang="fr" lang="fr">Les deux curseurs conservent les mêmes 600 chocs et maintiennent la somme des coefficients en dessous de un. Comparez les deux graphiques d’autocorrélation à la même échelle, puis tirez de nouveaux chocs.</span>
+<span data-lang="zh" lang="zh">拖动滑块时，600 个冲击保持不变，两个系数之和始终小于 1。用相同的纵轴尺度比较两个自相关图，再重新生成冲击。</span>
+</p>
+<div class="ts-plots">
+<figure><figcaption><span data-lang="en" lang="en">Returns (%)</span>
+<span data-lang="fr" lang="fr">Rendements (%)</span>
+<span data-lang="zh" lang="zh">收益率（%）</span></figcaption><svg role="img" id="ts-returns"></svg></figure>
+<figure><figcaption><span data-lang="en" lang="en">Return autocorrelations</span>
+<span data-lang="fr" lang="fr">Autocorrélations des rendements</span>
+<span data-lang="zh" lang="zh">收益率的自相关</span><span id="ts-acf-r-value"></span></figcaption><svg role="img" id="ts-acf-r"></svg></figure>
+<figure><figcaption><span data-lang="en" lang="en">Conditional volatility (%)</span>
+<span data-lang="fr" lang="fr">Volatilité conditionnelle (%)</span>
+<span data-lang="zh" lang="zh">条件波动率（%）</span></figcaption><svg role="img" id="ts-sigma"></svg></figure>
+<figure><figcaption><span data-lang="en" lang="en">Squared return autocorrelations</span>
+<span data-lang="fr" lang="fr">Autocorrélations des carrés</span>
+<span data-lang="zh" lang="zh">收益率平方的自相关</span><span id="ts-acf-sq-value"></span></figcaption><svg role="img" id="ts-acf-sq"></svg></figure>
+</div><p id="ts-moment" role="status"></p></div>
+<details>
+<summary>
+<span data-lang="en" lang="en">Model settings and sample autocorrelations</span>
+<span data-lang="fr" lang="fr">Paramètres et autocorrélations empiriques</span>
+<span data-lang="zh" lang="zh">模型设置与样本自相关</span>
+</summary>
+<p>
+<span data-lang="en" lang="en">We measure returns in percentage points. Here \(\alpha,\beta\geq 0\), \(\alpha+\beta<1\), and \(\omega=1-\alpha-\beta\) keeps the unconditional variance at one. The simulation discards 10,000 initial draws. For \(z_t=R_t\) or \(R_t^2\), the sample autocorrelation at lag \(h\) is</span>
+<span data-lang="fr" lang="fr">Les rendements sont en points de pourcentage. On impose \(\alpha,\beta\geq 0\), \(\alpha+\beta<1\) et \(\omega=1-\alpha-\beta\) pour fixer la variance non conditionnelle à un. On écarte les 10 000 premiers tirages. Pour \(z_t=R_t\) ou \(R_t^2\), l’autocorrélation empirique au retard \(h\) est</span>
+<span data-lang="zh" lang="zh">收益率以百分点为单位。令 \(\alpha,\beta\geq 0\)、\(\alpha+\beta<1\) 且 \(\omega=1-\alpha-\beta\)，使无条件方差为 1。舍弃最初的 10,000 次模拟。取 \(z_t=R_t\) 或 \(R_t^2\)，滞后 \(h\) 期的样本自相关为</span>
+</p>
+<div class="ts-eq">\[r_h(z)=\frac{\sum_{t=h+1}^{n}(z_t-\bar z)(z_{t-h}-\bar z)}{\sum_{t=1}^{n}(z_t-\bar z)^2}.\]</div>
+<p>
+<span data-lang="en" lang="en">With Gaussian shocks, a finite fourth moment requires \(3\alpha^2+2\alpha\beta+\beta^2<1\). Otherwise the population correlation of squared returns is undefined, even though the sample formula gives a number.</span>
+<span data-lang="fr" lang="fr">Pour des chocs gaussiens, le moment d’ordre quatre est fini si \(3\alpha^2+2\alpha\beta+\beta^2<1\). Sinon la corrélation théorique des carrés est indéfinie, même si la formule empirique donne un nombre.</span>
+<span data-lang="zh" lang="zh">在高斯冲击下，四阶矩有限的条件是 \(3\alpha^2+2\alpha\beta+\beta^2<1\)。否则，收益率平方的总体相关系数没有定义，尽管仍能计算样本相关系数。</span>
+</p>
+</details>
+</section>
+<section class="rg-study" id="test-size">
+<h2>
+<span data-lang="en" lang="en">Does a larger sample fix the test?</span>
+<span data-lang="fr" lang="fr">Un plus grand échantillon suffit-il ?</span>
+<span data-lang="zh" lang="zh">样本越大，检验就越可靠吗？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">After fitting a model for the conditional mean, I ask whether its errors \(\varepsilon_t\) still exhibit serial correlation. For centered errors with finite variance, the null hypothesis at the first \(q\) lags is</span>
+<span data-lang="fr" lang="fr">Après avoir modélisé la moyenne conditionnelle, je cherche une éventuelle corrélation sérielle des erreurs \(\varepsilon_t\). Pour des erreurs centrées de variance finie, l’hypothèse nulle aux \(q\) premiers retards est</span>
+<span data-lang="zh" lang="zh">拟合条件均值模型后，我关心误差 \(\varepsilon_t\) 是否仍有序列相关性。对于均值为零、方差有限的误差，前 \(q\) 阶的原假设为</span>
+</p>
+<div class="ts-eq">\[H_0:\quad \mathbb E(\varepsilon_t\varepsilon_{t-h})=0,\quad h=1,\ldots,q.\]</div>
+<p>
+<span data-lang="en" lang="en">Large errors on neighboring days can produce large positive or negative products. Their average can still be near zero. A test that understates the variability of this average will reject too often.</span>
+<span data-lang="fr" lang="fr">Deux grandes erreurs consécutives peuvent donner un produit très positif ou très négatif. La moyenne de ces produits peut rester proche de zéro. Sous-estimer sa variabilité conduit à rejeter trop souvent.</span>
+<span data-lang="zh" lang="zh">相邻两天的大误差可能产生很大的正乘积，也可能产生很大的负乘积。即使这些乘积的均值接近零，低估其变异程度也会使检验过于频繁地拒绝原假设。</span>
+</p>
+<details>
+<summary>
+<span data-lang="en" lang="en">Why does clustering increase the variance?</span>
+<span data-lang="fr" lang="fr">Pourquoi le regroupement des fortes variations augmente-t-il la variance ?</span>
+<span data-lang="zh" lang="zh">为什么波动聚集会增大方差？</span>
+</summary>
+<p>
+<span data-lang="en" lang="en">Suppose the errors are stationary with a finite fourth moment and mean zero conditional on the past \(\mathcal F_{t-1}\). Write \(U_t=\varepsilon_t\varepsilon_{t-1}\) and \(m_2=\mathbb E(\varepsilon_t^2)\). Then</span>
+<span data-lang="fr" lang="fr">Supposons les erreurs stationnaires, de moment d’ordre quatre fini et de moyenne nulle conditionnellement au passé \(\mathcal F_{t-1}\). Posons \(U_t=\varepsilon_t\varepsilon_{t-1}\) et \(m_2=\mathbb E(\varepsilon_t^2)\). On a</span>
+<span data-lang="zh" lang="zh">假设误差序列平稳，四阶矩有限，且给定过去信息 \(\mathcal F_{t-1}\) 时条件均值为零。令 \(U_t=\varepsilon_t\varepsilon_{t-1}\)，\(m_2=\mathbb E(\varepsilon_t^2)\)。则</span>
+</p>
+<div class="ts-math"><span>\(\mathbb E(U_t\mid\mathcal F_{t-1})=\varepsilon_{t-1}\mathbb E(\varepsilon_t\mid\mathcal F_{t-1})=0.\)</span></div>
+<p>
+<span data-lang="en" lang="en">The products are therefore uncorrelated across time. For the average \(\bar U_n\) of \(n\) consecutive products,</span>
+<span data-lang="fr" lang="fr">Les produits sont donc non corrélés dans le temps. Pour la moyenne \(\bar U_n\) de \(n\) produits consécutifs,</span>
+<span data-lang="zh" lang="zh">因此不同时刻的乘积互不相关。记连续 \(n\) 个乘积的均值为 \(\bar U_n\)，则</span>
+</p>
+<div class="ts-math ts-identity"><span>\(n\operatorname{Var}(\bar U_n)=\mathbb E(U_t^2)\)</span><span>\(=m_2^2+\operatorname{Cov}(\varepsilon_t^2,\varepsilon_{t-1}^2).\)</span></div>
+<p>
+<span data-lang="en" lang="en">Using \(m_2^2/n\) alone understates the variance whenever consecutive squared errors have positive covariance. In the high-persistence Gaussian example above, the variance of the product is itself infinite since \(\mathbb E(U_t^2)\geq\alpha\,\mathbb E(\varepsilon_{t-1}^4)\).</span>
+<span data-lang="fr" lang="fr">La formule \(m_2^2/n\) sous-estime la variance dès que les carrés de deux erreurs consécutives ont une covariance positive. Dans l’exemple gaussien à forte persistance ci-dessus, la variance du produit est elle-même infinie car \(\mathbb E(U_t^2)\geq\alpha\,\mathbb E(\varepsilon_{t-1}^4)\).</span>
+<span data-lang="zh" lang="zh">若相邻误差的平方具有正协方差，仅用 \(m_2^2/n\) 就会低估方差。在上面的高持续性高斯模型中，由于 \(\mathbb E(U_t^2)\geq\alpha\,\mathbb E(\varepsilon_{t-1}^4)\)，乘积本身的方差已是无穷大。</span>
+</p>
+</details>
+<p>
+<span data-lang="en" lang="en">The figure uses published simulations with one autoregressive factor and no error serial correlation. Choose a volatility regime and a nominal level. A well-calibrated test should track the dashed line.</span>
+<span data-lang="fr" lang="fr">La figure reprend des simulations publiées avec un facteur autorégressif et des erreurs sans corrélation sérielle. Choisissez un régime de volatilité et un seuil nominal. Un test bien étalonné devrait suivre la ligne pointillée.</span>
+<span data-lang="zh" lang="zh">下图来自已发表的模拟研究，模型包含一个自回归因子，误差不存在序列相关。选择波动率参数与名义显著性水平。校准良好的检验应接近图中的虚线。</span>
+</p>
+<div id="ts-calibration" class="ts-widget" hidden><div class="ts-toolbar ts-choices">
+<div class="ts-setting">
+<label for="ts-regime">
+<span data-lang="en" lang="en">GARCH parameters (α, β)</span>
+<span data-lang="fr" lang="fr">Paramètres GARCH (α, β)</span>
+<span data-lang="zh" lang="zh">GARCH 参数 (α, β)</span>
+</label>
+<select id="ts-regime">
+<option value="high" data-fr="Forte persistance (0,111 et 0,888)" data-zh="高持续性 (0.111, 0.888)" data-en="High persistence (0.111, 0.888)">High persistence (0.111, 0.888)</option>
+<option value="low" data-fr="Faible persistance (0,1 et 0,3)" data-zh="低持续性 (0.1, 0.3)" data-en="Low persistence (0.1, 0.3)">Low persistence (0.1, 0.3)</option>
+</select></div>
+<div class="ts-setting">
+<label for="ts-level">
+<span data-lang="en" lang="en">Nominal level</span>
+<span data-lang="fr" lang="fr">Seuil nominal</span>
+<span data-lang="zh" lang="zh">名义显著性水平</span>
+</label>
+<select id="ts-level">
+<option value="5" data-fr="5 %" data-zh="5%" data-en="5%">5%</option>
+<option value="10" data-fr="10 %" data-zh="10%" data-en="10%">10%</option>
+</select></div>
+</div><div class="ts-legend">
+<span class="ts-lb"><b aria-hidden="true">●</b> <span data-lang="en" lang="en">Ljung–Box</span>
+<span data-lang="fr" lang="fr">Ljung–Box</span>
+<span data-lang="zh" lang="zh">Ljung–Box</span></span>
+<span class="ts-el"><b aria-hidden="true">■</b> <span data-lang="en" lang="en">Empirical likelihood</span>
+<span data-lang="fr" lang="fr">Vraisemblance empirique</span>
+<span data-lang="zh" lang="zh">经验似然</span></span>
+<span class="ts-wel"><b aria-hidden="true">◆</b> <span data-lang="en" lang="en">Weighted empirical likelihood</span>
+<span data-lang="fr" lang="fr">Vraisemblance empirique pondérée</span>
+<span data-lang="zh" lang="zh">加权经验似然</span></span>
+</div><div class="ts-comparison">
+<figure><figcaption><span data-lang="en" lang="en">Rejection rate under the null</span>
+<span data-lang="fr" lang="fr">Taux de rejet sous l’hypothèse nulle</span>
+<span data-lang="zh" lang="zh">原假设成立时的拒绝率</span></figcaption><svg role="img" id="ts-chart"></svg></figure>
+<div><table id="ts-rates" class="ts-table"><caption><span data-lang="en" lang="en">Reported rejection rates</span>
+<span data-lang="fr" lang="fr">Taux de rejet publiés</span>
+<span data-lang="zh" lang="zh">论文报告的拒绝率</span></caption><thead><tr><th scope="col"><i>n</i></th><th scope="col" class="ts-lb">LB</th><th scope="col" class="ts-el">EL</th><th scope="col" class="ts-wel">WEL</th></tr></thead><tbody></tbody></table>
+<p class="ts-note">
+<span data-lang="en" lang="en">Choose a sample size to compare the tests.</span>
+<span data-lang="fr" lang="fr">Choisissez une taille d’échantillon pour comparer les tests.</span>
+<span data-lang="zh" lang="zh">选择样本量，比较三个检验。</span>
+</p>
+<p id="ts-difference" role="status"></p></div></div></div>
+<p>
+<span data-lang="en" lang="en">In the high-persistence setting at 5%, increasing the sample size from 200 to 2,000 raised the Ljung–Box rejection rate from 11.34% to 24.79%. The weighted test stayed between 5.45% and 5.95%. These are simulation results for this design.</span>
+<span data-lang="fr" lang="fr">Avec une forte persistance, au seuil de 5 %, le taux de rejet de Ljung–Box est passé de 11,34 % à 24,79 % lorsque la taille de l’échantillon est passée de 200 à 2 000. Celui du test pondéré est resté entre 5,45 % et 5,95 %. Ces résultats concernent cette simulation.</span>
+<span data-lang="zh" lang="zh">在高持续性情形下，名义水平为 5% 时，样本量从 200 增至 2,000，Ljung–Box 检验的拒绝率从 11.34% 升至 24.79%。加权经验似然检验的拒绝率则保持在 5.45% 到 5.95% 之间。这里的比较仅针对这一模拟设计。</span>
+</p>
+<p class="ts-note">
+<span data-lang="en" lang="en"><a href="https://doi.org/10.1080/02664763.2023.2231175">Fan et al. (2024)</a>, Table 1. One AR(1) factor, \(\rho=0\), 2,000 replications per setting. The graph shows the reported rates. The sliders above control a separate illustration.</span>
+<span data-lang="fr" lang="fr"><a href="https://doi.org/10.1080/02664763.2023.2231175">Fan et al. (2024)</a>, tableau 1. Un facteur AR(1), \(\rho=0\), 2 000 répétitions par configuration. La figure reprend les taux publiés. Les curseurs précédents commandent une simulation distincte.</span>
+<span data-lang="zh" lang="zh"><a href="https://doi.org/10.1080/02664763.2023.2231175">Fan et al. (2024)</a>，表 1。一个 AR(1) 因子，\(\rho=0\)，每种情形重复 2,000 次。图中展示的是文献报告值，前面的滑块只控制单独的模拟演示。</span>
+</p>
+</section>
+<section class="rg-study" id="residual-diagnostics">
+<h2>
+<span data-lang="en" lang="en">How does empirical likelihood work?</span>
+<span data-lang="fr" lang="fr">Comment fonctionne la vraisemblance empirique ?</span>
+<span data-lang="zh" lang="zh">经验似然如何工作？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Consider one lag and six successive errors \(e_0,\ldots,e_5\). Write \(g_t=e_t e_{t-1}\). Equal weights give the sample mean of these five products. Empirical likelihood (EL) chooses weights \(p_t\) that make the weighted mean zero. The ratio to the unconstrained maximum is</span>
+<span data-lang="fr" lang="fr">Considérons un retard et six erreurs successives \(e_0,\ldots,e_5\). Posons \(g_t=e_t e_{t-1}\). À poids égaux, on obtient la moyenne des cinq produits. La vraisemblance empirique (EL) choisit des poids \(p_t\) qui annulent la moyenne pondérée. Le rapport au maximum sans contrainte est</span>
+<span data-lang="zh" lang="zh">只考虑一阶滞后，取六个连续误差 \(e_0,\ldots,e_5\)，令 \(g_t=e_t e_{t-1}\)。等权时得到这五个乘积的样本均值。经验似然（EL）选择权重 \(p_t\)，使加权均值为零，相对于无约束最大值的经验似然比为</span>
+</p>
+<div class="ts-math ts-el-math"><span>\(\displaystyle R(0)=\max_{p_1,\ldots,p_5}\prod_{t=1}^5(5p_t),\)</span>
+<span>\(p_t\geq0,\)</span><span>\(\displaystyle\sum_{t=1}^5 p_t=1,\)</span><span>\(\displaystyle\sum_{t=1}^5 p_tg_t=0.\)</span></div>
+<p>
+<span data-lang="en" lang="en">Fix the first five errors at \((1,1,-2,-1,1)\). Start with equal weights, then move \(e_5\) away from zero. Only the last product changes, yet the constraint redistributes weight across all five products.</span>
+<span data-lang="fr" lang="fr">Fixons les cinq premières erreurs à \((1,1,-2,-1,1)\). Commencez par des poids égaux, puis éloignez \(e_5\) de zéro. Seul le dernier produit change, mais la contrainte redistribue les poids des cinq produits.</span>
+<span data-lang="zh" lang="zh">前五个误差固定为 \((1,1,-2,-1,1)\)。先选择等权，再让 \(e_5\) 偏离零。虽然只有最后一个乘积发生变化，约束却会重新分配所有五个乘积的权重。</span>
+</p>
+<div id="ts-el-demo" class="ts-widget" hidden><div class="ts-el-layout"><div><div class="ts-endpoint"><label for="ts-end"><span><span data-lang="en" lang="en">Last error</span>
+<span data-lang="fr" lang="fr">Dernière erreur</span>
+<span data-lang="zh" lang="zh">最后一个误差</span> <i>e</i><sub>5</sub></span><output id="ts-last" for="ts-end" aria-live="off"></output></label><input id="ts-end" type="range" min="-12" max="12" step=".1" value="6"></div><div class="ts-toolbar">
+<button type="button" id="ts-equal">
+<span data-lang="en" lang="en">Equal weights</span>
+<span data-lang="fr" lang="fr">Poids égaux</span>
+<span data-lang="zh" lang="zh">等权</span>
+</button>
+<button type="button" id="ts-extreme">
+<span data-lang="en" lang="en">Large error</span>
+<span data-lang="fr" lang="fr">Grande erreur</span>
+<span data-lang="zh" lang="zh">大误差</span>
+</button>
+</div><div id="ts-el-metrics" role="status" aria-atomic="true">
+<div class="ts-line"><span><span data-lang="en" lang="en">Unweighted mean</span>
+<span data-lang="fr" lang="fr">Moyenne simple</span>
+<span data-lang="zh" lang="zh">等权均值</span></span><strong id="ts-raw"></strong></div>
+<div class="ts-line"><span><span data-lang="en" lang="en">EL weighted mean</span>
+<span data-lang="fr" lang="fr">Moyenne pondérée par EL</span>
+<span data-lang="zh" lang="zh">经验似然加权均值</span></span><strong id="ts-balanced"></strong></div>
+<div class="ts-line"><span><span data-lang="en" lang="en">−2 log R(0)</span>
+<span data-lang="fr" lang="fr">−2 log R(0)</span>
+<span data-lang="zh" lang="zh">−2 log R(0)</span></span><strong id="ts-dev"></strong></div>
+</div></div><div><table class="ts-table" id="ts-probs"><thead><tr>
+<th scope="col"><span data-lang="en" lang="en">Pair</span>
+<span data-lang="fr" lang="fr">Paire</span>
+<span data-lang="zh" lang="zh">相邻误差</span></th>
+<th scope="col">\(g_t\)</th>
+<th scope="col">\(p_t\)</th>
+<th scope="col">\(p_tg_t\)</th>
+</tr></thead><tbody></tbody></table>
+<p class="ts-note">
+<span data-lang="en" lang="en">The vertical mark shows the equal weight of 20%. Totals use unrounded values.</span>
+<span data-lang="fr" lang="fr">Le trait vertical marque le poids uniforme de 20 %. Les totaux utilisent les valeurs non arrondies.</span>
+<span data-lang="zh" lang="zh">竖线标出等权时的 20%。合计使用未舍入的数值。</span>
+</p>
+</div></div></div>
+<details>
+<summary>
+<span data-lang="en" lang="en">How the weights are computed</span>
+<span data-lang="fr" lang="fr">Calcul des poids</span>
+<span data-lang="zh" lang="zh">如何计算权重</span>
+</summary>
+<p>
+<span data-lang="en" lang="en">Because the products include both signs, there is a unique \(\lambda\) with \(1+\lambda g_t>0\) for every \(t\) that solves the equation below. The browser finds it by bisection.</span>
+<span data-lang="fr" lang="fr">Les produits prennent les deux signes. Il existe donc une solution unique \(\lambda\) telle que \(1+\lambda g_t>0\) pour tout \(t\). Le navigateur la trouve par dichotomie.</span>
+<span data-lang="zh" lang="zh">这些乘积有正有负，所以下面的方程在满足所有 \(1+\lambda g_t>0\) 的区间内有唯一解。浏览器用二分法求出 \(\lambda\)。</span>
+</p>
+<div class="ts-math"><span>\(\displaystyle\sum_{t=1}^5 \dfrac{g_t}{1+\lambda g_t}=0,\)</span><span>\(p_t=\dfrac{1}{5(1+\lambda g_t)}.\)</span></div>
+<p>
+<span data-lang="en" lang="en">This example isolates the moment constraint. A residual test also has to account for estimating the model coefficients.</span>
+<span data-lang="fr" lang="fr">Cet exemple isole la contrainte de moment. Un test sur les résidus doit aussi tenir compte de l’estimation des coefficients du modèle.</span>
+<span data-lang="zh" lang="zh">这个例子只演示矩约束。实际的残差检验还要考虑估计模型系数带来的影响。</span>
+</p>
+</details><div class="ts-duo ts-papers"><div>
+<h3>
+<span data-lang="en" lang="en">Estimating the mean model</span>
+<span data-lang="fr" lang="fr">Estimer la moyenne conditionnelle</span>
+<span data-lang="zh" lang="zh">估计条件均值模型</span>
+</h3>
+<p>
+<span data-lang="en" lang="en">In an autoregressive model with external predictors (ARX), the errors are unobserved. We combine the regression equations and the serial correlation constraints, then maximize empirical likelihood over the unknown regression coefficients for each candidate vector of lagged moments.</span>
+<span data-lang="fr" lang="fr">Dans un modèle autorégressif avec variables exogènes (ARX), les erreurs sont inobservables. Nous combinons les équations de régression et les contraintes de corrélation sérielle. Pour chaque vecteur de moments retardés, nous maximisons la vraisemblance empirique par rapport aux coefficients inconnus.</span>
+<span data-lang="zh" lang="zh">在含外生变量的自回归模型（ARX）中，误差不可观测。我们将回归估计方程与序列相关的矩约束结合起来，对每组给定的滞后矩，在未知回归系数上最大化经验似然。</span>
+</p>
+<p><a href="https://doi.org/10.3390/e24081076"><span data-lang="en" lang="en">Profile EL in ARX models · Li et al. (2022)</span>
+<span data-lang="fr" lang="fr">EL profilée pour les modèles ARX · Li et al. (2022)</span>
+<span data-lang="zh" lang="zh">ARX 模型中的剖面经验似然 · Li et al. (2022)</span></a></p></div><div>
+<h3>
+<span data-lang="en" lang="en">Allowing for heavy tails</span>
+<span data-lang="fr" lang="fr">Tenir compte des queues lourdes</span>
+<span data-lang="zh" lang="zh">处理重尾误差</span>
+</h3>
+<p>
+<span data-lang="en" lang="en">In factor models, ordinary second moments may fail to exist. Our weighted EL (WEL) method first rescales the estimating equations using past observations. The EL probabilities \(p_t\) are then optimized separately. Under the paper’s conditions, the profiled statistic has a \(\chi_q^2\) limit under the null.</span>
+<span data-lang="fr" lang="fr">Dans un modèle factoriel, les moments d’ordre deux peuvent ne pas exister. Notre EL pondérée (WEL) utilise le passé pour pondérer les équations d’estimation avant d’optimiser les \(p_t\). Sous les conditions de l’article et l’hypothèse nulle, la statistique profilée converge en loi vers une \(\chi_q^2\).</span>
+<span data-lang="zh" lang="zh">在因子模型中，二阶矩可能不存在。加权经验似然（WEL）先利用过去的观测对估计方程加权，再单独优化经验似然权重 \(p_t\)。在论文的条件下，原假设成立时，剖面统计量的极限分布为 \(\chi_q^2\)。</span>
+</p>
+<p><a href="https://doi.org/10.1080/02664763.2023.2231175"><span data-lang="en" lang="en">Weighted EL in factor models · Fan et al. (2024)</span>
+<span data-lang="fr" lang="fr">EL pondérée et modèles factoriels · Fan et al. (2024)</span>
+<span data-lang="zh" lang="zh">因子模型中的加权经验似然 · Fan et al. (2024)</span></a></p></div></div>
+</section>
+<section class="rg-study" id="markets">
+<h2>
+<span data-lang="en" lang="en">Do the tests agree across eight markets?</span>
+<span data-lang="fr" lang="fr">Les tests concordent-ils sur huit marchés ?</span>
+<span data-lang="zh" lang="zh">八个市场的检验结论一致吗？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">We regressed stock index returns \(Y_t\) on exchange rate returns \(X_t\) in each market. The \(p\)-values below test for serial correlation in the errors of \(Y_t=a+bX_t+\varepsilon_t\). They do not test whether \(b=0\).</span>
+<span data-lang="fr" lang="fr">Pour chaque marché, nous avons régressé le rendement de l’indice boursier \(Y_t\) sur celui du taux de change \(X_t\). Les valeurs \(p\) concernent la corrélation sérielle des erreurs du modèle \(Y_t=a+bX_t+\varepsilon_t\). Elles ne portent pas sur \(b=0\).</span>
+<span data-lang="zh" lang="zh">我们在各个市场用汇率收益率 \(X_t\) 解释股票指数收益率 \(Y_t\)。下列 \(p\) 值检验模型 \(Y_t=a+bX_t+\varepsilon_t\) 的误差是否存在序列相关，检验对象并非 \(b=0\)。</span>
+</p>
+<div class="ts-widget" id="ts-market-demo" hidden><div class="ts-toolbar ts-choices">
+<div class="ts-setting">
+<label for="ts-frequency">
+<span data-lang="en" lang="en">Sampling frequency</span>
+<span data-lang="fr" lang="fr">Fréquence des données</span>
+<span data-lang="zh" lang="zh">数据频率</span>
+</label>
+<select id="ts-frequency">
+<option value="daily" data-fr="Quotidienne" data-zh="日度" data-en="Daily">Daily</option>
+<option value="monthly" data-fr="Mensuelle" data-zh="月度" data-en="Monthly">Monthly</option>
+</select></div>
+<div class="ts-setting">
+<label for="ts-cutoff">
+<span data-lang="en" lang="en">Significance level</span>
+<span data-lang="fr" lang="fr">Seuil de significativité</span>
+<span data-lang="zh" lang="zh">显著性水平</span>
+</label>
+<select id="ts-cutoff">
+<option value="5" data-fr="5 %" data-zh="5%" data-en="5%">5%</option>
+<option value="1" data-fr="1 %" data-zh="1%" data-en="1%">1%</option>
+<option value="10" data-fr="10 %" data-zh="10%" data-en="10%">10%</option>
+</select></div>
+</div><div class="ts-market-grid"><div><table id="ts-market-table" class="ts-table"><caption><span data-lang="en" lang="en">Residual test p-values</span>
+<span data-lang="fr" lang="fr">Valeurs p des tests sur les résidus</span>
+<span data-lang="zh" lang="zh">残差检验的 p 值</span></caption><thead><tr><th scope="col"><span data-lang="en" lang="en">Market</span>
+<span data-lang="fr" lang="fr">Marché</span>
+<span data-lang="zh" lang="zh">市场</span></th><th scope="col">LB</th><th scope="col">EL</th><th scope="col">WEL</th></tr></thead><tbody></tbody></table>
+<p class="ts-note">
+<span data-lang="en" lang="en">Darker shading means a smaller p-value. Bold, underlined values fall below the selected level. Select a market to compare its two samples.</span>
+<span data-lang="fr" lang="fr">Une teinte foncée indique une valeur p plus petite. Les valeurs en gras et soulignées sont inférieures au seuil. Sélectionnez un marché pour comparer les deux échantillons.</span>
+<span data-lang="zh" lang="zh">颜色越深，p 值越小。加粗并带下划线的数值低于所选显著性水平。选择市场可比较两种频率的样本。</span>
+</p>
+</div><div class="ts-focus"><div id="ts-focus" aria-live="polite" aria-atomic="true"></div><p class="ts-note" id="ts-counts"></p></div></div></div>
+<p>
+<span data-lang="en" lang="en">For Canada, the weighted test gives a daily p-value of 0.0004 and a monthly p-value of 0.4257. The two samples also span different years. This comparison cannot isolate the effect of sampling frequency.</span>
+<span data-lang="fr" lang="fr">Au Canada, le test pondéré donne une valeur p de 0,0004 sur les données journalières et de 0,4257 sur les données mensuelles. Les périodes diffèrent aussi. Cette comparaison ne permet donc pas d’isoler l’effet de la fréquence.</span>
+<span data-lang="zh" lang="zh">在加拿大市场，加权检验的日度 p 值为 0.0004，月度 p 值为 0.4257。两个样本覆盖的年份也不同，因此这项比较无法单独识别采样频率的影响。</span>
+</p>
+<p class="ts-note">
+<span data-lang="en" lang="en"><a href="https://doi.org/10.1080/02664763.2023.2231175">Fan et al. (2024)</a>, Tables 7 and 9. LB denotes Ljung–Box, EL empirical likelihood and WEL weighted empirical likelihood.</span>
+<span data-lang="fr" lang="fr"><a href="https://doi.org/10.1080/02664763.2023.2231175">Fan et al. (2024)</a>, tableaux 7 et 9. LB désigne le test de Ljung–Box, EL la vraisemblance empirique et WEL sa version pondérée.</span>
+<span data-lang="zh" lang="zh"><a href="https://doi.org/10.1080/02664763.2023.2231175">Fan et al. (2024)</a>，表 7 和表 9。LB 表示 Ljung–Box 检验，EL 和 WEL 分别表示经验似然与加权经验似然检验。</span>
+</p>
+</section>
+{% assign prev_area = site.data.research_areas | where: "key", "machine-learning" | first %}
+<footer class="rg-footer">
+<nav class="rg-neighbors" aria-label="Research">
+<p class="rg-previous"><a rel="prev" href="{{ prev_area.url | relative_url }}">← {% for lang in prev_area.title %}<span data-lang="{{ lang[0] }}" lang="{{ lang[0] }}">{{ lang[1] }}</span>{% endfor %}</a></p>
+<p class="rg-next"><a href="/research/"><span data-lang="en" lang="en">Research overview</span>
+<span data-lang="fr" lang="fr">Vue d’ensemble de la recherche</span>
+<span data-lang="zh" lang="zh">研究概览</span> ↑</a></p>
+</nav>
+</footer>
 </article>
-<script defer src="/assets/research-gallery/experiments.js?v=f1a7e530"></script>
+<script type="module" src="/assets/research-gallery/diagnostics.js?v=1"></script>
