@@ -1,37 +1,366 @@
 ---
 layout: default
 area_key: high-dimensional-inference
-breadcrumb_child_label_en: "High-Dimensional Bayesian Inference"
-breadcrumb_child_label_fr: "Inférence bayésienne en grande dimension"
-breadcrumb_child_label_zh: "高维贝叶斯推断"
+research_parent_url: /research/high-dimensional-inference/
+research_parent_label_en: "High-Dimensional Bayesian Inference"
+research_parent_label_fr: "Inférence bayésienne en grande dimension"
+research_parent_label_zh: "高维贝叶斯推断"
 ---
 <link rel="stylesheet" href="/assets/research-gallery/gallery.css?v=area-navigation">
-<article class="rg-area top-level-page">
-<div data-lang="en" lang="en">
-<h2>When does a selected model deserve our confidence?</h2>
-<p>With many candidate predictors, inference has two uncertainties. Which variables belong in the model? How large are their effects? An interval computed after selecting one model answers the second question conditional on that choice. If another model still has substantial posterior probability, the choice itself matters.</p><p>My theoretical work studies when the posterior identifies the active variables and when uncertainty about their coefficients approaches what we would obtain if we knew the active set in advance. Sparse regression and censored survival data offer two settings in which to ask these questions.</p></div>
-<div data-lang="fr" lang="fr">
-<h2>Quand peut-on se fier à un modèle sélectionné ?</h2>
-<p>Lorsqu’il y a de nombreux prédicteurs, deux questions se posent. Quelles variables retenir et quelle est la taille de leurs effets ? Un intervalle calculé après sélection est conditionnel au modèle retenu. Si un autre modèle conserve une probabilité a posteriori importante, ce choix compte aussi.</p><p>J’étudie les conditions sous lesquelles la loi a posteriori identifie les variables actives et l’incertitude sur leurs coefficients se rapproche de celle qu’on obtiendrait si l’on connaissait d’avance ces variables. La régression parcimonieuse et les données de survie censurées offrent deux cadres pour cette étude.</p></div>
-<div data-lang="zh" lang="zh">
-<h2>什么时候可以相信选出的模型？</h2>
-<p>面对大量候选变量，需要回答两个问题：哪些变量应该进入模型，它们的效应有多大？先选一个模型再算区间，得到的是给定该模型的答案。如果另一个模型仍有可观的后验概率，选模型本身的不确定性也很重要。</p><p>我的理论研究考察后验分布在什么条件下能识别活跃变量，以及对其系数的不确定性何时能逼近事先知道活跃集合时的结果。稀疏回归和存在删失的生存数据提供了两种不同的研究场景。</p></div>
-<section class="rg-reading">
-<h3><span data-lang="en" lang="en">What one measurement buys you</span><span data-lang="fr" lang="fr">Ce qu’apporte une mesure</span><span data-lang="zh" lang="zh">一次测量提供多少证据</span></h3><p><span data-lang="en" lang="en">Suppose the first measurement from A is 1.5. That value is about 2.72 times as likely under a mean of 1 as under a mean of 0. A’s probability rises from 20% to about 40%. One promising observation can put A in the lead while leaving the other four possibilities with more than half the probability between them.</span><span data-lang="fr" lang="fr">Supposons que la première mesure du canal A vaille 1,5. Cette valeur a une densité environ 2,72 fois plus élevée sous une moyenne de 1 que sous une moyenne nulle. La probabilité de A passe de 20 % à environ 40 %. A prend la tête, mais les quatre autres possibilités conservent ensemble plus de la moitié de la probabilité.</span><span data-lang="zh" lang="zh">假设对 A 的首次测量值为 1.5。均值为 1 时这个观测值的密度约是均值为 0 时的 2.72 倍。A 的概率从 20% 升到约 40%。一次亮眼的观测就足以让 A 暂居首位，但其他四种可能合计仍占一半以上的概率。</span></p>
+<link rel="stylesheet" href="/assets/research-gallery/oracle.css?v=1">
+<article class="rg-area top-level-page oi">
+<section class="oi-opening">
+<h2>
+<span data-lang="en" lang="en">Can we make valid inferences as if we knew the true model in advance?</span>
+<span data-lang="fr" lang="fr">Peut-on faire de l’inférence comme si l’on connaissait le vrai modèle à l’avance ?</span>
+<span data-lang="zh" lang="zh">能否像事先知道真实模型一样，进行有效的统计推断？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Suppose we observe \(n\) responses and measure \(p\) predictors. Only a few predictors affect the response. An oracle knows which ones. We have to learn their identities and estimate their effects from the same data.</span>
+<span data-lang="fr" lang="fr">On observe \(n\) réponses et on mesure \(p\) prédicteurs. Seuls quelques prédicteurs influent sur la réponse. Un oracle sait lesquels. Nous devons les identifier et estimer leurs effets à partir des mêmes données.</span>
+<span data-lang="zh" lang="zh">我们有 \(n\) 个观测和 \(p\) 个预测变量，其中只有少数变量对响应有影响。假如有一个先知（oracle），它事先知道哪些变量有作用。我们却需要用同一批数据识别这些变量并估计它们的效应。</span>
+</p>
+<div class="oi-model">
+<span>\(Y_i\sim P_{x_i^\top\beta_0},\)</span>
+<span>\(p\gg n,\)</span>
+<span>\(S_0=\{j:\beta_{0j}\ne 0\},\)</span>
+<span>\(s_0=|S_0|\ll n.\)</span>
+</div>
+<p>
+<span data-lang="en" lang="en">Let \(\Pi_n\) denote the posterior and \(S\) the support of \(\beta\). When does \(\Pi_n\) approach the oracle distribution?</span>
+<span data-lang="fr" lang="fr">Notons \(\Pi_n\) la loi a posteriori sachant les données et \(S\) le support de \(\beta\). J’étudie quand la loi a posteriori approche celle que nous utiliserions si nous connaissions \(S_0\).</span>
+<span data-lang="zh" lang="zh">记给定数据后的后验分布为 \(\Pi_n\)，参数 \(\beta\) 的支撑集为 \(S\)。我研究的是，完整后验分布在什么条件下能逼近已知 \(S_0\) 时的先知分布。</span>
+</p>
 </section>
-<section class="rg-experiment">
-<div class="rg-instructions">
-<h3><span data-lang="en" lang="en">Find one signal in five noisy channels</span><span data-lang="fr" lang="fr">Trouver un signal parmi cinq canaux bruités</span><span data-lang="zh" lang="zh">在五个噪声通道中找出信号</span></h3><p><span data-lang="en" lang="en">Exactly one channel has mean 1. The others have mean 0. Each measurement adds independent Gaussian noise with standard deviation 1. You have 12 measurements and can spend them on any channels before naming the signal. The bars show the posterior probabilities under equal starting odds.</span><span data-lang="fr" lang="fr">Un seul canal a une moyenne de 1. Les autres ont une moyenne nulle. À chaque mesure s’ajoute un bruit gaussien indépendant d’écart-type 1. Vous disposez de 12 mesures à répartir avant de désigner le signal. Les barres indiquent les probabilités a posteriori pour des probabilités initiales égales.</span><span data-lang="zh" lang="zh">五个通道中只有一个均值为 1，其余均值为 0。每次测量都带有独立的标准正态噪声。你可以自由分配 12 次测量，再判断信号在哪个通道。条形图显示从等概率先验出发得到的后验概率。</span></p>
-</div><div class="rg-instrument">
-<div data-research-experiment="inference"></div>
-<p class="rg-result" role="status" aria-live="polite" aria-atomic="true"></p>
-<noscript><p><span data-lang="en" lang="en">Enable JavaScript to try the experiment.</span><span data-lang="fr" lang="fr">Activez JavaScript pour essayer l’expérience.</span><span data-lang="zh" lang="zh">请启用 JavaScript 以体验互动实验。</span></p></noscript>
-</div></section>
-<section class="rg-study" id="selection-and-estimation"><h3><span data-lang="en" lang="en">What changes when the active variables are unknown?</span><span data-lang="fr" lang="fr">Que change l’incertitude sur les variables actives ?</span><span data-lang="zh" lang="zh">不知道哪些变量活跃，会改变什么？</span></h3>
-<p><span data-lang="en" lang="en">Suppose a predictor is included in 60% of the posterior models. Even if its estimated effect is tightly concentrated near 2 whenever it is included, the full posterior still puts 40% of its mass at zero. Collecting more data can reduce two different uncertainties: whether the variable belongs and, conditional on inclusion, how large its effect is.</span><span data-lang="fr" lang="fr">Supposons qu’un prédicteur figure dans 60 % des modèles selon la loi a posteriori. Même si son effet est très concentré autour de 2 lorsqu’il est inclus, la loi complète attribue encore 40 % de sa masse à zéro. Des observations supplémentaires peuvent réduire deux incertitudes : la présence du prédicteur et, conditionnellement à sa présence, la taille de son effet.</span><span data-lang="zh" lang="zh">假设某个变量的后验入选概率为 60%。即使在它入选时，其系数高度集中在 2 附近，完整的后验分布仍有 40% 的质量在零点。增加数据可以减少两种不同的不确定性：这个变量是否应该入选，以及入选时效应有多大。</span></p>
-<p><span data-lang="en" lang="en">For sparse generalized linear models, my work gives conditions under which the posterior recovers the active set and the active coefficients have the Gaussian approximation available if that set were known in advance. The first conclusion needs the data to distinguish a signal from competing predictors. The second also requires control of the likelihood near its maximum.</span><span data-lang="fr" lang="fr">Pour les modèles linéaires généralisés parcimonieux, mes travaux donnent des conditions sous lesquelles la loi a posteriori retrouve les variables actives et leurs coefficients admettent l’approximation gaussienne que l’on obtiendrait en connaissant ces variables à l’avance. Il faut pouvoir distinguer un signal des prédicteurs concurrents, puis contrôler la vraisemblance au voisinage de son maximum.</span><span data-lang="zh" lang="zh">在稀疏广义线性模型中，我研究后验分布何时能恢复真实活跃集合，以及活跃系数何时具有与预先知道该集合时相同的高斯近似。前者要求数据能把信号与其他候选变量区分开来；后者还需要控制似然在极大值附近的形状。</span></p></section>
-<section class="rg-study" id="survival"><h3><span data-lang="en" lang="en">What changes with censored survival data?</span><span data-lang="fr" lang="fr">Que change la censure en analyse de survie ?</span><span data-lang="zh" lang="zh">生存数据存在删失时，信息来自哪里？</span></h3>
-<p><span data-lang="en" lang="en">In a Cox model, each observed failure compares the person who experienced it with those still at risk at that time. The common baseline hazard cancels from this comparison. My work on group selection asks whether these changing risk sets contain enough information to distinguish an active group from other groups that could explain the same failures. The number and timing of observed failures matter as well as the number of people enrolled.</span><span data-lang="fr" lang="fr">Dans un modèle de Cox, chaque événement observé compare la personne concernée à celles qui sont encore à risque à cet instant. Le risque de base commun disparaît dans cette comparaison. Mes travaux sur la sélection de groupes étudient si ces ensembles à risque successifs permettent de distinguer un groupe actif d’autres groupes qui expliqueraient les mêmes événements. Le nombre et la chronologie des événements comptent autant que l’information apportée par l’effectif initial.</span><span data-lang="zh" lang="zh">在 Cox 模型中，每次观测到事件，都把发生事件的个体与当时仍处于风险集中的个体进行比较。共同的基准风险在比较中抵消。我的分组选择研究关注这些不断变化的风险集是否包含足够的信息，以区分真正有作用的变量组和同样可能解释这些事件的其他组。除了入组人数，实际观测到的事件数和事件时间也很重要。</span></p></section>
-{% include research-area-footer.html %}
+<section class="rg-study">
+<h2>
+<span data-lang="en" lang="en">Three properties of the posterior</span>
+<span data-lang="fr" lang="fr">Trois propriétés de la loi a posteriori</span>
+<span data-lang="zh" lang="zh">后验分布的三个性质</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">The limits below hold in probability under the true model as \(n\to\infty\), subject to conditions on the design, the signals and the prior.</span>
+<span data-lang="fr" lang="fr">Les limites ci-dessous s’entendent en probabilité sous le vrai modèle lorsque \(n\to\infty\), sous des conditions sur le plan, les signaux et la loi a priori.</span>
+<span data-lang="zh" lang="zh">在设计矩阵、信号强度和先验分布满足一定条件时，以下极限均指当 \(n\to\infty\) 时在真实模型下依概率收敛。</span>
+</p>
+<div class="oi-trio oi-properties">
+<section>
+<h3>
+<span data-lang="en" lang="en">Posterior contraction</span>
+<span data-lang="fr" lang="fr">Contraction a posteriori</span>
+<span data-lang="zh" lang="zh">后验收缩</span>
+</h3>
+<svg class="oi-sketch" viewBox="0 0 280 86" aria-hidden="true" focusable="false">
+<path d="M16 74H264" stroke="#afbac1" fill="none"/>
+<path d="M140 9V77" stroke="#84324a" stroke-dasharray="3 3"/>
+<polyline points="16,73.85 18,73.83 20,73.80 22,73.76 24,73.73 26,73.68 28,73.64 30,73.58 32,73.52 34,73.45 36,73.38 38,73.29 40,73.20 42,73.09 44,72.97 46,72.84 48,72.70 50,72.54 52,72.37 54,72.19 56,71.98 58,71.76 60,71.52 62,71.27 64,70.99 66,70.69 68,70.38 70,70.04 72,69.69 74,69.31 76,68.91 78,68.50 80,68.06 82,67.60 84,67.13 86,66.64 88,66.14 90,65.62 92,65.09 94,64.55 96,64.01 98,63.46 100,62.90 102,62.35 104,61.79 106,61.25 108,60.71 110,60.19 112,59.68 114,59.18 116,58.71 118,58.27 120,57.85 122,57.46 124,57.11 126,56.79 128,56.51 130,56.26 132,56.06 134,55.90 136,55.79 138,55.72 140,55.70 142,55.72 144,55.79 146,55.90 148,56.06 150,56.26 152,56.51 154,56.79 156,57.11 158,57.46 160,57.85 162,58.27 164,58.71 166,59.18 168,59.68 170,60.19 172,60.71 174,61.25 176,61.79 178,62.35 180,62.90 182,63.46 184,64.01 186,64.55 188,65.09 190,65.62 192,66.14 194,66.64 196,67.13 198,67.60 200,68.06 202,68.50 204,68.91 206,69.31 208,69.69 210,70.04 212,70.38 214,70.69 216,70.99 218,71.27 220,71.52 222,71.76 224,71.98 226,72.19 228,72.37 230,72.54 232,72.70 234,72.84 236,72.97 238,73.09 240,73.20 242,73.29 244,73.38 246,73.45 248,73.52 250,73.58 252,73.64 254,73.68 256,73.73 258,73.76 260,73.80 262,73.83 264,73.85" fill="none" stroke="#204e78" stroke-opacity=".42" stroke-width="1.9"/>
+<polyline points="16,74.00 18,74.00 20,74.00 22,74.00 24,74.00 26,74.00 28,74.00 30,74.00 32,74.00 34,74.00 36,74.00 38,74.00 40,74.00 42,74.00 44,73.99 46,73.99 48,73.99 50,73.98 52,73.98 54,73.97 56,73.96 58,73.94 60,73.92 62,73.90 64,73.86 66,73.82 68,73.76 70,73.69 72,73.60 74,73.48 76,73.34 78,73.16 80,72.94 82,72.68 84,72.36 86,71.98 88,71.53 90,71.00 92,70.39 94,69.69 96,68.89 98,67.99 100,66.99 102,65.87 104,64.65 106,63.33 108,61.91 110,60.41 112,58.83 114,57.20 116,55.54 118,53.86 120,52.19 122,50.57 124,49.01 126,47.56 128,46.22 130,45.04 132,44.04 134,43.24 136,42.65 138,42.29 140,42.17 142,42.29 144,42.65 146,43.24 148,44.04 150,45.04 152,46.22 154,47.56 156,49.01 158,50.57 160,52.19 162,53.86 164,55.54 166,57.20 168,58.83 170,60.41 172,61.91 174,63.33 176,64.65 178,65.87 180,66.99 182,67.99 184,68.89 186,69.69 188,70.39 190,71.00 192,71.53 194,71.98 196,72.36 198,72.68 200,72.94 202,73.16 204,73.34 206,73.48 208,73.60 210,73.69 212,73.76 214,73.82 216,73.86 218,73.90 220,73.92 222,73.94 224,73.96 226,73.97 228,73.98 230,73.98 232,73.99 234,73.99 236,73.99 238,74.00 240,74.00 242,74.00 244,74.00 246,74.00 248,74.00 250,74.00 252,74.00 254,74.00 256,74.00 258,74.00 260,74.00 262,74.00 264,74.00" fill="none" stroke="#204e78" stroke-opacity=".68" stroke-width="1.9"/>
+<polyline points="16,74.00 18,74.00 20,74.00 22,74.00 24,74.00 26,74.00 28,74.00 30,74.00 32,74.00 34,74.00 36,74.00 38,74.00 40,74.00 42,74.00 44,74.00 46,74.00 48,74.00 50,74.00 52,74.00 54,74.00 56,74.00 58,74.00 60,74.00 62,74.00 64,74.00 66,74.00 68,74.00 70,74.00 72,74.00 74,74.00 76,74.00 78,74.00 80,74.00 82,74.00 84,74.00 86,74.00 88,73.99 90,73.99 92,73.98 94,73.96 96,73.93 98,73.87 100,73.76 102,73.59 104,73.32 106,72.90 108,72.26 110,71.32 112,69.99 114,68.17 116,65.74 118,62.64 120,58.79 122,54.20 124,48.92 126,43.11 128,37.00 130,30.89 132,25.16 134,20.17 136,16.30 138,13.84 140,13.00 142,13.84 144,16.30 146,20.17 148,25.16 150,30.89 152,37.00 154,43.11 156,48.92 158,54.20 160,58.79 162,62.64 164,65.74 166,68.17 168,69.99 170,71.32 172,72.26 174,72.90 176,73.32 178,73.59 180,73.76 182,73.87 184,73.93 186,73.96 188,73.98 190,73.99 192,73.99 194,74.00 196,74.00 198,74.00 200,74.00 202,74.00 204,74.00 206,74.00 208,74.00 210,74.00 212,74.00 214,74.00 216,74.00 218,74.00 220,74.00 222,74.00 224,74.00 226,74.00 228,74.00 230,74.00 232,74.00 234,74.00 236,74.00 238,74.00 240,74.00 242,74.00 244,74.00 246,74.00 248,74.00 250,74.00 252,74.00 254,74.00 256,74.00 258,74.00 260,74.00 262,74.00 264,74.00" fill="none" stroke="#204e78" stroke-opacity="1" stroke-width="1.9"/>
+<circle cx="140" cy="74" r="3.4" fill="#84324a"/>
+</svg>
+<div class="oi-equation">\[\Pi_n\!\left(\|\beta-\beta_0\|_2>r_n\right)\to 0\]</div>
+<p>
+<span data-lang="en" lang="en">How fast can the radius \(r_n\) shrink while the ball around the true coefficients still contains nearly all the posterior mass?</span>
+<span data-lang="fr" lang="fr">À quelle vitesse le rayon \(r_n\) peut-il décroître si la boule centrée en \(\beta_0\) doit encore contenir presque toute la masse a posteriori ?</span>
+<span data-lang="zh" lang="zh">以真实参数 \(\beta_0\) 为中心的球若要包含几乎全部后验质量，它的半径 \(r_n\) 能以多快的速度缩小？</span>
+</p>
+</section>
+<section>
+<h3>
+<span data-lang="en" lang="en">Model selection consistency</span>
+<span data-lang="fr" lang="fr">Sélection du vrai modèle</span>
+<span data-lang="zh" lang="zh">模型选择相合性</span>
+</h3>
+<svg class="oi-sketch" viewBox="0 0 280 86" aria-hidden="true" focusable="false">
+<path d="M16 74H264" stroke="#afbac1" fill="none"/>
+<path d="M32 74v-6" stroke="#8193a1" stroke-width="1.9"/><circle cx="32" cy="68" r="3.2" fill="#8193a1"/>
+<path d="M50 74v-3" stroke="#8193a1" stroke-width="1.9"/><circle cx="50" cy="71" r="3.2" fill="#8193a1"/>
+<path d="M68 74v-57" stroke="#84324a" stroke-width="1.9"/><circle cx="68" cy="17" r="3.2" fill="#84324a"/>
+<path d="M86 74v-5" stroke="#8193a1" stroke-width="1.9"/><circle cx="86" cy="69" r="3.2" fill="#8193a1"/>
+<path d="M104 74v-2" stroke="#8193a1" stroke-width="1.9"/><circle cx="104" cy="72" r="3.2" fill="#8193a1"/>
+<path d="M122 74v-7" stroke="#8193a1" stroke-width="1.9"/><circle cx="122" cy="67" r="3.2" fill="#8193a1"/>
+<path d="M140 74v-3" stroke="#8193a1" stroke-width="1.9"/><circle cx="140" cy="71" r="3.2" fill="#8193a1"/>
+<path d="M158 74v-5" stroke="#8193a1" stroke-width="1.9"/><circle cx="158" cy="69" r="3.2" fill="#8193a1"/>
+<path d="M176 74v-58" stroke="#84324a" stroke-width="1.9"/><circle cx="176" cy="16" r="3.2" fill="#84324a"/>
+<path d="M194 74v-4" stroke="#8193a1" stroke-width="1.9"/><circle cx="194" cy="70" r="3.2" fill="#8193a1"/>
+<path d="M212 74v-6" stroke="#8193a1" stroke-width="1.9"/><circle cx="212" cy="68" r="3.2" fill="#8193a1"/>
+<path d="M230 74v-2" stroke="#8193a1" stroke-width="1.9"/><circle cx="230" cy="72" r="3.2" fill="#8193a1"/>
+<path d="M248 74v-3" stroke="#8193a1" stroke-width="1.9"/><circle cx="248" cy="71" r="3.2" fill="#8193a1"/>
+</svg>
+<div class="oi-equation">\[q_n=\Pi_n(S=S_0)\to 1\]</div>
+<p>
+<span data-lang="en" lang="en">Can we recover the exact set of active predictors? Missing a small effect may cost little in estimation error but changes the selected model.</span>
+<span data-lang="fr" lang="fr">Peut-on retrouver exactement les prédicteurs actifs ? Omettre un effet faible peut à peine modifier l’erreur d’estimation et pourtant changer le modèle retenu.</span>
+<span data-lang="zh" lang="zh">能否准确找出所有活跃变量？遗漏一个很小的效应对估计误差的影响可能微乎其微，却会改变所选模型。</span>
+</p>
+</section>
+<section>
+<h3>
+<span data-lang="en" lang="en">Oracle Bernstein–von Mises</span>
+<span data-lang="fr" lang="fr">Bernstein–von Mises avec oracle</span>
+<span data-lang="zh" lang="zh">先知 Bernstein–von Mises 定理</span>
+</h3>
+<svg class="oi-sketch" viewBox="0 0 280 86" aria-hidden="true" focusable="false">
+<path d="M16 74H264" stroke="#afbac1" fill="none"/>
+<polyline points="16,74.00 18,74.00 20,74.00 22,74.00 24,74.00 26,74.00 28,73.99 30,73.99 32,73.99 34,73.98 36,73.97 38,73.96 40,73.94 42,73.92 44,73.89 46,73.85 48,73.79 50,73.73 52,73.64 54,73.53 56,73.39 58,73.22 60,73.02 62,72.77 64,72.47 66,72.12 68,71.70 70,71.23 72,70.68 74,70.06 76,69.36 78,68.58 80,67.72 82,66.78 84,65.76 86,64.65 88,63.47 90,62.20 92,60.86 94,59.44 96,57.94 98,56.37 100,54.72 102,52.99 104,51.19 106,49.31 108,47.37 110,45.35 112,43.28 114,41.17 116,39.02 118,36.85 120,34.69 122,32.56 124,30.48 126,28.50 128,26.64 130,24.93 132,23.40 134,22.09 136,21.03 138,20.25 140,19.75 142,19.56 144,19.69 146,20.14 148,20.91 150,21.98 152,23.34 154,24.97 156,26.85 158,28.94 160,31.20 162,33.61 164,36.12 166,38.70 168,41.31 170,43.93 172,46.50 174,49.02 176,51.45 178,53.78 180,55.98 182,58.04 184,59.96 186,61.73 188,63.34 190,64.80 192,66.11 194,67.28 196,68.31 198,69.21 200,70.00 202,70.67 204,71.25 206,71.75 208,72.17 210,72.52 212,72.81 214,73.05 216,73.24 218,73.40 220,73.53 222,73.63 224,73.72 226,73.78 228,73.83 230,73.87 232,73.90 234,73.93 236,73.95 238,73.96 240,73.97 242,73.98 244,73.98 246,73.99 248,73.99 250,73.99 252,74.00 254,74.00 256,74.00 258,74.00 260,74.00 262,74.00 264,74.00" fill="none" stroke="#15624f" stroke-width="2.1"/>
+<polyline points="16,74.00 18,74.00 20,74.00 22,74.00 24,74.00 26,74.00 28,74.00 30,74.00 32,74.00 34,74.00 36,74.00 38,74.00 40,74.00 42,74.00 44,73.99 46,73.99 48,73.99 50,73.98 52,73.98 54,73.97 56,73.95 58,73.94 60,73.91 62,73.88 64,73.84 66,73.79 68,73.73 70,73.64 72,73.53 74,73.40 76,73.22 78,73.01 80,72.75 82,72.43 84,72.03 86,71.56 88,71.00 90,70.33 92,69.54 94,68.62 96,67.55 98,66.33 100,64.94 102,63.37 104,61.61 106,59.67 108,57.53 110,55.21 112,52.71 114,50.04 116,47.22 118,44.28 120,41.25 122,38.15 124,35.04 126,31.95 128,28.92 130,26.02 132,23.27 134,20.75 136,18.48 138,16.52 140,14.90 142,13.66 144,12.81 146,12.39 148,12.39 150,12.81 152,13.66 154,14.90 156,16.52 158,18.48 160,20.75 162,23.27 164,26.02 166,28.92 168,31.95 170,35.04 172,38.15 174,41.25 176,44.28 178,47.22 180,50.04 182,52.71 184,55.21 186,57.53 188,59.67 190,61.61 192,63.37 194,64.94 196,66.33 198,67.55 200,68.62 202,69.54 204,70.33 206,71.00 208,71.56 210,72.03 212,72.43 214,72.75 216,73.01 218,73.22 220,73.40 222,73.53 224,73.64 226,73.73 228,73.79 230,73.84 232,73.88 234,73.91 236,73.94 238,73.95 240,73.97 242,73.98 244,73.98 246,73.99 248,73.99 250,73.99 252,74.00 254,74.00 256,74.00 258,74.00 260,74.00 262,74.00 264,74.00" fill="none" stroke="#84324a" stroke-dasharray="5 4" stroke-width="2.1"/>
+</svg>
+<div class="oi-equation">\[d_{\mathrm{TV}}(\Pi_n,G_0)\to 0\]</div>
+<p>
+<span data-lang="en" lang="en">Does the posterior approach the oracle law \(G_0\) in total variation? This law is Gaussian on \(S_0\) and puts the remaining coefficients exactly at zero.</span>
+<span data-lang="fr" lang="fr">La loi a posteriori converge-t-elle en variation totale vers la loi de l’oracle \(G_0\) ? Celle-ci est gaussienne sur \(S_0\) et fixe les autres coefficients à zéro.</span>
+<span data-lang="zh" lang="zh">后验分布能否在全变差距离下逼近先知分布 \(G_0\)？在该分布下，活跃系数服从高斯分布，其余系数恰好为零。</span>
+</p>
+</section>
+</div>
+<p>
+<span data-lang="en" lang="en">The oracle assigns probability one to \(S=S_0\). Let \(D_n\) be the total variation distance between the posterior conditional on \(S=S_0\) and \(G_0\). Splitting the posterior according to whether \(S=S_0\) gives</span>
+<span data-lang="fr" lang="fr">L’oracle attribue la probabilité un à \(S=S_0\). Soit \(D_n\) la distance en variation totale entre la loi a posteriori conditionnelle à \(S=S_0\) et \(G_0\). En décomposant la loi a posteriori selon que \(S=S_0\) ou non, on obtient</span>
+<span data-lang="zh" lang="zh">在先知分布下，\(S=S_0\) 的概率为 1。记给定 \(S=S_0\) 的条件后验分布与 \(G_0\) 之间的全变差距离为 \(D_n\)。按 \(S\) 是否等于 \(S_0\) 分解后验分布，可得</span>
+</p>
+<div class="oi-equation">\[1-q_n\ \le\ d_{\mathrm{TV}}(\Pi_n,G_0)\ \le\ 1-q_n+q_nD_n.\]</div>
+<p>
+<span data-lang="en" lang="en">If the true model carries only \(60\%\) of the posterior mass, even a perfect Gaussian approximation within that model leaves a distance of at least \(0.40\).</span>
+<span data-lang="fr" lang="fr">Si le vrai modèle ne reçoit que \(60\,\%\) de la masse a posteriori, même une approximation gaussienne parfaite dans ce modèle laisse une distance d’au moins \(0{,}40\).</span>
+<span data-lang="zh" lang="zh">如果真实模型只占后验质量的 \(60\%\)，即使模型内的高斯近似完全准确，完整后验与先知分布的距离仍至少为 \(0.40\)。</span>
+</p>
+</section>
+<section class="rg-study" id="oracle-experiment">
+<h2>
+<span data-lang="en" lang="en">Watch the oracle emerge</span>
+<span data-lang="fr" lang="fr">Vers la loi de l’oracle</span>
+<span data-lang="zh" lang="zh">观察后验如何逼近先知分布</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Two predictors generate the response. A third competes with \(X_2\). The remaining predictors are independent noise.</span>
+<span data-lang="fr" lang="fr">Dans cette expérience, deux prédicteurs déterminent la réponse. Un troisième concurrence \(X_2\). Les autres sont des variables de bruit indépendantes.</span>
+<span data-lang="zh" lang="zh">在这个实验中，两个变量决定响应的均值。第三个变量与 \(X_2\) 竞争，其余变量均为独立噪声。</span>
+</p>
+<div class="oi-model">
+<span>\(Y=X_1+bX_2+\varepsilon,\)</span>
+<span>\(\varepsilon\sim\mathcal N(0,I_n),\)</span>
+<span>\(\operatorname{Corr}(X_2,X_3)=\rho.\)</span>
+</div>
+<p>
+<span data-lang="en" lang="en">Press Play to add observations to the same data set. Then set \(\rho=1\) and replay. Now \(X_3=X_2\). Can any sample size tell the two predictors apart?</span>
+<span data-lang="fr" lang="fr">Lancez la lecture pour ajouter des observations au même échantillon. Fixez ensuite \(\rho=1\) et recommencez. On a alors \(X_3=X_2\). Un échantillon plus grand peut-il les départager ?</span>
+<span data-lang="zh" lang="zh">点击播放，在同一数据集上逐步增加观测。然后令 \(\rho=1\) 再次播放，此时 \(X_3=X_2\)。无论样本量多大，数据能区分这两个变量吗？</span>
+</p>
+<div id="oi-lab" hidden>
+<div class="oi-controls">
+<div>
+<label for="oi-n"><span><span data-lang="en" lang="en">Sample size</span>
+<span data-lang="fr" lang="fr">Observations</span>
+<span data-lang="zh" lang="zh">样本量</span> <i>n</i></span>
+<output id="oi-n-value" for="oi-n" aria-live="off">80</output></label>
+<input id="oi-n" type="range" min="20" max="400" step="10" value="80">
+</div>
+<div>
+<label for="oi-p"><span><span data-lang="en" lang="en">Predictors</span>
+<span data-lang="fr" lang="fr">Prédicteurs</span>
+<span data-lang="zh" lang="zh">变量数</span> <i>p</i></span>
+<output id="oi-p-value" for="oi-p" aria-live="off">160</output></label>
+<input id="oi-p" type="range" min="10" max="400" step="10" value="160">
+</div>
+<div>
+<label for="oi-b"><span><span data-lang="en" lang="en">Signal</span>
+<span data-lang="fr" lang="fr">Signal</span>
+<span data-lang="zh" lang="zh">信号强度</span> <i>b</i></span>
+<output id="oi-b-value" for="oi-b" aria-live="off">0.45</output></label>
+<input id="oi-b" type="range" min="0.1" max="1" step="0.05" value="0.45">
+</div>
+<div>
+<label for="oi-rho"><span><span data-lang="en" lang="en">Correlation</span>
+<span data-lang="fr" lang="fr">Corrélation</span>
+<span data-lang="zh" lang="zh">相关系数</span> <i>ρ</i></span>
+<output id="oi-rho-value" for="oi-rho" aria-live="off">0.75</output></label>
+<input id="oi-rho" type="range" min="0" max="1" step="0.01" value="0.75">
+</div>
+</div>
+<div class="oi-actions">
+<button type="button" id="oi-play"><span data-lang="en" lang="en">Play</span>
+<span data-lang="fr" lang="fr">Lecture</span>
+<span data-lang="zh" lang="zh">播放</span></button>
+<button type="button" id="oi-new"><span data-lang="en" lang="en">Generate new data</span>
+<span data-lang="fr" lang="fr">Nouvelles données</span>
+<span data-lang="zh" lang="zh">生成新数据</span></button>
+<button type="button" id="oi-reset"><span data-lang="en" lang="en">Reset</span>
+<span data-lang="fr" lang="fr">Réinitialiser</span>
+<span data-lang="zh" lang="zh">重置</span></button>
+</div>
+<div class="oi-trio oi-plots">
+<figure>
+<h3>
+<span data-lang="en" lang="en">Distance to the truth</span>
+<span data-lang="fr" lang="fr">Distance à la vérité</span>
+<span data-lang="zh" lang="zh">与真实参数的距离</span>
+</h3>
+<div class="oi-estimate">\(R_n\) <span id="oi-radius-value"></span></div>
+<svg id="oi-radius" role="img" viewBox="0 0 302 187"></svg>
+<figcaption>
+<span data-lang="en" lang="en">Root mean squared distance from \(\beta_0\) under the posterior. The dot marks the current sample size. The distance can rise as well as fall.</span>
+<span data-lang="fr" lang="fr">Racine de la moyenne a posteriori du carré de la distance à \(\beta_0\). Le point marque la taille actuelle de l’échantillon. La distance peut fluctuer.</span>
+<span data-lang="zh" lang="zh">后验分布下到 \(\beta_0\) 的均方根距离。圆点标出当前样本量。随着样本量增加，距离也可能暂时增大。</span>
+</figcaption>
+</figure>
+<figure>
+<h3>
+<span data-lang="en" lang="en">True model probability</span>
+<span data-lang="fr" lang="fr">Probabilité du vrai modèle</span>
+<span data-lang="zh" lang="zh">真实模型的后验概率</span>
+</h3>
+<div class="oi-estimate">\(q_n\) <span id="oi-support-value"></span></div>
+<svg id="oi-support" role="img" viewBox="0 0 302 187"></svg>
+<figcaption>
+<span data-lang="en" lang="en">The bars show marginal inclusion probabilities for the two active predictors, \(X_3\) and the next three competitors. The value \(q_n\) is the probability of selecting exactly \(\{1,2\}\).</span>
+<span data-lang="fr" lang="fr">Les barres indiquent les probabilités d’inclusion. Les deux premiers prédicteurs sont actifs. Sous \(X_3\) figurent les trois autres concurrents les mieux classés. La valeur en haut concerne la paire exacte \(\{1,2\}\).</span>
+<span data-lang="zh" lang="zh">各条表示边际入选概率。前两个变量是真实活跃变量，\(X_3\) 下方列出其余变量中入选概率最高的三个。上方给出恰好选中 \(\{1,2\}\) 的概率。</span>
+</figcaption>
+</figure>
+<figure>
+<h3>
+<span data-lang="en" lang="en">Probability of a zero effect</span>
+<span data-lang="fr" lang="fr">Probabilité d’un effet nul</span>
+<span data-lang="zh" lang="zh">系数为零的后验概率</span>
+</h3>
+<div class="oi-estimate">\(\Pi_n(\beta_2=0)\) <span id="oi-cdf-value"></span></div>
+<svg id="oi-cdf" role="img" viewBox="0 0 302 187"></svg>
+<figcaption>
+<span data-lang="en" lang="en">The solid curve is the posterior distribution function of \(\beta_2\). Its jump at zero is the probability of excluding \(X_2\). The dashed curve is the oracle Gaussian distribution function.</span>
+<span data-lang="fr" lang="fr">La courbe continue représente la fonction de répartition a posteriori de \(\beta_2\). Le saut en zéro donne la probabilité d’exclure \(X_2\). Les tirets indiquent la fonction de répartition gaussienne de l’oracle.</span>
+<span data-lang="zh" lang="zh">实线是 \(\beta_2\) 的后验累积分布函数，零点的跳跃大小等于排除 \(X_2\) 的概率。虚线是先知高斯分布的累积分布函数。</span>
+</figcaption>
+</figure>
+</div>
+<p id="oi-tie" hidden>
+<span data-lang="en" lang="en">At \(\rho=1\), the models \(\{1,2\}\) and \(\{1,3\}\) have identical likelihoods and prior probabilities. Each can receive at most half the posterior mass.</span>
+<span data-lang="fr" lang="fr">À \(\rho=1\), les modèles \(\{1,2\}\) et \(\{1,3\}\) ont la même vraisemblance et la même probabilité a priori. Chacun reçoit au plus la moitié de la masse a posteriori.</span>
+<span data-lang="zh" lang="zh">当 \(\rho=1\) 时，模型 \(\{1,2\}\) 与 \(\{1,3\}\) 的似然和先验概率完全相同，任一模型的后验概率都不会超过一半。</span>
+</p>
+</div>
+<noscript>
+<p>
+<span data-lang="en" lang="en">Enable JavaScript to run the experiment.</span>
+<span data-lang="fr" lang="fr">Activez JavaScript pour lancer l’expérience.</span>
+<span data-lang="zh" lang="zh">请启用 JavaScript 以运行实验。</span>
+</p>
+</noscript>
+<details>
+<summary>
+<span data-lang="en" lang="en">How the posterior is computed</span>
+<span data-lang="fr" lang="fr">Calcul de la loi a posteriori</span>
+<span data-lang="zh" lang="zh">如何计算后验分布</span>
+</summary>
+<p>
+<span data-lang="en" lang="en">The design has independent Gaussian rows with standard normal marginals. Only predictors 2 and 3 can be correlated. We draw the model size uniformly from \(\{0,1,2\}\), then draw a support uniformly at that size. Active coefficients have independent \(\mathcal N(0,1)\) priors. All other coefficients equal zero.</span>
+<span data-lang="fr" lang="fr">Les lignes du plan sont des vecteurs gaussiens indépendants de marges centrées réduites. Seuls les prédicteurs 2 et 3 peuvent être corrélés. La taille du modèle est uniforme sur \(\{0,1,2\}\) et le support est uniforme à taille fixée. Les coefficients actifs suivent des lois a priori \(\mathcal N(0,1)\) indépendantes. Les autres sont nuls.</span>
+<span data-lang="zh" lang="zh">设计矩阵的各行独立服从多元正态分布，边际为标准正态，仅变量 2 和 3 之间允许相关。模型大小的先验分布在 \(\{0,1,2\}\) 上均匀，给定大小后等概率选取支撑集。活跃系数的先验独立服从 \(\mathcal N(0,1)\)，其余系数为零。</span>
+</p>
+<p>
+<span data-lang="en" lang="en">For each support \(S\), set \(A=I+X_S^\top X_S\) and \(h=X_S^\top Y\). Integrating over the coefficients yields</span>
+<span data-lang="fr" lang="fr">Pour chaque support \(S\), posons \(A=I+X_S^\top X_S\) et \(h=X_S^\top Y\). En intégrant par rapport aux coefficients, on obtient</span>
+<span data-lang="zh" lang="zh">对每个支撑集 \(S\)，令 \(A=I+X_S^\top X_S\)，\(h=X_S^\top Y\)。将系数积分消去后得到</span>
+</p>
+<div class="oi-equation">\[\Pi_n(S)\propto \binom{p}{|S|}^{-1}|A|^{-1/2}\exp\!\left(\tfrac12 h^\top A^{-1}h\right).\]</div>
+<div class="oi-equation">\[\beta_S\mid S,Y,X\sim\mathcal N(A^{-1}h,A^{-1}).\]</div>
+<p>
+<span data-lang="en" lang="en">The experiment sums over every such support to obtain \(R_n^2=\mathbb E_{\Pi_n}\|\beta-\beta_0\|_2^2\), the inclusion probabilities and the marginal law of \(\beta_2\). The oracle Gaussian uses the least squares estimate on \(S_0\) and covariance \((X_{S_0}^\top X_{S_0})^{-1}\). The last plot compares one marginal, whereas the theorem concerns the full posterior.</span>
+<span data-lang="fr" lang="fr">L’expérience énumère tous ces supports pour calculer \(R_n^2=\mathbb E_{\Pi_n}\|\beta-\beta_0\|_2^2\), les probabilités d’inclusion et la loi marginale de \(\beta_2\). La gaussienne de l’oracle est centrée sur l’estimateur des moindres carrés sur \(S_0\), de covariance \((X_{S_0}^\top X_{S_0})^{-1}\). Le dernier graphique compare une marginale. Le théorème porte sur la loi jointe.</span>
+<span data-lang="zh" lang="zh">实验枚举上述所有支撑集，计算 \(R_n^2=\mathbb E_{\Pi_n}\|\beta-\beta_0\|_2^2\)、各变量的入选概率及 \(\beta_2\) 的边际后验分布。先知高斯分布以真实模型上的最小二乘估计为中心，协方差为 \((X_{S_0}^\top X_{S_0})^{-1}\)。最后一张图只比较一个边际分布，定理则涉及完整后验分布。</span>
+</p>
+</details>
+</section>
+<section class="rg-study">
+<h2>
+<span data-lang="en" lang="en">From parametric to semiparametric inference</span>
+<span data-lang="fr" lang="fr">De l’inférence paramétrique à l’inférence semi-paramétrique</span>
+<span data-lang="zh" lang="zh">从参数推断到半参数推断</span>
+</h2>
+<div class="oi-directions">
+<section id="selection-and-estimation">
+<h3>
+<span data-lang="en" lang="en">Generalized linear models</span>
+<span data-lang="fr" lang="fr">Modèles linéaires généralisés</span>
+<span data-lang="zh" lang="zh">广义线性模型</span>
+</h3>
+<div class="oi-equation">\[g\big(\mathbb E[Y_i\mid x_i]\big)=x_i^\top\beta\]</div>
+<p>
+<span data-lang="en" lang="en">Xuewen Lu and I study sparse generalized linear models with a spike-and-slab prior specified independently of the responses. We separate the likelihood conditions for distinguishing competing models from those controlling curvature near the maximum. This allows a weaker curvature condition for the Gaussian approximation, even as the number of active coefficients grows.</span>
+<span data-lang="fr" lang="fr">Avec Xuewen Lu, nous étudions des modèles linéaires généralisés parcimonieux avec une loi a priori de type « spike-and-slab » indépendante des réponses. Nous distinguons les conditions sur la vraisemblance qui permettent de séparer les modèles de celles qui en contrôlent la courbure près du maximum. L’approximation gaussienne requiert ainsi une condition de courbure plus faible, même lorsque le nombre de coefficients actifs augmente.</span>
+<span data-lang="zh" lang="zh">我和 Xuewen Lu 研究采用点质量与连续分布的混合先验（spike-and-slab）的稀疏广义线性模型，先验的设定不依赖响应变量。我们分别考察两类似然条件。一类使不同模型能够被区分，另一类控制极大值附近的局部曲率。这使得高斯近似只需较弱的曲率条件，即使活跃系数个数随样本量增长也成立。</span>
+</p>
+<p>
+<span data-lang="en" lang="en">Under our assumptions, including a minimum signal condition, the posterior recovers \(S_0\) and contracts at the oracle rate \(\sqrt{s_0/n}\) up to a diverging factor. On \(S_0\) the Gaussian approximation for a likelihood raised to the power \(\alpha\in(0,1]\) is</span>
+<span data-lang="fr" lang="fr">Sous nos hypothèses, dont une condition de signal minimal, la loi a posteriori retrouve \(S_0\) et se contracte à la vitesse de l’oracle \(\sqrt{s_0/n}\), à un facteur divergent près. Sur \(S_0\), pour une vraisemblance élevée à la puissance \(\alpha\in(0,1]\), l’approximation gaussienne est</span>
+<span data-lang="zh" lang="zh">在包括最小信号条件在内的假设下，后验分布能恢复 \(S_0\)，并以先知速率 \(\sqrt{s_0/n}\) 乘以任意发散因子收缩。将似然提升至 \(\alpha\in(0,1]\) 次幂后，活跃系数的后验高斯近似为</span>
+</p>
+<div class="oi-equation">\[\mathcal N_{s_0}\!\left(\widehat\beta_{S_0},\,\alpha^{-1}\widehat J_{S_0}^{-1}\right).\]</div>
+<p>
+<span data-lang="en" lang="en">Here \(\widehat\beta_{S_0}\) is the restricted maximum likelihood estimate and \(\widehat J_{S_0}\) is the observed information there. The ordinary posterior has \(\alpha=1\).</span>
+<span data-lang="fr" lang="fr">Ici, \(\widehat\beta_{S_0}\) est l’estimateur du maximum de vraisemblance restreint et \(\widehat J_{S_0}\) l’information observée en ce point. Le cas \(\alpha=1\) correspond à la loi a posteriori usuelle.</span>
+<span data-lang="zh" lang="zh">其中 \(\widehat\beta_{S_0}\) 是真实模型上的极大似然估计，\(\widehat J_{S_0}\) 是该点的观测信息矩阵。\(\alpha=1\) 对应通常的后验分布。</span>
+</p>
+<p>
+<span data-lang="en" lang="en">In fixed-design logistic regression, the signal condition in our theorem is satisfied if</span>
+<span data-lang="fr" lang="fr">Quelle intensité de signal suffit ? En régression logistique à plan fixe, sous les autres hypothèses du théorème, il suffit que</span>
+<span data-lang="zh" lang="zh">信号需要多强？在固定设计的逻辑回归中，若定理的其他假设成立，以下信号条件就足够了。</span>
+</p>
+<div class="oi-equation">\[\min_{j\in S_0}|\beta_{0j}|^2\ \gtrsim\ \frac{\log p}{n}.\]</div>
+<p class="oi-source"><a href="https://arxiv.org/abs/2605.27137" lang="en">Bernstein–von Mises theorem for sparse generalized linear models</a></p>
+</section>
+<section id="survival">
+<h3>
+<span data-lang="en" lang="en">Cox proportional hazards models</span>
+<span data-lang="fr" lang="fr">Modèles de Cox à risques proportionnels</span>
+<span data-lang="zh" lang="zh">Cox 比例风险模型</span>
+</h3>
+<div class="oi-equation">\[\lambda(t\mid x)=\lambda_0(t)\exp(x^\top\beta)\]</div>
+<p>
+<span data-lang="en" lang="en">With censored survival data, the baseline hazard \(\lambda_0\) is an unknown function. Suppose one individual \(i\) experiences the event at time \(t\). Conditional on one event in the risk set \(\mathcal R(t)\), the contribution to the partial likelihood is</span>
+<span data-lang="fr" lang="fr">En présence de censure, le risque de base \(\lambda_0\) est une fonction inconnue. Supposons qu’un seul individu \(i\) subisse l’événement au temps \(t\). Sachant qu’un événement survient dans l’ensemble à risque \(\mathcal R(t)\), la contribution à la vraisemblance partielle est</span>
+<span data-lang="zh" lang="zh">对删失生存数据，基准风险函数 \(\lambda_0\) 未知。假设在时刻 \(t\) 只有个体 \(i\) 发生事件。给定风险集 \(\mathcal R(t)\) 中此时恰好发生一次事件，对应的部分似然因子为</span>
+</p>
+<div class="oi-equation">\[\frac{\exp(x_i^\top\beta)}{\sum_{j\in\mathcal R(t)}\exp(x_j^\top\beta)}.\]</div>
+<p>
+<span data-lang="en" lang="en">The baseline hazard cancels. The same happens to a coefficient if everyone still at risk has the same value of its predictor. For instance, if \(x_{jk}=c\) for every \(j\in\mathcal R(t)\), the factor \(\exp(c\beta_k)\) cancels from the numerator and denominator. This event tells us nothing about \(\beta_k\).</span>
+<span data-lang="fr" lang="fr">Le risque de base s’élimine. Il en va de même pour un coefficient si la covariable correspondante est constante dans l’ensemble à risque. Si \(x_{jk}=c\) pour tout \(j\in\mathcal R(t)\), le facteur \(\exp(c\beta_k)\) se simplifie entre numérateur et dénominateur. Cet événement n’apporte aucune information sur \(\beta_k\).</span>
+<span data-lang="zh" lang="zh">基准风险函数在比值中抵消。若风险集中所有人的某个协变量取值相同，相应的系数也会消失。例如，若对每个 \(j\in\mathcal R(t)\) 都有 \(x_{jk}=c\)，则分子和分母中的 \(\exp(c\beta_k)\) 相消。这次事件无法提供关于 \(\beta_k\) 的信息。</span>
+</p>
+<p>
+<span data-lang="en" lang="en">Censoring changes who remains at risk, so the number of people enrolled alone cannot tell us how much we can learn. I am investigating when the successive risk sets carry enough information for the partial posterior to recover the active groups and admit an oracle Gaussian approximation.</span>
+<span data-lang="fr" lang="fr">La censure modifie la composition de l’ensemble à risque. L’effectif initial ne suffit donc pas à mesurer l’information disponible. J’étudie actuellement quand ces ensembles à risque successifs apportent assez d’information pour que la loi a posteriori partielle retrouve les groupes actifs et admette une approximation gaussienne de type oracle.</span>
+<span data-lang="zh" lang="zh">删失会改变风险集的组成，因此仅凭最初入组的人数无法判断数据中的信息量。我正在研究这些不断变化的风险集何时能提供足够的信息，使部分后验分布恢复真实活跃组，并具有先知高斯近似。</span>
+</p>
+<p class="oi-source">
+<span data-lang="en" lang="en">Working manuscript with Xuewen Lu</span>
+<span data-lang="fr" lang="fr">Manuscrit en préparation avec Xuewen Lu</span>
+<span data-lang="zh" lang="zh">与 Xuewen Lu 合作，论文撰写中</span>
+</p>
+</section>
+</div>
+</section>
+<section class="rg-study">
+<h2>
+<span data-lang="en" lang="en">Beyond exact model recovery</span>
+<span data-lang="fr" lang="fr">Au-delà de la sélection du vrai modèle</span>
+<span data-lang="zh" lang="zh">当真实模型难以识别时</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">When \(X_2=X_3\), we can estimate their combined effect even though we cannot tell which coefficient is nonzero. With nearly interchangeable predictors, how can we find the competing models and report what they agree on?</span>
+<span data-lang="fr" lang="fr">Lorsque \(X_2=X_3\), on peut estimer leur effet combiné sans savoir quel coefficient est non nul. Quand les prédicteurs sont presque interchangeables, comment repérer les modèles concurrents et rendre compte de leurs conclusions communes ?</span>
+<span data-lang="zh" lang="zh">当 \(X_2=X_3\) 时，即使无法辨认哪个系数非零，仍可估计二者的总效应。当变量几乎可以相互替代时，如何找到相互竞争的模型，并报告它们共同支持的结论？</span>
+</p>
+</section>
+{% assign next_area = site.data.research_areas | where: "key", "bayesian-computation" | first %}
+<footer class="rg-footer">
+<nav class="rg-neighbors" aria-label="Research">
+<p class="rg-previous"><a href="{{ '/research/' | relative_url }}">←
+<span data-lang="en" lang="en">Research overview</span>
+<span data-lang="fr" lang="fr">Vue d’ensemble</span>
+<span data-lang="zh" lang="zh">研究概览</span>
+</a></p>
+<p class="rg-next"><a rel="next" href="{{ next_area.url | relative_url }}">{% for lang in next_area.title %}<span data-lang="{{ lang[0] }}" lang="{{ lang[0] }}">{{ lang[1] }}</span>{% endfor %} →</a></p>
+</nav>
+</footer>
 </article>
-<script defer src="/assets/research-gallery/experiments.js?v=f1a7e530"></script>
+<script type="module" src="/assets/research-gallery/oracle.js?v=1"></script>
