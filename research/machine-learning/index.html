@@ -1,34 +1,489 @@
 ---
 layout: default
 area_key: machine-learning
-breadcrumb_child_label_en: "Interpretable Machine Learning"
-breadcrumb_child_label_fr: "Apprentissage automatique interprétable"
-breadcrumb_child_label_zh: "可解释机器学习"
+research_parent_url: /research/machine-learning/
+research_parent_label_en: "Interpretable Machine Learning"
+research_parent_label_fr: "Apprentissage automatique interprétable"
+research_parent_label_zh: "可解释机器学习"
 ---
 <link rel="stylesheet" href="/assets/research-gallery/gallery.css?v=area-navigation">
-<article class="rg-area top-level-page">
-<div data-lang="en" lang="en">
-<h2>Which components does a prediction depend on?</h2>
-<p>Suppose removing one attention head barely changes a model’s accuracy. The head might contribute little, or another head might carry the same information. Removing components in combinations lets us distinguish these explanations in ways that individual ablations cannot.</p><p>I am exploring how to describe families of subnetworks that retain a given level of performance on a specified task. A useful summary would identify what every successful configuration needs and where several configurations can substitute for one another.</p></div>
-<div data-lang="fr" lang="fr">
-<h2>De quels composants dépend une prédiction ?</h2>
-<p>Si la suppression d’une tête d’attention change à peine la précision, elle peut être peu utile ou une autre tête peut transmettre la même information. Supprimer des combinaisons de composants permet de distinguer ces explications.</p><p>J’explore comment décrire les familles de sous-réseaux qui conservent un niveau de performance donné pour une tâche précise. Un tel résumé indiquerait ce qui est nécessaire dans chaque configuration et quels composants peuvent se remplacer.</p></div>
-<div data-lang="zh" lang="zh">
-<h2>一次预测依赖哪些组件？</h2>
-<p>移除一个注意力头后，模型准确率几乎没变。也许这个头贡献很小，也许另一个头传递着同样的信息。联合移除多个组件，可以区分单独移除时看起来相同的情形。</p><p>我正在探索如何描述在特定任务上达到指定性能水平的一组子网络。我希望这样的描述能指出哪些条件对所有可行配置都必不可少，以及哪些组件之间可以相互替代。</p></div>
-<section class="rg-experiment">
-<div class="rg-instructions">
-<h3><span data-lang="en" lang="en">Find two minimal circuits</span><span data-lang="fr" lang="fr">Trouver deux circuits minimaux</span><span data-lang="zh" lang="zh">找出两个最小电路</span></h3><p><span data-lang="en" lang="en">Four switches control a toy circuit for choosing the verb in a sentence. Disable heads, test the circuit, and record a successful configuration. Can you find both working configurations that use the fewest heads? A letter labels an artificial component in this puzzle.</span><span data-lang="fr" lang="fr">Quatre interrupteurs contrôlent un circuit simplifié qui choisit le verbe d’une phrase. Désactivez des têtes et testez le circuit pour enregistrer une configuration réussie. Pouvez-vous trouver les deux solutions utilisant le moins de têtes ? Chaque lettre désigne un composant fictif.</span><span data-lang="zh" lang="zh">四个开关控制一个为句子选择动词的简化电路。关闭一些注意力头，测试并记录成功的配置。你能找出两种使用最少组件的可行配置吗？这里的每个字母都代表一个为谜题设定的组件。</span></p>
-</div><div class="rg-instrument">
-<div data-research-experiment="networks"></div>
-<p class="rg-result" role="status" aria-live="polite" aria-atomic="true"></p>
-<noscript><p><span data-lang="en" lang="en">Enable JavaScript to try the experiment.</span><span data-lang="fr" lang="fr">Activez JavaScript pour essayer l’expérience.</span><span data-lang="zh" lang="zh">请启用 JavaScript 以体验互动实验。</span></p></noscript>
-</div></section>
-<section class="rg-study" id="competing-circuits"><h3><span data-lang="en" lang="en">What makes two working circuits scientifically interesting?</span><span data-lang="fr" lang="fr">Que nous apprennent deux circuits qui fonctionnent ?</span><span data-lang="zh" lang="zh">两个电路都能工作，能说明什么？</span></h3>
-<p><span data-lang="en" lang="en">Suppose two working circuits use different heads to carry the subject’s grammatical number. Both might still require the same downstream component to turn that cue into a verb. Listing one circuit tells us one way to solve the task. Comparing several gives us a way to ask which parts can be exchanged and which part survives every exchange we tested.</span><span data-lang="fr" lang="fr">Supposons que deux circuits transmettent le nombre grammatical du sujet par des têtes différentes. Tous deux peuvent néanmoins avoir besoin du même composant en aval pour choisir le verbe. Un circuit donne une solution possible. En comparant plusieurs circuits, on peut repérer les éléments interchangeables et ceux qui subsistent dans tous les échanges testés.</span><span data-lang="zh" lang="zh">假设两个可行电路使用不同的注意力头传递主语的单复数信息，但可能仍需要同一个下游组件才能选对动词。列出一个电路只给出了一种做法；比较多个电路，才能判断哪些组件可以相互替换，哪些在已测试的替换中始终保留。</span></p>
-<p><span data-lang="en" lang="en">This is where my work on <a href="/research/bayesian-computation/#computing-alternatives">competing regression models</a> informs a new research direction. In regression, a family of models carries posterior probability. In a network, a family of circuits is defined by performance on a specified task. The shared question is what can be said about the whole family.</span><span data-lang="fr" lang="fr">Mes travaux sur <a href="/research/bayesian-computation/#computing-alternatives">les modèles de régression concurrents</a> inspirent ici une nouvelle piste de recherche. En régression, une famille de modèles porte une probabilité a posteriori. Dans un réseau, une famille de circuits est définie par ses performances sur une tâche donnée. Dans les deux cas, que peut-on affirmer sur la famille entière ?</span><span data-lang="zh" lang="zh">这也是我将<a href="/research/bayesian-computation/#computing-alternatives">回归模型中的竞争性解释</a>延伸为一个新研究方向的出发点。在回归中，一组模型承载一定的后验概率；在网络中，一组可行电路由它们在指定任务上的表现来界定。二者共有的问题是：我们能对整个集合做出怎样的判断？</span></p></section>
-<section class="rg-study"><h3><span data-lang="en" lang="en">What would count as evidence in a Transformer?</span><span data-lang="fr" lang="fr">Quelle observation serait probante dans un Transformer ?</span><span data-lang="zh" lang="zh">在 Transformer 中，怎样检验这个想法？</span></h3>
-<p><span data-lang="en" lang="en">Fix the trained network and task before comparing subsets of heads. For example, one might allow accuracy to fall by one percentage point and give every candidate the same head budget. If two acceptable subsets use different heads, that demonstrates an alternative on this task. Claiming that every acceptable subset contains a member of a particular group would require stronger evidence than finding two examples.</span><span data-lang="fr" lang="fr">Fixons d’abord le réseau entraîné et la tâche. On pourrait tolérer une baisse d’exactitude d’un point de pourcentage et imposer le même nombre de têtes à chaque configuration. Deux sous-ensembles acceptables utilisant des têtes différentes démontrent une alternative pour cette tâche. Affirmer que tout sous-ensemble acceptable contient un membre d’un groupe donné exige davantage que deux exemples.</span><span data-lang="zh" lang="zh">先固定训练好的网络和任务。例如，允许准确率下降一个百分点，并给每种候选配置相同的注意力头预算。如果两个可接受的子集使用了不同的头，就表明在该任务上确实存在替代方案。要断言每一个可接受子集都必须包含某组中的一个头，则需要比两个例子更强的证据。</span></p></section>
-{% include research-area-footer.html %}
+<link rel="stylesheet" href="/assets/research-gallery/interpretability.css?v=1">
+<article class="rg-area top-level-page ml">
+<section class="ml-opening">
+<h2>
+<span data-lang="en" lang="en">If a network works without an attention head, did that head matter?</span>
+<span data-lang="fr" lang="fr">Si le réseau fonctionne sans une tête d’attention, était-elle utile ?</span>
+<span data-lang="zh" lang="zh">移除一个注意力头后，模型依然表现良好。这个头真的不重要吗？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Removing one attention head can leave accuracy unchanged. Perhaps the head contributes little. Perhaps a second head can take its place. I study which explanations we can distinguish by removing several heads together.</span>
+<span data-lang="fr" lang="fr">Retirer une tête d’attention peut laisser l’exactitude du modèle inchangée. Peut-être contribue-t-elle peu. Peut-être une autre tête peut-elle la remplacer. J’étudie comment distinguer ces explications en retirant plusieurs têtes à la fois.</span>
+<span data-lang="zh" lang="zh">移除一个注意力头后，模型的准确率可能没有变化。也许这个头本身贡献很小，也许另一个头能替代它。我研究如何通过联合移除多个注意力头来区分这些解释。</span>
+</p>
+<p>
+<span data-lang="en" lang="en">Consider two heads, \(A\) and \(B\), with all other components fixed. Each node shows which of the two remain active. A filled node meets the accuracy target. Moving along an edge switches one head.</span>
+<span data-lang="fr" lang="fr">Considérons deux têtes \(A\) et \(B\), le reste du réseau étant fixé. Chaque sommet indique quelles têtes restent actives. Les sommets pleins atteignent le seuil d’exactitude. Suivre une arête change l’état d’une seule tête.</span>
+<span data-lang="zh" lang="zh">考虑两个注意力头 \(A\) 和 \(B\)，其余组件保持不变。每个节点表示这两个头中保留了哪些。实心节点表示准确率达标。沿一条边移动只改变一个头的状态。</span>
+</p>
+<div class="ml-three ml-stories">
+<figure>
+<h3>
+<span data-lang="en" lang="en">Irrelevance</span>
+<span data-lang="fr" lang="fr">Sans effet</span>
+<span data-lang="zh" lang="zh">无关性</span>
+</h3>
+<svg viewBox="0 0 266 110" aria-hidden="true" focusable="false"><path d="M35 55L133 22L231 55L133 88Z" stroke="#9daeb9" stroke-width="1.65" fill="none"/>
+<circle cx="35" cy="55" r="18" stroke="#a0aeb7" stroke-width="1.55" fill="white"/><text x="35" y="60.5" font-size="16.5" text-anchor="middle" fill="#465766">∅</text>
+<circle cx="133" cy="22" r="18" stroke="#204e78" stroke-width="1.55" fill="#204e78"/><text x="133" y="27.5" font-size="16.5" text-anchor="middle" fill="white">A</text>
+<circle cx="133" cy="88" r="18" stroke="#a0aeb7" stroke-width="1.55" fill="white"/><text x="133" y="93.5" font-size="16.5" text-anchor="middle" fill="#465766">B</text>
+<circle cx="231" cy="55" r="18" stroke="#204e78" stroke-width="1.55" fill="#204e78"/><text x="231" y="60.5" font-size="16.5" text-anchor="middle" fill="white">AB</text>
+</svg>
+<figcaption>
+<span data-lang="en" lang="en">With \(A\) on, the network passes. With \(A\) off, it fails. Switching \(B\) never changes the verdict.</span>
+<span data-lang="fr" lang="fr">Le réseau réussit si \(A\) est active et échoue sinon. Changer l’état de \(B\) ne change jamais le verdict.</span>
+<span data-lang="zh" lang="zh">开启 \(A\) 即达标，关闭 \(A\) 则不达标。无论哪种情况，改变 \(B\) 的状态都不影响结论。</span>
+</figcaption>
+</figure>
+<figure>
+<h3>
+<span data-lang="en" lang="en">Substitution</span>
+<span data-lang="fr" lang="fr">Substitution</span>
+<span data-lang="zh" lang="zh">替代性</span>
+</h3>
+<svg viewBox="0 0 266 110" aria-hidden="true" focusable="false"><path d="M35 55L133 22L231 55L133 88Z" stroke="#9daeb9" stroke-width="1.65" fill="none"/>
+<circle cx="35" cy="55" r="18" stroke="#a0aeb7" stroke-width="1.55" fill="white"/><text x="35" y="60.5" font-size="16.5" text-anchor="middle" fill="#465766">∅</text>
+<circle cx="133" cy="22" r="18" stroke="#84324a" stroke-width="1.55" fill="#84324a"/><text x="133" y="27.5" font-size="16.5" text-anchor="middle" fill="white">A</text>
+<circle cx="133" cy="88" r="18" stroke="#84324a" stroke-width="1.55" fill="#84324a"/><text x="133" y="93.5" font-size="16.5" text-anchor="middle" fill="white">B</text>
+<circle cx="231" cy="55" r="18" stroke="#84324a" stroke-width="1.55" fill="#84324a"/><text x="231" y="60.5" font-size="16.5" text-anchor="middle" fill="white">AB</text>
+</svg>
+<figcaption>
+<span data-lang="en" lang="en">Either head suffices. Removing one at a time hides the effect of removing both.</span>
+<span data-lang="fr" lang="fr">Chaque tête suffit à elle seule. En les retirant une à une, on ne voit pas l’effet de leur retrait conjoint.</span>
+<span data-lang="zh" lang="zh">保留任意一个头就能达标。单独移除其中一个，无法看出同时移除两者的影响。</span>
+</figcaption>
+</figure>
+<figure>
+<h3>
+<span data-lang="en" lang="en">Complementarity</span>
+<span data-lang="fr" lang="fr">Complémentarité</span>
+<span data-lang="zh" lang="zh">互补性</span>
+</h3>
+<svg viewBox="0 0 266 110" aria-hidden="true" focusable="false"><path d="M35 55L133 22L231 55L133 88Z" stroke="#9daeb9" stroke-width="1.65" fill="none"/>
+<circle cx="35" cy="55" r="18" stroke="#a0aeb7" stroke-width="1.55" fill="white"/><text x="35" y="60.5" font-size="16.5" text-anchor="middle" fill="#465766">∅</text>
+<circle cx="133" cy="22" r="18" stroke="#a0aeb7" stroke-width="1.55" fill="white"/><text x="133" y="27.5" font-size="16.5" text-anchor="middle" fill="#465766">A</text>
+<circle cx="133" cy="88" r="18" stroke="#a0aeb7" stroke-width="1.55" fill="white"/><text x="133" y="93.5" font-size="16.5" text-anchor="middle" fill="#465766">B</text>
+<circle cx="231" cy="55" r="18" stroke="#15624f" stroke-width="1.55" fill="#15624f"/><text x="231" y="60.5" font-size="16.5" text-anchor="middle" fill="white">AB</text>
+</svg>
+<figcaption>
+<span data-lang="en" lang="en">Both heads are required. Adding \(A\) helps reach the target only when \(B\) is present.</span>
+<span data-lang="fr" lang="fr">Les deux têtes sont nécessaires. Ajouter \(A\) ne permet d’atteindre le seuil que si \(B\) est présente.</span>
+<span data-lang="zh" lang="zh">两个头缺一不可。只有在 \(B\) 已经开启时，加入 \(A\) 才能使模型达标。</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section class="rg-study" id="attention-lab">
+<h2>
+<span data-lang="en" lang="en">Inside a trained attention layer</span>
+<span data-lang="fr" lang="fr">À l’intérieur d’une couche d’attention entraînée</span>
+<span data-lang="zh" lang="zh">走进一个训练好的注意力层</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Given five bits \(x=(x_1,\ldots,x_5)\) and a position \(i\), predict \(x_i\). This miniature example isolates the multi-head attention operation used in Transformers. Your browser trains eight heads on all \(5\cdot 2^5=160\) inputs, then freezes the parameters.</span>
+<span data-lang="fr" lang="fr">Étant donnés cinq bits \(x=(x_1,\ldots,x_5)\) et une position \(i\), il faut prédire \(x_i\). Cet exemple isole le mécanisme d’attention multi-tête des Transformers. Votre navigateur entraîne huit têtes sur les \(5\cdot 2^5=160\) entrées possibles, puis fixe les paramètres.</span>
+<span data-lang="zh" lang="zh">给定五个比特 \(x=(x_1,\ldots,x_5)\) 和位置 \(i\)，预测 \(x_i\)。这个小例子单独考察 Transformer 中的多头注意力机制。浏览器在全部 \(5\cdot 2^5=160\) 种输入上训练八个注意力头，随后固定参数。</span>
+</p>
+<p>
+<span data-lang="en" lang="en">The initial input is \(00101\). The third bit is 1. Switch off heads 4 and 5 together, then switch off head 8 as well. Can removing another head restore the correct answer?</span>
+<span data-lang="fr" lang="fr">Pour l’entrée initiale \(00101\), le troisième bit vaut 1. Désactivez les têtes 4 et 5, puis la tête 8. Retirer une tête de plus peut-il rétablir la bonne réponse ?</span>
+<span data-lang="zh" lang="zh">初始输入为 \(00101\)，第三位是 1。先同时关闭第 4 和第 5 个头，再关闭第 8 个头。多移除一个头，预测反而会正确吗？</span>
+</p>
+<p id="ml-error" hidden>
+<span data-lang="en" lang="en">The interactive experiment could not load. Reload the page to try again.</span>
+<span data-lang="fr" lang="fr">Impossible de charger l’expérience interactive. Rechargez la page pour réessayer.</span>
+<span data-lang="zh" lang="zh">互动实验加载失败，请刷新页面重试。</span>
+</p>
+<noscript>
+<p>
+<span data-lang="en" lang="en">Enable JavaScript for the interactive experiments.</span>
+<span data-lang="fr" lang="fr">Activez JavaScript pour lancer les expériences interactives.</span>
+<span data-lang="zh" lang="zh">请启用 JavaScript 以运行互动实验。</span>
+</p>
+</noscript>
+<div id="ml-demo" hidden>
+<div class="ml-inputs">
+<label id="ml-query-label" for="ml-query"><span data-lang="en" lang="en">Position</span>
+<span data-lang="fr" lang="fr">Position</span>
+<span data-lang="zh" lang="zh">查询位置</span></label>
+<select id="ml-query"><option value="0">1</option><option value="1">2</option><option value="2" selected>3</option><option value="3">4</option><option value="4">5</option></select>
+<div id="ml-records"></div>
+<div class="ml-actions">
+<button type="button" id="ml-new"><span data-lang="en" lang="en">New input</span>
+<span data-lang="fr" lang="fr">Autre entrée</span>
+<span data-lang="zh" lang="zh">随机输入</span></button>
+<button type="button" id="ml-reset"><span data-lang="en" lang="en">Reset</span>
+<span data-lang="fr" lang="fr">Réinitialiser</span>
+<span data-lang="zh" lang="zh">重置</span></button>
+</div>
+</div>
+<p class="ml-hint">
+<span data-lang="en" lang="en">Each button shows position · value. Click to flip a bit. Use the menu to change which bit the model must predict.</span>
+<span data-lang="fr" lang="fr">Chaque bouton indique la position et la valeur. Cliquez pour inverser un bit. Le menu permet de choisir le bit à prédire.</span>
+<span data-lang="zh" lang="zh">按钮显示“位置 · 数值”。点击按钮翻转该位，用下拉菜单选择要预测的位置。</span>
+</p>
+<div class="ml-split ml-lab">
+<div>
+<h3>
+<span data-lang="en" lang="en">Attention from the query</span>
+<span data-lang="fr" lang="fr">Attention de la requête</span>
+<span data-lang="zh" lang="zh">查询位置的注意力</span>
+</h3>
+<table id="ml-weights">
+<thead><tr><th scope="col">
+<span data-lang="en" lang="en">Head</span>
+<span data-lang="fr" lang="fr">Tête</span>
+<span data-lang="zh" lang="zh">头</span>
+</th><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th><th scope="col"></th></tr></thead>
+<tbody></tbody>
+</table>
+<p class="ml-hint">
+<span data-lang="en" lang="en">Click a head to toggle it. The five columns give attention percentages. The last column shows what each active head adds to the log odds of predicting 1.</span>
+<span data-lang="fr" lang="fr">Cliquez sur une tête pour changer son état. Les cinq colonnes donnent les pourcentages d’attention. La dernière colonne indique la contribution de chaque tête active au logit de la classe 1.</span>
+<span data-lang="zh" lang="zh">点击头的编号可切换开关。中间五列是各位置的注意力百分比。最后一列是各开启的头对预测为 1 的对数几率的贡献。</span>
+</p>
+</div>
+<div>
+<h3>
+<span data-lang="en" lang="en">Predicted probabilities</span>
+<span data-lang="fr" lang="fr">Probabilités prédites</span>
+<span data-lang="zh" lang="zh">预测概率</span>
+</h3>
+<div id="ml-bars">
+<div><span>0</span><span class="ml-track"><span></span></span><span></span></div>
+<div><span>1</span><span class="ml-track"><span></span></span><span></span></div>
+</div>
+<p id="ml-answer" role="status" aria-atomic="true"></p>
+<h3>
+<span data-lang="en" lang="en">Compare removals</span>
+<span data-lang="fr" lang="fr">Comparer les retraits</span>
+<span data-lang="zh" lang="zh">比较移除不同头的效果</span>
+</h3>
+<table id="ml-presets"><thead><tr>
+<th scope="col"><span data-lang="en" lang="en">Heads off</span>
+<span data-lang="fr" lang="fr">Têtes inactives</span>
+<span data-lang="zh" lang="zh">关闭的头</span></th>
+<th scope="col"><span data-lang="en" lang="en">Prediction</span>
+<span data-lang="fr" lang="fr">Prédiction</span>
+<span data-lang="zh" lang="zh">预测值</span></th>
+<th scope="col"><span data-lang="en" lang="en">P(correct)</span>
+<span data-lang="fr" lang="fr">P(succès)</span>
+<span data-lang="zh" lang="zh">正确值的概率</span></th>
+</tr></thead><tbody></tbody></table>
+<p class="ml-hint">
+<span data-lang="en" lang="en">Select a row to apply it. The last column gives the probability the model assigns to the correct value.</span>
+<span data-lang="fr" lang="fr">Sélectionnez une ligne pour l’appliquer. La dernière colonne donne la probabilité que le modèle attribue à la bonne réponse.</span>
+<span data-lang="zh" lang="zh">选择一行即可应用该配置。最后一列是模型赋予正确答案的概率。</span>
+</p>
+</div>
+</div>
+</div>
+<p class="ml-finding">
+<span data-lang="en" lang="en">On this input the model assigns 92.33% to the correct bit. Removing heads 4 and 5 lowers it to 46.05%. Removing head 8 as well raises it to 92.97%. The last column explains why. Head 8 contributes −2.74 to the log odds of a 1.</span>
+<span data-lang="fr" lang="fr">Le modèle attribue 92,33 % à la bonne réponse. Retirer les têtes 4 et 5 fait tomber cette probabilité à 46,05 %. Retirer aussi la tête 8 la fait remonter à 92,97 %. La dernière colonne en donne la raison. La tête 8 contribue pour −2,74 au logit de la classe 1.</span>
+<span data-lang="zh" lang="zh">在初始输入上，模型赋予正确答案的概率为 92.33%。移除第 4 和第 5 个头后，概率降至 46.05%。再移除第 8 个头，概率反而回升至 92.97%。从最后一列可以看出原因。第 8 个头对预测为 1 的对数几率的贡献是 −2.74。</span>
+</p>
+<details>
+<summary>
+<span data-lang="en" lang="en">How does each head affect the prediction?</span>
+<span data-lang="fr" lang="fr">Comment chaque tête agit-elle sur la prédiction ?</span>
+<span data-lang="zh" lang="zh">每个头如何影响预测？</span>
+</summary>
+<p>
+<span data-lang="en" lang="en">Head \(h\) has a learned query \(q_{hi}\in\mathbb R^2\) for position \(i\), a learned key \(k_{hj}\in\mathbb R^2\) for each position \(j\) and a scalar output weight \(w_h\). It uses the signed bit \(2x_j-1\) as its value.</span>
+<span data-lang="fr" lang="fr">La tête \(h\) apprend une requête \(q_{hi}\in\mathbb R^2\) pour la position \(i\), une clé \(k_{hj}\in\mathbb R^2\) pour chaque position \(j\) et un poids de sortie \(w_h\). Elle utilise le bit signé \(2x_j-1\) comme valeur.</span>
+<span data-lang="zh" lang="zh">第 \(h\) 个头学习位置 \(i\) 的查询向量 \(q_{hi}\in\mathbb R^2\)、各位置 \(j\) 的键向量 \(k_{hj}\in\mathbb R^2\) 和输出权重 \(w_h\)。值取为 \(2x_j-1\)。</span>
+</p>
+<div class="ml-model"><span>\(a_{hij}=\dfrac{\exp(q_{hi}^{\top}k_{hj}/\sqrt{2})}{\sum_{\ell=1}^5\exp(q_{hi}^{\top}k_{h\ell}/\sqrt{2})},\)</span>
+<span>\(c_h=w_h\sum_{j=1}^5 a_{hij}(2x_j-1).\)</span></div>
+<p>
+<span data-lang="en" lang="en">For a set \(S\) of active heads, the log odds are \(L_S=\sum_{h\in S}c_h\). The model assigns probability \((1+\exp(-L_S))^{-1}\) to 1 and predicts 1 exactly when \(L_S>0\). Removing a head deletes its term. Flipping a bit changes the values, while the attention weights depend only on positions.</span>
+<span data-lang="fr" lang="fr">Pour l’ensemble \(S\) des têtes actives, le logit est \(L_S=\sum_{h\in S}c_h\). La probabilité de 1 vaut \((1+\exp(-L_S))^{-1}\). Le modèle prédit 1 si et seulement si \(L_S>0\). Désactiver une tête supprime son terme. Les poids d’attention ne dépendent que des positions.</span>
+<span data-lang="zh" lang="zh">记开启的头的集合为 \(S\)，对数几率为 \(L_S=\sum_{h\in S}c_h\)。模型预测为 1 的概率为 \((1+\exp(-L_S))^{-1}\)，且仅当 \(L_S>0\) 时预测为 1。关闭一个头即删去对应的项。翻转比特会改变值，注意力权重则只取决于位置。</span>
+</p>
+<p><a href="/notes/transformers/one-attention-head/"><span data-lang="en" lang="en">One attention head, worked by hand</span>
+<span data-lang="fr" lang="fr">Calcul détaillé d’une tête d’attention</span>
+<span data-lang="zh" lang="zh">手算一个注意力头</span></a></p>
+</details>
+</section>
+<section class="rg-study" id="competing-circuits">
+<h2>
+<span data-lang="en" lang="en">Which subnetworks meet the target?</span>
+<span data-lang="fr" lang="fr">Quels sous-réseaux atteignent le seuil ?</span>
+<span data-lang="zh" lang="zh">哪些子网络能够达标？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">A single prediction tells us what changed for one input. To study performance across inputs, let \(H=\{1,\ldots,8\}\) and let \(f_S\) be the classifier with only the heads in \(S\subseteq H\) active. Its accuracy on an evaluation set \(D\) is</span>
+<span data-lang="fr" lang="fr">Une prédiction renseigne sur une seule entrée. Pour étudier plusieurs entrées, posons \(H=\{1,\ldots,8\}\). Notons \(f_S\) le classifieur où seules les têtes de \(S\subseteq H\) sont actives. Son taux de bonnes réponses sur un ensemble \(D\) est</span>
+<span data-lang="zh" lang="zh">单次预测只能说明某个输入上的变化。令 \(H=\{1,\ldots,8\}\)，记只开启 \(S\subseteq H\) 中注意力头的分类器为 \(f_S\)。它在评估集 \(D\) 上的准确率为</span>
+</p>
+<div class="ml-equation">\[\widehat a_D(S)=\frac{1}{|D|}\sum_{(x,y)\in D}\mathbf 1\{f_S(x)=y\}.\]</div>
+<p>
+<span data-lang="en" lang="en">For a budget of at most \(k\) heads and an accuracy threshold \(\tau\), define the family of acceptable subnetworks by</span>
+<span data-lang="fr" lang="fr">Pour un budget maximal de \(k\) têtes et un seuil d’exactitude \(\tau\), la famille des sous-réseaux admissibles est</span>
+<span data-lang="zh" lang="zh">给定最多保留的头数 \(k\) 和准确率阈值 \(\tau\)，定义达标的子网络集合为</span>
+</p>
+<div class="ml-equation">\[\mathcal A_{k,\tau}(D)=\{S\subseteq H:|S|\le k,\ \widehat a_D(S)\ge\tau\}.\]</div>
+<p>
+<span data-lang="en" lang="en">Whenever \(\mathcal A=\mathcal A_{k,\tau}(D)\) is nonempty, we can ask three questions.</span>
+<span data-lang="fr" lang="fr">Lorsque \(\mathcal A=\mathcal A_{k,\tau}(D)\) est non vide, on peut poser trois questions.</span>
+<span data-lang="zh" lang="zh">当 \(\mathcal A=\mathcal A_{k,\tau}(D)\) 非空时，可以提出三个问题。</span>
+</p>
+<div class="ml-three ml-math">
+<div>
+<h3>
+<span data-lang="en" lang="en">Indispensable heads</span>
+<span data-lang="fr" lang="fr">Têtes indispensables</span>
+<span data-lang="zh" lang="zh">不可缺少的头</span>
+</h3>
+<div class="ml-equation">\[\bigcap_{S\in\mathcal A} S\]</div>
+<p>
+<span data-lang="en" lang="en">Which heads appear in every acceptable subnetwork?</span>
+<span data-lang="fr" lang="fr">Quelles têtes figurent dans tous les sous-réseaux admissibles ?</span>
+<span data-lang="zh" lang="zh">哪些头出现在每个达标子网络中？</span>
+</p>
+</div>
+<div>
+<h3>
+<span data-lang="en" lang="en">Required groups</span>
+<span data-lang="fr" lang="fr">Groupes nécessaires</span>
+<span data-lang="zh" lang="zh">必选组</span>
+</h3>
+<div class="ml-equation">\[\min_{S\in\mathcal A}|S\cap G|\ge 1\]</div>
+<p>
+<span data-lang="en" lang="en">Must every acceptable subnetwork include at least one member of \(G\subseteq H\)?</span>
+<span data-lang="fr" lang="fr">Faut-il toujours conserver au moins une tête de \(G\subseteq H\) ?</span>
+<span data-lang="zh" lang="zh">是否每个达标子网络都至少包含 \(G\subseteq H\) 中的一个头？</span>
+</p>
+</div>
+<div>
+<h3>
+<span data-lang="en" lang="en">Minimum size</span>
+<span data-lang="fr" lang="fr">Taille minimale</span>
+<span data-lang="zh" lang="zh">最小规模</span>
+</h3>
+<div class="ml-equation">\[\min_{S\in\mathcal A}|S|\]</div>
+<p>
+<span data-lang="en" lang="en">How few heads suffice to reach the target?</span>
+<span data-lang="fr" lang="fr">Combien de têtes suffisent pour atteindre le seuil ?</span>
+<span data-lang="zh" lang="zh">至少需要保留几个头才能达标？</span>
+</p>
+</div>
+</div>
+</section>
+<section class="rg-study" id="all-subnetworks">
+<h2>
+<span data-lang="en" lang="en">Explore all 256 subnetworks</span>
+<span data-lang="fr" lang="fr">Explorer les 256 sous-réseaux</span>
+<span data-lang="zh" lang="zh">探索全部 256 个子网络</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Each of the \(2^8=256\) masks specifies which heads stay on. Start with at most three heads and 95% accuracy. Compare the two acceptable masks. Then restrict the evaluation to the 50 inputs where at least three of the other four bits disagree with the requested bit.</span>
+<span data-lang="fr" lang="fr">Chacun des \(2^8=256\) masques indique les têtes actives. Commencez avec trois têtes au maximum et un seuil de 95 %. Comparez les deux masques admissibles. Limitez ensuite l’évaluation aux 50 entrées où au moins trois des quatre autres bits diffèrent du bit demandé.</span>
+<span data-lang="zh" lang="zh">每种掩码指定哪些头保持开启，共有 \(2^8=256\) 种。先把头数上限设为 3，准确率下限设为 95%，比较两个达标的掩码。再把评估集换成 50 种冲突输入，其中其余四位里至少三位与查询位的值不同。</span>
+</p>
+<div id="ml-explorer" hidden>
+<div class="ml-controls"><div class="ml-set">
+<label for="ml-set"><span data-lang="en" lang="en">Evaluation set</span>
+<span data-lang="fr" lang="fr">Ensemble d’évaluation</span>
+<span data-lang="zh" lang="zh">评估集</span></label>
+<select id="ml-set"><option value="full">All inputs · 160</option><option value="conflict">Conflicting bits · 50</option></select></div>
+<div>
+<label for="ml-budget"><span><span data-lang="en" lang="en">Head budget</span>
+<span data-lang="fr" lang="fr">Nombre maximal</span>
+<span data-lang="zh" lang="zh">头数上限</span> <i>k</i></span>
+<output id="ml-budget-value" for="ml-budget" aria-live="off">3</output></label>
+<input id="ml-budget" type="range" min="0" max="8" step="1" value="3">
+</div>
+<div>
+<label for="ml-threshold"><span><span data-lang="en" lang="en">Minimum accuracy</span>
+<span data-lang="fr" lang="fr">Seuil d’exactitude</span>
+<span data-lang="zh" lang="zh">准确率下限</span> <i>τ</i></span>
+<output id="ml-threshold-value" for="ml-threshold" aria-live="off">95</output></label>
+<div class="ml-stepper">
+<button type="button" id="ml-lower">−</button>
+<input id="ml-threshold" type="range" min="0" max="100" step="0.1" value="95">
+<button type="button" id="ml-raise">+</button>
+</div>
+</div>
+<button type="button" id="ml-defaults"><span data-lang="en" lang="en">Reset filters</span>
+<span data-lang="fr" lang="fr">Réinitialiser</span>
+<span data-lang="zh" lang="zh">重置筛选</span></button>
+</div>
+<div class="ml-split ml-results"><figure>
+<h3>
+<span data-lang="en" lang="en">Accuracy by head count</span>
+<span data-lang="fr" lang="fr">Exactitude selon le nombre de têtes</span>
+<span data-lang="zh" lang="zh">头数与准确率</span>
+</h3>
+<svg id="ml-landscape" viewBox="0 0 450 260" role="img"></svg>
+<figcaption>
+<span data-lang="en" lang="en">Select a point to inspect its mask. Green points meet both limits. The ring marks the selection. Horizontal offsets separate nearby points with the same head count.</span>
+<span data-lang="fr" lang="fr">Sélectionnez un point pour examiner le masque correspondant. Les points verts respectent les deux contraintes. Le cercle indique le masque sélectionné. Les points d’une même colonne sont décalés pour faciliter la lecture.</span>
+<span data-lang="zh" lang="zh">选择一个点可查看对应的掩码。绿色点同时满足两个限制，圆环标出当前选择。为便于观察，同一列中的点在水平方向略有错开。</span>
+</figcaption>
+</figure>
+<div class="ml-masks">
+<div class="ml-line"><h3><span data-lang="en" lang="en">Acceptable masks</span>
+<span data-lang="fr" lang="fr">Masques admissibles</span>
+<span data-lang="zh" lang="zh">达标掩码</span></h3><span id="ml-count"></span></div>
+<label class="ml-check"><input type="checkbox" id="ml-show-all"> <span data-lang="en" lang="en">Show all 256 masks</span>
+<span data-lang="fr" lang="fr">Afficher les 256 masques</span>
+<span data-lang="zh" lang="zh">显示全部 256 种掩码</span></label>
+<div class="ml-scroll"><table id="ml-mask-table"><thead><tr>
+<th scope="col"><span data-lang="en" lang="en">On</span>
+<span data-lang="fr" lang="fr">Actives</span>
+<span data-lang="zh" lang="zh">开启</span></th>
+<th scope="col">1</th>
+<th scope="col">2</th>
+<th scope="col">3</th>
+<th scope="col">4</th>
+<th scope="col">5</th>
+<th scope="col">6</th>
+<th scope="col">7</th>
+<th scope="col">8</th>
+<th scope="col"><span data-lang="en" lang="en">Accuracy</span>
+<span data-lang="fr" lang="fr">Exactitude</span>
+<span data-lang="zh" lang="zh">准确率</span></th></tr></thead><tbody></tbody></table></div>
+<p class="ml-hint" id="ml-empty" hidden></p>
+<p class="ml-hint">
+<span data-lang="en" lang="en">Filled dots mark active heads. Select a row to inspect a mask. The filters always use the unrounded accuracy.</span>
+<span data-lang="fr" lang="fr">Les points pleins désignent les têtes actives. Sélectionnez une ligne pour examiner un masque. Les filtres utilisent toujours les taux avant arrondi.</span>
+<span data-lang="zh" lang="zh">实心圆表示开启的头。点击一行可查看该掩码。筛选使用未舍入的准确率。</span>
+</p>
+</div></div>
+<div class="ml-inspector"><div id="ml-inspect" role="status" aria-atomic="true"></div>
+<a id="ml-apply" href="#attention-lab"><span data-lang="en" lang="en">Try this mask on the input above ↑</span>
+<span data-lang="fr" lang="fr">Essayer ce masque sur l’entrée ci-dessus ↑</span>
+<span data-lang="zh" lang="zh">在上方示例中试用此掩码 ↑</span></a></div>
+<div id="ml-constraints" aria-live="polite" aria-atomic="true"><div class="ml-three ml-stats">
+<div>
+<h3>
+<span data-lang="en" lang="en">Indispensable heads</span>
+<span data-lang="fr" lang="fr">Têtes indispensables</span>
+<span data-lang="zh" lang="zh">不可缺少的头</span>
+</h3>
+<div id="ml-common"></div></div>
+<div>
+<h3>
+<span data-lang="en" lang="en">Required groups</span>
+<span data-lang="fr" lang="fr">Groupes nécessaires</span>
+<span data-lang="zh" lang="zh">必选组</span>
+</h3>
+<div id="ml-groups"></div></div>
+<div>
+<h3>
+<span data-lang="en" lang="en">Minimum size</span>
+<span data-lang="fr" lang="fr">Taille minimale</span>
+<span data-lang="zh" lang="zh">最小规模</span>
+</h3>
+<div id="ml-minimum"></div></div>
+</div><p id="ml-interpret"></p></div>
+<details id="ml-group-list" hidden>
+<summary>
+<span data-lang="en" lang="en">All minimal groups with at least two heads</span>
+<span data-lang="fr" lang="fr">Tous les groupes minimaux d’au moins deux têtes</span>
+<span data-lang="zh" lang="zh">包含至少两个头的所有极小必选组</span>
+</summary>
+<ul id="ml-alternatives"></ul></details>
+<p class="ml-hint">
+<span data-lang="en" lang="en">A group is minimal if dropping any one of its members removes the guarantee. The display lists individual requirements separately. These constraints apply to the selected task, masks and evaluation set.</span>
+<span data-lang="fr" lang="fr">Un groupe est minimal si le retrait d’un seul de ses membres fait perdre la garantie. Les têtes indispensables sont indiquées séparément. Ces contraintes dépendent de la tâche, des masques et des données d’évaluation.</span>
+<span data-lang="zh" lang="zh">若从必选组中删去任一成员后，剩下的组不再必选，就称该组为极小必选组。单独不可缺少的头另列。这些约束只适用于当前任务、掩码和评估集。</span>
+</p>
+</div>
+</section>
+<section class="rg-study" id="evaluation">
+<h2>
+<span data-lang="en" lang="en">When does a substitute stop working?</span>
+<span data-lang="fr" lang="fr">Quand une tête cesse-t-elle de pouvoir en remplacer une autre ?</span>
+<span data-lang="zh" lang="zh">什么时候一个头不能再替代另一个头？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Fix \(k=3\) and \(\tau=95\%\). The best mask keeps heads 5, 7 and 8. Looking only at that mask would hide a second solution. Replacing head 5 with head 4 still gives 152 correct answers out of 160, exactly the cutoff.</span>
+<span data-lang="fr" lang="fr">Fixons \(k=3\) et \(\tau=95\,\%\). Le meilleur masque conserve les têtes 5, 7 et 8. Il existe une seconde solution. En remplaçant la tête 5 par la tête 4, on obtient encore 152 bonnes réponses sur 160, exactement le seuil requis.</span>
+<span data-lang="zh" lang="zh">固定 \(k=3\) 和 \(\tau=95\%\)。最优掩码保留第 5、7 和 8 个头。如果只报告最优掩码，就会遗漏另一个解。用第 4 个头替代第 5 个头，仍能答对 160 题中的 152 题，恰好达标。</span>
+</p>
+<table class="ml-compare"><thead><tr><th scope="col"><span data-lang="en" lang="en">Retained heads</span>
+<span data-lang="fr" lang="fr">Têtes actives</span>
+<span data-lang="zh" lang="zh">保留的头</span></th><th scope="col"><span data-lang="en" lang="en">All inputs</span>
+<span data-lang="fr" lang="fr">Toutes les entrées</span>
+<span data-lang="zh" lang="zh">全部输入</span></th><th scope="col"><span data-lang="en" lang="en">Conflicting bits</span>
+<span data-lang="fr" lang="fr">Bits en conflit</span>
+<span data-lang="zh" lang="zh">冲突输入</span></th></tr></thead><tbody>
+<tr><th scope="row">\(\{5,7,8\}\)</th><td class="pass"><span data-lang="en" lang="en">100%</span>
+<span data-lang="fr" lang="fr">100 %</span>
+<span data-lang="zh" lang="zh">100%</span> <span class="ml-fraction">(160/160)</span></td><td class="pass"><span data-lang="en" lang="en">100%</span>
+<span data-lang="fr" lang="fr">100 %</span>
+<span data-lang="zh" lang="zh">100%</span> <span class="ml-fraction">(50/50)</span></td></tr>
+<tr><th scope="row">\(\{4,7,8\}\)</th><td class="pass"><span data-lang="en" lang="en">95%</span>
+<span data-lang="fr" lang="fr">95 %</span>
+<span data-lang="zh" lang="zh">95%</span> <span class="ml-fraction">(152/160)</span></td><td class="fail"><span data-lang="en" lang="en">88%</span>
+<span data-lang="fr" lang="fr">88 %</span>
+<span data-lang="zh" lang="zh">88%</span> <span class="ml-fraction">(44/50)</span></td></tr>
+<tr><th scope="row">\(\{7,8\}\)</th><td class="fail"><span data-lang="en" lang="en">90%</span>
+<span data-lang="fr" lang="fr">90 %</span>
+<span data-lang="zh" lang="zh">90%</span> <span class="ml-fraction">(144/160)</span></td><td class="fail"><span data-lang="en" lang="en">84%</span>
+<span data-lang="fr" lang="fr">84 %</span>
+<span data-lang="zh" lang="zh">84%</span> <span class="ml-fraction">(42/50)</span></td></tr>
+</tbody></table>
+<p>
+<span data-lang="en" lang="en">In the 50 cases with conflicting bits, the replacement gets only 44 answers right. Head 5 becomes indispensable. Head 8 is indispensable on both sets, even though removing it helped on the opening input. A head can hurt one prediction and still be necessary to meet an accuracy target.</span>
+<span data-lang="fr" lang="fr">Sur les 50 entrées en conflit, le second masque ne donne que 44 bonnes réponses. La tête 5 devient indispensable. La tête 8 est indispensable sur les deux ensembles, même si son retrait a aidé dans l’exemple initial. Une tête peut nuire à une prédiction et rester nécessaire pour atteindre le seuil global.</span>
+<span data-lang="zh" lang="zh">在 50 种冲突输入中，替换后的掩码只答对了 44 题，第 5 个头变得不可缺少。第 8 个头在两个评估集上都不可缺少，尽管在开头的例子中移除它反而改进了预测。一个头可能损害某次预测，却是整体准确率达标所必需的。</span>
+</p>
+<details>
+<summary>
+<span data-lang="en" lang="en">How to reproduce the demonstration</span>
+<span data-lang="fr" lang="fr">Reproduire la démonstration</span>
+<span data-lang="zh" lang="zh">如何复现实验</span>
+</summary>
+<p>
+<span data-lang="en" lang="en">There are five query positions and \(2^5\) bit strings. For each query position, either value of the target bit and either three or four opposite bits give \(5\cdot2[\binom43+\binom44]=50\) conflicting inputs. Each input has equal weight within its evaluation set.</span>
+<span data-lang="fr" lang="fr">Il y a cinq positions et \(2^5\) chaînes de bits. Pour chaque position, le bit demandé prend deux valeurs possibles. Si trois ou quatre autres bits diffèrent de lui, on compte \(5\cdot2[\binom43+\binom44]=50\) entrées en conflit. Les entrées de chaque ensemble ont le même poids.</span>
+<span data-lang="zh" lang="zh">共有五个查询位置和 \(2^5\) 种比特串。查询位有两种取值，另四位中有三位或四位与它不同，故有 \(5\cdot2[\binom43+\binom44]=50\) 种冲突输入。每个评估集内的输入等权。</span>
+</p>
+<p>
+<span data-lang="en" lang="en">The browser runs 80 full-batch Adam steps on binary cross-entropy with a learning rate of 0.04. I chose seed 171 to illustrate substitution and then evaluated every mask without retraining. These are exact counts on the training inputs and a subset of them. They describe this example only.</span>
+<span data-lang="fr" lang="fr">Le navigateur effectue 80 itérations d’Adam sur l’entropie croisée binaire, avec les 160 entrées à chaque itération et un pas de 0,04. La graine 171 a été choisie pour illustrer la substitution. Chaque masque est évalué sans réentraînement. Les décomptes exacts sur les entrées d’entraînement et sur un sous-ensemble décrivent uniquement cet exemple.</span>
+<span data-lang="zh" lang="zh">浏览器以二元交叉熵为损失函数，用全部 160 个输入执行 80 步 Adam，学习率为 0.04。为展示替代现象，选用了随机种子 171，然后固定参数评估所有掩码。这些数值是在训练集及其子集上精确计数的结果，仅描述本例。</span>
+</p>
+<p><a href="/assets/research-gallery/position-lookup.js"><span data-lang="en" lang="en">Training and evaluation code</span>
+<span data-lang="fr" lang="fr">Code d’entraînement et d’évaluation</span>
+<span data-lang="zh" lang="zh">训练与评估代码</span></a></p>
+</details>
+</section>
+<section class="rg-study">
+<h2>
+<span data-lang="en" lang="en">From one explanation to a family</span>
+<span data-lang="fr" lang="fr">D’une explication à une famille</span>
+<span data-lang="zh" lang="zh">从一种解释到一族解释</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">In <a href="/research/bayesian-computation/#reporting-model-uncertainty">Bayesian variable selection</a>, I study patterns shared by models carrying most of the posterior mass. Here the family is defined by predictive performance. My question is how to quantify uncertainty in the patterns we find when we can evaluate only a sample of inputs or subnetworks.</span>
+<span data-lang="fr" lang="fr">En <a href="/research/bayesian-computation/#reporting-model-uncertainty">sélection bayésienne de variables</a>, j’étudie les motifs communs aux modèles qui concentrent la masse a posteriori. Ici, la performance prédictive définit la famille. Comment quantifier l’incertitude sur les motifs observés quand on ne peut évaluer qu’un échantillon des entrées ou des sous-réseaux ?</span>
+<span data-lang="zh" lang="zh">在<a href="/research/bayesian-computation/#reporting-model-uncertainty">贝叶斯变量选择</a>中，我研究承载大部分后验概率的模型有哪些共同模式。这里则由预测表现定义子网络族。我关心的是，当只能抽取部分输入或子网络进行评估时，如何量化这些共同模式的不确定性。</span>
+</p>
+<p class="ml-reading"><a href="/notes/transformers/"><span data-lang="en" lang="en">Transformer notes</span>
+<span data-lang="fr" lang="fr">Notes sur les Transformers</span>
+<span data-lang="zh" lang="zh">Transformer 笔记</span></a></p>
+</section>
+{% assign prev_area = site.data.research_areas | where: "key", "bayesian-computation" | first %}
+{% assign next_area = site.data.research_areas | where: "key", "time-series-financial-econometrics" | first %}
+<footer class="rg-footer">
+<nav class="rg-neighbors" aria-label="Research">
+<p class="rg-previous"><a rel="prev" href="{{ prev_area.url | relative_url }}">← {% for lang in prev_area.title %}<span data-lang="{{ lang[0] }}" lang="{{ lang[0] }}">{{ lang[1] }}</span>{% endfor %}</a></p>
+<p class="rg-next"><a rel="next" href="{{ next_area.url | relative_url }}">{% for lang in next_area.title %}<span data-lang="{{ lang[0] }}" lang="{{ lang[0] }}">{{ lang[1] }}</span>{% endfor %} →</a></p>
+</nav>
+</footer>
 </article>
-<script defer src="/assets/research-gallery/experiments.js?v=f1a7e530"></script>
+<script type="module" src="/assets/research-gallery/interpretability.js?v=1"></script>
