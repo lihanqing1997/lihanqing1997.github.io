@@ -469,21 +469,10 @@ research_parent_label_zh: "可解释机器学习"
 <span data-lang="zh" lang="zh">从一种解释到一族解释</span>
 </h2>
 <p>
-<span data-lang="en" lang="en">In <a href="/research/bayesian-computation/#reporting-model-uncertainty">Bayesian variable selection</a>, I study patterns shared by models carrying most of the posterior mass. Here the family is defined by predictive performance. My question is how to quantify uncertainty in the patterns we find when we can evaluate only a sample of inputs or subnetworks.</span>
-<span data-lang="fr" lang="fr">En <a href="/research/bayesian-computation/#reporting-model-uncertainty">sélection bayésienne de variables</a>, j’étudie les motifs communs aux modèles qui concentrent la masse a posteriori. Ici, la performance prédictive définit la famille. Comment quantifier l’incertitude sur les motifs observés quand on ne peut évaluer qu’un échantillon des entrées ou des sous-réseaux ?</span>
-<span data-lang="zh" lang="zh">在<a href="/research/bayesian-computation/#reporting-model-uncertainty">贝叶斯变量选择</a>中，我研究承载大部分后验概率的模型有哪些共同模式。这里则由预测表现定义子网络族。我关心的是，当只能抽取部分输入或子网络进行评估时，如何量化这些共同模式的不确定性。</span>
+<span data-lang="en" lang="en">In Bayesian variable selection, I study patterns shared by models carrying most of the posterior mass. Here the family is defined by predictive performance. My question is how to quantify uncertainty in the patterns we find when we can evaluate only a sample of inputs or subnetworks.</span>
+<span data-lang="fr" lang="fr">En sélection bayésienne de variables, j’étudie les motifs communs aux modèles qui concentrent la masse a posteriori. Ici, la performance prédictive définit la famille. Comment quantifier l’incertitude sur les motifs observés quand on ne peut évaluer qu’un échantillon des entrées ou des sous-réseaux ?</span>
+<span data-lang="zh" lang="zh">在贝叶斯变量选择中，我研究承载大部分后验概率的模型有哪些共同模式。这里则由预测表现定义子网络族。我关心的是，当只能抽取部分输入或子网络进行评估时，如何量化这些共同模式的不确定性。</span>
 </p>
-<p class="ml-reading"><a href="/notes/transformers/"><span data-lang="en" lang="en">Transformer notes</span>
-<span data-lang="fr" lang="fr">Notes sur les Transformers</span>
-<span data-lang="zh" lang="zh">Transformer 笔记</span></a></p>
 </section>
-{% assign prev_area = site.data.research_areas | where: "key", "bayesian-computation" | first %}
-{% assign next_area = site.data.research_areas | where: "key", "time-series-financial-econometrics" | first %}
-<footer class="rg-footer">
-<nav class="rg-neighbors" aria-label="Research">
-<p class="rg-previous"><a rel="prev" href="{{ prev_area.url | relative_url }}">← {% for lang in prev_area.title %}<span data-lang="{{ lang[0] }}" lang="{{ lang[0] }}">{{ lang[1] }}</span>{% endfor %}</a></p>
-<p class="rg-next"><a rel="next" href="{{ next_area.url | relative_url }}">{% for lang in next_area.title %}<span data-lang="{{ lang[0] }}" lang="{{ lang[0] }}">{{ lang[1] }}</span>{% endfor %} →</a></p>
-</nav>
-</footer>
 </article>
 <script type="module" src="/assets/research-gallery/interpretability.js?v=1"></script>

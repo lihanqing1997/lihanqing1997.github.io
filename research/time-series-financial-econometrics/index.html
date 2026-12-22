@@ -429,14 +429,5 @@ research_parent_label_zh: "时间序列与金融计量经济学"
 <span data-lang="zh" lang="zh"><a href="https://doi.org/10.1080/02664763.2023.2231175">Fan et al. (2024)</a>，表 7 和表 9。LB 表示 Ljung–Box 检验，EL 和 WEL 分别表示经验似然与加权经验似然检验。</span>
 </p>
 </section>
-{% assign prev_area = site.data.research_areas | where: "key", "machine-learning" | first %}
-<footer class="rg-footer">
-<nav class="rg-neighbors" aria-label="Research">
-<p class="rg-previous"><a rel="prev" href="{{ prev_area.url | relative_url }}">← {% for lang in prev_area.title %}<span data-lang="{{ lang[0] }}" lang="{{ lang[0] }}">{{ lang[1] }}</span>{% endfor %}</a></p>
-<p class="rg-next"><a href="/research/"><span data-lang="en" lang="en">Research overview</span>
-<span data-lang="fr" lang="fr">Vue d’ensemble de la recherche</span>
-<span data-lang="zh" lang="zh">研究概览</span> ↑</a></p>
-</nav>
-</footer>
 </article>
 <script type="module" src="/assets/research-gallery/diagnostics.js?v=1"></script>

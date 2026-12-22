@@ -351,16 +351,5 @@ research_parent_label_zh: "高维贝叶斯推断"
 <span data-lang="zh" lang="zh">当 \(X_2=X_3\) 时，即使无法辨认哪个系数非零，仍可估计二者的总效应。当变量几乎可以相互替代时，如何找到相互竞争的模型，并报告它们共同支持的结论？</span>
 </p>
 </section>
-{% assign next_area = site.data.research_areas | where: "key", "bayesian-computation" | first %}
-<footer class="rg-footer">
-<nav class="rg-neighbors" aria-label="Research">
-<p class="rg-previous"><a href="{{ '/research/' | relative_url }}">←
-<span data-lang="en" lang="en">Research overview</span>
-<span data-lang="fr" lang="fr">Vue d’ensemble</span>
-<span data-lang="zh" lang="zh">研究概览</span>
-</a></p>
-<p class="rg-next"><a rel="next" href="{{ next_area.url | relative_url }}">{% for lang in next_area.title %}<span data-lang="{{ lang[0] }}" lang="{{ lang[0] }}">{{ lang[1] }}</span>{% endfor %} →</a></p>
-</nav>
-</footer>
 </article>
 <script type="module" src="/assets/research-gallery/oracle.js?v=1"></script>

@@ -582,13 +582,5 @@ research_parent_label_zh: "贝叶斯计算与模型不确定性"
 <span data-lang="zh" lang="zh">两个注意力头可能承担相似的功能。如果单独移除其中任何一个都影响甚微，同时移除两个又会怎样？</span>
 </p>
 </section>
-{% assign prev_area = site.data.research_areas | where: "key", "high-dimensional-inference" | first %}
-{% assign next_area = site.data.research_areas | where: "key", "machine-learning" | first %}
-<footer class="rg-footer">
-<nav class="rg-neighbors" aria-label="Research">
-<p class="rg-previous"><a rel="prev" href="{{ prev_area.url | relative_url }}">← {% for lang in prev_area.title %}<span data-lang="{{ lang[0] }}" lang="{{ lang[0] }}">{{ lang[1] }}</span>{% endfor %}</a></p>
-<p class="rg-next"><a rel="next" href="{{ next_area.url | relative_url }}">{% for lang in next_area.title %}<span data-lang="{{ lang[0] }}" lang="{{ lang[0] }}">{{ lang[1] }}</span>{% endfor %} →</a></p>
-</nav>
-</footer>
 </article>
 <script type="module" src="/assets/research-gallery/computation.js?v=1"></script>
