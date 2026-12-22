@@ -80,8 +80,7 @@ layout: default
     margin: 0;
 }
 
-.home-research .home-secondary {
-    font-size: 0.96em;
+.home-research p + p {
     margin-top: 0.85em;
 }
 
@@ -216,27 +215,25 @@ html.lang-zh .home-sayings footer {
 
         <div class="home-copy">
             <div class="home-introduction">
-                <p data-lang="en">I am a PhD student in <a href="https://science.ucalgary.ca/mathematics-statistics/research/research-areas/statistics">Statistics</a> at <a href="https://www.ucalgary.ca/">University of Calgary</a>, supervised by <a href="https://profiles.ucalgary.ca/xuewen-lu">Dr. Xuewen Lu</a>.</p>
+                <p data-lang="en">I am a PhD student in <a href="https://science.ucalgary.ca/mathematics-statistics/research/research-areas/statistics">Statistics</a> at the <a href="https://www.ucalgary.ca/">University of Calgary</a>, supervised by <a href="https://profiles.ucalgary.ca/xuewen-lu">Dr. Xuewen Lu</a>.</p>
 
-                <p data-lang="fr">Je suis doctorant en <a href="https://science.ucalgary.ca/mathematics-statistics/research/research-areas/statistics">statistique</a> à <a href="https://www.ucalgary.ca/">University of Calgary</a>, sous la direction du <a href="https://profiles.ucalgary.ca/xuewen-lu">Dr Xuewen Lu</a>.</p>
+                <p data-lang="fr">Je suis doctorant en <a href="https://science.ucalgary.ca/mathematics-statistics/research/research-areas/statistics">statistique</a> à l’<a href="https://www.ucalgary.ca/">Université de Calgary</a>, sous la direction du <a href="https://profiles.ucalgary.ca/xuewen-lu">Dr Xuewen Lu</a>.</p>
 
                 <p data-lang="zh">我是<a href="https://www.ucalgary.ca/">卡尔加里大学</a><a href="https://science.ucalgary.ca/mathematics-statistics/research/research-areas/statistics">统计学</a>博士生，导师是<a href="https://profiles.ucalgary.ca/xuewen-lu">卢学文博士</a>。</p>
             </div>
 
-            {% assign bayesian = site.data.research_topics.bayesian_variable_selection %}
-            {% assign robust = site.data.research_topics.robust_inference %}
             <div class="home-research">
                 <div data-lang="en" lang="en">
-                    <p>I study <a href="{{ bayesian.url | relative_url }}">Bayesian variable selection</a>, especially when several sets of predictors explain the data about equally well. My work asks when the data can distinguish those models, how to compute posterior uncertainty across them, and how to summarize what they have in common.</p>
-                    <p class="home-secondary"><a href="{{ robust.url | relative_url }}">{{ robust.title.en }}</a></p>
+                    <p>My research focuses on <a href="{{ '/research/high-dimensional-inference/' | relative_url }}">high-dimensional Bayesian inference</a> and <a href="{{ '/research/bayesian-computation/' | relative_url }}">computation</a>. I study when the posterior can recover the true model, how precisely we can estimate the effects of relevant variables, and how to quantify uncertainty when several models explain the data equally well.</p>
+                    <p>I am also interested in <a href="{{ '/research/machine-learning/' | relative_url }}">interpretable machine learning</a> and <a href="{{ '/research/time-series-financial-econometrics/' | relative_url }}">financial econometrics</a>, particularly the roles of interchangeable components in neural networks and the effects of changing volatility on statistical inference.</p>
                 </div>
                 <div data-lang="fr" lang="fr">
-                    <p>J’étudie la <a href="{{ bayesian.url | relative_url }}">sélection bayésienne de variables</a>, en particulier lorsque plusieurs ensembles de variables expliquent presque aussi bien les données. Je cherche à savoir quand les données permettent de départager ces modèles, comment calculer leurs probabilités a posteriori et comment décrire ce qu’ils ont en commun.</p>
-                    <p class="home-secondary"><a href="{{ robust.url | relative_url }}">{{ robust.title.fr }}</a></p>
+                    <p>Mes recherches portent sur l’<a href="{{ '/research/high-dimensional-inference/' | relative_url }}">inférence bayésienne en grande dimension</a> et le <a href="{{ '/research/bayesian-computation/' | relative_url }}">calcul bayésien</a>. J’étudie les conditions dans lesquelles la loi a posteriori se concentre sur le vrai modèle, la précision avec laquelle on peut estimer les effets des variables pertinentes et la manière de quantifier l’incertitude lorsque plusieurs modèles expliquent aussi bien les données.</p>
+                    <p>Je m’intéresse aussi à l’<a href="{{ '/research/machine-learning/' | relative_url }}">apprentissage automatique interprétable</a> et à l’<a href="{{ '/research/time-series-financial-econometrics/' | relative_url }}">économétrie financière</a>, en particulier au rôle des composants interchangeables dans les réseaux de neurones et aux effets des variations de la volatilité sur l’inférence statistique.</p>
                 </div>
                 <div data-lang="zh" lang="zh">
-                    <p>我研究<a href="{{ bayesian.url | relative_url }}">贝叶斯变量选择</a>，尤其关注多组变量对数据的解释能力相近的情形。我关心的是，什么时候能从数据中区分这些模型，怎样计算各个模型的后验概率，以及如何概括它们的共同之处。</p>
-                    <p class="home-secondary"><a href="{{ robust.url | relative_url }}">{{ robust.title.zh }}</a></p>
+                    <p>我的研究主要集中在<a href="{{ '/research/high-dimensional-inference/' | relative_url }}">高维贝叶斯推断</a>与<a href="{{ '/research/bayesian-computation/' | relative_url }}">贝叶斯计算</a>。我研究后验分布在什么条件下能集中于真实模型，相关变量的效应能估计得多精确，以及当多个模型对数据的解释能力相当时，如何量化模型选择的不确定性。</p>
+                    <p>我也对<a href="{{ '/research/machine-learning/' | relative_url }}">可解释机器学习</a>和<a href="{{ '/research/time-series-financial-econometrics/' | relative_url }}">金融计量经济学</a>感兴趣，尤其关注神经网络中可相互替代的组件所起的作用，以及波动率的变化对统计推断的影响。</p>
                 </div>
             </div>
         </div>
