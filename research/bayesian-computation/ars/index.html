@@ -1,0 +1,236 @@
+---
+layout: default
+area_key: bayesian-computation
+research_parent_url: /research/bayesian-computation/
+research_parent_label_en: "Bayesian Computation and Model Uncertainty"
+research_parent_label_fr: "Calcul bayésien et incertitude sur les modèles"
+research_parent_label_zh: "贝叶斯计算与模型不确定性"
+breadcrumb_child_label_en: "ARS"
+breadcrumb_child_label_fr: "ARS"
+breadcrumb_child_label_zh: "ARS"
+---
+<link rel="stylesheet" href="/assets/research-gallery/gallery.css?v=area-navigation">
+<link rel="stylesheet" href="/assets/research-gallery/computation.css?v=1">
+<link rel="stylesheet" href="/assets/research-gallery/foundations.css?v=1">
+<article class="rg-area top-level-page bc">
+<section class="focus-start">
+<h2>
+<span data-lang="en" lang="en">What do many models have in common?</span>
+<span data-lang="fr" lang="fr">Que partagent les modèles ?</span>
+<span data-lang="zh" lang="zh">许多模型的共同点是什么？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Consider models with supports \(\{1\},\{2\},\{1,3\},\{2,3\}\). None of the predictors is always present. Yet a single rule describes all four models exactly. Select one of the first two predictors and leave the third unrestricted.</span>
+<span data-lang="fr" lang="fr">Considérons les supports \(\{1\},\{2\},\{1,3\},\{2,3\}\). Aucun prédicteur n’est toujours présent. Une seule règle décrit pourtant exactement ces quatre modèles. On retient un seul des deux premiers prédicteurs et le troisième reste libre.</span>
+<span data-lang="zh" lang="zh">考虑支撑集为 \(\{1\},\{2\},\{1,3\},\{2,3\}\) 的四个模型。没有哪个变量总是入选，但一条规则就能准确描述这四个模型。前两个变量中恰好选一个，第三个变量不限。</span>
+</p>
+</section>
+<section class="rg-study">
+<h2>
+<span data-lang="en" lang="en">Coverage and complexity</span>
+<span data-lang="fr" lang="fr">Couverture et complexité</span>
+<span data-lang="zh" lang="zh">覆盖率与复杂度</span>
+</h2>
+<svg class="bc-sketch" viewBox="0 0 274 94" aria-hidden="true" focusable="false">
+<circle cx="47" cy="18" r="2.2" fill="#bdc6ca"/>
+<circle cx="67" cy="18" r="3.6" fill="#204e78"/>
+<circle cx="87" cy="18" r="3.6" fill="#204e78"/>
+<circle cx="107" cy="18" r="3.6" fill="#204e78"/>
+<circle cx="127" cy="18" r="2.2" fill="#bdc6ca"/>
+<circle cx="147" cy="18" r="2.2" fill="#bdc6ca"/>
+<circle cx="167" cy="18" r="2.2" fill="#bdc6ca"/>
+<circle cx="187" cy="18" r="2.2" fill="#bdc6ca"/>
+<circle cx="207" cy="18" r="2.2" fill="#bdc6ca"/>
+<circle cx="227" cy="18" r="2.2" fill="#bdc6ca"/>
+<circle cx="47" cy="37" r="2.2" fill="#bdc6ca"/>
+<circle cx="67" cy="37" r="3.6" fill="#204e78"/>
+<circle cx="87" cy="37" r="3.6" fill="#204e78"/>
+<circle cx="107" cy="37" r="3.6" fill="#204e78"/>
+<circle cx="127" cy="37" r="2.2" fill="#bdc6ca"/>
+<circle cx="147" cy="37" r="2.2" fill="#bdc6ca"/>
+<circle cx="167" cy="37" r="2.2" fill="#bdc6ca"/>
+<circle cx="187" cy="37" r="2.2" fill="#bdc6ca"/>
+<circle cx="207" cy="37" r="2.2" fill="#bdc6ca"/>
+<circle cx="227" cy="37" r="2.2" fill="#bdc6ca"/>
+<circle cx="47" cy="56" r="2.2" fill="#bdc6ca"/>
+<circle cx="67" cy="56" r="3.6" fill="#204e78"/>
+<circle cx="87" cy="56" r="3.6" fill="#204e78"/>
+<circle cx="107" cy="56" r="3.6" fill="#204e78"/>
+<circle cx="127" cy="56" r="2.2" fill="#bdc6ca"/>
+<circle cx="147" cy="56" r="2.2" fill="#bdc6ca"/>
+<circle cx="167" cy="56" r="3.6" fill="#84324a"/>
+<circle cx="187" cy="56" r="3.6" fill="#84324a"/>
+<circle cx="207" cy="56" r="3.6" fill="#84324a"/>
+<circle cx="227" cy="56" r="2.2" fill="#bdc6ca"/>
+<circle cx="47" cy="75" r="2.2" fill="#bdc6ca"/>
+<circle cx="67" cy="75" r="2.2" fill="#bdc6ca"/>
+<circle cx="87" cy="75" r="2.2" fill="#bdc6ca"/>
+<circle cx="107" cy="75" r="2.2" fill="#bdc6ca"/>
+<circle cx="127" cy="75" r="2.2" fill="#bdc6ca"/>
+<circle cx="147" cy="75" r="2.2" fill="#bdc6ca"/>
+<circle cx="167" cy="75" r="3.6" fill="#84324a"/>
+<circle cx="187" cy="75" r="3.6" fill="#84324a"/>
+<circle cx="207" cy="75" r="3.6" fill="#84324a"/>
+<circle cx="227" cy="75" r="2.2" fill="#bdc6ca"/>
+<rect x="57" y="8" width="60" height="58" rx="5" stroke="#204e78" stroke-width="1.6" fill="none"/><rect x="157" y="46" width="60" height="39" rx="5" stroke="#84324a" stroke-width="1.6" fill="none"/>
+</svg>
+<p>
+<span data-lang="en" lang="en"><strong>Adaptive regional selection (ARS).</strong> A region groups models that share a pattern. We minimize the complexity \(c(\mathcal C)\) of a collection of regions whose union \(U_{\mathcal C}\) retains at least \(1-\epsilon\) posterior mass. Bounds on regional mass let us assess coverage and how much simpler the summary could be.</span>
+<span data-lang="fr" lang="fr"><strong>Sélection adaptative de régions (ARS).</strong> Une région regroupe les modèles ayant un motif commun. Nous minimisons la complexité \(c(\mathcal C)\) d’une collection de régions dont l’union \(U_{\mathcal C}\) retient au moins \(1-\epsilon\) de la masse a posteriori. Des bornes sur la masse des régions permettent d’évaluer la couverture et le gain de simplicité encore possible.</span>
+<span data-lang="zh" lang="zh"><strong>自适应区域选择（ARS）。</strong> 一个区域包含具有相同模式的模型。我们要求区域并集 \(U_{\mathcal C}\) 覆盖至少 \(1-\epsilon\) 的后验概率，在此约束下最小化区域集合的复杂度 \(c(\mathcal C)\)。区域概率的上下界可用于评估覆盖程度以及还有多少简化空间。</span>
+</p>
+<div class="focus-equation">\[\min_{\mathcal C}\,c(\mathcal C)\quad\text{s.t.}\quad\pi(U_{\mathcal C})\ge 1-\epsilon.\]</div>
+<p>
+<span data-lang="en" lang="en">Here \(\pi\) is the posterior distribution on models and \(\epsilon\) is the mass we are willing to omit. The union counts any overlapping models only once.</span>
+<span data-lang="fr" lang="fr">Ici, \(\pi\) est la loi a posteriori sur les modèles et \(\epsilon\) la masse que l’on accepte d’omettre. L’union ne compte chaque modèle qu’une seule fois.</span>
+<span data-lang="zh" lang="zh">这里 \(\pi\) 是模型的后验分布，\(\epsilon\) 是允许舍弃的概率质量。对区域取并集可以避免重复计算同一模型。</span>
+</p>
+<p class="bc-source"><a href="https://arxiv.org/abs/2606.21080"><span data-lang="en" lang="en">Preprint</span>
+<span data-lang="fr" lang="fr">Prépublication</span>
+<span data-lang="zh" lang="zh">预印本</span></a> · <a href="https://github.com/lihanqing1997/regional-summaries-of-bayesian-model-uncertainty"><span data-lang="en" lang="en">Code</span>
+<span data-lang="fr" lang="fr">Code</span>
+<span data-lang="zh" lang="zh">代码</span></a></p>
+</section>
+<section class="rg-study" id="tecator">
+<h2>
+<span data-lang="en" lang="en">Which spectral channels matter?</span>
+<span data-lang="fr" lang="fr">Quels canaux spectraux retenir ?</span>
+<span data-lang="zh" lang="zh">哪些光谱通道重要？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">In the Tecator study, we predict the fat content of meat from near-infrared absorbance measured with the Tecator Infratec Food and Feed Analyzer. We use 16 of the 100 channels and group them by wavelength.</span>
+<span data-lang="fr" lang="fr">Dans l’étude Tecator, nous prédisons la teneur en matières grasses de la viande à partir de l’absorbance dans le proche infrarouge mesurée par le Tecator Infratec Food and Feed Analyzer. Nous retenons 16 des 100 canaux et les regroupons par longueur d’onde.</span>
+<span data-lang="zh" lang="zh">在 Tecator 研究中，我们用 Tecator Infratec Food and Feed Analyzer 测得的近红外吸光度来预测肉类的脂肪含量。从 100 个通道中选取 16 个，按波长分为四组。</span>
+</p>
+<p>
+<span data-lang="en" lang="en">In group C, channel 54 has the highest inclusion probability at <strong>72.07%</strong>. The probability of selecting at least one channel in the group is <strong>99.49%</strong>. The group is almost certainly represented, even though its strongest individual channel is excluded with probability 27.93%.</span>
+<span data-lang="fr" lang="fr">Dans le groupe C, le canal 54 a la plus forte probabilité d’inclusion, soit <strong>72,07 %</strong>. La probabilité de retenir au moins un canal de ce groupe atteint <strong>99,49 %</strong>. Le groupe est presque certainement représenté, même si le canal 54 est exclu avec une probabilité de 27,93 %.</span>
+<span data-lang="zh" lang="zh">C 组中入选概率最高的是通道 54，概率为 <strong>72.07%</strong>。而该组至少一个通道入选的概率达到 <strong>99.49%</strong>。虽然通道 54 仍有 27.93% 的概率不入选，但几乎可以确定该组至少有一个通道入选。</span>
+</p>
+<figure class="bc-spectrum">
+<div class="bc-bands">
+<div class="bc-band group-A"><h3><span data-lang="en" lang="en">Group A</span>
+<span data-lang="fr" lang="fr">Groupe A</span>
+<span data-lang="zh" lang="zh">A 组</span> <span>&gt;99.99%</span></h3>
+<svg viewBox="0 0 225 132" role="img" aria-label="1 12.66% · 8 78.11% · 14 93.73% · 21 38.70%">
+<path d="M3 105.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 65.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 25.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M30 105V94.88" stroke="currentColor" stroke-width="2.3"/><circle cx="30" cy="94.88" r="4" fill="currentColor"/><text x="30" y="85.88" text-anchor="middle">12.66%</text><text x="30" y="124" text-anchor="middle">1</text>
+<path d="M85 105V42.51" stroke="currentColor" stroke-width="2.3"/><circle cx="85" cy="42.51" r="4" fill="currentColor"/><text x="85" y="33.51" text-anchor="middle">78.11%</text><text x="85" y="124" text-anchor="middle">8</text>
+<path d="M140 105V30.01" stroke="currentColor" stroke-width="2.3"/><circle cx="140" cy="30.01" r="4" fill="currentColor"/><text x="140" y="21.01" text-anchor="middle">93.73%</text><text x="140" y="124" text-anchor="middle">14</text>
+<path d="M195 105V74.04" stroke="currentColor" stroke-width="2.3"/><circle cx="195" cy="74.04" r="4" fill="currentColor"/><text x="195" y="65.04" text-anchor="middle">38.70%</text><text x="195" y="124" text-anchor="middle">21</text>
+</svg></div>
+<div class="bc-band group-B"><h3><span data-lang="en" lang="en">Group B</span>
+<span data-lang="fr" lang="fr">Groupe B</span>
+<span data-lang="zh" lang="zh">B 组</span> <span>&gt;99.99%</span></h3>
+<svg viewBox="0 0 225 132" role="img" aria-label="27 12.39% · 34 85.38% · 41 &gt;99.99% · 47 10.21%">
+<path d="M3 105.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 65.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 25.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M30 105V95.09" stroke="currentColor" stroke-width="2.3"/><circle cx="30" cy="95.09" r="4" fill="currentColor"/><text x="30" y="86.09" text-anchor="middle">12.39%</text><text x="30" y="124" text-anchor="middle">27</text>
+<path d="M85 105V36.70" stroke="currentColor" stroke-width="2.3"/><circle cx="85" cy="36.70" r="4" fill="currentColor"/><text x="85" y="27.70" text-anchor="middle">85.38%</text><text x="85" y="124" text-anchor="middle">34</text>
+<path d="M140 105V25.00" stroke="currentColor" stroke-width="2.3"/><circle cx="140" cy="25.00" r="4" fill="currentColor"/><text x="140" y="16.00" text-anchor="middle">&gt;99.99%</text><text x="140" y="124" text-anchor="middle">41</text>
+<path d="M195 105V96.83" stroke="currentColor" stroke-width="2.3"/><circle cx="195" cy="96.83" r="4" fill="currentColor"/><text x="195" y="87.83" text-anchor="middle">10.21%</text><text x="195" y="124" text-anchor="middle">47</text>
+</svg></div>
+<div class="bc-band group-C"><h3><span data-lang="en" lang="en">Group C</span>
+<span data-lang="fr" lang="fr">Groupe C</span>
+<span data-lang="zh" lang="zh">C 组</span> <span>99.49%</span></h3>
+<svg viewBox="0 0 225 132" role="img" aria-label="54 72.07% · 60 20.98% · 67 15.98% · 74 11.07%">
+<path d="M3 105.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 65.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 25.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M30 105V47.35" stroke="currentColor" stroke-width="2.3"/><circle cx="30" cy="47.35" r="4" fill="currentColor"/><text x="30" y="38.35" text-anchor="middle">72.07%</text><text x="30" y="124" text-anchor="middle">54</text>
+<path d="M85 105V88.22" stroke="currentColor" stroke-width="2.3"/><circle cx="85" cy="88.22" r="4" fill="currentColor"/><text x="85" y="79.22" text-anchor="middle">20.98%</text><text x="85" y="124" text-anchor="middle">60</text>
+<path d="M140 105V92.22" stroke="currentColor" stroke-width="2.3"/><circle cx="140" cy="92.22" r="4" fill="currentColor"/><text x="140" y="83.22" text-anchor="middle">15.98%</text><text x="140" y="124" text-anchor="middle">67</text>
+<path d="M195 105V96.15" stroke="currentColor" stroke-width="2.3"/><circle cx="195" cy="96.15" r="4" fill="currentColor"/><text x="195" y="87.15" text-anchor="middle">11.07%</text><text x="195" y="124" text-anchor="middle">74</text>
+</svg></div>
+<div class="bc-band group-D"><h3><span data-lang="en" lang="en">Group D</span>
+<span data-lang="fr" lang="fr">Groupe D</span>
+<span data-lang="zh" lang="zh">D 组</span> <span>31.99%</span></h3>
+<svg viewBox="0 0 225 132" role="img" aria-label="80 7.47% · 87 8.94% · 93 11.26% · 100 9.98%">
+<path d="M3 105.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 65.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M3 25.0H222" stroke="#d7dfe2" stroke-width="1"/>
+<path d="M30 105V99.02" stroke="currentColor" stroke-width="2.3"/><circle cx="30" cy="99.02" r="4" fill="currentColor"/><text x="30" y="90.02" text-anchor="middle">7.47%</text><text x="30" y="124" text-anchor="middle">80</text>
+<path d="M85 105V97.85" stroke="currentColor" stroke-width="2.3"/><circle cx="85" cy="97.85" r="4" fill="currentColor"/><text x="85" y="88.85" text-anchor="middle">8.94%</text><text x="85" y="124" text-anchor="middle">87</text>
+<path d="M140 105V95.99" stroke="currentColor" stroke-width="2.3"/><circle cx="140" cy="95.99" r="4" fill="currentColor"/><text x="140" y="86.99" text-anchor="middle">11.26%</text><text x="140" y="124" text-anchor="middle">93</text>
+<path d="M195 105V97.02" stroke="currentColor" stroke-width="2.3"/><circle cx="195" cy="97.02" r="4" fill="currentColor"/><text x="195" y="88.02" text-anchor="middle">9.98%</text><text x="195" y="124" text-anchor="middle">100</text>
+</svg></div>
+</div>
+<figcaption>
+<span data-lang="en" lang="en">The headings give the probability that at least one channel enters. Each dot gives the marginal probability for the channel numbered below it. Both use the full posterior.</span>
+<span data-lang="fr" lang="fr">Les en-têtes indiquent la probabilité d’inclure au moins un canal. Chaque point indique la probabilité marginale du canal dont le numéro figure en dessous. Les deux proviennent de la loi a posteriori complète.</span>
+<span data-lang="zh" lang="zh">标题中的概率表示组内至少一个通道入选。每个圆点表示下方标注通道的边际入选概率。两者均根据完整后验分布计算。</span>
+</figcaption>
+</figure>
+<h3>
+<span data-lang="en" lang="en">Eight regions covering 15,235 models</span>
+<span data-lang="fr" lang="fr">Huit régions couvrant 15 235 modèles</span>
+<span data-lang="zh" lang="zh">八个区域涵盖 15,235 个模型</span>
+</h3>
+<p>
+<span data-lang="en" lang="en">For each group, record whether zero, one or at least two channels enter. In this fit, eight disjoint patterns cover <strong>91.01%</strong> of the posterior over \(2^{16}=65\,536\) models. Select a row to see how its model count is calculated.</span>
+<span data-lang="fr" lang="fr">Pour chaque groupe, on distingue zéro, un ou au moins deux canaux retenus. Ici, huit motifs disjoints couvrent <strong>91,01 %</strong> de la masse a posteriori sur \(2^{16}=65\,536\) modèles. Sélectionnez une ligne pour voir comment se calcule le nombre de modèles correspondants.</span>
+<span data-lang="zh" lang="zh">每组只记录入选通道数为零、一个或至少两个。在本次分析的 \(2^{16}=65\,536\) 个模型中，八个互不相交的模式覆盖了 <strong>91.01%</strong> 的后验概率。选择一行查看该模式包含的模型数如何计算。</span>
+</p>
+<div class="bc-lookup"><table id="bc-patterns">
+<caption class="bc-sr"><span data-lang="en" lang="en">Selected Tecator regions</span>
+<span data-lang="fr" lang="fr">Régions retenues pour Tecator</span>
+<span data-lang="zh" lang="zh">Tecator 入选区域</span></caption>
+<thead><tr>
+<th scope="col"><span data-lang="en" lang="en">Region</span>
+<span data-lang="fr" lang="fr">Région</span>
+<span data-lang="zh" lang="zh">区域</span></th>
+<th scope="col">A</th>
+<th scope="col">B</th>
+<th scope="col">C</th>
+<th scope="col">D</th>
+<th scope="col"><span data-lang="en" lang="en">Models</span>
+<span data-lang="fr" lang="fr">Modèles</span>
+<span data-lang="zh" lang="zh">模型数</span></th>
+<th scope="col"><span data-lang="en" lang="en">Probability</span>
+<span data-lang="fr" lang="fr">Probabilité</span>
+<span data-lang="zh" lang="zh">概率</span></th>
+</tr></thead>
+<tbody>
+<tr data-pattern="2210" data-models="484" data-prob="0.491374958791082"><th scope="row"><label><input type="radio" name="tecator-region" value="1" checked> 1</label></th>
+<td>2+</td><td>2+</td><td>1</td><td>0</td>
+<td>484</td><td><span class="bc-prob-bar" style="--mass:98.275%"></span>49.14%</td></tr>
+<tr data-pattern="2211" data-models="1936" data-prob="0.161849460073372"><th scope="row"><label><input type="radio" name="tecator-region" value="2"> 2</label></th>
+<td>2+</td><td>2+</td><td>1</td><td>1</td>
+<td>1,936</td><td><span class="bc-prob-bar" style="--mass:32.370%"></span>16.18%</td></tr>
+<tr data-pattern="2220" data-models="1331" data-prob="0.0969930394399045"><th scope="row"><label><input type="radio" name="tecator-region" value="3"> 3</label></th>
+<td>2+</td><td>2+</td><td>2+</td><td>0</td>
+<td>1,331</td><td><span class="bc-prob-bar" style="--mass:19.399%"></span>9.70%</td></tr>
+<tr data-pattern="2221" data-models="5324" data-prob="0.0522829691950709"><th scope="row"><label><input type="radio" name="tecator-region" value="4"> 4</label></th>
+<td>2+</td><td>2+</td><td>2+</td><td>1</td>
+<td>5,324</td><td><span class="bc-prob-bar" style="--mass:10.457%"></span>5.23%</td></tr>
+<tr data-pattern="2110" data-models="176" data-prob="0.0476908536484113"><th scope="row"><label><input type="radio" name="tecator-region" value="5"> 5</label></th>
+<td>2+</td><td>1</td><td>1</td><td>0</td>
+<td>176</td><td><span class="bc-prob-bar" style="--mass:9.538%"></span>4.77%</td></tr>
+<tr data-pattern="2212" data-models="5324" data-prob="0.029140471833156"><th scope="row"><label><input type="radio" name="tecator-region" value="6"> 6</label></th>
+<td>2+</td><td>2+</td><td>1</td><td>2+</td>
+<td>5,324</td><td><span class="bc-prob-bar" style="--mass:5.828%"></span>2.91%</td></tr>
+<tr data-pattern="1210" data-models="176" data-prob="0.0210218830389566"><th scope="row"><label><input type="radio" name="tecator-region" value="7"> 7</label></th>
+<td>1</td><td>2+</td><td>1</td><td>0</td>
+<td>176</td><td><span class="bc-prob-bar" style="--mass:4.204%"></span>2.10%</td></tr>
+<tr data-pattern="2120" data-models="484" data-prob="0.00977718876036536"><th scope="row"><label><input type="radio" name="tecator-region" value="8"> 8</label></th>
+<td>2+</td><td>1</td><td>2+</td><td>0</td>
+<td>484</td><td><span class="bc-prob-bar" style="--mass:1.955%"></span>0.98%</td></tr>
+</tbody>
+</table>
+<div id="bc-explanation" hidden>
+<div id="bc-selected" role="status"></div>
+<p>
+<span data-lang="en" lang="en">In a group of four, there is one way to select none, four ways to select one, and eleven ways to select two or more.</span>
+<span data-lang="fr" lang="fr">Dans un groupe de quatre, il y a une façon de ne rien retenir, quatre façons de retenir un canal et onze façons d’en retenir au moins deux.</span>
+<span data-lang="zh" lang="zh">一组含四个通道。一个也不选有一种方式，恰好选一个有四种方式，选两个及以上有十一种方式。</span>
+</p>
+</div></div>
+<p class="bc-source"><a href="https://github.com/lihanqing1997/regional-summaries-of-bayesian-model-uncertainty/tree/003645866cfd29bd64ffe48a880767e9b07bab51/results/tecator"><span data-lang="en" lang="en">Tecator results</span>
+<span data-lang="fr" lang="fr">Résultats Tecator</span>
+<span data-lang="zh" lang="zh">Tecator 分析结果</span></a> · \(\sigma=0.5,\ \epsilon=0.10\)</p>
+</section>
+</article>
+<script type="module" src="/assets/research-gallery/computation.js?v=2"></script>

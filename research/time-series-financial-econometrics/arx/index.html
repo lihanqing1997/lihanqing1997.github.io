@@ -1,0 +1,135 @@
+---
+layout: default
+area_key: time-series-financial-econometrics
+research_parent_url: /research/time-series-financial-econometrics/
+research_parent_label_en: "Time Series and Financial Econometrics"
+research_parent_label_fr: "Séries temporelles et économétrie financière"
+research_parent_label_zh: "时间序列与金融计量经济学"
+breadcrumb_child_label_en: "ARX models"
+breadcrumb_child_label_fr: "Modèles ARX"
+breadcrumb_child_label_zh: "ARX 模型"
+---
+<link rel="stylesheet" href="/assets/research-gallery/gallery.css?v=area-navigation">
+<link rel="stylesheet" href="/assets/research-gallery/diagnostics.css?v=1">
+<link rel="stylesheet" href="/assets/research-gallery/foundations.css?v=1">
+<article class="rg-area top-level-page ts">
+<section class="focus-start">
+<h2>
+<span data-lang="en" lang="en">Testing for serial correlation after fitting a model</span>
+<span data-lang="fr" lang="fr">Tester la corrélation sérielle après estimation</span>
+<span data-lang="zh" lang="zh">拟合模型后如何检验序列相关？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Suppose yesterday’s return and yesterday’s external factors \(X_{t-1}\) help predict today’s return. In a simple autoregressive model with exogenous predictors (ARX), write</span>
+<span data-lang="fr" lang="fr">Supposons que le rendement de la veille et les facteurs externes de la veille \(X_{t-1}\) aident à prévoir le rendement du jour. Dans un modèle autorégressif simple à variables exogènes (ARX), on écrit</span>
+<span data-lang="zh" lang="zh">假设昨天的收益率和昨天的外部因素 \(X_{t-1}\) 有助于预测今天的收益率。考虑一个带外生变量的简单自回归模型（ARX）</span>
+</p>
+<div class="focus-equation">\[Y_t=a+bY_{t-1}+X_{t-1}^\top c+\varepsilon_t.\]</div>
+<p>
+<span data-lang="en" lang="en">We want to test whether \(\mathbb E[\varepsilon_t\varepsilon_{t-k}]=0\) for lags \(k=1,\ldots,q\). Changing the fitted coefficients changes every residual, so it also changes every lagged product used in the test.</span>
+<span data-lang="fr" lang="fr">On veut tester si \(\mathbb E[\varepsilon_t\varepsilon_{t-k}]=0\) aux retards \(k=1,\ldots,q\). Modifier les coefficients estimés change chaque résidu et donc chaque produit retardé du test.</span>
+<span data-lang="zh" lang="zh">我们要检验对 \(k=1,\ldots,q\) 是否都有 \(\mathbb E[\varepsilon_t\varepsilon_{t-k}]=0\)。改变拟合系数会改变每个残差，也会改变检验使用的每个滞后乘积。</span>
+</p>
+<noscript><p>
+<span data-lang="en" lang="en">Enable JavaScript for the interactive figures.</span>
+<span data-lang="fr" lang="fr">Activez JavaScript pour les figures interactives.</span>
+<span data-lang="zh" lang="zh">请启用 JavaScript 查看交互图表。</span>
+</p></noscript>
+<p id="ts-error" role="alert" hidden><span data-lang="en" lang="en">The interactive figures could not load. Reload this page to try again.</span>
+<span data-lang="fr" lang="fr">Le chargement des figures a échoué. Rechargez la page pour réessayer.</span>
+<span data-lang="zh" lang="zh">交互图表未能加载，请刷新页面重试。</span></p>
+</section>
+<section class="rg-study" id="residual-diagnostics">
+<h2>
+<span data-lang="en" lang="en">How does empirical likelihood work?</span>
+<span data-lang="fr" lang="fr">Comment fonctionne la vraisemblance empirique ?</span>
+<span data-lang="zh" lang="zh">经验似然如何工作？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Consider one lag and six successive errors \(e_0,\ldots,e_5\). Write \(g_t=e_t e_{t-1}\). Equal weights give the sample mean of these five products. Empirical likelihood (EL) chooses weights \(p_t\) that make the weighted mean zero. The ratio to the unconstrained maximum is</span>
+<span data-lang="fr" lang="fr">Considérons un retard et six erreurs successives \(e_0,\ldots,e_5\). Posons \(g_t=e_t e_{t-1}\). À poids égaux, on obtient la moyenne des cinq produits. La vraisemblance empirique (EL) choisit des poids \(p_t\) qui annulent la moyenne pondérée. Le rapport au maximum sans contrainte est</span>
+<span data-lang="zh" lang="zh">只考虑一阶滞后，取六个连续误差 \(e_0,\ldots,e_5\)，令 \(g_t=e_t e_{t-1}\)。等权时得到这五个乘积的样本均值。经验似然（EL）选择权重 \(p_t\)，使加权均值为零，相对于无约束最大值的经验似然比为</span>
+</p>
+<div class="ts-math ts-el-math"><span>\(\displaystyle R(0)=\max_{p_1,\ldots,p_5}\prod_{t=1}^5(5p_t),\)</span>
+<span>\(p_t\geq0,\)</span><span>\(\displaystyle\sum_{t=1}^5 p_t=1,\)</span><span>\(\displaystyle\sum_{t=1}^5 p_tg_t=0.\)</span></div>
+<p>
+<span data-lang="en" lang="en">Fix the first five errors at \((1,1,-2,-1,1)\). Start with equal weights, then move \(e_5\) away from zero. Only the last product changes, yet the constraint redistributes weight across all five products.</span>
+<span data-lang="fr" lang="fr">Fixons les cinq premières erreurs à \((1,1,-2,-1,1)\). Commencez par des poids égaux, puis éloignez \(e_5\) de zéro. Seul le dernier produit change, mais la contrainte redistribue les poids des cinq produits.</span>
+<span data-lang="zh" lang="zh">前五个误差固定为 \((1,1,-2,-1,1)\)。先选择等权，再让 \(e_5\) 偏离零。虽然只有最后一个乘积发生变化，约束却会重新分配所有五个乘积的权重。</span>
+</p>
+<div id="ts-el-demo" class="ts-widget" hidden><div class="ts-el-layout"><div><div class="ts-endpoint"><label for="ts-end"><span><span data-lang="en" lang="en">Last error</span>
+<span data-lang="fr" lang="fr">Dernière erreur</span>
+<span data-lang="zh" lang="zh">最后一个误差</span> <i>e</i><sub>5</sub></span><output id="ts-last" for="ts-end" aria-live="off"></output></label><input id="ts-end" type="range" min="-12" max="12" step=".1" value="6"></div><div class="ts-toolbar">
+<button type="button" id="ts-equal">
+<span data-lang="en" lang="en">Equal weights</span>
+<span data-lang="fr" lang="fr">Poids égaux</span>
+<span data-lang="zh" lang="zh">等权</span>
+</button>
+<button type="button" id="ts-extreme">
+<span data-lang="en" lang="en">Large error</span>
+<span data-lang="fr" lang="fr">Grande erreur</span>
+<span data-lang="zh" lang="zh">大误差</span>
+</button>
+</div><div id="ts-el-metrics" role="status" aria-atomic="true">
+<div class="ts-line"><span><span data-lang="en" lang="en">Unweighted mean</span>
+<span data-lang="fr" lang="fr">Moyenne simple</span>
+<span data-lang="zh" lang="zh">等权均值</span></span><strong id="ts-raw"></strong></div>
+<div class="ts-line"><span><span data-lang="en" lang="en">EL weighted mean</span>
+<span data-lang="fr" lang="fr">Moyenne pondérée par EL</span>
+<span data-lang="zh" lang="zh">经验似然加权均值</span></span><strong id="ts-balanced"></strong></div>
+<div class="ts-line"><span><span data-lang="en" lang="en">−2 log R(0)</span>
+<span data-lang="fr" lang="fr">−2 log R(0)</span>
+<span data-lang="zh" lang="zh">−2 log R(0)</span></span><strong id="ts-dev"></strong></div>
+</div></div><div><table class="ts-table" id="ts-probs"><thead><tr>
+<th scope="col"><span data-lang="en" lang="en">Pair</span>
+<span data-lang="fr" lang="fr">Paire</span>
+<span data-lang="zh" lang="zh">相邻误差</span></th>
+<th scope="col">\(g_t\)</th>
+<th scope="col">\(p_t\)</th>
+<th scope="col">\(p_tg_t\)</th>
+</tr></thead><tbody></tbody></table>
+<p class="ts-note">
+<span data-lang="en" lang="en">The vertical mark shows the equal weight of 20%. Totals use unrounded values.</span>
+<span data-lang="fr" lang="fr">Le trait vertical marque le poids uniforme de 20 %. Les totaux utilisent les valeurs non arrondies.</span>
+<span data-lang="zh" lang="zh">竖线标出等权时的 20%。合计使用未舍入的数值。</span>
+</p>
+</div></div></div>
+<details>
+<summary>
+<span data-lang="en" lang="en">How the weights are computed</span>
+<span data-lang="fr" lang="fr">Calcul des poids</span>
+<span data-lang="zh" lang="zh">如何计算权重</span>
+</summary>
+<p>
+<span data-lang="en" lang="en">Because the products include both signs, there is a unique \(\lambda\) with \(1+\lambda g_t>0\) for every \(t\) that solves the equation below. The browser finds it by bisection.</span>
+<span data-lang="fr" lang="fr">Les produits prennent les deux signes. Il existe donc une solution unique \(\lambda\) telle que \(1+\lambda g_t>0\) pour tout \(t\). Le navigateur la trouve par dichotomie.</span>
+<span data-lang="zh" lang="zh">这些乘积有正有负，所以下面的方程在满足所有 \(1+\lambda g_t>0\) 的区间内有唯一解。浏览器用二分法求出 \(\lambda\)。</span>
+</p>
+<div class="ts-math"><span>\(\displaystyle\sum_{t=1}^5 \dfrac{g_t}{1+\lambda g_t}=0,\)</span><span>\(p_t=\dfrac{1}{5(1+\lambda g_t)}.\)</span></div>
+<p>
+<span data-lang="en" lang="en">This example isolates the moment constraint. A residual test also has to account for estimating the model coefficients.</span>
+<span data-lang="fr" lang="fr">Cet exemple isole la contrainte de moment. Un test sur les résidus doit aussi tenir compte de l’estimation des coefficients du modèle.</span>
+<span data-lang="zh" lang="zh">这个例子只演示矩约束。实际的残差检验还要考虑估计模型系数带来的影响。</span>
+</p>
+</details>
+</section>
+<h2>
+<span data-lang="en" lang="en">Estimating the mean model</span>
+<span data-lang="fr" lang="fr">Estimer la moyenne conditionnelle</span>
+<span data-lang="zh" lang="zh">估计条件均值模型</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">In an autoregressive model with external predictors (ARX), the errors are unobserved. We combine the regression equations and the serial correlation constraints, then maximize empirical likelihood over the unknown regression coefficients for each candidate vector of lagged moments.</span>
+<span data-lang="fr" lang="fr">Dans un modèle autorégressif avec variables exogènes (ARX), les erreurs sont inobservables. Nous combinons les équations de régression et les contraintes de corrélation sérielle. Pour chaque vecteur de moments retardés, nous maximisons la vraisemblance empirique par rapport aux coefficients inconnus.</span>
+<span data-lang="zh" lang="zh">在含外生变量的自回归模型（ARX）中，误差不可观测。我们将回归估计方程与序列相关的矩约束结合起来，对每组给定的滞后矩，在未知回归系数上最大化经验似然。</span>
+</p>
+<p>
+<span data-lang="en" lang="en">Under the null and assumptions A1–A5 of our paper, minus twice the log profile empirical likelihood ratio converges in distribution to \(\chi_q^2\). The \(q\) degrees of freedom correspond to the lags being tested. This gives a critical value without separately estimating the asymptotic variance.</span>
+<span data-lang="fr" lang="fr">Sous l’hypothèse nulle et les conditions A1–A5 de notre article, moins deux fois le logarithme du rapport de vraisemblance empirique profilée converge en loi vers \(\chi_q^2\). Les \(q\) degrés de liberté correspondent aux retards testés. On obtient ainsi une valeur critique sans estimer séparément la variance asymptotique.</span>
+<span data-lang="zh" lang="zh">在原假设和论文的假设 A1–A5 下，剖面经验似然比的对数乘以负二后依分布收敛到 \(\chi_q^2\)。自由度 \(q\) 对应检验的滞后阶数。由此可直接得到临界值，无需另行估计渐近方差。</span>
+</p>
+<p><a href="https://doi.org/10.3390/e24081076"><span data-lang="en" lang="en">Profile EL in ARX models · Li et al. (2022)</span>
+<span data-lang="fr" lang="fr">EL profilée pour les modèles ARX · Li et al. (2022)</span>
+<span data-lang="zh" lang="zh">ARX 模型中的剖面经验似然 · Li et al. (2022)</span></a></p>
+</article>
+<script type="module" src="/assets/research-gallery/diagnostics.js?v=2"></script>

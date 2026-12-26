@@ -1,0 +1,206 @@
+---
+layout: default
+area_key: time-series-financial-econometrics
+research_parent_url: /research/time-series-financial-econometrics/
+research_parent_label_en: "Time Series and Financial Econometrics"
+research_parent_label_fr: "Séries temporelles et économétrie financière"
+research_parent_label_zh: "时间序列与金融计量经济学"
+breadcrumb_child_label_en: "Factor models"
+breadcrumb_child_label_fr: "Modèles factoriels"
+breadcrumb_child_label_zh: "因子模型"
+---
+<link rel="stylesheet" href="/assets/research-gallery/gallery.css?v=area-navigation">
+<link rel="stylesheet" href="/assets/research-gallery/diagnostics.css?v=1">
+<link rel="stylesheet" href="/assets/research-gallery/foundations.css?v=1">
+<article class="rg-area top-level-page ts">
+<section class="ts-opening">
+<h2>
+<span data-lang="en" lang="en">When can a 5% test reject nearly 25% of the time?</span>
+<span data-lang="fr" lang="fr">Quand un test au seuil de 5 % rejette-t-il près d’une fois sur quatre ?</span>
+<span data-lang="zh" lang="zh">为什么显著性水平为 5% 的检验会有近 25% 的误拒率？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">In one simulation, each sample contained 2,000 observations with highly persistent volatility and serially uncorrelated errors. At a nominal 5% level, the Ljung–Box test rejected the true null hypothesis in <strong>24.79%</strong> of cases. Our weighted empirical likelihood test rejected it in <strong>5.95%</strong>. <a href="#test-size">Compare the rejection rates</a>.</span>
+<span data-lang="fr" lang="fr">Nous avons simulé des échantillons de 2 000 observations avec une forte persistance de la volatilité et des erreurs non corrélées dans le temps. Au seuil de 5 %, le test de Ljung–Box a rejeté à tort l’hypothèse nulle dans <strong>24,79 %</strong> des cas et notre test de vraisemblance empirique pondérée dans <strong>5,95 %</strong> des cas. <a href="#test-size">Comparer les taux de rejet</a>.</span>
+<span data-lang="zh" lang="zh">在我们的一项模拟中，每个样本包含 2,000 个观测，波动率具有高度持续性，误差不存在序列相关。在名义显著性水平为 5% 时，Ljung–Box 检验误拒原假设的比例为 <strong>24.79%</strong>，我们的加权经验似然检验为 <strong>5.95%</strong>。<a href="#test-size">比较不同检验的拒绝率</a>。</span>
+</p>
+<noscript><p>
+<span data-lang="en" lang="en">Enable JavaScript for the interactive figures.</span>
+<span data-lang="fr" lang="fr">Activez JavaScript pour les figures interactives.</span>
+<span data-lang="zh" lang="zh">请启用 JavaScript 查看交互图表。</span>
+</p></noscript>
+<p id="ts-error" role="alert" hidden><span data-lang="en" lang="en">The interactive figures could not load. Reload this page to try again.</span>
+<span data-lang="fr" lang="fr">Le chargement des figures a échoué. Rechargez la page pour réessayer.</span>
+<span data-lang="zh" lang="zh">交互图表未能加载，请刷新页面重试。</span></p>
+</section>
+<section class="rg-study" id="test-size">
+<h2>
+<span data-lang="en" lang="en">Does a larger sample fix the test?</span>
+<span data-lang="fr" lang="fr">Un plus grand échantillon suffit-il ?</span>
+<span data-lang="zh" lang="zh">样本越大，检验就越可靠吗？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">After fitting a model for the conditional mean, I ask whether its errors \(\varepsilon_t\) still exhibit serial correlation. For centered errors with finite variance, the null hypothesis at the first \(q\) lags is</span>
+<span data-lang="fr" lang="fr">Après avoir modélisé la moyenne conditionnelle, je cherche une éventuelle corrélation sérielle des erreurs \(\varepsilon_t\). Pour des erreurs centrées de variance finie, l’hypothèse nulle aux \(q\) premiers retards est</span>
+<span data-lang="zh" lang="zh">拟合条件均值模型后，我关心误差 \(\varepsilon_t\) 是否仍有序列相关性。对于均值为零、方差有限的误差，前 \(q\) 阶的原假设为</span>
+</p>
+<div class="ts-eq">\[H_0:\quad \mathbb E(\varepsilon_t\varepsilon_{t-h})=0,\quad h=1,\ldots,q.\]</div>
+<p>
+<span data-lang="en" lang="en">Large errors on neighboring days can produce large positive or negative products. Their average can still be near zero. A test that understates the variability of this average will reject too often.</span>
+<span data-lang="fr" lang="fr">Deux grandes erreurs consécutives peuvent donner un produit très positif ou très négatif. La moyenne de ces produits peut rester proche de zéro. Sous-estimer sa variabilité conduit à rejeter trop souvent.</span>
+<span data-lang="zh" lang="zh">相邻两天的大误差可能产生很大的正乘积，也可能产生很大的负乘积。即使这些乘积的均值接近零，低估其变异程度也会使检验过于频繁地拒绝原假设。</span>
+</p>
+<details>
+<summary>
+<span data-lang="en" lang="en">Why does clustering increase the variance?</span>
+<span data-lang="fr" lang="fr">Pourquoi le regroupement des fortes variations augmente-t-il la variance ?</span>
+<span data-lang="zh" lang="zh">为什么波动聚集会增大方差？</span>
+</summary>
+<p>
+<span data-lang="en" lang="en">Suppose the errors are stationary with a finite fourth moment and mean zero conditional on the past \(\mathcal F_{t-1}\). Write \(U_t=\varepsilon_t\varepsilon_{t-1}\) and \(m_2=\mathbb E(\varepsilon_t^2)\). Then</span>
+<span data-lang="fr" lang="fr">Supposons les erreurs stationnaires, de moment d’ordre quatre fini et de moyenne nulle conditionnellement au passé \(\mathcal F_{t-1}\). Posons \(U_t=\varepsilon_t\varepsilon_{t-1}\) et \(m_2=\mathbb E(\varepsilon_t^2)\). On a</span>
+<span data-lang="zh" lang="zh">假设误差序列平稳，四阶矩有限，且给定过去信息 \(\mathcal F_{t-1}\) 时条件均值为零。令 \(U_t=\varepsilon_t\varepsilon_{t-1}\)，\(m_2=\mathbb E(\varepsilon_t^2)\)。则</span>
+</p>
+<div class="ts-math"><span>\(\mathbb E(U_t\mid\mathcal F_{t-1})=\varepsilon_{t-1}\mathbb E(\varepsilon_t\mid\mathcal F_{t-1})=0.\)</span></div>
+<p>
+<span data-lang="en" lang="en">The products are therefore uncorrelated across time. For the average \(\bar U_n\) of \(n\) consecutive products,</span>
+<span data-lang="fr" lang="fr">Les produits sont donc non corrélés dans le temps. Pour la moyenne \(\bar U_n\) de \(n\) produits consécutifs,</span>
+<span data-lang="zh" lang="zh">因此不同时刻的乘积互不相关。记连续 \(n\) 个乘积的均值为 \(\bar U_n\)，则</span>
+</p>
+<div class="ts-math ts-identity"><span>\(n\operatorname{Var}(\bar U_n)=\mathbb E(U_t^2)\)</span><span>\(=m_2^2+\operatorname{Cov}(\varepsilon_t^2,\varepsilon_{t-1}^2).\)</span></div>
+<p>
+<span data-lang="en" lang="en">Using \(m_2^2/n\) alone understates the variance whenever consecutive squared errors have positive covariance. In the high-persistence Gaussian example above, the variance of the product is itself infinite since \(\mathbb E(U_t^2)\geq\alpha\,\mathbb E(\varepsilon_{t-1}^4)\).</span>
+<span data-lang="fr" lang="fr">La formule \(m_2^2/n\) sous-estime la variance dès que les carrés de deux erreurs consécutives ont une covariance positive. Dans l’exemple gaussien à forte persistance ci-dessus, la variance du produit est elle-même infinie car \(\mathbb E(U_t^2)\geq\alpha\,\mathbb E(\varepsilon_{t-1}^4)\).</span>
+<span data-lang="zh" lang="zh">若相邻误差的平方具有正协方差，仅用 \(m_2^2/n\) 就会低估方差。在上面的高持续性高斯模型中，由于 \(\mathbb E(U_t^2)\geq\alpha\,\mathbb E(\varepsilon_{t-1}^4)\)，乘积本身的方差已是无穷大。</span>
+</p>
+</details>
+<p>
+<span data-lang="en" lang="en">The figure uses published simulations with one autoregressive factor and no error serial correlation. Choose a volatility regime and a nominal level. A well-calibrated test should track the dashed line.</span>
+<span data-lang="fr" lang="fr">La figure reprend des simulations publiées avec un facteur autorégressif et des erreurs sans corrélation sérielle. Choisissez un régime de volatilité et un seuil nominal. Un test bien étalonné devrait suivre la ligne pointillée.</span>
+<span data-lang="zh" lang="zh">下图来自已发表的模拟研究，模型包含一个自回归因子，误差不存在序列相关。选择波动率参数与名义显著性水平。校准良好的检验应接近图中的虚线。</span>
+</p>
+<div id="ts-calibration" class="ts-widget" hidden><div class="ts-toolbar ts-choices">
+<div class="ts-setting">
+<label for="ts-regime">
+<span data-lang="en" lang="en">GARCH parameters (α, β)</span>
+<span data-lang="fr" lang="fr">Paramètres GARCH (α, β)</span>
+<span data-lang="zh" lang="zh">GARCH 参数 (α, β)</span>
+</label>
+<select id="ts-regime">
+<option value="high" data-fr="Forte persistance (0,111 et 0,888)" data-zh="高持续性 (0.111, 0.888)" data-en="High persistence (0.111, 0.888)">High persistence (0.111, 0.888)</option>
+<option value="low" data-fr="Faible persistance (0,1 et 0,3)" data-zh="低持续性 (0.1, 0.3)" data-en="Low persistence (0.1, 0.3)">Low persistence (0.1, 0.3)</option>
+</select></div>
+<div class="ts-setting">
+<label for="ts-level">
+<span data-lang="en" lang="en">Nominal level</span>
+<span data-lang="fr" lang="fr">Seuil nominal</span>
+<span data-lang="zh" lang="zh">名义显著性水平</span>
+</label>
+<select id="ts-level">
+<option value="5" data-fr="5 %" data-zh="5%" data-en="5%">5%</option>
+<option value="10" data-fr="10 %" data-zh="10%" data-en="10%">10%</option>
+</select></div>
+</div><div class="ts-legend">
+<span class="ts-lb"><b aria-hidden="true">●</b> <span data-lang="en" lang="en">Ljung–Box</span>
+<span data-lang="fr" lang="fr">Ljung–Box</span>
+<span data-lang="zh" lang="zh">Ljung–Box</span></span>
+<span class="ts-el"><b aria-hidden="true">■</b> <span data-lang="en" lang="en">Empirical likelihood</span>
+<span data-lang="fr" lang="fr">Vraisemblance empirique</span>
+<span data-lang="zh" lang="zh">经验似然</span></span>
+<span class="ts-wel"><b aria-hidden="true">◆</b> <span data-lang="en" lang="en">Weighted empirical likelihood</span>
+<span data-lang="fr" lang="fr">Vraisemblance empirique pondérée</span>
+<span data-lang="zh" lang="zh">加权经验似然</span></span>
+</div><div class="ts-comparison">
+<figure><figcaption><span data-lang="en" lang="en">Rejection rate under the null</span>
+<span data-lang="fr" lang="fr">Taux de rejet sous l’hypothèse nulle</span>
+<span data-lang="zh" lang="zh">原假设成立时的拒绝率</span></figcaption><svg role="img" id="ts-chart"></svg></figure>
+<div><table id="ts-rates" class="ts-table"><caption><span data-lang="en" lang="en">Reported rejection rates</span>
+<span data-lang="fr" lang="fr">Taux de rejet publiés</span>
+<span data-lang="zh" lang="zh">论文报告的拒绝率</span></caption><thead><tr><th scope="col"><i>n</i></th><th scope="col" class="ts-lb">LB</th><th scope="col" class="ts-el">EL</th><th scope="col" class="ts-wel">WEL</th></tr></thead><tbody></tbody></table>
+<p class="ts-note">
+<span data-lang="en" lang="en">Choose a sample size to compare the tests.</span>
+<span data-lang="fr" lang="fr">Choisissez une taille d’échantillon pour comparer les tests.</span>
+<span data-lang="zh" lang="zh">选择样本量，比较三个检验。</span>
+</p>
+<p id="ts-difference" role="status"></p></div></div></div>
+<p>
+<span data-lang="en" lang="en">In the high-persistence setting at 5%, increasing the sample size from 200 to 2,000 raised the Ljung–Box rejection rate from 11.34% to 24.79%. The weighted test stayed between 5.45% and 5.95%. These are simulation results for this design.</span>
+<span data-lang="fr" lang="fr">Avec une forte persistance, au seuil de 5 %, le taux de rejet de Ljung–Box est passé de 11,34 % à 24,79 % lorsque la taille de l’échantillon est passée de 200 à 2 000. Celui du test pondéré est resté entre 5,45 % et 5,95 %. Ces résultats concernent cette simulation.</span>
+<span data-lang="zh" lang="zh">在高持续性情形下，名义水平为 5% 时，样本量从 200 增至 2,000，Ljung–Box 检验的拒绝率从 11.34% 升至 24.79%。加权经验似然检验的拒绝率则保持在 5.45% 到 5.95% 之间。这里的比较仅针对这一模拟设计。</span>
+</p>
+<p class="ts-note">
+<span data-lang="en" lang="en"><a href="https://doi.org/10.1080/02664763.2023.2231175">Fan et al. (2024)</a>, Table 1. One AR(1) factor, \(\rho=0\), 2,000 replications per setting. The graph shows the reported rates. The sliders above control a separate illustration.</span>
+<span data-lang="fr" lang="fr"><a href="https://doi.org/10.1080/02664763.2023.2231175">Fan et al. (2024)</a>, tableau 1. Un facteur AR(1), \(\rho=0\), 2 000 répétitions par configuration. La figure reprend les taux publiés. Les curseurs précédents commandent une simulation distincte.</span>
+<span data-lang="zh" lang="zh"><a href="https://doi.org/10.1080/02664763.2023.2231175">Fan et al. (2024)</a>，表 1。一个 AR(1) 因子，\(\rho=0\)，每种情形重复 2,000 次。图中展示的是文献报告值，前面的滑块只控制单独的模拟演示。</span>
+</p>
+</section>
+<h2>
+<span data-lang="en" lang="en">Allowing for heavy tails</span>
+<span data-lang="fr" lang="fr">Tenir compte des queues lourdes</span>
+<span data-lang="zh" lang="zh">处理重尾误差</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">In factor models, ordinary second moments may fail to exist. Our weighted EL (WEL) method first rescales the estimating equations using past observations. The EL probabilities \(p_t\) are then optimized separately. Under the paper’s conditions, the profiled statistic has a \(\chi_q^2\) limit under the null.</span>
+<span data-lang="fr" lang="fr">Dans un modèle factoriel, les moments d’ordre deux peuvent ne pas exister. Notre EL pondérée (WEL) utilise le passé pour pondérer les équations d’estimation avant d’optimiser les \(p_t\). Sous les conditions de l’article et l’hypothèse nulle, la statistique profilée converge en loi vers une \(\chi_q^2\).</span>
+<span data-lang="zh" lang="zh">在因子模型中，二阶矩可能不存在。加权经验似然（WEL）先利用过去的观测对估计方程加权，再单独优化经验似然权重 \(p_t\)。在论文的条件下，原假设成立时，剖面统计量的极限分布为 \(\chi_q^2\)。</span>
+</p>
+<p><a href="https://doi.org/10.1080/02664763.2023.2231175"><span data-lang="en" lang="en">Weighted EL in factor models · Fan et al. (2024)</span>
+<span data-lang="fr" lang="fr">EL pondérée et modèles factoriels · Fan et al. (2024)</span>
+<span data-lang="zh" lang="zh">因子模型中的加权经验似然 · Fan et al. (2024)</span></a></p>
+<section class="rg-study" id="markets">
+<h2>
+<span data-lang="en" lang="en">Do the tests agree across eight markets?</span>
+<span data-lang="fr" lang="fr">Les tests concordent-ils sur huit marchés ?</span>
+<span data-lang="zh" lang="zh">八个市场的检验结论一致吗？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">We regressed stock index returns \(Y_t\) on exchange rate returns \(X_t\) in each market. The \(p\)-values below test for serial correlation in the errors of \(Y_t=a+bX_t+\varepsilon_t\). They do not test whether \(b=0\).</span>
+<span data-lang="fr" lang="fr">Pour chaque marché, nous avons régressé le rendement de l’indice boursier \(Y_t\) sur celui du taux de change \(X_t\). Les valeurs \(p\) concernent la corrélation sérielle des erreurs du modèle \(Y_t=a+bX_t+\varepsilon_t\). Elles ne portent pas sur \(b=0\).</span>
+<span data-lang="zh" lang="zh">我们在各个市场用汇率收益率 \(X_t\) 解释股票指数收益率 \(Y_t\)。下列 \(p\) 值检验模型 \(Y_t=a+bX_t+\varepsilon_t\) 的误差是否存在序列相关，检验对象并非 \(b=0\)。</span>
+</p>
+<div class="ts-widget" id="ts-market-demo" hidden><div class="ts-toolbar ts-choices">
+<div class="ts-setting">
+<label for="ts-frequency">
+<span data-lang="en" lang="en">Sampling frequency</span>
+<span data-lang="fr" lang="fr">Fréquence des données</span>
+<span data-lang="zh" lang="zh">数据频率</span>
+</label>
+<select id="ts-frequency">
+<option value="daily" data-fr="Quotidienne" data-zh="日度" data-en="Daily">Daily</option>
+<option value="monthly" data-fr="Mensuelle" data-zh="月度" data-en="Monthly">Monthly</option>
+</select></div>
+<div class="ts-setting">
+<label for="ts-cutoff">
+<span data-lang="en" lang="en">Significance level</span>
+<span data-lang="fr" lang="fr">Seuil de significativité</span>
+<span data-lang="zh" lang="zh">显著性水平</span>
+</label>
+<select id="ts-cutoff">
+<option value="5" data-fr="5 %" data-zh="5%" data-en="5%">5%</option>
+<option value="1" data-fr="1 %" data-zh="1%" data-en="1%">1%</option>
+<option value="10" data-fr="10 %" data-zh="10%" data-en="10%">10%</option>
+</select></div>
+</div><div class="ts-market-grid"><div><table id="ts-market-table" class="ts-table"><caption><span data-lang="en" lang="en">Residual test p-values</span>
+<span data-lang="fr" lang="fr">Valeurs p des tests sur les résidus</span>
+<span data-lang="zh" lang="zh">残差检验的 p 值</span></caption><thead><tr><th scope="col"><span data-lang="en" lang="en">Market</span>
+<span data-lang="fr" lang="fr">Marché</span>
+<span data-lang="zh" lang="zh">市场</span></th><th scope="col">LB</th><th scope="col">EL</th><th scope="col">WEL</th></tr></thead><tbody></tbody></table>
+<p class="ts-note">
+<span data-lang="en" lang="en">Darker shading means a smaller p-value. Bold, underlined values fall below the selected level. Select a market to compare its two samples.</span>
+<span data-lang="fr" lang="fr">Une teinte foncée indique une valeur p plus petite. Les valeurs en gras et soulignées sont inférieures au seuil. Sélectionnez un marché pour comparer les deux échantillons.</span>
+<span data-lang="zh" lang="zh">颜色越深，p 值越小。加粗并带下划线的数值低于所选显著性水平。选择市场可比较两种频率的样本。</span>
+</p>
+</div><div class="ts-focus"><div id="ts-focus" aria-live="polite" aria-atomic="true"></div><p class="ts-note" id="ts-counts"></p></div></div></div>
+<p>
+<span data-lang="en" lang="en">For Canada, the weighted test gives a daily p-value of 0.0004 and a monthly p-value of 0.4257. The two samples also span different years. This comparison cannot isolate the effect of sampling frequency.</span>
+<span data-lang="fr" lang="fr">Au Canada, le test pondéré donne une valeur p de 0,0004 sur les données journalières et de 0,4257 sur les données mensuelles. Les périodes diffèrent aussi. Cette comparaison ne permet donc pas d’isoler l’effet de la fréquence.</span>
+<span data-lang="zh" lang="zh">在加拿大市场，加权检验的日度 p 值为 0.0004，月度 p 值为 0.4257。两个样本覆盖的年份也不同，因此这项比较无法单独识别采样频率的影响。</span>
+</p>
+<p class="ts-note">
+<span data-lang="en" lang="en"><a href="https://doi.org/10.1080/02664763.2023.2231175">Fan et al. (2024)</a>, Tables 7 and 9. LB denotes Ljung–Box, EL empirical likelihood and WEL weighted empirical likelihood.</span>
+<span data-lang="fr" lang="fr"><a href="https://doi.org/10.1080/02664763.2023.2231175">Fan et al. (2024)</a>, tableaux 7 et 9. LB désigne le test de Ljung–Box, EL la vraisemblance empirique et WEL sa version pondérée.</span>
+<span data-lang="zh" lang="zh"><a href="https://doi.org/10.1080/02664763.2023.2231175">Fan et al. (2024)</a>，表 7 和表 9。LB 表示 Ljung–Box 检验，EL 和 WEL 分别表示经验似然与加权经验似然检验。</span>
+</p>
+</section>
+</article>
+<script type="module" src="/assets/research-gallery/diagnostics.js?v=2"></script>

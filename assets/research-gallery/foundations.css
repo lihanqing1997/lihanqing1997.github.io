@@ -1,0 +1,44 @@
+.rg-area .focus-start h2 {
+  font-size: clamp(1.5rem,3vw,1.83rem);
+  line-height: 1.2;
+}
+.focus-equation { overflow-x:auto; padding:.25rem 0; }
+.focus-equation mjx-container[display="true"] { margin:.5rem auto; min-width:max-content; }
+.focus-projects { margin:2rem 0 1.5rem; }
+.focus-link {
+  display:grid; grid-template-columns:minmax(0, 1fr) 1.4rem;
+  column-gap:1rem; row-gap:.18rem;
+  align-items:center; padding:.86rem .12rem;
+  text-decoration:none; border-top:1px solid var(--site-rule);
+  scroll-margin-top:1rem;
+}
+.focus-link strong { font-size:1.13rem; line-height:1.35; }
+.focus-question { grid-column:1; color:var(--site-ink); }
+.focus-arrow { grid-column:2; grid-row:1 / span 2; font-size:1.45rem; }
+.rg-area a.focus-link:hover, .rg-area a.focus-link:focus-visible { text-decoration:none; }
+.focus-link:is(:hover,:focus-visible) strong { text-decoration:underline; text-underline-offset:.2em; }
+.focus-demo:not([hidden]) {
+  display:grid; grid-template-columns:1fr auto; align-items:center;
+  margin:1.35rem auto; width:min(100%,39rem);
+  font-variant-numeric:tabular-nums;
+}
+.focus-demo label, .focus-demo output { font-weight:600; }
+.focus-demo output { color:var(--site-link); }
+.focus-demo input { grid-column:1/-1; margin:.1rem 0 .5rem; width:100%; min-height:2rem; accent-color:#204e78; cursor:pointer; }
+.focus-row {
+  grid-column:1/-1; display:grid; align-items:center;
+  grid-template-columns: minmax(7rem,34%) 1fr 5.2rem;
+  gap:.65rem; padding:.23rem 0; font-size:.96rem;
+}
+.focus-row b { text-align:right; font-weight:500; white-space:nowrap; }
+.focus-track { background:var(--site-rule-soft); height:.65rem; }
+.focus-track i { display:block; height:100%; background:#204e78; }
+.focus-row:nth-of-type(2) i { background:#84324a; }
+.focus-row:nth-of-type(3) i { background:#15624f; }
+[data-experiment="heads"] .focus-track i { background:#8898a4; }
+[data-experiment="heads"] .qualifies i { background:#15624f; }
+[data-experiment="heads"] .qualifies b { color:#15624f; font-weight:600; }
+@media(max-width:460px) {
+  .focus-row { grid-template-columns: minmax(5rem,37%) 1fr 4.65rem; gap:.4rem; }
+  .focus-link strong { font-size:1.08rem; }
+}

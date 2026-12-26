@@ -1,0 +1,120 @@
+---
+layout: default
+area_key: bayesian-computation
+research_parent_url: /research/bayesian-computation/
+research_parent_label_en: "Bayesian Computation and Model Uncertainty"
+research_parent_label_fr: "Calcul bayésien et incertitude sur les modèles"
+research_parent_label_zh: "贝叶斯计算与模型不确定性"
+breadcrumb_child_label_en: "ABIS"
+breadcrumb_child_label_fr: "ABIS"
+breadcrumb_child_label_zh: "ABIS"
+---
+<link rel="stylesheet" href="/assets/research-gallery/gallery.css?v=area-navigation">
+<link rel="stylesheet" href="/assets/research-gallery/computation.css?v=1">
+<link rel="stylesheet" href="/assets/research-gallery/foundations.css?v=1">
+<article class="rg-area top-level-page bc">
+<section class="focus-start">
+<h2>
+<span data-lang="en" lang="en">What can four draws miss?</span>
+<span data-lang="fr" lang="fr">Que risque-t-on de manquer en quatre tirages ?</span>
+<span data-lang="zh" lang="zh">四次抽样可能遗漏什么？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Write \(\gamma_j=1\) if predictor \(j\) is selected and zero otherwise. Two predictors give four joint patterns. Even if the proposal gives each pattern probability \(1/4\), four independent draws can repeat a pattern and miss another.</span>
+<span data-lang="fr" lang="fr">Écrivons \(\gamma_j=1\) si le prédicteur \(j\) est retenu et zéro sinon. Deux prédicteurs donnent quatre configurations. Même si la loi de proposition attribue à chacune une probabilité de \(1/4\), quatre tirages indépendants peuvent en répéter une et en manquer une autre.</span>
+<span data-lang="zh" lang="zh">若变量 \(j\) 入选则记 \(\gamma_j=1\)，否则为零。两个变量有四种联合模式。即使提议分布对每种模式赋予 \(1/4\) 的概率，四次独立抽样也可能重复某种模式，漏掉另一种。</span>
+</p>
+</section>
+<section class="rg-study">
+<h2>
+<span data-lang="en" lang="en">Missing a specified pattern</span>
+<span data-lang="fr" lang="fr">Omettre une configuration donnée</span>
+<span data-lang="zh" lang="zh">遗漏指定模式的概率</span>
+</h2>
+<svg class="bc-sketch" viewBox="0 0 274 94" aria-hidden="true" focusable="false">
+<text x="33" y="20" font-size="13" fill="#324355">00</text><path d="M59 16H244" stroke="#dce2e5"/>
+<circle cx="68" cy="16" r="1.8" fill="#738391"/>
+<circle cx="92" cy="16" r="2.4" fill="#738391"/>
+<circle cx="116" cy="16" r="1.7" fill="#738391"/>
+<circle cx="140" cy="16" r="2" fill="#738391"/>
+<circle cx="164" cy="16" r="2.8" fill="#738391"/>
+<circle cx="188" cy="16" r="2.5" fill="#738391"/>
+<circle cx="212" cy="16" r="1.7" fill="#738391"/>
+<circle cx="236" cy="16" r="2" fill="#738391"/>
+<text x="33" y="41" font-size="13" fill="#324355">10</text><path d="M59 37H244" stroke="#dce2e5"/>
+<circle cx="68" cy="37" r="5" fill="#204e78"/>
+<circle cx="92" cy="37" r="7" fill="#204e78"/>
+<circle cx="116" cy="37" r="3" fill="#204e78"/>
+<circle cx="140" cy="37" r="4" fill="#204e78"/>
+<circle cx="164" cy="37" r="5" fill="#204e78"/>
+<circle cx="188" cy="37" r="5" fill="#204e78"/>
+<circle cx="212" cy="37" r="6" fill="#204e78"/>
+<circle cx="236" cy="37" r="4" fill="#204e78"/>
+<text x="33" y="62" font-size="13" fill="#324355">01</text><path d="M59 58H244" stroke="#dce2e5"/>
+<circle cx="68" cy="58" r="3" fill="#84324a"/>
+<circle cx="92" cy="58" r="6" fill="#84324a"/>
+<circle cx="116" cy="58" r="4" fill="#84324a"/>
+<circle cx="140" cy="58" r="5" fill="#84324a"/>
+<circle cx="164" cy="58" r="7" fill="#84324a"/>
+<circle cx="188" cy="58" r="4" fill="#84324a"/>
+<circle cx="212" cy="58" r="5" fill="#84324a"/>
+<circle cx="236" cy="58" r="6" fill="#84324a"/>
+<text x="33" y="83" font-size="13" fill="#324355">11</text><path d="M59 79H244" stroke="#dce2e5"/>
+<circle cx="68" cy="79" r="2" fill="#15624f"/>
+<circle cx="92" cy="79" r="3" fill="#15624f"/>
+<circle cx="116" cy="79" r="2" fill="#15624f"/>
+<circle cx="140" cy="79" r="3" fill="#15624f"/>
+<circle cx="164" cy="79" r="2.4" fill="#15624f"/>
+<circle cx="188" cy="79" r="3" fill="#15624f"/>
+<circle cx="212" cy="79" r="4" fill="#15624f"/>
+<circle cx="236" cy="79" r="2" fill="#15624f"/>
+</svg>
+<p>
+<span data-lang="en" lang="en">Fix the pattern \((1,0)\). The probability that none of \(B\) independent uniform draws visits it is \((3/4)^B\). Compare this with allocating the same number of draws to each pattern in this block.</span>
+<span data-lang="fr" lang="fr">Fixons la configuration \((1,0)\). La probabilité de ne jamais la rencontrer en \(B\) tirages uniformes indépendants vaut \((3/4)^B\). Comparons ce risque à celui obtenu en répartissant les tirages à parts égales entre les configurations du bloc.</span>
+<span data-lang="zh" lang="zh">固定模式 \((1,0)\)。在均匀分布下独立抽样 \(B\) 次，始终未抽到该模式的概率为 \((3/4)^B\)。可以将其与对该块的四种模式等额分层抽样作比较。</span>
+</p>
+<div class="focus-demo" data-experiment="draws" hidden>
+<label for="focus-input"><span data-lang="en" lang="en">Draws per block</span>
+<span data-lang="fr" lang="fr">Tirages par bloc</span>
+<span data-lang="zh" lang="zh">每块抽样次数</span></label>
+<output for="focus-input"></output>
+<input id="focus-input" type="range" min="1" max="8" value="1">
+<div class="focus-row"><span><span data-lang="en" lang="en">Independent</span>
+<span data-lang="fr" lang="fr">Indépendants</span>
+<span data-lang="zh" lang="zh">独立抽样</span></span><span class="focus-track"><i></i></span><b></b></div>
+<div class="focus-row"><span><span data-lang="en" lang="en">Stratified</span>
+<span data-lang="fr" lang="fr">Stratifiés</span>
+<span data-lang="zh" lang="zh">分层抽样</span></span><span class="focus-track"><i></i></span><b></b></div>
+</div>
+<p>
+<span data-lang="en" lang="en">This calculation concerns coverage of one block. Other predictors still vary within a stratum. Covering all four patterns does not guarantee a small estimation error for the full model.</span>
+<span data-lang="fr" lang="fr">Ce calcul porte sur un seul bloc. Les autres prédicteurs varient encore dans chaque strate. Couvrir les quatre configurations ne garantit donc pas une faible erreur pour le modèle complet.</span>
+<span data-lang="zh" lang="zh">这里计算的是单个块的覆盖情况。每一层内其他变量仍会变化，覆盖全部四种模式并不能保证完整模型的估计误差很小。</span>
+</p>
+</section>
+<section class="rg-study">
+<h2>
+<span data-lang="en" lang="en">From draws to a posterior probability</span>
+<span data-lang="fr" lang="fr">Des tirages à la probabilité a posteriori</span>
+<span data-lang="zh" lang="zh">从样本到后验概率</span>
+</h2>
+<div class="bc-equation">\[\widehat\pi(E)=\sum_{i=1}^{B}\bar w_i\,\mathbf 1\{\gamma^{(i)}\in E\}\]</div>
+<p>
+<span data-lang="en" lang="en"><strong>Adaptive blockwise importance sampling (ABIS).</strong> To estimate the probability of an event \(E\), such as selecting exactly one member of a group, we learn a proposal and stratify draws by joint inclusion patterns within blocks. The normalized importance weights \(\bar w_i\) correct for the sampling probabilities.</span>
+<span data-lang="fr" lang="fr"><strong>Échantillonnage préférentiel adaptatif par blocs (ABIS).</strong> Pour estimer la probabilité d’un événement \(E\), comme retenir un seul membre d’un groupe, nous apprenons une loi de proposition et stratifions les tirages selon les configurations d’inclusion dans chaque bloc. Les poids normalisés \(\bar w_i\) corrigent les probabilités de tirage.</span>
+<span data-lang="zh" lang="zh"><strong>自适应分块重要性采样（ABIS）。</strong> 为估计事件 \(E\) 的概率，例如某组中恰好一个变量入选，我们学习提议分布，并按块内的联合入选模式分层采样。归一化重要性权重 \(\bar w_i\) 用于校正采样概率。</span>
+</p>
+<p>
+<span data-lang="en" lang="en">For example, \(E=\{\gamma_1+\gamma_2=1\}\). Learning the proposal changes where we look. Joint stratification controls how often we visit each local pattern. The distinction matters because a good proposal can still miss a pattern in a small sample.</span>
+<span data-lang="fr" lang="fr">Prenons \(E=\{\gamma_1+\gamma_2=1\}\). Apprendre la proposition modifie les probabilités de tirage. La stratification conjointe contrôle la fréquence des configurations locales. Même une bonne proposition peut manquer une configuration avec peu de tirages.</span>
+<span data-lang="zh" lang="zh">例如取 \(E=\{\gamma_1+\gamma_2=1\}\)。学习提议分布改变了抽样概率，联合分层则控制各局部模式出现的次数。样本量较小时，即使好的提议分布也可能漏掉某种模式。</span>
+</p>
+<p class="bc-source">
+<span data-lang="en" lang="en">Work in progress</span>
+<span data-lang="fr" lang="fr">Travail en cours</span>
+<span data-lang="zh" lang="zh">研究进行中</span>
+</p>
+</section>
+</article>
+<script type="module" src="/assets/research-gallery/foundations.js?v=1"></script>

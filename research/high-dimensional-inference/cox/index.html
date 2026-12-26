@@ -1,0 +1,98 @@
+---
+layout: default
+area_key: high-dimensional-inference
+research_parent_url: /research/high-dimensional-inference/
+research_parent_label_en: "High-Dimensional Bayesian Inference"
+research_parent_label_fr: "Inférence bayésienne en grande dimension"
+research_parent_label_zh: "高维贝叶斯推断"
+breadcrumb_child_label_en: "Cox models"
+breadcrumb_child_label_fr: "Modèles de Cox"
+breadcrumb_child_label_zh: "Cox 模型"
+---
+<link rel="stylesheet" href="/assets/research-gallery/gallery.css?v=area-navigation">
+<link rel="stylesheet" href="/assets/research-gallery/oracle.css?v=1">
+<link rel="stylesheet" href="/assets/research-gallery/foundations.css?v=1">
+<article class="rg-area top-level-page oi">
+<section class="focus-start">
+<h2>
+<span data-lang="en" lang="en">Who is still at risk when an event occurs?</span>
+<span data-lang="fr" lang="fr">Qui est encore à risque au moment de l’événement ?</span>
+<span data-lang="zh" lang="zh">事件发生时，谁还在风险集中？</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Two studies can enroll the same number of people and observe the same number of events, yet tell us very different things about a treatment. Each comparison depends on who remains under observation and event-free just before that event.</span>
+<span data-lang="fr" lang="fr">Deux études de même taille comptant autant d’événements peuvent être très inégalement informatives sur un traitement. Chaque comparaison dépend des personnes encore suivies et sans événement juste avant cet instant.</span>
+<span data-lang="zh" lang="zh">两项研究即使入组人数和事件数相同，对治疗效应提供的信息也可能截然不同。每次比较都取决于事件发生前还有哪些人仍在随访且尚未发生事件。</span>
+</p>
+</section>
+<section class="rg-study" id="survival">
+<h2>
+<span data-lang="en" lang="en">Cox proportional hazards models</span>
+<span data-lang="fr" lang="fr">Modèles de Cox à risques proportionnels</span>
+<span data-lang="zh" lang="zh">Cox 比例风险模型</span>
+</h2>
+<div class="oi-equation">\[\lambda(t\mid x)=\lambda_0(t)\exp(x^\top\beta)\]</div>
+<p>
+<span data-lang="en" lang="en">With censored survival data, the baseline hazard \(\lambda_0\) is an unknown function. Suppose one individual \(i\) experiences the event at time \(t\). Conditional on one event in the risk set \(\mathcal R(t)\), the contribution to the partial likelihood is</span>
+<span data-lang="fr" lang="fr">En présence de censure, le risque de base \(\lambda_0\) est une fonction inconnue. Supposons qu’un seul individu \(i\) subisse l’événement au temps \(t\). Sachant qu’un événement survient dans l’ensemble à risque \(\mathcal R(t)\), la contribution à la vraisemblance partielle est</span>
+<span data-lang="zh" lang="zh">对删失生存数据，基准风险函数 \(\lambda_0\) 未知。假设在时刻 \(t\) 只有个体 \(i\) 发生事件。给定风险集 \(\mathcal R(t)\) 中此时恰好发生一次事件，对应的部分似然因子为</span>
+</p>
+<div class="oi-equation">\[\frac{\exp(x_i^\top\beta)}{\sum_{j\in\mathcal R(t)}\exp(x_j^\top\beta)}.\]</div>
+<p>
+<span data-lang="en" lang="en">The baseline hazard cancels. The same happens to a coefficient if everyone still at risk has the same value of its predictor. For instance, if \(x_{jk}=c\) for every \(j\in\mathcal R(t)\), the factor \(\exp(c\beta_k)\) cancels from the numerator and denominator. This event tells us nothing about \(\beta_k\).</span>
+<span data-lang="fr" lang="fr">Le risque de base s’élimine. Il en va de même pour un coefficient si la covariable correspondante est constante dans l’ensemble à risque. Si \(x_{jk}=c\) pour tout \(j\in\mathcal R(t)\), le facteur \(\exp(c\beta_k)\) se simplifie entre numérateur et dénominateur. Cet événement n’apporte aucune information sur \(\beta_k\).</span>
+<span data-lang="zh" lang="zh">基准风险函数在比值中抵消。若风险集中所有人的某个协变量取值相同，相应的系数也会消失。例如，若对每个 \(j\in\mathcal R(t)\) 都有 \(x_{jk}=c\)，则分子和分母中的 \(\exp(c\beta_k)\) 相消。这次事件无法提供关于 \(\beta_k\) 的信息。</span>
+</p>
+</section>
+<section class="rg-study">
+<h2>
+<span data-lang="en" lang="en">Information from a single event</span>
+<span data-lang="fr" lang="fr">Information apportée par un événement</span>
+<span data-lang="zh" lang="zh">单次事件提供的信息</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Consider ten people still at risk, of whom \(m\) received treatment. With a binary treatment indicator and no other predictors, conditional on one event in this risk set, the probability that it occurs in the treated group is \(q=m e^\beta/(10-m+m e^\beta)\). The negative second derivative of the log partial likelihood is \(q(1-q)\).</span>
+<span data-lang="fr" lang="fr">Parmi dix personnes à risque, \(m\) sont traitées. Avec le traitement comme seul prédicteur binaire, sachant qu’un événement survient dans cet ensemble à risque, la probabilité qu’il touche le groupe traité vaut \(q=m e^\beta/(10-m+m e^\beta)\). L’opposé de la dérivée seconde de la log-vraisemblance partielle vaut \(q(1-q)\).</span>
+<span data-lang="zh" lang="zh">设风险集有十人，其中 \(m\) 人接受治疗。仅以治疗指示变量为协变量时，给定该风险集中发生一次事件，该事件发生在治疗组的概率为 \(q=m e^\beta/(10-m+m e^\beta)\)。对数偏似然的负二阶导数为 \(q(1-q)\)。</span>
+</p>
+<div class="focus-demo" data-experiment="risk" hidden>
+<label for="focus-input"><span data-lang="en" lang="en">Treated among ten at risk</span>
+<span data-lang="fr" lang="fr">Personnes traitées sur dix</span>
+<span data-lang="zh" lang="zh">风险集中接受治疗的人数</span></label>
+<output for="focus-input"></output>
+<input id="focus-input" type="range" min="0" max="10" value="5">
+<div class="focus-row"><span><span data-lang="en" lang="en">Treated</span>
+<span data-lang="fr" lang="fr">Traités</span>
+<span data-lang="zh" lang="zh">治疗组</span></span><span class="focus-track"><i></i></span><b></b></div>
+<div class="focus-row"><span><span data-lang="en" lang="en">Untreated</span>
+<span data-lang="fr" lang="fr">Non traités</span>
+<span data-lang="zh" lang="zh">对照组</span></span><span class="focus-track"><i></i></span><b></b></div>
+<div class="focus-row"><span><span data-lang="en" lang="en">Information at β = 0</span>
+<span data-lang="fr" lang="fr">Information en β = 0</span>
+<span data-lang="zh" lang="zh">β = 0 时的信息量</span></span><span class="focus-track"><i></i></span><b></b></div>
+</div>
+<p>
+<span data-lang="en" lang="en">At \(\beta=0\), the information peaks at \(1/4\) with a five–five split. If one group disappears, it falls to zero. For many predictors, the analogous quantity is a weighted covariance matrix within each risk set.</span>
+<span data-lang="fr" lang="fr">En \(\beta=0\), l’information atteint son maximum de \(1/4\) lorsque les groupes sont égaux. Elle tombe à zéro si un groupe disparaît. Avec plusieurs prédicteurs, son analogue est une matrice de covariance pondérée au sein de chaque ensemble à risque.</span>
+<span data-lang="zh" lang="zh">当 \(\beta=0\) 时，两组各五人提供的信息量最大，为 \(1/4\)。若只剩一组，信息量降至零。推广到多变量情形，对应的量是每个风险集内的加权协方差矩阵。</span>
+</p>
+</section>
+<section class="rg-study">
+<h2>
+<span data-lang="en" lang="en">The high-dimensional question</span>
+<span data-lang="fr" lang="fr">La question en grande dimension</span>
+<span data-lang="zh" lang="zh">高维情形下的问题</span>
+</h2>
+<p>
+<span data-lang="en" lang="en">Censoring changes who remains at risk, so the number of people enrolled alone cannot tell us how much we can learn. I am investigating when the successive risk sets carry enough information for the partial posterior to recover the active groups and admit an oracle Gaussian approximation.</span>
+<span data-lang="fr" lang="fr">La censure modifie la composition de l’ensemble à risque. L’effectif initial ne suffit donc pas à mesurer l’information disponible. J’étudie actuellement quand ces ensembles à risque successifs apportent assez d’information pour que la loi a posteriori partielle retrouve les groupes actifs et admette une approximation gaussienne de type oracle.</span>
+<span data-lang="zh" lang="zh">删失会改变风险集的组成，因此仅凭最初入组的人数无法判断数据中的信息量。我正在研究这些不断变化的风险集何时能提供足够的信息，使部分后验分布恢复真实活跃组，并具有先知高斯近似。</span>
+</p>
+<p class="oi-source">
+<span data-lang="en" lang="en">Working manuscript with Xuewen Lu</span>
+<span data-lang="fr" lang="fr">Manuscrit en préparation avec Xuewen Lu</span>
+<span data-lang="zh" lang="zh">与 Xuewen Lu 合作，论文撰写中</span>
+</p>
+</section>
+</article>
+<script type="module" src="/assets/research-gallery/foundations.js?v=1"></script>

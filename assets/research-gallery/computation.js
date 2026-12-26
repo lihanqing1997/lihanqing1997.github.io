@@ -1,9 +1,9 @@
 import {analyze, joint, sampleJoint, distance} from './model-space.js?v=1';
 
 const byId = key => document.getElementById('bc-'+key);
-const controls = ['p','rho','b','budget'].map(byId);
+const controls = ['p','rho','b','budget'].map(byId).filter(Boolean);
 const matrices = Array.from(document.querySelectorAll('.bc-matrix'));
-const rows = Array.from(byId('patterns').tBodies[0].rows);
+const rows = Array.from(document.querySelectorAll('#bc-patterns tbody tr'));
 const root = document.documentElement;
 const initialSeed = 8;
 let dataSeed = initialSeed, drawSeed = initialSeed+99, cache, cacheKey, frame = null;
@@ -36,8 +36,8 @@ function language() {
         row.cells[5].textContent = num(+row.dataset.models);
         row.cells[6].lastChild.textContent = pct(+row.dataset.prob,2);
     }
-    selectRegion();
-    render();
+    if (rows.length) selectRegion();
+    if (controls.length) render();
 }
 
 function score(matrix) {
@@ -60,7 +60,7 @@ for (const matrix of matrices) {
         });
     }
 }
-byId('clear').addEventListener('click', () => {
+byId('clear')?.addEventListener('click', () => {
     for (const matrix of matrices) {
         for (const cell of matrix.querySelectorAll('button')) cell.setAttribute('aria-pressed','false');
         score(matrix);
@@ -208,9 +208,9 @@ for (const c of controls) {
         if (frame===null) frame=requestAnimationFrame(render);
     });
 }
-byId('new').addEventListener('click',() => { ++dataSeed; ++drawSeed; render(); });
-byId('sample').addEventListener('click',() => { ++drawSeed; render(); });
-byId('reset').addEventListener('click',() => {
+byId('new')?.addEventListener('click',() => { ++dataSeed; ++drawSeed; render(); });
+byId('sample')?.addEventListener('click',() => { ++drawSeed; render(); });
+byId('reset')?.addEventListener('click',() => {
     for (const c of controls) {
         c.value = c.defaultValue;
         updateLabel(c);
@@ -262,6 +262,6 @@ for (const row of rows) {
 }
 new MutationObserver(language).observe(root,{attributes:true,attributeFilter:['lang']});
 language();
-byId('lab').hidden = false;
-byId('explanation').hidden = false;
-document.querySelector('.bc-challenge').hidden = false;
+for (const widget of document.querySelectorAll('#bc-lab, #bc-explanation, .bc-challenge')) {
+    widget.hidden = false;
+}

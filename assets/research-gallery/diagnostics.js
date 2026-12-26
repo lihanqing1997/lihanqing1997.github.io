@@ -323,42 +323,43 @@ function localize() {
     language=root.lang.split('-')[0] || 'en';
     formats=[0,1,2,3,4].map(d=>new Intl.NumberFormat(language,{minimumFractionDigits:d,maximumFractionDigits:d}));
     for (const option of document.querySelectorAll('.ts option[data-en]')) option.textContent=option.dataset[language]||option.dataset.en;
-    showGame();
-    drawSimulation();
-    showCalibration();
-    showWeights();
-    showMarkets();
+    if (get('pick-A')) showGame();
+    if (get('alpha')) drawSimulation();
+    if (get('regime')) showCalibration();
+    if (get('end')) showWeights();
+    if (get('frequency')) showMarkets();
 }
 function bind() {
-    names.forEach((v,i)=>get('pick-'+v).addEventListener('click',()=>{
+    names.forEach((v,i)=>get('pick-'+v)?.addEventListener('click',()=>{
         if(guess!==null) return;
         guess=i;
         showGame();
         get('again').focus({preventScroll:true});
     }));
-    get('again').addEventListener('click',()=>{
+    get('again')?.addEventListener('click',()=>{
         game=pair(++gameSeed);
         guess=null;
         showGame();
         get('pick-A').focus({preventScroll:true});
     });
-    for (const key of ['alpha','beta']) get(key).addEventListener('input',drawSimulation);
-    for (const [key,[a,b]] of Object.entries(presets)) get(key).addEventListener('click',()=>{
+    for (const key of ['alpha','beta']) get(key)?.addEventListener('input',drawSimulation);
+    for (const [key,[a,b]] of Object.entries(presets)) get(key)?.addEventListener('click',()=>{
         get('alpha').max=get('beta').max=999;
         get('alpha').value=a;
         get('beta').value=b;
         drawSimulation();
     });
-    get('redraw').addEventListener('click',()=>{
+    get('redraw')?.addEventListener('click',()=>{
         innovations=shocks(10600,++labSeed);
         drawSimulation();
     });
-    for (const key of ['regime','level']) get(key).addEventListener('change',showCalibration);
-    for (const key of ['frequency','cutoff']) get(key).addEventListener('change',showMarkets);
+    for (const key of ['regime','level']) get(key)?.addEventListener('change',showCalibration);
+    for (const key of ['frequency','cutoff']) get(key)?.addEventListener('change',showMarkets);
     for (const [id,n,choose] of [
         ['rates',4,i=>{sample=i;showCalibration();}],
         ['market-table',8,i=>{market=i;showMarkets();}]
     ]) {
+        if (!get(id)) continue;
         const body=get(id).tBodies[0];
         for (let i=0;i<n;i++) {
             const row=body.insertRow();
@@ -366,15 +367,15 @@ function bind() {
             for(let j=0;j<3;j++) row.insertCell();
         }
     }
-    get('chart').addEventListener('click',event=>{
+    get('chart')?.addEventListener('click',event=>{
         const rect=event.target.closest('[data-index]');
         if(rect) {
             sample=Number(rect.dataset.index);
             showCalibration();
         }
     });
-    get('end').addEventListener('input',showWeights);
-    for (const [key,value] of [['equal',0],['extreme',12]]) get(key).addEventListener('click',()=>{
+    get('end')?.addEventListener('input',showWeights);
+    for (const [key,value] of [['equal',0],['extreme',12]]) get(key)?.addEventListener('click',()=>{
         get('end').value=value;
         showWeights();
     });
@@ -389,9 +390,9 @@ try {
         const width=document.querySelector('.ts').clientWidth;
         if(width===lastWidth) return;
         lastWidth=width;
-        drawPair();
-        drawSimulation();
-        drawCalibration();
+        if (get('pick-A')) drawPair();
+        if (get('alpha')) drawSimulation();
+        if (get('regime')) drawCalibration();
     };
     if (typeof ResizeObserver==='function') new ResizeObserver(onResize).observe(document.querySelector('.ts'));
     else window.addEventListener('resize',onResize);
