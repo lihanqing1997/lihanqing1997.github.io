@@ -11,6 +11,9 @@ note_chapter: 29
 ---
 {% capture lesson %}
 
+**Learning goal.** Diagnose failure of quadratic mean differentiability.
+{: .note-learning-goal}
+
 For i.i.d. experiments, differentiability in quadratic mean is the intrinsic regularity condition. It does not require pointwise differentiability of densities and remains invariant under changes of dominating measure. This chapter develops its Hellinger and tangent-space consequences; the full LAN proof appears in §15.
 
 ### Square-root differentiability
@@ -63,7 +66,7 @@ The squared norm of the leading term is
 ### A practical sufficient condition
 
 \begin{theorem}\label{theorem-a-practical-sufficient-condition}
-Suppose \(p_\theta(x)\) is differentiable in \(\theta\) for \(\mu\)-almost every \(x\), and
+Suppose the parameter is interior and the square-root densities are continuously differentiable in a neighborhood for \(\mu\)-almost every \(x\), and
 \[
 \partial_\theta\sqrt{p_\theta(x)}
 \]
@@ -76,6 +79,10 @@ is continuous in \(L_2(\mu)\) at \(\theta_0\). Then the model is DQM with
 \]
 on \(\{p_{\theta_0}>0\}\).
 \end{theorem}
+
+\begin{proof}
+Put \(g_\theta=\sqrt{p_\theta}\). Along a segment the fundamental theorem of calculus gives the error after linearization as \(\int_0^1 h^\top(\dot g_{\theta_0+th}-\dot g_{\theta_0})\,\mathrm dt\). Its \(L_2\) norm is at most \(\|h\|\sup_{0\le t\le1}\|\dot g_{\theta_0+th}-\dot g_{\theta_0}\|_2=o(\|h\|)\) by continuity at the base point. At a zero of \(g_{\theta_0}\) the derivative is zero since a nonnegative differentiable function attains its minimum at the interior point. Thus the derivative equals half the score times the square root almost everywhere. Squaring the norm gives DQM.
+\end{proof}
 
 This \(L_2\) continuity is stronger than necessary but often easy to verify by dominated convergence.
 
@@ -118,6 +125,10 @@ For the location model
 \]
 on the positive-density set.
 \end{proposition}
+
+\begin{proof}
+Write \(g=\sqrt p\) and take its locally absolutely continuous representative in one dimension. The error in translating by \(-h\) after adding \(hg'\) equals \(\int_0^h\{g'(\cdot)-g'(\cdot-u)\}\,\mathrm du\). Its norm is at most \(|h|\) times the supremum of the translation difference norms over \(|u|\le|h|\). Translation is continuous in \(L_2\) by approximation with continuous compactly supported functions and isometry of translation. Hence the error is \(o(|h|)\). Nonnegativity gives zero derivative almost everywhere on the zero set. Identifying \(-g'\) with half the score times \(g\) on the positive set yields the stated score.
+\end{proof}
 
 Pointwise differentiability of \(p\) is not required. Conversely, support boundaries can destroy DQM even when the density formula is smooth inside its support, as in the uniform location model.
 
@@ -172,6 +183,32 @@ This identifies the reduced score. Conditional-variance decomposition gives the 
 \end{proof}
 
 A statistic is sufficient precisely when it loses no score information for every local direction, under suitable regularity. This is the infinitesimal counterpart of exact Blackwell equivalence.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Uniform laws on \([0,1]\) and \([0,1+h]\) have affinity \((1+h)^{-1/2}\) for \(h>0\). Squared Hellinger distance is therefore asymptotic to \(h\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Why does this contradict DQM?
+
+\begin{hint}
+Compare norms before and after squaring.
+\end{hint}
+
+\begin{solution}
+A square-root density expansion with an \(L_2\) derivative gives difference norm \(O(h)\), hence squared norm \(O(h^2)\). A positive linear leading term is incompatible with that order.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 7 on differentiability in quadratic mean.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

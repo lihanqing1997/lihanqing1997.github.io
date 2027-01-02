@@ -11,6 +11,9 @@ note_chapter: 25
 ---
 {% capture lesson %}
 
+**Learning goal.** Use a population gap to localize an empirical optimizer.
+{: .note-learning-goal}
+
 An \(M\)-estimator is defined by optimization rather than an equation. Uniform laws of large numbers ensure that the random objective has the same global shape as its population limit; identification then forces every approximate maximizer into the target neighborhood.
 
 ### Exact and approximate maximizers
@@ -102,12 +105,16 @@ For nonparametric criteria, one instead verifies that
 \begin{proposition}\label{proposition-noncompact-parameter-spaces}
 Global compactness can be replaced by:
 
-1. for every \(\eta>0\), a compact \(K_\eta\subset\Theta\) such that     \(P(\hat\theta_n\in K_\eta)\geq1-\eta+o(1)\);
+1. for every \(\eta>0\), a compact \(K_\eta\subset\Theta\) containing \(\theta_0\) such that     \(P(\hat\theta_n\in K_\eta)\geq1-\eta+o(1)\);
 2. uniform convergence on each \(K_\eta\);
 3. separation of \(\theta_0\) within \(K_\eta\).
 
 Then \(\hat\theta_n\to_p\theta_0\).
 \end{proposition}
+
+\begin{proof}
+Include \(\theta_0\) in each compact set and require uniform convergence on the enlarged set. Fix a distance \(\epsilon>0\). On the compact set the population gap outside the \(\epsilon\)-ball is some \(a>0\) by separation, unless that outside set is empty. When the uniform error and the maximization deficit are each below \(a/4\), every outside point loses by at least \(a/2\) empirically and cannot be chosen. The limsup probability of missing the ball is therefore bounded by the compact escape budget \(\eta\). Let \(\eta\) tend to zero.
+\end{proof}
 
 Tightness of \(\hat\theta_n\) often follows from coercivity:
 \[
@@ -173,7 +180,37 @@ d(\hat\theta_n,\Theta_0)\to_p0,
 but do not determine a unique limit point within \(\Theta_0\).
 \end{proposition}
 
+\begin{proof}
+Choose a fixed maximizer \(\theta^*\). For any \(\epsilon>0\) let \(a\) be the positive gap from \(M(\theta^*)\) at distance at least \(\epsilon\) from the set, ignoring the empty case. The population deficit of an approximate empirical maximizer is at most twice the uniform error plus its empirical deficit, hence tends to zero in probability. It therefore exceeds or equals \(a\) with vanishing probability. For nonuniqueness take identical constant criteria on two points and alternate the two maximizers.
+\end{proof}
+
 Consistency is therefore logically separate from asymptotic normality. The next page adds local curvature and a stochastic modulus to determine how rapidly an \(M\)-estimator approaches the identified set or point.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(M(t)=-t^2\), outside \(|t|<0.5\) the gap is at least 0.25. A uniform error of 0.1 leaves at least 0.05 between zero and the outside points.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can an optimizer with deficit 0.04 lie outside?
+
+\begin{hint}
+Compare with the empirical value at zero.
+\end{hint}
+
+\begin{solution}
+No. Its deficit would be at least \(0.25-2(0.1)=0.05\) because the empirical maximum is at least the value at zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 5 on consistency, linearization and rates of M- and Z-estimators.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

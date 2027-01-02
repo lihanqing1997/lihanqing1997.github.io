@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Bound probabilities without assuming measurability.
+{: .note-learning-goal}
+
 An uncountable supremum of measurable random variables need not be measurable. Since \(\ell^\infty(\mathcal F)\) is usually nonseparable, even the empirical process viewed as a function-valued map may fail to be Borel measurable. Outer probability allows rigorous convergence statements before a separability argument resolves this issue.
 
 ### Outer measure and measurable envelopes
@@ -170,6 +173,32 @@ for every bounded continuous \(h:S\to\mathbb R\).
 \end{definition}
 
 This condition says that any nonmeasurability becomes asymptotically invisible to bounded continuous tests. Weak convergence in the Hoffmann-Jorgensen sense combines outer expectations with asymptotic measurability. In applications, pointwise measurability, image admissibility, or a separable version of the process usually supplies the condition; otherwise outer notation must remain in theorem statements.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For an event between measurable sets of masses 0.4 and 0.6, its inner probability is at least 0.4 and its outer probability at most 0.6.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Two sets have outer probabilities at most 0.1 and 0.2. Bound their union.
+
+\begin{hint}
+Use measurable supersets.
+\end{hint}
+
+\begin{solution}
+For each \(\eta>0\) cover the sets separately at costs below \(0.1+\eta\) and \(0.2+\eta\). Their measurable union costs at most \(0.3+2\eta\). Take the infimum over \(\eta\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §1.2 on outer integrals.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

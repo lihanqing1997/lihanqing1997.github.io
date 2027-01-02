@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare rules by their statewise risk vectors.
+{: .note-learning-goal}
+
 A decision rule maps data into consequences. Decision theory keeps the observation model, action space, and loss separate, because the same experiment may support estimation, testing, prediction, classification, or confidence procedures. The risk integrates data randomness and any deliberate randomization in the action.
 
 ### Measurable decision rules
@@ -168,7 +171,37 @@ where \(m_\Pi\) is the prior predictive law. Pointwise minimization of the brack
 Under squared-error loss, the posterior mean is Bayes; under absolute-error loss, any posterior median is Bayes; under \(0\)-\(1\) loss on a discrete parameter space, a posterior mode is Bayes.
 \end{corollary}
 
+\begin{proof}
+Assume finite posterior second moment for the square and finite first moment for the absolute loss. Expanding about the conditional mean gives posterior variance plus squared distance from that mean. For absolute loss the one-sided derivatives are \(2F(a-)-1\) and \(2F(a)-1\) by dominated convergence of the bounded difference quotients. Zero lies between these exactly at a median. Under zero-one loss the conditional risk is one minus the mass at the selected point, minimized by a mode. Integrate these conditional minima over the predictive law.
+\end{proof}
+
 Decision theory therefore distinguishes three sources of uncertainty cleanly: the sampling law \(P_\theta\), deliberate randomization in \(\delta\), and Bayesian averaging over \(\Pi\). Risk is frequentist even for a Bayes rule; it remains a function of the fixed true parameter.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For risks \((0,4)\) and \((2,1)\) with first-state mass 0.8 the averages are 0.8 and 1.8. The first wins despite worse maximum risk.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Locate the prior at which preference changes.
+
+\begin{hint}
+Equate the two averages.
+\end{hint}
+
+\begin{solution}
+Solve \(4(1-p)=2p+1-p\). Thus \(p=3/5\). Above it the first rule has lower average risk.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Berger (1985), *Statistical Decision Theory and Bayesian Analysis*, 2nd ed., Chapter 1 on loss, rules and risk.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

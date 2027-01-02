@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute sensitivity before applying concentration.
+{: .note-learning-goal}
+
 Maximal inequalities locate the expected size of an empirical supremum. Concentration inequalities control its random displacement around that expectation. The distinction matters: complexity determines the center, while boundedness, variance, or tail norms determine the deviation.
 
 ### Fixed functions
@@ -62,15 +65,8 @@ P\{Z-EZ\geq t\}
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Reveal the observations one at a time and form the Doob martingale
-\(M_i=E(Z\mid X_1,\ldots,X_i)\). Its differences lie in intervals of length at most \(c_i\). Hoeffding's conditional moment-generating-function lemma gives
-\[
-E\exp\{\lambda(M_i-M_{i-1})\mid X_1,\ldots,X_{i-1}\}
-\leq e^{\lambda^2c_i^2/8}.
-\]
-Iteration and Chernoff optimization at
-\(\lambda=4t/\sum_i c_i^2\) prove the result. \(\square\)
+\begin{proof}
+Reveal the coordinates in order and write \(D_i=E(Z\mid X_1,\ldots,X_i)-E(Z\mid X_1,\ldots,X_{i-1})\). With the past fixed, averaging over the independent future preserves the range length bound \(c_i\) in the current coordinate. Subtracting the conditional mean preserves that length. Conditional Hoeffding gives \(E(e^{sD_i}\mid X_1,\ldots,X_{i-1})\le e^{s^2c_i^2/8}\). Iterated conditioning therefore bounds the moment generating function of \(Z-EZ=\sum_iD_i\) by \(\exp(s^2\sum_i c_i^2/8)\). Apply Markov at \(s=4t/\sum_i c_i^2\) for \(t>0\). If all bounds are zero, the variable is constant.
 \end{proof}
 
 \begin{corollary}\label{corollary-bounded-differences}
@@ -85,12 +81,16 @@ P\{Z-EZ\geq t\}
 \]
 \end{corollary}
 
+\begin{proof}
+For a measurable supremum, replacing one observation changes each empirical average by at most \(2b/n\). Taking absolute values and the supremum cannot increase that bound. The sum of squared change bounds is \(4b^2/n\). Substitute this value into the preceding theorem for \(t>0\) and \(b>0\). The case \(b=0\) is deterministic.
+\end{proof}
+
 Changing one observation changes every empirical average by at most \(2b/n\), and therefore changes their supremum by at most the same amount. This bound is simple but ignores the possibly much smaller variance of the class.
 
 ### Talagrand–Bousquet concentration
 
-\begin{theorem}\label{theorem-talagrandbousquet-concentration}
-Let \(\mathcal F\) be countable, \(Pf=0\), \(|f|\leq b\), and
+\begin{theorem}[External result]\label{theorem-talagrandbousquet-concentration}
+Let \(\mathcal F\) be countable, \(Pf=0\), \(|f|\leq b\) with \(b>0\), and
 \[
 \sigma^2=\sup_{f\in\mathcal F}Pf^2,
 \qquad
@@ -107,6 +107,8 @@ Z\geq EZ+
 \]
 The analogous bound holds for \(\sup_f|\sum_i f(X_i)|\) after replacing \(\mathcal F\) by \(\mathcal F\cup(-\mathcal F)\).
 \end{theorem}
+
+**Imported result.** Bousquet (2002), *A Bennett concentration inequality and its application to suprema of empirical processes*, Theorem 2.2. The entropy-method concentration step is used here for independent observations and a countable centered class. For \(b>0\) apply the unit-bound theorem to \(f/b\). Its variance proxy is at most \(n\sigma^2/b^2+2EZ/b\). Multiplying the threshold by \(b\) gives the display. The absolute version is the same supremum over the two signed copies. Use \(b>0\) throughout the tail statement to avoid a zero threshold for a constant zero process.
 
 Unlike bounded differences, this inequality adapts to both the maximal variance \(n\sigma^2\) and the expected complexity \(EZ\). Dividing by \(\sqrt n\) shows that \(\|\mathbb G_n\|_{\mathcal F}\) lies near its expected value up to a Gaussian term of order \(\sigma\sqrt t\) and a bounded-envelope term of order \(bt/\sqrt n\).
 
@@ -125,6 +127,14 @@ Suppose \(|f|\leq b\), \(\sup_fPf^2\leq\delta^2\), and \(\mathcal F\) obeys the 
 \end{aligned}
 \]
 \end{corollary}
+
+\begin{proof}
+Take a countable or pointwise measurable class, \(0<\delta\le b\), \(v\ge1\), \(A\ge e\), and use a covering bound relative to the constant envelope \(b\). Apply the preceding theorem to both signs of \(f-Pf\). These variables have absolute bound \(2b\) and variance at most \(\delta^2\). With \(m=E\|\mathbb G_n\|_{\mathcal F}\), divide by \(\sqrt n\) to bound the norm by
+\[
+m+\sqrt{2\delta^2t+8bmt/\sqrt n}+2bt/(3\sqrt n).
+\]
+Use \(\sqrt{8bmt/\sqrt n}\le m+2bt/\sqrt n\) and insert the localized maximal estimate of Chapter 15 for \(m\). A pointwise countable approximation preserves the supremum by dominated convergence.
+\end{proof}
 
 The first line is the expected complexity from the preceding page. The second line is the confidence price. This separation makes the result easy to reuse in oracle inequalities and uniform confidence arguments.
 
@@ -153,6 +163,14 @@ P\!\left\{\left|\frac1n\sum_{i=1}^nY_i\right|>t\right\}
 for a universal constant \(c>0\).
 \end{proposition}
 
+\begin{proof}
+With the convention \(Ee^{|Y_i|/K}\le2\), the power series gives \(E|Y_i|^k\le2k!K^k\). For \(|s|K\le1/2\), centering removes the linear term and
+\[
+Ee^{sY_i}\le1+2\sum_{k\ge2}(|s|K)^k\le e^{4s^2K^2}.
+\]
+Multiply over \(i\) and apply the exponential Markov bound with \(s=\min(t/(8K^2),1/(2K))\). If \(t\le4K\) the exponent is \(-nt^2/(16K^2)\). Otherwise it is at most \(-nt/(4K)\). Repeating for \(-Y_i\) and summing yields the two-sided claim for \(K,t>0\).
+\end{proof}
+
 For an unbounded empirical-process envelope, one commonly truncates at a level \(b_n\), applies bounded concentration to the truncated class, and controls the tail class by an \(L_2\) or Orlicz estimate. The truncation level balances the exponential concentration of the main part against the probability and magnitude of large observations.
 
 ### Expectation, deviation, and union bounds
@@ -169,6 +187,32 @@ Symmetrization plus the finite-class lemma gives the same \(\sqrt{\log N}\) comp
 \end{example}
 
 Concentration does not replace complexity analysis: an empirical supremum can concentrate sharply around a very large mean. The complete workflow is to localize the class, bound its expected supremum by symmetrization and entropy, and only then add a deviation term at the desired confidence level.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For an average of 100 independent numbers in \([0,1]\), one replacement costs at most 0.01. At deviation 0.1 the one-sided bound is \(e^{-2}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if only the first ten values receive equal positive weights summing to one?
+
+\begin{hint}
+Sum squared weights.
+\end{hint}
+
+\begin{solution}
+Each active sensitivity is 0.1. Their squared sum is 0.1, so the bound becomes \(e^{-0.2}\). Nominal sample size alone gives a misleading precision.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §2.14 on maximal and exponential inequalities.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

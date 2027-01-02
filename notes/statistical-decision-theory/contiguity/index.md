@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify the direction of contiguity.
+{: .note-learning-goal}
+
 Absolute continuity compares two fixed measures. Contiguity compares changing sequences and asserts that asymptotically impossible events under one sequence remain impossible under the other. It is the precise condition that permits \(o_p(1)\) remainders proved under a null law to remain negligible under local alternatives.
 
 ### One-sided and mutual contiguity
@@ -138,6 +141,32 @@ T_n=\Delta_n+o_{P_{\theta_0}}(1)
 \]
 is initially proved under \(P_{\theta_0}^{(n)}\). If local alternatives are contiguous, the same remainder is
 \(o_{P_{\theta_0+h/\sqrt n}}(1)\). Le Cam's third lemma then changes the law of the leading term \(\Delta_n\). Contiguity and change of measure therefore perform separate jobs: one transfers negligibility, the other calculates the shifted limit.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Let \(P_n\) be uniform on \(n\) labels and \(Q_n\) concentrate on label one. The singleton has \(P_n\)-mass tending to zero and \(Q_n\)-mass one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does contiguity hold in reverse?
+
+\begin{hint}
+Use the complement.
+\end{hint}
+
+\begin{solution}
+Its \(Q_n\)-probability is zero while its \(P_n\)-probability tends to one. Neither direction holds.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 6 on likelihood ratios and contiguity.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

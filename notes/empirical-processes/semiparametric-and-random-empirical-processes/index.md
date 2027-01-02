@@ -10,6 +10,9 @@ note_chapter: 28
 ---
 {% capture lesson %}
 
+**Learning goal.** Quantify what cross-fitting leaves to control.
+{: .note-learning-goal}
+
 Semiparametric estimators combine a low-dimensional target with one or more infinite-dimensional nuisance functions. Plugging estimated nuisances into a score creates a random empirical-process index. Classical Donsker arguments control that index on the same sample; sample splitting converts it into a conditionally fixed function. Orthogonality controls the separate population bias.
 
 ### An asymptotically linear target
@@ -159,7 +162,12 @@ An influence function is
 -\frac{1-A}{1-e(X)}\{Y-\mu_0(X)\}.
 \end{aligned}
 \]
-Under positivity, direct calculation gives a population remainder bounded by
+Assume true and fitted propensities stay in \([c,1-c]\) for some \(c>0\). Conditional on training, average over a fresh outcome and treatment given \(X\). The two regression errors \(d_a=\hat\mu_a-\mu_a\) then enter as
+\[
+d_1-d_0-e d_1/\hat e+(1-e)d_0/(1-\hat e)
+=(\hat e-e)\{d_1/\hat e+d_0/(1-\hat e)\}.
+\]
+Taking expectations, bounding the inverse weights by \(1/c\) and using Cauchy–Schwarz gives
 \[
 |P\varphi(W;\hat\eta,\theta_0)|
 \lesssim
@@ -171,13 +179,13 @@ Under positivity, direct calculation gives a population remainder bounded by
 \]
 \end{example}
 
-Thus root-\(n\) inference is possible if the product of propensity and outcome-regression errors is \(o_p(n^{-1/2})\). Both nuisances may converge more slowly than \(n^{-1/2}\); rates near \(n^{-1/4}\) each are sufficient. If either nuisance is consistently estimated while the other is correctly specified in a suitable sense, the population moment can still be unbiased, which is the source of double robustness.
+Thus root-\(n\) inference is possible if the product of propensity and outcome-regression errors is \(o_p(n^{-1/2})\). Two \(O_p(n^{-1/4})\) bounds alone give only \(O_p(n^{-1/2})\) for the product. One little-oh improvement suffices at this boundary. The identity also shows that the population drift is exactly zero when either the propensity or both outcome regressions are exact.
 
 ### A general orthogonal-score theorem
 
 \begin{theorem}\label{theorem-a-general-orthogonal-score-theorem}
 Let \(\hat\theta\) solve a cross-fitted empirical equation based on
-\(\psi(W;\theta,\hat\eta)\). Suppose:
+\(\psi(W;\theta,\hat\eta)\) with a fixed number of independent-data validation folds, each of asymptotically positive sample fraction. Fit nuisances outside the corresponding validation fold. Assume \(P\psi(W;\theta_0,\eta_0)=0\) and impose the nuisance conditions fold by fold. Suppose the following hold.
 
 1. \(\hat\theta\to_p\theta_0\);
 2. \(A=\partial_\theta P\psi(W;\theta_0,\eta_0)\) is nonsingular;
@@ -192,17 +200,49 @@ Then
 =
 -A^{-1}\mathbb G_n\psi(W;\theta_0,\eta_0)+o_p(1),
 \]
-and its covariance is
+and the covariance of the limiting normal law is
 \[
 A^{-1}P(\psi_0\psi_0^\top)A^{-\top}.
 \]
 \end{theorem}
+
+\begin{proof}
+Let \(I_k\) be a validation fold of size \(n_k\) and \(D_k\) the difference between fitted and true scores at \(\theta_0\) on that fold. Conditionally on its training data the scaled centered sum \(n_k^{-1/2}\sum_{i\in I_k}(D_k(W_i)-PD_k)\) has second moment at most \(P\|D_k\|^2=o_p(1)\). Bound the conditional exceedance probability by the smaller of one and this moment divided by the squared tolerance. Taking expectations gives convergence to zero. Multiplying by \(\sqrt{n_k/n}\) and summing finitely many terms preserves this order even though training samples overlap. The drift sum \(\sum_k(n_k/n)\sqrt n PD_k\) also vanishes by assumption 5.
+
+The equation and linearization now give \(0=\mathbb G_n\psi_0+A\sqrt n(\hat\theta-\theta_0)+o_p(1)\). Multiply by \(-A^{-1}\) and rearrange. The i.i.d. multivariate CLT applies to the centered square-integrable true scores. Transforming their limiting covariance on both sides by the inverse gives the displayed matrix.
+\end{proof}
 
 The theorem separates four jobs that should never be compressed into the phrase “by orthogonality”: identify the score derivative in \(\theta\), control nuisance bias, control the random empirical index, and verify the central limit theorem for the true score.
 
 ### Efficiency and the larger theory
 
 When \(\psi_0\) is the efficient influence function, its variance is the semiparametric efficiency bound. Tangent spaces, projections, pathwise differentiability, and convolution lower bounds are developed in <a href="{{ '/notes/statistical-inference/semiparametric-inference-interface/' | relative_url }}">Statistical inference, §27</a> and the corresponding chapters of <a href="{{ '/notes/statistical-decision-theory/' | relative_url }}">Statistical decision theory</a>. The empirical-process contribution is now explicit: it is the uniform or cross-fitted control that turns an influence-function identity into a valid sample expansion.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For estimation errors \(n^{-0.2}\) and \(n^{-0.4}\), a product remainder multiplied by \(\sqrt n\) is bounded at order \(n^{-0.1}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can a quarter-power bound for each nuisance guarantee negligible drift?
+
+\begin{hint}
+Try equality in the product bound.
+\end{hint}
+
+\begin{solution}
+At errors exactly \(n^{-1/4}\) a remainder equal to their product leaves scaled drift one. Independent fitting cannot remove this population term.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 25 on nuisance parameters and efficient estimation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

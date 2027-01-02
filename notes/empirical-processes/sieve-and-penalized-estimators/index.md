@@ -11,6 +11,9 @@ note_chapter: 27
 ---
 {% capture lesson %}
 
+**Learning goal.** Balance a series bias and a stochastic error.
+{: .note-learning-goal}
+
 Infinite-dimensional estimation requires a mechanism that prevents the empirical criterion from fitting arbitrarily fine noise. A sieve imposes a hard complexity bound; a penalty imposes a soft one. In both cases, approximation error decreases as the admissible model expands, while empirical-process fluctuation increases.
 
 ### Sieve estimators
@@ -40,6 +43,10 @@ d(\hat\theta_n,\theta_n^\circ)
 The second term is approximation bias. The first is stochastic estimation error within \(\Theta_n\), controlled by local curvature and entropy of the sieve criterion class.
 \end{proposition}
 
+\begin{proof}
+Insert the deterministic approximant \(\theta_n^\circ\) as the intermediate point in the triangle inequality. This separates the sample-dependent distance from the approximation error without assuming either tends to zero. A rate for the first distance requires additional identification and stochastic control.
+\end{proof}
+
 The decomposition is elementary but organizes the proof: first approximate the target by a sieve element, then analyze the empirical optimizer relative to that projection. Treating \(\theta_n^\circ\) as if it were exactly \(\theta_0\) can conceal a bias larger than the stochastic limit.
 
 ### Series least squares
@@ -50,7 +57,7 @@ Suppose
 \[
 \|g_k^\circ-g_0\|_{P_X,2}\lesssim k^{-s/d}.
 \]
-If the empirical Gram matrix is well conditioned and noise has bounded conditional variance, series least squares has
+For i.i.d. observations in a population-orthonormal basis, if the smallest eigenvalue of the empirical Gram matrix is bounded away from zero with probability tending to one and noise has conditional mean zero and uniformly bounded conditional variance, series least squares has
 \[
 \|\hat g_k-g_0\|_{P_X,2}
 =
@@ -65,9 +72,10 @@ k\asymp n^{d/(2s+d)},
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Orthogonality of least squares gives a basic inequality comparing \(\hat g_k\) with \(g_k^\circ\). The quadratic term is the empirical \(L_2\)-norm of their difference; the noise term is an empirical process over a \(k\)-dimensional linear ball. Euclidean entropy or direct linear algebra bounds that term by
-\(O_p(\sqrt{k/n})\) in \(L_2\)-norm. Uniform Gram-matrix control transfers empirical norm to population norm. Add the approximation error and optimize \(k\). \(\square\)
+\begin{proof}
+Write \(B\) for the sample basis matrix, \(G=B^\top B/n\), \(r_i=g_0(X_i)-g_k^\circ(X_i)\) and \(\epsilon_i=Y_i-g_0(X_i)\). On the event \(G\succeq cI\), the coefficient difference from the approximant equals \(G^{-1}B^\top(r+\epsilon)/n\). The operator \(G^{-1}B^\top/n\) times its transpose is \(G^{-1}/n\), so the first term has norm at most \(\|r\|_2/\sqrt{nc}\). Since \(E\|r\|_2^2/n\lesssim k^{-2s/d}\), Markov gives order \(O_p(k^{-s/d})\).
+
+Conditionally on the design the noise term has mean zero and covariance bounded by \(\sigma^2G^{-1}/n\). Its conditional expected squared norm is at most \(\sigma^2 k/(nc)\). Markov and the vanishing probability of the bad Gram event give order \(O_p(\sqrt{k/n})\). Population orthonormality turns coefficient norm into prediction norm. Add the approximation error by the triangle inequality. Setting \(k^{-2s/d}=k/n\) gives the stated dimension and rate.
 \end{proof}
 
 ### Penalized empirical risk
@@ -140,6 +148,14 @@ Then the basic inequality implies, on this event,
 \]
 \end{proposition}
 
+\begin{proof}
+Assume the penalty and its multiplier are nonnegative. Set \(a=\hat f-f_0\), \(b=f-f_0\) and use the empirical norm. Young's inequality gives \(2|\langle a,b\rangle|\le\|a\|^2/2+2\|b\|^2\). Therefore
+\[
+\tfrac12\|a-b\|^2\le\tfrac34\|a\|^2+\tfrac32\|b\|^2 .
+\]
+Substitute the noise bound and this estimate in the basic inequality, dropping the nonnegative fitted penalty. Moving the fitted term to the left gives \(\|a\|^2/4\le(5/2)\|b\|^2+\lambda J(f)+\operatorname{pen}(\hat f-f)\). The event works simultaneously for every competitor, so multiply by four and take the infimum. The cruder bound with coefficient one on \(\|a\|^2\) would leave no term to absorb.
+\end{proof}
+
 A useful oracle inequality makes the last penalty deterministic or bounds it by the same complexity assigned to \(f\). The result then compares \(\hat f\) with every candidate, automatically selecting a near-optimal approximation–estimation tradeoff.
 
 ### Sparsity penalties
@@ -154,12 +170,16 @@ In fixed-design linear regression \(Y=X\beta_0+\varepsilon\),
 With \(\Delta=\hat\beta-\beta_0\),
 \[
 \frac1n\|X\Delta\|_2^2
-2\lambda\|\hat\beta\|_1
++2\lambda\|\hat\beta\|_1
 \leq
 \frac2n\varepsilon^\top X\Delta
-2\lambda\|\beta_0\|_1.
++2\lambda\|\beta_0\|_1.
 \]
-On \(\|X^\top\varepsilon/n\|_\infty\leq\lambda/2\), duality bounds the stochastic term by \(\lambda\|\Delta\|_1\). Decomposability of the \(\ell^1\)-norm yields a cone condition, and a restricted eigenvalue converts prediction error to coefficient error.
+On \(\|X^\top\varepsilon/n\|_\infty\leq\lambda/2\), duality bounds the stochastic term by \(\lambda\|\Delta\|_1\). For \(S\) the support of \(\beta_0\), the triangle inequality gives \(\|\beta_0\|_1-\|\hat\beta\|_1\le\|\Delta_S\|_1-\|\Delta_{S^c}\|_1\). Thus
+\[
+\|X\Delta\|_2^2/n+\lambda\|\Delta_{S^c}\|_1\le3\lambda\|\Delta_S\|_1.
+\]
+For \(\lambda>0\) this gives the cone condition. If \(\|Xv\|_2/\sqrt n\ge\kappa\|v\|_2\) on this cone with \(\kappa>0\), then \(\kappa^2\|\Delta\|_2^2\le3\lambda\sqrt{|S|}\|\Delta\|_2\). Dividing when the error is nonzero gives the coefficient bound \(3\lambda\sqrt{|S|}/\kappa^2\) and the zero case also satisfies it.
 \end{example}
 
 ### Quadratic penalties and effective dimension
@@ -178,6 +198,32 @@ replaces the raw dimension in variance bounds. The estimation term is typically 
 ### Choosing complexity
 
 For a sieve, choose dimension so approximation and stochastic errors balance. For a penalty, choose \(\lambda_n\) large enough to dominate the localized empirical process but small enough that regularization bias vanishes. Data-dependent selection by cross-validation, Lepski's method, information criteria, or aggregation requires another uniform argument over the candidate tuning parameters; it is not automatically justified by a rate proved for one deterministic choice.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If \(s=2,d=1\), balancing \(k^{-2}\) and \(\sqrt{k/n}\) gives \(k\asymp n^{1/5}\) and error \(n^{-2/5}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Repeat for \(d=2\) at the same smoothness.
+
+\begin{hint}
+Square both terms.
+\end{hint}
+
+\begin{solution}
+Now \(k^{-2}=k/n\) after squaring, so \(k\asymp n^{1/3}\) and error has order \(n^{-1/3}\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 24 on approximation and stochastic error in smoothing.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

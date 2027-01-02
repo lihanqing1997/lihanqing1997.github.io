@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Reduce a Bernoulli experiment without losing information.
+{: .note-learning-goal}
+
 A sufficient statistic is a lossless compression of an experiment. The ordinary definition through conditional distributions, the factorization theorem, and the decision-theoretic statement that no risk is lost are all expressions of one kernel equivalence.
 
 ### A statistic as deterministic post-processing
@@ -142,17 +145,42 @@ T=f(S)
 \end{definition}
 
 \begin{theorem}[likelihood-ratio criterion]\label{theorem-likelihood-ratio-criterion}
-In a dominated model, if a statistic \(T\) satisfies
-\[
-T(x)=T(y)
-\quad\Longleftrightarrow\quad
-\frac{p_\theta(x)}{p_\theta(y)}
-\text{ is independent of }\theta
-\]
-whenever the ratios are defined, then \(T\) is minimal sufficient.
+For a countable observation space discard points with likelihood identically zero. Suppose \(T(x)=T(y)\) exactly when the two likelihood vectors are proportional by a strictly positive factor independent of \(\theta\). Then \(T\) is minimal sufficient. The same proof applies in a dominated model when the normalized likelihood vector \(p_\theta(x)/m(x)\) for a positive dominating mixture density \(m\) factors measurably through \(T\), sufficient factorizations hold on common full-measure sets, and fiberwise constancy gives measurable factorization there. The proportionality test must include the zero pattern.
 \end{theorem}
 
+\begin{proof}
+Take the common full-measure set on which the factorization holds. In the countable sample case choose one representative \(x_t\) per nonempty fiber with positive mixture mass. Proportionality gives \(p_\theta(x)=c(x)p_\theta(x_t)\) on that fiber with \(c\) independent of \(\theta\). This is a sufficient factorization. More generally, under the stated normalized representation \(p_\theta(x)=m(x)g_\theta(T(x))\) the factorization is already measurable.
+
+If \(S\) is sufficient, write \(p_\theta(x)=h(x)k_\theta(S(x))\). On each positive fiber of \(S\) the likelihood vectors are proportional, including their zero coordinates. Hence \(T\) is constant there. By the stipulated measurable factorization through such fibers \(T\) is a function of \(S\) almost surely. This proves minimality.
+\end{proof}
+
 Minimal sufficiency concerns exact compression within one experiment. Le Cam equivalence extends the same idea to approximate compression between different sample spaces and asymptotic models.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For two i.i.d. trials the count one can be converted back into a pair by choosing 01 or 10 equally. The split probabilities are each \(p(1-p)\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Give the reverse kernel for three trials.
+
+\begin{hint}
+Group sequences by count.
+\end{hint}
+
+\begin{solution}
+At count \(k\) choose uniformly among \(\binom3k\) sequences. Each then receives probability \(\binom3k p^k(1-p)^{3-k}/\binom3k\), its original probability, including degenerate parameters.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Berger (1985), *Statistical Decision Theory and Bayesian Analysis*, 2nd ed., Chapter 1 on sufficient statistics and information.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Calculate the distance between two Poisson counts.
+{: .note-learning-goal}
+
 Gaussian limits arise from many small centered contributions. Rare events retain their discreteness and lead instead to Poisson, compound-Poisson, or more general infinitely divisible experiments. Their likelihood ratios have exponential form, but their local geometry is not quadratic.
 
 ### Poisson random measures
@@ -34,6 +37,10 @@ E_\mu\exp\left\{-\int f\,\mathrm{d}N\right\}
 \right\}.
 \]
 \end{proposition}
+
+\begin{proof}
+For a nonnegative simple function \(\sum_j a_j1_{A_j}\) on disjoint finite-intensity sets, independence factors the transform. The Poisson series gives \(E e^{-a_jN(A_j)}=\exp\{\mu(A_j)(e^{-a_j}-1)\}\). Multiply and rewrite the exponent as the integral. For a sigma-finite intensity increase simple functions on finite-mass supports to \(f\). The exponential on the left is bounded by one and converges pointwise. On the right apply monotone convergence to \(1-e^{-f}\), allowing an infinite integral.
+\end{proof}
 
 The Laplace functional characterizes the law and plays the role of a moment-generating function for point processes.
 
@@ -83,6 +90,15 @@ For Poisson random measures with mean measures \(\mu\) and \(\nu\),
 \]
 where \(\lambda\) dominates \(\mu,\nu\).
 \end{theorem}
+
+\begin{proof}
+First take finite intensities and use reference measure \(\lambda=\mu+\nu\) with densities \(p,q\). Conditional on \(k\) points the locations have the normalized intensity law. Multiplying by the Poisson count mass gives the symmetric joint density \(e^{-\mu(S)}\prod_i p(x_i)/k!\) on the \(k\)-point component relative to \(\lambda^k\), and likewise for \(q\). The density ratio depends only on the point measure, so ordering loses no affinity. Integrating the square root of the product and summing gives
+\[
+e^{-(\mu(S)+\nu(S))/2}\sum_{k=0}^\infty\frac{(\int\sqrt{pq}\,\mathrm d\lambda)^k}{k!}
+=\exp\{-\tfrac12\int(\sqrt p-\sqrt q)^2\,\mathrm d\lambda\}.
+\]
+For sigma-finite intensities exhaust the space by sets of finite combined mass. With the average of the two process laws as reference, restricted densities are conditional expectations of the full densities on the increasing observation fields. These densities are bounded by two and converge almost surely by martingale convergence since the fields generate the observations. Dominated convergence gives convergence of affinities. The exponent integrals increase to the full integral. Changing the dominating intensity cancels the common square-root density factor after squaring and integrating.
+\end{proof}
 
 Thus the square roots of intensity measures determine the Hellinger geometry. Independent superposition adds intensities, while restrictions to disjoint regions factor the experiment.
 
@@ -161,6 +177,32 @@ The Gaussian component represents accumulated small fluctuations; the Lévy meas
 ### Decision transfer from non-Gaussian limits
 
 Once likelihood-ratio vectors converge to a Poisson or infinitely divisible experiment, the same finite-prior argument used in local asymptotic minimax theory transfers its Bayes risks as lower bounds. The optimal procedure may be discrete, asymmetric, or threshold based; forcing a quadratic Gaussian approximation would give the wrong local risk benchmark.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Rates 1 and 4 have square-root difference one, giving affinity \(e^{-1/2}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Double both exposure times. How does affinity change?
+
+\begin{hint}
+Scale each mean before taking square roots.
+\end{hint}
+
+\begin{solution}
+The new squared difference is two. The affinity is \(e^{-1}\), equal to the product for two independent exposures.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Kingman (1993), *Poisson Processes*, Chapter 3. Compare Laplace transforms of sums over points with likelihoods of the entire process.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

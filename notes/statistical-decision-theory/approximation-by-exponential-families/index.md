@@ -11,6 +11,9 @@ note_chapter: 25
 ---
 {% capture lesson %}
 
+**Learning goal.** Build a normalized exponential tilt.
+{: .note-learning-goal}
+
 A Gaussian shift is an exponential experiment with a quadratic cumulant, but finite-rank exponential approximation is broader. It seeks a low-dimensional statistic whose likelihood coordinates reproduce the original experiment, exactly or with controlled deficiency.
 
 ### Exact exponential experiments
@@ -119,6 +122,32 @@ which is nonquadratic. Both fit the exponential-likelihood form, but only the fi
 ### Approximation and decision transfer
 
 A successful finite-rank approximation must end with a decision statement: bounded-loss risks in the original and reduced experiments differ by at most the established deficiency. Merely observing that a likelihood “looks exponential” does not prove that procedures can be transferred uniformly over parameters.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For a fair bit, tilting by \(e^{tX}\) gives success probability \(e^t/(1+e^t)\). At \(t=\log3\) this is \(3/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the score and information at zero.
+
+\begin{hint}
+Differentiate the log normalizer.
+\end{hint}
+
+\begin{solution}
+The score is \(X-e^t/(1+e^t)\). Its variance at zero is \(1/4\) since the bit is fair.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 7 on likelihood expansions. Identify which steps require identical distributions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

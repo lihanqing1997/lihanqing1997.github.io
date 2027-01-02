@@ -10,6 +10,9 @@ note_chapter: 33
 ---
 {% capture lesson %}
 
+**Learning goal.** Translate a uniform simulation error to a decision guarantee.
+{: .note-learning-goal}
+
 The organizing object is the experiment. Estimators, tests, confidence sets, posterior actions, and stopping rules are procedures that act on it. Once experiments can be compared or shown to converge, decision results can be transferred without rederiving every procedure from first principles.
 
 ### Exact simulation
@@ -24,6 +27,10 @@ then every rule \(\rho\) in \(\mathcal F=\{Q_\theta\}\) has a rule
 \(K\rho\) in \(\mathcal E=\{P_\theta\}\) with identical risk function. If kernels exist in both directions, the experiments have identical attainable risk sets for every decision problem.
 \end{theorem}
 
+\begin{proof}
+For any measurable action set \(A\), iterated integration gives \((P_\theta K)\rho(A)=P_\theta(K\rho)(A)\). The left side equals \(Q_\theta\rho(A)\) by simulation. Thus action distributions agree, and integrating the loss gives equal risks whenever defined. Simulating in each direction yields both inclusions of the risk sets.
+\end{proof}
+
 Sufficient statistics, deterministic coarsenings, noisy channels, and randomized transformations are all instances of this theorem.
 
 ### Approximate simulation
@@ -33,13 +40,16 @@ If
 \[
 \delta(\mathcal E_n,\mathcal F_n)\leq\varepsilon_n,
 \]
-then every rule in \(\mathcal F_n\) under loss \(0\leq L\leq C\) can be simulated in \(\mathcal E_n\) with risk error at most
-\(C\varepsilon_n\), uniformly in the parameter. If
+then every rule in \(\mathcal F_n\) under loss \(0\leq L\leq C\) can be simulated in \(\mathcal E_n\) with risk error at most \(C(\varepsilon_n+\eta)\) for any \(\eta>0\), uniformly in the parameter. If the infimum is attained one may set \(\eta=0\). If
 \[
 \Delta(\mathcal E_n,\mathcal F_n)\to0,
 \]
 all bounded-loss decision values and procedures transfer asymptotically in both directions.
 \end{theorem}
+
+\begin{proof}
+Choose a kernel within \(\eta\) of the deficiency infimum. At parameter \(\theta\) average the loss under the proposed action kernel conditional on its input. This gives a function valued in \([0,C]\). Its expectations under the target and simulated laws differ by at most \(C\) times their total variation. The composed rule attains exactly the simulated expectation. In the two-way limit choose \(\eta=1/n\) for each direction. Taking prior means or suprema and then infima preserves the uniform bound.
+\end{proof}
 
 This is the strongest reusable conclusion in the note. It applies to procedures not specified when asymptotic equivalence was proved.
 
@@ -55,6 +65,10 @@ If every finite local subexperiment of \(\mathcal E_n\) converges weakly to a li
 \]
 Maximizing these Bayes lower bounds over increasingly rich finite priors yields local minimax lower bounds.
 \end{theorem}
+
+\begin{proof}
+Restrict to the support of the prior and take its predictive mixture over the positive weights as reference. The posterior probability vector lies in the compact simplex. Its law converges under weak convergence of the finite experiments since it is the vector of likelihood ratios against that mixture times the prior weights. The optimal conditional value \(v(p)=\inf_a\sum_j p_jL(j,a)\) is Lipschitz in the sum norm with constant \(\sup|L|\). Its expectation equals the optimal Bayes risk even without a measurable exact minimizer. Indeed cover the simplex by finitely many small balls and choose a near-minimizing action at each center. Partition by the first covering ball and use its action. The excess risk is bounded by the center tolerance plus twice the Lipschitz constant times the radius. Send both to zero. Convergence of the expectations of \(v\) proves the bound. Each such average is bounded by the maximum over the same finite set, yielding the minimax comparison.
+\end{proof}
 
 Weak convergence is enough for lower bounds because a finite prior sees only a finite subexperiment. Constructive upper bounds generally require an explicit estimator, test, or reverse simulation.
 
@@ -128,6 +142,32 @@ Efficiency among regular estimators, unrestricted minimaxity, and admissibility 
 ### Primary sources
 
 The experiment-comparison and asymptotic-decision framework follows Le Cam's *Asymptotic Methods in Statistical Decision Theory*. For modern finite-dimensional LAN, convolution, and minimax formulations, van der Vaart's *Asymptotic Statistics* is a complementary route. Complete-class, invariance, and shrinkage arguments belong to the classical decision-theory literature initiated by Wald, Blackwell, Hunt, Stein, and their successors.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+At total variation error 0.03 a loss taking values from 0 to 20 has expectation error at most 0.6. This follows by applying the unit bound to loss divided by 20.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does this work unchanged for unbounded squared error?
+
+\begin{hint}
+Move a small mass very far away.
+\end{hint}
+
+\begin{solution}
+Compare a point mass at zero with mass \(1-\epsilon\) at zero and \(\epsilon\) at \(1/\epsilon\). Their variation is \(\epsilon\) but the second moments differ by \(1/\epsilon\), which diverges.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 8–9 on decision bounds from limit experiments.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

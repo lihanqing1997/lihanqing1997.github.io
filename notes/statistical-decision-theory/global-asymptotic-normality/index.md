@@ -11,6 +11,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Track both costs in a localized construction.
+{: .note-learning-goal}
+
 LAN is centered at one fixed parameter. A procedure intended to work over a whole parameter space must first discover the relevant local chart and then apply the local Gaussian rule there. Global asymptotic normality is obtained by localization, uniform local approximation, and patching.
 
 ### Uniform local asymptotic normality
@@ -114,11 +117,15 @@ More abstractly, cover a compact parameter set by neighborhoods
 \(U_{n,j}\) on which local experiments are close to Gaussian shifts. A preliminary statistic selects an index \(j\), and a local Markov kernel or local decision rule is applied. If the selection is correct with high probability and approximation errors are uniform, the patched global procedure inherits the local risks.
 
 \begin{proposition}\label{proposition-patching-local-procedures}
-If local simulation kernels have errors at most \(\varepsilon_n\) uniformly on each selected chart and chart-selection failure has probability at most \(\eta_n\), then every bounded-loss risk transferred through the patched kernel differs by at most
+Assume conditional simulation error given the pilot is at most \(\varepsilon_n\) in total variation whenever the selected chart contains the truth, and chart selection fails with probability at most \(\eta_n\). Then every risk for loss in \([0,1]\) transferred through the patched kernel differs by at most
 \[
 \varepsilon_n+\eta_n.
 \]
 \end{proposition}
+
+\begin{proof}
+Condition on the pilot. On a good selection the conditional risk difference is at most the variation error because the loss lies between zero and one. On a bad selection use the range length one. Averaging gives at most \(\varepsilon_n+\eta_n\). An independent pilot permits use of a fixed-chart bound on fresh data. If data are reused, a marginal bound for each fixed chart need not apply after conditioning on selection.
+\end{proof}
 
 The bound follows by splitting according to correct localization and applying total-variation risk transfer on that event.
 
@@ -145,6 +152,32 @@ The limit experiment first reveals random information \(J\), then observes a Gau
 ### Global limitations
 
 Boundary points may have different rates or non-Gaussian limits; information may degenerate; parameter spaces may require incompatible charts; and preliminary estimators may not localize uniformly. Global claims must therefore state the compact sets or strata on which uniform approximation holds. A collection of pointwise normal limits is not itself a global asymptotic experiment.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+An independent pilot misses its chart with probability at most 0.03. A conditional simulation error of 0.02 gives total risk discrepancy at most 0.05 for unit-range losses.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if losses lie in \([-2,3]\)?
+
+\begin{hint}
+Shift and rescale the range.
+\end{hint}
+
+\begin{solution}
+Subtracting the minimum does not change differences. Divide by five, apply the unit bound, then multiply back to obtain 0.25.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 9 on comparison with limit experiments.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

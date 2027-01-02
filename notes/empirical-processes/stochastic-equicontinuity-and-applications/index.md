@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Control a random threshold with an increment metric.
+{: .note-learning-goal}
+
 Weak convergence in \(\ell^\infty(\mathcal F)\) requires more than convergence at every fixed \(f\). Nearby indices must remain statistically indistinguishable at the process scale. This uniform continuity in probability is the mechanism that both proves tightness and permits estimated parameters or nuisance functions to be substituted into empirical processes.
 
 ### Moduli of continuity
@@ -122,6 +125,10 @@ then asymptotic equicontinuity of \(\mathbb G_n\) on a neighborhood of \(\theta_
 \]
 \end{corollary}
 
+\begin{proof}
+Fix a positive error tolerance \(u\) and a probability budget \(\eta\). Choose \(\delta\) so the limsup probability of oscillation exceeding \(u\) over pairs at distance below \(\delta\) is below \(\eta\). By the continuity assumption, a neighborhood of \(\theta_0\) maps into that ball. Consistency makes the probability that the fitted index leaves the neighborhood tend to zero. The union bound gives a limsup at most \(\eta\), which is arbitrary.
+\end{proof}
+
 This is not an ordinary continuous-mapping argument: both the map \(f\mapsto\mathbb G_nf\) and the index \(f_{\hat\theta_n}\) vary with \(n\). Equicontinuity supplies exactly the uniformity missing from pointwise central limit theorems.
 
 ### Linearization of \(Z\)-estimators
@@ -191,6 +198,10 @@ and \(\mathbb G_n\) is asymptotically \(d_P\)-equicontinuous on a fixed class co
 \]
 \end{proposition}
 
+\begin{proof}
+For any \(\delta>0\), bound the probability of a scaled difference larger than \(u>0\) by the sum of the class escape probability, the probability of distance at least \(\delta\), and the probability that the process modulus at \(\delta\) exceeds \(u\). The first two vanish at fixed \(\delta\) and the third has arbitrarily small limsup as \(\delta\) decreases. Divide by \(\sqrt n\) to undo the process scaling. The fixed class must contain the true function as well.
+\end{proof}
+
 The fixed-class qualification matters. Consistency in \(L_2(P)\) alone does not control a function chosen to interpolate the same observations on which the empirical process is evaluated.
 
 \begin{example}[Counterexample (data-adaptive overfitting)]\label{example-counterexample-data-adaptive-overfitting}
@@ -225,6 +236,32 @@ In words, the empirical distribution may have jumps, but after scaling it has no
 \end{example}
 
 Equicontinuity is therefore both a compactness statement and a substitution theorem. The next pages develop covering numbers, symmetrization, VC theory, chaining, and concentration: the main devices used to verify it.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For uniform data, thresholds a distance \(h\) apart have centered indicator distance \(\sqrt{h(1-h)}\). At \(h=0.01\) this is about 0.0995.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if both thresholds approach an atom from opposite sides?
+
+\begin{hint}
+Compute the probability of the intervening interval.
+\end{hint}
+
+\begin{solution}
+If its mass tends to \(p\in(0,1)\) the distance tends to \(\sqrt{p(1-p)}>0\). Euclidean proximity then does not justify substitution.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §2.5 on Donsker classes and tightness.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 21
 ---
 {% capture lesson %}
 
+**Learning goal.** Locate the maximum of a local log likelihood.
+{: .note-learning-goal}
+
 Quadratic likelihood approximation is the operational form of LAN. Completing the square produces a local Gaussian center, one Newton step, likelihood-ratio statistics, and information-metric projections under constraints.
 
 ### Local asymptotic quadraticity
@@ -116,6 +119,10 @@ S_n^\top J_n^{-1}S_n+o_p(1).
 \]
 \end{corollary}
 
+\begin{proof}
+Complete the square in \(u^\top S_n-u^\top J_n u/2\). The maximum occurs at \(u^*=J_n^{-1}S_n\) and has value \(S_n^\top J_n^{-1}S_n/2\) for positive definite \(J_n\). The two tight local maximizers lie in a common large ball with arbitrarily high probability. There the absolute difference between the two maxima is at most the supremum of the approximation error, which is \(o_p(1)\). Subtract the value at zero and multiply by two.
+\end{proof}
+
 If \(S_n\rightsquigarrow N(0,J)\), this quadratic form converges to
 \(\chi_p^2\).
 
@@ -149,6 +156,32 @@ so the two are first-order equivalent. In small samples, near boundaries, or wea
 ### Remainder requirements
 
 A Taylor formula alone is not an asymptotic theorem. One must show the third-order or stochastic remainder is uniform over the local region containing the maximizer. If dimension grows with \(n\), the norm of \(u\) and operator fluctuations of \(J_n\) can make a fixed-dimensional \(o_p(1)\) argument fail.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In \(q(u)=6u-2u^2\), curvature is four, maximizer \(6/4=1.5\) and objective gain 4.5.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Restrict to \(u\le1\). What is twice the loss of fit?
+
+\begin{hint}
+Evaluate at the constrained endpoint.
+\end{hint}
+
+\begin{solution}
+The derivative is positive up to 1 on the feasible set. The best value is \(q(1)=4\). Twice the difference from 4.5 is one.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 7 and 16 on quadratic likelihoods and tests.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

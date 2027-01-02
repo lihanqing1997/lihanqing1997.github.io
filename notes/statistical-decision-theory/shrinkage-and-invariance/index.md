@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Quantify the shrinkage threshold by dimension.
+{: .note-learning-goal}
+
 Symmetry identifies procedures whose behavior is stable under reexpression of the problem. Equivariance often yields constant risk and minimax rules, but it does not guarantee admissibility. The multivariate normal mean provides the decisive example: translation symmetry makes the sample vector minimax, while rotation-respecting shrinkage uniformly improves it in dimension at least three.
 
 ### Invariant decision problems
@@ -69,8 +72,12 @@ when there is only one vector observation. Its risk is
 ### Invariant minimax reduction
 
 \begin{theorem}[Hunt–Stein principle, informal general form]\label{theorem-huntstein-principle-informal-general-form}
-For an invariant testing or estimation problem under an amenable group, averaging a rule over increasingly invariant probability measures on the group produces an invariant rule whose maximum risk is no larger in the limit. Consequently, minimax search may be restricted to invariant rules under suitable compactness and lower-semicontinuity conditions.
+Consider a group-invariant problem with randomized rules. Suppose probability averages of transforms exist and there are averaging measures asymptotically invariant in total variation under each fixed left translation. Assume the rule space is sequentially compact in a Hausdorff topology determined by bounded continuous linear tests on rules, the group action is continuous there and each parameter risk is lower semicontinuous. Assume linear tests commute with averaging. Then one can restrict minimax search to invariant rules.
 \end{theorem}
+
+\begin{proof}
+Let \(g\delta\) be the transformed rule acting at data \(x\) by transforming back a decision from \(\delta(g^{-1}x)\). Invariance gives \(R(\theta,g\delta)=R(g^{-1}\theta,\delta)\). Every finite convex combination therefore has maximum risk no larger than the original. Integrating gives the same conclusion for a measurable probability average. Let \(\delta_k\) be the average for measures \(\nu_k\) satisfying \(\|g\nu_k-\nu_k\|_{\rm TV}\to0\) for each fixed \(g\). For bounded continuous tests of the rules the difference of the two averages tends to zero by this variation bound. A convergent subsequence in the stated topology has limit \(\delta^*\), and continuity of the action gives \(g\delta^*=\delta^*\) for each fixed \(g\). Lower semicontinuity at each parameter gives the risk bound after taking the supremum. Applying this construction to arbitrary near-minimizers proves equality of the two infima.
+\end{proof}
 
 For a compact group, averaging uses normalized Haar measure:
 \[
@@ -114,6 +121,10 @@ E_\theta\left[
 \right].
 \]
 \end{corollary}
+
+\begin{proof}
+Assume finite second moment of \(g(X)\) and the integrability and weak derivative hypotheses of Stein's identity for each component. Expanding \(\|X-\theta+g(X)\|^2\) gives mean \(p\sigma^2+E\|g(X)\|^2\) plus \(2\sum_iE[(X_i-\theta_i)g_i(X)]\). Conditional normal integration by parts in coordinate \(i\) gives \(\sigma^2E\partial_i g_i\) for each summand before the factor two. Summing the diagonal derivatives gives the divergence.
+\end{proof}
 
 ### The James–Stein estimator
 
@@ -164,6 +175,32 @@ James–Stein shrinkage is rotation equivariant but not translation equivariant:
 ### Minimaxity without admissibility
 
 The estimator \(X\) has constant risk \(p\sigma^2\) and is minimax by diffuse-prior lower bounds. James–Stein has no larger risk and is therefore also minimax, but \(X\) is inadmissible. Invariance produces a powerful reduction and often a minimax rule; complete-class or shrinkage analysis is still needed for admissibility.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For unit noise the James–Stein risk improvement coefficient \((p-2)^2\) equals one at \(p=3\). At zero mean \(E(1/\|X\|^2)=1\) by integrating the chi-square density, giving risk two.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the zero-mean risk at \(p=5\).
+
+\begin{hint}
+Use the gamma density recurrence.
+\end{hint}
+
+\begin{solution}
+Dividing the chi-square density by its argument gives the chi-square density with two fewer degrees of freedom divided by \(p-2\). The improvement is \(9/3=3\), so risk is \(5-3=2\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Berger (1985), *Statistical Decision Theory and Bayesian Analysis*, 2nd ed., Chapter 6 on invariance.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

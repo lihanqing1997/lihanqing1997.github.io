@@ -11,6 +11,9 @@ note_chapter: 24
 ---
 {% capture lesson %}
 
+**Learning goal.** Solve an estimating equation after perturbing the law.
+{: .note-learning-goal}
+
 A \(Z\)-estimator is defined by making an empirical map approximately zero. The central issue is inversion: uniform convergence locates a root, while differentiability and empirical-process equicontinuity convert the residual equation into an asymptotic linear representation.
 
 ### Approximate roots
@@ -158,7 +161,7 @@ Thus differentiability of individual criterion functions is unnecessary; differe
 \begin{theorem}[implicit functional delta method]\label{theorem-implicit-functional-delta-method}
 Let
 \(\Psi:\mathbb D\times\Theta\to\mathbb E\) satisfy
-\(\Psi(P,\theta_0)=0\). If \(\Psi\) is Hadamard differentiable in both arguments and the derivative
+\(\Psi(P,\theta_0)=0\). Assume a continuous local root \(\theta(Q)\) exists with \(\theta(P)=\theta_0\). Suppose \(\Psi\) is jointly Fréchet differentiable at \((P,\theta_0)\) in the indicated Banach spaces and the derivative
 \[
 A=\partial_\theta\Psi(P,\theta_0):\Theta_0\to\mathbb E_0
 \]
@@ -169,7 +172,41 @@ is continuously invertible, then the local solution map \(P\mapsto\theta(P)\) ha
 \]
 \end{theorem}
 
+\begin{proof}
+Write \(u=Q-P\), \(v=\theta(Q)-\theta_0\) and \(B=\partial_P\Psi\). Subtracting the two zero equations gives \(0=Bu+Av+r(u,v)\) with \(\|r\|=o(\|u\|+\|v\|)\) since continuity gives \(v\to0\). For small \(u\), \(\|A^{-1}r\|\le(\|u\|+\|v\|)/2\). Thus
+\[
+\|v\|\le\|A^{-1}B\|\|u\|+(\|u\|+\|v\|)/2.
+\]
+Move half the left norm across to get \(v=O(\|u\|)\). The remainder is now \(o(\|u\|)\). Solving again gives \(v=-A^{-1}Bu+o(\|u\|)\), the desired derivative. This proof needs a joint expansion at a moving root. Separate directional derivatives do not supply it.
+\end{proof}
+
 This implicit-map formulation covers estimating equations whose unknown is a function, such as cumulative hazards or integral-equation estimators. Proving that \(A^{-1}\) exists and is continuous is the functional-analytic part; controlling the empirical map uniformly is the empirical-process part.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\Psi(P,\theta)=PX-2\theta\) the root is \(PX/2\). A perturbation of the mean by 0.4 moves it by 0.2.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Derive the influence function at contamination point \(x\).
+
+\begin{hint}
+Write the contaminated mean.
+\end{hint}
+
+\begin{solution}
+It equals \((1-t)PX+tx\). Subtract the original mean, divide by twice \(t\) and take the limit to obtain \((x-PX)/2\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 5 on consistency, linearization and rates of M- and Z-estimators.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

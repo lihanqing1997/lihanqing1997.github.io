@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate pointwise convergence from uniform consistency.
+{: .note-learning-goal}
+
 A pointwise law of large numbers controls each fixed function. Glivenko-Cantelli theory controls the supremum over a class and is therefore the basic consistency mechanism for extremum estimators, data-dependent choices, and uniform risk approximation.
 
 ### Uniform laws and a counterexample
@@ -204,6 +207,32 @@ and with optimization error below \(\eta\), every point outside the ball has emp
 ### Triangular and random classes
 
 A fixed-class theorem does not automatically cover \(\mathcal F_n\) that grows with \(n\), nor a random class selected from the data. One needs entropy bounds uniform in \(n\), localization, sample splitting, or a deterministic class containing the random functions with high probability. This distinction becomes central for sieves, high-dimensional models, and estimated nuisance functions.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For continuous sampling, every fixed finite set has population mass zero. The fitted set of all sample points has empirical mass one, giving uniform error one over finite sets.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if sets have at most three points?
+
+\begin{hint}
+Check for repeated observations.
+\end{hint}
+
+\begin{solution}
+Almost surely all observations are distinct, so no such set captures more than three. Selecting sample points attains \(\min(3/n,1)\), which vanishes.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §2.4 on uniform laws of large numbers.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

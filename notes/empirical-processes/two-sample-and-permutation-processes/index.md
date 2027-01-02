@@ -11,6 +11,9 @@ note_chapter: 21
 ---
 {% capture lesson %}
 
+**Learning goal.** Quantify the cost of unequal group sizes.
+{: .note-learning-goal}
+
 Two-sample problems compare independent empirical measures rather than centering one empirical measure at a fixed law. The balanced scaling makes both samples contribute at order one. Permutation inference replaces the sampling law by the conditional randomness of labels and is exact only under the appropriate exchangeability null.
 
 ### The two-sample empirical process
@@ -70,6 +73,10 @@ Under \(H_0:P=Q=R\),
 \]
 because \((1-\lambda)+\lambda=1\). The balanced scaling therefore removes the limiting dependence on the sampling fraction.
 \end{corollary}
+
+\begin{proof}
+The drift vanishes under the null. The two bridges in the preceding theorem are independent with the same covariance \(K\). Their weighted difference is centered Gaussian with covariance \((1-\lambda)K+\lambda K=K\). The tight Gaussian law is determined by its finite-dimensional distributions, proving the result.
+\end{proof}
 
 ### Permutation labels
 
@@ -136,6 +143,14 @@ Under \(H_0:P=Q=R\), if \(\mathcal F\) is \(R\)-Donsker and measurability is con
 in probability.
 \end{theorem}
 
+\begin{proof}
+Let \(N=m+n\), \(m/N\to\lambda\in(0,1)\) and put \(w_i=\sqrt{n/m}\) in the first permuted group and \(-\sqrt{m/n}\) in the second. The process is \(N^{-1/2}\sum_i w_i f(X_i)\). The weights sum to zero, their mean square equals one and their magnitudes are uniformly bounded for large \(N\).
+
+Take two independent permutations of the same observations. For centered fixed coordinates, conditional on the permutations the two finite-dimensional vectors satisfy the triangular-array CLT. Indeed bounded weights times fixed square-integrable functions give Lindeberg by truncation at a constant times \(\sqrt N\). Their cross covariance is the ordinary covariance times \(N^{-1}\sum_iw_i w_i'\). The latter has mean zero and variance \(1/(N-1)\) since the second permutation has diagonal second moment one and off-diagonal moment \(-1/(N-1)\) by its zero sum. Hence the cross term tends to zero in probability. Along every subsequence choose a further subsequence on which it vanishes almost surely. Conditional convergence there and bounded convergence of characteristic functions give the unconditional joint finite-dimensional limit of independent bridges.
+
+Each permuted process has the unconditional law of the original two-sample process by exchangeability. Marginal tightness thus gives joint tightness by a union bound. For each bounded Lipschitz test \(h\), the conditional expectation over permutations has first moment tending to \(Eh(\mathbb G_R)\) and second moment tending to its square by the joint limit. This gives convergence in probability. To make it uniform, choose a compact set carrying all but \(\eta\) of the limiting law. The expected conditional probability outside its open \(\eta\)-neighborhood has limsup at most \(\eta\) by Portmanteau. Markov bounds that conditional tail in probability. On the compact set take a finite uniform \(\eta\)-net of restricted unit bounded Lipschitz tests by Arzelà–Ascoli. Their approximation error grows to at most \(3\eta\) on the neighborhood. Use convergence for that finite list, bound the rest by twice the tail probability and then let \(\eta\) decrease to zero.
+\end{proof}
+
 Under the sharp equality null, the pooled observations are exchangeable, so the permutation test is finite-sample exact for any statistic whose randomization distribution includes all labelings with the observed group sizes. The process theorem additionally explains its Gaussian large-sample approximation.
 
 ### Weak nulls and studentization
@@ -165,6 +180,32 @@ This follows by applying the supremum map to the class of half-line indicators. 
 \end{example}
 
 Rank statistics arise similarly after indexing the pooled sample by threshold or score functions. Their distribution-free null behavior is an expression of the same label exchangeability.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With sizes 25 and 75, reciprocal variance for a difference of unit-variance independent means is \((1/25+1/75)^{-1}=18.75\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Maximize this information for a total of 100.
+
+\begin{hint}
+Complete the square.
+\end{hint}
+
+\begin{solution}
+It equals \(m(100-m)/100=25-(m-50)^2/100\). Equal allocation attains the maximum of 25.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §3.6 on exchangeable weighting. Compare centered permutation weights with multinomial weights.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

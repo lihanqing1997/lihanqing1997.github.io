@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Certify a minimax rule by matching a prior lower bound.
+{: .note-learning-goal}
+
 Bayes and minimax analysis are dual operations on the risk function. A prior averages risk and produces a lower bound on worst-case performance. A minimax rule supplies an upper bound. A least favorable prior is one for which these bounds meet.
 
 ### Bayes and minimax values
@@ -162,6 +165,32 @@ The left inequality says \(\Pi^*\) concentrates on worst-case parameters for \(\
 ### Local asymptotic use
 
 In asymptotic decision theory, one selects a finite prior on local parameters \(h_1,\ldots,h_k\), proves convergence of the corresponding finite experiments, and transfers the Bayes risk of the limit experiment as a lower bound. Taking richer finite priors or expanding compact local sets then approaches the local minimax value. This finite-prior method avoids assuming a global least favorable prior exists.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Rules \((0,2)\) and \((2,0)\) and their mixtures all have uniform-prior risk one. The equal mixture has constant risk one and is minimax in this class.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Add a rule with vector \((0.8,0.8)\). Does the old certificate survive?
+
+\begin{hint}
+Recompute the minimum prior average.
+\end{hint}
+
+\begin{solution}
+The new minimum uniform-prior risk is 0.8 because a linear objective is minimized at a generating rule. The added rule attains it at both states, giving the new value.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Berger (1985), *Statistical Decision Theory and Bayesian Analysis*, 2nd ed., Chapter 5 on minimax analysis.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

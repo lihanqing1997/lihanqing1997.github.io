@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute covariance from overlapping events.
+{: .note-learning-goal}
+
 The empirical measure is a random probability measure, while the empirical process is a centered random linear functional. Its covariance is determined entirely by \(P\), and finite classes reduce exactly to multivariate probability. Infinite-class theory begins when the class size grows beyond a single union bound.
 
 ### Random signed functionals
@@ -70,6 +73,10 @@ where
 =P\{(f-g)-P(f-g)\}^2.
 \]
 \end{corollary}
+
+\begin{proof}
+Put \(h=f-g\) and \(Y_i=h(X_i)-Ph\). Expanding \(n^{-1}E(\sum_iY_i)^2\) gives \(n\) equal diagonal terms and zero mixed terms by independence and centering. The result is \(EY_1^2=P(h-Ph)^2\).
+\end{proof}
 
 ### Finite-dimensional central limit theorem
 
@@ -152,6 +159,10 @@ If every \(f\in\mathcal F\) takes values in an interval of length \(b\), Hoeffdi
 \]
 \end{corollary}
 
+\begin{proof}
+A centered variable with range length \(b\) has moment generating function at most \(\exp(\lambda^2 b^2/8)\) by Hoeffding's lemma. Apply this at \(\lambda/\sqrt n\) and multiply the \(n\) bounds by independence. Comparing exponents with \(\lambda^2\sigma^2/2\) gives \(\sigma=b/2\) in the preceding maximum inequality.
+\end{proof}
+
 ### Envelopes and normalization
 
 \begin{definition}\label{definition-envelopes-and-normalization}
@@ -179,6 +190,32 @@ d_{P_n}(f,g)
 =\{P_n(f-g)^2\}^{1/2}.
 \]
 Symmetrization compares \(\mathbb G_n\) to \(\mathbb G_n^\circ\); chaining then controls the latter through random covering numbers in this empirical metric.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(P(A)=0.3\), \(P(B)=0.4\) and \(P(A\cap B)=0.2\), scaled centered indicator averages have covariance \(0.2-0.12=0.08\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the variance of their difference.
+
+\begin{hint}
+Use the covariance twice.
+\end{hint}
+
+\begin{solution}
+Subtract twice 0.08 from \(0.3(0.7)+0.4(0.6)\) to obtain 0.29. Ignoring overlap would give 0.45.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §2.1 on empirical processes indexed by functions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

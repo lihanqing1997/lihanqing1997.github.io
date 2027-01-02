@@ -11,6 +11,9 @@ note_chapter: 26
 ---
 {% capture lesson %}
 
+**Learning goal.** Recover a rate from a rescaled criterion.
+{: .note-learning-goal}
+
 After consistency has localized an \(M\)-estimator, its rate is determined by a competition. The population criterion falls away from its maximum, while the empirical criterion oscillates over a neighborhood. The estimator cannot escape to a radius where deterministic loss uniformly dominates stochastic gain.
 
 ### Curvature and the local modulus
@@ -133,13 +136,21 @@ Z_n(h)
 a_n\{M_n(\theta_0+r_n^{-1}h)-M_n(\theta_0)\},
 \qquad h\in K_n.
 \]
-Suppose \(Z_n\rightsquigarrow Z\) locally uniformly on \(\mathbb R^d\), \(Z\) has almost surely a unique maximizer \(\hat h\), and the maximizers
+Suppose \(K_n\) eventually contains every fixed compact set, \(Z\) has continuous paths and \(Z_n\rightsquigarrow Z\) locally uniformly on \(\mathbb R^d\), \(Z\) has almost surely a unique maximizer \(\hat h\), and the maximizers
 \(r_n(\hat\theta_n-\theta_0)\) are tight. Then
 \[
 r_n(\hat\theta_n-\theta_0)
 \rightsquigarrow\hat h=\arg\max_hZ(h).
 \]
 \end{theorem}
+
+\begin{proof}
+Let \(H_n\) denote the scaled maximizer and \(C\) a closed set. Fix a closed ball \(B_R\) centered at zero. If \(H_n\in C\cap B_R\), the supremum over \(C\cap B_R\) equals the supremum over \(B_R\) once that ball lies in \(K_n\). Ignore an empty intersection. Both suprema are Lipschitz in the uniform norm on this ball. Portmanteau for their difference being zero bounds the limsup probability by the corresponding equality probability for \(Z\). If the unique global maximizer of \(Z\) lies in \(B_R\), continuity on the compact intersection makes equality possible only if the maximizer belongs to \(C\). Therefore the closed-set bound is at most
+\[
+P(\hat h\in C)+P(\hat h\notin B_R)+\limsup_nP(H_n\notin B_R).
+\]
+Let \(R\) grow. The last two terms vanish by tightness. Apply Portmanteau again.
+\end{proof}
 
 Tightness comes from the rate theorem. Local process convergence identifies the shape of the limit. Uniqueness prevents the argmax map from being discontinuous at the limiting sample path.
 
@@ -167,19 +178,49 @@ Suppose a local class has entropy
 \lesssim\varepsilon^{-\gamma},
 \qquad0<\gamma<2,
 \]
-and its \(L_2\)-diameter is order \(\delta\). Chaining gives
+and its \(L_2(P)\)-diameter is at most \(\delta\). Assume also that the centered process has separable sub-Gaussian increments in this same metric with a fixed scale constant and the class is anchored at zero. Under these extra hypotheses chaining gives
 \[
 \phi_n(\delta)\lesssim
 \int_0^\delta\varepsilon^{-\gamma/2}\,\mathrm{d}\varepsilon
 \asymp\delta^{1-\gamma/2}.
 \]
-Under quadratic curvature,
+With quadratic curvature and the consistency and near-optimality hypotheses of [Chapter 15](/notes/empirical-processes/entropy-and-maximal-inequalities/#proposition-rate-template), a guaranteed upper rate is
 \[
 \delta_n\asymp n^{-1/(2+\gamma)}.
 \]
 \end{proposition}
 
+\begin{proof}
+Apply Dudley's bound in the specified increment metric. The integral equals \(\delta^{1-\gamma/2}/(1-\gamma/2)\) since \(\gamma<2\). Use that power as a majorant in the rate template, with exponent strictly below two. Balancing \(\sqrt n\,\delta^2=\delta^{1-\gamma/2}\) gives \(\delta^{1+\gamma/2}=n^{-1/2}\). The stated radius follows. Population covering numbers alone do not control empirical-process increments for arbitrary classes.
+\end{proof}
+
 At the critical exponent \(\gamma=2\), logarithmic factors appear; above it, the global entropy integral diverges and a truncated or model-specific local bound is necessary. Rates should therefore be derived from the actual localized class, not read mechanically from a global smoothness label.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(M_n(t)=-t^2+Zt/\sqrt n\) with standard normal \(Z\), the derivative vanishes at \(Z/(2\sqrt n)\). Negative curvature makes it the unique maximum.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace \(t^2\) by \(t^4\). Find the new scale.
+
+\begin{hint}
+Set the cubic derivative equal to the noise coefficient.
+\end{hint}
+
+\begin{solution}
+The real solution is \(t=n^{-1/6}\sqrt[3]{Z/4}\). The derivative changes from positive to negative there. Flatter curvature gives a slower rate.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 5 on consistency, linearization and rates of M- and Z-estimators.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

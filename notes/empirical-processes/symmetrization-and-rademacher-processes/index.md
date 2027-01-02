@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate sign complexity on a fixed sample.
+{: .note-learning-goal}
+
 The centered empirical process contains the unknown mean \(Pf\). Symmetrization removes it by comparing the sample with an independent copy and then replacing that difference by random signs. Conditional on the observations, the resulting process has explicit sub-Gaussian increments in the empirical \(L_2\) metric.
 
 ### Ghost samples and random signs
@@ -136,6 +139,10 @@ E\|\mathbb G_n\|_{\mathcal F}
 \]
 \end{corollary}
 
+\begin{proof}
+Write \(M=\max_j\|f_j\|_{P_n,2}\). Each conditional sign sum and its negative has moment generating function bounded by \(\exp(\lambda^2 M^2/2)\) since \(\cosh u\le e^{u^2/2}\). Bounding the exponential of the maximum by the sum over \(2N\) signs and coordinates and applying Jensen gives \(\log(2N)/\lambda+\lambda M^2/2\). Set \(\lambda=\sqrt{2\log(2N)}/M\) when \(M>0\). At zero every sum vanishes. Symmetrization and \(M\le b\) give the second assertion.
+\end{proof}
+
 The \(\sqrt{\log N}\) term is the atom from which chaining is built: at each resolution one applies this finite maximum bound to all increments between two successive nets.
 
 ### Contraction
@@ -154,6 +161,15 @@ E_\varepsilon\sup_{t\in T}
 \left|\sum_{i=1}^n\varepsilon_it_i\right|.
 \]
 \end{theorem}
+
+\begin{proof}
+Adjoin the zero vector, which leaves both absolute suprema unchanged. Hold all signs except the \(i\)th fixed and write \(a_t\) for all the other terms. Twice the conditional expectation of the one-sided supremum equals
+\[
+\sup_{s,t}\{a_s+a_t+\phi_i(s_i)-\phi_i(t_i)\}
+\le \sup_{s,t}\{a_s+a_t+L|s_i-t_i|\}.
+\]
+Interchanging \(s,t\) removes the absolute value inside this supremum. The expression is now twice the conditional expectation with \(\phi_i(t_i)\) replaced by \(Lt_i\). Repeat for each coordinate. Since zero is available, the absolute supremum is bounded by the sum of the nonnegative positive and negative suprema. These have the same expectation by symmetry of the signs. The one-sided linear supremum is bounded by its absolute version. For an unbounded coordinate on the right the claim is automatic when \(L>0\), and \(L=0\) gives zero on the left.
+\end{proof}
 
 The factor \(2\) disappears in several one-sided formulations. The theorem says that a Lipschitz loss cannot make a class substantially more complex than its predictions. For example, if \(|y|,|f(x)|\leq B\), then \(u\mapsto(y-u)^2\) is \(4B\)-Lipschitz on \([-B,B]\), so the Rademacher complexity of squared losses is controlled by that of the regression class.
 
@@ -179,6 +195,10 @@ E\sup_{f\in\mathcal F}|(P_n-P)f|
 \]
 \end{corollary}
 
+\begin{proof}
+The symmetrization inequality bounds the left side by twice the expected absolute supremum of \(n^{-1}\sum_i\varepsilon_i f(X_i)\). For each realization the negative of every attained value is attained by \(-f\). Thus the absolute and one-sided suprema agree, giving the stated Rademacher complexity.
+\end{proof}
+
 \begin{example}[linear predictors]\label{example-linear-predictors}
 Suppose \(\|x\|_2\leq R\) and
 \[
@@ -199,6 +219,32 @@ The first equality is Euclidean duality and the inequality is Jensen combined wi
 \end{example}
 
 Symmetrization is a reduction, not the end of the proof. The remaining problem is geometric: bound a sub-Gaussian supremum in the random metric \(L_2(P_n)\). VC entropy, analytic entropy, and chaining provide three complementary answers.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For two sample values \((1,1)\) and functions \(f,-f\) with these signed vectors, the supremum of the signed average is one for equal signs and zero otherwise. Its expectation is \(1/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace the vector by \((1,0)\). Does the expectation change?
+
+\begin{hint}
+Only one sign contributes.
+\end{hint}
+
+\begin{solution}
+The maximum over the vector and its negative is \(|\varepsilon_1|/2=1/2\) always. The expectation is unchanged but its variance vanishes.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §2.3 on symmetrization and measurability.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -176,6 +176,10 @@ A centered Gaussian process \(G=\{G(t):t\in T\}\) has intrinsic semimetric
 \]
 If \(G\) is tight in \(\ell^\infty(T)\), then \((T,\rho_G)\) is totally bounded after identifying zero-distance points, and \(G\) has a version with bounded uniformly \(\rho_G\)-continuous sample paths. Entropy and majorizing-measure conditions provide usable sufficient criteria for this bounded continuity.
 
+\begin{workedexample}[A family of random straight lines]\label{random-straight-lines}
+Let \(Z_n(t)=A_n+tB_n\) on \([0,1]\), where both coefficient sequences are tight. Fix \(\eta>0\) and take \(M\) with \(P(|A_n|>M)\) and \(P(|B_n|>M)\) below \(\eta/2\) for all \(n\). The map \((a,b)\mapsto(t\mapsto a+bt)\) sends the compact square \([-M,M]^2\) continuously into the uniform norm, since distances are bounded by \(|a-a'|+|b-b'|\). Its compact image carries probability at least \(1-\eta\) by the union bound. The same calculation gives modulus at most \(M\delta\) at mesh \(\delta\) inside this image. No independence between the intercept and slope is needed.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 \begin{exercises}

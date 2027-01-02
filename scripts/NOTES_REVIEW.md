@@ -30,15 +30,15 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 | [Statistical inference](reviews/statistical-inference.md) | II | 30 | 140 | 29 | 134 | 0 | 0 | 0 | 2 | 20 | 3 | 6 | 0 | 0 |
 | [Survival analysis](reviews/survival-analysis.md) | II | 19 | 97 | 18 | 94 | 0 | 0 | 3 | 0 | 7 | 3 | 5 | 0 | 0 |
 | [Bayesian statistics](reviews/bayesian-statistics.md) | II | 45 | 290 | 44 | 279 | 0 | 0 | 2 | 2 | 72 | 22 | 9 | 1 | 0 |
-| [Empirical processes](reviews/empirical-processes.md) | I | 28 | 82 | 4 | 132 | 11 | 52 | 0 | 3 | 2 | 3 | 4 | 0 | 0 |
-| [Statistical decision theory](reviews/statistical-decision-theory.md) | I | 33 | 76 | 3 | 124 | 5 | 48 | 0 | 0 | 3 | 5 | 2 | 1 | 0 |
+| [Empirical processes](reviews/empirical-processes.md) | I | 28 | 129 | 30 | 132 | 0 | 0 | 5 | 4 | 24 | 7 | 9 | 0 | 0 |
+| [Statistical decision theory](reviews/statistical-decision-theory.md) | I | 33 | 124 | 34 | 124 | 0 | 0 | 0 | 1 | 25 | 12 | 2 | 1 | 0 |
 | [Information theory](reviews/information-theory.md) | I | 30 | 163 | 0 | 206 | 33 | 75 | 0 | 2 | 30 | 2 | 0 | 0 | 0 |
 | [Information geometry](reviews/information-geometry.md) | I | 31 | 117 | 0 | 128 | 0 | 13 | 0 | 5 | 12 | 3 | 1 | 1 | 0 |
 | [Causal inference](reviews/causal-inference.md) | I | 20 | 74 | 0 | 75 | 14 | 2 | 0 | 1 | 11 | 0 | 0 | 0 | 0 |
 | [Statistical learning](reviews/statistical-learning.md) | I | 23 | 179 | 0 | 185 | 26 | 8 | 0 | 2 | 10 | 0 | 2 | 0 | 0 |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | I | 33 | 104 | 175 | 90 | 0 | 0 | 0 | 6 | 63 | 6 | 0 | 1 | 0 |
 | [Transformers](reviews/transformers.md) | I | 25 | 4 | 92 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
-| Total |  | 682 | 2651 | 478 | 3056 | 109 | 515 | 25 | 80 | 348 | 192 | 86 | 22 | 0 |
+| Total |  | 682 | 2746 | 535 | 3056 | 93 | 415 | 30 | 82 | 392 | 203 | 91 | 22 | 0 |
 
 ## How to use the cues
 
@@ -76,15 +76,15 @@ Counts refer to pages needing a check. A prose example may already meet the obje
 | [Statistical inference](reviews/statistical-inference.md) | 0 | 0 | 0 | 0 | 0 | Present |
 | [Survival analysis](reviews/survival-analysis.md) | 0 | 0 | 0 | 0 | 0 | Present |
 | [Bayesian statistics](reviews/bayesian-statistics.md) | 0 | 0 | 0 | 0 | 0 | Present |
-| [Empirical processes](reviews/empirical-processes.md) | 26 | 26 | 26 | 3 | 0 | Optional |
-| [Statistical decision theory](reviews/statistical-decision-theory.md) | 31 | 31 | 31 | 13 | 0 | Optional |
+| [Empirical processes](reviews/empirical-processes.md) | 0 | 0 | 0 | 0 | 0 | Optional |
+| [Statistical decision theory](reviews/statistical-decision-theory.md) | 0 | 0 | 0 | 0 | 0 | Optional |
 | [Information theory](reviews/information-theory.md) | 30 | 30 | 30 | 21 | 13 | Optional |
 | [Information geometry](reviews/information-geometry.md) | 31 | 31 | 31 | 16 | 2 | Optional |
 | [Causal inference](reviews/causal-inference.md) | 20 | 20 | 20 | 9 | 0 | Optional |
 | [Statistical learning](reviews/statistical-learning.md) | 23 | 23 | 23 | 10 | 0 | Optional |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | 0 | 0 | 0 | 12 | 0 | Optional |
 | [Transformers](reviews/transformers.md) | 0 | 0 | 0 | 0 | 0 | Optional |
-| Total | 442 | 442 | 442 | 186 | 37 |  |
+| Total | 385 | 385 | 385 | 170 | 37 |  |
 
 ## Presentation and practice
 
@@ -108,15 +108,15 @@ First three checks count pages needing review among non-lab pages. Numbering inc
 | [Statistical inference](reviews/statistical-inference.md) | 30 | 0 | 0 | 0 | 29 | 0 | 29 |
 | [Survival analysis](reviews/survival-analysis.md) | 19 | 0 | 0 | 0 | 18 | 0 | 18 |
 | [Bayesian statistics](reviews/bayesian-statistics.md) | 45 | 0 | 0 | 0 | 44 | 0 | 44 |
-| [Empirical processes](reviews/empirical-processes.md) | 28 | 0 | 0 | 26 | 28 | 27 | 4 |
-| [Statistical decision theory](reviews/statistical-decision-theory.md) | 33 | 0 | 0 | 31 | 33 | 31 | 3 |
+| [Empirical processes](reviews/empirical-processes.md) | 28 | 0 | 0 | 0 | 28 | 0 | 30 |
+| [Statistical decision theory](reviews/statistical-decision-theory.md) | 33 | 0 | 0 | 0 | 33 | 0 | 34 |
 | [Information theory](reviews/information-theory.md) | 30 | 0 | 0 | 30 | 30 | 30 | 0 |
 | [Information geometry](reviews/information-geometry.md) | 31 | 0 | 0 | 31 | 31 | 31 | 0 |
 | [Causal inference](reviews/causal-inference.md) | 20 | 0 | 0 | 20 | 20 | 20 | 0 |
 | [Statistical learning](reviews/statistical-learning.md) | 23 | 0 | 0 | 23 | 23 | 23 | 0 |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | 32 | 0 | 0 | 0 | 31 | 13 | 171 |
 | [Transformers](reviews/transformers.md) | 24 | 0 | 0 | 0 | 23 | 0 | 92 |
-| Total | 680 | 0 | 0 | 442 | 674 | 484 | 474 |
+| Total | 680 | 0 | 0 | 385 | 674 | 426 | 531 |
 
 ## Exercise distribution
 
@@ -140,8 +140,8 @@ Teaching pages only. Compare the counts with 3–6 for I and 5–10 for II. Coun
 | [Statistical inference](reviews/statistical-inference.md) | 5–10 | 0 | 29 | 0 | 0 |
 | [Survival analysis](reviews/survival-analysis.md) | 5–10 | 0 | 18 | 0 | 0 |
 | [Bayesian statistics](reviews/bayesian-statistics.md) | 5–10 | 0 | 44 | 0 | 0 |
-| [Empirical processes](reviews/empirical-processes.md) | 3–6 | 26 | 2 | 0 | 0 |
-| [Statistical decision theory](reviews/statistical-decision-theory.md) | 3–6 | 31 | 2 | 0 | 0 |
+| [Empirical processes](reviews/empirical-processes.md) | 3–6 | 0 | 28 | 0 | 0 |
+| [Statistical decision theory](reviews/statistical-decision-theory.md) | 3–6 | 0 | 33 | 0 | 0 |
 | [Information theory](reviews/information-theory.md) | 3–6 | 30 | 0 | 0 | 0 |
 | [Information geometry](reviews/information-geometry.md) | 3–6 | 31 | 0 | 0 | 0 |
 | [Causal inference](reviews/causal-inference.md) | 3–6 | 20 | 0 | 0 | 0 |

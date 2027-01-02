@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish bounded-radius from global minimax risk.
+{: .note-learning-goal}
+
 LAN identifies a Gaussian limit experiment. Local asymptotic minimax theory converts the optimal risk in that limit into a lower bound for every sequence of procedures in shrinking neighborhoods of the original parameter. Finite priors provide the rigorous bridge.
 
 ### Local loss and neighborhood risk
@@ -44,12 +47,14 @@ E\ell(Z),
 attained by \(\delta(Y)=Y\).
 \end{theorem}
 
+\begin{proof}
+Assume a measurable nonnegative loss and positive definite \(I\). For any centered Gaussian \(U\) with nonsingular covariance and symmetric convex set \(C\), translating \(C\) cannot increase its Gaussian probability. To see this, intersect with a centered Gaussian density superlevel ellipsoid \(D\). The sets \((C+a)\cap D\) and \((C-a)\cap D\) are reflections. Their midpoint sum is contained in \(C\cap D\) by convexity, and Brunn–Minkowski bounds its volume below by their common volume. Integrating over density levels proves the probability claim. Apply it to each loss sublevel and integrate the complementary probabilities to get \(E\ell(U-a)\ge E\ell(U)\).
+
+For prior \(N(0,t^2 I^{-1})\), completing the square gives posterior mean \(bY\) and covariance \(bI^{-1}\) where \(b=t^2/(1+t^2)\). The translation argument shows that the posterior mean is Bayes with risk \(E\ell(\sqrt b Z)\). Every maximum risk dominates this Bayes risk. As \(t\to\infty\) the densities converge pointwise to the density of \(Z\), so Fatou gives a lower limit at least \(E\ell(Z)\). The rule \(Y\) has this constant risk, giving the reverse inequality.
+
 For squared loss \(\ell(u)=\|u\|_2^2\), the value is
 \(\operatorname{tr}(I^{-1})\). For a weighted quadratic loss, it is
 \(\operatorname{tr}(WI^{-1})\).
-
-\begin{proof}[Proof outline.]
-The identity estimator has constant risk \(E\ell(Z)\), giving the upper bound. For the lower bound, use uniform priors on expanding cubes or diffuse normal priors. Their Bayes estimators approach \(Y\) away from the boundary, and their Bayes risks increase to \(E\ell(Z)\). Every Bayes risk lower-bounds the minimax value. For general bowl-shaped loss, Anderson's inequality controls the effect of symmetric Gaussian noise and the same diffuse-prior argument applies. \(\square\)
 \end{proof}
 
 ### The local asymptotic minimax theorem
@@ -94,6 +99,10 @@ Under quadratic loss, no estimator sequence can have uniformly smaller local asy
 over expanding root-\(n\) neighborhoods.
 \end{corollary}
 
+\begin{proof}
+Use bounded truncations \(\ell_M(u)=\min(\|u\|^2,M)\) in the preceding local minimax inequality with root-\(n\) scaling. Each is dominated by squared loss. Monotone convergence as \(M\) increases gives the Gaussian second moment, the sum of the component variances \(\operatorname{tr}(I^{-1})\). The expanding-neighborhood supremum is essential to this conclusion.
+\end{proof}
+
 This is stronger than a pointwise Cramér–Rao inequality. It applies to biased and irregular estimators after taking the local supremum, and it is derived from experiment convergence rather than differentiating an estimator's expectation.
 
 ### Attaining the bound
@@ -106,6 +115,10 @@ r_n\{T_n-(\theta_0+r_n^{-1}h)\}
 \]
 under \(P_{n,\theta_0+r_n^{-1}h}\), and the losses are uniformly integrable. Then \(T_n\) attains the local asymptotic minimax bound for quadratic loss.
 \end{theorem}
+
+\begin{proof}
+For any fixed finite radius and truncation level, uniform weak convergence gives uniform convergence of the bounded continuous truncated quadratic risks. Uniform integrability removes the truncation uniformly in that radius, and the Gaussian tail expectation vanishes as well. Hence the limiting supremum on each fixed ball equals the Gaussian trace. Increasing the radius after the sample limit leaves it unchanged, matching the preceding lower bound.
+\end{proof}
 
 Asymptotic linear estimators with efficient influence function usually satisfy this property. Uniform integrability is needed because weak convergence alone does not imply convergence of unbounded quadratic risks.
 
@@ -120,6 +133,32 @@ For a differentiable functional \(\psi(P)\), the Gaussian limit contains only it
 \|\tilde\psi_P\|_{P,2}^2.
 \]
 The same finite-prior argument in tangent submodels yields the semiparametric local asymptotic minimax lower bound.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In \(N(h,1)\) the constant zero rule has worst squared risk \(1/4\) on \([-1/2,1/2]\), below the observation's risk one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+At what radius does the constant rule stop improving worst risk?
+
+\begin{hint}
+Maximize \(h^2\).
+\end{hint}
+
+\begin{solution}
+On \([-c,c]\) the maximum is \(c^2\). It equals one at \(c=1\) and exceeds one for larger radii, so there is no global improvement.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 8 on optimality and convolution bounds.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

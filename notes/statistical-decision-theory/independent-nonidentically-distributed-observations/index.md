@@ -11,6 +11,9 @@ note_chapter: 26
 ---
 {% capture lesson %}
 
+**Learning goal.** Aggregate unequal information contributions.
+{: .note-learning-goal}
+
 Independent product experiments are not necessarily identically distributed. Different instruments, covariates, exposure times, or noise levels contribute unequal information. Hellinger tensorization and triangular-array central limit theorems replace the single-distribution i.i.d. argument.
 
 ### Triangular product experiments
@@ -153,6 +156,32 @@ For infinitesimal independent likelihood increments, the possible limits are gov
 ### Decision consequences
 
 Once the triangular experiment converges to a Gaussian shift with information \(I\), the same local asymptotic minimax and convolution theorems apply. The proof depends only on likelihood-ratio convergence, not on identical distributions. What changes is the construction and estimation of the accumulated information matrix.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Independent normals with common mean and variances 1 and 4 contribute precisions 1 and \(1/4\). Their precision-weighted mean has variance \(4/5\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if observation \(i\) has variance \(i^2\)?
+
+\begin{hint}
+Test the information series.
+\end{hint}
+
+\begin{solution}
+Total information is \(\sum_{i\le n}i^{-2}\), bounded by \(1+\int_1^\infty x^{-2}\mathrm dx=2\). The weighted mean has variance at least \(1/2\), so its normal error cannot concentrate at zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 7 on likelihood expansions. Identify which steps require identical distributions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

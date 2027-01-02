@@ -11,6 +11,9 @@ note_chapter: 22
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute an empirical goodness-of-fit statistic.
+{: .note-learning-goal}
+
 Goodness-of-fit statistics measure a distance between an empirical law and a null model. Their null distributions are not separate miracles: they are continuous or quadratic functionals of the empirical distribution process. The process viewpoint also shows exactly why estimating null parameters changes the reference law.
 
 ### A fully specified continuous null
@@ -70,6 +73,12 @@ P\left\{\sup_{0\leq u\leq1}|B(u)|\leq x\right\}
 1-2\sum_{k=1}^\infty(-1)^{k-1}e^{-2k^2x^2}.
 \]
 \end{proposition}
+
+\begin{proof}
+Let \(W\) be Brownian motion from zero and \(\tau\) its first exit from \((-x,x)\). For any Borel \(A\subset(-x,x)\) consider the bounded sum \(\sum_{k\in\mathbb Z}(-1)^k1\{W_1\in2kx+(-1)^k A\}\). The translated reflected intervals have disjoint interiors. When \(\tau>1\), only the \(k=0\) term can contribute. On \(\tau\le1\), reflection of the path after hitting \(x\) pairs index \(k\) with \(1-k\), and reflection after hitting \(-x\) pairs it with \(-1-k\). The signs reverse and the paths have the same law by the strong Markov property. Thus the sum has expectation \(P(\tau>1,W_1\in A)\).
+
+Take \(A=(-a,a)\) with \(0<a<x\), divide by \(P(W_1\in A)\) and send \(a\) to zero. The normal density ratio gives \(\sum_{k\in\mathbb Z}(-1)^ke^{-2k^2x^2}\) by domination by a summable Gaussian tail. Since \(W_t-tW_1\) is a bridge independent of \(W_1\) by zero Gaussian covariance, its supremum in absolute value differs from that of \(W\) by at most \(a\) on the conditioning event. At each continuity point of the bridge maximum distribution the ratio thus converges to that CDF. The series is continuous for positive \(x\) by locally uniform convergence. Approximating any positive \(x\) by decreasing continuity points and using right continuity proves equality everywhere. Pairing opposite indices gives the formula.
+\end{proof}
 
 The reflection principle applied repeatedly between the two barriers \(\pm x\) gives this alternating image sum. It is distribution-free because the continuous \(F_0\) disappears under the probability integral transform.
 
@@ -145,12 +154,16 @@ The correction subtracts the component of the raw bridge explained by movement a
 ### Parametric bootstrap calibration
 
 \begin{proposition}\label{proposition-parametric-bootstrap-calibration}
-Under regularity and consistent estimation, the following parametric bootstrap reproduces the fitted-process limit:
+Suppose \(\hat\theta\to_p\theta_0\). For every deterministic sequence \(\theta_n\to\theta_0\), assume that under i.i.d. sampling from \(F_{\theta_n}\) the raw centered empirical CDF process and \(\sqrt n(\hat\theta-\theta_n)\) converge jointly to the same pair \((B,V)\) as at the truth. Assume also a uniform first-order expansion of the fitted CDF there in the supremum norm with derivative converging in operator norm to \(\dot F_{\theta_0}\). Then the following parametric bootstrap reproduces the fitted-process limit for continuous functionals of the scaled difference:
 
 1. draw \(X_1^*,\ldots,X_n^*\) from \(F_{\hat\theta}\);
 2. re-estimate \(\hat\theta^*\) in the bootstrap sample;
 3. compute the statistic from \(F_n^*-F_{\hat\theta^*}\).
 \end{proposition}
+
+\begin{proof}
+Fix such a sequence of generating parameters. Add and subtract the generating CDF in the scaled difference. The first term is the raw centered process. The second is minus the fitted derivative times the scaled estimation error plus a negligible remainder, so the limit is \(B-\dot F_{\theta_0}V\) by joint convergence and continuity. Along any subsequence of the actual estimates, take a further subsequence converging almost surely to \(\theta_0\). On each such path the conditional bootstrap experiment is the deterministic experiment just analyzed. Its bounded-Lipschitz distance to the limit therefore tends to zero almost surely on that further subsequence, proving convergence in probability. Apply the continuous mapping theorem for the statistic.
+\end{proof}
 
 Re-estimation is essential. Comparing \(F_n^*\) only with the fixed \(F_{\hat\theta}\) would simulate an unprojected bridge and therefore calibrate the wrong null law.
 
@@ -198,7 +211,37 @@ W_n^2\rightsquigarrow
 \]
 \end{proposition}
 
+\begin{proof}
+Insert the generating CDF between the empirical and null CDFs. The resulting centered process converges by hypothesis and the deterministic summand converges uniformly. Slutsky gives the process claim. The supremum norm is Lipschitz, and the integral functional is continuous because \(|\int(u^2-v^2)\,\mathrm dF_0|\le\|u-v\|_\infty(\|u\|_\infty+\|v\|_\infty)\). Both conclusions follow by continuous mapping.
+\end{proof}
+
 The deterministic drift determines local power. Supremum tests respond to the largest standardized discrepancy, integrated-square tests aggregate diffuse departures, and Anderson–Darling gives greater leverage to tail drift. The choice of functional should therefore reflect the alternatives one wants the test to detect, not only the availability of a tabulated null law.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For observations 0.2 and 0.6 against uniformity, the positive CDF gaps just after jumps are 0.3 and 0.4. The negative gaps just before jumps are 0.2 and 0.1. Maximum absolute gap is 0.4.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace 0.6 by 0.9. Find the new maximum and its side.
+
+\begin{hint}
+Check both sides of both jumps.
+\end{hint}
+
+\begin{solution}
+The positive gaps are 0.3 and 0.1. The negative gaps are 0.2 and 0.4, so the maximum is unchanged but now occurs as a left limit.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 17 and 19 on goodness of fit and the empirical process.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

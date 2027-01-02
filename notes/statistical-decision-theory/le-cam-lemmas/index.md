@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Read a change of law as a tilt.
+{: .note-learning-goal}
+
 Le Cam's lemmas are change-of-measure theorems for triangular arrays. The first lemma recognizes contiguity from a likelihood-ratio limit. The third lemma tilts a joint null limit to obtain the law under contiguous alternatives. A Gaussian specialization turns exponential tilting into a mean shift.
 
 ### Le Cam's first lemma
@@ -163,6 +166,32 @@ z_{1-\alpha}-\frac{c^\top h}{\sigma}
 \end{example}
 
 The covariance \(c\) measures how strongly the statistic aligns with the score direction. Efficient tests maximize this alignment subject to their null variance.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Tilting a standard normal density by \(\exp(2z-2)\) changes the exponent to \(-(z-2)^2/2\), moving the mean to 2.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Under this tilt what is the probability of exceeding 1?
+
+\begin{hint}
+Translate the threshold.
+\end{hint}
+
+\begin{solution}
+For \(Z=2+G\) with standard normal \(G\), the event is \(G>-1\) and has probability \(\Phi(1)\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 6 on change of measure.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

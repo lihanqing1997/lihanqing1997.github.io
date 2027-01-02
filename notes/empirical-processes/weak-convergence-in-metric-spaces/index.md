@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Check continuity at the limiting law.
+{: .note-learning-goal}
+
 Finite-dimensional distributions specify what a process does at finitely many indices. Weak convergence in a function space additionally controls all unobserved indices through tightness. This distinction is what separates an ordinary vector central limit theorem from a Donsker theorem.
 
 ### Weak convergence with outer expectations
@@ -76,6 +79,10 @@ The enlargement \(K^\delta\) accommodates nonmeasurability and spaces in which e
 On a complete separable metric space, a family of probability measures is relatively compact for weak convergence if and only if it is tight.
 \end{theorem}
 
+\begin{proof}
+Apply the [two directions of Prokhorov’s theorem](/notes/probability-theory/weak-convergence-tightness/#proposition-tightness-and-prokhorov) to this family. The complete separable metric makes the space Polish. The compact-closure argument there produces a common compact set at every tolerance, and the converse embeds the tight family into a compact cube and pulls back its subsequential limits.
+\end{proof}
+
 This theorem supplies subsequential limits. Identifying all subsequential limits through finite-dimensional distributions or a convergence-determining class then proves full weak convergence.
 
 ### Finite-dimensional convergence
@@ -128,8 +135,10 @@ g_n(Z_n)\rightsquigarrow g(Z),
 subject to asymptotic measurability.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Tightness restricts \(Z_n\) to compact neighborhoods with arbitrarily high probability. On convergent sequences whose limits lie in \(S_0\), the assumed sequential continuity gives uniform approximation over these compact sets by contradiction. Composition with bounded continuous test functions and the weak convergence of \(Z_n\) then yields the result.
+\begin{proof}
+Take any closed \(C\subset T\). Write \(D_m\) for the closure of \(\bigcup_{n\ge m}g_n^{-1}(C)\). For \(n\ge m\), the event \(g_n(Z_n)\in C\) implies \(Z_n\in D_m\). The closed-set Portmanteau bound gives a limsup of outer probabilities at most \(P(Z\in D_m)\). Since the sets decrease, send \(m\) to infinity.
+
+If \(x\in S_0\cap\bigcap_mD_m\), choose recursively \(n_k>n_{k-1}\) and \(x_k\) within \(1/k\) of \(x\) with \(g_{n_k}(x_k)\in C\), using the closure with \(m>n_{k-1}\). Fill the other sequence positions with \(x\). The mapping hypothesis and closedness imply \(g(x)\in C\). Thus the limiting upper bound is at most \(P(g(Z)\in C)\). Portmanteau gives the conclusion for a Borel limit \(g(Z)\) under the stated measurability convention.
 \end{proof}
 
 \begin{corollary}[Supremum functional]\label{corollary-supremum-functional}
@@ -144,6 +153,10 @@ Hence if \(Z_n\rightsquigarrow Z\) in \(\ell^\infty(T)\), then
 \]
 \end{corollary}
 
+\begin{proof}
+For each \(t\), \(|z(t)|\le |w(t)|+\|z-w\|_T\). Take the supremum and interchange \(z,w\) for the reverse inequality. The resulting Lipschitz map is continuous everywhere, so the mapping theorem applies with the same map at every \(n\).
+\end{proof}
+
 ### Asymptotic equicontinuity criterion
 
 For processes in \(\ell^\infty(T)\), tightness is commonly established by finding a semimetric \(\rho\) such that \((T,\rho)\) is totally bounded and
@@ -155,6 +168,32 @@ P^\star\left\{
 \right\}=0
 \]
 for every \(\varepsilon>0\). Finite-dimensional convergence then specifies the values on a finite \(\delta\)-net, while equicontinuity controls all points between the net points.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If \(X_n=1/n\), then \(X_n\to0\) but \(1\{X_n>0\}=1\) for all \(n\). The limit falls at the jump.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does thresholding at 1 repair convergence?
+
+\begin{hint}
+Compare the distance to the threshold.
+\end{hint}
+
+\begin{solution}
+For \(n>1\) the transformed value is zero, equal to the thresholded limit. Continuity is needed only where the limit puts mass.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §1.3 on weak convergence and mapping arguments.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

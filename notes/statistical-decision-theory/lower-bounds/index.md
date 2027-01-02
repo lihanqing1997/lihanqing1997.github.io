@@ -11,6 +11,9 @@ note_chapter: 27
 ---
 {% capture lesson %}
 
+**Learning goal.** Turn a testing bound into a risk bound.
+{: .note-learning-goal}
+
 A minimax lower bound is proved by replacing estimation with a testing problem that cannot be solved reliably. Two points give sharp local constants, many-point packings capture metric entropy, and hypercubes exploit coordinatewise structure.
 
 ### Le Cam's two-point method
@@ -98,11 +101,15 @@ s^r\left(
 \]
 \end{corollary}
 
+\begin{proof}
+Given an estimator choose a nearest packing point, breaking ties by the smallest index. If distance from the truth is below \(s\), every other candidate is farther by the triangle inequality. Thus the average risk for \(r>0\) is at least \(s^r\) times the uniform-index decoding error. The mutual information equals the average divergence to the mixture. Replacing the mixture by \(P_{\theta_0}\) adds its nonnegative KL divergence to that reference, by splitting the log density ratio. Apply Fano's inequality with \(M\ge2\) and bound the worst risk below by the average. The argument holds for every estimator.
+\end{proof}
+
 ### Assouad's hypercube
 
 \begin{theorem}[Assouad]\label{theorem-assouad}
 Let parameters be indexed by
-\(\omega\in\{0,1\}^m\). Suppose changing coordinate \(j\) changes the target by at least \(s_j\) in an additive loss, and let \(P_\omega\) be the corresponding laws. Then
+\(\omega\in\{0,1\}^m\). Suppose each action \(a\) decodes bits \(b_j(a)\) with \(L(a,\theta_\omega)\ge\sum_j s_j1\{b_j(a)\ne\omega_j\}\) for \(s_j\ge0\), and let \(P_\omega\) be the corresponding laws. Then
 \[
 \inf_{\hat\theta}\sup_\omega E_\omega L(\hat\theta,\theta_\omega)
 \geq
@@ -118,6 +125,10 @@ s_j
 where \(\bar P_{j,b}\) averages \(P_\omega\) over vertices with
 \(\omega_j=b\).
 \end{theorem}
+
+\begin{proof}
+Average over the uniform distribution on the cube. Each bit is equally likely to be zero or one. Conditional on that bit the observation follows its corresponding mixture over the other bits. The average error in decoding bit \(j\) is therefore at least half of one minus the total variation between those mixtures by the binary testing result of Chapter 3. Multiply by \(s_j\) and add using the assumed loss bound. The maximum risk dominates this uniform average for each rule, so taking the infimum proves the claim.
+\end{proof}
 
 Assouad reduces estimation to \(m\) binary decisions and is especially effective for functions built from many disjoint local perturbations.
 
@@ -137,6 +148,10 @@ H^2\!\left(\bigotimes_iP_i,\bigotimes_iQ_i\right)
 \leq\sum_iH^2(P_i,Q_i).
 \]
 \end{proposition}
+
+\begin{proof}
+For finitely many factors the product log likelihood ratio is the sum of the coordinate log ratios. Integrate under the product law to obtain the KL identity. If a factor lacks absolute continuity the corresponding marginal event lifts to a cylinder showing infinite product divergence as well. For affinity, Tonelli factors the integral of the product of the square-root densities into \(\prod_i\rho_i\). Now \(H^2=2(1-\rho)\) and \(1-\prod_i\rho_i\le\sum_i(1-\rho_i)\) by expanding the telescoping difference, since \(0\le\rho_i\le1\).
+\end{proof}
 
 These identities make local perturbations tractable. Choose separation large enough to imply meaningful loss, but small enough that total KL or Hellinger information remains bounded.
 
@@ -164,6 +179,32 @@ A two-point argument can also quantify superefficiency. If an estimator has exce
 ### Limit-experiment lower bounds
 
 Fano and Assouad work directly with finite product laws. Local asymptotic minimax theory instead proves convergence to a limit experiment and imports its Bayes risks. The methods are complementary: direct testing often yields global nonparametric rates, while limit experiments yield sharp local constants and structural conclusions.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Targets distance four apart with variation 0.3 give minimum average testing error 0.35. A nearest-target mistake requires error at least two, so worst squared risk is at least \(4(0.35)=1.4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Derive the absolute-loss bound by the same reduction.
+
+\begin{hint}
+Change the loss on a mistake.
+\end{hint}
+
+\begin{solution}
+A wrong label still costs at least two in distance. Multiplying by 0.35 gives 0.7 as a lower bound by this argument.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Tsybakov (2009), *Introduction to Nonparametric Estimation*, Chapter 2. Compare reductions to binary and multiple testing.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

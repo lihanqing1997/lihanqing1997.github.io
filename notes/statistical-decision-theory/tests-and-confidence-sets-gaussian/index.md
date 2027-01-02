@@ -11,6 +11,9 @@ note_chapter: 22
 ---
 {% capture lesson %}
 
+**Learning goal.** Test a contrast in a Gaussian shift.
+{: .note-learning-goal}
+
 In a Gaussian shift, tests and confidence sets are projections and ellipsoids in the information metric. The Wald, score, and likelihood-ratio constructions are three coordinate descriptions of the same local normal component.
 
 ### Smooth null hypotheses
@@ -108,6 +111,10 @@ Gh.
 \]
 \end{theorem}
 
+\begin{proof}
+The local Gaussian score shift gives the unconstrained estimator limit \(N(h,I^{-1})\) on the null-centered scale. Taylor expansion of the restriction with derivative \(G\) at the null gives mean \(Gh\) and covariance \(V=GI^{-1}G^\top\) for its limit. Full row rank makes \(V\) positive definite. Multiplying by \(V^{-1/2}\) gives identity covariance and mean \(V^{-1/2}Gh\). The squared norm is noncentral chi-square with the displayed parameter. The preceding equivalences transfer by contiguity of the local alternatives, so all three statistics share it.
+\end{proof}
+
 The noncentrality is the squared information distance of the local alternative from the null tangent space. A level-\(\alpha\) test has limiting power
 \[
 P\{\chi_q^2(\lambda)>\chi_{q,1-\alpha}^2\}.
@@ -137,17 +144,25 @@ If the asymptotic normality and information consistency hold uniformly on compac
 \]
 \end{proposition}
 
+\begin{proof}
+On a fixed compact set assume continuous positive definite information, so its eigenvalues are uniformly bounded above and away from zero. Along every sequence of true parameters the standardized error converges to the standard normal by uniformity. Substitution of the consistent information changes its squared norm by \(o_p(1)\), bounded by the matrix norm error times the tight squared scaled estimation error. The chi-square cutoff is a continuity point, so coverage tends to the nominal level along every sequence. Choosing a sequence within \(1/n\) of the worst coverage proves the infimum assertion.
+\end{proof}
+
 Pointwise normality gives only pointwise coverage. Uniform coverage requires uniform control of the estimator approximation and information estimate.
 
 ### Test–confidence duality
 
 \begin{proposition}\label{proposition-testconfidence-duality}
-Let \(\varphi_{\theta,n}\) be a level-\(\alpha\) test of the point null \(H_0:\theta=\theta_0\). Then
+For each candidate \(\theta\), let \(\varphi_{\theta,n}\) be a nonrandomized level-\(\alpha\) test of the point null that the true parameter equals that candidate. Then
 \[
 C_n(X)=\{\theta:\varphi_{\theta,n}(X)=0\}
 \]
 is a \(1-\alpha\) confidence set. Conversely, every confidence set defines tests by rejection when \(\theta\notin C_n\).
 \end{proposition}
+
+\begin{proof}
+For the true \(\theta\), noncoverage is exactly the event \(\varphi_{\theta,n}=1\). Its probability is at most \(\alpha\). Conversely the indicator of \(\theta\notin C_n\) has expectation at most \(\alpha\) under that point null by the coverage assumption. A randomized version uses the realized rejection decision with the auxiliary randomness included in the probability space.
+\end{proof}
 
 ### One-sided constraints
 
@@ -156,6 +171,32 @@ If the null lies on a boundary or is defined by inequalities, the local paramete
 ### Weak identification and growing dimension
 
 Wald, score, and likelihood-ratio equivalence assumes nonsingular information and fixed dimension. Near-singular information, nuisance parameters unidentified under the null, or \(p=p_n\to\infty\) can produce different limits. The Gaussian experiment must be reidentified at the correct scale before using standard ellipsoids.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For independent unit-variance coordinates the contrast \(Y_1-Y_2\) has variance two. At mean \((2,0)\) its standardized square has noncentrality \(2^2/2=2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the noncentrality at mean \((2,2)\).
+
+\begin{hint}
+Project the shift onto the tested contrast.
+\end{hint}
+
+\begin{solution}
+The mean difference is zero. Its squared standardized value is central even though the full vector shifted away from the origin.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 7 and 16 on quadratic likelihoods and tests.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

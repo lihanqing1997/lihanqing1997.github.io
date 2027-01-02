@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Locate the effect of convexification.
+{: .note-learning-goal}
+
 For finitely many parameter values, every procedure becomes a point in Euclidean risk space. Randomization convexifies the attainable set, the positive orthant encodes domination, and priors are normals of supporting hyperplanes. This finite geometry is the clearest model for the functional-analytic complete-class theory used on general parameter spaces.
 
 ### The attainable and upper risk sets
@@ -52,6 +55,10 @@ A rule is Bayes for \(\pi\) if and only if its risk vector lies in the exposed f
 \arg\min_{r\in\mathcal R}\pi^\top r.
 \]
 \end{proposition}
+
+\begin{proof}
+Averaging the coordinate risks with their prior masses gives the inner product. If a rule is Bayes no attainable vector can have a smaller inner product. Conversely any attainable minimizer gives a rule whose prior risk is no greater than that of any competitor. The supporting hyperplane at the minimum cuts out precisely this face when the minimum is attained.
+\end{proof}
 
 {::nomarkdown}
 {% include_relative _figure1.html %}
@@ -125,6 +132,32 @@ On the other hand \(\sup_jR(\theta_j,\delta^*)\leq c\). The lower and upper boun
 ### Closure and limits of procedures
 
 The closedness assumption is not automatic on infinite observation or action spaces. A sequence of rules can have convergent risk vectors without a rule realizing the limit. One therefore works with the closure of the risk set, compactifies the action space, or uses randomized limits. This technical point is exactly why complete-class theorems require topological hypotheses and why Le Cam formulates many results through finite decision problems and closures of attainable risks.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Rules with risks \((1,5)\) and \((4,2)\) mixed equally give \((2.5,3.5)\), lowering the larger pure-rule maximum from 5.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Minimize worst risk on the segment.
+
+\begin{hint}
+Find where the coordinates cross.
+\end{hint}
+
+\begin{solution}
+At weight \(w\) on the first rule the risks are \(4-3w,2+3w\). The maximum decreases until \(w=1/3\) and increases thereafter. Its minimum is 3.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Berger (1985), *Statistical Decision Theory and Bayesian Analysis*, 2nd ed., Chapter 1 on loss, rules and risk.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

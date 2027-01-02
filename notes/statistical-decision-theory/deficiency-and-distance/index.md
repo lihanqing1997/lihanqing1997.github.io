@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Bound the cost of simulating an experiment.
+{: .note-learning-goal}
+
 Deficiency relaxes exact Blackwell simulation by allowing a uniform total-variation error. It is directional: \(\delta(\mathcal E,\mathcal F)\) measures how well data from \(\mathcal E\) can reproduce \(\mathcal F\). The symmetric Le Cam distance measures approximate equivalence.
 
 ### Directional deficiency
@@ -92,6 +95,19 @@ R_{\mathcal E}(\theta,\delta)
 \]
 \end{theorem}
 
+\begin{proof}
+For a finite action set, the randomized rules on the first experiment form a weak-star compact set. Indeed use the average input law as reference. The finitely many action probabilities lie in the unit ball of \(L^\infty\) and satisfy weak-star closed positivity and sum constraints, as tested against nonnegative integrable functions. Banach–Alaoglu gives compactness. Integration against each parameter density is continuous, so attainable risk vectors are compact. Compose with kernels approaching the deficiency and take a convergent risk subsequence. This removes the arbitrary positive slack in the forward implication.
+
+Conversely fix a finite partition of the second observation space and let \(q_{\theta a}\) be its cell probabilities. Let \(C\) be the compact convex set of matrices of action probabilities attainable from the first experiment with these cells as actions. By finite-dimensional minimax,
+\[
+\min_{p\in C}\max_{\pi,w}\sum_{\theta,a}w_{\theta a}(p_{\theta a}-q_{\theta a})
+=\max_{\pi,w}\min_{p\in C}\sum_{\theta,a}w_{\theta a}(p_{\theta a}-q_{\theta a}),
+\]
+where \(\pi\) is a probability vector and \(0\le w_{\theta a}\le\pi_\theta\). These constraints are compact and convex. The left inner maximum equals the largest row total variation by choosing a single row and its positive differences. The right inner minimum is at most \(\varepsilon\) by the risk hypothesis for loss \(w_{\theta a}/\pi_\theta\) (zero in a zero-weight row) and the rule reporting the observed cell.
+
+To recover the original experiment, take its average law \(\mu\). Each density relative to \(\mu\) is bounded by the number of parameters. Partition simultaneously by bins of length \(\eta\) for these finitely many densities. On a reported cell draw from \(\mu\) conditioned on that cell, using any law on null cells. With exact cell probabilities this replaces each density by its cell average, changing total variation by at most \(\eta/2\). With simulated cells add at most \(\varepsilon\) by contraction. Let \(\eta\) decrease to zero in the infimum over kernels.
+\end{proof}
+
 The forward implication is the risk-transfer theorem. The converse uses separation: if no kernel simulates \(\mathcal F\) within \(\varepsilon\), a bounded finite decision problem separates \(Q\) from the convex set of approximate garblings of \(P\). Deficiency is therefore exactly a worst-case decision-theoretic loss, not merely a convenient probability metric.
 
 ### Triangle inequality
@@ -138,6 +154,10 @@ If
 \]
 \end{proposition}
 
+\begin{proof}
+Choose for each coordinate a forward kernel within \(\eta\) of its deficiency. Their independent product sends a product input to the product of the simulated laws. Insert the intermediate product with only the first factor replaced by the target. A common probability factor preserves total variation by integration over sections and testing cylindrical events. The triangle inequality thus bounds the product error by the sum of the two errors. Take the supremum over the common parameter and let \(\eta\) decrease to zero. Repeat in reverse and bound both sums by the sum of the two symmetric distances.
+\end{proof}
+
 Use product kernels and the tensorization inequality
 \[
 \|P_1\otimes P_2-Q_1\otimes Q_2\|_{\mathrm{TV}}
@@ -158,6 +178,10 @@ If
 \delta(\mathcal E,\mathcal F).
 \]
 \end{proposition}
+
+\begin{proof}
+Every kernel for the full experiment is still available on restriction. Its largest error on the subset is bounded by its largest error over the original space. Take the infimum over kernels on both sides.
+\end{proof}
 
 Local asymptotic theory exploits this monotonicity by restricting to
 \(\theta_0+r_n^{-1}K\) for compact \(K\). Uniform global equivalence may fail even when every bounded local parameter set is asymptotically equivalent to a Gaussian shift.
@@ -193,7 +217,37 @@ If
 then every sequence of decision rules with uniformly bounded losses can be transferred between the experiments with uniformly vanishing risk difference. In particular, their Bayes and minimax values differ by \(o(1)\).
 \end{theorem}
 
+\begin{proof}
+For each direction choose a simulation kernel with uniform total variation error at most \(\Delta_n+1/n\). Compose with the requested rule. If loss has magnitude at most \(C\), its conditional average has range length at most \(2C\). Hence the uniform risk difference is at most \(2C(\Delta_n+1/n)\). Prior averaging and taking worst-case risk both preserve this bound. Taking infima and using the reverse simulation gives the two-sided value comparison.
+\end{proof}
+
 This is stronger than saying that one statistic has the same limiting distribution in both models. Asymptotic equivalence transfers the entire bounded-loss decision theory, including procedures not known when the equivalence is proved.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A binary symmetric channel with error 0.2 is exactly simulated from a noiseless bit by flipping it. The forward deficiency is zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the reverse deficiency.
+
+\begin{hint}
+Use equal-prior testing as a lower bound.
+\end{hint}
+
+\begin{solution}
+Reporting the noisy bit unchanged costs 0.2 in worst total variation. No rule has average classification error below 0.2 because the observed bit has posterior mass 0.8. Since maximum error dominates average error, the bound is sharp.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Blackwell (1953), *Equivalent Comparisons of Experiments*. Compare exact randomization with approximation in total variation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

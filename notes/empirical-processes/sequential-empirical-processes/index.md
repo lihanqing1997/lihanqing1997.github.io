@@ -11,6 +11,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Read temporal dependence from common summands.
+{: .note-learning-goal}
+
 A sequential empirical process records every partial sample, not only the terminal empirical measure. Its extra time coordinate turns a Brownian bridge in the function index into a Brownian motion in time and supplies the natural limit theory for cumulative-sum and change-point statistics.
 
 ### The Kiefer–Müller process
@@ -41,12 +44,8 @@ If \(\mathcal F\) is a measurable \(P\)-Donsker class with square-integrable env
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Finite-dimensional convergence follows from the multivariate functional central limit theorem. For tightness, regard the process as indexed by product functions
-\[
-(u,x)\mapsto1\{u\leq t\}\{f(x)-Pf\}
-\]
-under the product of Lebesgue measure on \([0,1]\) and \(P\). Half-line indicators in \(u\) form a VC class, and the Donsker entropy of \(\mathcal F\) combines with it through product-class bounds. The resulting asymptotic equicontinuity controls both \(|s-t|\) and \(\rho_P(f,g)\). \(\square\)
+\begin{proof}[Application of the sequential limit theorem.]
+The sequential extension of the empirical central limit theorem is the external process result in van der Vaart and Wellner (1996), Theorem 2.12.1. The sample is i.i.d., the class is measurable and Donsker, and the centered functions have the square-integrable envelope \(F+PF\). The sequential process of the theorem at time \(t\) is the first \(\lfloor nt\rfloor\) centered observations divided by \(\sqrt n\), exactly the process used here. At times \(s,t\) there are \(\lfloor n\min(s,t)\rfloor\) common summands. The others contribute zero covariance by independence. Dividing the common count by \(n\) and taking the limit gives \((s\wedge t)(Pfg-PfPg)\), identifying the Gaussian law furnished by the theorem. A Donsker assumption by itself need not supply an entropy integral, so a product-class entropy proof would require extra hypotheses.
 \end{proof}
 
 ### Tying down the time coordinate
@@ -141,6 +140,32 @@ For time series, the covariance kernel changes to the long-run covariance
 \operatorname{Cov}\{f(X_0),g(X_k)\},
 \]
 and independence-based symmetrization is no longer valid without modification. Mixing, martingale, physical-dependence, or block-bootstrap methods must establish the functional central limit theorem. Online monitoring also extends the time range beyond one and requires a boundary function chosen to control repeated false alarms.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For a coordinate with variance four, sequential values at times 0.25 and 0.75 have limiting covariance \(4\min(0.25,0.75)=1\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What is the tied-down covariance?
+
+\begin{hint}
+Subtract \(t\) times the endpoint.
+\end{hint}
+
+\begin{solution}
+Expansion gives \(4(\min(s,t)-st)\). At these times it equals \(4(0.25-0.1875)=0.25\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §2.12 on sequential empirical processes.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

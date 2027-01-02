@@ -20,6 +20,13 @@ Each of the 91 original chapters now includes a worked application, a separate t
 
 The build, source and language checks passed. Existing section and statement identifiers were compared against the pre-revision build. The five explicitly imported proof dependencies across these three subjects remain visible in the ledgers. All other arguments still require independent mathematical review before certification.
 
+### Empirical processes and decision problems
+
+The two background sequences now have practice material across all 61 chapters. The proof pass covered the open outline and missing-argument cues. Some results rely on an identified external theorem. Read the assumptions there before extending an argument to a different class or law.
+
+- Empirical Processes. Chapter 8 takes the entropy supremum before integration. Chapter 10 covers CDF levels even across atoms. Chapter 14 adjusts the lower integration endpoint in a truncated chain. Chapter 15 requires a strict growth gap for the geometric shell sum. Chapter 17 adds a counterexample to the claimed drift under only an L1 remainder. Chapters 24–28 strengthen the implicit-map and argmax hypotheses, restore the two additive penalties in the lasso inequality and derive the nuisance product condition.
+- Statistical Decision Theory. Chapters 7–12 cover zero patterns, compactness for finite actions, risk transfer and the distinction between finite restrictions and uniform simulation. Chapters 15–17 relate the Gaussian shift to the complete LAN and convolution arguments. Chapters 20, 23, 27 and 30–33 separate pilot conditioning, uniform integrability, bitwise loss, uniform testing, independent information times and approximate kernel attainment.
+
 ## Scope and decisions
 
 All 24 technical subjects were checked against their sources and rendered lessons. The 679 pages comprise 663 chapters, six topics, five appendices, two labs, two research pages and one reading guide. Math History is excluded. The internal assignment affects editorial expectations only. None of the four public categories or subject placements changed.

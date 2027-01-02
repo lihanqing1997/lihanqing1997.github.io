@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Translate local coordinates and information together.
+{: .note-learning-goal}
+
 Local asymptotic normality is a quadratic approximation of the entire likelihood-ratio process on the root-\(n\) parameter scale. It identifies a Gaussian shift limit and thereby determines local testing power, minimax risk, and the form of regular estimator limits.
 
 ### The LAN property
@@ -94,32 +97,8 @@ where
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Put
-\[
-s_{n,h}(x)
-=
-\sqrt{\frac{p_{\theta_0+h/\sqrt n}(x)}
-{p_{\theta_0}(x)}}-1.
-\]
-DQM gives
-\[
-s_{n,h}
-=
-\frac1{2\sqrt n}h^\top\dot\ell_{\theta_0}
-+r_{n,h},
-\qquad
-P_{\theta_0}r_{n,h}^2=o(n^{-1}).
-\]
-Since \(\log(p_{\theta_0+h/\sqrt n}/p_{\theta_0})
-=2\log(1+s_{n,h})\), use
-\[
-2\log(1+s)=2s-s^2+O(|s|^3)
-\]
-after truncating rare large \(s\). Summing linear terms yields
-\(h^\top\Delta_n\). The normalization
-\(P_{\theta_0}(1+s_{n,h})^2=1\) determines the mean correction, and the sum of quadratic terms converges to
-\(-\frac12h^\top I_{\theta_0}h\). DQM controls the accumulated remainders. The multivariate central limit theorem gives the central-sequence limit. \(\square\)
+\begin{proof}
+Use the [square-root likelihood proof](/notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/#theorem-dqm-implies-lan) with increment \(h/\sqrt n\). The one-observation remainder has squared integral \(o(1/n)\) by DQM, so the sum of its squared errors vanishes in probability by Markov. The linked argument uses normalization to center the linear term and controls the logarithmic remainder. It yields the displayed expansion. The multivariate CLT for the i.i.d. mean-zero square-integrable scores gives the normal limit. Interpret the ratio as the density ratio on the null support if local domination is absent. DQM makes the one-observation mass off that support \(o(1/n)\), so the probability of seeing any such point is \(o(1)\) by a union bound.
 \end{proof}
 
 ### Weak convergence to the Gaussian shift
@@ -157,17 +136,25 @@ Under
 \]
 \end{corollary}
 
+\begin{proof}
+Under the base law the score and log likelihood ratio converge jointly to \((Z,h^\top Z-h^\top Ih/2)\) with \(Z\sim N(0,I)\). The exponential of the second component has mean one by the Gaussian moment generating function. The third lemma therefore tilts the law of \(Z\) by that exponential. Multiplication of the normal density and completion of the square gives mean \(Ih\) and unchanged covariance \(I\).
+\end{proof}
+
 This follows from Le Cam's third lemma. Local alternatives change the mean of the score but not its covariance to first order.
 
 ### Reparameterization
 
 \begin{proposition}\label{proposition-reparameterization}
-If \(\eta=\phi(\theta)\) is differentiable at \(\theta_0\) with nonsingular Jacobian
+If \(\eta=\phi(\theta)\) is continuously differentiable near \(\theta_0\) with nonsingular Jacobian
 \(J=\partial\phi(\theta_0)/\partial\theta^\top\), then the information in \(\eta\)-coordinates is
 \[
 I_\eta=J^{-\top}I_\theta J^{-1}.
 \]
 \end{proposition}
+
+\begin{proof}
+Assume a differentiable local inverse, as supplied for a continuously differentiable map with nonsingular Jacobian. A displacement \(u\) in the new coordinates corresponds to \(J^{-1}u\) to first order. The new score is \(J^{-\top}\dot\ell_\theta\) by the chain rule, so its second moment matrix is \(J^{-\top}I_\theta J^{-1}\). For a LAN formulation use the expansion along convergent local directions to absorb the inverse map's little-oh term.
+\end{proof}
 
 The quadratic form is invariant:
 \[
@@ -190,6 +177,32 @@ Pointwise LAN holds for each fixed \(h\). Many estimator and minimax arguments n
 \to_p0.
 \]
 Local asymptotic quadraticity allows a random or parameter-dependent information matrix and is useful beyond exactly Gaussian limits. Uniformity must be proved; it does not follow from pointwise LAN alone.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If \(\eta=2\theta\), a unit displacement in \(\eta\) moves \(\theta\) by one half. Information 12 in \(\theta\) becomes \(12/4=3\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Verify preservation of the quadratic LAN term at \(\theta\)-shift \(h=2\).
+
+\begin{hint}
+Transform the displacement too.
+\end{hint}
+
+\begin{solution}
+The new displacement is 4. Both quadratic costs equal \(12(2^2)/2=3(4^2)/2=24\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 7 on local asymptotic normality.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 31
 ---
 {% capture lesson %}
 
+**Learning goal.** Detect an unbounded mixture likelihood.
+{: .note-learning-goal}
+
 Maximum likelihood is efficient when consistency, local quadratic curvature, and identifiability all hold. Maximization itself supplies none of these properties. Support changes, unbounded likelihoods, boundaries, mixtures, incidental parameters, and misspecification each break a different step of the regular proof.
 
 ### Approximate maximizers
@@ -137,7 +140,7 @@ The model is not DQM because the support changes with \(\theta\), so root-\(n\) 
 ### Misspecified likelihood
 
 \begin{theorem}\label{theorem-misspecified-likelihood}
-Under regular misspecification, the MLE converges to the KL projection \(\theta^\dagger\) and
+Assume i.i.d. data, a uniformly convergent average log likelihood with unique separated interior population maximum, a finite KL criterion, a vanishing scaled score at the fit, a centered finite-variance score at the population maximum, and locally uniform convergence of the negative average Hessian to a continuous limit nonsingular there. Then the MLE converges to the KL projection \(\theta^\dagger\) and
 \[
 \sqrt n(\hat\theta_n-\theta^\dagger)
 \rightsquigarrow
@@ -151,11 +154,41 @@ B=P(\dot\ell_{\theta^\dagger}\dot\ell_{\theta^\dagger}^\top).
 \]
 \end{theorem}
 
+\begin{proof}
+The expected log likelihood differs from negative KL by a parameter-independent constant. Outside any fixed neighborhood separation gives a positive population gap. A uniform error smaller than one third of this gap forces the maximizer inside the neighborhood. Consistency follows. Integrate the negative average Hessian along the segment between the projection and the fit. By consistency and uniform convergence this integrated matrix tends in probability to \(A\). Multiplying the scaled estimation error by it yields the scaled score at the projection minus the negligible fitted score. The former converges to \(N(0,B)\) by the multivariate CLT. Invert and apply Slutsky.
+\end{proof}
+
 Under correct specification \(A=B=I\); under misspecification they differ. The inverse observed Hessian alone estimates \(A^{-1}\), not the sandwich covariance.
 
 ### Decision-theoretic diagnosis
 
 Before invoking “MLE efficiency,” verify existence, identification, consistency, the correct local rate, likelihood-ratio convergence, nuisance dimension, and the loss under which optimality is claimed. The experiment determines the asymptotics; maximization is only a construction within it.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With distinct observations, fix a positive normal background density and add a component of weight 0.1 centered at the first observation with standard deviation \(s\). The first density exceeds \(0.1/(s\sqrt{2\pi})\) and all others stay bounded below by 0.9 times the background.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does a common positive lower bound on component standard deviations prevent this divergence?
+
+\begin{hint}
+Bound every component density.
+\end{hint}
+
+\begin{solution}
+With standard deviations at least \(a>0\), each normal density is at most \(1/(a\sqrt{2\pi})\). A convex mixture satisfies the same bound. The sample likelihood is bounded by its \(n\)th power, though existence still needs justification.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 5 on M-estimation and consistency.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

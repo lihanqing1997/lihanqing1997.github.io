@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare pointwise and simultaneous bootstrap sampling.
+{: .note-learning-goal}
+
 The nonparametric bootstrap treats the empirical law \(P_n\) as a surrogate population. Process-level bootstrap consistency asks whether sampling from \(P_n\) reproduces, conditionally on the data, the same uniform fluctuation that sampling from \(P\) produces.
 
 ### Multinomial representation
@@ -74,8 +77,12 @@ E_*h(\mathbb G_n^*)-Eh(\mathbb G_P)
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Conditional finite-dimensional convergence follows from the multinomial central limit theorem and the empirical covariance convergence. For tightness, Poissonization or exchangeable-weight inequalities compare the bootstrap process with a multiplier process. The Donsker entropy or asymptotic-equicontinuity bounds remain valid after replacing \(P\) by \(P_n\), while multinomial weight tails satisfy the required moment conditions. Conditional asymptotic equicontinuity and the finite-dimensional limit yield the result. \(\square\)
+\begin{proof}[Application of the empirical bootstrap theorem.]
+Invoke the empirical bootstrap theorem of van der Vaart and Wellner (1996), Theorem 3.6.1, for its conditional process convergence. Its bootstrap uses \(n\) independent draws from \(P_n\) conditional on the original i.i.d. sample and a measurable Donsker class. To verify the weighting convention, let \(I_j\) be the independent uniform indices. The number \(N_i\) of indices equal to \(i\) gives
+\[
+n^{-1/2}\sum_j(f(X_{I_j})-P_nf)=n^{-1/2}\sum_i(N_i-1)f(X_i).
+\]
+The counts have the multinomial law by independence of the indices. Thus the theorem applies to the exact process here. Its conditional bounded-Lipschitz conclusion is the displayed supremum. The tightness part of the imported theorem is essential. Convergence of the covariance for each fixed pair alone would not imply this result.
 \end{proof}
 
 The theorem is process-valued: one resample simultaneously approximates the joint law of every coordinate in \(\mathcal F\). This is what makes it suitable for suprema, bands, and other non-scalar functionals.
@@ -158,7 +165,37 @@ with continuous strictly increasing limit distribution at its \((1-\alpha)\)-qua
 \(P(T_n\leq c_{n,1-\alpha}^*)\to1-\alpha\).
 \end{proposition}
 
+\begin{proof}
+Write \(c=c_{1-\alpha}\) and \(p=1-\alpha\). For every sufficiently small \(\delta>0\) the limiting CDF takes values strictly below and above \(p\) at \(c-\delta,c+\delta\). Uniform conditional CDF convergence preserves the two strict inequalities with probability tending to one. The conditional quantile then lies between the endpoints. Thus it converges in probability to \(c\). The rejection inequality can be written \(T_n-c_{n,1-\alpha}^*\le0\). By Slutsky the difference converges in law to \(T-c\), which has no atom at zero. Its probability of being nonpositive is \(p\). No independence between the observed statistic and its estimated critical value is needed.
+\end{proof}
+
 For process statistics such as \(\|\mathbb G_n\|_{\mathcal F}\), continuity of the supremum map is automatic in the supremum norm, but continuity of the limit distribution at the selected quantile must still be checked.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On the sample \((0,1)\) the mean of a size-two bootstrap resample takes values \(0,1/2,1\) with probabilities \(1/4,1/2,1/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What is its conditional covariance with the resampled proportion of zeros?
+
+\begin{hint}
+Use their exact sum.
+\end{hint}
+
+\begin{solution}
+The proportion is one minus the mean. Their covariance is minus the mean's variance, equal to \(-[(1/4)+(1/2)(1/4)-1/4]=-1/8\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §3.6 on the empirical bootstrap.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

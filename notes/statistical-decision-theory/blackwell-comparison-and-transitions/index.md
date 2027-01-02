@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Compose noisy observation channels.
+{: .note-learning-goal}
+
 The Blackwell order defines “more informative” operationally. An experiment dominates another when randomized post-processing can reproduce the latter under every parameter value. Equivalently, every finite decision problem can be solved at least as well with the dominating experiment.
 
 ### Markov transitions and composition
@@ -40,6 +43,10 @@ is a Markov transition and
 (PK)L=P(KL).
 \]
 \end{proposition}
+
+\begin{proof}
+For fixed \(C\) the integrand is bounded measurable. Approximate it from below by simple functions and integrate against \(K(x,\cdot)\) to obtain a measurable function of \(x\). For fixed \(x\) the total mass is one and countable additivity follows by monotone convergence on disjoint unions. Finally integrating \(L(y,C)\) against \(PK\) equals iterated integration against \(K\) then \(P\), first for simple functions and then by monotone convergence. This gives associativity on every \(C\).
+\end{proof}
 
 Composition formalizes a simulation pipeline. Deterministic statistics, adding independent noise, rounding, censoring, coarsening, and randomized privacy mechanisms are all Markov transitions.
 
@@ -127,6 +134,10 @@ D_f(Q_\theta\|Q_{\theta'})
 In particular, total variation cannot increase and Hellinger affinity cannot decrease under garbling.
 \end{corollary}
 
+\begin{proof}
+Let \(M=P_\theta+P_{\theta'}\) and write \(p,q\) for the input densities relative to \(M\). Under the joint law \(M(\mathrm dx)K(x,\mathrm dy)/2\), the output densities relative to \(MK\) are \(E(p\mid Y)\) and \(E(q\mid Y)\) by testing against output indicators. The perspective \(G(u,v)=v f(u/v)\) is convex with the lower semicontinuous boundary convention. Indeed for positive denominators apply convexity of \(f\) with weights proportional to the two weighted denominators, then take boundary limits. Conditional Jensen and integration therefore contract the divergence. Use \(f(t)=|t-1|/2\) for total variation and \(f(t)=(\sqrt t-1)^2\) for squared Hellinger distance. Since the latter equals twice one minus twice the affinity, affinity increases.
+\end{proof}
+
 Pairwise divergence inequalities are necessary but generally not sufficient for the Blackwell order. A single kernel must simulate all parameter distributions simultaneously; pairwise summaries can lose the compatibility information across \(\Theta\).
 
 ### Equivalence of experiments
@@ -136,6 +147,32 @@ Experiments are Blackwell equivalent if each dominates the other. This is equali
 \end{definition}
 
 The Blackwell order is therefore a preorder on raw experiments and a partial order on equivalence classes. Sufficiency gives a central example: the full data and a sufficient statistic are equivalent experiments.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A binary signal flipped independently with probabilities 0.1 and 0.2 at successive stages has net error \(0.1(0.8)+0.9(0.2)=0.26\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can a further independent flip of probability \(q\) restore error 0.1?
+
+\begin{hint}
+Compute the new probability of an odd flip count.
+\end{hint}
+
+\begin{solution}
+The error becomes \(0.26(1-q)+0.74q=0.26+0.48q\), never below 0.26 for valid \(q\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Blackwell (1953), *Equivalent Comparisons of Experiments*. Compare exact randomization with approximation in total variation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

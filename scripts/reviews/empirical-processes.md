@@ -30,39 +30,43 @@ Main sections 6 · Labeled worked examples 1 · Exercises 2.
 
 ## [outer-probability-and-measurability](../../notes/empirical-processes/outer-probability-and-measurability/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L45](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L45)
-- [proof L60](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L60)
-- [proposition L64](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L64)
-- [proof L71](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L71) — compact
-- [proposition L94](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L94)
-- [proof L101](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L101)
-- [proposition L137](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L137)
-- [proof L146](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L146)
+- [proposition L48](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L48)
+- [proof L63](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L63)
+- [proposition L67](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L67)
+- [proof L74](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L74) — compact
+- [proposition L97](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L97)
+- [proof L104](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L104)
+- [proposition L140](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L140)
+- [proof L149](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L149)
+- [solution L193](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L193)
 
 ## [weak-convergence-in-metric-spaces](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L30](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L30)
-- [proof L45](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L45) — exchange (“dominated convergence”)
-- [theorem L75](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L75) — trace
-- [theorem L92](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L92)
-- [proof L99](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L99)
-- [theorem L117](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L117)
-- [proof L131](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L131) — outline
-- [corollary L135](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L135) — trace
+- [theorem L33](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L33)
+- [proof L48](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L48) — exchange (“dominated convergence”)
+- [theorem L78](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L78)
+- [proof L82](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L82)
+- [theorem L99](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L99)
+- [proof L106](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L106)
+- [theorem L124](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L124)
+- [proof L138](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L138)
+- [corollary L144](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L144)
+- [proof L156](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L156) — exchange (“interchange”)
+- [solution L188](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L188) — compact
 
 ## [bounded-function-spaces](../../notes/empirical-processes/bounded-function-spaces/index.md) · chapter
 
-Editorial checks — review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 2.
+Main sections 7 · Labeled worked examples 1 · Exercises 2.
 
 - [proposition L30](../../notes/empirical-processes/bounded-function-spaces/index.md#L30)
 - [proof L34](../../notes/empirical-processes/bounded-function-spaces/index.md#L34)
@@ -76,356 +80,425 @@ Main sections 7 · Labeled worked examples 0 · Exercises 2.
 - [proof L134](../../notes/empirical-processes/bounded-function-spaces/index.md#L134)
 - [theorem L142](../../notes/empirical-processes/bounded-function-spaces/index.md#L142)
 - [proof L154](../../notes/empirical-processes/bounded-function-spaces/index.md#L154) — exchange (“interchanging”)
-- [solution L189](../../notes/empirical-processes/bounded-function-spaces/index.md#L189)
-- [solution L200](../../notes/empirical-processes/bounded-function-spaces/index.md#L200)
+- [solution L193](../../notes/empirical-processes/bounded-function-spaces/index.md#L193)
+- [solution L204](../../notes/empirical-processes/bounded-function-spaces/index.md#L204)
 
 ## [empirical-measures-and-processes](../../notes/empirical-processes/empirical-measures-and-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L38](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L38)
-- [proof L50](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L50)
-- [corollary L62](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L62) — trace
-- [theorem L76](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L76)
-- [proof L88](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L88)
-- [proposition L103](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L103)
-- [proof L111](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L111)
-- [theorem L117](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L117)
-- [proof L132](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L132)
-- [corollary L147](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L147) — trace
+- [proposition L41](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L41)
+- [proof L53](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L53)
+- [corollary L65](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L65)
+- [proof L77](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L77)
+- [theorem L83](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L83)
+- [proof L95](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L95)
+- [proposition L110](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L110)
+- [proof L118](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L118)
+- [theorem L124](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L124)
+- [proof L139](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L139)
+- [corollary L154](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L154)
+- [proof L162](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L162)
+- [solution L210](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L210) — compact
 
 ## [empirical-distribution-functions](../../notes/empirical-processes/empirical-distribution-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L31](../../notes/empirical-processes/empirical-distribution-functions/index.md#L31)
-- [proof L42](../../notes/empirical-processes/empirical-distribution-functions/index.md#L42)
-- [theorem L56](../../notes/empirical-processes/empirical-distribution-functions/index.md#L56)
-- [proof L66](../../notes/empirical-processes/empirical-distribution-functions/index.md#L66)
-- [theorem L90](../../notes/empirical-processes/empirical-distribution-functions/index.md#L90) — trace
-- [proposition L115](../../notes/empirical-processes/empirical-distribution-functions/index.md#L115)
-- [proof L126](../../notes/empirical-processes/empirical-distribution-functions/index.md#L126) — shortcut (“immediate”)
-- [theorem L139](../../notes/empirical-processes/empirical-distribution-functions/index.md#L139)
-- [proof L152](../../notes/empirical-processes/empirical-distribution-functions/index.md#L152) — outline
-- [proposition L162](../../notes/empirical-processes/empirical-distribution-functions/index.md#L162)
-- [proof L172](../../notes/empirical-processes/empirical-distribution-functions/index.md#L172)
-- [corollary L189](../../notes/empirical-processes/empirical-distribution-functions/index.md#L189)
-- [proof L202](../../notes/empirical-processes/empirical-distribution-functions/index.md#L202)
+- [proposition L34](../../notes/empirical-processes/empirical-distribution-functions/index.md#L34)
+- [proof L45](../../notes/empirical-processes/empirical-distribution-functions/index.md#L45)
+- [theorem L59](../../notes/empirical-processes/empirical-distribution-functions/index.md#L59)
+- [proof L69](../../notes/empirical-processes/empirical-distribution-functions/index.md#L69)
+- [theorem L93](../../notes/empirical-processes/empirical-distribution-functions/index.md#L93) — external
+- [proposition L120](../../notes/empirical-processes/empirical-distribution-functions/index.md#L120)
+- [proof L131](../../notes/empirical-processes/empirical-distribution-functions/index.md#L131) — shortcut (“immediate”)
+- [theorem L144](../../notes/empirical-processes/empirical-distribution-functions/index.md#L144)
+- [proof L157](../../notes/empirical-processes/empirical-distribution-functions/index.md#L157)
+- [proposition L163](../../notes/empirical-processes/empirical-distribution-functions/index.md#L163)
+- [proof L173](../../notes/empirical-processes/empirical-distribution-functions/index.md#L173)
+- [corollary L190](../../notes/empirical-processes/empirical-distribution-functions/index.md#L190)
+- [proof L203](../../notes/empirical-processes/empirical-distribution-functions/index.md#L203)
+- [solution L231](../../notes/empirical-processes/empirical-distribution-functions/index.md#L231) — compact
 
 ## [empirical-measures-and-gc](../../notes/empirical-processes/empirical-measures-and-gc/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [lemma L56](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L56)
-- [proof L72](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L72) — shortcut (“similarly”)
-- [theorem L94](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L94)
-- [proof L103](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L103)
-- [theorem L113](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L113)
-- [proof L128](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L128)
-- [proposition L146](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L146)
-- [proof L155](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L155)
-- [theorem L177](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L177)
-- [proof L196](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L196)
+- [lemma L59](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L59)
+- [proof L75](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L75) — shortcut (“similarly”)
+- [theorem L97](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L97)
+- [proof L106](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L106)
+- [theorem L116](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L116)
+- [proof L131](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L131)
+- [proposition L149](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L149)
+- [proof L158](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L158)
+- [theorem L180](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L180)
+- [proof L199](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L199)
+- [solution L227](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L227) — compact
 
 ## [donsker-and-gaussian-limits](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L55](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L55)
-- [proof L64](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L64)
-- [theorem L78](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L78)
-- [proof L90](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L90)
-- [theorem L107](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L107)
-- [proof L123](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L123) — outline
-- [theorem L148](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L148) — trace
-- [proposition L182](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L182)
-- [proof L191](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L191)
-- [corollary L205](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L205) — trace
+- [proposition L58](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L58)
+- [proof L67](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L67)
+- [theorem L81](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L81)
+- [proof L93](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L93)
+- [theorem L110](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L110)
+- [proof L126](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L126) — scope
+- [theorem L141](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L141) — external
+- [proposition L177](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L177)
+- [proof L186](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L186)
+- [corollary L200](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L200)
+- [proof L210](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L210)
+- [solution L244](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L244)
 
 ## [stochastic-equicontinuity-and-applications](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L40](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L40)
-- [proof L48](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L48)
-- [lemma L60](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L60)
-- [proof L68](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L68)
-- [lemma L89](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L89)
-- [proof L100](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L100)
-- [corollary L112](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L112) — trace
-- [theorem L140](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L140)
-- [proof L158](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L158)
-- [proposition L182](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L182) — trace
+- [theorem L43](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L43)
+- [proof L51](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L51)
+- [lemma L63](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L63)
+- [proof L71](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L71)
+- [lemma L92](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L92)
+- [proof L103](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L103)
+- [corollary L115](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L115)
+- [proof L128](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L128)
+- [theorem L147](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L147)
+- [proof L165](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L165)
+- [proposition L189](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L189)
+- [proof L201](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L201)
+- [solution L256](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L256) — compact
 
 ## [covering-and-bracketing-numbers](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L27](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L27)
-- [proof L35](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L35)
-- [proposition L54](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L54)
-- [proof L63](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L63)
-- [lemma L91](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L91)
-- [proof L100](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L100) — shortcut (“immediate”)
-- [proof L121](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L121) — scope
+- [proposition L30](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L30)
+- [proof L38](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L38)
+- [proposition L57](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L57)
+- [proof L66](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L66)
+- [lemma L94](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L94)
+- [proof L103](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L103) — shortcut (“immediate”)
+- [proof L124](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L124) — scope
+- [solution L184](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L184) — compact
 
 ## [symmetrization-and-rademacher-processes](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L30](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L30)
-- [proof L43](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L43)
-- [proposition L71](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L71)
-- [proof L83](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L83)
-- [lemma L99](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L99)
-- [proof L108](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L108)
-- [corollary L124](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L124) — trace
-- [theorem L143](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L143) — trace
-- [corollary L174](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L174) — trace
+- [theorem L33](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L33)
+- [proof L46](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L46)
+- [proposition L74](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L74)
+- [proof L86](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L86)
+- [lemma L102](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L102)
+- [proof L111](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L111)
+- [corollary L127](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L127)
+- [proof L142](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L142)
+- [theorem L150](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L150)
+- [proof L165](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L165) — exchange (“Interchanging”)
+- [corollary L190](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L190)
+- [proof L198](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L198)
+- [solution L239](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L239) — compact
 
 ## [vc-classes](../../notes/empirical-processes/vc-classes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L37](../../notes/empirical-processes/vc-classes/index.md#L37)
-- [proof L49](../../notes/empirical-processes/vc-classes/index.md#L49)
-- [theorem L68](../../notes/empirical-processes/vc-classes/index.md#L68) — trace
-- [corollary L83](../../notes/empirical-processes/vc-classes/index.md#L83) — trace
-- [theorem L102](../../notes/empirical-processes/vc-classes/index.md#L102) — trace
-- [proposition L117](../../notes/empirical-processes/vc-classes/index.md#L117) — trace
-- [proposition L136](../../notes/empirical-processes/vc-classes/index.md#L136) — trace
+- [theorem L40](../../notes/empirical-processes/vc-classes/index.md#L40)
+- [proof L52](../../notes/empirical-processes/vc-classes/index.md#L52)
+- [theorem L71](../../notes/empirical-processes/vc-classes/index.md#L71)
+- [proof L84](../../notes/empirical-processes/vc-classes/index.md#L84)
+- [corollary L92](../../notes/empirical-processes/vc-classes/index.md#L92)
+- [proof L99](../../notes/empirical-processes/vc-classes/index.md#L99)
+- [theorem L115](../../notes/empirical-processes/vc-classes/index.md#L115)
+- [proof L128](../../notes/empirical-processes/vc-classes/index.md#L128)
+- [proposition L138](../../notes/empirical-processes/vc-classes/index.md#L138)
+- [proof L147](../../notes/empirical-processes/vc-classes/index.md#L147)
+- [proposition L169](../../notes/empirical-processes/vc-classes/index.md#L169)
+- [proof L179](../../notes/empirical-processes/vc-classes/index.md#L179)
+- [solution L201](../../notes/empirical-processes/vc-classes/index.md#L201) — shortcut (“omitted”)
 
 ## [entropy-of-smooth-classes](../../notes/empirical-processes/entropy-of-smooth-classes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L18](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L18)
-- [proof L34](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L34)
-- [theorem L65](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L65)
-- [proof L76](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L76) — outline
-- [corollary L81](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L81) — trace
-- [theorem L97](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L97) — trace
-- [theorem L110](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L110) — trace
+- [proposition L21](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L21)
+- [proof L37](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L37)
+- [theorem L68](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L68)
+- [proof L79](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L79)
+- [corollary L85](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L85)
+- [proof L97](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L97)
+- [theorem L105](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L105)
+- [proof L114](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L114)
+- [theorem L129](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L129) — external
+- [solution L193](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L193)
 
 ## [chaining-and-gaussian-comparison](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L35](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L35)
-- [proof L46](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L46)
-- [corollary L72](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L72) — trace
-- [proposition L85](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L85) — trace
-- [theorem L100](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L100) — trace
-- [theorem L114](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L114)
-- [proof L126](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L126) — outline
-- [theorem L161](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L161) — trace
+- [theorem L38](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L38)
+- [proof L49](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L49)
+- [corollary L75](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L75)
+- [proof L84](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L84)
+- [proposition L92](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L92)
+- [proof L102](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L102)
+- [theorem L110](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L110)
+- [proof L120](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L120)
+- [theorem L128](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L128)
+- [proof L140](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L140) — exchange (“monotone convergence”)
+- [theorem L177](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L177) — external
+- [solution L205](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L205) — compact
 
 ## [entropy-and-maximal-inequalities](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L30](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L30)
-- [proof L39](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L39)
-- [corollary L55](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L55) — trace
-- [theorem L77](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L77) — trace
-- [theorem L112](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L112) — trace
-- [lemma L130](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L130) — trace
-- [proposition L154](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L154)
-- [proof L173](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L173) — outline
+- [theorem L33](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L33)
+- [proof L42](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L42)
+- [corollary L58](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L58)
+- [proof L76](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L76)
+- [theorem L84](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L84)
+- [proof L103](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L103)
+- [theorem L129](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L129)
+- [proof L143](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L143) — scope
+- [lemma L151](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L151)
+- [proof L171](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L171)
+- [proposition L179](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L179)
+- [proof L198](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L198)
+- [solution L236](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L236) — compact
 
 ## [concentration-inequalities](../../notes/empirical-processes/concentration-inequalities/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L18](../../notes/empirical-processes/concentration-inequalities/index.md#L18)
-- [proof L28](../../notes/empirical-processes/concentration-inequalities/index.md#L28)
-- [theorem L56](../../notes/empirical-processes/concentration-inequalities/index.md#L56)
-- [proof L65](../../notes/empirical-processes/concentration-inequalities/index.md#L65) — outline
-- [corollary L76](../../notes/empirical-processes/concentration-inequalities/index.md#L76) — trace
-- [theorem L92](../../notes/empirical-processes/concentration-inequalities/index.md#L92) — trace
-- [corollary L115](../../notes/empirical-processes/concentration-inequalities/index.md#L115) — trace
-- [proposition L143](../../notes/empirical-processes/concentration-inequalities/index.md#L143) — trace
+- [theorem L21](../../notes/empirical-processes/concentration-inequalities/index.md#L21)
+- [proof L31](../../notes/empirical-processes/concentration-inequalities/index.md#L31)
+- [theorem L59](../../notes/empirical-processes/concentration-inequalities/index.md#L59)
+- [proof L68](../../notes/empirical-processes/concentration-inequalities/index.md#L68)
+- [corollary L72](../../notes/empirical-processes/concentration-inequalities/index.md#L72)
+- [proof L84](../../notes/empirical-processes/concentration-inequalities/index.md#L84)
+- [theorem L92](../../notes/empirical-processes/concentration-inequalities/index.md#L92) — external
+- [corollary L117](../../notes/empirical-processes/concentration-inequalities/index.md#L117)
+- [proof L131](../../notes/empirical-processes/concentration-inequalities/index.md#L131) — exchange (“dominated convergence”)
+- [proposition L153](../../notes/empirical-processes/concentration-inequalities/index.md#L153)
+- [proof L166](../../notes/empirical-processes/concentration-inequalities/index.md#L166)
+- [solution L207](../../notes/empirical-processes/concentration-inequalities/index.md#L207) — compact
 
 ## [changing-classes](../../notes/empirical-processes/changing-classes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L42](../../notes/empirical-processes/changing-classes/index.md#L42)
-- [proof L64](../../notes/empirical-processes/changing-classes/index.md#L64)
-- [theorem L75](../../notes/empirical-processes/changing-classes/index.md#L75)
-- [proof L94](../../notes/empirical-processes/changing-classes/index.md#L94)
-- [proposition L122](../../notes/empirical-processes/changing-classes/index.md#L122) — trace
-- [lemma L166](../../notes/empirical-processes/changing-classes/index.md#L166)
-- [proof L175](../../notes/empirical-processes/changing-classes/index.md#L175) — scope
-- [proposition L187](../../notes/empirical-processes/changing-classes/index.md#L187) — trace
+- [theorem L45](../../notes/empirical-processes/changing-classes/index.md#L45)
+- [proof L67](../../notes/empirical-processes/changing-classes/index.md#L67)
+- [theorem L78](../../notes/empirical-processes/changing-classes/index.md#L78)
+- [proof L97](../../notes/empirical-processes/changing-classes/index.md#L97)
+- [proposition L125](../../notes/empirical-processes/changing-classes/index.md#L125)
+- [proof L152](../../notes/empirical-processes/changing-classes/index.md#L152)
+- [lemma L173](../../notes/empirical-processes/changing-classes/index.md#L173)
+- [proof L182](../../notes/empirical-processes/changing-classes/index.md#L182) — scope
+- [proposition L194](../../notes/empirical-processes/changing-classes/index.md#L194)
+- [proof L217](../../notes/empirical-processes/changing-classes/index.md#L217)
+- [solution L245](../../notes/empirical-processes/changing-classes/index.md#L245) — compact
 
 ## [multiplier-empirical-processes](../../notes/empirical-processes/multiplier-empirical-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L52](../../notes/empirical-processes/multiplier-empirical-processes/index.md#L52)
-- [proof L65](../../notes/empirical-processes/multiplier-empirical-processes/index.md#L65) — outline
-- [proposition L93](../../notes/empirical-processes/multiplier-empirical-processes/index.md#L93) — trace
-- [theorem L137](../../notes/empirical-processes/multiplier-empirical-processes/index.md#L137) — trace
+- [theorem L55](../../notes/empirical-processes/multiplier-empirical-processes/index.md#L55)
+- [proof L68](../../notes/empirical-processes/multiplier-empirical-processes/index.md#L68) — scope
+- [proposition L95](../../notes/empirical-processes/multiplier-empirical-processes/index.md#L95)
+- [proof L116](../../notes/empirical-processes/multiplier-empirical-processes/index.md#L116)
+- [theorem L148](../../notes/empirical-processes/multiplier-empirical-processes/index.md#L148)
+- [proof L167](../../notes/empirical-processes/multiplier-empirical-processes/index.md#L167)
+- [solution L189](../../notes/empirical-processes/multiplier-empirical-processes/index.md#L189) — compact
 
 ## [bootstrap-empirical-processes](../../notes/empirical-processes/bootstrap-empirical-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L42](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L42)
-- [proof L51](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L51)
-- [theorem L62](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L62)
-- [proof L77](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L77) — outline
-- [theorem L101](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L101)
-- [proof L119](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L119)
-- [proposition L151](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L151) — trace
+- [proposition L45](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L45)
+- [proof L54](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L54)
+- [theorem L65](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L65)
+- [proof L80](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L80) — scope
+- [theorem L108](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L108)
+- [proof L126](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L126)
+- [proposition L158](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L158)
+- [proof L168](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L168)
+- [solution L190](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L190) — compact
 
 ## [sequential-empirical-processes](../../notes/empirical-processes/sequential-empirical-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L36](../../notes/empirical-processes/sequential-empirical-processes/index.md#L36)
-- [proof L44](../../notes/empirical-processes/sequential-empirical-processes/index.md#L44) — outline
-- [corollary L63](../../notes/empirical-processes/sequential-empirical-processes/index.md#L63)
-- [proof L77](../../notes/empirical-processes/sequential-empirical-processes/index.md#L77)
-- [proposition L95](../../notes/empirical-processes/sequential-empirical-processes/index.md#L95)
-- [proof L113](../../notes/empirical-processes/sequential-empirical-processes/index.md#L113) — scope
+- [theorem L39](../../notes/empirical-processes/sequential-empirical-processes/index.md#L39)
+- [proof L47](../../notes/empirical-processes/sequential-empirical-processes/index.md#L47) — scope
+- [corollary L62](../../notes/empirical-processes/sequential-empirical-processes/index.md#L62)
+- [proof L76](../../notes/empirical-processes/sequential-empirical-processes/index.md#L76)
+- [proposition L94](../../notes/empirical-processes/sequential-empirical-processes/index.md#L94)
+- [proof L112](../../notes/empirical-processes/sequential-empirical-processes/index.md#L112) — scope
+- [solution L160](../../notes/empirical-processes/sequential-empirical-processes/index.md#L160) — compact
 
 ## [two-sample-and-permutation-processes](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L35](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L35)
-- [proof L52](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L52)
-- [corollary L66](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L66) — trace
-- [proposition L93](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L93)
-- [proof L109](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L109)
-- [theorem L130](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L130) — trace
+- [theorem L38](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L38)
+- [proof L55](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L55)
+- [corollary L69](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L69)
+- [proof L77](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L77)
+- [proposition L100](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L100)
+- [proof L116](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L116)
+- [theorem L137](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L137)
+- [proof L146](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L146)
+- [solution L200](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L200) — compact
 
 ## [goodness-of-fit-statistics](../../notes/empirical-processes/goodness-of-fit-statistics/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L44](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L44)
-- [proof L53](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L53)
-- [proposition L65](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L65) — trace
-- [proposition L76](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L76)
-- [proof L85](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L85)
-- [theorem L107](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L107)
-- [proof L122](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L122)
-- [proposition L147](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L147) — trace
-- [theorem L159](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L159)
-- [proof L170](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L170)
-- [proposition L183](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L183) — trace
+- [theorem L47](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L47)
+- [proof L56](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L56)
+- [proposition L68](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L68)
+- [proof L77](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L77)
+- [proposition L85](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L85)
+- [proof L94](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L94)
+- [theorem L116](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L116)
+- [proof L131](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L131)
+- [proposition L156](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L156)
+- [proof L164](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L164)
+- [theorem L172](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L172)
+- [proof L183](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L183)
+- [proposition L196](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L196)
+- [proof L214](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L214)
+- [solution L236](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L236) — compact
 
 ## [functional-delta-method](../../notes/empirical-processes/functional-delta-method/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L37](../../notes/empirical-processes/functional-delta-method/index.md#L37)
-- [proof L56](../../notes/empirical-processes/functional-delta-method/index.md#L56)
-- [proposition L67](../../notes/empirical-processes/functional-delta-method/index.md#L67) — trace
-- [theorem L106](../../notes/empirical-processes/functional-delta-method/index.md#L106)
-- [proof L118](../../notes/empirical-processes/functional-delta-method/index.md#L118)
-- [corollary L133](../../notes/empirical-processes/functional-delta-method/index.md#L133) — trace
+- [theorem L40](../../notes/empirical-processes/functional-delta-method/index.md#L40)
+- [proof L59](../../notes/empirical-processes/functional-delta-method/index.md#L59)
+- [proposition L70](../../notes/empirical-processes/functional-delta-method/index.md#L70)
+- [proof L79](../../notes/empirical-processes/functional-delta-method/index.md#L79)
+- [theorem L113](../../notes/empirical-processes/functional-delta-method/index.md#L113)
+- [proof L125](../../notes/empirical-processes/functional-delta-method/index.md#L125)
+- [corollary L140](../../notes/empirical-processes/functional-delta-method/index.md#L140)
+- [proof L152](../../notes/empirical-processes/functional-delta-method/index.md#L152)
+- [solution L213](../../notes/empirical-processes/functional-delta-method/index.md#L213) — compact
 
 ## [z-estimators](../../notes/empirical-processes/z-estimators/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L40](../../notes/empirical-processes/z-estimators/index.md#L40)
-- [proof L50](../../notes/empirical-processes/z-estimators/index.md#L50)
-- [theorem L66](../../notes/empirical-processes/z-estimators/index.md#L66)
-- [proof L81](../../notes/empirical-processes/z-estimators/index.md#L81)
-- [theorem L158](../../notes/empirical-processes/z-estimators/index.md#L158) — trace
+- [theorem L43](../../notes/empirical-processes/z-estimators/index.md#L43)
+- [proof L53](../../notes/empirical-processes/z-estimators/index.md#L53)
+- [theorem L69](../../notes/empirical-processes/z-estimators/index.md#L69)
+- [proof L84](../../notes/empirical-processes/z-estimators/index.md#L84)
+- [theorem L161](../../notes/empirical-processes/z-estimators/index.md#L161)
+- [proof L175](../../notes/empirical-processes/z-estimators/index.md#L175)
+- [solution L201](../../notes/empirical-processes/z-estimators/index.md#L201) — compact
 
 ## [m-estimators-consistency](../../notes/empirical-processes/m-estimators-consistency/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L36](../../notes/empirical-processes/m-estimators-consistency/index.md#L36)
-- [proof L46](../../notes/empirical-processes/m-estimators-consistency/index.md#L46)
-- [proposition L67](../../notes/empirical-processes/m-estimators-consistency/index.md#L67)
-- [proof L82](../../notes/empirical-processes/m-estimators-consistency/index.md#L82)
-- [proposition L102](../../notes/empirical-processes/m-estimators-consistency/index.md#L102) — trace
-- [proposition L164](../../notes/empirical-processes/m-estimators-consistency/index.md#L164) — trace
+- [theorem L39](../../notes/empirical-processes/m-estimators-consistency/index.md#L39)
+- [proof L49](../../notes/empirical-processes/m-estimators-consistency/index.md#L49)
+- [proposition L70](../../notes/empirical-processes/m-estimators-consistency/index.md#L70)
+- [proof L85](../../notes/empirical-processes/m-estimators-consistency/index.md#L85)
+- [proposition L105](../../notes/empirical-processes/m-estimators-consistency/index.md#L105)
+- [proof L115](../../notes/empirical-processes/m-estimators-consistency/index.md#L115)
+- [proposition L171](../../notes/empirical-processes/m-estimators-consistency/index.md#L171)
+- [proof L183](../../notes/empirical-processes/m-estimators-consistency/index.md#L183)
+- [solution L205](../../notes/empirical-processes/m-estimators-consistency/index.md#L205) — compact
 
 ## [rates-of-m-estimators](../../notes/empirical-processes/rates-of-m-estimators/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L34](../../notes/empirical-processes/rates-of-m-estimators/index.md#L34)
-- [proof L48](../../notes/empirical-processes/rates-of-m-estimators/index.md#L48)
-- [theorem L128](../../notes/empirical-processes/rates-of-m-estimators/index.md#L128) — trace
-- [proposition L163](../../notes/empirical-processes/rates-of-m-estimators/index.md#L163) — trace
+- [theorem L37](../../notes/empirical-processes/rates-of-m-estimators/index.md#L37)
+- [proof L51](../../notes/empirical-processes/rates-of-m-estimators/index.md#L51)
+- [theorem L131](../../notes/empirical-processes/rates-of-m-estimators/index.md#L131)
+- [proof L147](../../notes/empirical-processes/rates-of-m-estimators/index.md#L147)
+- [proposition L174](../../notes/empirical-processes/rates-of-m-estimators/index.md#L174)
+- [proof L193](../../notes/empirical-processes/rates-of-m-estimators/index.md#L193)
+- [solution L215](../../notes/empirical-processes/rates-of-m-estimators/index.md#L215) — compact
 
 ## [sieve-and-penalized-estimators](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L32](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L32) — trace
-- [theorem L47](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L47)
-- [proof L68](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L68) — outline
-- [theorem L91](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L91)
-- [proof L109](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L109)
-- [proposition L124](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L124) — trace
+- [proposition L35](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L35)
+- [proof L46](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L46)
+- [theorem L54](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L54)
+- [proof L75](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L75)
+- [theorem L99](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L99)
+- [proof L117](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L117)
+- [proposition L132](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L132)
+- [proof L151](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L151)
+- [solution L218](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L218) — compact
 
 ## [semiparametric-and-random-empirical-processes](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L46](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L46)
-- [proof L59](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L59)
-- [proposition L85](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L85)
-- [proof L94](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L94)
-- [lemma L114](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L114)
-- [proof L130](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L130)
-- [theorem L178](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L178) — trace
+- [theorem L49](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L49)
+- [proof L62](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L62)
+- [proposition L88](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L88)
+- [proof L97](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L97)
+- [lemma L117](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L117)
+- [proof L133](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L133)
+- [theorem L186](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L186)
+- [proof L209](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L209)
+- [solution L237](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L237) — compact

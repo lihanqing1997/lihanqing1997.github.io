@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct a simultaneous CDF band.
+{: .note-learning-goal}
+
 The one-dimensional empirical distribution function is the complete prototype of empirical-process theory. Monotonicity yields an elementary uniform law; indicator covariances yield a Brownian bridge; continuous functionals of that bridge produce classical goodness-of-fit limits.
 
 ### Distribution functions and their empirical versions
@@ -87,13 +90,15 @@ For fixed \(m\), the finitely many empirical probabilities converge almost surel
 
 ### Distribution-free exponential bound
 
-\begin{theorem}[Dvoretzky-Kiefer-Wolfowitz inequality]\label{theorem-dvoretzky-kiefer-wolfowitz-inequality}
+\begin{theorem}[External result. Dvoretzky-Kiefer-Wolfowitz inequality]\label{theorem-dvoretzky-kiefer-wolfowitz-inequality}
 For every \(n\), every distribution function \(F\), and every \(\varepsilon>0\),
 \[
 P\{\|F_n-F\|_\infty>\varepsilon\}
 \le2e^{-2n\varepsilon^2}.
 \]
 \end{theorem}
+
+**Imported result.** Massart (1990), *The tight constant in the Dvoretzky–Kiefer–Wolfowitz inequality*, pp. 1269–1283, two-sided inequality. The sharp boundary-crossing probability is imported here. The sample is independent and identically distributed. To see why the uniform result covers atoms too, generate observations by applying the quantile of \(F\) to independent uniforms. The supremum over thresholds of \(F\) only visits the subset \(F(\mathbb R)\) of uniform probability levels. Bounding it by the uniform supremum gives the displayed inequality. Setting its right side to \(\alpha\) gives the radius below.
 
 The constant two is sharp. The inequality yields the finite-sample confidence band
 \[
@@ -149,12 +154,8 @@ F(s\wedge t)-F(s)F(t).
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The multivariate central limit theorem gives finite-dimensional convergence with the displayed covariance. For tightness, reduce to the uniform empirical process by the generalized probability transform, then partition \([0,1]\) into small intervals. Binomial maximal bounds control oscillations of the empirical counts within each interval, while the bridge metric
-\[
-\rho(s,t)^2=|s-t|-(s-t)^2
-\]
-is small on short intervals. This proves asymptotic equicontinuity and hence process convergence.
+\begin{proof}
+Take independent uniform \(U_i\) and set \(X_i=F^{-1}(U_i)\) using the left quantile. Right continuity gives \(\{X_i\le t\}=\{U_i\le F(t)\}\) for \(0<U_i<1\), including at jumps. Hence the empirical process is the uniform empirical process composed with \(F\). The map \(z\mapsto z\circ F\) contracts the supremum norm. Apply the [uniform empirical bridge proof](/notes/probability-theory/donsker-theorem-brownian-bridge/#theorem-empirical-donsker-theorem) and the continuous mapping theorem. Substitution into the bridge covariance gives \(\min(F(s),F(t))-F(s)F(t)\), as required.
 \end{proof}
 
 ### Probability integral transform
@@ -210,6 +211,32 @@ Apply continuous mapping to the Donsker theorem.
 \end{proof}
 
 If parameters of \(F_\theta\) are estimated, the limit is the bridge minus a score projection and is no longer distribution-free. That composite-null correction is treated with goodness-of-fit and bootstrap processes later in the note.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+At \(n=200\) and confidence 0.95 the DKW half-width is \(\sqrt{\log(40)/400}\approx0.096\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How many observations guarantee width at most 0.1 before clipping?
+
+\begin{hint}
+The full width is twice the radius.
+\end{hint}
+
+\begin{solution}
+Requiring radius at most 0.05 gives \(n\ge\log(40)/(2\cdot0.05^2)\approx737.78\). Round up to 738.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §2.1 on the empirical distribution function and its Gaussian limit.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

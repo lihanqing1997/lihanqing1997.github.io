@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Recover a decision value from a likelihood vector.
+{: .note-learning-goal}
+
 Weak convergence of experiments is convergence of their finite likelihood-ratio structures. It is weaker than convergence in Le Cam distance, but it is sufficient to identify limit experiments and transfer finite Bayes lower bounds.
 
 ### Canonical finite experiments
@@ -79,6 +82,10 @@ E f(T^{(j)})=E\{L_jf(T)\}
 for every bounded continuous \(f\).
 \end{proposition}
 
+\begin{proof}
+Change measure to obtain \(E_{n,j}f(T_n)=E_{n,0}L_{n,j}f(T_n)\). Cap the likelihood ratio at \(M\). The capped product is bounded continuous, so joint weak convergence gives convergence of expectations. The omitted tails are bounded by \(\|f\|_\infty E[L_{n,j}1\{L_{n,j}>M\}]\), uniformly negligible by hypothesis. The limiting likelihood has mean one by the same argument with \(f=1\). Removing the cap gives the displayed probability law.
+\end{proof}
+
 This is Le Cam's third lemma. It shows that the base law and likelihood-ratio coordinates encode all other parameter laws by tilting.
 
 ### General parameter sets
@@ -107,8 +114,12 @@ Suppose a finite experiment
 for every prior \(\pi\) on the finite parameter set.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-In canonical likelihood-ratio coordinates, a randomized rule is a measurable map from \(\mathbb R_+^k\) into an action simplex. For a finite action set, the pointwise Bayes action minimizes a finite collection of affine functions of the likelihood-ratio vector. The resulting Bayes envelope is bounded and continuous except on finitely many tie hyperplanes; ties can be resolved by approximation. Weak convergence and uniform integrability then give convergence of its expectation. \(\square\)
+\begin{proof}
+Use the equally weighted mixture as reference for each finite experiment. The likelihood coordinates \(l_j\) are then bounded by the number of parameters, and the optimal prior risk is the expectation under that mixture of
+\[
+v(l)=\min_a\sum_j\pi_j l_j L(j,a).
+\]
+Indeed choose the first minimizing action to obtain a measurable rule, and randomization cannot improve a pointwise minimum. This minimum of finitely many linear forms is continuous and bounded on the likelihood cube. Apply weak convergence there. If a single dominating parameter is used as reference instead, its likelihood coordinates converge with means one and hence are uniformly integrable. Truncating each coordinate then gives the same conclusion since \(v\) is Lipschitz.
 \end{proof}
 
 ### Weak convergence versus Le Cam distance
@@ -120,6 +131,12 @@ If
 \]
 then \(\mathcal E_n\) converges weakly to \(\mathcal E\). The converse need not hold without compactness or uniformity.
 \end{proposition}
+
+\begin{proof}
+Restrict to any finite parameter set and use its equally weighted mixture as reference. Write \(l\) for the bounded density vector. For any finite maximum of linear forms in \(l\), its expected value is the optimal value of a finite reward problem with the forms as actions and the uniform prior. Affine constants can be incorporated because the coordinates sum to the parameter count. The two-way risk transfer of Chapter 9 implies convergence of these expectations. Their differences form a vector lattice containing constants and separating points on the compact likelihood simplex. Indeed sums of finite maxima are finite maxima, and \(\max(a-b,c-d)=\max(a+d,c+b)-(b+d)\). By the lattice Stone–Weierstrass theorem this class is uniformly dense in continuous functions. Thus the mixture likelihood vectors converge weakly.
+
+For failure of the global converse take parameter set the positive integers and perfect observation as the limit. In experiment \(n\) report the parameter exactly up to \(n\) and report a common symbol for larger parameters. Every finite subexperiment eventually agrees. A simulator given that common symbol must approximate two disjoint point masses by the same law, incurring maximum total variation at least \(1/2\).
+\end{proof}
 
 Le Cam distance transfers all bounded-loss decision problems uniformly over the parameter set. Weak convergence controls each fixed finite subexperiment. Local asymptotic minimax lower bounds need only finite priors at first, so weak convergence is often the appropriate tool.
 
@@ -147,6 +164,32 @@ e^{h_k^\top Z-\frac12h_k^\top Ih_k}
 \]
 These are exactly the likelihood ratios of the Gaussian shift experiment. This is the likelihood-ratio content of LAN.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If \(L\) equals 0 and 2 with equal base probability, the tilted law concentrates on 2. Equal-prior error is \(E\min(1,L)/2=1/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute optimal error for alternative mass \(1/4\).
+
+\begin{hint}
+Compare the weighted densities.
+\end{hint}
+
+\begin{solution}
+Average \(\min(3/4,L/4)\) under the base law. Its two values are 0 and \(1/2\), so the error is \(1/4\). Always choosing the base attains it.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 9 on convergence of experiments.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

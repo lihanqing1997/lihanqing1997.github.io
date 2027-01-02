@@ -11,6 +11,9 @@ note_chapter: 24
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute the likelihood at a bounded stopping time.
+{: .note-learning-goal}
+
 A sequential experiment chooses how much information to collect as data arrive. Its procedure consists of a stopping rule and a terminal action, and its loss may include both decision error and sampling cost. Likelihood-ratio martingales make change of measure compatible with stopping.
 
 ### Stopped observations
@@ -134,12 +137,16 @@ the expected sample sizes are approximately boundary distances divided by the co
 ### Brownian motion with drift
 
 \begin{theorem}[local sequential limit]\label{theorem-local-sequential-limit}
-Under LAN and a functional central limit theorem, the partial log likelihood process for a local alternative \(h\) converges to
+Under the null, assume a functional central limit theorem for scaled partial scores with continuous limit \(I^{1/2}W\), and a partial LAN expansion with remainder uniformly negligible on the time interval and information \(\lfloor nt\rfloor I/n\). Then the partial log likelihood process for a local alternative \(h\) converges to
 \[
 t\mapsto h^\top I^{1/2}W_t-\frac12t\,h^\top Ih,
 \]
 where \(W_t\) is standard Brownian motion. Stopping rules that are continuous functionals of the path transfer to stopping times in this Brownian drift experiment.
 \end{theorem}
+
+\begin{proof}
+For fixed \(h\) the linear map on score paths is continuous at the continuous limit. The drift with \(\lfloor nt\rfloor/n\) differs from the stated drift by at most \(h^\top Ih/(2n)\) uniformly. Add the uniform remainder and apply Slutsky. The joint map from a continuous path to the path and its stopping time is continuous wherever the stopping functional is continuous. Evaluation there is continuous as well. The functional must be nonanticipating to define a stopping time, and continuity is required almost surely under the limiting law.
+\end{proof}
 
 The limit experiment observes information continuously in time. Boundary-crossing probabilities and expected stopping times become diffusion calculations rather than fixed-sample Gaussian tail calculations.
 
@@ -150,6 +157,32 @@ Wald and Wolfowitz showed that, for simple hypotheses and specified error probab
 ### Stopping rules and likelihood principles
 
 If the stopping rule is known and parameter independent, the likelihood for the observed stopped path is the ordinary product likelihood evaluated at the realized sample size. Nevertheless, frequentist operating characteristics depend on the stopping rule because the distribution over possible paths and sample sizes changes. Likelihood proportionality and experiment equivalence are therefore distinct claims.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Stop at the first success or after two tosses. A failure then success has likelihood \(p(1-p)\), so the ratio at 0.8 versus 0.5 is 0.64.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Check that the stopped likelihood ratio has null expectation one.
+
+\begin{hint}
+Enumerate the three paths.
+\end{hint}
+
+\begin{solution}
+The ratios at success, failure-success and two failures are 1.6, 0.64 and 0.16. Weighting by \(1/2,1/4,1/4\) gives \(0.8+0.16+0.04=1\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Wald (1947), *Sequential Analysis*, discussion of the sequential probability ratio test. Track the observation time as part of the data.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Track a growing class relative to sample size.
+{: .note-learning-goal}
+
 A fixed Donsker class is sufficient for many asymptotic arguments, but modern estimators naturally generate classes \(\mathcal F_n\) that shrink, grow, or depend on a drifting law. The complexity, envelope, and variance must then be tracked as sequences rather than hidden inside an \(O(1)\) statement.
 
 ### Triangular empirical processes
@@ -146,6 +149,10 @@ O_p\!\left(
 \]
 \end{proposition}
 
+\begin{proof}
+Take measurable classes as in the uniform entropy inequality with \(v_n\ge1\), \(A_n\ge1\). Append zero, which increases covering numbers by at most a factor of two. The log count is then at most \(\log 2+v_n\log A_n+v_n\log(1/\varepsilon)\). The square root of the last term integrates to a constant times \(\sqrt{v_n}\) on \((0,1)\). The [uniform entropy bound](/notes/empirical-processes/entropy-and-maximal-inequalities/#theorem-uniform-entropy-inequality) gives the expected norm bound. Divide by \(\sqrt n\) and apply Markov's inequality to get the asserted stochastic order.
+\end{proof}
+
 For a bounded \(k_n\)-dimensional linear sieve, \(v_n\asymp k_n\). Uniform consistency therefore requires roughly
 \(k_n/n\to0\), with logarithmic corrections depending on the parameter geometry. Asymptotic linearity usually requires a stronger condition because products of estimation errors and empirical fluctuations must also vanish.
 
@@ -185,12 +192,12 @@ Taking \(P_n\)-expectations gives an \(O(n^{-\delta/2})\) bound. \(\square\)
 ### Drifting laws and local alternatives
 
 \begin{proposition}\label{proposition-drifting-laws-and-local-alternatives}
-Suppose \(P_n\) is contiguous to \(P\) and admits the local expansion
+Suppose the one-observation laws \(P_n\ll P\) admit the local expansion with \(h\in L_2(P)\)
 \[
 \frac{\mathrm{d}P_n}{\mathrm{d}P}
 =1+n^{-1/2}h+r_n,
 \qquad
-\sqrt n\,\|r_n\|_{L_1(P)}\to0,
+\sqrt n\,\|r_n\|_{L_2(P)}\to0,
 \qquad Ph=0.
 \]
 For each \(f\in L_2(P)\),
@@ -207,11 +214,43 @@ Hence, if the empirical process has the same tight Gaussian fluctuation under \(
 \]
 \end{proposition}
 
+\begin{proof}
+Integrating the expansion against \(f\) gives the drift \(P(fh)\) plus \(\sqrt nP(fr_n)\). Cauchy–Schwarz bounds the latter in absolute value by \(\|f\|_{P,2}\sqrt n\|r_n\|_{P,2}\to0\). Add the assumed centered fluctuation and apply Slutsky. A process-level conclusion also requires uniform drift control, for instance a uniform bound on \(\|f\|_{P,2}\).
+
+For bounded \(f\), an \(L_1\) remainder suffices. For unbounded \(f\) consider the uniform law on \((0,1)\), \(h=0\), \(f(x)=x^{-1/4}\) and \(r_n=n^{-1}(n^2 1_{(0,n^{-2})}-1)\). The proposed density is nonnegative and integrates to one. Here \(\sqrt nP|r_n|\le2/\sqrt n\) and \(Pf^2=2\), yet \(\sqrt nP(fr_n)=\tfrac43(1-1/\sqrt n)\) by integrating \(x^{-1/4}\). The drift does not vanish.
+\end{proof}
+
 Local alternatives add a deterministic drift to the null Gaussian process. This is the process-level origin of nontrivial local asymptotic power. The entropy controls must remain uniform over the drifting laws; pointwise Donsker results at \(P\) alone do not automatically provide that uniformity.
 
 ### A changing-class checklist
 
 Every triangular argument should identify, explicitly, the sequence of canonical variances, the entropy bound and its dependence on \(n\), the envelope tail condition, and the scale required by the final remainder. A statement such as “\(\mathcal F_n\) is Donsker” is generally meaningless unless the common state space and limiting covariance have been specified.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(N_n=e^{\sqrt n}\) bounded candidates up to rounding, the maximum deviation bound scales as \(\sqrt{\log N_n/n}=n^{-1/4}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace \(N_n\) by \(e^{cn}\) for fixed \(c>0\).
+
+\begin{hint}
+Substitute into the bound.
+\end{hint}
+
+\begin{solution}
+The bound scales as \(\sqrt c\), so this argument gives no vanishing error. Identical functions would still behave like one candidate.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §2.11 on changing classes of functions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

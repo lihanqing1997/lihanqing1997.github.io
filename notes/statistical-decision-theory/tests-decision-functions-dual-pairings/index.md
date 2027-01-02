@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Derive a test threshold from its costs.
+{: .note-learning-goal}
+
 A binary test is a bounded measurable decision function. Probability measures act on tests linearly, so testing is naturally expressed through the dual pairing between \(L^1\) densities and \(L^\infty\) functions. This viewpoint connects Neyman–Pearson optimality, total variation, Markov kernels, and comparison of experiments.
 
 ### Randomized tests and power functions
@@ -94,6 +97,10 @@ Under prior probabilities \(\pi_0,\pi_1\) and losses \(c_{10}\) for false reject
 with arbitrary optimal randomization on equality.
 \end{corollary}
 
+\begin{proof}
+The contributions to prior risk at \(x\) are \(\pi_0c_{10}p_0(x)\) for rejection and \(\pi_1c_{01}p_1(x)\) for acceptance. Minimize them pointwise since the integrated criterion is linear in the rejection probability. With positive costs and prior masses and \(p_0(x)>0\), division gives the threshold. Use the undivided comparison at zero denominators. Equality makes every randomization optimal.
+\end{proof}
+
 ### Total variation as optimal distinguishability
 
 \begin{theorem}\label{theorem-total-variation-as-optimal-distinguishability}
@@ -131,6 +138,10 @@ Under equal prior probabilities and \(0\)-\(1\) loss, the smallest average error
 \frac12\{1-\|P-Q\|_{\mathrm{TV}}\}.
 \]
 \end{corollary}
+
+\begin{proof}
+For a rejection function \(\varphi\), twice the average error is \(P\varphi+Q(1-\varphi)=1-(Q-P)\varphi\). The maximum of \((Q-P)\varphi\) over functions valued in \([0,1]\) is the total variation distance, attained by the indicator where the density of \(Q\) exceeds that of \(P\) relative to \(P+Q\). Divide by two.
+\end{proof}
 
 ### Tests of mixtures and convex hypotheses
 
@@ -174,7 +185,37 @@ Positivity and preservation of constants follow because \(K(x,\cdot)\) is a prob
 \]
 \end{corollary}
 
+\begin{proof}
+For each output event \(B\), \(K(\cdot,B)\) takes values in \([0,1]\). Integrate its threshold indicators over thresholds from zero to one. Each probability difference has absolute value at most the input total variation distance, so the same holds for the integral. Take the supremum over \(B\).
+\end{proof}
+
 Indeed, every test after the transition pulls back to a valid test before it. Randomized post-processing cannot increase distinguishability.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Prior odds for the alternative of \(1:3\) and false rejection cost twice the missed detection cost give required likelihood ratio 6 for strict rejection.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the decision at likelihood ratio 6.
+
+\begin{hint}
+Compare posterior losses.
+\end{hint}
+
+\begin{solution}
+Posterior odds become \(2:1\). With costs 2 and 1 the losses are \(2/3\) and \(2/3\). Any randomization is optimal.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Berger (1985), *Statistical Decision Theory and Bayesian Analysis*, 2nd ed., Chapter 1 on loss, rules and risk.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

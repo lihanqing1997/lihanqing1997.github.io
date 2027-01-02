@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Convert bracket mass into metric width.
+{: .note-learning-goal}
+
 A function class is infinite, but an empirical process can only resolve it to finite accuracy. Covering and bracketing numbers count the representatives needed at each resolution. Their logarithms are called entropies because they measure the information required to encode an index up to a prescribed statistical error.
 
 ### Coverings, packings, and total boundedness
@@ -128,18 +131,7 @@ Thus \(M\leq(1+2R/\varepsilon)^d\), and maximality makes the packing an \(\varep
 
 \begin{example}[half-line indicators]\label{example-half-line-indicators}
 Let
-\(\mathcal F=\{1_{(-\infty,t]}:t\in\mathbb R\}\). Choose quantiles
-\(-\infty=t_0\leq t_1\leq\cdots\leq t_m=\infty\) so that
-\(P(t_{j-1},t_j]\leq\varepsilon^2\), with \(m\leq\lceil\varepsilon^{-2}\rceil\).
-For \(t\in[t_{j-1},t_j]\),
-\[
-1_{(-\infty,t_{j-1}]}\leq1_{(-\infty,t]}\leq1_{(-\infty,t_j]},
-\]
-and the bracket has \(L_2(P)\)-width at most \(\varepsilon\). Therefore
-\[
-N_{[]}(\varepsilon,\mathcal F,L_2(P))
-\leq \lceil\varepsilon^{-2}\rceil.
-\]
+\(\mathcal F=\{1_{(-\infty,t]}:t\in\mathbb R\}\). Partition the possible values \(F(t)\) into \(m=\lceil\varepsilon^{-2}\rceil\) disjoint bins of width at most \(1/m\) on \([0,1]\), including the endpoint one in the last bin. In each nonempty bin take the pointwise infimum and supremum of its half-line indicators as bracket endpoints. These are measurable indicators of rays, possibly open or closed, empty or full. An increasing sequence of rays from the bin exhausts the union and a decreasing sequence gives the intersection, retaining any attained extreme. Continuity of probability along these sequences makes the squared bracket width equal to the supremum of \(F(t)\) in the bin minus its infimum. Thus it is at most \(1/m\) and \(N_{[]}(\varepsilon,\mathcal F,L_2(P))\le m\). This also works at atoms where an equal-mass partition of the observation space may fail.
 Its square-root log entropy is integrable at zero, which is the analytic core of the classical Donsker theorem.
 \end{example}
 
@@ -172,6 +164,32 @@ The level of convergence determines how entropy is used:
 \]
 
 These are sufficient templates, not equivalences. The geometry of a class may permit sharper arguments than a global entropy integral, and a poor choice of metric can conceal useful structure.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+An indicator bracket differing on probability 0.04 has \(L_1\) width 0.04 and \(L_2\) width 0.2.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What mass makes both widths at most 0.05?
+
+\begin{hint}
+Square the stricter requirement.
+\end{hint}
+
+\begin{solution}
+For mass \(m\le1\) the larger width is \(\sqrt m\). Thus \(m\le0.0025\) is necessary and sufficient.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §2.2 on packing, covering and entropy.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

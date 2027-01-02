@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Check multiplier centering exactly.
+{: .note-learning-goal}
+
 Multiplier processes keep the observations fixed and randomize their influence through external weights. They provide a computational approximation to a Gaussian empirical-process limit and, unlike resampling observations, can be adapted to heteroskedastic scores and estimated influence functions.
 
 ### Centered multiplier processes
@@ -62,13 +65,12 @@ Then, conditionally on \(X_1,X_2,\ldots\),
 in probability, in the bounded-Lipschitz metric.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-For fixed \(f_1,\ldots,f_k\), conditional Lindeberg–Feller applies to
+\begin{proof}[Application of the multiplier limit theorem.]
+Use the conditional multiplier central limit theorem of van der Vaart and Wellner (1996), Theorem 2.9.6, as the external tightness result. Here the data are i.i.d., the class is measurable and Donsker, and the independent i.i.d. multipliers have zero mean, variance one and finite tail integral as required. Check the centering explicitly. Replacing \(Pf\) by \(P_nf\) changes the process by
 \[
-n^{-1/2}\xi_i
-\bigl(f_1(X_i)-P_nf_1,\ldots,f_k(X_i)-P_nf_k\bigr)^\top.
+-(P_n-P)f\, n^{-1/2}\sum_i\xi_i .
 \]
-The conditional covariance converges by the law of large numbers. Truncate the multipliers at successively increasing levels. The bounded part is controlled by symmetrization and the asymptotic equicontinuity of the original Donsker class; the \(L_{2,1}\) condition makes the sum of truncation errors finite across dyadic levels. This proves conditional asymptotic equicontinuity. Finite-dimensional convergence plus tightness identifies \(\mathbb G_P\). \(\square\)
+The conditional second moment of the scalar multiplier sum after scaling is one. The conditional expected sup norm of the change is therefore bounded by \(\|P_n-P\|_{\mathcal F}\), tending to zero by the Donsker property. A test function of Lipschitz constant one changes in expectation by at most this same bound, uniformly over the conditional convergence metric.
 \end{proof}
 
 ### Conditional convergence
@@ -111,6 +113,15 @@ then the multiplier supremum is bounded by a constant multiple of
 \(C\|\xi\|_{2,1}\).
 \end{proposition}
 
+\begin{proof}
+Condition first on all multipliers. Centering in the data permits symmetrization with factor two. Permute the independent observations in order of decreasing multiplier size and absorb the fixed signs into the Rademacher variables. Put \(a_k=|\xi|_{(k)}\), \(a_{n+1}=0\). Summation by parts expresses the weighted sum as the sum of the first \(k\) partial sums times \(a_k-a_{k+1}\). The triangle inequality and the assumed bound give
+\[
+\frac{2C}{\sqrt n}E\sum_{k=1}^n(a_k-a_{k+1})\sqrt k
+=\frac{2C}{\sqrt n}\int_0^\infty E\sqrt{\sum_i1\{|\xi_i|>u\}}\,\mathrm du .
+\]
+The identity follows by integrating between consecutive order statistics. By Jensen the integrand is at most \(\sqrt{nP(|\xi|>u)}\), proving the desired bound.
+\end{proof}
+
 The Lorentz norm appears because the proof decomposes multipliers by order statistics and sums contributions over tail levels. This is the multiplier analogue of chaining over geometric resolutions.
 
 ### Gaussian and Rademacher weights
@@ -145,7 +156,7 @@ where \(\Psi=\{\psi_t:t\in T\}\) is \(P\)-Donsker. If estimated influence functi
 \[
 \sup_{t\in T}\|\hat\psi_t-\psi_t\|_{P_n,2}=o_p(1)
 \]
-and belong with high probability to a class on which the multiplier process is asymptotically equicontinuous, then
+and belong with high probability to a class containing the true functions on which the centered multiplier process is conditionally asymptotically equicontinuous in the empirical \(L_2(P_n)\) semimetric, then
 \[
 t\mapsto\frac1{\sqrt n}\sum_{i=1}^n
 \xi_i\{\hat\psi_t(X_i)-P_n\hat\psi_t\}
@@ -153,7 +164,37 @@ t\mapsto\frac1{\sqrt n}\sum_{i=1}^n
 conditionally converges to the same Gaussian limit.
 \end{theorem}
 
+\begin{proof}
+For any fixed \(\delta>0\), with probability tending to one every estimated and true pair belongs to the common class and has empirical distance below \(\delta\). On this event the supremum of the process differences is bounded by the conditional modulus at \(\delta\). Equicontinuity lets its conditional exceedance probability tend to zero in probability by first taking a limsup in \(n\) and then sending \(\delta\) down to zero. For a bounded Lipschitz test, the conditional expectation difference is at most \(u\) plus twice the conditional probability of a process difference exceeding \(u\). Let \(u\) decrease to zero and apply the preceding multiplier theorem to the true class. The original linear expansion identifies the same limit for the estimator.
+\end{proof}
+
 Quantiles of \(\sup_{t\in T}|\mathbb G_n^\xi\hat\psi_t|\) can then calibrate simultaneous confidence bands. The theorem also explains the two required checks: the original linear representation must be uniform, and replacing \(\psi_t\) by \(\hat\psi_t\) must be valid for the multiplier process, not only in pointwise \(L_2\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With two observed values 1 and 3, the empirically centered multiplier sum is \((\xi_2-\xi_1)/\sqrt2\). Independent unit-variance centered multipliers give variance one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the uncentered variance.
+
+\begin{hint}
+Square the coefficients.
+\end{hint}
+
+\begin{solution}
+The sum becomes \((\xi_1+3\xi_2)/\sqrt2\), so variance is \((1+9)/2=5\). The extra four is the squared sample mean.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §2.9 on multiplier central limit theorems.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate extra variance and local bias.
+{: .note-learning-goal}
+
 The convolution theorem refines the local minimax bound. A regular estimator's limit cannot be narrower than the efficient Gaussian law: it must equal that law convolved with an independent residual distribution. The theorem is a structural statement about all local alternatives, not a variance calculation at one parameter.
 
 ### Regular estimator sequences
@@ -45,19 +48,8 @@ I^{-1/2}Z+V,
 where \(Z\sim N_p(0,I_p)\) and \(V\sim M\) are independent.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Pass to the Gaussian shift limit experiment jointly with the estimator. Regularity implies that the limiting Markov rule \(\delta\) is translation equivariant:
-\[
-\mathcal L_h\{\delta(Y)-h\}=L
-\quad\text{for every }h.
-\]
-Let \(Y=h+I^{-1/2}Z\). Equivariance implies that the conditional characteristic function of \(\delta(Y)-Y\), after averaging appropriately over translations, does not depend on \(h\). The joint characteristic function factors as
-\[
-\varphi_L(t)
-=
-e^{-\frac12t^\top I^{-1}t}\varphi_M(t)
-\]
-for a positive-definite function \(\varphi_M\). Bochner's theorem identifies \(\varphi_M\) as the characteristic function of a probability measure \(M\). Thus \(L\) is the stated convolution. \(\square\)
+\begin{proof}
+Use the [full joint characteristic-function proof](/notes/statistical-inference/efficiency-theory/#theorem-hajek-le-cam-convolution-theorem) with the target function equal to the identity. Its derivative is the identity matrix. Under the stated LAN and regularity assumptions, the residual in a joint subsequential limit is independent of the central sequence. The efficient component is \(I^{-1}\Delta\) with \(\Delta\sim N(0,I)\), hence has covariance \(I^{-1}\). Independence makes the sum a convolution. The marginal limit is fixed by regularity, and the Gaussian characteristic function never vanishes, so dividing the marginal characteristic function by it also identifies the same residual law for all subsequences.
 \end{proof}
 
 The deep step is positivity of the quotient characteristic function. It arises from the experiment structure and equivariance, not from formal division alone.
@@ -74,6 +66,10 @@ I^{-1}+\operatorname{Cov}(M)
 \]
 Equality holds exactly when \(M\) is degenerate, up to a possible fixed asymptotic bias.
 \end{corollary}
+
+\begin{proof}
+On the independent representation the residual equals the full variable minus its Gaussian component. It has finite second moment by the squared triangle bound. Independence makes each cross covariance zero. For any \(v\) the quadratic form of the excess covariance is \(\operatorname{Var}(v^\top V)\ge0\). It vanishes for all \(v\) exactly when every coordinate of \(V\) is constant almost surely. A nonzero constant affects bias but leaves covariance unchanged.
+\end{proof}
 
 \begin{corollary}\label{corollary-covariance-and-convex-loss-consequences-2}
 If \(L\) is centered and
@@ -165,6 +161,32 @@ The conclusions should be separated:
 3. **Asymptotic admissibility:** no limiting Gaussian-shift rule dominates the induced rule.
 
 They coincide in some one-dimensional regular problems but diverge under shrinkage, constraints, nonconvex loss, or irregular procedures.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Adding an independent random sign to a centered efficient limit of variance two produces variance three. Adding the constant one instead leaves variance two.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compare the two limiting mean squared errors.
+
+\begin{hint}
+Keep the squared mean.
+\end{hint}
+
+\begin{solution}
+The independent sign gives \(3+0^2\) and the constant gives \(2+1^2\). Both equal three. Equality of covariances with the efficient limit alone misses bias.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 8 on optimality and convolution bounds.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

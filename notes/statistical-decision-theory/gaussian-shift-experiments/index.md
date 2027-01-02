@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Whiten a Gaussian shift.
+{: .note-learning-goal}
+
 Gaussian shift experiments are the canonical local limits of smooth models. They separate information geometry from model-specific details: the parameter shifts a Gaussian mean, and the covariance or precision operator records the information available in each direction.
 
 ### Finite-dimensional shifts
@@ -81,6 +84,10 @@ H^2(P_h,P_0)=2\{1-e^{-h^\top Ih/8}\}.
 \]
 \end{proposition}
 
+\begin{proof}
+Writing the normal densities relative to Lebesgue measure gives log ratio \(h^\top IY-h^\top Ih/2\). Its mean at \(h\) is \(h^\top Ih/2\). For affinity, average the two log densities. Completing the square leaves the log density with mean \(h/2\) and the same covariance, minus \(h^\top Ih/8\). Exponentiate and integrate the normalized density to get the affinity. Expand the squared difference of square roots to obtain \(2-2\rho\).
+\end{proof}
+
 ### Quadratic-loss estimation
 
 \begin{theorem}\label{theorem-quadratic-loss-estimation}
@@ -148,6 +155,10 @@ m_{\mathrm{post}}
 The posterior mean shrinks \(Y\) toward \(m\) according to prior precision relative to experimental information.
 \end{proposition}
 
+\begin{proof}
+The joint kernel in \(h\) has negative twice log density \(h^\top(V^{-1}+I)h-2h^\top(V^{-1}m+IY)\) up to constants. The positive definite precision allows completion of the square at the displayed posterior mean. Integrating the centered Gaussian gives the claimed covariance. Expanding conditional squared loss around the mean adds only squared distance from the mean to the posterior trace, proving optimality.
+\end{proof}
+
 ### Hilbert-space Gaussian shifts
 
 \begin{definition}\label{definition-hilbert-space-gaussian-shifts}
@@ -168,6 +179,32 @@ The Cameron–Martin space \(\mathcal H\) consists exactly of shifts absolutely 
 ### Why the shift is canonical
 
 In a LAN model, the central sequence has null limit \(N(0,I)\) and local mean \(Ih\). Its likelihood ratios converge to those displayed above. Solving a local decision problem in the original model is therefore asymptotically bounded by solving the corresponding problem in \(\mathcal G_I\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For information \(\operatorname{diag}(4,1)\) and shift \((1,2)\), squared standardized length is \(4+4=8\). The KL distance from zero is 4.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the affinity.
+
+\begin{hint}
+Complete the square at the midpoint.
+\end{hint}
+
+\begin{solution}
+The geometric mean of the densities equals the midpoint normal density times \(e^{-8/8}\). Integration gives \(e^{-1}\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 7 on local asymptotic normality.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

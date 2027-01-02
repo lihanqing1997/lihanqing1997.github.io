@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Test a candidate entropy integral.
+{: .note-learning-goal}
+
 The ordinary central limit theorem controls finitely many empirical averages. A Donsker theorem controls all averages indexed by a function class at once. The essential distinction is tightness: no coordinate may carry appreciable fluctuation while escaping every finite approximation of the class.
 
 ### The \(P\)-Brownian bridge
@@ -120,17 +123,8 @@ J_{[]}(1,\mathcal F,L_2(P))
 then \(\mathcal F\) is \(P\)-Donsker.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-At scales \(\delta_j=2^{-j}\), choose nested bracket covers and approximate each \(f\) by a bracket endpoint \(\pi_jf\). The telescoping identity
-\[
-f=\pi_0f+\sum_{j=1}^{m}(\pi_jf-\pi_{j-1}f)+(f-\pi_mf)
-\]
-separates the process into increments of successively smaller \(L_2(P)\)-size. A finite-class maximal inequality bounds the expected maximum at scale \(j\) by a constant times
-\[
-\delta_j\|F\|_{P,2}
-\sqrt{\log N_{[]}(\delta_j\|F\|_{P,2},\mathcal F,L_2(P))}.
-\]
-Summing these terms gives a Riemann-sum version of \(J_{[]}\). The final bracket remainder is controlled using its pointwise order and the square-integrable envelope. Thus the oscillation over sufficiently narrow brackets tends to zero in outer probability. Finite-dimensional convergence and the preceding criterion complete the proof. The chaining and maximal-inequality pages establish each estimate used here.
+\begin{proof}[Application of an external theorem.]
+Use the bracketing central limit theorem of van der Vaart and Wellner (1996), Theorem 2.5.6. Its general chaining proof for unbounded brackets is an external prerequisite. Here the normalized integral on \((0,1)\) becomes the ordinary bracketing integral up to \(\|F\|_{P,2}\) after the substitution \(u=\varepsilon\|F\|_{P,2}\). At every larger positive radius the bracket count is finite by monotonicity. One bracket \([-F,F]\) suffices beyond twice the envelope norm. This verifies finiteness over all scales using the unaugmented square root of log count. Every function is square integrable by domination. At zero envelope norm the entire process vanishes almost surely since the common envelope is zero on the sample. Thus the theorem gives the asserted limit.
 \end{proof}
 
 ### Uniform covering entropy
@@ -138,16 +132,17 @@ Summing these terms gives a Riemann-sum version of \(J_{[]}\). The final bracket
 Brackets exploit order and therefore can be inefficient for classes with a strong finite-dimensional or combinatorial geometry. Covering numbers measured uniformly over discrete probability laws give another route. Define
 \[
 J(1,\mathcal F)
-=\sup_Q\int_0^1
-\sqrt{1+\log N\!\left(
+=\int_0^1 \sup_Q\sqrt{1+\log N\!\left(
 \varepsilon\|F\|_{Q,2},\mathcal F,L_2(Q)
 \right)}\,\mathrm{d}\varepsilon,
 \]
-where the supremum is over finitely supported probability measures \(Q\) with \(\|F\|_{Q,2}>0\).
+Here the supremum is taken at each scale before integration. A bound on the supremum of the integrals alone need not give the same control near zero. The supremum is over finitely supported probability measures \(Q\) with \(\|F\|_{Q,2}>0\).
 
-\begin{theorem}[uniform entropy criterion]\label{theorem-uniform-entropy-criterion}
+\begin{theorem}[External result. uniform entropy criterion]\label{theorem-uniform-entropy-criterion}
 Let \(\mathcal F\) be pointwise measurable with measurable envelope \(F\), \(PF^2<\infty\), and \(J(1,\mathcal F)<\infty\). Then \(\mathcal F\) is \(P\)-Donsker.
 \end{theorem}
+
+**Imported result.** van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, Theorem 2.5.2. This uses the full uniform entropy central limit theorem, including its tightness assertion. Pointwise measurability supplies countable approximations to differences and squared differences by taking pairs from the approximating subclass. The measurable envelope has finite second moment, and the integral just defined dominates the unaugmented entropy integral required by the theorem. A null envelope gives the zero process directly.
 
 Conditionally on the observations, symmetrization turns \(\mathbb G_n\) into a Rademacher process whose canonical metric is the empirical metric \(L_2(P_n)\). The uniform entropy integral controls this random metric without first comparing \(P_n\) to \(P\). The square-integrability of \(F\) removes the large-envelope tail.
 
@@ -212,6 +207,10 @@ If \(\mathcal F\) is \(P\)-Donsker, then
 Thus every Donsker class is Glivenko–Cantelli in probability.
 \end{corollary}
 
+\begin{proof}
+The supremum norm is continuous and its value at the tight limit is finite almost surely. Thus \(\|\mathbb G_n\|_{\mathcal F}\) is bounded in outer probability. Multiplication by \(n^{-1/2}\) makes it converge to zero, and the defining identity of the empirical process gives the asserted rate.
+\end{proof}
+
 ### Why finite-dimensional convergence is insufficient
 
 \begin{example}[Counterexample]\label{example-counterexample}
@@ -225,6 +224,32 @@ Hence the process is not tight. The example exposes both the need for uniform co
 \end{example}
 
 Donsker convergence is the reusable input behind Kolmogorov–Smirnov and Cramér–von Mises limits, asymptotic laws for quantiles, and the linearization of semiparametric estimators. The next page makes the random-index replacement in those arguments precise.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If log bracketing numbers are bounded by \(C/u\), the square-root contribution up to \(\delta\) is at most \(2\sqrt{C\delta}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does a bound \(C/u^2\) suffice by the same calculation?
+
+\begin{hint}
+Integrate from a positive cutoff.
+\end{hint}
+
+\begin{solution}
+The upper integral from \(a\) to \(\delta\) is \(\sqrt C\log(\delta/a)\) and diverges as \(a\) vanishes. This bound fails to certify convergence. It does not prove divergence of the actual integral.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner (1996), *Weak Convergence and Empirical Processes*, §2.5 on Donsker classes and tightness.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

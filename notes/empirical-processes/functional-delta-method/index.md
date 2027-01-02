@@ -11,6 +11,9 @@ note_chapter: 23
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute the derivative of a quantile functional.
+{: .note-learning-goal}
+
 The functional delta method transports weak convergence through maps between infinite-dimensional spaces. Its differentiability notion must be uniform along perturbing directions because the empirical process itself is random and only converges, rather than approaching the target along one fixed line.
 
 ### Hadamard differentiability
@@ -73,6 +76,10 @@ If \(\phi:\mathbb D\to\mathbb E\) is Hadamard differentiable at \(\theta\) tange
 \]
 \end{proposition}
 
+\begin{proof}
+Let \(t_n\downarrow0\) and \(h_n\to h\) be any admissible perturbations. Put \(k_n=[\phi(\theta+t_nh_n)-\phi(\theta)]/t_n\). By the first derivative assumption \(k_n\to\phi'_\theta(h)\), an allowed direction for the second map. Apply its derivative to \(\phi(\theta)+t_nk_n\). The resulting quotient is exactly that of the composition, and its limit is the displayed continuous linear map of \(h\).
+\end{proof}
+
 ### Elementary statistical functionals
 
 \begin{example}[ratio]\label{example-ratio}
@@ -131,7 +138,7 @@ The equation first yields \(q_n-q_p=O(t_n)\); divide by \(t_n\), use
 \end{proof}
 
 \begin{corollary}[sample quantile]\label{corollary-sample-quantile}
-If \(F\) is continuous and \(f(q_p)>0\), then
+For \(0<p<1\), if \(F\) is continuous and differentiable at its unique \(p\)-quantile with \(F^\prime(q_p)=f(q_p)>0\), then
 \[
 \sqrt n(\hat q_p-q_p)
 =
@@ -141,6 +148,10 @@ If \(F\) is continuous and \(f(q_p)>0\), then
 N\!\left(0,\frac{p(1-p)}{f(q_p)^2}\right).
 \]
 \end{corollary}
+
+\begin{proof}
+The empirical CDF process converges to \(B\circ F\) by [Chapter 6](/notes/empirical-processes/empirical-distribution-functions/#theorem-classical-donsker-theorem). Limit paths are continuous at the quantile. Apply the preceding quantile derivative and the functional delta method. The derivative evaluates the perturbation at \(q_p\) and multiplies it by \(-1/f(q_p)\), giving the stated first-order representation. The indicator at \(q_p\) is Bernoulli with mean \(p\), so the scalar CLT gives the indicated variance.
+\end{proof}
 
 For a compact interval \(p\in[a,b]\subset(0,1)\), if \(f\) is continuous and bounded away from zero on the corresponding quantile range, the inverse map is Hadamard differentiable as a map into \(\ell^\infty[a,b]\). This gives a quantile-process limit and simultaneous bands.
 
@@ -182,6 +193,32 @@ but the ordinary bootstrap may fail because it differentiates at the random \(T_
 \end{example}
 
 The practical hierarchy is therefore: identify the process limit, determine the strongest valid differentiability of the final map, apply the corresponding delta theorem, and only then decide whether an ordinary bootstrap consistently reproduces that derivative.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+At a uniform median, a continuous CDF perturbation of value 0.03 at the median gives first-order quantile displacement \(-0.03\) per unit perturbation.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if local density equals 0.2?
+
+\begin{hint}
+Linearize the CDF equation.
+\end{hint}
+
+\begin{solution}
+The first-order equation is \(0.2d+0.03=0\), so \(d=-0.15\). A flatter CDF amplifies the same perturbation.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 20–21 on differentiation and quantiles.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

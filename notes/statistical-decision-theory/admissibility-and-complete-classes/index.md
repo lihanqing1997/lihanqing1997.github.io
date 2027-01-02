@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Test dominance before comparing Bayes risks.
+{: .note-learning-goal}
+
 Admissibility excludes uniform improvement but does not select one procedure among crossing risk functions. Complete-class theory turns this weak order into a useful reduction: under regularity, every admissible procedure is Bayes, generalized Bayes, or a limit of Bayes procedures.
 
 ### Domination and essential completeness
@@ -138,6 +141,32 @@ On noncompact parameter spaces a least favorable or supporting prior may escape 
 ### Admissibility is dimension sensitive
 
 In multivariate normal mean estimation under squared loss, the usual estimator \(X\) remains minimax in every dimension because its risk is constant, but it becomes inadmissible for dimension at least three: James–Stein shrinkage improves it everywhere. This shows why minimaxity, Bayes optimality, and admissibility must be kept logically separate. The invariance and shrinkage chapter proves the risk comparison.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Risk vector \((1,2)\) dominates \((1,3)\) but both minimize among this pair for prior \((1,0)\). The prior ignores the strict improvement.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can a dominated rule minimize for a positive prior on every state in a finite problem?
+
+\begin{hint}
+Average the strict improvement.
+\end{hint}
+
+\begin{solution}
+Every difference in the favorable direction is nonnegative, and one is positive with positive weight. The average improvement is strictly positive, excluding a dominated minimizer.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Berger (1985), *Statistical Decision Theory and Bayesian Analysis*, 2nd ed., Chapter 8 on complete classes.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

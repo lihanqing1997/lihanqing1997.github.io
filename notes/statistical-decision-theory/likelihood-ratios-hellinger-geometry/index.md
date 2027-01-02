@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute affinity and variation on a two-point space.
+{: .note-learning-goal}
+
 Likelihood ratios encode an experiment relative to a base measure. Hellinger geometry works with their square roots, placing probability measures on the positive part of the unit sphere in \(L_2\). This geometry is stable under products and gives quantitative bounds for testing, contiguity, and quadratic likelihood approximation.
 
 ### Likelihood-ratio coordinates
@@ -107,6 +110,10 @@ P\varphi+Q(1-\varphi)
 Thus two measures close in Hellinger distance cannot simultaneously have small type-I and type-II errors.
 \end{proposition}
 
+\begin{proof}
+The sum of errors equals \(1-(Q-P)\varphi\), bounded below by one minus total variation since \(0\le\varphi\le1\). For densities relative to \(P+Q\), factor \(|p-q|=|\sqrt p-\sqrt q|(\sqrt p+\sqrt q)\). Cauchy–Schwarz gives \(2\mathrm{TV}\le H\|\sqrt p+\sqrt q\|_2\le2H\) by the triangle inequality.
+\end{proof}
+
 The first lower bound is exact after minimizing over tests. Hellinger distance is often easier to calculate, especially for independent products.
 
 ### Product geometry
@@ -183,6 +190,32 @@ H^2(P,Q)
 \end{proof}
 
 KL divergence is directional and additive for products; Hellinger distance is symmetric and bounded. Le Cam theory uses whichever geometry matches the needed operation, often deriving total-variation control from one of them.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For masses \((0.8,0.2)\) and \((0.2,0.8)\) the affinity is \(2\sqrt{0.16}=0.8\). The variation is 0.6.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What is the affinity of two independent copies?
+
+\begin{hint}
+Factor the double sum.
+\end{hint}
+
+\begin{solution}
+The product affinity is \(0.8^2=0.64\). Under the unhalved convention the squared Hellinger distance is \(2-2(0.64)=0.72\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 6 on likelihood ratios and contiguity.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}
