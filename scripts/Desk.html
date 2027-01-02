@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://api.github.com; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/; font-src https://cdn.jsdelivr.net; img-src https://lihanqing1997.github.io data:; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
+<title>Hanqing Li · Writing desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#203934;font:14px system-ui}header,nav,footer,.bar{display:flex;align-items:center;gap:9px;padding:12px 18px;flex-wrap:wrap}header{background:#153f3a;color:white}h1{font:24px Georgia;margin:0 20px 0 0}button,input,select,.btn{font:inherit;color:inherit;border:1px solid #ccd6d1;background:white;padding:8px 12px;border-radius:6px;max-width:100%}button,.btn{cursor:pointer}button:hover,.btn:hover{background:#e5f4ef}button:disabled{opacity:.5;cursor:default}header button{background:transparent;border-color:#62817b}header button:hover{background:#305b55}.main{background:#136456;color:white;border-color:transparent}.main:hover{background:#10483d}.grow{flex:1;min-width:0}main{display:grid;grid-template-columns:240px 1fr 1fr;gap:1px;background:#d9ded9;min-height:0}body{height:100dvh;display:grid;grid-template-rows:auto auto 1fr auto}aside,section{display:flex;flex-direction:column;background:white;min-width:0;min-height:0}aside{background:#fafaf7;padding:12px}#files{overflow:auto;margin-top:10px}#files button{display:block;text-align:left;width:100%;border:none;background:transparent;padding:10px;overflow-wrap:anywhere}#files button:hover,#files .active{background:#dceee7;color:#105348}small{display:block;color:#627671;font-size:12px;margin-top:4px}textarea,iframe{border:none;width:100%;flex:1;min-height:0;resize:none}textarea{padding:18px;outline-color:#629b8c;font:14px/1.7 ui-monospace,monospace;background:#fcfdfc;color:#203934;tab-size:4}textarea.prose{font:19px/1.65 Georgia}.bar{border-bottom:1px solid #e5ebe7;padding:10px 12px;min-height:58px}.bar button{padding:6px 9px}#path{overflow-wrap:anywhere}dialog{width:min(760px,94vw);border:0;border-radius:12px;color:inherit;padding:26px}dialog::backdrop{background:#102e2bb0}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:48vh;overflow:auto;background:#f7f8f5;padding:12px}a{color:#136456}footer{font-size:13px}#msg{white-space:pre-wrap;overflow-wrap:anywhere}.warn{color:#a0371d}h2{font:26px Georgia;margin:0 0 14px}#blocks{width:100%}#mode{background:#edf4f0}body.focus main{grid-template-columns:1fr 1fr}body.focus aside{display:none}
+@media(max-width:900px){main{grid-template-columns:1fr 1fr;grid-template-rows:135px 1fr}aside{grid-column:1/-1}body.focus main{grid-template-rows:1fr}}@media(max-width:640px){body{display:block}main,body.focus main{display:block}section{height:75vh}aside{height:200px}header,nav,footer{padding:10px}}
+</style>
+<header><h1>Writing desk</h1><span class="grow">Hanqing Li &nbsp; / &nbsp; master</span><button id="auth">Connect GitHub</button><button id="reload">Refresh</button></header>
+<nav><button id="toggle">☰ Files</button><b id="path" class="grow">Opening homepage…</b><button id="export">Download</button><button id="history">History</button><button id="review" class="main">Review changes</button></nav>
+<main><aside><input id="query" type="search" placeholder="Find a page or paste URL" aria-label="Find file"><button id="asset">Replace PDF or image</button><button id="create">+ New page</button><div id="files"></div></aside>
+<section><div class="bar"><select id="mode" aria-label="Editing mode"><option value="text">Text &amp; LaTeX</option><option value="code">Full source</option></select><button id="math">+ Equation</button><button id="add">+ Paragraph</button><select id="blocks" aria-label="Choose paragraph"></select></div>
+<textarea id="editor" aria-label="Editor" spellcheck="false" disabled></textarea></section>
+<section><div class="bar"><b class="grow">Preview · click text to edit</b><select id="lang" aria-label="Preview language"><option>EN</option><option>FR</option><option>ZH</option></select><a id="live" target="_blank" rel="noopener">Live page ↗</a></div><iframe title="Preview" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></section></main>
+<footer><span id="msg" class="grow" role="status">Loading GitHub…</span><button id="discard">Discard draft</button><button id="save">Save draft</button></footer>
+<dialog id="box"><h2 id="title"></h2><div id="body"></div><nav><button id="close">Cancel</button><button id="ok" class="main">OK</button></nav></dialog>
+<script>
+'use strict';
+const repo='lihanqing1997/lihanqing1997.github.io', site='https://lihanqing1997.github.io/',home='index.html',rl='notes/reinforcement-learning/';
+const eligible=p=>!/^(?:\.|scripts\/|vendor\/|_site\/|_config\.yml$)/.test(p)&&!p.split('/').includes('..')&&/\.(?:html|md|markdown|yml|yaml|css|scss|js|mjs|json|txt|svg|csv|xml|tex)$/i.test(p);
+function segments(s){
+ const result=[];
+ // Preserve the original markup. Only replace the selected text range.
+ let inside=false;
+ for(const m of s.matchAll(/<!--[\s\S]*?-->|<(script|style|svg|pre|code|math|textarea|template)\b[^>]*>[\s\S]*?<\/\1\s*>|{%[\s\S]*?%}|{{[\s\S]*?}}|<\/?[a-zA-Z](?:[^"'<>]|"[^"]*"|'[^']*')*>|[^<{]+|[<{]/gi)){
+  const t=m[0];
+  if(/^<(p|h[1-6]|li|summary|figcaption|blockquote|td|th|dt|dd|label|button)\b/i.test(t)){inside=true;continue}
+  if(/^<\/(p|h[1-6]|li|summary|figcaption|blockquote|td|th|dt|dd|label|button)\b/i.test(t)){inside=false;continue}
+  if(!inside||t.startsWith('<')||t.startsWith('{%')||t.startsWith('{{')||!t.trim())continue;
+  let last=result.at(-1);
+  if(last&&last.end===m.index){last.end+=t.length;last.raw+=t}
+  else result.push({start:m.index,end:m.index+t.length,raw:t});
+ }
+ return result;
+}
+const replace=(s,b,value)=>s.slice(0,b.start)+value+s.slice(b.end);
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function changes(a,b){
+ let x=a.split('\n'),y=b.split('\n'),i=0;
+ while(i<x.length&&x[i]===y[i])i++;
+ while(x.length>i&&y.length>i&&x.at(-1)===y.at(-1)){x.pop();y.pop()}
+ return 'From line '+(i+1)+'\n\nBEFORE\n'+x.slice(i).join('\n')+'\n\nAFTER\n'+y.slice(i).join('\n');
+}
+const encode=s=>btoa(Array.from(new TextEncoder().encode(s),v=>String.fromCharCode(v)).join(''));
+const decode=s=>new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
+const $=id=>document.getElementById(id),el=(tag,s)=>{let e=document.createElement(tag);e.textContent=s;return e};
+const edit=$('editor'),mode=$('mode'),blocks=$('blocks'),frame=document.querySelector('iframe'),box=$('box');
+let assets=[],token='',paths=[],doc=null,parts=[],part=null,base='',timer,seq=0,off=0,dirty=false;
+function msg(s,w=false){$('msg').textContent=s;$('msg').className='grow'+(w?' warn':'')}
+function popup(title,content,label,fn){
+ $('title').textContent=title;$('body').replaceChildren(...content);$('ok').hidden=!fn;$('ok').textContent=label||'';
+ $('ok').onclick=async()=>{try{$('close').disabled=$('ok').disabled=true;await fn();box.close()}catch(e){$('body').append(el('p',e.message))}finally{$('close').disabled=$('ok').disabled=false}};
+ box.showModal()
+}
+$('close').onclick=()=>box.close();
+window.addEventListener('storage',e=>{if(doc&&e.key===key(doc.path)){dirty=true;edit.disabled=true;msg('Draft changed in another window. Download your work and reload this tab.',true);$('save').disabled=true;$('review').disabled=true}});
+const key=p=>'desk1:'+repo+':'+p;
+function local(p){try{return JSON.parse(localStorage.getItem(key(p))||'null')}catch{return null}}
+function save(){
+ if(!doc)return true;if($('save').disabled)return false;
+ try{
+  if(doc.text===doc.orig)localStorage.removeItem(key(doc.path));
+  else localStorage.setItem(key(doc.path),JSON.stringify(doc));
+  dirty=false;msg(doc.text===doc.orig?'No changes · Preview omits scripts and Jekyll includes.':'Draft saved in this browser · Unpublished');return true
+ }catch{dirty=true;msg('Draft storage unavailable. Download your changes before leaving.',true);return false}
+}
+async function api(route,data){
+ const headers={Accept:'application/vnd.github+json'};
+ if(token)headers.Authorization='Bearer '+token;
+ if(data)headers['Content-Type']='application/json';
+ let r=await fetch('https://api.github.com/repos/'+repo+'/'+route,{headers,cache:'no-store',redirect:'error',method:data?'PUT':'GET',body:data&&JSON.stringify(data)});
+ let j=await r.json();if(!r.ok)throw Error(r.status+' · '+j.message);return j
+}
+const url=p=>'contents/'+p.split('/').map(encodeURIComponent).join('/');
+async function read(p,ref='master'){
+ let j=await api(url(p)+'?ref='+encodeURIComponent(ref));
+ if(j.encoding!=='base64'||j.type!=='file'||j.path!==p)throw Error('Unsupported or oversized file');
+ return {sha:j.sha,text:decode(j.content)}
+}
+function list(){
+ let q=$('query').value.toLowerCase().replace(site,'').replace(/^\/|\/$/g,'').replaceAll(' ','-');
+ $('files').replaceChildren();
+ for(let p of paths){
+ let bits=p.replace(/\/?index\.html$/,'').split('/'),name=p===home?'Homepage':bits.pop().replaceAll('-',' ');
+ if(!(p+' '+name).toLowerCase().includes(q))continue;
+ let b=el('button',name||p);b.title=p;b.append(el('small',bits.join('/')||'/'));b.className=doc?.path===p?'active':'';b.onclick=()=>openFile(p);$('files').append(b)
+ }
+}
+async function init(){
+ try{
+ let j=await api('git/trees/master?recursive=1');if(j.truncated)throw Error('Incomplete GitHub file list');
+ assets=j.tree.filter(i=>i.type==='blob'&&i.mode!=='120000'&&/^(assets|papers|notes)\/.*\.(pdf|png|jpe?g|gif|webp)$/i.test(i.path));
+ paths=j.tree.filter(i=>i.type==='blob'&&i.mode!=='120000'&&eligible(i.path)).map(i=>i.path).sort();
+ let drafts=[];try{drafts=Object.keys(localStorage).filter(k=>k.startsWith(key(''))).map(k=>k.slice(key('').length)).filter(eligible)}catch{}
+ paths=[...new Set([home,...drafts,...paths.filter(p=>p.startsWith(rl)),...paths.filter(p=>!p.startsWith('_')), ...paths])];list();await openFile(doc?.path||home)
+ }catch(e){msg('GitHub unavailable · '+e.message+' · Reconnect or refresh.',true);if(!doc){paths=[home,rl+'markov-decision-processes/index.html'];try{for(let k of Object.keys(localStorage))if(k.startsWith(key(''))&&eligible(k.slice(key('').length)))paths.push(k.slice(key('').length))}catch{}paths=[...new Set(paths)];list()}}
+}
+async function openFile(p){
+ if(doc&&dirty&&!save())return;
+ let n=++seq;document.querySelector('main section').inert=true;for(let id of ['review','history','discard','create'])$(id).disabled=true;edit.disabled=true;msg('Opening '+p);
+ try{
+ let d=local(p),remote;
+ if(d&&d.path!==p)throw Error('Draft path mismatch');
+ try{if(!d||d.sha)remote=await read(p)}catch(e){if(!d)throw e}
+ if(n!==seq)return;
+ doc=d||{path:p,orig:remote.text,text:remote.text,sha:remote.sha};off=0;
+ $('path').textContent=p;$('live').href=site+p.replace(/index\.html$/,'');list();setup();render();
+ msg(!doc.sha?'New page · Add a link to the index separately':!remote?'Offline draft':remote.sha!==doc.sha?'GitHub changed. Download the draft before reconciling.':d?'Local draft restored':'Preview omits scripts and Jekyll includes.',!!doc.sha&&(!remote||remote.sha!==doc.sha))
+ }catch(e){if(n===seq)msg(e.message,true)}finally{if(n===seq){document.querySelector('main section').inert=false;for(let id of ['review','history','discard','create'])$(id).disabled=false;edit.disabled=!doc}}
+}
+function setup(pos=0){
+ parts=doc.path.endsWith('.html')?segments(doc.text):[];
+ mode.value=parts.length?'text':'code';mode.options[0].disabled=!parts.length;
+ blocks.replaceChildren(...parts.map((b,i)=>new Option((i+1)+' · '+b.raw.trim().slice(0,75),i)));
+ blocks.selectedIndex=Math.max(0,parts.findIndex(b=>b.end>pos));select()
+}
+function select(){
+ part=mode.value==='text'?parts[blocks.selectedIndex]:null;base=doc.text;
+ blocks.hidden=!part;edit.className=part?'prose':'';
+ let area=el('textarea','');area.innerHTML=part?part.raw.replaceAll('<','&lt;'):'';
+ edit.value=part?area.value:base;edit.scrollTop=0;
+ $('add').disabled=!doc.path.endsWith('.html');$('math').disabled=$('add').disabled
+}
+function update(){
+ if(!doc)return;
+ if(part)blocks.options[blocks.selectedIndex].text=(blocks.selectedIndex+1)+' · '+edit.value.trim().slice(0,75);
+ doc.text=part?replace(base,part,esc(edit.value)):edit.value;
+ dirty=true;save();clearTimeout(timer);timer=setTimeout(render,300)
+}
+edit.oninput=update;
+blocks.onchange=()=>{if(!doc)return;let i=blocks.selectedIndex;if(!parts[i])return;let pos=parts[i].start+(part&&parts[i].start>part.start?doc.text.length-base.length:0);setup(pos);render(true)};
+mode.onchange=()=>{if(!doc)return;let pos=part?part.start:edit.selectionStart;if(mode.value==='text')setup(pos);else{select();edit.focus();edit.setSelectionRange(pos,pos)}};
+$('math').onclick=()=>{if(!doc)return;let a=edit.selectionStart;edit.setRangeText('\\(x\\)',a,edit.selectionEnd,'end');edit.focus();edit.setSelectionRange(a+2,a+3);update()};
+$('add').onclick=()=>{if(!doc)return;let pos=part?doc.text.indexOf('</p>',part.start):-1;
+ if(part&&!/<p(?:\s[^>]*)?>((?!<\/p>)[\s\S])*$/i.test(doc.text.slice(0,part.start)))pos=-1;if(pos<0){msg('Select a paragraph first or insert HTML in Full source.',true);return}
+ pos+=4;doc.text=doc.text.slice(0,pos)+'\n<p>New paragraph</p>'+doc.text.slice(pos);setup(pos+4);edit.focus();edit.select();save();render(true)};
+
+function render(jump=false){
+ if(!doc)return;
+ let src=doc.text;
+ if(doc.path.endsWith('.html')){
+  let ranges=segments(src),arr=[],last=0;
+  for(const b of ranges){
+   arr.push(src.slice(last,b.start),'<span data-edit="'+b.start+'">',src.slice(b.start,b.end),'</span>');last=b.end
+  }
+  src=arr.join('')+src.slice(last)
+ }
+ let html=src.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/,'').replace(/{%[\s\S]*?%}|{{[\s\S]*?}}/g,'');
+ let tree=new DOMParser().parseFromString(html,'text/html'),lang=$('lang').value.toLowerCase();
+ function safe(n){
+  if(n.nodeType===3)return esc(n.data);
+  if(n.nodeType!==1||n.namespaceURI!=='http://www.w3.org/1999/xhtml')return '';
+  let tag=n.localName;
+  if(/^(script|style|iframe|object|noscript|template|form)$/.test(tag)||n.dataset.lang&&n.dataset.lang!==lang)return '';
+  let kids=Array.from(n.childNodes,safe).join('');
+  if(tag==='br'||tag==='hr')return '<'+tag+'>';
+  if(tag==='img'){let src=n.getAttribute('src');if(!src||src.includes('{'))return '';let u;try{u=new URL(src,site+doc.path)}catch{return ''}return u.href.startsWith(site)?'<img src="'+esc(u.href).replaceAll('"','&quot;')+'">':''}
+  if(!/^(div|span|article|p|blockquote|h[1-6]|ol|ul|li|strong|b|em|i|a|section|table|tbody|tr|td|th|pre|code|details|summary|sub|sup|small|figure|figcaption|dl|dt|dd)$/.test(tag))return kids;
+  let attr=tag==='span'&&/^\d+$/.test(n.dataset.edit)?' data-edit="'+n.dataset.edit+'"':'';
+  return '<'+tag+attr+'>'+kids+'</'+tag+'>'
+ }
+ let body=doc.path.endsWith('.html')?safe(tree.body):'<pre>'+esc(doc.text)+'</pre>';
+ const needle=jump&&part?edit.value.trim().slice(0,35):'';
+ frame.srcdoc='<!doctype html><meta charset="utf-8"><style>[data-edit]:hover{cursor:text;background:#f8edc9}body{font:17px/1.7 Georgia;color:#203934;margin:6%}h1,h2,h3{line-height:1.3}img,table{max-width:100%}a{color:#177667}pre,mjx-container{overflow:auto}pre{white-space:pre-wrap}blockquote{border-left:3px solid #c9d7ce;margin:1em;padding-left:15px}td,th{padding:6px;border-bottom:1px solid #ddd}</style>'+
+ '<script>let go=()=>{scrollTo(0,'+off+');let q='+JSON.stringify(needle).replaceAll('<','\\u003c')+';if(q)for(let p of document.querySelectorAll("p,li,h2,h3,h4,td"))if(p.textContent.includes(q)){p.scrollIntoView();break}};onclick=e=>{let s=e.target.closest("[data-edit]");if(s&&!getSelection().toString())parent.postMessage({pos:+s.dataset.edit},"*")};onscroll=()=>parent.postMessage({y:scrollY},"*");MathJax={loader:{load:["ui/safe"]},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(go)}};<\/script>'+
+ '<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" onerror="document.getElementById(\'notice\').hidden=false"><\/script><div id="notice" hidden>MathJax unavailable · showing TeX</div>'+body+'<script>go()<\/script>'
+}
+window.onmessage=e=>{if(e.source!==frame.contentWindow)return;if(Number.isFinite(e.data?.y))off=e.data.y;
+ if(doc&&!edit.disabled&&Number.isInteger(e.data?.pos)&&e.data.pos>=0&&e.data.pos<doc.text.length){setup(e.data.pos);edit.focus()}};
+$('auth').onclick=()=>{
+ if(token){token='';$('auth').textContent='Connect GitHub';msg('Disconnected');return}
+ let input=el('input','');input.type='password';input.autocomplete='off';input.placeholder='Fine-grained token';
+ let a=el('a','Create a GitHub token ↗');a.href='https://github.com/settings/personal-access-tokens/new';a.target='_blank';a.rel='noopener';
+ popup('Connect GitHub',[el('p','Reading and drafting work without a token. To publish, select only '+repo+' and grant Contents read and write. The token stays in memory until you disconnect or reload.'),a,el('p',''),input],'Connect',async()=>{
+ let t=input.value.trim();if(!t.startsWith('github_pat_'))throw Error('Use a fine-grained token.');
+ token=t;input.value='';try{await api('git/trees/master')}catch(e){token='';throw e}$('auth').textContent='Disconnect';await init()
+ })
+};
+box.oncancel=e=>{if($('ok').disabled)e.preventDefault()};
+box.onclose=()=>{$('body').replaceChildren();$('ok').onclick=null};
+async function publish(d){
+ if(!token)throw Error('Connect GitHub before publishing.');
+ if(!eligible(d.path))throw Error('Unsupported file');
+ if(d.sha){
+ let current=await read(d.path);
+ if(current.sha!==d.sha)throw Error('The file changed on GitHub. Publishing stopped. Download your draft and reconcile it with the latest version.');
+ }
+ let j=await api(url(d.path),{branch:'master',sha:d.sha||undefined,message:'Edit '+d.path+' via Writing desk',content:encode(d.text)});
+ return j.content.sha
+}
+$('review').onclick=()=>{
+ if(!doc||doc.orig===doc.text)return msg('No changes to publish.');
+ let d={...doc};
+ popup('Review '+d.path,[el('pre',changes(d.orig,d.text)),el('p',token?'Publishing commits this file directly to master.':'Connect GitHub to publish. Your draft stays local.')],token?'Publish to master':'',token?async()=>{
+ let sha=await publish(d);doc.sha=sha;doc.orig=d.text;save();msg('Committed to master. Allow time for GitHub Pages to rebuild.')
+ }:null)
+};
+$('history').onclick=async()=>{
+ if(!doc||!doc.sha)return;let d=doc;
+ try{
+ let rows=await api('commits?per_page=25&path='+encodeURIComponent(d.path));
+ if(doc!==d)return;
+ let choices=el('select','');for(let j of rows)choices.add(new Option(j.commit.author.date.slice(0,10)+' · '+j.commit.message.split('\n')[0],j.sha));
+ popup('Recent revisions',[choices,el('p','Replace the local draft with this version. Review before publishing.')],'Load as draft',async()=>{
+ let old=await read(d.path,choices.value);doc.text=old.text;setup();save();render()
+ })
+ }catch(e){msg(e.message,true)}
+};
+$('export').onclick=()=>{if(!doc)return;let a=el('a','');a.download=doc.path.replaceAll('/','-');a.href=URL.createObjectURL(new Blob([doc.text],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('discard').onclick=()=>{if(doc)popup('Discard local draft?',[el('p',doc.path)],'Discard',async()=>{localStorage.removeItem(key(doc.path));if(!doc.sha){paths=paths.filter(p=>p!==doc.path);doc=null;edit.value='';frame.srcdoc='';list();await openFile(home);return}doc.text=doc.orig;setup();render();await openFile(doc.path)})};
+$('asset').onclick=()=>{
+ if(!token)return $('auth').click();
+ if(!assets.length)return msg('Refresh to load assets.',true);
+ const choice=el('select',''),input=el('input',''),review=el('p',''),confirm=el('input',''),label=el('label',' Publish this replacement to master');
+ for(let a of assets)choice.add(new Option(a.path,a.path));
+ input.type='file';confirm.type='checkbox';label.prepend(confirm);
+ const reset=()=>{confirm.checked=false;review.textContent=input.files[0]?'Replace '+choice.value+' with '+input.files[0].name+' ('+input.files[0].size+' bytes). This will be public.':''};
+ input.onchange=choice.onchange=reset;
+ popup('Replace an existing asset',[choice,el('p','Select a matching file type up to 5 MB. Check the contents before publishing.'),input,review,label],'Publish replacement',async()=>{
+ let a=assets.find(i=>i.path===choice.value),f=input.files[0];
+ const ext=p=>p.split('.').pop().toLowerCase().replace('jpeg','jpg');
+ if(!a||!f||!confirm.checked||!f.size||f.size>5000000||ext(f.name)!==ext(a.path))throw Error('Check the file, size and confirmation.');
+ const content=await new Promise((resolve,reject)=>{let reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(f)});
+ let j=await api(url(a.path),{branch:'master',message:'Replace '+a.path,sha:a.sha,content});a.sha=j.content.sha;msg('Published '+a.path)
+ })
+};
+$('create').onclick=()=>{
+ if(doc&&dirty&&!save())return;
+ const path=el('input',''),title=el('input','');
+ path.placeholder='notes/topic/new-chapter/';title.placeholder='Page title';path.style.width=title.style.width='100%';
+ popup('New page',[el('p','Enter a new folder path. After publishing, add the page link to its topic index separately.'),path,el('p',''),title],'Create draft',async()=>{
+ let dir=path.value.trim().replace(/^\/|\/$/g,''),name=title.value.trim(),p=dir+'/index.html';
+ if(!/^[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(dir)||!name||!eligible(p)||paths.includes(p)||local(p))throw Error('Choose an unused path with lowercase letters, digits or hyphens and enter a title.');
+ let note=dir.startsWith('notes/')&&dir.split('/').length>2;
+ let header=note?'note-detail\nnote_back_url: "/'+dir.split('/').slice(0,-1).join('/')+'/"\nbreadcrumb_child_label_en: '+JSON.stringify(name)+'\nbreadcrumb_child_label_fr: '+JSON.stringify(name)+'\nbreadcrumb_child_label_zh: '+JSON.stringify(name):'default';
+ let text='---\nlayout: '+header+'\n---\n<h2>'+esc(name)+'</h2>\n<p>Write here.</p>\n';
+ localStorage.setItem(key(p),JSON.stringify({path:p,sha:null,orig:'',text}));paths.unshift(p);$('query').value='';await openFile(p)
+ })
+};
+$('toggle').onclick=()=>document.body.classList.toggle('focus');
+$('save').onclick=save;$('reload').onclick=init;$('lang').onchange=()=>render();$('query').oninput=list;
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+window.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='s'){e.preventDefault();save()}};
+init();
+</script></html>
