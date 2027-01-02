@@ -1,3 +1,4 @@
+import {levels,levelFor,review,actions,maskCode} from "./proof-review.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { auditNoteTemplate, auditNoteIndex, contents } from "./check-note-template.mjs";
@@ -7,8 +8,12 @@ const notesRoot = path.join(root, "notes");
 const registryPath = path.join(root, "_data", "note_registry.yml");
 const registrySource = fs.readFileSync(registryPath, "utf8");
 const registrySlugs = [...registrySource.matchAll(/^- slug:\s*([a-z0-9-]+)\s*$/gm)]
-    .map((match) => match[1]);
+    .map((match) => match[1]).filter(s=>s!=="math-history");
 const failures = [];
+for(const slug of new Set([...registrySlugs,...Object.values(levels).flat()])) {
+    if(registrySlugs.filter(x=>x===slug).length!==1 || Object.values(levels).flat().filter(x=>x===slug).length!==1)
+        failures.push(slug+": expected exactly one registry entry and one subject level");
+}
 const warnings = [];
 const records = [];
 
@@ -42,7 +47,7 @@ function stripMarkup(source) {
 }
 
 const editorial = [], checks = [], kinds = {};
-const detailFiles = fs.readdirSync(notesRoot, {recursive:true}).filter(p => /^[^/]+\/[^/]+\/index\.md$/.test(p.replaceAll("\\","/")));
+const detailFiles = fs.readdirSync(notesRoot, {recursive:true}).filter(p => p.split(path.sep)[0]!=="math-history" && /^[^/]+\/[^/]+\/index\.md$/.test(p.replaceAll("\\","/")));
 const audited = new Set();
 for (const note of registrySlugs) {
     const indexSource = read(path.join(notesRoot, note, "index.html"));
@@ -56,11 +61,11 @@ for (const note of registrySlugs) {
     const missing = files.filter(slug => !all.includes(slug));
     for (const slug of missing) failures.push(note + "/" + slug + ": missing from contents");
     for (const slug of all) if (!files.includes(slug)) failures.push(note + "/" + slug + ": missing source");
-    if (note !== "math-history" && !sequence.some(slug => ["research","reading"].includes(kindOf(slug))))
+    if (levelFor(note)==="III" && !sequence.some(slug => ["research","reading"].includes(kindOf(slug))))
         editorial.push({path:note + "/index.html",issues:["research outlook"]});
     const noteRecord = {
         note,
-        pages: files.length,
+        level: levelFor(note), pages: files.length,
         characters: 0,
         proofBlocks: 0,
         exampleBlocks: 0,
@@ -86,7 +91,7 @@ for (const note of registrySlugs) {
         const source = md.slice(0, md.indexOf("\n---\n") + 5) + article[1].trim();
         audited.add(relativePath);
         const text = stripMarkup(source);
-        const kind = note === "math-history" ? "history" : frontMatterValue(source,"note_kind");
+        const kind = frontMatterValue(source,"note_kind");
         kinds[kind]=(kinds[kind] || 0)+1;
         const position=sequence.indexOf(slug);
         const expectedPrevious = position <= 0 ? null : "/notes/"+note+"/"+sequence[position-1]+"/";
@@ -104,7 +109,7 @@ for (const note of registrySlugs) {
         if (body.includes("{::nomarkdown}") || /\\(?:begin|end)\{(?:definition|theorem|lemma|proof|exercise|hint|solution|workedexample|sources)\}/.test(body)) hard("unrendered note markup");
         if (kind === "labs") {
             if (!/class="note-learning-goal"/.test(body) || !/<pre\b/.test(body) || !/<details\b/.test(body) || !/download/.test(body)) issues.add("lab goal, runnable code, download and checks");
-        } else if (kind !== "history") {
+        } else {
             const errors = auditNoteTemplate(source,chapter);
             if (kind === "reading" && !/Self-study projects/i.test(body)) issues.add("guided reading projects");
             if (!/class="note-sources"/.test(body)) issues.add("chapter references");
@@ -117,12 +122,21 @@ for (const note of registrySlugs) {
             }
             if (!/class="math-statement (?:example|counterexample|calculation)"/.test(body) && !["research","reading"].includes(kind))
                 issues.add("review application or example in prose");
-            if (/Proof (?:outline|sketch)/i.test(body)) issues.add("check scope and support for outlined arguments");
             const headings = [...body.matchAll(/<h3[^>]*>(.*?)<\/h3>/gs)].map(m=>stripMarkup(m[1]));
             for (const h of headings) if (headings.filter(v=>v===h).length>1) issues.add("review repeated heading: "+h);
         }
+        const argumentsFound=review(md);
+        const visible=maskCode(md);
+        for(const k of ["proof","solution","lemma","theorem","corollary","proposition"]) {
+            const count=argumentsFound.filter(a=>a.kind===k).length;
+            if(count!==visible.split("\\begin{"+k+"}").length-1 || count!==visible.split("\\end{"+k+"}").length-1)
+                hard("unmatched or unindexed "+k);
+            if(k==="proof" && count!==(body.match(/class="math-statement proof"/g)||[]).length)
+                hard("source and rendered proof counts differ");
+        }
+        if(argumentsFound.some(a=>a.flags.includes("empty"))) hard("empty proof or solution");
         if (issues.size) editorial.push({path:relativePath, issues:[...issues]});
-        checks.push({path:relativePath,kind,results:(body.match(/data-result-number=/g)||[]).length,exercises:(body.match(/class="note-exercise-label"/g)||[]).length});
+        checks.push({path:relativePath,kind,arguments:argumentsFound,results:(body.match(/data-result-number=/g)||[]).length,exercises:(body.match(/class="note-exercise-label"/g)||[]).length});
         if (previous !== expectedPrevious) {
             failures.push(`${relativePath}: previous page is ${previous ?? "missing"}, expected ${expectedPrevious ?? "none"}`);
         }
@@ -156,7 +170,7 @@ for (const note of registrySlugs) {
 const canonicalIndexes = fs.readdirSync(notesRoot, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(notesRoot, entry.name, "index.html")))
     .map((entry) => entry.name)
-    .filter((name) => name !== "foundations-of-mathematics");
+    .filter((name) => name !== "math-history" && name !== "foundations-of-mathematics");
 for (const note of canonicalIndexes) {
     if (!registrySlugs.includes(note)) {
         failures.push(`${note}: canonical note is absent from note_registry.yml`);
@@ -181,7 +195,7 @@ const totals = records.reduce((total, record) => ({
 
 if (audited.size !== detailFiles.length) failures.push("audit inventory differs from chapter files");
 console.log(JSON.stringify({
-    audited:audited.size, kinds, editorial, checks,
+    actions, audited:audited.size, kinds, editorial, checks,
     registryNotes: registrySlugs.length,
     totals,
     records,
@@ -190,6 +204,6 @@ console.log(JSON.stringify({
     warnings
 }, null, 2));
 
-if (failures.length > 0 || (process.argv.includes("--strict") && editorial.length)) {
+if (failures.length > 0 || (process.argv.includes("--strict") && (editorial.length || checks.some(c=>c.arguments.some(a=>a.flags.length))))) {
     process.exitCode = 1;
 }

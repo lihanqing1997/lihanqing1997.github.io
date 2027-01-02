@@ -12,6 +12,49 @@ Attribute historical claims and distinguish modern notation from historical
 terminology. Keep the navigation, accuracy and readability checks. Formal
 goals, numbered results, exercises and a research chapter are optional here.
 
+## Subject emphasis
+
+The [subject map](proof-review.mjs) assigns each technical subject exactly once.
+Choose the depth of coverage by the purpose of a chapter. Keep proof quality
+constant. State any special prerequisites or narrower scope at the start.
+
+| Level | Subjects | What to emphasize |
+|---|---|---|
+| I · Mathematical foundations | Linear Algebra, Abstract Algebra, Real Analysis, Complex Analysis, Functional Analysis, General Topology, Differential Geometry, Number Theory, Optimization, Optimal Transport, Numerical Analysis, Differential Equations, Information Theory, Information Geometry | Build a usable textbook sequence. Include concrete computations, counterexamples and links to later uses. Reliable textbook references suffice. |
+| II · Research foundations | Probability Theory, Empirical Processes, Statistical Inference, Statistical Decision Theory, Statistical Learning | Explain reusable proof techniques, assumption sensitivity and transfer to statistics or ML. Connect selectively to papers and research examples. |
+| III · Research subjects | Bayesian Statistics, Survival Analysis, Causal Inference, Reinforcement Learning, Transformers | Connect theory to methods, implementation or data when appropriate. Include a guided path through current papers, limitations, unresolved questions and feasible projects. |
+
+Research outlooks are optional for I and II. A foundational chapter inside III
+can teach one technique thoroughly. A research topic inside I can go further.
+Give examples, exercises and references appropriate to the stated objective.
+
+## Proof review required at every level
+
+Apply this to proofs, derivations, examples, solution panels, appendices,
+qualification paragraphs, lab explanations and arguments in prose. A reader
+who knows the stated prerequisites must be able to reconstruct every step.
+
+1. Write down the exact target. Match quantifiers, domains, constants and
+   assumptions to the conclusion. Check endpoints, zero denominators, equality
+   cases, existence and uniqueness separately where relevant.
+2. Explain the strategy for a nontrivial proof. Introduce notation before use.
+   Break lengthy arguments into meaningful steps. Explain why a construction
+   works and what each display achieves. A direct corollary may take one sentence
+   when the precise substitution and all hypotheses are transparent.
+3. Reproduce the calculations independently. Check both directions of an
+   equivalence and every part of a multipart claim. Identify the assumption or
+   earlier result used at each nontrivial transition. Show intermediate bounds,
+   convergence arguments and the final implication. Test a simple boundary case.
+4. Supply a complete proof for each core result, locally or via a precise link
+   to the complete argument. A sketch may orient the reader before that proof.
+   For a genuinely external prerequisite, explicitly state what is imported,
+   why the proof is outside scope, its exact hypotheses, a verifiable theorem
+   or section reference and how the hypotheses hold here. Prove the application.
+   Preserve the qualification on partial results until the work is complete.
+5. Record the location, claim, evidence, correction and remaining uncertainties
+   in the review. Recheck a repair against the original statement and dependent
+   results. Keep unchecked arguments open even when the automated checks pass.
+
 ## What counts as enough detail
 
 - Open with a question or obstruction. State what the reader will be able
@@ -119,7 +162,7 @@ the linear sequence.
 
 ## Research outlook
 
-Every technical subject should end with a research outlook or guided reading
+Each level III subject should end with a research outlook or guided reading
 chapter. A guided reading chapter may organize its map around selected papers,
 with specific questions, projects, checks and sources. It must still identify
 what is proved, assumed, empirical or open.
@@ -164,7 +207,7 @@ numbers, anchors, or hints must not silently change a mathematical claim.
    Run the language, source structure and built link checks in the editing guide.
 2. Resolve structural failures. Review the page-level editorial list.
    `node scripts/audit-note-quality.mjs --strict` also returns a failing status
-   for open editorial findings. An automated pass cannot certify a proof,
+   for editorial findings or proof review cues. An automated pass cannot certify a proof,
    the adequacy of an example or the accuracy of a citation.
 3. Reproduce a derivation, solve an exercise independently, and check the
    cited source and scope of imported results. Inspect repeated sections,
@@ -174,4 +217,4 @@ numbers, anchors, or hints must not silently change a mathematical claim.
 
 The [review queue](NOTES_REVIEW.md) groups open work by subject. Regenerate it
 after building with `node scripts/note-review.mjs`. Use the JSON audit for
-the detailed checklist on any individual page.
+the detailed checklist on any individual page. Run `node --test scripts/proof-review.test.mjs` after changing the scanner. See [mathematical findings](NOTES_PROOF_REVIEW.md) for the separate close reading. Refresh that report manually when the arguments change.
