@@ -18,9 +18,9 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [statistical-models-experiments](../../notes/statistical-inference/statistical-models-experiments/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at experiments-parameters-and-procedures (expected 1.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L68](../../notes/statistical-inference/statistical-models-experiments/index.md#L68)
 - [proof L76](../../notes/statistical-inference/statistical-models-experiments/index.md#L76)
@@ -31,9 +31,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [likelihood-score-information](../../notes/statistical-inference/likelihood-score-information/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — limitations, research connection
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at likelihood-and-score (expected 2.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L45](../../notes/statistical-inference/likelihood-score-information/index.md#L45)
 - [proof L53](../../notes/statistical-inference/likelihood-score-information/index.md#L53)
@@ -49,9 +49,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [sufficiency-ancillarity-exponential-families](../../notes/statistical-inference/sufficiency-ancillarity-exponential-families/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — assumption analysis, research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — assumption analysis, research connection
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at sufficiency-and-factorization (expected 3.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L26](../../notes/statistical-inference/sufficiency-ancillarity-exponential-families/index.md#L26)
 - [proof L34](../../notes/statistical-inference/sufficiency-ancillarity-exponential-families/index.md#L34)
@@ -70,9 +70,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [point-estimation-principles](../../notes/statistical-inference/point-estimation-principles/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — limitations, research connection
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at loss-risk-bias-and-dispersion (expected 4.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L32](../../notes/statistical-inference/point-estimation-principles/index.md#L32)
 - [proof L41](../../notes/statistical-inference/point-estimation-principles/index.md#L41)
@@ -83,9 +83,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [maximum-likelihood-estimation](../../notes/statistical-inference/maximum-likelihood-estimation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at exact-and-approximate-maximizers (expected 5.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L32](../../notes/statistical-inference/maximum-likelihood-estimation/index.md#L32)
 - [proof L40](../../notes/statistical-inference/maximum-likelihood-estimation/index.md#L40)
@@ -99,9 +99,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [asymptotic-tools](../../notes/statistical-inference/asymptotic-tools/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — limitations, research connection
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at stochastic-order (expected 6.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L35](../../notes/statistical-inference/asymptotic-tools/index.md#L35)
 - [proof L45](../../notes/statistical-inference/asymptotic-tools/index.md#L45)
@@ -118,9 +118,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [m-estimators-z-estimators](../../notes/statistical-inference/m-estimators-z-estimators/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at definitions-and-population-targets (expected 7.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L35](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L35)
 - [proof L48](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L48)
@@ -136,9 +136,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [empirical-likelihood-estimating-equations](../../notes/statistical-inference/empirical-likelihood-estimating-equations/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at moment-restrictions-and-identification (expected 8.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L55](../../notes/statistical-inference/empirical-likelihood-estimating-equations/index.md#L55)
 - [proof L63](../../notes/statistical-inference/empirical-likelihood-estimating-equations/index.md#L63)
@@ -150,9 +150,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [hypothesis-testing-foundations](../../notes/statistical-inference/hypothesis-testing-foundations/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — limitations, research connection
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at tests-size-and-power (expected 9.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L47](../../notes/statistical-inference/hypothesis-testing-foundations/index.md#L47)
 - [proof L56](../../notes/statistical-inference/hypothesis-testing-foundations/index.md#L56)
@@ -162,9 +162,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [likelihood-based-tests](../../notes/statistical-inference/likelihood-based-tests/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — limitations, research connection
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at a-smooth-composite-null (expected 10.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L41](../../notes/statistical-inference/likelihood-based-tests/index.md#L41)
 - [proof L49](../../notes/statistical-inference/likelihood-based-tests/index.md#L49)
@@ -175,9 +175,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [confidence-sets-pivots](../../notes/statistical-inference/confidence-sets-pivots/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — assumption analysis, research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — assumption analysis, research connection
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at coverage-and-honesty (expected 11.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L44](../../notes/statistical-inference/confidence-sets-pivots/index.md#L44)
 - [proof L56](../../notes/statistical-inference/confidence-sets-pivots/index.md#L56) — compact
@@ -186,9 +186,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [finite-sample-optimality](../../notes/statistical-inference/finite-sample-optimality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at minimum-variance-unbiased-estimation (expected 12.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L27](../../notes/statistical-inference/finite-sample-optimality/index.md#L27)
 - [proof L35](../../notes/statistical-inference/finite-sample-optimality/index.md#L35)
@@ -202,9 +202,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [linear-and-generalized-linear-models](../../notes/statistical-inference/linear-and-generalized-linear-models/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at linear-projection-and-least-squares (expected 13.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L32](../../notes/statistical-inference/linear-and-generalized-linear-models/index.md#L32)
 - [proof L49](../../notes/statistical-inference/linear-and-generalized-linear-models/index.md#L49)
@@ -225,9 +225,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [misspecification-robust-covariance](../../notes/statistical-inference/misspecification-robust-covariance/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — limitations, research connection
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at kullback-leibler-projection (expected 14.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L29](../../notes/statistical-inference/misspecification-robust-covariance/index.md#L29)
 - [proof L37](../../notes/statistical-inference/misspecification-robust-covariance/index.md#L37)
@@ -239,9 +239,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [robust-inference](../../notes/statistical-inference/robust-inference/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at contamination-neighborhoods (expected 15.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L43](../../notes/statistical-inference/robust-inference/index.md#L43)
 - [proof L50](../../notes/statistical-inference/robust-inference/index.md#L50)
@@ -257,9 +257,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [rank-sign-permutation-inference](../../notes/statistical-inference/rank-sign-permutation-inference/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at group-invariance (expected 16.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L32](../../notes/statistical-inference/rank-sign-permutation-inference/index.md#L32)
 - [proof L41](../../notes/statistical-inference/rank-sign-permutation-inference/index.md#L41)
@@ -274,9 +274,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [u-statistics-v-statistics](../../notes/statistical-inference/u-statistics-v-statistics/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — limitations, research connection
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at kernels-and-symmetrization (expected 17.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L31](../../notes/statistical-inference/u-statistics-v-statistics/index.md#L31)
 - [proof L38](../../notes/statistical-inference/u-statistics-v-statistics/index.md#L38) — compact
@@ -293,9 +293,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [quantiles-order-statistics](../../notes/statistical-inference/quantiles-order-statistics/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — research connection
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at quantile-conventions (expected 18.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L34](../../notes/statistical-inference/quantiles-order-statistics/index.md#L34)
 - [proof L50](../../notes/statistical-inference/quantiles-order-statistics/index.md#L50)
@@ -313,9 +313,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [goodness-of-fit-chi-square](../../notes/statistical-inference/goodness-of-fit-chi-square/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — research connection
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at multinomial-sampling (expected 19.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L20](../../notes/statistical-inference/goodness-of-fit-chi-square/index.md#L20)
 - [proof L31](../../notes/statistical-inference/goodness-of-fit-chi-square/index.md#L31)
@@ -332,9 +332,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [bootstrap-jackknife](../../notes/statistical-inference/bootstrap-jackknife/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at nonparametric-bootstrap-law (expected 20.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L42](../../notes/statistical-inference/bootstrap-jackknife/index.md#L42)
 - [proof L53](../../notes/statistical-inference/bootstrap-jackknife/index.md#L53)
@@ -346,9 +346,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [higher-order-asymptotics](../../notes/statistical-inference/higher-order-asymptotics/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — limitations, research connection
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at cumulant-scaling (expected 21.1).
+Main sections 9 · Labeled worked examples 0 · Exercises 0.
 
 - [proof L28](../../notes/statistical-inference/higher-order-asymptotics/index.md#L28) — scope, compact
 - [theorem L39](../../notes/statistical-inference/higher-order-asymptotics/index.md#L39)
@@ -360,9 +360,9 @@ Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [monte-carlo-for-inference](../../notes/statistical-inference/monte-carlo-for-inference/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at independent-monte-carlo-averages (expected 22.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L18](../../notes/statistical-inference/monte-carlo-for-inference/index.md#L18)
 - [proof L32](../../notes/statistical-inference/monte-carlo-for-inference/index.md#L32) — compact
@@ -376,9 +376,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [missing-data-em](../../notes/statistical-inference/missing-data-em/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — limitations, research connection
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at observed-data-and-missingness-patterns (expected 23.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L58](../../notes/statistical-inference/missing-data-em/index.md#L58)
 - [proof L69](../../notes/statistical-inference/missing-data-em/index.md#L69)
@@ -390,9 +390,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [censored-truncated-data](../../notes/statistical-inference/censored-truncated-data/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — research connection
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at survival-and-hazard-parametrizations (expected 24.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proof L32](../../notes/statistical-inference/censored-truncated-data/index.md#L32) — scope
 - [proposition L56](../../notes/statistical-inference/censored-truncated-data/index.md#L56)
@@ -404,9 +404,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [local-asymptotic-normality-contiguity](../../notes/statistical-inference/local-asymptotic-normality-contiguity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at local-likelihood-expansion (expected 25.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L43](../../notes/statistical-inference/local-asymptotic-normality-contiguity/index.md#L43)
 - [proof L57](../../notes/statistical-inference/local-asymptotic-normality-contiguity/index.md#L57) — outline
@@ -421,24 +421,24 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [efficiency-theory](../../notes/statistical-inference/efficiency-theory/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — limitations
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at regular-estimator-sequences (expected 26.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L32](../../notes/statistical-inference/efficiency-theory/index.md#L32)
 - [proof L47](../../notes/statistical-inference/efficiency-theory/index.md#L47)
 - [theorem L77](../../notes/statistical-inference/efficiency-theory/index.md#L77)
 - [proof L91](../../notes/statistical-inference/efficiency-theory/index.md#L91)
 - [theorem L118](../../notes/statistical-inference/efficiency-theory/index.md#L118)
-- [proof L131](../../notes/statistical-inference/efficiency-theory/index.md#L131) — outline
-- [theorem L139](../../notes/statistical-inference/efficiency-theory/index.md#L139)
-- [proof L154](../../notes/statistical-inference/efficiency-theory/index.md#L154) — outline
+- [proof L131](../../notes/statistical-inference/efficiency-theory/index.md#L131) — exchange (“pass to the limit”)
+- [theorem L152](../../notes/statistical-inference/efficiency-theory/index.md#L152)
+- [proof L167](../../notes/statistical-inference/efficiency-theory/index.md#L167)
 
 ## [semiparametric-inference-interface](../../notes/statistical-inference/semiparametric-inference-interface/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — limitations, research connection
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at regular-parametric-submodels (expected 27.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L50](../../notes/statistical-inference/semiparametric-inference-interface/index.md#L50)
 - [proof L63](../../notes/statistical-inference/semiparametric-inference-interface/index.md#L63)
@@ -451,9 +451,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [nonparametric-inference-interface](../../notes/statistical-inference/nonparametric-inference-interface/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — research connection
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at empirical-distribution-and-regular-functionals (expected 28.1).
+Main sections 9 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L28](../../notes/statistical-inference/nonparametric-inference-interface/index.md#L28)
 - [proof L40](../../notes/statistical-inference/nonparametric-inference-interface/index.md#L40)
@@ -465,17 +465,17 @@ Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [modern-inference-topics](../../notes/statistical-inference/modern-inference-topics/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — research connection
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at familywise-error-and-false-discovery-rate (expected 29.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L27](../../notes/statistical-inference/modern-inference-topics/index.md#L27)
 - [proof L35](../../notes/statistical-inference/modern-inference-topics/index.md#L35)
 - [theorem L47](../../notes/statistical-inference/modern-inference-topics/index.md#L47)
 - [proof L62](../../notes/statistical-inference/modern-inference-topics/index.md#L62)
-- [proposition L89](../../notes/statistical-inference/modern-inference-topics/index.md#L89)
-- [proof L99](../../notes/statistical-inference/modern-inference-topics/index.md#L99) — compact
-- [proposition L123](../../notes/statistical-inference/modern-inference-topics/index.md#L123)
-- [proof L134](../../notes/statistical-inference/modern-inference-topics/index.md#L134)
-- [theorem L164](../../notes/statistical-inference/modern-inference-topics/index.md#L164)
-- [proof L177](../../notes/statistical-inference/modern-inference-topics/index.md#L177)
+- [proposition L91](../../notes/statistical-inference/modern-inference-topics/index.md#L91)
+- [proof L101](../../notes/statistical-inference/modern-inference-topics/index.md#L101) — compact
+- [proposition L125](../../notes/statistical-inference/modern-inference-topics/index.md#L125)
+- [proof L136](../../notes/statistical-inference/modern-inference-topics/index.md#L136)
+- [theorem L166](../../notes/statistical-inference/modern-inference-topics/index.md#L166)
+- [proof L179](../../notes/statistical-inference/modern-inference-topics/index.md#L179)

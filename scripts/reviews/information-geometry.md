@@ -18,9 +18,9 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [statistical-models-as-manifolds](../../notes/information-geometry/statistical-models-as-manifolds/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at regular-statistical-models (expected 1.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L35](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L35)
 - [proof L39](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L39)
@@ -31,9 +31,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [tangent-spaces-score-representation](../../notes/information-geometry/tangent-spaces-score-representation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at score-vectors (expected 2.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L28](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L28)
 - [proof L32](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L32) — shortcut (“immediate”)
@@ -48,9 +48,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [fisher-information-metric](../../notes/information-geometry/fisher-information-metric/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at metric-tensor (expected 3.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L29](../../notes/information-geometry/fisher-information-metric/index.md#L29)
 - [proof L33](../../notes/information-geometry/fisher-information-metric/index.md#L33) — compact
@@ -65,9 +65,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [fisher-metric-local-distinguishability](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at second-order-kl-expansion (expected 4.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L20](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L20)
 - [proof L28](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L28)
@@ -83,9 +83,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [fisher-rao-length-distance](../../notes/information-geometry/fisher-rao-length-distance/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at length-of-statistical-curves (expected 5.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L28](../../notes/information-geometry/fisher-rao-length-distance/index.md#L28)
 - [proof L32](../../notes/information-geometry/fisher-rao-length-distance/index.md#L32)
@@ -98,9 +98,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [reparametrization-invariance](../../notes/information-geometry/reparametrization-invariance/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at coordinate-changes (expected 6.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L36](../../notes/information-geometry/reparametrization-invariance/index.md#L36)
 - [proof L44](../../notes/information-geometry/reparametrization-invariance/index.md#L44) — compact
@@ -111,9 +111,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [markov-morphisms-monotonicity](../../notes/information-geometry/markov-morphisms-monotonicity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at markov-kernels-as-maps (expected 7.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L36](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L36)
 - [proof L43](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L43)
@@ -126,9 +126,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [cencov-theorem](../../notes/information-geometry/cencov-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at statement-on-finite-simplices (expected 8.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L20](../../notes/information-geometry/cencov-theorem/index.md#L20)
 - [proof L27](../../notes/information-geometry/cencov-theorem/index.md#L27)
@@ -142,9 +142,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [probability-simplex](../../notes/information-geometry/probability-simplex/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at interior-simplex (expected 9.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L28](../../notes/information-geometry/probability-simplex/index.md#L28)
 - [proof L35](../../notes/information-geometry/probability-simplex/index.md#L35)
@@ -155,9 +155,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [examples-fisher-geometry](../../notes/information-geometry/examples-fisher-geometry/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at bernoulli-family (expected 10.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proof L27](../../notes/information-geometry/examples-fisher-geometry/index.md#L27) — compact
 - [proposition L35](../../notes/information-geometry/examples-fisher-geometry/index.md#L35)
@@ -169,9 +169,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [affine-connections-covariant-derivatives](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at affine-connection (expected 11.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L43](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L43)
 - [proof L47](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L47)
@@ -181,9 +181,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [geodesics-parallel-transport](../../notes/information-geometry/geodesics-parallel-transport/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at geodesic-equation (expected 12.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L31](../../notes/information-geometry/geodesics-parallel-transport/index.md#L31)
 - [proof L35](../../notes/information-geometry/geodesics-parallel-transport/index.md#L35)
@@ -194,9 +194,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [dual-connections](../../notes/information-geometry/dual-connections/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Metric duality, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at metric-duality (expected 13.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L28](../../notes/information-geometry/dual-connections/index.md#L28)
 - [proof L32](../../notes/information-geometry/dual-connections/index.md#L32)
@@ -210,9 +210,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [statistical-manifolds-cubic-tensor](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at amari-chentsov-tensor (expected 14.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L28](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md#L28)
 - [proof L32](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md#L32)
@@ -222,9 +222,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [alpha-connections](../../notes/information-geometry/alpha-connections/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at definition-by-cubic-tensor (expected 15.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L29](../../notes/information-geometry/alpha-connections/index.md#L29)
 - [proof L36](../../notes/information-geometry/alpha-connections/index.md#L36)
@@ -237,9 +237,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [divergences-local-geometry](../../notes/information-geometry/divergences-local-geometry/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at divergence-functions (expected 16.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L35](../../notes/information-geometry/divergences-local-geometry/index.md#L35)
 - [proof L43](../../notes/information-geometry/divergences-local-geometry/index.md#L43)
@@ -251,9 +251,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [connections-from-divergence](../../notes/information-geometry/connections-from-divergence/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at diagonal-derivative-calculus (expected 17.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L32](../../notes/information-geometry/connections-from-divergence/index.md#L32)
 - [proof L42](../../notes/information-geometry/connections-from-divergence/index.md#L42) — shortcut (“similarly”)
@@ -265,9 +265,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [kl-divergence-canonical-example](../../notes/information-geometry/kl-divergence-canonical-example/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at definition-and-asymmetry (expected 18.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L28](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L28)
 - [proof L32](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L32)
@@ -282,9 +282,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [forward-reverse-kl-projections](../../notes/information-geometry/forward-reverse-kl-projections/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at two-projection-problems (expected 19.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L39](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L39)
 - [proof L47](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L47)
@@ -296,9 +296,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [f-divergences-information-monotonicity](../../notes/information-geometry/f-divergences-information-monotonicity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at convex-generators (expected 20.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L36](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L36)
 - [proof L43](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L43)
@@ -311,9 +311,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [bregman-divergences](../../notes/information-geometry/bregman-divergences/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at convex-potential (expected 21.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L27](../../notes/information-geometry/bregman-divergences/index.md#L27)
 - [proof L31](../../notes/information-geometry/bregman-divergences/index.md#L31) — compact
@@ -330,9 +330,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [dually-flat-manifolds](../../notes/information-geometry/dually-flat-manifolds/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at dual-affine-coordinates (expected 22.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L32](../../notes/information-geometry/dually-flat-manifolds/index.md#L32)
 - [proof L41](../../notes/information-geometry/dually-flat-manifolds/index.md#L41)
@@ -343,9 +343,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [legendre-duality-potential-functions](../../notes/information-geometry/legendre-duality-potential-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at legendre-transform (expected 23.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L28](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L28)
 - [proof L35](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L35)
@@ -360,9 +360,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [canonical-divergence](../../notes/information-geometry/canonical-divergence/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at definition-in-dual-coordinates (expected 24.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L27](../../notes/information-geometry/canonical-divergence/index.md#L27)
 - [proof L31](../../notes/information-geometry/canonical-divergence/index.md#L31)
@@ -377,9 +377,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [dual-geodesics-pythagorean-theorem](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at dual-geodesics (expected 25.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [lemma L32](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L32)
 - [proof L40](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L40)
@@ -393,9 +393,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [information-projections](../../notes/information-geometry/information-projections/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Alternating projections, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at i--and-m-projections (expected 26.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L35](../../notes/information-geometry/information-projections/index.md#L35)
 - [proof L43](../../notes/information-geometry/information-projections/index.md#L43)
@@ -409,9 +409,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [exponential-families-dually-flat-manifolds](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at natural-form (expected 27.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L28](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L28)
 - [proof L35](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L35)
@@ -426,9 +426,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [mixture-families-mixture-geometry](../../notes/information-geometry/mixture-families-mixture-geometry/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at mixture-families (expected 28.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L36](../../notes/information-geometry/mixture-families-mixture-geometry/index.md#L36)
 - [proof L40](../../notes/information-geometry/mixture-families-mixture-geometry/index.md#L40)
@@ -437,9 +437,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [natural-gradient](../../notes/information-geometry/natural-gradient/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at riemannian-gradient (expected 29.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L31](../../notes/information-geometry/natural-gradient/index.md#L31)
 - [proof L35](../../notes/information-geometry/natural-gradient/index.md#L35)
@@ -454,25 +454,25 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [chernoff-information-geodesic-testing](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at chernoff-coefficient (expected 30.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L36](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L36)
 - [proof L43](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L43)
 - [proposition L51](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L51)
 - [proof L59](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L59)
 - [proposition L86](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L86)
-- [proof L95](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L95)
+- [proof L96](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L96) — exchange (“differentiation under”)
 - [theorem L103](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L103)
 - [proof L112](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L112) — shortcut (“Similarly”)
 - [theorem L127](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L127) — trace
 
 ## [thermodynamic-quantum-information-geometry](../../notes/information-geometry/thermodynamic-quantum-information-geometry/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at thermodynamic-potentials (expected 31.1).
+Main sections 9 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L27](../../notes/information-geometry/thermodynamic-quantum-information-geometry/index.md#L27)
 - [proof L31](../../notes/information-geometry/thermodynamic-quantum-information-geometry/index.md#L31)

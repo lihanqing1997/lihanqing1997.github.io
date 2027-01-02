@@ -18,9 +18,9 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [complex-differentiability](../../notes/complex-analysis/complex-differentiability/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at complex-derivative (expected 1.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L21](../../notes/complex-analysis/complex-differentiability/index.md#L21) — trace
 - [proof L27](../../notes/complex-analysis/complex-differentiability/index.md#L27)
@@ -31,9 +31,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [power-series-and-analytic-functions](../../notes/complex-analysis/power-series-and-analytic-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at radius-of-convergence (expected 2.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L22](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L22) — trace
 - [theorem L28](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L28) — trace
@@ -47,9 +47,9 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [contour-integrals](../../notes/complex-analysis/contour-integrals/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at paths-and-contour-integrals (expected 3.1).
+Main sections 9 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L22](../../notes/complex-analysis/contour-integrals/index.md#L22) — trace
 - [theorem L28](../../notes/complex-analysis/contour-integrals/index.md#L28) — trace
@@ -63,9 +63,9 @@ Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [cauchy-theorem](../../notes/complex-analysis/cauchy-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at statement-on-simply-connected-domains (expected 4.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L16](../../notes/complex-analysis/cauchy-theorem/index.md#L16) — trace
 - [theorem L22](../../notes/complex-analysis/cauchy-theorem/index.md#L22) — trace
@@ -77,9 +77,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [cauchy-integral-formula](../../notes/complex-analysis/cauchy-integral-formula/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at integral-representation (expected 5.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L16](../../notes/complex-analysis/cauchy-integral-formula/index.md#L16) — trace
 - [corollary L22](../../notes/complex-analysis/cauchy-integral-formula/index.md#L22) — trace
@@ -95,9 +95,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [cauchy-estimates-and-analyticity](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at cauchy-estimates (expected 6.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L16](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md#L16) — trace
 - [corollary L22](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md#L22) — trace
@@ -115,9 +115,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [morera-theorem-and-locally-uniform-limits](../../notes/complex-analysis/morera-theorem-and-locally-uniform-limits/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Weierstrass convergence theorem, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at morera-theorem (expected 7.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L16](../../notes/complex-analysis/morera-theorem-and-locally-uniform-limits/index.md#L16) — trace
 - [theorem L28](../../notes/complex-analysis/morera-theorem-and-locally-uniform-limits/index.md#L28) — trace
@@ -133,9 +133,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [maximum-principle](../../notes/complex-analysis/maximum-principle/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Open mapping theorem, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at maximum-modulus-principle (expected 8.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L16](../../notes/complex-analysis/maximum-principle/index.md#L16) — trace
 - [corollary L22](../../notes/complex-analysis/maximum-principle/index.md#L22) — trace
@@ -149,9 +149,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [zeros-and-identity-theorem](../../notes/complex-analysis/zeros-and-identity-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Identity theorem, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at order-of-a-zero (expected 9.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L22](../../notes/complex-analysis/zeros-and-identity-theorem/index.md#L22) — trace
 - [theorem L28](../../notes/complex-analysis/zeros-and-identity-theorem/index.md#L28) — trace
@@ -166,9 +166,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [isolated-singularities](../../notes/complex-analysis/isolated-singularities/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at three-types (expected 10.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L22](../../notes/complex-analysis/isolated-singularities/index.md#L22) — trace
 - [proposition L28](../../notes/complex-analysis/isolated-singularities/index.md#L28) — trace
@@ -178,13 +178,13 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering 
 - [proposition L73](../../notes/complex-analysis/isolated-singularities/index.md#L73)
 - [proof L79](../../notes/complex-analysis/isolated-singularities/index.md#L79) — compact
 - [theorem L87](../../notes/complex-analysis/isolated-singularities/index.md#L87)
-- [proof L93](../../notes/complex-analysis/isolated-singularities/index.md#L93) — shortcut (“omitted”)
+- [proof L92](../../notes/complex-analysis/isolated-singularities/index.md#L92) — shortcut (“omitted”)
 
 ## [laurent-series](../../notes/complex-analysis/laurent-series/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at annular-expansions (expected 11.1).
+Main sections 9 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L16](../../notes/complex-analysis/laurent-series/index.md#L16) — trace
 - [proposition L28](../../notes/complex-analysis/laurent-series/index.md#L28) — trace
@@ -194,9 +194,9 @@ Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [residue-theorem](../../notes/complex-analysis/residue-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Residue at infinity, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at residue-theorem (expected 12.1).
+Main sections 9 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L16](../../notes/complex-analysis/residue-theorem/index.md#L16) — trace
 - [proposition L22](../../notes/complex-analysis/residue-theorem/index.md#L22) — trace
@@ -209,9 +209,9 @@ Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [argument-principle-and-rouche-theorem](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at argument-principle (expected 13.1).
+Main sections 9 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L16](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L16) — trace
 - [proof L22](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L22)
@@ -224,9 +224,9 @@ Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [evaluation-of-integrals-by-residues](../../notes/complex-analysis/evaluation-of-integrals-by-residues/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at contour-strategy (expected 14.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L22](../../notes/complex-analysis/evaluation-of-integrals-by-residues/index.md#L22) — trace
 - [lemma L28](../../notes/complex-analysis/evaluation-of-integrals-by-residues/index.md#L28) — trace
@@ -236,9 +236,9 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [conformal-maps](../../notes/complex-analysis/conformal-maps/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at angle-preservation (expected 15.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L22](../../notes/complex-analysis/conformal-maps/index.md#L22) — trace
 - [proposition L59](../../notes/complex-analysis/conformal-maps/index.md#L59)
@@ -246,9 +246,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [mobius-transformations](../../notes/complex-analysis/mobius-transformations/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at linear-fractional-maps (expected 16.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L22](../../notes/complex-analysis/mobius-transformations/index.md#L22) — trace
 - [proposition L28](../../notes/complex-analysis/mobius-transformations/index.md#L28) — trace
@@ -260,9 +260,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [schwarz-lemma-and-automorphisms-of-the-disk](../../notes/complex-analysis/schwarz-lemma-and-automorphisms-of-the-disk/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Automorphisms of the disc, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at schwarz-lemma (expected 17.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L16](../../notes/complex-analysis/schwarz-lemma-and-automorphisms-of-the-disk/index.md#L16) — trace
 - [proof L22](../../notes/complex-analysis/schwarz-lemma-and-automorphisms-of-the-disk/index.md#L22)
@@ -276,9 +276,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [harmonic-functions](../../notes/complex-analysis/harmonic-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at harmonicity (expected 18.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L22](../../notes/complex-analysis/harmonic-functions/index.md#L22) — trace
 - [theorem L28](../../notes/complex-analysis/harmonic-functions/index.md#L28) — trace
@@ -294,9 +294,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [riemann-mapping-theorem](../../notes/complex-analysis/riemann-mapping-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Extremal construction, review repeated heading: Uniqueness, review repeated heading: Consequences, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at statement (expected 19.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L16](../../notes/complex-analysis/riemann-mapping-theorem/index.md#L16) — trace
 - [proof L28](../../notes/complex-analysis/riemann-mapping-theorem/index.md#L28)
@@ -308,9 +308,9 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [analytic-continuation](../../notes/complex-analysis/analytic-continuation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at continuation-along-overlaps (expected 20.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L22](../../notes/complex-analysis/analytic-continuation/index.md#L22) — trace
 - [theorem L28](../../notes/complex-analysis/analytic-continuation/index.md#L28) — trace
@@ -321,9 +321,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [normal-families](../../notes/complex-analysis/normal-families/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at normal-family (expected 21.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L22](../../notes/complex-analysis/normal-families/index.md#L22) — trace
 - [lemma L28](../../notes/complex-analysis/normal-families/index.md#L28) — trace
@@ -338,9 +338,9 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [entire-functions-and-liouville-theorem](../../notes/complex-analysis/entire-functions-and-liouville-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Fundamental theorem of algebra, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at entire-functions (expected 22.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L22](../../notes/complex-analysis/entire-functions-and-liouville-theorem/index.md#L22) — trace
 - [corollary L28](../../notes/complex-analysis/entire-functions-and-liouville-theorem/index.md#L28) — trace
@@ -352,9 +352,9 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [infinite-products-and-weierstrass-theorem](../../notes/complex-analysis/infinite-products-and-weierstrass-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Canonical factors, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at infinite-products (expected 23.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L28](../../notes/complex-analysis/infinite-products-and-weierstrass-theorem/index.md#L28) — trace
 - [proof L34](../../notes/complex-analysis/infinite-products-and-weierstrass-theorem/index.md#L34)
@@ -365,9 +365,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [mittag-leffler-theorem-and-meromorphic-functions](../../notes/complex-analysis/mittag-leffler-theorem-and-meromorphic-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Partial fractions, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at meromorphic-functions (expected 24.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L22](../../notes/complex-analysis/mittag-leffler-theorem-and-meromorphic-functions/index.md#L22) — trace
 - [proof L28](../../notes/complex-analysis/mittag-leffler-theorem-and-meromorphic-functions/index.md#L28)
@@ -379,9 +379,9 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [meromorphic-functions-on-compact-surfaces](../../notes/complex-analysis/meromorphic-functions-on-compact-surfaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at compact-riemann-surfaces (expected 25.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L21](../../notes/complex-analysis/meromorphic-functions-on-compact-surfaces/index.md#L21) — trace
 - [theorem L27](../../notes/complex-analysis/meromorphic-functions-on-compact-surfaces/index.md#L27) — trace

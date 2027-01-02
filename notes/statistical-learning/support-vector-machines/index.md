@@ -198,11 +198,11 @@ Universality makes the infimum of population hinge risk over the RKHS approach t
 ### Leave-one-out support-vector bound
 
 \begin{proposition}\label{proposition-leave-one-out-support-vector-bound}
-In a separable hard-margin problem with a unique classifier and no degeneracies, a training point that is not a support vector cannot become a leave-one-out error when removed. Consequently, the leave-one-out error count is at most the number of support vectors.
+In a separable hard-margin problem with unique full and reduced classifiers whenever a non-support point is removed, a training point that is not a support vector cannot become a leave-one-out error when removed. Consequently, the leave-one-out error count is at most the number of support vectors.
 \end{proposition}
 
 \begin{proof}
-Removing a non-support vector leaves all active constraints and the optimum unchanged, because its constraint is strict and its dual coefficient is zero. The unchanged classifier still labels that omitted point correctly. Therefore only support vectors can contribute leave-one-out errors.
+Let \(j\) have dual multiplier zero at an optimal primal-dual pair. Remove its multiplier. The remaining multipliers are nonnegative and still satisfy \(\sum_{i\ne j}y_i\alpha_i=0\). Neither the linear sum nor the quadratic term in the dual objective changes. The full classifier remains primal feasible and its objective is unchanged. Thus the reduced primal and dual candidates have equal values, which by weak duality proves both optimal. Uniqueness of the reduced classifier gives the same decision on the omitted point. Its original signed margin was at least one. Only indices with a positive multiplier can therefore cause an error.
 \end{proof}
 
 ### Multiclass extensions

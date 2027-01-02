@@ -116,7 +116,7 @@ Dg(\theta_0)I(\theta_0)^{-1}Dg(\theta_0)^\top.
 ### Convolution theorem
 
 \begin{theorem}[Hájek-Le Cam convolution theorem]\label{theorem-hajek-le-cam-convolution-theorem}
-In a LAN experiment, the limit law of every regular estimator of \(g(\theta)\) has the form
+Assume throughout this and the next section a LAN experiment at an interior point, with central sequence \(\Delta_n\Rightarrow Z\sim N(0,I)\) under the null, \(I\) positive definite, local laws absolutely continuous relative to the null and \(g\) differentiable there with derivative \(D=Dg(\theta_0)\). Thus for each fixed \(h\) the log likelihood ratio is \(h^\top\Delta_n-h^\top I h/2+o_P(1)\). Then the limit law of every regular estimator of \(g(\theta)\) has the form
 \[
 L_{\theta_0}
 =N\{0,Dg\,I^{-1}Dg^\top\}*M
@@ -128,8 +128,21 @@ Dg\,I^{-1}Z+W,
 where \(Z\sim N(0,I)\) and \(W\) is independent extra noise.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-In the Gaussian shift limit experiment, equivariance imposed by regularity makes the estimation error distribution invariant under shifts of \(h\). Decompose any limit estimator into its linear least-squares projection on the Gaussian observation \(Z+Ih\) and an orthogonal residual. A characterization of Gaussian shifts upgrades orthogonality to an independent convolution remainder. Le Cam convergence transfers this representation back to the original experiments.
+\begin{proof}
+Set \(U_n=\sqrt n(T_n-g(\theta_0))\). Under the null both \(U_n\) and the score are tight by their marginal limits. Extract a joint weak limit \((U,Z)\) along a subsequence. Write \(\varphi(t)=E e^{it^\top U}\). For every fixed shift \(h\), the limiting likelihood ratio \(e^{h^\top Z-h^\top I h/2}\) has expectation one. The finite-sample ratios also have mean one, hence are uniformly integrable along the subsequence: truncate at a constant, pass to the limit in the bounded truncation, then subtract its expectation from one and increase the constant. This allows multiplying a bounded continuous test by the likelihood ratio before passing to the limit.
+
+Under the local law regularity and differentiability shift the limit of \(U_n\) by \(Dh\). Applying the preceding change of law to its characteristic function gives
+\[
+E e^{it^\top U+h^\top Z}=\varphi(t)e^{it^\top Dh+h^\top I h/2}.
+\]
+For fixed real \(v\), put \(h=zv\). Both sides are entire functions of the scalar \(z\): on compact sets the left side and each derivative are bounded in absolute expectation by Gaussian exponential moments times polynomials. The identity theorem extends equality from real \(z\) to \(z=i\).
+
+Put \(B=DI^{-1}\), \(W=U-BZ\). In that extended identity replace \(v\) by \(s-B^\top t\). Expanding the exponent and using \(BI=D\) cancels the mixed terms:
+\[
+E e^{it^\top W+is^\top Z}
+=\varphi(t)e^{t^\top BIB^\top t/2}e^{-s^\top I s/2}.
+\]
+Setting \(s=0\) identifies the first factor as the characteristic function of \(W\). The joint transform factors, proving independence. Since \(U\) already has the prescribed regular limit, this representation proves the result without any second moment assumption on \(W\).
 \end{proof}
 
 The theorem is stronger than a covariance inequality: even a non-Gaussian regular limit must contain the efficient Gaussian component, and every departure from efficiency appears as additional independent noise.
@@ -137,7 +150,7 @@ The theorem is stronger than a covariance inequality: even a non-Gaussian regula
 ### Local asymptotic minimax theorem
 
 \begin{theorem}[Local minimax lower bound]\label{theorem-local-minimax-lower-bound}
-Let \(\ell:\mathbb R^k\to[0,\infty)\) be bounded, continuous, and bowl-shaped. For every estimator sequence \(T_n\),
+Let \(\ell:\mathbb R^k\to[0,\infty)\) be bounded, continuous, and bowl-shaped (all sublevel sets convex and symmetric about zero). For every estimator sequence \(T_n\),
 \[
 \lim_{c\to\infty}\liminf_{n\to\infty}
 \sup_{\|h\|\le c}
@@ -151,8 +164,27 @@ Let \(\ell:\mathbb R^k\to[0,\infty)\) be bounded, continuous, and bowl-shaped. F
 where \(Z\sim N(0,I)\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Restrict the local parameter \(h\) to large compact sets and place smooth finite priors on them. Convergence of the local experiments to the Gaussian shift transfers Bayes risks to the limit experiment. The equivariant estimator \(Dg\,I^{-1}Y\) is minimax for bowl-shaped loss in that Gaussian experiment. Bayes risk lower-bounds maximal risk; enlarging the compact sets yields the result.
+\begin{proof}
+**Pass a finite prior to the limit.** Fix points \(h_j\) of norm at most \(c\) with weights \(w_j\) summing to one. Write \(L_{nj}\) for their local likelihood ratios, and \(d_{nj}=\sqrt n\{g(\theta_0+h_j/\sqrt n)-g(\theta_0)\}\). The maximum risk is at least the weighted average, hence at least
+\[
+E_0\inf_{a\in\mathbb R^k}\sum_j w_j L_{nj}\ell(a-d_{nj}).
+\]
+Indeed the actual action \(U_n\) is one candidate. The infimum can be taken over rational vectors by continuity. To avoid assuming uniform continuity on an unbounded action space, work first with a Lipschitz minorant.
+
+For integer \(m>0\) put \(\ell_m(x)=\inf_y\{\ell(y)+m\|x-y\|\}\). This is nonnegative, bounded and \(m\)-Lipschitz by the triangle inequality. It increases pointwise to \(\ell\) because approximate minimizers must approach \(x\). With this smaller loss the infimum changes by at most \(m\max_j\|d_{nj}-Dh_j\|\sum_j w_j L_{nj}\) on replacing \(d_{nj}\) by \(Dh_j\). Its expectation vanishes. The remaining infimum is Lipschitz in the likelihood ratios with weights \(w_j\|\ell\|_\infty\). Joint LAN convergence and the uniform integrability proved above give the finite-prior Bayes risk in the experiment \(Y\sim N(Ih,I)\). The pointwise infimum gives the Bayes risk by selecting the first rational action within an arbitrarily small tolerance.
+
+**Approximate a diffuse prior.** In the Gaussian experiment take \(h\sim N(0,b^2 I_d)\), with \(I_d\) the identity. First truncate this prior to a large ball, changing every averaged risk by at most the loss bound times the discarded mass. Round the truncated parameter to a finite mesh of radius \(\delta\) inside the ball. Uniformly over decision rules the change is bounded by
+\[
+m\|D\|\delta+\|\ell\|_\infty\sup_{\|h-h'\|\le\delta}
+\|N(Ih,I)-N(Ih',I)\|_{\rm TV}.
+\]
+The last term vanishes by translation continuity of the Gaussian density in \(L^1\). The bound survives infimization. Thus after letting \(c\) grow the lower bound holds for this Gaussian prior at every fixed \(b,m\).
+
+**Evaluate a lower bound on its risk.** Completing the square yields posterior covariance \(V_b=(I+b^{-2}I_d)^{-1}\). For a centered posterior residual \(G_b\sim N(0,DV_bD^\top)\) the Bayes risk is \(\inf_a E\ell_m(a-G_b)\). To remove the minorant, use a uniform comparison over translations. For any threshold \(t\), if \(\ell_m(x)<t\), then \(x\) lies within \(t/m\) of the convex symmetric set \(\{\ell\le t\}\). Anderson's inequality (T. W. Anderson, 1955, *The Integral of a Symmetric Unimodal Function over a Symmetric Convex Set and Some Probability Inequalities*, Theorem 1, applied to a centered Gaussian density) applies to its closed \(t/m\) enlargement, including for singular Gaussians by adding vanishing isotropic noise and using outer enlargements. Consequently
+\[
+P(\ell_m(a-G_b)<t)\le P\!\left(G_b\in\{\ell\le t\}+\overline B(0,t/m)\right).
+\]
+Integrate the complementary inequality over \(0<t<\|\ell\|_\infty\). The right-hand sets decrease to the closed sublevel sets. Bounded convergence gives a lower bound \(E\ell(G_b)\) as \(m\to\infty\), uniformly in the choice of action. Finally \(V_b\to I^{-1}\), so bounded continuity gives the asserted bound as \(b\to\infty\).
 \end{proof}
 
 ### Efficient likelihood estimators

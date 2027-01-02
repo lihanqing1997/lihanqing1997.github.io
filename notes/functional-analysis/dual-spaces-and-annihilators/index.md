@@ -26,7 +26,7 @@ The map \(J_X\) is a linear isometry.
 \end{proposition}
 
 \begin{proof}
-For \(\|f\|\le1\), \(|J_Xx(f)|=|f(x)|\le\|x\|\), so \(\|J_Xx\|\le\|x\|\). Hahn-Banach gives, for \(x\ne0\), a functional \(f\in X^*\) with \(\|f\|=1\) and \(f(x)=\|x\|\), hence \(\|J_Xx\|\ge\|x\|\). Linearity is immediate.
+For \(\|f\|\le1\), \(|J_Xx(f)|=|f(x)|\le\|x\|\), so \(\|J_Xx\|\le\|x\|\). For \(x\ne0\) define \(g(cx)=c\|x\|\) on its span. It is linear with \(|g(cx)|=\|cx\|\), so Hahn–Banach extends it without increasing its norm to a functional \(f\in X^*\) with \(\|f\|=1\) and \(f(x)=\|x\|\), hence \(\|J_Xx\|\ge\|x\|\). For each \(f\), evaluating \(J_X(ax+by)\) gives \(af(x)+bf(y)\), which is the evaluation of \(aJ_Xx+bJ_Xy\).
 \end{proof}
 
 ### Annihilators

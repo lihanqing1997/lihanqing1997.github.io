@@ -70,18 +70,15 @@ If
 \qquad
 |\theta_n|\le\gamma_n:=\frac{nu}{1-nu},
 \]
-for \(\rho_i\in\{-1,1\}\), after harmless adjustment of individual
-\(\delta_i\).
+for \(\rho_i\in\{-1,1\}\).
 \end{lemma}
 
 \begin{proof}
-For positive factors,
+Each direct factor lies between \(1-u\) and \(1+u\). Since \((1-u)(1+u)\le1\), both the direct factors and their reciprocals lie in \([1-u,1/(1-u)]\). All are positive. Multiplying the bounds gives
 \[
-\prod_i(1+|\delta_i|)
-\le(1+u)^n\le\frac1{1-nu},
+1-nu\le(1-u)^n\le 1+\theta_n\le(1-u)^{-n}\le(1-nu)^{-1}.
 \]
-using the binomial series comparison. The lower deviation is bounded similarly
-through inverse factors. Combining gives the standard \(\gamma_n\) envelope.
+The first inequality follows by induction: multiplying \(1-ku\) by \(1-u\) adds a nonnegative \(ku^2\) to \(1-(k+1)u\). Invert to obtain the last inequality. Subtracting one bounds the downward deviation by \(nu\) and the upward one by \(nu/(1-nu)\), the larger value.
 \end{proof}
 
 ### Sequential summation

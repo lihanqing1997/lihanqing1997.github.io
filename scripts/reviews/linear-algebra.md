@@ -18,9 +18,9 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [vector-spaces-and-subspaces](../../notes/linear-algebra/vector-spaces-and-subspaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at vector-space-axioms-and-first-examples (expected 1.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [proof L39](../../notes/linear-algebra/vector-spaces-and-subspaces/index.md#L39)
 - [proposition L45](../../notes/linear-algebra/vector-spaces-and-subspaces/index.md#L45)
@@ -30,9 +30,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [linear-combinations-span-and-independence](../../notes/linear-algebra/linear-combinations-span-and-independence/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at linear-combinations-and-span (expected 2.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L41](../../notes/linear-algebra/linear-combinations-span-and-independence/index.md#L41)
 - [proof L48](../../notes/linear-algebra/linear-combinations-span-and-independence/index.md#L48)
@@ -43,9 +43,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [bases-and-dimension](../../notes/linear-algebra/bases-and-dimension/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at bases-as-coordinate-systems (expected 3.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L36](../../notes/linear-algebra/bases-and-dimension/index.md#L36)
 - [proof L40](../../notes/linear-algebra/bases-and-dimension/index.md#L40)
@@ -57,9 +57,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [linear-maps-and-matrices](../../notes/linear-algebra/linear-maps-and-matrices/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at linear-maps-and-their-basic-subspaces (expected 4.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L29](../../notes/linear-algebra/linear-maps-and-matrices/index.md#L29)
 - [proof L33](../../notes/linear-algebra/linear-maps-and-matrices/index.md#L33)
@@ -73,9 +73,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [rank-nullity-and-quotient-spaces](../../notes/linear-algebra/rank-nullity-and-quotient-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at rank-and-nullity (expected 5.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L24](../../notes/linear-algebra/rank-nullity-and-quotient-spaces/index.md#L24)
 - [proof L31](../../notes/linear-algebra/rank-nullity-and-quotient-spaces/index.md#L31)
@@ -86,9 +86,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [determinants-and-volume](../../notes/linear-algebra/determinants-and-volume/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at alternating-multilinear-characterization (expected 6.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L18](../../notes/linear-algebra/determinants-and-volume/index.md#L18)
 - [proof L25](../../notes/linear-algebra/determinants-and-volume/index.md#L25)
@@ -101,9 +101,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [eigenvalues-and-invariant-subspaces](../../notes/linear-algebra/eigenvalues-and-invariant-subspaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at invariant-subspaces (expected 7.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L35](../../notes/linear-algebra/eigenvalues-and-invariant-subspaces/index.md#L35)
 - [proof L39](../../notes/linear-algebra/eigenvalues-and-invariant-subspaces/index.md#L39)
@@ -115,12 +115,12 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [diagonalization-and-triangularization](../../notes/linear-algebra/diagonalization-and-triangularization/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at diagonalization (expected 8.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L22](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L22)
-- [proof L30](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L30) — shortcut (“trivially”)
+- [proof L30](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L30)
 - [proposition L36](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L36)
 - [proof L40](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L40)
 - [theorem L47](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L47)
@@ -130,9 +130,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [jordan-form-and-minimal-polynomials](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at minimal-polynomial (expected 9.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L22](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L22) — trace
 - [theorem L39](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L39)
@@ -144,9 +144,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [inner-products-and-orthogonality](../../notes/linear-algebra/inner-products-and-orthogonality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at inner-products-and-norms (expected 10.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L32](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L32)
 - [proof L41](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L41)
@@ -160,9 +160,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [orthogonal-projections-and-least-squares](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-projection-theorem (expected 11.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L18](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L18)
 - [proof L28](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L28)
@@ -176,9 +176,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [spectral-theorem-for-normal-operators](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at adjoints-and-normality (expected 12.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L32](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md#L32)
 - [proof L40](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md#L40) — shortcut (“immediate”)
@@ -192,9 +192,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [singular-value-decomposition](../../notes/linear-algebra/singular-value-decomposition/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at singular-values-and-singular-vectors (expected 13.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L28](../../notes/linear-algebra/singular-value-decomposition/index.md#L28)
 - [proof L36](../../notes/linear-algebra/singular-value-decomposition/index.md#L36)
@@ -208,9 +208,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [bilinear-and-quadratic-forms](../../notes/linear-algebra/bilinear-and-quadratic-forms/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at bilinear-and-sesquilinear-forms (expected 14.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/linear-algebra/bilinear-and-quadratic-forms/index.md#L24)
 - [proof L37](../../notes/linear-algebra/bilinear-and-quadratic-forms/index.md#L37)
@@ -221,9 +221,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [positive-definite-matrices](../../notes/linear-algebra/positive-definite-matrices/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at positive-definiteness (expected 15.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L28](../../notes/linear-algebra/positive-definite-matrices/index.md#L28)
 - [proof L32](../../notes/linear-algebra/positive-definite-matrices/index.md#L32)
@@ -235,9 +235,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [matrix-norms-and-condition-numbers](../../notes/linear-algebra/matrix-norms-and-condition-numbers/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at vector-norms-and-matrix-norms (expected 16.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L31](../../notes/linear-algebra/matrix-norms-and-condition-numbers/index.md#L31)
 - [proof L41](../../notes/linear-algebra/matrix-norms-and-condition-numbers/index.md#L41)
@@ -251,9 +251,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [dual-spaces-and-adjoints](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at linear-functionals-and-dual-bases (expected 17.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L28](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L28) — trace
 - [proposition L45](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L45)
@@ -265,9 +265,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [tensor-products-and-multilinear-maps](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-universal-property (expected 18.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L25](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L25)
 - [proof L32](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L32)
@@ -279,9 +279,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [exterior-algebra-and-orientation](../../notes/linear-algebra/exterior-algebra-and-orientation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at alternating-tensors (expected 19.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L33](../../notes/linear-algebra/exterior-algebra-and-orientation/index.md#L33)
 - [proof L43](../../notes/linear-algebra/exterior-algebra-and-orientation/index.md#L43)
@@ -290,9 +290,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [exact-sequences-and-dimension-counts](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at exactness (expected 20.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L43](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md#L43)
 - [proof L55](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md#L55)

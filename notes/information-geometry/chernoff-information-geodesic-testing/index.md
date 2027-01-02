@@ -84,6 +84,7 @@ r_s(x)=\exp\{(1-s)\log p(x)+s\log q(x)-\psi(s)\}.
 Hölder's inequality gives \(Z(s)\le1\); \(\psi\) is convex.
 
 \begin{proposition}\label{proposition-exponential-interpolation-between-two-laws}
+Assume the common positive support has positive measure and \(0<s<1\). Interpret nonconstancy on that overlap almost everywhere.
 \[
 \psi'(s)=E_{R_s}\log\frac qp,\qquad
 \psi''(s)=\operatorname{Var}_{R_s}\!\left(\log\frac qp\right)\ge0.
@@ -93,9 +94,8 @@ interior and satisfies \(E_{R_{s^*}}\log(q/p)=0\).
 \end{proposition}
 
 \begin{proof}
-Differentiate the log normalizer
-under the integral. The first derivative is the tilted expectation; the second
-is its variance. Strict positivity of the variance gives strict convexity.
+Write \(L=\log(q/p)\) on the overlap. Choose \(\delta>0\) with \(s\pm2\delta\in(0,1)\). For \(|u-s|\le\delta\), the kernel \(pe^{uL}\) and its first two derivatives are dominated by
+\(C_\delta p(e^{(s-2\delta)L}+e^{(s+2\delta)L})\), since \((1+|L|^2)e^{-\delta |L|}\) is bounded. Each term is integrable by Hölder. Off the overlap the kernel vanishes identically. For \(Z=\int pe^{sL}\) over the overlap, differentiation under the integral therefore gives \(Z'/Z=E_{R_s}L\) and \(Z''/Z=E_{R_s}L^2\). Differentiate \(\log Z\) twice to obtain the variance. If \(L\) varies on sets of positive tilted mass this variance is positive, hence the derivative is strictly increasing and vanishes at any interior minimum.
 \end{proof}
 
 ### The Chernoff point is equidistant in KL

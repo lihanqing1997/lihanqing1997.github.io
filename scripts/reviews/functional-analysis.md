@@ -18,9 +18,9 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [normed-spaces-and-bounded-linear-maps](../../notes/functional-analysis/normed-spaces-and-bounded-linear-maps/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at normed-linear-spaces (expected 1.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L23](../../notes/functional-analysis/normed-spaces-and-bounded-linear-maps/index.md#L23)
 - [proof L27](../../notes/functional-analysis/normed-spaces-and-bounded-linear-maps/index.md#L27)
@@ -37,9 +37,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [banach-spaces-and-completeness](../../notes/functional-analysis/banach-spaces-and-completeness/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at complete-normed-spaces (expected 2.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/functional-analysis/banach-spaces-and-completeness/index.md#L24)
 - [proof L28](../../notes/functional-analysis/banach-spaces-and-completeness/index.md#L28)
@@ -56,9 +56,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [examples-of-function-spaces](../../notes/functional-analysis/examples-of-function-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at sequence-spaces (expected 3.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L24](../../notes/functional-analysis/examples-of-function-spaces/index.md#L24)
 - [proof L28](../../notes/functional-analysis/examples-of-function-spaces/index.md#L28)
@@ -73,9 +73,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [baire-category-theorem](../../notes/functional-analysis/baire-category-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at nowhere-dense-and-meagre-sets (expected 4.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/functional-analysis/baire-category-theorem/index.md#L24)
 - [proof L28](../../notes/functional-analysis/baire-category-theorem/index.md#L28)
@@ -90,9 +90,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [uniform-boundedness-principle](../../notes/functional-analysis/uniform-boundedness-principle/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at pointwise-bounded-families (expected 5.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L20](../../notes/functional-analysis/uniform-boundedness-principle/index.md#L20)
 - [proof L24](../../notes/functional-analysis/uniform-boundedness-principle/index.md#L24)
@@ -105,9 +105,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [open-mapping-and-inverse-theorems](../../notes/functional-analysis/open-mapping-and-inverse-theorems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at open-mapping-theorem (expected 6.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L20](../../notes/functional-analysis/open-mapping-and-inverse-theorems/index.md#L20)
 - [proof L24](../../notes/functional-analysis/open-mapping-and-inverse-theorems/index.md#L24)
@@ -121,9 +121,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [closed-graph-theorem](../../notes/functional-analysis/closed-graph-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at closed-graphs (expected 7.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/functional-analysis/closed-graph-theorem/index.md#L24)
 - [proof L28](../../notes/functional-analysis/closed-graph-theorem/index.md#L28)
@@ -136,9 +136,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [hahn-banach-theorem](../../notes/functional-analysis/hahn-banach-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at sublinear-domination (expected 8.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [lemma L24](../../notes/functional-analysis/hahn-banach-theorem/index.md#L24)
 - [proof L28](../../notes/functional-analysis/hahn-banach-theorem/index.md#L28)
@@ -153,9 +153,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [separation-of-convex-sets](../../notes/functional-analysis/separation-of-convex-sets/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at minkowski-functionals (expected 9.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [lemma L24](../../notes/functional-analysis/separation-of-convex-sets/index.md#L24)
 - [proof L28](../../notes/functional-analysis/separation-of-convex-sets/index.md#L28)
@@ -170,12 +170,12 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [dual-spaces-and-annihilators](../../notes/functional-analysis/dual-spaces-and-annihilators/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at continuous-duals (expected 10.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/functional-analysis/dual-spaces-and-annihilators/index.md#L24)
-- [proof L28](../../notes/functional-analysis/dual-spaces-and-annihilators/index.md#L28) — shortcut (“immediate”)
+- [proof L28](../../notes/functional-analysis/dual-spaces-and-annihilators/index.md#L28)
 - [proposition L40](../../notes/functional-analysis/dual-spaces-and-annihilators/index.md#L40)
 - [proof L44](../../notes/functional-analysis/dual-spaces-and-annihilators/index.md#L44)
 - [theorem L52](../../notes/functional-analysis/dual-spaces-and-annihilators/index.md#L52)
@@ -187,9 +187,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [weak-and-weak-star-topologies](../../notes/functional-analysis/weak-and-weak-star-topologies/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at weak-topology (expected 11.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/functional-analysis/weak-and-weak-star-topologies/index.md#L24)
 - [proof L28](../../notes/functional-analysis/weak-and-weak-star-topologies/index.md#L28)
@@ -202,9 +202,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [banach-alaoglu-theorem](../../notes/functional-analysis/banach-alaoglu-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at embedding-into-a-product (expected 12.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [lemma L24](../../notes/functional-analysis/banach-alaoglu-theorem/index.md#L24)
 - [proof L28](../../notes/functional-analysis/banach-alaoglu-theorem/index.md#L28)
@@ -219,9 +219,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [reflexive-spaces](../../notes/functional-analysis/reflexive-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at canonical-embedding (expected 13.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/functional-analysis/reflexive-spaces/index.md#L24)
 - [proof L28](../../notes/functional-analysis/reflexive-spaces/index.md#L28)
@@ -238,9 +238,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [hilbert-spaces-and-orthogonal-projection](../../notes/functional-analysis/hilbert-spaces-and-orthogonal-projection/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at inner-products (expected 14.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L24](../../notes/functional-analysis/hilbert-spaces-and-orthogonal-projection/index.md#L24)
 - [proof L28](../../notes/functional-analysis/hilbert-spaces-and-orthogonal-projection/index.md#L28)
@@ -253,9 +253,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [orthonormal-bases-and-fourier-expansion](../../notes/functional-analysis/orthonormal-bases-and-fourier-expansion/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at orthonormal-systems (expected 15.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L24](../../notes/functional-analysis/orthonormal-bases-and-fourier-expansion/index.md#L24)
 - [proof L28](../../notes/functional-analysis/orthonormal-bases-and-fourier-expansion/index.md#L28)
@@ -268,9 +268,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [riesz-representation-theorem](../../notes/functional-analysis/riesz-representation-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at hilbert-space-duality (expected 16.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L20](../../notes/functional-analysis/riesz-representation-theorem/index.md#L20)
 - [proof L24](../../notes/functional-analysis/riesz-representation-theorem/index.md#L24)
@@ -283,9 +283,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [adjoint-operators-and-spectrum](../../notes/functional-analysis/adjoint-operators-and-spectrum/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at hilbert-adjoints (expected 17.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/functional-analysis/adjoint-operators-and-spectrum/index.md#L24)
 - [proof L28](../../notes/functional-analysis/adjoint-operators-and-spectrum/index.md#L28)
@@ -300,9 +300,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [compact-operators](../../notes/functional-analysis/compact-operators/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at compact-linear-maps (expected 18.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/functional-analysis/compact-operators/index.md#L24)
 - [proof L28](../../notes/functional-analysis/compact-operators/index.md#L28)
@@ -317,9 +317,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [spectral-theory-for-compact-self-adjoint-operators](../../notes/functional-analysis/spectral-theory-for-compact-self-adjoint-operators/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at quadratic-form-of-a-self-adjoint-operator (expected 19.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [lemma L20](../../notes/functional-analysis/spectral-theory-for-compact-self-adjoint-operators/index.md#L20)
 - [proof L24](../../notes/functional-analysis/spectral-theory-for-compact-self-adjoint-operators/index.md#L24)
@@ -334,9 +334,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [bounded-spectral-theorem-and-functional-calculus](../../notes/functional-analysis/bounded-spectral-theorem-and-functional-calculus/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at continuous-functional-calculus (expected 20.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L20](../../notes/functional-analysis/bounded-spectral-theorem-and-functional-calculus/index.md#L20)
 - [proof L24](../../notes/functional-analysis/bounded-spectral-theorem-and-functional-calculus/index.md#L24) — exchange (“pass to the limit”)
@@ -349,9 +349,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [unbounded-operators](../../notes/functional-analysis/unbounded-operators/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at operators-with-domains (expected 21.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L32](../../notes/functional-analysis/unbounded-operators/index.md#L32)
 - [proof L36](../../notes/functional-analysis/unbounded-operators/index.md#L36)
@@ -362,9 +362,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [locally-convex-spaces-and-seminorms](../../notes/functional-analysis/locally-convex-spaces-and-seminorms/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at seminorm-families (expected 22.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/functional-analysis/locally-convex-spaces-and-seminorms/index.md#L24)
 - [proof L28](../../notes/functional-analysis/locally-convex-spaces-and-seminorms/index.md#L28)
@@ -377,9 +377,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [distributions-and-weak-derivatives](../../notes/functional-analysis/distributions-and-weak-derivatives/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at test-functions-and-distributions (expected 23.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L36](../../notes/functional-analysis/distributions-and-weak-derivatives/index.md#L36)
 - [proof L40](../../notes/functional-analysis/distributions-and-weak-derivatives/index.md#L40)
@@ -390,9 +390,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [sobolev-spaces](../../notes/functional-analysis/sobolev-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at weak-differentiability (expected 24.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L28](../../notes/functional-analysis/sobolev-spaces/index.md#L28)
 - [proof L32](../../notes/functional-analysis/sobolev-spaces/index.md#L32)
@@ -405,9 +405,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [semigroups-of-operators](../../notes/functional-analysis/semigroups-of-operators/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at strongly-continuous-semigroups (expected 25.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L31](../../notes/functional-analysis/semigroups-of-operators/index.md#L31)
 - [proof L35](../../notes/functional-analysis/semigroups-of-operators/index.md#L35)

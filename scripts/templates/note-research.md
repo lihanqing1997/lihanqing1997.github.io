@@ -14,16 +14,7 @@ note_chapter: TODO_NUMBER
 **Learning goal.** TODO_STATE_A_TESTABLE_CAPABILITY
 {: .note-learning-goal}
 
-{::nomarkdown}
-<nav aria-label="Study links"><a href="/notes/TODO_TOPIC/">Contents</a> · <a href="#sources-and-further-reading">Sources and further reading</a></nav>
-<details><summary>Sections</summary><ol>
-<li><a href="#research-map">Research map</a></li>
-<li><a href="#research-directions">Research directions</a></li>
-<li><a href="#self-study-projects">Self-study projects</a></li>
-</ol></details>
-{:/nomarkdown}
-
-### TODO_NUMBER.1 Research map {#research-map}
+### Research map {#research-map}
 
 TODO_SCOPE_AND_VERIFICATION_DATE
 
@@ -32,13 +23,13 @@ TODO_SCOPE_AND_VERIFICATION_DATE
 <tbody><tr><td>TODO_DIRECTION</td><td>TODO_PREREQUISITES</td><td>TODO_QUESTION</td></tr></tbody>
 </table></div>
 
-### TODO_NUMBER.2 Research directions {#research-directions}
+### Research directions {#research-directions}
 
-#### TODO_NUMBER.2.1 TODO_SPECIFIC_QUESTION {#todo-question}
+#### TODO_SPECIFIC_QUESTION {#todo-question}
 
 TODO_QUESTION_PREREQUISITES_LITERATURE_AND_OPEN_STATUS
 
-### TODO_NUMBER.3 Self-study projects {#self-study-projects}
+### Self-study projects {#self-study-projects}
 
 <ol class="note-projects">
 <li><p><strong>TODO_PROJECT_NAME.</strong> TODO_BOUNDED_PROJECT</p>

@@ -106,11 +106,11 @@ Z(s,a)\overset{d}{=}R+\gamma Z(S',A'),\qquad A'\sim\pi(\cdot\mid S').
 Draw the continuation from its conditional law after the transition. Taking expectations recovers the familiar Bellman equation. In categorical control choose the next action by mean return, shift and discount each support atom, then project the mass back onto a fixed grid.
 
 \begin{proposition}[Wasserstein contraction]\label{distributional-contraction}
-For \(1\le p<\infty\), the distributional policy operator is a \(\gamma\)-contraction in \(\max_{s,a} W_p(Z(s,a),U(s,a))\) on collections of laws with finite \(p\)th moments. Here \(W_p^p\) is the infimum of \(\mathbb E|X-Y|^p\) over couplings.
+For finite state and action sets, \(0\le\gamma<1\), \(1\le p<\infty\) and rewards with finite conditional \(p\)th moments, the distributional policy operator is a \(\gamma\)-contraction in \(\max_{s,a} W_p(Z(s,a),U(s,a))\) on collections of laws with finite \(p\)th moments. Here \(W_p^p\) is the infimum of \(\mathbb E|X-Y|^p\) over couplings.
 \end{proposition}
 
 \begin{proof}\label{proof-distributional-contraction}
-Couple both backups with the same \((R,S',A')\). Conditional on the successor pair, take an optimal coupling of its two continuation laws. The immediate rewards cancel and the remaining difference is scaled by \(\gamma\). Taking the \(p\)th moment and then the worst initial pair gives the claim. Changing the greedy action between backups invalidates the common-action step.
+Minkowski bounds each backup norm by the reward norm plus \(\gamma\) times the largest continuation norm, so the operator stays in the stated space. Couple both backups with the same \((R,S',A')\). Conditional on the successor pair, take an optimal coupling of its two continuation laws. The immediate rewards cancel and the remaining difference is scaled by \(\gamma\). Conditioning and averaging gives an expected \(p\)th power difference of at most \(\gamma^p\max_{s,a} W_p^p(Z(s,a),U(s,a))\). Infimize over backup couplings, take the root, and maximize over initial pairs. On a general index set use a supremum, uniform moment bounds and measurable couplings, for example common conditional quantiles for real-valued laws. Changing the greedy action between backups invalidates the common-action step.
 \end{proof}
 
 For categorical prediction, distribute an atom between adjacent grid points in proportion to the distances to the opposite endpoints. Clip out-of-range atoms to the nearest endpoint.

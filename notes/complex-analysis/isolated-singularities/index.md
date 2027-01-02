@@ -86,8 +86,7 @@ A pole has
 
 \begin{theorem}\label{theorem-casorati-weierstrass}
 If \(a\) is an essential
-singularity of \(f\), then \(f(0<|z-a|<r)\) is dense in \(\mathbb C\) for every
-\(r>0\).
+singularity of \(f\), then \(f(0<|z-a|<r)\) is dense in \(\mathbb C\) for every \(r>0\) such that the punctured disc is contained in the domain of holomorphy.
 \end{theorem}
 
 \begin{proof}
@@ -97,8 +96,7 @@ If some disc
 g(z)=\frac1{f(z)-w}
 \]
 would be bounded and hence extend holomorphically to \(a\). If \(g(a)\ne0\),
-then \(f=w+1/g\) extends, making the singularity removable. If \(g(a)=0\), then
-\(1/g\) has a pole, making \(f\) have a pole. Both contradict essentiality.
+then \(f=w+1/g\) extends, making the singularity removable. If \(g(a)=0\), then its zero has finite order since \(g\) is nonzero throughout the punctured disc. Thus \(1/g\) has a pole, making \(f\) have a pole. Both contradict essentiality.
 \end{proof}
 
 ### Great Picard theorem

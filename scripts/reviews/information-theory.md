@@ -18,9 +18,9 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [entropy-conditional-entropy](../../notes/information-theory/entropy-conditional-entropy/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at entropy (expected 1.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L27](../../notes/information-theory/entropy-conditional-entropy/index.md#L27) — trace
 - [proof L37](../../notes/information-theory/entropy-conditional-entropy/index.md#L37)
@@ -39,9 +39,9 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [relative-entropy-log-sum-inequality](../../notes/information-theory/relative-entropy-log-sum-inequality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Gibbs inequality, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at relative-entropy (expected 2.1).
+Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L28](../../notes/information-theory/relative-entropy-log-sum-inequality/index.md#L28) — trace
 - [corollary L38](../../notes/information-theory/relative-entropy-log-sum-inequality/index.md#L38) — trace
@@ -63,9 +63,9 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [mutual-information-conditional-mutual-information](../../notes/information-theory/mutual-information-conditional-mutual-information/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Chain rules, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering check at mutual-information (expected 3.1).
+Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L31](../../notes/information-theory/mutual-information-conditional-mutual-information/index.md#L31) — trace
 - [proof L41](../../notes/information-theory/mutual-information-conditional-mutual-information/index.md#L41) — shortcut (“immediate”)
@@ -83,9 +83,9 @@ Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [data-processing-sufficiency](../../notes/information-theory/data-processing-sufficiency/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Data-processing inequality, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at markov-kernels (expected 4.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L24](../../notes/information-theory/data-processing-sufficiency/index.md#L24) — trace
 - [proof L37](../../notes/information-theory/data-processing-sufficiency/index.md#L37)
@@ -104,9 +104,9 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [fano-inequality-inverse-bounds](../../notes/information-theory/fano-inequality-inverse-bounds/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at decoding-error (expected 5.1).
+Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L24](../../notes/information-theory/fano-inequality-inverse-bounds/index.md#L24) — trace
 - [proof L38](../../notes/information-theory/fano-inequality-inverse-bounds/index.md#L38)
@@ -125,9 +125,9 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [variational-formulas-information](../../notes/information-theory/variational-formulas-information/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering check at donsker-varadhan-formula (expected 6.1).
+Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L18](../../notes/information-theory/variational-formulas-information/index.md#L18) — trace
 - [corollary L28](../../notes/information-theory/variational-formulas-information/index.md#L28) — trace
@@ -149,9 +149,9 @@ Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [asymptotic-equipartition-property](../../notes/information-theory/asymptotic-equipartition-property/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at typical-set (expected 7.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L27](../../notes/information-theory/asymptotic-equipartition-property/index.md#L27) — trace
 - [proof L40](../../notes/information-theory/asymptotic-equipartition-property/index.md#L40)
@@ -160,17 +160,17 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering 
 - [theorem L84](../../notes/information-theory/asymptotic-equipartition-property/index.md#L84)
 - [proof L97](../../notes/information-theory/asymptotic-equipartition-property/index.md#L97)
 - [proposition L118](../../notes/information-theory/asymptotic-equipartition-property/index.md#L118)
-- [proof L128](../../notes/information-theory/asymptotic-equipartition-property/index.md#L128) — outline
-- [theorem L138](../../notes/information-theory/asymptotic-equipartition-property/index.md#L138)
-- [proof L144](../../notes/information-theory/asymptotic-equipartition-property/index.md#L144) — outline
-- [proposition L151](../../notes/information-theory/asymptotic-equipartition-property/index.md#L151)
-- [proof L163](../../notes/information-theory/asymptotic-equipartition-property/index.md#L163) — compact
+- [proof L122](../../notes/information-theory/asymptotic-equipartition-property/index.md#L122)
+- [theorem L132](../../notes/information-theory/asymptotic-equipartition-property/index.md#L132)
+- [proof L136](../../notes/information-theory/asymptotic-equipartition-property/index.md#L136)
+- [proposition L141](../../notes/information-theory/asymptotic-equipartition-property/index.md#L141)
+- [proof L153](../../notes/information-theory/asymptotic-equipartition-property/index.md#L153) — compact
 
 ## [entropy-rates-stochastic-processes](../../notes/information-theory/entropy-rates-stochastic-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 14 · Labeled worked examples 0 · Exercises 0 · First numbering check at entropy-rate (expected 8.1).
+Main sections 14 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L29](../../notes/information-theory/entropy-rates-stochastic-processes/index.md#L29) — trace
 - [proof L38](../../notes/information-theory/entropy-rates-stochastic-processes/index.md#L38)
@@ -186,9 +186,9 @@ Main sections 14 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [method-of-types](../../notes/information-theory/method-of-types/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Types and type classes, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at types-and-type-classes (expected 9.1).
+Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L28](../../notes/information-theory/method-of-types/index.md#L28) — trace
 - [proof L38](../../notes/information-theory/method-of-types/index.md#L38)
@@ -205,9 +205,9 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [sanov-theorem-information-projections](../../notes/information-theory/sanov-theorem-information-projections/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Information projection, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at empirical-measure-deviations (expected 10.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L18](../../notes/information-theory/sanov-theorem-information-projections/index.md#L18) — trace
 - [proof L38](../../notes/information-theory/sanov-theorem-information-projections/index.md#L38)
@@ -224,9 +224,9 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [information-spectrum](../../notes/information-theory/information-spectrum/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at information-density (expected 11.1).
+Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L38](../../notes/information-theory/information-spectrum/index.md#L38) — trace
 - [proof L44](../../notes/information-theory/information-spectrum/index.md#L44)
@@ -237,9 +237,9 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [prefix-codes-kraft-mcmillan](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at prefix-code (expected 12.1).
+Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L24](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L24) — trace
 - [proof L34](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L34)
@@ -259,9 +259,9 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [lossless-source-coding-theorem](../../notes/information-theory/lossless-source-coding-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at fixed-length-compression (expected 13.1).
+Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L24](../../notes/information-theory/lossless-source-coding-theorem/index.md#L24) — trace
 - [proof L30](../../notes/information-theory/lossless-source-coding-theorem/index.md#L30)
@@ -278,9 +278,9 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [redundancy-mismatched-coding](../../notes/information-theory/redundancy-mismatched-coding/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at ideal-lengths (expected 14.1).
+Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/information-theory/redundancy-mismatched-coding/index.md#L24) — trace
 - [proof L34](../../notes/information-theory/redundancy-mismatched-coding/index.md#L34) — compact
@@ -293,9 +293,9 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [universal-source-coding-minimax-redundancy](../../notes/information-theory/universal-source-coding-minimax-redundancy/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Normalized maximum likelihood, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering check at pointwise-regret (expected 15.1).
+Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L27](../../notes/information-theory/universal-source-coding-minimax-redundancy/index.md#L27) — trace
 - [proof L41](../../notes/information-theory/universal-source-coding-minimax-redundancy/index.md#L41)
@@ -312,9 +312,9 @@ Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [kolmogorov-complexity-algorithmic-information](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering check at prefix-complexity (expected 16.1).
+Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L28](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L28) — trace
 - [proof L34](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L34)
@@ -334,9 +334,9 @@ Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [channels-stochastic-kernels-capacity](../../notes/information-theory/channels-stochastic-kernels-capacity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Concavity in the input law, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering check at discrete-memoryless-channel (expected 17.1).
+Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L37](../../notes/information-theory/channels-stochastic-kernels-capacity/index.md#L37) — trace
 - [proof L43](../../notes/information-theory/channels-stochastic-kernels-capacity/index.md#L43)
@@ -355,9 +355,9 @@ Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [channel-coding-achievability](../../notes/information-theory/channel-coding-achievability/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at channel-code (expected 18.1).
+Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L24](../../notes/information-theory/channel-coding-achievability/index.md#L24) — trace
 - [proof L30](../../notes/information-theory/channel-coding-achievability/index.md#L30)
@@ -374,9 +374,9 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [channel-coding-converse](../../notes/information-theory/channel-coding-converse/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at converse-statement (expected 19.1).
+Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L18](../../notes/information-theory/channel-coding-converse/index.md#L18) — trace
 - [lemma L27](../../notes/information-theory/channel-coding-converse/index.md#L27) — trace
@@ -393,9 +393,9 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [strong-converses-error-exponents](../../notes/information-theory/strong-converses-error-exponents/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Strong converse, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at strong-converse (expected 20.1).
+Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L24](../../notes/information-theory/strong-converses-error-exponents/index.md#L24) — trace
 - [proof L40](../../notes/information-theory/strong-converses-error-exponents/index.md#L40)
@@ -410,9 +410,9 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [continuous-alphabets-differential-entropy](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Differential entropy, review repeated heading: Change of variables, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 14 · Labeled worked examples 0 · Exercises 0 · First numbering check at differential-entropy (expected 21.1).
+Main sections 14 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L28](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L28) — trace
 - [theorem L38](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L38) — trace
@@ -432,9 +432,9 @@ Main sections 14 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [gaussian-extremality-gaussian-channels](../../notes/information-theory/gaussian-extremality-gaussian-channels/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at maximum-entropy-at-fixed-covariance (expected 22.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L18](../../notes/information-theory/gaussian-extremality-gaussian-channels/index.md#L18) — trace
 - [theorem L28](../../notes/information-theory/gaussian-extremality-gaussian-channels/index.md#L28) — trace
@@ -453,9 +453,9 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [rate-distortion-function](../../notes/information-theory/rate-distortion-function/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at distortion-measure (expected 23.1).
+Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L33](../../notes/information-theory/rate-distortion-function/index.md#L33) — trace
 - [proof L39](../../notes/information-theory/rate-distortion-function/index.md#L39) — shortcut (“immediate”)
@@ -470,9 +470,9 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [rate-distortion-theorem](../../notes/information-theory/rate-distortion-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Converse by single-letterization, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at lossy-block-code (expected 24.1).
+Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L27](../../notes/information-theory/rate-distortion-theorem/index.md#L27) — trace
 - [proof L33](../../notes/information-theory/rate-distortion-theorem/index.md#L33)
@@ -487,9 +487,9 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [variational-characterization-rate-distortion](../../notes/information-theory/variational-characterization-rate-distortion/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at lagrange-form (expected 25.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L18](../../notes/information-theory/variational-characterization-rate-distortion/index.md#L18) — trace
 - [theorem L28](../../notes/information-theory/variational-characterization-rate-distortion/index.md#L28) — trace
@@ -506,9 +506,9 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [source-channel-separation](../../notes/information-theory/source-channel-separation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Lossless separation, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 15 · Labeled worked examples 0 · Exercises 0 · First numbering check at lossless-separation (expected 26.1).
+Main sections 15 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L18](../../notes/information-theory/source-channel-separation/index.md#L18) — trace
 - [theorem L24](../../notes/information-theory/source-channel-separation/index.md#L24) — trace
@@ -520,9 +520,9 @@ Main sections 15 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [entropy-power-inequality](../../notes/information-theory/entropy-power-inequality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Entropy power, review repeated heading: Entropy power inequality, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering check at entropy-power (expected 27.1).
+Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L28](../../notes/information-theory/entropy-power-inequality/index.md#L28) — trace
 - [corollary L44](../../notes/information-theory/entropy-power-inequality/index.md#L44) — trace
@@ -538,9 +538,9 @@ Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [entropy-fisher-information](../../notes/information-theory/entropy-fisher-information/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering check at fisher-information-of-a-density (expected 28.1).
+Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L27](../../notes/information-theory/entropy-fisher-information/index.md#L27) — trace
 - [corollary L36](../../notes/information-theory/entropy-fisher-information/index.md#L36) — trace
@@ -558,9 +558,9 @@ Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [information-hypothesis-testing](../../notes/information-theory/information-hypothesis-testing/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Chernoff-Stein lemma, review repeated heading: Chernoff information, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at binary-testing-errors (expected 29.1).
+Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L24](../../notes/information-theory/information-hypothesis-testing/index.md#L24) — trace
 - [theorem L34](../../notes/information-theory/information-hypothesis-testing/index.md#L34) — trace
@@ -577,9 +577,9 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering 
 
 ## [information-estimation-statistical-experiments](../../notes/information-theory/information-estimation-statistical-experiments/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering check at fano-lower-bound-for-estimation (expected 30.1).
+Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L17](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L17) — trace
 - [proposition L26](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L26) — trace

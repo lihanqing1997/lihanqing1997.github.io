@@ -36,10 +36,8 @@ For an odd prime \(p\),
 \end{theorem}
 
 \begin{proof}
-In the cyclic group
-\(\mathbb F_p^\times=\langle g\rangle\), write \(a=g^k\). It is a square
-exactly when \(k\) is even. Since
-\(g^{(p-1)/2}=-1\),
+If \(p\mid a\), the symbol and the power are both zero modulo \(p\) since \((p-1)/2>0\). Otherwise \(a\) is a unit. In the cyclic group \(\mathbb F_p^\times=\langle g\rangle\), write \(a=g^k\). It is a square
+exactly when \(k\) is even. The element \(g^{(p-1)/2}\) squares to one and cannot be one because \(g\) has order \(p-1\). Factoring \(x^2-1\) leaves only \(-1\). Hence
 \[
 a^{(p-1)/2}=(-1)^k,
 \]

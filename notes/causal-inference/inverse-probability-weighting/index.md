@@ -16,7 +16,7 @@ Inverse-probability weighting reconstructs a target population in which treatmen
 ### Horvitz-Thompson representation
 
 \begin{theorem}\label{theorem-horvitz-thompson-representation}
-Under consistency, conditional exchangeability given \(X\), and positivity,
+Under consistency, conditional exchangeability given \(X\), positivity \(0<e(X)<1\) almost surely and integrability of both potential outcomes,
 \[
 \tau=
 \mathbb E\left[
@@ -32,7 +32,12 @@ Conditional on \(X\),
 \mathbb E\left(\frac{AY}{e(X)}\middle|X\right)
 =\mathbb E(Y\mid A=1,X)=m_1(X),
 \]
-and similarly the control term has conditional mean \(m_0(X)\). Exchangeability and consistency identify
+and
+\[
+E\left[\frac{(1-A)Y}{1-e(X)}\middle|X\right]
+=\frac{P(A=0\mid X)E(Y\mid A=0,X)}{1-e(X)}=m_0(X).
+\]
+Applying the two computations to absolute outcomes gives finite expectations by the potential-outcome assumptions. These do not imply finite variance when propensities approach the boundary. Exchangeability and consistency identify
 \(\mathbb E\{m_1(X)-m_0(X)\}\) with the ATE.
 \end{proof}
 

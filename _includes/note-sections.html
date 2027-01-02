@@ -1,0 +1,42 @@
+{%- comment -%}
+Use rendered headings so Kramdown keeps every existing fragment ID.
+Only split on heading tags. Never replace matching text inside a proof.
+{%- endcomment -%}
+{%- assign parts = content | split: '<h3 ' -%}
+{%- assign lead = parts | first -%}
+{%- assign links = '' -%}
+{%- assign section_number = 0 -%}
+{%- capture sections -%}
+  {%- for part in parts offset:1 -%}
+    {%- assign head = part | split: '>' | first | append: '>' -%}
+    {%- assign id = head | split: 'id="' | last | split: '"' | first -%}
+    {%- if id == 'exercises' or id == 'sources-and-further-reading' -%}
+      <h3 {{ part }}
+    {%- else -%}
+      {%- assign section_number = section_number | plus: 1 -%}
+      {%- capture number -%}{{ page.note_chapter }}.{{ section_number }}{%- endcapture -%}
+      {%- assign text = part | remove_first: head -%}
+      {%- assign title = text | split: '</h3>' | first -%}
+      {%- capture links -%}{{ links }}<li><a href="#{{ id }}">{{ number }} {{ title }}</a></li>{%- endcapture -%}
+      {%- assign subparts = text | split: '<h4 ' -%}
+      <h3 {{ head }}{{ number }} {{ subparts | first }}
+      {%- for subpart in subparts offset:1 -%}
+        {%- assign subhead = subpart | split: '>' | first | append: '>' -%}
+        <h4 {{ subhead }}{{ number }}.{{ forloop.index }} {{ subpart | remove_first: subhead }}
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if lead contains 'class="note-learning-goal"' -%}
+  {%- assign opening = lead | split: '</p>' | first | append: '</p>' -%}
+  {{ opening }}
+  {%- assign lead = lead | remove_first: opening -%}
+{%- endif -%}
+<nav class="note-jump" aria-label="Study links">
+  <a href="{{ page.note_back_url | relative_url }}">Contents</a>
+  {% if content contains 'id="exercises"' %}<a href="#exercises">Exercises</a>{% endif %}
+  {% if content contains 'id="self-study-projects"' %}<a href="#self-study-projects">Self-study projects</a>{% endif %}
+  {% if content contains 'id="sources-and-further-reading"' %}<a href="#sources-and-further-reading">Sources and further reading</a>{% endif %}
+</nav>
+<details class="note-sections"><summary>Sections</summary><ol>{{ links }}</ol></details>
+{{ lead }}{{ sections }}

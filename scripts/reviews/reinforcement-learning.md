@@ -608,9 +608,9 @@ No indexed argument or formal claim. Inspect prose, calculations and examples di
 
 ## [research-directions-and-reading](../../notes/reinforcement-learning/research-directions-and-reading/index.md) · reading
 
-Editorial checks — section numbering
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 4 · First numbering check at offline-assumptions-and-guarantees (expected R.3.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 4.
 
 - [solution L119](../../notes/reinforcement-learning/research-directions-and-reading/index.md#L119) — compact
 - [solution L131](../../notes/reinforcement-learning/research-directions-and-reading/index.md#L131)

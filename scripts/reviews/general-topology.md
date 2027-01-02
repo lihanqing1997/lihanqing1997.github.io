@@ -18,9 +18,9 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [topological-spaces-and-open-sets](../../notes/general-topology/topological-spaces-and-open-sets/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at topologies-on-a-set (expected 1.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L27](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L27)
 - [proof L31](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L31)
@@ -35,9 +35,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [bases-and-subbases](../../notes/general-topology/bases-and-subbases/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at bases-for-a-topology (expected 2.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/general-topology/bases-and-subbases/index.md#L24)
 - [proof L28](../../notes/general-topology/bases-and-subbases/index.md#L28)
@@ -52,9 +52,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [continuity-and-homeomorphisms](../../notes/general-topology/continuity-and-homeomorphisms/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at equivalent-forms-of-continuity (expected 3.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L24)
 - [proof L28](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L28)
@@ -67,9 +67,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [subspaces-and-quotient-spaces](../../notes/general-topology/subspaces-and-quotient-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at subspace-topology (expected 4.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L24)
 - [proof L28](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L28)
@@ -87,9 +87,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [product-topology](../../notes/general-topology/product-topology/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at finite-and-infinite-products (expected 5.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/general-topology/product-topology/index.md#L24)
 - [proof L28](../../notes/general-topology/product-topology/index.md#L28)
@@ -105,9 +105,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [separation-axioms](../../notes/general-topology/separation-axioms/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-point-separation-hierarchy (expected 6.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/general-topology/separation-axioms/index.md#L24)
 - [proof L28](../../notes/general-topology/separation-axioms/index.md#L28)
@@ -122,9 +122,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [compactness](../../notes/general-topology/compactness/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at open-covers-and-finite-extraction (expected 7.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/general-topology/compactness/index.md#L24)
 - [proof L28](../../notes/general-topology/compactness/index.md#L28)
@@ -143,9 +143,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [connectedness-and-path-connectedness](../../notes/general-topology/connectedness-and-path-connectedness/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at separations-and-connected-spaces (expected 8.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L24)
 - [proof L28](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L28)
@@ -160,9 +160,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [local-compactness-and-one-point-compactification](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at local-compactness (expected 9.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L24)
 - [proof L28](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L28)
@@ -179,9 +179,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [countability-axioms](../../notes/general-topology/countability-axioms/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at first-countability (expected 10.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/general-topology/countability-axioms/index.md#L24)
 - [proof L28](../../notes/general-topology/countability-axioms/index.md#L28)
@@ -194,9 +194,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [nets-and-filters](../../notes/general-topology/nets-and-filters/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at nets-and-directed-sets (expected 11.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L32](../../notes/general-topology/nets-and-filters/index.md#L32)
 - [proof L36](../../notes/general-topology/nets-and-filters/index.md#L36)
@@ -209,9 +209,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [tychonoff-theorem](../../notes/general-topology/tychonoff-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at statement-and-finite-intuition (expected 12.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L20](../../notes/general-topology/tychonoff-theorem/index.md#L20)
 - [proof L24](../../notes/general-topology/tychonoff-theorem/index.md#L24)
@@ -225,9 +225,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [urysohn-lemma](../../notes/general-topology/urysohn-lemma/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at normal-separation-by-functions (expected 13.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L20](../../notes/general-topology/urysohn-lemma/index.md#L20)
 - [proof L24](../../notes/general-topology/urysohn-lemma/index.md#L24)
@@ -242,9 +242,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [tietze-extension-theorem](../../notes/general-topology/tietze-extension-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at extension-from-closed-sets (expected 14.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L20](../../notes/general-topology/tietze-extension-theorem/index.md#L20)
 - [proof L24](../../notes/general-topology/tietze-extension-theorem/index.md#L24)
@@ -258,9 +258,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [metrization-theorems](../../notes/general-topology/metrization-theorems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at metrics-and-induced-topology (expected 15.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/general-topology/metrization-theorems/index.md#L24)
 - [proof L28](../../notes/general-topology/metrization-theorems/index.md#L28)
@@ -273,9 +273,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [paracompactness-and-partitions-of-unity](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at locally-finite-refinements (expected 16.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L24](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L24)
 - [proof L28](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L28)
@@ -290,9 +290,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [compact-open-topology](../../notes/general-topology/compact-open-topology/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at subbasic-neighborhoods (expected 17.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L28](../../notes/general-topology/compact-open-topology/index.md#L28)
 - [proof L32](../../notes/general-topology/compact-open-topology/index.md#L32)
@@ -308,9 +308,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [baire-spaces](../../notes/general-topology/baire-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at nowhere-dense-and-meagre-sets (expected 18.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L28](../../notes/general-topology/baire-spaces/index.md#L28)
 - [proof L32](../../notes/general-topology/baire-spaces/index.md#L32)
@@ -323,9 +323,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [stone-cech-compactification](../../notes/general-topology/stone-cech-compactification/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Universal extension property, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at tychonoff-spaces-and-compactifications (expected 19.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L32](../../notes/general-topology/stone-cech-compactification/index.md#L32)
 - [proof L36](../../notes/general-topology/stone-cech-compactification/index.md#L36)
@@ -339,9 +339,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [uniform-spaces](../../notes/general-topology/uniform-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at entourages (expected 20.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L27](../../notes/general-topology/uniform-spaces/index.md#L27)
 - [proof L31](../../notes/general-topology/uniform-spaces/index.md#L31)

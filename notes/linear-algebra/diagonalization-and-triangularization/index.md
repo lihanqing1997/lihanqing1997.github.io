@@ -28,7 +28,7 @@ the direct sum of its eigenspaces. Equivalently, the sum of the geometric multip
 \end{theorem}
 
 \begin{proof}
-A basis of eigenvectors is the same as choosing bases inside eigenspaces whose union is a basis of \(V\). Eigenspaces for distinct eigenvalues intersect trivially and their vectors are independent, so their sum is direct. The dimension condition says exactly that the direct sum fills \(V\).
+A basis of eigenvectors is the same as choosing bases inside eigenspaces whose union is a basis of \(V\). Suppose \(\sum_\lambda v_\lambda=0\) with \(v_\lambda\in E_\lambda\). Fix \(\lambda_0\) and apply \(\prod_{\mu\ne\lambda_0}(T-\mu I)\), over the other eigenvalues. Every other summand vanishes, since the commuting polynomial factors include one that kills it. The remaining vector is \(\prod_{\mu\ne\lambda_0}(\lambda_0-\mu)v_{\lambda_0}\). Its scalar is nonzero, so \(v_{\lambda_0}=0\). Repeating this for each eigenvalue proves directness. The dimension condition says exactly that the direct sum fills \(V\).
 \end{proof}
 
 ### Two practical criteria

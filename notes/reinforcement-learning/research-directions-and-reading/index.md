@@ -68,27 +68,27 @@ For example, let \(D_i\) be the new tutor’s score minus the old tutor’s on p
 
 ### R.3  Selected papers {#papers}
 
-#### Offline assumptions and guarantees {#offline-assumptions-and-guarantees}
+#### R.3.1 Offline assumptions and guarantees {#offline-assumptions-and-guarantees}
 
 <a href="https://arxiv.org/abs/2510.04088">Jiang–Xie (2025), *Offline Reinforcement Learning in Large State Spaces: Algorithms and Guarantees*</a>, organizes the interaction of coverage and function approximation. Read it after the approximation and offline chapters. A useful first task is to write each theorem's assumption set explicitly and compare which assumptions are strengthened when moving from evaluation to optimization.
 
-#### Adaptive datasets {#adaptive-datasets}
+#### R.3.2 Adaptive datasets {#adaptive-datasets}
 
 <a href="https://proceedings.mlr.press/v283/madhow25a.html">Madhow–Qiao–Yin–Wang (L4DC 2025), *Rates for Offline Reinforcement Learning with Adaptively Collected Data*</a>, studies evaluation and policy optimization when the dataset was collected adaptively. This is a concrete reason to revisit the filtration and confidence-event arguments rather than replace every dataset by an iid transition sample.
 
-#### Average reward and transient coverage {#average-reward-and-transient-coverage}
+#### R.3.3 Average reward and transient coverage {#average-reward-and-transient-coverage}
 
 <a href="https://arxiv.org/abs/2506.20904">Zurek–Zamir–Chen, *Optimal Single-Policy Sample Complexity and Transient Coverage for Average-Reward Offline RL*</a> (NeurIPS 2025; revised April 2026), distinguishes recurrent and transient coverage and studies target-policy-dependent complexity. The conceptual question is why a stationary distribution may overlook transitions needed to reach a rewarding recurrent region. Compare its assumptions with the stronger common minorization used for the complete proof in this note.
 
-#### RL for language-model reasoning {#rl-for-language-model-reasoning}
+#### R.3.4 RL for language-model reasoning {#rl-for-language-model-reasoning}
 
 <a href="https://arxiv.org/abs/2501.12948">DeepSeek-AI, *DeepSeek-R1*</a> (2025; revised January 2026), is a prominent empirical entry point to reinforcement learning for reasoning. Connect sequence generation to trajectory gradients, group/state baselines, sparse terminal rewards, and KL regularization. Questions about verifier reliability, reward exploitation, generalization beyond the training distribution, and computation at evaluation time remain distinct from improving measured training reward. The paper's empirical results are not a theorem that policy optimization produces reliable reasoning in general.
 
-#### Verifying learned policies {#verifying-learned-policies}
+#### R.3.5 Verifying learned policies {#verifying-learned-policies}
 
 <a href="https://ijcai.org/proceedings/2026/883">Marzari–Bartocci–Marchesini (IJCAI 2026), *A Survey on the Verification of Reinforcement Learning Policies*</a>, provides an entry to verification questions beyond expected return. Compare the modeled environment and specification with the guarantee: a one-step bound, a multi-step property, and a probabilistic statement over trajectories require different evidence.
 
-#### World models as a continuing research program {#world-models-as-a-continuing-research-program}
+#### R.3.6 World models as a continuing research program {#world-models-as-a-continuing-research-program}
 
 <a href="https://arxiv.org/abs/2301.04104">Hafner and coauthors, *Mastering Diverse Domains through World Models* (DreamerV3)</a>, illustrates how to plan using a learned world model. Read it alongside the model-error identity and belief-state chapter. A productive question is how model errors and representation errors interact with the policy's changing visitation distribution.
 

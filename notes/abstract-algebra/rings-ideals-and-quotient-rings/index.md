@@ -34,7 +34,7 @@ The kernel of a ring homomorphism is an ideal, and the image is a subring. Conve
 \end{proposition}
 
 \begin{proof}
-If \(a,b\in\ker f\), then \(f(a-b)=0\). If \(r\in R\), then \(f(ra)=f(r)f(a)=0\) and similarly \(f(ar)=0\). The quotient map sends \(r\) to \(r+I\), whose zero coset is exactly \(I\).
+If \(a,b\in\ker f\), then \(f(a-b)=0\). If \(r\in R\), then \(f(ra)=f(r)f(a)=0\) and similarly \(f(ar)=0\). For the image, \(f(a)-f(b)=f(a-b)\) and \(f(a)f(b)=f(ab)\) stay in the image. It contains \(0=f(0)\) and \(1_S=f(1_R)\), so it is a unital subring. The quotient map sends \(r\) to \(r+I\), whose zero coset is exactly \(I\).
 \end{proof}
 
 ### Quotient rings

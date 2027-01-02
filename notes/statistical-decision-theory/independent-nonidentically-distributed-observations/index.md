@@ -47,8 +47,7 @@ H^2(P_{ni,\theta},P_{ni,\theta'})
 \]
 \end{definition}
 
-This prevents one observation from deciding the hypothesis by itself. Combined with convergence of the sum of component Hellinger contributions, it leads to an infinitely divisible likelihood-ratio limit; a Lindeberg condition selects the Gaussian case.
-
+This prevents one observation from separating the hypotheses by itself. A bound on the sum of Hellinger distances alone need not identify a unique limit. We next give sufficient conditions for Gaussian likelihood fluctuations.
 ### Componentwise quadratic mean expansions
 
 Suppose each component has a local square-root expansion
@@ -78,9 +77,9 @@ t_n=I_n^{-1/2}h.
 \]
 Suppose:
 
-1. the accumulated quadratic-mean remainders are negligible;
+1. for every fixed \(h\), the shifts are admissible, the shifted laws are absolutely continuous with respect to the null component laws, and \(\sum_i E_0 r_{ni}(t_n)^2\to0\);
 2. for every \(\varepsilon>0\),     \[     \sum_{i=1}^{m_n}     E_{\theta_0}\!\left[       \|I_n^{-1/2}\dot\ell_{ni}\|^2       1\{\|I_n^{-1/2}\dot\ell_{ni}\|>\varepsilon\}     \right]\to0;     \]
-3. \[     I_n^{-1/2}     \left(\sum_iI_{ni}\right)     I_n^{-1/2}=I_p.     \]
+3. the components within each row are independent. The normalization below follows from the definition of \(I_n\): \[     I_n^{-1/2}     \left(\sum_iI_{ni}\right)     I_n^{-1/2}=I_p.     \]
 
 Then
 \[
@@ -98,9 +97,19 @@ where
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Expand each square-root likelihood ratio and then
-\(2\log(1+s_{ni})\) as in the i.i.d. DQM proof. Summing linear terms gives \(\Delta_n\); the normalization of component densities supplies the quadratic drift. The displayed Lindeberg condition gives the triangular-array multivariate CLT and makes the sum of large score contributions negligible. The accumulated DQM remainder controls all remaining terms. \(\square\)
+\begin{proof}
+Fix \(h\) and abbreviate \(a_i=t_n^\top\dot\ell_{ni}\), \(r_i=r_{ni}(t_n)\), \(s_i=a_i/2+r_i\). The scores are centered and \(\sum_i E_0 a_i^2=\|h\|^2\). Cauchy–Schwarz transfers the displayed Lindeberg condition to every projection \(a_i\). The triangular-array central limit theorem and Cramér–Wold therefore give the stated vector limit.
+
+For any \(\delta>0\), the union bound gives \(P_0(\max_i |a_i|>\delta)\le\delta^{-2}\sum_i E_0[a_i^2 1_{\{|a_i|>\delta\}}]\to0\). The sum of the discarded squares tends to zero in mean. The retained sum of squares has variance at most \(\delta^2\sum_i E_0 a_i^2\) by independence. Apply Chebyshev and then send \(\delta\) to zero. This proves \(\sum_i a_i^2\to\|h\|^2\) in probability.
+
+The remainder assumption implies \(\sum_i r_i^2=o_P(1)\) by Markov, hence also \(\max_i|s_i|=o_P(1)\). Cauchy–Schwarz for the cross terms shows \(\sum_i s_i^2=\|h\|^2/4+o_P(1)\) and \(\sum_i E_0s_i^2=\|h\|^2/4+o(1)\). Moreover the variance of \(\sum_i(r_i-E_0r_i)\) is bounded by \(\sum_i E_0r_i^2\to0\). Since \(E_0(1+s_i)^2=1\), we have \(2E_0r_i=-E_0s_i^2\).
+
+On the event \(\max_i |s_i|\le1/2\), Taylor expansion gives
+\[
+2\sum_i\log(1+s_i)=h^\top\Delta_n+2\sum_i r_i-\sum_i s_i^2+R_n,
+\qquad |R_n|\le C\max_i|s_i|\sum_i s_i^2.
+\]
+The event has probability tending to one and the error vanishes. The centered remainders vanish as above. The mean term and the negative squared term each contribute \(-\|h\|^2/4\), giving the claimed drift.
 \end{proof}
 
 ### Heteroscedastic normal regression

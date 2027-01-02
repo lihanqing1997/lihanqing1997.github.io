@@ -100,7 +100,7 @@ complete Back/Last page/Next page navigation chain.
    Follow it with quick links to the subject contents, exercises and sources
    where applicable, and a collapsed **Sections** list linking every main
    section in order. Use the template for the appropriate page role.
-   Give substantive headings sequential prefixes such as 3.1 and 3.1.1.
+   The shared layout supplies sequential prefixes for substantive headings such as 3.1 and 3.1.1.
    Use the local prefix for topics, appendices and reading guides (T1, A, R).
    Keep stable IDs independent of numbers. Leave Exercises and Sources and
    further reading unnumbered. Lab tasks can use their own sequence.

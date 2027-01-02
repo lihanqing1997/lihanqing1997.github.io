@@ -7,12 +7,12 @@ and click the pencil. Topic landing pages and redirects still use HTML.
 Edit between `{% capture lesson %}` and `{% endcapture %}`. Keep the metadata
 above it and the final include. The shared layout supplies both navigation bars.
 
-For technical chapters, start with [the template](templates/note-chapter.md). Update the section numbers and the collapsible list together. Keep existing anchor IDs and point the quick links to the subject, exercises and sources. Preserve the public registry categories. See the [two editorial standards](NOTES_QUALITY_STANDARD.md).
+For technical chapters, start with [the template](templates/note-chapter.md). Write plain headings with stable IDs. The layout numbers them and builds the collapsed contents and quick links after Markdown rendering. Reinforcement Learning retains its existing hand-numbered headings and lab links. Labs and Math History keep their own layout conventions. Preserve the public registry categories. See the [two editorial standards](NOTES_QUALITY_STANDARD.md).
 
 ### A short example
 
 ```markdown
-### 3.1 Differentiability and continuity {#differentiability}
+### Differentiability and continuity {#differentiability}
 
 Let $f$ be a real function defined near $a$.
 

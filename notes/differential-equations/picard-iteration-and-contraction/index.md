@@ -26,7 +26,7 @@ that
 \|f(t,x)\|\le M,\qquad
 \|f(t,x)-f(t,y)\|\le L\|x-y\|.
 \]
-Let \(h\le\min(a,b/M)\) and define
+Assume \(f\) continuous on the rectangle. Choose \(M>0\) and \(0<h\le\min(a,b/M)\) and define
 \[
 (Tx)(t)=x_0+\int_{t_0}^tf(s,x(s))\,\mathrm{d}s.
 \]
@@ -74,10 +74,10 @@ The first difference is bounded
 by \(M|t-t_0|\). If the claim holds at \(n-1\), then
 \[
 \|x^{(n+1)}(t)-x^{(n)}(t)\|
-\le L\int_{t_0}^t
+\le L\int_{\min(t_0,t)}^{\max(t_0,t)}
 \frac{ML^{n-1}|s-t_0|^n}{n!}\,\mathrm{d}s,
 \]
-which gives the next bound. The exponential series makes the differences
+where taking a norm orders the endpoints even for backward time. Substituting \(r=|s-t_0|\) gives \(\int_0^{|t-t_0|}r^n\,\mathrm{d}r=|t-t_0|^{n+1}/(n+1)\), proving the next bound. The exponential series makes the differences
 summable uniformly.
 \end{proof}
 

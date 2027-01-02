@@ -18,9 +18,9 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [transport-plans-and-couplings](../../notes/optimal-transport/transport-plans-and-couplings/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 2 · First numbering check at probability-measures-on-polish-spaces (expected 1.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 2.
 
 - [proposition L47](../../notes/optimal-transport/transport-plans-and-couplings/index.md#L47)
 - [proof L55](../../notes/optimal-transport/transport-plans-and-couplings/index.md#L55) — exchange (“monotone convergence”)
@@ -35,9 +35,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [monge-problem](../../notes/optimal-transport/monge-problem/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 2 · First numbering check at transport-costs (expected 2.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 2.
 
 - [proposition L47](../../notes/optimal-transport/monge-problem/index.md#L47)
 - [proof L54](../../notes/optimal-transport/monge-problem/index.md#L54)
@@ -48,9 +48,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [discrete-transport-and-assignment-problems](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 2 · First numbering check at the-transport-polytope (expected 3.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 2.
 
 - [proposition L42](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L42)
 - [proof L46](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L46)
@@ -67,9 +67,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [wasserstein-distances](../../notes/optimal-transport/wasserstein-distances/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering check at definition-and-finiteness (expected 4.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 2.
 
 - [proposition L34](../../notes/optimal-transport/wasserstein-distances/index.md#L34)
 - [proof L45](../../notes/optimal-transport/wasserstein-distances/index.md#L45) — exchange (“Tonelli”)
@@ -88,9 +88,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [stability-and-convergence-of-transport-costs](../../notes/optimal-transport/stability-and-convergence-of-transport-costs/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 2 · First numbering check at lower-semicontinuity-of-integral-costs (expected 5.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 2.
 
 - [lemma L22](../../notes/optimal-transport/stability-and-convergence-of-transport-costs/index.md#L22)
 - [proof L30](../../notes/optimal-transport/stability-and-convergence-of-transport-costs/index.md#L30) — exchange (“monotone convergence”)
@@ -107,9 +107,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [one-dimensional-transport](../../notes/optimal-transport/one-dimensional-transport/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering check at distribution-and-quantile-functions (expected 6.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 2.
 
 - [proposition L37](../../notes/optimal-transport/one-dimensional-transport/index.md#L37)
 - [proof L41](../../notes/optimal-transport/one-dimensional-transport/index.md#L41)
@@ -124,9 +124,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [kantorovich-duality](../../notes/optimal-transport/kantorovich-duality/index.md) · chapter
 
-Editorial checks — review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review application or example in prose, review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 2 · First numbering check at dual-feasible-potentials (expected 7.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 2.
 
 - [proposition L37](../../notes/optimal-transport/kantorovich-duality/index.md#L37)
 - [proof L45](../../notes/optimal-transport/kantorovich-duality/index.md#L45)
@@ -143,9 +143,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [c-transforms-and-c-convexity](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 2 · First numbering check at the-c-transform (expected 8.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 2.
 
 - [proposition L30](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L30)
 - [proof L40](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L40)
@@ -163,9 +163,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [brenier-theorem](../../notes/optimal-transport/brenier-theorem/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering check at convex-subgradients (expected 9.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L30](../../notes/optimal-transport/brenier-theorem/index.md#L30)
 - [proof L40](../../notes/optimal-transport/brenier-theorem/index.md#L40) — scope
@@ -182,9 +182,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [entropic-regularization](../../notes/optimal-transport/entropic-regularization/index.md) · chapter
 
-Editorial checks — review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review application or example in prose, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 2 · First numbering check at the-entropic-transport-problem (expected 10.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L38](../../notes/optimal-transport/entropic-regularization/index.md#L38)
 - [proof L42](../../notes/optimal-transport/entropic-regularization/index.md#L42)
@@ -202,9 +202,9 @@ Main sections 11 · Labeled worked examples 0 · Exercises 2 · First numbering 
 
 ## [sinkhorn-divergences-and-semi-discrete-transport](../../notes/optimal-transport/sinkhorn-divergences-and-semi-discrete-transport/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 9 · Labeled worked examples 0 · Exercises 2 · First numbering check at debiasing-entropic-transport (expected 11.1).
+Main sections 9 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L34](../../notes/optimal-transport/sinkhorn-divergences-and-semi-discrete-transport/index.md#L34) — external
 - [theorem L47](../../notes/optimal-transport/sinkhorn-divergences-and-semi-discrete-transport/index.md#L47)
@@ -218,9 +218,9 @@ Main sections 9 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [displacement-interpolation](../../notes/optimal-transport/displacement-interpolation/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering check at constant-speed-geodesics (expected 12.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L36](../../notes/optimal-transport/displacement-interpolation/index.md#L36)
 - [proof L44](../../notes/optimal-transport/displacement-interpolation/index.md#L44)
@@ -234,9 +234,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [wasserstein-barycenters-and-frechet-geometry](../../notes/optimal-transport/wasserstein-barycenters-and-frechet-geometry/index.md) · chapter
 
-Editorial checks — review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review application or example in prose, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering check at the-frechet-functional (expected 13.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L30](../../notes/optimal-transport/wasserstein-barycenters-and-frechet-geometry/index.md#L30)
 - [proof L34](../../notes/optimal-transport/wasserstein-barycenters-and-frechet-geometry/index.md#L34) — scope
@@ -255,9 +255,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [continuity-equation](../../notes/optimal-transport/continuity-equation/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering check at the-distributional-continuity-equation (expected 14.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 2.
 
 - [proposition L44](../../notes/optimal-transport/continuity-equation/index.md#L44)
 - [proof L52](../../notes/optimal-transport/continuity-equation/index.md#L52) — exchange (“Fubini”)
@@ -269,9 +269,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [benamou-brenier-formula](../../notes/optimal-transport/benamou-brenier-formula/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering check at dynamic-action (expected 15.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L37](../../notes/optimal-transport/benamou-brenier-formula/index.md#L37)
 - [proof L50](../../notes/optimal-transport/benamou-brenier-formula/index.md#L50)
@@ -284,9 +284,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [displacement-convexity](../../notes/optimal-transport/displacement-convexity/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 2 · First numbering check at geodesic-lambda-convexity (expected 16.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 2.
 
 - [proposition L36](../../notes/optimal-transport/displacement-convexity/index.md#L36)
 - [proof L44](../../notes/optimal-transport/displacement-convexity/index.md#L44)
@@ -301,9 +301,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [gradient-flows-in-wasserstein-space](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md) · chapter
 
-Editorial checks — review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review application or example in prose, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering check at implicit-euler-in-a-metric-space (expected 17.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L40](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L40)
 - [proof L44](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L44)
@@ -322,9 +322,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [diffusion-and-interaction-equations](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering check at the-general-free-energy-equation (expected 18.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 2.
 
 - [proposition L22](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L22)
 - [proof L38](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L38) — scope, exchange (“Dominated convergence”)
@@ -344,9 +344,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [talagrand-and-transport-inequalities](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md) · chapter
 
-Editorial checks — review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review application or example in prose, review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering check at relative-entropy-and-transport-inequalities (expected 19.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L51](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L51)
 - [proof L60](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L60) — exchange (“dominated convergence”)
@@ -366,9 +366,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [schrodinger-bridges-and-entropic-dynamics](../../notes/optimal-transport/schrodinger-bridges-and-entropic-dynamics/index.md) · chapter
 
-Editorial checks — review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review application or example in prose, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 2 · First numbering check at the-path-space-problem (expected 20.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L38](../../notes/optimal-transport/schrodinger-bridges-and-entropic-dynamics/index.md#L38)
 - [proof L55](../../notes/optimal-transport/schrodinger-bridges-and-entropic-dynamics/index.md#L55) — exchange (“monotone convergence”)
@@ -381,9 +381,9 @@ Main sections 11 · Labeled worked examples 0 · Exercises 2 · First numbering 
 
 ## [empirical-measures-in-wasserstein-distance](../../notes/optimal-transport/empirical-measures-in-wasserstein-distance/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering check at empirical-measures (expected 21.1).
+Main sections 7 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L30](../../notes/optimal-transport/empirical-measures-in-wasserstein-distance/index.md#L30)
 - [proof L38](../../notes/optimal-transport/empirical-measures-in-wasserstein-distance/index.md#L38)
@@ -398,9 +398,9 @@ Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [inference-for-transport-costs-maps-and-barycenters](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 2 · First numbering check at transport-value-as-a-statistical-functional (expected 22.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 2.
 
 - [proposition L33](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L33)
 - [proof L44](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L44)
@@ -417,9 +417,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 2 · First numbering 
 
 ## [projection-based-transport-in-high-dimensions](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 2 · First numbering check at sliced-wasserstein-distance (expected 23.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L37](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md#L37)
 - [proof L41](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md#L41) — shortcut (“immediate”), exchange (“Dominated convergence”)
@@ -433,9 +433,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 2 · First numbering 
 
 ## [monge-ampere-equation](../../notes/optimal-transport/monge-ampere-equation/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 6 · Labeled worked examples 0 · Exercises 2 · First numbering check at derivation-from-change-of-variables (expected 24.1).
+Main sections 6 · Labeled worked examples 0 · Exercises 2.
 
 - [proposition L22](../../notes/optimal-transport/monge-ampere-equation/index.md#L22)
 - [proof L35](../../notes/optimal-transport/monge-ampere-equation/index.md#L35)
@@ -449,9 +449,9 @@ Main sections 6 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [regularity-of-optimal-maps-and-general-costs](../../notes/optimal-transport/regularity-of-optimal-maps-and-general-costs/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 2 · First numbering check at twist-and-nondegeneracy (expected 25.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 2.
 
 - [proposition L33](../../notes/optimal-transport/regularity-of-optimal-maps-and-general-costs/index.md#L33)
 - [proof L41](../../notes/optimal-transport/regularity-of-optimal-maps-and-general-costs/index.md#L41)
@@ -466,9 +466,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [unbalanced-optimal-transport](../../notes/optimal-transport/unbalanced-optimal-transport/index.md) · chapter
 
-Editorial checks — review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review application or example in prose, review worked example
 
-Main sections 10 · Labeled worked examples 0 · Exercises 2 · First numbering check at relaxing-the-marginal-constraints (expected 26.1).
+Main sections 10 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L48](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L48)
 - [proof L61](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L61) — scope
@@ -481,9 +481,9 @@ Main sections 10 · Labeled worked examples 0 · Exercises 2 · First numbering 
 
 ## [multi-marginal-and-martingale-transport](../../notes/optimal-transport/multi-marginal-and-martingale-transport/index.md) · chapter
 
-Editorial checks — section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review worked example
 
-Main sections 8 · Labeled worked examples 0 · Exercises 2 · First numbering check at the-multi-marginal-kantorovich-problem (expected 27.1).
+Main sections 8 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L41](../../notes/optimal-transport/multi-marginal-and-martingale-transport/index.md#L41)
 - [proof L49](../../notes/optimal-transport/multi-marginal-and-martingale-transport/index.md#L49)
@@ -506,9 +506,9 @@ Main sections 8 · Labeled worked examples 0 · Exercises 2 · First numbering c
 
 ## [gromov-wasserstein-geometry](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md) · chapter
 
-Editorial checks — review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — review application or example in prose, review worked example
 
-Main sections 11 · Labeled worked examples 0 · Exercises 2 · First numbering check at metric-measure-spaces-and-their-equivalence (expected 28.1).
+Main sections 11 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L63](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L63)
 - [proof L67](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L67)
@@ -528,8 +528,8 @@ Main sections 11 · Labeled worked examples 0 · Exercises 2 · First numbering 
 
 ## [research-directions-and-reading](../../notes/optimal-transport/research-directions-and-reading/index.md) · research
 
-Editorial checks — section numbering, collapsible contents, quick links
+Editorial checks — none triggered
 
-Main sections 3 · Labeled worked examples 0 · Exercises 0 · First numbering check at research-map (expected 29.1).
+Main sections 3 · Labeled worked examples 0 · Exercises 0.
 
 No indexed argument or formal claim. Inspect prose, calculations and examples directly.

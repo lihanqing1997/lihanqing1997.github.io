@@ -116,36 +116,26 @@ Strong typicality controls frequencies of every symbol and extends naturally to 
 ### Joint typicality lemma
 
 \begin{proposition}\label{proposition-joint-typicality-lemma}
-If
-\((X^n,Y^n)\) are iid from \(P_{XY}\), they are jointly typical with probability tending to one. If instead \(X^n\sim P_X^n\) and \(Y^n\sim P_Y^n\) independently, then
-\[
-P\{(X^n,Y^n)\text{ jointly typical}\}
-\doteq e^{-nI(X;Y)},
-\]
-where \(\doteq\) denotes equality at exponential rate.
+For finite alphabets put \(P=P_{XY}\), \(Q=P_X\otimes P_Y\), and let \(A_{n,\varepsilon}\) be the strong joint typical set for \(P\). For fixed \(\varepsilon>0\), \(P^n(A_{n,\varepsilon})\to1\). Under independent sampling, the limsup and liminf in \(n\) of \(-n^{-1}\log Q^n(A_{n,\varepsilon})\) both tend to \(I(X;Y)\) as \(\varepsilon\downarrow0\).
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-The first claim is a law of large numbers for joint empirical frequencies. A jointly typical pair has
-\(P_{XY}^n(x^n,y^n)\approx e^{-nH(X,Y)}\), while under independent sampling its probability is
-\(P_X^n(x^n)P_Y^n(y^n)\approx e^{-n\{H(X)+H(Y)\}}\). Summing over about
-\(e^{nH(X,Y)}\) jointly typical pairs gives exponent
-\(-I(X;Y)\).
+\begin{proof}
+Apply the law of large numbers to each cell indicator under \(P\). There are finitely many, and zero-probability cells never occur. For a typical string pair the average log likelihood ratio is
+\[
+\sum_{P(x,y)>0}\widehat P(x,y)\log\frac{P(x,y)}{Q(x,y)}.
+\]
+Replacing the empirical frequencies by their true values gives \(I(X;Y)\) with error at most \(\varepsilon C\), where \(C\) is the sum of the absolute log ratios on the positive cells. This constant is finite because positive joint mass implies positive marginals. On the typical set the reciprocal product ratio is thus between \(e^{-n(I+\varepsilon C)}\) and \(e^{-n(I-\varepsilon C)}\). Multiply by the joint probabilities and sum over the set. Taking negative log probabilities divided by \(n\) adds a term \(-n^{-1}\log P^n(A_{n,\varepsilon})\to0\). Letting the tolerance decrease proves both limits.
 \end{proof}
 
 ### Conditional typicality
 
 \begin{theorem}\label{theorem-conditional-typicality}
-If \(x^n\) is typical and
-\(Y_i\) are generated independently through a memoryless channel
-\(P_{Y\mid X}(\cdot\mid x_i)\), then \((x^n,Y^n)\) is jointly typical with probability tending to one.
+Fix \(0<\delta<\varepsilon\) and a strongly \(\delta\)-typical input on a finite alphabet. Draw outputs independently from a finite memoryless channel \(W\). The pair is strongly \(\varepsilon\)-typical for \(P_X W\) with probability tending to one.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Within positions carrying each input symbol \(x\), channel outputs are iid with law \(P_{Y\mid X=x}\). Conditional laws of large numbers make each joint frequency close to
-\(\widehat P_{x^n}(x)P(y\mid x)\), which is close to \(P(x,y)\).
+\begin{proof}
+For each pair \((x,y)\) the empirical joint frequency is an average of \(n\) independent indicators, some identically zero, with mean \(\widehat P_X(x)W(y\mid x)\) and variance at most \(1/(4n)\). Its mean differs from the target by at most \(\delta\). Chebyshev and a union bound give failure probability at most \(|\mathcal X||\mathcal Y|/[4n(\varepsilon-\delta)^2]\). A zero target cell either has an absent input symbol or an impossible transition, so it cannot occur.
 \end{proof}
-
 ### Second-order fluctuations
 
 \begin{proposition}\label{proposition-second-order-fluctuations}

@@ -53,7 +53,7 @@ and let
 \[
 \hat k=\max\{k:p_{(k)}\le qk/m\},
 \]
-with \(\hat k=0\) if the set is empty. Reject \(p_j\le p_{(\hat k)}\). If true-null p-values are independent uniform variables and independent of false-null p-values, then
+with \(\hat k=0\) if the set is empty. For \(0<q<1\), reject nothing if \(\hat k=0\). Otherwise reject all \(p_j\le p_{(\hat k)}\). If true-null p-values are independent uniform variables and independent of false-null p-values, then
 \[
 \operatorname{FDR}=\frac{m_0}{m}q\le q.
 \]
@@ -64,6 +64,8 @@ For a true null \(j\), let \(R^{(-j)}\) be the number of BH rejections after rep
 \[
 p_j\le qR^{(-j)}/m.
 \]
+To see both directions, lowering one value cannot lower the step-up count. If the original rejection set contains \(j\), every rank above its size is unchanged by lowering that value, so the count cannot rise either. Conversely, if the original value lies below or at the threshold for the modified count, restoring it leaves at least that many values below or at this threshold. Thus the original count equals the modified count and includes \(j\). The zero replacement always qualifies at rank one, so \(R^{(-j)}\ge1\).
+
 Since \(R^{(-j)}\) depends only on the other p-values,
 \[
 \begin{aligned}
@@ -77,7 +79,7 @@ Since \(R^{(-j)}\) depends only on the other p-values,
 =\frac qm,
 \end{aligned}
 \]
-with zero contribution when \(R^{(-j)}=0\). Summing over the \(m_0\) true nulls gives \(m_0q/m\).
+where the conditional probability given the other values equals the threshold by independence and uniformity. Summing over the \(m_0\) true nulls gives \(m_0q/m\).
 \end{proof}
 
 Positive dependence permits related proofs; arbitrary dependence requires more conservative thresholds, such as the Benjamini-Yekutieli harmonic correction. Data-dependent filtering must be independent or incorporated into the validity argument.
@@ -167,7 +169,7 @@ Fit a prediction rule on training data. On an independent calibration sample of 
 \hat q=R_{(k)},\qquad
 k=\lceil(n+1)(1-\alpha)\rceil,
 \]
-with \(\hat q=\infty\) if \(k=n+1\). For a new covariate \(X_{n+1}\), include responses \(y\) whose score \(R(X_{n+1},y)\le\hat q\). If the calibration and test observations are exchangeable, then
+with \(\hat q=\infty\) if \(k=n+1\). For a new covariate \(X_{n+1}\), include responses \(y\) whose score \(R(X_{n+1},y)\le\hat q\). If the calibration and test observations are jointly exchangeable conditional on the fitted rule, then
 \[
 P\{Y_{n+1}\in C(X_{n+1})\}
 \ge1-\alpha.

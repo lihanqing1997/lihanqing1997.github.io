@@ -159,7 +159,7 @@ If \(f\in L^1(\mu)\), then for every \(\varepsilon>0\) there is \(\delta>0\) suc
 \end{proposition}
 
 \begin{proof}
-Choose \(M\) so large that \(\int_{\{|f|>M\}}|f|\,\mathrm{d}\mu\lt \varepsilon/2\). Then \(\int_A|f|\le M\mu(A)+\varepsilon/2\). Take \(\delta=\varepsilon/(2M)\), with the trivial modification if \(M=0\).
+As \(M\to\infty\), the tail integrands tend to zero almost everywhere and are dominated by \(|f|\). By dominated convergence choose \(M>0\) so large that \(\int_{\{|f|>M\}}|f|\,\mathrm{d}\mu\lt \varepsilon/2\). Then \(\int_A|f|\le M\mu(A)+\varepsilon/2\). Take \(\delta=\varepsilon/(2M)\).
 \end{proof}
 
 {% endcapture %}

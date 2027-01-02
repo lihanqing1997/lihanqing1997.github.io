@@ -11,23 +11,26 @@ note_chapter: 35
 ---
 {% capture lesson %}
 
-### Oracle posterior normality
+### What has to be approximated? {#oracle-posterior-normality}
 
 Sparse BvM theory tries to recover the fixed-dimensional BvM theorem after the posterior has learned a low-dimensional active set. The target is usually an oracle Gaussian law on the true or selected coordinates.
 
 \begin{definition}\label{definition-oracle-posterior-normality}
 Let \(S_0\) be the true support with \(|S_0|=s_0\). An oracle sparse BvM statement has the form
 \[
-\left\|\Pi\left(\sqrt n(\beta_{S_0}-\hat\beta_{S_0})\in\cdot,\ \beta_{S_0^c}=0\mid X^{(n)}\right)-N(0,I_{S_0}^{-1})\otimes\delta_0\right\|_{\mathrm{TV}}\to0.
+\left\|\mathcal L_\Pi\left(\sqrt n(\beta_{S_0}-\hat\beta_{S_0}),\beta_{S_0^c}\mid X^{(n)}\right)-N(0,I_{S_0}^{-1})\otimes\delta_0\right\|_{\mathrm{TV}}\to0.
 \]
 \end{definition}
 
 \begin{theorem}\label{theorem-oracle-posterior-normality}
-A typical sparse BvM proof requires: posterior concentration on models of size \(O(s_0)\), negligible posterior mass on wrong supports or negligible effect of wrong supports on the target functional, a uniform LAN expansion over sparse neighborhoods, and prior flatness on local \(n^{-1/2}\)-balls inside the active coordinates.
+Let \(Q\) be the posterior law of the displayed pair, \(Q_0\) its law conditional on support \(S_0\) of posterior weight \(w>0\), and \(G\) the Gaussian product target. With total variation defined as a supremum over events,
+\[
+\|Q-G\|_{\rm TV}\le(1-w)+w\|Q_0-G\|_{\rm TV}.
+\]
 \end{theorem}
 
 \begin{proof}
-Decompose the posterior by support. On the oracle support, change variables \(h=\sqrt n(\beta_{S_0}-\beta_{0,S_0})\) and use LAN plus prior flatness. On nonoracle supports, use selection consistency or show their total contribution to the marginal law is negligible. Uniform concentration restricts the argument to sparse local sets where the quadratic approximation is valid.
+If \(w=1\) there is equality. Otherwise condition on the support event and its complement to write \(Q=wQ_0+(1-w)Q_1\). Subtract \(wG+(1-w)G\) and use the triangle inequality on any event. The difference of two probabilities is at most one, giving the bound after taking the supremum.
 \end{proof}
 
 ### Dimension growth
@@ -48,49 +51,36 @@ with \(\sup |r_n(S,h)|\to0\) in probability on the posterior local set.
 \end{definition}
 
 \begin{proposition}\label{proposition-uniform-lan-on-sparse-sets}
-The main rate restrictions in sparse BvM usually come from controlling the LAN remainder, model-counting terms, and posterior leakage to large or wrong supports.
+If at most \(s\le p\) coordinates vary and each support has probability at most \(\delta\) of violating a specified likelihood bound, the probability of any violation is at most \((ep/s)^s\delta\) for \(s\ge1\).
 \end{proposition}
 
 \begin{proof}
-The Gaussian change of variables is local and supportwise. Summing over many supports introduces combinatorial factors, while Taylor remainders scale with sparse radius and dimension. The stated restrictions are exactly the places where dimension growth enters the fixed-dimensional BvM proof.
+Let \(x=s/p\le1\). Since \(x^j\ge x^s\) for \(j\le s\), the number of supports times \(x^s\) is bounded by \((1+x)^p\le e^s\). Divide by \(x^s\) and apply the union bound. This cost applies to a simultaneous guarantee, even if the individual events are dependent.
 \end{proof}
 
-### Oracle posterior normality
+### Oracle posterior normality {#oracle-posterior-normality-1}
 
 \begin{theorem}[oracle sparse BvM]\label{theorem-oracle-sparse-bvm}
-Suppose:
+Assume the posterior weight of \(S_0\) tends to one in sampling probability. On that support put \(h=\sqrt n(\beta_{S_0}-\beta_{0,S_0})\), \(I=I_{S_0}\succ0\), and \(G_n=N_{s_0}(I^{-1}\Delta_n,I^{-1})\). Suppose there are sets \(B_n\) on which the following errors tend uniformly to zero in probability:
 
-1. the posterior selects the true support: \[ \Pi(S=S_0\mid X^{(n)})\to1; \]
-2. \(|S_0|=s_0\) and the likelihood restricted to \(S_0\) is uniformly LAN;
-3. the slab density is locally flat and positive around \(\beta_{0,S_0}\);
-4. the restricted information \(I_{S_0}\) is nonsingular.
+- the difference of the log likelihood ratio from \(h^\top\Delta_n-h^\top I h/2\),
+- the log ratio of the positive slab density at the perturbed parameter to its value at the truth.
 
-Then
-\[
-\left\|
-\Pi\left(
-\sqrt n(\beta_{S_0}-\widehat\beta_{S_0})
-\in\cdot\mid X^{(n)}
-\right)
--N_{s_0}(0,I_{S_0}^{-1})
-\right\|_{\mathrm{TV}}
-\to0,
-\]
-and posterior mass on \(\beta_{S_0^c}=0\) tends to one.
+Assume both \(G_n(B_n^c)\) and the conditional posterior probability of \(B_n^c\) vanish in probability. These are localization conditions, also when \(s_0\) grows. With \(\widehat\beta_{S_0}=\beta_{0,S_0}+I^{-1}\Delta_n/\sqrt n\), the centered joint posterior in the opening definition converges in total variation to the stated product target.
 \end{theorem}
 
 \begin{proof}
-Conditional on \(S=S_0\), this is a growing-dimensional parametric BvM theorem based on uniform LAN and prior flatness. Selection consistency makes the total posterior differ from its oracle-support conditional posterior by at most
-\[
-2\Pi(S\ne S_0\mid X)
-\]
-in total variation. This term vanishes.
+On \(B_n\), completing the square gives the unnormalized posterior density as a constant independent of \(h\) times the Gaussian density times \(e^{r_n(h)}\). Let \(\eta_n=\sup_{B_n}|r_n|\), bounded by the sum of the two uniform errors. Conditioning both laws on \(B_n\) divides that last factor by its conditional Gaussian average, between \(e^{-\eta_n}\) and \(e^{\eta_n}\). Thus the density ratio differs from one by at most \(e^{2\eta_n}-1\). Integrating over any event gives the same bound on the conditional total variation.
+
+Conditioning a law on a set of positive mass costs at most its outside probability, by the opening decomposition. Both restrictions are defined with probability tending to one. Removing them adds the two vanishing tails. Translate by \(-I^{-1}\Delta_n\), append the inactive zeros and apply the first bound to remove conditioning on \(S_0\). None of these operations requires fixed dimension.
 \end{proof}
+
+**Why local curvature alone fails.** Suppose \(Y_i\) are independent \(N(\beta^2,1)\) variables, \(\beta_0=1\), and the prior has an even continuous density positive near both roots. The score at one is \(2(Y_i-1)\), so information is four. Yet the likelihood is even and the posterior assigns exactly half its mass to negative values. A Gaussian approximation centered near one with variance \(1/(4n)\) assigns vanishing mass there. The negative half-line therefore witnesses a discrepancy of at least \(1/2-o(1)\).
 
 ### Uniform sparse LAN remainder
 
 \begin{proposition}\label{proposition-uniform-sparse-lan-remainder}
-Suppose third derivatives of the log likelihood satisfy, on every \(s\)-sparse direction,
+Suppose third derivatives of the log likelihood satisfy, along each local segment in every \(s\)-sparse direction,
 \[
 \left|
 \nabla^3\ell_n(\beta)[u,u,u]
@@ -107,7 +97,9 @@ the Taylor remainder is bounded by
 \[
 C\frac{(s\log p)^{3/2}}{\sqrt n}.
 \]
-Hence a sufficient uniform LAN condition is
+This gives a vanishing cubic remainder under the rate below. To obtain the stated quadratic expansion with deterministic information, also require the maximum over the relevant supports of
+\(\|-\nabla_S^2\ell_n(\beta_0)/n-I_S\|_{\rm op}\,s\log p=o_P(1)\).
+The cubic rate is
 \[
 \frac{(s\log p)^3}{n}\to0.
 \]
@@ -119,7 +111,7 @@ Third-order Taylor remainder is at most
 Cn\left\|\frac h{\sqrt n}\right\|_2^3
 =C\frac{\|h\|_2^3}{\sqrt n}.
 \]
-Substitute the sparse posterior radius.
+Substitute the sparse posterior radius. For the Hessian replacement the absolute quadratic error is at most half the operator norm discrepancy times \(\|h\|_2^2\). The additional hypothesis sends this term to zero separately.
 \end{proof}
 
 Sharper self-concordance, design structure, or norm-specific arguments can weaken this condition. It should be derived from the actual likelihood rather than quoted as universal.
@@ -140,44 +132,28 @@ N_S\left(
 with point masses at zero outside \(S\), rather than by one full Gaussian.
 \end{theorem}
 
+\begin{proof}
+Take \(\widehat w_S=\Pi(S\mid X)/\Pi(\mathcal S_n\mid X)\) on the collection whenever its mass is positive. Conditioning costs at most the omitted mass by the opening bound. On each event, the difference between the two conditional mixtures is a weighted average of component differences. Its absolute value is bounded by the largest component total variation error because the weights sum to one. Both bounds tend to zero in probability.
+\end{proof}
+
 This mixture can remain non-Gaussian for coordinates whose inclusion probabilities do not converge to zero or one. Marginal credible intervals may contain an atom at zero plus a continuous component; replacing them by one normal interval discards model uncertainty.
 
 ### Low-dimensional functional BvM without selection
 
-\begin{theorem}[functional template]\label{theorem-functional-template}
-Let
+\begin{theorem}[functional approximation by local shifts]\label{theorem-functional-template}
+Write \(H_n=\sqrt n(a^\top\beta-\widehat\psi)\) and \(q_n\) for an unnormalized posterior density relative to a dominating measure \(\mu_n\). Fix \(v>0\). Suppose for each fixed real \(t\) near zero a set \(A_{n,t}\) and a nonnegative shifted kernel \(q_{n,t}\) satisfy
 \[
-\psi(\beta)=a^\top\beta
+e^{tH_n}q_n=e^{t^2v/2+r_{n,t}}q_{n,t}\quad\text{on }A_{n,t},
+\qquad \sup_{A_{n,t}}|r_{n,t}|=o_P(1).
 \]
-for a fixed loading \(a\). Suppose there is a sparse approximate inverse-information direction \(u_0\) satisfying
-\[
-I(\beta_0)u_0=a,
-\]
-posterior contraction gives
-\[
-\|\beta-\beta_0\|_1
-=O_P\left(
-s_0\sqrt{\frac{\log p}{n}}
-\right),
-\]
-and orthogonalization makes the likelihood remainder \(o_P(n^{-1/2})\). Then a suitably debiased posterior marginal may satisfy
-\[
-\sqrt n\{\psi(\beta)-\widehat\psi\}
-\mid X
-\rightsquigarrow
-N(0,a^\top I^{-1}a)
-\]
-even without exact support recovery.
+Assume \(\int_{A_{n,t}}q_{n,t}\,\mathrm{d}\mu_n/\int q_n\,\mathrm{d}\mu_n\to1\) in probability and \(E_\Pi[e^{tH_n}1_{A_{n,t}^c}\mid X]=o_P(1)\). Then the posterior law of \(H_n\) tends weakly in probability to \(N(0,v)\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Shift the parameter along the least-favorable direction \(u_0/\sqrt n\). The orthogonal score
-\[
-u_0^\top\dot\ell_{\beta_0}
-\]
-has variance \(a^\top I^{-1}a\). Sparse contraction and product-rate conditions control nuisance coordinates and LAN remainder. Prior stability under the shift gives the posterior Laplace-transform limit.
+\begin{proof}
+Integrate the identity and bound the last exponential error above and below by the exponential of plus or minus its supremum norm. The shifted mass ratio and the tail assumption give moment generating function convergence to \(e^{t^2v/2}\). From every subsequence extract one with almost sure convergence at all rational points in the interval by diagonal selection. Along it the transforms at two opposite nonzero rational points bound the exponential tails by Markov's inequality, giving tightness. For any rational strictly between them, those same bounds give uniform integrability of its exponential by domination in both tails. Every weak limit thus has the Gaussian transform on this dense set and by continuity on the smaller interval. Uniqueness of moment generating functions identifies the limit. The subsequence criterion gives convergence in probability.
 \end{proof}
 
+In the Gaussian score approximation, completing the square shifts the local parameter by \(tI^{-1}a\) and gives \(v=a^\top I^{-1}a\). In a sparse model such translation can change the support. The shifted mass condition must then be verified for the actual prior and support mixture. Contraction in probability alone does not control exponentially weighted tails.
 ### Prior flatness on sparse neighborhoods
 
 \begin{definition}\label{definition-prior-flatness-on-sparse-neighborhoods}

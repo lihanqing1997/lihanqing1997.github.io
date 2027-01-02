@@ -76,7 +76,7 @@ Cartan's formula gives
 =\mathrm{d}(\iota_{X_H}\omega)+\iota_{X_H}\mathrm{d}\omega
 =-\mathrm{d}^2H=0.
 \]
-Hence the flow preserves \(\omega\) and \(\omega^n\). Moreover,
+For the flow \(\Phi_t\), differentiation of pullback gives \(\frac{\mathrm d}{\mathrm dt}\Phi_t^*\omega=\Phi_t^*\mathcal L_{X_H}\omega=0\). At time zero the pullback equals \(\omega\), so it stays equal throughout the interval of existence. Pullback commutes with wedge products and hence preserves \(\omega^n\) too. Moreover,
 \[
 X_HH=\mathrm{d}H(X_H)=-\omega(X_H,X_H)=0.
 \]

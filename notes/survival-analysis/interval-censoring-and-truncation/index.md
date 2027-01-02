@@ -24,7 +24,7 @@ known to contain \(T_i\). Exact observation has \(L_i=R_i=T_i\) in a density for
 \end{definition}
 
 \begin{proposition}\label{proposition-interval-censored-likelihood}
-Under noninformative inspection,
+For independent individuals with inspection schedules independent of event time and a schedule law free of \(F\), the likelihood for interval observations conditional on these schedules is
 \[
 L(F)=\prod_{i=1}^n
 \{F(R_i)-F(L_i)\},
@@ -38,7 +38,7 @@ Conditional on the inspection schedule,
 P(L_i<T_i\le R_i)
 =F(R_i)-F(L_i).
 \]
-Independence across subjects gives the product. Noninformative inspection allows the inspection-law factor to be omitted from the event-time likelihood.
+Independence across subjects gives the product. For exact observations from a continuous density \(f\), \(P(t<T\le t+h)/h\to f(t)\) at continuity points, explaining the density contribution. For adaptive visits one must instead factor the joint law of the history and the event. Dropping the visit factors is justified only if the resulting likelihood for the observed interval separates into the displayed term and a factor free of \(F\).
 \end{proof}
 
 ### Turnbull nonparametric maximum likelihood estimator

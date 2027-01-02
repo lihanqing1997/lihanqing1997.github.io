@@ -18,9 +18,9 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [optimization-problems-local-minima](../../notes/optimization/optimization-problems-local-minima/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at objectives-feasible-sets-and-attainment (expected 1.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [argument L32](../../notes/optimization/optimization-problems-local-minima/index.md#L32) — prose
 - [proposition L70](../../notes/optimization/optimization-problems-local-minima/index.md#L70)
@@ -32,9 +32,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [convex-sets-separation](../../notes/optimization/convex-sets-separation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 3 · Labeled worked examples 0 · Exercises 0 · First numbering check at convex-combinations-hulls-and-cones (expected 2.1).
+Main sections 3 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L39](../../notes/optimization/convex-sets-separation/index.md#L39)
 - [proof L45](../../notes/optimization/convex-sets-separation/index.md#L45)
@@ -47,9 +47,9 @@ Main sections 3 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [convex-functions-subdifferentials](../../notes/optimization/convex-functions-subdifferentials/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at epigraphs-and-extended-real-convexity (expected 3.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L34](../../notes/optimization/convex-functions-subdifferentials/index.md#L34)
 - [proof L41](../../notes/optimization/convex-functions-subdifferentials/index.md#L41)
@@ -60,9 +60,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [smoothness-strong-convexity-condition-numbers](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at lipschitz-gradients-and-quadratic-upper-models (expected 4.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [lemma L30](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L30)
 - [proof L39](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L39)
@@ -73,9 +73,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [existence-coercivity-error-bounds](../../notes/optimization/existence-coercivity-error-bounds/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at lower-semicontinuity-and-compact-sublevel-sets (expected 5.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L32](../../notes/optimization/existence-coercivity-error-bounds/index.md#L32)
 - [proof L38](../../notes/optimization/existence-coercivity-error-bounds/index.md#L38)
@@ -88,9 +88,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [lagrange-multipliers](../../notes/optimization/lagrange-multipliers/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at regular-level-sets-and-feasible-velocities (expected 6.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L30](../../notes/optimization/lagrange-multipliers/index.md#L30)
 - [proof L38](../../notes/optimization/lagrange-multipliers/index.md#L38)
@@ -101,9 +101,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [fenchel-conjugates-duality](../../notes/optimization/fenchel-conjugates-duality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at affine-minorants-and-the-conjugate (expected 7.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L34](../../notes/optimization/fenchel-conjugates-duality/index.md#L34)
 - [proof L43](../../notes/optimization/fenchel-conjugates-duality/index.md#L43)
@@ -114,9 +114,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [kkt-conditions](../../notes/optimization/kkt-conditions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at primal-and-dual-variables (expected 8.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L62](../../notes/optimization/kkt-conditions/index.md#L62)
 - [proof L74](../../notes/optimization/kkt-conditions/index.md#L74) — outline
@@ -125,9 +125,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [normal-cones-projected-optimality](../../notes/optimization/normal-cones-projected-optimality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 3 · Labeled worked examples 0 · Exercises 0 · First numbering check at normals-as-polars-of-feasible-motion (expected 9.1).
+Main sections 3 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L30](../../notes/optimization/normal-cones-projected-optimality/index.md#L30)
 - [proof L40](../../notes/optimization/normal-cones-projected-optimality/index.md#L40)
@@ -138,9 +138,9 @@ Main sections 3 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [saddle-points-minimax-formulations](../../notes/optimization/saddle-points-minimax-formulations/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at lower-and-upper-values (expected 10.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L35](../../notes/optimization/saddle-points-minimax-formulations/index.md#L35)
 - [proof L45](../../notes/optimization/saddle-points-minimax-formulations/index.md#L45)
@@ -151,9 +151,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [gradient-descent](../../notes/optimization/gradient-descent/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-euclidean-steepest-descent-direction (expected 11.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L21](../../notes/optimization/gradient-descent/index.md#L21)
 - [proof L34](../../notes/optimization/gradient-descent/index.md#L34)
@@ -168,9 +168,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [accelerated-gradient-methods](../../notes/optimization/accelerated-gradient-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at nesterovs-convex-iteration (expected 12.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [lemma L36](../../notes/optimization/accelerated-gradient-methods/index.md#L36)
 - [proof L46](../../notes/optimization/accelerated-gradient-methods/index.md#L46)
@@ -181,18 +181,18 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [coordinate-descent-block-methods](../../notes/optimization/coordinate-descent-block-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at coordinate-wise-smoothness (expected 13.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L45](../../notes/optimization/coordinate-descent-block-methods/index.md#L45)
 - [proof L65](../../notes/optimization/coordinate-descent-block-methods/index.md#L65)
 
 ## [stochastic-gradient-methods](../../notes/optimization/stochastic-gradient-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at stochastic-first-order-oracle (expected 14.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [lemma L44](../../notes/optimization/stochastic-gradient-methods/index.md#L44)
 - [proof L55](../../notes/optimization/stochastic-gradient-methods/index.md#L55)
@@ -203,9 +203,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [mirror-descent-bregman-geometry](../../notes/optimization/mirror-descent-bregman-geometry/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at bregman-divergence-and-its-three-point-identity (expected 15.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [lemma L38](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L38)
 - [proof L48](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L48)
@@ -218,9 +218,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [newtons-method](../../notes/optimization/newtons-method/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-local-quadratic-model (expected 16.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L37](../../notes/optimization/newtons-method/index.md#L37)
 - [proof L51](../../notes/optimization/newtons-method/index.md#L51)
@@ -229,9 +229,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [quasi-newton-secant-methods](../../notes/optimization/quasi-newton-secant-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-secant-equation-as-integrated-curvature (expected 17.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L58](../../notes/optimization/quasi-newton-secant-methods/index.md#L58)
 - [proof L64](../../notes/optimization/quasi-newton-secant-methods/index.md#L64)
@@ -240,9 +240,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [gauss-newton-fisher-scoring-irwls](../../notes/optimization/gauss-newton-fisher-scoring-irwls/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 3 · Labeled worked examples 0 · Exercises 0 · First numbering check at nonlinear-least-squares-and-residual-curvature (expected 18.1).
+Main sections 3 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L50](../../notes/optimization/gauss-newton-fisher-scoring-irwls/index.md#L50)
 - [proof L57](../../notes/optimization/gauss-newton-fisher-scoring-irwls/index.md#L57)
@@ -251,9 +251,9 @@ Main sections 3 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [line-search-trust-regions](../../notes/optimization/line-search-trust-regions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 3 · Labeled worked examples 0 · Exercises 0 · First numbering check at armijo-backtracking (expected 19.1).
+Main sections 3 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L33](../../notes/optimization/line-search-trust-regions/index.md#L33)
 - [proof L39](../../notes/optimization/line-search-trust-regions/index.md#L39)
@@ -264,9 +264,9 @@ Main sections 3 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [self-concordance-interior-point-newton](../../notes/optimization/self-concordance-interior-point-newton/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at self-concordance-in-the-local-hessian-norm (expected 20.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L37](../../notes/optimization/self-concordance-interior-point-newton/index.md#L37)
 - [proof L47](../../notes/optimization/self-concordance-interior-point-newton/index.md#L47)
@@ -277,9 +277,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [proximal-maps-moreau-envelopes](../../notes/optimization/proximal-maps-moreau-envelopes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at existence-uniqueness-and-optimality (expected 21.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L32](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L32)
 - [proof L46](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L46)
@@ -292,9 +292,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [proximal-gradient-methods](../../notes/optimization/proximal-gradient-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-proximal-quadratic-model (expected 22.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L45](../../notes/optimization/proximal-gradient-methods/index.md#L45)
 - [proof L50](../../notes/optimization/proximal-gradient-methods/index.md#L50)
@@ -307,9 +307,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [splitting-methods-admm](../../notes/optimization/splitting-methods-admm/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-augmented-lagrangian (expected 23.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L57](../../notes/optimization/splitting-methods-admm/index.md#L57)
 - [proof L70](../../notes/optimization/splitting-methods-admm/index.md#L70)
@@ -318,9 +318,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [sparse-optimization-coordinate-proximal-methods](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at lasso-optimality-coordinate-by-coordinate (expected 24.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L31](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md#L31)
 - [proof L45](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md#L45)
@@ -329,9 +329,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [monotone-operators-variational-inequalities](../../notes/optimization/monotone-operators-variational-inequalities/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at monotonicity-and-maximality (expected 25.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L32](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L32)
 - [proof L37](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L37)
@@ -343,9 +343,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [em-mm-algorithms](../../notes/optimization/em-mm-algorithms/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at tangent-majorants-and-monotonic-descent (expected 26.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L33](../../notes/optimization/em-mm-algorithms/index.md#L33)
 - [proof L40](../../notes/optimization/em-mm-algorithms/index.md#L40)
@@ -357,9 +357,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [empirical-risk-m-estimation-objectives](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at population-and-empirical-criteria (expected 27.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L46](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L46)
 - [proof L63](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L63)
@@ -369,9 +369,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [natural-gradient-information-geometric-optimization](../../notes/optimization/natural-gradient-information-geometric-optimization/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at raising-the-differential-with-a-metric (expected 28.1).
+Main sections 5 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L44](../../notes/optimization/natural-gradient-information-geometric-optimization/index.md#L44)
 - [proof L58](../../notes/optimization/natural-gradient-information-geometric-optimization/index.md#L58)
@@ -380,9 +380,9 @@ Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [variational-inference-as-optimization](../../notes/optimization/variational-inference-as-optimization/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at reverse-kl-and-the-evidence-lower-bound (expected 29.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [proposition L38](../../notes/optimization/variational-inference-as-optimization/index.md#L38) — trace
 - [theorem L58](../../notes/optimization/variational-inference-as-optimization/index.md#L58)
@@ -390,9 +390,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [optimization-error-statistical-error](../../notes/optimization/optimization-error-statistical-error/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at excess-risk-decomposition (expected 30.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L34](../../notes/optimization/optimization-error-statistical-error/index.md#L34)
 - [proof L46](../../notes/optimization/optimization-error-statistical-error/index.md#L46)
@@ -402,9 +402,9 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering c
 
 ## [entropic-vi-mirror-descent](../../notes/optimization/entropic-vi-mirror-descent/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-gibbs-variational-principle (expected 31.1).
+Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 - [theorem L19](../../notes/optimization/entropic-vi-mirror-descent/index.md#L19)
 - [proof L36](../../notes/optimization/entropic-vi-mirror-descent/index.md#L36)
