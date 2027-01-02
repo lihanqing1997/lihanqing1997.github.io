@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Apply a converse to a finite code.
+{: .note-learning-goal}
+
 The converse proves that capacity is not merely a random-coding artifact. No coding scheme can force reliable transmission above the single-letter capacity.
 
 ### Converse statement
@@ -161,6 +164,32 @@ The first inequality uses the Markov relation
 ### Converse as a model audit
 
 A converse is only as relevant as its code and channel definitions. Average versus maximal error, deterministic versus stochastic encoders, feedback, shared randomness, input costs, and channel uncertainty can change the operational limit. These are theorem coordinates, not implementation details.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In eight uses of a channel of capacity one bit, at most eight bits of mutual information are available without feedback. For \(2^{12}\) messages Fano gives error at least \(1-9/12=1/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Use \(2^{18}\) messages instead.
+
+\begin{hint}
+Keep the information budget fixed.
+\end{hint}
+
+\begin{solution}
+The new bound is \(1-9/18=1/2\). Increasing the message set raises the lower bound.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 7 on channel capacity and coding.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

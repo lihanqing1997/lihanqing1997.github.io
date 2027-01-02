@@ -11,6 +11,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify a strong converse by counting.
+{: .note-learning-goal}
+
 First-order coding theorems separate possible from impossible rates. Strong converses and error exponents refine that boundary.
 
 ### Strong converse
@@ -43,7 +46,7 @@ Strong converses compare the true channel output law with auxiliary output laws 
 
 <!-- rigorous-expansion-2026 -->
 
-### Strong converse
+### Error above the capacity of a discrete memoryless channel {#strong-converse-1}
 
 \begin{theorem}\label{theorem-strong-converse}
 For a finite-alphabet DMC, if
@@ -167,6 +170,32 @@ where \(G\) is the confusability graph, \(\alpha\) its independence number, and 
 \end{definition}
 
 Zero-error capacity can be strictly below Shannon capacity and is governed by graph structure rather than small-probability typicality. It illustrates how changing the error criterion changes the operational theorem.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A noiseless binary channel used \(n\) times can decode at most \(2^n\) of \(2^{2n}\) equiprobable messages correctly under deterministic coding. Success is at most \(2^{-n}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Use \(2^{n+1}\) messages. Does this bound force error to one?
+
+\begin{hint}
+Examine the rate gap.
+\end{hint}
+
+\begin{solution}
+Success is at most one half. The rate is \(1+1/n\), so the asymptotic gap above capacity vanishes. The fixed-gap conclusion is unavailable.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 7 on channel capacity and coding.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Check complementary slackness.
+{: .note-learning-goal}
+
 The Karush-Kuhn-Tucker conditions combine stationarity with the one-sided
 geometry of inequality constraints. They are necessary only under a constraint
 qualification, but in convex problems they become a complete certificate of
@@ -145,6 +148,32 @@ Thus KKT recovers the orthogonal projection onto a half-space, and the
 multiplier equals the normal displacement measured in the constraint's
 scale.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Minimize \((x-2)^2\) under \(x\le1\). The boundary point one has multiplier two since \(2(1-2)+2=0\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Relax the bound to three. Find the multiplier.
+
+\begin{hint}
+Check the unconstrained minimizer.
+\end{hint}
+
+\begin{solution}
+The point two is strictly feasible and minimizes the square. Slackness forces the multiplier to zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Boyd and Vandenberghe, *Convex Optimization*, Chapters 3 and 5 on conjugacy, duality and optimality conditions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Standardize a nonlinear regression.
+{: .note-learning-goal}
+
 Outcome regression identifies causal means by modeling conditional outcome distributions and standardizing them over the target covariate distribution. The g-formula extends this idea to time-varying interventions.
 
 ### Point-treatment standardization
@@ -138,6 +141,32 @@ Outcome regression can be stable under weak overlap because it does not divide b
 ### Uncertainty
 
 For a smooth finite-dimensional outcome model, the delta method propagates coefficient uncertainty through standardization. A nonparametric bootstrap can incorporate model fitting and empirical covariate averaging when the full estimator is sufficiently smooth. With adaptive machine learning, asymptotically linear doubly robust estimators are usually preferable because the raw plug-in g-formula can inherit first-order nuisance bias.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\mu_1(x)=x^2\) and \(X\) equally likely to be one or three, the standardized mean is five. Evaluating at the mean covariate gives four.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the discrepancy for a general finite-variance covariate.
+
+\begin{hint}
+Expand variance.
+\end{hint}
+
+\begin{solution}
+The discrepancy is \(EX^2-(EX)^2=\operatorname{Var}(X)\). It vanishes exactly for a constant covariate.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hernán and Robins, *Causal Inference: What If*, Chapters 12–13 on weighted estimation and standardization.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

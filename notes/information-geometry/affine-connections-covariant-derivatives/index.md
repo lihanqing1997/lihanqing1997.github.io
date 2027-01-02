@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate a connection in one dimension.
+{: .note-learning-goal}
+
 A Riemannian metric measures lengths, but a connection tells us how to differentiate vector fields and compare tangent vectors at nearby points. Information geometry studies families of affine connections adapted to statistical models.
 
 ### Affine connection
@@ -174,6 +177,32 @@ Information geometry retains this Levi--Civita connection but also uses
 metric-dual pairs \((\nabla,\nabla^*)\). Their departures from the midpoint
 \(\nabla^{(0)}\) encode third-order, asymmetric information absent from the
 Fisher metric alone.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\nabla_{\partial_x}\partial_x=\Gamma\partial_x\), differentiating the field \(x\partial_x\) along \(\partial_x\) gives \((1+x\Gamma)\partial_x\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Choose \(\Gamma\) on \(x>0\) to make this field parallel.
+
+\begin{hint}
+Set the coefficient to zero.
+\end{hint}
+
+\begin{solution}
+Solving \(1+x\Gamma=0\) gives \(\Gamma=-1/x\). This coefficient is singular at zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, chapters on differential geometry and dual connections. Compare the metric and the two connection coefficients in the same coordinates.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

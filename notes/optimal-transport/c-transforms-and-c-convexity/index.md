@@ -257,6 +257,10 @@ which simplifies to
 In one dimension this forbids crossings: \(x_1<x_2\) implies \(y_1\le y_2\). In higher dimensions, all cycle lengths are needed to characterize gradients of convex functions.
 \end{example}
 
+\begin{workedexample}[A transform on two sites]\label{worked-transfer}
+Take \(c(x,y)=|x-y|\) on \(\{0,1\}\) and \(u=(0,2)\). With \(u^c(y)=\min_x[c(x,y)-u(x)]\), the two minima are \(\min(0,-1)=-1\) and \(\min(1,-2)=-2\). Transforming again gives \((1,2)\). The first original value was below the maximal feasible potential for the transformed partner.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">cycles and convex potentials</p>

@@ -215,6 +215,10 @@ W_p^p(\mu_0,\mu_1)
 for \(1<p<\infty\). Only \(p=2\) produces a quadratic inner-product geometry.
 \end{example}
 
+\begin{workedexample}[Comparing two speeds]\label{worked-transfer}
+To move a unit point mass from zero to two over one unit of time, constant speed two costs \(\int_0^1 4\,\mathrm dt=4\). Speed four for half the interval and zero thereafter costs eight. For every scalar path Cauchy–Schwarz gives \(\int_0^1v^2\ge(\int_0^1v)^2=4\), proving optimality among such paths.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">action and first variations</p>

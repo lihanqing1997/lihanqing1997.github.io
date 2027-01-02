@@ -11,6 +11,9 @@ note_chapter: 24
 ---
 {% capture lesson %}
 
+**Learning goal.** Read the distortion budget from a block.
+{: .note-learning-goal}
+
 The rate-distortion theorem gives the operational meaning of (R(D)): it is the sharp asymptotic compression rate under average distortion constraint.
 
 ### Lossy block code
@@ -77,7 +80,7 @@ Choose a test channel
 Joint typicality makes empirical distortion close to its expectation. Average over codebooks and select a deterministic one.
 \end{proof}
 
-### Converse by single-letterization
+### From block distortion to a rate lower bound {#converse-by-single-letterization-1}
 
 \begin{theorem}\label{theorem-converse-by-single-letterization}
 Every code with expected distortion at most \(D\) satisfies
@@ -163,6 +166,32 @@ Rate-distortion dispersion is the lossy analogue of varentropy and channel dispe
 ### Average versus excess distortion
 
 An expected-distortion constraint permits rare catastrophic reconstructions if compensated elsewhere. An excess-distortion criterion controls a quantile. They share the same first-order \(R(D)\) for regular memoryless sources but differ at finite blocklength and for heavy-tailed or nonergodic sources.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Three errors in twelve binary positions give normalized Hamming distortion \(1/4\). A four-word reproduction code has rate \(2/12=1/6\) bit per position.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does one successful block establish expected distortion at most \(1/4\)?
+
+\begin{hint}
+Construct another possible block.
+\end{hint}
+
+\begin{solution}
+If two equally probable blocks incur errors 3 and 9, their expected fraction is \(6/12=1/2\). A single realization cannot bound the expectation.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 10 on rate distortion theory.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

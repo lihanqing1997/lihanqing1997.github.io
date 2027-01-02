@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare two KL projections.
+{: .note-learning-goal}
+
 Forward and reverse KL projections solve different variational problems. Their geometric behavior is best understood through dual affine structures.
 
 ### Two projection problems
@@ -144,6 +147,32 @@ This inequality is a Bregman projection result. Reversing KL also reverses
 which convexity structure supplies the clean identity. Nonconvex variational
 families may have multiple local projections, so neither uniqueness nor an
 exact Pythagorean theorem is automatic.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For target \((0.2,0.3,0.5)\) restricted to candidates supported on the first two cells, target-to-candidate KL is infinite for every candidate. The reverse direction has a finite optimum.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the reverse minimizer.
+
+\begin{hint}
+Normalize the target on the allowed support.
+\end{hint}
+
+\begin{solution}
+Dividing the first two masses by 0.5 gives \((0.4,0.6)\). The reverse objective is KL to this normalized law plus \(\log2\), minimized at that law.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Csiszár (1967), *Information-type measures of difference of probability distributions and indirect observations*. Follow the convexity step under merging of categories.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

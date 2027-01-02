@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Normalize maximized likelihoods.
+{: .note-learning-goal}
+
 Universal coding asks for one code that performs well for many possible sources. The mathematical object is regret or redundancy relative to the best code that knew the source.
 
 ### Pointwise regret
@@ -102,7 +105,7 @@ Its worst-case regret is
 \(\tfrac12\log n+O(1)\), matching the one-dimensional parametric order.
 \end{example}
 
-### Normalized maximum likelihood
+### The Shtarkov sum and the normalized code {#normalized-maximum-likelihood-1}
 
 \begin{definition}\label{definition-normalized-maximum-likelihood}
 If the Shtarkov sum
@@ -191,6 +194,32 @@ Parse the sequence into distinct phrases. Combinatorial bounds relate phrase cou
 ### Minimum description length
 
 MDL selects the model minimizing total description length. Refined MDL uses NML or luckiness-normalized variants rather than an arbitrary two-part parameter code. Its complexity penalty is determined by the model's distinguishable distributions, not simply raw parameter count; singular models require different asymptotics from regular \(d\log n/2\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For one Bernoulli observation either outcome can have maximized probability one. The normalizing sum is two, giving uniform normalized maximum likelihood.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the sum for two observations.
+
+\begin{hint}
+Separate constant and mixed strings.
+\end{hint}
+
+\begin{solution}
+The two constant strings contribute one each. Each mixed string has maximum \(1/4\) at \(p=1/2\). The sum is \(5/2\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 13 on universal source coding.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

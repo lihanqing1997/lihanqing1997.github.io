@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Test a candidate Lyapunov function.
+{: .note-learning-goal}
+
 A Lyapunov function proves stability without solving the differential
 equation. It is an energy-like scalar whose derivative along trajectories has
 a controlled sign.
@@ -113,6 +116,32 @@ certificates but supplies sufficient, not necessary, conditions at fixed
 degree. Converse Lyapunov theorems show asymptotic stability implies existence
 of a Lyapunov function under regularity, though it may not have a simple closed
 form.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(x'=-x+y,y'=-y\), \(V=x^2+y^2\) has derivative \(-2V+2xy\le-V\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Bound distance from zero after time \(t\).
+
+\begin{hint}
+Integrate the scalar inequality.
+\end{hint}
+
+\begin{solution}
+Since \((e^tV)'\le0\), \(V(t)\le e^{-t}V(0)\). Taking square roots gives distance at most \(e^{-t/2}\) times its initial value.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Perko, *Differential Equations and Dynamical Systems*, Chapters 2 and 4 on local behavior and bifurcations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

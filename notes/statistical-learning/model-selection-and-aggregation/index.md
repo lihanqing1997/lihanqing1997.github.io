@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Calculate an aggregation gain.
+{: .note-learning-goal}
+
 Model selection chooses among candidate procedures; aggregation combines them. Both aim to mimic the best candidate while paying only a controlled complexity price.
 
 ### Penalized selection
@@ -218,6 +221,32 @@ Out-of-fold predictions prevent a highly adaptive base learner from being reward
 \begin{remark}\label{remark-selection-consistency-and-predictive-optimality-diverge}
 If the true finite-dimensional model is among regular candidates, BIC can select it consistently because its \(\log n\) penalty dominates spurious likelihood gains. AIC intentionally does not have that property: its constant-per-parameter penalty estimates predictive optimism and can retain extra variables. Neither criterion is universally superior; they answer different decision problems.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Two unbiased errors of variance four and covariance one have average variance \((4+4+2)/4=2.5\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How large can the covariance be before averaging gives no improvement?
+
+\begin{hint}
+Compare with variance four.
+\end{hint}
+
+\begin{solution}
+The averaged variance is \(2+c/2\). Equality occurs at \(c=4\), the largest feasible covariance by Cauchy–Schwarz.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hastie, Tibshirani and Friedman, *The Elements of Statistical Learning*, 2nd ed., Chapters 7–8 on model assessment and averaging.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

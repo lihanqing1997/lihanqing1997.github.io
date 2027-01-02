@@ -146,6 +146,10 @@ Finally let \(\epsilon\downarrow0\). Since \(\gamma<1\), \(L=0\), so \(E_n\to0\)
 
 In [TD prediction](/notes/reinforcement-learning/temporal-difference-learning/#convergence) the coordinate is \(S_t\) and the map is \(T^\pi\). Condition before drawing the action. In [Q-learning](/notes/reinforcement-learning/q-learning/#q-learning) the coordinate is \((S_t,A_t)\) and the map is \(\mathcal T\). Condition after the action and before observing the outcome. These choices make the updated coordinate measurable while retaining the correct conditional mean of the target.
 
+\begin{workedexample}[An update that is exactly a running mean]\label{worked-transfer}
+Take \(x_k=x_{k-1}+(Y_k-x_{k-1})/k\). Multiplying by \(k\) gives \(kx_k=(k-1)x_{k-1}+Y_k\). Summing from one to \(n\) cancels all intermediate terms and yields \(x_n=\sum_{k=1}^n Y_k/n\). At the first step the initial value drops out.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 \begin{exercises}

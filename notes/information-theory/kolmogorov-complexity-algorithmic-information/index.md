@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish a counting bound from a computable complexity estimate.
+{: .note-learning-goal}
+
 Entropy describes average description length under a distribution. Kolmogorov complexity asks for the shortest effective description of an individual string.
 
 ### Prefix complexity
@@ -167,6 +170,32 @@ This turns effective randomness tests into incompressibility of every prefix. It
 ### What algorithmic complexity does not do
 
 \(K(x)\) depends on a universal machine only through an additive constant, which is negligible asymptotically but can dominate short strings. It is uncomputable, so practical compressors provide upper bounds rather than exact values. Shannon entropy describes an ensemble average under a probability law; Kolmogorov complexity describes one finite object. Their asymptotic agreement for computable sources does not erase this distinction.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Binary programs shorter than four bits number \(1+2+4+8=15\). At least one of the 16 four-bit strings lacks such a description on any fixed machine.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Bound the fraction of eight-bit strings describable in fewer than six bits.
+
+\begin{hint}
+Count available programs.
+\end{hint}
+
+\begin{solution}
+There are at most \(2^6-1=63\) programs and 256 strings, so the fraction is at most \(63/256\). This does not identify individual strings.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 14 on Kolmogorov complexity.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

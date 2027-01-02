@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Expose positive scaling symmetry.
+{: .note-learning-goal}
+
 Deep learning theory is not a single theorem. It is a collection of interfaces between approximation, optimization, generalization, architecture, and data geometry.
 
 ### Approximation by depth
@@ -214,6 +217,32 @@ A theorem about a neural predictor should identify:
 +\underbrace{\text{shift or robustness error}}_{\text{deployment}}.
 \]
 Width can reduce approximation error while increasing a classwise complexity bound; optimization may select a low-complexity interpolator within that large class; distribution shift can invalidate an otherwise correct iid bound. Deep-learning theory is coherent only when the object and regime of each claim are explicit.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For a ReLU unit \(a\max(0,wx)\), replacing \(w\) by \(2w\) and \(a\) by \(a/2\) preserves the function by positive homogeneity.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can a negative scaling be used in the same way?
+
+\begin{hint}
+Test \(a=w=x=1\).
+\end{hint}
+
+\begin{solution}
+The original output is one. Replacing both weights by their negatives gives zero since the preactivation is negative. Positive scaling is essential.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Goodfellow, Bengio and Courville, *Deep Learning*, Chapter 6 on feedforward networks and hidden units.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

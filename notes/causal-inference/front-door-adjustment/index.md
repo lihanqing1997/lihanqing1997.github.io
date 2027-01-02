@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a front-door average.
+{: .note-learning-goal}
+
 Front-door adjustment identifies a treatment effect despite unmeasured treatment-outcome confounding by using a fully mediating variable whose treatment and outcome relations have appropriate observed adjustment structure.
 
 ### The front-door criterion
@@ -128,6 +131,32 @@ A plug-in estimator fits \(p(m\mid a,x)\) and
 ### A credible-use checklist
 
 Substantive use of front-door adjustment should explain why treatment has no effect outside the mediator, why there is no unmeasured \(A\)-\(M\) confounding, why adjustment for \(A\) removes all \(M\)-\(Y\) confounding, and whether mediator values overlap across treatment levels. The method is powerful precisely because these assumptions are strong.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Under front-door assumptions let the adjusted outcome means at mediator values zero and one be 2 and 8. If the mediator is one with probability 0.75 under treatment, the treated mean is 6.5.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Under control the mediator probability is 0.25. Find the effect.
+
+\begin{hint}
+Use the same adjusted mediator means.
+\end{hint}
+
+\begin{solution}
+The control mean is \(0.75(2)+0.25(8)=3.5\). The effect is three, equal to the mediator probability shift times the mean contrast.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Pearl, *Causality*, 2nd ed., Chapter 3 on intervention, graphical criteria and identification.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

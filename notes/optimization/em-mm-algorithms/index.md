@@ -11,6 +11,9 @@ note_chapter: 26
 ---
 {% capture lesson %}
 
+**Learning goal.** Prove descent using a majorizer.
+{: .note-learning-goal}
+
 Majorization-minimization replaces a difficult objective by a tractable
 surrogate that touches it at the current iterate. EM is the likelihood version
 of this principle, with Jensen's inequality and conditional distributions
@@ -176,6 +179,32 @@ The missing-data and likelihood formulation is developed further in
 <a href="{{ '/notes/statistical-inference/missing-data-em/' | relative_url }}">missing data and EM</a>;
 the variational interpretation becomes approximate when the E-step posterior
 is restricted to a tractable family.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(f(x)=x^2\), \(g(x\mid y)=x^2+(x-y)^2\) dominates \(f\) and touches it at \(y\). Its minimizer is \(y/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the objective decrease.
+
+\begin{hint}
+Evaluate the original function.
+\end{hint}
+
+\begin{solution}
+The objective moves from \(y^2\) to \(y^2/4\). The decrease is \(3y^2/4\), strictly positive away from zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dempster, Laird and Rubin (1977), *Maximum Likelihood from Incomplete Data via the EM Algorithm*, §3 on monotonicity.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

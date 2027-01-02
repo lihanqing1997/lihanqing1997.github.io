@@ -11,6 +11,9 @@ note_chapter: 28
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a mixture path.
+{: .note-learning-goal}
+
 Mixture geometry uses probability distributions themselves as affine objects. A mixture family is flat for the mixture connection because convex combinations are straight.
 
 ### Mixture families
@@ -137,6 +140,32 @@ The KL chain rule proves monotonicity:
 This alternating-projection picture is exact in lifted distribution space,
 though nonconvexity of the parametric mixture model still permits local
 maxima and singular limits.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Mixing Bernoulli probabilities 0.1 and 0.7 with weights 0.25 and 0.75 gives success mass \(0.025+0.525=0.55\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Which weight on the first law gives mean 0.4?
+
+\begin{hint}
+Solve a linear equation.
+\end{hint}
+
+\begin{solution}
+From \(0.1w+0.7(1-w)=0.4\) we obtain \(w=1/2\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, treatment of exponential and mixture coordinates on statistical models.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

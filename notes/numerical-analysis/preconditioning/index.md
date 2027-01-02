@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate a preconditioner.
+{: .note-learning-goal}
+
 Preconditioning changes the geometry of a linear system so that an iterative method sees a better conditioned problem.
 
 ### Preconditioned system
@@ -119,6 +122,32 @@ A stronger preconditioner is not automatically faster. Total work is
 In parallel computation, synchronization and data movement can dominate
 floating-point operations. Reuse across related systems often justifies
 expensive setup.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(A=\operatorname{diag}(1,100)\) and \(M=\operatorname{diag}(1,50)\), \(M^{-1}A\) has diagonal 1 and 2. The condition number falls to two.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Would a scalar multiple of the identity have the same effect?
+
+\begin{hint}
+Track the ratio.
+\end{hint}
+
+\begin{solution}
+Both entries would scale equally. Their ratio stays 100, so no.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Trefethen and Bau, *Numerical Linear Algebra*, Part VI on iterative methods and Krylov spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

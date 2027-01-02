@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Check a saddle point on a box.
+{: .note-learning-goal}
+
 A minimax problem has two opposed variables: one player minimizes while the
 other maximizes. A saddle point is stronger than equality of the two optimal
 values because it supplies a pair of strategies that certify each other.
@@ -140,6 +143,32 @@ The same geometry appears in
 a rule minimizes risk while a least favorable prior maximizes Bayes risk.
 Adversarial learning and distributionally robust optimization use analogous
 saddle formulations.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For payoff \(xy\) on \([-1,1]^2\), maximizing over \(y\) gives \(|x|\). Its minimum is zero at \(x=0\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Reverse the order of optimization.
+
+\begin{hint}
+Minimize at a suitable endpoint.
+\end{hint}
+
+\begin{solution}
+For fixed \(y\) the minimum is \(-|y|\), maximized at zero. Thus both values are zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Boyd and Vandenberghe, *Convex Optimization*, Chapters 3 and 5 on conjugacy, duality and optimality conditions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

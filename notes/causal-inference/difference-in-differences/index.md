@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct the untreated trend counterfactual.
+{: .note-learning-goal}
+
 Difference-in-differences identifies treatment effects from changes over time, using untreated units to estimate the counterfactual trend of treated units. Its key assumption concerns trends in untreated potential outcomes, not equality of outcome levels.
 
 ### Two groups and two periods
@@ -145,6 +148,32 @@ Repeat the identification algebra without imposing equality of trends. The unmat
 \end{proof}
 
 This direct bias formula motivates sensitivity analyses that bound post-treatment trend deviations using pretreatment curvature or domain-specific limits rather than treating parallel trends as binary.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Treated means rise from 4 to 10 and controls from 3 to 5. Under parallel untreated trends the treated counterfactual is six, giving effect four.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Suppose the untreated treated-group trend would exceed the control trend by one. Recompute.
+
+\begin{hint}
+Add the trend violation to the counterfactual.
+\end{hint}
+
+\begin{solution}
+The counterfactual becomes seven, reducing the effect to three. The original estimate overstates it by one.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Callaway and Sant’Anna (2021), *Difference-in-Differences with Multiple Time Periods*. Compare the two-period contrast with group-specific comparisons.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

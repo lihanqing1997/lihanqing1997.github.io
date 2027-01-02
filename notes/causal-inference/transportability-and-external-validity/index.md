@@ -10,6 +10,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Transport an effect across different covariate mixes.
+{: .note-learning-goal}
+
 Transportability asks whether a causal effect learned in a study population can identify an effect in a different target population. Internal validity concerns causal comparison within the study; external validity concerns how that comparison changes across populations.
 
 ### Study participation as a selection process
@@ -151,6 +154,32 @@ Varying \(\delta_1-\delta_0\) over scientifically calibrated ranges directly ass
 ### Reporting an externally valid claim
 
 State the study and target populations, the covariates assumed sufficient for transport, their overlap, which mechanisms are assumed invariant, the target intervention, and whether participation itself changes outcomes. External validity is an identified functional only after these coordinates are fixed.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Stratum effects 2 and 8 average to five in a balanced study. With a target mix of 0.75 and 0.25 they average to 3.5 if conditional effects transport.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the target-to-study density ratios.
+
+\begin{hint}
+Divide target shares by study shares.
+\end{hint}
+
+\begin{solution}
+The ratios are 1.5 and 0.5. Reweighting gives \(0.5(1.5)(2)+0.5(0.5)(8)=3.5\), recovering the target.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Pearl and Bareinboim (2014), *External Validity: From Do-Calculus to Transportability Across Populations*. Identify which conditional mechanisms may vary.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Multiply sequential treatment probabilities.
+{: .note-learning-goal}
+
 Longitudinal causal inference studies treatment sequences that respond to evolving covariates. Time-varying covariates can simultaneously predict future treatment, predict outcome, and be affected by prior treatment, creating treatment-confounder feedback.
 
 ### Histories and counterfactual regimes
@@ -144,6 +147,32 @@ Loss to follow-up can be represented by a censoring indicator at each time. Unde
 ### Cross-fitting longitudinal scores
 
 Longitudinal TMLE and sequentially doubly robust estimators combine backward outcome regressions with treatment/censoring mechanisms. Their remainders contain sums of products of nuisance errors at each time. Cross-fitting permits machine learning, but long horizons magnify both positivity problems and accumulated nuisance error.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A two-stage regime has conditional assignment probabilities 0.5 and 0.4 along a given compatible history. Its inverse probability factor is \(1/(0.5\cdot0.4)=5\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Add a third required action of probability 0.25.
+
+\begin{hint}
+Multiply conditional factors.
+\end{hint}
+
+\begin{solution}
+The path probability factor becomes 0.05. Its inverse is 20, illustrating increasing variability along longer regimes.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hernán and Robins, *Causal Inference: What If*, Part III on time-varying treatment strategies.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

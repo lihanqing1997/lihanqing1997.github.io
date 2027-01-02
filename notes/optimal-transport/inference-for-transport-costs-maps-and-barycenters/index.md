@@ -262,6 +262,10 @@ This theorem observes each input distribution itself. If each \(\mu_i\) is inste
 
 Entropic and other regularizations often restore differentiability and improve sample behavior, but they estimate a regularized transport functional. Valid inference must separate stochastic error from regularization bias and specify whether the regularization parameter is fixed or tends to zero. <a href="{{ '/notes/optimal-transport/entropic-regularization/' | relative_url }}">Entropic transport</a> and <a href="{{ '/notes/optimal-transport/sinkhorn-divergences-and-semi-discrete-transport/' | relative_url }}">Sinkhorn divergences</a> make this tradeoff explicit.
 
+\begin{workedexample}[A kink at the null]\label{worked-transfer}
+For a sample with success probability \(1/2\), estimating its distance to the same Bernoulli law gives \(|\hat p-1/2|\). Multiplying by \(\sqrt n\) and applying the CLT and continuity gives \(|Z|/2\) for standard normal \(Z\). The one-sided limit explains why a symmetric normal approximation fails here.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">choosing the inferential regime</p>

@@ -11,6 +11,9 @@ note_chapter: 28
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a natural gradient.
+{: .note-learning-goal}
+
 A differential is coordinate-independent, but its Euclidean gradient is
 not: identifying covectors with vectors requires a metric. Natural gradient
 uses the Fisher information metric, so the update reflects local statistical
@@ -139,6 +142,32 @@ The intrinsic geometry and its regularity assumptions are developed in
 and
 <a href="{{ '/notes/information-geometry/fisher-information-metric/' | relative_url }}">the Fisher information metric</a>.
 This page supplies the optimization derivation.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In a scalar model with Fisher information four and objective derivative six, the natural gradient is \(6/4=1.5\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Reparameterize by \(\eta=2\theta\). Compare displacements.
+
+\begin{hint}
+Transform derivative and information.
+\end{hint}
+
+\begin{solution}
+The new derivative is three and information one. The natural direction three in \(\eta\) corresponds to 1.5 in \(\theta\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari (1998), *Natural Gradient Works Efficiently in Learning*. Track the metric inverse in the update.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

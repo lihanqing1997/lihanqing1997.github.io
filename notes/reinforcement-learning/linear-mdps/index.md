@@ -70,6 +70,10 @@ Online LSVI with upper confidence bounds (LSVI-UCB) fits from past episodes and 
 
 There is a dependence issue. The successor \(S'_{i,h}\) at stage \(h\) is also the input state at stage \(h+1\) in the same episode. Conditioning on the fitted continuation can reveal that successor. The independent-batch theorem does not justify the online radius. One approach covers the possible optimistic continuation functions by a finite net and controls the martingale deviations simultaneously on the net.
 
+\begin{workedexample}[A prediction from two anchors]\label{worked-transfer}
+Suppose the feature weights at a state-action pair are \((0.25,0.75)\) and the anchor transition laws give expected next values 2 and 6. The mixed expectation is \(0.25(2)+0.75(6)=5\). At reward one and discount 0.8 the Bellman target is \(1+0.8(5)=5\). The convex weights also ensure a valid probability mixture.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 \begin{exercises}

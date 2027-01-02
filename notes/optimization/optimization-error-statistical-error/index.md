@@ -11,6 +11,9 @@ note_chapter: 30
 ---
 {% capture lesson %}
 
+**Learning goal.** Allocate an optimization tolerance.
+{: .note-learning-goal}
+
 A computed estimator differs from an ideal population target for three
 reasons: the model class may be restricted, the sample criterion fluctuates,
 and the algorithm may stop before exact empirical optimization. These errors
@@ -147,6 +150,32 @@ A valid stopping rule must therefore be matched to the inferential target:
 objective error for prediction, parameter or score error for asymptotic
 inference, feasibility error for constrained estimands, and distributional
 error for approximate posteriors.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If excess loss is at least \(2\|x-x^*\|^2\), an objective gap at most \(1/n\) implies distance at most \(1/\sqrt{2n}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What gap guarantees negligible distance at root-n scale?
+
+\begin{hint}
+Multiply the distance bound by \(\sqrt n\).
+\end{hint}
+
+\begin{solution}
+A gap \(o(1/n)\) implies \(n\|x-x^*\|^2=o(1)\), so the scaled distance vanishes.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bubeck, *Convex Optimization: Algorithms and Complexity*, discussion of strong convexity and first-order error bounds.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

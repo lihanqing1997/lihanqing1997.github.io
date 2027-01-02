@@ -11,6 +11,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Detect equality after coarsening.
+{: .note-learning-goal}
+
 \(f\)-divergences are a large family of divergences satisfying data processing. Locally, all smooth \(f\)-divergences generate Fisher information up to scale.
 
 ### Convex generators
@@ -148,6 +151,32 @@ not directly generate Fisher geometry through a Hessian.
 Among \(f\)-divergences, KL is distinguished by its exact product and chain
 rules and its close relation to exponential families. Monotonicity alone
 selects the Fisher metric locally but does not uniquely select KL globally.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(P=(0.1,0.2,0.7)\) and \(Q=(0.2,0.4,0.4)\) the first two ratios both equal 0.5. Merging them preserves their contribution to every finite \(f\)-divergence.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if the ratios differ and \(f\) is strictly convex?
+
+\begin{hint}
+Inspect the weighted Jensen step.
+\end{hint}
+
+\begin{solution}
+The merged ratio is the average weighted by positive reference probabilities. Strict Jensen gives a strictly smaller contribution, so information is lost.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Csiszár (1967), *Information-type measures of difference of probability distributions and indirect observations*. Follow the convexity step under merging of categories.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

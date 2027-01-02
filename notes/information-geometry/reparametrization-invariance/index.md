@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Transform a metric under a new coordinate.
+{: .note-learning-goal}
+
 Information geometry insists that statistical constructions should not depend on the accidental coordinates chosen for a model. Reparametrization invariance is the first test of whether a formula is geometric.
 
 ### Coordinate changes
@@ -148,6 +151,32 @@ reparametrization. Maximum likelihood is invariant under one-to-one parameter
 maps; posterior modes, Euclidean penalties, and finite-step gradient algorithms
 generally are not unless their reference measures or geometries are transformed
 as well.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In log odds \(u\), \(\mathrm dp/\mathrm du=p(1-p)\), so Bernoulli information becomes \(p(1-p)\) after squaring the Jacobian.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Check invariance at \(p=1/2\) for velocity \(\dot u=2\).
+
+\begin{hint}
+Compute the induced probability velocity.
+\end{hint}
+
+\begin{solution}
+It is \(1/2\). The squared speed is \(4(1/2)^2=1\) in probability and \((1/4)2^2=1\) in log odds.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, Chapters 1–2 on statistical models, Fisher information and invariance.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -81,6 +81,10 @@ A delivery pays \(4\) now. Charging costs \(1\) now and permits a single attempt
 
 At \(\gamma=0.9\) the threshold is \(25/36\). If only charging reveals a Bernoulli outcome, the relevant effective sample size for a fixed design is the number of attempts. An adaptive stopping rule requires a bound valid at the stopping time.
 
+\begin{workedexample}[Sampling a rare state]\label{worked-transfer}
+If each independent episode reaches a state with probability 0.02, after 50 episodes the probability of no visit is \(0.98^{50}\approx0.364\). With a generative model able to query that state directly, 50 queries yield 50 observations there. An episode budget and a state-specific sample budget answer different questions.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 \begin{exercises}

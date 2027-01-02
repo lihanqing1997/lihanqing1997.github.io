@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify an orbit invariant.
+{: .note-learning-goal}
+
 For an autonomous system
 \[
 \dot x=f(x),
@@ -102,6 +105,32 @@ For a \(C^1\) planar flow, a nonempty compact omega-limit set containing no
 equilibrium is a periodic orbit. This strong classification is special to two
 dimensions; in dimension three, recurrent sets and chaotic dynamics are
 possible.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(x'=-y,y'=x\), differentiating \(x^2+y^2\) gives \(-2xy+2yx=0\). Trajectories lie on circles.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the trajectory from \((0,1)\).
+
+\begin{hint}
+Rotate the initial vector.
+\end{hint}
+
+\begin{solution}
+The pair \((-\sin t,\cos t)\) has the prescribed derivative and initial value. Its radius stays one.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Teschl, *Ordinary Differential Equations and Dynamical Systems*, Chapter 2 on initial values, comparison and continuation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

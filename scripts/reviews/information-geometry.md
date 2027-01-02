@@ -18,463 +18,494 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [statistical-models-as-manifolds](../../notes/information-geometry/statistical-models-as-manifolds/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L35](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L35)
-- [proof L39](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L39)
-- [proposition L57](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L57)
-- [proof L61](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L61)
-- [proposition L104](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L104)
-- [proof L110](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L110)
+- [proposition L38](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L38)
+- [proof L42](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L42)
+- [proposition L60](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L60)
+- [proof L64](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L64)
+- [proposition L107](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L107)
+- [proof L113](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L113)
+- [solution L196](../../notes/information-geometry/statistical-models-as-manifolds/index.md#L196) — compact
 
 ## [tangent-spaces-score-representation](../../notes/information-geometry/tangent-spaces-score-representation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L28)
-- [proof L32](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L32) — shortcut (“immediate”)
-- [proposition L40](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L40)
-- [proof L48](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L48) — exchange (“differentiate under”)
-- [proposition L73](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L73)
-- [proof L80](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L80)
-- [proposition L100](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L100)
-- [proof L109](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L109)
-- [theorem L153](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L153)
-- [proof L169](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L169)
+- [proposition L31](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L31)
+- [proof L35](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L35) — shortcut (“immediate”)
+- [proposition L43](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L43)
+- [proof L51](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L51) — exchange (“differentiate under”)
+- [proposition L76](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L76)
+- [proof L83](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L83)
+- [proposition L103](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L103)
+- [proof L112](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L112)
+- [theorem L156](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L156)
+- [proof L172](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L172)
+- [solution L205](../../notes/information-geometry/tangent-spaces-score-representation/index.md#L205) — compact
 
 ## [fisher-information-metric](../../notes/information-geometry/fisher-information-metric/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L29](../../notes/information-geometry/fisher-information-metric/index.md#L29)
-- [proof L33](../../notes/information-geometry/fisher-information-metric/index.md#L33) — compact
-- [proposition L45](../../notes/information-geometry/fisher-information-metric/index.md#L45)
-- [proof L52](../../notes/information-geometry/fisher-information-metric/index.md#L52)
-- [theorem L64](../../notes/information-geometry/fisher-information-metric/index.md#L64)
-- [proof L73](../../notes/information-geometry/fisher-information-metric/index.md#L73)
-- [proposition L109](../../notes/information-geometry/fisher-information-metric/index.md#L109)
-- [proof L118](../../notes/information-geometry/fisher-information-metric/index.md#L118)
-- [proposition L136](../../notes/information-geometry/fisher-information-metric/index.md#L136)
-- [proof L146](../../notes/information-geometry/fisher-information-metric/index.md#L146)
+- [proposition L32](../../notes/information-geometry/fisher-information-metric/index.md#L32)
+- [proof L36](../../notes/information-geometry/fisher-information-metric/index.md#L36) — compact
+- [proposition L48](../../notes/information-geometry/fisher-information-metric/index.md#L48)
+- [proof L55](../../notes/information-geometry/fisher-information-metric/index.md#L55)
+- [theorem L67](../../notes/information-geometry/fisher-information-metric/index.md#L67)
+- [proof L76](../../notes/information-geometry/fisher-information-metric/index.md#L76)
+- [proposition L112](../../notes/information-geometry/fisher-information-metric/index.md#L112)
+- [proof L121](../../notes/information-geometry/fisher-information-metric/index.md#L121)
+- [proposition L139](../../notes/information-geometry/fisher-information-metric/index.md#L139)
+- [proof L149](../../notes/information-geometry/fisher-information-metric/index.md#L149)
+- [solution L214](../../notes/information-geometry/fisher-information-metric/index.md#L214) — compact
 
 ## [fisher-metric-local-distinguishability](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L20)
-- [proof L28](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L28)
-- [proposition L40](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L40)
-- [proof L49](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L49)
-- [theorem L57](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L57)
-- [proof L64](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L64)
-- [theorem L80](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L80)
-- [proof L94](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L94)
-- [theorem L119](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L119) — trace
-- [theorem L154](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L154)
-- [proof L163](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L163)
+- [theorem L23](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L23)
+- [proof L31](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L31)
+- [proposition L43](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L43)
+- [proof L52](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L52)
+- [theorem L60](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L60)
+- [proof L67](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L67)
+- [theorem L83](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L83)
+- [proof L97](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L97)
+- [theorem L122](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L122) — trace
+- [theorem L157](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L157)
+- [proof L166](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L166)
+- [solution L196](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L196) — compact
 
 ## [fisher-rao-length-distance](../../notes/information-geometry/fisher-rao-length-distance/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/information-geometry/fisher-rao-length-distance/index.md#L28)
-- [proof L32](../../notes/information-geometry/fisher-rao-length-distance/index.md#L32)
-- [theorem L40](../../notes/information-geometry/fisher-rao-length-distance/index.md#L40)
-- [proof L44](../../notes/information-geometry/fisher-rao-length-distance/index.md#L44)
-- [corollary L52](../../notes/information-geometry/fisher-rao-length-distance/index.md#L52)
-- [proof L59](../../notes/information-geometry/fisher-rao-length-distance/index.md#L59)
-- [theorem L91](../../notes/information-geometry/fisher-rao-length-distance/index.md#L91)
-- [proof L106](../../notes/information-geometry/fisher-rao-length-distance/index.md#L106)
+- [proposition L31](../../notes/information-geometry/fisher-rao-length-distance/index.md#L31)
+- [proof L35](../../notes/information-geometry/fisher-rao-length-distance/index.md#L35)
+- [theorem L43](../../notes/information-geometry/fisher-rao-length-distance/index.md#L43)
+- [proof L47](../../notes/information-geometry/fisher-rao-length-distance/index.md#L47)
+- [corollary L55](../../notes/information-geometry/fisher-rao-length-distance/index.md#L55)
+- [proof L62](../../notes/information-geometry/fisher-rao-length-distance/index.md#L62)
+- [theorem L94](../../notes/information-geometry/fisher-rao-length-distance/index.md#L94)
+- [proof L109](../../notes/information-geometry/fisher-rao-length-distance/index.md#L109)
+- [solution L184](../../notes/information-geometry/fisher-rao-length-distance/index.md#L184) — compact
 
 ## [reparametrization-invariance](../../notes/information-geometry/reparametrization-invariance/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L36](../../notes/information-geometry/reparametrization-invariance/index.md#L36)
-- [proof L44](../../notes/information-geometry/reparametrization-invariance/index.md#L44) — compact
-- [proposition L52](../../notes/information-geometry/reparametrization-invariance/index.md#L52)
-- [proof L56](../../notes/information-geometry/reparametrization-invariance/index.md#L56)
-- [proposition L87](../../notes/information-geometry/reparametrization-invariance/index.md#L87)
-- [proof L94](../../notes/information-geometry/reparametrization-invariance/index.md#L94)
+- [proposition L39](../../notes/information-geometry/reparametrization-invariance/index.md#L39)
+- [proof L47](../../notes/information-geometry/reparametrization-invariance/index.md#L47) — compact
+- [proposition L55](../../notes/information-geometry/reparametrization-invariance/index.md#L55)
+- [proof L59](../../notes/information-geometry/reparametrization-invariance/index.md#L59)
+- [proposition L90](../../notes/information-geometry/reparametrization-invariance/index.md#L90)
+- [proof L97](../../notes/information-geometry/reparametrization-invariance/index.md#L97)
+- [solution L171](../../notes/information-geometry/reparametrization-invariance/index.md#L171) — compact
 
 ## [markov-morphisms-monotonicity](../../notes/information-geometry/markov-morphisms-monotonicity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L36](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L36)
-- [proof L43](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L43)
-- [proposition L59](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L59)
-- [proof L63](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L63)
-- [theorem L92](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L92)
-- [proof L100](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L100)
-- [proposition L114](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L114)
-- [proof L122](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L122)
+- [theorem L39](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L39)
+- [proof L46](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L46)
+- [proposition L62](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L62)
+- [proof L66](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L66)
+- [theorem L95](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L95)
+- [proof L103](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L103)
+- [proposition L117](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L117)
+- [proof L125](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L125)
+- [solution L176](../../notes/information-geometry/markov-morphisms-monotonicity/index.md#L176) — compact
 
 ## [cencov-theorem](../../notes/information-geometry/cencov-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/information-geometry/cencov-theorem/index.md#L20)
-- [proof L27](../../notes/information-geometry/cencov-theorem/index.md#L27)
-- [proposition L39](../../notes/information-geometry/cencov-theorem/index.md#L39)
-- [proof L43](../../notes/information-geometry/cencov-theorem/index.md#L43)
-- [theorem L74](../../notes/information-geometry/cencov-theorem/index.md#L74) — trace
-- [lemma L87](../../notes/information-geometry/cencov-theorem/index.md#L87)
-- [proof L97](../../notes/information-geometry/cencov-theorem/index.md#L97)
-- [lemma L104](../../notes/information-geometry/cencov-theorem/index.md#L104)
-- [proof L110](../../notes/information-geometry/cencov-theorem/index.md#L110)
+- [theorem L23](../../notes/information-geometry/cencov-theorem/index.md#L23)
+- [proof L30](../../notes/information-geometry/cencov-theorem/index.md#L30)
+- [proposition L42](../../notes/information-geometry/cencov-theorem/index.md#L42)
+- [proof L46](../../notes/information-geometry/cencov-theorem/index.md#L46)
+- [theorem L77](../../notes/information-geometry/cencov-theorem/index.md#L77) — trace
+- [lemma L90](../../notes/information-geometry/cencov-theorem/index.md#L90)
+- [proof L100](../../notes/information-geometry/cencov-theorem/index.md#L100)
+- [lemma L107](../../notes/information-geometry/cencov-theorem/index.md#L107)
+- [proof L113](../../notes/information-geometry/cencov-theorem/index.md#L113)
+- [solution L160](../../notes/information-geometry/cencov-theorem/index.md#L160) — compact
 
 ## [probability-simplex](../../notes/information-geometry/probability-simplex/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/information-geometry/probability-simplex/index.md#L28)
-- [proof L35](../../notes/information-geometry/probability-simplex/index.md#L35)
-- [theorem L43](../../notes/information-geometry/probability-simplex/index.md#L43)
-- [proof L47](../../notes/information-geometry/probability-simplex/index.md#L47)
-- [proposition L97](../../notes/information-geometry/probability-simplex/index.md#L97)
-- [proof L107](../../notes/information-geometry/probability-simplex/index.md#L107)
+- [proposition L31](../../notes/information-geometry/probability-simplex/index.md#L31)
+- [proof L38](../../notes/information-geometry/probability-simplex/index.md#L38)
+- [theorem L46](../../notes/information-geometry/probability-simplex/index.md#L46)
+- [proof L50](../../notes/information-geometry/probability-simplex/index.md#L50)
+- [proposition L100](../../notes/information-geometry/probability-simplex/index.md#L100)
+- [proof L110](../../notes/information-geometry/probability-simplex/index.md#L110)
+- [solution L146](../../notes/information-geometry/probability-simplex/index.md#L146) — compact
 
 ## [examples-fisher-geometry](../../notes/information-geometry/examples-fisher-geometry/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proof L27](../../notes/information-geometry/examples-fisher-geometry/index.md#L27) — compact
-- [proposition L35](../../notes/information-geometry/examples-fisher-geometry/index.md#L35)
-- [proof L44](../../notes/information-geometry/examples-fisher-geometry/index.md#L44)
-- [proposition L64](../../notes/information-geometry/examples-fisher-geometry/index.md#L64)
-- [proof L71](../../notes/information-geometry/examples-fisher-geometry/index.md#L71) — compact
-- [proposition L124](../../notes/information-geometry/examples-fisher-geometry/index.md#L124)
-- [proof L140](../../notes/information-geometry/examples-fisher-geometry/index.md#L140)
+- [proof L30](../../notes/information-geometry/examples-fisher-geometry/index.md#L30) — compact
+- [proposition L38](../../notes/information-geometry/examples-fisher-geometry/index.md#L38)
+- [proof L47](../../notes/information-geometry/examples-fisher-geometry/index.md#L47)
+- [proposition L67](../../notes/information-geometry/examples-fisher-geometry/index.md#L67)
+- [proof L74](../../notes/information-geometry/examples-fisher-geometry/index.md#L74) — compact
+- [proposition L127](../../notes/information-geometry/examples-fisher-geometry/index.md#L127)
+- [proof L143](../../notes/information-geometry/examples-fisher-geometry/index.md#L143)
+- [solution L182](../../notes/information-geometry/examples-fisher-geometry/index.md#L182) — compact
 
 ## [affine-connections-covariant-derivatives](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L43](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L43)
-- [proof L47](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L47)
-- [proposition L103](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L103)
-- [proof L117](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L117)
-- [theorem L163](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L163) — trace
+- [proposition L46](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L46)
+- [proof L50](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L50)
+- [proposition L106](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L106)
+- [proof L120](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L120)
+- [theorem L166](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L166) — trace
+- [solution L197](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L197) — compact
 
 ## [geodesics-parallel-transport](../../notes/information-geometry/geodesics-parallel-transport/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L31](../../notes/information-geometry/geodesics-parallel-transport/index.md#L31)
-- [proof L35](../../notes/information-geometry/geodesics-parallel-transport/index.md#L35)
-- [theorem L59](../../notes/information-geometry/geodesics-parallel-transport/index.md#L59)
-- [proof L66](../../notes/information-geometry/geodesics-parallel-transport/index.md#L66)
-- [proposition L96](../../notes/information-geometry/geodesics-parallel-transport/index.md#L96)
-- [proof L101](../../notes/information-geometry/geodesics-parallel-transport/index.md#L101)
+- [proposition L34](../../notes/information-geometry/geodesics-parallel-transport/index.md#L34)
+- [proof L38](../../notes/information-geometry/geodesics-parallel-transport/index.md#L38)
+- [theorem L62](../../notes/information-geometry/geodesics-parallel-transport/index.md#L62)
+- [proof L69](../../notes/information-geometry/geodesics-parallel-transport/index.md#L69)
+- [proposition L99](../../notes/information-geometry/geodesics-parallel-transport/index.md#L99)
+- [proof L104](../../notes/information-geometry/geodesics-parallel-transport/index.md#L104)
+- [solution L173](../../notes/information-geometry/geodesics-parallel-transport/index.md#L173) — compact
 
 ## [dual-connections](../../notes/information-geometry/dual-connections/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Metric duality, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/information-geometry/dual-connections/index.md#L28)
-- [proof L32](../../notes/information-geometry/dual-connections/index.md#L32)
-- [theorem L40](../../notes/information-geometry/dual-connections/index.md#L40)
-- [proof L48](../../notes/information-geometry/dual-connections/index.md#L48)
-- [proposition L85](../../notes/information-geometry/dual-connections/index.md#L85)
-- [proof L95](../../notes/information-geometry/dual-connections/index.md#L95)
-- [theorem L107](../../notes/information-geometry/dual-connections/index.md#L107)
-- [proof L121](../../notes/information-geometry/dual-connections/index.md#L121) — exchange (“interchanged”)
-- [proposition L131](../../notes/information-geometry/dual-connections/index.md#L131) — trace
+- [proposition L31](../../notes/information-geometry/dual-connections/index.md#L31)
+- [proof L35](../../notes/information-geometry/dual-connections/index.md#L35)
+- [theorem L43](../../notes/information-geometry/dual-connections/index.md#L43)
+- [proof L51](../../notes/information-geometry/dual-connections/index.md#L51)
+- [proposition L88](../../notes/information-geometry/dual-connections/index.md#L88)
+- [proof L98](../../notes/information-geometry/dual-connections/index.md#L98)
+- [theorem L110](../../notes/information-geometry/dual-connections/index.md#L110)
+- [proof L124](../../notes/information-geometry/dual-connections/index.md#L124) — exchange (“interchanged”)
+- [proposition L134](../../notes/information-geometry/dual-connections/index.md#L134) — trace
+- [solution L175](../../notes/information-geometry/dual-connections/index.md#L175) — compact
 
 ## [statistical-manifolds-cubic-tensor](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md#L28)
-- [proof L32](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md#L32)
-- [proposition L57](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md#L57)
-- [proof L61](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md#L61)
-- [proof L89](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md#L89) — scope
+- [proposition L31](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md#L31)
+- [proof L35](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md#L35)
+- [proposition L60](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md#L60)
+- [proof L64](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md#L64)
+- [proof L92](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md#L92) — scope
+- [solution L174](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md#L174) — compact
 
 ## [alpha-connections](../../notes/information-geometry/alpha-connections/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L29](../../notes/information-geometry/alpha-connections/index.md#L29)
-- [proof L36](../../notes/information-geometry/alpha-connections/index.md#L36)
-- [proposition L56](../../notes/information-geometry/alpha-connections/index.md#L56)
-- [proof L60](../../notes/information-geometry/alpha-connections/index.md#L60)
-- [proposition L93](../../notes/information-geometry/alpha-connections/index.md#L93)
-- [proof L102](../../notes/information-geometry/alpha-connections/index.md#L102)
-- [theorem L113](../../notes/information-geometry/alpha-connections/index.md#L113)
-- [proof L124](../../notes/information-geometry/alpha-connections/index.md#L124)
+- [proposition L32](../../notes/information-geometry/alpha-connections/index.md#L32)
+- [proof L39](../../notes/information-geometry/alpha-connections/index.md#L39)
+- [proposition L59](../../notes/information-geometry/alpha-connections/index.md#L59)
+- [proof L63](../../notes/information-geometry/alpha-connections/index.md#L63)
+- [proposition L96](../../notes/information-geometry/alpha-connections/index.md#L96)
+- [proof L105](../../notes/information-geometry/alpha-connections/index.md#L105)
+- [theorem L116](../../notes/information-geometry/alpha-connections/index.md#L116)
+- [proof L127](../../notes/information-geometry/alpha-connections/index.md#L127)
+- [solution L187](../../notes/information-geometry/alpha-connections/index.md#L187) — compact
 
 ## [divergences-local-geometry](../../notes/information-geometry/divergences-local-geometry/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L35](../../notes/information-geometry/divergences-local-geometry/index.md#L35)
-- [proof L43](../../notes/information-geometry/divergences-local-geometry/index.md#L43)
-- [proposition L60](../../notes/information-geometry/divergences-local-geometry/index.md#L60)
-- [proof L64](../../notes/information-geometry/divergences-local-geometry/index.md#L64)
-- [argument L86](../../notes/information-geometry/divergences-local-geometry/index.md#L86) — prose
-- [lemma L89](../../notes/information-geometry/divergences-local-geometry/index.md#L89)
-- [proof L106](../../notes/information-geometry/divergences-local-geometry/index.md#L106) — shortcut (“similarly”)
+- [theorem L38](../../notes/information-geometry/divergences-local-geometry/index.md#L38)
+- [proof L46](../../notes/information-geometry/divergences-local-geometry/index.md#L46)
+- [proposition L63](../../notes/information-geometry/divergences-local-geometry/index.md#L63)
+- [proof L67](../../notes/information-geometry/divergences-local-geometry/index.md#L67)
+- [argument L89](../../notes/information-geometry/divergences-local-geometry/index.md#L89) — prose
+- [lemma L92](../../notes/information-geometry/divergences-local-geometry/index.md#L92)
+- [proof L109](../../notes/information-geometry/divergences-local-geometry/index.md#L109) — shortcut (“similarly”)
+- [solution L190](../../notes/information-geometry/divergences-local-geometry/index.md#L190) — compact
 
 ## [connections-from-divergence](../../notes/information-geometry/connections-from-divergence/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L32](../../notes/information-geometry/connections-from-divergence/index.md#L32)
-- [proof L42](../../notes/information-geometry/connections-from-divergence/index.md#L42) — shortcut (“similarly”)
-- [theorem L50](../../notes/information-geometry/connections-from-divergence/index.md#L50)
-- [proof L54](../../notes/information-geometry/connections-from-divergence/index.md#L54)
-- [theorem L80](../../notes/information-geometry/connections-from-divergence/index.md#L80)
-- [proof L86](../../notes/information-geometry/connections-from-divergence/index.md#L86)
-- [proposition L130](../../notes/information-geometry/connections-from-divergence/index.md#L130) — trace
+- [proposition L35](../../notes/information-geometry/connections-from-divergence/index.md#L35)
+- [proof L45](../../notes/information-geometry/connections-from-divergence/index.md#L45) — shortcut (“similarly”)
+- [theorem L53](../../notes/information-geometry/connections-from-divergence/index.md#L53)
+- [proof L57](../../notes/information-geometry/connections-from-divergence/index.md#L57)
+- [theorem L83](../../notes/information-geometry/connections-from-divergence/index.md#L83)
+- [proof L89](../../notes/information-geometry/connections-from-divergence/index.md#L89)
+- [proposition L133](../../notes/information-geometry/connections-from-divergence/index.md#L133) — trace
+- [solution L164](../../notes/information-geometry/connections-from-divergence/index.md#L164) — compact
 
 ## [kl-divergence-canonical-example](../../notes/information-geometry/kl-divergence-canonical-example/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L28)
-- [proof L32](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L32)
-- [theorem L44](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L44)
-- [proof L52](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L52)
-- [proposition L60](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L60)
-- [proof L67](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L67)
-- [theorem L96](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L96)
-- [proof L102](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L102)
-- [proposition L128](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L128)
-- [proof L138](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L138)
+- [proposition L31](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L31)
+- [proof L35](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L35)
+- [theorem L47](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L47)
+- [proof L55](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L55)
+- [proposition L63](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L63)
+- [proof L70](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L70)
+- [theorem L99](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L99)
+- [proof L105](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L105)
+- [proposition L131](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L131)
+- [proof L141](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L141)
+- [solution L194](../../notes/information-geometry/kl-divergence-canonical-example/index.md#L194) — compact
 
 ## [forward-reverse-kl-projections](../../notes/information-geometry/forward-reverse-kl-projections/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L39](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L39)
-- [proof L47](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L47)
-- [proposition L55](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L55)
-- [proof L59](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L59)
-- [theorem L87](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L87)
-- [proof L99](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L99)
-- [theorem L131](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L131) — trace
+- [proposition L42](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L42)
+- [proof L50](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L50)
+- [proposition L58](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L58)
+- [proof L62](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L62)
+- [theorem L90](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L90)
+- [proof L102](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L102)
+- [theorem L134](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L134) — trace
+- [solution L167](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L167) — compact
 
 ## [f-divergences-information-monotonicity](../../notes/information-geometry/f-divergences-information-monotonicity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L36](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L36)
-- [proof L43](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L43)
-- [proposition L51](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L51)
-- [proof L59](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L59)
-- [theorem L86](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L86)
-- [proof L94](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L94)
-- [proposition L116](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L116)
-- [proof L127](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L127)
+- [theorem L39](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L39)
+- [proof L46](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L46)
+- [proposition L54](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L54)
+- [proof L62](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L62)
+- [theorem L89](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L89)
+- [proof L97](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L97)
+- [proposition L119](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L119)
+- [proof L130](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L130)
+- [solution L171](../../notes/information-geometry/f-divergences-information-monotonicity/index.md#L171) — compact
 
 ## [bregman-divergences](../../notes/information-geometry/bregman-divergences/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L27](../../notes/information-geometry/bregman-divergences/index.md#L27)
-- [proof L31](../../notes/information-geometry/bregman-divergences/index.md#L31) — compact
-- [proposition L39](../../notes/information-geometry/bregman-divergences/index.md#L39)
-- [proof L47](../../notes/information-geometry/bregman-divergences/index.md#L47)
-- [theorem L55](../../notes/information-geometry/bregman-divergences/index.md#L55)
-- [proof L63](../../notes/information-geometry/bregman-divergences/index.md#L63)
-- [proposition L93](../../notes/information-geometry/bregman-divergences/index.md#L93)
-- [proof L101](../../notes/information-geometry/bregman-divergences/index.md#L101) — compact, shortcut (“similarly”)
-- [lemma L109](../../notes/information-geometry/bregman-divergences/index.md#L109)
-- [proof L118](../../notes/information-geometry/bregman-divergences/index.md#L118) — compact
-- [theorem L123](../../notes/information-geometry/bregman-divergences/index.md#L123)
-- [proof L137](../../notes/information-geometry/bregman-divergences/index.md#L137) — compact
+- [proposition L30](../../notes/information-geometry/bregman-divergences/index.md#L30)
+- [proof L34](../../notes/information-geometry/bregman-divergences/index.md#L34) — compact
+- [proposition L42](../../notes/information-geometry/bregman-divergences/index.md#L42)
+- [proof L50](../../notes/information-geometry/bregman-divergences/index.md#L50)
+- [theorem L58](../../notes/information-geometry/bregman-divergences/index.md#L58)
+- [proof L66](../../notes/information-geometry/bregman-divergences/index.md#L66)
+- [proposition L96](../../notes/information-geometry/bregman-divergences/index.md#L96)
+- [proof L104](../../notes/information-geometry/bregman-divergences/index.md#L104) — compact, shortcut (“similarly”)
+- [lemma L112](../../notes/information-geometry/bregman-divergences/index.md#L112)
+- [proof L121](../../notes/information-geometry/bregman-divergences/index.md#L121) — compact
+- [theorem L126](../../notes/information-geometry/bregman-divergences/index.md#L126)
+- [proof L140](../../notes/information-geometry/bregman-divergences/index.md#L140) — compact
+- [solution L173](../../notes/information-geometry/bregman-divergences/index.md#L173) — compact
 
 ## [dually-flat-manifolds](../../notes/information-geometry/dually-flat-manifolds/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L32](../../notes/information-geometry/dually-flat-manifolds/index.md#L32)
-- [proof L41](../../notes/information-geometry/dually-flat-manifolds/index.md#L41)
-- [proposition L57](../../notes/information-geometry/dually-flat-manifolds/index.md#L57)
-- [proof L61](../../notes/information-geometry/dually-flat-manifolds/index.md#L61)
-- [theorem L80](../../notes/information-geometry/dually-flat-manifolds/index.md#L80)
-- [proof L90](../../notes/information-geometry/dually-flat-manifolds/index.md#L90)
+- [theorem L35](../../notes/information-geometry/dually-flat-manifolds/index.md#L35)
+- [proof L44](../../notes/information-geometry/dually-flat-manifolds/index.md#L44)
+- [proposition L60](../../notes/information-geometry/dually-flat-manifolds/index.md#L60)
+- [proof L64](../../notes/information-geometry/dually-flat-manifolds/index.md#L64)
+- [theorem L83](../../notes/information-geometry/dually-flat-manifolds/index.md#L83)
+- [proof L93](../../notes/information-geometry/dually-flat-manifolds/index.md#L93)
+- [solution L167](../../notes/information-geometry/dually-flat-manifolds/index.md#L167) — compact
 
 ## [legendre-duality-potential-functions](../../notes/information-geometry/legendre-duality-potential-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L28)
-- [proof L35](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L35)
-- [theorem L43](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L43)
-- [proof L47](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L47)
-- [proposition L55](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L55)
-- [proof L62](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L62) — compact
-- [theorem L89](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L89)
-- [proof L103](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L103)
-- [proposition L114](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L114)
-- [proof L123](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L123)
+- [proposition L31](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L31)
+- [proof L38](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L38)
+- [theorem L46](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L46)
+- [proof L50](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L50)
+- [proposition L58](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L58)
+- [proof L65](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L65) — compact
+- [theorem L92](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L92)
+- [proof L106](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L106)
+- [proposition L117](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L117)
+- [proof L126](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L126)
+- [solution L185](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L185) — compact
 
 ## [canonical-divergence](../../notes/information-geometry/canonical-divergence/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L27](../../notes/information-geometry/canonical-divergence/index.md#L27)
-- [proof L31](../../notes/information-geometry/canonical-divergence/index.md#L31)
-- [proposition L39](../../notes/information-geometry/canonical-divergence/index.md#L39)
-- [proof L46](../../notes/information-geometry/canonical-divergence/index.md#L46) — compact
-- [theorem L54](../../notes/information-geometry/canonical-divergence/index.md#L54)
-- [proof L58](../../notes/information-geometry/canonical-divergence/index.md#L58)
-- [proposition L84](../../notes/information-geometry/canonical-divergence/index.md#L84)
-- [proof L92](../../notes/information-geometry/canonical-divergence/index.md#L92)
-- [theorem L106](../../notes/information-geometry/canonical-divergence/index.md#L106) — trace
-- [proposition L124](../../notes/information-geometry/canonical-divergence/index.md#L124) — trace
+- [proposition L30](../../notes/information-geometry/canonical-divergence/index.md#L30)
+- [proof L34](../../notes/information-geometry/canonical-divergence/index.md#L34)
+- [proposition L42](../../notes/information-geometry/canonical-divergence/index.md#L42)
+- [proof L49](../../notes/information-geometry/canonical-divergence/index.md#L49) — compact
+- [theorem L57](../../notes/information-geometry/canonical-divergence/index.md#L57)
+- [proof L61](../../notes/information-geometry/canonical-divergence/index.md#L61)
+- [proposition L87](../../notes/information-geometry/canonical-divergence/index.md#L87)
+- [proof L95](../../notes/information-geometry/canonical-divergence/index.md#L95)
+- [theorem L109](../../notes/information-geometry/canonical-divergence/index.md#L109) — trace
+- [proposition L127](../../notes/information-geometry/canonical-divergence/index.md#L127) — trace
+- [solution L175](../../notes/information-geometry/canonical-divergence/index.md#L175) — compact
 
 ## [dual-geodesics-pythagorean-theorem](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [lemma L32](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L32)
-- [proof L40](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L40)
-- [theorem L48](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L48)
-- [proof L55](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L55)
-- [theorem L82](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L82)
-- [proof L92](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L92) — compact
-- [corollary L99](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L99) — trace
-- [theorem L114](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L114)
-- [proof L126](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L126)
+- [lemma L35](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L35)
+- [proof L43](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L43)
+- [theorem L51](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L51)
+- [proof L58](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L58)
+- [theorem L85](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L85)
+- [proof L95](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L95) — compact
+- [corollary L102](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L102) — trace
+- [theorem L117](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L117)
+- [proof L129](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L129)
+- [solution L157](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L157) — compact
 
 ## [information-projections](../../notes/information-geometry/information-projections/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Alternating projections, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 7 · Labeled worked examples 0 · Exercises 0.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L35](../../notes/information-geometry/information-projections/index.md#L35)
-- [proof L43](../../notes/information-geometry/information-projections/index.md#L43)
-- [proposition L51](../../notes/information-geometry/information-projections/index.md#L51)
-- [proof L55](../../notes/information-geometry/information-projections/index.md#L55)
-- [theorem L77](../../notes/information-geometry/information-projections/index.md#L77)
-- [proof L91](../../notes/information-geometry/information-projections/index.md#L91)
-- [corollary L100](../../notes/information-geometry/information-projections/index.md#L100)
-- [proof L107](../../notes/information-geometry/information-projections/index.md#L107)
-- [theorem L128](../../notes/information-geometry/information-projections/index.md#L128) — trace
+- [theorem L38](../../notes/information-geometry/information-projections/index.md#L38)
+- [proof L46](../../notes/information-geometry/information-projections/index.md#L46)
+- [proposition L54](../../notes/information-geometry/information-projections/index.md#L54)
+- [proof L58](../../notes/information-geometry/information-projections/index.md#L58)
+- [theorem L80](../../notes/information-geometry/information-projections/index.md#L80)
+- [proof L94](../../notes/information-geometry/information-projections/index.md#L94)
+- [corollary L103](../../notes/information-geometry/information-projections/index.md#L103)
+- [proof L110](../../notes/information-geometry/information-projections/index.md#L110)
+- [theorem L131](../../notes/information-geometry/information-projections/index.md#L131) — trace
+- [solution L159](../../notes/information-geometry/information-projections/index.md#L159) — compact
 
 ## [exponential-families-dually-flat-manifolds](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L28)
-- [proof L35](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L35)
-- [theorem L43](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L43)
-- [proof L50](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L50)
-- [proposition L58](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L58)
-- [proof L66](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L66)
-- [theorem L94](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L94)
-- [proof L106](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L106)
-- [proposition L117](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L117) — trace
-- [proposition L142](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L142) — trace
+- [proposition L31](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L31)
+- [proof L38](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L38)
+- [theorem L46](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L46)
+- [proof L53](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L53)
+- [proposition L61](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L61)
+- [proof L69](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L69)
+- [theorem L97](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L97)
+- [proof L109](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L109)
+- [proposition L120](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L120) — trace
+- [proposition L145](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L145) — trace
+- [solution L178](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L178) — compact
 
 ## [mixture-families-mixture-geometry](../../notes/information-geometry/mixture-families-mixture-geometry/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L36](../../notes/information-geometry/mixture-families-mixture-geometry/index.md#L36)
-- [proof L40](../../notes/information-geometry/mixture-families-mixture-geometry/index.md#L40)
-- [theorem L48](../../notes/information-geometry/mixture-families-mixture-geometry/index.md#L48)
-- [proof L52](../../notes/information-geometry/mixture-families-mixture-geometry/index.md#L52)
+- [proposition L39](../../notes/information-geometry/mixture-families-mixture-geometry/index.md#L39)
+- [proof L43](../../notes/information-geometry/mixture-families-mixture-geometry/index.md#L43)
+- [theorem L51](../../notes/information-geometry/mixture-families-mixture-geometry/index.md#L51)
+- [proof L55](../../notes/information-geometry/mixture-families-mixture-geometry/index.md#L55)
+- [solution L160](../../notes/information-geometry/mixture-families-mixture-geometry/index.md#L160) — compact
 
 ## [natural-gradient](../../notes/information-geometry/natural-gradient/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L31](../../notes/information-geometry/natural-gradient/index.md#L31)
-- [proof L35](../../notes/information-geometry/natural-gradient/index.md#L35)
-- [theorem L43](../../notes/information-geometry/natural-gradient/index.md#L43)
-- [proof L47](../../notes/information-geometry/natural-gradient/index.md#L47)
-- [proposition L59](../../notes/information-geometry/natural-gradient/index.md#L59)
-- [proof L63](../../notes/information-geometry/natural-gradient/index.md#L63)
-- [theorem L89](../../notes/information-geometry/natural-gradient/index.md#L89)
-- [proof L103](../../notes/information-geometry/natural-gradient/index.md#L103) — compact
-- [proposition L114](../../notes/information-geometry/natural-gradient/index.md#L114)
-- [proof L130](../../notes/information-geometry/natural-gradient/index.md#L130)
+- [proposition L34](../../notes/information-geometry/natural-gradient/index.md#L34)
+- [proof L38](../../notes/information-geometry/natural-gradient/index.md#L38)
+- [theorem L46](../../notes/information-geometry/natural-gradient/index.md#L46)
+- [proof L50](../../notes/information-geometry/natural-gradient/index.md#L50)
+- [proposition L62](../../notes/information-geometry/natural-gradient/index.md#L62)
+- [proof L66](../../notes/information-geometry/natural-gradient/index.md#L66)
+- [theorem L92](../../notes/information-geometry/natural-gradient/index.md#L92)
+- [proof L106](../../notes/information-geometry/natural-gradient/index.md#L106) — compact
+- [proposition L117](../../notes/information-geometry/natural-gradient/index.md#L117)
+- [proof L133](../../notes/information-geometry/natural-gradient/index.md#L133)
+- [solution L185](../../notes/information-geometry/natural-gradient/index.md#L185) — compact
 
 ## [chernoff-information-geodesic-testing](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L36](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L36)
-- [proof L43](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L43)
-- [proposition L51](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L51)
-- [proof L59](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L59)
-- [proposition L86](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L86)
-- [proof L96](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L96) — exchange (“differentiation under”)
-- [theorem L103](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L103)
-- [proof L112](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L112) — shortcut (“Similarly”)
-- [theorem L127](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L127) — trace
+- [theorem L39](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L39)
+- [proof L46](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L46)
+- [proposition L54](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L54)
+- [proof L62](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L62)
+- [proposition L89](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L89)
+- [proof L99](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L99) — exchange (“differentiation under”)
+- [theorem L106](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L106)
+- [proof L115](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L115) — shortcut (“Similarly”)
+- [theorem L130](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L130) — trace
+- [solution L173](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L173) — compact
 
 ## [thermodynamic-quantum-information-geometry](../../notes/information-geometry/thermodynamic-quantum-information-geometry/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0.
+Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L27](../../notes/information-geometry/thermodynamic-quantum-information-geometry/index.md#L27)
-- [proof L31](../../notes/information-geometry/thermodynamic-quantum-information-geometry/index.md#L31)
-- [proposition L59](../../notes/information-geometry/thermodynamic-quantum-information-geometry/index.md#L59)
-- [proof L63](../../notes/information-geometry/thermodynamic-quantum-information-geometry/index.md#L63)
+- [proposition L30](../../notes/information-geometry/thermodynamic-quantum-information-geometry/index.md#L30)
+- [proof L34](../../notes/information-geometry/thermodynamic-quantum-information-geometry/index.md#L34)
+- [proposition L62](../../notes/information-geometry/thermodynamic-quantum-information-geometry/index.md#L62)
+- [proof L66](../../notes/information-geometry/thermodynamic-quantum-information-geometry/index.md#L66)
+- [solution L185](../../notes/information-geometry/thermodynamic-quantum-information-geometry/index.md#L185) — compact

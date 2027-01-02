@@ -11,6 +11,9 @@ note_chapter: 24
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify an inactive lasso coordinate.
+{: .note-learning-goal}
+
 Sparsity is created by a nonsmooth geometry: the \(\ell_1\) ball has corners
 on coordinate subspaces, and its subdifferential contains intervals at zero.
 The same KKT equations drive optimization, screening, and statistical
@@ -123,6 +126,32 @@ conditions, developed in
 <a href="{{ '/notes/statistical-learning/compatibility-irrepresentability-support-recovery/' | relative_url }}">compatibility and irrepresentability</a>.
 The KKT equation is the bridge between the computational and statistical
 arguments.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With unit column squared norm and partial residual correlation 0.3, a threshold 0.5 gives coefficient zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Change the correlation to \(-0.8\).
+
+\begin{hint}
+Use signed soft thresholding.
+\end{hint}
+
+\begin{solution}
+The magnitude exceeds the threshold by 0.3. Restoring the sign gives \(-0.3\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Parikh and Boyd, *Proximal Algorithms*, §§2–4 on proximal operators, splitting and optimization.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

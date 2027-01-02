@@ -340,6 +340,10 @@ Subtracting additive constants from \(f,g\) preserves the plan and prevents nume
 
 \(\operatorname{OT}_\varepsilon(\mu,\mu)\) is generally positive, so the regularized cost is not a distance and is biased toward diffuse couplings. Smaller \(\varepsilon\) reduces geometric bias but slows scaling and increases statistical and numerical sensitivity. The next page studies debiasing and separates the fully discrete and semi-discrete computational geometries.
 
+\begin{workedexample}[Temperature and a two-site plan]\label{worked-transfer}
+With uniform marginals on two points, unit off-diagonal cost and KL penalty \(\epsilon\) relative to the product law, let \(q\) be total off-diagonal mass. The objective is \(q+\epsilon[(1-q)\log(2(1-q))+q\log(2q)]\). Its derivative vanishes at \(q=1/(1+e^{1/\epsilon})\) and its second derivative is positive. At \(\epsilon=1/\log3\), one quarter of the mass crosses.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">scaling and regularization</p>

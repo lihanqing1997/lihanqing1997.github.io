@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Derive a graph factorization.
+{: .note-learning-goal}
+
 Directed acyclic graphs encode qualitative causal structure through arrows, conditional independences, and intervention semantics. Their value is not decorative: they make identification assumptions explicit and support algorithms for deciding which variables should and should not be adjusted for.
 
 ### Graphs and ancestral relations
@@ -138,6 +141,32 @@ The Markov condition says graphical separation implies probabilistic independenc
 ### Graphs as assumption ledgers
 
 An arrow is not merely an association. A causal DAG should be read as a set of intervention and exclusion assumptions. Missing arrows can be more consequential than present arrows, because they assert absence of direct effects. Every analysis should explain the temporal and substantive basis for the graph and examine plausible alternatives rather than presenting one diagram as observed fact.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(X\to M\to Y\) the joint law factors as \(p(x)p(m\mid x)p(y\mid m)\), giving \(Y\perp X\mid M\) on the support.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Add a direct arrow from \(X\) to \(Y\). What changes?
+
+\begin{hint}
+List the new parents of \(Y\).
+\end{hint}
+
+\begin{solution}
+The final factor becomes \(p(y\mid x,m)\). Conditional independence is no longer guaranteed by the graph.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Pearl, *Causality*, 2nd ed., Chapter 3 on intervention, graphical criteria and identification.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 29
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare affinity with equal-prior error.
+{: .note-learning-goal}
+
 Hypothesis testing gives relative entropy another operational identity: it is the sharp exponent for one error probability when the other is constrained.
 
 ### Binary testing errors
@@ -90,7 +93,7 @@ under the acceptance-test convention.
 
 This one-shot divergence directly controls finite-blocklength coding, privacy, and testing. Its iid first-order limit is KL divergence.
 
-### Chernoff-Stein lemma
+### The exponent under a fixed type I error constraint {#chernoff-stein-lemma-1}
 
 \begin{theorem}\label{theorem-chernoff-stein-lemma-2}
 For iid testing
@@ -116,7 +119,7 @@ Conversely, intersect any acceptance set of \(P\)-probability at least
 \(Q^n\ge e^{-n(D+\delta)}P^n\), preventing a larger exponent.
 \end{proof}
 
-### Chernoff information
+### Optimal Bayes error with equal priors {#chernoff-information-1}
 
 \begin{theorem}\label{theorem-chernoff-information-2}
 Under equal priors, the optimal Bayesian probability of error in testing \(P^n\) versus \(Q^n\) has exponent
@@ -174,6 +177,32 @@ This converts KL control into a testing lower bound and is often sharper than Pi
 ### Composite testing and minimax priors
 
 For composite hypotheses, least-favorable mixtures turn estimation or testing into a difficult simple-versus-simple problem. A prior is a lower-bound device: Bayes risk under any prior is no larger than minimax risk, and mutual information or mixture KL can then quantify indistinguishability.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For masses \((0.9,0.1)\) and their reversal, the affinity is \(2\sqrt{0.09}=0.6\). The optimal test picks the larger mass, with equal-prior error 0.1.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the error for two independent observations with fair tie breaking.
+
+\begin{hint}
+Split failures and ties.
+\end{hint}
+
+\begin{solution}
+Under either law two misleading outcomes contribute 0.01. Ties occur with probability 0.18 and cost half, so total error stays 0.10.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 11 on error exponents and testing.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

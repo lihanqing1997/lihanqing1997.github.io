@@ -11,6 +11,9 @@ note_chapter: 22
 ---
 {% capture lesson %}
 
+**Learning goal.** Assess shrinkage from a concave penalty.
+{: .note-learning-goal}
+
 ### Folded-concave penalties
 
 SCAD and MCP are designed to reduce the large-coefficient bias of the Lasso while keeping sparsity-inducing behavior near zero.
@@ -197,6 +200,32 @@ A complete nonconvex theorem must identify which point an algorithm reaches. “
 \begin{remark}\label{remark-statistical-and-computational-guarantees}
 Reduced bias is not free. Folded concavity trades global convexity for weaker shrinkage. Larger \(a\) approaches the Lasso and improves convexity; smaller \(a\) removes bias sooner but makes the objective more nonconvex.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For the penalty \(\lambda\log(1+|b|)\) the derivative magnitude away from zero is \(\lambda/(1+|b|)\). At magnitude nine it is one tenth of the lasso derivative.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Is a quadratic data term always enough for convexity?
+
+\begin{hint}
+Inspect curvature on \(b>0\).
+\end{hint}
+
+\begin{solution}
+With data term \((b-y)^2/2\) total curvature is \(1-\lambda/(1+b)^2\). For \(\lambda>1\) it is negative near zero, so convexity can fail.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Fan and Li (2001), *Variable Selection via Nonconcave Penalized Likelihood and Its Oracle Properties*. Examine the derivative of the penalty for large coefficients.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

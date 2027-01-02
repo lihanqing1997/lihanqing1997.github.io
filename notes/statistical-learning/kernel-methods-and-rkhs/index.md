@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Use the reproducing property.
+{: .note-learning-goal}
+
 Kernel methods turn nonlinear prediction into linear prediction in a Hilbert space. The RKHS norm supplies both geometry and regularization.
 
 ### Reproducing kernels
@@ -255,6 +258,32 @@ Hilbert-space duality gives the supremum. Expanding the squared norm of \(\mu_P-
 A centered Gaussian process with covariance \(K\) and the RKHS \(\mathcal H_K\) share the same kernel but are not the same object. The RKHS is the Cameron-Martin space of deterministic shifts with absolutely continuous translated Gaussian law. In an infinite-dimensional setting, a Gaussian-process sample lies outside \(\mathcal H_K\) almost surely under typical nondegeneracy conditions. Kernel ridge regression is nevertheless equal to the posterior mean in Gaussian regression with a suitably scaled Gaussian-process prior.
 
 For a fuller measure-theoretic treatment of Gaussian priors and concentration functions, see <a href="{{ '/notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/' | relative_url }}">Gaussian process priors and RKHS geometry</a>.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For a kernel with \(K(x,x)=4\), evaluation obeys \(|f(x)|\le2\|f\|\) by Cauchy–Schwarz since the kernel section has norm two.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find a unit function attaining the bound.
+
+\begin{hint}
+Normalize the kernel section.
+\end{hint}
+
+\begin{solution}
+Take \(f=K(x,\cdot)/2\). Its norm is one and its value at \(x\) is two.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hastie, Tibshirani and Friedman, *The Elements of Statistical Learning*, 2nd ed., Chapters 3, 5 and 12 on shrinkage, kernels and support vector machines.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

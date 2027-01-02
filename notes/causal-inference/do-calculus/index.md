@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish action from observation in a simple graph.
+{: .note-learning-goal}
+
 Do-calculus is a sound and complete symbolic calculus for identifying interventional distributions from a causal graph. It manipulates actions and observations by applying conditional-independence statements in surgically modified graphs.
 
 ### Graph surgery notation
@@ -156,6 +159,32 @@ Identifying \(p(y\mid\operatorname{do}(x),z)\) is not equivalent to identifying 
 ### What do-calculus does not provide
 
 The calculus answers whether and how a population interventional distribution is a functional of observed distributions. It does not choose a finite-sample estimator, guarantee positivity, control nuisance estimation, or validate the graph. Identification is the first layer; estimation and sensitivity are separate layers.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In the unconfounded chain \(X\to M\to Y\), intervening on \(M=m\) removes its incoming edge. The outcome distribution is \(p(y\mid m)\) since no back-door path remains.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does \(X\) still affect \(Y\) when \(M\) is fixed by intervention?
+
+\begin{hint}
+Inspect the remaining arrows.
+\end{hint}
+
+\begin{solution}
+The only directed path from \(X\) to \(Y\) passed through the removed edge. The postintervention outcome law has no dependence on \(X\) in this graph.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Pearl, *Causality*, 2nd ed., Chapter 3 on intervention, graphical criteria and identification.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

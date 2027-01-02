@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare rate with codebook size.
+{: .note-learning-goal}
+
 The direct part of Shannon’s channel theorem shows that random codebooks achieve every rate below capacity. The proof is a packing theorem for typical sets.
 
 ### Channel code
@@ -156,6 +159,32 @@ where \(V\) is channel dispersion, the variance of information density under a c
 \end{theorem}
 
 Capacity is only the first-order slope. Dispersion determines the blocklength penalty for a prescribed nonzero error probability.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A noiseless binary channel used ten times has 1024 distinct output strings. A 256-message injective code achieves rate 0.8 bits per use.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can 1000 messages be sent without error in nine uses?
+
+\begin{hint}
+Count possible outputs.
+\end{hint}
+
+\begin{solution}
+There are only 512 outputs. Two messages must collide, making zero error impossible.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 7 on channel capacity and coding.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

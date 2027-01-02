@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Represent a tangent vector by its score.
+{: .note-learning-goal}
+
 The score representation embeds tangent vectors into the Hilbert space of square-integrable mean-zero random variables. This is the analytic bridge between geometry and likelihood theory.
 
 ### Score vectors
@@ -182,6 +185,32 @@ In a semiparametric model, replace the finite span by a closed nuisance
 tangent space and the matrix regression by the orthogonal projection
 \(\Pi_{\mathcal T_\lambda}\ell_\psi\).  This is the geometric origin of
 orthogonal scores, influence functions, and efficiency bounds.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+At probabilities \((1/4,3/4)\) the direction \((1,-1)\) gives scores \((4,-4/3)\). Their weighted mean is zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the scores for the reverse direction.
+
+\begin{hint}
+Divide each new component by its probability.
+\end{hint}
+
+\begin{solution}
+The scores are \(-4,4/3\). Their weighted mean is again zero and they reverse the original tangent vector.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, Chapters 1–2 on statistical models, Fisher information and invariance.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

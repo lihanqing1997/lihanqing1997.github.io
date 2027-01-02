@@ -73,6 +73,10 @@ Fix a stage. If there were \(L\) eliminations at this stage, write \(u_i=u_h(g_i
 
 The bound pays for uniform random actions and separate batches at every stage. Its purpose is to isolate the role of rank. Realizability preserves an optimal candidate, while factorization bounds how many informative roll-in distributions can be encountered.
 
+\begin{workedexample}[Small fitted loss on an incomplete sample]\label{worked-transfer}
+Consider state values \((0,10)\) and a fitted function equal to zero everywhere. If the training law sees only the first state, the squared error there is zero. Under an equal mixture of the two states it is \(0.5(0)+0.5(100)=50\). Function fitting cannot replace coverage of the states used for evaluation.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 \begin{exercises}

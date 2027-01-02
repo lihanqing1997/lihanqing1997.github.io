@@ -10,6 +10,9 @@ note_chapter: 30
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare numerical and sampling errors.
+{: .note-learning-goal}
+
 The final page records the interface with statistics without turning numerical analysis into a statistics note.
 
 ### Computation-aware inference
@@ -150,6 +153,32 @@ hardware kernels, or nondeterministic scheduling change operation order.
 Scientific reproducibility should record data, software, tolerances, stopping
 rules, precision, and diagnostics; numerical uncertainty should be compared
 with sampling and model uncertainty rather than silently ignored.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For estimated standard error 0.02 and solver error bounded by 0.001, the worst numerical shift is 0.05 standard errors.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+If sample size grows by 100 at root-n rate, what tolerance preserves that ratio?
+
+\begin{hint}
+Scale both errors together.
+\end{hint}
+
+\begin{solution}
+Sampling error falls tenfold to 0.002. A tolerance of \(0.05(0.002)=0.0001\) preserves the ratio.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed., Chapter 1 on the sources and interpretation of error.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

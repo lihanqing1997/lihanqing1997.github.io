@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Recover the midpoint connection.
+{: .note-learning-goal}
+
 The \(\alpha\)-connections form the standard one-parameter family of affine connections in information geometry. They interpolate between mixture, Levi-Civita, and exponential geometry.
 
 ### Definition by cubic tensor
@@ -164,6 +167,32 @@ one-dimensional connection is always locally flat, while in dimension at least
 two curvature becomes an obstruction to global affine coordinates. Statistical
 curvature measures the second-order departure of a curved family from its
 ambient exponential family.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Writing \(\nabla^{(\alpha)}=\nabla^{(0)}-\alpha T^\sharp/2\), averaging the connections at \(\alpha=1,-1\) cancels the cubic correction.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What happens when the cubic tensor vanishes at a point?
+
+\begin{hint}
+Substitute into the difference formula.
+\end{hint}
+
+\begin{solution}
+At that point all the connection coefficients coincide in the same chart. Values away from the point may still differ.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, chapters on differential geometry and dual connections. Compare the metric and the two connection coefficients in the same coordinates.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

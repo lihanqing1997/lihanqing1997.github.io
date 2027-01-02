@@ -11,6 +11,9 @@ note_chapter: 28
 ---
 {% capture lesson %}
 
+**Learning goal.** Differentiate entropy along Gaussian smoothing.
+{: .note-learning-goal}
+
 Entropy and Fisher information meet along Gaussian smoothing. This link explains why central-limit phenomena and information inequalities often share the same proofs.
 
 ### Fisher information of a density
@@ -210,6 +213,32 @@ For \(Y=X+\sigma Z\), the score of the marginal density is
 \frac{\mathbb E(X\mid Y=y)-y}{\sigma^2}.
 \]
 Thus posterior mean denoising and score estimation are equivalent. This identity underlies empirical Bayes, score matching, and diffusion-model denoisers.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For normal variance \(v+t\), entropy is \(\log(2\pi e(v+t))/2\). Its derivative is \(1/[2(v+t)]\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute location Fisher information and compare.
+
+\begin{hint}
+Square the normal location score.
+\end{hint}
+
+\begin{solution}
+The score is the centered observation divided by \(v+t\). Its second moment is \(1/(v+t)\), twice the entropy derivative.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 17 on information inequalities and Gaussian smoothing.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

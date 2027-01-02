@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Calculate a doubly robust population drift.
+{: .note-learning-goal}
+
 Doubly robust estimators combine outcome regression and propensity weighting so that consistency survives misspecification of either nuisance model. Their deeper value is Neyman orthogonality: nuisance errors enter the target estimate primarily through a product.
 
 ### The augmented inverse-probability estimator
@@ -181,6 +184,32 @@ The update solves the empirical efficient-score equation, after which the target
 ### What double robustness does not mean
 
 It does not mean the estimator is reliable when both models are badly wrong, immune to weak overlap, or free from regularity conditions. Near positivity boundaries, small nuisance errors are amplified. Finite-sample bias can be severe even when one nuisance is asymptotically correct. Diagnostics and sensitivity remain necessary.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+At one covariate value let true treatment probability be 0.5 and treated mean 4. Fitted probability 0.4 and fitted mean 5 give augmented expectation \(5+(0.5/0.4)(4-5)=3.75\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Repair only the propensity. Then repair only the mean. Compare.
+
+\begin{hint}
+Replace one fitted value at a time.
+\end{hint}
+
+\begin{solution}
+With true propensity the residual contribution is \(-1\), giving four. With true mean the expected residual vanishes for either fitted propensity, again giving four.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bang and Robins (2005), *Doubly Robust Estimation in Missing Data and Causal Inference Models*. Identify the regression correction and the observation weights.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

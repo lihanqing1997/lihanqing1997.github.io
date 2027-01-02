@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Verify invariance under a congruent embedding.
+{: .note-learning-goal}
+
 Cencov's theorem explains why the Fisher metric is canonical: under invariance and monotonicity requirements, it is essentially the unique Riemannian metric on finite probability simplices.
 
 ### Statement on finite simplices
@@ -137,6 +140,32 @@ all finite models and invariance under sufficient statistics. Infinite sample
 spaces need additional continuity assumptions. Quantum state spaces admit an
 entire Petz family of monotone metrics because noncommutativity changes the
 allowed morphisms.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Split mass \(p\) into \(p/3,2p/3\). The corresponding norm contributions for velocity \(v\) sum to \(v^2/(3p)+2v^2/(3p)=v^2/p\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Do the calculation for fixed proportion \(a\in(0,1)\).
+
+\begin{hint}
+Split the velocity in the same proportion.
+\end{hint}
+
+\begin{solution}
+The contributions are \(av^2/p\) and \((1-a)v^2/p\). Their sum is unchanged, independent of the chosen split.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, Chapters 1–2 on statistical models, Fisher information and invariance.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

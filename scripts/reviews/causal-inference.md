@@ -18,289 +18,309 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [potential-outcomes](../../notes/causal-inference/potential-outcomes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L64](../../notes/causal-inference/potential-outcomes/index.md#L64)
-- [proof L71](../../notes/causal-inference/potential-outcomes/index.md#L71)
-- [proposition L79](../../notes/causal-inference/potential-outcomes/index.md#L79)
-- [proof L84](../../notes/causal-inference/potential-outcomes/index.md#L84)
-- [theorem L92](../../notes/causal-inference/potential-outcomes/index.md#L92)
-- [proof L106](../../notes/causal-inference/potential-outcomes/index.md#L106) — compact
-- [theorem L114](../../notes/causal-inference/potential-outcomes/index.md#L114)
-- [proof L132](../../notes/causal-inference/potential-outcomes/index.md#L132)
+- [proposition L67](../../notes/causal-inference/potential-outcomes/index.md#L67)
+- [proof L74](../../notes/causal-inference/potential-outcomes/index.md#L74)
+- [proposition L82](../../notes/causal-inference/potential-outcomes/index.md#L82)
+- [proof L87](../../notes/causal-inference/potential-outcomes/index.md#L87)
+- [theorem L95](../../notes/causal-inference/potential-outcomes/index.md#L95)
+- [proof L109](../../notes/causal-inference/potential-outcomes/index.md#L109) — compact
+- [theorem L117](../../notes/causal-inference/potential-outcomes/index.md#L117)
+- [proof L135](../../notes/causal-inference/potential-outcomes/index.md#L135)
+- [solution L184](../../notes/causal-inference/potential-outcomes/index.md#L184) — compact
 
 ## [consistency-exchangeability-and-positivity](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0.
+Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L48](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L48)
-- [proof L63](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L63)
-- [theorem L74](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L74)
-- [proof L83](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L83)
-- [proposition L103](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L103)
-- [proof L112](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L112)
+- [theorem L51](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L51)
+- [proof L66](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L66)
+- [theorem L77](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L77)
+- [proof L86](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L86)
+- [proposition L106](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L106)
+- [proof L115](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L115)
+- [solution L156](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L156)
 
 ## [average-treatment-effects](../../notes/causal-inference/average-treatment-effects/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L38](../../notes/causal-inference/average-treatment-effects/index.md#L38)
-- [proof L44](../../notes/causal-inference/average-treatment-effects/index.md#L44) — compact
-- [theorem L51](../../notes/causal-inference/average-treatment-effects/index.md#L51)
-- [proof L69](../../notes/causal-inference/average-treatment-effects/index.md#L69)
-- [theorem L75](../../notes/causal-inference/average-treatment-effects/index.md#L75)
-- [proof L88](../../notes/causal-inference/average-treatment-effects/index.md#L88)
-- [proposition L124](../../notes/causal-inference/average-treatment-effects/index.md#L124) — trace
-- [proof L152](../../notes/causal-inference/average-treatment-effects/index.md#L152) — compact
-- [theorem L161](../../notes/causal-inference/average-treatment-effects/index.md#L161)
-- [proof L172](../../notes/causal-inference/average-treatment-effects/index.md#L172)
+- [proposition L41](../../notes/causal-inference/average-treatment-effects/index.md#L41)
+- [proof L47](../../notes/causal-inference/average-treatment-effects/index.md#L47) — compact
+- [theorem L54](../../notes/causal-inference/average-treatment-effects/index.md#L54)
+- [proof L72](../../notes/causal-inference/average-treatment-effects/index.md#L72)
+- [theorem L78](../../notes/causal-inference/average-treatment-effects/index.md#L78)
+- [proof L91](../../notes/causal-inference/average-treatment-effects/index.md#L91)
+- [proposition L127](../../notes/causal-inference/average-treatment-effects/index.md#L127) — trace
+- [proof L155](../../notes/causal-inference/average-treatment-effects/index.md#L155) — compact
+- [theorem L164](../../notes/causal-inference/average-treatment-effects/index.md#L164)
+- [proof L175](../../notes/causal-inference/average-treatment-effects/index.md#L175)
+- [solution L205](../../notes/causal-inference/average-treatment-effects/index.md#L205) — compact
 
 ## [propensity-scores](../../notes/causal-inference/propensity-scores/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0.
+Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L30](../../notes/causal-inference/propensity-scores/index.md#L30)
-- [proof L37](../../notes/causal-inference/propensity-scores/index.md#L37)
-- [proposition L50](../../notes/causal-inference/propensity-scores/index.md#L50)
-- [proof L58](../../notes/causal-inference/propensity-scores/index.md#L58) — compact
-- [theorem L65](../../notes/causal-inference/propensity-scores/index.md#L65)
-- [proof L73](../../notes/causal-inference/propensity-scores/index.md#L73)
-- [proposition L80](../../notes/causal-inference/propensity-scores/index.md#L80)
-- [proof L91](../../notes/causal-inference/propensity-scores/index.md#L91)
-- [proposition L126](../../notes/causal-inference/propensity-scores/index.md#L126)
-- [proof L138](../../notes/causal-inference/propensity-scores/index.md#L138) — compact
-- [proposition L155](../../notes/causal-inference/propensity-scores/index.md#L155)
-- [proof L159](../../notes/causal-inference/propensity-scores/index.md#L159) — compact
+- [theorem L33](../../notes/causal-inference/propensity-scores/index.md#L33)
+- [proof L40](../../notes/causal-inference/propensity-scores/index.md#L40)
+- [proposition L53](../../notes/causal-inference/propensity-scores/index.md#L53)
+- [proof L61](../../notes/causal-inference/propensity-scores/index.md#L61) — compact
+- [theorem L68](../../notes/causal-inference/propensity-scores/index.md#L68)
+- [proof L76](../../notes/causal-inference/propensity-scores/index.md#L76)
+- [proposition L83](../../notes/causal-inference/propensity-scores/index.md#L83)
+- [proof L94](../../notes/causal-inference/propensity-scores/index.md#L94)
+- [proposition L129](../../notes/causal-inference/propensity-scores/index.md#L129)
+- [proof L141](../../notes/causal-inference/propensity-scores/index.md#L141) — compact
+- [proposition L158](../../notes/causal-inference/propensity-scores/index.md#L158)
+- [proof L162](../../notes/causal-inference/propensity-scores/index.md#L162) — compact
+- [solution L196](../../notes/causal-inference/propensity-scores/index.md#L196) — compact
 
 ## [matching-and-stratification](../../notes/causal-inference/matching-and-stratification/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L27](../../notes/causal-inference/matching-and-stratification/index.md#L27)
-- [proof L37](../../notes/causal-inference/matching-and-stratification/index.md#L37)
-- [proposition L59](../../notes/causal-inference/matching-and-stratification/index.md#L59)
-- [proof L63](../../notes/causal-inference/matching-and-stratification/index.md#L63) — outline
-- [proposition L97](../../notes/causal-inference/matching-and-stratification/index.md#L97)
-- [proof L111](../../notes/causal-inference/matching-and-stratification/index.md#L111)
+- [theorem L30](../../notes/causal-inference/matching-and-stratification/index.md#L30)
+- [proof L40](../../notes/causal-inference/matching-and-stratification/index.md#L40)
+- [proposition L62](../../notes/causal-inference/matching-and-stratification/index.md#L62)
+- [proof L66](../../notes/causal-inference/matching-and-stratification/index.md#L66) — outline
+- [proposition L100](../../notes/causal-inference/matching-and-stratification/index.md#L100)
+- [proof L114](../../notes/causal-inference/matching-and-stratification/index.md#L114)
+- [solution L163](../../notes/causal-inference/matching-and-stratification/index.md#L163) — compact
 
 ## [directed-acyclic-graphs](../../notes/causal-inference/directed-acyclic-graphs/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0.
+Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L24](../../notes/causal-inference/directed-acyclic-graphs/index.md#L24)
-- [proof L28](../../notes/causal-inference/directed-acyclic-graphs/index.md#L28)
-- [theorem L43](../../notes/causal-inference/directed-acyclic-graphs/index.md#L43)
-- [proof L48](../../notes/causal-inference/directed-acyclic-graphs/index.md#L48) — outline
-- [proposition L62](../../notes/causal-inference/directed-acyclic-graphs/index.md#L62)
-- [proof L66](../../notes/causal-inference/directed-acyclic-graphs/index.md#L66)
-- [theorem L77](../../notes/causal-inference/directed-acyclic-graphs/index.md#L77)
-- [proof L87](../../notes/causal-inference/directed-acyclic-graphs/index.md#L87)
-- [theorem L119](../../notes/causal-inference/directed-acyclic-graphs/index.md#L119)
-- [proof L124](../../notes/causal-inference/directed-acyclic-graphs/index.md#L124) — outline
+- [proposition L27](../../notes/causal-inference/directed-acyclic-graphs/index.md#L27)
+- [proof L31](../../notes/causal-inference/directed-acyclic-graphs/index.md#L31)
+- [theorem L46](../../notes/causal-inference/directed-acyclic-graphs/index.md#L46)
+- [proof L51](../../notes/causal-inference/directed-acyclic-graphs/index.md#L51) — outline
+- [proposition L65](../../notes/causal-inference/directed-acyclic-graphs/index.md#L65)
+- [proof L69](../../notes/causal-inference/directed-acyclic-graphs/index.md#L69)
+- [theorem L80](../../notes/causal-inference/directed-acyclic-graphs/index.md#L80)
+- [proof L90](../../notes/causal-inference/directed-acyclic-graphs/index.md#L90)
+- [theorem L122](../../notes/causal-inference/directed-acyclic-graphs/index.md#L122)
+- [proof L127](../../notes/causal-inference/directed-acyclic-graphs/index.md#L127) — outline
+- [solution L161](../../notes/causal-inference/directed-acyclic-graphs/index.md#L161) — compact
 
 ## [d-separation](../../notes/causal-inference/d-separation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L37](../../notes/causal-inference/d-separation/index.md#L37)
-- [proof L45](../../notes/causal-inference/d-separation/index.md#L45) — outline
-- [proposition L51](../../notes/causal-inference/d-separation/index.md#L51)
-- [proof L61](../../notes/causal-inference/d-separation/index.md#L61) — outline
+- [theorem L40](../../notes/causal-inference/d-separation/index.md#L40)
+- [proof L48](../../notes/causal-inference/d-separation/index.md#L48) — outline
+- [proposition L54](../../notes/causal-inference/d-separation/index.md#L54)
+- [proof L64](../../notes/causal-inference/d-separation/index.md#L64) — outline
+- [solution L126](../../notes/causal-inference/d-separation/index.md#L126) — compact
 
 ## [back-door-adjustment](../../notes/causal-inference/back-door-adjustment/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L28](../../notes/causal-inference/back-door-adjustment/index.md#L28)
-- [proof L36](../../notes/causal-inference/back-door-adjustment/index.md#L36)
-- [theorem L47](../../notes/causal-inference/back-door-adjustment/index.md#L47)
-- [proof L55](../../notes/causal-inference/back-door-adjustment/index.md#L55)
-- [proposition L107](../../notes/causal-inference/back-door-adjustment/index.md#L107)
-- [proof L112](../../notes/causal-inference/back-door-adjustment/index.md#L112)
+- [theorem L31](../../notes/causal-inference/back-door-adjustment/index.md#L31)
+- [proof L39](../../notes/causal-inference/back-door-adjustment/index.md#L39)
+- [theorem L50](../../notes/causal-inference/back-door-adjustment/index.md#L50)
+- [proof L58](../../notes/causal-inference/back-door-adjustment/index.md#L58)
+- [proposition L110](../../notes/causal-inference/back-door-adjustment/index.md#L110)
+- [proof L115](../../notes/causal-inference/back-door-adjustment/index.md#L115)
+- [solution L139](../../notes/causal-inference/back-door-adjustment/index.md#L139) — compact
 
 ## [do-calculus](../../notes/causal-inference/do-calculus/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L31](../../notes/causal-inference/do-calculus/index.md#L31)
-- [proof L45](../../notes/causal-inference/do-calculus/index.md#L45)
-- [theorem L52](../../notes/causal-inference/do-calculus/index.md#L52)
-- [proof L66](../../notes/causal-inference/do-calculus/index.md#L66) — outline
-- [theorem L72](../../notes/causal-inference/do-calculus/index.md#L72)
-- [proof L86](../../notes/causal-inference/do-calculus/index.md#L86) — outline
-- [proposition L92](../../notes/causal-inference/do-calculus/index.md#L92)
-- [proof L101](../../notes/causal-inference/do-calculus/index.md#L101)
-- [theorem L113](../../notes/causal-inference/do-calculus/index.md#L113)
-- [proof L123](../../notes/causal-inference/do-calculus/index.md#L123) — outline
-- [theorem L144](../../notes/causal-inference/do-calculus/index.md#L144)
-- [proof L148](../../notes/causal-inference/do-calculus/index.md#L148) — outline
+- [theorem L34](../../notes/causal-inference/do-calculus/index.md#L34)
+- [proof L48](../../notes/causal-inference/do-calculus/index.md#L48)
+- [theorem L55](../../notes/causal-inference/do-calculus/index.md#L55)
+- [proof L69](../../notes/causal-inference/do-calculus/index.md#L69) — outline
+- [theorem L75](../../notes/causal-inference/do-calculus/index.md#L75)
+- [proof L89](../../notes/causal-inference/do-calculus/index.md#L89) — outline
+- [proposition L95](../../notes/causal-inference/do-calculus/index.md#L95)
+- [proof L104](../../notes/causal-inference/do-calculus/index.md#L104)
+- [theorem L116](../../notes/causal-inference/do-calculus/index.md#L116)
+- [proof L126](../../notes/causal-inference/do-calculus/index.md#L126) — outline
+- [theorem L147](../../notes/causal-inference/do-calculus/index.md#L147)
+- [proof L151](../../notes/causal-inference/do-calculus/index.md#L151) — outline
+- [solution L179](../../notes/causal-inference/do-calculus/index.md#L179) — compact
 
 ## [front-door-adjustment](../../notes/causal-inference/front-door-adjustment/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L31](../../notes/causal-inference/front-door-adjustment/index.md#L31)
-- [proof L43](../../notes/causal-inference/front-door-adjustment/index.md#L43)
+- [theorem L34](../../notes/causal-inference/front-door-adjustment/index.md#L34)
+- [proof L46](../../notes/causal-inference/front-door-adjustment/index.md#L46)
+- [solution L151](../../notes/causal-inference/front-door-adjustment/index.md#L151) — compact
 
 ## [inverse-probability-weighting](../../notes/causal-inference/inverse-probability-weighting/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0.
+Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L18](../../notes/causal-inference/inverse-probability-weighting/index.md#L18)
-- [proof L29](../../notes/causal-inference/inverse-probability-weighting/index.md#L29)
-- [proposition L72](../../notes/causal-inference/inverse-probability-weighting/index.md#L72)
-- [proof L86](../../notes/causal-inference/inverse-probability-weighting/index.md#L86) — compact
-- [proposition L92](../../notes/causal-inference/inverse-probability-weighting/index.md#L92)
-- [proof L103](../../notes/causal-inference/inverse-probability-weighting/index.md#L103)
-- [proposition L129](../../notes/causal-inference/inverse-probability-weighting/index.md#L129)
-- [proof L140](../../notes/causal-inference/inverse-probability-weighting/index.md#L140) — compact
-- [proposition L156](../../notes/causal-inference/inverse-probability-weighting/index.md#L156)
-- [proof L166](../../notes/causal-inference/inverse-probability-weighting/index.md#L166)
+- [theorem L21](../../notes/causal-inference/inverse-probability-weighting/index.md#L21)
+- [proof L32](../../notes/causal-inference/inverse-probability-weighting/index.md#L32)
+- [proposition L75](../../notes/causal-inference/inverse-probability-weighting/index.md#L75)
+- [proof L89](../../notes/causal-inference/inverse-probability-weighting/index.md#L89) — compact
+- [proposition L95](../../notes/causal-inference/inverse-probability-weighting/index.md#L95)
+- [proof L106](../../notes/causal-inference/inverse-probability-weighting/index.md#L106)
+- [proposition L132](../../notes/causal-inference/inverse-probability-weighting/index.md#L132)
+- [proof L143](../../notes/causal-inference/inverse-probability-weighting/index.md#L143) — compact
+- [proposition L159](../../notes/causal-inference/inverse-probability-weighting/index.md#L159)
+- [proof L169](../../notes/causal-inference/inverse-probability-weighting/index.md#L169)
+- [solution L193](../../notes/causal-inference/inverse-probability-weighting/index.md#L193) — compact
 
 ## [outcome-regression-and-g-formula](../../notes/causal-inference/outcome-regression-and-g-formula/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L18](../../notes/causal-inference/outcome-regression-and-g-formula/index.md#L18)
-- [proof L28](../../notes/causal-inference/outcome-regression-and-g-formula/index.md#L28)
-- [theorem L82](../../notes/causal-inference/outcome-regression-and-g-formula/index.md#L82)
-- [proof L101](../../notes/causal-inference/outcome-regression-and-g-formula/index.md#L101)
+- [theorem L21](../../notes/causal-inference/outcome-regression-and-g-formula/index.md#L21)
+- [proof L31](../../notes/causal-inference/outcome-regression-and-g-formula/index.md#L31)
+- [theorem L85](../../notes/causal-inference/outcome-regression-and-g-formula/index.md#L85)
+- [proof L104](../../notes/causal-inference/outcome-regression-and-g-formula/index.md#L104)
+- [solution L161](../../notes/causal-inference/outcome-regression-and-g-formula/index.md#L161) — compact
 
 ## [doubly-robust-estimation](../../notes/causal-inference/doubly-robust-estimation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0.
+Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L36](../../notes/causal-inference/doubly-robust-estimation/index.md#L36)
-- [proof L45](../../notes/causal-inference/doubly-robust-estimation/index.md#L45)
-- [proposition L62](../../notes/causal-inference/doubly-robust-estimation/index.md#L62)
-- [proof L78](../../notes/causal-inference/doubly-robust-estimation/index.md#L78)
-- [corollary L82](../../notes/causal-inference/doubly-robust-estimation/index.md#L82)
-- [proof L93](../../notes/causal-inference/doubly-robust-estimation/index.md#L93)
-- [proposition L115](../../notes/causal-inference/doubly-robust-estimation/index.md#L115)
-- [proof L120](../../notes/causal-inference/doubly-robust-estimation/index.md#L120)
-- [theorem L141](../../notes/causal-inference/doubly-robust-estimation/index.md#L141)
-- [proof L155](../../notes/causal-inference/doubly-robust-estimation/index.md#L155)
+- [theorem L39](../../notes/causal-inference/doubly-robust-estimation/index.md#L39)
+- [proof L48](../../notes/causal-inference/doubly-robust-estimation/index.md#L48)
+- [proposition L65](../../notes/causal-inference/doubly-robust-estimation/index.md#L65)
+- [proof L81](../../notes/causal-inference/doubly-robust-estimation/index.md#L81)
+- [corollary L85](../../notes/causal-inference/doubly-robust-estimation/index.md#L85)
+- [proof L96](../../notes/causal-inference/doubly-robust-estimation/index.md#L96)
+- [proposition L118](../../notes/causal-inference/doubly-robust-estimation/index.md#L118)
+- [proof L123](../../notes/causal-inference/doubly-robust-estimation/index.md#L123)
+- [theorem L144](../../notes/causal-inference/doubly-robust-estimation/index.md#L144)
+- [proof L158](../../notes/causal-inference/doubly-robust-estimation/index.md#L158)
+- [solution L204](../../notes/causal-inference/doubly-robust-estimation/index.md#L204)
 
 ## [efficient-influence-functions](../../notes/causal-inference/efficient-influence-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L42](../../notes/causal-inference/efficient-influence-functions/index.md#L42)
-- [proof L56](../../notes/causal-inference/efficient-influence-functions/index.md#L56)
-- [corollary L69](../../notes/causal-inference/efficient-influence-functions/index.md#L69) — trace
-- [theorem L81](../../notes/causal-inference/efficient-influence-functions/index.md#L81)
-- [proof L93](../../notes/causal-inference/efficient-influence-functions/index.md#L93) — outline
-- [proposition L102](../../notes/causal-inference/efficient-influence-functions/index.md#L102)
-- [proof L113](../../notes/causal-inference/efficient-influence-functions/index.md#L113)
-- [theorem L133](../../notes/causal-inference/efficient-influence-functions/index.md#L133)
-- [proof L148](../../notes/causal-inference/efficient-influence-functions/index.md#L148) — outline
+- [theorem L45](../../notes/causal-inference/efficient-influence-functions/index.md#L45)
+- [proof L59](../../notes/causal-inference/efficient-influence-functions/index.md#L59)
+- [corollary L72](../../notes/causal-inference/efficient-influence-functions/index.md#L72) — trace
+- [theorem L84](../../notes/causal-inference/efficient-influence-functions/index.md#L84)
+- [proof L96](../../notes/causal-inference/efficient-influence-functions/index.md#L96) — outline
+- [proposition L105](../../notes/causal-inference/efficient-influence-functions/index.md#L105)
+- [proof L116](../../notes/causal-inference/efficient-influence-functions/index.md#L116)
+- [theorem L136](../../notes/causal-inference/efficient-influence-functions/index.md#L136)
+- [proof L151](../../notes/causal-inference/efficient-influence-functions/index.md#L151) — outline
+- [solution L188](../../notes/causal-inference/efficient-influence-functions/index.md#L188) — compact
 
 ## [instrumental-variables](../../notes/causal-inference/instrumental-variables/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L30](../../notes/causal-inference/instrumental-variables/index.md#L30)
-- [proof L43](../../notes/causal-inference/instrumental-variables/index.md#L43)
-- [proposition L61](../../notes/causal-inference/instrumental-variables/index.md#L61)
-- [proof L69](../../notes/causal-inference/instrumental-variables/index.md#L69) — compact
-- [theorem L87](../../notes/causal-inference/instrumental-variables/index.md#L87)
-- [proof L102](../../notes/causal-inference/instrumental-variables/index.md#L102)
-- [proposition L119](../../notes/causal-inference/instrumental-variables/index.md#L119)
-- [proof L125](../../notes/causal-inference/instrumental-variables/index.md#L125) — compact
+- [theorem L33](../../notes/causal-inference/instrumental-variables/index.md#L33)
+- [proof L46](../../notes/causal-inference/instrumental-variables/index.md#L46)
+- [proposition L64](../../notes/causal-inference/instrumental-variables/index.md#L64)
+- [proof L72](../../notes/causal-inference/instrumental-variables/index.md#L72) — compact
+- [theorem L90](../../notes/causal-inference/instrumental-variables/index.md#L90)
+- [proof L105](../../notes/causal-inference/instrumental-variables/index.md#L105)
+- [proposition L122](../../notes/causal-inference/instrumental-variables/index.md#L122)
+- [proof L128](../../notes/causal-inference/instrumental-variables/index.md#L128) — compact
+- [solution L183](../../notes/causal-inference/instrumental-variables/index.md#L183) — compact
 
 ## [difference-in-differences](../../notes/causal-inference/difference-in-differences/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L37](../../notes/causal-inference/difference-in-differences/index.md#L37)
-- [proof L48](../../notes/causal-inference/difference-in-differences/index.md#L48)
-- [proposition L54](../../notes/causal-inference/difference-in-differences/index.md#L54)
-- [proof L63](../../notes/causal-inference/difference-in-differences/index.md#L63)
-- [theorem L80](../../notes/causal-inference/difference-in-differences/index.md#L80)
-- [proof L93](../../notes/causal-inference/difference-in-differences/index.md#L93)
-- [proposition L114](../../notes/causal-inference/difference-in-differences/index.md#L114)
-- [proof L118](../../notes/causal-inference/difference-in-differences/index.md#L118) — outline
-- [proposition L136](../../notes/causal-inference/difference-in-differences/index.md#L136)
-- [proof L143](../../notes/causal-inference/difference-in-differences/index.md#L143) — compact
+- [theorem L40](../../notes/causal-inference/difference-in-differences/index.md#L40)
+- [proof L51](../../notes/causal-inference/difference-in-differences/index.md#L51)
+- [proposition L57](../../notes/causal-inference/difference-in-differences/index.md#L57)
+- [proof L66](../../notes/causal-inference/difference-in-differences/index.md#L66)
+- [theorem L83](../../notes/causal-inference/difference-in-differences/index.md#L83)
+- [proof L96](../../notes/causal-inference/difference-in-differences/index.md#L96)
+- [proposition L117](../../notes/causal-inference/difference-in-differences/index.md#L117)
+- [proof L121](../../notes/causal-inference/difference-in-differences/index.md#L121) — outline
+- [proposition L139](../../notes/causal-inference/difference-in-differences/index.md#L139)
+- [proof L146](../../notes/causal-inference/difference-in-differences/index.md#L146) — compact
+- [solution L168](../../notes/causal-inference/difference-in-differences/index.md#L168) — compact
 
 ## [regression-discontinuity-designs](../../notes/causal-inference/regression-discontinuity-designs/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L32](../../notes/causal-inference/regression-discontinuity-designs/index.md#L32)
-- [proof L47](../../notes/causal-inference/regression-discontinuity-designs/index.md#L47)
-- [theorem L58](../../notes/causal-inference/regression-discontinuity-designs/index.md#L58)
-- [proof L71](../../notes/causal-inference/regression-discontinuity-designs/index.md#L71) — outline
-- [proposition L93](../../notes/causal-inference/regression-discontinuity-designs/index.md#L93)
-- [proof L97](../../notes/causal-inference/regression-discontinuity-designs/index.md#L97)
+- [theorem L35](../../notes/causal-inference/regression-discontinuity-designs/index.md#L35)
+- [proof L50](../../notes/causal-inference/regression-discontinuity-designs/index.md#L50)
+- [theorem L61](../../notes/causal-inference/regression-discontinuity-designs/index.md#L61)
+- [proof L74](../../notes/causal-inference/regression-discontinuity-designs/index.md#L74) — outline
+- [proposition L96](../../notes/causal-inference/regression-discontinuity-designs/index.md#L96)
+- [proof L100](../../notes/causal-inference/regression-discontinuity-designs/index.md#L100)
+- [solution L152](../../notes/causal-inference/regression-discontinuity-designs/index.md#L152) — compact
 
 ## [longitudinal-treatment-regimes](../../notes/causal-inference/longitudinal-treatment-regimes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L46](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L46)
-- [proof L60](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L60)
-- [theorem L66](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L66)
-- [proof L79](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L79)
-- [theorem L102](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L102)
-- [proof L116](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L116)
+- [theorem L49](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L49)
+- [proof L63](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L63)
+- [theorem L69](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L69)
+- [proof L82](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L82)
+- [theorem L105](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L105)
+- [proof L119](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L119)
+- [solution L167](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L167) — compact
 
 ## [sensitivity-analysis](../../notes/causal-inference/sensitivity-analysis/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L18](../../notes/causal-inference/sensitivity-analysis/index.md#L18)
-- [proof L32](../../notes/causal-inference/sensitivity-analysis/index.md#L32)
-- [proposition L67](../../notes/causal-inference/sensitivity-analysis/index.md#L67)
-- [proof L73](../../notes/causal-inference/sensitivity-analysis/index.md#L73) — outline, shortcut (“omitted”)
+- [proposition L21](../../notes/causal-inference/sensitivity-analysis/index.md#L21)
+- [proof L35](../../notes/causal-inference/sensitivity-analysis/index.md#L35)
+- [proposition L70](../../notes/causal-inference/sensitivity-analysis/index.md#L70)
+- [proof L76](../../notes/causal-inference/sensitivity-analysis/index.md#L76) — outline, shortcut (“omitted”)
+- [solution L148](../../notes/causal-inference/sensitivity-analysis/index.md#L148) — compact
 
 ## [transportability-and-external-validity](../../notes/causal-inference/transportability-and-external-validity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0.
+Main sections 13 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L37](../../notes/causal-inference/transportability-and-external-validity/index.md#L37)
-- [proof L51](../../notes/causal-inference/transportability-and-external-validity/index.md#L51)
-- [theorem L58](../../notes/causal-inference/transportability-and-external-validity/index.md#L58)
-- [proof L73](../../notes/causal-inference/transportability-and-external-validity/index.md#L73)
-- [proposition L96](../../notes/causal-inference/transportability-and-external-validity/index.md#L96)
-- [proof L100](../../notes/causal-inference/transportability-and-external-validity/index.md#L100)
+- [theorem L40](../../notes/causal-inference/transportability-and-external-validity/index.md#L40)
+- [proof L54](../../notes/causal-inference/transportability-and-external-validity/index.md#L54)
+- [theorem L61](../../notes/causal-inference/transportability-and-external-validity/index.md#L61)
+- [proof L76](../../notes/causal-inference/transportability-and-external-validity/index.md#L76)
+- [proposition L99](../../notes/causal-inference/transportability-and-external-validity/index.md#L99)
+- [proof L103](../../notes/causal-inference/transportability-and-external-validity/index.md#L103)
+- [solution L174](../../notes/causal-inference/transportability-and-external-validity/index.md#L174) — compact

@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate observed and potential outcomes.
+{: .note-learning-goal}
+
 Causal inference begins by defining outcomes under interventions before asking whether they can be learned from observed data. Potential outcomes separate the scientific contrast, the assumptions that identify it, and the statistical procedure used to estimate it.
 
 ### Units, treatments, and counterfactual outcomes
@@ -161,6 +164,32 @@ Direct and spillover effects compare potential outcomes while changing different
 \end{definition}
 
 This is not a minor notation change: ordinary consistency and propensity-score arguments fail if one suppresses interference that is present. The estimand must be indexed by the intervention actually contemplated.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \((Y(0),Y(1))=(2,5)\) a treated unit reveals five under consistency. Its causal effect is three, which the observed outcome alone cannot identify.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Construct a different effect giving the same observation.
+
+\begin{hint}
+Keep \(Y(1)\) fixed.
+\end{hint}
+
+\begin{solution}
+Take \((6,5)\). The observed treated outcome remains five but the effect becomes \(-1\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hernán and Robins, *Causal Inference: What If*, Chapters 1–3 on counterfactuals, randomized experiments and observational studies.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

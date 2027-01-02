@@ -300,6 +300,10 @@ D(b+q,b-q)\le e^{-2\lambda(b-a)}D(a+q,a-q)
 whenever the points remain in the time domain. Choose admissible \(q_j\to0\); continuity of the curves gives the same inequality on the diagonal. Let \(a\downarrow0\), use continuity at the initial laws, and take square roots. This justifies using moving comparisons without assuming their exceptional time sets agree on the diagonal.
 \end{proof}
 
+\begin{workedexample}[An implicit transport step]\label{worked-transfer}
+Take previous law \(\delta_a\) and potential energy \(\int x^2/2\,\mathrm d\mu\). The transport step of size \(\tau>0\) minimizes the expectation of \(x^2/2+(x-a)^2/(2\tau)\). Its pointwise minimum occurs at \(a/(1+\tau)\) by differentiation, so the next law is concentrated there. Repeating \(k\) steps gives location \(a/(1+\tau)^k\).
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">implicit steps and contraction</p>

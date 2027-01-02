@@ -227,6 +227,10 @@ Dual potentials also measure the first-order response of the optimal value to ch
 \]
 whenever differentiability holds. This fact later drives statistical limit theory and numerical optimization.
 
+\begin{workedexample}[A Lipschitz certificate]\label{worked-transfer}
+Transport uniform mass on \([0,1]\) to uniform mass on \([2,3]\) with absolute distance. The translation \(x\mapsto x+2\) costs two. The 1-Lipschitz test \(f(x)=-x\) gives \(\int f\,\mathrm d(\mu-\nu)=2\) by subtracting the two means with the indicated sign. The dual value certifies the translation.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">finding touching potentials</p>

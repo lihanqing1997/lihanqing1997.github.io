@@ -204,6 +204,10 @@ A unique endpoint coupling and unique base-space geodesics imply a unique displa
 
 Although Euclidean particles travel along straight lines, \(\mathcal P_2(\mathbb R^d)\) is not a Hilbert space when \(d\ge2\). Distances between displacement geodesics reflect the interaction of their transport maps. This nonlinear geometry is precisely why ordinary convexity must later be replaced by displacement convexity.
 
+\begin{workedexample}[Intermediate variance along a displacement path]\label{worked-transfer}
+The increasing map \(T(x)=3x\) sends \(N(0,1)\) to \(N(0,9)\). At time one half the interpolated variable is \((X+3X)/2=2X\), of variance four. A half-and-half mixture would have variance five. The displacement path transports each realization.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">moving mass versus mixing it</p>

@@ -11,6 +11,9 @@ note_chapter: 26
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute an information projection under a mass constraint.
+{: .note-learning-goal}
+
 Information projections minimize a divergence over a model or constraint set. Their first-order conditions are geometric orthogonality conditions.
 
 ### I- and M-projections
@@ -123,7 +126,7 @@ M-projection equation the likelihood score equation. Failure of the empirical
 moment to lie in the interior of the mean space explains nonexistence of a
 finite MLE.
 
-### Alternating projections
+### Convergence of cyclic Bregman projections {#alternating-projections-1}
 
 \begin{theorem}[finite-dimensional Bregman alternation]\label{theorem-finite-dimensional-bregman-alternation}
 For closed affine sets with nonempty intersection,
@@ -136,6 +139,32 @@ Each step rescales one margin, satisfies an exact Pythagorean identity, and
 cannot increase the target divergence. For general convex sets, Dykstra
 corrections are needed; naive alternation need not recover the joint
 projection.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For reference \((0.2,0.3,0.5)\) and imposed third mass 0.2, minimizing candidate-to-reference KL preserves conditional proportions on the first two cells. Their new masses are \(0.32,0.48\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Verify by a derivative.
+
+\begin{hint}
+Write the first two masses as \(x,0.8-x\).
+\end{hint}
+
+\begin{solution}
+The derivative is \(\log(x/0.2)-\log((0.8-x)/0.3)\). Setting it to zero gives \(x=0.32\). The second derivative is positive.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, treatment of dually flat spaces, canonical divergences and the projection theorem.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

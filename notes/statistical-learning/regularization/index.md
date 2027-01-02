@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Quantify a ridge shrinkage factor.
+{: .note-learning-goal}
+
 Regularization restricts the effective size of the predictor chosen by empirical risk minimization. It can be written as a penalty, a constraint, or an algorithmic bias.
 
 ### Penalized empirical risk
@@ -224,6 +227,32 @@ Conditional on the training sample, the candidate functions are fixed. Hoeffding
 \end{proof}
 
 The independence clause is substantive: adapting the candidate grid after inspecting validation outcomes incurs an additional selection cost. Nested cross-validation separates performance assessment from tuning when the same finite dataset must serve both purposes.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Minimizing \((y-b)^2+3b^2\) gives \(b=y/4\) by differentiation. For \(y=8\) the fitted value is two.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Choose the penalty giving half the unpenalized fit for every \(y\).
+
+\begin{hint}
+Differentiate with coefficient \(\lambda\).
+\end{hint}
+
+\begin{solution}
+The fit is \(y/(1+\lambda)\). Setting the multiplier to one half gives \(\lambda=1\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hastie, Tibshirani and Friedman, *The Elements of Statistical Learning*, 2nd ed., Chapters 3, 5 and 12 on shrinkage, kernels and support vector machines.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 26
 ---
 {% capture lesson %}
 
+**Learning goal.** Check the source-channel rate inequality.
+{: .note-learning-goal}
+
 Separation theorems say that source representation and channel transmission can be optimized separately under the classical iid assumptions.
 
 ### Lossless separation
@@ -84,7 +87,7 @@ I(S^k;\widehat S^k)\le I(X^n;Y^n)\le nC.
 Divide by \(n\) to obtain \(\rho R(D)\le C\).
 \end{proof}
 
-### Lossless separation
+### Comparing source entropy with channel capacity {#lossless-separation-1}
 
 \begin{corollary}\label{corollary-lossless-separation}
 For lossless transmission,
@@ -139,6 +142,32 @@ exactly the separation limit for \(\kappa=1\). This exceptional equality reflect
 ### Joint source-channel error exponents
 
 Below the separation threshold, the best end-to-end excess-distortion exponent need not equal the minimum of independently optimized source and channel exponents. Joint codes can balance atypical source blocks against channel noise more efficiently. First-order separation and exponent-level separation are different theorems.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A source of entropy 1.2 bits per symbol and channel capacity 0.8 bits per use require more than 1.5 uses per symbol for a strict separation margin.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Are three uses for two symbols sufficient by the strict inequality?
+
+\begin{hint}
+Compare total budgets.
+\end{hint}
+
+\begin{solution}
+The two sides both equal 2.4 bits. Equality gives no strict slack, so this sufficient criterion alone cannot decide the boundary.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapters 7 and 10 on channel coding and rate distortion.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

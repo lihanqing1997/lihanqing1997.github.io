@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Choose a pivot.
+{: .note-learning-goal}
+
 Direct methods solve finite-dimensional linear systems by finite algebraic transformations. Their analysis is the model case for backward stability.
 
 ### Gaussian elimination
@@ -115,6 +118,32 @@ After factorization,
 For magnitude stability, sum logarithms of pivots. One should almost never form
 \(A^{-1}\) to solve a system: triangular solves are cheaper and have a direct
 backward-error interpretation.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A system with first column \((0.001,1)\) gives elimination multiplier 1000 without pivoting. Swapping rows gives multiplier 0.001.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Which choice controls this elimination step?
+
+\begin{hint}
+Inspect amplification of the pivot row.
+\end{hint}
+
+\begin{solution}
+The swapped row is multiplied by 0.001 instead of 1000, reducing amplification. Later steps still require their own checks.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Trefethen and Bau, *Numerical Linear Algebra*, Part IV on systems of equations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

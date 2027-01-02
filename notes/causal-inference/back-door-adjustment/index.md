@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Standardize over a back-door variable.
+{: .note-learning-goal}
+
 Back-door adjustment identifies a causal effect by blocking all noncausal paths entering treatment while leaving directed causal paths intact. The criterion formalizes confounder adjustment and also explains why adjusting for mediators or colliders can be harmful.
 
 ### The back-door criterion
@@ -116,6 +119,32 @@ Both functionals equal the same interventional distribution by the adjustment th
 ### Adjustment cannot repair structural nonidentification
 
 If every path-blocking set includes an unmeasured common cause, no observed adjustment formula exists. Parametric regression does not restore nonparametric identification; it extrapolates through model restrictions. Front-door structure, instruments, proxies, negative controls, sensitivity models, or new data may provide alternatives, but each invokes new assumptions.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With valid adjustment strata of masses 0.3 and 0.7 and treated means 2 and 6, the intervention mean is \(0.3(2)+0.7(6)=4.8\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Control means are 1 and 4. Compute the adjusted effect.
+
+\begin{hint}
+Use the same target weights.
+\end{hint}
+
+\begin{solution}
+The control mean is \(0.3+2.8=3.1\). The mean difference is \(4.8-3.1=1.7\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Pearl, *Causality*, 2nd ed., Chapter 3 on intervention, graphical criteria and identification.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Invert a testing bound.
+{: .note-learning-goal}
+
 Fano inequality converts small information into unavoidable error. It is one of the main converse tools connecting information theory with statistical lower bounds.
 
 ### Decoding error
@@ -184,6 +187,32 @@ Therefore any \(D\) with \(R_\pi(D)>I(V;X)\) is unattainable.
 \end{proposition}
 
 This form replaces a packing reduction by the exact information required to reproduce the parameter within average distortion \(D\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For 16 equiprobable labels and one bit of information, the crude Fano bound gives error at least \(1-(1+1)/4=1/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How many bits are necessary for error at most \(1/4\) under this bound?
+
+\begin{hint}
+Rearrange the inequality.
+\end{hint}
+
+\begin{solution}
+The lower bound must be at most \(1/4\), so \(I+1\ge3\). At least two bits are necessary by this bound.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 2 on entropy, divergence, mutual information and testing bounds.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

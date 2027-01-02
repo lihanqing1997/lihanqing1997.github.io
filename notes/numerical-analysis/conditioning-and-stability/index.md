@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate cancellation from conditioning.
+{: .note-learning-goal}
+
 Conditioning belongs to the mathematical problem; stability belongs to the algorithm. Numerical analysis is careful about keeping these two ideas separate.
 
 ### Absolute and relative condition numbers
@@ -130,6 +133,32 @@ so
 subordinate norms by rank-one perturbations aligned with the residual, giving
 the formula.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For small positive \(x\), \(\sqrt{1+x}-1=x/(\sqrt{1+x}+1)\) avoids subtracting close numbers.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the limiting relative condition number at zero from the right.
+
+\begin{hint}
+Use \(xf'(x)/f(x)\).
+\end{hint}
+
+\begin{solution}
+Rationalizing gives \((\sqrt{1+x}+1)/(2\sqrt{1+x})\), tending to one. The cancellation is algorithmic.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed., Chapters 1–3 and 7 on rounding, conditioning and perturbations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

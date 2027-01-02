@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Reweight a covariate-shifted risk.
+{: .note-learning-goal}
+
 Distribution shift separates training performance from deployment performance. The central problem is to compare risks under two laws, usually called source and target.
 
 ### Source and target risks
@@ -232,6 +235,32 @@ Construct two target laws with the same feature marginal and the same source law
 \end{proof}
 
 This indistinguishability argument is the right baseline for every adaptation theorem: each positive result must state the exact assumption that excludes the two-world construction.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Training masses \((0.8,0.2)\) and target masses \((0.5,0.5)\) require ratios \(0.625,2.5\). For conditional losses 0 and 1, reweighting gives \(0.2(2.5)=0.5\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What fails if training puts no mass on the second input?
+
+\begin{hint}
+Check target support.
+\end{hint}
+
+\begin{solution}
+The ratio at that input would divide by zero. No observed training loss there can identify its contribution without extra assumptions.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Sugiyama, Krauledat and Müller (2007), *Covariate Shift Adaptation by Importance Weighted Cross Validation*. Track the training and test distributions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

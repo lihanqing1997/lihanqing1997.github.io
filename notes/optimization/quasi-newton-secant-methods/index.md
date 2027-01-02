@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Check the secant curvature condition.
+{: .note-learning-goal}
+
 Quasi-Newton methods infer curvature from successive gradients. They retain
 Newton's linear-system form but update an approximate Hessian or inverse
 Hessian using only first-order information.
@@ -134,6 +137,32 @@ Storing \(H_k\) costs \(O(d^2)\). L-BFGS retains only the most recent
 two-loop recursion, costing \(O(md)\) memory and arithmetic. It is effective
 when gradients are available but Hessian-vector products or factorizations are
 too expensive.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A scalar step \(s=2\) and gradient change \(y=6\) yield secant curvature \(B=y/s=3\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can a positive definite \(B\) satisfy \(Bs=y\) if \(s^\top y<0\)?
+
+\begin{hint}
+Multiply by the step.
+\end{hint}
+
+\begin{solution}
+The equation would give \(s^\top Bs=s^\top y<0\), impossible for positive definite \(B\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Nocedal and Wright, *Numerical Optimization*, 2nd ed., Chapters 3–4, 6 and 10 on step control, curvature and least squares.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Calculate curvature conditioning.
+{: .note-learning-goal}
+
 First-order algorithms are governed by two curvature scales. Smoothness
 limits how rapidly the gradient can change; strong convexity prevents the
 objective from becoming too flat. Their ratio is the condition number that
@@ -152,6 +155,32 @@ An invertible change of variables \(x=Sz\) replaces the Hessian by
 \(S^\top Q S\). Preconditioning, Newton's method, natural gradients, and mirror
 descent can all be read as attempts to choose a geometry in which the effective
 condition number is smaller.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(x^2+9y^2\) the Hessian entries 2 and 18 give condition number nine.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Add \(4(x^2+y^2)\). Find the new condition number.
+
+\begin{hint}
+Shift both eigenvalues.
+\end{hint}
+
+\begin{solution}
+The entries become 10 and 26, so the ratio falls to 2.6.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Boyd and Vandenberghe, *Convex Optimization*, Chapters 2–4 on convex sets, functions and optimality.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

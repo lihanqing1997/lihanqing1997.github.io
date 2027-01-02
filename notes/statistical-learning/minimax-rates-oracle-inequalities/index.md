@@ -10,6 +10,9 @@ note_chapter: 23
 ---
 {% capture lesson %}
 
+**Learning goal.** Balance approximation and estimation error.
+{: .note-learning-goal}
+
 ### Sparse minimax rate
 
 \begin{theorem}\label{theorem-sparse-minimax-rate}
@@ -227,6 +230,32 @@ An adaptive procedure competes over many smoothness levels, sparsity values, or 
 ### Coordinates of a rate theorem
 
 A complete minimax claim records the parameter class, observation experiment, loss, normalization, asymptotic regime, upper-bound estimator, and lower-bound reduction. A displayed rate without these coordinates is not a theorem: \(s\log p/n\), for example, may denote prediction loss, coefficient loss under restricted eigenvalues, or merely a complexity penalty, and those statements require different assumptions.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For bound \(k^{-2}+k/n\), balancing gives \(k\asymp n^{1/3}\) and error order \(n^{-2/3}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does this establish a minimax rate?
+
+\begin{hint}
+Distinguish a bound for one estimator from a bound over all estimators.
+\end{hint}
+
+\begin{solution}
+It supplies an upper rate if the bound holds uniformly. A matching lower bound must rule out faster worst-case performance for every estimator before minimax optimality follows.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Tsybakov, *Introduction to Nonparametric Estimation*, Chapter 2 on minimax lower bounds.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

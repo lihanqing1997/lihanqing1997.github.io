@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Check stability beyond linearization.
+{: .note-learning-goal}
+
 Let \(x^*\) be an equilibrium of the autonomous system
 \(\dot x=f(x)\). Stability concerns all nearby trajectories; attraction concerns
 their long-time limits. These are logically distinct.
@@ -98,6 +101,32 @@ input-to-state stability asks for
 with \(\beta\) decaying in time. This separates decay of initial conditions
 from persistent forcing and is the nonlinear analogue of stable
 variation-of-constants bounds.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(x'=-x^3\), the linearization at zero vanishes. Yet \((x^2)'=-2x^4<0\) away from zero, yielding asymptotic stability.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Reverse the sign. Is zero stable?
+
+\begin{hint}
+Track a positive start.
+\end{hint}
+
+\begin{solution}
+Solving gives \(x(t)=x_0/\sqrt{1-2x_0^2t}\). Every positive start eventually leaves any fixed small neighborhood, so zero is unstable.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Perko, *Differential Equations and Dynamical Systems*, Chapters 2 and 4 on local behavior and bifurcations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

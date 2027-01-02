@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Test a prefix-code proposal.
+{: .note-learning-goal}
+
 Lossless coding begins with a purely combinatorial constraint: codeword lengths cannot be arbitrary if unique decoding is required.
 
 ### Prefix code
@@ -161,6 +164,32 @@ H_D(X)\le\frac1n\mathbb E\ell(X^n)
 \end{proposition}
 
 Integer code lengths impose less than one symbol of overhead per block, so their per-source-symbol cost vanishes as block length grows.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Lengths \(1,2,2\) have Kraft sum one. The words 0, 10 and 11 realize them.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can a fourth binary word of length four be added without changing the lengths?
+
+\begin{hint}
+Update the Kraft sum.
+\end{hint}
+
+\begin{solution}
+It becomes \(1+1/16>1\), violating the necessary inequality even for a redesigned prefix code.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 5 on data compression and the Kraft inequality.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

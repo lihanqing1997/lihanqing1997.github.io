@@ -11,6 +11,9 @@ note_chapter: 29
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare Euclidean and natural descent.
+{: .note-learning-goal}
+
 The natural gradient is the Riemannian gradient under the Fisher metric. It turns an ordinary differential into an intrinsic vector field, correcting for parameter scale and statistical curvature.
 
 ### Riemannian gradient
@@ -162,6 +165,32 @@ For stochastic gradients, estimates of Fisher or its block/diagonal
 approximations trade invariance for computation. The empirical outer product of
 sample gradients equals Fisher only under correct likelihood specification and
 the appropriate expectation.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For a Bernoulli parameter \(p=0.1\) the inverse information is 0.09. An ordinary derivative two becomes natural gradient 0.18.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+At \(p=0.5\) find the direction for the same derivative.
+
+\begin{hint}
+Use the new inverse metric.
+\end{hint}
+
+\begin{solution}
+Multiplication by \(0.5(1-0.5)=0.25\) gives 0.5. The difference reflects the metric at the new point.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari (1998), *Natural Gradient Works Efficiently in Learning*. Derive the update from the local metric.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

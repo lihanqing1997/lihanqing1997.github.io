@@ -11,6 +11,9 @@ note_chapter: 22
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare primal and dual midpoints.
+{: .note-learning-goal}
+
 Dually flat manifolds are the cleanest setting in information geometry: two dual affine coordinate systems, a Hessian metric, and a canonical divergence all fit together.
 
 ### Dual affine coordinates
@@ -144,6 +147,32 @@ holonomy; a convex potential may fail to be steep at its boundary; geodesics
 may leave the coordinate domain. “Dually flat” is therefore a statement about
 curvature, while global projection and optimization theorems also require
 convexity, closedness, and coercivity.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For potential \(F(x)=x\log x-x\) on the positive line, the dual coordinate is \(\log x\). Between 1 and 9 the primal midpoint is five and dual midpoint is three in primal coordinates.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+When do the two midpoint constructions agree?
+
+\begin{hint}
+Use arithmetic and geometric means.
+\end{hint}
+
+\begin{solution}
+Equality of \((a+b)/2\) and \(\sqrt{ab}\) is equivalent to \((\sqrt a-\sqrt b)^2=0\). The positive endpoints must coincide.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, treatment of dually flat spaces, canonical divergences and the projection theorem.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

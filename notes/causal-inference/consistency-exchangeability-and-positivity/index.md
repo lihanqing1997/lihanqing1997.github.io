@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Check overlap before adjustment.
+{: .note-learning-goal}
+
 Identification of causal effects from observational data rests on three logically distinct conditions: observed outcomes correspond to the specified intervention, treatment groups are exchangeable after adjustment, and every relevant covariate stratum contains the treatment alternatives being compared.
 
 ### Conditional exchangeability
@@ -133,6 +136,32 @@ When treatment has multiple versions, write \(Y(a,v)\). The coarse statement \(Y
 ### Diagnostics do not verify exchangeability
 
 Overlap plots and covariate balance diagnose the observed treatment mechanism. They can reveal practical positivity failure or failure of a weighting procedure to balance measured covariates. They cannot establish balance of unmeasured confounders. A defensible analysis states the measured adjustment set, the causal rationale for it, the target population on which positivity is plausible, and a sensitivity analysis for residual confounding.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Two strata have propensities 0.3 and one. Controls are never observed in the second stratum, so its control mean cannot be estimated directly.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can random assignment within the first stratum solve the second-stratum problem?
+
+\begin{hint}
+Identify the missing comparison.
+\end{hint}
+
+\begin{solution}
+No. Even perfect randomization in the first stratum leaves the second control distribution unrestricted unless an additional extrapolation assumption links them.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hernán and Robins, *Causal Inference: What If*, Chapters 1–3 on counterfactuals, randomized experiments and observational studies.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

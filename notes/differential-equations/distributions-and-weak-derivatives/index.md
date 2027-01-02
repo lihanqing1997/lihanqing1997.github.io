@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Track the jump contribution of a derivative.
+{: .note-learning-goal}
+
 Distributions enlarge functions so differentiation is always defined and
 limits can be differentiated without pointwise regularity. They are the natural
 language for weak PDE solutions, fundamental solutions, and singular sources.
@@ -135,6 +138,32 @@ A locally integrable function \(g\) is the weak derivative
 \(D^\alpha f\) if the distributional derivative of \(T_f\) is \(T_g\). Sobolev
 spaces require these weak derivatives to belong to \(L^p\), turning
 distribution theory into quantitative function-space regularity.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A step from 2 to 5 at zero is \(2+3H\). Its distributional derivative is \(3\delta_0\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the derivative of the indicator of \((a,b)\).
+
+\begin{hint}
+Test against a smooth compactly supported function.
+\end{hint}
+
+\begin{solution}
+Integration gives \(-\int_a^b\phi'=\phi(a)-\phi(b)\). The derivative is \(\delta_a-\delta_b\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Evans, *Partial Differential Equations*, 2nd ed., Chapter 5 on weak derivatives, Sobolev spaces and traces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

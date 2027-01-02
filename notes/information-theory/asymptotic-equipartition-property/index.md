@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Read typical-set scales.
+{: .note-learning-goal}
+
 The asymptotic equipartition property is the bridge from single-letter entropy to high-dimensional geometry. It says that most long samples have nearly the same probability.
 
 ### Typical set
@@ -165,6 +168,32 @@ The Shannon-McMillan-Breiman theorem extends the AEP to stationary ergodic finit
 \quad\text{almost surely},
 \]
 where \(\overline H\) is the entropy rate. Without ergodicity, the limit can be a random component-specific entropy rate rather than a constant.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+At entropy two bits per letter, a length-ten sequence with exactly typical information has probability \(2^{-20}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Bound probabilities within 0.1 bit per letter of that value.
+
+\begin{hint}
+Multiply the information tolerance by ten.
+\end{hint}
+
+\begin{solution}
+Total information lies between 19 and 21 bits. Exponentiation reverses the endpoints, giving probabilities from \(2^{-21}\) to \(2^{-19}\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 3 on typical sets.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

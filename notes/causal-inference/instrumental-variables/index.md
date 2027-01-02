@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a Wald ratio and inspect relevance.
+{: .note-learning-goal}
+
 Instrumental variables identify causal effects when treatment is confounded but an observed variable shifts treatment through a restricted pathway. Different assumptions identify different objects: a structural coefficient, an average derivative, or a local average treatment effect.
 
 ### Core instrument conditions
@@ -160,6 +163,32 @@ Even a small direct effect \(\delta\) is magnified by a weak first stage. This a
 ### Instrumental inequalities
 
 For discrete variables, valid IV models imply observable inequality constraints. Violations can falsify the model, but satisfaction does not establish independence or exclusion. Partial-identification methods bound effects under weakened monotonicity, exclusion, or treatment-effect assumptions rather than forcing point identification.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+An outcome difference 0.6 and treatment probability difference 0.2 give ratio three. A complier interpretation also requires valid instrument assumptions.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if the treatment difference falls to 0.02 while the numerator stays fixed?
+
+\begin{hint}
+Compare denominator sensitivity.
+\end{hint}
+
+\begin{solution}
+The ratio increases to 30. A numerator error of 0.01 now changes the ratio by 0.5, versus 0.05 originally.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Angrist, Imbens and Rubin (1996), *Identification of Causal Effects Using Instrumental Variables*. Distinguish assignment effects from complier effects.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

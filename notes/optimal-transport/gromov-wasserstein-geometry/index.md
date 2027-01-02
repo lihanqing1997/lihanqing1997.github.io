@@ -356,6 +356,10 @@ Consistency does not by itself give a dimension-free rate, an identifiable point
 
 Gromov--Hausdorff distance controls the largest distortion of a correspondence; Gromov--Wasserstein distance controls an \(L^p\) average distortion weighted by probability. The former is sensitive to every point, while the latter may ignore sets of very small mass. This distinction explains both the statistical robustness and the possible geometric blindness of the measure-weighted formulation.
 
+\begin{workedexample}[Matched two-point metric spaces]\label{worked-transfer}
+Two equally weighted points have distance two in one space and three in the other. Under a bijective coupling, two independent matched pairs select distinct labels with probability one half. The unhalved squared discrepancy is then \((3-2)^2\) and otherwise zero. The average is one half, independent of how the two points are named.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">intrinsic structure and symmetry</p>

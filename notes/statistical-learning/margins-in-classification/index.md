@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare functional and geometric margins.
+{: .note-learning-goal}
+
 Margin theory explains why classification can generalize well even when the classifier class is large: confident correct predictions are less sensitive to small perturbations.
 
 ### Functional and geometric margins
@@ -223,6 +226,32 @@ Hölder's inequality gives
 \end{proof}
 
 This identity connects robust classification to norm regularization: the perturbation geometry chooses the dual norm appearing in the robust margin.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A correctly signed score of six with weight norm three gives geometric margin two. Doubling the score and weights leaves the margin unchanged.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does changing only the intercept preserve every margin?
+
+\begin{hint}
+Track the signed score.
+\end{hint}
+
+\begin{solution}
+An intercept shift \(c\) changes a margin by \(yc/\|w\|\). Opposite labels experience opposite changes, so invariance generally fails.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bartlett, Jordan and McAuliffe (2006), *Convexity, Classification, and Risk Bounds*. Check the conditional minimizer before comparing risks.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

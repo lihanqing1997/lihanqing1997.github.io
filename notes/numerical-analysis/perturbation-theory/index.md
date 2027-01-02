@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute an eigenvalue perturbation.
+{: .note-learning-goal}
+
 Perturbation theory turns sensitivity into inequalities. It is the language behind condition numbers for roots, linear systems, eigenvalues, and least squares.
 
 ### First-order perturbation expansion
@@ -45,7 +48,7 @@ Perturbation bounds are usually obtained by linearizing the defining equation, s
 
 <!-- rigorous-expansion-2026 -->
 
-### Linear systems
+### Forward error with perturbations in both data terms {#linear-systems-1}
 
 \begin{theorem}\label{theorem-linear-systems}
 Let
@@ -77,7 +80,7 @@ The Neumann-series bound
 and \(\|b\|\le\|A\|\|x\|\) yield the result.
 \end{proof}
 
-### Simple eigenvalues
+### Left and right eigenvectors in the first variation {#simple-eigenvalues-1}
 
 \begin{theorem}[first-order eigenvalue perturbation]\label{theorem-first-order-eigenvalue-perturbation}
 Let \(Ax=\lambda x\) and
@@ -140,6 +143,32 @@ For full-column-rank \(A\), \(x=A^\dagger b\). Perturbations parallel to
 also rotates the column space. When the residual is large, the sensitivity can
 scale like \(\kappa(A)^2\). This is why normal equations, which explicitly
 square the condition number, are risky for ill-conditioned problems.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\operatorname{diag}(1,3)+t\operatorname{diag}(2,-1)\) the eigenvalues near zero are \(1+2t\) and \(3-t\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Where does the simple-eigenvalue description first encounter a tie?
+
+\begin{hint}
+Equate the two branches.
+\end{hint}
+
+\begin{solution}
+Solving \(1+2t=3-t\) gives \(t=2/3\). The ordered eigenvalues exchange branches there.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed., Chapters 1–3 and 7 on rounding, conditioning and perturbations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

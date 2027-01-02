@@ -263,6 +263,10 @@ This is the nonlinear analogue of matrix polar decomposition: a rearrangement pr
 If \(\mu=\delta_0\) and \(\nu=\tfrac12(\delta_{-1}+\delta_1)\), the optimal plan cannot be induced by a map. More subtly, a source supported on a lower-dimensional surface may meet a multivalued part of \(\partial u\) on a set of positive \(\mu\)-mass. Absolute continuity removes this ambiguity because convex functions are differentiable Lebesgue-almost everywhere.
 \end{example}
 
+\begin{workedexample}[An anisotropic gradient map]\label{worked-transfer}
+The potential \(\phi(x)=x_1^2+x_2^2/2\) has positive Hessian \(\operatorname{diag}(2,1)\). Its gradient sends a standard bivariate normal to a centered normal with covariance \(\operatorname{diag}(4,1)\). The source has a density, so this convex gradient is optimal for squared cost. Only the first coordinate moves and its mean squared displacement is \(EX_1^2=1\).
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">convex gradients and gaussian maps</p>

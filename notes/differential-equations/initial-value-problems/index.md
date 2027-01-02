@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Check uniqueness at a non-Lipschitz initial value.
+{: .note-learning-goal}
+
 An initial-value problem asks for a curve
 \(x:I\to\mathbb R^d\) satisfying
 \[
@@ -139,6 +142,32 @@ Z(t_0)=\partial_\theta x_0.
 \]
 This variational equation underlies identifiability, adjoint methods, and
 gradient-based parameter estimation.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(y'=2\sqrt{|y|}\) and \(y(0)=0\), both zero and \(t^2\) solve the equation for \(t\ge0\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Construct a solution that waits until time two.
+
+\begin{hint}
+Shift the departing branch.
+\end{hint}
+
+\begin{solution}
+Take zero through time two and \((t-2)^2\) thereafter. Both one-sided derivatives vanish at the join and the equation holds on each piece.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Teschl, *Ordinary Differential Equations and Dynamical Systems*, Chapter 2 on initial values, comparison and continuation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

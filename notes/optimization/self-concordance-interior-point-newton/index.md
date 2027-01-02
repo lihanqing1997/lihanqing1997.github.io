@@ -11,6 +11,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Use a barrier to approach a boundary.
+{: .note-learning-goal}
+
 Ordinary Lipschitz-Hessian analysis uses a fixed Euclidean scale and is not
 well adapted to logarithmic barriers, whose curvature diverges near the
 boundary. Self-concordance controls the third derivative relative to the local
@@ -167,6 +170,32 @@ Newton iterations. For the standard logarithmic barrier of \(m\) scalar
 inequalities, \(\nu\) is of order \(m\). The Hessian metric becomes singular at
 the boundary, so the local unit ball remains inside the feasible domain and
 guides iterates through its interior.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(x-\mu\log x\) on \(x>0\) with \(\mu>0\), stationarity gives \(x=\mu\) and positive curvature.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace \(x\) in the linear term by \(3x\).
+
+\begin{hint}
+Set the derivative to zero.
+\end{hint}
+
+\begin{solution}
+The derivative is \(3-\mu/x\) and vanishes at \(\mu/3\). Strict convexity gives the minimum.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Boyd and Vandenberghe, *Convex Optimization*, Chapters 9 and 11 on Newton steps and barrier methods.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

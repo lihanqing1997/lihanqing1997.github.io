@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate a point from a half-space.
+{: .note-learning-goal}
+
 Convexity is geometry closed under averaging. Its decisive consequence is
 that nearest points, supporting hyperplanes, and dual certificates can be
 obtained from one elementary inequality in the Euclidean inner product.
@@ -138,6 +141,32 @@ Meanwhile
 Separation is the geometric origin of Lagrange multipliers, dual variables,
 and impossibility certificates. Later, normal cones package all supporting
 directions at a feasible point into one set-valued object.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The point \((2,1)\) lies outside \(x+y\le1\). The line \(x+y=2\) strictly separates them.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the nearest feasible point.
+
+\begin{hint}
+Move along the normal.
+\end{hint}
+
+\begin{solution}
+Subtract \((1,1)\) to reach \((1,0)\). Every feasible displacement has normal component at least \(\sqrt2\), attained there.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Boyd and Vandenberghe, *Convex Optimization*, Chapters 2–4 on convex sets, functions and optimality.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

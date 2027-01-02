@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Apply a maximum principle to a difference.
+{: .note-learning-goal}
+
 Maximum principles convert the sign of an elliptic or parabolic operator
 into global control from boundary data. They imply uniqueness, comparison, and
 positivity without an explicit solution formula.
@@ -100,6 +103,32 @@ boundary
 \]
 The terminal time slice is not prescribed: time orientation makes the initial
 boundary the relevant one.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Two harmonic functions with identical boundary data on a bounded domain have harmonic difference with boundary zero. Applying the maximum principle to both signs gives uniqueness for continuous boundary extensions.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Bound the interior discrepancy if boundary error is at most \(\epsilon\).
+
+\begin{hint}
+Bound both signs again.
+\end{hint}
+
+\begin{solution}
+Both the difference and its negative are at most \(\epsilon\) on the boundary, hence throughout the domain. The absolute error has the same bound.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Evans, *Partial Differential Equations*, 2nd ed., Chapters 2 and 6 on elliptic equations and maximum principles.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

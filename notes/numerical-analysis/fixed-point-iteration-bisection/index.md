@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Budget bisection steps.
+{: .note-learning-goal}
+
 Nonlinear equation solving begins with two basic paradigms: topological bracketing and contraction-based iteration.
 
 ### Root-finding problem
@@ -114,6 +117,32 @@ Brent-type methods maintain a bracket while attempting secant or inverse-
 quadratic steps. A proposed fast step is accepted only when it stays safely
 inside the bracket and gives sufficient progress; otherwise bisection is used.
 This combines global certification with superlinear local speed.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Starting with width eight, ten halvings leave width \(8/1024=1/128\). The midpoint error is at most \(1/256\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How many halvings ensure midpoint error at most 0.001?
+
+\begin{hint}
+Bound half the final width.
+\end{hint}
+
+\begin{solution}
+Require \(4/2^k\le0.001\), or \(2^k\ge4000\). Twelve steps suffice and eleven do not guarantee it.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Sauer, *Numerical Analysis*, Chapter 1 on solving equations and convergence of iterations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

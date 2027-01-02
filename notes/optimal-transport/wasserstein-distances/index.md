@@ -317,6 +317,10 @@ W_\infty(\mu,\nu)=\inf_{\pi\in\Pi(\mu,\nu)}
 \]
 It minimizes the largest displacement rather than an average displacement. It is the limit of \(W_p\) as \(p\to\infty\) under suitable boundedness assumptions, but its topology and geodesics can be more rigid.
 
+\begin{workedexample}[How the exponent changes the distance]\label{worked-transfer}
+Let \(\mu=\delta_0\) and \(\nu=0.99\delta_0+0.01\delta_{10}\). The coupling is forced. Mean distance is \(0.01(10)=0.1\) while mean squared distance is \(0.01(100)=1\). Thus \(W_1=0.1\) and \(W_2=1\). The long move matters more at the higher power.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">tails and topology</p>

@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Reveal dependence by conditioning.
+{: .note-learning-goal}
+
 Mutual information measures dependence by comparing the joint law with the product of its marginals. Conditional mutual information is the corresponding obstruction to conditional independence.
 
 ### Mutual information
@@ -107,7 +110,7 @@ Equality holds exactly when
 Apply the mutual-information identity conditionally at each \(Z=z\) and average. Nonnegativity and equality follow from conditional KL divergence.
 \end{proof}
 
-### Chain rules
+### Information from successive observations {#chain-rules-1}
 
 \begin{theorem}\label{theorem-chain-rules}
 \[
@@ -201,6 +204,32 @@ I(X;Y)=\frac12\log
 \]
 This follows by inserting Gaussian differential entropies; unlike correlation, mutual information detects arbitrary dependence outside the Gaussian family.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Independent fair bits \(X,Y\) have zero mutual information. Given their parity, either bit determines the other, so conditional mutual information is one bit.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the information between \(X\) and parity alone.
+
+\begin{hint}
+Condition on either value of \(X\).
+\end{hint}
+
+\begin{solution}
+The other bit remains fair, making parity fair for both values of \(X\). Thus they are independent and information is zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 2 on entropy, divergence, mutual information and testing bounds.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare prediction with support identification.
+{: .note-learning-goal}
+
 High-dimensional learning is possible when the target has low effective complexity, such as sparsity, even if the ambient dimension exceeds the sample size.
 
 ### Sparse linear model
@@ -239,6 +242,32 @@ Substitute
 \end{proof}
 
 Support recovery conditions are treated separately on the page about <a href="{{ '/notes/statistical-learning/compatibility-irrepresentability-support-recovery/' | relative_url }}">compatibility and irrepresentability</a>; minimax optimality appears on the final page.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If \(x_1=x_2\), the coefficient pairs \((1,0)\) and \((0,1)\) give identical predictions and equal absolute penalties. No fitted-value comparison can distinguish them.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the penalty on the whole segment joining them.
+
+\begin{hint}
+Parameterize by \(t\in[0,1]\).
+\end{hint}
+
+\begin{solution}
+The vector \((t,1-t)\) has absolute norm \(t+1-t=1\). Its fit is always \(x_1\), so the penalized objective is constant there.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hastie, Tibshirani and Friedman, *The Elements of Statistical Learning*, 2nd ed., Chapters 3, 5 and 12 on shrinkage, kernels and support vector machines.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct a feasible simplex direction.
+{: .note-learning-goal}
+
 The probability simplex is the simplest full statistical manifold. Many information-geometric formulas become explicit there and reveal the meaning of Fisher geometry.
 
 ### Interior simplex
@@ -123,6 +126,32 @@ to a face remains finite. Thus the metric completion is the closed spherical
 orthant. Exponential coordinates send the boundary to infinity, explaining why
 an exponential-family maximum-likelihood estimate may fail to exist as a finite
 natural parameter even when a limiting distribution exists.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+At probabilities \((0.2,0.3,0.5)\), direction \((1,-1,0)\) preserves total mass. Positive steps remain inside until 0.3.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the entire interval of steps preserving strict positivity.
+
+\begin{hint}
+Check each altered mass.
+\end{hint}
+
+\begin{solution}
+Require \(0.2+t>0\) and \(0.3-t>0\), giving \(-0.2<t<0.3\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, Chapters 1–2 on statistical models, Fisher information and invariance.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

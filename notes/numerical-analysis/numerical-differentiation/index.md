@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Balance difference error and rounding.
+{: .note-learning-goal}
+
 Numerical differentiation is delicate because differentiation amplifies high-frequency error and rounding noise.
 
 ### Finite differences
@@ -140,6 +143,32 @@ comparable to one function evaluation for scalar output, but stores or
 recomputes intermediates. It gives derivatives of the implemented algorithm,
 which may differ from derivatives of an ideal mathematical problem at
 nondifferentiable branches or unconverged iterative solvers.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For error model \(h+u/h\) with \(u>0\), differentiation gives minimizer \(\sqrt u\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Use the centered model \(h^2+u/h\).
+
+\begin{hint}
+Differentiate for \(h>0\).
+\end{hint}
+
+\begin{solution}
+The derivative has sign of \(2h^3-u\). Thus \((u/2)^{1/3}\) minimizes the bound.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Atkinson, *An Introduction to Numerical Analysis*, 2nd ed., sections on piecewise interpolation, differentiation and quadrature.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

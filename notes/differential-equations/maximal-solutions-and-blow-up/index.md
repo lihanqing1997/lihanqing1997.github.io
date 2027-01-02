@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Locate a finite blow-up time.
+{: .note-learning-goal}
+
 A local solution can be extended as long as its graph remains inside a
 region where the vector field is regular. A maximal solution records the
 largest interval on which this continuation is possible.
@@ -118,6 +121,32 @@ Failure of continuation need not mean norm blow-up if the vector field's
 domain has a boundary. For \(\dot x=1\) on \(D=(0,1)\), the solution exits at
 \(x=1\) in finite time while remaining bounded. The correct criterion is
 compact escape from \(D\), not divergence in a chosen coordinate.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Solving \(y'=y^2\) from \(y(0)=2\) gives \(y=2/(1-2t)\), which diverges at \(1/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What happens for initial value \(-2\)?
+
+\begin{hint}
+Separate variables again.
+\end{hint}
+
+\begin{solution}
+The solution is \(-2/(1+2t)\). Its singular time is in the past. It exists for every positive time and approaches zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Teschl, *Ordinary Differential Equations and Dynamical Systems*, Chapter 2 on initial values, comparison and continuation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

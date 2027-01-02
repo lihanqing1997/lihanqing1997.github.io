@@ -105,20 +105,20 @@ Main sections 4 · Labeled worked examples 1 · Exercises 5.
 
 ## [sampling-models](../../notes/reinforcement-learning/sampling-models/index.md) · chapter
 
-Editorial checks — review application or example in prose, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 6.
+Main sections 4 · Labeled worked examples 1 · Exercises 6.
 
 - [proposition L58](../../notes/reinforcement-learning/sampling-models/index.md#L58)
 - [proof L62](../../notes/reinforcement-learning/sampling-models/index.md#L62)
 - [theorem L66](../../notes/reinforcement-learning/sampling-models/index.md#L66)
 - [proof L70](../../notes/reinforcement-learning/sampling-models/index.md#L70)
-- [solution L94](../../notes/reinforcement-learning/sampling-models/index.md#L94)
-- [solution L106](../../notes/reinforcement-learning/sampling-models/index.md#L106) — compact
-- [solution L118](../../notes/reinforcement-learning/sampling-models/index.md#L118)
-- [solution L130](../../notes/reinforcement-learning/sampling-models/index.md#L130)
-- [solution L142](../../notes/reinforcement-learning/sampling-models/index.md#L142)
-- [solution L154](../../notes/reinforcement-learning/sampling-models/index.md#L154) — compact
+- [solution L98](../../notes/reinforcement-learning/sampling-models/index.md#L98)
+- [solution L110](../../notes/reinforcement-learning/sampling-models/index.md#L110) — compact
+- [solution L122](../../notes/reinforcement-learning/sampling-models/index.md#L122)
+- [solution L134](../../notes/reinforcement-learning/sampling-models/index.md#L134)
+- [solution L146](../../notes/reinforcement-learning/sampling-models/index.md#L146)
+- [solution L158](../../notes/reinforcement-learning/sampling-models/index.md#L158) — compact
 
 ## [model-based-reinforcement-learning](../../notes/reinforcement-learning/model-based-reinforcement-learning/index.md) · chapter
 
@@ -278,33 +278,33 @@ Main sections 4 · Labeled worked examples 1 · Exercises 5.
 
 ## [linear-mdps](../../notes/reinforcement-learning/linear-mdps/index.md) · chapter
 
-Editorial checks — review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 4.
+Main sections 4 · Labeled worked examples 1 · Exercises 4.
 
 - [proposition L38](../../notes/reinforcement-learning/linear-mdps/index.md#L38)
 - [proof L42](../../notes/reinforcement-learning/linear-mdps/index.md#L42)
 - [theorem L55](../../notes/reinforcement-learning/linear-mdps/index.md#L55)
 - [proof L59](../../notes/reinforcement-learning/linear-mdps/index.md#L59)
-- [solution L83](../../notes/reinforcement-learning/linear-mdps/index.md#L83)
-- [solution L95](../../notes/reinforcement-learning/linear-mdps/index.md#L95) — compact
-- [solution L107](../../notes/reinforcement-learning/linear-mdps/index.md#L107)
-- [solution L119](../../notes/reinforcement-learning/linear-mdps/index.md#L119)
+- [solution L87](../../notes/reinforcement-learning/linear-mdps/index.md#L87)
+- [solution L99](../../notes/reinforcement-learning/linear-mdps/index.md#L99) — compact
+- [solution L111](../../notes/reinforcement-learning/linear-mdps/index.md#L111)
+- [solution L123](../../notes/reinforcement-learning/linear-mdps/index.md#L123)
 
 ## [general-function-approximation](../../notes/reinforcement-learning/general-function-approximation/index.md) · chapter
 
-Editorial checks — review application or example in prose, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 4.
+Main sections 4 · Labeled worked examples 1 · Exercises 4.
 
 - [lemma L38](../../notes/reinforcement-learning/general-function-approximation/index.md#L38)
 - [proof L42](../../notes/reinforcement-learning/general-function-approximation/index.md#L42)
 - [theorem L64](../../notes/reinforcement-learning/general-function-approximation/index.md#L64)
 - [proof L68](../../notes/reinforcement-learning/general-function-approximation/index.md#L68)
-- [solution L86](../../notes/reinforcement-learning/general-function-approximation/index.md#L86)
-- [solution L98](../../notes/reinforcement-learning/general-function-approximation/index.md#L98) — compact
-- [solution L110](../../notes/reinforcement-learning/general-function-approximation/index.md#L110)
-- [solution L122](../../notes/reinforcement-learning/general-function-approximation/index.md#L122)
+- [solution L90](../../notes/reinforcement-learning/general-function-approximation/index.md#L90)
+- [solution L102](../../notes/reinforcement-learning/general-function-approximation/index.md#L102) — compact
+- [solution L114](../../notes/reinforcement-learning/general-function-approximation/index.md#L114)
+- [solution L126](../../notes/reinforcement-learning/general-function-approximation/index.md#L126)
 
 ## [policy-gradient-theorem](../../notes/reinforcement-learning/policy-gradient-theorem/index.md) · chapter
 
@@ -346,18 +346,18 @@ Main sections 5 · Labeled worked examples 1 · Exercises 8.
 
 ## [policy-gradient-convergence](../../notes/reinforcement-learning/policy-gradient-convergence/index.md) · chapter
 
-Editorial checks — review application or example in prose, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 4.
+Main sections 4 · Labeled worked examples 1 · Exercises 4.
 
 - [proposition L34](../../notes/reinforcement-learning/policy-gradient-convergence/index.md#L34)
 - [proof L38](../../notes/reinforcement-learning/policy-gradient-convergence/index.md#L38)
 - [theorem L52](../../notes/reinforcement-learning/policy-gradient-convergence/index.md#L52)
 - [proof L56](../../notes/reinforcement-learning/policy-gradient-convergence/index.md#L56)
-- [solution L76](../../notes/reinforcement-learning/policy-gradient-convergence/index.md#L76)
-- [solution L88](../../notes/reinforcement-learning/policy-gradient-convergence/index.md#L88)
-- [solution L100](../../notes/reinforcement-learning/policy-gradient-convergence/index.md#L100)
-- [solution L112](../../notes/reinforcement-learning/policy-gradient-convergence/index.md#L112)
+- [solution L80](../../notes/reinforcement-learning/policy-gradient-convergence/index.md#L80)
+- [solution L92](../../notes/reinforcement-learning/policy-gradient-convergence/index.md#L92)
+- [solution L104](../../notes/reinforcement-learning/policy-gradient-convergence/index.md#L104)
+- [solution L116](../../notes/reinforcement-learning/policy-gradient-convergence/index.md#L116)
 
 ## [trust-regions-and-ppo](../../notes/reinforcement-learning/trust-regions-and-ppo/index.md) · chapter
 
@@ -384,74 +384,74 @@ Main sections 5 · Labeled worked examples 1 · Exercises 9.
 
 ## [deep-q-networks](../../notes/reinforcement-learning/deep-q-networks/index.md) · chapter
 
-Editorial checks — review application or example in prose, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 12.
+Main sections 5 · Labeled worked examples 1 · Exercises 12.
 
 - [proposition L108](../../notes/reinforcement-learning/deep-q-networks/index.md#L108)
 - [proof L112](../../notes/reinforcement-learning/deep-q-networks/index.md#L112) — shortcut (“immediate”)
-- [solution L162](../../notes/reinforcement-learning/deep-q-networks/index.md#L162)
-- [solution L174](../../notes/reinforcement-learning/deep-q-networks/index.md#L174) — compact
-- [solution L186](../../notes/reinforcement-learning/deep-q-networks/index.md#L186) — compact
-- [solution L198](../../notes/reinforcement-learning/deep-q-networks/index.md#L198)
-- [solution L210](../../notes/reinforcement-learning/deep-q-networks/index.md#L210)
-- [solution L222](../../notes/reinforcement-learning/deep-q-networks/index.md#L222) — compact
-- [solution L234](../../notes/reinforcement-learning/deep-q-networks/index.md#L234)
-- [solution L246](../../notes/reinforcement-learning/deep-q-networks/index.md#L246)
-- [solution L258](../../notes/reinforcement-learning/deep-q-networks/index.md#L258) — compact
-- [solution L270](../../notes/reinforcement-learning/deep-q-networks/index.md#L270) — compact
-- [solution L282](../../notes/reinforcement-learning/deep-q-networks/index.md#L282) — compact
-- [solution L294](../../notes/reinforcement-learning/deep-q-networks/index.md#L294)
+- [solution L166](../../notes/reinforcement-learning/deep-q-networks/index.md#L166)
+- [solution L178](../../notes/reinforcement-learning/deep-q-networks/index.md#L178) — compact
+- [solution L190](../../notes/reinforcement-learning/deep-q-networks/index.md#L190) — compact
+- [solution L202](../../notes/reinforcement-learning/deep-q-networks/index.md#L202)
+- [solution L214](../../notes/reinforcement-learning/deep-q-networks/index.md#L214)
+- [solution L226](../../notes/reinforcement-learning/deep-q-networks/index.md#L226) — compact
+- [solution L238](../../notes/reinforcement-learning/deep-q-networks/index.md#L238)
+- [solution L250](../../notes/reinforcement-learning/deep-q-networks/index.md#L250)
+- [solution L262](../../notes/reinforcement-learning/deep-q-networks/index.md#L262) — compact
+- [solution L274](../../notes/reinforcement-learning/deep-q-networks/index.md#L274) — compact
+- [solution L286](../../notes/reinforcement-learning/deep-q-networks/index.md#L286) — compact
+- [solution L298](../../notes/reinforcement-learning/deep-q-networks/index.md#L298)
 
 ## [imitation-learning](../../notes/reinforcement-learning/imitation-learning/index.md) · chapter
 
-Editorial checks — review application or example in prose, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 7.
+Main sections 5 · Labeled worked examples 1 · Exercises 7.
 
 - [proposition L70](../../notes/reinforcement-learning/imitation-learning/index.md#L70)
 - [proof L74](../../notes/reinforcement-learning/imitation-learning/index.md#L74)
 - [proposition L104](../../notes/reinforcement-learning/imitation-learning/index.md#L104)
 - [proof L108](../../notes/reinforcement-learning/imitation-learning/index.md#L108)
-- [solution L124](../../notes/reinforcement-learning/imitation-learning/index.md#L124)
-- [solution L136](../../notes/reinforcement-learning/imitation-learning/index.md#L136) — compact
-- [solution L148](../../notes/reinforcement-learning/imitation-learning/index.md#L148)
-- [solution L160](../../notes/reinforcement-learning/imitation-learning/index.md#L160) — compact
-- [solution L172](../../notes/reinforcement-learning/imitation-learning/index.md#L172)
-- [solution L184](../../notes/reinforcement-learning/imitation-learning/index.md#L184)
-- [solution L196](../../notes/reinforcement-learning/imitation-learning/index.md#L196) — compact
+- [solution L128](../../notes/reinforcement-learning/imitation-learning/index.md#L128)
+- [solution L140](../../notes/reinforcement-learning/imitation-learning/index.md#L140) — compact
+- [solution L152](../../notes/reinforcement-learning/imitation-learning/index.md#L152)
+- [solution L164](../../notes/reinforcement-learning/imitation-learning/index.md#L164) — compact
+- [solution L176](../../notes/reinforcement-learning/imitation-learning/index.md#L176)
+- [solution L188](../../notes/reinforcement-learning/imitation-learning/index.md#L188)
+- [solution L200](../../notes/reinforcement-learning/imitation-learning/index.md#L200) — compact
 
 ## [rlhf](../../notes/reinforcement-learning/rlhf/index.md) · chapter
 
-Editorial checks — review application or example in prose, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 8.
+Main sections 6 · Labeled worked examples 1 · Exercises 8.
 
 - [proposition L62](../../notes/reinforcement-learning/rlhf/index.md#L62)
 - [proof L66](../../notes/reinforcement-learning/rlhf/index.md#L66)
 - [proposition L130](../../notes/reinforcement-learning/rlhf/index.md#L130)
 - [proof L134](../../notes/reinforcement-learning/rlhf/index.md#L134)
-- [solution L154](../../notes/reinforcement-learning/rlhf/index.md#L154)
-- [solution L166](../../notes/reinforcement-learning/rlhf/index.md#L166)
-- [solution L178](../../notes/reinforcement-learning/rlhf/index.md#L178)
-- [solution L190](../../notes/reinforcement-learning/rlhf/index.md#L190)
-- [solution L202](../../notes/reinforcement-learning/rlhf/index.md#L202) — compact
-- [solution L214](../../notes/reinforcement-learning/rlhf/index.md#L214) — compact
-- [solution L226](../../notes/reinforcement-learning/rlhf/index.md#L226)
-- [solution L238](../../notes/reinforcement-learning/rlhf/index.md#L238)
+- [solution L158](../../notes/reinforcement-learning/rlhf/index.md#L158)
+- [solution L170](../../notes/reinforcement-learning/rlhf/index.md#L170)
+- [solution L182](../../notes/reinforcement-learning/rlhf/index.md#L182)
+- [solution L194](../../notes/reinforcement-learning/rlhf/index.md#L194)
+- [solution L206](../../notes/reinforcement-learning/rlhf/index.md#L206) — compact
+- [solution L218](../../notes/reinforcement-learning/rlhf/index.md#L218) — compact
+- [solution L230](../../notes/reinforcement-learning/rlhf/index.md#L230)
+- [solution L242](../../notes/reinforcement-learning/rlhf/index.md#L242)
 
 ## [monte-carlo-tree-search](../../notes/reinforcement-learning/monte-carlo-tree-search/index.md) · topic
 
-Editorial checks — review application or example in prose, review worked example
+Editorial checks — none triggered
 
-Main sections 3 · Labeled worked examples 0 · Exercises 4.
+Main sections 3 · Labeled worked examples 1 · Exercises 4.
 
 - [proposition L78](../../notes/reinforcement-learning/monte-carlo-tree-search/index.md#L78)
 - [proof L82](../../notes/reinforcement-learning/monte-carlo-tree-search/index.md#L82)
-- [solution L96](../../notes/reinforcement-learning/monte-carlo-tree-search/index.md#L96) — compact
-- [solution L108](../../notes/reinforcement-learning/monte-carlo-tree-search/index.md#L108) — compact
-- [solution L120](../../notes/reinforcement-learning/monte-carlo-tree-search/index.md#L120) — compact
-- [solution L132](../../notes/reinforcement-learning/monte-carlo-tree-search/index.md#L132)
+- [solution L100](../../notes/reinforcement-learning/monte-carlo-tree-search/index.md#L100) — compact
+- [solution L112](../../notes/reinforcement-learning/monte-carlo-tree-search/index.md#L112) — compact
+- [solution L124](../../notes/reinforcement-learning/monte-carlo-tree-search/index.md#L124) — compact
+- [solution L136](../../notes/reinforcement-learning/monte-carlo-tree-search/index.md#L136)
 
 ## [partially-observable-problems](../../notes/reinforcement-learning/partially-observable-problems/index.md) · topic
 
@@ -532,9 +532,9 @@ Main sections 3 · Labeled worked examples 1 · Exercises 4.
 
 ## [concentration-inequalities](../../notes/reinforcement-learning/concentration-inequalities/index.md) · appendix
 
-Editorial checks — review application or example in prose, review worked example
+Editorial checks — none triggered
 
-Main sections 3 · Labeled worked examples 0 · Exercises 2.
+Main sections 3 · Labeled worked examples 1 · Exercises 2.
 
 - [lemma L34](../../notes/reinforcement-learning/concentration-inequalities/index.md#L34)
 - [proof L38](../../notes/reinforcement-learning/concentration-inequalities/index.md#L38)
@@ -544,60 +544,60 @@ Main sections 3 · Labeled worked examples 0 · Exercises 2.
 - [proof L58](../../notes/reinforcement-learning/concentration-inequalities/index.md#L58)
 - [theorem L64](../../notes/reinforcement-learning/concentration-inequalities/index.md#L64)
 - [proof L68](../../notes/reinforcement-learning/concentration-inequalities/index.md#L68)
-- [solution L82](../../notes/reinforcement-learning/concentration-inequalities/index.md#L82) — compact
-- [solution L94](../../notes/reinforcement-learning/concentration-inequalities/index.md#L94)
+- [solution L86](../../notes/reinforcement-learning/concentration-inequalities/index.md#L86) — compact
+- [solution L98](../../notes/reinforcement-learning/concentration-inequalities/index.md#L98)
 
 ## [stochastic-approximation](../../notes/reinforcement-learning/stochastic-approximation/index.md) · appendix
 
-Editorial checks — review application or example in prose, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 4.
+Main sections 4 · Labeled worked examples 1 · Exercises 4.
 
 - [theorem L74](../../notes/reinforcement-learning/stochastic-approximation/index.md#L74)
 - [proof L92](../../notes/reinforcement-learning/stochastic-approximation/index.md#L92) — exchange (“monotone convergence”)
-- [solution L159](../../notes/reinforcement-learning/stochastic-approximation/index.md#L159) — compact
-- [solution L171](../../notes/reinforcement-learning/stochastic-approximation/index.md#L171)
-- [solution L183](../../notes/reinforcement-learning/stochastic-approximation/index.md#L183) — compact
-- [solution L195](../../notes/reinforcement-learning/stochastic-approximation/index.md#L195) — compact
+- [solution L163](../../notes/reinforcement-learning/stochastic-approximation/index.md#L163) — compact
+- [solution L175](../../notes/reinforcement-learning/stochastic-approximation/index.md#L175)
+- [solution L187](../../notes/reinforcement-learning/stochastic-approximation/index.md#L187) — compact
+- [solution L199](../../notes/reinforcement-learning/stochastic-approximation/index.md#L199) — compact
 
 ## [convex-optimization-and-duality](../../notes/reinforcement-learning/convex-optimization-and-duality/index.md) · appendix
 
-Editorial checks — review application or example in prose, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 2.
+Main sections 4 · Labeled worked examples 1 · Exercises 2.
 
 - [proposition L34](../../notes/reinforcement-learning/convex-optimization-and-duality/index.md#L34)
 - [proof L38](../../notes/reinforcement-learning/convex-optimization-and-duality/index.md#L38)
 - [lemma L52](../../notes/reinforcement-learning/convex-optimization-and-duality/index.md#L52)
 - [proof L56](../../notes/reinforcement-learning/convex-optimization-and-duality/index.md#L56) — compact
-- [solution L74](../../notes/reinforcement-learning/convex-optimization-and-duality/index.md#L74) — compact
-- [solution L86](../../notes/reinforcement-learning/convex-optimization-and-duality/index.md#L86)
+- [solution L78](../../notes/reinforcement-learning/convex-optimization-and-duality/index.md#L78) — compact
+- [solution L90](../../notes/reinforcement-learning/convex-optimization-and-duality/index.md#L90)
 
 ## [information-theoretic-lower-bounds](../../notes/reinforcement-learning/information-theoretic-lower-bounds/index.md) · appendix
 
-Editorial checks — review application or example in prose, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 2.
+Main sections 4 · Labeled worked examples 1 · Exercises 2.
 
 - [theorem L36](../../notes/reinforcement-learning/information-theoretic-lower-bounds/index.md#L36)
 - [proof L40](../../notes/reinforcement-learning/information-theoretic-lower-bounds/index.md#L40)
 - [proof L52](../../notes/reinforcement-learning/information-theoretic-lower-bounds/index.md#L52)
-- [solution L68](../../notes/reinforcement-learning/information-theoretic-lower-bounds/index.md#L68) — compact
-- [solution L80](../../notes/reinforcement-learning/information-theoretic-lower-bounds/index.md#L80) — compact
+- [solution L72](../../notes/reinforcement-learning/information-theoretic-lower-bounds/index.md#L72) — compact
+- [solution L84](../../notes/reinforcement-learning/information-theoretic-lower-bounds/index.md#L84) — compact
 
 ## [matrix-analysis-and-fixed-points](../../notes/reinforcement-learning/matrix-analysis-and-fixed-points/index.md) · appendix
 
-Editorial checks — review application or example in prose, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 3.
+Main sections 4 · Labeled worked examples 1 · Exercises 3.
 
 - [theorem L32](../../notes/reinforcement-learning/matrix-analysis-and-fixed-points/index.md#L32)
 - [proof L40](../../notes/reinforcement-learning/matrix-analysis-and-fixed-points/index.md#L40)
 - [lemma L67](../../notes/reinforcement-learning/matrix-analysis-and-fixed-points/index.md#L67)
 - [proof L71](../../notes/reinforcement-learning/matrix-analysis-and-fixed-points/index.md#L71)
-- [solution L89](../../notes/reinforcement-learning/matrix-analysis-and-fixed-points/index.md#L89)
-- [solution L101](../../notes/reinforcement-learning/matrix-analysis-and-fixed-points/index.md#L101)
-- [solution L113](../../notes/reinforcement-learning/matrix-analysis-and-fixed-points/index.md#L113) — compact
+- [solution L93](../../notes/reinforcement-learning/matrix-analysis-and-fixed-points/index.md#L93)
+- [solution L105](../../notes/reinforcement-learning/matrix-analysis-and-fixed-points/index.md#L105)
+- [solution L117](../../notes/reinforcement-learning/matrix-analysis-and-fixed-points/index.md#L117) — compact
 
 ## [labs](../../notes/reinforcement-learning/labs/index.md) · labs
 

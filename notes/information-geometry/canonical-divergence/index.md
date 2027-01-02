@@ -11,6 +11,9 @@ note_chapter: 24
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate the Fenchel gap.
+{: .note-learning-goal}
+
 The canonical divergence of a dually flat manifold is the Bregman divergence determined by its potential. It is the global contrast compatible with the local dualistic geometry.
 
 ### Definition in dual coordinates
@@ -152,6 +155,32 @@ mean coordinates. For positive definite matrices with
 \operatorname{tr}(\Theta_q^{-1}\Theta_p)
 -\log\det(\Theta_q^{-1}\Theta_p)-d.
 \]
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(F(x)=x^2/2\) and \(F^*(u)=u^2/2\), the gap equals \((x-u)^2/2\). At \(x=3,u=1\) it is two.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+For \(F(x)=x^2\) find the zero-gap pairs.
+
+\begin{hint}
+Use \(F^*(u)=u^2/4\).
+\end{hint}
+
+\begin{solution}
+The gap is \((x-u/2)^2\). It vanishes exactly when \(u=2x\), the gradient relation.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, treatment of dually flat spaces, canonical divergences and the projection theorem.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

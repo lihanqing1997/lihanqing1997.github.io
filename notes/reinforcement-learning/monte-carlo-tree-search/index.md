@@ -83,6 +83,10 @@ Replacing the true continuation by a prediction with absolute error at most \(\e
 Subtract the two returns. For the second claim apply \(|\max_i x_i-\max_i y_i|\le\max_i|x_i-y_i|\). A search procedure that changes its explored set with the predictions introduces a separate selection effect.
 \end{proof}
 
+\begin{workedexample}[A backup with a new rollout]\label{worked-transfer}
+An edge has visit count four and mean return 0.5. A fifth rollout returns \(-1\) in the edge's own player perspective. Its accumulated value changes from two to one, so the new mean is \(1/5=0.2\). A value supplied from the opponent's perspective would first need a sign change in a two-player zero-sum game.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 \begin{exercises}

@@ -11,6 +11,9 @@ note_chapter: 25
 ---
 {% capture lesson %}
 
+**Learning goal.** Solve a two-point boundary problem.
+{: .note-learning-goal}
+
 Boundary value problems constrain a solution at more than one point or along a boundary, making them structurally different from initial value problems.
 
 ### Boundary value problem
@@ -96,7 +99,7 @@ maximum-principle inverse bound independent of \(h\). Applying that stability
 bound to the error equation yields the result.
 \end{proof}
 
-### Collocation
+### Enforcing the equation at selected nodes {#collocation-1}
 
 Choose a finite-dimensional trial \(y_h\) and enforce the differential
 equation at collocation points. Polynomial collocation at Gaussian or
@@ -112,6 +115,32 @@ separate initial data, and enforces continuity as algebraic constraints. It
 reduces exponential sensitivity of single shooting. Parameter continuation
 solves a sequence of nearby BVPs and can follow nonlinear branches through
 folds using pseudo-arclength constraints.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The solution of \(-u''=2\), \(u(0)=u(1)=0\) is \(x(1-x)\) by integrating twice.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace the endpoint values by one and three.
+
+\begin{hint}
+Add a homogeneous solution.
+\end{hint}
+
+\begin{solution}
+The affine correction is \(1+2x\). It has zero second derivative and supplies both prescribed boundary values.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ascher and Petzold, *Computer Methods for Ordinary Differential Equations and Differential-Algebraic Equations*, sections on one-step and multistep methods, stability and boundary conditions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

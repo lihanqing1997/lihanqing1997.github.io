@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Check KL asymmetry.
+{: .note-learning-goal}
+
 KL divergence is the central example because it is both statistically operational and geometrically generative. Its second and third derivatives recover Fisher geometry and dual connections.
 
 ### Definition and asymmetry
@@ -171,6 +174,32 @@ J(P,Q)=D(P\|Q)+D(Q\|P),
 retains the same local metric but generally still fails the triangle
 inequality. Fisher--Rao distance and KL divergence answer different geometric
 questions.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For Bernoulli probabilities \(1/2\) and \(1/4\), forward KL is \(\log(4/3)/2\). Reversing gives \(\log(1/2)/4+3\log(3/2)/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Do the two local quadratic terms also differ when both expand around the same interior point?
+
+\begin{hint}
+Use the shared Hessian on the diagonal.
+\end{hint}
+
+\begin{solution}
+Both have leading term \(h^2/[2p(1-p)]\) at \(p\). The asymmetry therefore appears beyond second order for the same base point.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Csiszár (1967), *Information-type measures of difference of probability distributions and indirect observations*. Follow the convexity step under merging of categories.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

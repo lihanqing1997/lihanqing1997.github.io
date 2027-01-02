@@ -11,6 +11,9 @@ note_chapter: 21
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a secant step.
+{: .note-learning-goal}
+
 Secant and quasi-Newton methods approximate derivative information when exact Jacobians are expensive, noisy, or unavailable.
 
 ### Secant method
@@ -130,6 +133,32 @@ exploit symmetry and curvature; general Broyden updates solve vector equations
 without those properties. Their detailed global convergence belongs to the
 [optimization note](/notes/optimization/quasi-newton-secant-methods/);
 here the common structure is secant approximation of a derivative operator.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(f(x)=x^2-2\) the chord through inputs 1 and 2 has slope three. Its zero is \(1+1/3=4/3\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What breaks for inputs \(-1,1\)?
+
+\begin{hint}
+Compare the function values.
+\end{hint}
+
+\begin{solution}
+Both are \(-1\). The chord is horizontal, so the secant denominator vanishes and it has no root.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Sauer, *Numerical Analysis*, Chapter 1 on solving equations and convergence of iterations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

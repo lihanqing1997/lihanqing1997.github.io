@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare heat-mode decay.
+{: .note-learning-goal}
+
 The heat equation is the model parabolic equation. Its defining features
 are instantaneous smoothing, dissipation of spatial oscillation, positivity,
 and irreversibility. These properties appear simultaneously in its Gaussian,
@@ -135,6 +138,32 @@ terminal time \(T\), recovering them from
 therefore amplified without bound. The forward problem is well posed; the
 backward problem is not.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In \(u_t=u_{xx}\) on \((0,\pi)\) with zero endpoints, initial \(\sin(2x)\) evolves as \(e^{-4t}\sin(2x)\) by differentiation.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Starting with equal first and second mode amplitudes, find their later ratio, second to first.
+
+\begin{hint}
+Divide their exponential factors.
+\end{hint}
+
+\begin{solution}
+The first mode decays as \(e^{-t}\) and the second as \(e^{-4t}\). The ratio is \(e^{-3t}\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Evans, *Partial Differential Equations*, 2nd ed., Chapter 2 on linear model equations and their solution formulas.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

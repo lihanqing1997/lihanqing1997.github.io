@@ -11,6 +11,9 @@ note_chapter: 23
 ---
 {% capture lesson %}
 
+**Learning goal.** Track a scaled ADMM update.
+{: .note-learning-goal}
+
 Splitting introduces auxiliary variables so that incompatible structures
 become separate subproblems. ADMM combines augmented-Lagrangian stabilization
 with alternating minimization and a dual update.
@@ -133,6 +136,32 @@ likelihood terms, or model components are distributed.
 The penalty \(\rho\) changes numerical conditioning but not the target.
 Residual balancing adapts \(\rho\) when primal feasibility and dual
 stationarity progress at very different rates.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For constraint \(x=z\), the scaled dual update adds \(x-z\). Starting at 0.2 with \(x=2,z=1.5\) gives 0.7.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if the next residual is \(-0.7\)?
+
+\begin{hint}
+Accumulate the signed residual.
+\end{hint}
+
+\begin{solution}
+The next value is zero. The two nonzero residuals and initial value cancel, so a zero multiplier need not mean current feasibility.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Parikh and Boyd, *Proximal Algorithms*, §§2–4 on proximal operators, splitting and optimization.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

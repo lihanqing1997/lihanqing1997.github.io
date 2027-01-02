@@ -11,6 +11,9 @@ note_chapter: 22
 ---
 {% capture lesson %}
 
+**Learning goal.** Calculate local Euler error.
+{: .note-learning-goal}
+
 ODE solvers approximate trajectories of differential equations while controlling local truncation error, global error, and stability.
 
 ### Initial value problem
@@ -129,6 +132,32 @@ locates events \(g(t,y(t))=0\). Event time accuracy depends on both dense-output
 order and transversality
 \(\mathrm{d} g(t,y(t))/\mathrm{d}t\ne0\); grazing events are ill conditioned and
 can be missed without specialized detection.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(y'=y\) from one, Euler gives \(1+h\) while the exact value is \(e^h\). Their difference starts at \(h^2/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compare two half steps to one full step.
+
+\begin{hint}
+Multiply the half-step factors.
+\end{hint}
+
+\begin{solution}
+The new value is \((1+h/2)^2=1+h+h^2/4\). The leading local error halves over this interval.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ascher and Petzold, *Computer Methods for Ordinary Differential Equations and Differential-Algebraic Equations*, sections on one-step and multistep methods, stability and boundary conditions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

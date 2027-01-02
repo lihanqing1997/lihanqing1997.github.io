@@ -283,6 +283,10 @@ By the stated convergences of the space-time density and flux, both integrals pa
 This is the weak formulation of the claimed PDE. The flux-convergence assumption is essential: weak convergence of densities alone does not permit passage through the nonlinear expression \(\rho\nabla U'(\rho)\).
 \end{proof}
 
+\begin{workedexample}[Mean reversion from a deterministic start]\label{worked-transfer}
+For \(\mathrm dX_t=-X_t\,\mathrm dt+\sqrt2\,\mathrm dW_t\) with \(X_0=a\), multiply by \(e^t\) and integrate. The mean is \(ae^{-t}\) and the variance by Itô isometry is \(2\int_0^t e^{-2(t-s)}\,\mathrm ds=1-e^{-2t}\). The limiting variance is one, independent of the start.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">energies behind diffusion</p>

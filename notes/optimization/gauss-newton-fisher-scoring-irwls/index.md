@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare observed and expected curvature.
+{: .note-learning-goal}
+
 Gauss-Newton and Fisher scoring are structured Newton methods. They discard
 a curvature term whose expectation or residual-weighted contribution is often
 small, leaving a positive-semidefinite matrix with a direct statistical
@@ -150,6 +153,32 @@ some weights approach zero and the unregularized coefficients can diverge,
 so numerical convergence alone does not guarantee existence of a finite
 maximum-likelihood estimate.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For a logistic intercept at zero the success probability is \(1/2\). Four trials give information \(4/4=1\). Three successes give score one, hence a scoring step to one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What step follows four successes at the same start?
+
+\begin{hint}
+Recalculate only the score.
+\end{hint}
+
+\begin{solution}
+It is \(4-4/2=2\), so the step is two. The information stays one at the starting point.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Nocedal and Wright, *Numerical Optimization*, 2nd ed., Chapters 3–4, 6 and 10 on step control, curvature and least squares.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

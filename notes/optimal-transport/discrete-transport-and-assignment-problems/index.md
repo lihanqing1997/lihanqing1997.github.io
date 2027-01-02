@@ -220,6 +220,10 @@ satisfy \(u_i+v_j\le c_{ij}\) and have dual value \(b\cdot v=1/2\). Primal and d
 
 Approximating \(\mu,\nu\) by empirical or quantized measures turns continuous transport into a sequence of finite linear programs. The later stability theorem in <a href="{{ '/notes/optimal-transport/stability-and-convergence-of-transport-costs/' | relative_url }}">Existence and stability of optimal plans</a> explains when their optimal values and plans converge. Entropic regularization will later replace the sparse polytope optimizer by a smooth positive matrix that can be found through diagonal scaling.
 
+\begin{workedexample}[Checking a primal assignment by dual prices]\label{worked-transfer}
+For equal masses on two rows and columns with costs \((1,5)\) in the first row and \((4,2)\) in the second, the diagonal plan costs 1.5. Row prices \((1,2)\) and column prices \((0,0)\) satisfy all four inequalities and yield the same weighted value 1.5. The matching upper and lower bounds certify optimality.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">primal and dual certificates</p>

@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute balance at a fixed propensity.
+{: .note-learning-goal}
+
 The propensity score compresses a potentially high-dimensional treatment mechanism into a scalar balancing score. Its role is identification and design; it is not itself a causal effect model.
 
 ### Balancing scores
@@ -173,6 +176,32 @@ A prognostic score
 \(q(X)\) satisfies \(Y(0)\perp\!\!\!\perp X\mid q(X)\); for example,
 \(q(X)=\mathbb E\{Y(0)\mid X\}\) under suitable conditions. The propensity score balances treatment assignment; a prognostic score balances outcome risk. Combining both can improve precision and robustness, but they solve different reductions.
 \end{definition}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Two equally common strata have treatment probabilities 0.2 and 0.8. Among treated people the second stratum has mass \(0.4/(0.1+0.4)=0.8\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find its share among controls.
+
+\begin{hint}
+Use the complement propensities.
+\end{hint}
+
+\begin{solution}
+The two control masses are 0.4 and 0.1. The second stratum accounts for \(0.1/0.5=0.2\), showing strong imbalance.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rosenbaum and Rubin (1983), *The Central Role of the Propensity Score in Observational Studies for Causal Effects*, §2 on balancing and assignment.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

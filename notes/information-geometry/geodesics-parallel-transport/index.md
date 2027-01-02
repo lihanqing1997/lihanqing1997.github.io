@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Solve a parallel transport equation.
+{: .note-learning-goal}
+
 Geodesics and parallel transport are the dynamical objects determined by a connection. They describe straightness, not necessarily shortest distance unless the connection is Levi-Civita.
 
 ### Geodesic equation
@@ -150,6 +153,32 @@ to focus geodesics, negative curvature to disperse them. In statistical
 manifolds this controls sensitivity of geodesic interpolation and uniqueness of
 intrinsic means, though inference itself is usually governed first by local
 Fisher geometry rather than global distance.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For constant connection coefficient two and path \(x(t)=t\), the equation \(v'+2v=0\) gives \(v(t)=v(0)e^{-2t}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Reverse the path from 1 to 0. Find its transport factor.
+
+\begin{hint}
+Change the velocity sign.
+\end{hint}
+
+\begin{solution}
+Now \(v'-2v=0\), giving factor \(e^2\) in one time unit. The round trip has factor one.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, chapters on differential geometry and dual connections. Compare the metric and the two connection coefficients in the same coordinates.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

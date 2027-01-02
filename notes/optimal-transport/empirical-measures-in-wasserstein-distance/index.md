@@ -205,6 +205,10 @@ Thus one-sample rates immediately imply consistency and deviation bounds away fr
 
 A small empirical error in weak topology can hide a large transport error in the tails. Finite \(p\)-th moment is sufficient for consistency but generally not for a clean finite-sample rate. Polynomial moments yield polynomial tail terms, exponential moments yield exponential concentration, and compact support removes tail error entirely. Any statistical claim about empirical Wasserstein distance must therefore state both dimension and tail assumptions.
 
+\begin{workedexample}[A rare empirical atom]\label{worked-transfer}
+For Bernoulli probability \(p\) on \(\{0,1\}\), matching common masses leaves exactly \(|\hat p-p|\) to cross unit distance. Thus \(W_1=|\hat p-p|\) and \(EW_1\le\sqrt{E(\hat p-p)^2}=\sqrt{p(1-p)/n}\). For \(p=1/2,n=100\), this bound is 0.05.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">rates with their assumptions</p>

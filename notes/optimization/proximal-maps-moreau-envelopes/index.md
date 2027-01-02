@@ -11,6 +11,9 @@ note_chapter: 21
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate a proximal operator at a kink.
+{: .note-learning-goal}
+
 The proximal map is an implicit first-order step: instead of linearizing a
 nonsmooth function, it minimizes the function plus a quadratic penalty for
 moving too far. The same construction produces a smooth envelope whose
@@ -162,6 +165,32 @@ For
 For the nuclear norm, the analogous operation applies soft thresholding
 to singular values.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Minimizing \(|x|+(x-3)^2/2\) gives \(x=2\) from positive-side stationarity.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace 3 by 0.6.
+
+\begin{hint}
+Test zero using the subgradient.
+\end{hint}
+
+\begin{solution}
+At zero the subgradient interval is \([-1,1]-0.6\), which contains zero. Strict convexity gives a unique minimizer.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Parikh and Boyd, *Proximal Algorithms*, §§2–4 on proximal operators, splitting and optimization.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -10,6 +10,9 @@ note_chapter: 31
 ---
 {% capture lesson %}
 
+**Learning goal.** Read an entropy penalty as a temperature.
+{: .note-learning-goal}
+
 Entropy supplies a mirror geometry directly on probability measures. In
 finite dimensions it produces exponentiated gradients; in variational
 inference it produces Gibbs tilts and KL-proximal updates of densities.
@@ -141,6 +144,32 @@ These same identities recur in
 and
 <a href="{{ '/notes/reinforcement-learning/entropy-regularized-reinforcement-learning/' | relative_url }}">entropy-regularized reinforcement learning</a>.
 The objects differ, but the KL-proximal geometry is the same.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Minimizing expected loss plus \(T\) times KL to a uniform base gives odds \(e^{1/T}\) for losses 0 and 1. At \(T=1/\log3\) the better state gets mass \(3/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find its mass after doubling temperature.
+
+\begin{hint}
+Take the square root of the odds.
+\end{hint}
+
+\begin{solution}
+The odds become \(\sqrt3\), so the mass is \(\sqrt3/(1+\sqrt3)\), closer to one half.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bubeck, *Convex Optimization: Algorithms and Complexity*, chapter on mirror descent. Compare the entropy potential with a quadratic potential.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

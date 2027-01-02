@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Determine a shock speed.
+{: .note-learning-goal}
+
 Conservation laws describe quantities transported through space without
 being created or destroyed. Even smooth initial data can form discontinuities,
 so weak solutions and an additional entropy principle are essential.
@@ -146,6 +149,32 @@ For systems \(U_t+F(U)_x=0\), each eigenvalue of \(DF(U)\) defines a
 characteristic family. Genuine nonlinearity, linear degeneracy, interacting
 waves, and loss of a universal entropy theory make the system case
 substantially harder.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With Burgers flux \(u^2/2\), states 3 and 1 give speed \((9/2-1/2)/(3-1)=2\). Characteristic speeds 3 and 1 point into the shock.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Reverse the states. Is the jump still entropic?
+
+\begin{hint}
+Compare the speeds in spatial order.
+\end{hint}
+
+\begin{solution}
+The quotient still gives two. Now left speed one and right speed three point away, so the entropy solution uses a rarefaction instead.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Evans, *Partial Differential Equations*, 2nd ed., Chapter 3 on first-order equations and conservation laws.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

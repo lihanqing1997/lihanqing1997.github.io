@@ -111,6 +111,10 @@ The log odds on edge \((i,j)\) equal \(r_i-r_j\). Any two solutions have equal d
 
 This population statement does not imply existence of a finite maximum likelihood estimate. If a single pair always has the same winner, its likelihood increases as its gap tends to infinity.
 
+\begin{workedexample}[A missed state after imitation]\label{worked-transfer}
+A demonstrator always stays on a path. A learned policy independently leaves it with probability 0.02 at each of 25 decisions while still on it. The chance of at least one departure is \(1-0.98^{25}\approx0.397\). Expert-only data along the path provide no example of how to recover after leaving it.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 \begin{exercises}

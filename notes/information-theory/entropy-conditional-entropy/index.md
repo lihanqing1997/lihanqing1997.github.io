@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute the uncertainty left by a partial observation.
+{: .note-learning-goal}
+
 Entropy is the basic numerical invariant of a discrete distribution. It measures the logarithmic effective size of the support, with probabilities counted according to their mass rather than only by their cardinality.
 
 ### Entropy
@@ -186,6 +189,32 @@ because conditioning reduces entropy. Summing over \(S\), each chain-rule term a
 \end{proof}
 
 Shearer's inequality is a reusable bridge from local projections to global combinatorial volume. It underlies Loomis-Whitney-type bounds, counting arguments, and entropy proofs in combinatorics.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A fair die has \(\log_2 6\) bits of entropy. Observing parity leaves three equally likely faces, with \(\log_2 3\) bits remaining.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if the report identifies which of three adjacent pairs contains the face?
+
+\begin{hint}
+Count remaining equiprobable outcomes.
+\end{hint}
+
+\begin{solution}
+Each pair leaves two equiprobable choices. Conditional entropy is one bit and the reduction is \(\log_2 3\) bits.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 2 on entropy, divergence, mutual information and testing bounds.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

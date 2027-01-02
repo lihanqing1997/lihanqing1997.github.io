@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Estimate an adaptive refinement error.
+{: .note-learning-goal}
+
 Adaptive integration spends computational effort where the integrand is difficult, rather than using a uniformly fine grid everywhere.
 
 ### Local error estimate
@@ -117,6 +120,32 @@ oscillatory alias can make two nested rules agree while both are wrong. Robust
 software limits recursion depth, checks nonfinite values, samples endpoint and
 interior structure, and reports a diagnostic when the requested tolerance is
 not certified. An error estimate is data, not an oracle.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(x^2\) on \([0,1]\), one trapezoid gives \(1/2\) and two give \(3/8\). Dividing their difference by three estimates fine error \(1/24\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Check against the exact integral.
+
+\begin{hint}
+Integrate the quadratic.
+\end{hint}
+
+\begin{solution}
+The fine result exceeds \(1/3\) by \(3/8-1/3=1/24\). The second-order scaling is exact here.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Atkinson, *An Introduction to Numerical Analysis*, 2nd ed., sections on piecewise interpolation, differentiation and quadrature.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

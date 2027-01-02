@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a conjugate by maximization.
+{: .note-learning-goal}
+
 Conjugacy describes a convex function through all of its affine lower
 bounds. It converts slopes into points, infimal problems into supremal ones,
 and regularization penalties into explicit dual constraints.
@@ -156,6 +159,32 @@ y^\star\in\partial f(Ax^\star),\qquad
 \]
 These inclusions are both an optimality certificate and the starting point for
 primal-dual splitting algorithms.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(f(x)=x^2\), maximizing \(ux-x^2\) gives \(x=u/2\) and \(f^*(u)=u^2/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Restrict the domain to \(x\ge0\).
+
+\begin{hint}
+Check the sign of the stationary point.
+\end{hint}
+
+\begin{solution}
+For \(u<0\) the maximum occurs at zero. Otherwise the old optimizer works. The conjugate is \((u_+)^2/4\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Boyd and Vandenberghe, *Convex Optimization*, Chapters 3 and 5 on conjugacy, duality and optimality conditions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

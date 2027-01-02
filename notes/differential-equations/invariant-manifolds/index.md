@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Find the stable set of a saddle.
+{: .note-learning-goal}
+
 Invariant manifolds organize nonlinear dynamics near equilibria by
 separating directions of exponential contraction, expansion, and neutral
 motion.
@@ -90,6 +93,32 @@ conjugate to \(\dot x=Ax\). The conjugacy is generally only a homeomorphism, so
 it preserves orbit structure but not rates, angles, or differentiable
 invariants. Stable manifolds refine this topological statement with smooth
 geometry.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(x'=-x,y'=2y\) the solutions are \(x_0e^{-t},y_0e^{2t}\). Convergence to zero requires \(y_0=0\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the unstable manifold.
+
+\begin{hint}
+Reverse time.
+\end{hint}
+
+\begin{solution}
+As \(t\to-\infty\) the first component diverges unless \(x_0=0\), while the second always decays. The unstable manifold is the vertical axis.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Perko, *Differential Equations and Dynamical Systems*, Chapters 2 and 4 on local behavior and bifurcations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

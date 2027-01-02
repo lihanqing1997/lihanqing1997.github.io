@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish asymptotic decay from transient growth.
+{: .note-learning-goal}
+
 Iterative methods replace exact factorization by a sequence of approximate solutions, which is essential for large sparse systems.
 
 ### Stationary iteration
@@ -131,6 +134,32 @@ For contractions in a monotone norm, coordinates may be updated with bounded
 delays and fair scheduling while retaining convergence. This supports parallel
 relaxation. Without contraction or with unbounded stale data, asynchronous
 updates can diverge even if synchronous iteration converges.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+An iteration matrix with rows \((0,10),(0,0)\) sends \(e_2\) to \(10e_1\) and then zero. Its square vanishes.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can the Euclidean operator norm exceed one despite convergence?
+
+\begin{hint}
+Use the first step.
+\end{hint}
+
+\begin{solution}
+The image of a unit vector has norm ten, yet every error vanishes after two steps. A norm below one is sufficient only.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Trefethen and Bau, *Numerical Linear Algebra*, Part VI on iterative methods and Krylov spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

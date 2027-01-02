@@ -11,6 +11,9 @@ note_chapter: 25
 ---
 {% capture lesson %}
 
+**Learning goal.** Normalize a reproduction kernel.
+{: .note-learning-goal}
+
 The minimizer in the rate-distortion problem satisfies a Gibbs-type fixed point. This is the analytic core behind the Blahut-Arimoto algorithm.
 
 ### Lagrange form
@@ -175,6 +178,32 @@ is a rate-distortion problem with a distribution-dependent distortion related to
 ### Support transitions
 
 As \(D\) changes, the optimal reproduction marginal can gain or lose support. At these points \(R(D)\) may fail to be twice differentiable, and naive gradient-based numerical continuation can jump. Monitoring KKT residuals and dual gaps is more reliable than inspecting objective decrease alone.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With equal base probabilities, Hamming cost and inverse temperature \(\log3\), the matching and mismatching weights are proportional to 1 and \(1/3\). Error probability is \(1/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Double the inverse temperature.
+
+\begin{hint}
+Square the likelihood ratio.
+\end{hint}
+
+\begin{solution}
+Relative error weight becomes \(1/9\). Normalization gives error probability \(1/10\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 10 on rate distortion theory.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

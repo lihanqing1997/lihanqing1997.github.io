@@ -11,6 +11,9 @@ note_chapter: 23
 ---
 {% capture lesson %}
 
+**Learning goal.** Determine a zero-rate distortion.
+{: .note-learning-goal}
+
 Rate-distortion theory asks how many bits are needed when exact reconstruction is replaced by controlled approximation.
 
 ### Distortion measure
@@ -168,6 +171,32 @@ If the encoder observes \(Y\) correlated with hidden source \(X\), the indirect 
 I(Y;\widehat X).
 \]
 This separates estimation from compression only in special models; generally the optimal representation balances both jointly.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For a fair bit under Hamming loss any fixed reproduction errs half the time. Distortion \(1/2\) therefore requires zero rate.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Use success probability 0.2.
+
+\begin{hint}
+Choose the more probable symbol.
+\end{hint}
+
+\begin{solution}
+Always sending zero gives error 0.2. Any independent randomization averages the errors 0.2 and 0.8, so cannot improve this.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 10 on rate distortion theory.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

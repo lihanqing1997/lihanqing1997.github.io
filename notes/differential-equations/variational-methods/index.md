@@ -10,6 +10,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Recover an Euler equation from energy.
+{: .note-learning-goal}
+
 Variational methods solve differential equations by identifying solutions
 as minimizers or critical points of an energy. Compactness supplies a limit,
 lower semicontinuity preserves the energy inequality, and differentiation of
@@ -149,6 +152,32 @@ sequences need not be compact. They may translate, vanish, or split into
 separated packets. Concentration-compactness isolates these alternatives and
 replaces a false compactness assertion with a precise analysis of the lost
 mass.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \(H_0^1(0,1)\) the energy \(\int[(u')^2/2-u]\) has directional derivative \(\int(u'v'-v)\), giving \(-u''=1\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the minimizer and justify optimality.
+
+\begin{hint}
+Integrate twice and expand the energy.
+\end{hint}
+
+\begin{solution}
+The zero-endpoint solution is \(x(1-x)/2\). Adding \(v\) changes energy by \(\int(v')^2/2\) because the linear term vanishes. Equality forces \(v=0\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Evans, *Partial Differential Equations*, 2nd ed., Chapter 8 on the calculus of variations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

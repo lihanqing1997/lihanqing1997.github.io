@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute prediction risk from a joint law.
+{: .note-learning-goal}
+
 Statistical learning formalizes prediction as risk minimization under an unknown data-generating law. The central object is not the fitted model itself, but the excess risk it incurs relative to the best available rule.
 
 ### Learning problems and losses
@@ -219,6 +222,32 @@ When the action set is convex and \(a\mapsto\ell(a,y)\) is convex, Jensen's ineq
 ### Prerequisites and interfaces
 
 The uniform laws used here are developed in <a href="{{ '/notes/empirical-processes/empirical-measures-and-gc/' | relative_url }}">empirical measures and Glivenko-Cantelli theory</a>. Conditional Bayes actions and randomized rules are treated abstractly in <a href="{{ '/notes/statistical-decision-theory/decision-problems-rules-risks/' | relative_url }}">decision problems, rules, and risks</a>. The next pages turn the decomposition above into quantitative bounds through concentration and complexity.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Two inputs have probabilities 0.3 and 0.7 with conditional error rates 0.1 and 0.4. Total error is \(0.03+0.28=0.31\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Change the input probabilities to 0.8 and 0.2, keeping the conditional errors.
+
+\begin{hint}
+Average over the new population.
+\end{hint}
+
+\begin{solution}
+The risk becomes \(0.8(0.1)+0.2(0.4)=0.16\). A change in case mix can change risk with a fixed rule.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hastie, Tibshirani and Friedman, *The Elements of Statistical Learning*, 2nd ed., Chapter 2 on prediction and risk.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -283,6 +283,10 @@ F_{\mu_t}^{-1}(u)=(1-t)F_{\mu_0}^{-1}(u)+tF_{\mu_1}^{-1}(u).
 \]
 Consequently \(\mathcal P_2(\mathbb R)\) embeds isometrically as the closed convex cone of nondecreasing functions in \(L^2(0,1)\). This special Hilbertian description explains why one-dimensional barycenters and asymptotics are unusually explicit.
 
+\begin{workedexample}[Sorting under squared cost]\label{worked-transfer}
+For equal masses at \(0,4\) and targets \(1,3\), sorted matching costs \((1+1)/2=1\). Crossed matching costs \((9+9)/2=9\). Every coupling is a convex combination of those two matchings because both row and column sums are one half. Sorting achieves the minimum.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">quantiles, atoms, and sorting</p>

@@ -416,6 +416,10 @@ Hence the integral is zero. Define the finite vector signed measure \(M(E)=\int\
 
 Existence and stability of martingale optimizers then follow by the direct method. The essential extra hypothesis is first-moment control: weak convergence alone does not preserve conditional means.
 
+\begin{workedexample}[A two-point martingale split]\label{worked-transfer}
+Let \(X=1\) almost surely and require \(Y\) to take values zero and four. The martingale condition forces \(4P(Y=4)=1\), giving mass \(1/4\) at four and \(3/4\) at zero. The conditional mean is one and the squared displacement is \((3/4)1+(1/4)9=3\) in expectation.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">joint laws and conditional means</p>

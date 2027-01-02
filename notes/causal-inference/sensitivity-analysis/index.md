@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Calculate a confounding bias threshold.
+{: .note-learning-goal}
+
 Sensitivity analysis quantifies how causal conclusions change when an identifying assumption is relaxed. It should parameterize a scientifically interpretable departure, derive its effect on the estimand, and report the range required to alter the conclusion.
 
 ### Bias from an omitted binary confounder
@@ -125,6 +128,32 @@ Trimming and weight truncation are often described as robustness procedures, but
 ### Tipping points and calibration
 
 A useful sensitivity analysis reports not only a curve over abstract parameters but a tipping point: the smallest violation that changes a decision or interval conclusion. Calibrate this value against measured covariates, known institutional mechanisms, or external studies. Implausibility should be argued substantively, not inferred from a large numerical parameter alone.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Under an additive model a binary omitted factor with outcome effect four and prevalence imbalance 0.2 contributes bias 0.8. Subtracting it from estimate 1.5 leaves 0.7.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What imbalance would explain the full estimate?
+
+\begin{hint}
+Equate bias and observed contrast.
+\end{hint}
+
+\begin{solution}
+Solve \(4d=1.5\) to obtain \(d=0.375\). This threshold depends on the specified additive model.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cinelli and Hazlett (2020), *Making Sense of Sensitivity: Extending Omitted Variable Bias*. Compare bias parameters with a simple additive model.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

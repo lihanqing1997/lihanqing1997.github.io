@@ -11,6 +11,9 @@ note_chapter: 28
 ---
 {% capture lesson %}
 
+**Learning goal.** Bound a spectral tail.
+{: .note-learning-goal}
+
 Spectral methods use global basis functions such as Fourier or Chebyshev modes. For smooth solutions, they can converge much faster than low-order local methods.
 
 ### Spectral approximation
@@ -112,6 +115,32 @@ jump, although convergence holds away from it and in \(L_2\). Filtering,
 domain decomposition, Gegenbauer reconstruction, or shock-capturing can reduce
 oscillation. Global spectral methods are strongest for smooth solutions; they
 do not turn discontinuities into exponential convergence.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Fourier coefficient magnitudes at most \(2^{-k}\) for \(k\ge1\) give a one-sided uniform tail bound \(2^{-m}\) after mode \(m\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace the envelope by \(k^{-2}\).
+
+\begin{hint}
+Compare with an integral.
+\end{hint}
+
+\begin{solution}
+The tail is at most \(\int_m^\infty x^{-2}\mathrm dx=1/m\). The guaranteed decay becomes algebraic.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Trefethen, *Spectral Methods in MATLAB*, sections on Fourier differentiation and spectral accuracy.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

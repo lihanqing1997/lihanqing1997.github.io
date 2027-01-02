@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a kink subgradient.
+{: .note-learning-goal}
+
 A convex function may be nonsmooth, may encode constraints by taking the
 value \(+\infty\), and may have many minimizers. Subgradients replace the
 gradient without sacrificing global first-order optimality.
@@ -166,6 +169,32 @@ component produces the required decomposition of the supporting slope.
 The qualification is substantive. Without it, the right side can be
 strictly smaller than the subdifferential of the sum. Later duality and KKT
 results use the same interiority principle in a more recognizable form.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(|x|\) at zero the supporting slopes satisfy \(sx\le|x|\) for both signs, giving \([-1,1]\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+For which \(a\) does \(|x|+ax\) have a minimum at zero?
+
+\begin{hint}
+Translate the subdifferential.
+\end{hint}
+
+\begin{solution}
+The translated interval \([a-1,a+1]\) contains zero exactly when \(|a|\le1\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Boyd and Vandenberghe, *Convex Optimization*, Chapters 2–4 on convex sets, functions and optimality.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

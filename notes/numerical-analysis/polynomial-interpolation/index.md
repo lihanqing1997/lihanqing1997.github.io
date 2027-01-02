@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Estimate interpolation error at a midpoint.
+{: .note-learning-goal}
+
 Polynomial interpolation is the simplest finite representation of a function, but it already shows the tension between approximation power and numerical stability.
 
 ### Interpolation polynomial
@@ -142,6 +145,32 @@ p_n(x)=
 \]
 At a node its limiting value is assigned exactly. This form avoids explicitly
 forming large polynomial coefficients and supports \(O(n)\) evaluation.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Interpolating \(x^2\) at zero and one gives \(p(x)=x\). The midpoint error is \(1/2-1/4=1/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Repeat on \([0,h]\).
+
+\begin{hint}
+Find the slope of the chord.
+\end{hint}
+
+\begin{solution}
+It is \(h\), giving midpoint value \(h^2/2\) instead of \(h^2/4\). The error is \(h^2/4\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Atkinson, *An Introduction to Numerical Analysis*, 2nd ed., treatment of interpolation and error formulas.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

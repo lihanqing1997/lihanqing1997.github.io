@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare mean length with entropy.
+{: .note-learning-goal}
+
 The source coding theorem gives entropy its first operational identity: entropy is the sharp asymptotic rate for lossless representation.
 
 ### Fixed-length compression
@@ -145,6 +148,32 @@ For stationary ergodic sources, Shannon-McMillan-Breiman replaces the iid AEP an
 Arithmetic coding represents a sequence by a subinterval whose length equals its model probability. It achieves code length approximately
 \(-\log P(x^n)\) plus a bounded implementation overhead, avoiding the one-bit-per-symbol rounding cost of separate Shannon codes. Under a mismatched model \(Q\), expected length increases by
 \(D(P^n\|Q^n)\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Probabilities \(1/2,1/4,1/4\) with lengths \(1,2,2\) give average 1.5 bits, equal to the entropy.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Move the short codeword to a quarter-probability symbol.
+
+\begin{hint}
+Weight the new lengths.
+\end{hint}
+
+\begin{solution}
+Average length becomes \(1/4+2(3/4)=1.75\) bits. The unnecessary cost is 0.25 bit.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 5 on data compression and the Kraft inequality.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

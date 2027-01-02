@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate the cubic tensor.
+{: .note-learning-goal}
+
 A statistical manifold is not only Riemannian. It carries a cubic tensor that measures the difference between dual affine connections and the Levi-Civita connection.
 
 ### Amari-Chentsov tensor
@@ -151,6 +154,32 @@ The metric and cubic tensor together determine the whole one-parameter family
 of alpha-connections. A statistical manifold may therefore be defined
 abstractly as a Riemannian manifold equipped with a symmetric cubic tensor, or
 equivalently with a torsion-free dual pair.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For Bernoulli probability \(p\), the third score moment is \(1/p^2-1/(1-p)^2\). At \(p=1/2\) it vanishes by symmetry.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find its sign at \(p=1/4\).
+
+\begin{hint}
+Compare both denominators.
+\end{hint}
+
+\begin{solution}
+The difference is \(16-16/9=128/9>0\). The less probable outcome has the larger positive score.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, chapters on differential geometry and dual connections. Compare the metric and the two connection coefficients in the same coordinates.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

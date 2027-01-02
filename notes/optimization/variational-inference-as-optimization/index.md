@@ -11,6 +11,9 @@ note_chapter: 29
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate a variational gap from log evidence.
+{: .note-learning-goal}
+
 Variational inference turns posterior approximation into optimization over
 probability measures. The objective, feasible family, and divergence jointly
 determine both computational tractability and the approximation's systematic
@@ -131,6 +134,32 @@ The Bayesian consequences of the projection, including contraction and
 uncertainty, are developed in
 <a href="{{ '/notes/bayesian-statistics/variational-bayes-kl-projections/' | relative_url }}">variational Bayes and KL projections</a>.
 Here the emphasis is the optimization structure and its stationary equations.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If log evidence is \(-4\) and ELBO is \(-5.5\), the reverse KL is \(1.5\) by subtraction.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+A second fit has ELBO \(-4.8\). Quantify the KL improvement.
+
+\begin{hint}
+Keep the same evidence.
+\end{hint}
+
+\begin{solution}
+Its reverse KL is 0.8. The reduction is \(1.5-0.8=0.7\), equal to the objective gain.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Blei, Kucukelbir and McAuliffe (2017), *Variational Inference: A Review for Statisticians*, §2 on the objective.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

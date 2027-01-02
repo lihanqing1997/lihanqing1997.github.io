@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Control growth by Grönwall.
+{: .note-learning-goal}
+
 Gronwall inequalities turn integral or differential error estimates into
 explicit bounds. They are the basic mechanism for uniqueness, continuous
 dependence, global existence, and numerical convergence.
@@ -114,6 +117,32 @@ The bound can be sharpened using a one-sided Lipschitz constant
 \le\mu\|x-y\|^2,
 \]
 which for \(t\ge t_0\) yields a factor \(e^{\mu(t-t_0)}\). Indeed, differentiating \(e^{-2\mu(t-t_0)}\|x(t)-y(t)\|^2\) gives a nonpositive derivative by the displayed inequality. Compare its value at \(t_0\) and take square roots. A negative \(\mu\) gives contraction.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For nonnegative continuous \(u\) with \(u(t)\le2+3\int_0^t u(s)\,\mathrm ds\), Grönwall gives \(u(t)\le2e^{3t}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace the initial constant by zero. Can \(u\) become positive?
+
+\begin{hint}
+Use the same estimate.
+\end{hint}
+
+\begin{solution}
+The upper bound becomes zero. Nonnegativity then forces \(u\) to vanish everywhere on the interval.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Teschl, *Ordinary Differential Equations and Dynamical Systems*, Chapter 2 on initial values, comparison and continuation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

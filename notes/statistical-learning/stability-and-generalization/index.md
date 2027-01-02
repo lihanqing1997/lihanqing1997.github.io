@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Check deletion stability of a sample mean.
+{: .note-learning-goal}
+
 Stability theory studies how much an algorithm changes when one training point is replaced. Stable algorithms generalize because no single observation can dominate the fitted rule.
 
 ### Uniform stability
@@ -188,6 +191,32 @@ for every measurable output event \(B\). For bounded losses, this multiplicative
 \end{proposition}
 
 Uniform stability is a pointwise deterministic comparison of losses; differential privacy compares output laws. Neither subsumes the other without extra assumptions, but both formalize limited dependence on one individual observation.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For data in \([0,1]\), deleting \(x_i\) changes the mean by \(|x_i-\bar x_{-i}|/n\le1/n\) for \(n>1\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Bound the resulting change of squared loss on a test label in the same interval.
+
+\begin{hint}
+Factor the difference of squares.
+\end{hint}
+
+\begin{solution}
+For predictions \(a,b\) the absolute difference is \(|a-b||a+b-2y|\le2|a-b|\). Hence the change is at most \(2/n\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bousquet and Elisseeff (2002), *Stability and Generalization*, definitions of removal and replacement stability.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -18,397 +18,428 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [optimization-problems-local-minima](../../notes/optimization/optimization-problems-local-minima/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [argument L32](../../notes/optimization/optimization-problems-local-minima/index.md#L32) — prose
-- [proposition L70](../../notes/optimization/optimization-problems-local-minima/index.md#L70)
-- [proof L81](../../notes/optimization/optimization-problems-local-minima/index.md#L81) — exchange (“Passing to the limit”)
-- [theorem L101](../../notes/optimization/optimization-problems-local-minima/index.md#L101)
-- [proof L113](../../notes/optimization/optimization-problems-local-minima/index.md#L113)
-- [proposition L140](../../notes/optimization/optimization-problems-local-minima/index.md#L140)
-- [proof L145](../../notes/optimization/optimization-problems-local-minima/index.md#L145)
+- [argument L35](../../notes/optimization/optimization-problems-local-minima/index.md#L35) — prose
+- [proposition L73](../../notes/optimization/optimization-problems-local-minima/index.md#L73)
+- [proof L84](../../notes/optimization/optimization-problems-local-minima/index.md#L84) — exchange (“Passing to the limit”)
+- [theorem L104](../../notes/optimization/optimization-problems-local-minima/index.md#L104)
+- [proof L116](../../notes/optimization/optimization-problems-local-minima/index.md#L116)
+- [proposition L143](../../notes/optimization/optimization-problems-local-minima/index.md#L143)
+- [proof L148](../../notes/optimization/optimization-problems-local-minima/index.md#L148)
+- [solution L180](../../notes/optimization/optimization-problems-local-minima/index.md#L180) — compact
 
 ## [convex-sets-separation](../../notes/optimization/convex-sets-separation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 3 · Labeled worked examples 0 · Exercises 0.
+Main sections 4 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L39](../../notes/optimization/convex-sets-separation/index.md#L39)
-- [proof L45](../../notes/optimization/convex-sets-separation/index.md#L45)
-- [theorem L60](../../notes/optimization/convex-sets-separation/index.md#L60)
-- [proof L70](../../notes/optimization/convex-sets-separation/index.md#L70)
-- [proposition L94](../../notes/optimization/convex-sets-separation/index.md#L94)
-- [proof L105](../../notes/optimization/convex-sets-separation/index.md#L105)
-- [theorem L118](../../notes/optimization/convex-sets-separation/index.md#L118)
-- [proof L128](../../notes/optimization/convex-sets-separation/index.md#L128)
+- [theorem L42](../../notes/optimization/convex-sets-separation/index.md#L42)
+- [proof L48](../../notes/optimization/convex-sets-separation/index.md#L48)
+- [theorem L63](../../notes/optimization/convex-sets-separation/index.md#L63)
+- [proof L73](../../notes/optimization/convex-sets-separation/index.md#L73)
+- [proposition L97](../../notes/optimization/convex-sets-separation/index.md#L97)
+- [proof L108](../../notes/optimization/convex-sets-separation/index.md#L108)
+- [theorem L121](../../notes/optimization/convex-sets-separation/index.md#L121)
+- [proof L131](../../notes/optimization/convex-sets-separation/index.md#L131)
+- [solution L161](../../notes/optimization/convex-sets-separation/index.md#L161) — compact
 
 ## [convex-functions-subdifferentials](../../notes/optimization/convex-functions-subdifferentials/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L34](../../notes/optimization/convex-functions-subdifferentials/index.md#L34)
-- [proof L41](../../notes/optimization/convex-functions-subdifferentials/index.md#L41)
-- [theorem L114](../../notes/optimization/convex-functions-subdifferentials/index.md#L114)
-- [proof L122](../../notes/optimization/convex-functions-subdifferentials/index.md#L122)
-- [theorem L141](../../notes/optimization/convex-functions-subdifferentials/index.md#L141)
-- [proof L156](../../notes/optimization/convex-functions-subdifferentials/index.md#L156) — outline, shortcut (“immediately”)
+- [proposition L37](../../notes/optimization/convex-functions-subdifferentials/index.md#L37)
+- [proof L44](../../notes/optimization/convex-functions-subdifferentials/index.md#L44)
+- [theorem L117](../../notes/optimization/convex-functions-subdifferentials/index.md#L117)
+- [proof L125](../../notes/optimization/convex-functions-subdifferentials/index.md#L125)
+- [theorem L144](../../notes/optimization/convex-functions-subdifferentials/index.md#L144)
+- [proof L159](../../notes/optimization/convex-functions-subdifferentials/index.md#L159) — outline, shortcut (“immediately”)
+- [solution L189](../../notes/optimization/convex-functions-subdifferentials/index.md#L189) — compact
 
 ## [smoothness-strong-convexity-condition-numbers](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [lemma L30](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L30)
-- [proof L39](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L39)
-- [proposition L77](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L77)
-- [proof L90](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L90)
-- [theorem L102](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L102)
-- [proof L113](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L113)
+- [lemma L33](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L33)
+- [proof L42](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L42)
+- [proposition L80](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L80)
+- [proof L93](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L93)
+- [theorem L105](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L105)
+- [proof L116](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L116)
+- [solution L175](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md#L175) — compact
 
 ## [existence-coercivity-error-bounds](../../notes/optimization/existence-coercivity-error-bounds/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L32](../../notes/optimization/existence-coercivity-error-bounds/index.md#L32)
-- [proof L38](../../notes/optimization/existence-coercivity-error-bounds/index.md#L38)
-- [corollary L60](../../notes/optimization/existence-coercivity-error-bounds/index.md#L60)
-- [proof L67](../../notes/optimization/existence-coercivity-error-bounds/index.md#L67)
-- [proposition L105](../../notes/optimization/existence-coercivity-error-bounds/index.md#L105)
-- [proof L115](../../notes/optimization/existence-coercivity-error-bounds/index.md#L115)
-- [theorem L135](../../notes/optimization/existence-coercivity-error-bounds/index.md#L135)
-- [proof L143](../../notes/optimization/existence-coercivity-error-bounds/index.md#L143)
+- [theorem L35](../../notes/optimization/existence-coercivity-error-bounds/index.md#L35)
+- [proof L41](../../notes/optimization/existence-coercivity-error-bounds/index.md#L41)
+- [corollary L63](../../notes/optimization/existence-coercivity-error-bounds/index.md#L63)
+- [proof L70](../../notes/optimization/existence-coercivity-error-bounds/index.md#L70)
+- [proposition L108](../../notes/optimization/existence-coercivity-error-bounds/index.md#L108)
+- [proof L118](../../notes/optimization/existence-coercivity-error-bounds/index.md#L118)
+- [theorem L138](../../notes/optimization/existence-coercivity-error-bounds/index.md#L138)
+- [proof L146](../../notes/optimization/existence-coercivity-error-bounds/index.md#L146)
+- [solution L184](../../notes/optimization/existence-coercivity-error-bounds/index.md#L184) — compact
 
 ## [lagrange-multipliers](../../notes/optimization/lagrange-multipliers/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L30](../../notes/optimization/lagrange-multipliers/index.md#L30)
-- [proof L38](../../notes/optimization/lagrange-multipliers/index.md#L38)
-- [theorem L59](../../notes/optimization/lagrange-multipliers/index.md#L59)
-- [proof L70](../../notes/optimization/lagrange-multipliers/index.md#L70)
-- [theorem L92](../../notes/optimization/lagrange-multipliers/index.md#L92)
-- [proof L104](../../notes/optimization/lagrange-multipliers/index.md#L104)
+- [theorem L33](../../notes/optimization/lagrange-multipliers/index.md#L33)
+- [proof L41](../../notes/optimization/lagrange-multipliers/index.md#L41)
+- [theorem L62](../../notes/optimization/lagrange-multipliers/index.md#L62)
+- [proof L73](../../notes/optimization/lagrange-multipliers/index.md#L73)
+- [theorem L95](../../notes/optimization/lagrange-multipliers/index.md#L95)
+- [proof L107](../../notes/optimization/lagrange-multipliers/index.md#L107)
+- [solution L164](../../notes/optimization/lagrange-multipliers/index.md#L164) — compact
 
 ## [fenchel-conjugates-duality](../../notes/optimization/fenchel-conjugates-duality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L34](../../notes/optimization/fenchel-conjugates-duality/index.md#L34)
-- [proof L43](../../notes/optimization/fenchel-conjugates-duality/index.md#L43)
-- [theorem L93](../../notes/optimization/fenchel-conjugates-duality/index.md#L93)
-- [proof L99](../../notes/optimization/fenchel-conjugates-duality/index.md#L99)
-- [theorem L119](../../notes/optimization/fenchel-conjugates-duality/index.md#L119)
-- [proof L136](../../notes/optimization/fenchel-conjugates-duality/index.md#L136) — shortcut (“immediately”), exchange (“Interchanging”)
+- [theorem L37](../../notes/optimization/fenchel-conjugates-duality/index.md#L37)
+- [proof L46](../../notes/optimization/fenchel-conjugates-duality/index.md#L46)
+- [theorem L96](../../notes/optimization/fenchel-conjugates-duality/index.md#L96)
+- [proof L102](../../notes/optimization/fenchel-conjugates-duality/index.md#L102)
+- [theorem L122](../../notes/optimization/fenchel-conjugates-duality/index.md#L122)
+- [proof L139](../../notes/optimization/fenchel-conjugates-duality/index.md#L139) — shortcut (“immediately”), exchange (“Interchanging”)
+- [solution L179](../../notes/optimization/fenchel-conjugates-duality/index.md#L179) — compact
 
 ## [kkt-conditions](../../notes/optimization/kkt-conditions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L62](../../notes/optimization/kkt-conditions/index.md#L62)
-- [proof L74](../../notes/optimization/kkt-conditions/index.md#L74) — outline
-- [theorem L97](../../notes/optimization/kkt-conditions/index.md#L97)
-- [proof L107](../../notes/optimization/kkt-conditions/index.md#L107)
+- [theorem L65](../../notes/optimization/kkt-conditions/index.md#L65)
+- [proof L77](../../notes/optimization/kkt-conditions/index.md#L77) — outline
+- [theorem L100](../../notes/optimization/kkt-conditions/index.md#L100)
+- [proof L110](../../notes/optimization/kkt-conditions/index.md#L110)
+- [solution L168](../../notes/optimization/kkt-conditions/index.md#L168) — compact
 
 ## [normal-cones-projected-optimality](../../notes/optimization/normal-cones-projected-optimality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 3 · Labeled worked examples 0 · Exercises 0.
+Main sections 4 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L30](../../notes/optimization/normal-cones-projected-optimality/index.md#L30)
-- [proof L40](../../notes/optimization/normal-cones-projected-optimality/index.md#L40)
-- [theorem L68](../../notes/optimization/normal-cones-projected-optimality/index.md#L68)
-- [proof L83](../../notes/optimization/normal-cones-projected-optimality/index.md#L83)
-- [proposition L98](../../notes/optimization/normal-cones-projected-optimality/index.md#L98)
-- [proof L107](../../notes/optimization/normal-cones-projected-optimality/index.md#L107)
+- [proposition L33](../../notes/optimization/normal-cones-projected-optimality/index.md#L33)
+- [proof L43](../../notes/optimization/normal-cones-projected-optimality/index.md#L43)
+- [theorem L71](../../notes/optimization/normal-cones-projected-optimality/index.md#L71)
+- [proof L86](../../notes/optimization/normal-cones-projected-optimality/index.md#L86)
+- [proposition L101](../../notes/optimization/normal-cones-projected-optimality/index.md#L101)
+- [proof L110](../../notes/optimization/normal-cones-projected-optimality/index.md#L110)
+- [solution L143](../../notes/optimization/normal-cones-projected-optimality/index.md#L143) — compact
 
 ## [saddle-points-minimax-formulations](../../notes/optimization/saddle-points-minimax-formulations/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L35](../../notes/optimization/saddle-points-minimax-formulations/index.md#L35)
-- [proof L45](../../notes/optimization/saddle-points-minimax-formulations/index.md#L45)
-- [theorem L65](../../notes/optimization/saddle-points-minimax-formulations/index.md#L65)
-- [proof L78](../../notes/optimization/saddle-points-minimax-formulations/index.md#L78) — outline
-- [theorem L93](../../notes/optimization/saddle-points-minimax-formulations/index.md#L93)
-- [proof L107](../../notes/optimization/saddle-points-minimax-formulations/index.md#L107)
+- [proposition L38](../../notes/optimization/saddle-points-minimax-formulations/index.md#L38)
+- [proof L48](../../notes/optimization/saddle-points-minimax-formulations/index.md#L48)
+- [theorem L68](../../notes/optimization/saddle-points-minimax-formulations/index.md#L68)
+- [proof L81](../../notes/optimization/saddle-points-minimax-formulations/index.md#L81) — outline
+- [theorem L96](../../notes/optimization/saddle-points-minimax-formulations/index.md#L96)
+- [proof L110](../../notes/optimization/saddle-points-minimax-formulations/index.md#L110)
+- [solution L163](../../notes/optimization/saddle-points-minimax-formulations/index.md#L163) — compact
 
 ## [gradient-descent](../../notes/optimization/gradient-descent/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L21](../../notes/optimization/gradient-descent/index.md#L21)
-- [proof L34](../../notes/optimization/gradient-descent/index.md#L34)
-- [theorem L52](../../notes/optimization/gradient-descent/index.md#L52)
-- [proof L68](../../notes/optimization/gradient-descent/index.md#L68)
-- [lemma L89](../../notes/optimization/gradient-descent/index.md#L89)
-- [proof L99](../../notes/optimization/gradient-descent/index.md#L99)
-- [theorem L115](../../notes/optimization/gradient-descent/index.md#L115)
-- [proof L125](../../notes/optimization/gradient-descent/index.md#L125)
-- [theorem L139](../../notes/optimization/gradient-descent/index.md#L139)
-- [proof L149](../../notes/optimization/gradient-descent/index.md#L149)
+- [proposition L24](../../notes/optimization/gradient-descent/index.md#L24)
+- [proof L37](../../notes/optimization/gradient-descent/index.md#L37)
+- [theorem L55](../../notes/optimization/gradient-descent/index.md#L55)
+- [proof L71](../../notes/optimization/gradient-descent/index.md#L71)
+- [lemma L92](../../notes/optimization/gradient-descent/index.md#L92)
+- [proof L102](../../notes/optimization/gradient-descent/index.md#L102)
+- [theorem L118](../../notes/optimization/gradient-descent/index.md#L118)
+- [proof L128](../../notes/optimization/gradient-descent/index.md#L128)
+- [theorem L142](../../notes/optimization/gradient-descent/index.md#L142)
+- [proof L152](../../notes/optimization/gradient-descent/index.md#L152)
+- [solution L198](../../notes/optimization/gradient-descent/index.md#L198) — compact
 
 ## [accelerated-gradient-methods](../../notes/optimization/accelerated-gradient-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [lemma L36](../../notes/optimization/accelerated-gradient-methods/index.md#L36)
-- [proof L46](../../notes/optimization/accelerated-gradient-methods/index.md#L46)
-- [theorem L56](../../notes/optimization/accelerated-gradient-methods/index.md#L56)
-- [proof L67](../../notes/optimization/accelerated-gradient-methods/index.md#L67)
-- [theorem L98](../../notes/optimization/accelerated-gradient-methods/index.md#L98)
-- [proof L115](../../notes/optimization/accelerated-gradient-methods/index.md#L115) — outline
+- [lemma L39](../../notes/optimization/accelerated-gradient-methods/index.md#L39)
+- [proof L49](../../notes/optimization/accelerated-gradient-methods/index.md#L49)
+- [theorem L59](../../notes/optimization/accelerated-gradient-methods/index.md#L59)
+- [proof L70](../../notes/optimization/accelerated-gradient-methods/index.md#L70)
+- [theorem L101](../../notes/optimization/accelerated-gradient-methods/index.md#L101)
+- [proof L118](../../notes/optimization/accelerated-gradient-methods/index.md#L118) — outline
+- [solution L174](../../notes/optimization/accelerated-gradient-methods/index.md#L174) — compact
 
 ## [coordinate-descent-block-methods](../../notes/optimization/coordinate-descent-block-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L45](../../notes/optimization/coordinate-descent-block-methods/index.md#L45)
-- [proof L65](../../notes/optimization/coordinate-descent-block-methods/index.md#L65)
+- [theorem L48](../../notes/optimization/coordinate-descent-block-methods/index.md#L48)
+- [proof L68](../../notes/optimization/coordinate-descent-block-methods/index.md#L68)
+- [solution L150](../../notes/optimization/coordinate-descent-block-methods/index.md#L150) — compact
 
 ## [stochastic-gradient-methods](../../notes/optimization/stochastic-gradient-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [lemma L44](../../notes/optimization/stochastic-gradient-methods/index.md#L44)
-- [proof L55](../../notes/optimization/stochastic-gradient-methods/index.md#L55)
-- [theorem L71](../../notes/optimization/stochastic-gradient-methods/index.md#L71)
-- [proof L85](../../notes/optimization/stochastic-gradient-methods/index.md#L85) — outline
-- [proposition L101](../../notes/optimization/stochastic-gradient-methods/index.md#L101)
-- [proof L113](../../notes/optimization/stochastic-gradient-methods/index.md#L113) — compact
+- [lemma L47](../../notes/optimization/stochastic-gradient-methods/index.md#L47)
+- [proof L58](../../notes/optimization/stochastic-gradient-methods/index.md#L58)
+- [theorem L74](../../notes/optimization/stochastic-gradient-methods/index.md#L74)
+- [proof L88](../../notes/optimization/stochastic-gradient-methods/index.md#L88) — outline
+- [proposition L104](../../notes/optimization/stochastic-gradient-methods/index.md#L104)
+- [proof L116](../../notes/optimization/stochastic-gradient-methods/index.md#L116) — compact
+- [solution L166](../../notes/optimization/stochastic-gradient-methods/index.md#L166) — compact
 
 ## [mirror-descent-bregman-geometry](../../notes/optimization/mirror-descent-bregman-geometry/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [lemma L38](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L38)
-- [proof L48](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L48)
-- [proposition L70](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L70)
-- [proof L87](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L87)
-- [lemma L100](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L100)
-- [proof L111](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L111)
-- [theorem L130](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L130)
-- [proof L143](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L143)
+- [lemma L41](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L41)
+- [proof L51](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L51)
+- [proposition L73](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L73)
+- [proof L90](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L90)
+- [lemma L103](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L103)
+- [proof L114](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L114)
+- [theorem L133](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L133)
+- [proof L146](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L146)
+- [solution L201](../../notes/optimization/mirror-descent-bregman-geometry/index.md#L201) — compact
 
 ## [newtons-method](../../notes/optimization/newtons-method/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L37](../../notes/optimization/newtons-method/index.md#L37)
-- [proof L51](../../notes/optimization/newtons-method/index.md#L51)
-- [proposition L88](../../notes/optimization/newtons-method/index.md#L88)
-- [proof L95](../../notes/optimization/newtons-method/index.md#L95)
+- [theorem L40](../../notes/optimization/newtons-method/index.md#L40)
+- [proof L54](../../notes/optimization/newtons-method/index.md#L54)
+- [proposition L91](../../notes/optimization/newtons-method/index.md#L91)
+- [proof L98](../../notes/optimization/newtons-method/index.md#L98)
+- [solution L163](../../notes/optimization/newtons-method/index.md#L163) — compact
 
 ## [quasi-newton-secant-methods](../../notes/optimization/quasi-newton-secant-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L58](../../notes/optimization/quasi-newton-secant-methods/index.md#L58)
-- [proof L64](../../notes/optimization/quasi-newton-secant-methods/index.md#L64)
-- [theorem L98](../../notes/optimization/quasi-newton-secant-methods/index.md#L98)
-- [proof L113](../../notes/optimization/quasi-newton-secant-methods/index.md#L113) — outline
+- [proposition L61](../../notes/optimization/quasi-newton-secant-methods/index.md#L61)
+- [proof L67](../../notes/optimization/quasi-newton-secant-methods/index.md#L67)
+- [theorem L101](../../notes/optimization/quasi-newton-secant-methods/index.md#L101)
+- [proof L116](../../notes/optimization/quasi-newton-secant-methods/index.md#L116) — outline
+- [solution L157](../../notes/optimization/quasi-newton-secant-methods/index.md#L157) — compact
 
 ## [gauss-newton-fisher-scoring-irwls](../../notes/optimization/gauss-newton-fisher-scoring-irwls/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 3 · Labeled worked examples 0 · Exercises 0.
+Main sections 4 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L50](../../notes/optimization/gauss-newton-fisher-scoring-irwls/index.md#L50)
-- [proof L57](../../notes/optimization/gauss-newton-fisher-scoring-irwls/index.md#L57)
-- [theorem L105](../../notes/optimization/gauss-newton-fisher-scoring-irwls/index.md#L105)
-- [proof L123](../../notes/optimization/gauss-newton-fisher-scoring-irwls/index.md#L123)
+- [theorem L53](../../notes/optimization/gauss-newton-fisher-scoring-irwls/index.md#L53)
+- [proof L60](../../notes/optimization/gauss-newton-fisher-scoring-irwls/index.md#L60)
+- [theorem L108](../../notes/optimization/gauss-newton-fisher-scoring-irwls/index.md#L108)
+- [proof L126](../../notes/optimization/gauss-newton-fisher-scoring-irwls/index.md#L126)
+- [solution L173](../../notes/optimization/gauss-newton-fisher-scoring-irwls/index.md#L173) — compact
 
 ## [line-search-trust-regions](../../notes/optimization/line-search-trust-regions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 3 · Labeled worked examples 0 · Exercises 0.
+Main sections 4 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L33](../../notes/optimization/line-search-trust-regions/index.md#L33)
-- [proof L39](../../notes/optimization/line-search-trust-regions/index.md#L39)
-- [theorem L68](../../notes/optimization/line-search-trust-regions/index.md#L68)
-- [proof L85](../../notes/optimization/line-search-trust-regions/index.md#L85)
-- [lemma L125](../../notes/optimization/line-search-trust-regions/index.md#L125)
-- [proof L135](../../notes/optimization/line-search-trust-regions/index.md#L135)
+- [proposition L36](../../notes/optimization/line-search-trust-regions/index.md#L36)
+- [proof L42](../../notes/optimization/line-search-trust-regions/index.md#L42)
+- [theorem L71](../../notes/optimization/line-search-trust-regions/index.md#L71)
+- [proof L88](../../notes/optimization/line-search-trust-regions/index.md#L88)
+- [lemma L128](../../notes/optimization/line-search-trust-regions/index.md#L128)
+- [proof L138](../../notes/optimization/line-search-trust-regions/index.md#L138)
+- [solution L170](../../notes/optimization/line-search-trust-regions/index.md#L170) — compact
 
 ## [self-concordance-interior-point-newton](../../notes/optimization/self-concordance-interior-point-newton/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L37](../../notes/optimization/self-concordance-interior-point-newton/index.md#L37)
-- [proof L47](../../notes/optimization/self-concordance-interior-point-newton/index.md#L47)
-- [theorem L73](../../notes/optimization/self-concordance-interior-point-newton/index.md#L73)
-- [proof L93](../../notes/optimization/self-concordance-interior-point-newton/index.md#L93) — outline
-- [proposition L135](../../notes/optimization/self-concordance-interior-point-newton/index.md#L135)
-- [proof L143](../../notes/optimization/self-concordance-interior-point-newton/index.md#L143)
+- [theorem L40](../../notes/optimization/self-concordance-interior-point-newton/index.md#L40)
+- [proof L50](../../notes/optimization/self-concordance-interior-point-newton/index.md#L50)
+- [theorem L76](../../notes/optimization/self-concordance-interior-point-newton/index.md#L76)
+- [proof L96](../../notes/optimization/self-concordance-interior-point-newton/index.md#L96) — outline
+- [proposition L138](../../notes/optimization/self-concordance-interior-point-newton/index.md#L138)
+- [proof L146](../../notes/optimization/self-concordance-interior-point-newton/index.md#L146)
+- [solution L190](../../notes/optimization/self-concordance-interior-point-newton/index.md#L190) — compact
 
 ## [proximal-maps-moreau-envelopes](../../notes/optimization/proximal-maps-moreau-envelopes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L32](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L32)
-- [proof L46](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L46)
-- [theorem L56](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L56)
-- [proof L65](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L65)
-- [theorem L90](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L90)
-- [proof L100](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L100)
-- [theorem L125](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L125)
-- [proof L135](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L135)
+- [proposition L35](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L35)
+- [proof L49](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L49)
+- [theorem L59](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L59)
+- [proof L68](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L68)
+- [theorem L93](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L93)
+- [proof L103](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L103)
+- [theorem L128](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L128)
+- [proof L138](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L138)
+- [solution L185](../../notes/optimization/proximal-maps-moreau-envelopes/index.md#L185) — compact
 
 ## [proximal-gradient-methods](../../notes/optimization/proximal-gradient-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L45](../../notes/optimization/proximal-gradient-methods/index.md#L45)
-- [proof L50](../../notes/optimization/proximal-gradient-methods/index.md#L50)
-- [lemma L62](../../notes/optimization/proximal-gradient-methods/index.md#L62)
-- [proof L70](../../notes/optimization/proximal-gradient-methods/index.md#L70)
-- [theorem L81](../../notes/optimization/proximal-gradient-methods/index.md#L81)
-- [proof L92](../../notes/optimization/proximal-gradient-methods/index.md#L92)
-- [theorem L103](../../notes/optimization/proximal-gradient-methods/index.md#L103)
-- [proof L122](../../notes/optimization/proximal-gradient-methods/index.md#L122)
+- [proposition L48](../../notes/optimization/proximal-gradient-methods/index.md#L48)
+- [proof L53](../../notes/optimization/proximal-gradient-methods/index.md#L53)
+- [lemma L65](../../notes/optimization/proximal-gradient-methods/index.md#L65)
+- [proof L73](../../notes/optimization/proximal-gradient-methods/index.md#L73)
+- [theorem L84](../../notes/optimization/proximal-gradient-methods/index.md#L84)
+- [proof L95](../../notes/optimization/proximal-gradient-methods/index.md#L95)
+- [theorem L106](../../notes/optimization/proximal-gradient-methods/index.md#L106)
+- [proof L125](../../notes/optimization/proximal-gradient-methods/index.md#L125)
+- [solution L177](../../notes/optimization/proximal-gradient-methods/index.md#L177) — compact
 
 ## [splitting-methods-admm](../../notes/optimization/splitting-methods-admm/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L57](../../notes/optimization/splitting-methods-admm/index.md#L57)
-- [proof L70](../../notes/optimization/splitting-methods-admm/index.md#L70)
-- [theorem L84](../../notes/optimization/splitting-methods-admm/index.md#L84)
-- [proof L97](../../notes/optimization/splitting-methods-admm/index.md#L97) — outline
+- [proposition L60](../../notes/optimization/splitting-methods-admm/index.md#L60)
+- [proof L73](../../notes/optimization/splitting-methods-admm/index.md#L73)
+- [theorem L87](../../notes/optimization/splitting-methods-admm/index.md#L87)
+- [proof L100](../../notes/optimization/splitting-methods-admm/index.md#L100) — outline
+- [solution L156](../../notes/optimization/splitting-methods-admm/index.md#L156) — compact
 
 ## [sparse-optimization-coordinate-proximal-methods](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L31](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md#L31)
-- [proof L45](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md#L45)
-- [proposition L59](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md#L59)
-- [proof L72](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md#L72)
+- [theorem L34](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md#L34)
+- [proof L48](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md#L48)
+- [proposition L62](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md#L62)
+- [proof L75](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md#L75)
+- [solution L146](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md#L146) — compact
 
 ## [monotone-operators-variational-inequalities](../../notes/optimization/monotone-operators-variational-inequalities/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L32](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L32)
-- [proof L37](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L37)
-- [proposition L65](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L65) — trace
-- [theorem L77](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L77)
-- [proof L90](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L90)
-- [theorem L106](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L106)
-- [proof L120](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L120)
+- [proposition L35](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L35)
+- [proof L40](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L40)
+- [proposition L68](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L68) — trace
+- [theorem L80](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L80)
+- [proof L93](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L93)
+- [theorem L109](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L109)
+- [proof L123](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L123)
+- [solution L170](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L170) — compact
 
 ## [em-mm-algorithms](../../notes/optimization/em-mm-algorithms/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L33](../../notes/optimization/em-mm-algorithms/index.md#L33)
-- [proof L40](../../notes/optimization/em-mm-algorithms/index.md#L40)
-- [proof L70](../../notes/optimization/em-mm-algorithms/index.md#L70)
-- [theorem L103](../../notes/optimization/em-mm-algorithms/index.md#L103)
-- [proof L113](../../notes/optimization/em-mm-algorithms/index.md#L113) — shortcut (“omitted”)
-- [proposition L128](../../notes/optimization/em-mm-algorithms/index.md#L128)
-- [proof L140](../../notes/optimization/em-mm-algorithms/index.md#L140)
+- [proposition L36](../../notes/optimization/em-mm-algorithms/index.md#L36)
+- [proof L43](../../notes/optimization/em-mm-algorithms/index.md#L43)
+- [proof L73](../../notes/optimization/em-mm-algorithms/index.md#L73)
+- [theorem L106](../../notes/optimization/em-mm-algorithms/index.md#L106)
+- [proof L116](../../notes/optimization/em-mm-algorithms/index.md#L116) — shortcut (“omitted”)
+- [proposition L131](../../notes/optimization/em-mm-algorithms/index.md#L131)
+- [proof L143](../../notes/optimization/em-mm-algorithms/index.md#L143)
+- [solution L199](../../notes/optimization/em-mm-algorithms/index.md#L199) — compact
 
 ## [empirical-risk-m-estimation-objectives](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L46](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L46)
-- [proof L63](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L63)
-- [proposition L86](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L86) — trace
-- [theorem L108](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L108)
-- [proof L123](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L123)
+- [theorem L49](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L49)
+- [proof L66](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L66)
+- [proposition L89](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L89) — trace
+- [theorem L111](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L111)
+- [proof L126](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L126)
+- [solution L165](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L165) — compact
 
 ## [natural-gradient-information-geometric-optimization](../../notes/optimization/natural-gradient-information-geometric-optimization/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L44](../../notes/optimization/natural-gradient-information-geometric-optimization/index.md#L44)
-- [proof L58](../../notes/optimization/natural-gradient-information-geometric-optimization/index.md#L58)
-- [theorem L88](../../notes/optimization/natural-gradient-information-geometric-optimization/index.md#L88)
-- [proof L105](../../notes/optimization/natural-gradient-information-geometric-optimization/index.md#L105)
+- [theorem L47](../../notes/optimization/natural-gradient-information-geometric-optimization/index.md#L47)
+- [proof L61](../../notes/optimization/natural-gradient-information-geometric-optimization/index.md#L61)
+- [theorem L91](../../notes/optimization/natural-gradient-information-geometric-optimization/index.md#L91)
+- [proof L108](../../notes/optimization/natural-gradient-information-geometric-optimization/index.md#L108)
+- [solution L162](../../notes/optimization/natural-gradient-information-geometric-optimization/index.md#L162) — compact
 
 ## [variational-inference-as-optimization](../../notes/optimization/variational-inference-as-optimization/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L38](../../notes/optimization/variational-inference-as-optimization/index.md#L38) — trace
-- [theorem L58](../../notes/optimization/variational-inference-as-optimization/index.md#L58)
-- [proof L72](../../notes/optimization/variational-inference-as-optimization/index.md#L72)
+- [proposition L41](../../notes/optimization/variational-inference-as-optimization/index.md#L41) — trace
+- [theorem L61](../../notes/optimization/variational-inference-as-optimization/index.md#L61)
+- [proof L75](../../notes/optimization/variational-inference-as-optimization/index.md#L75)
+- [solution L154](../../notes/optimization/variational-inference-as-optimization/index.md#L154) — compact
 
 ## [optimization-error-statistical-error](../../notes/optimization/optimization-error-statistical-error/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L34](../../notes/optimization/optimization-error-statistical-error/index.md#L34)
-- [proof L46](../../notes/optimization/optimization-error-statistical-error/index.md#L46)
-- [proposition L67](../../notes/optimization/optimization-error-statistical-error/index.md#L67) — trace
-- [theorem L109](../../notes/optimization/optimization-error-statistical-error/index.md#L109)
-- [proof L127](../../notes/optimization/optimization-error-statistical-error/index.md#L127)
+- [theorem L37](../../notes/optimization/optimization-error-statistical-error/index.md#L37)
+- [proof L49](../../notes/optimization/optimization-error-statistical-error/index.md#L49)
+- [proposition L70](../../notes/optimization/optimization-error-statistical-error/index.md#L70) — trace
+- [theorem L112](../../notes/optimization/optimization-error-statistical-error/index.md#L112)
+- [proof L130](../../notes/optimization/optimization-error-statistical-error/index.md#L130)
+- [solution L170](../../notes/optimization/optimization-error-statistical-error/index.md#L170) — compact
 
 ## [entropic-vi-mirror-descent](../../notes/optimization/entropic-vi-mirror-descent/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L19](../../notes/optimization/entropic-vi-mirror-descent/index.md#L19)
-- [proof L36](../../notes/optimization/entropic-vi-mirror-descent/index.md#L36)
-- [theorem L54](../../notes/optimization/entropic-vi-mirror-descent/index.md#L54)
-- [proof L74](../../notes/optimization/entropic-vi-mirror-descent/index.md#L74)
-- [proposition L108](../../notes/optimization/entropic-vi-mirror-descent/index.md#L108)
-- [proof L121](../../notes/optimization/entropic-vi-mirror-descent/index.md#L121)
+- [theorem L22](../../notes/optimization/entropic-vi-mirror-descent/index.md#L22)
+- [proof L39](../../notes/optimization/entropic-vi-mirror-descent/index.md#L39)
+- [theorem L57](../../notes/optimization/entropic-vi-mirror-descent/index.md#L57)
+- [proof L77](../../notes/optimization/entropic-vi-mirror-descent/index.md#L77)
+- [proposition L111](../../notes/optimization/entropic-vi-mirror-descent/index.md#L111)
+- [proof L124](../../notes/optimization/entropic-vi-mirror-descent/index.md#L124)
+- [solution L164](../../notes/optimization/entropic-vi-mirror-descent/index.md#L164) — compact

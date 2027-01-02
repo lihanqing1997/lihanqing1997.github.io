@@ -11,6 +11,9 @@ note_chapter: 22
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate a Gaussian capacity formula.
+{: .note-learning-goal}
+
 Gaussian distributions are extremal for entropy under covariance constraints. This extremality yields the capacity of additive Gaussian channels.
 
 ### Maximum entropy at fixed covariance
@@ -170,6 +173,32 @@ Compare the target noise with a Gaussian through relative entropy and use data p
 ### Gaussian extremality has hypotheses
 
 Gaussian laws maximize entropy under covariance, not under every constraint. Peak-amplitude constraints, discreteness, sparsity, or nonlinear channel laws can produce non-Gaussian capacity-achieving inputs. In an amplitude-constrained Gaussian channel, the optimal input is discrete with finitely many mass points.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For signal power three and unit Gaussian noise variance the real scalar channel capacity is \(\log_2(1+3)/2=1\) bit per use.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What power gives two bits with the same noise?
+
+\begin{hint}
+Invert the logarithm.
+\end{hint}
+
+\begin{solution}
+We require \(1+P=2^4=16\), hence \(P=15\). Doubling rate requires more than doubling power.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapters 8–9 on differential entropy and Gaussian channels.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 27
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare empirical and population minimizers.
+{: .note-learning-goal}
+
 In statistics the objective is random. Optimization determines how well the
 sample criterion is solved; probability determines how that criterion differs
 from its population target. Keeping these two layers separate prevents an
@@ -142,6 +145,32 @@ and
 The optimization requirement
 \(\nabla M_n(\widehat\theta_n)=o_P(n^{-1/2})\) makes the computational
 tolerance explicit.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Squared error on \(1,3,8\) is minimized at the mean 4. Absolute error is minimized at the median 3.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Change 8 to 80 and compare.
+
+\begin{hint}
+Track the middle order statistic.
+\end{hint}
+
+\begin{solution}
+The mean becomes \(84/3=28\). The median stays three because the ordering is unchanged.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart, *Asymptotic Statistics*, Chapter 5 on empirical optimization and estimation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

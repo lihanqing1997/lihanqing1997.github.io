@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a sign average for constant functions.
+{: .note-learning-goal}
+
 Rademacher complexity measures the ability of a real-valued class to correlate with pure noise on the observed sample. It is a data-dependent and geometry-sensitive alternative to pure counting.
 
 ### Empirical complexity
@@ -233,6 +236,32 @@ The Bernstein condition converts an excess-risk radius into an \(L^2(P)\) radius
 Replacing Rademacher signs by iid standard Gaussians defines Gaussian complexity. Comparison inequalities show that the two complexities agree up to universal constants for symmetric classes. Gaussian processes are often algebraically easier, while signs give sharper bounded-difference arguments and direct data-dependent estimates.
 
 Metric entropy provides a multiscale upper bound for these complexities; that relation is developed on the <a href="{{ '/notes/statistical-learning/covering-numbers-and-entropy/' | relative_url }}">covering numbers and entropy</a> page.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For constants \(c\in[-1,1]\), maximizing \(c\sum_i\varepsilon_i/n\) gives \(|\sum_i\varepsilon_i|/n\). At \(n=2\) its expectation is \(1/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the value for three signs.
+
+\begin{hint}
+Separate unanimous patterns.
+\end{hint}
+
+\begin{solution}
+Two of eight patterns have normalized magnitude one. The other six give \(1/3\). Their average is \(1/2\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bartlett and Mendelson (2002), *Rademacher and Gaussian Complexities: Risk Bounds and Structural Results*. Compare the function class with its values on a sample.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

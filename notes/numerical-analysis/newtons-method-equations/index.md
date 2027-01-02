@@ -11,6 +11,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Derive a Newton error identity.
+{: .note-learning-goal}
+
 Here Newton's method is treated as a solver for nonlinear equations, not as an optimization method for minimizing an objective.
 
 ### Newton iteration
@@ -130,6 +133,32 @@ Uniform \(\eta_k<1\) gives local linear convergence; \(\eta_k\to0\) gives
 superlinear convergence, and \(\eta_k=O(\|F(x_k)\|)\) preserves quadratic
 convergence. Krylov tolerances should therefore tighten as the nonlinear
 iterate approaches the root.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\sqrt2\) the update \(N(x)=(x+2/x)/2\) gives \(N(1)=1.5\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Express \(N(x)-\sqrt2\) as a square for \(x>0\).
+
+\begin{hint}
+Use denominator \(2x\).
+\end{hint}
+
+\begin{solution}
+The numerator becomes \(x^2-2\sqrt2x+2=(x-\sqrt2)^2\). The denominator stays away from zero near the positive root.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Sauer, *Numerical Analysis*, Chapter 1 on solving equations and convergence of iterations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

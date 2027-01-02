@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Classify a pitchfork.
+{: .note-learning-goal}
+
 A bifurcation occurs when the qualitative phase portrait changes as a
 parameter crosses a critical value. Nonhyperbolicity is necessary for a local
 equilibrium bifurcation: hyperbolic equilibria persist smoothly.
@@ -97,6 +100,32 @@ remaining resonant coefficients determine local qualitative behavior.
 Normal forms are asymptotic models, not globally accurate equations; higher
 orders and global invariant manifolds determine what happens away from the
 bifurcation neighborhood.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(x'=\mu x-x^3\), positive \(\mu\) gives equilibria \(0,\pm\sqrt\mu\). Their derivatives are \(\mu,-2\mu,-2\mu\), so only the outer equilibria attract.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What occurs for \(\mu<0\)?
+
+\begin{hint}
+Factor the vector field.
+\end{hint}
+
+\begin{solution}
+The equation \(x(\mu-x^2)=0\) has only zero as real solution. Its negative derivative gives local attraction.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Perko, *Differential Equations and Dynamical Systems*, Chapters 2 and 4 on local behavior and bifurcations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

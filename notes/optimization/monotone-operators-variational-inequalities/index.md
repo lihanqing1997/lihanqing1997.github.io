@@ -11,6 +11,9 @@ note_chapter: 25
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a resolvent.
+{: .note-learning-goal}
+
 Monotone-operator theory removes the distinction between gradients,
 subgradients, normal cones, and equilibrium maps. Optimization becomes the
 problem of finding a zero of a set-valued operator, and many algorithms become
@@ -147,6 +150,32 @@ x_{k+1}=P_C(x_k-\eta F(y_k))
 \]
 evaluates the field at the predicted point and restores convergence for
 monotone variational inequalities.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(A(x)=3x\) the equation \(y=x+\lambda A(x)\) gives \(J_{\lambda A}y=y/(1+3\lambda)\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the Lipschitz constant at \(\lambda=2\).
+
+\begin{hint}
+Subtract two outputs.
+\end{hint}
+
+\begin{solution}
+The difference is the input difference divided by seven. Equality holds for every pair, giving constant \(1/7\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Parikh and Boyd, *Proximal Algorithms*, §§2–4 on proximal operators, splitting and optimization.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

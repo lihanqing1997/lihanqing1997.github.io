@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Determine a boundary trace.
+{: .note-learning-goal}
+
 Sobolev spaces measure integrability of a function and its weak derivatives.
 They supply complete energy spaces in which weak PDE formulations are well
 posed and compactness is available.
@@ -125,6 +128,32 @@ Bounded energy sequences therefore have strongly \(L^2\)-convergent
 subsequences. Weak convergence controls derivatives; compact embedding upgrades
 the function itself, enabling passage through many nonlinear lower-order
 terms.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The smooth function \(x(1-x)\) on \([0,1]\) has zero values at both ends and therefore zero trace in \(H^1\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can \(1+x\) belong to \(H_0^1(0,1)\)?
+
+\begin{hint}
+Evaluate its trace.
+\end{hint}
+
+\begin{solution}
+Its trace is \((1,2)\). The trace is continuous and zero on compactly supported smooth functions, hence on their closure. Membership is impossible.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Evans, *Partial Differential Equations*, 2nd ed., Chapter 5 on weak derivatives, Sobolev spaces and traces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

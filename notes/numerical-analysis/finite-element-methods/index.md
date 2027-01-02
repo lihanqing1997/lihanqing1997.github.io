@@ -11,6 +11,9 @@ note_chapter: 27
 ---
 {% capture lesson %}
 
+**Learning goal.** Assemble a one-dimensional element stiffness.
+{: .note-learning-goal}
+
 Finite element methods approximate weak formulations by piecewise polynomial spaces on meshes. They are natural for geometry, boundary conditions, and variational problems.
 
 ### Weak formulation
@@ -45,7 +48,7 @@ Residual-based a posteriori estimates guide adaptive mesh refinement. They measu
 
 <!-- rigorous-expansion-2026 -->
 
-### Weak formulation
+### Deriving the elliptic variational problem {#weak-formulation-1}
 
 For
 \[
@@ -132,6 +135,32 @@ approximation. Mixed methods introduce flux or pressure variables and require
 an inf--sup condition rather than coercivity. Stabilization can repair an
 unstable pair, but changes the discrete problem and needs its own consistency
 analysis.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On an interval of length \(h\), the two linear basis derivatives are \(\pm1/h\). Integrating pairwise products gives diagonal \(1/h\) and off-diagonal \(-1/h\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What vector spans the element kernel?
+
+\begin{hint}
+Check row sums.
+\end{hint}
+
+\begin{solution}
+The constant vector \((1,1)\) is killed by both rows. One row is nonzero and the other its negative, so the kernel is one-dimensional.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brenner and Scott, *The Mathematical Theory of Finite Element Methods*, chapter on the variational formulation of elliptic problems.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

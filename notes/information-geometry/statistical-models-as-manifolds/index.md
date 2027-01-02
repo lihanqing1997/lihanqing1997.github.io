@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Check whether a model is locally identifiable.
+{: .note-learning-goal}
+
 Information geometry begins by treating a statistical model as a smooth space of probability laws. Parameters are coordinates; the intrinsic object is the family of distributions and the tensors that survive reparametrization.
 
 ### Regular statistical models
@@ -173,6 +176,32 @@ statistical asymptotic meaning is developed in
 <a href="/notes/statistical-inference/local-asymptotic-normality-contiguity/">local
 asymptotic normality</a>, while infinite-dimensional tangent constructions are
 treated in the semiparametric pages of statistical inference.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The mean map \(\theta\mapsto\theta^2\) for unit-variance normals has derivative \(2\theta\). Near one it has a smooth local inverse, but around zero both signs give identical laws.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does restricting \(\theta\ge0\) remove every irregularity?
+
+\begin{hint}
+Differentiate the inverse at zero.
+\end{hint}
+
+\begin{solution}
+The restriction gives injectivity but the inverse square root has unbounded derivative near zero. The boundary remains irregular.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, Chapters 1–2 on statistical models, Fisher information and invariance.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

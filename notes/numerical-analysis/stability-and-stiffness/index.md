@@ -11,6 +11,9 @@ note_chapter: 23
 ---
 {% capture lesson %}
 
+**Learning goal.** Check absolute stability on a stiff mode.
+{: .note-learning-goal}
+
 Stability for time-stepping methods is about how numerical errors propagate along a computed trajectory.
 
 ### Test equation
@@ -74,7 +77,7 @@ R(z)=\frac{1+z/2}{1-z/2}
 and is A-stable but not L-stable: \(R(z)\to-1\), so very stiff modes can
 oscillate numerically instead of being damped. Implicit Euler is L-stable.
 
-### Stiffness
+### When stability limits the step size {#stiffness-1}
 
 A problem is stiff when stability, rather than accuracy of the slow
 components, forces an explicit method to take tiny steps. In a system
@@ -117,6 +120,32 @@ should be tight enough that algebraic error stays below time-discretization
 error. Reusing Jacobians and factorizations reduces cost; inexact Newton--Krylov
 methods scale to large semidiscrete PDE systems. A nominally stable integrator
 can fail if stage equations are solved inaccurately.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(y'=-100y\) with step 0.03, explicit Euler multiplies by \(-2\), amplifying an exact decaying mode.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the backward Euler multiplier.
+
+\begin{hint}
+Solve for the new value.
+\end{hint}
+
+\begin{solution}
+The equation is \(y_{k+1}=y_k-3y_{k+1}\). Thus the multiplier is \(1/4\), giving decay.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ascher and Petzold, *Computer Methods for Ordinary Differential Equations and Differential-Algebraic Equations*, sections on one-step and multistep methods, stability and boundary conditions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Check matching conditions at a knot.
+{: .note-learning-goal}
+
 Splines replace one high-degree global polynomial by many low-degree pieces joined with controlled smoothness.
 
 ### Spline space
@@ -116,6 +119,32 @@ Knots should concentrate where derivatives are large or regularity is low.
 Hierarchical B-splines and wavelets provide multiresolution refinement.
 Approximation order alone does not choose a mesh; a posteriori indicators or
 penalized model selection determine where extra degrees of freedom are useful.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Joining zero on the left to \(x^2\) on the right at zero gives matching values and first derivatives but second derivatives zero and two.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace the right piece by \(x^3\).
+
+\begin{hint}
+Compare one more derivative.
+\end{hint}
+
+\begin{solution}
+First and second derivatives now vanish from both sides. The third derivatives are zero and six, so the join is twice continuously differentiable only.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Atkinson, *An Introduction to Numerical Analysis*, 2nd ed., sections on piecewise interpolation, differentiation and quadrature.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

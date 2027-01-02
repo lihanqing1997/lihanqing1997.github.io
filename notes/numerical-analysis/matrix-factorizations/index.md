@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Recover a Cholesky factor.
+{: .note-learning-goal}
+
 Matrix factorizations expose geometry: triangular factors encode elimination, orthogonal factors preserve lengths, and singular values reveal rank and conditioning.
 
 ### QR factorization
@@ -45,7 +48,7 @@ Algorithms built from orthogonal transformations are favored because they do not
 
 <!-- rigorous-expansion-2026 -->
 
-### QR factorization
+### Reduced factors for tall matrices {#qr-factorization-1}
 
 For \(A\in\mathbb R^{m\times n}\), \(m\ge n\), a reduced QR factorization is
 \[
@@ -79,7 +82,7 @@ acceptable but loses orthogonality proportional to \(\kappa(A)u\);
 classical Gram--Schmidt can lose it proportional to \(\kappa(A)^2u\) unless
 reorthogonalized.
 
-### Singular value decomposition
+### Orthogonal factors and singular directions {#singular-value-decomposition-1}
 
 \begin{theorem}[SVD]\label{theorem-svd}
 Every
@@ -127,7 +130,7 @@ The Frobenius claim follows from unitary invariance and the corresponding
 singular-value inequality.
 \end{proof}
 
-### Rank-revealing factorizations
+### Pivoting and numerical rank {#rank-revealing-factorizations-1}
 
 Column-pivoted QR,
 \[
@@ -137,6 +140,32 @@ orders columns to expose numerical rank. Strong rank-revealing QR controls
 blocks of \(R\) relative to singular values. Randomized range finding computes
 \(Y=A\Omega\), orthonormalizes it, and factors \(Q^\top A\); oversampling and
 power iterations improve accuracy when singular values decay slowly.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For symmetric diagonal entries 4 and 5 with off-diagonal 2, the lower factor has rows \((2,0),(1,2)\) since \(5-1=4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Change the last diagonal to one. What happens?
+
+\begin{hint}
+Recompute the last pivot.
+\end{hint}
+
+\begin{solution}
+The pivot becomes zero. The matrix is singular and has no Cholesky factor with strictly positive diagonal.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Trefethen and Bau, *Numerical Linear Algebra*, Parts I and II on factorizations and least squares.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

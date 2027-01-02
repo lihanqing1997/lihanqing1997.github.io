@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Derive a dual connection coefficient.
+{: .note-learning-goal}
+
 Dual connections are paired through the metric. They let information geometry carry two compatible notions of straightness, typically mixture and exponential.
 
 ### Metric duality
@@ -71,7 +74,7 @@ The generalized Pythagorean theorem uses a \(\nabla\)-geodesic and a \(\nabla^*\
 
 <!-- rigorous-expansion-2026 -->
 
-### Metric duality
+### The defining identity for conjugate connections {#metric-duality-1}
 
 \begin{definition}\label{definition-metric-duality-2}
 Connections \(\nabla\) and
@@ -152,6 +155,32 @@ same curve, then
 Neither transport need preserve lengths separately; what is preserved is their
 dual pairing. This is the transport-level counterpart of primal and dual affine
 coordinates.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For scalar metric \(g(x)=e^{2x}\), duality requires \(\Gamma+\Gamma^*=g'/g=2\). A flat coefficient zero has dual coefficient two in this chart.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Which coefficient is self-dual?
+
+\begin{hint}
+Equate the two coefficients.
+\end{hint}
+
+\begin{solution}
+Twice the common coefficient must equal two. Thus both equal one.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, chapters on differential geometry and dual connections. Compare the metric and the two connection coefficients in the same coordinates.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Integrate the Fisher line element.
+{: .note-learning-goal}
+
 The Fisher-Rao length is the Riemannian length induced by Fisher information. It turns a statistical model into a metric space when the geodesic distance is finite and nondegenerate.
 
 ### Length of statistical curves
@@ -161,6 +164,32 @@ D_{\mathrm{KL}}(P_\theta\|P_{\theta+\mathrm{d}\theta})
 but no universal global identity relates KL divergence to Fisher distance.
 Restricting the ambient simplex to a curved submodel can also enlarge distance:
 the shortest spherical arc may leave the model.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For Bernoulli \(p=\sin^2 u\) with \(0<u<\pi/2\), the line element becomes \(2|\mathrm du|\). Thus distance from \(1/4\) to \(1/2\) equals \(2(\pi/4-\pi/6)=\pi/6\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the distance from \(1/4\) to \(3/4\).
+
+\begin{hint}
+Evaluate both angles.
+\end{hint}
+
+\begin{solution}
+They are \(\pi/6\) and \(\pi/3\). Twice their difference is \(\pi/3\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, Chapters 1–2 on statistical models, Fisher information and invariance.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

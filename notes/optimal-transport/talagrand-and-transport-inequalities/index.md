@@ -337,6 +337,10 @@ H(\nu\mid\mu_1\otimes\mu_2)
 Each negative density-log-density part is bounded in integral by \(1/e\); truncation and monotone convergence of positive parts justify the identity also in the extended-value sense. If the entropy is infinite the bound is immediate. Repeating the two-factor argument proves the finite-product statement.
 \end{proof}
 
+\begin{workedexample}[Equality for a shifted Gaussian]\label{worked-transfer}
+For \(P=N(a,1)\) and standard normal \(Q\), translation costs \(a^2\) and Jensen's inequality gives the same lower bound on squared cost for any coupling. The log density ratio is \(ax-a^2/2\), of expectation \(a^2/2\) under \(P\). Thus \(W_2^2(P,Q)=2D(P\|Q)\).
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">constants and sharpness</p>

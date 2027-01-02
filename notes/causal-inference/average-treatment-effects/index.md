@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish target populations.
+{: .note-learning-goal}
+
 The average treatment effect is a population functional, but its meaning changes with the target population, treatment versions, and effect scale. This page derives its principal representations and distinguishes it from nearby causal contrasts.
 
 ### Population and subgroup effects
@@ -182,6 +185,32 @@ Average over units.
 ### Estimand discipline
 
 A reported effect should state the target population, treatment intervention, comparison intervention, outcome horizon, summary scale, and handling of competing events. Changing any of these changes the estimand before it changes the estimator.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Effects 1 and 5 in two equally common strata give ATE 3. If 80 percent of treated people belong to the first stratum, ATT is 1.8 under within-stratum exchangeability.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What treated mix gives ATT four?
+
+\begin{hint}
+Let \(w\) be the first-stratum weight.
+\end{hint}
+
+\begin{solution}
+Solving \(w+5(1-w)=4\) gives \(w=1/4\). The effect changes through target weights.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hernán and Robins, *Causal Inference: What If*, Chapters 1–3 on counterfactuals, randomized experiments and observational studies.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

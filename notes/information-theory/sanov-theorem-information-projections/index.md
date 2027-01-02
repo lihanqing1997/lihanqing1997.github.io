@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Locate a binary information projection.
+{: .note-learning-goal}
+
 Sanov theorem turns relative entropy into the rate function for empirical measures. The theorem belongs to large deviations, but its geometry is central to information theory.
 
 ### Empirical-measure deviations
@@ -93,7 +96,7 @@ The sample mean is the continuous map
 \(Q\mapsto Qf\) applied to the empirical measure. Apply the contraction principle to Sanov's large-deviation principle.
 \end{proof}
 
-### Information projection
+### Minimizing relative entropy over a constraint set {#information-projection-1}
 
 \begin{definition}\label{definition-information-projection-2}
 The information projection of \(P\) onto a set \(\mathcal C\) is
@@ -173,6 +176,32 @@ Suppose \(\mathcal C\) has unique I-projection \(Q^*\). For fixed \(k\), conditi
 \begin{proof}[Proof outline.]
 Sanov makes empirical measures outside any neighborhood of \(Q^*\) exponentially less likely than the constraint event. Conditional on an empirical type close to \(Q^*\), sampling finitely many coordinates without replacement converges to iid sampling from that type. Combine concentration of the type with this finite-coordinate approximation.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(P=\mathrm{Bernoulli}(1/4)\) the derivative in \(q\) of \(D(\mathrm{Bernoulli}(q)\|P)\) is \(\log(3q/(1-q))\). It is positive on \([1/2,1)\), so the constrained minimizer is \(1/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Project onto \([0,1/3]\) instead.
+
+\begin{hint}
+Check whether the original law is feasible.
+\end{hint}
+
+\begin{solution}
+The parameter \(1/4\) belongs to this interval and has zero divergence. Gibbs' inequality gives unique minimality.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 11 on types, large deviations and testing.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

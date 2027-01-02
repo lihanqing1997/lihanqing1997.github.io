@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Determine a stable gradient step.
+{: .note-learning-goal}
+
 Gradient descent repeatedly minimizes the smoothness-based quadratic upper
 model of the objective. Its analysis is a model case for optimization proofs:
 derive one-step descent, identify a quantity that telescopes, and convert that
@@ -175,6 +178,32 @@ The phrase “steepest descent” is metric-dependent. Changing the inner
 product changes the gradient vector representing the same differential. Mirror
 descent, natural gradient, and Newton's method exploit this fact by replacing
 Euclidean geometry with one adapted to the problem.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(f(x)=3x^2\) the update multiplies by \(1-6\eta\). At \(\eta=1/4\) errors alternate and halve.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the strict convergence interval for every starting point.
+
+\begin{hint}
+Require contraction in absolute value.
+\end{hint}
+
+\begin{solution}
+Solving \(-1<1-6\eta<1\) gives \(0<\eta<1/3\). The upper endpoint gives oscillation for nonzero starts.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bubeck, *Convex Optimization: Algorithms and Complexity*, chapters on gradient, mirror and stochastic methods.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

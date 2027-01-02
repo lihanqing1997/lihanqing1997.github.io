@@ -276,6 +276,10 @@ b-t & 1-a-b+t
 The interval of admissible \(t\)'s is the two-by-two transport polytope. A linear transport cost selects one of its endpoints unless the cost is parallel to the interval. This finite picture already contains convexity, nonuniqueness, and the distinction between marginals and dependence.
 \end{example}
 
+\begin{workedexample}[Coupling with unequal marginals]\label{worked-transfer}
+Give the first row mass 0.6 and the first column mass 0.7. If the upper-left mass is \(t\), the other three entries are \(0.6-t,0.7-t,t-0.3\). Nonnegativity gives \(0.3\le t\le0.6\). The off-diagonal cost \(1.3-2t\) is minimized at \(t=0.6\). Even the best coupling must move mass 0.1 across labels.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">couplings and mass splitting</p>

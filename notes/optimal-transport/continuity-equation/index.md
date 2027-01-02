@@ -252,6 +252,10 @@ v_t=(T-\operatorname{id})\circ T_t^{-1}
 wherever \(T_t\) is invertible. Its kinetic norm is constant and equals \(W_2(\mu_0,\mu_1)\).
 \end{example}
 
+\begin{workedexample}[Checking translation in weak form]\label{worked-transfer}
+For \(\mu_t=\delta_{2t}\) and smooth compactly supported \(\phi\), \(\int\phi\,\mathrm d\mu_t=\phi(2t)\). The derivative is \(2\phi'(2t)=\int2\phi'\,\mathrm d\mu_t\), the weak continuity equation for velocity two. No ordinary density of the moving mass is needed.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">velocities and conservation</p>

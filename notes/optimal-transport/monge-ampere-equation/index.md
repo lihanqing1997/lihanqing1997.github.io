@@ -184,6 +184,10 @@ For \(u(x)=\tfrac12x^\top Ax+b\cdot x\) with \(A>0\), \(\det D^2u=\det A\). The 
 
 The equation suggests that smooth positive \(f,g\) should produce a smooth potential, but this is false without geometry. Convexity of the domains, bounds away from zero and infinity, and boundary regularity are essential. The next page separates interior regularity, global regularity, and the additional curvature condition required by general costs.
 
+\begin{workedexample}[Check the Jacobian in a transport solution]\label{worked-transfer}
+Doubling each coordinate sends a uniform unit square to a square of side two. The convex potential \(\phi(x)=\|x\|^2\) has Hessian \(2I\) and determinant four in dimension two. The target density \(1/4\) times that determinant is one, recovering the source density.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">volume and boundary data</p>

@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Detect collider bias.
+{: .note-learning-goal}
+
 D-separation is the graphical criterion that translates paths in a DAG into conditional-independence consequences. It handles the asymmetric behavior of colliders and is the combinatorial engine behind adjustment criteria and do-calculus.
 
 ### Active paths
@@ -103,6 +106,32 @@ Conditioning on inclusion in a dataset can be represented by a selection node \(
 ### A path-analysis checklist
 
 For each treatment-outcome path, mark arrowheads at every interior node, classify colliders before looking at the conditioning set, remove paths blocked by unconditioned colliders, and then check whether conditioning opens any collider or blocks any noncollider. Separating causal and noncausal paths at the outset prevents adjustment from inadvertently removing the effect of interest.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For independent fair bits \(X,Y\) and \(C=X+Y\), conditioning on \(C=1\) leaves 01 and 10 equally likely. One bit determines the other.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute their conditional covariance.
+
+\begin{hint}
+Evaluate the product first.
+\end{hint}
+
+\begin{solution}
+The product vanishes in both outcomes and each conditional mean equals one half. Covariance is \(-1/4\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Pearl, *Causality*, 2nd ed., Chapter 3 on intervention, graphical criteria and identification.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

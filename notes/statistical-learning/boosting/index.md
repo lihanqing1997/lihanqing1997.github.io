@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate a boosting weight.
+{: .note-learning-goal}
+
 Boosting builds a strong predictor by adding weak learners sequentially. Its mathematical forms include margin maximization, functional gradient descent, and additive modeling.
 
 ### Additive models
@@ -208,6 +211,32 @@ Approximate a convex combination by an average of finitely many independently sa
 \begin{remark}\label{remark-noise-sensitivity-and-robust-alternatives}
 Exponential loss assigns unbounded weight to large negative margins, so a persistently mislabeled point can dominate late rounds. Logistic loss grows only linearly in the negative tail, and truncated or robust boosting losses limit this leverage. Shrinkage, tree-depth control, subsampling, and early stopping are therefore not merely computational conveniences; they alter statistical robustness.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With weighted error \(1/4\), the usual binary exponential-loss coefficient is \(\log3/2\). Misclassified observations gain three times the relative weight of correctly classified ones.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the total error-group mass after normalization.
+
+\begin{hint}
+Compare the two group weights.
+\end{hint}
+
+\begin{solution}
+The new odds are the old odds \(1/3\) multiplied by three. Equal odds give mass one half.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hastie, Tibshirani and Friedman, *The Elements of Statistical Learning*, 2nd ed., Chapter 10 on boosting.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

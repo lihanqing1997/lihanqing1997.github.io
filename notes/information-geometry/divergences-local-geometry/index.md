@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Recover a metric from a divergence.
+{: .note-learning-goal}
+
 A divergence is not a metric, but its derivatives near the diagonal generate a metric and affine connections. This is the main mechanism by which information geometry extracts local geometry from global contrast functions.
 
 ### Divergence functions
@@ -167,6 +170,32 @@ nondegeneracy of the mixed Hessian. At boundaries or singular statistical
 models, even KL divergence can induce a degenerate metric, so the appropriate
 object is then stratified or sub-Riemannian rather than regular Riemannian
 geometry.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(D(x,y)=(x-y)^2/2\), the negative mixed second derivative equals one, giving the ordinary Euclidean metric.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Add \((x-y)^4\). Does the induced metric change?
+
+\begin{hint}
+Evaluate the derivative on the diagonal.
+\end{hint}
+
+\begin{solution}
+The extra negative mixed derivative is \(12(x-y)^2\), which vanishes at \(x=y\). The metric is unchanged.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, chapters on differential geometry and dual connections. Compare the metric and the two connection coefficients in the same coordinates.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

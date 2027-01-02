@@ -10,6 +10,9 @@ note_chapter: 31
 ---
 {% capture lesson %}
 
+**Learning goal.** Calculate thermal sensitivity in a two-state model.
+{: .note-learning-goal}
+
 Information geometry extends beyond classical statistical models. Thermodynamic geometry and quantum information geometry keep the same themes: states, distinguishability, monotonicity, and convex duality.
 
 ### Thermodynamic potentials
@@ -162,6 +165,32 @@ the matrix bound.
 These extensions preserve the central principle of information geometry:
 distinguishability determines local metric structure. They also show precisely
 where classical uniqueness ends and operator geometry begins.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For energies zero and one at inverse temperature \(\beta\), the excited probability is \(1/(1+e^\beta)\). Its derivative is \(-p(1-p)\), minus the energy variance.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+At which real \(\beta\) is this magnitude largest?
+
+\begin{hint}
+Maximize the variance of a bit.
+\end{hint}
+
+\begin{solution}
+The variance equals \(1/4-(p-1/2)^2\), maximal at equal masses. This gives \(\beta=0\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Petz, *Quantum Information Theory and Quantum Statistics*, sections on quantum relative entropy and Fisher information. Start with commuting density matrices.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

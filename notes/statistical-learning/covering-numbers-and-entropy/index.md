@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Relate a geometric cover to a prediction cover.
+{: .note-learning-goal}
+
 Covering numbers measure metric size. In learning theory they quantify how many finite representatives are needed to approximate a loss class at a chosen accuracy.
 
 ### Metric entropy
@@ -219,6 +222,32 @@ Restrict the process to a maximal \(\varepsilon\)-packing. Gaussian comparison r
 \end{proof}
 
 For full empirical-process versions of these results, including outer probability and asymptotic equicontinuity, see <a href="{{ '/notes/empirical-processes/covering-and-bracketing-numbers/' | relative_url }}">covering and bracketing numbers</a> and the following entropy chapters.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(|x|\le2\) the predictors \(f_a(x)=ax\) satisfy \(\|f_a-f_b\|_\infty\le2|a-b|\). A parameter net of radius 0.05 yields prediction radius 0.1.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Cover \(a\in[0,1]\) with ten centers at that radius.
+
+\begin{hint}
+Use cell midpoints.
+\end{hint}
+
+\begin{solution}
+Divide into ten equal intervals. Each midpoint is within 0.05 of its whole closed cell, giving the desired prediction cover.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bartlett and Mendelson (2002), *Rademacher and Gaussian Complexities: Risk Bounds and Structural Results*. Compare the function class with its values on a sample.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

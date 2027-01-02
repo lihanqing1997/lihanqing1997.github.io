@@ -11,6 +11,9 @@ note_chapter: 25
 ---
 {% capture lesson %}
 
+**Learning goal.** Test a Pythagorean identity.
+{: .note-learning-goal}
+
 The generalized Pythagorean theorem is the geometric heart of information projection. It combines one primal geodesic, one dual geodesic, and Fisher orthogonality.
 
 ### Dual geodesics
@@ -134,6 +137,32 @@ the three-point theorem gives equality.
 For merely convex sets, first-order optimality gives a nonnegative cross
 term rather than zero, producing a Pythagorean inequality. This distinction is
 the geometric difference between affine and convex constraints.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For half squared distance the points \((0,0),(2,0),(2,3)\) give total divergence \(13/2=2+9/2\) because the legs are orthogonal.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace the last point by \((3,3)\). Find the discrepancy.
+
+\begin{hint}
+Compute the dot product of the two legs.
+\end{hint}
+
+\begin{solution}
+The legs \((2,0),(1,3)\) have product two. The full divergence is nine and the leg sum is seven, a gap of two.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, treatment of dually flat spaces, canonical divergences and the projection theorem.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -55,6 +55,10 @@ Let \(E\) be the error indicator. Then \(H(U\mid X)\le H(E\mid X)+H(U\mid E,X)\l
 
 For \(\bar P=m^{-1}\sum_iP_i\), expanding the log ratios gives \(m^{-1}\sum_iD(P_i\|Q)=I(U;X)+D(\bar P\|Q)\). Thus any common comparison law gives an upper bound on the information.
 
+\begin{workedexample}[An indistinguishable observation history]\label{worked-transfer}
+Two equally likely environments produce identical observations for the logged action. At deployment their unique optimal actions differ and each wrong choice costs 0.4. If the rule chooses the first action with probability \(q\) in both environments, average regret is \([0.4(1-q)+0.4q]/2=0.2\). More data from the same uninformative action cannot lower this bound.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 \begin{exercises}

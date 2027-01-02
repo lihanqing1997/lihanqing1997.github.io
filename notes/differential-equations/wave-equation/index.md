@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Use the domain of dependence.
+{: .note-learning-goal}
+
 The wave equation transports energy rather than dissipating it. Its finite
 propagation speed sharply contrasts with the instantaneous influence of heat
 flow and provides the model for hyperbolic equations.
@@ -128,6 +131,32 @@ give existence. For an abstract positive self-adjoint operator \(A\),
 u(t)=\cos(tA^{1/2})f+A^{-1/2}\sin(tA^{1/2})g
 +\int_0^t A^{-1/2}\sin((t-s)A^{1/2})F(s)\,\mathrm{d}s.
 \]
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For unit wave speed and zero initial velocity, the value at \((x,t)=(2,1)\) is \([f(1)+f(3)]/2\) by d'Alembert's formula.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Take \(f(x)=x^2\). What is the value?
+
+\begin{hint}
+Evaluate the two endpoints.
+\end{hint}
+
+\begin{solution}
+The average is \((1+9)/2=5\). Direct substitution in \(u=x^2+t^2\) confirms both the equation and the initial data.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Evans, *Partial Differential Equations*, 2nd ed., Chapter 2 on linear model equations and their solution formulas.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

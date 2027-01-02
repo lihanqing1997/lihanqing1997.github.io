@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Check the support condition in divergence.
+{: .note-learning-goal}
+
 Relative entropy is not a metric, but it is the central directed measure of separation between probability laws. Its most useful elementary proof engine is the log-sum inequality.
 
 ### Relative entropy
@@ -76,7 +79,7 @@ A\sum_ip_i\log\frac{p_i}{q_i}=A D(p\|q)\ge0.
 Alternatively, Jensen applied to the convex function \(t\log t\) proves the same statement. Equality is the equality condition for Jensen.
 \end{proof}
 
-### Gibbs inequality
+### Nonnegativity and the equality case {#gibbs-inequality-1}
 
 \begin{theorem}\label{theorem-gibbs-inequality}
 \[
@@ -189,6 +192,32 @@ D(P\|Q)=\log2,\qquad D(Q\|P)=+\infty.
 \]
 It also fails the triangle inequality. Its strength is not metric geometry but its roles as expected likelihood ratio, coding redundancy, and large-deviation rate.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(P=(1,0)\) and \(Q=(1/2,1/2)\), \(D(P\|Q)=\log2\) since only the first term contributes.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the reverse divergence.
+
+\begin{hint}
+Inspect the second cell.
+\end{hint}
+
+\begin{solution}
+The reverse assigns positive numerator mass to a zero denominator. The divergence is infinite.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 2 on entropy, divergence, mutual information and testing bounds.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

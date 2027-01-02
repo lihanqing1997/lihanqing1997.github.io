@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate a variational witness.
+{: .note-learning-goal}
+
 Information quantities are convex dual objects. Variational formulas turn entropy and relative entropy into optimization principles, useful for large deviations and exponential bounds.
 
 ### Donsker-Varadhan formula
@@ -203,6 +206,32 @@ Convex minimax theory supplies equality for compact finite-alphabet simplices; a
 ### Variational formulas require domains
 
 Extended values matter. If \(P\not\ll Q\), KL is infinite and critics can diverge on a \(P\)-positive, \(Q\)-null set. Interchanging supremum, expectation, and differentiation requires measurability and integrability. A formal variational expression is not a computational guarantee until these domains and approximation errors are controlled.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With \(P=(3/4,1/4)\) and uniform \(Q\), the witness \(f=\log(P/Q)\) satisfies \(E_Qe^f=1\). Its variational value equals \(D(P\|Q)\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Add a constant \(c\) to the witness. What changes?
+
+\begin{hint}
+Track the logarithmic normalizer.
+\end{hint}
+
+\begin{solution}
+The linear expectation increases by \(c\) and the log normalizer also increases by \(c\). Their difference is unchanged.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 2 on entropy, divergence, mutual information and testing bounds.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

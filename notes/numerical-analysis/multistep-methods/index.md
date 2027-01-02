@@ -11,6 +11,9 @@ note_chapter: 24
 ---
 {% capture lesson %}
 
+**Learning goal.** Check the root condition.
+{: .note-learning-goal}
+
 Multistep methods reuse previous values and slopes. They are efficient, but their stability theory has an additional root condition.
 
 ### Linear multistep method
@@ -86,7 +89,7 @@ The proof writes the global error recurrence as the stable propagation of
 local truncation errors. Necessity follows by applying convergence to perturbed
 starting values and the zero differential equation.
 
-### Adams and BDF families
+### Derivative interpolation and backward differences {#adams-and-bdf-families-1}
 
 Adams--Bashforth methods integrate an interpolant through past derivative
 values and are explicit. Adams--Moulton includes the new derivative and is
@@ -113,6 +116,32 @@ corrector. Their difference estimates local error, but repeated correction is
 not equivalent to solving the implicit equation exactly unless converged.
 Modern variable-order solvers select both step and order based on estimated
 work per accuracy.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The recurrence \(y_{k+2}-y_k=0\) has simple roots \(1,-1\). Errors can alternate but remain bounded.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace its polynomial by \((z-1)^2\).
+
+\begin{hint}
+Look for a linearly growing solution.
+\end{hint}
+
+\begin{solution}
+The second difference of \(y_k=k\) is zero. The repeated unit root permits unbounded growth, violating zero stability.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ascher and Petzold, *Computer Methods for Ordinary Differential Equations and Differential-Algebraic Equations*, sections on one-step and multistep methods, stability and boundary conditions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

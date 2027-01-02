@@ -141,6 +141,10 @@ A checker for \(6\times7\) can verify a parsed answer of \(42\). It cannot certi
 
 The statistical distinction is the sampling law. DPO can reuse a fixed set of pairs. GRPO compares newly sampled responses within prompts. PPO-based RLHF can use a fitted critic to assign prefix-specific credit. Verifiable reward describes the source of a score and can be combined with multiple optimizers.
 
+\begin{workedexample}[Comparing a preference with a reference policy]\label{worked-transfer}
+For two responses the current model gives odds three for the preferred one while the reference gives odds two. The relative log odds are \(\log(3/2)\). With multiplier one the corresponding sigmoid probability is \((3/2)/(1+3/2)=0.6\). Using the current odds alone would give 0.75, changing the comparison.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 \begin{exercises}

@@ -149,6 +149,10 @@ With a reparameterized sample \(a=a_\theta(s,\xi)\) from the actor and frozen cr
 
 For one normalized action, take \(u=m_\theta(s)+\sigma_\theta(s)\epsilon\), \(\epsilon\sim N(0,1)\), and \(a=\tanh u\). Since \(\mathrm{d}a/\mathrm{d}u=1-a^2\), the log density is \(\log p_U(u\mid s)-\log(1-a^2)\). For torque \(2a\) subtract another \(\log2\). Sum corrections over independent coordinates. Continuous entropy depends on the action units.
 
+\begin{workedexample}[Separating selection from evaluation]\label{worked-transfer}
+Suppose the online network values two next actions at \((5,4)\) and the target network at \((2,6)\). At reward one and discount 0.9, ordinary DQN uses \(1+0.9(6)=6.4\). Double DQN selects the first action online and evaluates it with the target network, giving \(1+0.9(2)=2.8\). The two targets agree only when the online choice also maximizes the target values, assuming a positive discount and a nonterminal transition.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 \begin{exercises}

@@ -61,6 +61,10 @@ Subtract the divergences to obtain \(\langle p-q^+,\log(q^+/q)\rangle\). The nor
 
 For \(F\succ0\), \(g\ne0\) and \(d>0\), the maximizer of \(g^\top u\) subject to \(u^\top Fu\le2d\) is \(u^*=\sqrt{2d/(g^\top F^{-1}g)}\,F^{-1}g\). Apply Cauchy–Schwarz to \(F^{-1/2}g\) and \(F^{1/2}u\). For singular positive semidefinite \(F\) and \(g\) in its range, the same argument on the range gives the minimum-norm solution using \(F^\dagger\). A nonzero null-space component of \(g\) makes the problem unbounded.
 
+\begin{workedexample}[Pricing a one-step resource constraint]\label{worked-transfer}
+An action costs two and pays six, while idling costs and pays zero. For action probability \(p\) and expected budget one, maximize \(6p\) under \(2p\le1\). The best probability is \(1/2\) and return three. At dual price three the Lagrangian \(6p+3(1-2p)\) equals three for every \(p\), certifying optimality.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 \begin{exercises}

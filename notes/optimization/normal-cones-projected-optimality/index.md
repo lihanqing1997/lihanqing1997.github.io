@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a projected step.
+{: .note-learning-goal}
+
 At a boundary point, the negative gradient need not vanish; it can be
 balanced by a normal force from the feasible set. Normal cones express this
 balance without selecting a particular inequality representation of the set.
@@ -120,6 +123,32 @@ x_{k+1}=P_C(x_k-\eta_k\nabla f(x_k)).
 The algorithm seeks a fixed point of the exact optimality map. Projection is
 not an after-the-fact correction; it is the resolvent
 \((I+N_C)^{-1}\) of the normal-cone operator.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Projection of \((-2,3)\) onto the nonnegative quadrant gives \((0,3)\) since squared distance separates by coordinate.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Project onto the unit Euclidean ball instead.
+
+\begin{hint}
+Keep the direction.
+\end{hint}
+
+\begin{solution}
+Cauchy–Schwarz maximizes alignment with the original vector. Its norm is \(\sqrt{13}>1\), so the projection is \((-2,3)/\sqrt{13}\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Boyd and Vandenberghe, *Convex Optimization*, Chapters 3 and 5 on conjugacy, duality and optimality conditions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

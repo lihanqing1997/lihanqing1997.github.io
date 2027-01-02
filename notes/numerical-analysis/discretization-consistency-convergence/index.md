@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Infer a convergence order.
+{: .note-learning-goal}
+
 Discretization replaces an infinite or continuous object by a finite one. The main question is whether the finite objects return to the original problem as resolution increases.
 
 ### Discretization
@@ -116,6 +119,32 @@ converge to the entropy solution under suitable compactness. Here monotonicity
 plays the stabilizing role and supplies discrete maximum principles. This is
 one reason discretizations should preserve structural properties rather than
 only match derivatives formally.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+When halving the mesh reduces error from 0.04 to 0.01, the observed order is \(\log_2(4)=2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Predict the next error under the same power law.
+
+\begin{hint}
+Divide by the same ratio.
+\end{hint}
+
+\begin{solution}
+The prediction is \(0.01/4=0.0025\). It assumes the leading error term still dominates.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Atkinson, *An Introduction to Numerical Analysis*, 2nd ed., treatment of interpolation and error formulas.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

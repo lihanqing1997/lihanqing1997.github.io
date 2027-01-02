@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Transfer a uniform error bound to empirical minimization.
+{: .note-learning-goal}
+
 Empirical risk minimization is the basic bridge from data to predictors. Its validity comes from uniform laws of large numbers, and its sharp forms come from localization around low-risk functions.
 
 ### Exact and approximate minimizers
@@ -226,6 +229,32 @@ has empirical risk zero, but so does \(f\equiv0\). If a tie-breaking rule instea
 \end{example}
 
 Quantitative control of the deviations appearing above comes from <a href="{{ '/notes/statistical-learning/concentration-inequalities/' | relative_url }}">concentration inequalities</a>, while their dependence on the size of \(\mathcal F\) is measured by VC dimension, Rademacher complexity, and metric entropy.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With every empirical risk within 0.03 of its population value, comparing the empirical winner and the population best costs at most \(2(0.03)=0.06\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if optimization stops 0.01 above the empirical minimum?
+
+\begin{hint}
+Insert the optimization gap.
+\end{hint}
+
+\begin{solution}
+Population risk exceeds empirical by at most 0.03. Add the 0.01 gap and another 0.03 for the comparator, totaling 0.07.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hastie, Tibshirani and Friedman, *The Elements of Statistical Learning*, 2nd ed., Chapter 2 on prediction and risk.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

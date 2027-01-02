@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Estimate power iteration speed.
+{: .note-learning-goal}
+
 Eigenvalue algorithms approximate invariant directions and spectra. The symmetric case is far better behaved than the general non-normal case.
 
 ### Eigenvalue problem
@@ -93,7 +96,7 @@ preliminary Householder reduction to tridiagonal form costs \(O(n^3)\), while
 each implicit shifted QR step costs \(O(n)\). Wilkinson shifts accelerate
 deflation and usually give cubic convergence near a simple eigenvalue.
 
-### Symmetric perturbation
+### An eigenvalue displacement bound {#symmetric-perturbation-1}
 
 \begin{theorem}[Weyl]\label{theorem-weyl}
 For symmetric
@@ -128,6 +131,32 @@ Schur factorization \(A=QTQ^*\) is always available and stable, whereas an
 eigenvector matrix may be ill conditioned. For nonnormal problems, pseudospectra
 and Schur vectors are often more meaningful than raw eigenvectors. A small
 backward error in \(A\) can still produce a large eigenvalue forward error.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\operatorname{diag}(4,2)\) starting from \((1,1)\), the smaller-to-larger component ratio after \(k\) steps is \(2^{-k}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How many steps make it below 0.01?
+
+\begin{hint}
+Compare consecutive powers of two.
+\end{hint}
+
+\begin{solution}
+Six steps give \(1/64>0.01\). Seven give \(1/128<0.01\), the first successful step.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Trefethen and Bau, *Numerical Linear Algebra*, Part V on eigenvalues.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -76,6 +76,10 @@ Whiten the update with \(V_t^{-1/2}\). The matrix \(I+yy^\top\), \(y=V_t^{-1/2}x
 
 For \(D\succ0\) and full-column-rank \(\Phi\), minimizing \(\|v-\Phi w\|_D^2\) gives \(\Phi^\top D\Phi w=\Phi^\top Dv\). Thus \(\Pi=\Phi(\Phi^\top D\Phi)^{-1}\Phi^\top D\) satisfies \(\Pi^2=\Pi\), \(\Pi^\top D=D\Pi\). Orthogonality of the residual implies \(\|v\|_D^2=\|\Pi v\|_D^2+\|v-\Pi v\|_D^2\). This is the projection used in [Chapter 8](/notes/reinforcement-learning/function-approximation/#projection).
 
+\begin{workedexample}[Turning a residual into a value error]\label{worked-transfer}
+For a Bellman operator with contraction factor 0.9, suppose \(\|Tv-v\|_\infty=0.03\). Inserting \(Tv\) and using \(Tv^*=v^*\) gives \(\|v-v^*\|\le0.03+0.9\|v-v^*\|\) in the same norm. Rearranging gives error at most 0.3. A small residual can permit a much larger value error.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 \begin{exercises}

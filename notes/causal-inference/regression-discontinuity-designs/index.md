@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Read a fuzzy discontinuity estimand.
+{: .note-learning-goal}
+
 Regression discontinuity identifies a local causal effect when treatment assignment changes discontinuously at a known threshold of a continuously distributed running variable. Identification comes from continuity of potential-outcome regressions at the cutoff, while estimation is a boundary nonparametric-regression problem.
 
 ### Sharp regression discontinuity
@@ -129,6 +132,32 @@ An alternative framework assumes that within a prespecified narrow window around
 ### External validity
 
 RD identifies an effect at the cutoff for compliers or threshold units. Extrapolating away from \(c\) requires assumptions about treatment-effect heterogeneity. A precise local effect can still be scientifically valuable, but it should not be relabeled as a population ATE.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A right-minus-left outcome jump of 1.5 and treatment jump of 0.5 give a local ratio of three under the fuzzy design assumptions.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if treatment does not jump?
+
+\begin{hint}
+Check identification before dividing.
+\end{hint}
+
+\begin{solution}
+With zero first-stage jump the ratio is undefined. An outcome jump alone does not identify the treatment effect through this design.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hahn, Todd and van der Klaauw (2001), *Identification and Estimation of Treatment Effects with a Regression-Discontinuity Design*. Check continuity and the treatment jump.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Calculate the metric for a scale family.
+{: .note-learning-goal}
+
 Concrete models show how Fisher geometry encodes scale, curvature, and parameter interactions. The same formulas can look very different in different coordinates.
 
 ### Bernoulli family
@@ -159,6 +162,32 @@ is constant in \(\mu\). The location manifold is therefore flat, although
 different noise shapes induce different constant matrices. Gaussianity is
 special globally through entropy and projection properties, not through this
 flatness alone.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(N(0,\sigma^2)\) the scale score is \((Z^2-1)/\sigma\) for standard normal \(Z\). Its variance is \(2/\sigma^2\) since \(EZ^4=3\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Use \(u=\log\sigma\) as the coordinate.
+
+\begin{hint}
+Differentiate \(\sigma=e^u\).
+\end{hint}
+
+\begin{solution}
+The Jacobian is \(\sigma\). Multiplying the metric by \(\sigma^2\) gives constant information two.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, Chapters 1–2 on statistical models, Fisher information and invariance.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

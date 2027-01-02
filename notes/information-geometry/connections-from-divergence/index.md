@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate second and third derivative information.
+{: .note-learning-goal}
+
 Divergence third derivatives explain why information geometry naturally has two affine connections. The first and second arguments of a divergence are geometrically asymmetric.
 
 ### Diagonal derivative calculus
@@ -141,6 +144,32 @@ function still vanishes to first order on the diagonal.
 Only derivatives involving both arguments enter the geometry. This
 nonuniqueness is another reason a divergence contains more global information
 than the local dualistic structure it generates.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(D(x,y)=e^{x-y}-1-(x-y)\), the negative mixed second derivative is one on the diagonal. The negative \(xxy\) derivative is also one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the negative \(xyy\) derivative.
+
+\begin{hint}
+Each differentiation in \(y\) reverses the exponential sign.
+\end{hint}
+
+\begin{solution}
+Two such derivatives restore a positive exponential. The outer minus sign gives \(-1\) on the diagonal, distinguishing the two connection coefficients.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, chapters on differential geometry and dual connections. Compare the metric and the two connection coefficients in the same coordinates.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

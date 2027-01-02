@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Propagate a forcing term.
+{: .note-learning-goal}
+
 Semigroup theory treats an evolution equation as an ordinary differential
 equation in an infinite-dimensional space. The unbounded spatial operator is
 encoded by its generator, while the semigroup carries existence, uniqueness,
@@ -129,6 +132,32 @@ is solved locally by contraction when \(F\) is locally Lipschitz. A priori
 estimates then decide continuation or blow-up. Maximal monotone and
 \(m\)-accretive operators extend the framework to nonlinear diffusion and
 subgradient flows where differentiability of \(F\) is unavailable.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(u'=-2u+1\) from zero the semigroup integral is \(\int_0^te^{-2(t-s)}\mathrm ds=(1-e^{-2t})/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What initial value produces a constant solution?
+
+\begin{hint}
+Add the homogeneous term.
+\end{hint}
+
+\begin{solution}
+The solution is \(1/2+(u_0-1/2)e^{-2t}\). Choosing \(u_0=1/2\) cancels the transient.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Evans, *Partial Differential Equations*, 2nd ed., Chapter 7 on evolution equations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

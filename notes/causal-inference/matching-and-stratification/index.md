@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a matched contrast with reuse.
+{: .note-learning-goal}
+
 Matching and stratification use the design stage to construct treated and control groups with comparable measured covariates. Their causal validity comes from exchangeability and overlap; their statistical behavior also depends on the geometry of the matching variables and on how uncertainty from reuse and imperfect matches is handled.
 
 ### Exact matching and subclassification
@@ -140,6 +143,32 @@ Fixed-neighbor matching is a nonsmooth functional of the empirical distribution:
 ### Design before outcomes
 
 Matching specifications should be chosen without using post-treatment outcomes whenever possible. This mirrors randomized-experiment design and prevents outcome-guided choices from silently selecting a favorable estimate. Outcome modeling can then improve precision within the fixed matched design.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Treated outcomes 8 and 6 both matched to the same control outcome 4 give average paired difference \((4+2)/2=3\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How does increasing that control outcome by one change the estimate?
+
+\begin{hint}
+Track both pairs.
+\end{hint}
+
+\begin{solution}
+Each contrast falls by one, so the mean falls to two. Reuse makes both differences depend on the same control noise.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rosenbaum and Rubin (1983), *The Central Role of the Propensity Score in Observational Studies for Causal Effects*, §2 on balancing and assignment.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

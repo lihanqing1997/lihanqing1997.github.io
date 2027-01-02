@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate entropy rate from marginal entropy.
+{: .note-learning-goal}
+
 For dependent sequences, the central object is entropy per symbol. Stationarity restores enough structure for limits to exist.
 
 ### Entropy rate
@@ -203,6 +206,32 @@ under standard integrability conditions.
 
 This follows from Toeplitz determinant asymptotics applied to
 \(h(X_1^n)=\tfrac12\log\{(2\pi e)^n\det\Sigma_n\}\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A fair initial bit repeated forever has one bit per marginal but only one bit in every nonempty block. Its entropy rate is zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Alternate the initial bit and its complement deterministically. Find the rate.
+
+\begin{hint}
+Count possible paths.
+\end{hint}
+
+\begin{solution}
+Each block still has two equally likely possibilities determined by the first bit. Dividing one bit by block length gives limit zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 4 on entropy rates.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

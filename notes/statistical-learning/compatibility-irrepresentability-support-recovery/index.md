@@ -11,6 +11,9 @@ note_chapter: 21
 ---
 {% capture lesson %}
 
+**Learning goal.** Test an irrepresentability margin.
+{: .note-learning-goal}
+
 ### Compatibility condition
 
 \begin{definition}\label{definition-compatibility-condition}
@@ -202,6 +205,32 @@ The following targets are progressively stronger:
 - signed support recovery.
 
 Prediction may remain possible with identical columns, whereas support recovery is then unidentifiable. Each stronger target needs a correspondingly stronger design and signal condition; a prediction theorem cannot be reported as a variable-selection theorem.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For one standardized active variable and one inactive variable with correlation 0.8, the absolute signed projection is 0.8. The slack to one is 0.2.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if the inactive column duplicates the active one?
+
+\begin{hint}
+Compute the standardized correlation.
+\end{hint}
+
+\begin{solution}
+The absolute correlation is one. The strict margin vanishes and swapping labels leaves all predictions unchanged.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Zhao and Yu (2006), *On Model Selection Consistency of Lasso*. Compare the strict and weak irrepresentable conditions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

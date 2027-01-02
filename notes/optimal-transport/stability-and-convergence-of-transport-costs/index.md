@@ -245,6 +245,10 @@ Weak convergence alone does not control an unbounded transport cost: a vanishing
 On \(\mathbb R^2\), define \(c(0,0)=1\) and \(c(x,y)=0\) elsewhere. For \(\pi_n=\delta_{(1/n,0)}\Rightarrow\delta_{(0,0)}=\pi\), the costs satisfy \(\int c\,\mathrm{d}\pi_n=0\) but \(\int c\,\mathrm{d}\pi=1\). A discontinuous upward jump can destroy existence by allowing minimizing sequences to approach a more expensive limit.
 \end{example}
 
+\begin{workedexample}[Weak convergence with incompatible transport scales]\label{worked-transfer}
+For \(n\ge1\) let \(\mu_n=(1-n^{-2})\delta_0+n^{-2}\delta_n\). Against a bounded test the deviation from \(\delta_0\) is at most \(2\|f\|_\infty/n^2\). Yet \(W_1(\mu_n,\delta_0)=1/n\) while \(W_2^2(\mu_n,\delta_0)=1\). The disappearing atom keeps a nonvanishing second moment.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">existence and recovery plans</p>

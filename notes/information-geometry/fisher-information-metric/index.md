@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate a Fisher norm.
+{: .note-learning-goal}
+
 The Fisher information metric is the intrinsic Riemannian metric of a regular statistical model. It measures the squared length of infinitesimal distributional change through score covariance.
 
 ### Metric tensor
@@ -191,6 +194,32 @@ The Jacobian factors cancel under reparametrization, so this defines an
 intrinsic measure.  When normalized it is Jeffreys prior.  Intrinsic does not
 mean automatically proper: location models on an unbounded parameter space
 usually have infinite Fisher volume.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For a Bernoulli parameter \(p=1/4\), the squared norm of velocity \(v\) is \(v^2/[p(1-p)]=16v^2/3\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the positive unit velocity.
+
+\begin{hint}
+Set the squared norm to one.
+\end{hint}
+
+\begin{solution}
+The equation gives \(v^2=3/16\). Thus \(v=\sqrt3/4\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, Chapters 1–2 on statistical models, Fisher information and invariance.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

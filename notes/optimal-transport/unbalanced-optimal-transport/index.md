@@ -236,6 +236,10 @@ The first term transports mass down the energy gradient; the second creates or d
 
 As reaction becomes infinitely expensive, the dynamic constraint approaches mass conservation and the geometry tends toward Wasserstein distance on equal-mass measures. If spatial motion becomes infinitely expensive, only Fisher--Rao change remains. The static KL-penalized objective with arbitrary ground cost is not automatically this dynamic HK metric: the exact correspondence uses a specific logarithmic-cosine ground cost. Unbalanced transport is therefore not a small variant of classical transport but a geometry interpolating two distinct mechanisms.
 
+\begin{workedexample}[When discarding mass is cheaper]\label{worked-transfer}
+Suppose the only source and target each have unit mass and moving a unit costs five. Charge two for each unit of discarded source or unmet target. Sending \(t\in[0,1]\) costs \(5t+4(1-t)=4+t\). The minimum sends nothing. This conclusion uses linear marginal penalties.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">moving mass or changing it</p>

@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify support vectors in one dimension.
+{: .note-learning-goal}
+
 Support vector machines combine a convex margin loss with norm regularization. Their geometry is separation by a maximum-margin hyperplane in a feature space.
 
 ### Hard-margin geometry
@@ -218,6 +221,32 @@ Its loss is convex and upper-bounds multiclass zero-one error. Calibration, howe
 ### What the margin parameter controls
 
 The SVM tuning constant simultaneously governs norm, empirical hinge error, and the set of support vectors. A very large \(C\) prioritizes fitting margin violations and can be unstable under label noise; a small \(C\) permits violations and shrinks the RKHS norm. Proper tuning balances approximation, estimation, and robustness rather than seeking the largest training margin in isolation.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For negative point \(-1\) and positive point 3, the hard-margin midpoint is one. Solving \(-w+b=-1,3w+b=1\) gives \(w=1/2,b=-1/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Add a positive point at 5. Is the old fit optimal?
+
+\begin{hint}
+Check feasibility and the old lower bound.
+\end{hint}
+
+\begin{solution}
+Its new score is two, satisfying the constraint. The old constraints still require \(4w\ge2\). The fit attains that minimum norm, so it remains optimal.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hastie, Tibshirani and Friedman, *The Elements of Statistical Learning*, 2nd ed., Chapters 3, 5 and 12 on shrinkage, kernels and support vector machines.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

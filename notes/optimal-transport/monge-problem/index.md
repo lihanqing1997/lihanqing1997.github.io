@@ -137,6 +137,10 @@ For equal-weight empirical measures with distinct source locations \(\mu=n^{-1}\
 
 The Kantorovich objective is linear in \(\pi\), and its feasible set is convex. This allows compactness arguments, linear-programming duality, perturbation analysis, and entropy regularization. None of these tools requires an optimizer to be deterministic. The later theory will first solve the relaxed problem and then use duality and convex geometry to decide whether the optimizer actually comes from a map.
 
+\begin{workedexample}[A map that cannot split a source atom]\label{worked-transfer}
+Start with equal masses at zero and two. A target assigning \(3/4\) to zero and \(1/4\) to two cannot be reached by a map, since both source masses are halves. A plan keeps half at zero and splits the other half equally between zero and two. The squared cost is \((1/4)2^2=1\). Every feasible plan must move at least a quarter, so this cost is optimal.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">feasibility before optimality</p>

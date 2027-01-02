@@ -11,6 +11,9 @@ note_chapter: 29
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate regularization on one singular direction.
+{: .note-learning-goal}
+
 Inverse problems try to recover causes from observed effects. They are often ill posed, so numerical analysis must include regularization from the start.
 
 ### Ill-posed inverse problem
@@ -60,7 +63,7 @@ x=\sum_j\frac{\langle y,u_j\rangle}{\sigma_j}v_j
 amplifies high-index noise. The range of an infinite-rank compact operator is
 not closed, so inversion is discontinuous.
 
-### Tikhonov regularization
+### The regularized solution and its spectral filter {#tikhonov-regularization-1}
 
 \begin{theorem}\label{theorem-tikhonov-regularization}
 The minimizer of
@@ -134,6 +137,32 @@ x_{k+1}=x_k+\omega K^*(y^\delta-Kx_k),
 acts as a spectral filter whose effective cutoff moves outward with \(k\).
 Early stopping is the regularization parameter. Iterating to full convergence
 fits noise and recovers the unstable least-squares inverse.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For singular value 0.1, unregularized inversion amplifies by ten. With Tikhonov penalty 0.01 the gain is \(0.1/(0.01+0.01)=5\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What fraction of noiseless signal survives?
+
+\begin{hint}
+Include the forward singular value.
+\end{hint}
+
+\begin{solution}
+The forward map multiplies by 0.1 and the inverse filter by five. Their product is 0.5, so half the signal remains.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hansen, *Discrete Inverse Problems*, discussion of Tikhonov regularization and filter factors.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

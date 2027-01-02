@@ -63,6 +63,10 @@ Use \(p=\pi_s^*\), discard the final nonpositive term and add \(\eta g_t\) to bo
 
 Suppose the multiplicative step uses \(\widehat Q_t\) with \(\|\widehat Q_t-Q_t\|_\infty\le e_t\). Optimality now gives \(\langle p_{t+1}-p_t,Q_t\rangle\ge-2e_t\). The resolvent yields \(V^{\pi_{t+1}}-V^{\pi_t}\ge-2e_t\mathbf1/(1-\gamma)\). The monotonicity step of the proof needs modification even with uniform error control.
 
+\begin{workedexample}[A small gradient at a poor policy]\label{worked-transfer}
+For a one-step bandit paying one for the first action and zero otherwise, let its probability be \(p=\sigma(\theta)\). Return is \(p\) and its logit derivative is \(p(1-p)\). At \(p=0.001\) the gradient is below 0.001 but the gap to the best action is 0.999. A small gradient norm alone need not certify good return.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 \begin{exercises}

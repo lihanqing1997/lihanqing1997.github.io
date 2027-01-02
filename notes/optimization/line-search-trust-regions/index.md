@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Restrict a quadratic step by a radius.
+{: .note-learning-goal}
+
 Newton and quasi-Newton directions are local proposals. A globalization
 mechanism decides how far to move before the local model becomes unreliable.
 Line search controls step length along a chosen direction; a trust region
@@ -147,6 +150,32 @@ acceptance-radius rules imply \(\liminf_k\|\nabla f(x_k)\|=0\), with standard
 variants giving full convergence to first-order stationarity. Trust regions
 remain meaningful when \(B_k\) is indefinite because the bounded subproblem can
 exploit negative curvature rather than treating it as an invalid Newton step.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The model \(m(s)=-4s+s^2\) is minimized at two without constraints. For \(|s|\le1\) the derivative stays negative and one is optimal.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the predicted reduction.
+
+\begin{hint}
+Compare with \(s=0\).
+\end{hint}
+
+\begin{solution}
+The reduction is \(m(0)-m(1)=0-(-3)=3\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Nocedal and Wright, *Numerical Optimization*, 2nd ed., Chapters 3–4, 6 and 10 on step control, curvature and least squares.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

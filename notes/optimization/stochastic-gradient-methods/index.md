@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate one noisy gradient step.
+{: .note-learning-goal}
+
 Stochastic gradient descent replaces an exact gradient by a noisy but cheap
 estimate. Its analysis must balance deterministic contraction against the
 variance injected at every iteration.
@@ -143,6 +146,32 @@ is the same sandwich form that appears in asymptotic statistics.
 Algorithmic subsampling noise and statistical data noise are distinct. One
 can drive the first to zero by more computation, while the second determines
 the inferential accuracy of the empirical objective itself.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For gradient estimate \(x+\xi\) with centered unit variance noise, the next conditional squared error is \((1-\eta)^2x^2+\eta^2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+At \(x=1\) find the best single-step size.
+
+\begin{hint}
+Minimize the quadratic in \(\eta\).
+\end{hint}
+
+\begin{solution}
+The expression is \(2(\eta-1/2)^2+1/2\), minimized at \(1/2\). This choice depends on the current error.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bubeck, *Convex Optimization: Algorithms and Complexity*, chapters on gradient, mirror and stochastic methods.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

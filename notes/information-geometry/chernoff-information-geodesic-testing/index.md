@@ -11,6 +11,9 @@ note_chapter: 30
 ---
 {% capture lesson %}
 
+**Learning goal.** Locate a symmetric Chernoff tilt.
+{: .note-learning-goal}
+
 Chernoff information links hypothesis testing error exponents with exponential geodesics between distributions. It is one of the clearest operational appearances of information geometry.
 
 ### Chernoff coefficient
@@ -150,6 +153,32 @@ C(P_\theta,P_{\theta+h})
 with \(s^*=1/2+o(1)\). Thus the Chernoff exponent locally measures one eighth
 of squared Fisher length. Globally it follows the exponential arc and can
 differ substantially from Fisher--Rao distance.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For probabilities \((0.8,0.2)\) and their reversal, the geometric midpoint normalizes to the uniform law. Symmetry and convexity minimize the overlap sum at exponent one half.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the Chernoff information in nats.
+
+\begin{hint}
+Sum the square roots of the cross products.
+\end{hint}
+
+\begin{solution}
+Each term is \(\sqrt{0.16}=0.4\). The sum is 0.8, giving \(-\log0.8\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 11 on the Chernoff exponent in binary testing.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

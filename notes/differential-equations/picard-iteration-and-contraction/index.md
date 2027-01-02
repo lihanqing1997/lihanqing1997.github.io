@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a Picard iterate.
+{: .note-learning-goal}
+
 Picard iteration is both a proof of local well-posedness and a constructive
 successive-approximation scheme. The contraction is obtained by controlling
 the state range and shortening the time interval.
@@ -136,6 +139,32 @@ Lipschitz bounds are poor. Osgood's criterion replaces
 \(L\|x-y\|\) by a modulus \(\omega(\|x-y\|)\) with
 \(\int_{0+}\mathrm{d}s/\omega(s)=\infty\). Compact fixed-point methods give
 existence under continuity but cannot by themselves supply uniqueness.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(y'=y\), \(y(0)=1\), start at the constant one. The first two integrations give \(1+t\) and \(1+t+t^2/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What interval length makes the integral map a strict contraction in uniform norm?
+
+\begin{hint}
+Compare two integrals on \([0,T]\).
+\end{hint}
+
+\begin{solution}
+Their difference is bounded by \(T\) times the uniform input difference. Constants attain this factor, so \(T<1\) is required.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Teschl, *Ordinary Differential Equations and Dynamical Systems*, Chapter 2 on initial values, comparison and continuation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

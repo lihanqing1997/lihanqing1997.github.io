@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Apply a finite-class deviation bound.
+{: .note-learning-goal}
+
 Concentration inequalities turn random empirical quantities into deterministic error bars. They are the finite-sample engine behind learning bounds.
 
 ### Hoeffding inequality
@@ -245,6 +248,32 @@ This controls empirical curvature in linear regression and generalized linear mo
 \end{example}
 
 Concentration controls fluctuations for a fixed object or a finite net. The pages on <a href="{{ '/notes/statistical-learning/rademacher-complexity/' | relative_url }}">Rademacher complexity</a> and <a href="{{ '/notes/statistical-learning/covering-numbers-and-entropy/' | relative_url }}">metric entropy</a> explain how to pass from such nets to infinite function classes.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For ten fixed rules with independent bounded losses in \([0,1]\) across 500 examples, the union bound at error 0.1 gives \(20e^{-10}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How many examples ensure an upper bound of 0.05 at the same tolerance?
+
+\begin{hint}
+Invert \(20e^{-0.02n}\).
+\end{hint}
+
+\begin{solution}
+We need \(n\ge\log(400)/0.02\approx299.57\). Thus 300 suffice. No independence across rules is needed.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Shalev-Shwartz and Ben-David, *Understanding Machine Learning*, Chapter 4 on uniform convergence.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

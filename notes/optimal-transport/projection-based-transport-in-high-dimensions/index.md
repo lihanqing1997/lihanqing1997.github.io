@@ -218,6 +218,10 @@ Slicing averages this explicit directional discrepancy; max-slicing searches for
 
 Different directions are not coupled consistently by separate one-dimensional optimal plans, so sliced geodesics need not correspond to a single flow in \(\mathbb R^d\). A discrepancy concentrated in a small set of directions can be diluted by averaging. Finally, using finitely many random directions makes the computed quantity a random approximation to the metric. These are structural differences, not merely implementation details.
 
+\begin{workedexample}[A projection can erase a shift]\label{worked-transfer}
+Consider unit-covariance bivariate normals with means \((0,0)\) and \((3,4)\). In direction \((3,4)/5\) the one-dimensional means differ by five, so the projected \(W_2\) is five. Direction \((4,-3)/5\) gives identical projected laws. Projecting onto just the latter would miss the entire location difference.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">what projections retain</p>

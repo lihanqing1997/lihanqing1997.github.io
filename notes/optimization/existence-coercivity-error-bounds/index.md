@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish a lower bound from attainment.
+{: .note-learning-goal}
+
 Optimality conditions are useful only after a solution is known to exist.
 The direct method proves existence by trapping a minimizing sequence in a
 compact set and passing to a lower-semicontinuous limit. Error bounds then turn
@@ -161,6 +164,32 @@ Replacing deterministic uniform convergence by convergence in probability
 gives the standard consistency theorem for \(M\)-estimators. Quantitative
 versions combine a local growth condition with a stochastic uniform bound to
 obtain an estimation rate.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The function \(e^x\) has infimum zero as \(x\to-\infty\) but never attains zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does adding \(x^2\) give a unique minimum?
+
+\begin{hint}
+Check growth and curvature.
+\end{hint}
+
+\begin{solution}
+The sum dominates \(x^2\), so its minimum is attained on a large compact interval. Its second derivative exceeds two, giving uniqueness.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Boyd and Vandenberghe, *Convex Optimization*, Chapters 2–4 on convex sets, functions and optimality.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

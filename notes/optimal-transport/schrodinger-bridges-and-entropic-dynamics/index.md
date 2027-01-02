@@ -295,6 +295,10 @@ For Gaussian endpoint laws and a linear Gaussian reference process, the Schrödi
 
 Classical transport chooses deterministic least-action motion whenever a map exists. A Schrödinger bridge retains stochastic fluctuations around the most likely motion, remains smooth for positive noise, and naturally incorporates a reference dynamics. This makes it a genuine dynamical theory rather than merely a computational regularization.
 
+\begin{workedexample}[An endpoint constraint with no choice of coupling]\label{worked-transfer}
+Let the reference joint law put mass \(1/4\) on each binary pair. Require the initial state to be zero and the terminal state to be fair. The only admissible endpoint law places half on 00 and half on 01. Its divergence to the reference is \(2(1/2)\log2=\log2\). Retaining reference conditional paths adds zero conditional divergence.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">bridges and deterministic limits</p>

@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Solve an equality constraint by multipliers.
+{: .note-learning-goal}
+
 An equality constraint restricts motion to a lower-dimensional surface.
 At a regular constrained minimum, the objective gradient must be normal to that
 surface. Lagrange multipliers are the coordinates of this normal vector in the
@@ -141,6 +144,32 @@ ordering.
 Multipliers therefore carry both geometry and sensitivity. In a perturbed
 problem \(h(x)=u\), the multiplier is, under regularity, the negative derivative
 of the value function with respect to \(u\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Minimizing \(x^2+y^2\) under \(x+y=2\) gives \(2x=2y\) from stationarity, so the unique optimum is \((1,1)\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace the objective by \(x^2+3y^2\).
+
+\begin{hint}
+Equate the partial derivatives.
+\end{hint}
+
+\begin{solution}
+Now \(2x=6y\). Substitution gives \((3/2,1/2)\) and strict convexity guarantees minimality.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Boyd and Vandenberghe, *Convex Optimization*, Chapters 3 and 5 on conjugacy, duality and optimality conditions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

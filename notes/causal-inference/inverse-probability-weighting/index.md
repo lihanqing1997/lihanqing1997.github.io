@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute the cost of small propensities.
+{: .note-learning-goal}
+
 Inverse-probability weighting reconstructs a target population in which treatment is independent of measured baseline covariates. Its identification is elementary; its practical quality depends on overlap, propensity estimation, normalization, and the treatment of extreme weights.
 
 ### Horvitz-Thompson representation
@@ -170,6 +173,32 @@ Multiply the vector equality by an arbitrary coefficient vector. This motivates 
 ### Uncertainty with fitted nuisance functions
 
 A standard error that treats \(\widehat e\) as fixed can be conservative or anticonservative depending on the estimator and model. Parametric M-estimation uses the joint sandwich matrix for outcome and propensity equations. Flexible learning is better handled by orthogonal estimators and cross-fitting; plain IPW is not Neyman-orthogonal and generally requires the propensity estimator to converge faster than is available in unrestricted high dimensions.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For treatment probability 0.1 the inverse-treated weight is ten on treatment and zero otherwise. Its mean is one and second moment ten.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the variance of the corresponding inverse-control weight.
+
+\begin{hint}
+Use probability 0.9 for the control group.
+\end{hint}
+
+\begin{solution}
+The second moment is \(1/0.9\) and the mean one. The variance is \(1/9\), much smaller than nine for treatment.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hernán and Robins, *Causal Inference: What If*, Chapters 12–13 on weighted estimation and standardization.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

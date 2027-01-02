@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute capacity of an erasure channel.
+{: .note-learning-goal}
+
 A channel is a Markov kernel. Its capacity is a variational quantity: the largest mutual information induced by an input distribution.
 
 ### Discrete memoryless channel
@@ -65,7 +68,7 @@ C=\max_{P_X}I(X;Y),
 where \(P_{XY}=P_XW\).
 \end{definition}
 
-### Concavity in the input law
+### Mixing input distributions for a fixed channel {#concavity-in-the-input-law-1}
 
 \begin{theorem}\label{theorem-concavity-in-the-input-law}
 For fixed channel \(W\),
@@ -182,6 +185,32 @@ D(W_x\|P_Y^*)-\lambda c(x)=\text{constant}.
 ### Feedback and memorylessness
 
 Perfect causal feedback does not increase capacity of a discrete memoryless channel, although it can improve reliability and simplify coding. For channels with memory, feedback capacity is expressed through directed information and can increase.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A binary erasure channel with erasure probability 0.2 leaves the full input uncertainty on erasures and none otherwise. Thus \(I=0.8H(X)\) and capacity is 0.8 bits.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if the input is deterministic?
+
+\begin{hint}
+Substitute its entropy.
+\end{hint}
+
+\begin{solution}
+A fixed input has entropy zero. The information is zero despite the positive channel capacity.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 7 on channel capacity and coding.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

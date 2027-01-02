@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Count a binary type class.
+{: .note-learning-goal}
+
 The method of types replaces sums over sequences by sums over empirical distributions. It is the finite-alphabet combinatorial form of large deviations.
 
 ### Types and type classes
@@ -47,7 +50,7 @@ Type bounds explain why KL divergence appears in statistics: the number of strin
 
 <!-- rigorous-expansion-2026 -->
 
-### Types and type classes
+### Counting sequences with a given empirical law {#types-and-type-classes-1}
 
 \begin{definition}\label{definition-types-and-type-classes-2}
 The type of
@@ -176,6 +179,32 @@ Sum the upper type-probability bound over at most \((n+1)^m\) types in \(F\), an
 \end{proof}
 
 This finite-sample inequality contains the upper half of Sanov's theorem for finite alphabets.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A length-five word with two ones has \(\binom52=10\) possible arrangements. All have probability \(p^2(1-p)^3\) under i.i.d. Bernoulli sampling.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Evaluate the type probability at \(p=1/2\).
+
+\begin{hint}
+Sum over the arrangements.
+\end{hint}
+
+\begin{solution}
+Each word weighs \(1/32\), giving \(10/32=5/16\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 11 on types, large deviations and testing.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

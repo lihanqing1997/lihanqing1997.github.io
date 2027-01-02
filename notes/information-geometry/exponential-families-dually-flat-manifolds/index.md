@@ -11,6 +11,9 @@ note_chapter: 27
 ---
 {% capture lesson %}
 
+**Learning goal.** Convert between natural and mean coordinates.
+{: .note-learning-goal}
+
 Regular exponential families are the central dually flat statistical manifolds. Natural and expectation parameters are dual affine coordinates, and KL divergence is the canonical Bregman divergence.
 
 ### Natural form
@@ -155,6 +158,32 @@ exponential flatness. The component of ambient acceleration normal to the
 submanifold is statistical curvature; it controls second-order information
 loss relative to the full family and appears in higher-order asymptotic
 efficiency.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A Poisson family has potential \(e^\theta\) and mean \(\mu=e^\theta\). At \(\theta=\log3\) natural information is three.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute information in the mean coordinate.
+
+\begin{hint}
+Square the derivative of \(\log\mu\).
+\end{hint}
+
+\begin{solution}
+The result is \(\mu/\mu^2=1/\mu\), giving \(1/3\) at mean three.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, treatment of exponential and mixture coordinates on statistical models.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 21
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a scale change of differential entropy.
+{: .note-learning-goal}
+
 Differential entropy is useful but delicate: unlike discrete entropy, it is not invariant under smooth changes of coordinates. Mutual information and relative entropy remain invariant quantities.
 
 ### Differential entropy
@@ -47,7 +50,7 @@ Under a smooth bijection, densities acquire reciprocal Jacobian factors. In rati
 
 <!-- rigorous-expansion-2026 -->
 
-### Differential entropy
+### Integrability of the log density {#differential-entropy-1}
 
 \begin{definition}\label{definition-differential-entropy-2}
 If \(X\) has density \(f\) on
@@ -59,7 +62,7 @@ h(X)=-\int_{\mathbb R^d}f(x)\log f(x)\,\mathrm{d}x.
 
 Unlike discrete entropy, differential entropy can be negative and depends on coordinates. Relative entropy and mutual information retain invariant operational meaning.
 
-### Change of variables
+### The Jacobian contribution to entropy {#change-of-variables-1}
 
 \begin{theorem}\label{theorem-change-of-variables}
 If
@@ -191,6 +194,32 @@ D(P\|U_A)=\log\operatorname{vol}(A)-h(P)\ge0.
 
 Densities depend on a reference measure. The invariant object is relative entropy
 \(\int\log(\mathrm{d}P/\mathrm{d}Q)\,\mathrm{d}P\). Differential entropy is the negative KL integrand relative to Lebesgue measure without a normalizable Lebesgue probability, so it inherits coordinate dependence.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A uniform variable on \([0,1/4]\) has density four and entropy \(-\log4\) nats. Multiplying by four gives entropy zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Translate the original variable by ten. Find the entropy.
+
+\begin{hint}
+Track the density and support length.
+\end{hint}
+
+\begin{solution}
+The density stays four on an interval of the same length. Its entropy remains \(-\log4\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapters 8–9 on differential entropy and Gaussian channels.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

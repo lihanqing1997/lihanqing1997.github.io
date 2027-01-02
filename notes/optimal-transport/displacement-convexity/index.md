@@ -240,6 +240,10 @@ Because \(\lambda>0\), this forces \(W_2(\mu_*,\mu)=0\), hence \(\mu=\mu_*\).
 
 The squared Wasserstein distance is not convex along every ordinary geodesic in dimensions \(d\ge2\). Many variational arguments use generalized geodesics with a common base measure: glue optimal maps from a base \(\omega\) to \(\mu_0,\mu_1\), then interpolate their images. Writing \(\mu_t=((1-t)T_0+tT_1)_\#\omega\), the natural coupling to \(\omega\) gives an upper bound for \(W_2^2(\omega,\mu_t)\) by the corresponding Hilbertian quadratic expression. The interpolated coupling need not itself be optimal. For absolutely continuous \(\omega\), both maps are convex gradients and so is their convex combination, which gives equality in this particular setting.
 
+\begin{workedexample}[Entropy along a dilation]\label{worked-transfer}
+Transport the uniform law on \([0,1]\) to that on \([0,2]\) by doubling. The displacement interpolant is uniform on \([0,1+t]\). Its integral of \(\rho\log\rho\) is \(-\log(1+t)\) by multiplying the constant integrand by the interval length. The second derivative is \((1+t)^{-2}>0\), giving convexity along this path.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">which interpolation is convex?</p>

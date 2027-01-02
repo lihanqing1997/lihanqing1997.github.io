@@ -11,6 +11,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a PAC-Bayes complexity term.
+{: .note-learning-goal}
+
 PAC-Bayes theory gives high-probability risk bounds for randomized predictors. Its proof is an information inequality plus concentration, not ordinary Bayesian posterior consistency.
 
 ### Randomized predictors
@@ -238,6 +241,32 @@ minimizes the PAC-Bayes objective, but it equals an ordinary Bayesian posterior 
 \end{proposition}
 
 PAC-Bayes bounds are frequentist high-probability statements over the sample, valid for every data-dependent \(Q\) on one event. Bayesian posterior concentration is a statement about a particular likelihood-based random measure under a specified data law. Their variational algebra overlaps, but their inferential meanings remain distinct.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For posterior uniform on ten of 100 equally likely hypotheses, each retained density ratio is ten. Thus the KL cost is \(\log10\) nats.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What is the cost of concentrating on a single hypothesis?
+
+\begin{hint}
+Evaluate the sole ratio.
+\end{hint}
+
+\begin{solution}
+The posterior mass is one and prior mass 0.01, giving KL \(\log100\). The difference is \(\log10\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- McAllester (1999), *Some PAC-Bayesian Theorems*. Identify the prior and the distribution chosen from data.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

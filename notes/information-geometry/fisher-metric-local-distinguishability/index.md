@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Read a local divergence approximation.
+{: .note-learning-goal}
+
 The Fisher metric is the second-order part of several statistical divergences. It therefore quantifies local distinguishability of nearby distributions.
 
 ### Second-order KL expansion
@@ -173,6 +176,32 @@ Choose \(a=I_\theta^{-1}\nabla\psi\).  Equivalently, the differential
 \(\mathrm{d}\psi\) is a cotangent vector and the right side is its squared norm
 under the inverse Fisher metric.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+At \(p=1/2\) the Bernoulli Fisher information is four. A displacement 0.01 therefore has leading KL divergence \(4(0.01)^2/2=0.0002\) nats.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Double the displacement. What happens to the leading term?
+
+\begin{hint}
+Use the quadratic order.
+\end{hint}
+
+\begin{solution}
+It quadruples to 0.0008. Higher-order terms keep this from being an exact identity for finite shifts.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, Chapters 1–2 on statistical models, Fisher information and invariance.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -69,6 +69,10 @@ For predictable \(x_t\in\mathbb R^d\) and conditionally \(R\)-sub-Gaussian noise
 For fixed \(u\), exponentiate \(u^\top S_t/R-u^\top(V_t-\lambda I)u/2\). Conditional sub-Gaussianity gives a nonnegative supermartingale. Integrate over \(u\sim N(0,\lambda^{-1}I)\). Completing the square gives the mixture \[M_t=\frac{\lambda^{d/2}}{\det(V_t)^{1/2}}\exp\left(\frac{\|S_t\|_{V_t^{-1}}^2}{2R^2}\right).\] Stop at the first \(M_t\ge1/\delta\) or a fixed finite horizon, whichever comes first. Its expectation is at most one. Hence crossing has probability at most \(\delta\) on every finite horizon and therefore on their union.
 \end{proof}
 
+\begin{workedexample}[A simultaneous reward bound]\label{worked-transfer}
+For four arms each observed 200 independent times with rewards in \([0,1]\), Hoeffding and the union bound give probability at most \(8e^{-400u^2}\) that any empirical mean misses by more than \(u\). Setting this to 0.05 gives \(u=\sqrt{\log(160)/400}\approx0.113\). This calculation assumes fixed sample counts.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 \begin{exercises}

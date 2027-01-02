@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Inspect an extrapolation step.
+{: .note-learning-goal}
+
 Acceleration adds a carefully tuned extrapolation to the gradient step.
 The extra sequence is not merely physical momentum: its coefficients are
 chosen so that a weighted objective error and a weighted distance decrease
@@ -151,6 +154,32 @@ momentum when the objective rises or the extrapolation points in an
 unproductive direction. Persistent stochastic-gradient noise can be amplified
 by momentum; acceleration of deterministic optimization error does not
 automatically accelerate statistical accuracy.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For successive iterates 1 and 3 with momentum \(1/2\), extrapolation gives \(3+(3-1)/2=4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+For objective \((x-3)^2\) compare objective values before and after extrapolation.
+
+\begin{hint}
+Evaluate the square.
+\end{hint}
+
+\begin{solution}
+The value increases from zero to one. Momentum alone need not preserve monotone descent.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bubeck, *Convex Optimization: Algorithms and Complexity*, chapters on gradient, mirror and stochastic methods.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

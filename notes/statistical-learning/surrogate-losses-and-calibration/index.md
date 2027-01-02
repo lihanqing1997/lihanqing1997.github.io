@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Minimize conditional logistic risk.
+{: .note-learning-goal}
+
 Surrogate losses replace discontinuous decision losses by convex or smooth objectives. Calibration is the condition that optimizing the surrogate also optimizes the target decision problem.
 
 ### Surrogate risk
@@ -225,6 +228,32 @@ Calibration is a population statement: it says that vanishing surrogate regret f
 \]
 Confusing these levels is a common source of unjustified claims.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For success probability \(p=0.75\) the conditional logistic derivative is \(\sigma(t)-p\). Its zero is \(t=\log3\), predicting the Bayes label.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the optimum for \(p=1/4\).
+
+\begin{hint}
+Invert the logistic function.
+\end{hint}
+
+\begin{solution}
+The optimal odds are \(1/3\), hence score \(-\log3\). The positive second derivative ensures uniqueness.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bartlett, Jordan and McAuliffe (2006), *Convexity, Classification, and Risk Bounds*. Check the conditional minimizer before comparing risks.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

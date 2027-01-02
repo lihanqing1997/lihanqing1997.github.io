@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Derive a weak equation.
+{: .note-learning-goal}
+
 A weak formulation moves derivatives from an unknown solution onto test
 functions. It lowers regularity requirements, incorporates natural boundary
 conditions, and exposes coercivity or monotonicity needed for existence.
@@ -120,6 +123,32 @@ identity holds for compactly supported smooth tests. The converse requires
 enough integrability to make \(u\) belong to the energy space. Boundary
 conditions are encoded through traces or boundary terms, not visible in a
 purely interior distributional equation.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(u=x(1-x)\) and a test function vanishing at the endpoints, integration by parts gives \(\int u'v'=2\int v\) on the unit interval.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Take \(v=u\) and check the energy.
+
+\begin{hint}
+Integrate the derivative squared.
+\end{hint}
+
+\begin{solution}
+The left side is \(\int_0^1(1-2x)^2\mathrm dx=1/3\). The right side is \(2(1/2-1/3)=1/3\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Evans, *Partial Differential Equations*, 2nd ed., Chapters 2 and 6 on elliptic equations and maximum principles.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

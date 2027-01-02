@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Locate a Newton step.
+{: .note-learning-goal}
+
 Newton's method solves the first-order equation
 \(\nabla f(x)=0\) by linearizing the gradient. Equivalently, it exactly
 minimizes the quadratic Taylor model. Near a nondegenerate solution this
@@ -140,6 +143,32 @@ Backtracking line search dampens the direction until sufficient descent is
 observed. Trust-region methods minimize the quadratic model only inside a
 region where it is believed. Modified Newton methods also regularize or
 factorize the Hessian to enforce a descent direction.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(x^4\) away from zero, the Newton update is \(x-4x^3/(12x^2)=2x/3\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Why is convergence only linear?
+
+\begin{hint}
+Inspect curvature at the limit.
+\end{hint}
+
+\begin{solution}
+The second derivative \(12x^2\) vanishes at zero. Each error is exactly \(2/3\) of the previous one, so quadratic convergence fails.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Nocedal and Wright, *Numerical Optimization*, 2nd ed., Chapters 3–4, 6 and 10 on step control, curvature and least squares.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

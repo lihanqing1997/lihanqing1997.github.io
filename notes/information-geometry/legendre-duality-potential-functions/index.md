@@ -11,6 +11,9 @@ note_chapter: 23
 ---
 {% capture lesson %}
 
+**Learning goal.** Find a dual potential.
+{: .note-learning-goal}
+
 Legendre duality turns one affine coordinate system into its dual. In information geometry it relates natural parameters, expectation parameters, and entropy-like potentials.
 
 ### Legendre transform
@@ -162,6 +165,32 @@ The conjugate is
 \(\operatorname{diag}(p)-pp^\top\) is the covariance of categorical sufficient
 statistics.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(F(x)=e^x\) the maximum of \(ux-e^x\) at \(u>0\) occurs at \(\log u\), giving \(u\log u-u\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Differentiate the conjugate and interpret it.
+
+\begin{hint}
+Compare with the maximizing argument.
+\end{hint}
+
+\begin{solution}
+The derivative is \(\log u\), exactly the inverse of the original gradient \(e^x\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, treatment of dually flat spaces, canonical divergences and the projection theorem.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

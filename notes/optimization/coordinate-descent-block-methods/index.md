@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute an exact coordinate update.
+{: .note-learning-goal}
+
 Coordinate descent replaces one expensive full-space step by a cheap
 one-dimensional or block update. It is effective when partial derivatives are
 cheap, the data matrix is sparse, or a separable penalty has a closed-form
@@ -127,6 +130,32 @@ Maintaining the residual makes each update proportional to the number of
 nonzero entries in \(X_j\), which explains the method's efficiency for
 sparse designs.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \((x+y-1)^2+y^2\), minimizing in \(x\) at fixed \(y\) gives \(x=1-y\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Start at \(y=2\) and perform an \(x\) step then a \(y\) step.
+
+\begin{hint}
+Differentiate the remaining quadratic.
+\end{hint}
+
+\begin{solution}
+First \(x=-1\). Then \(2(x+y-1)+2y=0\) gives \(y=1\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bubeck, *Convex Optimization: Algorithms and Complexity*, chapters on gradient, mirror and stochastic methods.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

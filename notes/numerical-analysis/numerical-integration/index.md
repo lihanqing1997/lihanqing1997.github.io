@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Check quadrature exactness.
+{: .note-learning-goal}
+
 Numerical integration replaces an integral by a weighted finite sum. The central questions are exactness, smoothness, and error control.
 
 ### Quadrature rule
@@ -81,7 +84,7 @@ The integral of the quadratic factor is \(-h^3/6\), giving local error
 \(-h^3f''(\xi_j)/12\). Sum and apply the weighted mean-value theorem.
 \end{proof}
 
-### Gaussian quadrature
+### Polynomial exactness at orthogonal roots {#gaussian-quadrature-1}
 
 \begin{theorem}\label{theorem-gaussian-quadrature-2}
 Let \(x_1,\ldots,x_n\) be the
@@ -125,6 +128,32 @@ trapezoid rule converges exponentially. Fourier modes sampled on an equispaced
 grid alias, and all nonmultiples of the grid frequency cancel exactly. This
 explains why a nominally second-order rule can be spectrally accurate in the
 periodic analytic setting.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \([-1,1]\) nodes \(\pm1/\sqrt3\) with unit weights give \(2/3\) for \(x^2\), matching its integral.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the signed rule error for \(x^4\).
+
+\begin{hint}
+Evaluate both nodes.
+\end{hint}
+
+\begin{solution}
+The rule gives \(2/9\) and the integral is \(2/5\). Rule minus integral equals \(-8/45\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Atkinson, *An Introduction to Numerical Analysis*, 2nd ed., sections on piecewise interpolation, differentiation and quadrature.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

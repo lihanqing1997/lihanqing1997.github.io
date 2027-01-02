@@ -273,6 +273,10 @@ If \(\mathsf Q\) is a probability distribution on \(\mathcal P_2(\mathbb R^d)\),
 \]
 The empirical barycenter replaces \(\mathsf Q\) by sampled distributions. Existence, uniqueness, consistency, and limit distributions are therefore Fréchet-mean questions in a nonlinear metric space; <a href="{{ '/notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/' | relative_url }}">Inference for transport costs, maps, and barycenters</a> returns to their statistical theory.
 
+\begin{workedexample}[A weighted barycenter on the line]\label{worked-transfer}
+For laws concentrated at 0 and 6 with weights \(2/3\) and \(1/3\), the objective for a candidate law is the expectation of \((2/3)X^2+(1/3)(X-6)^2=(X-2)^2+8\). It is minimized exactly when \(X=2\) almost surely. The barycenter is \(\delta_2\).
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">averaging distributions</p>

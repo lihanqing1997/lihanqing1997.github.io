@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Recognize information preserved by a statistic.
+{: .note-learning-goal}
+
 The data-processing principle says that stochastic postprocessing cannot create information. Equality is the mathematical form of lossless reduction.
 
 ### Markov kernels
@@ -54,7 +57,7 @@ for all \(\theta,\theta'\). In dominated finite models, this is equivalent to th
 
 <!-- rigorous-expansion-2026 -->
 
-### Data-processing inequality
+### Information along a Markov chain {#data-processing-inequality-1}
 
 \begin{theorem}\label{theorem-data-processing-inequality-2}
 If
@@ -192,6 +195,32 @@ for \(U\to X\to Y\), under the corresponding input restrictions.
 \end{definition}
 
 For a binary symmetric channel with crossover probability \(\varepsilon\), contraction is strict unless \(\varepsilon\in\{0,1\}\). Strong inequalities quantify how repeated noisy channels erase information and connect to mixing, functional inequalities, and privacy.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For independent fair bits \(X,N\), observing \((X,N)\) or just \(X\) gives one bit about \(X\). Dropping independent noise preserves all information.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if only \(N\) remains?
+
+\begin{hint}
+Compute the conditional entropy.
+\end{hint}
+
+\begin{solution}
+Independence leaves one bit of uncertainty, so \(I(X;N)=1-1=0\) bits.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 2 on entropy, divergence, mutual information and testing bounds.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

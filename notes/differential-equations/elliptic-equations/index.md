@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify a coercivity constant.
+{: .note-learning-goal}
+
 Elliptic equations describe equilibrium and spatial regularity. Their
 principal symbols are invertible away from zero frequency, producing smoothing
 but no preferred time direction.
@@ -108,6 +111,32 @@ u(x)=\int_\Omega G(x,y)f(y)\,\mathrm{d}y.
 \]
 Positivity, symmetry for self-adjoint \(L\), and singular behavior near
 \(x=y\) encode maximum principles, spectral structure, and regularity.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If \(2\le a(x)\le5\), the form \(\int a|u'|^2\) lies between two and five times the squared derivative norm.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Why restrict to zero boundary trace when using this norm?
+
+\begin{hint}
+Test nonzero constants.
+\end{hint}
+
+\begin{solution}
+Constants have zero derivative despite being nonzero. A zero boundary condition excludes them, and Poincaré controls the ordinary norm.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Evans, *Partial Differential Equations*, 2nd ed., Chapters 2 and 6 on elliptic equations and maximum principles.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

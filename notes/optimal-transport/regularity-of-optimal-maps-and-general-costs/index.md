@@ -186,6 +186,10 @@ for the dual convention \(\varphi+\psi\le c\), since \(D_x(d_M(x,y)^2/2)=-\log_x
 
 The assumptions should be read in layers. Lower semicontinuity gives an optimal plan. Twist plus differentiability gives an optimal map. Positive density bounds and convexity yield continuity and interior regularity for quadratic cost. Smooth uniformly convex boundaries give global regularity. For general costs, MTW-type curvature is the additional geometric condition controlling continuity of the map.
 
+\begin{workedexample}[A density zero and a singular derivative]\label{worked-transfer}
+From the uniform law on \([0,1]\) to density \(2y\) there, the target CDF is \(y^2\), so the increasing map is \(\sqrt x\). Its derivative \(1/(2\sqrt x)\) diverges at the left boundary. Positivity in the open interval does not give a uniform derivative bound up to that boundary.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">assumptions that prevent tearing</p>

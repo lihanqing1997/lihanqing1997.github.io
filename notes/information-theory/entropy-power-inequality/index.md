@@ -11,6 +11,9 @@ note_chapter: 27
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate entropy power for independent Gaussians.
+{: .note-learning-goal}
+
 The entropy power inequality is the continuous counterpart of a volume-growth statement. It is one of the deepest structural inequalities in classical information theory.
 
 ### Entropy power
@@ -47,7 +50,7 @@ EPI implies Gaussian extremality statements and gives a short route to capacity 
 
 <!-- rigorous-expansion-2026 -->
 
-### Entropy power
+### Normalization by Gaussian variance {#entropy-power-1}
 
 \begin{definition}\label{definition-entropy-power-2}
 For an absolutely continuous
@@ -59,7 +62,7 @@ N(X)=\frac1{2\pi e}
 If \(X\sim N(0,\sigma^2I_d)\), then \(N(X)=\sigma^2\).
 \end{definition}
 
-### Entropy power inequality
+### Superadditivity for independent summands {#entropy-power-inequality-1}
 
 \begin{theorem}\label{theorem-entropy-power-inequality-2}
 If \(X,Y\in\mathbb R^d\) are independent with densities and finite entropies under standard regularity, then
@@ -177,6 +180,32 @@ A conditional EPI requires a conditional independence structure. If
 Variance always adds for independent centered variables:
 \(\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)\).
 Entropy power is at most variance, with equality only for Gaussian laws. EPI says convolution increases the Gaussian-equivalent spread by at least the sum of the individual entropy powers, a statement sensitive to the whole density rather than only second moments.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In one dimension the Gaussian entropy formula gives \(N(X)=\sigma^2\). For independent centered normals of variances two and five the sum has entropy power seven.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace the second summand by the first itself.
+
+\begin{hint}
+Track dependence.
+\end{hint}
+
+\begin{solution}
+With variance two for \(X\), \(2X\) has variance eight. The independent-addition identity yielding four no longer applies.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 17 on information inequalities and Gaussian smoothing.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

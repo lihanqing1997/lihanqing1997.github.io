@@ -18,238 +18,258 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [initial-value-problems](../../notes/differential-equations/initial-value-problems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L23](../../notes/differential-equations/initial-value-problems/index.md#L23)
-- [proof L32](../../notes/differential-equations/initial-value-problems/index.md#L32)
-- [theorem L45](../../notes/differential-equations/initial-value-problems/index.md#L45)
-- [proof L56](../../notes/differential-equations/initial-value-problems/index.md#L56)
-- [theorem L71](../../notes/differential-equations/initial-value-problems/index.md#L71) — trace
-- [theorem L83](../../notes/differential-equations/initial-value-problems/index.md#L83)
-- [proof L100](../../notes/differential-equations/initial-value-problems/index.md#L100)
+- [proposition L26](../../notes/differential-equations/initial-value-problems/index.md#L26)
+- [proof L35](../../notes/differential-equations/initial-value-problems/index.md#L35)
+- [theorem L48](../../notes/differential-equations/initial-value-problems/index.md#L48)
+- [proof L59](../../notes/differential-equations/initial-value-problems/index.md#L59)
+- [theorem L74](../../notes/differential-equations/initial-value-problems/index.md#L74) — trace
+- [theorem L86](../../notes/differential-equations/initial-value-problems/index.md#L86)
+- [proof L103](../../notes/differential-equations/initial-value-problems/index.md#L103)
+- [solution L162](../../notes/differential-equations/initial-value-problems/index.md#L162) — compact
 
 ## [picard-iteration-and-contraction](../../notes/differential-equations/picard-iteration-and-contraction/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L34](../../notes/differential-equations/picard-iteration-and-contraction/index.md#L34)
-- [proof L44](../../notes/differential-equations/picard-iteration-and-contraction/index.md#L44)
-- [proposition L61](../../notes/differential-equations/picard-iteration-and-contraction/index.md#L61)
-- [proof L72](../../notes/differential-equations/picard-iteration-and-contraction/index.md#L72)
-- [proof L86](../../notes/differential-equations/picard-iteration-and-contraction/index.md#L86) — shortcut (“immediately”)
+- [theorem L37](../../notes/differential-equations/picard-iteration-and-contraction/index.md#L37)
+- [proof L47](../../notes/differential-equations/picard-iteration-and-contraction/index.md#L47)
+- [proposition L64](../../notes/differential-equations/picard-iteration-and-contraction/index.md#L64)
+- [proof L75](../../notes/differential-equations/picard-iteration-and-contraction/index.md#L75)
+- [proof L89](../../notes/differential-equations/picard-iteration-and-contraction/index.md#L89) — shortcut (“immediately”)
+- [solution L159](../../notes/differential-equations/picard-iteration-and-contraction/index.md#L159) — compact
 
 ## [maximal-solutions-and-blow-up](../../notes/differential-equations/maximal-solutions-and-blow-up/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/differential-equations/maximal-solutions-and-blow-up/index.md#L20)
-- [proof L30](../../notes/differential-equations/maximal-solutions-and-blow-up/index.md#L30)
-- [theorem L39](../../notes/differential-equations/maximal-solutions-and-blow-up/index.md#L39)
-- [proof L50](../../notes/differential-equations/maximal-solutions-and-blow-up/index.md#L50)
-- [theorem L60](../../notes/differential-equations/maximal-solutions-and-blow-up/index.md#L60)
-- [proof L69](../../notes/differential-equations/maximal-solutions-and-blow-up/index.md#L69)
+- [theorem L23](../../notes/differential-equations/maximal-solutions-and-blow-up/index.md#L23)
+- [proof L33](../../notes/differential-equations/maximal-solutions-and-blow-up/index.md#L33)
+- [theorem L42](../../notes/differential-equations/maximal-solutions-and-blow-up/index.md#L42)
+- [proof L53](../../notes/differential-equations/maximal-solutions-and-blow-up/index.md#L53)
+- [theorem L63](../../notes/differential-equations/maximal-solutions-and-blow-up/index.md#L63)
+- [proof L72](../../notes/differential-equations/maximal-solutions-and-blow-up/index.md#L72)
+- [solution L141](../../notes/differential-equations/maximal-solutions-and-blow-up/index.md#L141) — compact
 
 ## [gronwall-inequalities](../../notes/differential-equations/gronwall-inequalities/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/differential-equations/gronwall-inequalities/index.md#L20)
-- [proof L32](../../notes/differential-equations/gronwall-inequalities/index.md#L32)
-- [theorem L49](../../notes/differential-equations/gronwall-inequalities/index.md#L49) — trace
-- [theorem L83](../../notes/differential-equations/gronwall-inequalities/index.md#L83)
-- [proof L96](../../notes/differential-equations/gronwall-inequalities/index.md#L96)
+- [theorem L23](../../notes/differential-equations/gronwall-inequalities/index.md#L23)
+- [proof L35](../../notes/differential-equations/gronwall-inequalities/index.md#L35)
+- [theorem L52](../../notes/differential-equations/gronwall-inequalities/index.md#L52) — trace
+- [theorem L86](../../notes/differential-equations/gronwall-inequalities/index.md#L86)
+- [proof L99](../../notes/differential-equations/gronwall-inequalities/index.md#L99)
+- [solution L137](../../notes/differential-equations/gronwall-inequalities/index.md#L137) — compact
 
 ## [flows-and-phase-portraits](../../notes/differential-equations/flows-and-phase-portraits/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [proof L35](../../notes/differential-equations/flows-and-phase-portraits/index.md#L35) — scope
-- [theorem L48](../../notes/differential-equations/flows-and-phase-portraits/index.md#L48)
-- [proof L59](../../notes/differential-equations/flows-and-phase-portraits/index.md#L59)
-- [corollary L68](../../notes/differential-equations/flows-and-phase-portraits/index.md#L68) — trace
+- [proof L38](../../notes/differential-equations/flows-and-phase-portraits/index.md#L38) — scope
+- [theorem L51](../../notes/differential-equations/flows-and-phase-portraits/index.md#L51)
+- [proof L62](../../notes/differential-equations/flows-and-phase-portraits/index.md#L62)
+- [corollary L71](../../notes/differential-equations/flows-and-phase-portraits/index.md#L71) — trace
+- [solution L125](../../notes/differential-equations/flows-and-phase-portraits/index.md#L125) — compact
 
 ## [linear-systems-with-constant-coefficients](../../notes/differential-equations/linear-systems-with-constant-coefficients/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L31](../../notes/differential-equations/linear-systems-with-constant-coefficients/index.md#L31)
-- [proof L40](../../notes/differential-equations/linear-systems-with-constant-coefficients/index.md#L40)
-- [theorem L53](../../notes/differential-equations/linear-systems-with-constant-coefficients/index.md#L53)
-- [proof L61](../../notes/differential-equations/linear-systems-with-constant-coefficients/index.md#L61) — compact
-- [theorem L85](../../notes/differential-equations/linear-systems-with-constant-coefficients/index.md#L85)
-- [proof L97](../../notes/differential-equations/linear-systems-with-constant-coefficients/index.md#L97)
+- [proposition L34](../../notes/differential-equations/linear-systems-with-constant-coefficients/index.md#L34)
+- [proof L43](../../notes/differential-equations/linear-systems-with-constant-coefficients/index.md#L43)
+- [theorem L56](../../notes/differential-equations/linear-systems-with-constant-coefficients/index.md#L56)
+- [proof L64](../../notes/differential-equations/linear-systems-with-constant-coefficients/index.md#L64) — compact
+- [theorem L88](../../notes/differential-equations/linear-systems-with-constant-coefficients/index.md#L88)
+- [proof L100](../../notes/differential-equations/linear-systems-with-constant-coefficients/index.md#L100)
+- [solution L155](../../notes/differential-equations/linear-systems-with-constant-coefficients/index.md#L155) — compact
 
 ## [stability-of-equilibria](../../notes/differential-equations/stability-of-equilibria/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L40](../../notes/differential-equations/stability-of-equilibria/index.md#L40)
-- [proof L48](../../notes/differential-equations/stability-of-equilibria/index.md#L48) — scope
+- [theorem L43](../../notes/differential-equations/stability-of-equilibria/index.md#L43)
+- [proof L51](../../notes/differential-equations/stability-of-equilibria/index.md#L51) — scope
+- [solution L121](../../notes/differential-equations/stability-of-equilibria/index.md#L121) — compact
 
 ## [lyapunov-functions](../../notes/differential-equations/lyapunov-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/differential-equations/lyapunov-functions/index.md#L20)
-- [proof L31](../../notes/differential-equations/lyapunov-functions/index.md#L31)
-- [proposition L46](../../notes/differential-equations/lyapunov-functions/index.md#L46)
-- [proof L61](../../notes/differential-equations/lyapunov-functions/index.md#L61) — compact
-- [theorem L69](../../notes/differential-equations/lyapunov-functions/index.md#L69)
-- [proof L78](../../notes/differential-equations/lyapunov-functions/index.md#L78)
-- [theorem L88](../../notes/differential-equations/lyapunov-functions/index.md#L88)
-- [proof L96](../../notes/differential-equations/lyapunov-functions/index.md#L96) — exchange (“differentiation under”)
+- [theorem L23](../../notes/differential-equations/lyapunov-functions/index.md#L23)
+- [proof L34](../../notes/differential-equations/lyapunov-functions/index.md#L34)
+- [proposition L49](../../notes/differential-equations/lyapunov-functions/index.md#L49)
+- [proof L64](../../notes/differential-equations/lyapunov-functions/index.md#L64) — compact
+- [theorem L72](../../notes/differential-equations/lyapunov-functions/index.md#L72)
+- [proof L81](../../notes/differential-equations/lyapunov-functions/index.md#L81)
+- [theorem L91](../../notes/differential-equations/lyapunov-functions/index.md#L91)
+- [proof L99](../../notes/differential-equations/lyapunov-functions/index.md#L99) — exchange (“differentiation under”)
+- [solution L136](../../notes/differential-equations/lyapunov-functions/index.md#L136) — compact
 
 ## [invariant-manifolds](../../notes/differential-equations/invariant-manifolds/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L28](../../notes/differential-equations/invariant-manifolds/index.md#L28) — trace
-- [theorem L75](../../notes/differential-equations/invariant-manifolds/index.md#L75) — trace
+- [theorem L31](../../notes/differential-equations/invariant-manifolds/index.md#L31) — trace
+- [theorem L78](../../notes/differential-equations/invariant-manifolds/index.md#L78) — trace
+- [solution L113](../../notes/differential-equations/invariant-manifolds/index.md#L113) — compact
 
 ## [bifurcations](../../notes/differential-equations/bifurcations/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/differential-equations/bifurcations/index.md#L20)
-- [proof L27](../../notes/differential-equations/bifurcations/index.md#L27) — compact
-- [theorem L42](../../notes/differential-equations/bifurcations/index.md#L42) — trace
-- [theorem L72](../../notes/differential-equations/bifurcations/index.md#L72) — trace
+- [theorem L23](../../notes/differential-equations/bifurcations/index.md#L23)
+- [proof L30](../../notes/differential-equations/bifurcations/index.md#L30) — compact
+- [theorem L45](../../notes/differential-equations/bifurcations/index.md#L45) — trace
+- [theorem L75](../../notes/differential-equations/bifurcations/index.md#L75) — trace
+- [solution L120](../../notes/differential-equations/bifurcations/index.md#L120) — compact
 
 ## [distributions-and-weak-derivatives](../../notes/differential-equations/distributions-and-weak-derivatives/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L69](../../notes/differential-equations/distributions-and-weak-derivatives/index.md#L69)
-- [proof L79](../../notes/differential-equations/distributions-and-weak-derivatives/index.md#L79) — compact
+- [proposition L72](../../notes/differential-equations/distributions-and-weak-derivatives/index.md#L72)
+- [proof L82](../../notes/differential-equations/distributions-and-weak-derivatives/index.md#L82) — compact
+- [solution L158](../../notes/differential-equations/distributions-and-weak-derivatives/index.md#L158) — compact
 
 ## [sobolev-spaces-and-traces](../../notes/differential-equations/sobolev-spaces-and-traces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L35](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L35)
-- [proof L40](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L40)
-- [theorem L56](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L56) — trace
-- [theorem L95](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L95) — trace
-- [theorem L115](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L115) — trace
+- [theorem L38](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L38)
+- [proof L43](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L43)
+- [theorem L59](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L59) — trace
+- [theorem L98](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L98) — trace
+- [theorem L118](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L118) — trace
+- [solution L148](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L148) — compact
 
 ## [weak-formulations](../../notes/differential-equations/weak-formulations/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L46](../../notes/differential-equations/weak-formulations/index.md#L46)
-- [proof L63](../../notes/differential-equations/weak-formulations/index.md#L63)
-- [proposition L97](../../notes/differential-equations/weak-formulations/index.md#L97)
-- [proof L106](../../notes/differential-equations/weak-formulations/index.md#L106)
+- [theorem L49](../../notes/differential-equations/weak-formulations/index.md#L49)
+- [proof L66](../../notes/differential-equations/weak-formulations/index.md#L66)
+- [proposition L100](../../notes/differential-equations/weak-formulations/index.md#L100)
+- [proof L109](../../notes/differential-equations/weak-formulations/index.md#L109)
+- [solution L143](../../notes/differential-equations/weak-formulations/index.md#L143) — compact
 
 ## [elliptic-equations](../../notes/differential-equations/elliptic-equations/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L35](../../notes/differential-equations/elliptic-equations/index.md#L35)
-- [proof L46](../../notes/differential-equations/elliptic-equations/index.md#L46)
-- [theorem L59](../../notes/differential-equations/elliptic-equations/index.md#L59)
-- [proof L71](../../notes/differential-equations/elliptic-equations/index.md#L71)
+- [theorem L38](../../notes/differential-equations/elliptic-equations/index.md#L38)
+- [proof L49](../../notes/differential-equations/elliptic-equations/index.md#L49)
+- [theorem L62](../../notes/differential-equations/elliptic-equations/index.md#L62)
+- [proof L74](../../notes/differential-equations/elliptic-equations/index.md#L74)
+- [solution L131](../../notes/differential-equations/elliptic-equations/index.md#L131) — compact
 
 ## [maximum-principles](../../notes/differential-equations/maximum-principles/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/differential-equations/maximum-principles/index.md#L20)
-- [proof L33](../../notes/differential-equations/maximum-principles/index.md#L33) — scope
-- [theorem L48](../../notes/differential-equations/maximum-principles/index.md#L48) — trace
-- [theorem L60](../../notes/differential-equations/maximum-principles/index.md#L60) — trace
-- [corollary L74](../../notes/differential-equations/maximum-principles/index.md#L74)
-- [proof L84](../../notes/differential-equations/maximum-principles/index.md#L84) — compact
+- [theorem L23](../../notes/differential-equations/maximum-principles/index.md#L23)
+- [proof L36](../../notes/differential-equations/maximum-principles/index.md#L36) — scope
+- [theorem L51](../../notes/differential-equations/maximum-principles/index.md#L51) — trace
+- [theorem L63](../../notes/differential-equations/maximum-principles/index.md#L63) — trace
+- [corollary L77](../../notes/differential-equations/maximum-principles/index.md#L77)
+- [proof L87](../../notes/differential-equations/maximum-principles/index.md#L87) — compact
+- [solution L123](../../notes/differential-equations/maximum-principles/index.md#L123) — compact
 
 ## [heat-equation](../../notes/differential-equations/heat-equation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L32](../../notes/differential-equations/heat-equation/index.md#L32)
-- [proof L47](../../notes/differential-equations/heat-equation/index.md#L47) — exchange (“differentiation under”)
-- [proposition L78](../../notes/differential-equations/heat-equation/index.md#L78)
-- [proof L89](../../notes/differential-equations/heat-equation/index.md#L89)
-- [theorem L114](../../notes/differential-equations/heat-equation/index.md#L114) — trace
+- [theorem L35](../../notes/differential-equations/heat-equation/index.md#L35)
+- [proof L50](../../notes/differential-equations/heat-equation/index.md#L50) — exchange (“differentiation under”)
+- [proposition L81](../../notes/differential-equations/heat-equation/index.md#L81)
+- [proof L92](../../notes/differential-equations/heat-equation/index.md#L92)
+- [theorem L117](../../notes/differential-equations/heat-equation/index.md#L117) — trace
+- [solution L158](../../notes/differential-equations/heat-equation/index.md#L158) — compact
 
 ## [wave-equation](../../notes/differential-equations/wave-equation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/differential-equations/wave-equation/index.md#L20)
-- [proof L32](../../notes/differential-equations/wave-equation/index.md#L32)
-- [theorem L52](../../notes/differential-equations/wave-equation/index.md#L52)
-- [proof L62](../../notes/differential-equations/wave-equation/index.md#L62)
-- [proposition L76](../../notes/differential-equations/wave-equation/index.md#L76)
-- [proof L81](../../notes/differential-equations/wave-equation/index.md#L81)
-- [argument L114](../../notes/differential-equations/wave-equation/index.md#L114) — prose
+- [theorem L23](../../notes/differential-equations/wave-equation/index.md#L23)
+- [proof L35](../../notes/differential-equations/wave-equation/index.md#L35)
+- [theorem L55](../../notes/differential-equations/wave-equation/index.md#L55)
+- [proof L65](../../notes/differential-equations/wave-equation/index.md#L65)
+- [proposition L79](../../notes/differential-equations/wave-equation/index.md#L79)
+- [proof L84](../../notes/differential-equations/wave-equation/index.md#L84)
+- [argument L117](../../notes/differential-equations/wave-equation/index.md#L117) — prose
+- [solution L151](../../notes/differential-equations/wave-equation/index.md#L151) — compact
 
 ## [conservation-laws](../../notes/differential-equations/conservation-laws/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L34](../../notes/differential-equations/conservation-laws/index.md#L34)
-- [proof L44](../../notes/differential-equations/conservation-laws/index.md#L44)
-- [argument L76](../../notes/differential-equations/conservation-laws/index.md#L76) — prose
-- [theorem L95](../../notes/differential-equations/conservation-laws/index.md#L95)
-- [proof L105](../../notes/differential-equations/conservation-laws/index.md#L105) — exchange (“Dominated convergence”)
+- [proposition L37](../../notes/differential-equations/conservation-laws/index.md#L37)
+- [proof L47](../../notes/differential-equations/conservation-laws/index.md#L47)
+- [argument L79](../../notes/differential-equations/conservation-laws/index.md#L79) — prose
+- [theorem L98](../../notes/differential-equations/conservation-laws/index.md#L98)
+- [proof L108](../../notes/differential-equations/conservation-laws/index.md#L108) — exchange (“Dominated convergence”)
+- [solution L169](../../notes/differential-equations/conservation-laws/index.md#L169) — compact
 
 ## [semigroup-methods](../../notes/differential-equations/semigroup-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L36](../../notes/differential-equations/semigroup-methods/index.md#L36) — trace
-- [theorem L52](../../notes/differential-equations/semigroup-methods/index.md#L52) — trace
-- [theorem L86](../../notes/differential-equations/semigroup-methods/index.md#L86)
-- [proof L100](../../notes/differential-equations/semigroup-methods/index.md#L100)
+- [proposition L39](../../notes/differential-equations/semigroup-methods/index.md#L39) — trace
+- [theorem L55](../../notes/differential-equations/semigroup-methods/index.md#L55) — trace
+- [theorem L89](../../notes/differential-equations/semigroup-methods/index.md#L89)
+- [proof L103](../../notes/differential-equations/semigroup-methods/index.md#L103)
+- [solution L152](../../notes/differential-equations/semigroup-methods/index.md#L152) — compact
 
 ## [variational-methods](../../notes/differential-equations/variational-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/differential-equations/variational-methods/index.md#L20)
-- [proof L26](../../notes/differential-equations/variational-methods/index.md#L26)
-- [proposition L55](../../notes/differential-equations/variational-methods/index.md#L55)
-- [proof L67](../../notes/differential-equations/variational-methods/index.md#L67)
-- [theorem L90](../../notes/differential-equations/variational-methods/index.md#L90)
-- [proof L105](../../notes/differential-equations/variational-methods/index.md#L105)
-- [theorem L117](../../notes/differential-equations/variational-methods/index.md#L117) — trace
+- [theorem L23](../../notes/differential-equations/variational-methods/index.md#L23)
+- [proof L29](../../notes/differential-equations/variational-methods/index.md#L29)
+- [proposition L58](../../notes/differential-equations/variational-methods/index.md#L58)
+- [proof L70](../../notes/differential-equations/variational-methods/index.md#L70)
+- [theorem L93](../../notes/differential-equations/variational-methods/index.md#L93)
+- [proof L108](../../notes/differential-equations/variational-methods/index.md#L108)
+- [theorem L120](../../notes/differential-equations/variational-methods/index.md#L120) — trace
+- [solution L172](../../notes/differential-equations/variational-methods/index.md#L172) — compact

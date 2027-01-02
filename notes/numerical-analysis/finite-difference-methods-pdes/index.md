@@ -11,6 +11,9 @@ note_chapter: 26
 ---
 {% capture lesson %}
 
+**Learning goal.** Test a difference stencil.
+{: .note-learning-goal}
+
 Finite difference methods approximate partial derivatives on grids. Their analysis combines Taylor expansion, stability, and discrete operator theory.
 
 ### Finite difference operator
@@ -127,6 +130,32 @@ Fluxes cancel when summed, preserving total mass up to boundary terms.
 Godunov's theorem says a linear monotone scheme cannot exceed first order.
 High-resolution methods use nonlinear limiters to obtain higher accuracy away
 from shocks while preserving entropy-compatible nonoscillatory behavior.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(u(x)=x^2\) the centered second difference divided by \(h^2\) equals two exactly after cancellation.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Evaluate it for \(x^4\) at zero.
+
+\begin{hint}
+Insert \(\pm h\).
+\end{hint}
+
+\begin{solution}
+The numerator is \(2h^4\). Division gives \(2h^2\) instead of the exact zero, exhibiting second-order error.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- LeVeque, *Finite Difference Methods for Ordinary and Partial Differential Equations*, Chapter 1 on finite-difference approximations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

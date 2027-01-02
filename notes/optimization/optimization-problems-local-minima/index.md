@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Classify competing local minima.
+{: .note-learning-goal}
+
 Optimization begins with two logically separate questions: does an optimizer
 exist, and how can it be recognized or computed? Even in finite dimensions an
 infimum need not be attained, a stationary point need not minimize anything,
@@ -157,6 +160,32 @@ Taking \(t\downarrow0\) produces feasible points arbitrarily close to
 This is the first reason convexity is central: local information becomes
 global. The next pages develop the geometry of convex feasible sets and the
 first-order calculus of convex objectives.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(f(x)=(x^2-1)^2\), the value zero occurs at both signs of one. Each is a strict local and global minimum.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Classify zero.
+
+\begin{hint}
+Compare with its neighbors.
+\end{hint}
+
+\begin{solution}
+For \(0<|x|<1\) we have \(0<f(x)<1=f(0)\). Thus zero is a strict local maximum.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Boyd and Vandenberghe, *Convex Optimization*, Chapters 2–4 on convex sets, functions and optimality.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

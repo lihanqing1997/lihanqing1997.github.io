@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a Krylov dimension.
+{: .note-learning-goal}
+
 Krylov methods approximate large matrix problems using only matrix-vector products, making them central for sparse systems and large eigenvalue problems.
 
 ### Krylov subspace
@@ -132,6 +135,32 @@ GMRES. Reorthogonalization controls this at extra cost. Restarted GMRES limits
 storage but discards polynomial information and can stagnate. Flexible Krylov
 methods allow iteration-dependent preconditioners while modifying the
 recurrence to remain mathematically valid.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(A=\operatorname{diag}(1,2)\) and \(b=(1,1)\), the columns \(b,Ab\) have determinant one. The second Krylov space is the whole plane.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace \(b\) by \(e_1\).
+
+\begin{hint}
+Apply repeated powers.
+\end{hint}
+
+\begin{solution}
+Every power fixes \(e_1\), so all nontrivial Krylov spaces are one-dimensional. The solution lies in that line.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Trefethen and Bau, *Numerical Linear Algebra*, Part VI on iterative methods and Krylov spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Decompose expected squared prediction error.
+{: .note-learning-goal}
+
 Bias-variance analysis is a useful finite-dimensional identity, but in learning theory it is only one piece of the larger approximation-estimation tradeoff.
 
 ### Squared-error decomposition
@@ -212,6 +215,32 @@ Every interpolator has the form
 \end{proof}
 
 The minimum-norm constraint is an algorithmic inductive bias. Whether interpolation generalizes depends on the alignment of the signal and covariance spectrum, not on training error alone. This spectral viewpoint reappears in kernel ridgeless regression and neural tangent models.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With irreducible variance one, bias two and predictor variance three, independent test error has expectation \(1+4+3=8\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+A new predictor halves bias and doubles variance. Compare.
+
+\begin{hint}
+Square the new bias.
+\end{hint}
+
+\begin{solution}
+The total becomes \(1+1+6=8\). The bias reduction exactly offsets the variance increase.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hastie, Tibshirani and Friedman, *The Elements of Statistical Learning*, 2nd ed., Chapter 7 on model assessment and error decomposition.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

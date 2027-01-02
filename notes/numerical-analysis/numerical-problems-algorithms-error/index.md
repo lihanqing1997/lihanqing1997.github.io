@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare absolute and relative error.
+{: .note-learning-goal}
+
 Numerical analysis begins by separating the mathematical problem, the algorithm used to approximate it, and the several notions of error by which the approximation is judged.
 
 ### Numerical problem
@@ -145,6 +148,32 @@ an iterative method may cost \(O(\operatorname{nnz}(A))\) per step but require
 a condition-dependent number of steps. Bit complexity also counts precision,
 which may need to grow as conditioning worsens. Operation counts without
 stability and accuracy are incomplete comparisons.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Approximating 0.002 by 0.0021 gives absolute error 0.0001 and relative error 0.05.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Scale both values by 100. What changes?
+
+\begin{hint}
+Track both numerator and denominator.
+\end{hint}
+
+\begin{solution}
+Absolute error becomes 0.01. The denominator scales equally, so relative error stays 0.05.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed., Chapters 1–3 and 7 on rounding, conditioning and perturbations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

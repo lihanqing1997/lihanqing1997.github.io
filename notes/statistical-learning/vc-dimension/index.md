@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Determine a shattering dimension.
+{: .note-learning-goal}
+
 VC dimension is the fundamental combinatorial measure for binary classification classes. It controls how many labelings the class can realize and therefore how severe overfitting can be.
 
 ### Shattering and growth
@@ -191,6 +194,32 @@ On a fixed sample, an intersection labeling is determined by one labeling from e
 \end{proof}
 
 VC dimension is distribution-free and combinatorial. It can be pessimistic when the realized design or norm geometry is favorable; <a href="{{ '/notes/statistical-learning/rademacher-complexity/' | relative_url }}">Rademacher complexity</a> provides that finer sample-dependent scale.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Increasing threshold classifiers shatter one real point. On two ordered points the labeling one then zero is impossible, giving VC dimension one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if either threshold direction is allowed?
+
+\begin{hint}
+Check two and three points.
+\end{hint}
+
+\begin{solution}
+Both changes of sign and both constant patterns occur on two points. Three ordered points cannot receive pattern 010 with a single threshold. The dimension is two.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Shalev-Shwartz and Ben-David, *Understanding Machine Learning*, Chapter 6 on VC dimension.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

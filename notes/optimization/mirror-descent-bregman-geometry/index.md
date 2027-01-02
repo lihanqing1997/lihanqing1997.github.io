@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Normalize a multiplicative update.
+{: .note-learning-goal}
+
 Euclidean distance is often the wrong geometry for a simplex, a positive
 cone, or a space with highly anisotropic coordinates. Mirror descent replaces
 the squared Euclidean distance in the gradient step by a divergence generated
@@ -178,6 +181,32 @@ Bregman divergence retains global affine information. This connects mirror
 descent to
 <a href="{{ '/notes/information-geometry/dually-flat-manifolds/' | relative_url }}">dually flat information geometry</a>
 and to entropic variational inference.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Equal initial probabilities and losses \((0,1)\) at step \(\log2\) give relative weights \(1,1/2\) and probabilities \((2/3,1/3)\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Add five to both losses. Recompute.
+
+\begin{hint}
+Factor the common exponential.
+\end{hint}
+
+\begin{solution}
+Both weights acquire factor \(2^{-5}\). Normalization cancels it, leaving the same probabilities.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bubeck, *Convex Optimization: Algorithms and Complexity*, chapters on gradient, mirror and stochastic methods.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

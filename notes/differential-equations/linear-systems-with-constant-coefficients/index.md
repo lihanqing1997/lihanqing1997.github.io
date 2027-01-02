@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Solve a Jordan block system.
+{: .note-learning-goal}
+
 The system
 \[
 \dot x=Ax+g(t),\qquad x(t_0)=x_0,
@@ -132,6 +135,32 @@ gives
 \]
 Pseudospectra and resolvent norms describe transient sensitivity more reliably
 than eigenvalues alone.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(y'=y,x'=x+y\) with initial \((x,y)=(0,1)\), \(y=e^t\) and \((e^{-t}x)'=1\), giving \(x=te^t\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Use initial \((1,0)\) instead.
+
+\begin{hint}
+Solve the second equation first.
+\end{hint}
+
+\begin{solution}
+Now \(y=0\) identically, leaving \(x'=x\) from one. Thus \(x=e^t\) with no polynomial factor.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Teschl, *Ordinary Differential Equations and Dynamical Systems*, Chapter 3 on linear equations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

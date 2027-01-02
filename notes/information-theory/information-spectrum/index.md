@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute an information spectrum for a mixture.
+{: .note-learning-goal}
+
 Information spectrum methods keep the random information density instead of replacing it immediately by its expectation. This gives limit theorems beyond iid models.
 
 ### Information density
@@ -174,6 +177,32 @@ One-shot source coding is governed by quantiles rather than expectations. Smooth
 ### Why expectation can be insufficient
 
 Mutual information \(n^{-1}I(X^n;Y^n)\) is an average of information density. A small-probability region with enormous density can inflate the mean without supporting reliable communication for most messages. Operational coding theorems for arbitrary sources and channels therefore use probabilistic liminf and limsup rather than expected information alone.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A fair choice between the all-zero and all-one length-\(n\) strings gives self-information one bit on either outcome. Per-letter information tends to zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Use uniform choice among \(2^{\lfloor n/2\rfloor}\) strings instead.
+
+\begin{hint}
+Take the negative logarithm of one mass.
+\end{hint}
+
+\begin{solution}
+Each mass is \(2^{-\lfloor n/2\rfloor}\). The normalized information converges deterministically to half a bit.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Han, *Information-Spectrum Methods in Information Theory*, opening chapter on general sources and fixed-length coding.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

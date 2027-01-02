@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Explain absorption in arithmetic.
+{: .note-learning-goal}
+
 Floating-point arithmetic is the model that explains why algebraically equivalent formulas may have very different numerical behavior.
 
 ### Floating-point system
@@ -144,6 +147,32 @@ bound is more appropriate. Scaling, logarithmic representations, and
 log-sum-exp prevent avoidable range failures. Reproducibility can also depend on
 evaluation order, fused multiply-add, compiler contraction, and parallel
 reduction trees.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+At three decimal significant digits, \(1.00+0.001\) rounds to 1.00 because the next larger representable number is 1.01.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compare adding 0.001 ten times to one and adding their sum once.
+
+\begin{hint}
+Round after each addition.
+\end{hint}
+
+\begin{solution}
+Each small update rounds back to 1.00. Their sum 0.0100 added once gives 1.01, showing order dependence.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed., Chapters 1–3 and 7 on rounding, conditioning and perturbations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

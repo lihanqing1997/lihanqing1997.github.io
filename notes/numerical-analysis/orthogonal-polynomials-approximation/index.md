@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare polynomial norms.
+{: .note-learning-goal}
+
 Approximation theory asks for the best finite representation of a function under a chosen norm or inner product. Orthogonality turns this into geometry.
 
 ### Best approximation
@@ -103,7 +106,7 @@ The recurrence gives stable \(O(n)\) evaluation through the Clenshaw
 algorithm and converts Gaussian quadrature nodes into eigenvalues of a
 symmetric tridiagonal Jacobi matrix.
 
-### Chebyshev approximation
+### Weighted orthogonality and cosine coefficients {#chebyshev-approximation-1}
 
 For \(w(x)=(1-x^2)^{-1/2}\), the orthogonal polynomials are
 \(T_k(x)=\cos(k\arccos x)\). If \(f\) extends analytically to the Bernstein
@@ -123,6 +126,32 @@ theorem: \(p^*\in\mathcal P_n\) is best if and only if
 \(n+2\) ordered points. The Remez algorithm exploits this characterization.
 Orthogonal projection and minimax approximation solve different normed
 problems.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \([-1,1]\) the monic polynomial \(x^2-1/2\) takes alternating values \(1/2,-1/2,1/2\) at \(-1,0,1\), giving norm \(1/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Minimize the norm of \(x^2-c\).
+
+\begin{hint}
+Balance the extremes.
+\end{hint}
+
+\begin{solution}
+The norm is \(\max(|c|,|1-c|)\). It is at least half the distance between zero and one. Equality holds at \(c=1/2\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Trefethen, *Approximation Theory and Approximation Practice*, Chapters 3–5 on Chebyshev series and interpolation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

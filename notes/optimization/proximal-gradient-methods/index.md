@@ -11,6 +11,9 @@ note_chapter: 22
 ---
 {% capture lesson %}
 
+**Learning goal.** Combine gradient and threshold steps.
+{: .note-learning-goal}
+
 Composite optimization separates a differentiable loss from a nonsmooth
 penalty or constraint. Proximal gradient linearizes only the smooth term and
 keeps the nonsmooth term exact.
@@ -154,6 +157,32 @@ the smoothness constant is
 with coordinatewise soft thresholding \(S\). The gradient step follows the
 least-squares loss; the proximal step imposes exact zeros.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \((x-4)^2/2+|x|\) a unit gradient step on the smooth term reaches four. Soft thresholding by one gives three.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Repeat with penalty coefficient five.
+
+\begin{hint}
+Compare the threshold to the input.
+\end{hint}
+
+\begin{solution}
+The threshold exceeds four, producing zero. The full subgradient at zero contains zero, verifying optimality.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Parikh and Boyd, *Proximal Algorithms*, §§2–4 on proximal operators, splitting and optimization.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

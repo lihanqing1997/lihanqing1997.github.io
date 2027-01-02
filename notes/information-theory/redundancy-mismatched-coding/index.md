@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Quantify a mismatched coding cost.
+{: .note-learning-goal}
+
 Relative entropy becomes concrete in coding: it is the excess expected length paid when a code is designed for the wrong distribution.
 
 ### Ideal lengths
@@ -155,6 +158,32 @@ average redundancy decomposes into mutual information plus divergence between th
 ### Support mismatch
 
 If \(Q(x)=0\) where \(P(x)>0\), expected code length and KL redundancy are infinite. Smoothing is therefore not merely numerical: assigning positive probability to unseen symbols is required for robustness. Bayesian mixtures, Krichevsky-Trofimov prediction, and escape mechanisms in practical compressors address this support problem.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A fair source encoded with ideal probabilities \(3/4,1/4\) has mean cost \(-\log_2(3/16)/2\) bits.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the excess over matched ideal coding.
+
+\begin{hint}
+Subtract one bit.
+\end{hint}
+
+\begin{solution}
+The excess is \(\log_2(4/3)/2>0\), the divergence in the source-to-code direction.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Cover and Thomas, *Elements of Information Theory*, 2nd ed., Chapter 5 on data compression and the Kraft inequality.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

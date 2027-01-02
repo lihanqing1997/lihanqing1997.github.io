@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate an influence-function contribution.
+{: .note-learning-goal}
+
 Efficient influence functions connect causal identification to semiparametric estimation. They provide the first-order derivative of a target functional, the efficiency bound, an estimating equation, and the correction used by one-step and targeted estimators.
 
 ### Regular parametric submodels
@@ -165,6 +168,32 @@ is not pathwise differentiable at laws assigning positive probability to
 Estimated influence values reveal which observations dominate uncertainty, especially under weak overlap. A few enormous values indicate that nominal asymptotic normality may be fragile. Their empirical variance estimates asymptotic variance, but this estimate is reliable only if nuisance remainder and tail conditions are controlled.
 
 For the general tangent-space and convolution theory behind efficiency bounds, see <a href="{{ '/notes/statistical-inference/semiparametric-inference-interface/' | relative_url }}">the semiparametric inference interface</a>.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For treatment probability 0.25, treated outcome 8, treated regression 6, control regression 3 and ATE 2, the ATE influence value is \(3-2+(8-6)/0.25=9\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Evaluate a control with outcome 6 at the same covariate.
+
+\begin{hint}
+Use the negative control residual.
+\end{hint}
+
+\begin{solution}
+The value is \(3-2-(6-3)/0.75=-3\). The smaller treated probability amplifies treated residuals more.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bang and Robins (2005), *Doubly Robust Estimation in Missing Data and Causal Inference Models*. Identify the regression correction and the observation weights.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

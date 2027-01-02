@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Calculate the cost of a classification mistake.
+{: .note-learning-goal}
+
 Bayes rules identify the irreducible part of prediction. Excess risk is the mathematical scale on which a learned rule is compared with this optimal decision.
 
 ### Conditional risk and Bayes rules
@@ -241,6 +244,32 @@ The gradient term vanishes at an interior minimizer. Integrating with \(a=f(x)\)
 \end{proof}
 
 Thus an excess-risk rate is sometimes exactly a parameter-estimation rate, but not always. Classification has a nonsmooth decision boundary, and its conversion depends on the probability mass near that boundary. The later pages on <a href="{{ '/notes/statistical-learning/margins-in-classification/' | relative_url }}">classification margins</a> and <a href="{{ '/notes/statistical-learning/surrogate-losses-and-calibration/' | relative_url }}">surrogate calibration</a> make these conversions quantitative.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+At conditional success probability 0.8 the optimal label is one, with error 0.2. Choosing zero adds 0.6 risk.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Generalize to probability \(p\) when the worse label is chosen.
+
+\begin{hint}
+Subtract the two conditional errors.
+\end{hint}
+
+\begin{solution}
+The larger error minus the smaller is \(|p-(1-p)|=|2p-1|\). At a tie the cost is zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hastie, Tibshirani and Friedman, *The Elements of Statistical Learning*, 2nd ed., Chapter 2 on prediction and risk.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

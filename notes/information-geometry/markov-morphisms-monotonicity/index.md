@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute information lost under merging.
+{: .note-learning-goal}
+
 Markov morphisms formalize stochastic transformations of observations. Monotonicity says that processing data cannot increase distinguishability between distributions.
 
 ### Markov kernels as maps
@@ -153,6 +156,32 @@ The information loss inside that block is
 \]
 Binning is lossless exactly when the score is constant in every block.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Take probabilities \((1/4,1/4,1/2)\) and direction \((1,-1,0)\). The squared Fisher norm is eight. Merging the first two categories erases the entire direction.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find a nonzero direction preserving the norm under this merge.
+
+\begin{hint}
+Make the merged scores equal.
+\end{hint}
+
+\begin{solution}
+For \((1,1,-2)\) the original norm squared is \(4+4+8=16\). The merged direction \((2,-2)\) at equal probabilities has the same value.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Amari and Nagaoka, *Methods of Information Geometry*, Chapters 1–2 on statistical models, Fisher information and invariance.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

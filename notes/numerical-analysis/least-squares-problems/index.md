@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Measure the cost of normal equations.
+{: .note-learning-goal}
+
 Least squares is both a geometric projection problem and a basic numerical subroutine for data fitting, inverse problems, and discretized equations.
 
 ### Linear least squares
@@ -125,6 +128,32 @@ equivalently the augmented system
 \]
 Solving the augmented problem by QR avoids forming
 \(A^\top A+\lambda L^\top L\) and retains a clean backward-error analysis.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A design with singular values 10 and 0.1 has condition number 100. Its Gram matrix has eigenvalues 100 and 0.01, giving condition number 10,000.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if the smaller singular value halves?
+
+\begin{hint}
+Square the new ratio.
+\end{hint}
+
+\begin{solution}
+The design condition number becomes 200. The Gram condition number becomes 40,000, four times the original.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Trefethen and Bau, *Numerical Linear Algebra*, Parts I and II on factorizations and least squares.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

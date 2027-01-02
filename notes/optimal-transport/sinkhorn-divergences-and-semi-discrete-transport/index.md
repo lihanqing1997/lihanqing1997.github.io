@@ -263,6 +263,10 @@ The mass condition \(F_\mu(r)=b_1\) determines the weight difference. Thus the s
 
 If discrete targets \(\nu_N\to\nu\) in \(W_2\), stability gives convergence of semi-discrete optimal values. Under uniqueness and regularity, the cell maps converge in measure to the Brenier map. This makes semi-discrete transport both a geometric solver and a principled map estimator, provided the discretization and density estimation errors are controlled.
 
+\begin{workedexample}[Moving a cell boundary]\label{worked-transfer}
+For uniform source on \([0,1]\) and sites 0 and 1, compare \(x^2-a\) and \((1-x)^2-b\). The first cell ends at \((1+a-b)/2\) when this lies in the interval. Giving that cell mass 0.7 therefore requires \(a-b=0.4\). Adding the same constant to both weights leaves the partition unchanged.
+\end{workedexample}
+
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">self-costs and cell boundaries</p>
