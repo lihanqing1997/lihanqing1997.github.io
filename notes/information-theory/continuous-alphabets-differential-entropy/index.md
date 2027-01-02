@@ -98,34 +98,33 @@ This is negative when \(a<1\), showing why differential entropy is not an absolu
 ### Quantization limit
 
 \begin{theorem}\label{theorem-quantization-limit}
-Let \(X_\Delta\) be uniform scalar quantization of a sufficiently regular density with bin width \(\Delta\). Then
+Let \(X_\Delta\) be uniform scalar quantization of a continuous compactly supported density \(f\) on the real line with bin width \(\Delta\). Then
 \[
 H(X_\Delta)+\log\Delta\to h(X)
 \quad\text{as }\Delta\downarrow0.
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Bin probabilities satisfy
-\(p_k\approx f(x_k)\Delta\). Therefore
+\begin{proof}
+For each half-open bin \(I_k=[k\Delta,(k+1)\Delta)\), set \(p_k=\int_{I_k}f\) and let \(f_\Delta=p_k/\Delta\) there. With \(0\log0=0\),
 \[
--\sum_kp_k\log p_k
-\approx-\sum_kf(x_k)\Delta\log f(x_k)-\log\Delta,
+-\int f_\Delta\log f_\Delta
+=-\sum_kp_k\log(p_k/\Delta)=H(X_\Delta)+\log\Delta.
 \]
-and the first sum converges to the entropy integral.
+The difference between the average on a bin and any value there is bounded by the modulus of continuity of \(f\) at \(\Delta\), tending to zero by uniform continuity. For \(\Delta\le1\), all these averages are bounded by \(\|f\|_\infty\) and vanish outside the support enlarged by one on either side. The continuous function \(u\log u\) extended by zero is bounded on this range. Dominated convergence against a constant times the enlarged interval's indicator proves the result. Unbounded supports require additional tail control.
 \end{proof}
 
 ### Relative entropy is coordinate invariant
 
 \begin{proposition}\label{proposition-relative-entropy-is-coordinate-invariant}
-For a measurable bijection \(g\),
+For a measurable bijection \(g\) with measurable inverse,
 \[
 D(P_X\|Q_X)=D(P_{g(X)}\|Q_{g(X)}).
 \]
 \end{proposition}
 
 \begin{proof}
-Both transformed densities acquire the same inverse-Jacobian factor, which cancels in their likelihood ratio. Integrate after change of variables.
+If \(P_X\not\ll Q_X\), a witness set maps to a measurable witness for the transformed laws, so both divergences are infinite. Otherwise put \(r=\mathrm{d}P_X/\mathrm{d}Q_X\). Integrating \(r\circ g^{-1}\) over a measurable set \(B\) under the transformed reference law gives \(\int_{g^{-1}(B)}r\,\mathrm{d}Q_X=P_X(g^{-1}(B))\). Thus this is the transformed density ratio. Integrating its logarithm under the transformed first law gives exactly \(\int\log r\,\mathrm{d}P_X\).
 \end{proof}
 
 ### Mutual information for continuous variables

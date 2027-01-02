@@ -176,6 +176,7 @@ Pythagoras gives
 \[
 \|x\|^2=\|r\|^2+\sum_j|\langle x,e_j\rangle|^2.
 \]
+The squared residual is nonnegative, proving the bound. Equality holds precisely when \(r=0\), which expresses \(x\) as a linear combination of the family. Conversely, for \(x=\sum c_je_j\), orthonormality gives \(\langle x,e_j\rangle=c_j\) under the linear-first convention, so the residual vanishes.
 \end{proof}
 
 {% endcapture %}

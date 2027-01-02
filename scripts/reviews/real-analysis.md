@@ -359,7 +359,7 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [theorem L93](../../notes/real-analysis/fundamental-theorem-of-calculus-and-change-of-variables/index.md#L93)
 - [proof L102](../../notes/real-analysis/fundamental-theorem-of-calculus-and-change-of-variables/index.md#L102) — exchange (“monotone convergence”)
 - [theorem L113](../../notes/real-analysis/fundamental-theorem-of-calculus-and-change-of-variables/index.md#L113)
-- [proof L127](../../notes/real-analysis/fundamental-theorem-of-calculus-and-change-of-variables/index.md#L127) — outline, exchange (“Tonelli”)
+- [proof L127](../../notes/real-analysis/fundamental-theorem-of-calculus-and-change-of-variables/index.md#L127) — exchange (“pass to the limit”)
 
 ## [power-series-on-the-real-line](../../notes/real-analysis/power-series-on-the-real-line/index.md) · chapter
 

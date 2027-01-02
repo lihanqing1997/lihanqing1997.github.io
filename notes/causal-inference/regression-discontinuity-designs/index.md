@@ -91,22 +91,18 @@ Local linear fitting is preferred to high-order global polynomials because it ta
 ### Bias and variance orders
 
 \begin{proposition}\label{proposition-bias-and-variance-orders}
-With twice differentiable conditional means, positive density at \(c\), and local linear fitting,
-\[
-\operatorname{Bias}(\widehat\tau)=O(h^2),
-\qquad
-\operatorname{Var}(\widehat\tau)=O((nh)^{-1}).
-\]
-Mean-squared-error balancing gives \(h\asymp n^{-1/5}\).
+Condition on the running variables. Suppose errors are conditionally independent with bounded variances, each side's conditional mean has bounded second derivative up to the cutoff, and \(K\) is bounded, nonnegative and supported on \([-1,1]\). Let \(h\to0\), \(nh\to\infty\). On each side assume \(O(nh)\) observations in the window and the smallest eigenvalue of the scaled design sum below is at least \(c_0nh\) for fixed \(c_0>0\). Then the conditional bias for the jump is \(O(h^2)\) and conditional variance is \(O((nh)^{-1})\).
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-A Taylor expansion shows local linear regression removes constant and first-order terms, leaving second-derivative bias of order \(h^2\). Roughly \(nh\) observations fall in a bandwidth-\(h\) neighborhood, giving variance order \(1/(nh)\). Balance \(h^4\) against \(1/(nh)\).
+\begin{proof}
+On one side put \(u_i=(R_i-c)/h\), \(v_i=(1,u_i)^\top\), \(S=\sum_i K(u_i)v_iv_i^\top\). The normal equations give intercept weights \(w_i=e_1^\top S^{-1}K(u_i)v_i\). Multiplication gives \(\sum_i w_i v_i^\top=e_1^\top S^{-1}S=e_1^\top\). Thus constants are reproduced and the linear term cancels. The eigenvalue bound and \(\|v_i\|\le\sqrt2\) in the window imply \(\max_i|w_i|=O(1/(nh))\), so \(\sum_i|w_i|=O(1)\) and \(\sum_iw_i^2=O(1/(nh))\).
+
+Taylor expansion about the one-sided limit leaves a remainder bounded by half the second derivative bound times \(h^2\). Summing against absolute weights gives the bias order. Conditional independence makes variance a sum of squared weights times conditional variances. Differencing the two sides adds their variance bounds. Balancing the squared bias bound \(h^4\) with \(1/(nh)\) gives \(h\asymp n^{-1/5}\), provided the design conditions hold at this bandwidth.
 \end{proof}
 
 ### Robust bias-corrected inference
 
-At an MSE-optimal bandwidth, \(h^2\) bias is of the same order as standard error, so a naive centered Wald interval undercover. Robust bias correction estimates the leading curvature bias using a higher-order fit and enlarges the variance to account for this correction.
+When the leading bias and variance constants are nonzero, this bandwidth leaves bias of the same order as the standard error, so a naive Wald interval can undercover. Robust bias correction estimates the leading curvature bias using a higher-order fit and enlarges the variance to account for this correction.
 
 ### Manipulation of the running variable
 

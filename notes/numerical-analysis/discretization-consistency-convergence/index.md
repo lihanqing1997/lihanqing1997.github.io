@@ -79,7 +79,7 @@ Subtract:
 L_h(u_h-R_hu)
 =S_hf-L_hR_hu=-\tau_h(u).
 \]
-Apply the inverse stability bound.
+Applying \(L_h^{-1}\) yields \(u_h-R_hu=-L_h^{-1}\tau_h(u)\). The operator norm inequality gives \(\|u_h-R_hu\|_{X_h}\le C\|\tau_h(u)\|_{Y_h}\). Since \(C\) is independent of \(h\), consistency makes the right side tend to zero.
 \end{proof}
 
 This elementary identity is the common skeleton behind finite differences,

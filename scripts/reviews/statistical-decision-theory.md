@@ -16,10 +16,12 @@ Each link opens the Markdown source at the argument or claim. Read the preceding
 
 ## [overview-and-roadmap](../../notes/statistical-decision-theory/overview-and-roadmap/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — none triggered
 
-- [proposition L56](../../notes/statistical-decision-theory/overview-and-roadmap/index.md#L56)
-- [proof L70](../../notes/statistical-decision-theory/overview-and-roadmap/index.md#L70) — exchange (“Tonelli”)
+- [proposition L59](../../notes/statistical-decision-theory/overview-and-roadmap/index.md#L59)
+- [proof L73](../../notes/statistical-decision-theory/overview-and-roadmap/index.md#L73) — exchange (“monotone convergence”)
+- [solution L182](../../notes/statistical-decision-theory/overview-and-roadmap/index.md#L182)
+- [solution L193](../../notes/statistical-decision-theory/overview-and-roadmap/index.md#L193)
 
 ## [decision-problems-rules-risks](../../notes/statistical-decision-theory/decision-problems-rules-risks/index.md) · chapter
 
@@ -321,15 +323,17 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [empirical-measures-and-vc-classes](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — none triggered
 
-- [theorem L37](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L37)
-- [proof L53](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L53) — outline
-- [theorem L72](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L72)
-- [proof L88](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L88)
-- [proposition L119](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L119)
-- [proof L129](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L129) — compact
-- [proposition L138](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L138) — trace
+- [theorem L40](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L40)
+- [proof L48](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L48)
+- [theorem L107](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L107)
+- [proof L123](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L123)
+- [proposition L156](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L156)
+- [proof L166](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L166)
+- [proposition L182](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L182)
+- [proof L192](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L192) — exchange (“interchanging”)
+- [solution L210](../../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md#L210) — compact
 
 ## [iid-experiments-and-dqm](../../notes/statistical-decision-theory/iid-experiments-and-dqm/index.md) · chapter
 

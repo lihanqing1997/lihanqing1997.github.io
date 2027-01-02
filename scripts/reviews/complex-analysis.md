@@ -94,10 +94,10 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [theorem L75](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md#L75)
 - [proof L84](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md#L84)
 - [proposition L98](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md#L98)
-- [proof L109](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md#L109) — compact
-- [theorem L117](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md#L117)
-- [proof L123](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md#L123)
-- [argument L133](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md#L133) — prose
+- [proof L109](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md#L109)
+- [theorem L122](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md#L122)
+- [proof L128](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md#L128)
+- [argument L138](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md#L138) — prose
 
 ## [morera-theorem-and-locally-uniform-limits](../../notes/complex-analysis/morera-theorem-and-locally-uniform-limits/index.md) · chapter
 

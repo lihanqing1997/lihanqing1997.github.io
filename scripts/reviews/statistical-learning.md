@@ -103,7 +103,7 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [proposition L53](../../notes/statistical-learning/bias-variance-and-approximation/index.md#L53)
 - [proof L60](../../notes/statistical-learning/bias-variance-and-approximation/index.md#L60) — compact
 - [proposition L76](../../notes/statistical-learning/bias-variance-and-approximation/index.md#L76)
-- [proof L80](../../notes/statistical-learning/bias-variance-and-approximation/index.md#L80) — compact
+- [proof L80](../../notes/statistical-learning/bias-variance-and-approximation/index.md#L80)
 - [theorem L97](../../notes/statistical-learning/bias-variance-and-approximation/index.md#L97)
 - [proof L113](../../notes/statistical-learning/bias-variance-and-approximation/index.md#L113)
 - [theorem L121](../../notes/statistical-learning/bias-variance-and-approximation/index.md#L121)
@@ -491,4 +491,4 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [theorem L166](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L166)
 - [proof L180](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L180) — outline
 - [theorem L200](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L200)
-- [proof L210](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L210) — outline
+- [proof L210](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L210)

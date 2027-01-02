@@ -55,7 +55,7 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [proof L32](../../notes/differential-equations/gronwall-inequalities/index.md#L32)
 - [theorem L49](../../notes/differential-equations/gronwall-inequalities/index.md#L49) — trace
 - [theorem L83](../../notes/differential-equations/gronwall-inequalities/index.md#L83)
-- [proof L96](../../notes/differential-equations/gronwall-inequalities/index.md#L96) — compact
+- [proof L96](../../notes/differential-equations/gronwall-inequalities/index.md#L96)
 
 ## [flows-and-phase-portraits](../../notes/differential-equations/flows-and-phase-portraits/index.md) · chapter
 
@@ -189,7 +189,7 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [proof L44](../../notes/differential-equations/conservation-laws/index.md#L44)
 - [argument L76](../../notes/differential-equations/conservation-laws/index.md#L76) — prose
 - [theorem L95](../../notes/differential-equations/conservation-laws/index.md#L95)
-- [proof L105](../../notes/differential-equations/conservation-laws/index.md#L105) — outline
+- [proof L105](../../notes/differential-equations/conservation-laws/index.md#L105) — exchange (“Dominated convergence”)
 
 ## [semigroup-methods](../../notes/differential-equations/semigroup-methods/index.md) · chapter
 

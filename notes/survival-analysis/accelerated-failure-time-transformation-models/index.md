@@ -200,11 +200,11 @@ In the proportional-odds model,
 {F(t\mid z_0)/S(t\mid z_0)}
 =e^{\beta^\top(z_1-z_0)}
 \]
-for every \(t\).
+whenever both survival probabilities are in \((0,1)\).
 \end{proposition}
 
 \begin{proof}
-Subtract the two transformation equations and exponentiate.
+For \(j=0,1\) the log odds equal \(H(t)+\beta^\top z_j\). Subtraction cancels \(H(t)\), and exponentiating the difference divides the two positive odds. When both failure probabilities vanish the ratio would be \(0/0\), so the interior restriction matters.
 \end{proof}
 
 ### Choosing a regression scale

@@ -173,11 +173,11 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [proposition L62](../../notes/causal-inference/doubly-robust-estimation/index.md#L62)
 - [proof L78](../../notes/causal-inference/doubly-robust-estimation/index.md#L78)
 - [corollary L82](../../notes/causal-inference/doubly-robust-estimation/index.md#L82)
-- [proof L93](../../notes/causal-inference/doubly-robust-estimation/index.md#L93) — compact
-- [proposition L109](../../notes/causal-inference/doubly-robust-estimation/index.md#L109)
-- [proof L114](../../notes/causal-inference/doubly-robust-estimation/index.md#L114)
-- [theorem L135](../../notes/causal-inference/doubly-robust-estimation/index.md#L135)
-- [proof L151](../../notes/causal-inference/doubly-robust-estimation/index.md#L151) — outline
+- [proof L93](../../notes/causal-inference/doubly-robust-estimation/index.md#L93)
+- [proposition L115](../../notes/causal-inference/doubly-robust-estimation/index.md#L115)
+- [proof L120](../../notes/causal-inference/doubly-robust-estimation/index.md#L120)
+- [theorem L141](../../notes/causal-inference/doubly-robust-estimation/index.md#L141)
+- [proof L155](../../notes/causal-inference/doubly-robust-estimation/index.md#L155)
 
 ## [efficient-influence-functions](../../notes/causal-inference/efficient-influence-functions/index.md) · chapter
 
@@ -230,7 +230,7 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [theorem L58](../../notes/causal-inference/regression-discontinuity-designs/index.md#L58)
 - [proof L71](../../notes/causal-inference/regression-discontinuity-designs/index.md#L71) — outline
 - [proposition L93](../../notes/causal-inference/regression-discontinuity-designs/index.md#L93)
-- [proof L103](../../notes/causal-inference/regression-discontinuity-designs/index.md#L103) — outline
+- [proof L97](../../notes/causal-inference/regression-discontinuity-designs/index.md#L97)
 
 ## [longitudinal-treatment-regimes](../../notes/causal-inference/longitudinal-treatment-regimes/index.md) · chapter
 

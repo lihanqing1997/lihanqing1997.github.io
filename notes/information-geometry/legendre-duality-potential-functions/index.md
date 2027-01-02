@@ -121,8 +121,11 @@ If \(\psi\in C^2\) and
 \end{proposition}
 
 \begin{proof}
-Differentiate
-\(\nabla\psi^*(\nabla\psi(\theta))=\theta\) and apply the chain rule.
+At an interior dual pair the positive definite Hessian is invertible. The inverse function theorem gives a continuously differentiable local inverse of \(\nabla\psi\), identified by the dual correspondence above as \(\nabla\psi^*\). Differentiating \(\nabla\psi^*(\nabla\psi(\theta))=\theta\) yields
+\[
+\nabla^2\psi^*(\eta)\nabla^2\psi(\theta)=I.
+\]
+Multiplying on the right by the inverse Hessian proves the claim.
 \end{proof}
 
 ### Log-partition and negative entropy

@@ -37,7 +37,7 @@ The marginal mean function is
 \end{definition}
 
 \begin{proposition}\label{proposition-counting-process-targets}
-If observation is complete and
+If observation is complete, the compensator is absolutely continuous with density \(\lambda_i\), and
 \(E\int_0^t\lambda_i(u)\,\mathrm{d}u<\infty\), then
 \[
 \mu(t)=E\int_0^t\lambda_i(u\mid\mathcal F_{u-})\,\mathrm{d}u.
@@ -60,27 +60,50 @@ Under independent observation censoring, the Nelson-type mean cumulative functio
 \widehat\mu(t)
 =\int_0^t\frac{\mathrm{d}N(u)}{Y(u)},
 \qquad
-N=\sum_iN_i,\quad Y=\sum_iY_i.
+N=\sum_i A_i,\quad A_i(t)=\int_0^t Y_i(u)\,\mathrm{d}N_i(u),\quad Y=\sum_iY_i.
 \]
-Unlike a survival cumulative hazard, \(\widehat\mu(t)\) may exceed one.
+Use zero for the integrand when the risk set is empty. Here \(N_i\) denotes the underlying count and \(A_i\) its observed part. Unlike a survival cumulative hazard, \(\widehat\mu(t)\) may exceed one.
 \end{definition}
 
 \begin{theorem}\label{theorem-mean-cumulative-function}
-If subjects are independent, censoring is noninformative, and the limiting observation probability \(y(t)\) is bounded away from zero, then
+Fix \([0,T]\). Take i.i.d. subjects with \(Y_i(u)=1\{C_i\ge u\}\) for an independent censoring time \(C_i\) independent of the full event process. Suppose \(E N_i(T)^2<\infty\), \(y=EY_i\ge c>0\) and both \(y,\mu\) are continuous. Write \(a=EA_i\), with bars denoting sample means.
+
+Assume a joint functional central limit theorem in the uniform topology for
 \[
-\widehat\mu(t)-\mu(t)
-=\frac1n\sum_{i=1}^n\phi_i(t)+o_P(n^{-1/2})
+(H_n,K_n)=\sqrt n(\bar A-a,\bar Y-y)
+\rightsquigarrow (H,K)
 \]
-uniformly on compact intervals for a subject-level influence process \(\phi_i\). Consequently,
+with a tight centered Gaussian limit having continuous paths. This is a process assumption to verify for the sampling model. Then uniformly in \(t\),
 \[
-\sqrt n(\widehat\mu-\mu)
-\rightsquigarrow G
+\widehat\mu(t)-\mu(t)=n^{-1}\sum_i\phi_i(t)+o_P(n^{-1/2}),
+\quad
+\phi_i(t)=\int_0^t\frac{\mathrm{d}A_i-Y_i\,\mathrm{d}\mu}{y}.
 \]
-for a centered Gaussian process whose covariance is estimated by empirical cluster influence products.
+The scaled error converges to a centered Gaussian process with covariance \(E[\phi_i(s)\phi_i(t)]\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Write aggregate event increments as conditional mean plus subject martingales. Expand the inverse random risk proportion \(1/\{Y(t)/n\}\) around \(1/y(t)\). The leading term is a sum of independent subject-level martingale and risk-process contributions. A functional central limit theorem gives the Gaussian limit; within-subject event dependence remains inside each \(\phi_i\), which is why variance is clustered by subject.
+\begin{proof}
+**Centering.** Independence and integration of nonnegative increments give \(\mathrm{d}a=y\,\mathrm{d}\mu\). The process assumption gives boundedness in probability of both uniform norms, so \(\inf\bar Y\ge c/2\) with probability tending to one. Work on this event. Subtraction gives exactly
+\[
+\sqrt n(\widehat\mu-\mu)(t)=
+\int_0^t\bar Y^{-1}\,\mathrm{d}H_n
+-\int_0^t(K_n/\bar Y)\,\mathrm{d}\mu.
+\]
+The second integral changes by at most \(\mu(T)\|K_n\|_\infty\|\bar Y^{-1}-y^{-1}\|_\infty=o_P(1)\) upon replacing the denominator.
+
+**Random integrator.** Put \(b_n=1/\bar Y-1/y\). Its sup norm tends to zero and its total variation is bounded by \(3/c\) since both reciprocals are monotone. Approximate \(H_n\) by its polygonal interpolation on a fixed partition. The error in integrating \(b_n\) against the polygon is at most \(\|b_n\|_\infty\) times twice the number of intervals times \(\|H_n\|_\infty\), hence vanishes for fixed mesh. For the residual \(R_n\), integration by parts (left values of the risk integrand at jumps) bounds the supremum of the integral by
+\[
+(2\|b_n\|_\infty+\operatorname{Var}_{[0,T]} b_n)\|R_n\|_\infty.
+\]
+For each fixed partition the interpolation error norm converges in law to that of \(H\) by continuity of interpolation. Continuous limit paths make that error tend to zero almost surely as the mesh shrinks. Taking the sample limit first then shrinking the mesh proves that the entire replacement costs \(o_P(1)\).
+
+**Limit.** With fixed denominators, expansion of the sample means gives precisely the stated sum because \(\mathrm{d}a=y\,\mathrm{d}\mu\). The map
+\[
+(h,k)\mapsto\int_0^\cdot y^{-1}\,\mathrm{d}h-\int_0^\cdot(k/y)\,\mathrm{d}\mu
+\]
+is linear and sup-norm continuous by integration by parts against the fixed bounded-variation function \(1/y\), which also defines the first integral for continuous limit paths. The continuous mapping theorem gives the Gaussian limit. Each centered influence is bounded in absolute value by \((N_i(T)+\mu(T))/c\), so the ordinary multivariate central limit theorem identifies every finite covariance matrix. The whole subject is the sampling unit.
+
+With complete follow-up the influence reduces to \(N_i(t)-\mu(t)\). Finite mean alone permits infinite variance even at one fixed time, explaining why independence alone would be inadequate.
 \end{proof}
 
 ### Andersen-Gill intensity model

@@ -377,14 +377,14 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [proof L73](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L73) — compact
 - [corollary L79](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L79) — trace
 - [theorem L100](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L100)
-- [proof L108](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L108) — outline
-- [proposition L120](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L120)
-- [proof L127](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L127) — compact
-- [theorem L133](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L133) — trace
-- [proposition L161](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L161)
-- [proof L169](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L169) — compact
-- [theorem L180](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L180)
-- [proof L184](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L184) — compact
+- [proof L108](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L108) — exchange (“Dominated convergence”)
+- [proposition L119](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L119)
+- [proof L126](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L126)
+- [theorem L132](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L132) — trace
+- [proposition L160](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L160)
+- [proof L168](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L168) — compact
+- [theorem L179](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L179)
+- [proof L183](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md#L183) — compact
 
 ## [gaussian-extremality-gaussian-channels](../../notes/information-theory/gaussian-extremality-gaussian-channels/index.md) · chapter
 

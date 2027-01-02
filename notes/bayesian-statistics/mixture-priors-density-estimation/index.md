@@ -103,11 +103,7 @@ If \(f_0\in L^1(\mathbb R)\) is a density and
 \|f_0*\varphi_\sigma-f_0\|_1\to0
 \quad\text{as }\sigma\downarrow0.
 \]
-If \(f_0\) has \(\beta\)-order smoothness in an appropriate Hölder or Sobolev class and a bias-corrected approximation is used when necessary, the error is typically
-\[
-\|f_0*\varphi_\sigma-f_0\|
-\lesssim\sigma^\beta.
-\]
+If additionally \(\|f_0(\cdot-u)-f_0\|_1\le C|u|^\beta\) for \(0<\beta\le1\), the error is \(O(\sigma^\beta)\).
 \end{theorem}
 
 \begin{proof}
@@ -117,22 +113,22 @@ f_0*\varphi_\sigma-f_0
 =\int\{f_0(\cdot-u)-f_0(\cdot)\}
 \varphi_\sigma(u)\,\mathrm{d}u.
 \]
-Translation continuity in \(L^1\), concentration of
-\(\varphi_\sigma\) near zero, and dominated convergence prove the first claim. Taylor or Fourier bounds give the smoothness rate.
+With \(Z\) standard normal, the integral triangle inequality bounds the error by \(E\|f_0(\cdot-\sigma Z)-f_0\|_1\). Translation continuity in \(L^1\) gives pointwise convergence for each fixed \(Z\), and the triangle inequality bounds the norm by two. Dominated convergence proves the limit. Under the extra condition the same expectation is at most \(C\sigma^\beta E|Z|^\beta\), finite by Gaussian tails.
 \end{proof}
 
 ### Finite mixture approximation
 
 \begin{proposition}\label{proposition-finite-mixture-approximation}
-On a compact mixing region, a continuous Gaussian convolution can be approximated uniformly by a finite mixture with
+For a mixing law \(G\) on an interval of length \(D>0\), let \(G_N\) move each of \(N\) equal cells' masses to its midpoint. For \(\sigma>0\),
 \[
-N\asymp\sigma^{-1}
+\|G*\varphi_\sigma-G_N*\varphi_\sigma\|_\infty
+\le \frac{D}{2N\sigma^2\sqrt{2\pi e}}.
 \]
-regularly spaced support points in one dimension, up to logarithmic refinement for tail and KL control.
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-Partition the mixing region into cells of diameter \(O(\sigma)\) and replace mixing mass in each cell by an atom at a representative point. Lipschitz control of the Gaussian kernel in its location parameter bounds the integrated discretization error. Truncate mixing tails separately.
+\begin{proof}
+The absolute derivative of the kernel at \(v\) is
+\(|v/\sigma|e^{-(v/\sigma)^2/2}/(\sigma^2\sqrt{2\pi})\). Differentiating \(u e^{-u^2/2}\) on the positive half-line gives a maximum at one. For each evaluation point the mean value theorem thus bounds the kernel change by \(1/(\sigma^2\sqrt{2\pi e})\) times the displacement, at most \(D/(2N)\). Integration against the probability law preserves the bound uniformly. Hence \(N\sigma^2\to\infty\) suffices for this construction. This estimate alone gives no KL guarantee or optimal support count.
 \end{proof}
 
 ### Kullback-Leibler support of mixture priors
@@ -162,7 +158,7 @@ For a \(\beta\)-smooth one-dimensional density, bandwidth \(\sigma\) gives squar
 \[
 \sigma^{2\beta}.
 \]
-The effective number of mixture components is roughly \(\sigma^{-1}\), so stochastic complexity is of order
+If a separate approximation argument gives effective complexity of order \(\sigma^{-1}\) (the midpoint bound above alone does not), the corresponding complexity heuristic uses roughly \(\sigma^{-1}\) components, so stochastic complexity is of order
 \[
 \frac{\sigma^{-1}\log n}{n}.
 \]

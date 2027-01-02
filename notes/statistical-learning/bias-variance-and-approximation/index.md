@@ -74,11 +74,11 @@ The first term is squared bias for \(s\)-smooth functions; the second is varianc
 \end{example}
 
 \begin{proposition}\label{proposition-smoothing-parameters}
-Optimizing \(h^{2s}+1/(nh^d)\) yields \(h\asymp n^{-1/(2s+d)}\) and risk \(n^{-2s/(2s+d)}\).
+For \(s,d>0\), optimizing \(h^{2s}+1/(nh^d)\) yields \(h\asymp n^{-1/(2s+d)}\) and risk of order \(n^{-2s/(2s+d)}\) for the displayed objective.
 \end{proposition}
 
 \begin{proof}
-Set \(h^{2s}\asymp 1/(nh^d)\), hence \(h^{2s+d}\asymp n^{-1}\). The claimed bandwidth and risk follow.
+Let \(h_0=n^{-1/(2s+d)}\), the positive solution of \(h_0^{2s}=1/(nh_0^d)\). For \(h\ge h_0\) the first term is at least \(h_0^{2s}\). For \(0<h<h_0\) the second is at least that large. At \(h_0\) the sum is \(2h_0^{2s}\), proving the rate. A minimizer exists by continuity and divergence at both ends. Each of its two terms is at most \(2h_0^{2s}\), so \(2^{-1/d}h_0\le h\le2^{1/(2s)}h_0\).
 \end{proof}
 
 ### Beyond the classical identity

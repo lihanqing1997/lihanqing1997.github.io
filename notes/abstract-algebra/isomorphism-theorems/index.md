@@ -57,7 +57,7 @@ A/(A\cap N)\cong AN/N.
 \end{theorem}
 
 \begin{proof}
-Restrict the quotient map \(\pi:G\to G/N\) to \(A\). Its image is \(AN/N\), and its kernel is \(A\cap N\). Apply the first isomorphism theorem.
+For the quotient map \(\pi:G\to G/N\), the image \(\pi(A)\) is a subgroup. Since \(\pi(x)=\pi(a)\) exactly when \(x\in aN\), its preimage is \(AN\), a subgroup containing \(N\). The restriction to \(A\) has kernel \(A\cap N\), normal in \(A\) because kernels are normal. Its image consists precisely of the cosets of \(N\) in \(AN\). The first isomorphism theorem thus gives \(A/(A\cap N)\cong AN/N\).
 \end{proof}
 
 ### The third isomorphism theorem

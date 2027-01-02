@@ -16,16 +16,18 @@ Each link opens the Markdown source at the argument or claim. Read the preceding
 
 ## [probability-spaces](../../notes/probability-theory/probability-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — none triggered
 
-- [proposition L23](../../notes/probability-theory/probability-spaces/index.md#L23)
-- [proof L35](../../notes/probability-theory/probability-spaces/index.md#L35)
-- [theorem L64](../../notes/probability-theory/probability-spaces/index.md#L64)
-- [proof L68](../../notes/probability-theory/probability-spaces/index.md#L68)
-- [proposition L81](../../notes/probability-theory/probability-spaces/index.md#L81)
-- [proof L88](../../notes/probability-theory/probability-spaces/index.md#L88)
-- [proposition L100](../../notes/probability-theory/probability-spaces/index.md#L100)
-- [proof L104](../../notes/probability-theory/probability-spaces/index.md#L104)
+- [proposition L28](../../notes/probability-theory/probability-spaces/index.md#L28)
+- [proof L40](../../notes/probability-theory/probability-spaces/index.md#L40)
+- [theorem L73](../../notes/probability-theory/probability-spaces/index.md#L73)
+- [proof L77](../../notes/probability-theory/probability-spaces/index.md#L77)
+- [proposition L90](../../notes/probability-theory/probability-spaces/index.md#L90)
+- [proof L97](../../notes/probability-theory/probability-spaces/index.md#L97) — shortcut (“Similarly”)
+- [proposition L117](../../notes/probability-theory/probability-spaces/index.md#L117)
+- [proof L121](../../notes/probability-theory/probability-spaces/index.md#L121)
+- [solution L150](../../notes/probability-theory/probability-spaces/index.md#L150)
+- [solution L161](../../notes/probability-theory/probability-spaces/index.md#L161)
 
 ## [measures-extension-monotone-classes](../../notes/probability-theory/measures-extension-monotone-classes/index.md) · chapter
 
@@ -586,10 +588,10 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [reflection-principle-hitting-times](../../notes/probability-theory/reflection-principle-hitting-times/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — none triggered
 
-- [theorem L34](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L34)
-- [proof L47](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L47)
+- [theorem L37](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L37)
+- [proof L50](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L50)
 - [corollary L64](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L64)
 - [proof L77](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L77) — compact
 - [proposition L88](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L88)
@@ -598,22 +600,26 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [proof L138](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L138) — exchange (“dominated convergence”)
 - [corollary L154](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L154)
 - [proof L159](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L159)
-- [theorem L172](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L172)
-- [proof L187](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L187)
+- [theorem L176](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L176)
+- [proof L191](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L191) — exchange (“Monotone convergence”)
+- [solution L217](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L217)
 
 ## [brownian-strong-markov-property](../../notes/probability-theory/brownian-strong-markov-property/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — none triggered
 
-- [theorem L31](../../notes/probability-theory/brownian-strong-markov-property/index.md#L31)
-- [proof L47](../../notes/probability-theory/brownian-strong-markov-property/index.md#L47) — exchange (“dominated convergence”)
-- [corollary L84](../../notes/probability-theory/brownian-strong-markov-property/index.md#L84)
-- [proof L96](../../notes/probability-theory/brownian-strong-markov-property/index.md#L96)
-- [proposition L104](../../notes/probability-theory/brownian-strong-markov-property/index.md#L104)
-- [proof L113](../../notes/probability-theory/brownian-strong-markov-property/index.md#L113) — compact
-- [corollary L118](../../notes/probability-theory/brownian-strong-markov-property/index.md#L118)
-- [proof L122](../../notes/probability-theory/brownian-strong-markov-property/index.md#L122)
-- [proposition L129](../../notes/probability-theory/brownian-strong-markov-property/index.md#L129) — trace
+- [theorem L34](../../notes/probability-theory/brownian-strong-markov-property/index.md#L34)
+- [proof L50](../../notes/probability-theory/brownian-strong-markov-property/index.md#L50) — exchange (“dominated convergence”)
+- [corollary L89](../../notes/probability-theory/brownian-strong-markov-property/index.md#L89)
+- [proof L101](../../notes/probability-theory/brownian-strong-markov-property/index.md#L101)
+- [proposition L109](../../notes/probability-theory/brownian-strong-markov-property/index.md#L109)
+- [proof L118](../../notes/probability-theory/brownian-strong-markov-property/index.md#L118)
+- [corollary L126](../../notes/probability-theory/brownian-strong-markov-property/index.md#L126)
+- [proof L130](../../notes/probability-theory/brownian-strong-markov-property/index.md#L130)
+- [proposition L137](../../notes/probability-theory/brownian-strong-markov-property/index.md#L137)
+- [proof L143](../../notes/probability-theory/brownian-strong-markov-property/index.md#L143) — exchange (“Dominated convergence”)
+- [solution L165](../../notes/probability-theory/brownian-strong-markov-property/index.md#L165)
+- [solution L176](../../notes/probability-theory/brownian-strong-markov-property/index.md#L176)
 
 ## [brownian-martingales](../../notes/probability-theory/brownian-martingales/index.md) · chapter
 
@@ -838,17 +844,18 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [white-noise-stochastic-heat-equation](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — none triggered
 
-- [proposition L37](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L37)
-- [proof L47](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L47)
-- [theorem L60](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L60)
-- [proof L78](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L78)
-- [theorem L84](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L84)
-- [proof L101](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L101)
-- [theorem L124](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L124)
-- [proof L143](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L143) — outline
-- [proposition L156](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L156)
-- [proof L162](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L162) — outline
-- [theorem L176](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L176)
-- [proof L185](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L185)
+- [proposition L40](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L40)
+- [proof L50](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L50)
+- [theorem L63](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L63)
+- [proof L81](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L81) — exchange (“dominated convergence”)
+- [theorem L89](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L89)
+- [proof L106](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L106)
+- [theorem L133](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L133)
+- [proof L152](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L152) — exchange (“dominated convergence”)
+- [proposition L172](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L172)
+- [proof L178](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L178) — exchange (“Tonelli”)
+- [theorem L201](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L201)
+- [proof L210](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L210)
+- [solution L235](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L235)

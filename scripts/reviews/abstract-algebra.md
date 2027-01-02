@@ -44,7 +44,7 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [proof L26](../../notes/abstract-algebra/isomorphism-theorems/index.md#L26)
 - [theorem L36](../../notes/abstract-algebra/isomorphism-theorems/index.md#L36) — trace
 - [theorem L52](../../notes/abstract-algebra/isomorphism-theorems/index.md#L52)
-- [proof L59](../../notes/abstract-algebra/isomorphism-theorems/index.md#L59) — compact
+- [proof L59](../../notes/abstract-algebra/isomorphism-theorems/index.md#L59)
 - [theorem L65](../../notes/abstract-algebra/isomorphism-theorems/index.md#L65)
 - [proof L72](../../notes/abstract-algebra/isomorphism-theorems/index.md#L72)
 
@@ -208,8 +208,8 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [theorem L71](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L71) — trace
 - [proposition L89](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L89)
 - [proof L99](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L99)
-- [theorem L111](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L111)
-- [proof L118](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L118) — outline
+- [theorem L110](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L110)
+- [proof L117](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L117) — shortcut (“trivial”)
 
 ## [group-representations](../../notes/abstract-algebra/group-representations/index.md) · chapter
 

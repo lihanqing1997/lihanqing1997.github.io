@@ -134,7 +134,7 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [theorem L123](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L123)
 - [proof L138](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L138)
 - [proposition L163](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L163)
-- [proof L172](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L172) — compact
+- [proof L172](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L172)
 
 ## [orthogonal-projections-and-least-squares](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md) · chapter
 

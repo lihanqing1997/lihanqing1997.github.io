@@ -94,12 +94,11 @@ u_n\le a\prod_{j=0}^{n-1}(1+h_jb_j)
 \end{theorem}
 
 \begin{proof}
-Define
-\(v_n=a+\sum_{j<n}h_jb_ju_j\). Then
+Define \(v_n=a+\sum_{j<n}h_jb_ju_j\). Then \(v_0=a\) and \(u_n\le v_n\). Nonnegativity of \(h_nb_n\) gives
 \[
-v_{n+1}\le(1+h_nb_n)v_n.
+v_{n+1}=v_n+h_nb_nu_n\le(1+h_nb_n)v_n.
 \]
-Iterate and use \(1+x\le e^x\).
+Iterating through the nonnegative factors yields \(u_n\le v_n\le a\prod_{j<n}(1+h_jb_j)\). Bounding each factor by \(\exp(h_jb_j)\) proves the exponential estimate.
 \end{proof}
 
 ### ODE stability estimate
@@ -114,7 +113,7 @@ The bound can be sharpened using a one-sided Lipschitz constant
 \langle f(x)-f(y),x-y\rangle
 \le\mu\|x-y\|^2,
 \]
-which yields \(e^{\mu t}\) and can reveal contraction even when \(L\) is large.
+which for \(t\ge t_0\) yields a factor \(e^{\mu(t-t_0)}\). Indeed, differentiating \(e^{-2\mu(t-t_0)}\|x(t)-y(t)\|^2\) gives a nonpositive derivative by the displayed inequality. Compare its value at \(t_0\) and take square roots. A negative \(\mu\) gives contraction.
 
 {% endcapture %}
 {% include note-markdown.html %}

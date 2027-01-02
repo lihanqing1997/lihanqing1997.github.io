@@ -58,7 +58,7 @@ so \(t\equiv1\pmod7\) and \(x\equiv10\pmod{49}\).
 ### Newton form
 
 \begin{theorem}\label{theorem-newton-form}
-If
+Let \(f\in\mathbb Z_p[X]\), \(a_0\in\mathbb Z_p\), and \(d=|f'(a_0)|_p\). If
 \[
 |f(a_0)|_p<|f'(a_0)|_p^2,
 \]
@@ -66,21 +66,14 @@ then Newton iteration
 \[
 a_{n+1}=a_n-\frac{f(a_n)}{f'(a_n)}
 \]
-is defined, converges quadratically in the valuation, and its limit is the
-unique root in the corresponding ball.
+is defined, converges at least quadratically in the p-adic norm, and its limit is the
+unique root in \(|x-a_0|_p<d\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Taylor expansion and
-the ultrametric inequality show that \(f'(a_n)\) keeps the same absolute
-value and
-\[
-\left|\frac{f(a_{n+1})}{f'(a_{n+1})^2}\right|_p
-\le
-\left|\frac{f(a_n)}{f'(a_n)^2}\right|_p^2.
-\]
-Thus increments tend to zero geometrically in valuation, making the sequence
-Cauchy. The same estimate applied to two roots in the ball gives uniqueness.
+\begin{proof}
+The strict inequality forces \(d>0\). An integral polynomial is 1-Lipschitz on \(\mathbb Z_p\) by factoring differences of powers. Thus inside the indicated ball the derivative differs from \(f'(a_0)\) by less than \(d\), so its norm stays \(d\). Put \(q_n=|f(a_n)|_p/d^2\), with \(q_0<1\). Whenever \(a_n\) is in the ball and \(q_n<1\), its Newton increment has norm \(dq_n<d\), keeping the next iterate inside by the ultrametric inequality. The integral polynomial expansion \(f(a+h)=f(a)+hf'(a)+h^2R\) has \(|R|_p\le1\) for integral inputs. Cancellation gives \(q_{n+1}\le q_n^2\). This closes the induction.
+
+For \(m>n\) the distance between iterates is bounded by the largest intervening increment, at most \(dq_0^{2^n}\). Completeness gives a limit within distance \(dq_0<d\) of \(a_0\), and continuity gives a root. The polynomial divided difference \(D(x,y)\) defined by \(f(x)-f(y)=(x-y)D(x,y)\) has integral coefficients and \(D(a_0,a_0)=f'(a_0)\). Varying each argument separately changes its value by less than \(d\) in this ball. Thus \(|D(x,y)|_p=d\), proving uniqueness. Taking \(y\) equal to the root shows that the error is \(dq_n\), hence the next error is at most the current squared error divided by \(d\).
 \end{proof}
 
 ### Factorization form

@@ -100,8 +100,7 @@ and an extension of a solvable group by a solvable group is solvable.
 The derived series
 \(G^{(0)}=G\), \(G^{(i+1)}=[G^{(i)},G^{(i)}]\) has abelian successive
 quotients. Conversely, commutators descend one step in any series with
-abelian factors, so \(G^{(i)}\subseteq G_i\). Derived series commute with
-homomorphic images and restrict into subgroup derived series, proving the
+abelian factors, so \(G^{(i)}\subseteq G_i\). Derived series commute with surjective images, and \(H^{(i)}\subseteq G^{(i)}\) for \(H\le G\) by induction on commutators, proving the
 closure statements. For extensions, splice the derived series of the normal
 subgroup with the pullback of a derived series of the quotient.
 \end{proof}
@@ -115,14 +114,12 @@ radicals has solvable Galois group. Conversely, a polynomial with solvable
 Galois group is solvable by radicals after adjoining roots of unity.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Adjoining an
-\(n\)-th root when the \(n\)-th roots of unity are present gives a cyclic
-Galois extension after normal closure. A tower of radical extensions
-therefore yields a Galois group with a series of abelian quotients. Conversely,
-refine a solvable Galois group to a series with cyclic prime-order quotients.
-Galois correspondence gives a field tower whose steps are cyclic; Kummer
-theory realizes each step by adjoining a radical.
+\begin{proof}
+**From radicals to groups.** Suppose a tower over \(F\) contains all roots of the polynomial, with each step adjoining \(\alpha\) such that \(\alpha^n=b\) belongs to the previous field. Discard trivial zero adjunctions. Inductively enclose the previous field in a finite Galois extension \(M/F\) with solvable group, starting at \(F\). Adjoin to \(M\) one \(n\)-th root of each \(\sigma(b)\) for \(\sigma\in\operatorname{Gal}(M/F)\). Since \(F\) contains the required roots of unity this gives all the roots, including \(\alpha\). The enlarged field is Galois over \(F\) because every \(F\)-embedding permutes the radicands and their roots, and characteristic zero gives separability. Its group over \(M\) embeds in a product of groups of \(n\)-th roots of unity by recording the multiplier on each chosen root. This is an injective homomorphism because the multipliers are fixed and the roots generate. The kernel of restriction is therefore abelian and the image solvable, so the enlarged group is solvable. Finally restriction to the splitting field gives a solvable quotient.
+
+**From groups to radicals.** Adjoin roots of unity of orders dividing the original group order. The new splitting group embeds by restriction in the original group, hence is solvable. Refine an abelian-factor series by taking preimages of composition series of its finite abelian factors. Their simple factors are cyclic of prime order since any nonidentity element of a simple abelian group generates it and composite cyclic groups have proper subgroups. Galois correspondence gives successive cyclic extensions \(L/K\) of prime degree \(p\).
+
+A generator \(\sigma\) acting linearly on \(L\) satisfies \(\sigma^p=I\). Since \(X^p-1\) splits in \(K\) with distinct roots, this operator is diagonalizable. It is not the identity, so some nonzero eigenvector \(a\) has eigenvalue \(\zeta\ne1\). Then \(\sigma(a^p)=a^p\), giving \(a^p\in K\) while \(a\notin K\). The tower law and primality force \(L=K(a)\). Each step is thus radical, and the initial roots of unity are themselves radicals of one.
 \end{proof}
 
 The symmetric group \(S_n\) is solvable for \(n\le4\), while \(S_n\) is

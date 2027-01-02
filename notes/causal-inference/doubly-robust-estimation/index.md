@@ -80,7 +80,7 @@ Use the conditional expectation calculation from the preceding proof and collect
 \end{proof}
 
 \begin{corollary}\label{corollary-exact-remainder-identity}
-Under strong overlap,
+Assume square-integrable regression errors and \(\delta\le\bar e(X)\le1-\delta\) almost surely for fixed \(\delta>0\). Then
 \[
 |P\psi(\bar\eta)-\tau|
 \lesssim
@@ -91,7 +91,13 @@ Under strong overlap,
 \end{corollary}
 
 \begin{proof}
-Bound inverse propensity factors by overlap constants and apply Cauchy-Schwarz to each product.
+Taking absolute values inside the expectation in the exact remainder and bounding both reciprocal denominators gives
+\[
+|P\psi(\bar\eta)-\tau|\le
+\delta^{-1}\sum_{a=0}^1 E[|\bar e-e|\,|\bar m_a-m_a|]
+\le\delta^{-1}\|\bar e-e\|_{P,2}\sum_{a=0}^1\|\bar m_a-m_a\|_{P,2}.
+\]
+The last inequality is Cauchy–Schwarz for each arm. If \(e=1/2\), \(\bar e=\epsilon<1/2\), and the treated and control errors are one and zero respectively, the ratio to the norm product is \(1/\epsilon\). Overlap of the true propensity alone cannot control it.
 \end{proof}
 
 ### Neyman orthogonality
@@ -133,9 +139,7 @@ Conditional on training folds, evaluation observations are independent of their 
 ### Asymptotic linearity
 
 \begin{theorem}\label{theorem-asymptotic-linearity}
-Suppose overlap holds,
-nuisances are \(L^2(P)\)-consistent, their product error is
-\(o_P(n^{-1/2})\), and moment conditions hold. Then
+Take i.i.d. observations and a fixed number of data-independent folds with sizes \(n_k/n\to p_k>0\). Assume true and fitted propensities lie in \([\delta,1-\delta]\) for fixed \(\delta>0\), \(EY^2<\infty\), and the conditional outcome variances given treatment and covariates are uniformly bounded. In every fold assume the nuisance estimates are \(L^2(P)\)-consistent and the product of propensity error norm and the sum of both regression error norms is \(o_P(n^{-1/2})\). Under the identification assumptions above, with \(V_{\rm eff}=\operatorname{Var}(\psi(O;\eta_0))\),
 \[
 \sqrt n(\widehat\tau_{\mathrm{CF}}-\tau)
 =
@@ -148,10 +152,17 @@ where
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Add and subtract
-\(P_n\psi(\eta_0)\). The population nuisance bias is the second-order product remainder. Cross-fitting and conditional variance make
-\((P_n-P)\{\psi(\widehat\eta)-\psi(\eta_0)\}=o_P(n^{-1/2})\) under \(L^2\)-consistency. The remaining term is the iid average of the efficient influence function, so the central limit theorem applies.
+\begin{proof}
+Within fold \(k\) write \(P_k\) for its evaluation average and \(D_k=\psi(\widehat\eta^{(-k)})-\psi(\eta_0)\). Adding and subtracting the true score gives the exact remainder after the true-score average as
+\[
+\sum_k(n_k/n)\{PD_k+(P_k-P)D_k\}.
+\]
+The earlier product bound makes each population term \(o_P(n^{-1/2})\). To control the second term, condition only on the training sample for this fold. For each arm \(a\) let \(p_a\) denote its true probability given \(X\), and put hats on fitted quantities. Before the arm sign, its score difference is
+\[
+(\widehat m_a-m_a)(1-1\{A=a\}/\widehat p_a)
++1\{A=a\}(Y-m_a)(1/\widehat p_a-1/p_a).
+\]
+The first multiplier is bounded by \(1+1/\delta\). The reciprocal difference is bounded by \(|\widehat e-e|/\delta^2\). Squaring and conditioning on covariates and treatment bounds the second term's squared norm by the conditional variance bound times \(\|\widehat e-e\|_2^2/\delta^4\). Thus \(PD_k^2=o_P(1)\). Conditional variance of \(\sqrt{n_k}(P_k-P)D_k\) is at most \(PD_k^2\). Conditional Chebyshev on \(PD_k^2\le b\), then \(n\to\infty\) followed by \(b\downarrow0\), gives convergence to zero in probability. Summing finitely many weighted terms needs no independence between folds. The true score has mean \(\tau\) by identification and finite variance by overlap and the second moment assumption, so the i.i.d. central limit theorem completes the proof.
 \end{proof}
 
 ### Rate combinations

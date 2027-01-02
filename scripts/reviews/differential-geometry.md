@@ -116,7 +116,7 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [theorem L30](../../notes/differential-geometry/riemannian-metrics/index.md#L30)
 - [proof L35](../../notes/differential-geometry/riemannian-metrics/index.md#L35)
 - [proposition L61](../../notes/differential-geometry/riemannian-metrics/index.md#L61)
-- [proof L67](../../notes/differential-geometry/riemannian-metrics/index.md#L67) — outline
+- [proof L67](../../notes/differential-geometry/riemannian-metrics/index.md#L67)
 
 ## [levi-civita-connection](../../notes/differential-geometry/levi-civita-connection/index.md) · chapter
 

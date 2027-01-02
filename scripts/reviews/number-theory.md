@@ -189,8 +189,8 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [theorem L20](../../notes/number-theory/hensel-lemma/index.md#L20)
 - [proof L32](../../notes/number-theory/hensel-lemma/index.md#L32)
 - [theorem L60](../../notes/number-theory/hensel-lemma/index.md#L60)
-- [proof L73](../../notes/number-theory/hensel-lemma/index.md#L73) — outline
-- [theorem L88](../../notes/number-theory/hensel-lemma/index.md#L88) — trace
+- [proof L73](../../notes/number-theory/hensel-lemma/index.md#L73)
+- [theorem L81](../../notes/number-theory/hensel-lemma/index.md#L81) — trace
 
 ## [diophantine-approximation](../../notes/number-theory/diophantine-approximation/index.md) · chapter
 

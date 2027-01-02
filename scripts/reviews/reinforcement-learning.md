@@ -245,12 +245,12 @@ Editorial checks — none triggered
 - [proof L137](../../notes/reinforcement-learning/exploration-and-regret/index.md#L137)
 - [argument L178](../../notes/reinforcement-learning/exploration-and-regret/index.md#L178) — prose
 - [corollary L182](../../notes/reinforcement-learning/exploration-and-regret/index.md#L182)
-- [proof L186](../../notes/reinforcement-learning/exploration-and-regret/index.md#L186) — compact
-- [solution L200](../../notes/reinforcement-learning/exploration-and-regret/index.md#L200)
-- [solution L212](../../notes/reinforcement-learning/exploration-and-regret/index.md#L212)
-- [solution L224](../../notes/reinforcement-learning/exploration-and-regret/index.md#L224) — compact
-- [solution L236](../../notes/reinforcement-learning/exploration-and-regret/index.md#L236)
-- [solution L248](../../notes/reinforcement-learning/exploration-and-regret/index.md#L248)
+- [proof L186](../../notes/reinforcement-learning/exploration-and-regret/index.md#L186)
+- [solution L204](../../notes/reinforcement-learning/exploration-and-regret/index.md#L204)
+- [solution L216](../../notes/reinforcement-learning/exploration-and-regret/index.md#L216)
+- [solution L228](../../notes/reinforcement-learning/exploration-and-regret/index.md#L228) — compact
+- [solution L240](../../notes/reinforcement-learning/exploration-and-regret/index.md#L240)
+- [solution L252](../../notes/reinforcement-learning/exploration-and-regret/index.md#L252)
 
 ## [linear-mdps](../../notes/reinforcement-learning/linear-mdps/index.md) · chapter
 

@@ -109,14 +109,14 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [theorem L35](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L35)
 - [proof L48](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L48)
 - [proposition L52](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L52)
-- [proof L65](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L65) — outline, exchange (“dominated convergence”)
-- [theorem L71](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L71)
-- [proof L90](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L90)
-- [corollary L109](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L109) — trace
-- [theorem L126](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L126)
-- [proof L140](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L140)
-- [theorem L179](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L179)
-- [proof L193](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L193)
+- [proof L65](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L65) — exchange (“dominated convergence”)
+- [theorem L78](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L78)
+- [proof L97](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L97)
+- [corollary L116](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L116) — trace
+- [theorem L133](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L133)
+- [proof L147](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L147)
+- [theorem L186](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L186)
+- [proof L200](../../notes/statistical-inference/m-estimators-z-estimators/index.md#L200)
 
 ## [empirical-likelihood-estimating-equations](../../notes/statistical-inference/empirical-likelihood-estimating-equations/index.md) · chapter
 

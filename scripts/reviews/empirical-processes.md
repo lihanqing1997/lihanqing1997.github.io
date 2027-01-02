@@ -16,11 +16,13 @@ Each link opens the Markdown source at the argument or claim. Read the preceding
 
 ## [overview-and-roadmap](../../notes/empirical-processes/overview-and-roadmap/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — none triggered
 
-- [proof L73](../../notes/empirical-processes/overview-and-roadmap/index.md#L73) — scope, compact
-- [proposition L134](../../notes/empirical-processes/overview-and-roadmap/index.md#L134)
-- [proof L145](../../notes/empirical-processes/overview-and-roadmap/index.md#L145) — compact
+- [proof L86](../../notes/empirical-processes/overview-and-roadmap/index.md#L86) — scope, compact
+- [proposition L147](../../notes/empirical-processes/overview-and-roadmap/index.md#L147)
+- [proof L158](../../notes/empirical-processes/overview-and-roadmap/index.md#L158)
+- [solution L182](../../notes/empirical-processes/overview-and-roadmap/index.md#L182)
+- [solution L193](../../notes/empirical-processes/overview-and-roadmap/index.md#L193)
 
 ## [outer-probability-and-measurability](../../notes/empirical-processes/outer-probability-and-measurability/index.md) · chapter
 
@@ -50,20 +52,22 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [bounded-function-spaces](../../notes/empirical-processes/bounded-function-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — none triggered
 
-- [proposition L27](../../notes/empirical-processes/bounded-function-spaces/index.md#L27)
-- [proof L31](../../notes/empirical-processes/bounded-function-spaces/index.md#L31)
-- [proposition L42](../../notes/empirical-processes/bounded-function-spaces/index.md#L42)
-- [proof L57](../../notes/empirical-processes/bounded-function-spaces/index.md#L57) — exchange (“interchanged”)
-- [proposition L73](../../notes/empirical-processes/bounded-function-spaces/index.md#L73)
-- [proof L77](../../notes/empirical-processes/bounded-function-spaces/index.md#L77)
-- [proposition L100](../../notes/empirical-processes/bounded-function-spaces/index.md#L100)
-- [proof L104](../../notes/empirical-processes/bounded-function-spaces/index.md#L104) — outline
-- [theorem L110](../../notes/empirical-processes/bounded-function-spaces/index.md#L110)
-- [proof L123](../../notes/empirical-processes/bounded-function-spaces/index.md#L123)
-- [theorem L131](../../notes/empirical-processes/bounded-function-spaces/index.md#L131)
-- [proof L143](../../notes/empirical-processes/bounded-function-spaces/index.md#L143) — outline
+- [proposition L30](../../notes/empirical-processes/bounded-function-spaces/index.md#L30)
+- [proof L34](../../notes/empirical-processes/bounded-function-spaces/index.md#L34)
+- [proposition L45](../../notes/empirical-processes/bounded-function-spaces/index.md#L45)
+- [proof L60](../../notes/empirical-processes/bounded-function-spaces/index.md#L60) — exchange (“interchanged”)
+- [proposition L76](../../notes/empirical-processes/bounded-function-spaces/index.md#L76)
+- [proof L80](../../notes/empirical-processes/bounded-function-spaces/index.md#L80)
+- [proposition L103](../../notes/empirical-processes/bounded-function-spaces/index.md#L103)
+- [proof L107](../../notes/empirical-processes/bounded-function-spaces/index.md#L107)
+- [theorem L121](../../notes/empirical-processes/bounded-function-spaces/index.md#L121)
+- [proof L134](../../notes/empirical-processes/bounded-function-spaces/index.md#L134)
+- [theorem L142](../../notes/empirical-processes/bounded-function-spaces/index.md#L142)
+- [proof L154](../../notes/empirical-processes/bounded-function-spaces/index.md#L154) — exchange (“interchanging”)
+- [solution L189](../../notes/empirical-processes/bounded-function-spaces/index.md#L189)
+- [solution L200](../../notes/empirical-processes/bounded-function-spaces/index.md#L200)
 
 ## [empirical-measures-and-processes](../../notes/empirical-processes/empirical-measures-and-processes/index.md) · chapter
 

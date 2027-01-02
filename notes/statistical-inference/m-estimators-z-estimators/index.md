@@ -50,7 +50,7 @@ This is the argmax theorem applied to \(M_n(\theta)=P_nm_\theta\) and \(M(\theta
 \end{proof}
 
 \begin{proposition}[A compact-parametric uniform law]\label{proposition-a-compact-parametric-uniform-law}
-Suppose \(\Theta\) is compact, \(\theta\mapsto m_\theta(x)\) is continuous for almost every \(x\), and
+Suppose observations are i.i.d. from \(P\), each criterion is measurable in the observation, \(\Theta\) is a compact metric space, \(\theta\mapsto m_\theta(x)\) is continuous for almost every \(x\), and
 \[
 \sup_{\theta\in\Theta}|m_\theta(x)|\le M(x),
 \qquad PM\lt\infty.
@@ -62,8 +62,15 @@ Then
 \]
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-For each \(\delta>0\), compactness supplies a finite parameter net. Pointwise continuity and dominated convergence make the \(L^1(P)\) oscillation over sufficiently small net cells arbitrarily small. Apply the strong law to the finitely many net representatives and to an integrable envelope for the local oscillations, then let the mesh tend to zero.
+\begin{proof}
+Work off the common null set where continuity fails, setting criteria to zero there. Write \(w_\delta(x)\) for the supremum of \(|m_s(x)-m_t(x)|\) over \(d(s,t)<\delta\). A countable dense subset exists by taking the union of finite \(1/k\)-nets. Continuity and the strict distance condition let us compute the supremum over pairs from this subset, proving measurability. Compactness gives uniform continuity for each such observation, so \(w_\delta\to0\). Since \(w_\delta\le2M\), dominated convergence gives \(Pw_\delta\to0\).
+
+For a finite open \(\delta\)-net \(T_\delta\), compare each parameter to a net point within \(\delta\). The empirical and population differences are bounded separately:
+\[
+\sup_\theta|(P_n-P)m_\theta|
+\le \max_{t\in T_\delta}|(P_n-P)m_t|+P_nw_\delta+Pw_\delta.
+\]
+The strong law applies to all these integrable functions simultaneously for \(\delta=1/k\) on a countable intersection of probability-one events. For each fixed mesh the limsup is at most \(2Pw_\delta\). Now send \(k\to\infty\).
 \end{proof}
 
 ### Z-estimator linearization

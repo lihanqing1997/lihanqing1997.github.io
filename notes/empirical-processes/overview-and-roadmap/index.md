@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish pointwise and uniform convergence and separate the three sources of error in a fitted empirical average.
+{: .note-learning-goal}
+
 Empirical-process theory replaces one test function in the law of large numbers or central limit theorem by an entire class. The resulting random function records all empirical averages simultaneously, making uniform consistency, confidence bands, goodness-of-fit statistics, bootstrap processes, and estimator remainders instances of one theory.
 
 ### Empirical measures and indexed fluctuations
@@ -21,7 +24,7 @@ P_n=\frac1n\sum_{i=1}^n\delta_{X_i},
 \qquad
 P_nf=\frac1n\sum_{i=1}^nf(X_i).
 \]
-For a class \(\mathcal F\) of measurable real functions, define
+Write \(Qf=\int f\,\mathrm{d}Q\) whenever defined. For a class \(\mathcal F\) of \(P\)-integrable measurable real functions, define
 \[
 \|Q\|_{\mathcal F}=\sup_{f\in\mathcal F}|Qf|,
 \qquad
@@ -35,7 +38,7 @@ For a fixed \(f\in L^2(P)\), \(\mathbb G_nf\) is governed by the ordinary centra
 ### Glivenko-Cantelli and Donsker classes
 
 \begin{definition}\label{definition-glivenko-cantelli-and-donsker-classes}
-A class \(\mathcal F\) is \(P\)-Glivenko-Cantelli if
+For a possibly nonmeasurable event \(A\), outer probability is the infimum of probabilities of measurable supersets. A class \(\mathcal F\) is \(P\)-Glivenko-Cantelli if
 \[
 \|P_n-P\|_{\mathcal F}\to0
 \]
@@ -51,7 +54,17 @@ where \(\mathbb G_P\) is a tight centered Gaussian process with covariance
 \]
 \end{definition}
 
-Donsker implies coordinatewise finite variances and, because \(n^{-1/2}\|\mathbb G_n\|_{\mathcal F}\to_p0\), typically implies Glivenko-Cantelli under an integrable envelope. The converse is false: uniform convergence at law-of-large-numbers scale need not yield a tight root-\(n\) process.
+Under this definition Donsker convergence implies Glivenko-Cantelli convergence. Indeed the supremum norm is continuous, so the continuous mapping theorem gives convergence of the norms in distribution to a finite limit. Thus for any error tolerance we can bound \(\|\mathbb G_n\|_{\mathcal F}\) by a fixed \(M\) outside an event of arbitrarily small outer probability for all sufficiently large \(n\). On that event's complement the uniform deviation is at most \(M/\sqrt n\), which tends to zero.
+
+\begin{workedexample}[A finite class versus a fitted set]\label{fitted-sets}
+For \(m\) fixed indicator functions, each frequency has variance \(p(1-p)/n\le1/(4n)\) by independence. Chebyshev's inequality followed by the union bound gives
+\[
+P\{\max_{j\le m}|(P_n-P)f_j|>\epsilon\}\le m/(4n\epsilon^2).
+\]
+For \(m=5\), \(n=1000\), \(\epsilon=0.1\), the bound is \(0.125\). It vanishes for fixed \(m,\epsilon\) as the sample grows.
+
+Now take the uniform law on \([0,1]\) and indicators of all finite sets. Every fixed finite set has probability zero, so almost surely no observation ever hits that fixed set. Yet the set of observed values itself has empirical mass one and population mass zero. The supremum equals one on every sample. The order of choosing the set and observing the data matters.
+\end{workedexample}
 
 ### The canonical semimetric
 
@@ -63,7 +76,7 @@ The intrinsic semimetric of the \(P\)-Brownian bridge is
 P\{(f-g)-P(f-g)\}^2
 \right]^{1/2}.
 \]
-The larger but convenient metric
+For square-integrable functions the larger semimetric (a metric after identifying almost surely equal functions)
 \[
 d_P(f,g)=\|f-g\|_{P,2}
 \]
@@ -109,11 +122,11 @@ If
 \[
 \hat\theta_n\in\arg\max_{\theta\in\Theta}P_nm_\theta,
 \]
-consistency follows from uniform control of
+consistency for a target \(\theta_0\) follows if the population objective has a positive gap outside every neighborhood of \(\theta_0\) and the following quantity tends to zero in probability:
 \[
 \sup_{\theta\in\Theta}|(P_n-P)m_\theta|.
 \]
-Rates depend on the local oscillation
+Indeed the empirical maximizer can lose at most twice this supremum in population value, by comparing both criteria at the maximizer and at the target. Once this loss is smaller than the gap, the maximizer must be inside the neighborhood. Rates depend on the local oscillation
 \[
 \sup_{d(\theta,\theta_0)\le\delta}
 |\mathbb G_n(m_\theta-m_{\theta_0})|
@@ -126,31 +139,67 @@ A semiparametric expansion contains
 \[
 \mathbb G_n(\phi_{\hat\eta}-\phi_{\eta_0}).
 \]
-If \(\hat\eta\) lies in a Donsker class and converges in \(L^2(P)\), asymptotic equicontinuity can make this term \(o_p(1)\). Cross-fitting provides another route by conditionally fixing \(\hat\eta\) on evaluation folds.
+If \(\phi_{\hat\eta},\phi_{\eta_0}\) belong to a fixed Donsker class and their \(L^2(P)\) distance tends to zero in probability, asymptotic equicontinuity can make this term \(o_p(1)\). Cross-fitting provides another route by conditionally fixing \(\hat\eta\) on evaluation folds.
 \end{example}
 
 ### A deterministic-stochastic decomposition
 
 \begin{proposition}[Reference-function decomposition]\label{proposition-reference-function-decomposition}
-For any functions \(f,f_0\),
+For integrable functions \(f,f_0\) with finite empirical averages,
 \[
 P_nf-Pf_0
 =(P_n-P)(f-f_0)
 +(P_n-P)f_0
 +P(f-f_0).
 \]
-Thus a data-dependent \(f\) is handled by a local empirical-process increment, one fixed-coordinate fluctuation, and deterministic approximation.
+Thus a data-dependent \(f\) is handled by a local empirical-process increment, one fixed-coordinate fluctuation, and a population contrast. For fitted \(f\) this last term can still be random.
 \end{proposition}
 
 \begin{proof}
-Add and subtract \(P_nf_0\) and \(Pf\), then group terms:
+Add and subtract \(Pf\). For the realized function, linearity of integration gives
 \[
-P_n(f-f_0)+Pf-Pf_0
-=(P_n-P)(f-f_0)+(P_n-P)f_0+P(f-f_0).
+\begin{aligned}
+P_nf-Pf_0
+&=(P_n-P)f+P(f-f_0)\\
+&=(P_n-P)(f-f_0)+(P_n-P)f_0+P(f-f_0).
+\end{aligned}
 \]
+Here \(Pf\) integrates the realized function over a fresh argument with law \(P\). This identity needs no sample splitting. Setting \(f=f_0\) leaves exactly the fixed-coordinate fluctuation, a useful check.
 \end{proof}
 
 The remainder of the note develops the conditions that control each term: weak convergence and measurability first, complexity and maximal inequalities next, refined bootstrap and sequential processes after that, and estimator applications last.
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{bridge-shift}
+For square-integrable \(f\), compare \(g=f+3\) with \(f\) under both semimetrics and the empirical process.
+
+\begin{hint}
+Both probability measures integrate constants identically.
+\end{hint}
+
+\begin{solution}
+The difference is the constant three. Its second moment is nine and its variance zero, giving \(d_P=3\) and \(\rho_P=0\). Since \((P_n-P)3=0\), the two empirical coordinates coincide for every sample.
+\end{solution}
+\end{exercise}
+\begin{exercise}\label{split-average}
+Let \(h\) be fitted independently of an evaluation sample of size \(n\), with \(Ph^2\to0\) in probability. Show \(\mathbb G_nh\to0\) in probability. Assume measurable evaluations.
+
+\begin{hint}
+Condition on the fitted function and separate the event \(Ph^2>\delta\).
+\end{hint}
+
+\begin{solution}
+Given \(h\), the centered scaled average has mean zero and variance \(Ph^2-(Ph)^2\le Ph^2\) by independence. Conditional Chebyshev on \(Ph^2\le\delta\) gives \(P(|\mathbb G_nh|>\epsilon)\le P(Ph^2>\delta)+\delta/\epsilon^2\). Send \(n\) to infinity for fixed \(\delta\), then send \(\delta\) to zero. The fitted-set example explains why independence matters.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and Wellner, *Weak Convergence and Empirical Processes* (1996), §§1.2–1.3 and 2.1, for outer expectation, weak convergence and empirical processes.
+- van der Vaart, *Asymptotic Statistics* (1998), Chapters 5 and 19, for M-estimation and empirical-process applications.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

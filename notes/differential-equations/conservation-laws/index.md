@@ -94,7 +94,7 @@ This is the Lax condition.
 
 \begin{theorem}[Kruzhkov contraction]\label{theorem-kruzhkov-contraction}
 For
-\(u_0,v_0\in L^1\cap L^\infty\), scalar entropy solutions satisfy
+\(u_0,v_0\in L^1\cap L^\infty\) and locally Lipschitz flux, assume the scalar entropy solutions are bounded on each finite time strip and continuous in time into \(L^1(\mathbb R)\), including their stated initial traces. Then
 \[
 \|u(t)-v(t)\|_{L^1(\mathbb R)}
 \le \|u_0-v_0\|_{L^1(\mathbb R)}.
@@ -102,17 +102,23 @@ For
 Hence the entropy solution is unique and depends continuously on its data.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Apply the entropy
-inequality for \(u(x,t)\) with \(k=v(y,s)\), and the corresponding inequality
-for \(v(y,s)\) with \(k=u(x,t)\). Add them and test against a nonnegative
-approximation to
-\(\delta_{x=y}\delta_{t=s}\psi((t+s)/2)\). Passing to the diagonal gives
+\begin{proof}
+Write \(q(a,b)=\operatorname{sgn}(a-b)(f(a)-f(b))\). This symmetric function equals \(f(\max(a,b))-f(\min(a,b))\), hence is Lipschitz on bounded ranges. Let \(\psi\) be smooth, nonnegative and compactly supported at positive times. Use the four-variable test
 \[
-\partial_t|u-v|+
-\partial_x\bigl(\operatorname{sgn}(u-v)(f(u)-f(v))\bigr)\le0.
+\Phi=\psi((x+y)/2,(t+s)/2)\rho_\epsilon(x-y)\rho_\epsilon(t-s)
 \]
-Integration in \(x\) removes the flux term and yields the contraction.
+where \(\rho_\epsilon\) is a nonnegative smooth unit-mass mollifier supported in \((-\epsilon,\epsilon)\). For small \(\epsilon\) the support stays away from initial time. Fix \(y,s\), use \(k=v(y,s)\) in the inequality for \(u\), and integrate in \(y,s\). Reverse the roles and add. All integrands are integrable by compact support and boundedness. In the resulting integral
+\[
+\int\!\left[|u(x,t)-v(y,s)|(\partial_t+\partial_s)\Phi+
+q(u(x,t),v(y,s))(\partial_x+\partial_y)\Phi\right]\ge0
+\]
+the paired derivatives cancel derivatives of the mollifiers and leave the corresponding derivatives of \(\psi\).
+
+Change variables to midpoints and differences, with absolute Jacobian one. As differences tend to zero the translated solutions converge in local \(L^1\) by translation continuity. The two Lipschitz integrands therefore converge in local \(L^1\) as well. Averaging the error over differences of size at most \(\epsilon\) bounds it by the supremum of these vanishing translation errors times a fixed derivative bound. Thus \(\int(|u-v|\psi_t+q(u,v)\psi_x)\ge0\).
+
+Take \(\psi=\eta(t)\chi(x/R)\) with \(\eta\ge0\) smooth compactly supported in positive time and \(0\le\chi\le1\) smooth compactly supported and one near zero. The flux term has absolute value at most
+\(L\|\chi'\|_\infty R^{-1}\int\eta(t)\|u(t)-v(t)\|_1\,\mathrm{d}t\),
+which vanishes by time continuity on compact intervals. Dominated convergence yields \(\int D(t)\eta'(t)\,\mathrm{d}t\ge0\) for \(D(t)=\|u(t)-v(t)\|_1\). Mollify the indicator of \([a,b]\) for \(0<a<b\) in time. Its derivative is a positive bump at \(a\) minus one at \(b\), so continuity gives \(D(a)\ge D(b)\). Let \(a\downarrow0\) and use the initial traces.
 \end{proof}
 
 ### The Riemann problem

@@ -166,7 +166,7 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [proposition L144](../../notes/survival-analysis/accelerated-failure-time-transformation-models/index.md#L144)
 - [proof L151](../../notes/survival-analysis/accelerated-failure-time-transformation-models/index.md#L151) — outline
 - [proposition L196](../../notes/survival-analysis/accelerated-failure-time-transformation-models/index.md#L196)
-- [proof L206](../../notes/survival-analysis/accelerated-failure-time-transformation-models/index.md#L206) — compact
+- [proof L206](../../notes/survival-analysis/accelerated-failure-time-transformation-models/index.md#L206)
 
 ## [interval-censoring-and-truncation](../../notes/survival-analysis/interval-censoring-and-truncation/index.md) · chapter
 
@@ -207,11 +207,11 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [proposition L39](../../notes/survival-analysis/recurrent-event-models/index.md#L39)
 - [proof L47](../../notes/survival-analysis/recurrent-event-models/index.md#L47) — compact
 - [theorem L68](../../notes/survival-analysis/recurrent-event-models/index.md#L68)
-- [proof L82](../../notes/survival-analysis/recurrent-event-models/index.md#L82) — outline
-- [theorem L97](../../notes/survival-analysis/recurrent-event-models/index.md#L97)
-- [proof L106](../../notes/survival-analysis/recurrent-event-models/index.md#L106)
-- [proposition L168](../../notes/survival-analysis/recurrent-event-models/index.md#L168)
-- [proof L184](../../notes/survival-analysis/recurrent-event-models/index.md#L184)
+- [proof L85](../../notes/survival-analysis/recurrent-event-models/index.md#L85)
+- [theorem L120](../../notes/survival-analysis/recurrent-event-models/index.md#L120)
+- [proof L129](../../notes/survival-analysis/recurrent-event-models/index.md#L129)
+- [proposition L191](../../notes/survival-analysis/recurrent-event-models/index.md#L191)
+- [proof L207](../../notes/survival-analysis/recurrent-event-models/index.md#L207)
 
 ## [frailty-random-effects](../../notes/survival-analysis/frailty-random-effects/index.md) · chapter
 

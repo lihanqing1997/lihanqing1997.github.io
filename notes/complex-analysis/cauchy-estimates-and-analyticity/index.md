@@ -107,9 +107,14 @@ If
 \end{proposition}
 
 \begin{proof}
-Cauchy's coefficient estimate
-gives \(|a_n|\le M_R/R^n\). Sum the geometric tail
-\(\sum_{n>N}M_R(r/R)^n\).
+Set \(q=r/R<1\). By the Taylor expansion on the open disk and Cauchy's estimate \(|a_n|\le M_R/R^n\), the remainder satisfies
+\[
+\left|\sum_{n=N+1}^\infty a_n(z-z_0)^n\right|
+\le M_R\sum_{n=N+1}^\infty q^n
+=M_Rq^{N+1}\sum_{j=0}^\infty q^j
+=\frac{M_Rq^{N+1}}{1-q}.
+\]
+The convergent majorant justifies applying the triangle inequality to the infinite tail.
 \end{proof}
 
 ### Removable singularities from growth

@@ -123,7 +123,7 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [theorem L76](../../notes/general-topology/compactness/index.md#L76)
 - [proof L80](../../notes/general-topology/compactness/index.md#L80)
 - [theorem L92](../../notes/general-topology/compactness/index.md#L92)
-- [proof L99](../../notes/general-topology/compactness/index.md#L99) — outline
+- [proof L99](../../notes/general-topology/compactness/index.md#L99)
 
 ## [connectedness-and-path-connectedness](../../notes/general-topology/connectedness-and-path-connectedness/index.md) · chapter
 

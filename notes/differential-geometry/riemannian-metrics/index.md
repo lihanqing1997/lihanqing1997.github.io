@@ -64,15 +64,10 @@ Riemannian manifold, \(d_g\) is a metric and induces the original manifold
 topology.
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-Symmetry and the
-triangle inequality follow by reversing and concatenating curves. In a
-relatively compact coordinate ball, eigenvalue bounds
-\[
-c|v|^2\le g_x(v,v)\le C|v|^2
-\]
-compare Riemannian and Euclidean lengths. This proves both positivity of
-\(d_g(p,q)\) for \(p\ne q\) and local equivalence of their topologies.
+\begin{proof}
+Points reachable from \(p\) by piecewise smooth paths form an open set since nearby points can be joined by straight coordinate segments. Its complement is open by the same argument with paths reversed. Connectedness thus gives finite distance everywhere. Reversing paths preserves length, constant paths have length zero, and concatenating paths within \(\epsilon\) of their respective infima gives the triangle inequality after letting \(\epsilon\downarrow0\).
+
+Choose coordinates centered at \(p\) containing a closed Euclidean ball of radius \(r\). Compactness and positive definiteness bound \(g_x(v,v)\) between \(c|v|^2\) and \(C|v|^2\) there for \(0<c\le C\). Any curve leaving the ball already costs at least \(\sqrt c\,r\) before first exit, since its Euclidean length is at least its displacement. Any curve staying inside costs at least \(\sqrt c\,|x(q)|\). The straight coordinate segment gives the upper bound \(\sqrt C\,|x(q)|\) for \(q\) inside. Thus distinct points have positive distance, sufficiently small metric balls stay inside the chart, and each type of neighborhood contains one of the other type by these bounds.
 \end{proof}
 
 Cauchy-Schwarz gives

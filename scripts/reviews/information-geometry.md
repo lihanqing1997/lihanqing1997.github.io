@@ -308,7 +308,7 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [theorem L89](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L89)
 - [proof L103](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L103)
 - [proposition L114](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L114)
-- [proof L123](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L123) — compact
+- [proof L123](../../notes/information-geometry/legendre-duality-potential-functions/index.md#L123)
 
 ## [canonical-divergence](../../notes/information-geometry/canonical-divergence/index.md) · chapter
 

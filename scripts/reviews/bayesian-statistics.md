@@ -500,13 +500,13 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [proposition L84](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L84)
 - [proof L92](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L92) — exchange (“dominated convergence”)
 - [theorem L99](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L99)
-- [proof L113](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L113) — exchange (“dominated convergence”)
-- [proposition L126](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L126)
-- [proof L134](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L134) — outline
-- [theorem L140](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L140)
-- [proof L155](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L155)
-- [proposition L188](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L188)
-- [proof L192](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L192)
+- [proof L109](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L109) — exchange (“Dominated convergence”)
+- [proposition L121](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L121)
+- [proof L129](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L129)
+- [theorem L136](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L136)
+- [proof L151](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L151)
+- [proposition L184](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L184)
+- [proof L188](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L188)
 
 ## [consistency-and-contraction](../../notes/bayesian-statistics/consistency-and-contraction/index.md) · chapter
 
@@ -723,12 +723,12 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [theorem L61](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L61)
 - [proof L79](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L79)
 - [theorem L94](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L94)
-- [proof L115](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L115) — compact
-- [theorem L145](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L145)
-- [proof L163](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L163)
-- [proof L194](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L194) — scope
-- [proposition L212](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L212)
-- [proof L227](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L227)
+- [proof L115](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L115)
+- [theorem L150](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L150)
+- [proof L168](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L168)
+- [proof L199](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L199) — scope
+- [proposition L217](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L217)
+- [proof L232](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L232)
 
 ## [bayesian-model-averaging](../../notes/bayesian-statistics/bayesian-model-averaging/index.md) · chapter
 

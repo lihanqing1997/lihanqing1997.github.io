@@ -96,15 +96,12 @@ space \(X\), the following are equivalent:
 \(X\) converges.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-If a net has no
-convergent subnet, its tails generate a family of closed sets with the finite
-intersection property but empty intersection, contradicting compactness.
-Conversely, from an open cover with no finite subcover, direct the finite
-subcollections by inclusion and choose a point outside each union; no subnet
-can converge. Ultrafilters encode the same finite-intersection data:
-compactness gives a common point of the closures of their members, and
-maximality turns that cluster point into a limit.
+\begin{proof}
+**Nets.** In a compact space the closures of all tails of a net \(x_i\) have a common point \(p\), since directedness gives the finite intersection property. Index a subnet by pairs \((U,i)\) with \(U\) a neighborhood of \(p\) and \(x_i\in U\), ordered by shrinking \(U\) and increasing \(i\). For two pairs, intersect the neighborhoods and take an upper bound of the indices. The corresponding tail meets this intersection by choice of \(p\), giving a later pair. Projection to \(i\) is increasing and cofinal since \((X,i)\) is allowed. The subnet converges to \(p\) since all subsequent terms after a pair lie in its neighborhood.
+
+Conversely, for an open cover with no finite subcover order the finite subcollections by inclusion. Pick a point outside each finite union. A convergent subnet would eventually be inside a cover member containing its limit, yet cofinality and monotonicity eventually exclude that member.
+
+**Ultrafilters.** In a compact space the closures of ultrafilter members have the finite intersection property, hence a common point \(p\). If an open neighborhood of \(p\) were absent, its closed complement would be in the ultrafilter, contradicting the choice of \(p\). Thus the ultrafilter converges. Conversely take a closed family with the finite intersection property. Its finite intersections generate a proper filter by taking supersets. By Zorn's lemma this extends to a maximal proper filter, since the union along any chain remains a proper filter. Its assumed limit lies in every original closed member, otherwise the complementary neighborhood would also belong to the filter. The closed-set criterion now gives compactness.
 \end{proof}
 
 \begin{counterexample}\label{counterexample-compactness-beyond-sequences}

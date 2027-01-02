@@ -257,7 +257,7 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 - [theorem L81](../../notes/optimization/proximal-gradient-methods/index.md#L81)
 - [proof L92](../../notes/optimization/proximal-gradient-methods/index.md#L92)
 - [theorem L103](../../notes/optimization/proximal-gradient-methods/index.md#L103)
-- [proof L122](../../notes/optimization/proximal-gradient-methods/index.md#L122) — outline
+- [proof L122](../../notes/optimization/proximal-gradient-methods/index.md#L122)
 
 ## [splitting-methods-admm](../../notes/optimization/splitting-methods-admm/index.md) · chapter
 

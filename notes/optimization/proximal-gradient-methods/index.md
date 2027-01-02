@@ -101,7 +101,7 @@ recursion for distance and objective error.
 ### FISTA acceleration
 
 \begin{theorem}[Accelerated composite rate]\label{theorem-accelerated-composite-rate}
-Set
+Assume a minimizer \(x^\star\) exists. Set
 \(x_0=y_0\), \(t_0=1\), and
 \[
 \begin{aligned}
@@ -115,17 +115,25 @@ y_{k+1}&=x_{k+1}
 Then
 \[
 F(x_k)-F^\star
-\le\frac{2L\|x_0-x^\star\|^2}{(k+1)^2}.
+\le\frac{2L\|x_0-x^\star\|^2}{(k+1)^2},\qquad k\ge1.
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Replace the smooth
-gradient-step three-point inequality in Nesterov's potential proof by the
-composite three-point inequality above. The same identity
-\(t_{k+1}^2-t_{k+1}=t_k^2\) cancels the extrapolation cross terms, making
-\(t_k^2(F(x_k)-F^\star)\) plus a squared-distance term nonincreasing.
-Since \(t_k\ge(k+1)/2\), the displayed bound follows.
+\begin{proof}
+Put \(D_j=F(x_j)-F^\star\), \(u_0=x_0-x^\star\) and
+\(u_{j+1}=t_j x_{j+1}-(t_j-1)x_j-x^\star\).
+For \(j\ge1\) choose \(z=(1-1/t_j)x_j+x^\star/t_j\). Since \(t_j\ge1\), convexity gives \(F(z)-F^\star\le(1-1/t_j)D_j\).
+The extrapolation formula gives
+\[
+t_j(y_j-z)=x_j-x^\star+(t_{j-1}-1)(x_j-x_{j-1})=u_j,
+\quad t_j(x_{j+1}-z)=u_{j+1}.
+\]
+Apply the three-point inequality at \(y_j\), multiply by \(2t_j^2/L\) and rearrange:
+\[
+(2/L)t_j^2D_{j+1}+\|u_{j+1}\|^2
+\le (2/L)t_j(t_j-1)D_j+\|u_j\|^2.
+\]
+Squaring \(2t_j-1=\sqrt{1+4t_{j-1}^2}\) identifies the coefficient \(t_j(t_j-1)=t_{j-1}^2\). Thus the right side is the previous potential. At step zero use \(z=x^\star\) directly to obtain \(2D_1/L+\|u_1\|^2\le\|u_0\|^2\). Iteration and nonnegativity of the square give \(D_k\le L\|u_0\|^2/(2t_{k-1}^2)\). Since \(t_0=1\) and \(t_j\ge t_{j-1}+1/2\), \(t_{k-1}\ge(k+1)/2\), as required.
 \end{proof}
 
 ### Lasso as a proximal-gradient problem

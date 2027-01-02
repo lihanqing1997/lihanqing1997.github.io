@@ -198,7 +198,7 @@ The distinction matters under misspecification. Multiplying approximation error 
 ### An aggregation oracle inequality
 
 \begin{theorem}\label{theorem-an-aggregation-oracle-inequality}
-For bounded exp-concave loss and finite candidates \(f_1,\ldots,f_M\), exponential aggregation with prior \(\pi\) satisfies
+For i.i.d. observations \(Z_t\), a bounded loss \(\ell(f,Z_t)\) with \(f\mapsto e^{-\eta\ell(f,Z_t)}\) concave on a convex prediction space, positive prior weights summing to one, and fixed finite candidates \(f_1,\ldots,f_M\), exponential aggregation with prior \(\pi\) satisfies
 \[
 \mathbb ER(\widehat f)
 \le\inf_{1\le j\le M}
@@ -207,9 +207,15 @@ For bounded exp-concave loss and finite candidates \(f_1,\ldots,f_M\), exponenti
 for an admissible exp-concavity parameter \(\eta\), under the standard online-to-batch construction.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Exponential weights has regret
-\(\log(1/\pi_j)/\eta\) against every expert. Exp-concavity makes the loss of the weighted prediction no greater than the mix loss used in the potential argument. Average online predictions and use exchangeability to convert cumulative expected loss to population risk; divide by \(n\).
+\begin{proof}
+Define \(S_{tj}=\sum_{i=1}^t\ell(f_j,Z_i)\), \(W_t=\sum_j\pi_j e^{-\eta S_{tj}}\), with \(S_{0j}=0\) and \(W_0=1\). Before observation \(t\), predict
+\(g_t=\sum_j\pi_j e^{-\eta S_{t-1,j}}f_j/W_{t-1}\).
+Concavity gives \(e^{-\eta\ell(g_t,Z_t)}\ge W_t/W_{t-1}\). Taking negative logs and summing telescopes:
+\[
+\sum_t\ell(g_t,Z_t)\le-\eta^{-1}\log W_n
+\le S_{nj}+\eta^{-1}\log(1/\pi_j)
+\]
+for every \(j\), using just its term in the sum. Conditional on past data, \(g_t\) is fixed and \(Z_t\) independent with the population law, hence conditional expected loss equals \(R(g_t)\). Exp-concavity implies convexity of the loss by the weighted arithmetic-geometric mean inequality. Therefore \(\widehat f=n^{-1}\sum_t g_t\) has risk at most the average risk. Take expectations, divide by \(n\) and minimize over \(j\).
 \end{proof}
 
 ### Adaptation costs

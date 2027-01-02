@@ -91,7 +91,7 @@ Let \(F(x)=\int_{\phi(\alpha)}^x f(u)\,\mathrm{d}u\). Then \(F'=f\), and by the 
 For a monotone map, the derivative accounts for local stretching even when the inverse is not differentiable.
 
 \begin{theorem}\label{theorem-monotone-absolutely-continuous-substitutions}
-If \(\phi:[a,b]\to\mathbb R\) is increasing and absolutely continuous, then for every nonnegative measurable \(f\),
+If \(\phi:[a,b]\to\mathbb R\) is increasing and absolutely continuous, then for every nonnegative Borel \(f\),
 \[
 \int_a^b f(\phi(x))\phi'(x)\,\mathrm{d}x
 =\int_{\phi(a)}^{\phi(b)}f(y)\,\mathrm{d}y.
@@ -105,7 +105,7 @@ For \(f=\mathbf1_{(u,v]}\), the preimage under increasing \(\phi\) is an interva
 \int_{\{\phi\in(u,v]\}}\phi'(x)\,\mathrm{d}x
 =m\bigl((u,v]\cap(\phi(a),\phi(b)]\bigr).
 \]
-Linearity proves the formula for nonnegative simple functions. Choose simple \(f_n\uparrow f\) and apply monotone convergence to both sides. Finally decompose an integrable signed function into positive and negative parts.
+The two finite measures of the target set agree on half-open intervals, hence on Borel sets by uniqueness of finite measures on a generating interval class. Linearity now gives all nonnegative Borel simple functions. Choose simple \(f_n\uparrow f\) and apply monotone convergence to both sides. Finally decompose an integrable signed function into positive and negative parts.
 \end{proof}
 
 ### Multiplicity in the nonmonotone area formula
@@ -116,7 +116,7 @@ If \(\phi\) is Lipschitz on \([a,b]\) and \(g\ge0\) is measurable, then
 \int_a^b g(x)|\phi'(x)|\,\mathrm{d}x
 =\int_{\mathbb R}\sum_{x\in\phi^{-1}(y)}g(x)\,\mathrm{d}y.
 \]
-In particular, with \(g(x)=f(\phi(x))\),
+In particular, for nonnegative Borel \(f\) with \(g(x)=f(\phi(x))\),
 \[
 \int_a^b f(\phi(x))|\phi'(x)|\,\mathrm{d}x
 =\int_{\mathbb R}f(y)N(\phi,y)\,\mathrm{d}y,
@@ -124,8 +124,33 @@ In particular, with \(g(x)=f(\phi(x))\),
 where \(N(\phi,y)\) counts preimages.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Decompose the interval, up to a null set, into countably many measurable pieces on which \(\phi\) is one-to-one and monotone. Apply the monotone substitution formula on each piece and sum by Tonelli's theorem. Each value \(y\) appears once for every inverse branch, producing the multiplicity \(N(\phi,y)\).
+\begin{proof}
+We first discard two exceptional sets, then count the remaining inverse branches. Use completed Lebesgue measure and the convention \(0\cdot\infty=0\).
+
+**Exceptional values.** Lipschitz continuity implies absolute continuity by the interval definition. By the fundamental theorem for absolutely continuous functions, the derivative exists almost everywhere. The nondifferentiability set and endpoints have null image because a Lipschitz map multiplies lengths of interval covers by at most its Lipschitz constant.
+
+For the set \(Z\) where the derivative vanishes, fix \(\varepsilon>0\). Let \(E_m\) consist of points \(x\) such that
+\[
+|\phi(y)-\phi(x)|\le\varepsilon|y-x|
+\quad\text{whenever }|y-x|<1/m.
+\]
+These sets are closed by continuity (fix any admissible \(y\) and pass to the limit), increase with \(m\), and their union contains \(Z\). Partition the interval into pieces of length less than \(1/m\). On each piece the image of its intersection with \(E_m\) has diameter at most \(\varepsilon\) times the piece length. Thus \(m_{\rm Leb}(\phi(E_m))\le\varepsilon(b-a)\). Continuity from below for these compact images and then \(\varepsilon\downarrow0\) give a null image for \(Z\). Its contribution on the domain side vanishes as well.
+
+**Countably many branches.** Fix a sign \(s\in\{-1,1\}\) and integers \(k,m\ge1\). Require
+\[
+s\,\frac{\phi(y)-\phi(x)}{y-x}\ge 1/k
+\quad(0<|y-x|<1/m).
+\]
+Again this defines a closed set of \(x\). Every interior point with nonzero derivative meets some such condition by the definition of derivative. Intersect each set with closed intervals of length less than \(1/m\) covering the domain. On each resulting compact set \(K\), \(s\phi\) is strictly increasing with slopes between \(1/k\) and the Lipschitz constant. Enumerate these compact sets and remove earlier ones from each to obtain disjoint Borel pieces \(D_j\). Their complement has zero image measure and contributes zero on the left.
+
+**Substitution on one piece.** Ignore singletons, whose two contributions vanish almost everywhere. On the hull of \(K\) interpolate \(s\phi\) linearly over each complementary gap. The extension \(H\) has the same slope bounds (split a secant at its first and last points in \(K\)), so it is absolutely continuous and has a continuous inverse. At accumulation points of \(K\) where both derivatives exist, taking secants within \(K\) gives \(H'=s\phi'\). Isolated points are countable, as each can be isolated by a distinct rational interval.
+
+For Borel \(g\), apply the preceding monotone formula to the function equal to \(g(H^{-1}(u))\) on \(H(D_j)\) and zero elsewhere. This image is Borel since \(H\) is a homeomorphism on its hull. Changing \(u\) to \(sy\) preserves length. Hence
+\[
+\int_{D_j} g|\phi'|\,\mathrm{d}x
+=\int_{\phi(D_j)}g((\phi|_{D_j})^{-1}(y))\,\mathrm{d}y.
+\]
+Sum by monotone convergence. Outside the discarded null image, each preimage occurs exactly once. A Lebesgue measurable \(g\) agrees with a Borel version off a null set whose image is also null, so the identity extends to it. Taking \(g=f\circ\phi\) gives the multiplicity formula.
 \end{proof}
 
 ### Where formulas fail

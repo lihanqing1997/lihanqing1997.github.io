@@ -68,7 +68,7 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 - [theorem L36](../../notes/numerical-analysis/discretization-consistency-convergence/index.md#L36) — trace
 - [theorem L62](../../notes/numerical-analysis/discretization-consistency-convergence/index.md#L62)
-- [proof L76](../../notes/numerical-analysis/discretization-consistency-convergence/index.md#L76) — compact
+- [proof L76](../../notes/numerical-analysis/discretization-consistency-convergence/index.md#L76)
 - [theorem L91](../../notes/numerical-analysis/discretization-consistency-convergence/index.md#L91) — trace
 
 ## [polynomial-interpolation](../../notes/numerical-analysis/polynomial-interpolation/index.md) · chapter

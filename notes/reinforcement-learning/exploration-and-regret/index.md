@@ -184,7 +184,11 @@ On any event on which \(\operatorname{Reg}_K\le B_K\), at most \(B_K/\epsilon\) 
 \end{corollary}
 
 \begin{proof}\label{proof-episode-count}
-The sum of all nonnegative gaps dominates \(\epsilon\) times the count. Averaging all gaps gives the second assertion.
+Fix the realized history, including the start state and policy of each episode. Let \(g_k\) be its nonnegative value gap. For \(\epsilon>0\), each counted episode contributes at least \(\epsilon\), so
+\[
+\epsilon\sum_{k=1}^K1\{g_k>\epsilon\}\le\sum_{k=1}^Kg_k=\operatorname{Reg}_K\le B_K.
+\]
+Divide by \(\epsilon\). Draw a fresh independent uniform index \(J\) on the episodes. Its conditional expected gap is \(\sum_k g_k/K\le B_K/K\). With varying initial states this evaluates the selected policy at its own episode's start.
 \end{proof}
 
 ### Exercises {#exercises}
