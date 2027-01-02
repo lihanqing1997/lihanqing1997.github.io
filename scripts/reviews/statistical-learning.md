@@ -1,6 +1,6 @@
-# Statistical learning · Level II
+# Statistical learning · Standard I
 
-[Review index](../NOTES_REVIEW.md) · [Close reading](../NOTES_PROOF_REVIEW.md) · Outlook — Optional
+[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#statistical-learning) · Outlook — Optional
 
 Each link opens the Markdown source at the argument or claim. Read the preceding assumptions. Unmarked entries still require review. A trace flag may reflect a shared proof or a reference elsewhere.
 
@@ -14,9 +14,13 @@ Each link opens the Markdown source at the argument or claim. Read the preceding
 - **prose** — Check the argument outside a dedicated proof or solution block.
 - **empty** — Supply the missing argument.
 
+Check motivation, prerequisites, proof strategy, all assumptions and implications, counterexamples, applications and exercise solutions. Preserve useful advanced arguments. Typical practice range 3–6. Counts are guidance only.
+
 ## [supervised-learning-setup](../../notes/statistical-learning/supervised-learning-setup/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at learning-problems-and-losses (expected 1.1).
 
 - [proposition L45](../../notes/statistical-learning/supervised-learning-setup/index.md#L45)
 - [proof L53](../../notes/statistical-learning/supervised-learning-setup/index.md#L53)
@@ -31,7 +35,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [bayes-rules-and-excess-risk](../../notes/statistical-learning/bayes-rules-and-excess-risk/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at conditional-risk-and-bayes-rules (expected 2.1).
 
 - [theorem L28](../../notes/statistical-learning/bayes-rules-and-excess-risk/index.md#L28)
 - [proof L32](../../notes/statistical-learning/bayes-rules-and-excess-risk/index.md#L32)
@@ -52,7 +58,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [empirical-risk-minimization](../../notes/statistical-learning/empirical-risk-minimization/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at exact-and-approximate-minimizers (expected 3.1).
 
 - [proposition L27](../../notes/statistical-learning/empirical-risk-minimization/index.md#L27)
 - [proof L35](../../notes/statistical-learning/empirical-risk-minimization/index.md#L35)
@@ -71,7 +79,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [concentration-inequalities](../../notes/statistical-learning/concentration-inequalities/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at hoeffding-inequality (expected 4.1).
 
 - [theorem L20](../../notes/statistical-learning/concentration-inequalities/index.md#L20)
 - [proof L28](../../notes/statistical-learning/concentration-inequalities/index.md#L28)
@@ -96,7 +106,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [bias-variance-and-approximation](../../notes/statistical-learning/bias-variance-and-approximation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at squared-error-decomposition (expected 5.1).
 
 - [theorem L20](../../notes/statistical-learning/bias-variance-and-approximation/index.md#L20)
 - [proof L31](../../notes/statistical-learning/bias-variance-and-approximation/index.md#L31)
@@ -115,7 +127,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [vc-dimension](../../notes/statistical-learning/vc-dimension/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at shattering-and-growth (expected 6.1).
 
 - [theorem L36](../../notes/statistical-learning/vc-dimension/index.md#L36)
 - [proof L43](../../notes/statistical-learning/vc-dimension/index.md#L43)
@@ -137,7 +151,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [rademacher-complexity](../../notes/statistical-learning/rademacher-complexity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at empirical-complexity (expected 7.1).
 
 - [theorem L37](../../notes/statistical-learning/rademacher-complexity/index.md#L37)
 - [proof L45](../../notes/statistical-learning/rademacher-complexity/index.md#L45)
@@ -158,7 +174,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [covering-numbers-and-entropy](../../notes/statistical-learning/covering-numbers-and-entropy/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at metric-entropy (expected 8.1).
 
 - [theorem L48](../../notes/statistical-learning/covering-numbers-and-entropy/index.md#L48)
 - [proof L56](../../notes/statistical-learning/covering-numbers-and-entropy/index.md#L56)
@@ -181,7 +199,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [margins-in-classification](../../notes/statistical-learning/margins-in-classification/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at functional-and-geometric-margins (expected 9.1).
 
 - [proposition L39](../../notes/statistical-learning/margins-in-classification/index.md#L39)
 - [proof L46](../../notes/statistical-learning/margins-in-classification/index.md#L46) — compact
@@ -201,7 +221,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [surrogate-losses-and-calibration](../../notes/statistical-learning/surrogate-losses-and-calibration/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at surrogate-risk (expected 10.1).
 
 - [theorem L36](../../notes/statistical-learning/surrogate-losses-and-calibration/index.md#L36)
 - [proof L40](../../notes/statistical-learning/surrogate-losses-and-calibration/index.md#L40)
@@ -220,7 +242,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [regularization](../../notes/statistical-learning/regularization/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at penalized-empirical-risk (expected 11.1).
 
 - [proposition L28](../../notes/statistical-learning/regularization/index.md#L28)
 - [proof L37](../../notes/statistical-learning/regularization/index.md#L37)
@@ -243,7 +267,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [kernel-methods-and-rkhs](../../notes/statistical-learning/kernel-methods-and-rkhs/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at reproducing-kernels (expected 12.1).
 
 - [proposition L31](../../notes/statistical-learning/kernel-methods-and-rkhs/index.md#L31)
 - [proof L35](../../notes/statistical-learning/kernel-methods-and-rkhs/index.md#L35)
@@ -266,7 +292,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [support-vector-machines](../../notes/statistical-learning/support-vector-machines/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at hard-margin-geometry (expected 13.1).
 
 - [proposition L30](../../notes/statistical-learning/support-vector-machines/index.md#L30)
 - [proof L34](../../notes/statistical-learning/support-vector-machines/index.md#L34)
@@ -289,7 +317,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [high-dimensional-sparsity](../../notes/statistical-learning/high-dimensional-sparsity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at sparse-linear-model (expected 14.1).
 
 - [lemma L36](../../notes/statistical-learning/high-dimensional-sparsity/index.md#L36)
 - [proof L44](../../notes/statistical-learning/high-dimensional-sparsity/index.md#L44)
@@ -309,7 +339,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [model-selection-and-aggregation](../../notes/statistical-learning/model-selection-and-aggregation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at penalized-selection (expected 15.1).
 
 - [proposition L27](../../notes/statistical-learning/model-selection-and-aggregation/index.md#L27)
 - [proof L35](../../notes/statistical-learning/model-selection-and-aggregation/index.md#L35)
@@ -328,7 +360,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [stability-and-generalization](../../notes/statistical-learning/stability-and-generalization/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at uniform-stability (expected 16.1).
 
 - [theorem L35](../../notes/statistical-learning/stability-and-generalization/index.md#L35)
 - [proof L42](../../notes/statistical-learning/stability-and-generalization/index.md#L42)
@@ -348,7 +382,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [boosting](../../notes/statistical-learning/boosting/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at additive-models (expected 17.1).
 
 - [proposition L36](../../notes/statistical-learning/boosting/index.md#L36)
 - [proof L43](../../notes/statistical-learning/boosting/index.md#L43)
@@ -367,7 +403,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [deep-learning-theory-interfaces](../../notes/statistical-learning/deep-learning-theory-interfaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at approximation-by-depth (expected 18.1).
 
 - [proposition L27](../../notes/statistical-learning/deep-learning-theory-interfaces/index.md#L27)
 - [proof L31](../../notes/statistical-learning/deep-learning-theory-interfaces/index.md#L31)
@@ -388,7 +426,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [distribution-shift-and-domain-adaptation](../../notes/statistical-learning/distribution-shift-and-domain-adaptation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at source-and-target-risks (expected 19.1).
 
 - [proposition L40](../../notes/statistical-learning/distribution-shift-and-domain-adaptation/index.md#L40)
 - [proof L47](../../notes/statistical-learning/distribution-shift-and-domain-adaptation/index.md#L47)
@@ -407,7 +447,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [pac-bayes-bounds](../../notes/statistical-learning/pac-bayes-bounds/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at randomized-predictors (expected 20.1).
 
 - [lemma L37](../../notes/statistical-learning/pac-bayes-bounds/index.md#L37)
 - [proof L44](../../notes/statistical-learning/pac-bayes-bounds/index.md#L44)
@@ -430,7 +472,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [compatibility-irrepresentability-support-recovery](../../notes/statistical-learning/compatibility-irrepresentability-support-recovery/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at compatibility-condition (expected 21.1).
 
 - [proposition L24](../../notes/statistical-learning/compatibility-irrepresentability-support-recovery/index.md#L24)
 - [proof L28](../../notes/statistical-learning/compatibility-irrepresentability-support-recovery/index.md#L28)
@@ -453,7 +497,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [nonconvex-sparse-penalties](../../notes/statistical-learning/nonconvex-sparse-penalties/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at folded-concave-penalties (expected 22.1).
 
 - [proposition L26](../../notes/statistical-learning/nonconvex-sparse-penalties/index.md#L26)
 - [proof L30](../../notes/statistical-learning/nonconvex-sparse-penalties/index.md#L30)
@@ -473,7 +519,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [minimax-rates-oracle-inequalities](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering check at sparse-minimax-rate (expected 23.1).
 
 - [theorem L15](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L15)
 - [proof L23](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L23)

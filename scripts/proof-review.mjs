@@ -1,8 +1,7 @@
 // A source inventory and triage pass. Never infer validity from size or labels.
 export const levels = {
-    I: "linear-algebra abstract-algebra real-analysis complex-analysis functional-analysis general-topology differential-geometry number-theory optimization optimal-transport numerical-analysis differential-equations information-theory information-geometry".split(" "),
-    II: "probability-theory empirical-processes statistical-inference statistical-decision-theory statistical-learning".split(" "),
-    III: "survival-analysis bayesian-statistics causal-inference reinforcement-learning transformers".split(" ")
+    I: "linear-algebra abstract-algebra real-analysis complex-analysis functional-analysis general-topology differential-geometry number-theory optimization optimal-transport numerical-analysis differential-equations information-theory information-geometry probability-theory empirical-processes statistical-decision-theory statistical-learning causal-inference reinforcement-learning transformers".split(" "),
+    II: "bayesian-statistics statistical-inference survival-analysis".split(" ")
 };
 export const levelFor = slug => Object.keys(levels).find(k => levels[k].includes(slug));
 export const actions = {
@@ -65,4 +64,47 @@ export function review(source) {
         if(claim) pending=item;
     }
     return entries;
+}
+
+// Inspect the rendered lesson. Numbering is independent of statement numbers.
+export function inspectLesson(html,chapter,subject,kind) {
+    if(kind==="labs") return null;
+    const issues=[];
+    const clean=html.replace(/<(script|style|pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi,"")
+        .replace(/<section\b[^>]*class="rl-alg"[^>]*>[\s\S]*?<\/section>/g,"");
+    const hs=[...clean.split(/<h3\b[^>]*id="(?:exercises|sources-and-further-reading)"/)[0]
+        .matchAll(/<h([34])\b([^>]*)>(.*?)<\/h\1>/gs)];
+    const ids=[],wrong=[];
+    let i=0,j=0;
+    for(const [,depth,attrs,title] of hs){
+        const id=attrs.match(/\bid="([^"]+)"/)?.[1];
+        if(depth==="3"){ids.push(id); i++;j=0;} else j++;
+        const want=chapter+"."+i+(depth==="4"?"."+j:"");
+        if(!i || title.replace(/<[^>]+>/g,"").trim().split(/\s+/)[0]!==want)
+            wrong.push({id,expected:want});
+    }
+    if(!ids.length || wrong.length) issues.push("section numbering");
+    const links=s=>[...s.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>m[1]);
+    const toc=clean.match(/<details\b(?![^>]*\bopen\b)[^>]*>\s*<summary>\s*Sections\s*<\/summary>([\s\S]*?)<\/details>/i);
+    const targets=links(toc?.[1]||"");
+    if(!ids.length || ids.some((id,n)=>!id || targets[n]!=="#"+id) || targets.length!==ids.length)
+        issues.push("collapsible contents");
+    const required=["/notes/"+subject+"/","#sources-and-further-reading"];
+    if(kind!=="research") required.push("#exercises");
+    const nav=[...clean.matchAll(/<nav\b[^>]*>([\s\S]*?)<\/nav>/g)];
+    if(!nav.some(m=>required.every(h=>links(m[1]).includes(h)))) issues.push("quick links");
+    const worked=(clean.match(/class="statement-title"[^>]*>(?:<a[^>]*>)?Worked example\b/gi)||[]).length;
+    const teaching=["chapter","topic","appendix"].includes(kind);
+    if(teaching && !worked) issues.push("review worked example");
+    const research=[];
+    if(levelFor(subject)==="II" && teaching){
+        const text=clean.replace(/<[^>]+>/g," ").replace(/\s+/g," ");
+        for(const [name,pattern] of [
+            ["assumption analysis",/\b(assumptions?|conditions?|regularity|requires?|provided that)\b/i],
+            ["limitations",/\b(fails?|failure|counterexample|limitations?|sharpness|cannot|breaks? down|not sufficient)\b/i],
+            ["research connection",/\b(papers?|literature|research|et al\.|doi|arxiv|19\d\d|20[012]\d)\b/i]
+        ]) if(!pattern.test(text)) research.push(name);
+        if(research.length) issues.push("research cues absent — "+research.join(", "));
+    }
+    return {issues,teaching,sections:ids.length,wrong,worked,research};
 }

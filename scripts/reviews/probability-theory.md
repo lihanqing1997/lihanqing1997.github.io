@@ -1,6 +1,6 @@
-# Probability theory · Level II
+# Probability theory · Standard I
 
-[Review index](../NOTES_REVIEW.md) · [Close reading](../NOTES_PROOF_REVIEW.md) · Outlook — Optional
+[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#probability-theory) · Outlook — Optional
 
 Each link opens the Markdown source at the argument or claim. Read the preceding assumptions. Unmarked entries still require review. A trace flag may reflect a shared proof or a reference elsewhere.
 
@@ -14,9 +14,13 @@ Each link opens the Markdown source at the argument or claim. Read the preceding
 - **prose** — Check the argument outside a dedicated proof or solution block.
 - **empty** — Supply the missing argument.
 
+Check motivation, prerequisites, proof strategy, all assumptions and implications, counterexamples, applications and exercise solutions. Preserve useful advanced arguments. Typical practice range 3–6. Counts are guidance only.
+
 ## [probability-spaces](../../notes/probability-theory/probability-spaces/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 3 · Labeled worked examples 1 · Exercises 2 · First numbering check at events-and-probability-measures (expected 1.1).
 
 - [proposition L28](../../notes/probability-theory/probability-spaces/index.md#L28)
 - [proof L40](../../notes/probability-theory/probability-spaces/index.md#L40)
@@ -31,7 +35,9 @@ Editorial checks — none triggered
 
 ## [measures-extension-monotone-classes](../../notes/probability-theory/measures-extension-monotone-classes/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 3 · Labeled worked examples 1 · Exercises 1 · First numbering check at premeasures-and-generated-sigma-fields (expected 2.1).
 
 - [theorem L31](../../notes/probability-theory/measures-extension-monotone-classes/index.md#L31)
 - [proof L35](../../notes/probability-theory/measures-extension-monotone-classes/index.md#L35)
@@ -44,7 +50,9 @@ Editorial checks — none triggered
 
 ## [distributions-random-variables](../../notes/probability-theory/distributions-random-variables/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 4 · Labeled worked examples 1 · Exercises 1 · First numbering check at random-variables-as-measurable-maps (expected 3.1).
 
 - [proposition L27](../../notes/probability-theory/distributions-random-variables/index.md#L27)
 - [proof L34](../../notes/probability-theory/distributions-random-variables/index.md#L34)
@@ -60,7 +68,9 @@ Editorial checks — none triggered
 
 ## [independence](../../notes/probability-theory/independence/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 3 · Labeled worked examples 1 · Exercises 1 · First numbering check at independence-of-sigma-fields (expected 4.1).
 
 - [proposition L31](../../notes/probability-theory/independence/index.md#L31)
 - [proof L39](../../notes/probability-theory/independence/index.md#L39) — shortcut (“immediately”), exchange (“monotone convergence”)
@@ -74,7 +84,9 @@ Editorial checks — none triggered
 
 ## [expected-value](../../notes/probability-theory/expected-value/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 3 · Labeled worked examples 1 · Exercises 1 · First numbering check at lebesgue-expectation (expected 5.1).
 
 - [proposition L27](../../notes/probability-theory/expected-value/index.md#L27)
 - [proof L35](../../notes/probability-theory/expected-value/index.md#L35)
@@ -90,7 +102,9 @@ Editorial checks — none triggered
 
 ## [moments-kurtosis-tail-behavior](../../notes/probability-theory/moments-kurtosis-tail-behavior/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 6 · Labeled worked examples 1 · Exercises 1 · First numbering check at raw-central-and-absolute-moments (expected 6.1).
 
 - [proposition L31](../../notes/probability-theory/moments-kurtosis-tail-behavior/index.md#L31)
 - [proof L38](../../notes/probability-theory/moments-kurtosis-tail-behavior/index.md#L38) — shortcut (“immediate”)
@@ -108,7 +122,9 @@ Editorial checks — none triggered
 
 ## [lp-spaces-inequalities-uniform-integrability](../../notes/probability-theory/lp-spaces-inequalities-uniform-integrability/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 3 · Labeled worked examples 1 · Exercises 1 · First numbering check at lp-spaces-and-norms (expected 7.1).
 
 - [theorem L31](../../notes/probability-theory/lp-spaces-inequalities-uniform-integrability/index.md#L31)
 - [proof L35](../../notes/probability-theory/lp-spaces-inequalities-uniform-integrability/index.md#L35)
@@ -122,7 +138,9 @@ Editorial checks — none triggered
 
 ## [pushforward-measures-densities](../../notes/probability-theory/pushforward-measures-densities/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 4 · Labeled worked examples 1 · Exercises 1 · First numbering check at absolute-continuity-and-densities (expected 8.1).
 
 - [theorem L31](../../notes/probability-theory/pushforward-measures-densities/index.md#L31)
 - [proof L35](../../notes/probability-theory/pushforward-measures-densities/index.md#L35) — exchange (“monotone convergence”)
@@ -138,7 +156,9 @@ Editorial checks — none triggered
 
 ## [conditional-probability-regular-conditional-distributions](../../notes/probability-theory/conditional-probability-regular-conditional-distributions/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 3 · Labeled worked examples 1 · Exercises 1 · First numbering check at conditioning-on-a-sigma-field (expected 9.1).
 
 - [theorem L35](../../notes/probability-theory/conditional-probability-regular-conditional-distributions/index.md#L35)
 - [proof L39](../../notes/probability-theory/conditional-probability-regular-conditional-distributions/index.md#L39) — exchange (“monotone convergence”)
@@ -150,7 +170,9 @@ Editorial checks — none triggered
 
 ## [conditional-expectation](../../notes/probability-theory/conditional-expectation/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 3 · Labeled worked examples 1 · Exercises 1 · First numbering check at defining-identity (expected 10.1).
 
 - [theorem L34](../../notes/probability-theory/conditional-expectation/index.md#L34)
 - [proof L41](../../notes/probability-theory/conditional-expectation/index.md#L41)
@@ -166,7 +188,9 @@ Editorial checks — none triggered
 
 ## [modes-of-convergence](../../notes/probability-theory/modes-of-convergence/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 3 · Labeled worked examples 1 · Exercises 1 · First numbering check at four-convergence-modes (expected 11.1).
 
 - [theorem L31](../../notes/probability-theory/modes-of-convergence/index.md#L31)
 - [proof L35](../../notes/probability-theory/modes-of-convergence/index.md#L35) — exchange (“dominated convergence”)
@@ -180,7 +204,9 @@ Editorial checks — none triggered
 
 ## [weak-convergence-tightness](../../notes/probability-theory/weak-convergence-tightness/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 3 · Labeled worked examples 1 · Exercises 1 · First numbering check at weak-convergence-of-probability-measures (expected 12.1).
 
 - [theorem L35](../../notes/probability-theory/weak-convergence-tightness/index.md#L35)
 - [proof L39](../../notes/probability-theory/weak-convergence-tightness/index.md#L39) — exchange (“monotone convergence”)
@@ -195,7 +221,9 @@ Editorial checks — none triggered
 
 ## [characteristic-functions](../../notes/probability-theory/characteristic-functions/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 3 · Labeled worked examples 1 · Exercises 1 · First numbering check at fourier-transform-of-a-law (expected 13.1).
 
 - [proposition L31](../../notes/probability-theory/characteristic-functions/index.md#L31)
 - [proof L45](../../notes/probability-theory/characteristic-functions/index.md#L45) — exchange (“dominated convergence”)
@@ -209,7 +237,9 @@ Editorial checks — none triggered
 
 ## [weak-law-of-large-numbers](../../notes/probability-theory/weak-law-of-large-numbers/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 4 · Labeled worked examples 1 · Exercises 1 · First numbering check at sample-averages-and-empirical-frequencies (expected 14.1).
 
 - [proposition L45](../../notes/probability-theory/weak-law-of-large-numbers/index.md#L45)
 - [proof L55](../../notes/probability-theory/weak-law-of-large-numbers/index.md#L55)
@@ -224,7 +254,9 @@ Editorial checks — none triggered
 
 ## [borel-cantelli-lemma](../../notes/probability-theory/borel-cantelli-lemma/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at limsup-and-liminf-events (expected 15.1).
 
 - [theorem L45](../../notes/probability-theory/borel-cantelli-lemma/index.md#L45)
 - [proof L53](../../notes/probability-theory/borel-cantelli-lemma/index.md#L53) — exchange (“Tonelli”)
@@ -240,7 +272,9 @@ Editorial checks — none triggered
 
 ## [strong-law-of-large-numbers](../../notes/probability-theory/strong-law-of-large-numbers/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 4 · Labeled worked examples 1 · Exercises 1 · First numbering check at kolmogorovs-maximal-inequality (expected 16.1).
 
 - [theorem L21](../../notes/probability-theory/strong-law-of-large-numbers/index.md#L21)
 - [proof L30](../../notes/probability-theory/strong-law-of-large-numbers/index.md#L30)
@@ -258,7 +292,9 @@ Editorial checks — none triggered
 
 ## [triangular-arrays-truncation](../../notes/probability-theory/triangular-arrays-truncation/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at rows-infinitesimality-and-normalization (expected 17.1).
 
 - [proposition L34](../../notes/probability-theory/triangular-arrays-truncation/index.md#L34)
 - [proof L42](../../notes/probability-theory/triangular-arrays-truncation/index.md#L42) — compact
@@ -275,7 +311,9 @@ Editorial checks — none triggered
 
 ## [central-limit-theorem](../../notes/probability-theory/central-limit-theorem/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 6 · Labeled worked examples 1 · Exercises 1 · First numbering check at centering-and-fluctuation-scale (expected 18.1).
 
 - [lemma L32](../../notes/probability-theory/central-limit-theorem/index.md#L32)
 - [proof L40](../../notes/probability-theory/central-limit-theorem/index.md#L40) — exchange (“Dominated convergence”)
@@ -297,7 +335,9 @@ Editorial checks — none triggered
 
 ## [berry-esseen-rates](../../notes/probability-theory/berry-esseen-rates/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 6 · Labeled worked examples 1 · Exercises 1 · First numbering check at distances-between-laws (expected 19.1).
 
 - [lemma L36](../../notes/probability-theory/berry-esseen-rates/index.md#L36)
 - [proof L47](../../notes/probability-theory/berry-esseen-rates/index.md#L47) — exchange (“Differentiating under”)
@@ -313,7 +353,9 @@ Editorial checks — none triggered
 
 ## [poisson-convergence-processes](../../notes/probability-theory/poisson-convergence-processes/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at the-poisson-law (expected 20.1).
 
 - [proposition L35](../../notes/probability-theory/poisson-convergence-processes/index.md#L35)
 - [proof L42](../../notes/probability-theory/poisson-convergence-processes/index.md#L42) — compact
@@ -333,7 +375,9 @@ Editorial checks — none triggered
 
 ## [stable-infinitely-divisible-laws](../../notes/probability-theory/stable-infinitely-divisible-laws/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 6 · Labeled worked examples 1 · Exercises 1 · First numbering check at convolution-roots-and-examples (expected 21.1).
 
 - [proposition L42](../../notes/probability-theory/stable-infinitely-divisible-laws/index.md#L42)
 - [proof L54](../../notes/probability-theory/stable-infinitely-divisible-laws/index.md#L54)
@@ -353,7 +397,9 @@ Editorial checks — none triggered
 
 ## [filtrations-stopping-times](../../notes/probability-theory/filtrations-stopping-times/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 4 · Labeled worked examples 1 · Exercises 1 · First numbering check at information-flows (expected 22.1).
 
 - [proposition L64](../../notes/probability-theory/filtrations-stopping-times/index.md#L64)
 - [proof L75](../../notes/probability-theory/filtrations-stopping-times/index.md#L75)
@@ -369,7 +415,9 @@ Editorial checks — none triggered
 
 ## [discrete-time-martingales](../../notes/probability-theory/discrete-time-martingales/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at martingales-submartingales-and-differences (expected 23.1).
 
 - [proposition L34](../../notes/probability-theory/discrete-time-martingales/index.md#L34)
 - [proof L48](../../notes/probability-theory/discrete-time-martingales/index.md#L48)
@@ -385,7 +433,9 @@ Editorial checks — none triggered
 
 ## [doob-inequalities-martingale-convergence](../../notes/probability-theory/doob-inequalities-martingale-convergence/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 4 · Labeled worked examples 1 · Exercises 1 · First numbering check at weak-maximal-inequality (expected 24.1).
 
 - [theorem L30](../../notes/probability-theory/doob-inequalities-martingale-convergence/index.md#L30)
 - [proof L40](../../notes/probability-theory/doob-inequalities-martingale-convergence/index.md#L40)
@@ -403,7 +453,9 @@ Editorial checks — none triggered
 
 ## [optional-stopping-sampling](../../notes/probability-theory/optional-stopping-sampling/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at stopped-processes (expected 25.1).
 
 - [proposition L28](../../notes/probability-theory/optional-stopping-sampling/index.md#L28)
 - [proof L33](../../notes/probability-theory/optional-stopping-sampling/index.md#L33)
@@ -419,7 +471,9 @@ Editorial checks — none triggered
 
 ## [uniform-integrability-martingale-convergence](../../notes/probability-theory/uniform-integrability-martingale-convergence/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 4 · Labeled worked examples 1 · Exercises 1 · First numbering check at uniform-integrability-criteria (expected 26.1).
 
 - [proposition L32](../../notes/probability-theory/uniform-integrability-martingale-convergence/index.md#L32)
 - [proof L46](../../notes/probability-theory/uniform-integrability-martingale-convergence/index.md#L46)
@@ -435,7 +489,9 @@ Editorial checks — none triggered
 
 ## [square-integrable-martingales-quadratic-variation](../../notes/probability-theory/square-integrable-martingales-quadratic-variation/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 4 · Labeled worked examples 1 · Exercises 1 · First numbering check at orthogonal-martingale-increments (expected 27.1).
 
 - [proposition L21](../../notes/probability-theory/square-integrable-martingales-quadratic-variation/index.md#L21)
 - [proof L31](../../notes/probability-theory/square-integrable-martingales-quadratic-variation/index.md#L31)
@@ -453,7 +509,9 @@ Editorial checks — none triggered
 
 ## [martingale-clt](../../notes/probability-theory/martingale-clt/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at martingale-difference-arrays (expected 28.1).
 
 - [theorem L44](../../notes/probability-theory/martingale-clt/index.md#L44)
 - [proof L68](../../notes/probability-theory/martingale-clt/index.md#L68)
@@ -467,7 +525,9 @@ Editorial checks — none triggered
 
 ## [kolmogorov-extension](../../notes/probability-theory/kolmogorov-extension/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at projective-families-of-distributions (expected 29.1).
 
 - [theorem L49](../../notes/probability-theory/kolmogorov-extension/index.md#L49)
 - [proof L56](../../notes/probability-theory/kolmogorov-extension/index.md#L56)
@@ -479,7 +539,9 @@ Editorial checks — none triggered
 
 ## [path-spaces-finite-dimensional-distributions](../../notes/probability-theory/path-spaces-finite-dimensional-distributions/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 4 · Labeled worked examples 1 · Exercises 1 · First numbering check at continuous-and-cadlag-path-spaces (expected 30.1).
 
 - [theorem L58](../../notes/probability-theory/path-spaces-finite-dimensional-distributions/index.md#L58)
 - [proof L68](../../notes/probability-theory/path-spaces-finite-dimensional-distributions/index.md#L68)
@@ -493,7 +555,9 @@ Editorial checks — none triggered
 
 ## [markov-chains-transition-kernels](../../notes/probability-theory/markov-chains-transition-kernels/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at probability-kernels-and-their-actions (expected 31.1).
 
 - [proposition L36](../../notes/probability-theory/markov-chains-transition-kernels/index.md#L36)
 - [proof L41](../../notes/probability-theory/markov-chains-transition-kernels/index.md#L41) — exchange (“monotone convergence”)
@@ -510,7 +574,9 @@ Editorial checks — none triggered
 
 ## [markov-processes-semigroups](../../notes/probability-theory/markov-processes-semigroups/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at transition-functions-and-semigroups (expected 32.1).
 
 - [theorem L33](../../notes/probability-theory/markov-processes-semigroups/index.md#L33)
 - [proof L42](../../notes/probability-theory/markov-processes-semigroups/index.md#L42)
@@ -526,7 +592,9 @@ Editorial checks — none triggered
 
 ## [recurrence-transience-invariant-measures](../../notes/probability-theory/recurrence-transience-invariant-measures/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at communication-classes-and-periods (expected 33.1).
 
 - [proof L35](../../notes/probability-theory/recurrence-transience-invariant-measures/index.md#L35) — scope
 - [theorem L53](../../notes/probability-theory/recurrence-transience-invariant-measures/index.md#L53)
@@ -543,7 +611,9 @@ Editorial checks — none triggered
 
 ## [ergodic-theorems](../../notes/probability-theory/ergodic-theorems/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at measure-preserving-dynamics-and-stationarity (expected 34.1).
 
 - [proposition L35](../../notes/probability-theory/ergodic-theorems/index.md#L35)
 - [proof L43](../../notes/probability-theory/ergodic-theorems/index.md#L43)
@@ -561,7 +631,9 @@ Editorial checks — none triggered
 
 ## [renewal-random-walks](../../notes/probability-theory/renewal-random-walks/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 6 · Labeled worked examples 1 · Exercises 1 · First numbering check at random-walks-and-passage-times (expected 35.1).
 
 - [proposition L33](../../notes/probability-theory/renewal-random-walks/index.md#L33)
 - [proof L44](../../notes/probability-theory/renewal-random-walks/index.md#L44) — compact, shortcut (“similarly”)
@@ -583,7 +655,9 @@ Editorial checks — none triggered
 
 ## [gaussian-vectors-processes](../../notes/probability-theory/gaussian-vectors-processes/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at gaussian-vectors-and-affine-representations (expected 36.1).
 
 - [theorem L30](../../notes/probability-theory/gaussian-vectors-processes/index.md#L30)
 - [proof L38](../../notes/probability-theory/gaussian-vectors-processes/index.md#L38)
@@ -599,7 +673,9 @@ Editorial checks — none triggered
 
 ## [brownian-motion-construction](../../notes/probability-theory/brownian-motion-construction/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at equivalent-defining-data (expected 37.1).
 
 - [proposition L31](../../notes/probability-theory/brownian-motion-construction/index.md#L31)
 - [proof L39](../../notes/probability-theory/brownian-motion-construction/index.md#L39)
@@ -617,7 +693,9 @@ Editorial checks — none triggered
 
 ## [brownian-path-properties](../../notes/probability-theory/brownian-path-properties/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 6 · Labeled worked examples 1 · Exercises 1 · First numbering check at hlder-continuity-below-one-half (expected 38.1).
 
 - [theorem L29](../../notes/probability-theory/brownian-path-properties/index.md#L29)
 - [proof L35](../../notes/probability-theory/brownian-path-properties/index.md#L35)
@@ -639,7 +717,9 @@ Editorial checks — none triggered
 
 ## [reflection-principle-hitting-times](../../notes/probability-theory/reflection-principle-hitting-times/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at first-passage-and-running-maximum (expected 39.1).
 
 - [theorem L37](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L37)
 - [proof L50](../../notes/probability-theory/reflection-principle-hitting-times/index.md#L50)
@@ -657,7 +737,9 @@ Editorial checks — none triggered
 
 ## [brownian-strong-markov-property](../../notes/probability-theory/brownian-strong-markov-property/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 4 · Labeled worked examples 1 · Exercises 2 · First numbering check at brownian-filtration (expected 40.1).
 
 - [theorem L34](../../notes/probability-theory/brownian-strong-markov-property/index.md#L34)
 - [proof L50](../../notes/probability-theory/brownian-strong-markov-property/index.md#L50) — exchange (“dominated convergence”)
@@ -674,7 +756,9 @@ Editorial checks — none triggered
 
 ## [brownian-martingales](../../notes/probability-theory/brownian-martingales/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at linear-and-quadratic-martingales (expected 41.1).
 
 - [theorem L21](../../notes/probability-theory/brownian-martingales/index.md#L21)
 - [proof L29](../../notes/probability-theory/brownian-martingales/index.md#L29)
@@ -696,7 +780,9 @@ Editorial checks — none triggered
 
 ## [donsker-theorem-brownian-bridge](../../notes/probability-theory/donsker-theorem-brownian-bridge/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at partial-sum-processes (expected 42.1).
 
 - [lemma L40](../../notes/probability-theory/donsker-theorem-brownian-bridge/index.md#L40)
 - [proof L50](../../notes/probability-theory/donsker-theorem-brownian-bridge/index.md#L50)
@@ -715,7 +801,9 @@ Editorial checks — none triggered
 
 ## [multidimensional-brownian-motion](../../notes/probability-theory/multidimensional-brownian-motion/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at definition-and-covariance-structure (expected 43.1).
 
 - [proof L32](../../notes/probability-theory/multidimensional-brownian-motion/index.md#L32) — scope, shortcut (“clearly”)
 - [proposition L36](../../notes/probability-theory/multidimensional-brownian-motion/index.md#L36)
@@ -734,7 +822,9 @@ Editorial checks — none triggered
 
 ## [brownian-motion-pdes](../../notes/probability-theory/brownian-motion-pdes/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at the-heat-kernel (expected 44.1).
 
 - [proposition L35](../../notes/probability-theory/brownian-motion-pdes/index.md#L35)
 - [proof L44](../../notes/probability-theory/brownian-motion-pdes/index.md#L44) — exchange (“Fubini”)
@@ -754,7 +844,9 @@ Editorial checks — none triggered
 
 ## [continuous-time-martingales-local-martingales](../../notes/probability-theory/continuous-time-martingales-local-martingales/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 4 · Labeled worked examples 1 · Exercises 1 · First numbering check at martingales-and-regular-versions (expected 45.1).
 
 - [theorem L31](../../notes/probability-theory/continuous-time-martingales-local-martingales/index.md#L31)
 - [proof L36](../../notes/probability-theory/continuous-time-martingales-local-martingales/index.md#L36) — exchange (“Monotone convergence”)
@@ -770,7 +862,9 @@ Editorial checks — none triggered
 
 ## [quadratic-variation-covariation](../../notes/probability-theory/quadratic-variation-covariation/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at partition-limits (expected 46.1).
 
 - [proposition L32](../../notes/probability-theory/quadratic-variation-covariation/index.md#L32)
 - [proof L43](../../notes/probability-theory/quadratic-variation-covariation/index.md#L43)
@@ -786,7 +880,9 @@ Editorial checks — none triggered
 
 ## [semimartingales](../../notes/probability-theory/semimartingales/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at decomposition-and-special-semimartingales (expected 47.1).
 
 - [proof L37](../../notes/probability-theory/semimartingales/index.md#L37) — scope
 - [proposition L51](../../notes/probability-theory/semimartingales/index.md#L51)
@@ -799,7 +895,9 @@ Editorial checks — none triggered
 
 ## [stochastic-integration-brownian-motion](../../notes/probability-theory/stochastic-integration-brownian-motion/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at the-predictable-l2-space (expected 48.1).
 
 - [lemma L53](../../notes/probability-theory/stochastic-integration-brownian-motion/index.md#L53)
 - [proof L58](../../notes/probability-theory/stochastic-integration-brownian-motion/index.md#L58) — shortcut (“omitted”), exchange (“dominated convergence”)
@@ -817,7 +915,9 @@ Editorial checks — none triggered
 
 ## [stochastic-integration-semimartingales](../../notes/probability-theory/stochastic-integration-semimartingales/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at simple-predictable-integrands (expected 49.1).
 
 - [theorem L40](../../notes/probability-theory/stochastic-integration-semimartingales/index.md#L40)
 - [proof L62](../../notes/probability-theory/stochastic-integration-semimartingales/index.md#L62)
@@ -831,7 +931,9 @@ Editorial checks — none triggered
 
 ## [ito-formula](../../notes/probability-theory/ito-formula/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 4 · Labeled worked examples 1 · Exercises 1 · First numbering check at continuous-one-dimensional-formula (expected 50.1).
 
 - [theorem L21](../../notes/probability-theory/ito-formula/index.md#L21)
 - [proof L35](../../notes/probability-theory/ito-formula/index.md#L35)
@@ -847,7 +949,9 @@ Editorial checks — none triggered
 
 ## [applications-ito-formula](../../notes/probability-theory/applications-ito-formula/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 6 · Labeled worked examples 1 · Exercises 1 · First numbering check at stochastic-exponentials (expected 51.1).
 
 - [theorem L21](../../notes/probability-theory/applications-ito-formula/index.md#L21)
 - [proof L43](../../notes/probability-theory/applications-ito-formula/index.md#L43)
@@ -867,7 +971,9 @@ Editorial checks — none triggered
 
 ## [girsanov-theorem-change-of-measure](../../notes/probability-theory/girsanov-theorem-change-of-measure/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at density-processes-and-bayes-formula (expected 52.1).
 
 - [proposition L40](../../notes/probability-theory/girsanov-theorem-change-of-measure/index.md#L40)
 - [proof L55](../../notes/probability-theory/girsanov-theorem-change-of-measure/index.md#L55)
@@ -883,7 +989,9 @@ Editorial checks — none triggered
 
 ## [stochastic-differential-equations](../../notes/probability-theory/stochastic-differential-equations/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 6 · Labeled worked examples 1 · Exercises 1 · First numbering check at strong-and-weak-solutions (expected 53.1).
 
 - [theorem L46](../../notes/probability-theory/stochastic-differential-equations/index.md#L46)
 - [proof L65](../../notes/probability-theory/stochastic-differential-equations/index.md#L65)
@@ -901,7 +1009,9 @@ Editorial checks — none triggered
 
 ## [local-time-tanaka-formula](../../notes/probability-theory/local-time-tanaka-formula/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 5 · Labeled worked examples 1 · Exercises 1 · First numbering check at occupation-measures (expected 54.1).
 
 - [theorem L39](../../notes/probability-theory/local-time-tanaka-formula/index.md#L39) — external
 - [proof L53](../../notes/probability-theory/local-time-tanaka-formula/index.md#L53) — scope, exchange (“Tonelli”)
@@ -919,7 +1029,9 @@ Editorial checks — none triggered
 
 ## [white-noise-stochastic-heat-equation](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 6 · Labeled worked examples 1 · Exercises 1 · First numbering check at white-noise-as-an-isonormal-process (expected 55.1).
 
 - [proposition L40](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L40)
 - [proof L50](../../notes/probability-theory/white-noise-stochastic-heat-equation/index.md#L50)

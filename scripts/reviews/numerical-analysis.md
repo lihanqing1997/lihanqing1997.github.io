@@ -1,6 +1,6 @@
-# Numerical analysis · Level I
+# Numerical analysis · Standard I
 
-[Review index](../NOTES_REVIEW.md) · [Close reading](../NOTES_PROOF_REVIEW.md) · Outlook — Optional
+[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#numerical-analysis) · Outlook — Optional
 
 Each link opens the Markdown source at the argument or claim. Read the preceding assumptions. Unmarked entries still require review. A trace flag may reflect a shared proof or a reference elsewhere.
 
@@ -14,9 +14,13 @@ Each link opens the Markdown source at the argument or claim. Read the preceding
 - **prose** — Check the argument outside a dedicated proof or solution block.
 - **empty** — Supply the missing argument.
 
+Check motivation, prerequisites, proof strategy, all assumptions and implications, counterexamples, applications and exercise solutions. Preserve useful advanced arguments. Typical practice range 3–6. Counts are guidance only.
+
 ## [numerical-problems-algorithms-error](../../notes/numerical-analysis/numerical-problems-algorithms-error/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at numerical-problem (expected 1.1).
 
 - [proposition L35](../../notes/numerical-analysis/numerical-problems-algorithms-error/index.md#L35) — trace
 - [proof L41](../../notes/numerical-analysis/numerical-problems-algorithms-error/index.md#L41)
@@ -25,7 +29,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [floating-point-arithmetic](../../notes/numerical-analysis/floating-point-arithmetic/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at floating-point-system (expected 2.1).
 
 - [lemma L24](../../notes/numerical-analysis/floating-point-arithmetic/index.md#L24) — trace
 - [proposition L30](../../notes/numerical-analysis/floating-point-arithmetic/index.md#L30) — trace
@@ -37,7 +43,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [conditioning-and-stability](../../notes/numerical-analysis/conditioning-and-stability/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at absolute-and-relative-condition-numbers (expected 3.1).
 
 - [theorem L30](../../notes/numerical-analysis/conditioning-and-stability/index.md#L30) — trace
 - [proposition L36](../../notes/numerical-analysis/conditioning-and-stability/index.md#L36) — trace
@@ -48,7 +56,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [perturbation-theory](../../notes/numerical-analysis/perturbation-theory/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Linear systems, review repeated heading: Simple eigenvalues
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Linear systems, review repeated heading: Simple eigenvalues, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at first-order-perturbation-expansion (expected 4.1).
 
 - [lemma L18](../../notes/numerical-analysis/perturbation-theory/index.md#L18) — trace
 - [proposition L24](../../notes/numerical-analysis/perturbation-theory/index.md#L24) — trace
@@ -64,7 +74,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [discretization-consistency-convergence](../../notes/numerical-analysis/discretization-consistency-convergence/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at discretization (expected 5.1).
 
 - [theorem L36](../../notes/numerical-analysis/discretization-consistency-convergence/index.md#L36) — trace
 - [theorem L62](../../notes/numerical-analysis/discretization-consistency-convergence/index.md#L62)
@@ -73,7 +85,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [polynomial-interpolation](../../notes/numerical-analysis/polynomial-interpolation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at interpolation-polynomial (expected 6.1).
 
 - [proposition L24](../../notes/numerical-analysis/polynomial-interpolation/index.md#L24) — trace
 - [theorem L30](../../notes/numerical-analysis/polynomial-interpolation/index.md#L30) — trace
@@ -84,7 +98,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [orthogonal-polynomials-approximation](../../notes/numerical-analysis/orthogonal-polynomials-approximation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Chebyshev approximation
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Chebyshev approximation, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at best-approximation (expected 7.1).
 
 - [theorem L24](../../notes/numerical-analysis/orthogonal-polynomials-approximation/index.md#L24) — trace
 - [proposition L30](../../notes/numerical-analysis/orthogonal-polynomials-approximation/index.md#L30) — trace
@@ -95,7 +111,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [splines-piecewise-approximation](../../notes/numerical-analysis/splines-piecewise-approximation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at spline-space (expected 8.1).
 
 - [proposition L24](../../notes/numerical-analysis/splines-piecewise-approximation/index.md#L24) — trace
 - [theorem L30](../../notes/numerical-analysis/splines-piecewise-approximation/index.md#L30) — trace
@@ -105,7 +123,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [numerical-differentiation](../../notes/numerical-analysis/numerical-differentiation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at finite-differences (expected 9.1).
 
 - [proposition L24](../../notes/numerical-analysis/numerical-differentiation/index.md#L24) — trace
 - [theorem L30](../../notes/numerical-analysis/numerical-differentiation/index.md#L30) — trace
@@ -115,7 +135,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [numerical-integration](../../notes/numerical-analysis/numerical-integration/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Gaussian quadrature
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Gaussian quadrature, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at quadrature-rule (expected 10.1).
 
 - [proposition L24](../../notes/numerical-analysis/numerical-integration/index.md#L24) — trace
 - [theorem L30](../../notes/numerical-analysis/numerical-integration/index.md#L30) — trace
@@ -127,7 +149,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [adaptive-integration](../../notes/numerical-analysis/adaptive-integration/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at local-error-estimate (expected 11.1).
 
 - [proposition L24](../../notes/numerical-analysis/adaptive-integration/index.md#L24) — trace
 - [proposition L36](../../notes/numerical-analysis/adaptive-integration/index.md#L36) — trace
@@ -136,7 +160,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [direct-methods-linear-systems](../../notes/numerical-analysis/direct-methods-linear-systems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at gaussian-elimination (expected 12.1).
 
 - [proposition L24](../../notes/numerical-analysis/direct-methods-linear-systems/index.md#L24) — trace
 - [theorem L30](../../notes/numerical-analysis/direct-methods-linear-systems/index.md#L30) — trace
@@ -145,7 +171,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [matrix-factorizations](../../notes/numerical-analysis/matrix-factorizations/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: QR factorization, review repeated heading: Singular value decomposition, review repeated heading: Rank-revealing factorizations
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: QR factorization, review repeated heading: Singular value decomposition, review repeated heading: Rank-revealing factorizations, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at qr-factorization (expected 13.1).
 
 - [proposition L24](../../notes/numerical-analysis/matrix-factorizations/index.md#L24) — trace
 - [theorem L30](../../notes/numerical-analysis/matrix-factorizations/index.md#L30) — trace
@@ -157,7 +185,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [least-squares-problems](../../notes/numerical-analysis/least-squares-problems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at linear-least-squares (expected 14.1).
 
 - [proposition L24](../../notes/numerical-analysis/least-squares-problems/index.md#L24) — trace
 - [theorem L30](../../notes/numerical-analysis/least-squares-problems/index.md#L30) — trace
@@ -166,7 +196,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [eigenvalue-problems](../../notes/numerical-analysis/eigenvalue-problems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Symmetric perturbation
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Symmetric perturbation, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at eigenvalue-problem (expected 15.1).
 
 - [proposition L24](../../notes/numerical-analysis/eigenvalue-problems/index.md#L24) — trace
 - [theorem L30](../../notes/numerical-analysis/eigenvalue-problems/index.md#L30) — trace
@@ -178,7 +210,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [iterative-methods-linear-systems](../../notes/numerical-analysis/iterative-methods-linear-systems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at stationary-iteration (expected 16.1).
 
 - [proposition L24](../../notes/numerical-analysis/iterative-methods-linear-systems/index.md#L24) — trace
 - [theorem L36](../../notes/numerical-analysis/iterative-methods-linear-systems/index.md#L36) — trace
@@ -189,7 +223,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [krylov-subspace-methods](../../notes/numerical-analysis/krylov-subspace-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at krylov-subspace (expected 17.1).
 
 - [proposition L24](../../notes/numerical-analysis/krylov-subspace-methods/index.md#L24) — trace
 - [proposition L30](../../notes/numerical-analysis/krylov-subspace-methods/index.md#L30) — trace
@@ -200,7 +236,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [preconditioning](../../notes/numerical-analysis/preconditioning/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at preconditioned-system (expected 18.1).
 
 - [proposition L24](../../notes/numerical-analysis/preconditioning/index.md#L24) — trace
 - [theorem L36](../../notes/numerical-analysis/preconditioning/index.md#L36) — trace
@@ -209,7 +247,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [fixed-point-iteration-bisection](../../notes/numerical-analysis/fixed-point-iteration-bisection/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at root-finding-problem (expected 19.1).
 
 - [theorem L24](../../notes/numerical-analysis/fixed-point-iteration-bisection/index.md#L24) — trace
 - [theorem L36](../../notes/numerical-analysis/fixed-point-iteration-bisection/index.md#L36) — trace
@@ -219,7 +259,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [newtons-method-equations](../../notes/numerical-analysis/newtons-method-equations/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at newton-iteration (expected 20.1).
 
 - [theorem L24](../../notes/numerical-analysis/newtons-method-equations/index.md#L24) — trace
 - [theorem L30](../../notes/numerical-analysis/newtons-method-equations/index.md#L30) — trace
@@ -229,7 +271,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [secant-quasi-newton-methods](../../notes/numerical-analysis/secant-quasi-newton-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at secant-method (expected 21.1).
 
 - [theorem L24](../../notes/numerical-analysis/secant-quasi-newton-methods/index.md#L24) — trace
 - [proposition L36](../../notes/numerical-analysis/secant-quasi-newton-methods/index.md#L36) — trace
@@ -240,7 +284,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [initial-value-problems-odes](../../notes/numerical-analysis/initial-value-problems-odes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at initial-value-problem (expected 22.1).
 
 - [proposition L30](../../notes/numerical-analysis/initial-value-problems-odes/index.md#L30) — trace
 - [theorem L36](../../notes/numerical-analysis/initial-value-problems-odes/index.md#L36) — trace
@@ -249,14 +295,18 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [stability-and-stiffness](../../notes/numerical-analysis/stability-and-stiffness/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Stiffness
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Stiffness, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at test-equation (expected 23.1).
 
 - [theorem L36](../../notes/numerical-analysis/stability-and-stiffness/index.md#L36) — trace
 - [theorem L92](../../notes/numerical-analysis/stability-and-stiffness/index.md#L92) — trace
 
 ## [multistep-methods](../../notes/numerical-analysis/multistep-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Adams and BDF families
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Adams and BDF families, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at linear-multistep-method (expected 24.1).
 
 - [theorem L30](../../notes/numerical-analysis/multistep-methods/index.md#L30) — trace
 - [theorem L36](../../notes/numerical-analysis/multistep-methods/index.md#L36) — trace
@@ -265,7 +315,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [boundary-value-problems](../../notes/numerical-analysis/boundary-value-problems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Collocation
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Collocation, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at boundary-value-problem (expected 25.1).
 
 - [proposition L30](../../notes/numerical-analysis/boundary-value-problems/index.md#L30) — trace
 - [theorem L82](../../notes/numerical-analysis/boundary-value-problems/index.md#L82)
@@ -273,7 +325,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [finite-difference-methods-pdes](../../notes/numerical-analysis/finite-difference-methods-pdes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at finite-difference-operator (expected 26.1).
 
 - [proposition L24](../../notes/numerical-analysis/finite-difference-methods-pdes/index.md#L24) — trace
 - [theorem L30](../../notes/numerical-analysis/finite-difference-methods-pdes/index.md#L30) — trace
@@ -283,7 +337,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [finite-element-methods](../../notes/numerical-analysis/finite-element-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Weak formulation
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Weak formulation, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at weak-formulation (expected 27.1).
 
 - [theorem L30](../../notes/numerical-analysis/finite-element-methods/index.md#L30) — trace
 - [proposition L36](../../notes/numerical-analysis/finite-element-methods/index.md#L36) — trace
@@ -294,7 +350,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [spectral-methods](../../notes/numerical-analysis/spectral-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at spectral-approximation (expected 28.1).
 
 - [theorem L24](../../notes/numerical-analysis/spectral-methods/index.md#L24) — trace
 - [proposition L36](../../notes/numerical-analysis/spectral-methods/index.md#L36) — trace
@@ -303,7 +361,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [inverse-problems-regularization](../../notes/numerical-analysis/inverse-problems-regularization/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Tikhonov regularization
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Tikhonov regularization, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at ill-posed-inverse-problem (expected 29.1).
 
 - [proposition L30](../../notes/numerical-analysis/inverse-problems-regularization/index.md#L30) — trace
 - [theorem L36](../../notes/numerical-analysis/inverse-problems-regularization/index.md#L36) — trace
@@ -312,7 +372,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [numerical-analysis-and-statistics](../../notes/numerical-analysis/numerical-analysis-and-statistics/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at computation-aware-inference (expected 30.1).
 
 - [proposition L23](../../notes/numerical-analysis/numerical-analysis-and-statistics/index.md#L23) — trace
 - [theorem L107](../../notes/numerical-analysis/numerical-analysis-and-statistics/index.md#L107)

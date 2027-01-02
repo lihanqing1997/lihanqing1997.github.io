@@ -1,6 +1,6 @@
-# Reinforcement learning · Level III
+# Reinforcement learning · Standard I
 
-[Review index](../NOTES_REVIEW.md) · [Close reading](../NOTES_PROOF_REVIEW.md) · Outlook — Present
+[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#reinforcement-learning) · Outlook — Optional
 
 Each link opens the Markdown source at the argument or claim. Read the preceding assumptions. Unmarked entries still require review. A trace flag may reflect a shared proof or a reference elsewhere.
 
@@ -14,9 +14,13 @@ Each link opens the Markdown source at the argument or claim. Read the preceding
 - **prose** — Check the argument outside a dedicated proof or solution block.
 - **empty** — Supply the missing argument.
 
+Check motivation, prerequisites, proof strategy, all assumptions and implications, counterexamples, applications and exercise solutions. Preserve useful advanced arguments. Typical practice range 3–6. Counts are guidance only.
+
 ## [markov-decision-processes](../../notes/reinforcement-learning/markov-decision-processes/index.md) · chapter
 
 Editorial checks — none triggered
+
+Main sections 6 · Labeled worked examples 1 · Exercises 6.
 
 - [proposition L79](../../notes/reinforcement-learning/markov-decision-processes/index.md#L79)
 - [proof L92](../../notes/reinforcement-learning/markov-decision-processes/index.md#L92)
@@ -42,6 +46,8 @@ Editorial checks — none triggered
 ## [bellman-optimality-equations](../../notes/reinforcement-learning/bellman-optimality-equations/index.md) · chapter
 
 Editorial checks — none triggered
+
+Main sections 6 · Labeled worked examples 2 · Exercises 9.
 
 - [proposition L42](../../notes/reinforcement-learning/bellman-optimality-equations/index.md#L42)
 - [proof L46](../../notes/reinforcement-learning/bellman-optimality-equations/index.md#L46)
@@ -77,6 +83,8 @@ Editorial checks — none triggered
 
 Editorial checks — none triggered
 
+Main sections 4 · Labeled worked examples 1 · Exercises 5.
+
 - [proposition L43](../../notes/reinforcement-learning/occupancy-measures-and-duality/index.md#L43)
 - [proof L57](../../notes/reinforcement-learning/occupancy-measures-and-duality/index.md#L57)
 - [theorem L82](../../notes/reinforcement-learning/occupancy-measures-and-duality/index.md#L82)
@@ -97,7 +105,9 @@ Editorial checks — none triggered
 
 ## [sampling-models](../../notes/reinforcement-learning/sampling-models/index.md) · chapter
 
-Editorial checks — review application or example in prose
+Editorial checks — review application or example in prose, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 6.
 
 - [proposition L58](../../notes/reinforcement-learning/sampling-models/index.md#L58)
 - [proof L62](../../notes/reinforcement-learning/sampling-models/index.md#L62)
@@ -113,6 +123,8 @@ Editorial checks — review application or example in prose
 ## [model-based-reinforcement-learning](../../notes/reinforcement-learning/model-based-reinforcement-learning/index.md) · chapter
 
 Editorial checks — none triggered
+
+Main sections 5 · Labeled worked examples 1 · Exercises 5.
 
 - [theorem L46](../../notes/reinforcement-learning/model-based-reinforcement-learning/index.md#L46)
 - [proof L62](../../notes/reinforcement-learning/model-based-reinforcement-learning/index.md#L62)
@@ -131,6 +143,8 @@ Editorial checks — none triggered
 ## [temporal-difference-learning](../../notes/reinforcement-learning/temporal-difference-learning/index.md) · chapter
 
 Editorial checks — none triggered
+
+Main sections 4 · Labeled worked examples 2 · Exercises 10.
 
 - [proposition L46](../../notes/reinforcement-learning/temporal-difference-learning/index.md#L46)
 - [proof L54](../../notes/reinforcement-learning/temporal-difference-learning/index.md#L54)
@@ -159,6 +173,8 @@ Editorial checks — none triggered
 
 Editorial checks — none triggered
 
+Main sections 5 · Labeled worked examples 1 · Exercises 5.
+
 - [theorem L72](../../notes/reinforcement-learning/q-learning/index.md#L72)
 - [proof L80](../../notes/reinforcement-learning/q-learning/index.md#L80)
 - [proposition L116](../../notes/reinforcement-learning/q-learning/index.md#L116)
@@ -175,6 +191,8 @@ Editorial checks — none triggered
 ## [function-approximation](../../notes/reinforcement-learning/function-approximation/index.md) · chapter
 
 Editorial checks — none triggered
+
+Main sections 5 · Labeled worked examples 1 · Exercises 7.
 
 - [theorem L63](../../notes/reinforcement-learning/function-approximation/index.md#L63)
 - [proof L79](../../notes/reinforcement-learning/function-approximation/index.md#L79)
@@ -200,6 +218,8 @@ Editorial checks — none triggered
 
 Editorial checks — none triggered
 
+Main sections 5 · Labeled worked examples 2 · Exercises 7.
+
 - [theorem L50](../../notes/reinforcement-learning/offline-reinforcement-learning/index.md#L50)
 - [proof L58](../../notes/reinforcement-learning/offline-reinforcement-learning/index.md#L58)
 - [proposition L68](../../notes/reinforcement-learning/offline-reinforcement-learning/index.md#L68)
@@ -223,6 +243,8 @@ Editorial checks — none triggered
 
 Editorial checks — none triggered
 
+Main sections 5 · Labeled worked examples 1 · Exercises 6.
+
 - [theorem L72](../../notes/reinforcement-learning/multi-armed-bandits/index.md#L72)
 - [proof L87](../../notes/reinforcement-learning/multi-armed-bandits/index.md#L87)
 - [theorem L144](../../notes/reinforcement-learning/multi-armed-bandits/index.md#L144)
@@ -240,6 +262,8 @@ Editorial checks — none triggered
 
 Editorial checks — none triggered
 
+Main sections 4 · Labeled worked examples 1 · Exercises 5.
+
 - [proof L103](../../notes/reinforcement-learning/exploration-and-regret/index.md#L103)
 - [proposition L124](../../notes/reinforcement-learning/exploration-and-regret/index.md#L124)
 - [proof L137](../../notes/reinforcement-learning/exploration-and-regret/index.md#L137)
@@ -254,7 +278,9 @@ Editorial checks — none triggered
 
 ## [linear-mdps](../../notes/reinforcement-learning/linear-mdps/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 4.
 
 - [proposition L38](../../notes/reinforcement-learning/linear-mdps/index.md#L38)
 - [proof L42](../../notes/reinforcement-learning/linear-mdps/index.md#L42)
@@ -267,7 +293,9 @@ Editorial checks — none triggered
 
 ## [general-function-approximation](../../notes/reinforcement-learning/general-function-approximation/index.md) · chapter
 
-Editorial checks — review application or example in prose
+Editorial checks — review application or example in prose, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 4.
 
 - [lemma L38](../../notes/reinforcement-learning/general-function-approximation/index.md#L38)
 - [proof L42](../../notes/reinforcement-learning/general-function-approximation/index.md#L42)
@@ -281,6 +309,8 @@ Editorial checks — review application or example in prose
 ## [policy-gradient-theorem](../../notes/reinforcement-learning/policy-gradient-theorem/index.md) · chapter
 
 Editorial checks — none triggered
+
+Main sections 5 · Labeled worked examples 3 · Exercises 7.
 
 - [theorem L57](../../notes/reinforcement-learning/policy-gradient-theorem/index.md#L57)
 - [proof L69](../../notes/reinforcement-learning/policy-gradient-theorem/index.md#L69)
@@ -299,6 +329,8 @@ Editorial checks — none triggered
 
 Editorial checks — none triggered
 
+Main sections 5 · Labeled worked examples 1 · Exercises 8.
+
 - [proposition L77](../../notes/reinforcement-learning/actor-critic-methods/index.md#L77)
 - [proof L91](../../notes/reinforcement-learning/actor-critic-methods/index.md#L91)
 - [proposition L111](../../notes/reinforcement-learning/actor-critic-methods/index.md#L111)
@@ -314,7 +346,9 @@ Editorial checks — none triggered
 
 ## [policy-gradient-convergence](../../notes/reinforcement-learning/policy-gradient-convergence/index.md) · chapter
 
-Editorial checks — review application or example in prose
+Editorial checks — review application or example in prose, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 4.
 
 - [proposition L34](../../notes/reinforcement-learning/policy-gradient-convergence/index.md#L34)
 - [proof L38](../../notes/reinforcement-learning/policy-gradient-convergence/index.md#L38)
@@ -328,6 +362,8 @@ Editorial checks — review application or example in prose
 ## [trust-regions-and-ppo](../../notes/reinforcement-learning/trust-regions-and-ppo/index.md) · chapter
 
 Editorial checks — none triggered
+
+Main sections 5 · Labeled worked examples 1 · Exercises 9.
 
 - [theorem L44](../../notes/reinforcement-learning/trust-regions-and-ppo/index.md#L44)
 - [proof L54](../../notes/reinforcement-learning/trust-regions-and-ppo/index.md#L54)
@@ -348,7 +384,9 @@ Editorial checks — none triggered
 
 ## [deep-q-networks](../../notes/reinforcement-learning/deep-q-networks/index.md) · chapter
 
-Editorial checks — review application or example in prose
+Editorial checks — review application or example in prose, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 12.
 
 - [proposition L108](../../notes/reinforcement-learning/deep-q-networks/index.md#L108)
 - [proof L112](../../notes/reinforcement-learning/deep-q-networks/index.md#L112) — shortcut (“immediate”)
@@ -367,7 +405,9 @@ Editorial checks — review application or example in prose
 
 ## [imitation-learning](../../notes/reinforcement-learning/imitation-learning/index.md) · chapter
 
-Editorial checks — review application or example in prose
+Editorial checks — review application or example in prose, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 7.
 
 - [proposition L70](../../notes/reinforcement-learning/imitation-learning/index.md#L70)
 - [proof L74](../../notes/reinforcement-learning/imitation-learning/index.md#L74)
@@ -383,7 +423,9 @@ Editorial checks — review application or example in prose
 
 ## [rlhf](../../notes/reinforcement-learning/rlhf/index.md) · chapter
 
-Editorial checks — review application or example in prose
+Editorial checks — review application or example in prose, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 8.
 
 - [proposition L62](../../notes/reinforcement-learning/rlhf/index.md#L62)
 - [proof L66](../../notes/reinforcement-learning/rlhf/index.md#L66)
@@ -400,7 +442,9 @@ Editorial checks — review application or example in prose
 
 ## [monte-carlo-tree-search](../../notes/reinforcement-learning/monte-carlo-tree-search/index.md) · topic
 
-Editorial checks — review application or example in prose
+Editorial checks — review application or example in prose, review worked example
+
+Main sections 3 · Labeled worked examples 0 · Exercises 4.
 
 - [proposition L78](../../notes/reinforcement-learning/monte-carlo-tree-search/index.md#L78)
 - [proof L82](../../notes/reinforcement-learning/monte-carlo-tree-search/index.md#L82)
@@ -412,6 +456,8 @@ Editorial checks — review application or example in prose
 ## [partially-observable-problems](../../notes/reinforcement-learning/partially-observable-problems/index.md) · topic
 
 Editorial checks — none triggered
+
+Main sections 3 · Labeled worked examples 1 · Exercises 4.
 
 - [proof L58](../../notes/reinforcement-learning/partially-observable-problems/index.md#L58)
 - [theorem L93](../../notes/reinforcement-learning/partially-observable-problems/index.md#L93)
@@ -427,6 +473,8 @@ Editorial checks — none triggered
 
 Editorial checks — none triggered
 
+Main sections 4 · Labeled worked examples 1 · Exercises 4.
+
 - [proposition L54](../../notes/reinforcement-learning/linear-quadratic-control/index.md#L54)
 - [proof L71](../../notes/reinforcement-learning/linear-quadratic-control/index.md#L71)
 - [theorem L92](../../notes/reinforcement-learning/linear-quadratic-control/index.md#L92)
@@ -441,6 +489,8 @@ Editorial checks — none triggered
 
 Editorial checks — none triggered
 
+Main sections 4 · Labeled worked examples 1 · Exercises 4.
+
 - [proof L55](../../notes/reinforcement-learning/constrained-risk-sensitive-control/index.md#L55)
 - [proposition L93](../../notes/reinforcement-learning/constrained-risk-sensitive-control/index.md#L93)
 - [proof L109](../../notes/reinforcement-learning/constrained-risk-sensitive-control/index.md#L109)
@@ -453,6 +503,8 @@ Editorial checks — none triggered
 ## [average-reward-ergodic-control](../../notes/reinforcement-learning/average-reward-ergodic-control/index.md) · topic
 
 Editorial checks — none triggered
+
+Main sections 4 · Labeled worked examples 1 · Exercises 4.
 
 - [theorem L44](../../notes/reinforcement-learning/average-reward-ergodic-control/index.md#L44)
 - [proof L60](../../notes/reinforcement-learning/average-reward-ergodic-control/index.md#L60) — exchange (“passage to the limit”)
@@ -468,6 +520,8 @@ Editorial checks — none triggered
 
 Editorial checks — none triggered
 
+Main sections 3 · Labeled worked examples 1 · Exercises 4.
+
 - [theorem L47](../../notes/reinforcement-learning/stochastic-games-multi-agent-learning/index.md#L47)
 - [proof L55](../../notes/reinforcement-learning/stochastic-games-multi-agent-learning/index.md#L55)
 - [proof L111](../../notes/reinforcement-learning/stochastic-games-multi-agent-learning/index.md#L111)
@@ -478,7 +532,9 @@ Editorial checks — none triggered
 
 ## [concentration-inequalities](../../notes/reinforcement-learning/concentration-inequalities/index.md) · appendix
 
-Editorial checks — review application or example in prose
+Editorial checks — review application or example in prose, review worked example
+
+Main sections 3 · Labeled worked examples 0 · Exercises 2.
 
 - [lemma L34](../../notes/reinforcement-learning/concentration-inequalities/index.md#L34)
 - [proof L38](../../notes/reinforcement-learning/concentration-inequalities/index.md#L38)
@@ -493,7 +549,9 @@ Editorial checks — review application or example in prose
 
 ## [stochastic-approximation](../../notes/reinforcement-learning/stochastic-approximation/index.md) · appendix
 
-Editorial checks — review application or example in prose
+Editorial checks — review application or example in prose, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 4.
 
 - [theorem L74](../../notes/reinforcement-learning/stochastic-approximation/index.md#L74)
 - [proof L92](../../notes/reinforcement-learning/stochastic-approximation/index.md#L92) — exchange (“monotone convergence”)
@@ -504,7 +562,9 @@ Editorial checks — review application or example in prose
 
 ## [convex-optimization-and-duality](../../notes/reinforcement-learning/convex-optimization-and-duality/index.md) · appendix
 
-Editorial checks — review application or example in prose
+Editorial checks — review application or example in prose, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 2.
 
 - [proposition L34](../../notes/reinforcement-learning/convex-optimization-and-duality/index.md#L34)
 - [proof L38](../../notes/reinforcement-learning/convex-optimization-and-duality/index.md#L38)
@@ -515,7 +575,9 @@ Editorial checks — review application or example in prose
 
 ## [information-theoretic-lower-bounds](../../notes/reinforcement-learning/information-theoretic-lower-bounds/index.md) · appendix
 
-Editorial checks — review application or example in prose
+Editorial checks — review application or example in prose, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 2.
 
 - [theorem L36](../../notes/reinforcement-learning/information-theoretic-lower-bounds/index.md#L36)
 - [proof L40](../../notes/reinforcement-learning/information-theoretic-lower-bounds/index.md#L40)
@@ -525,7 +587,9 @@ Editorial checks — review application or example in prose
 
 ## [matrix-analysis-and-fixed-points](../../notes/reinforcement-learning/matrix-analysis-and-fixed-points/index.md) · appendix
 
-Editorial checks — review application or example in prose
+Editorial checks — review application or example in prose, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 3.
 
 - [theorem L32](../../notes/reinforcement-learning/matrix-analysis-and-fixed-points/index.md#L32)
 - [proof L40](../../notes/reinforcement-learning/matrix-analysis-and-fixed-points/index.md#L40)
@@ -544,7 +608,9 @@ No indexed argument or formal claim. Inspect prose, calculations and examples di
 
 ## [research-directions-and-reading](../../notes/reinforcement-learning/research-directions-and-reading/index.md) · reading
 
-Editorial checks — none triggered
+Editorial checks — section numbering
+
+Main sections 4 · Labeled worked examples 0 · Exercises 4 · First numbering check at offline-assumptions-and-guarantees (expected R.3.1).
 
 - [solution L119](../../notes/reinforcement-learning/research-directions-and-reading/index.md#L119) — compact
 - [solution L131](../../notes/reinforcement-learning/research-directions-and-reading/index.md#L131)

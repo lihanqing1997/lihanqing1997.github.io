@@ -1,4 +1,4 @@
-import {levels,levelFor,review,actions,maskCode} from "./proof-review.mjs";
+import {levels,levelFor,inspectLesson,review,actions,maskCode} from "./proof-review.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { auditNoteTemplate, auditNoteIndex, contents } from "./check-note-template.mjs";
@@ -61,11 +61,12 @@ for (const note of registrySlugs) {
     const missing = files.filter(slug => !all.includes(slug));
     for (const slug of missing) failures.push(note + "/" + slug + ": missing from contents");
     for (const slug of all) if (!files.includes(slug)) failures.push(note + "/" + slug + ": missing source");
-    if (levelFor(note)==="III" && !sequence.some(slug => ["research","reading"].includes(kindOf(slug))))
+    const outlook=sequence.find(slug=>["research","reading"].includes(kindOf(slug)));
+    if (levelFor(note)==="II" && (!outlook || outlook!==sequence.at(-1)))
         editorial.push({path:note + "/index.html",issues:["research outlook"]});
     const noteRecord = {
         note,
-        level: levelFor(note), pages: files.length,
+        level: levelFor(note), outlook:outlook||null, pages: files.length,
         characters: 0,
         proofBlocks: 0,
         exampleBlocks: 0,
@@ -125,6 +126,8 @@ for (const note of registrySlugs) {
             const headings = [...body.matchAll(/<h3[^>]*>(.*?)<\/h3>/gs)].map(m=>stripMarkup(m[1]));
             for (const h of headings) if (headings.filter(v=>v===h).length>1) issues.add("review repeated heading: "+h);
         }
+        const lesson=inspectLesson(body,chapter,note,kind);
+        for(const issue of lesson?.issues||[]) issues.add(issue);
         const argumentsFound=review(md);
         const visible=maskCode(md);
         for(const k of ["proof","solution","lemma","theorem","corollary","proposition"]) {
@@ -136,7 +139,7 @@ for (const note of registrySlugs) {
         }
         if(argumentsFound.some(a=>a.flags.includes("empty"))) hard("empty proof or solution");
         if (issues.size) editorial.push({path:relativePath, issues:[...issues]});
-        checks.push({path:relativePath,kind,arguments:argumentsFound,results:(body.match(/data-result-number=/g)||[]).length,exercises:(body.match(/class="note-exercise-label"/g)||[]).length});
+        checks.push({path:relativePath,kind,lesson,arguments:argumentsFound,results:(body.match(/data-result-number=/g)||[]).length,exercises:(body.match(/class="note-exercise-label"/g)||[]).length});
         if (previous !== expectedPrevious) {
             failures.push(`${relativePath}: previous page is ${previous ?? "missing"}, expected ${expectedPrevious ?? "none"}`);
         }

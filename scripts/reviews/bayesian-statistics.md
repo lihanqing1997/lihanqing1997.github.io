@@ -1,6 +1,6 @@
-# Bayesian statistics · Level III
+# Bayesian statistics · Standard II
 
-[Review index](../NOTES_REVIEW.md) · [Close reading](../NOTES_PROOF_REVIEW.md) · Outlook — Add or identify
+[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#bayesian-statistics) · Outlook — Identify or complete
 
 Each link opens the Markdown source at the argument or claim. Read the preceding assumptions. Unmarked entries still require review. A trace flag may reflect a shared proof or a reference elsewhere.
 
@@ -14,9 +14,13 @@ Each link opens the Markdown source at the argument or claim. Read the preceding
 - **prose** — Check the argument outside a dedicated proof or solution block.
 - **empty** — Supply the missing argument.
 
+Check motivation, prerequisites, proof strategy, all assumptions and implications, counterexamples, applications and exercise solutions. Trace core arguments to papers, test limitations and verify the subject outlook. Typical practice range 5–10. Counts are guidance only.
+
 ## [bayesian-models-priors-posteriors](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at bayesian-experiments-and-joint-laws (expected 1.1).
 
 - [proposition L27](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L27)
 - [proof L35](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L35)
@@ -35,7 +39,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [posterior-prediction-marginal-likelihood](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — assumption analysis, limitations, research connection
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at prior-predictive-and-posterior-predictive-laws (expected 2.1).
 
 - [proposition L28](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L28)
 - [proof L32](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L32)
@@ -55,7 +61,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [posterior-and-decision](../../notes/bayesian-statistics/posterior-and-decision/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at posterior-risk (expected 3.1).
 
 - [theorem L28](../../notes/bayesian-statistics/posterior-and-decision/index.md#L28)
 - [proof L32](../../notes/bayesian-statistics/posterior-and-decision/index.md#L32) — exchange (“Fubini”)
@@ -76,7 +84,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [conjugacy-hierarchical-models-and-computation](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — assumption analysis, limitations, research connection
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at conjugate-priors-in-exponential-families (expected 4.1).
 
 - [proposition L32](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L32)
 - [proof L39](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L39)
@@ -91,7 +101,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [prior-construction-jeffreys-weak-information](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — assumption analysis, research connection
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at jeffreys-prior-and-reparametrization (expected 5.1).
 
 - [proposition L28](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L28)
 - [proof L32](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L32)
@@ -108,7 +120,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [hierarchical-models-exchangeability](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at conditional-independence-and-partial-pooling (expected 6.1).
 
 - [proposition L30](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L30)
 - [proof L34](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L34)
@@ -125,7 +139,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [bayesian-regression-and-glms](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — assumption analysis, research connection
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at gaussian-linear-regression (expected 7.1).
 
 - [proof L28](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L28)
 - [proposition L41](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L41)
@@ -146,7 +162,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [robust-models-missing-data-data-collection](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at heavy-tailed-observation-models (expected 8.1).
 
 - [proposition L28](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L28)
 - [proof L32](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L32)
@@ -167,7 +185,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [posterior-predictive-checks-model-criticism](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at replicated-data (expected 9.1).
 
 - [proposition L39](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L39)
 - [proof L43](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L43)
@@ -180,7 +200,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [model-comparison-cross-validation-bayes-factors](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at bayes-factors-and-posterior-model-odds (expected 10.1).
 
 - [proof L32](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L32) — compact
 - [proposition L40](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L40)
@@ -197,7 +219,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [monte-carlo-integration-simulation-error](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at posterior-expectations-as-integrals (expected 11.1).
 
 - [theorem L28](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L28)
 - [proof L32](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L32) — compact
@@ -219,7 +243,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [markov-chain-monte-carlo](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at invariant-distributions (expected 12.1).
 
 - [proposition L28](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L28)
 - [proof L37](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L37) — compact
@@ -238,7 +264,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [hamiltonian-monte-carlo-diagnostics](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at hamiltonian-augmentation (expected 13.1).
 
 - [proposition L27](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L27)
 - [proof L31](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L31) — compact
@@ -253,7 +281,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [laplace-variational-posterior-approximations](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at laplace-approximation (expected 14.1).
 
 - [theorem L20](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L20)
 - [proof L29](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L29)
@@ -270,7 +300,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [variational-bayes-kl-projections](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Mean-field coordinate updates
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Mean-field coordinate updates, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at evidence-lower-bound (expected 15.1).
 
 - [proposition L27](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L27)
 - [proof L35](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L35)
@@ -291,7 +323,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [posterior-consistency-parametric-models](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at consistency-neighborhoods (expected 16.1).
 
 - [proposition L36](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L36)
 - [proof L45](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L45)
@@ -308,7 +342,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [local-asymptotic-normality-laplace-approximation](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at local-asymptotic-normality (expected 17.1).
 
 - [theorem L37](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L37)
 - [proof L44](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L44)
@@ -325,7 +361,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [bernstein-von-mises-theorem](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — assumption analysis, research connection
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at total-variation-formulation (expected 18.1).
 
 - [theorem L37](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L37)
 - [proof L41](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L41) — exchange (“dominated convergence”)
@@ -340,7 +378,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [credible-sets-frequentist-coverage](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at credibility-and-coverage (expected 19.1).
 
 - [theorem L35](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L35)
 - [proof L39](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L39)
@@ -357,7 +397,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [laplace-bvm-and-misspecification](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at pseudo-true-parameters (expected 20.1).
 
 - [proposition L29](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L29)
 - [proof L33](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L33) — exchange (“interchange”)
@@ -376,7 +418,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [bayesian-testing-model-selection-asymptotics](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at posterior-odds (expected 21.1).
 
 - [proof L30](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L30) — compact
 - [proposition L38](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L38)
@@ -396,7 +440,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [function-space-priors-random-series](../../notes/bayesian-statistics/function-space-priors-random-series/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at random-series-priors (expected 22.1).
 
 - [proposition L28](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L28)
 - [proof L32](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L32) — compact
@@ -416,7 +462,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [priors-on-probability-measures](../../notes/bayesian-statistics/priors-on-probability-measures/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — assumption analysis, limitations, research connection
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at random-probability-measures (expected 23.1).
 
 - [proposition L35](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L35)
 - [proof L39](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L39)
@@ -431,7 +479,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [dirichlet-processes-polya-urns](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at finite-dimensional-definition (expected 24.1).
 
 - [proposition L27](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L27)
 - [proof L31](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L31) — compact
@@ -453,7 +503,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [polya-trees-histograms-tail-free-priors](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Absolute continuity
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Absolute continuity, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at recursive-beta-splits (expected 25.1).
 
 - [proposition L28](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L28)
 - [proof L32](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L32) — compact
@@ -472,7 +524,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [gaussian-process-priors-rkhs-geometry](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Concentration function
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Concentration function, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at gaussian-processes (expected 26.1).
 
 - [proposition L24](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L24)
 - [proof L28](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L28)
@@ -491,7 +545,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [mixture-priors-density-estimation](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at kernel-mixtures (expected 27.1).
 
 - [proposition L27](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L27)
 - [proof L31](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L31) — compact
@@ -510,7 +566,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [consistency-and-contraction](../../notes/bayesian-statistics/consistency-and-contraction/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at kl-support-and-tests (expected 28.1).
 
 - [theorem L27](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L27)
 - [proof L31](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L31)
@@ -527,7 +585,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [testing-entropy-general-contraction-theorems](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at prior-mass-condition (expected 29.1).
 
 - [proposition L28](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L28)
 - [proof L32](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L32)
@@ -546,7 +606,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [contraction-rates-density-regression-white-noise](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at white-noise-sequence-model (expected 30.1).
 
 - [proposition L27](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L27)
 - [proof L31](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L31)
@@ -565,7 +627,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [adaptive-bayes-empirical-bayes-hierarchical-bayes](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at hierarchical-adaptation (expected 31.1).
 
 - [proposition L27](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L27)
 - [proof L31](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L31)
@@ -580,7 +644,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [semiparametric-nonparametric-bvm](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering check at functionals-and-influence-functions (expected 32.1).
 
 - [theorem L37](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L37)
 - [proof L45](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L45)
@@ -595,7 +661,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [sparse-structured-variational-bayesian-procedures](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at sparse-priors (expected 33.1).
 
 - [proposition L27](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L27)
 - [proof L31](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L31)
@@ -612,7 +680,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [sparse-priors-and-shrinkage](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at coordinate-sparsity (expected 34.1).
 
 - [proposition L26](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L26)
 - [proof L30](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L30)
@@ -632,7 +702,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [sparse-bvm-high-dimensional-posterior-normality](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Oracle posterior normality
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Oracle posterior normality, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at oracle-posterior-normality (expected 35.1).
 
 - [theorem L25](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L25)
 - [proof L29](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L29)
@@ -648,7 +720,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [sparse-bvm-literature-map](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at classical-to-sparse (expected 36.1).
 
 - [proposition L18](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L18) — trace
 - [proposition L32](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L32)
@@ -661,7 +735,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [bayesian-glms-high-dimensional-likelihoods](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at exponential-family-form (expected 37.1).
 
 - [proposition L26](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L26)
 - [proof L34](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L34)
@@ -679,7 +755,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [advanced-variational-inference](../../notes/bayesian-statistics/advanced-variational-inference/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — assumption analysis, research connection
+
+Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at variational-objective (expected 38.1).
 
 - [proposition L29](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L29)
 - [proof L36](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L36)
@@ -696,7 +774,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [importance-weighted-stein-flow-variational-inference](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at importance-weighted-bounds (expected 39.1).
 
 - [proposition L23](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L23)
 - [proof L27](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L27)
@@ -714,7 +794,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [entropic-variational-inference](../../notes/bayesian-statistics/entropic-variational-inference/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at entropic-regularization (expected 40.1).
 
 - [proposition L26](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L26)
 - [proof L30](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L30)
@@ -732,7 +814,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [bayesian-model-averaging](../../notes/bayesian-statistics/bayesian-model-averaging/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 13 · Labeled worked examples 0 · Exercises 0 · First numbering check at model-index (expected 41.1).
 
 - [proposition L29](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L29)
 - [proof L36](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L36) — compact
@@ -750,7 +834,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [dilution-priors-dpp-projection-predictive](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at redundancy-problem (expected 42.1).
 
 - [proposition L22](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L22)
 - [proof L26](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L26)
@@ -766,7 +852,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [posterior-compression-density-ratio-diagnostics](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — assumption analysis, research connection
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at compressed-posterior-summaries (expected 43.1).
 
 - [proposition L22](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L22)
 - [proof L29](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L29) — compact
@@ -784,7 +872,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [literature-map-current-research](../../notes/bayesian-statistics/literature-map-current-research/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at sparse-bayesian-inference (expected 44.1).
 
 - [proposition L37](../../notes/bayesian-statistics/literature-map-current-research/index.md#L37) — trace
 - [proposition L70](../../notes/bayesian-statistics/literature-map-current-research/index.md#L70) — trace

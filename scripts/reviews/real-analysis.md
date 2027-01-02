@@ -1,6 +1,6 @@
-# Real analysis · Level I
+# Real analysis · Standard I
 
-[Review index](../NOTES_REVIEW.md) · [Close reading](../NOTES_PROOF_REVIEW.md) · Outlook — Optional
+[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#real-analysis) · Outlook — Optional
 
 Each link opens the Markdown source at the argument or claim. Read the preceding assumptions. Unmarked entries still require review. A trace flag may reflect a shared proof or a reference elsewhere.
 
@@ -14,9 +14,13 @@ Each link opens the Markdown source at the argument or claim. Read the preceding
 - **prose** — Check the argument outside a dedicated proof or solution block.
 - **empty** — Supply the missing argument.
 
+Check motivation, prerequisites, proof strategy, all assumptions and implications, counterexamples, applications and exercise solutions. Preserve useful advanced arguments. Typical practice range 3–6. Counts are guidance only.
+
 ## [natural-numbers-integers-and-rationals](../../notes/real-analysis/natural-numbers-integers-and-rationals/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at induction-and-recursion-on-natural-numbers (expected 1.1).
 
 - [theorem L23](../../notes/real-analysis/natural-numbers-integers-and-rationals/index.md#L23)
 - [proof L27](../../notes/real-analysis/natural-numbers-integers-and-rationals/index.md#L27)
@@ -30,7 +34,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [ordered-fields-and-completeness](../../notes/real-analysis/ordered-fields-and-completeness/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at order-compatible-field-operations (expected 2.1).
 
 - [proposition L24](../../notes/real-analysis/ordered-fields-and-completeness/index.md#L24)
 - [proof L28](../../notes/real-analysis/ordered-fields-and-completeness/index.md#L28)
@@ -45,7 +51,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [dedekind-cuts-and-real-line](../../notes/real-analysis/dedekind-cuts-and-real-line/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at cuts-as-left-halves-of-rational-order (expected 3.1).
 
 - [proposition L36](../../notes/real-analysis/dedekind-cuts-and-real-line/index.md#L36)
 - [proof L40](../../notes/real-analysis/dedekind-cuts-and-real-line/index.md#L40)
@@ -56,7 +64,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [cauchy-completion-of-rationals](../../notes/real-analysis/cauchy-completion-of-rationals/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at cauchy-sequences-and-null-sequences (expected 4.1).
 
 - [lemma L24](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L24)
 - [proof L28](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L28)
@@ -71,7 +81,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [completeness-principles](../../notes/real-analysis/completeness-principles/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at monotone-convergence-on-the-line (expected 5.1).
 
 - [theorem L20](../../notes/real-analysis/completeness-principles/index.md#L20)
 - [proof L24](../../notes/real-analysis/completeness-principles/index.md#L24)
@@ -86,7 +98,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [sequences-and-subsequences](../../notes/real-analysis/sequences-and-subsequences/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at epsilon-definition-of-convergence (expected 6.1).
 
 - [proposition L24](../../notes/real-analysis/sequences-and-subsequences/index.md#L24)
 - [proof L28](../../notes/real-analysis/sequences-and-subsequences/index.md#L28)
@@ -107,7 +121,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [series-and-absolute-convergence](../../notes/real-analysis/series-and-absolute-convergence/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at partial-sums-and-the-cauchy-criterion (expected 7.1).
 
 - [theorem L24](../../notes/real-analysis/series-and-absolute-convergence/index.md#L24)
 - [proof L28](../../notes/real-analysis/series-and-absolute-convergence/index.md#L28) — compact
@@ -132,7 +148,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [metric-spaces-and-compactness](../../notes/real-analysis/metric-spaces-and-compactness/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at metric-topology (expected 8.1).
 
 - [proposition L24](../../notes/real-analysis/metric-spaces-and-compactness/index.md#L24)
 - [proof L28](../../notes/real-analysis/metric-spaces-and-compactness/index.md#L28)
@@ -151,7 +169,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [complete-metric-spaces-and-baire-category](../../notes/real-analysis/complete-metric-spaces-and-baire-category/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at completion-of-a-metric-space (expected 9.1).
 
 - [theorem L20](../../notes/real-analysis/complete-metric-spaces-and-baire-category/index.md#L20)
 - [proof L24](../../notes/real-analysis/complete-metric-spaces-and-baire-category/index.md#L24)
@@ -164,7 +184,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [connectedness-and-components](../../notes/real-analysis/connectedness-and-components/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at separations-and-connected-spaces (expected 10.1).
 
 - [proposition L24](../../notes/real-analysis/connectedness-and-components/index.md#L24)
 - [proof L28](../../notes/real-analysis/connectedness-and-components/index.md#L28)
@@ -181,7 +203,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [continuity-and-uniform-continuity](../../notes/real-analysis/continuity-and-uniform-continuity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at pointwise-continuity-and-sequences (expected 11.1).
 
 - [theorem L24](../../notes/real-analysis/continuity-and-uniform-continuity/index.md#L24)
 - [proof L28](../../notes/real-analysis/continuity-and-uniform-continuity/index.md#L28)
@@ -198,7 +222,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [semicontinuity-and-extreme-values](../../notes/real-analysis/semicontinuity-and-extreme-values/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at lower-and-upper-semicontinuity (expected 12.1).
 
 - [proposition L28](../../notes/real-analysis/semicontinuity-and-extreme-values/index.md#L28)
 - [proof L40](../../notes/real-analysis/semicontinuity-and-extreme-values/index.md#L40) — shortcut (“immediate”)
@@ -213,7 +239,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [sequences-of-functions](../../notes/real-analysis/sequences-of-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at pointwise-and-uniform-convergence (expected 13.1).
 
 - [proposition L37](../../notes/real-analysis/sequences-of-functions/index.md#L37)
 - [proof L41](../../notes/real-analysis/sequences-of-functions/index.md#L41) — shortcut (“immediately”)
@@ -232,7 +260,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [equicontinuity-and-arzela-ascoli](../../notes/real-analysis/equicontinuity-and-arzela-ascoli/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at equicontinuity (expected 14.1).
 
 - [lemma L35](../../notes/real-analysis/equicontinuity-and-arzela-ascoli/index.md#L35)
 - [proof L39](../../notes/real-analysis/equicontinuity-and-arzela-ascoli/index.md#L39)
@@ -243,7 +273,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [differentiability-and-taylor-expansion](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at derivative-as-best-linear-approximation (expected 15.1).
 
 - [proposition L31](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L31)
 - [proof L35](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L35)
@@ -259,7 +291,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [mean-value-theorems](../../notes/real-analysis/mean-value-theorems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at rolles-theorem (expected 16.1).
 
 - [theorem L20](../../notes/real-analysis/mean-value-theorems/index.md#L20)
 - [proof L24](../../notes/real-analysis/mean-value-theorems/index.md#L24)
@@ -282,7 +316,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [convex-functions-and-monotone-functions](../../notes/real-analysis/convex-functions-and-monotone-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at convexity-by-chords (expected 17.1).
 
 - [proposition L24](../../notes/real-analysis/convex-functions-and-monotone-functions/index.md#L24)
 - [proof L31](../../notes/real-analysis/convex-functions-and-monotone-functions/index.md#L31)
@@ -301,7 +337,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [riemann-integration](../../notes/real-analysis/riemann-integration/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at upper-and-lower-darboux-sums (expected 18.1).
 
 - [lemma L24](../../notes/real-analysis/riemann-integration/index.md#L24)
 - [proof L32](../../notes/real-analysis/riemann-integration/index.md#L32)
@@ -320,7 +358,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [riemann-stieltjes-integration](../../notes/real-analysis/riemann-stieltjes-integration/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at stieltjes-sums (expected 19.1).
 
 - [theorem L40](../../notes/real-analysis/riemann-stieltjes-integration/index.md#L40)
 - [proof L44](../../notes/real-analysis/riemann-stieltjes-integration/index.md#L44)
@@ -331,7 +371,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [absolute-continuity-and-bounded-variation](../../notes/real-analysis/absolute-continuity-and-bounded-variation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at total-variation (expected 20.1).
 
 - [proposition L24](../../notes/real-analysis/absolute-continuity-and-bounded-variation/index.md#L24)
 - [proof L28](../../notes/real-analysis/absolute-continuity-and-bounded-variation/index.md#L28)
@@ -346,7 +388,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [fundamental-theorem-of-calculus-and-change-of-variables](../../notes/real-analysis/fundamental-theorem-of-calculus-and-change-of-variables/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at integral-functions-are-absolutely-continuous (expected 21.1).
 
 - [theorem L20](../../notes/real-analysis/fundamental-theorem-of-calculus-and-change-of-variables/index.md#L20)
 - [proof L24](../../notes/real-analysis/fundamental-theorem-of-calculus-and-change-of-variables/index.md#L24)
@@ -363,7 +407,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [power-series-on-the-real-line](../../notes/real-analysis/power-series-on-the-real-line/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at radius-of-convergence (expected 22.1).
 
 - [theorem L20](../../notes/real-analysis/power-series-on-the-real-line/index.md#L20)
 - [proof L24](../../notes/real-analysis/power-series-on-the-real-line/index.md#L24)
@@ -379,7 +425,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [multivariable-differentiation](../../notes/real-analysis/multivariable-differentiation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at frchet-derivative (expected 23.1).
 
 - [proposition L29](../../notes/real-analysis/multivariable-differentiation/index.md#L29)
 - [proof L33](../../notes/real-analysis/multivariable-differentiation/index.md#L33)
@@ -400,7 +448,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [inverse-and-implicit-function-theorems](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at local-linear-invertibility (expected 24.1).
 
 - [lemma L24](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L24)
 - [proof L28](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L28)
@@ -414,7 +464,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [sigma-algebras-and-measures](../../notes/real-analysis/sigma-algebras-and-measures/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at sigma-algebras (expected 25.1).
 
 - [proposition L24](../../notes/real-analysis/sigma-algebras-and-measures/index.md#L24)
 - [proof L28](../../notes/real-analysis/sigma-algebras-and-measures/index.md#L28)
@@ -431,7 +483,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [outer-measures-and-lebesgue-measure](../../notes/real-analysis/outer-measures-and-lebesgue-measure/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at outer-measure (expected 26.1).
 
 - [proposition L24](../../notes/real-analysis/outer-measures-and-lebesgue-measure/index.md#L24)
 - [proof L32](../../notes/real-analysis/outer-measures-and-lebesgue-measure/index.md#L32)
@@ -448,7 +502,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [borel-and-radon-measures](../../notes/real-analysis/borel-and-radon-measures/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at borel-sigma-algebra (expected 27.1).
 
 - [proposition L24](../../notes/real-analysis/borel-and-radon-measures/index.md#L24)
 - [proof L28](../../notes/real-analysis/borel-and-radon-measures/index.md#L28)
@@ -460,7 +516,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [lebesgue-measurable-functions](../../notes/real-analysis/lebesgue-measurable-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at measurability-criteria (expected 28.1).
 
 - [theorem L20](../../notes/real-analysis/lebesgue-measurable-functions/index.md#L20)
 - [proof L24](../../notes/real-analysis/lebesgue-measurable-functions/index.md#L24)
@@ -481,7 +539,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [lebesgue-integral](../../notes/real-analysis/lebesgue-integral/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at simple-functions (expected 29.1).
 
 - [proposition L24](../../notes/real-analysis/lebesgue-integral/index.md#L24)
 - [proof L28](../../notes/real-analysis/lebesgue-integral/index.md#L28)
@@ -506,7 +566,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [convergence-theorems](../../notes/real-analysis/convergence-theorems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at monotone-convergence (expected 30.1).
 
 - [theorem L20](../../notes/real-analysis/convergence-theorems/index.md#L20)
 - [proof L24](../../notes/real-analysis/convergence-theorems/index.md#L24)
@@ -523,7 +585,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [product-measures-and-fubini-theorem](../../notes/real-analysis/product-measures-and-fubini-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at product-sigma-algebras (expected 31.1).
 
 - [proposition L24](../../notes/real-analysis/product-measures-and-fubini-theorem/index.md#L24)
 - [proof L28](../../notes/real-analysis/product-measures-and-fubini-theorem/index.md#L28)
@@ -536,7 +600,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [signed-measures-and-decompositions](../../notes/real-analysis/signed-measures-and-decompositions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at signed-measures (expected 32.1).
 
 - [theorem L32](../../notes/real-analysis/signed-measures-and-decompositions/index.md#L32)
 - [proof L36](../../notes/real-analysis/signed-measures-and-decompositions/index.md#L36) — shortcut (“similarly”)
@@ -548,7 +614,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [radon-nikodym-derivatives](../../notes/real-analysis/radon-nikodym-derivatives/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at absolute-continuity-of-measures (expected 33.1).
 
 - [proposition L24](../../notes/real-analysis/radon-nikodym-derivatives/index.md#L24)
 - [proof L28](../../notes/real-analysis/radon-nikodym-derivatives/index.md#L28)
@@ -565,7 +633,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [lebesgue-decomposition-and-singularity](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at mutual-singularity (expected 34.1).
 
 - [theorem L32](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L32)
 - [proof L36](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L36) — shortcut (“clearly”)
@@ -577,7 +647,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [distribution-functions-and-lebesgue-stieltjes-measures](../../notes/real-analysis/distribution-functions-and-lebesgue-stieltjes-measures/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at distribution-functions (expected 35.1).
 
 - [proposition L24](../../notes/real-analysis/distribution-functions-and-lebesgue-stieltjes-measures/index.md#L24)
 - [proof L28](../../notes/real-analysis/distribution-functions-and-lebesgue-stieltjes-measures/index.md#L28) — shortcut (“immediate”)
@@ -592,7 +664,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [lebesgue-differentiation-theorem](../../notes/real-analysis/lebesgue-differentiation-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at averages-over-balls (expected 36.1).
 
 - [theorem L27](../../notes/real-analysis/lebesgue-differentiation-theorem/index.md#L27)
 - [proof L31](../../notes/real-analysis/lebesgue-differentiation-theorem/index.md#L31)
@@ -607,7 +681,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [differentiation-of-measures-and-density-theorems](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at measure-ratios (expected 37.1).
 
 - [lemma L35](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L35)
 - [proof L42](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L42) — outline
@@ -620,7 +696,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [modes-of-convergence](../../notes/real-analysis/modes-of-convergence/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at almost-everywhere-and-in-measure (expected 38.1).
 
 - [theorem L24](../../notes/real-analysis/modes-of-convergence/index.md#L24)
 - [proof L28](../../notes/real-analysis/modes-of-convergence/index.md#L28)
@@ -635,7 +713,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [uniform-integrability-and-vitali-theorem](../../notes/real-analysis/uniform-integrability-and-vitali-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at uniform-integrability (expected 39.1).
 
 - [proposition L28](../../notes/real-analysis/uniform-integrability-and-vitali-theorem/index.md#L28)
 - [proof L41](../../notes/real-analysis/uniform-integrability-and-vitali-theorem/index.md#L41)
@@ -650,7 +730,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [lp-spaces](../../notes/real-analysis/lp-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at norms-and-equivalence-classes (expected 40.1).
 
 - [proposition L33](../../notes/real-analysis/lp-spaces/index.md#L33)
 - [proof L37](../../notes/real-analysis/lp-spaces/index.md#L37)
@@ -665,7 +747,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [inequalities-in-lp-spaces](../../notes/real-analysis/inequalities-in-lp-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at jensen-inequality (expected 41.1).
 
 - [theorem L20](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L20)
 - [proof L24](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L24)
@@ -683,7 +767,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [lp-duality-and-weak-convergence](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at continuous-functionals-from-lq (expected 42.1).
 
 - [proposition L20](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L20)
 - [proof L24](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L24) — shortcut (“immediate”)
@@ -703,7 +789,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [egorov-lusin-and-approximation-theorems](../../notes/real-analysis/egorov-lusin-and-approximation-theorems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at egorov-theorem (expected 43.1).
 
 - [theorem L20](../../notes/real-analysis/egorov-lusin-and-approximation-theorems/index.md#L20)
 - [proof L24](../../notes/real-analysis/egorov-lusin-and-approximation-theorems/index.md#L24)
@@ -716,7 +804,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [approximation-by-smooth-and-simple-functions](../../notes/real-analysis/approximation-by-smooth-and-simple-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at simple-functions-in-lp (expected 44.1).
 
 - [theorem L20](../../notes/real-analysis/approximation-by-smooth-and-simple-functions/index.md#L20)
 - [proof L24](../../notes/real-analysis/approximation-by-smooth-and-simple-functions/index.md#L24) — exchange (“Dominated convergence”)
@@ -731,7 +821,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [convolution-and-mollifiers](../../notes/real-analysis/convolution-and-mollifiers/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at convolution-definition (expected 45.1).
 
 - [proposition L27](../../notes/real-analysis/convolution-and-mollifiers/index.md#L27)
 - [proof L31](../../notes/real-analysis/convolution-and-mollifiers/index.md#L31)
@@ -750,7 +842,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [fourier-series-and-orthogonality](../../notes/real-analysis/fourier-series-and-orthogonality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at trigonometric-system (expected 46.1).
 
 - [proposition L24](../../notes/real-analysis/fourier-series-and-orthogonality/index.md#L24)
 - [proof L28](../../notes/real-analysis/fourier-series-and-orthogonality/index.md#L28) — compact
@@ -765,7 +859,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [fourier-transform-on-euclidean-space](../../notes/real-analysis/fourier-transform-on-euclidean-space/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at fourier-transform-on-l1 (expected 47.1).
 
 - [proposition L24](../../notes/real-analysis/fourier-transform-on-euclidean-space/index.md#L24)
 - [proof L28](../../notes/real-analysis/fourier-transform-on-euclidean-space/index.md#L28) — shortcut (“immediate”), exchange (“Dominated convergence”)
@@ -783,7 +879,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [weak-convergence-of-measures](../../notes/real-analysis/weak-convergence-of-measures/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at bounded-continuous-test-functions (expected 48.1).
 
 - [theorem L36](../../notes/real-analysis/weak-convergence-of-measures/index.md#L36)
 - [proof L50](../../notes/real-analysis/weak-convergence-of-measures/index.md#L50)
@@ -797,7 +895,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [tightness-and-prokhorov-theorem](../../notes/real-analysis/tightness-and-prokhorov-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at tight-families (expected 49.1).
 
 - [proposition L24](../../notes/real-analysis/tightness-and-prokhorov-theorem/index.md#L24)
 - [proof L28](../../notes/real-analysis/tightness-and-prokhorov-theorem/index.md#L28)
@@ -810,7 +910,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [parameter-dependent-integrals](../../notes/real-analysis/parameter-dependent-integrals/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at continuity-under-the-integral-sign (expected 50.1).
 
 - [theorem L19](../../notes/real-analysis/parameter-dependent-integrals/index.md#L19)
 - [proof L23](../../notes/real-analysis/parameter-dependent-integrals/index.md#L23) — exchange (“Dominated convergence”)

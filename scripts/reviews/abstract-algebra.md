@@ -1,6 +1,6 @@
-# Abstract algebra · Level I
+# Abstract algebra · Standard I
 
-[Review index](../NOTES_REVIEW.md) · [Close reading](../NOTES_PROOF_REVIEW.md) · Outlook — Optional
+[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#abstract-algebra) · Outlook — Optional
 
 Each link opens the Markdown source at the argument or claim. Read the preceding assumptions. Unmarked entries still require review. A trace flag may reflect a shared proof or a reference elsewhere.
 
@@ -14,9 +14,13 @@ Each link opens the Markdown source at the argument or claim. Read the preceding
 - **prose** — Check the argument outside a dedicated proof or solution block.
 - **empty** — Supply the missing argument.
 
+Check motivation, prerequisites, proof strategy, all assumptions and implications, counterexamples, applications and exercise solutions. Preserve useful advanced arguments. Typical practice range 3–6. Counts are guidance only.
+
 ## [groups-subgroups-and-homomorphisms](../../notes/abstract-algebra/groups-subgroups-and-homomorphisms/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at group-axioms-and-first-examples (expected 1.1).
 
 - [proof L35](../../notes/abstract-algebra/groups-subgroups-and-homomorphisms/index.md#L35)
 - [proposition L49](../../notes/abstract-algebra/groups-subgroups-and-homomorphisms/index.md#L49)
@@ -27,7 +31,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [cosets-and-quotient-groups](../../notes/abstract-algebra/cosets-and-quotient-groups/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at left-and-right-cosets (expected 2.1).
 
 - [proposition L26](../../notes/abstract-algebra/cosets-and-quotient-groups/index.md#L26)
 - [proof L30](../../notes/abstract-algebra/cosets-and-quotient-groups/index.md#L30)
@@ -38,7 +44,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [isomorphism-theorems](../../notes/abstract-algebra/isomorphism-theorems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-first-isomorphism-theorem (expected 3.1).
 
 - [theorem L18](../../notes/abstract-algebra/isomorphism-theorems/index.md#L18)
 - [proof L26](../../notes/abstract-algebra/isomorphism-theorems/index.md#L26)
@@ -50,7 +58,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [group-actions-and-orbit-stabilizer](../../notes/abstract-algebra/group-actions-and-orbit-stabilizer/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at actions-as-homomorphisms-into-symmetric-groups (expected 4.1).
 
 - [proposition L37](../../notes/abstract-algebra/group-actions-and-orbit-stabilizer/index.md#L37)
 - [proof L41](../../notes/abstract-algebra/group-actions-and-orbit-stabilizer/index.md#L41)
@@ -63,7 +73,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [sylow-theory](../../notes/abstract-algebra/sylow-theory/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at p-groups-and-sylow-subgroups (expected 5.1).
 
 - [lemma L22](../../notes/abstract-algebra/sylow-theory/index.md#L22)
 - [proof L26](../../notes/abstract-algebra/sylow-theory/index.md#L26)
@@ -75,7 +87,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [rings-ideals-and-quotient-rings](../../notes/abstract-algebra/rings-ideals-and-quotient-rings/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at rings-and-ring-homomorphisms (expected 6.1).
 
 - [proposition L32](../../notes/abstract-algebra/rings-ideals-and-quotient-rings/index.md#L32)
 - [proof L36](../../notes/abstract-algebra/rings-ideals-and-quotient-rings/index.md#L36) — shortcut (“similarly”)
@@ -85,7 +99,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [prime-and-maximal-ideals](../../notes/abstract-algebra/prime-and-maximal-ideals/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at integral-domains-and-fields-through-quotients (expected 7.1).
 
 - [proposition L32](../../notes/abstract-algebra/prime-and-maximal-ideals/index.md#L32)
 - [proof L36](../../notes/abstract-algebra/prime-and-maximal-ideals/index.md#L36)
@@ -97,7 +113,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [euclidean-domains-pids-and-ufds](../../notes/abstract-algebra/euclidean-domains-pids-and-ufds/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at divisibility-units-and-associates (expected 8.1).
 
 - [proposition L26](../../notes/abstract-algebra/euclidean-domains-pids-and-ufds/index.md#L26) — trace
 - [theorem L46](../../notes/abstract-algebra/euclidean-domains-pids-and-ufds/index.md#L46)
@@ -108,7 +126,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [modules-and-exact-sequences](../../notes/abstract-algebra/modules-and-exact-sequences/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at modules-and-module-homomorphisms (expected 9.1).
 
 - [proposition L32](../../notes/abstract-algebra/modules-and-exact-sequences/index.md#L32)
 - [proof L36](../../notes/abstract-algebra/modules-and-exact-sequences/index.md#L36) — compact
@@ -118,7 +138,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [structure-theorem-over-a-pid](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Smith normal form
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Smith normal form, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at finitely-generated-modules-over-a-pid (expected 10.1).
 
 - [theorem L18](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L18) — trace
 - [theorem L32](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L32)
@@ -131,7 +153,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [field-extensions](../../notes/abstract-algebra/field-extensions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at extensions-and-degrees (expected 11.1).
 
 - [proposition L32](../../notes/abstract-algebra/field-extensions/index.md#L32)
 - [proof L36](../../notes/abstract-algebra/field-extensions/index.md#L36)
@@ -143,7 +167,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [splitting-fields-and-normality](../../notes/abstract-algebra/splitting-fields-and-normality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at splitting-fields (expected 12.1).
 
 - [theorem L22](../../notes/abstract-algebra/splitting-fields-and-normality/index.md#L22)
 - [proof L26](../../notes/abstract-algebra/splitting-fields-and-normality/index.md#L26)
@@ -153,7 +179,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [separable-extensions](../../notes/abstract-algebra/separable-extensions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at separable-elements-and-extensions (expected 13.1).
 
 - [theorem L28](../../notes/abstract-algebra/separable-extensions/index.md#L28)
 - [proof L32](../../notes/abstract-algebra/separable-extensions/index.md#L32)
@@ -167,7 +195,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [galois-groups-and-the-fundamental-theorem](../../notes/abstract-algebra/galois-groups-and-the-fundamental-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at automorphisms-fixing-the-base-field (expected 14.1).
 
 - [proposition L38](../../notes/abstract-algebra/galois-groups-and-the-fundamental-theorem/index.md#L38) — trace
 - [theorem L44](../../notes/abstract-algebra/galois-groups-and-the-fundamental-theorem/index.md#L44) — trace
@@ -181,7 +211,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [finite-fields](../../notes/abstract-algebra/finite-fields/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Existence and uniqueness
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Existence and uniqueness, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at existence-and-uniqueness (expected 15.1).
 
 - [theorem L18](../../notes/abstract-algebra/finite-fields/index.md#L18)
 - [proof L22](../../notes/abstract-algebra/finite-fields/index.md#L22)
@@ -198,7 +230,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [solvable-groups-and-radicals](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at commutators-and-derived-series (expected 16.1).
 
 - [proposition L27](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L27) — trace
 - [proposition L43](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L43)
@@ -213,7 +247,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [group-representations](../../notes/abstract-algebra/group-representations/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at linear-representations (expected 17.1).
 
 - [proposition L42](../../notes/abstract-algebra/group-representations/index.md#L42)
 - [proof L46](../../notes/abstract-algebra/group-representations/index.md#L46)
@@ -227,7 +263,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [characters-and-orthogonality](../../notes/abstract-algebra/characters-and-orthogonality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at characters-and-class-functions (expected 18.1).
 
 - [proposition L26](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L26)
 - [proof L30](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L30) — compact
@@ -240,7 +278,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [categories-functors-and-universal-properties](../../notes/abstract-algebra/categories-functors-and-universal-properties/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at categories (expected 19.1).
 
 - [proposition L32](../../notes/abstract-algebra/categories-functors-and-universal-properties/index.md#L32)
 - [proof L36](../../notes/abstract-algebra/categories-functors-and-universal-properties/index.md#L36)
@@ -250,7 +290,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [noetherian-and-artinian-conditions](../../notes/abstract-algebra/noetherian-and-artinian-conditions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at ascending-and-descending-chain-conditions (expected 20.1).
 
 - [theorem L27](../../notes/abstract-algebra/noetherian-and-artinian-conditions/index.md#L27)
 - [proof L31](../../notes/abstract-algebra/noetherian-and-artinian-conditions/index.md#L31)

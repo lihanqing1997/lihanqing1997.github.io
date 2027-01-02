@@ -22,6 +22,8 @@ Some arguments depend on results from the literature. For example, Chapter 21 im
 
 ## Original audit
 
+The remainder of this document preserves historical counts and priorities. For the two current standards, consult the [new audit](NOTES_AUDIT.md) and [live inventory](NOTES_REVIEW.md).
+
 ## First priority — corrections with direct evidence
 
 ### Empirical processes

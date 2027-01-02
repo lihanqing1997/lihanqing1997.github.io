@@ -1,6 +1,6 @@
-# Empirical processes · Level II
+# Empirical processes · Standard I
 
-[Review index](../NOTES_REVIEW.md) · [Close reading](../NOTES_PROOF_REVIEW.md) · Outlook — Optional
+[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#empirical-processes) · Outlook — Optional
 
 Each link opens the Markdown source at the argument or claim. Read the preceding assumptions. Unmarked entries still require review. A trace flag may reflect a shared proof or a reference elsewhere.
 
@@ -14,9 +14,13 @@ Each link opens the Markdown source at the argument or claim. Read the preceding
 - **prose** — Check the argument outside a dedicated proof or solution block.
 - **empty** — Supply the missing argument.
 
+Check motivation, prerequisites, proof strategy, all assumptions and implications, counterexamples, applications and exercise solutions. Preserve useful advanced arguments. Typical practice range 3–6. Counts are guidance only.
+
 ## [overview-and-roadmap](../../notes/empirical-processes/overview-and-roadmap/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links
+
+Main sections 6 · Labeled worked examples 1 · Exercises 2 · First numbering check at empirical-measures-and-indexed-fluctuations (expected 1.1).
 
 - [proof L86](../../notes/empirical-processes/overview-and-roadmap/index.md#L86) — scope, compact
 - [proposition L147](../../notes/empirical-processes/overview-and-roadmap/index.md#L147)
@@ -26,7 +30,9 @@ Editorial checks — none triggered
 
 ## [outer-probability-and-measurability](../../notes/empirical-processes/outer-probability-and-measurability/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at outer-measure-and-measurable-envelopes (expected 2.1).
 
 - [proposition L45](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L45)
 - [proof L60](../../notes/empirical-processes/outer-probability-and-measurability/index.md#L60)
@@ -39,7 +45,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [weak-convergence-in-metric-spaces](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at weak-convergence-with-outer-expectations (expected 3.1).
 
 - [theorem L30](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L30)
 - [proof L45](../../notes/empirical-processes/weak-convergence-in-metric-spaces/index.md#L45) — exchange (“dominated convergence”)
@@ -52,7 +60,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [bounded-function-spaces](../../notes/empirical-processes/bounded-function-spaces/index.md) · chapter
 
-Editorial checks — none triggered
+Editorial checks — section numbering, collapsible contents, quick links, review worked example
+
+Main sections 7 · Labeled worked examples 0 · Exercises 2 · First numbering check at the-banach-space-ellinftyt (expected 4.1).
 
 - [proposition L30](../../notes/empirical-processes/bounded-function-spaces/index.md#L30)
 - [proof L34](../../notes/empirical-processes/bounded-function-spaces/index.md#L34)
@@ -71,7 +81,9 @@ Editorial checks — none triggered
 
 ## [empirical-measures-and-processes](../../notes/empirical-processes/empirical-measures-and-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at random-signed-functionals (expected 5.1).
 
 - [proposition L38](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L38)
 - [proof L50](../../notes/empirical-processes/empirical-measures-and-processes/index.md#L50)
@@ -86,7 +98,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [empirical-distribution-functions](../../notes/empirical-processes/empirical-distribution-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at distribution-functions-and-their-empirical-versions (expected 6.1).
 
 - [proposition L31](../../notes/empirical-processes/empirical-distribution-functions/index.md#L31)
 - [proof L42](../../notes/empirical-processes/empirical-distribution-functions/index.md#L42)
@@ -104,7 +118,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [empirical-measures-and-gc](../../notes/empirical-processes/empirical-measures-and-gc/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at uniform-laws-and-a-counterexample (expected 7.1).
 
 - [lemma L56](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L56)
 - [proof L72](../../notes/empirical-processes/empirical-measures-and-gc/index.md#L72) — shortcut (“similarly”)
@@ -119,7 +135,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [donsker-and-gaussian-limits](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-p-brownian-bridge (expected 8.1).
 
 - [proposition L55](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L55)
 - [proof L64](../../notes/empirical-processes/donsker-and-gaussian-limits/index.md#L64)
@@ -134,7 +152,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [stochastic-equicontinuity-and-applications](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at moduli-of-continuity (expected 9.1).
 
 - [theorem L40](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L40)
 - [proof L48](../../notes/empirical-processes/stochastic-equicontinuity-and-applications/index.md#L48)
@@ -149,7 +169,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [covering-and-bracketing-numbers](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at coverings-packings-and-total-boundedness (expected 10.1).
 
 - [proposition L27](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L27)
 - [proof L35](../../notes/empirical-processes/covering-and-bracketing-numbers/index.md#L35)
@@ -161,7 +183,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [symmetrization-and-rademacher-processes](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at ghost-samples-and-random-signs (expected 11.1).
 
 - [theorem L30](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L30)
 - [proof L43](../../notes/empirical-processes/symmetrization-and-rademacher-processes/index.md#L43)
@@ -175,7 +199,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [vc-classes](../../notes/empirical-processes/vc-classes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at traces-and-shattering (expected 12.1).
 
 - [theorem L37](../../notes/empirical-processes/vc-classes/index.md#L37)
 - [proof L49](../../notes/empirical-processes/vc-classes/index.md#L49)
@@ -187,7 +213,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [entropy-of-smooth-classes](../../notes/empirical-processes/entropy-of-smooth-classes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at parametric-lipschitz-families (expected 13.1).
 
 - [proposition L18](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L18)
 - [proof L34](../../notes/empirical-processes/entropy-of-smooth-classes/index.md#L34)
@@ -199,7 +227,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [chaining-and-gaussian-comparison](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at sub-gaussian-processes (expected 14.1).
 
 - [theorem L35](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L35)
 - [proof L46](../../notes/empirical-processes/chaining-and-gaussian-comparison/index.md#L46)
@@ -212,7 +242,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [entropy-and-maximal-inequalities](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at uniform-entropy-inequality (expected 15.1).
 
 - [theorem L30](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L30)
 - [proof L39](../../notes/empirical-processes/entropy-and-maximal-inequalities/index.md#L39)
@@ -225,7 +257,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [concentration-inequalities](../../notes/empirical-processes/concentration-inequalities/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at fixed-functions (expected 16.1).
 
 - [theorem L18](../../notes/empirical-processes/concentration-inequalities/index.md#L18)
 - [proof L28](../../notes/empirical-processes/concentration-inequalities/index.md#L28)
@@ -238,7 +272,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [changing-classes](../../notes/empirical-processes/changing-classes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at triangular-empirical-processes (expected 17.1).
 
 - [theorem L42](../../notes/empirical-processes/changing-classes/index.md#L42)
 - [proof L64](../../notes/empirical-processes/changing-classes/index.md#L64)
@@ -251,7 +287,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [multiplier-empirical-processes](../../notes/empirical-processes/multiplier-empirical-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at centered-multiplier-processes (expected 18.1).
 
 - [theorem L52](../../notes/empirical-processes/multiplier-empirical-processes/index.md#L52)
 - [proof L65](../../notes/empirical-processes/multiplier-empirical-processes/index.md#L65) — outline
@@ -260,7 +298,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [bootstrap-empirical-processes](../../notes/empirical-processes/bootstrap-empirical-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at multinomial-representation (expected 19.1).
 
 - [proposition L42](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L42)
 - [proof L51](../../notes/empirical-processes/bootstrap-empirical-processes/index.md#L51)
@@ -272,7 +312,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [sequential-empirical-processes](../../notes/empirical-processes/sequential-empirical-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-kiefermüller-process (expected 20.1).
 
 - [theorem L36](../../notes/empirical-processes/sequential-empirical-processes/index.md#L36)
 - [proof L44](../../notes/empirical-processes/sequential-empirical-processes/index.md#L44) — outline
@@ -283,7 +325,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [two-sample-and-permutation-processes](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-two-sample-empirical-process (expected 21.1).
 
 - [theorem L35](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L35)
 - [proof L52](../../notes/empirical-processes/two-sample-and-permutation-processes/index.md#L52)
@@ -294,7 +338,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [goodness-of-fit-statistics](../../notes/empirical-processes/goodness-of-fit-statistics/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at a-fully-specified-continuous-null (expected 22.1).
 
 - [theorem L44](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L44)
 - [proof L53](../../notes/empirical-processes/goodness-of-fit-statistics/index.md#L53)
@@ -310,7 +356,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [functional-delta-method](../../notes/empirical-processes/functional-delta-method/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at hadamard-differentiability (expected 23.1).
 
 - [theorem L37](../../notes/empirical-processes/functional-delta-method/index.md#L37)
 - [proof L56](../../notes/empirical-processes/functional-delta-method/index.md#L56)
@@ -321,7 +369,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [z-estimators](../../notes/empirical-processes/z-estimators/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at approximate-roots (expected 24.1).
 
 - [theorem L40](../../notes/empirical-processes/z-estimators/index.md#L40)
 - [proof L50](../../notes/empirical-processes/z-estimators/index.md#L50)
@@ -331,7 +381,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [m-estimators-consistency](../../notes/empirical-processes/m-estimators-consistency/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at exact-and-approximate-maximizers (expected 25.1).
 
 - [theorem L36](../../notes/empirical-processes/m-estimators-consistency/index.md#L36)
 - [proof L46](../../notes/empirical-processes/m-estimators-consistency/index.md#L46)
@@ -342,7 +394,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [rates-of-m-estimators](../../notes/empirical-processes/rates-of-m-estimators/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at curvature-and-the-local-modulus (expected 26.1).
 
 - [theorem L34](../../notes/empirical-processes/rates-of-m-estimators/index.md#L34)
 - [proof L48](../../notes/empirical-processes/rates-of-m-estimators/index.md#L48)
@@ -351,7 +405,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [sieve-and-penalized-estimators](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at sieve-estimators (expected 27.1).
 
 - [proposition L32](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L32) — trace
 - [theorem L47](../../notes/empirical-processes/sieve-and-penalized-estimators/index.md#L47)
@@ -362,7 +418,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [semiparametric-and-random-empirical-processes](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at an-asymptotically-linear-target (expected 28.1).
 
 - [theorem L46](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L46)
 - [proof L59](../../notes/empirical-processes/semiparametric-and-random-empirical-processes/index.md#L59)

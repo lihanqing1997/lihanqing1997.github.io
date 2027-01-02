@@ -12,21 +12,23 @@ Attribute historical claims and distinguish modern notation from historical
 terminology. Keep the navigation, accuracy and readability checks. Formal
 goals, numbered results, exercises and a research chapter are optional here.
 
-## Subject emphasis
+## Two internal editorial standards
 
-The [subject map](proof-review.mjs) assigns each technical subject exactly once.
-Choose the depth of coverage by the purpose of a chapter. Keep proof quality
-constant. State any special prerequisites or narrower scope at the start.
+The [subject map](proof-review.mjs) sets editorial expectations only. Preserve the four public categories, ordering, subject placements and navigation in the registry. Never display the internal assignments on a note. Apply the same accuracy, proof, accessibility and presentation requirements to both groups.
 
-| Level | Subjects | What to emphasize |
-|---|---|---|
-| I · Mathematical foundations | Linear Algebra, Abstract Algebra, Real Analysis, Complex Analysis, Functional Analysis, General Topology, Differential Geometry, Number Theory, Optimization, Optimal Transport, Numerical Analysis, Differential Equations, Information Theory, Information Geometry | Build a usable textbook sequence. Include concrete computations, counterexamples and links to later uses. Reliable textbook references suffice. |
-| II · Research foundations | Probability Theory, Empirical Processes, Statistical Inference, Statistical Decision Theory, Statistical Learning | Explain reusable proof techniques, assumption sensitivity and transfer to statistics or ML. Connect selectively to papers and research examples. |
-| III · Research subjects | Bayesian Statistics, Survival Analysis, Causal Inference, Reinforcement Learning, Transformers | Connect theory to methods, implementation or data when appropriate. Include a guided path through current papers, limitations, unresolved questions and feasible projects. |
+### I · Background knowledge (21)
 
-Research outlooks are optional for I and II. A foundational chapter inside III
-can teach one technique thoroughly. A research topic inside I can go further.
-Give examples, exercises and references appropriate to the stated objective.
+Linear Algebra, Abstract Algebra, Real Analysis, Complex Analysis, Functional Analysis, General Topology, Differential Geometry, Number Theory, Optimization, Optimal Transport, Numerical Analysis, Differential Equations, Information Theory, Information Geometry, Probability Theory, Empirical Processes, Statistical Decision Theory, Statistical Learning, Causal Inference, Reinforcement Learning and Transformers.
+
+Build a graduate textbook sequence. Motivate the question, link prerequisites, explain definitions intuitively, prove the central results, give worked applications, test the boundaries of assumptions and provide reliable textbook references. A typical chapter offers 3–6 independent exercises. Retain advanced material, particularly reusable techniques in Probability Theory, Empirical Processes and Statistical Decision Theory. Keep existing labs and research discussions where useful. Research outlooks are optional.
+
+### II · Research-related knowledge (3)
+
+Bayesian Statistics, Statistical Inference and Survival Analysis.
+
+Meet every shared requirement. Develop advanced results and reusable technical lemmas where needed. For central results explain which assumptions drive each step, what breaks if they fail, sharpness or limitations and the implications for a method or data analysis. Include alternative arguments when they teach a different technique. Guide the reader from foundational sources to relevant papers and distinguish theorem, empirical evidence and open problem. Require a subject-level research outlook or guided reading chapter. Use computational checks where appropriate. A typical chapter offers 5–10 exercises including derivations or research problems.
+
+Exercise ranges guide selection. Do not pad a short chapter or discard useful problems to meet a count. Review relevance, difficulty and independence directly. Labs, reading guides and project pages have separate roles. Promote a subject when original work in it justifies a change in emphasis.
 
 ## Proof review required at every level
 
@@ -95,6 +97,13 @@ complete Back/Last page/Next page navigation chain.
 
 1. Open with one short `note-learning-goal` paragraph labeled **Learning goal.**
    State a concrete capability. Link prerequisites where they first matter.
+   Follow it with quick links to the subject contents, exercises and sources
+   where applicable, and a collapsed **Sections** list linking every main
+   section in order. Use the template for the appropriate page role.
+   Give substantive headings sequential prefixes such as 3.1 and 3.1.1.
+   Use the local prefix for topics, appendices and reading guides (T1, A, R).
+   Keep stable IDs independent of numbers. Leave Exercises and Sources and
+   further reading unnumbered. Lab tasks can use their own sequence.
 2. Introduce the setting, assumptions, and notation. Expose central definitions
    in `math-statement definition` blocks; routine notation can remain in prose.
 3. Use mathematically named sections, with result, full proof, and explanatory
@@ -162,13 +171,13 @@ the linear sequence.
 
 ## Research outlook
 
-Each level III subject should end with a research outlook or guided reading
+Each Standard II subject must end with a research outlook or guided reading
 chapter. A guided reading chapter may organize its map around selected papers,
 with specific questions, projects, checks and sources. It must still identify
 what is proved, assumed, empirical or open.
 
 
-Use the same labeled learning goal, then **Research map**, **Research
+For a dedicated research page, use the same labeled learning goal and navigation, then **Research map**, **Research
 directions**, **Self-study projects**, and **Sources and further reading**, in
 that order. An additional section on interpreting research claims is fine.
 
@@ -199,6 +208,10 @@ question and solution, citation, and navigation target. Reordering sources and
 research sections is allowed when their content is retained. New wrappers,
 numbers, anchors, or hints must not silently change a mathematical claim.
 
+### Interpreting the audit
+
+The [current report](NOTES_REVIEW.md) covers the complete technical inventory. Review every page for motivation, prerequisite accuracy, notation, fully worked examples, counterexamples where useful and exercise quality. Inspect every argument using the common proof checklist. For II, also review the method, technical dependencies, limitations, comparative evidence, literature and research outlook. Keywords and formatting locate candidate passages only. Record the exact claim checked and any uncertainty in a dated or revision-specific review. Historical reports retain the criteria in force when written.
+
 ### Checks after every revision
 
 1. Build with `bundle exec jekyll build`. Run `node scripts/audit-note-quality.mjs`
@@ -217,4 +230,4 @@ numbers, anchors, or hints must not silently change a mathematical claim.
 
 The [review queue](NOTES_REVIEW.md) groups open work by subject. Regenerate it
 after building with `node scripts/note-review.mjs`. Use the JSON audit for
-the detailed checklist on any individual page. Run `node --test scripts/proof-review.test.mjs` after changing the scanner. See [mathematical findings](NOTES_PROOF_REVIEW.md) for the separate close reading. Refresh that report manually when the arguments change.
+the detailed checklist on any individual page. Run `node --test scripts/proof-review.test.mjs` after changing the scanner. See [mathematical findings](NOTES_AUDIT.md) for the separate close reading. Refresh that report manually when the arguments change.

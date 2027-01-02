@@ -1,6 +1,6 @@
-# Causal inference · Level III
+# Causal inference · Standard I
 
-[Review index](../NOTES_REVIEW.md) · [Close reading](../NOTES_PROOF_REVIEW.md) · Outlook — Add or identify
+[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#causal-inference) · Outlook — Optional
 
 Each link opens the Markdown source at the argument or claim. Read the preceding assumptions. Unmarked entries still require review. A trace flag may reflect a shared proof or a reference elsewhere.
 
@@ -14,9 +14,13 @@ Each link opens the Markdown source at the argument or claim. Read the preceding
 - **prose** — Check the argument outside a dedicated proof or solution block.
 - **empty** — Supply the missing argument.
 
+Check motivation, prerequisites, proof strategy, all assumptions and implications, counterexamples, applications and exercise solutions. Preserve useful advanced arguments. Typical practice range 3–6. Counts are guidance only.
+
 ## [potential-outcomes](../../notes/causal-inference/potential-outcomes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at units-treatments-and-counterfactual-outcomes (expected 1.1).
 
 - [proposition L64](../../notes/causal-inference/potential-outcomes/index.md#L64)
 - [proof L71](../../notes/causal-inference/potential-outcomes/index.md#L71)
@@ -29,7 +33,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [consistency-exchangeability-and-positivity](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at conditional-exchangeability (expected 2.1).
 
 - [theorem L48](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L48)
 - [proof L63](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md#L63)
@@ -40,7 +46,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [average-treatment-effects](../../notes/causal-inference/average-treatment-effects/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at population-and-subgroup-effects (expected 3.1).
 
 - [proposition L38](../../notes/causal-inference/average-treatment-effects/index.md#L38)
 - [proof L44](../../notes/causal-inference/average-treatment-effects/index.md#L44) — compact
@@ -55,7 +63,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [propensity-scores](../../notes/causal-inference/propensity-scores/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at balancing-scores (expected 4.1).
 
 - [theorem L30](../../notes/causal-inference/propensity-scores/index.md#L30)
 - [proof L37](../../notes/causal-inference/propensity-scores/index.md#L37)
@@ -72,7 +82,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [matching-and-stratification](../../notes/causal-inference/matching-and-stratification/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at exact-matching-and-subclassification (expected 5.1).
 
 - [theorem L27](../../notes/causal-inference/matching-and-stratification/index.md#L27)
 - [proof L37](../../notes/causal-inference/matching-and-stratification/index.md#L37)
@@ -83,7 +95,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [directed-acyclic-graphs](../../notes/causal-inference/directed-acyclic-graphs/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at graphs-and-ancestral-relations (expected 6.1).
 
 - [proposition L24](../../notes/causal-inference/directed-acyclic-graphs/index.md#L24)
 - [proof L28](../../notes/causal-inference/directed-acyclic-graphs/index.md#L28)
@@ -98,7 +112,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [d-separation](../../notes/causal-inference/d-separation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at active-paths (expected 7.1).
 
 - [theorem L37](../../notes/causal-inference/d-separation/index.md#L37)
 - [proof L45](../../notes/causal-inference/d-separation/index.md#L45) — outline
@@ -107,7 +123,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [back-door-adjustment](../../notes/causal-inference/back-door-adjustment/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-back-door-criterion (expected 8.1).
 
 - [theorem L28](../../notes/causal-inference/back-door-adjustment/index.md#L28)
 - [proof L36](../../notes/causal-inference/back-door-adjustment/index.md#L36)
@@ -118,7 +136,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [do-calculus](../../notes/causal-inference/do-calculus/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at graph-surgery-notation (expected 9.1).
 
 - [theorem L31](../../notes/causal-inference/do-calculus/index.md#L31)
 - [proof L45](../../notes/causal-inference/do-calculus/index.md#L45)
@@ -135,14 +155,18 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [front-door-adjustment](../../notes/causal-inference/front-door-adjustment/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-front-door-criterion (expected 10.1).
 
 - [theorem L31](../../notes/causal-inference/front-door-adjustment/index.md#L31)
 - [proof L43](../../notes/causal-inference/front-door-adjustment/index.md#L43)
 
 ## [inverse-probability-weighting](../../notes/causal-inference/inverse-probability-weighting/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at horvitz-thompson-representation (expected 11.1).
 
 - [theorem L18](../../notes/causal-inference/inverse-probability-weighting/index.md#L18)
 - [proof L29](../../notes/causal-inference/inverse-probability-weighting/index.md#L29) — shortcut (“similarly”)
@@ -157,7 +181,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [outcome-regression-and-g-formula](../../notes/causal-inference/outcome-regression-and-g-formula/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at point-treatment-standardization (expected 12.1).
 
 - [theorem L18](../../notes/causal-inference/outcome-regression-and-g-formula/index.md#L18)
 - [proof L28](../../notes/causal-inference/outcome-regression-and-g-formula/index.md#L28)
@@ -166,7 +192,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [doubly-robust-estimation](../../notes/causal-inference/doubly-robust-estimation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 9 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-augmented-inverse-probability-estimator (expected 13.1).
 
 - [theorem L36](../../notes/causal-inference/doubly-robust-estimation/index.md#L36)
 - [proof L45](../../notes/causal-inference/doubly-robust-estimation/index.md#L45)
@@ -181,7 +209,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [efficient-influence-functions](../../notes/causal-inference/efficient-influence-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at regular-parametric-submodels (expected 14.1).
 
 - [theorem L42](../../notes/causal-inference/efficient-influence-functions/index.md#L42)
 - [proof L56](../../notes/causal-inference/efficient-influence-functions/index.md#L56)
@@ -195,7 +225,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [instrumental-variables](../../notes/causal-inference/instrumental-variables/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at core-instrument-conditions (expected 15.1).
 
 - [theorem L30](../../notes/causal-inference/instrumental-variables/index.md#L30)
 - [proof L43](../../notes/causal-inference/instrumental-variables/index.md#L43)
@@ -208,7 +240,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [difference-in-differences](../../notes/causal-inference/difference-in-differences/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 10 · Labeled worked examples 0 · Exercises 0 · First numbering check at two-groups-and-two-periods (expected 16.1).
 
 - [theorem L37](../../notes/causal-inference/difference-in-differences/index.md#L37)
 - [proof L48](../../notes/causal-inference/difference-in-differences/index.md#L48)
@@ -223,7 +257,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [regression-discontinuity-designs](../../notes/causal-inference/regression-discontinuity-designs/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at sharp-regression-discontinuity (expected 17.1).
 
 - [theorem L32](../../notes/causal-inference/regression-discontinuity-designs/index.md#L32)
 - [proof L47](../../notes/causal-inference/regression-discontinuity-designs/index.md#L47)
@@ -234,7 +270,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [longitudinal-treatment-regimes](../../notes/causal-inference/longitudinal-treatment-regimes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at histories-and-counterfactual-regimes (expected 18.1).
 
 - [theorem L46](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L46)
 - [proof L60](../../notes/causal-inference/longitudinal-treatment-regimes/index.md#L60)
@@ -245,7 +283,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [sensitivity-analysis](../../notes/causal-inference/sensitivity-analysis/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 11 · Labeled worked examples 0 · Exercises 0 · First numbering check at bias-from-an-omitted-binary-confounder (expected 19.1).
 
 - [proposition L18](../../notes/causal-inference/sensitivity-analysis/index.md#L18)
 - [proof L32](../../notes/causal-inference/sensitivity-analysis/index.md#L32)
@@ -254,7 +294,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [transportability-and-external-validity](../../notes/causal-inference/transportability-and-external-validity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 12 · Labeled worked examples 0 · Exercises 0 · First numbering check at study-participation-as-a-selection-process (expected 20.1).
 
 - [theorem L37](../../notes/causal-inference/transportability-and-external-validity/index.md#L37)
 - [proof L51](../../notes/causal-inference/transportability-and-external-validity/index.md#L51)

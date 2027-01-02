@@ -1,6 +1,6 @@
-# Number theory · Level I
+# Number theory · Standard I
 
-[Review index](../NOTES_REVIEW.md) · [Close reading](../NOTES_PROOF_REVIEW.md) · Outlook — Optional
+[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#number-theory) · Outlook — Optional
 
 Each link opens the Markdown source at the argument or claim. Read the preceding assumptions. Unmarked entries still require review. A trace flag may reflect a shared proof or a reference elsewhere.
 
@@ -14,9 +14,13 @@ Each link opens the Markdown source at the argument or claim. Read the preceding
 - **prose** — Check the argument outside a dedicated proof or solution block.
 - **empty** — Supply the missing argument.
 
+Check motivation, prerequisites, proof strategy, all assumptions and implications, counterexamples, applications and exercise solutions. Preserve useful advanced arguments. Typical practice range 3–6. Counts are guidance only.
+
 ## [divisibility-and-euclidean-algorithm](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 3 · Labeled worked examples 0 · Exercises 0 · First numbering check at divisibility-and-greatest-common-divisors (expected 1.1).
 
 - [theorem L30](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L30)
 - [proof L38](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L38)
@@ -27,7 +31,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [primes-and-unique-factorization](../../notes/number-theory/primes-and-unique-factorization/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at irreducibles-and-primes (expected 2.1).
 
 - [lemma L26](../../notes/number-theory/primes-and-unique-factorization/index.md#L26)
 - [proof L31](../../notes/number-theory/primes-and-unique-factorization/index.md#L31)
@@ -40,7 +46,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [congruences-and-modular-arithmetic](../../notes/number-theory/congruences-and-modular-arithmetic/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at residue-classes (expected 3.1).
 
 - [proposition L31](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L31)
 - [proof L37](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L37) — compact
@@ -53,7 +61,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [chinese-remainder-theorem](../../notes/number-theory/chinese-remainder-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at two-moduli (expected 4.1).
 
 - [theorem L20](../../notes/number-theory/chinese-remainder-theorem/index.md#L20)
 - [proof L30](../../notes/number-theory/chinese-remainder-theorem/index.md#L30)
@@ -63,7 +73,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [quadratic-residues-and-reciprocity](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 3 · Labeled worked examples 0 · Exercises 0 · First numbering check at legendre-symbol-and-eulers-criterion (expected 5.1).
 
 - [theorem L32](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L32)
 - [proof L38](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L38) — shortcut (“immediately”)
@@ -74,7 +86,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [arithmetic-functions-and-convolution](../../notes/number-theory/arithmetic-functions-and-convolution/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at multiplicative-functions (expected 6.1).
 
 - [proposition L46](../../notes/number-theory/arithmetic-functions-and-convolution/index.md#L46)
 - [proof L53](../../notes/number-theory/arithmetic-functions-and-convolution/index.md#L53)
@@ -83,7 +97,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [mobius-inversion](../../notes/number-theory/mobius-inversion/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-mbius-function (expected 7.1).
 
 - [lemma L31](../../notes/number-theory/mobius-inversion/index.md#L31)
 - [proof L39](../../notes/number-theory/mobius-inversion/index.md#L39)
@@ -93,7 +109,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [euler-phi-function-and-primitive-roots](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at eulers-function (expected 8.1).
 
 - [theorem L20](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L20)
 - [proof L26](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L26)
@@ -105,7 +123,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [dirichlet-series-and-euler-products](../../notes/number-theory/dirichlet-series-and-euler-products/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at dirichlet-series (expected 9.1).
 
 - [proposition L31](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L31)
 - [proof L39](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L39)
@@ -116,7 +136,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [prime-number-theorem](../../notes/number-theory/prime-number-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at equivalent-counting-functions (expected 10.1).
 
 - [theorem L28](../../notes/number-theory/prime-number-theorem/index.md#L28)
 - [proof L38](../../notes/number-theory/prime-number-theorem/index.md#L38) — scope
@@ -126,7 +148,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [dirichlet-characters-and-primes-in-progressions](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 3 · Labeled worked examples 0 · Exercises 0 · First numbering check at characters-and-orthogonality (expected 11.1).
 
 - [theorem L31](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L31)
 - [proof L45](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L45)
@@ -136,7 +160,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [number-fields-and-algebraic-integers](../../notes/number-theory/number-fields-and-algebraic-integers/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at number-fields-trace-and-norm (expected 12.1).
 
 - [theorem L49](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L49)
 - [proof L57](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L57)
@@ -145,7 +171,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [ideals-in-dedekind-domains](../../notes/number-theory/ideals-in-dedekind-domains/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at fractional-ideals (expected 13.1).
 
 - [theorem L36](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L36) — trace
 - [theorem L48](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L48)
@@ -154,7 +182,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [class-group-and-failure-of-unique-factorization](../../notes/number-theory/class-group-and-failure-of-unique-factorization/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at ideal-classes (expected 14.1).
 
 - [proposition L33](../../notes/number-theory/class-group-and-failure-of-unique-factorization/index.md#L33)
 - [proof L43](../../notes/number-theory/class-group-and-failure-of-unique-factorization/index.md#L43)
@@ -163,7 +193,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [units-and-dirichlet-unit-theorem](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at norm-criterion (expected 15.1).
 
 - [proposition L20](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L20)
 - [proof L30](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L30)
@@ -172,7 +204,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [valuations-and-p-adic-numbers](../../notes/number-theory/valuations-and-p-adic-numbers/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at valuations-and-ultrametrics (expected 16.1).
 
 - [proposition L29](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L29)
 - [proof L37](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L37)
@@ -184,7 +218,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [hensel-lemma](../../notes/number-theory/hensel-lemma/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at simple-root-lifting (expected 17.1).
 
 - [theorem L20](../../notes/number-theory/hensel-lemma/index.md#L20)
 - [proof L32](../../notes/number-theory/hensel-lemma/index.md#L32)
@@ -194,7 +230,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [diophantine-approximation](../../notes/number-theory/diophantine-approximation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 4 · Labeled worked examples 0 · Exercises 0 · First numbering check at dirichlets-approximation-theorem (expected 18.1).
 
 - [theorem L21](../../notes/number-theory/diophantine-approximation/index.md#L21)
 - [proof L34](../../notes/number-theory/diophantine-approximation/index.md#L34)
@@ -204,7 +242,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [elliptic-curves](../../notes/number-theory/elliptic-curves/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at weierstrass-equations-and-nonsingularity (expected 19.1).
 
 - [theorem L36](../../notes/number-theory/elliptic-curves/index.md#L36) — trace
 - [theorem L72](../../notes/number-theory/elliptic-curves/index.md#L72) — trace
@@ -213,7 +253,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [modular-forms-and-l-functions](../../notes/number-theory/modular-forms-and-l-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at the-modular-action (expected 20.1).
 
 - [theorem L43](../../notes/number-theory/modular-forms-and-l-functions/index.md#L43)
 - [proof L51](../../notes/number-theory/modular-forms-and-l-functions/index.md#L51)

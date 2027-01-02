@@ -73,7 +73,7 @@ export function auditNoteTemplate(source, chapter) {
         });
     } else if (kind === "research") {
         const headings = ["Research map", "Research directions", "Self-study projects", "Sources and further reading"];
-        const positions = headings.map(h => body.search(new RegExp(`<h3[^>]*>${h}</h3>`)));
+        const positions = headings.map(h => body.search(new RegExp(`<h3[^>]*>(?:[0-9]+\\.[0-9]+\\s+)?${h}</h3>`)));
         require(positions.every((p, i) => p >= 0 && (!i || p > positions[i - 1])), "research sections must follow the shared order");
         require(/class="note-table-scroll"/.test(body), "research map needs the responsive table wrapper");
         const projects = body.match(/<ol class="note-projects">(.*?)<\/ol>/s)?.[1] || "";

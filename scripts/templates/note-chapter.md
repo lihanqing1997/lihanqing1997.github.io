@@ -15,7 +15,14 @@ note_chapter: TODO_NUMBER
 **Learning goal.** TODO_STATE_A_TESTABLE_CAPABILITY
 {: .note-learning-goal}
 
-### TODO_MATHEMATICAL_QUESTION {#setting}
+{::nomarkdown}
+<nav aria-label="Study links"><a href="/notes/TODO_TOPIC/">Contents</a> · <a href="#exercises">Exercises</a> · <a href="#sources-and-further-reading">Sources and further reading</a></nav>
+<details><summary>Sections</summary><ol>
+<li><a href="#setting">TODO_MATHEMATICAL_QUESTION</a></li>
+</ol></details>
+{:/nomarkdown}
+
+### TODO_NUMBER.1 TODO_MATHEMATICAL_QUESTION {#setting}
 
 TODO_MOTIVATION_ASSUMPTIONS_NOTATION_AND_PREREQUISITE_LINKS
 

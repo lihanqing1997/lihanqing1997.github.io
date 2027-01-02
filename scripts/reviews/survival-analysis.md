@@ -1,6 +1,6 @@
-# Survival analysis · Level III
+# Survival analysis · Standard II
 
-[Review index](../NOTES_REVIEW.md) · [Close reading](../NOTES_PROOF_REVIEW.md) · Outlook — Add or identify
+[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#survival-analysis) · Outlook — Identify or complete
 
 Each link opens the Markdown source at the argument or claim. Read the preceding assumptions. Unmarked entries still require review. A trace flag may reflect a shared proof or a reference elsewhere.
 
@@ -14,9 +14,13 @@ Each link opens the Markdown source at the argument or claim. Read the preceding
 - **prose** — Check the argument outside a dedicated proof or solution block.
 - **empty** — Supply the missing argument.
 
+Check motivation, prerequisites, proof strategy, all assumptions and implications, counterexamples, applications and exercise solutions. Trace core arguments to papers, test limitations and verify the subject outlook. Typical practice range 5–10. Counts are guidance only.
+
 ## [survival-functions-hazards-censoring](../../notes/survival-analysis/survival-functions-hazards-censoring/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 5 · Labeled worked examples 0 · Exercises 0 · First numbering check at event-time-distributions (expected 1.1).
 
 - [theorem L36](../../notes/survival-analysis/survival-functions-hazards-censoring/index.md#L36)
 - [proof L51](../../notes/survival-analysis/survival-functions-hazards-censoring/index.md#L51)
@@ -29,7 +33,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [kaplan-meier-nelson-aalen](../../notes/survival-analysis/kaplan-meier-nelson-aalen/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at risk-sets-and-observed-failures (expected 2.1).
 
 - [theorem L36](../../notes/survival-analysis/kaplan-meier-nelson-aalen/index.md#L36)
 - [proof L51](../../notes/survival-analysis/kaplan-meier-nelson-aalen/index.md#L51)
@@ -44,7 +50,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [counting-processes-martingales](../../notes/survival-analysis/counting-processes-martingales/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at filtrations-counting-processes-and-predictability (expected 3.1).
 
 - [theorem L35](../../notes/survival-analysis/counting-processes-martingales/index.md#L35)
 - [proof L47](../../notes/survival-analysis/counting-processes-martingales/index.md#L47) — outline
@@ -64,7 +72,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [cox-proportional-hazards-model](../../notes/survival-analysis/cox-proportional-hazards-model/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at conditional-proportional-hazards (expected 4.1).
 
 - [proposition L33](../../notes/survival-analysis/cox-proportional-hazards-model/index.md#L33)
 - [proof L49](../../notes/survival-analysis/cox-proportional-hazards-model/index.md#L49)
@@ -79,7 +89,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [partial-likelihood-score-information](../../notes/survival-analysis/partial-likelihood-score-information/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at risk-set-conditioning (expected 5.1).
 
 - [theorem L18](../../notes/survival-analysis/partial-likelihood-score-information/index.md#L18)
 - [proof L35](../../notes/survival-analysis/partial-likelihood-score-information/index.md#L35)
@@ -94,7 +106,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [large-sample-theory-cox](../../notes/survival-analysis/large-sample-theory-cox/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at population-risk-set-moments (expected 6.1).
 
 - [proposition L53](../../notes/survival-analysis/large-sample-theory-cox/index.md#L53)
 - [proof L72](../../notes/survival-analysis/large-sample-theory-cox/index.md#L72)
@@ -112,7 +126,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [baseline-hazard-survival-prediction](../../notes/survival-analysis/baseline-hazard-survival-prediction/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at breslow-estimator (expected 7.1).
 
 - [theorem L33](../../notes/survival-analysis/baseline-hazard-survival-prediction/index.md#L33)
 - [proof L41](../../notes/survival-analysis/baseline-hazard-survival-prediction/index.md#L41)
@@ -128,7 +144,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [time-dependent-covariates-risk-sets](../../notes/survival-analysis/time-dependent-covariates-risk-sets/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at predictable-covariate-histories (expected 8.1).
 
 - [proposition L33](../../notes/survival-analysis/time-dependent-covariates-risk-sets/index.md#L33)
 - [proof L43](../../notes/survival-analysis/time-dependent-covariates-risk-sets/index.md#L43)
@@ -139,7 +157,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [model-diagnostics-and-alternatives](../../notes/survival-analysis/model-diagnostics-and-alternatives/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at martingale-and-cox-snell-residuals (expected 9.1).
 
 - [proposition L37](../../notes/survival-analysis/model-diagnostics-and-alternatives/index.md#L37)
 - [proof L44](../../notes/survival-analysis/model-diagnostics-and-alternatives/index.md#L44)
@@ -155,7 +175,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [accelerated-failure-time-transformation-models](../../notes/survival-analysis/accelerated-failure-time-transformation-models/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at accelerated-failure-time-structure (expected 10.1).
 
 - [proposition L31](../../notes/survival-analysis/accelerated-failure-time-transformation-models/index.md#L31)
 - [proof L46](../../notes/survival-analysis/accelerated-failure-time-transformation-models/index.md#L46)
@@ -170,7 +192,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [interval-censoring-and-truncation](../../notes/survival-analysis/interval-censoring-and-truncation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at interval-censored-likelihood (expected 11.1).
 
 - [proposition L26](../../notes/survival-analysis/interval-censoring-and-truncation/index.md#L26)
 - [proof L35](../../notes/survival-analysis/interval-censoring-and-truncation/index.md#L35) — shortcut (“omitted”)
@@ -185,7 +209,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [competing-risks-multistate-models](../../notes/survival-analysis/competing-risks-multistate-models/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at cause-specific-hazards-and-cumulative-incidence (expected 12.1).
 
 - [theorem L38](../../notes/survival-analysis/competing-risks-multistate-models/index.md#L38)
 - [proof L56](../../notes/survival-analysis/competing-risks-multistate-models/index.md#L56)
@@ -202,7 +228,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [recurrent-event-models](../../notes/survival-analysis/recurrent-event-models/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — limitations, research connection
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at counting-process-targets (expected 13.1).
 
 - [proposition L39](../../notes/survival-analysis/recurrent-event-models/index.md#L39)
 - [proof L47](../../notes/survival-analysis/recurrent-event-models/index.md#L47) — compact
@@ -215,7 +243,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [frailty-random-effects](../../notes/survival-analysis/frailty-random-effects/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 6 · Labeled worked examples 0 · Exercises 0 · First numbering check at multiplicative-frailty (expected 14.1).
 
 - [theorem L32](../../notes/survival-analysis/frailty-random-effects/index.md#L32)
 - [proof L50](../../notes/survival-analysis/frailty-random-effects/index.md#L50)
@@ -231,7 +261,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [semiparametric-efficiency-cox](../../notes/survival-analysis/semiparametric-efficiency-cox/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — assumption analysis, limitations, research connection
+
+Main sections 7 · Labeled worked examples 0 · Exercises 0 · First numbering check at observed-data-model-and-tangent-directions (expected 15.1).
 
 - [proposition L38](../../notes/survival-analysis/semiparametric-efficiency-cox/index.md#L38)
 - [proof L54](../../notes/survival-analysis/semiparametric-efficiency-cox/index.md#L54)
@@ -246,7 +278,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [high-dimensional-cox-regression](../../notes/survival-analysis/high-dimensional-cox-regression/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at penalized-partial-likelihood (expected 16.1).
 
 - [proposition L32](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L32)
 - [proof L49](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L49)
@@ -260,7 +294,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [bayesian-cox-bvm](../../notes/survival-analysis/bayesian-cox-bvm/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement
+Editorial checks — chapter references, learning goal, exercise section and placement, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at full-semiparametric-posterior (expected 17.1).
 
 - [proof L62](../../notes/survival-analysis/bayesian-cox-bvm/index.md#L62)
 - [proposition L83](../../notes/survival-analysis/bayesian-cox-bvm/index.md#L83)
@@ -275,7 +311,9 @@ Editorial checks — chapter references, learning goal, exercise section and pla
 
 ## [dependent-censoring-causal-survival](../../notes/survival-analysis/dependent-censoring-causal-survival/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, section numbering, collapsible contents, quick links, review worked example, research cues absent — research connection
+
+Main sections 8 · Labeled worked examples 0 · Exercises 0 · First numbering check at conditional-independent-censoring (expected 18.1).
 
 - [proposition L25](../../notes/survival-analysis/dependent-censoring-causal-survival/index.md#L25)
 - [proof L38](../../notes/survival-analysis/dependent-censoring-causal-survival/index.md#L38)
