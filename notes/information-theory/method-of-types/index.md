@@ -36,10 +36,10 @@ For a type \(Q\) on alphabet \(\mathcal X\),
 If \(X^n\sim P^n\), then every \(x^n\in T_Q\) has probability \(\exp[-n(H(Q)+D(Q\|P))]\).
 \end{theorem}
 
-### Proof by multinomial coefficients
+<span id="proof-by-multinomial-coefficients"></span>
 
 \begin{proof}
-The size of \(T_Q\) is \(n!/\prod_a(nQ(a))!\). Stirling bounds give the exponential term \(\exp(nH(Q))\) with only polynomial loss. The probability identity follows by writing \(\prod_a P(a)^{nQ(a)}\) and expanding \(H(Q)+D(Q\|P)=-\sum_aQ(a)\log P(a)\).
+Under \(Q^n\) each word of type \(Q\) has mass \(e^{-nH(Q)}\). The type with counts \(m_a=nQ(a)\) is most probable. Indeed a positive-probability count vector \(k\) with \(k_i>m_i\) and \(k_j<m_j\) increases in mass by factor \(k_i m_j/((k_j+1)m_i)\ge1\) when one count moves from \(i\) to \(j\). Repetition reaches \(m\). There are at most \((n+1)^{|\mathcal X|}\) types, so this type has probability between the reciprocal of that number and one. Divide by its word probability. Under \(P^n\) the log mass of a word is \(n\sum Q(a)\log P(a)=-n[H(Q)+D(Q\|P)]\), with zero mass off the support.
 \end{proof}
 
 ### Why types matter
@@ -138,9 +138,8 @@ e^{-nD(V\|W\mid P_X)}.
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Partition positions by input symbol and apply ordinary type-class bounds within each block. Multiplying cardinalities adds conditional entropies. Channel likelihood of each conditional-type sequence has exponent
-\(-H(V\mid P_X)-D(V\|W\mid P_X)\); multiply by class size.
+\begin{proof}
+Split coordinates according to the input letter. The choices on each block of length \(n_x\) form an ordinary type class of law \(V(\cdot\mid x)\). Multiply the preceding counting bounds using \(n_x+1\le n+1\) and ignoring empty blocks. The entropy exponent is \(\sum n_x H(V_x)\). Each output word has log probability \(\sum_{x,y}n_x V(y\mid x)\log W(y\mid x)=-n[H(V\mid P_X)+D(V\|W\mid P_X)]\). Multiplication cancels the entropy exponent. Any forbidden positive count gives probability zero.
 \end{proof}
 
 ### Binary example

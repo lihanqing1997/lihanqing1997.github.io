@@ -42,10 +42,10 @@ The spectral sup version reverses the inequality. Similar definitions apply to e
 For iid pairs \((X_i,Y_i)\), both spectral mutual information rates equal \(I(X;Y)\). For iid sources, both spectral entropy rates equal \(H(X)\).
 \end{proposition}
 
-### Proof by concentration
+<span id="proof-by-concentration"></span>
 
 \begin{proof}
-In the iid case the normalized information density is an empirical average of integrable random variables. The law of large numbers collapses the spectrum to a point. For general non-iid sequences, the spectrum records the possible limiting range instead of forcing a single expectation.
+Assume finite absolute first moments of both log densities. The normalized mutual information density is the average of iid \(\log[p(X_i,Y_i)/(p_X(X_i)p_Y(Y_i))]\) and the normalized surprise averages \(-\log p_X(X_i)\). The strong law gives convergence to the respective expectations. For a sequence converging in probability to \(a\), the probabilities below \(a-\epsilon\) and above \(a+\epsilon\) both vanish for every \(\epsilon>0\), forcing both spectral limits to equal \(a\).
 \end{proof}
 
 <!-- rigorous-expansion-2026 -->
@@ -135,11 +135,13 @@ For a general channel sequence
 \[
 C=\sup_{\mathbf X}\underline I(\mathbf X;\mathbf Y),
 \]
-where the supremum ranges over input-process sequences satisfying any imposed constraints.
+where the supremum ranges over input-process sequences supported on the permitted input sets. Expected-cost constraints require separate care.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Random coding with threshold decoding succeeds when code rate lies below the probabilistic lower limit of normalized information density. Conversely, every code induces a uniform message and channel input; a meta-converse bounds success probability by the lower tail of information density plus an exponentially small slack. Optimizing over input sequences yields the formula.
+\begin{proof}
+For any admissible input sequence and rate \(R\) strictly below the lower spectral rate, choose \(a>0\) with \(R+2a\) still below it. Draw \(M=\lceil e^{nR}\rceil\) independent codewords and accept a unique one whose information density exceeds \(n(R+a)\). The true pair fails this test with probability tending to zero. A false pair has product law, under which the exponential of information density has mean at most one. Thus its acceptance probability is at most \(e^{-n(R+a)}\). Summing over competitors gives a vanishing average and some deterministic code realizes at most that average.
+
+Conversely choose the input law induced by a uniform message. On the set where \(\imath\le\log M-na\), its conditional output law is at most \(Me^{-na}\) times the marginal output law. Integrate over the correct decoding regions, sum over messages and divide by \(M\). Disjointness makes this contribution to success at most \(e^{-na}\). Hence the lower tail probability is at most \(P_e+e^{-na}\). For any rate below the limiting lower code rate choose \(a\) smaller than the gap. The tail vanishes, giving the spectral upper bound. These steps allow a prescribed admissible input set at each block length, with every sampled word in that set.
 \end{proof}
 
 ### A nonergodic mixture source

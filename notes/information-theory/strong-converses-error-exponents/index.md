@@ -28,6 +28,10 @@ A channel has a strong converse if every code sequence with rate strictly above 
 Finite-alphabet discrete memoryless channels satisfy the strong converse: if \(\liminf n^{-1}\log M_n>C\), then the average probability of decoding error tends to one.
 \end{theorem}
 
+\begin{proof}
+Take a gap \(a>0\) with \(\log M_n\ge n(C+2a)\) eventually. The auxiliary-output calculation in the [strong converse below](#theorem-strong-converse) bounds success by a constant divided by \(na^2\) plus \(e^{-na}\). Both terms tend to zero. This is why a fixed positive rate gap suffices.
+\end{proof}
+
 ### Error exponent
 
 \begin{definition}\label{definition-error-exponent}
@@ -57,10 +61,8 @@ then the average decoding error satisfies
 \(P_e^{(n)}\to1\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Reduce a general code to a large constant-composition subcode, losing only polynomial size. For each codeword type \(P_X\), conditional type counting shows that a decoding region capturing nonvanishing channel probability must contain roughly
-\(e^{nH(Y\mid X)}\) outputs, while the aggregate output space of the corresponding types has size roughly \(e^{nH(Y)}\). Disjoint decoding regions therefore number at most
-\(e^{nI(P_X,W)+o(n)}\le e^{nC+o(n)}\). At a larger rate, the total correctly decoded mass vanishes.
+\begin{proof}
+Choose a capacity output \(q\). Every row has divergence to \(q\) at most \(C\) and all reachable letters have positive \(q\) by Chapter 17. For each codeword the log likelihood ratio to \(q^n\) is a sum of independent variables with total mean at most \(nC\) and variance at most \(nB\) for a common finite \(B\), since there are finitely many positive channel entries. If \(\log M_n\ge n(C+2a)\), Chebyshev bounds the probability above \(n(C+a)\) by \(B/(na^2)\). On the lower part, correct decoding for message \(m\) has probability at most \(e^{n(C+a)}q^n(D_m)\). Sum over disjoint decoding regions and divide by \(M_n\). Success is at most \(B/(na^2)+e^{-na}\) and tends to zero.
 \end{proof}
 
 ### Reliability function
@@ -87,6 +89,10 @@ E_r(R)=
 \]
 \end{theorem}
 
+\begin{proof}
+For each fixed input law and \(\rho\) in the displayed interval the random-coding calculation in Chapter 18 constructs codes with \(P_e\le\exp[-n(E_0-\rho R)]\) at rate tending to \(R\). Take negative normalized logarithms, then the lower limit. The reliability function is a supremum over code sequences, so we may optimize that lower bound over both parameters.
+\end{proof}
+
 Near capacity, \(E_r(R)\) meets the sphere-packing exponent for many symmetric channels. At low rates, expurgating poor codewords can improve it.
 
 ### Expurgated exponent
@@ -110,8 +116,8 @@ E_x(\rho,P_X)=
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Bound pairwise maximum-likelihood error by the Bhattacharyya coefficient. Average an appropriate power of the sum of pairwise coefficients over a random code. At least half the codewords have no more than twice the average pairwise burden; expurgate the rest and optimize the moment parameter \(\rho\).
+\begin{proof}
+Generate \(2M\) independent words from \(P_X^n\). For a given word \(i\) and rival \(j\), the probability of favoring \(j\) is at most their Bhattacharyya coefficient \(B_{ij}\) since on the error region the true likelihood is at most the geometric mean. For \(\rho\ge1\) the union bound is at most \((\sum_{j\ne i} B_{ij}^{1/\rho})^\rho\). The mean of the inner sum over codebooks and messages equals \((2M-1)e^{-nE_x/\rho}\) by independence and memorylessness. Choose a book with message average at most that mean. At least \(M\) messages have sum at most twice this value. Keep them and delete the others. Removal cannot worsen the bound. Raise to \(\rho\), take negative normalized logs with \(M=\lceil e^{nR}\rceil\), and let \(n\) grow for each fixed \(\rho\). Optimizing gives the result.
 \end{proof}
 
 ### Sphere-packing exponent
@@ -124,12 +130,15 @@ E(R)\le E_{\mathrm{sp}}(R)
 \min_{V:I(P_X,V)\le R}
 D(V\|W\mid P_X)
 \]
-under the appropriate constant-composition and rate conventions.
+for \(R>0\) and positive finite channel entries. More generally the same bound applies under the strict feasibility condition in the proof.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Replace the true channel \(W\) by an auxiliary channel \(V\) whose mutual information is below code rate. The strong converse under \(V\) forces nontrivial error. Change of measure from \(V^n\) to \(W^n\) costs conditional divergence
-\(D(V\|W\mid P_X)\), yielding a lower bound on \(W\)-error probability with the stated exponent. Optimize the auxiliary channel.
+\begin{proof}
+Assume finite alphabets, \(R>0\), and take any sequence of codes of lower limiting rate at least \(R\). At least a fraction \((n+1)^{-|\mathcal X|}\) of its words have the same type \(P_n\). Restrict to those messages. This costs \(o(1)\) in rate, and full average error is at least their conditional average times that fraction. Along a subsequence let \(P_n\to P\).
+
+Fix \(V\) supported rowwise on \(W\) with \(I(P,V)<R\). Under \(V\) the subcode's mutual information is at most \(nI(P_n,V)\) by memorylessness, concavity and the common type. Fano bounds its average error below by a positive constant eventually. For each such word the log likelihood ratio of \(V^n\) to \(W^n\) has mean \(nD(V\|W\mid P_n)\) and variance \(O(n)\) under \(V\), uniformly by finiteness. Remove the tail exceeding this mean by \(n\epsilon\). Chebyshev loses \(o(1)\) probability. On what remains the error under \(W\) is at least a positive constant times \(e^{-n(D(V\|W\mid P_n)+\epsilon)}\). The polynomial fraction does not affect the exponent.
+
+Let \(\epsilon\downarrow0\) and optimize over \(V\). For the displayed non-strict constraint assume a strictly feasible finite-divergence channel at every input law, as for positive \(W\) by taking identical rows. Mix a boundary optimizer with that channel and use continuity on supported rows to approach the boundary from below. At zero-weight rows choose \(V=W\) if needed. Maximizing over \(P\) removes the dependence on the subsequence. Without this strict feasibility the argument gives the strict-constraint infimum.
 \end{proof}
 
 ### Above-capacity success exponent
@@ -149,13 +158,17 @@ Arimoto and Dueck-Körner formulas characterize this exponent through Rényi-inf
 \begin{theorem}\label{theorem-moderate-deviations}
 If rates approach capacity as
 \(R_n=C-\rho_n\), where \(\rho_n\to0\) and
-\(\sqrt n\,\rho_n\to\infty\), then under regularity
+\(\sqrt n\,\rho_n\to\infty\), then for a finite DMC with positive minimum dispersion \(V\) over capacity-achieving inputs, measuring rate in nats and minimizing average error at rate at least \(R_n\),
 \[
 -\log P_e^*(n,R_n)
 \sim\frac{n\rho_n^2}{2V},
 \]
 with channel dispersion \(V\).
 \end{theorem}
+
+\begin{proof}[Application of external deviation bounds.]
+Invoke [Altuğ and Wagner, Theorems 2.1 and 2.2](https://arxiv.org/pdf/1208.1924). The two moderate-deviation bounds require positive minimum dispersion and gap \(\rho_n\) tending to zero more slowly than \(1/\sqrt n\), precisely the two limits here. Their achievable maximal error also bounds the optimal average error above. Their converse applies to every sequence attaining the required rate, in particular optimal average-error codes. Together they sandwich \(\log P_e^*/(n\rho_n^2)\) between bounds converging to \(-1/(2V)\). Negate and multiply by \(n\rho_n^2\).
+\end{proof}
 
 Moderate deviations interpolate between fixed-gap error exponents and the \(n^{-1/2}\) normal-approximation regime.
 

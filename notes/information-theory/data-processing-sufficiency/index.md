@@ -35,7 +35,7 @@ D(PK\|QK)\le D(P\|Q).
 \]
 \end{theorem}
 
-### Proof by conditional mutual information
+<span id="proof-by-conditional-mutual-information"></span>
 
 \begin{proof}
 The chain rule gives
@@ -43,6 +43,8 @@ The chain rule gives
 I(U;X,Y)=I(U;X)+I(U;Y\mid X)=I(U;Y)+I(U;X\mid Y).
 \]
 The Markov condition makes \(I(U;Y\mid X)=0\). Hence \(I(U;X)-I(U;Y)=I(U;X\mid Y)\ge0\).
+
+For the kernel statement take \(P\ll Q\), since infinite divergence makes the bound automatic. Under the joint law \(Q(dx)K(dy\mid x)\), \(E_Q[(dP/dQ)(X)\mid Y]\) is the output density ratio, as integration over each output event shows. Conditional Jensen for \(t\log t\) gives the inequality. Applying it to the joint law and product law while retaining \(U\) gives the mutual-information form.
 \end{proof}
 
 ### Sufficiency as equality
@@ -52,8 +54,12 @@ For a family \(\{P_\theta\}\), a statistic \(T(X)\) is information-lossless for 
 \[
 D(P_\theta\|P_{\theta'})=D(P_\theta T^{-1}\|P_{\theta'}T^{-1})
 \]
-for all \(\theta,\theta'\). In dominated finite models, this is equivalent to the usual factorization form of sufficiency.
+for all \(\theta,\theta'\). In finite models with common positive support this is equivalent to the usual factorization form of sufficiency.
 \end{proposition}
+
+\begin{proof}
+On the common support split the log likelihood ratio into the log ratio of the statistic laws plus the log ratio of the conditional laws on each fiber. Taking expectation gives the divergence of the statistic plus the average conditional divergence. Equality forces every positive fiber law to coincide by Gibbs. Thus these conditionals supply a common factor \(h\), with \(g_\theta\) the law of \(T\). Conversely such a factor cancels when conditioning, so every conditional divergence is zero. Without shared support an equality of infinite divergences need not identify a conditional law.
+\end{proof}
 
 <!-- rigorous-expansion-2026 -->
 
@@ -128,15 +134,20 @@ A statistic \(T(X)\) is sufficient for a family
 \end{definition}
 
 \begin{theorem}\label{theorem-statistical-sufficiency}
-In a dominated family,
-\(T\) is sufficient if and only if the density factorizes as
+For a family dominated by a \(\sigma\)-finite measure on a standard Borel space, with \(T\) taking values in a standard Borel space, \(T\) is sufficient if and only if the densities have a measurable nonnegative factorization
 \[
 p_\theta(x)=g_\theta\{T(x)\}h(x).
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-If factorization holds, normalization within each fiber of \(T\) cancels \(g_\theta\), so the conditional law is parameter-free. Conversely, choose a reference conditional density on each fiber and write the joint density as the marginal density of \(T\), which carries all \(\theta\)-dependence, times this common conditional density.
+\begin{proof}
+Replace the dominating measure by an equivalent probability \(\mu\) by assigning summable positive weights to a countable partition of finite-measure pieces. There is a countable subfamily whose supports cover every support up to null sets. Indeed, approximate the supremum of \(\mu\)-mass of countable unions by a sequence of such unions and take their union. Adding any further support cannot increase its mass. A mixture \(M\) of the resulting countable laws with positive weights dominates every \(P_\theta\). Write \(m=dM/d\mu\).
+
+If a common conditional kernel \(K\) exists it disintegrates \(M\) as well. Let \(r_\theta=dP_\theta^T/dM^T\). Then for every event \(A\),
+\[
+P_\theta(A)=\int K(t,A)r_\theta(t)\,dM^T(t)=\int_A r_\theta(T(x))\,dM(x).
+\]
+Thus \(p_\theta=r_\theta(T)m\). Conversely if the factors exist the mixture has density \(m=h\sum_j w_jg_j(T)\). The ratio \(p_\theta/m\) is a function of \(T\) alone \(M\)-almost surely. Take the regular conditional law of \(M\) given \(T\), available on standard Borel spaces. Weighting the disintegration by that ratio leaves its conditional kernel unchanged and replaces its marginal with \(P_\theta^T\). It is therefore a single version for every parameter. Changing the original dominating measure only changes the common factor.
 \end{proof}
 
 \begin{corollary}\label{corollary-statistical-sufficiency}
@@ -146,6 +157,10 @@ D(P_\theta^T\|P_{\theta'}^T)
 =D(P_\theta\|P_{\theta'}).
 \]
 \end{corollary}
+
+\begin{proof}
+The statistic is a deterministic kernel, so processing cannot increase divergence. A common conditional distribution of \(X\) given \(T\) is a reverse kernel recovering both original laws. Applying the same inequality in reverse proves equality, including infinite values.
+\end{proof}
 
 ### Bayesian sufficiency and information equality
 

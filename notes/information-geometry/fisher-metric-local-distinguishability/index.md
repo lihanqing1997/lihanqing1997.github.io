@@ -134,6 +134,10 @@ from a regular model and fixed \(h\),
 \]
 \end{theorem}
 
+\begin{proof}
+Work at an interior point with common positive support, three continuous log-density derivatives, integrable local envelope for third derivatives, square integrable centered score and integrable Hessian of mean \(-I_\theta\). These mean identities follow by differentiating the density normalization twice under integrable bounds for its derivatives. Taylor expansion of each log ratio has first term \(h^\top\dot\ell_i/\sqrt n\) and second term \(h^\top\ddot\ell_i h/(2n)\). The summed absolute remainder is at most \(\|h\|^3/(6\sqrt n)\) times the sample average of the envelope, hence tends to zero by the law of large numbers. That law also replaces the average Hessian by \(-I_\theta\) up to a vanishing error. The multivariate central limit theorem gives the displayed score limit. In the limit tilting the centered normal by \(\exp(h^\top\Delta-h^\top I_\theta h/2)\) shifts its mean by \(I_\theta h\), as follows by computing its moment generating function.
+\end{proof}
+
 The local experiment is therefore Gaussian shift:
 \(\Delta\sim N(I_\theta h,I_\theta)\).  In that limit,
 \(\|h\|_{I_\theta}=(h^\top I_\theta h)^{1/2}\) controls testing power,

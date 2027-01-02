@@ -34,6 +34,10 @@ Let \(Z\sim N(0,I_d)\) be independent of \(X\). Then, under regularity condition
 \]
 \end{theorem}
 
+\begin{proof}
+Assume finite second moment and \(t>0\). Let \(f_t\) be the Gaussian convolution. On a compact positive time interval all first and second spatial derivatives and the first time derivative of the Gaussian kernel are bounded by a fixed wider Gaussian times a constant. Convolving with the input law gives integrable bounds even after multiplication by \(1+\|x\|^2\). The density is bounded above and is bounded below by \(c e^{-C\|x\|^2}\) by restricting the input to a ball of positive mass. Thus \(|\log f_t|\le C'(1+\|x\|^2)\) and differentiation of entropy under the integral is justified. Since \(\partial_t f_t=\Delta f_t/2\), the calculation [below](#theorem-de-bruijn-s-identity) gives the formula. To justify integration by parts use a smooth radial cutoff equal to one through radius \(R\), zero after \(2R\), with gradient \(O(1/R)\). The error is bounded by \(C/R\) times the integral of \((1+\|x\|^2)|\nabla f_t|\), which tends to zero. Increasing cutoffs recover the nonnegative Fisher integral.
+\end{proof}
+
 ### Stam inequality
 
 \begin{corollary}\label{corollary-stam-inequality}
@@ -43,6 +47,10 @@ For independent random vectors,
 \]
 in the scalar form, with suitable matrix versions in higher dimension. This is the Fisher-information analogue of EPI.
 \end{corollary}
+
+\begin{proof}
+Assume smooth independent densities with integrable derivatives, centered scores and finite positive location informations. Differentiating the convolution on either factor shows the score of the sum is the conditional mean given the sum of either score. Thus it is also the conditional mean of \(a\rho_X+(1-a)\rho_Y\). By Jensen its expected squared norm is at most \(a^2J(X)+(1-a)^2J(Y)\) because independence cancels the cross term. Set \(a=J(Y)/(J(X)+J(Y))\). Taking reciprocals yields the stated inequality.
+\end{proof}
 
 ### Statistical meaning
 
@@ -115,6 +123,10 @@ Integration by parts gives
 \(t\mapsto h(X+\sqrt tZ)\) is nondecreasing, strictly unless the score vanishes in the relevant sense.
 \end{corollary}
 
+\begin{proof}
+At positive times the preceding identity gives derivative \(J/2\ge0\). If it were zero the smooth positive density would have vanishing gradient everywhere by continuity. It would be constant on the whole space, incompatible with integral one. Thus the derivative is strictly positive under these hypotheses.
+\end{proof}
+
 Gaussian convolution destroys fine-scale structure and increases uncertainty. Fisher information is the instantaneous rate of entropy increase along this heat flow.
 
 ### Fisher-information inequality
@@ -126,6 +138,10 @@ J(X+Y)\le
 \frac{J(X)J(Y)}{J(X)+J(Y)}.
 \]
 \end{theorem}
+
+\begin{proof}
+Apply the preceding score comparison in dimension one to independent regular densities with positive finite information. Its bound reads \(1/J(X+Y)\ge(J(X)+J(Y))/(J(X)J(Y))\). Both sides are positive, so reciprocation reverses the inequality and yields the displayed expression.
+\end{proof}
 
 This is equivalent to Stam's reciprocal inequality. It says convolution decreases location information, paralleling data processing.
 
@@ -182,15 +198,8 @@ where
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Write
-\(I(X;Y_\gamma)=h(Y_\gamma)-h(Z)\). Rescale
-\(Y_\gamma=\sqrt\gamma(X+\gamma^{-1/2}Z)\) and apply de Bruijn's identity. The output score satisfies Tweedie's identity
-\[
-\rho_{Y_\gamma}(y)=
-\sqrt\gamma\,\mathbb E(X\mid Y_\gamma=y)-y.
-\]
-Substitution and variance decomposition reduce the derivative to half the posterior mean-squared error.
+\begin{proof}
+For \(\gamma>0\) scale the output to \(X+Z/\sqrt\gamma\). Its information equals \(h(X+Z/\sqrt\gamma)+\frac12\log\gamma-h(Z)\). By de Bruijn and \(J(cU)=J(U)/c^2\) the derivative is \([1-J(Y_\gamma)]/(2\gamma)\). Differentiate the Gaussian kernel inside the convolution to obtain \(\rho_Y(y)=-E[Z\mid Y=y]\) because the derivative of the kernel is its negative argument times its value. Therefore \(1-J(Y)=E\operatorname{Var}(Z\mid Y)=\gamma E\operatorname{Var}(X\mid Y)\), where the last equality uses \(Z=Y-\sqrt\gamma X\). This proves the formula. The right derivative at zero follows from the integrated form and continuity of the mean squared error there.
 \end{proof}
 
 ### Mutual information as integrated estimation error
@@ -202,6 +211,10 @@ I(X;\sqrt\gamma X+Z)
 \operatorname{mmse}(X\mid\sqrt sX+Z)\,\mathrm{d}s.
 \]
 \end{corollary}
+
+\begin{proof}
+The derivative on \((0,\infty)\) is between zero and \(EX^2/2\). On compact positive intervals the mean value theorem gives Lipschitz continuity, so integrate from \(a>0\) to \(\gamma\). Since \(0\le I(X;Y_a)\le\frac12\log(1+a\operatorname{Var}X)\), let \(a\downarrow0\). For continuity of the error at zero first replace the estimation target \(X\) by a bounded truncation \(T\). Its conditional mean is a ratio of two Gaussian convolutions tending pointwise to \(ET\) and bounded by \(\|T\|_\infty\). The output densities converge in total variation by Scheffé, so the conditional means converge in mean square to \(ET\). Conditional expectation contracts the \(L^2\) truncation error uniformly in \(a\). Removing the truncation gives the zero-SNR error \(\operatorname{Var}X\).
+\end{proof}
 
 This gives a precise interface between information and Bayesian estimation: mutual information accumulated along signal-to-noise ratio equals integrated posterior uncertainty.
 

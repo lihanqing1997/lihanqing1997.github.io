@@ -26,6 +26,10 @@ P(\widehat P_n\in\Gamma)\approx \exp\{-n\inf_{Q\in\Gamma}D(Q\|P)\},
 with the usual interior and closure qualifications for exact lower and upper bounds.
 \end{theorem}
 
+\begin{proof}
+For any admissible type \(q\), the preceding type estimate bounds its probability between \((n+1)^{-|\mathcal X|}e^{-nD(q\|P)}\) and \(e^{-nD(q\|P)}\). Summing over at most \((n+1)^{|\mathcal X|}\) types gives an upper log limit bounded by \(-\inf_{\overline\Gamma}D\). For each \(q\) in the relative interior of \(\Gamma\) in the probability simplex with finite divergence, round counts within the support of \(P\) to approximate \(q\) with error at most \(|\mathcal X|/n\). These types belong to \(\Gamma\) eventually and divergence is continuous on that face. Use just their probability for the lower log limit and optimize to obtain \(-\inf_{\Gamma^\circ}D\). The exponents agree if the two infima coincide. An isolated irrational distribution need never be a type.
+\end{proof}
+
 ### Information projection
 
 \begin{definition}\label{definition-information-projection}
@@ -166,15 +170,13 @@ Thus maximizing entropy under constraints is equivalent to projecting the unifor
 ### Rare-event conditional law
 
 \begin{proposition}\label{proposition-rare-event-conditional-law}
-Suppose \(\mathcal C\) has unique I-projection \(Q^*\). For fixed \(k\), conditioned on
-\(\widehat P_n\in\mathcal C\),
-\[
-(X_1,\ldots,X_k)\Rightarrow(Q^*)^{\otimes k}.
-\]
+Suppose a closed constraint set \(\mathcal C\) has a unique finite-divergence I-projection \(Q^*\) and \(n^{-1}\log P(\widehat P_n\in\mathcal C)\to-D(Q^*\|P)\), as when the interior infimum agrees. For each fixed \(k\) the conditional law of the first \(k\) symbols given \(\widehat P_n\in\mathcal C\) converges to \((Q^*)^{\otimes k}\).
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-Sanov makes empirical measures outside any neighborhood of \(Q^*\) exponentially less likely than the constraint event. Conditional on an empirical type close to \(Q^*\), sampling finitely many coordinates without replacement converges to iid sampling from that type. Combine concentration of the type with this finite-coordinate approximation.
+\begin{proof}
+Outside any open neighborhood of \(Q^*\) the closed constraint set is compact and the divergence infimum is strictly larger by uniqueness and lower semicontinuity. The type upper bound on that set divided by the assumed probability of the conditioning event tends to zero exponentially. Thus the conditional type converges in probability to \(Q^*\).
+
+Given a type, all strings of that type have equal probability. Their first \(k\) coordinates are draws without replacement. Couple to draws with replacement by using the same sampled indices unless an index repeats. The chance of repetition is at most \(k(k-1)/(2n)\). The replacement law is the product of the type with itself \(k\) times. Each of its atom probabilities is a bounded continuous polynomial, so conditional expectations converge to the corresponding product probabilities at \(Q^*\).
 \end{proof}
 
 ### A worked application {#worked-application}

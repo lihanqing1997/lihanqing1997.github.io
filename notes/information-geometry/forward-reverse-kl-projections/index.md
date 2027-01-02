@@ -143,6 +143,10 @@ Equality holds when \(\mathcal C\) is affine in the corresponding dual
 geometry.
 \end{theorem}
 
+\begin{proof}
+In positive mixture coordinates differentiate along \(Q_t=Q^*+t(Q-Q^*)\) at \(t=0\) from the right. Feasibility and minimality imply \(\int(q-q^*)\log(q^*/p)\ge0\), since the constant part integrates to zero. Subtract the two terms on the right of the claimed inequality from the left and expand their logarithms. The remainder is exactly this integral. The argument requires finite divergences and differentiation under the integral along this segment, automatic for strictly positive finite probability vectors.
+\end{proof}
+
 This inequality is a Bregman projection result. Reversing KL also reverses
 which convexity structure supplies the clean identity. Nonconvex variational
 families may have multiple local projections, so neither uniqueness nor an

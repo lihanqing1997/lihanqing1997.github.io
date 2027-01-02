@@ -41,10 +41,12 @@ The maximum exists for finite alphabets because the simplex is compact and \(I(P
 For fixed \(W\), the map \(P_X\mapsto I(P_X,W)\) is concave. For fixed \(P_X\), mutual information is convex in the channel law.
 \end{proposition}
 
-### Proof by entropy form
+<span id="proof-by-entropy-form"></span>
 
 \begin{proof}
 Write \(I(X;Y)=H(Y)-H(Y\mid X)\). As \(P_X\) varies, \(H(Y)\) is concave in \(P_X\), while \(H(Y\mid X)=\sum_xP_X(x)H(W(\cdot\mid x))\) is linear. This proves concavity.
+
+For the second assertion both \(P_X W\) as a joint law and \(P_X\otimes(P_XW)_Y\) as a product law depend linearly on the channel at fixed input. Apply joint convexity of divergence to these two mixtures.
 \end{proof}
 
 <!-- rigorous-expansion-2026 -->
@@ -141,13 +143,8 @@ C=\min_{Q_Y}\max_xD\{W(\cdot\mid x)\|Q_Y\}.
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-For every input \(P_X\) and output reference \(Q_Y\),
-\[
-\sum_xP_X(x)D(W_x\|Q_Y)
-=I(X;Y)+D(P_Y\|Q_Y).
-\]
-Therefore \(I(X;Y)\le\max_xD(W_x\|Q_Y)\). Minimize in \(Q_Y\). Convex minimax gives equality; at a capacity-achieving input, the induced output is an information center.
+\begin{proof}
+Apply the [finite-channel radius proof](/notes/information-theory/variational-formulas-information/#theorem-variational-characterization-of-channel-capacity) to these rows. The input simplex is compact and the entropy expression continuous. An optimizing input induces a center bounding every row divergence by \(C\), while the row average for that input equals \(C+D(P_Y^*\|Q_Y)\) at any candidate center. Therefore the infimum is attained and has value \(C\).
 \end{proof}
 
 ### KKT conditions for capacity
@@ -161,10 +158,8 @@ D(W_x\|P_Y^*)\le C
 with equality for every \(x\) in the support of \(P_X^*\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The directional derivative of
-\(I(P_X,W)\) toward point mass at \(x\) is
-\(D(W_x\|P_Y)-I(P_X,W)\). Concave maximization requires every feasible directional derivative to be nonpositive and complementary slackness gives equality on positive-mass inputs.
+\begin{proof}
+At an optimum the directional derivative toward row \(x\) equals \(D(W_x\|P_Y^*)-C\) by the entropy differentiation in Chapter 6. All reachable output coordinates are positive there. Hence each divergence is at most \(C\). Their \(P_X^*\)-average equals \(C\), forcing equality on every positive-weight row. Conversely equality on those rows makes the mutual information exactly \(C\), so the input is optimal.
 \end{proof}
 
 ### Cost-constrained capacity

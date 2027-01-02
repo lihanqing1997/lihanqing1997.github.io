@@ -25,6 +25,10 @@ For a discrete memoryless channel with capacity \(C\), any sequence of \((n,M_n)
 \]
 \end{theorem}
 
+\begin{proof}
+For uniform messages Fano gives \((1-P_e^{(n)})\log M_n\le I(M;Y^n)+\log2\). By the single-letter calculation in the next lemma the right side is at most \(nC+\log2\). Divide by \(n(1-P_e^{(n)})\), positive eventually, and take the upper limit.
+\end{proof}
+
 ### Fano step
 
 \begin{lemma}\label{lemma-fano-step}
@@ -34,14 +38,10 @@ If \(M\) is uniform on \(\{1,\ldots,M_n\}\), then reliable decoding implies
 \]
 \end{lemma}
 
-### Single-letterization
+<span id="single-letterization"></span>
 
 \begin{proof}
-By data processing, \(I(M;Y^n)\le I(X^n;Y^n)\). For a memoryless channel,
-\[
-I(X^n;Y^n)\le\sum_{i=1}^n I(X_i;Y_i)\le nC.
-\]
-Combining this with Fano's inequality gives \(\log M_n\le nC+o(n)\).
+Fano gives \((1-P_e)\log M_n\le I(M;Y^n)+\log2\). Data processing and memorylessness give \(I(M;Y^n)\le H(Y^n)-H(Y^n\mid X^n)\le\sum_i [H(Y_i)-H(Y_i\mid X_i)]\le nC\). Thus \(\log M_n=O(n)\) since \(P_e\to0\). Inserting \(P_e\log M_n=o(n)\) back into Fano proves the lemma without assuming bounded rates.
 \end{proof}
 
 ### Converse philosophy
@@ -85,6 +85,10 @@ If \(P_e^{(n)}\to0\), then
 \]
 \end{corollary}
 
+\begin{proof}
+The sum of the \(n\) single-use mutual informations is at most \(nC\) even when the inputs are dependent. Insert that bound into Fano, divide by \(n\), and use \(1-P_e^{(n)}\to1\). This bounds the upper limit of every reliable rate sequence.
+\end{proof}
+
 ### Why this is only a weak converse
 
 If rate \(R>C\), the Fano bound gives only
@@ -123,9 +127,8 @@ P\{\imath_{X^n;Y^n}\le\log M-\gamma\}
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Split correct-decoding probability according to whether information density exceeds the threshold. On the low-density region, change measure from the true joint law to the product law; the likelihood ratio is at most
-\(Me^{-\gamma}\), while under product law decoder success is \(1/M\). Rearrangement gives the bound.
+\begin{proof}
+Let \(D_m\) be the correct decoding region. On the indicated event the conditional output measure given the input is dominated by \(Me^{-\gamma}P_{Y^n}\). Integrate over \(D_m\) and any encoder randomization for that message, then average over messages. Since the regions are disjoint, success on this event is at most \(e^{-\gamma}\). The remaining mass of the event is error. For randomized decoding replace indicators by decoding probabilities summing to one.
 \end{proof}
 
 ### Sphere-packing intuition

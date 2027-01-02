@@ -108,6 +108,10 @@ primal geodesic \(q\to p\) is orthogonal at \(q\) to the dual geodesic
 \]
 \end{corollary}
 
+\begin{proof}
+Subtract the two shorter divergences from \(\mathcal D(p,r)\) using the canonical formula. Legendre equality at \(q\) leaves \((\theta(p)-\theta(q))^\top(\eta(q)-\eta(r))\). In the paired affine coordinates the metric contracts a primal and dual vector by their ordinary coordinate pairing. The two geodesic initial velocities have precisely these displacements up to reversal of the second. Orthogonality therefore makes the remainder zero.
+\end{proof}
+
 The cross term is exactly the metric pairing of the two initial tangent
 vectors because one is represented in \(\theta\)-coordinates and the other in
 \(\eta\)-coordinates.

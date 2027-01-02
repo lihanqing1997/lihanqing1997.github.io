@@ -33,8 +33,12 @@ For nonnegative numbers \((a_i,b_i)\) with \(a=\sum_i a_i\) and \(b=\sum_i b_i\)
 \[
 \sum_i a_i\log\frac{a_i}{b_i}\ge a\log\frac{a}{b},
 \]
-with equality exactly when \(a_i/b_i\) is constant on the active indices.
+For \(b>0\) and finite left side, equality holds exactly when \(a_i/b_i\) is constant on \(\{i:b_i>0\}\).
 \end{theorem}
+
+\begin{proof}
+If \(b_i=0<a_i\) the left side is infinite. Otherwise discard joint zeros and use Jensen for the strictly convex \(u\log u\) with weights \(b_i/b\). Their weighted mean of \(a_i/b_i\) is \(a/b\). Multiply by \(b\) and use strict convexity for equality. When \(b=0\) both sides are zero if \(a=0\) and infinite otherwise.
+\end{proof}
 
 ### Gibbs inequality
 
@@ -42,14 +46,10 @@ with equality exactly when \(a_i/b_i\) is constant on the active indices.
 Taking \(a_i=P(i)\), \(b_i=Q(i)\), and \(a=b=1\) gives \(D(P\|Q)\ge0\). Equality holds if and only if \(P=Q\). Joint convexity of \(D(P\|Q)\) follows from the same inequality applied after mixing indexed pairs of measures.
 \end{corollary}
 
-### Proof by convexity
+<span id="proof-by-convexity"></span>
 
 \begin{proof}
-The function \(t\mapsto t\log t\) is convex. Write
-\[
-\sum_i b_i\frac{a_i}{b_i}\log\frac{a_i}{b_i}\ge b\,\frac{a}{b}\log\frac{a}{b}
-\]
-by Jensen's inequality with weights \(b_i/b\). The equality condition is the equality condition in Jensen's inequality.
+On probability vectors a constant ratio must equal one because both masses sum to one. For mixing weights \(\lambda_j\) apply log-sum separately at each point to \(a_j=\lambda_jP_j(x)\) and \(b_j=\lambda_j Q_j(x)\). Sum over \(x\). The left side is \(\sum_j\lambda_j D(P_j\|Q_j)\) and the right side is the divergence of the two mixtures.
 \end{proof}
 
 <!-- rigorous-expansion-2026 -->
@@ -174,12 +174,8 @@ D(P\|Q)\ge2\|P-Q\|_{\mathrm{TV}}^2
 in nats.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Let
-\(A=\{p\ge q\}\), for which
-\(P(A)-Q(A)=\|P-Q\|_{\mathrm{TV}}\).
-Data processing under the binary map \(\mathbf1_A\) reduces KL to Bernoulli divergence. A calculus argument shows
-\(\operatorname{kl}(u\|v)\ge2(u-v)^2\). Combine the two inequalities.
+\begin{proof}
+For any event \(A\) group each law into its mass on \(A\) and on the complement. Log-sum bounds the resulting binary divergence by the original divergence. With \(q=Q(A)\) fixed in \((0,1)\) the binary divergence at \(p\) vanishes with its derivative at \(p=q\) and has second derivative \(1/[p(1-p)]\ge4\). Integrating twice gives at least \(2(p-q)^2\). Take endpoint limits and the supremum over \(A\). If \(q\) is zero or one, either the probabilities agree or divergence is infinite.
 \end{proof}
 
 ### KL is not a metric

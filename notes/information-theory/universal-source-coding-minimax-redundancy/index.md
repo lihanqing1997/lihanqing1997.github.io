@@ -39,10 +39,10 @@ Q_n^\star(x^n)=\frac{\sup_{P\in\mathcal P}P(x^n)}{S_n}
 has minimax pointwise regret \(\log S_n\).
 \end{proposition}
 
-### Proof by domination
+<span id="proof-by-domination"></span>
 
 \begin{proof}
-For any \(Q_n\), the worst-case regret is at least \(r\) only if \(Q_n(x^n)\ge e^{-r}\sup_P P(x^n)\) for all \(x^n\). Summing over \(x^n\) gives \(1\ge e^{-r}S_n\), hence \(r\ge\log S_n\). The normalized maximum likelihood distribution attains equality.
+Write \(a(x^n)=\sup_P P(x^n)\). A worst regret at most \(r\) requires \(Q_n(x^n)\ge e^{-r}a(x^n)\) for every string with positive envelope. Summing gives \(1\ge e^{-r}S_n\), or \(r\ge\log S_n\). The proposed law sums to one and its ratio \(a/Q_n^\star\) equals \(S_n\) wherever the envelope is positive, attaining the bound.
 \end{proof}
 
 ### Asymptotic parametric scale
@@ -158,19 +158,17 @@ Minimizing the average over \(Q\) chooses the mixture
 ### Regular parametric asymptotics
 
 \begin{theorem}\label{theorem-regular-parametric-asymptotics}
-For a regular \(d\)-dimensional iid family on compact \(\Theta\),
+Consider a finite-alphabet iid family on compact \(\Theta\subset\mathbb R^d\) with continuous uniformly positive definite Fisher matrix and positive finite Fisher volume \(J\). Use these sufficient Laplace hypotheses. On sets of strings of Jeffreys mixture probability tending to one, the scaled domains \(\sqrt n(\Theta-\widehat\theta)\) contain every fixed ball eventually, uniformly. The log likelihood relative to its maximum there is \(-u^\top I(\widehat\theta)u/2+o(1)\) uniformly on fixed balls, and the relative likelihood is bounded by \(Ce^{-c\|u\|^2}\) throughout. The total maximized likelihood outside these sets is \(o(n^{d/2})\). Then the NML normalizer satisfies
 \[
-\log C_n=
-\frac d2\log\frac{n}{2\pi}
-+\log\int_\Theta\sqrt{\det I(\theta)}\,\mathrm{d}\theta
-+o(1),
+\log C_n=\tfrac d2\log(n/(2\pi))+\log J+o(1).
 \]
-under conditions making NML finite. Jeffreys mixture has the same leading minimax redundancy.
+If the maximum-to-mixture ratio is also uniformly \(O(n^{d/2})\) and expected log maximum-to-true likelihood ratio is uniformly bounded, Jeffreys coding achieves the leading minimax redundancy \((d/2+o(1))\log n\). Finiteness of NML alone does not imply these estimates.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Group sequences by their MLE and apply a local quadratic likelihood expansion. Parameter cells of diameter \(n^{-1/2}\) contribute Fisher-volume element
-\(\sqrt{\det I(\theta)}\,\mathrm{d}\theta\), while Gaussian integration contributes \((n/2\pi)^{d/2}\). Laplace approximation of Jeffreys mixture yields the same local normalization.
+\begin{proof}
+Write \(J=\int_\Theta\sqrt{\det I(\theta)}\,d\theta\) and \(m_n\) for the Jeffreys mixture. At an interior maximum change coordinates to \(u=\sqrt n(\theta-\widehat\theta)\). The ratio of mixture to maximum, multiplied by \(n^{d/2}\), becomes the integral of the relative likelihood times \(\sqrt{\det I(\widehat\theta+u/\sqrt n)}/J\). On each fixed ball the stated uniform expansion and continuity replace these factors by \(e^{-u^\top I(\widehat\theta)u/2}\) and \(\sqrt{\det I(\widehat\theta)}/J\) up to uniform \(o(1)\). Gaussian domination makes discarded tails uniformly small. Gaussian integration cancels the determinant, giving \((2\pi)^{d/2}/J+o(1)\). Summing the resulting maximum likelihoods over the good strings gives \((n/(2\pi))^{d/2}J(1+o(1))\) because their mixture mass tends to one. Add the negligible exceptional contribution and take logs.
+
+For redundancy the lower bound follows by averaging under the Jeffreys prior. The average divergence to any coding law is at least the prior average divergence to the mixture by Chapter 14. This latter divergence equals expected log maximum-to-mixture ratio minus expected log maximum-to-true ratio. The first term has leading coefficient \(d/2\) from the good strings and nonnegativity elsewhere. The second is bounded by assumption. The global ratio bound gives a matching leading upper bound for the mixture. This comparison only identifies the coefficient of \(\log n\).
 \end{proof}
 
 ### Context-tree weighting
@@ -180,15 +178,19 @@ For finite-memory binary sources with unknown context tree, context-tree weighti
 ### Lempel-Ziv universality
 
 \begin{theorem}\label{theorem-lempel-ziv-universality}
-For every stationary ergodic finite-alphabet source, Lempel-Ziv code length satisfies
+For every stationary ergodic finite-alphabet source, the LZ78 code length in the same units as entropy satisfies
 \[
 \frac1nL_{\mathrm{LZ}}(X^n)\to\overline H(X)
 \quad\text{almost surely}.
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Parse the sequence into distinct phrases. Combinatorial bounds relate phrase count to code length, while recurrence properties of stationary ergodic processes control phrase lengths by entropy rate. Kraft's inequality supplies the converse lower limit; the parsing construction gives the upper limit.
+\begin{proof}
+Parse by LZ78, starting with the empty phrase. Each complete phrase is a previous phrase followed by one letter, and complete phrases are distinct. Transmit a fixed-width index into the current dictionary and a letter, with a final pointer for any unfinished suffix and the block length in a self-delimiting header. With \(c\) complete phrases the length is at most \(c\log c+O(c+\log n)\) in nats. Distinctness implies \(c/n\to0\) since for any fixed \(K\) only finitely many phrases can have length below \(K\).
+
+Fix a positive order-\(k\) Markov predictor initialized with a fixed padded history. For each complete phrase record its starting context and length. In each group of size \(m\) with the same pair, the conditional probabilities assigned to the distinct strings sum to at most one. Jensen bounds their total surprise below by \(m\log m\). Summing over groups gives at least \(c\log c-cH(\text{context},\text{length})\). The context entropy is at most \(k\log|\mathcal X|\). Mean phrase length is at most \(n/c\), so comparing the length law with a geometric law of that mean bounds its entropy by \(1+\log(n/c)\). Thus \(c\log c\) is at most the full predictor surprise plus \(o(n)\).
+
+Use the true order-\(k\) conditional probabilities mixed with a fixed positive fraction of uniform noise. Ergodicity makes the predictor surprise per letter converge to the conditional cross entropy. Its excess over the order-\(k\) entropy is at most minus the log weight of the true predictor. Take a countable sequence of weights tending to one, then \(k\to\infty\). This proves the upper limit. For the lower limit the code for fixed \(n\) is prefix-free with termination determined by the decoded length. Kraft bounds \(P(L_n<-\log P(X^n)-n\epsilon)\) by \(e^{-n\epsilon}\) in nats. Borel–Cantelli and Chapter 8 give the reverse limit.
 \end{proof}
 
 ### Minimum description length

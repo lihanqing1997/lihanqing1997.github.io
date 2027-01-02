@@ -137,11 +137,13 @@ Bayes error \(P_{e,n}^*\) satisfies
 \]
 \end{theorem}
 
+\begin{proof}
+Apply the [tilted likelihood argument](/notes/information-theory/information-hypothesis-testing/#theorem-chernoff-information-2) to the two product laws. It permits a common dominating measure and uses one-sided endpoint limits on the common positive support. Replacing \(s\) by \(1-s\) gives the integrand here. If the prior weights are \(a,b>0\), the pointwise weighted minimum lies between \(\min(a,b)\min(p^n,q^n)\) and \(\max(a,b)\min(p^n,q^n)\). Integrate and take negative normalized logarithms. The constant factors disappear, including the zero-error case by the infinite-exponent convention.
+\end{proof}
+
 Achievability follows by exponential tilting and large deviations of the
 log-likelihood ratio; the matching converse changes measure to the Chernoff
-point, under which the decision boundary has zero mean. The symmetric choice
-\(s=1/2\) gives Bhattacharyya distance, an upper bound on Bayes error but not
-generally the optimal exponent.
+point, under which the decision boundary has zero mean. At \(s=1/2\) the Bhattacharyya coefficient gives \(P_{e,n}^*\le\sqrt{ab}\exp(-nD_B)\) by bounding the weighted minimum by the geometric mean. The resulting distance \(D_B\) is a lower bound on the optimal exponent.
 
 ### Local Fisher approximation
 

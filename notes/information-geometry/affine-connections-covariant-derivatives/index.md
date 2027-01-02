@@ -173,6 +173,10 @@ connection satisfying \(\nabla g=0\). Its coefficients are
 \]
 \end{theorem}
 
+\begin{proof}
+Lower the output index and write \(\Gamma_{ij,k}=g(\nabla_i\partial_j,\partial_k)\). Torsion freedom gives symmetry in \(i,j\), while compatibility gives \(\partial_i g_{jk}=\Gamma_{ij,k}+\Gamma_{ik,j}\). Add the identities for \(i,j\) and subtract that for \(k\) to isolate \(2\Gamma_{ij,k}\). Raise the last index to get the formula. Conversely the displayed coefficients define a connection in each chart and satisfy both identities by substitution. The two conditions are intrinsic. Uniqueness in each chart forces agreement on overlaps, yielding the global connection.
+\end{proof}
+
 Information geometry retains this Levi--Civita connection but also uses
 metric-dual pairs \((\nabla,\nabla^*)\). Their departures from the midpoint
 \(\nabla^{(0)}\) encode third-order, asymmetric information absent from the

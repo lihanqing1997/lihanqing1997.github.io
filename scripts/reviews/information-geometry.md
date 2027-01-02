@@ -80,10 +80,11 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L67](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L67)
 - [theorem L83](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L83)
 - [proof L97](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L97)
-- [theorem L122](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L122) — trace
-- [theorem L157](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L157)
-- [proof L166](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L166)
-- [solution L196](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L196) — compact
+- [theorem L122](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L122)
+- [proof L137](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L137)
+- [theorem L161](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L161)
+- [proof L170](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L170)
+- [solution L200](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L200) — compact
 
 ## [fisher-rao-length-distance](../../notes/information-geometry/fisher-rao-length-distance/index.md) · chapter
 
@@ -141,12 +142,13 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L30](../../notes/information-geometry/cencov-theorem/index.md#L30)
 - [proposition L42](../../notes/information-geometry/cencov-theorem/index.md#L42)
 - [proof L46](../../notes/information-geometry/cencov-theorem/index.md#L46)
-- [theorem L77](../../notes/information-geometry/cencov-theorem/index.md#L77) — trace
-- [lemma L90](../../notes/information-geometry/cencov-theorem/index.md#L90)
-- [proof L100](../../notes/information-geometry/cencov-theorem/index.md#L100)
-- [lemma L107](../../notes/information-geometry/cencov-theorem/index.md#L107)
-- [proof L113](../../notes/information-geometry/cencov-theorem/index.md#L113)
-- [solution L160](../../notes/information-geometry/cencov-theorem/index.md#L160) — compact
+- [theorem L77](../../notes/information-geometry/cencov-theorem/index.md#L77)
+- [proof L88](../../notes/information-geometry/cencov-theorem/index.md#L88)
+- [lemma L94](../../notes/information-geometry/cencov-theorem/index.md#L94)
+- [proof L104](../../notes/information-geometry/cencov-theorem/index.md#L104)
+- [lemma L111](../../notes/information-geometry/cencov-theorem/index.md#L111)
+- [proof L117](../../notes/information-geometry/cencov-theorem/index.md#L117)
+- [solution L164](../../notes/information-geometry/cencov-theorem/index.md#L164) — compact
 
 ## [probability-simplex](../../notes/information-geometry/probability-simplex/index.md) · chapter
 
@@ -187,8 +189,9 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L50](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L50)
 - [proposition L106](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L106)
 - [proof L120](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L120)
-- [theorem L166](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L166) — trace
-- [solution L197](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L197) — compact
+- [theorem L166](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L166)
+- [proof L176](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L176)
+- [solution L201](../../notes/information-geometry/affine-connections-covariant-derivatives/index.md#L201) — compact
 
 ## [geodesics-parallel-transport](../../notes/information-geometry/geodesics-parallel-transport/index.md) · chapter
 
@@ -218,8 +221,9 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L98](../../notes/information-geometry/dual-connections/index.md#L98)
 - [theorem L110](../../notes/information-geometry/dual-connections/index.md#L110)
 - [proof L124](../../notes/information-geometry/dual-connections/index.md#L124) — exchange (“interchanged”)
-- [proposition L134](../../notes/information-geometry/dual-connections/index.md#L134) — trace
-- [solution L175](../../notes/information-geometry/dual-connections/index.md#L175) — compact
+- [proposition L134](../../notes/information-geometry/dual-connections/index.md#L134)
+- [proof L144](../../notes/information-geometry/dual-connections/index.md#L144)
+- [solution L179](../../notes/information-geometry/dual-connections/index.md#L179) — compact
 
 ## [statistical-manifolds-cubic-tensor](../../notes/information-geometry/statistical-manifolds-cubic-tensor/index.md) · chapter
 
@@ -277,8 +281,9 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L57](../../notes/information-geometry/connections-from-divergence/index.md#L57)
 - [theorem L83](../../notes/information-geometry/connections-from-divergence/index.md#L83)
 - [proof L89](../../notes/information-geometry/connections-from-divergence/index.md#L89)
-- [proposition L133](../../notes/information-geometry/connections-from-divergence/index.md#L133) — trace
-- [solution L164](../../notes/information-geometry/connections-from-divergence/index.md#L164) — compact
+- [proposition L133](../../notes/information-geometry/connections-from-divergence/index.md#L133)
+- [proof L144](../../notes/information-geometry/connections-from-divergence/index.md#L144)
+- [solution L168](../../notes/information-geometry/connections-from-divergence/index.md#L168) — compact
 
 ## [kl-divergence-canonical-example](../../notes/information-geometry/kl-divergence-canonical-example/index.md) · chapter
 
@@ -310,8 +315,9 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L62](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L62)
 - [theorem L90](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L90)
 - [proof L102](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L102)
-- [theorem L134](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L134) — trace
-- [solution L167](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L167) — compact
+- [theorem L134](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L134)
+- [proof L146](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L146) — exchange (“differentiation under”)
+- [solution L171](../../notes/information-geometry/forward-reverse-kl-projections/index.md#L171) — compact
 
 ## [f-divergences-information-monotonicity](../../notes/information-geometry/f-divergences-information-monotonicity/index.md) · chapter
 
@@ -395,9 +401,11 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L61](../../notes/information-geometry/canonical-divergence/index.md#L61)
 - [proposition L87](../../notes/information-geometry/canonical-divergence/index.md#L87)
 - [proof L95](../../notes/information-geometry/canonical-divergence/index.md#L95)
-- [theorem L109](../../notes/information-geometry/canonical-divergence/index.md#L109) — trace
-- [proposition L127](../../notes/information-geometry/canonical-divergence/index.md#L127) — trace
-- [solution L175](../../notes/information-geometry/canonical-divergence/index.md#L175) — compact
+- [theorem L109](../../notes/information-geometry/canonical-divergence/index.md#L109)
+- [proof L120](../../notes/information-geometry/canonical-divergence/index.md#L120) — exchange (“Interchanging”)
+- [proposition L131](../../notes/information-geometry/canonical-divergence/index.md#L131)
+- [proof L140](../../notes/information-geometry/canonical-divergence/index.md#L140)
+- [solution L183](../../notes/information-geometry/canonical-divergence/index.md#L183) — compact
 
 ## [dual-geodesics-pythagorean-theorem](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md) · chapter
 
@@ -411,10 +419,11 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L58](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L58)
 - [theorem L85](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L85)
 - [proof L95](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L95) — compact
-- [corollary L102](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L102) — trace
-- [theorem L117](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L117)
-- [proof L129](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L129)
-- [solution L157](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L157) — compact
+- [corollary L102](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L102)
+- [proof L111](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L111)
+- [theorem L121](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L121)
+- [proof L133](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L133)
+- [solution L161](../../notes/information-geometry/dual-geodesics-pythagorean-theorem/index.md#L161) — compact
 
 ## [information-projections](../../notes/information-geometry/information-projections/index.md) · chapter
 
@@ -430,8 +439,9 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L94](../../notes/information-geometry/information-projections/index.md#L94)
 - [corollary L103](../../notes/information-geometry/information-projections/index.md#L103)
 - [proof L110](../../notes/information-geometry/information-projections/index.md#L110)
-- [theorem L131](../../notes/information-geometry/information-projections/index.md#L131) — trace
-- [solution L159](../../notes/information-geometry/information-projections/index.md#L159) — compact
+- [theorem L131](../../notes/information-geometry/information-projections/index.md#L131)
+- [proof L137](../../notes/information-geometry/information-projections/index.md#L137)
+- [solution L163](../../notes/information-geometry/information-projections/index.md#L163) — compact
 
 ## [exponential-families-dually-flat-manifolds](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md) · chapter
 
@@ -447,9 +457,11 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L69](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L69)
 - [theorem L97](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L97)
 - [proof L109](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L109)
-- [proposition L120](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L120) — trace
-- [proposition L145](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L145) — trace
-- [solution L178](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L178) — compact
+- [proposition L120](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L120)
+- [proof L129](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L129)
+- [proposition L149](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L149)
+- [proof L153](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L153)
+- [solution L182](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L182) — compact
 
 ## [mixture-families-mixture-geometry](../../notes/information-geometry/mixture-families-mixture-geometry/index.md) · chapter
 
@@ -495,8 +507,9 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L99](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L99) — exchange (“differentiation under”)
 - [theorem L106](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L106)
 - [proof L115](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L115) — shortcut (“Similarly”)
-- [theorem L130](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L130) — trace
-- [solution L173](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L173) — compact
+- [theorem L130](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L130)
+- [proof L140](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L140)
+- [solution L175](../../notes/information-geometry/chernoff-information-geodesic-testing/index.md#L175) — compact
 
 ## [thermodynamic-quantum-information-geometry](../../notes/information-geometry/thermodynamic-quantum-information-geometry/index.md) · chapter
 

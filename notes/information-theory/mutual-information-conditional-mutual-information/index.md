@@ -39,10 +39,12 @@ I(X_1,\ldots,X_n;Y\mid Z)=\sum_{i=1}^n I(X_i;Y\mid Z,X_1,\ldots,X_{i-1}).
 Also \(I(X;Y\mid Z)\ge0\), with equality if and only if \(X\) and \(Y\) are conditionally independent given \(Z\).
 \end{proposition}
 
-### Proof from relative entropy
+<span id="proof-from-relative-entropy"></span>
 
 \begin{proof}
 The identity \(I(X;Y)=D(P_{XY}\|P_XP_Y)\) makes nonnegativity immediate. Conditional mutual information is the average of \(D(P_{XY\mid Z=z}\|P_{X\mid Z=z}P_{Y\mid Z=z})\) over \(z\). The chain rule follows by expanding conditional entropies and canceling adjacent terms.
+
+More explicitly the \(i\)th term is \(H(Y\mid Z,X_{<i})-H(Y\mid Z,X_{\le i})\). Telescoping leaves \(H(Y\mid Z)-H(Y\mid Z,X_1^n)\). Each conditional divergence vanishes exactly when the corresponding joint law factors on that positive-mass slice.
 \end{proof}
 
 ### Independence certificate
@@ -80,6 +82,10 @@ and integrate. Rearranging with the entropy chain rule gives the other forms.
 \begin{corollary}\label{corollary-equivalent-representations}
 \(I(X;Y)\ge0\), with equality exactly when \(X\) and \(Y\) are independent.
 \end{corollary}
+
+\begin{proof}
+The identity with \(D(P_{XY}\|P_XP_Y)\) follows by expanding the likelihood ratio. Gibbs gives nonnegativity. Its equality condition \(P_{XY}=P_XP_Y\) says exactly that every joint mass is the product of its marginals.
+\end{proof}
 
 ### Information density
 

@@ -37,10 +37,12 @@ R(D)=\inf_{P_{\widehat X\mid X}:\,\mathbb E d(X,\widehat X)\le D}I(X;\widehat X)
 The function \(D\mapsto R(D)\) is nonincreasing and convex on its effective domain. It is zero once \(D\) is at least the distortion achievable by a reproduction independent of \(X\).
 \end{proposition}
 
-### Proof by time sharing
+<span id="proof-by-time-sharing"></span>
 
 \begin{proof}
 Nonincreasingness is immediate from enlarging the feasible set. Convexity follows by time sharing two test channels: choose one of two reproduction kernels with an independent coin, producing averaged distortion and averaged mutual information.
+
+Explicitly mix two test channels with weights \(t\) and \(1-t\) without revealing the mixing index. Their average distortion is the weighted mean, while mutual information is at most the weighted mean by joint convexity of divergence. Taking arbitrarily near minimizers yields convexity. An independent reproduction has zero mutual information, and nonnegativity rules out a lower value.
 \end{proof}
 
 <!-- rigorous-expansion-2026 -->

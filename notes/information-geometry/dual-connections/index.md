@@ -141,6 +141,10 @@ g(R^\nabla(X,Y)Z,W)
 Therefore \(\nabla\) is flat if and only if \(\nabla^*\) is flat.
 \end{proposition}
 
+\begin{proof}
+Expand \(XYg(Z,W)\) twice by duality. It equals \(g(\nabla_X\nabla_Y Z,W)+g(\nabla_Y Z,\nabla_X^*W)+g(\nabla_X Z,\nabla_Y^*W)+g(Z,\nabla_X^*\nabla_Y^*W)\). Subtract the expression with \(X,Y\) exchanged. The two mixed terms cancel. Subtract the duality formula for \([X,Y]g(Z,W)\) and the left side becomes zero. The remaining two terms are the curvature pairings. Nondegeneracy of \(g\) gives the equivalence of vanishing curvatures.
+\end{proof}
+
 This identity follows by differentiating the duality relation twice and
 antisymmetrizing in \(X,Y\). It explains why dual flatness is a paired
 phenomenon rather than two unrelated assumptions.

@@ -28,7 +28,7 @@ An \((n,M_n,\varepsilon_n)\) lossless source code maps \(X^n\) to one of \(M_n\)
 For an iid finite-alphabet source with entropy \(H(X)\), every rate \(R>H(X)\) is achievable with \(\varepsilon_n\to0\), and every rate \(R<H(X)\) has error probability bounded away from zero.
 \end{theorem}
 
-### Achievability by typical sets
+<span id="achievability-by-typical-sets"></span>
 
 \begin{proof}
 Encode typical strings injectively and send a special error symbol for atypical strings. The AEP gives a typical set of size at most \(\exp(n(H+\eta))\) and probability tending to one. Thus any \(R>H\) eventually leaves enough codewords.
@@ -37,7 +37,7 @@ Encode typical strings injectively and send a special error symbol for atypical 
 ### Converse by counting
 
 \begin{proof}
-Any code with \(M_n\le\exp(nR)\) can decode correctly on at most \(M_n\) strings. If \(R<H\), the AEP says no set of that exponential size can carry probability tending to one. Hence vanishing error is impossible.
+Any code with \(M_n\le\exp(nR)\) can decode correctly on at most \(M_n\) strings. For \(0<\eta<H-R\), the correctly decoded mass is at most the atypical probability plus \(e^{nR}e^{-n(H-\eta)}\). Both vanish, so error tends to one.
 \end{proof}
 
 <!-- rigorous-expansion-2026 -->
@@ -118,6 +118,10 @@ in bits. For iid blocks,
 \]
 \end{theorem}
 
+\begin{proof}
+By Chapter 12 every binary prefix length has mean at least \(H_2(X)\). Ceiling the ideal lengths yields a prefix code with mean strictly below \(H_2(X)+1\). Use the same bounds on a block of iid letters, replace its entropy by \(nH_2(X)\), and divide by \(n\). The two endpoints differ by \(1/n\).
+\end{proof}
+
 Fixed-length coding permits a small error and compresses nearly all mass into a typical set. Variable-length lossless coding has zero error and assigns shorter words to more probable strings. Both have the same asymptotic entropy rate.
 
 ### Second-order source coding
@@ -131,12 +135,11 @@ Let
 nH(X)+\sqrt{nV}\,\Phi^{-1}(1-\epsilon)
 -\frac12\log n+O(1)
 \]
-under standard nonlattice refinements; the first two terms hold more generally.
+for a finite-alphabet iid source, with logarithms in nats.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The optimal code retains the \(M\) most probable strings, equivalently those below an information-density threshold. The central limit theorem approximates the quantile of
-\(-\log P(X^n)\), giving the \(\sqrt{nV}\) term. Refined local-limit or saddlepoint analysis yields the logarithmic correction.
+\begin{proof}
+Let \(S_n=-\log P^n(X^n)\) and \(a=nH+\sqrt{nV}\Phi^{-1}(1-\epsilon)\). Finite support gives a finite third absolute moment. Berry–Esseen gives uniform CDF error at most \(B/\sqrt n\). The normal density is positive at the fixed quantile, so choose a constant \(c\) large enough that eventually \(P(S_n\le a-c)\le1-\epsilon-1/\sqrt n\) and \(P(S_n\le a+c)\ge1-\epsilon\). Any successful set must contain mass at least \(1/\sqrt n\) above \(a-c\), where each string has probability below \(e^{-a+c}\). It therefore has at least \(e^{a-c}/\sqrt n\) members. Conversely take all strings through \(a+c\). Each unit interval of \(S_n\) has probability at most \(C/\sqrt n\) by the same CDF bound and bounded normal density. The interval ending at \(a+c-j\) contains at most \(Ce^{a+c-j}/\sqrt n\) strings. Sum for integer \(j\ge0\) and take logarithms. This bounded-remainder conclusion needs no nonlattice assumption.
 \end{proof}
 
 ### Sources with memory

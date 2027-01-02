@@ -141,6 +141,10 @@ preserves the mixed-derivative metric and connections whenever the adjusted
 function still vanishes to first order on the diagonal.
 \end{proposition}
 
+\begin{proof}
+Every indicated derivative includes at least one derivative in each argument. The derivative of \(a(p)\) in the second argument vanishes, and the derivative of \(b(q)\) in the first vanishes. Commuting smooth derivatives kills both added terms before restriction to the diagonal. The inverse metric used to raise an index is also unchanged. Vanishing value and first derivatives on the diagonal remain separate requirements for a divergence.
+\end{proof}
+
 Only derivatives involving both arguments enter the geometry. This
 nonuniqueness is another reason a divergence contains more global information
 than the local dualistic structure it generates.

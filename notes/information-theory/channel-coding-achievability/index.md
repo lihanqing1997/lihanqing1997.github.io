@@ -28,10 +28,10 @@ An \((n,M)\) channel code chooses codewords \(x^n(m)\), sends one through \(W^n\
 For a discrete memoryless channel with capacity \(C\), every rate \(R<C\) is achievable: there exist \((n,M_n)\) codes with \(n^{-1}\log M_n\to R\) and average error probability tending to zero.
 \end{theorem}
 
-### Random coding argument
+<span id="random-coding-argument"></span>
 
 \begin{proof}
-Choose codewords independently from a capacity-approaching input distribution. Decode by joint typicality. The transmitted codeword and output are jointly typical with high probability. A wrong codeword is jointly typical with the output with probability about \(\exp[-nI(X;Y)]\). A union bound over \(\exp(nR)\) wrong messages tends to zero when \(R<I(X;Y)\).
+Choose an input with \(I>R\) and \(0<a<I-R\). With \(M_n=\lceil e^{nR}\rceil\) and threshold \(e^{n(R+a)}\) the bound below gives error at most the probability that average information density is at most \(R+a\), plus \(e^{-na}\). Memorylessness and independent inputs give iid summands of finite mean \(I\), so the first term vanishes by the law of large numbers. Some code realizes the bound, and rounding changes normalized log size by \(o(1)\).
 \end{proof}
 
 ### Packing interpretation
@@ -84,13 +84,8 @@ P\{\imath_{X^n;Y^n}(X^n;Y^n)\le\log\gamma\}
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Generate codewords independently from \(P_{X^n}\) and accept a candidate when its information density with the output exceeds \(\log\gamma\). The transmitted pair fails the threshold with the first probability. For an independent wrong codeword \(\bar X^n\),
-\[
-P\{\imath_{\bar X^n;Y^n}>\log\gamma\}
-\le\gamma^{-1}
-\]
-by change of measure or Markov's inequality. Union over \(M-1\) competitors and average over the ensemble.
+\begin{proof}
+Draw \(M\) codewords independently from the input law. For a uniform sent index reject if its likelihood ratio to the induced output law does not exceed \(\gamma\), or if a rival exceeds that threshold. The first event has the displayed probability. Each rival and output have product law, under which the likelihood ratio has expectation at most one by integration. Markov bounds each false acceptance by \(1/\gamma\). A union bound proves the ensemble estimate. At least one code has no greater average error.
 \end{proof}
 
 ### Expurgation from average to maximal error
@@ -131,8 +126,8 @@ E_0(\rho,P_X)=
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Gallager's inequality bounds the indicator that a competitor beats the transmitted codeword by a fractional power of the likelihood sum. Average over independently generated codewords and the channel, use concavity for \(0\le\rho\le1\), and factor the memoryless product. Optimization in \(\rho\) yields the exponent.
+\begin{proof}
+For \(0<\rho\le1\) put \(a=1/(1+\rho)\). Conditional on a sent word \(x\) and possible output \(y\) the maximum-likelihood error indicator is at most \((\sum_{j\ne1}(W^n(y\mid X_j)/W^n(y\mid x))^a)^\rho\), since a winning rival contributes at least one. Average the independent rival words and use concavity of the power. Multiplying by the true likelihood leaves exponent \(1-a\rho=a\). Averaging the sent word and summing over outputs gives \((M-1)^\rho\sum_y[\sum_x P_X^n(x)W^n(y\mid x)^a]^{1+\rho}\). By product structure the sum equals \(e^{-nE_0(\rho,P_X)}\). Choose \(M=\lceil e^{nR}\rceil\), use the trivial error bound one at \(\rho=0\), and optimize. A deterministic code attains at most the ensemble average.
 \end{proof}
 
 ### Capacity achievability
@@ -145,10 +140,14 @@ R<C=\max_{P_X}I(X;Y)
 is achievable.
 \end{corollary}
 
+\begin{proof}
+For each \(R<C\) a maximizing law exists by compactness and gives mutual information strictly greater than \(R\). Use that law in the threshold proof at the start of this chapter. The true information density concentrates above the chosen rate and the summed rival probability goes to zero.
+\end{proof}
+
 ### Finite-blocklength normal approximation
 
 \begin{theorem}\label{theorem-finite-blocklength-normal-approximation}
-For many regular memoryless channels,
+For a finite discrete memoryless channel with fixed \(0<\epsilon\le1/2\),
 \[
 \log M^*(n,\epsilon)
 =
@@ -157,6 +156,10 @@ nC-\sqrt{nV}\,\Phi^{-1}(1-\epsilon)
 \]
 where \(V\) is channel dispersion, the variance of information density under a capacity-achieving input with the appropriate optimization convention.
 \end{theorem}
+
+\begin{proof}[Application of the external finite-blocklength theorem.]
+Use the finite-blocklength approximation of [Polyanskiy, Poor and Verdú, Theorem 49](https://people.lids.mit.edu/yp/homepage/data/finite_block.pdf). This imports the matching coding and converse remainder bounds. The finite alphabets and fixed error in this range select the minimum information-density variance among capacity-achieving inputs, \(V=V_{\min}\). Their \(Q\) is the standard normal upper tail, so \(Q^{-1}(\epsilon)=\Phi^{-1}(1-\epsilon)\). Substitution in their log-size expansion gives the formula, with no square-root term when \(V_{\min}=0\). Use the same log base in \(C\) and in computing the variance.
+\end{proof}
 
 Capacity is only the first-order slope. Dispersion determines the blocklength penalty for a prescribed nonzero error probability.
 

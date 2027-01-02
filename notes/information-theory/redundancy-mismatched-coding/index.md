@@ -32,7 +32,7 @@ If the true law is \(P\) but lengths are matched to \(Q\), then
 Thus relative entropy is the exact ideal excess length.
 \end{proposition}
 
-### Proof by expansion
+<span id="proof-by-expansion"></span>
 
 \begin{proof}
 Expand
@@ -40,6 +40,8 @@ Expand
 \mathbb E_P[-\log Q(X)]=\sum_xP(x)\left[-\log P(x)+\log\frac{P(x)}{Q(x)}\right]
 =H(P)+D(P\|Q).
 \]
+
+Here \(\ell_Q=-\log Q\) is an ideal real length in the same units as entropy. A positive \(P\) mass at a zero of \(Q\) makes both sides infinite. Rounding to an integer code length would add a separate rounding error.
 \end{proof}
 
 ### Model selection interpretation
@@ -150,9 +152,8 @@ Given a set of possible sources
 Its optimizer is an information center of \(\mathcal P\); under compact convex conditions it equals the capacity of the virtual channel \(P\mapsto X\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Treat the source index as a channel input and the sample as output. For any prior \(\pi\),
-average redundancy decomposes into mutual information plus divergence between the output mixture and \(Q\). Minimizing in \(Q\) chooses the mixture and leaves mutual information. Minimax duality then equates worst-case redundancy with supremum over priors of this information.
+\begin{proof}
+Use ideal log loss on a finite alphabet and a compact family of laws. The preceding identity identifies each excess length with divergence. For any finite mixture with proportions \(w_j\) and center \(m=\sum w_jP_j\), expanding the log ratio through \(m\) gives \(\sum w_j D(P_j\|Q)=I(J;X)+D(m\|Q)\). Thus the radius bounds the virtual channel capacity. A maximizing finite mixture exists because the pairs \((m,\sum w_jH(P_j))\) form the compact convex hull of \((P,H(P))\) in finite dimension and \(H(m)-\sum w_jH(P_j)\) is continuous. As in the capacity proof of Chapter 6, adding any law with mass outside the maximizing center's support would increase information by order \(t\log(1/t)\). The one-sided derivative toward any law in the family is then \(D(P\|m)-I(J;X)\le0\). Hence this center attains the radius and gives equality.
 \end{proof}
 
 ### Support mismatch

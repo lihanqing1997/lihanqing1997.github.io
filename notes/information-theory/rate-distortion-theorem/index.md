@@ -28,19 +28,19 @@ An \((n,M,D)\) lossy code maps \(X^n\) to one of \(M\) codewords in \(\widehat{\
 ### Rate-distortion theorem
 
 \begin{theorem}\label{theorem-rate-distortion-theorem}
-For an iid source, rates \(R>R(D)\) are achievable at distortion \(D\), and rates \(R<R(D)\) are not achievable.
+For an iid finite-alphabet source with bounded distortion on a finite reproduction alphabet and a feasible mean distortion target, rates \(R>R(D)\) are achievable at distortion \(D\), and rates \(R<R(D)\) are not achievable.
 \end{theorem}
 
-### Achievability by covering
+<span id="achievability-by-covering"></span>
 
 \begin{proof}
-Choose a test channel nearly attaining \(R(D)\). Generate reproduction codewords from its marginal law. With about \(\exp(nI(X;\widehat X))\) random codewords, the source sequence is jointly typical with at least one reproduction sequence with high probability, giving average distortion near \(D\).
+Take finite alphabets, bounded distortion and an iid test pair with mean distortion at most \(D\) and information \(I<R\). Fix \(a>0\) with \(I+2a<R\). By the law of large numbers the event that average distortion is at most \(D+a\) and information density at most \(n(I+a)\) has joint probability tending to one. Except on a set of source probability tending to zero, its conditional probability given the source word is at least one half by Markov applied to the failure probability. For each such word the independent reproduction marginal assigns its acceptable set mass at least \(e^{-n(I+a)}/2\) by the density-ratio bound. Drawing \(\lceil e^{nR}\rceil\) words independently misses it with probability at most \(\exp(-e^{n(R-I-a)}/2)\). On failure pay at most the distortion bound. Some deterministic code attains at most the ensemble mean. Let \(a\downarrow0\). For the reverse inequality use the counting and chain-rule argument immediately below.
 \end{proof}
 
 ### Converse by single-letterization
 
 \begin{proof}
-For any code, let \(J\) be the message. Then \(\log M\ge I(X^n;J)\ge I(X^n;\widehat X^n)\). Chain rules and convexity reduce \(n^{-1}I(X^n;\widehat X^n)\) to a single-letter lower bound at the average distortion, giving \(R\ge R(D)\).
+For any code, let \(J\) be the message. Then \(\log M\ge I(X^n;J)\ge I(X^n;\widehat X^n)\). Independence gives \(H(X^n)=\sum_i H(X_i)\), while conditioning reduces each term of \(H(X^n\mid\widehat X^n)\) to at most \(H(X_i\mid\widehat X_i)\). Thus \(I(X^n;\widehat X^n)\ge\sum_i I(X_i;\widehat X_i)\ge\sum_i R(D_i)\ge nR(\sum_i D_i/n)\) by convexity, where \(D_i\) is the mean distortion at coordinate \(i\). Compactness of the finite channel simplex and continuity of information imply lower semicontinuity at the target by taking a convergent subsequence of optimizers. The rate is therefore at least \(R(D)\).
 \end{proof}
 
 <!-- rigorous-expansion-2026 -->
@@ -115,7 +115,7 @@ If rate is below \(R(D)\), excess-distortion probability tends to one under regu
 ### Type-covering lemma
 
 \begin{theorem}\label{theorem-type-covering-lemma}
-For a source type \(Q_X\), there exists a codebook covering every sequence in \(T_{Q_X}\) within distortion \(D\) with size
+For fixed finite alphabets, finite distortion table and a feasible target for a source type \(Q_X\), there exists a codebook covering every sequence in \(T_{Q_X}\) within distortion \(D\) with size
 \[
 \exp\{nR(Q_X,D)+O(\log n)\},
 \]
@@ -127,9 +127,8 @@ I_{Q_XV}(X;\widehat X).
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Draw reconstruction sequences from a suitable type. A fixed source sequence is covered with probability exponential in
-\(-nI_Q(X;\widehat X)\). A random codebook slightly larger than this reciprocal leaves exponentially few uncovered sequences; expurgate or add codewords for the remainder. Polynomially many types contribute only \(O(\log n)\) overhead.
+\begin{proof}
+Take an optimal test channel. In each input row round all expected counts down and assign the remaining letters to a least-distortion reproduction in that row. The resulting conditional type has no greater distortion and joint probabilities differ by \(O(1/n)\) in total. The finite entropy formula changes by \(O(\log n/n)\) since \(-u\log u\) has this modulus at scale \(1/n\). For a fixed source word a random reproduction drawn uniformly from the induced marginal type has probability at least \(e^{-nI}/(n+1)^c\) of that joint type, by dividing the conditional type lower bound by the marginal type upper bound. Write this lower bound as \(p\). With \(\lceil(n\log|\mathcal X|+1)/p\rceil\) independent choices each word is missed with probability at most \(e^{-1}|\mathcal X|^{-n}\). The union bound leaves positive probability of covering every word. Taking logs gives the claimed overhead.
 \end{proof}
 
 ### d-tilted information
@@ -148,7 +147,7 @@ It satisfies \(\mathbb E\jmath_X(X,D)=R(D)\).
 ### Second-order rate-distortion
 
 \begin{theorem}\label{theorem-second-order-rate-distortion}
-Under regularity, the minimum code size with excess-distortion probability at most \(\epsilon\) obeys
+For a finite iid source, bounded separable distortion on finite alphabets, unique achieving test channel, interior differentiable target strictly below the best constant-reproduction distortion and fixed \(0<\epsilon<1\), the minimum code size with excess-distortion probability at most \(\epsilon\) obeys
 \[
 \log M_n^*(D,\epsilon)
 =
@@ -160,6 +159,10 @@ where
 V(D)=\operatorname{Var}\{\jmath_X(X,D)\}.
 \]
 \end{theorem}
+
+\begin{proof}[Application of the external compression theorem.]
+The external estimate is [Kostina and Verdú, Theorem 12 and Section IV-B](https://arxiv.org/pdf/1102.3944). The iid law and averaged single-letter distortion meet its memoryless and separability assumptions. Finite bounded distortion gives the ninth moment under the product with the optimal reproduction law. The interior target and unique optimizer specify the tilted information and its variance. The theorem controls the per-letter rate with remainder \(O(\log n/n)\). Multiply by \(n\) and substitute \(Q^{-1}(\epsilon)=\Phi^{-1}(1-\epsilon)\) for the inverse normal upper tail.
+\end{proof}
 
 Rate-distortion dispersion is the lossy analogue of varentropy and channel dispersion.
 

@@ -85,6 +85,10 @@ g_p^{(n)}(u,v)=c\sum_{i=1}^n\frac{u_iv_i}{p_i}.
 Thus the Fisher metric is unique up to one common positive scale.
 \end{theorem}
 
+\begin{proof}
+At a uniform law the permutation-invariant quadratic form is a multiple \(a_n\) of the Euclidean one on the tangent hyperplane. The two lemmas below show \(a_n=cn\). For rational coordinates \(p_i=m_i/N\) with positive integer counts, split cell \(i\) into \(m_i\) equal pieces. The image is uniform and the tangent entries become \(u_i/m_i,v_i/m_i\). Isometry gives \(cN\sum_i m_i(u_i/m_i)(v_i/m_i)=c\sum_i u_iv_i/p_i\). Approximate each interior probability by rational interior points. The same tangent vectors are admissible throughout since they sum to zero. Continuity passes both sides to the limit. Positivity forces \(c>0\).
+\end{proof}
+
 ### The rational-point reduction
 
 \begin{lemma}\label{lemma-the-rational-point-reduction}

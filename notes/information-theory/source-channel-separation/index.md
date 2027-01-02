@@ -22,16 +22,20 @@ Separation theorems say that source representation and channel transmission can 
 For an iid source with entropy \(H(X)\) and a discrete memoryless channel of capacity \(C\), reliable transmission is possible if \(H(X)<C\) and impossible if \(H(X)>C\).
 \end{theorem}
 
+\begin{proof}
+With one channel use per symbol, choose an intermediate rate between entropy and capacity. Source coding gives vanishing block error and channel coding gives vanishing maximal error after removing the worst half of a slightly higher rate code. A union bound suffices. Conversely Fano bounds residual source block entropy by \(\log2+P_e n\log|\mathcal S|=o(n)\) on a finite alphabet. Data processing bounds transmitted information by \(nC\). Divide \(nH(S)\le nC+o(n)\) by \(n\).
+\end{proof}
+
 ### Lossy separation
 
 \begin{theorem}\label{theorem-lossy-separation}
 For distortion level \(D\), lossy communication is possible when \(R(D)<C\) and impossible when \(R(D)>C\), under the standard memoryless source and channel assumptions.
 \end{theorem}
 
-### Proof by concatenation and converse
+<span id="proof-by-concatenation-and-converse"></span>
 
 \begin{proof}
-The direct part concatenates a source code of rate below channel capacity with a channel code of rate above the source-coding requirement. The converse combines the channel upper bound \(I\le nC\) with the source lower bound \(I\ge nR(D)\), after single-letterization.
+Take \(k=n\) in the separation proof below. For bounded distortion a maximal channel error \(\epsilon_n\) adds at most \(d_{\max}\epsilon_n\) to the source coding distortion, and expurgation makes this vanish. Conversely data processing and the two single-letter bounds give \(nR(D_n)\le nC\) for achieved mean distortion \(D_n\). Lower semicontinuity gives \(R(D)\le C\) in the limit.
 \end{proof}
 
 ### Scope of the theorem
@@ -60,7 +64,7 @@ Conversely, every achievable \(D\) must satisfy
 \]
 \end{theorem}
 
-### Achievability
+<span id="achievability"></span>
 
 \begin{proof}
 Choose rates
@@ -70,6 +74,8 @@ R(D)<R_s<R_c/\rho<C/\rho.
 A rate-distortion code compresses \(k\) source symbols into about
 \(e^{kR_s}\) indices with distortion at most \(D+\varepsilon\). This index set requires channel rate
 \(kR_s/n=\rho R_s<C\), so a channel code transmits it with vanishing error. On successful channel decoding, source distortion is controlled by the source code; the rare channel error contributes negligibly for bounded distortion or under suitable moment control.
+
+The source indices need not be equiprobable. Use a channel code at the intermediate rate \(R_c\) and discard the half with largest conditional errors. Markov bounds the remaining maximal error by twice the original average. The strict rate gap absorbs the lost factor two. For the converse in the next section take the actual achieved distortion first, then pass to the limit by lower semicontinuity.
 \end{proof}
 
 ### Converse
@@ -90,13 +96,12 @@ Divide by \(n\) to obtain \(\rho R(D)\le C\).
 ### Comparing source entropy with channel capacity {#lossless-separation-1}
 
 \begin{corollary}\label{corollary-lossless-separation}
-For lossless transmission,
-\(R(0)=H(S)\), so reliable communication is possible exactly when
-\[
-\rho H(S)<C
-\]
-at first order.
+Under Hamming distortion \(R(0)=H(S)\). Reliable lossless transmission is possible for \(\rho H(S)<C\) and impossible for \(\rho H(S)>C\).
 \end{corollary}
+
+\begin{proof}
+At zero Hamming distortion a reconstruction equals the source almost surely. Therefore its information equals source entropy and identity reproduction attains that value. Applying the block-error proof at ratio \(k/n\) multiplies source entropy by \(\rho\). For example a uniform bit through a noiseless binary channel at ratio one is transmitted exactly at equality. The strict first-order bounds alone do not settle the boundary.
+\end{proof}
 
 ### Bandwidth mismatch
 

@@ -32,10 +32,12 @@ A set of integer lengths \(\{\ell(x):x\in\mathcal X\}\) is realized by a binary 
 Conversely, every integer length sequence satisfying this inequality can be realized by a prefix code.
 \end{theorem}
 
-### Proof by binary trees
+<span id="proof-by-binary-trees"></span>
 
 \begin{proof}
 A prefix code corresponds to leaves in the infinite binary tree. A leaf at depth \(\ell\) occupies fraction \(2^{-\ell}\) of the boundary. Prefix-freeness makes these boundary cylinders disjoint, giving the inequality. The converse constructs leaves greedily in lexicographic order whenever the remaining Kraft mass permits it.
+
+More precisely sort by nondecreasing length. At depth \(m\) each previously chosen word of length \(\ell\) excludes exactly \(2^{m-\ell}\) children or descendants, with disjoint exclusions. Kraft including the current request leaves at least one node free. Choose it and repeat. Nondecreasing lengths prevent choosing an ancestor of any earlier word.
 \end{proof}
 
 ### Expected length lower bound
@@ -47,6 +49,10 @@ For any prefix code for \(X\),
 \]
 where \(H_2\) is entropy in bits. The proof compares \(P(x)\) to the distribution proportional to \(2^{-\ell(x)}\) and uses nonnegativity of relative entropy.
 \end{corollary}
+
+\begin{proof}
+Put \(K=\sum_x2^{-\ell(x)}\le1\) and \(q(x)=2^{-\ell(x)}/K\). Expanding the divergence in bits gives \(E\ell=H_2(P)+D_2(P\|q)-\log_2 K\). Both correction terms are nonnegative, yielding the claimed lower bound.
+\end{proof}
 
 <!-- rigorous-expansion-2026 -->
 
@@ -142,8 +148,8 @@ Hence
 Huffman's algorithm repeatedly merges the two least probable symbols and produces a binary prefix code with minimum expected length among all binary prefix codes.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-In an optimal full binary tree, the two least probable symbols can be placed as siblings at maximum depth by an exchange argument: swapping a less probable symbol downward cannot increase expected length. Merge these siblings into one meta-symbol with their combined probability. Any optimal code for the reduced alphabet, expanded by one bit for the siblings, is optimal for the original alphabet. Induct.
+\begin{proof}
+For a finite alphabet take an optimal full binary tree. Contracting any unary node cannot increase the cost, so restricting to full trees loses nothing and there are finitely many shapes. A deepest leaf has a sibling leaf. Swapping a smaller probability at a shallower depth with a larger one deeper decreases cost by the probability difference times the depth difference. Thus we can arrange the two least likely symbols as these deepest siblings without increasing cost. Merging them reduces expected length by exactly their total probability. If the reduced tree were suboptimal, expanding a better one would improve the original. Induct on alphabet size from a single empty word. Ties preserve the exchange inequality.
 \end{proof}
 
 ### Dyadic distributions and exact equality
@@ -152,6 +158,10 @@ In an optimal full binary tree, the two least probable symbols can be placed as 
 Expected length equals entropy exactly when
 \(P(x)=D^{-\ell(x)}\) for integer lengths satisfying Kraft with equality. Such distributions are \(D\)-adic.
 \end{corollary}
+
+\begin{proof}
+Replace two by the code alphabet size \(D\ge2\) in the redundancy identity above. Equality forces both \(-\log_D K=0\) and \(D_D(P\|q)=0\), hence \(K=1\) and \(P(x)=D^{-\ell(x)}\). Conversely these equations make both terms vanish.
+\end{proof}
 
 ### Block coding reduces integer overhead
 
@@ -162,6 +172,10 @@ H_D(X)\le\frac1n\mathbb E\ell(X^n)
 <H_D(X)+\frac1n.
 \]
 \end{proposition}
+
+\begin{proof}
+On the positive support take \(\ell(x^n)=\lceil-\log_D P^n(x^n)\rceil\). Kraft holds since \(D^{-\ell(x^n)}\le P^n(x^n)\). The ceiling adds less than one to each ideal length, whose expectation is \(nH_D(X)\) by independence. Apply the prefix lower bound and divide by \(n\).
+\end{proof}
 
 Integer code lengths impose less than one symbol of overhead per block, so their per-source-symbol cost vanishes as block length grows.
 

@@ -36,7 +36,7 @@ P_e\ge 1-\frac{I(M;Y)+1}{\log N}
 when logarithms are base two. With natural logarithms, replace \(1\) by \(\log 2\).
 \end{theorem}
 
-### Proof by error indicator
+<span id="proof-by-error-indicator"></span>
 
 \begin{proof}
 Let \(E=\mathbf 1\{M\ne\widehat M\}\). Since \(E\) is determined by \((M,Y)\),
@@ -44,6 +44,8 @@ Let \(E=\mathbf 1\{M\ne\widehat M\}\). Since \(E\) is determined by \((M,Y)\),
 H(M\mid Y)=H(E,M\mid Y)-H(E\mid M,Y)\le H(E)+H(M\mid E,Y).
 \]
 On \(E=0\), \(M\) is determined by \(Y\). On \(E=1\), at most \(N-1\) values remain. This gives the displayed bound.
+
+On failure the decoded value is excluded from the possible true labels, leaving at most \(N-1\) choices. For \(N\ge2\) insert \(H(M\mid Y)=\log N-I(M;Y)\), use \(h_2(P_e)\le\log2\) and \(\log(N-1)\le\log N\), and divide by \(\log N\).
 \end{proof}
 
 ### Statistical lower bounds
@@ -92,6 +94,10 @@ P_e\ge
 \]
 The bound is useful only when the prior entropy is large; cardinality alone can be misleading for concentrated priors.
 \end{corollary}
+
+\begin{proof}
+For \(M>2\), condition on the error indicator. Its entropy is at most \(\log2\). On success \(V\) is determined and on error there are at most \(M-1\) choices. Thus \(H(V)-I(V;X)\le\log2+P_e\log(M-1)\), with no use of uniformity. Divide by the positive logarithm. For two labels retain the binary entropy term instead.
+\end{proof}
 
 ### Metric estimation reduction
 
@@ -185,6 +191,10 @@ I(V;X)\ge R_\pi(D).
 \]
 Therefore any \(D\) with \(R_\pi(D)>I(V;X)\) is unattainable.
 \end{proposition}
+
+\begin{proof}
+The actual conditional law of the reconstruction given \(V\) is feasible in the infimum defining \(R_\pi(D)\), so its information is at least the infimum. The Markov condition gives \(I(V;X)=I(V;\widehat V)+I(V;X\mid\widehat V)\) by the chain rule, proving the second inequality.
+\end{proof}
 
 This form replaces a packing reduction by the exact information required to reproduce the parameter within average distortion \(D\).
 

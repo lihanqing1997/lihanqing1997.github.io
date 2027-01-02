@@ -35,11 +35,13 @@ H(X_1,\ldots,X_n)=\sum_{i=1}^n H(X_i\mid X_1,\ldots,X_{i-1}).
 Moreover \(0\le H(X\mid Y)\le H(X)\), and equality on the right holds exactly when \(X\) and \(Y\) are independent.
 \end{proposition}
 
-### Proof by factorization
+<span id="proof-by-factorization"></span>
 
 \begin{proof}
 The joint mass factors as \(p(x_1,\ldots,x_n)=\prod_i p(x_i\mid x_1,
 \ldots,x_{i-1})\). Taking \(-\log\), integrating with respect to the joint law, and using linearity gives the chain rule. Nonnegativity follows because each conditional entropy is an average of ordinary entropies. The inequality \(H(X\mid Y)\le H(X)\) is equivalent to nonnegativity of mutual information, proved from the log-sum inequality on the next page.
+
+In fact \(H(X)-H(X\mid Y)=\sum_y p(y)D(P_{X\mid y}\|P_X)\). Each divergence is nonnegative and equality requires \(P_{X\mid y}=P_X\) for every positive-mass \(y\), precisely independence.
 \end{proof}
 
 ### Interpretation as exponential volume

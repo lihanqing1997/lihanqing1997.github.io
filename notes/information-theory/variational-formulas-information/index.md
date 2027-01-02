@@ -23,8 +23,12 @@ For probability measures \(P\ll Q\) on a finite space,
 \[
 D(P\|Q)=\sup_f\left\{\mathbb E_P f-\log \mathbb E_Q e^f\right\},
 \]
-where the supremum ranges over all real functions \(f\). The optimizer is \(f=\log(\mathrm{d}P/\mathrm{d}Q)+c\).
+where the supremum ranges over all real functions \(f\). If the supports agree, the optimizer on that support is \(f=\log(\mathrm{d}P/\mathrm{d}Q)+c\). Otherwise the supremum over finite critics need not be attained.
 \end{theorem}
+
+\begin{proof}
+Let \(Z=Qe^f\) and \(Q_f=e^f Q/Z\). Expanding gives \(D(P\|Q)-(Pf-\log Z)=D(P\|Q_f)\ge0\). Equality requires \(P=Q_f\). If \(P\) vanishes on part of the support of \(Q\), take \(f_m=\log(dP/dQ)\) wherever \(P>0\) and \(-m\) on the remaining support. Then \(Pf_m=D(P\|Q)\) and \(Qe^{f_m}\to1\). This proves the supremum even when there is no finite optimizer.
+\end{proof}
 
 ### Entropy duality
 
@@ -36,7 +40,7 @@ The preceding identity is equivalent to
 Thus log-moment generating functions and relative entropy are convex conjugates.
 \end{corollary}
 
-### Proof by Gibbs inequality
+<span id="proof-by-gibbs-inequality"></span>
 
 \begin{proof}
 For any \(f\), define \(Q_f(x)=e^{f(x)}Q(x)/\mathbb E_Qe^f\). Gibbs inequality gives \(D(P\|Q_f)\ge0\), or
@@ -44,6 +48,8 @@ For any \(f\), define \(Q_f(x)=e^{f(x)}Q(x)/\mathbb E_Qe^f\). Gibbs inequality g
 D(P\|Q)\ge \mathbb E_P f-\log\mathbb E_Qe^f.
 \]
 Equality holds when \(Q_f=P\).
+
+Here the function is fixed and the law varies. The tilted probability \(Q_f\) is admissible and makes the gap exactly zero, so taking the supremum over laws attains the asserted value.
 \end{proof}
 
 ### Information projection
@@ -123,6 +129,10 @@ I(X;Y)\ge
 \]
 \end{corollary}
 
+\begin{proof}
+Take \(P=P_{XY}\) and \(Q=P_XP_Y\) in the variational bound. On finite alphabets positive joint mass forces both marginals positive. Each real critic yields a value no larger than the supremum, and the joint-to-product divergence equals mutual information.
+\end{proof}
+
 Optimizing a restricted critic class gives a lower bound, not generally the exact information. Estimating the log moment from finite samples can have high variance and bias, especially when true information is large because the optimal density ratio is heavy-tailed.
 
 ### Fenchel representation of \(f\)-divergences
@@ -179,12 +189,16 @@ Pf-\frac1\eta D(P\|Q)\right\}.
 \]
 \end{theorem}
 
+\begin{proof}
+Put \(g=\eta f\) in entropy duality. For bounded \(f\) the tilted law is defined since \(0<Qe^{\eta f}<\infty\). Division by positive \(\eta\) preserves the supremum and gives the displayed formula with optimizer proportional to \(e^{\eta f}Q\).
+\end{proof}
+
 The left side is an entropic risk measure; the right side is a distributionally robust expectation penalized by KL distance. The optimizer exponentially tilts toward high-loss outcomes.
 
 ### Variational characterization of channel capacity
 
 \begin{theorem}\label{theorem-variational-characterization-of-channel-capacity}
-For channel \(W(\mathrm{d}y\mid x)\),
+For a finite-alphabet channel \(W(\mathrm{d}y\mid x)\),
 \[
 C=\sup_{P_X}I(X;Y)
 =\inf_{Q_Y}\sup_xD\{W(\cdot\mid x)\|Q_Y\}.
@@ -192,15 +206,10 @@ C=\sup_{P_X}I(X;Y)
 This is the information-radius formula.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The identity
-\[
-\mathbb E_{P_X}D(W_x\|Q)
-=I(P_X,W)+D(P_Y\|Q)
-\]
-gives the upper bound
-\(I(P_X,W)\le\sup_xD(W_x\|Q)\). Minimize over \(Q\).
-Convex minimax theory supplies equality for compact finite-alphabet simplices; an optimal output distribution equalizes divergence on the support of a capacity-achieving input.
+\begin{proof}
+For any input \(p\) with output \(q_p\) expand the log ratio through \(q_p\). This gives \(\sum p_xD(W_x\|q)=I(p,W)+D(q_p\|q)\). The maximum over rows thus bounds capacity from above for any \(q\).
+
+On finite alphabets \(I=H(q_p)-\sum p_xH(W_x)\) is continuous on the compact simplex. Let \(p_*\) maximize it. Its output \(q_*\) is positive on every reachable letter. Otherwise adding mass \(t\) on a row reaching a missing letter gains a positive multiple of \(t\log(1/t)\) in entropy while changes on the existing support and in conditional entropy are \(O(t)\). Differentiate the entropy expression at \(p_*\) toward a point mass at \(x\). The derivative is \(-\sum_y(W_x-q_*)\log q_* -H(W_x)+\sum p_{*i}H(W_i)=D(W_x\|q_*)-C\). It must be nonpositive for every row. Taking \(q=q_*\) achieves the matching upper bound.
 \end{proof}
 
 ### Variational formulas require domains

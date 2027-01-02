@@ -117,6 +117,10 @@ while the appropriate third mixed derivatives vanish in primal affine
 coordinates for \(\nabla\) and in dual affine coordinates for \(\nabla^*\).
 \end{theorem}
 
+\begin{proof}
+Write \(\mathcal D=\psi(\theta)+\varphi(\eta')-\theta^\top\eta'\) with primed and unprimed coordinates independent. In primal coordinates \(\partial_i\mathcal D=\eta_i-\eta'_i\), so \(-\partial_{j'}\partial_i\mathcal D=\partial_{j'}\eta'_i\) gives the Hessian on the diagonal. A second unprimed derivative makes the mixed expression independent of the unprimed point and hence gives zero connection coefficients there. Interchanging the two points and using the dual coordinates gives the same calculation with \(\varphi\) for the dual connection. These zero coefficients in their respective affine charts establish flatness.
+\end{proof}
+
 Therefore canonical divergence is not an arbitrary loss placed on the
 manifold: it integrates the complete dually flat structure. Conversely, the
 same metric alone cannot determine it because third-order duality data are
@@ -132,6 +136,10 @@ divergence satisfies
 =\{\theta(p)-\theta(q)\}^\top\{\eta(p)-\eta(q)\}.
 \]
 \end{proposition}
+
+\begin{proof}
+Write the canonical expression in both orders and add. At each point \(\psi(\theta)+\varphi(\eta)=\theta^\top\eta\) by Legendre duality. The two diagonal products minus the two crossed products factor as the displayed pairing. Positivity follows by adding the two supporting-plane inequalities for \(\psi\).
+\end{proof}
 
 This is nonnegative by monotonicity of \(\nabla\psi\). For the straight
 primal segment \(\theta(t)=\theta(q)+t\{\theta(p)-\theta(q)\}\),

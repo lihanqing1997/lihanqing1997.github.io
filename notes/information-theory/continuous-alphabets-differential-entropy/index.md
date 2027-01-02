@@ -29,23 +29,29 @@ when the integral is well-defined.
 ### Change of variables
 
 \begin{proposition}\label{proposition-change-of-variables}
-If \(Y=g(X)\) for a smooth bijection \(g\), then
+If \(X\) has a density and \(Y=g(X)\) for a diffeomorphism \(g\) with integrable log absolute Jacobian and finite input entropy, then
 \[
 h(Y)=h(X)+\mathbb E\log |\det Dg(X)|.
 \]
 Thus differential entropy depends on the coordinate scale.
 \end{proposition}
 
+\begin{proof}
+The density substitution is \(f_Y(g(x))=f_X(x)/|\det Dg(x)|\). Take minus the logarithm and average under \(X\). The left expectation is precisely \(h(Y)\) by the pushforward law. The two terms on the right are integrable by the hypotheses, giving the sum.
+\end{proof}
+
 ### Invariant information
 
 \begin{theorem}\label{theorem-invariant-information}
-Relative entropy and mutual information are invariant under one-to-one measurable transformations. In particular, \(I(X;Y)\) is the robust continuous-alphabet analogue of dependence information.
+Relative entropy and mutual information are invariant under measurable bijections with measurable inverses, applied separately to each variable for mutual information. In particular, \(I(X;Y)\) is the robust continuous-alphabet analogue of dependence information.
 \end{theorem}
 
-### Proof by Jacobian cancellation
+<span id="proof-by-jacobian-cancellation"></span>
 
 \begin{proof}
 Under a smooth bijection, densities acquire reciprocal Jacobian factors. In ratios such as \(f/g\), or \(f_{XY}/(f_Xf_Y)\), these factors cancel. Differential entropy alone has no ratio and keeps the Jacobian term.
+
+For the measurable version, push both laws through the same map and use data processing. The inverse recovers both original laws, so another application bounds the original divergence by the transformed one. For mutual information the product of the two transformations also sends the product of the marginals to the new product, as required.
 \end{proof}
 
 <!-- rigorous-expansion-2026 -->
@@ -86,6 +92,10 @@ h(AX+b)=h(X)+\log|\det A|.
 \]
 In one dimension, \(h(aX+b)=h(X)+\log|a|\).
 \end{corollary}
+
+\begin{proof}
+The map \(g(x)=Ax+b\) has inverse \(A^{-1}(y-b)\) and constant Jacobian \(A\). The expected log absolute determinant in the previous theorem is therefore the constant \(\log|\det A|\). In one dimension the determinant is the nonzero slope.
+\end{proof}
 
 ### Negative entropy
 
@@ -140,6 +150,10 @@ I(X;Y)=D(P_{XY}\|P_XP_Y)
 when all displayed differential entropies exist without indeterminate
 \(\infty-\infty\). The KL definition remains valid more generally.
 \end{theorem}
+
+\begin{proof}
+When the entropies are finite, expand the joint expectation of \(\log(f_{XY}/(f_Xf_Y))\). Marginal integration gives \(E\log f_X(X)=-h(X)\) and the corresponding identity for \(Y\). The joint term contributes \(-h(X,Y)\). For singular laws use the measure-level divergence directly, with infinity when absolute continuity fails.
+\end{proof}
 
 If \(Y=X\) for a non-atomic continuous variable, then
 \(I(X;Y)=+\infty\): the joint law lies on the diagonal and is singular relative to \(P_XP_Y\). Yet \(h(X)\) may be finite. This is another reason to define information through KL first.

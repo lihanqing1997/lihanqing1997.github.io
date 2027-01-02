@@ -126,6 +126,10 @@ D(P_\theta\|P_\xi)
 \]
 \end{proposition}
 
+\begin{proof}
+Subtract the two exponential-family log densities. The base measure cancels, leaving \((\theta-\xi)^\top T-\psi(\theta)+\psi(\xi)\). Under \(P_\theta\) the mean statistic is \(\eta(\theta)\), yielding \(B_\psi(\xi,\theta)\). Use \(\psi^*(\eta(\theta))=\theta^\top\eta(\theta)-\psi(\theta)\) at both points and \(\nabla\psi^*(\eta(\xi))=\xi\) to obtain the dual expression with reversed order.
+\end{proof}
+
 The orientation matters. A straight line in natural coordinates and a
 straight line in mean coordinates are dual geodesics, while KL is the canonical
 Bregman divergence linking their endpoints.
@@ -143,12 +147,12 @@ observed negative Hessian is \(n\nabla^2\psi(\widehat\theta)\), and asymptotic
 covariance is \(g(\theta_0)^{-1}/n\).
 
 \begin{proposition}[boundary criterion]\label{proposition-boundary-criterion}
-A
-finite MLE exists exactly when \(\bar T\) lies in the interior of the convex
-support of \(T\), under the usual full-family regularity. If \(\bar T\) lies on
-a face, maximizing sequences send natural parameters toward infinity and
-converge to an extended-family distribution on that face.
+In a minimal full exponential family with finite statistic support and positive base weights a finite MLE exists exactly for \(\bar T\) in the interior of the convex hull. At a boundary the fitted distributions converge to the extended family law on the smallest face containing \(\bar T\).
 \end{proposition}
+
+\begin{proof}
+For a minimal full family on a finite statistic support with positive base weights, the attainable mean at a finite parameter is a strictly positive mixture and lies in the interior. Conversely for an interior mean \(m\) there is a ball of radius \(r>0\) around \(m\) in the convex hull. Therefore \(\psi(\theta)-\theta^\top m\ge r\|\theta\|+\log w_{\min}\) by maximizing over support points. Coercivity and strict convexity give a unique minimum. On the boundary choose the smallest face containing \(m\). The same argument in its affine span gives the unique fitted law there. Tilt its finite face parameter along an exposing normal tending to infinity. All weights off the face vanish relative to the face weights. Every observation lies on that face since their average does. The log likelihood gap to the face optimum for any full-family parameter equals the divergence from the fitted face law to the candidate times the sample size, by equality of the mean statistics. Thus maximizing sequences converge in distribution to that face law by Pinsker, and no bounded subsequence of parameters is possible.
+\end{proof}
 
 ### Curved exponential families
 

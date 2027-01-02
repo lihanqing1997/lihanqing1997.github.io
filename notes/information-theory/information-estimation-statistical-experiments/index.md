@@ -24,6 +24,10 @@ I(V;X)\ll \log N.
 \]
 \end{proposition}
 
+\begin{proof}
+Decode the nearest parameter. Estimation distance less than \(\delta\) forces the correct index by separation. Expected distance averaged over the packing is therefore at least \(\delta\) times the decoder error probability. By Fano this is at least \(\delta[1-(I(V;X)+\log2)/\log N]\). For growing \(N\) with the stated little-order condition this exceeds \(\delta/2\) eventually. Maximum risk dominates the average.
+\end{proof}
+
 ### Le Cam two-point principle
 
 \begin{proposition}\label{proposition-le-cam-two-point-principle}
@@ -32,6 +36,10 @@ For two separated parameters, testing affinity, total variation, Hellinger dista
 \inf_{\widehat\theta}\sup_{j=0,1}P_{\theta_j}\{d(\widehat\theta,\theta_j)\ge\delta\}\ge \frac12(1-\|P_{\theta_0}-P_{\theta_1}\|_{\mathrm{TV}}).
 \]
 \end{proposition}
+
+\begin{proof}
+Take distance at least \(2\delta\) and use the nearer parameter as the test. A wrong choice forces distance at least \(\delta\) to the truth. The sum of the two test errors is bounded below by the integral of the smaller density relative to \(P_0+P_1\), equal to \(1-\mathrm{TV}\). Divide by two and take the infimum.
+\end{proof}
 
 ### Experiments and information loss
 
@@ -103,8 +111,8 @@ If losses are bounded by \(M\), then corresponding minimax and Bayes risks in tw
 \(M\Delta(\mathcal E,\mathcal F)\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Approximately simulate data from one experiment using a near-optimal randomization kernel, then apply a decision rule from the other. Total variation bounds the change in expected bounded loss. Repeat in both directions.
+\begin{proof}
+For any \(\eta>0\) choose a simulation kernel from the first experiment to the second within \(\eta\) of the directed deficiency in uniform total variation. Compose with an arbitrary randomized decision rule on the second. Its expected loss changes at any parameter by at most \(2M(\delta+\eta)\) since \(|\ell|\le M\) and the total absolute mass difference is twice total variation. Taking suprema over parameters or integrating under a common prior preserves this bound. Infimize over rules and let \(\eta\) decrease to zero. Reverse the experiments and use the maximum of the directed deficiencies. For losses in \([0,M]\) the factor two can be dropped by integrating the loss tails.
 \end{proof}
 
 ### Mutual information lower bounds for estimation
@@ -169,6 +177,10 @@ I(\Theta;Y_\gamma)
 \mathbb E\{\Theta-\mathbb E(\Theta\mid Y_s)\}^2\,\mathrm{d}s.
 \]
 \end{theorem}
+
+\begin{proof}
+Take an independent standard Gaussian \(Z\) and square-integrable \(\Theta\). The [integrated identity in Chapter 28](/notes/information-theory/entropy-fisher-information/#corollary-mutual-information-as-integrated-estimation-error) applies with input \(X=\Theta\). The minimizing squared-error predictor is the conditional mean by orthogonal projection, giving precisely the integrand here.
+\end{proof}
 
 This identity directly links information gained along signal-to-noise ratio with integrated Bayes estimation error. It is exact for any prior with finite second moment.
 

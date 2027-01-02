@@ -38,10 +38,12 @@ in probability and almost surely. Consequently, for large \(n\), \(P^n(A_\vareps
 \]
 \end{theorem}
 
-### Proof by the law of large numbers
+<span id="proof-by-the-law-of-large-numbers"></span>
 
 \begin{proof}
 Since \(-\log P^n(X^n)=\sum_{i=1}^n -\log P(X_i)\), the normalized information density is an empirical average with mean \(H(P)\). The law of large numbers gives convergence. The cardinality bounds follow because every typical sequence has probability between \(\exp(-n(H+\varepsilon))\) and \(\exp(-n(H-\varepsilon))\).
+
+Indeed each member has mass at most \(e^{-n(H-\varepsilon)}\), so the size is at least \(P^n(A_\varepsilon^{(n)})e^{n(H-\varepsilon)}\), with prefactor eventually at least one half. Summing the lower mass bound over the same set gives the upper estimate.
 \end{proof}
 
 ### Operational meaning

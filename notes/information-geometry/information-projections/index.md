@@ -134,6 +134,10 @@ cyclic Bregman projections decrease the divergence to the intersection and,
 under standard Legendre and coercivity conditions, converge to its projection.
 \end{theorem}
 
+\begin{proof}
+Write \(x_{k+1}\) for the minimizer of \(D_\psi(\cdot,x_k)\) over the next affine set. Assume a finite cyclic list, interior minimizers, a strictly convex smooth potential, a common interior point \(z\), and a compact subset of the open domain containing the sublevel \(D_\psi(z,x)\le D_\psi(z,x_0)\). For every common point \(u\) the gradient difference \(\nabla\psi(x_{k+1})-\nabla\psi(x_k)\) is orthogonal to \(u-x_{k+1}\) by differentiation in both affine directions. The three-point formula gives \(D_\psi(u,x_k)=D_\psi(u,x_{k+1})+D_\psi(x_{k+1},x_k)\). Taking \(u=z\) keeps iterates in the compact set and makes step divergences summable. Step lengths tend to zero, since otherwise a convergent pair of subsequences with separated limits would have zero divergence. Every cluster point therefore belongs to all the closed sets by examining the next full cycle. Summed gradient differences annihilate the direction space of the intersection. At any cluster point this is the optimality condition for projecting \(x_0\) onto the intersection. Strict convexity makes the projection unique, hence the whole compact sequence converges.
+\end{proof}
+
 Iterative proportional fitting is the KL instance for marginal constraints.
 Each step rescales one margin, satisfies an exact Pythagorean identity, and
 cannot increase the target divergence. For general convex sets, Dykstra

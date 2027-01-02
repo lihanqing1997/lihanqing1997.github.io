@@ -36,7 +36,7 @@ If the process is stationary, then \(h_n\) decreases to a limit and
 \]
 \end{theorem}
 
-### Proof by monotonicity
+<span id="proof-by-monotonicity"></span>
 
 \begin{proof}
 Conditioning reduces entropy, so \(H(X_n\mid X_1^{n-1})\) is monotone after rewriting by stationarity. The block entropy satisfies
@@ -44,6 +44,8 @@ Conditioning reduces entropy, so \(H(X_n\mid X_1^{n-1})\) is monotone after rewr
 H(X_1^n)=\sum_{i=1}^n H(X_i\mid X_1^{i-1}),
 \]
 so \(n^{-1}H(X_1^n)\) is the Cesàro average of the conditional entropies and has the same limit.
+
+The precise comparison is \(H(X_{n+1}\mid X_1^n)\le H(X_{n+1}\mid X_2^n)=h_n\). Nonnegativity supplies a lower bound for the decreasing sequence.
 \end{proof}
 
 ### Markov chains
@@ -54,6 +56,10 @@ If \((X_n)\) is a stationary Markov chain with transition matrix \(P(y\mid x)\) 
 \overline H=\sum_x\pi(x)H(P(\cdot\mid x)).
 \]
 \end{corollary}
+
+\begin{proof}
+For every \(n\ge2\) the Markov property reduces the conditional entropy to \(H(X_n\mid X_{n-1})\). Stationarity gives \(P(X_{n-1}=x)=\pi(x)\) and the conditional law is the transition row. Average the row entropies and take the constant tail limit.
+\end{proof}
 
 <!-- rigorous-expansion-2026 -->
 
@@ -104,6 +110,10 @@ H(X_0\mid X_{-1},X_{-2},\ldots),
 \]
 where conditional entropy is the limit along increasing finite pasts.
 \end{corollary}
+
+\begin{proof}
+For each letter, conditional probabilities given the last \(m\) symbols are bounded martingales as \(m\) grows. They converge to the infinite-past conditional probabilities. Entropy is continuous and bounded by the log alphabet size, so dominated convergence passes to expectations. Stationarity identifies the finite-past expectations with \(h_{m+1}\).
+\end{proof}
 
 ### Markov-chain entropy rate
 
@@ -188,8 +198,12 @@ For a stationary ergodic finite-alphabet process,
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Express log likelihood as a sum of conditional log probabilities given finite pasts. Martingale convergence identifies their limit with the conditional law given the infinite past, and Birkhoff's ergodic theorem averages the stationary limiting information function. Uniform integrability gives \(L^1\) convergence.
+\begin{proof}
+Use a two-sided stationary version and let \(p_m(a)\) be the conditional probability of letter \(a\) given the preceding \(m\) letters. These bounded martingales converge to \(p_\infty(a)\). The observed letter has positive limiting conditional probability almost surely, since \(P(X_0=a,p_\infty(a)=0)=E[p_\infty(a)1\{p_\infty(a)=0\}]=0\). Thus \(f_m=-\log p_m(X_0)\) converges to \(f_\infty\).
+
+For each letter stop at the first \(m\) with \(p_m(a)<e^{-u}\). Summing the probabilities of \(X_0=a\) on the disjoint first-crossing events gives at most \(e^{-u}\), by conditioning on each finite past. A union bound gives \(P(\sup_m f_m>u)\le|\mathcal X|e^{-u}\). This integrable envelope implies \(E g_k\to0\) for \(g_k=\sup_{m\ge k}|f_m-f_\infty|\).
+
+By the chain rule the normalized surprise averages \(f_{i-1}\) shifted to time \(i\). Replacing them by shifted \(f_\infty\) costs a finite initial sum divided by \(n\) plus an average of shifted \(g_k\). Birkhoff bounds the limiting absolute error by \(Eg_k\) almost surely and stationarity gives the same bound in mean. Let \(k\to\infty\). The averages of \(f_\infty\) converge to its expectation by ergodicity, also in mean by truncation. This expectation is the infinite-past conditional entropy proved above.
 \end{proof}
 
 ### Spectral formula for Gaussian processes
@@ -201,8 +215,12 @@ A zero-mean stationary Gaussian process with spectral density \(f(\omega)>0\) ha
 \frac1{4\pi}\int_{-\pi}^{\pi}
 \log\{2\pi e\,f(\omega)\}\,\mathrm{d}\omega
 \]
-under standard integrability conditions.
+with \(\operatorname{Cov}(X_0,X_k)=(2\pi)^{-1}\int e^{ik\omega}f(\omega)\,\mathrm d\omega\) and \(\log f\) integrable.
 \end{theorem}
+
+\begin{proof}[Application of the external determinant theorem.]
+The external input is the first Szegő limit theorem for Toeplitz determinants (Grenander and Szegő, *Toeplitz Forms and Their Applications*, Chapter 5). For nonnegative integrable symbol \(f\) with integrable logarithm it gives \(n^{-1}\log\det T_n(f)\to (2\pi)^{-1}\int\log f\). Here spectral mass equals the finite marginal variance, the log condition is assumed and the covariance entries are precisely the Toeplitz coefficients. Positive density makes each covariance positive definite by integrating the squared trigonometric polynomial of any nonzero vector against \(f\). Divide the Gaussian entropy \([n\log(2\pi e)+\log\det T_n(f)]/2\) by \(n\) and insert the limit.
+\end{proof}
 
 This follows from Toeplitz determinant asymptotics applied to
 \(h(X_1^n)=\tfrac12\log\{(2\pi e)^n\det\Sigma_n\}\).
