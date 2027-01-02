@@ -43,7 +43,7 @@ E^*\Phi\!\left(\frac12\|\mathbb G_n\|_{\mathcal F}\right)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Conditional Jensen inequality with respect to the ghost sample gives
 \[
 \begin{aligned}
@@ -83,7 +83,7 @@ Thus \(\mathbb G_n^\varepsilon\) is sub-Gaussian for the random semimetric
 \(d_n(f,g)=\|f-g\|_{P_n,2}\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Independence of the signs and \(\cosh u\leq e^{u^2/2}\) imply
 \[
 \begin{aligned}
@@ -108,7 +108,7 @@ E\max_{1\leq j\leq N}|Z_j|
 \]
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 For \(\lambda>0\),
 \[
 e^{\lambda E\max_j|Z_j|}
@@ -139,7 +139,7 @@ E\|\mathbb G_n\|_{\mathcal F}
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-finite-classes}
 Write \(M=\max_j\|f_j\|_{P_n,2}\). Each conditional sign sum and its negative has moment generating function bounded by \(\exp(\lambda^2 M^2/2)\) since \(\cosh u\le e^{u^2/2}\). Bounding the exponential of the maximum by the sum over \(2N\) signs and coordinates and applying Jensen gives \(\log(2N)/\lambda+\lambda M^2/2\). Set \(\lambda=\sqrt{2\log(2N)}/M\) when \(M>0\). At zero every sum vanishes. Symmetrization and \(M\le b\) give the second assertion.
 \end{proof}
 
@@ -162,7 +162,7 @@ E_\varepsilon\sup_{t\in T}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-rademacher-contraction}
 Adjoin the zero vector, which leaves both absolute suprema unchanged. Hold all signs except the \(i\)th fixed and write \(a_t\) for all the other terms. Twice the conditional expectation of the one-sided supremum equals
 \[
 \sup_{s,t}\{a_s+a_t+\phi_i(s_i)-\phi_i(t_i)\}
@@ -195,7 +195,7 @@ E\sup_{f\in\mathcal F}|(P_n-P)f|
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-rademacher-complexity-and-generalization}
 The symmetrization inequality bounds the left side by twice the expected absolute supremum of \(n^{-1}\sum_i\varepsilon_i f(X_i)\). For each realization the negative of every attained value is attained by \(-f\). Thus the absolute and one-sided suprema agree, giving the stated Rademacher complexity.
 \end{proof}
 

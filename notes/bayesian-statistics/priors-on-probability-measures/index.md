@@ -111,7 +111,9 @@ over finite measurable partitions \((A_1,\ldots,A_k)\) from a generating algebra
 \end{proposition}
 
 \begin{proof}
-For a Polish space with a countable generating algebra, any finite collection of algebra sets can be refined to one finite partition. Its masses determine the requested evaluations by summation. Thus both candidate laws agree on cylinders of algebra evaluations. These cylinders form a generating intersection-stable class: the sets whose evaluations are measurable with respect to these coordinates contain the algebra and are closed under monotone limits by countable additivity. By the monotone class theorem they contain every Borel set. Bounded continuous integrals are then measurable by simple approximation, so this sigma-field contains the weak Borel field by second countability of the weak topology. Conversely evaluations on open sets are lower semicontinuous by the open-set characterization of weak convergence, and a monotone class argument extends measurability to all Borel sets. Uniqueness on cylinders finishes the proof. This argument assumes actual random probability measures. Consistent partitions alone would only give finite additivity without a continuity condition.
+For a Polish space with a countable generating algebra, any finite collection of algebra sets can be refined to one finite partition. Its masses determine the requested evaluations by summation. Thus both candidate laws agree on cylinders of algebra evaluations. These cylinders form a generating intersection-stable class: the sets whose evaluations are measurable with respect to these coordinates contain the algebra and are closed under monotone limits by countable additivity. By the monotone class theorem they contain every Borel set.
+
+Bounded continuous integrals are then measurable by simple approximation, so this sigma-field contains the weak Borel field by second countability of the weak topology. Conversely evaluations on open sets are lower semicontinuous by the open-set characterization of weak convergence, and a monotone class argument extends measurability to all Borel sets. Uniqueness on cylinders finishes the proof. This argument assumes actual random probability measures. Consistent partitions alone would only give finite additivity without a continuity condition.
 \end{proof}
 
 ### Completely random measures and normalization
@@ -186,7 +188,9 @@ Suppose a prior on \(\mathcal P(\mathcal X)\) can assign positive probability to
 \end{proposition}
 
 \begin{proof}
-A basic weak neighborhood constrains finitely many bounded continuous integrals within some tolerance \(\delta>0\). Partition each function's bounded range into intervals of length below \(\delta/4\), choosing endpoints outside the at most countable atoms of its distribution under \(P_0\). Use the common refinement of their inverse images. The boundaries are \(P_0\)-null by continuity. Approximating each function by a constant per cell costs less than \(\delta/4\) for either law. The difference of the approximating integrals is at most the largest absolute coefficient times the sum of absolute cell-mass errors. Make that sum small enough for the remaining half tolerance. The assumed positive probability of this neighborhood of the cell vector gives positive prior mass to the original weak neighborhood.
+A basic weak neighborhood constrains finitely many bounded continuous integrals within some tolerance \(\delta>0\). Partition each function's bounded range into intervals of length below \(\delta/4\), choosing endpoints outside the at most countable atoms of its distribution under \(P_0\). Use the common refinement of their inverse images. The boundaries are \(P_0\)-null by continuity.
+
+Approximating each function by a constant per cell costs less than \(\delta/4\) for either law. The difference of the approximating integrals is at most the largest absolute coefficient times the sum of absolute cell-mass errors. Make that sum small enough for the remaining half tolerance. The assumed positive probability of this neighborhood of the cell vector gives positive prior mass to the original weak neighborhood.
 \end{proof}
 
 ### Discrete draws and smooth observations

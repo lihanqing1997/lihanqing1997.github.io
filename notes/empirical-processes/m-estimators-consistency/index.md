@@ -46,7 +46,7 @@ Let \((\Theta,d)\) be a semimetric space. Suppose:
 Then \(d(\hat\theta_n,\theta_0)\to_p0\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Fix \(\varepsilon>0\) and define the positive gap
 \[
 \Delta_\varepsilon
@@ -82,7 +82,7 @@ and \(P|m_{\theta_0}|<\infty\) for one \(\theta_0\). Then
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Cover \(\Theta\) by finitely many balls of radius \(\delta\), centered at \(\theta_1,\ldots,\theta_N\). For every \(\theta\) in the ball around \(\theta_j\),
 \[
 |(P_n-P)(m_\theta-m_{\theta_j})|
@@ -112,7 +112,7 @@ Global compactness can be replaced by:
 Then \(\hat\theta_n\to_p\theta_0\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-noncompact-parameter-spaces}
 Include \(\theta_0\) in each compact set and require uniform convergence on the enlarged set. Fix a distance \(\epsilon>0\). On the compact set the population gap outside the \(\epsilon\)-ball is some \(a>0\) by separation, unless that outside set is empty. When the uniform error and the maximization deficit are each below \(a/4\), every outside point loses by at least \(a/2\) empirically and cannot be chosen. The limsup probability of missing the ball is therefore bounded by the compact escape budget \(\eta\). Let \(\eta\) tend to zero.
 \end{proof}
 
@@ -180,7 +180,7 @@ d(\hat\theta_n,\Theta_0)\to_p0,
 but do not determine a unique limit point within \(\Theta_0\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-set-identification}
 Choose a fixed maximizer \(\theta^*\). For any \(\epsilon>0\) let \(a\) be the positive gap from \(M(\theta^*)\) at distance at least \(\epsilon\) from the set, ignoring the empty case. The population deficit of an approximate empirical maximizer is at most twice the uniform error plus its empirical deficit, hence tends to zero in probability. It therefore exceeds or equals \(a\) with vanishing probability. For nonuniqueness take identical constant criteria on two points and alternate the two maximizers.
 \end{proof}
 

@@ -28,7 +28,7 @@ A \(C^1\) map \(F:U\subset\mathbb R^d\to\mathbb R^d\) has nonsingular derivative
 If \(DF(x_0)\) is invertible and \(DF\) is continuous, then \(DF(x)\) remains invertible for all \(x\) in a sufficiently small neighborhood of \(x_0\).
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Put \(A=DF(x_0)\). Then
 \[
 DF(x)=A\left[I+A^{-1}(DF(x)-A)\right].
@@ -55,7 +55,7 @@ A \(C^1\) map with invertible derivative is locally a \(C^1\) coordinate change.
 If \(F\in C^1\) near \(x_0\) and \(DF(x_0)\) is invertible, then there are neighborhoods \(U_0\) of \(x_0\) and \(V_0\) of \(F(x_0)\) such that \(F:U_0\to V_0\) is bijective and \(F^{-1}\in C^1\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Translate so that \(x_0=F(x_0)=0\), and replace \(F\) by \(DF(0)^{-1}F\). It remains to consider
 \[
 F(x)=x+R(x),\qquad R(0)=0,\qquad DR(0)=0.
@@ -89,7 +89,7 @@ c\|x-z\|\le\|F(x)-F(z)\|\le C\|x-z\|,
 Thus the theorem supplies not only a local inverse but quantitative stability of that inverse.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-local-bi-lipschitz-estimate}
 Write \(A=DF(x_0)\) and \(m=1/\|A^{-1}\|>0\). On a small convex ball continuity gives \(\|DF-A\|\le m/2\). Integrate \(DF\) along the segment from \(z\) to \(x\). The difference from \(A(x-z)\) has norm at most \((m/2)\|x-z\|\). The triangle inequalities give constants \(m/2\) and \(\|A\|+m/2\), and the lower bound gives the reciprocal Lipschitz bound on the inverse.
 \end{proof}
 
@@ -101,7 +101,7 @@ Equations can be solved locally for variables whose derivative block is invertib
 Let \(G:\mathbb R^p\times\mathbb R^q\to\mathbb R^q\) be \(C^1\), \(G(a,b)=0\), and \(D_yG(a,b)\) invertible. Then locally the equation \(G(x,y)=0\) is equivalent to \(y=\varphi(x)\) for a \(C^1\) function \(\varphi\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Define
 \[
 F(x,y)=(x,G(x,y)).
@@ -132,7 +132,7 @@ D\varphi(x)=-[D_yG(x,\varphi(x))]^{-1}D_xG(x,\varphi(x)).
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Differentiate the identity \(G(x,\varphi(x))=0\). The chain rule gives \(D_xG+D_yG\,D\varphi=0\). Since \(D_yG\) is invertible, solve for \(D\varphi\).
 \end{proof}
 

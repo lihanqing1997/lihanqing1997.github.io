@@ -34,7 +34,7 @@ For canonical links, the score and Hessian are
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Differentiate the log likelihood with respect to \(x_i^\top\beta\), then multiply by \(x_i\). Differentiating once more gives the weighted Gram matrix with weights \(b''(x_i^\top\beta)/a(\phi)\).
 \end{proof}
 
@@ -58,7 +58,7 @@ Logistic regression can lose curvature under separation; Poisson regression can 
 In logistic regression the weight is \(w_i(\beta)=p_i(\beta)\{1-p_i(\beta)\}\le1/4\). In Poisson regression the weight is \(w_i(\beta)=\exp(x_i^\top\beta)\). Hence logistic curvature can vanish under separation, while Poisson curvature can explode without localization.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The Hessian of a canonical GLM is \(X^\top W X\), with \(W_{ii}=b''(x_i^\top\beta)\). Substitute \(b(\eta)=\log(1+e^\eta)\) and \(b(\eta)=e^\eta\) for logistic and Poisson regression.
 \end{proof}
 
@@ -106,7 +106,7 @@ for all \(i,\beta\in\mathcal B\), then
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Apply Taylor's theorem along the segment between \(\beta_0\) and \(\beta\):
 \[
 -\ell_n(\beta)+\ell_n(\beta_0)
@@ -130,7 +130,7 @@ b''(\eta)
 and \(b''(\eta)\to0\) as \(|\eta|\to\infty\). Thus global strong convexity is impossible without restricting linear predictors.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Differentiate
 \(b(\eta)=\log(1+e^\eta)\). The Bernoulli variance
 \(p(1-p)\) is at most \(1/4\) and tends to zero as \(p\to0\) or \(1\).
@@ -152,7 +152,7 @@ Curvature can vanish for very negative predictors and explode for very positive 
 and the true intensity range.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-poisson-curvature-and-tails}
 The log mass is \(y\eta-e^\eta-\log(y!)\). Differentiate \(b=e^\eta\) twice. Along the segment from \(\eta_0\) to \(\eta_0+u\) the third derivative is at most \(e^{\eta_0+|u|}\), giving Taylor error at most \(e^{\eta_0+|u|}|u|^3/6\). The two stated controls make this coefficient uniform.
 \end{proof}
 
@@ -174,7 +174,7 @@ then
 If on the sieve \(\|Xv\|/\sqrt n\ge c\|v\|_2\) for all relevant differences \(v\), coefficient errors exceeding the prediction radius divided by \(c>0\) imply prediction failure. The discarded sieve mass also vanishes by the denominator bound.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 On the denominator event, split the posterior probability into the test and the remaining numerator multiplied by \(e^{Cr}\). Taking expectations under truth, the latter is bounded by \(e^{Cr}\int_A E_\theta(1-\phi)\,\mathrm{d}\Pi(\theta)\) for the alternative \(A\), by Tonelli and change of law. Bound by the miss probability on the sieve and by one off it. This gives \(2e^{-r}\). The expected test and the probability of denominator failure vanish. Markov gives the claim.
 \end{proof}
 
@@ -190,7 +190,7 @@ u^\top H_n(\beta)u.
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 The third derivative is
 \[
 -\sum_i b'''(x_i^\top\beta)(x_i^\top u)^3.

@@ -46,7 +46,7 @@ Relative to an unrestricted Bayes rule \(f^\star\), add the approximation
 error \(R(f^\circ)-R(f^\star)\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Add and subtract empirical
 risks:
 \[
@@ -82,7 +82,7 @@ Then
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-curvature-conversion}
 Write \(u\) for the exact minimizer and \(v\) for the algorithm output on a convex domain. Minimality at the point \((1-t)u+tv\) and strong convexity yield \(0\le t[M_n(v)-M_n(u)]-\mu t(1-t)\|v-u\|^2/2\). Divide by \(t>0\) and take \(t\downarrow0\). Insert the assumed error bound and take square roots.
 \end{proof}
 
@@ -131,7 +131,7 @@ and for every \(z\),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Strong convexity and
 optimality imply
 \[

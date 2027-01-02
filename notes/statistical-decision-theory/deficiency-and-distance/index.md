@@ -63,7 +63,7 @@ R_{\mathcal F}(\theta,\rho)+C\varepsilon
 With a kernel attaining error \(\varepsilon\), the absolute risk difference is at most \(C\varepsilon\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Choose \(K\) with
 \(\sup_\theta\|P_\theta K-Q_\theta\|_{\mathrm{TV}}\leq\varepsilon+\eta\), and compose it with \(\rho\). Define
 \[
@@ -95,7 +95,7 @@ R_{\mathcal E}(\theta,\delta)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-randomization-criterion}
 For a finite action set, the randomized rules on the first experiment form a weak-star compact set. Indeed use the average input law as reference. The finitely many action probabilities lie in the unit ball of \(L^\infty\) and satisfy weak-star closed positivity and sum constraints, as tested against nonnegative integrable functions. Banach–Alaoglu gives compactness. Integration against each parameter density is continuous, so attainable risk vectors are compact. Compose with kernels approaching the deficiency and take a convergent risk subsequence. This removes the arbitrary positive slack in the forward implication.
 
 Conversely fix a finite partition of the second observation space and let \(q_{\theta a}\) be its cell probabilities. Let \(C\) be the compact convex set of matrices of action probabilities attainable from the first experiment with these cells as actions. By finite-dimensional minimax,
@@ -123,7 +123,7 @@ For experiments on the same parameter set,
 and consequently \(\Delta\) is a pseudometric.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Choose kernels \(K\) from
 \(\mathcal E\) to \(\mathcal F\) and \(L\) from \(\mathcal F\) to \(\mathcal G\). Data processing for total variation gives
 \[
@@ -154,7 +154,7 @@ If
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-product-experiments}
 Choose for each coordinate a forward kernel within \(\eta\) of its deficiency. Their independent product sends a product input to the product of the simulated laws. Insert the intermediate product with only the first factor replaced by the target. A common probability factor preserves total variation by integration over sections and testing cylindrical events. The triangle inequality thus bounds the product error by the sum of the two errors. Take the supremum over the common parameter and let \(\eta\) decrease to zero. Repeat in reverse and bound both sums by the sum of the two symmetric distances.
 \end{proof}
 
@@ -179,7 +179,7 @@ If
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-restricted-parameter-sets}
 Every kernel for the full experiment is still available on restriction. Its largest error on the subset is bounded by its largest error over the original space. Take the infimum over kernels on both sides.
 \end{proof}
 
@@ -217,7 +217,7 @@ If
 then every sequence of decision rules with uniformly bounded losses can be transferred between the experiments with uniformly vanishing risk difference. In particular, their Bayes and minimax values differ by \(o(1)\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-asymptotic-equivalence}
 For each direction choose a simulation kernel with uniform total variation error at most \(\Delta_n+1/n\). Compose with the requested rule. If loss has magnitude at most \(C\), its conditional average has range length at most \(2C\). Hence the uniform risk difference is at most \(2C(\Delta_n+1/n)\). Prior averaging and taking worst-case risk both preserve this bound. Taking infima and using the reverse simulation gives the two-sided value comparison.
 \end{proof}
 

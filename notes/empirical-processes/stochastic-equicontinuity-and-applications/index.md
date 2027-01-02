@@ -48,7 +48,7 @@ Suppose \((\mathcal F,\rho)\) is totally bounded. If \(Z_n\) is asymptotically \
 form a tight sequence, then \(Z_n\) is asymptotically tight in \(\ell^\infty(\mathcal F)\). If the finite-dimensional distributions converge to those of a tight process \(Z\) with uniformly \(\rho\)-continuous paths, then \(Z_n\rightsquigarrow Z\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Given \(\delta>0\), total boundedness gives a finite \(\delta\)-net \(f_1,\ldots,f_N\). For each \(f\), choose \(\pi_\delta f\) from this net. Then
 \[
 \|Z_n\|_{\mathcal F}
@@ -68,7 +68,7 @@ E^*\omega_\rho(Z_n,\delta)=0.
 \]
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Outer Markov inequality gives, for every \(\eta>0\),
 \[
 P^*\{\omega_\rho(Z_n,\delta)>\eta\}
@@ -100,7 +100,7 @@ Z_n(f_n)-Z_n(g_n)=o_p(1).
 \]
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 For fixed \(\delta,\eta>0\),
 \[
 \begin{aligned}
@@ -125,7 +125,7 @@ then asymptotic equicontinuity of \(\mathbb G_n\) on a neighborhood of \(\theta_
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-random-indices}
 Fix a positive error tolerance \(u\) and a probability budget \(\eta\). Choose \(\delta\) so the limsup probability of oscillation exceeding \(u\) over pairs at distance below \(\delta\) is below \(\eta\). By the continuity assumption, a neighborhood of \(\theta_0\) maps into that ball. Consistency makes the probability that the fitted index leaves the neighborhood tend to zero. The union bound gives a limsup at most \(\eta\), which is arbitrary.
 \end{proof}
 
@@ -162,7 +162,7 @@ N_p(0,A^{-1}BA^{-\top}),
 where \(B=P(\psi_{\theta_0}\psi_{\theta_0}^{\top})\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Since \(P_n=P+n^{-1/2}\mathbb G_n\),
 \[
 \begin{aligned}
@@ -198,7 +198,7 @@ and \(\mathbb G_n\) is asymptotically \(d_P\)-equicontinuous on a fixed class co
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-estimated-nuisance-functions}
 For any \(\delta>0\), bound the probability of a scaled difference larger than \(u>0\) by the sum of the class escape probability, the probability of distance at least \(\delta\), and the probability that the process modulus at \(\delta\) exceeds \(u\). The first two vanish at fixed \(\delta\) and the third has arbitrarily small limsup as \(\delta\) decreases. Divide by \(\sqrt n\) to undo the process scaling. The fixed class must contain the true function as well.
 \end{proof}
 

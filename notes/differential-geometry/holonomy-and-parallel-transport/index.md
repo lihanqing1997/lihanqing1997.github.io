@@ -64,8 +64,10 @@ P_{\partial\Box_\varepsilon}
 up to the stated curvature-sign convention.
 \end{proposition}
 
-\begin{proof}
-Use a local frame with connection one-form \(A\) vanishing at the base point, obtained by prescribing the first derivative of the frame change to cancel \(A\) there. On a side of length \(\varepsilon\) one has \(A=O(\varepsilon)\), so the parallel transport integral equation gives \(I-\int A+O(\varepsilon^4)\) on that side by a second iteration. In multiplying the four factors the cross products are also \(O(\varepsilon^4)\). Stokes entrywise on the coordinate rectangle gives \(\oint A=\varepsilon^2dA_p(X,Y)+o(\varepsilon^2)\) in the stated orientation. At \(p\) the curvature \(dA+A\wedge A\) equals \(dA\). Substitution proves the expansion. Changing the starting frame conjugates both sides in the same way.
+\begin{proof}\label{proof-of-proposition-curvature-as-infinitesimal-holonomy}
+Use a local frame with connection one-form \(A\) vanishing at the base point, obtained by prescribing the first derivative of the frame change to cancel \(A\) there. On a side of length \(\varepsilon\) one has \(A=O(\varepsilon)\), so the parallel transport integral equation gives \(I-\int A+O(\varepsilon^4)\) on that side by a second iteration.
+
+In multiplying the four factors the cross products are also \(O(\varepsilon^4)\). Stokes entrywise on the coordinate rectangle gives \(\oint A=\varepsilon^2dA_p(X,Y)+o(\varepsilon^2)\) in the stated orientation. At \(p\) the curvature \(dA+A\wedge A\) equals \(dA\). Substitution proves the expansion. Changing the starting frame conjugates both sides in the same way.
 \end{proof}
 
 Curvature is therefore the second-order failure of transport around an
@@ -96,7 +98,7 @@ connected manifold, a flat bundle determines a representation
 by parallel transport, well-defined up to conjugacy.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Flatness makes parallel
 transport invariant under endpoint-preserving homotopy. On a simply connected
 base, transport a basis at \(p\) to every point; path independence makes the

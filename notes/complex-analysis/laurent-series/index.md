@@ -20,7 +20,7 @@ note_chapter: 11
 If \(f\) is holomorphic on an annulus \(r<|z-a|<R\), then \[ f(z)=\sum_{n=-\infty}^{\infty}c_n(z-a)^n \] converges normally on compact subannuli. For a positively oriented circle \(\gamma\) centered at \(a\) in the annulus the coefficients are \(c_n=(2\pi i)^{-1}\int_\gamma f(\zeta)(\zeta-a)^{-n-1}\,\mathrm{d}\zeta\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-annular-expansions}
 Fix \(r<\rho_1<s\le|z-a|\le t<\rho_2<R\). Subtract \(f(z)\) in the numerator of \(f(\zeta)/(\zeta-z)\). The resulting quotient has a removable singularity at \(z\) by Taylor expansion, so its integrals on the two positively oriented concentric circles are equal by homotopy. For the subtracted term \(f(z)/(\zeta-z)\), the outer integral equals \(2\pi i f(z)\) by the circle formula and the inner integral vanishes since \(z\) is outside. Thus the outer integral minus the inner one, divided by \(2\pi i\), recovers \(f(z)\).
 
 On the outer circle use
@@ -42,7 +42,7 @@ The negative-power part \(\sum_{n<0}c_n(z-a)^n\) is the principal part. It recor
 The coefficient integral is independent of the circle \(\gamma\) inside the annulus. This follows from Cauchy's theorem applied to the annular region between two such circles.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-coefficient-independence}
 For fixed integer \(n\), the integrand \(f(\zeta)(\zeta-a)^{-n-1}\) is holomorphic throughout the annulus. Continuously change the radius from one admissible value to the other, keeping the center and orientation fixed. All intermediate circles stay in the annulus, so homotopy invariance makes the two integrals equal.
 \end{proof}
 
@@ -52,7 +52,7 @@ For fixed integer \(n\), the integrand \(f(\zeta)(\zeta-a)^{-n-1}\) is holomorph
 A singularity is removable when all negative coefficients vanish, a pole when a finite positive number of negative coefficients are nonzero, and essential when infinitely many negative coefficients are nonzero.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-classification-by-laurent-coefficients}
 With no negative coefficients the remaining power series extends across \(a\). If the last nonzero negative coefficient is \(c_{-m}\) for \(m\ge1\), multiplication by \((z-a)^m\) produces an ordinary power series with nonzero value \(c_{-m}\) at \(a\). This is exactly a pole of order \(m\). Conversely a holomorphic extension or a pole gives one of those two series by Taylor expansion and uniqueness. Infinitely many nonzero negative coefficients therefore characterize the remaining case.
 \end{proof}
 
@@ -90,7 +90,7 @@ for any \(r<\rho<R\). The series converges absolutely and locally uniformly on
 \(A\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Choose
 \(r<\rho_1<|z-a|<\rho_2<R\). Cauchy's formula on the annular boundary gives
 \[

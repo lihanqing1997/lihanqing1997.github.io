@@ -30,7 +30,7 @@ A class function is a function constant on conjugacy classes.
 Characters are class functions.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Since \(\rho(hgh^{-1})=\rho(h)\rho(g)\rho(h)^{-1}\), the matrices \(\rho(g)\) and \(\rho(hgh^{-1})\) are similar and have the same trace.
 \end{proof}
 
@@ -47,8 +47,10 @@ For class functions \(\chi,\psi:G\to\mathbb C\), define
 Irreducible characters form an orthonormal basis for the vector space of complex class functions on \(G\).
 \end{theorem}
 
-\begin{proof}
-For complex representations \(V,W\) average the maps \(T\mapsto\rho_W(g)T\rho_V(g)^{-1}\) on \(\operatorname{Hom}(V,W)\). This is a projection onto intertwiners by reindexing the group sum. Its trace equals the character inner product because the trace of \(T\mapsto ATB\) is \(\operatorname{tr}A\,\operatorname{tr}B\) on matrix units and finite-order eigenvalues have conjugate inverses. Schur's lemma gives orthonormality for irreducibles. If a class function \(f\) is orthogonal to them all, the central group-algebra element \(\sum_g f(g)g^{-1}\) acts by a scalar on each irreducible. Its trace is \(|G|\langle f,\chi\rangle=0\), so all scalars vanish. Complete reducibility of the regular representation makes its action zero there. Acting on the identity basis vector gives the element itself, hence \(f=0\). This proves spanning.
+\begin{proof}\label{proof-of-theorem-inner-product-of-class-functions}
+For complex representations \(V,W\) average the maps \(T\mapsto\rho_W(g)T\rho_V(g)^{-1}\) on \(\operatorname{Hom}(V,W)\). This is a projection onto intertwiners by reindexing the group sum. Its trace equals the character inner product because the trace of \(T\mapsto ATB\) is \(\operatorname{tr}A\,\operatorname{tr}B\) on matrix units and finite-order eigenvalues have conjugate inverses. Schur's lemma gives orthonormality for irreducibles.
+
+If a class function \(f\) is orthogonal to them all, the central group-algebra element \(\sum_g f(g)g^{-1}\) acts by a scalar on each irreducible. Its trace is \(|G|\langle f,\chi\rangle=0\), so all scalars vanish. Complete reducibility of the regular representation makes its action zero there. Acting on the identity basis vector gives the element itself, hence \(f=0\). This proves spanning.
 \end{proof}
 
 ### Decomposing representations
@@ -62,7 +64,7 @@ m_i=\langle\chi_V,\chi_i\rangle.
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-decomposing-representations}
 The matrix on a direct sum is block diagonal and trace is additive, giving \(\chi_V=\sum m_i\chi_i\). Taking inner product with any \(\chi_j\) leaves just \(m_j\) by orthonormality.
 \end{proof}
 
@@ -76,7 +78,7 @@ The permutation representation of \(S_3\) on \(\mathbb C^3\) has character value
 Rows of the character table are orthonormal under the character inner product. Columns satisfy a dual orthogonality relation weighted by centralizer sizes.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-row-and-column-orthogonality}
 Scale the column for class \(C\) by \(\sqrt{|C|/|G|}\). The rows are now orthonormal in the usual complex inner product. The matrix is square by the basis theorem since class indicators form another basis. A square matrix with orthonormal rows is unitary, so its columns are also orthonormal. Undoing the scaling gives zero cross-column inner products and column squared norms \(|G|/|C|=|C_G(g)|\).
 \end{proof}
 
@@ -95,7 +97,7 @@ The regular character \(\chi_{\mathrm{reg}}\) satisfies \(\chi_{\mathrm{reg}}(e)
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-regular-character}
 Left translation permutes the basis indexed by group elements. A basis vector is fixed only for the identity, which fixes all of them. The character inner product with \(\chi_i\) therefore equals \(\overline{\chi_i(e)}=\dim V_i\). These are the multiplicities. Evaluating the resulting decomposition at the identity gives the sum of squares.
 \end{proof}
 
@@ -129,7 +131,7 @@ representations \(\rho,\sigma\) of a finite group,
 In particular, irreducible characters are orthonormal class functions.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For a linear map
 \(A:V_\sigma\to V_\rho\), average
 \[

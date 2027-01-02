@@ -24,7 +24,7 @@ The convergence set of a power series is controlled by one number.
 For \(\sum_{n=0}^\infty a_n(x-c)^n\), there is \(R\in[0,\infty]\) such that the series converges absolutely for \(|x-c|\lt R\) and diverges for \(|x-c|>R\). Moreover \(1/R=\limsup |a_n|^{1/n}\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Apply the root test to terms \(a_n(x-c)^n\). The limsup of the \(n\)-th roots is \(|x-c|\limsup |a_n|^{1/n}\). It is below \(1\) inside the radius and above \(1\) outside.
 \end{proof}
 
@@ -40,7 +40,7 @@ Inside the radius, convergence is locally uniform.
 If \(0\lt r\lt R\), then \(\sum a_n(x-c)^n\) converges uniformly and absolutely on \(|x-c|\le r\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Choose \(\rho\) with \(r\lt \rho\lt R\). Convergence at \(c+\rho\) implies the terms \(a_n\rho^n\) are bounded, say \(|a_n|\rho^n\le M\). Therefore, on \(|x-c|\le r\),
 \[
 |a_n(x-c)^n|
@@ -60,7 +60,7 @@ f'(x)=\sum_{n=1}^\infty n a_n(x-c)^{n-1}.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The differentiated coefficients satisfy
 \[
 \limsup_{n\to\infty}|na_n|^{1/n}
@@ -85,7 +85,7 @@ For \(|x-c|\lt R\),
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 On the interval between \(c\) and \(x\), choose a compact subinterval strictly inside the radius. Uniform convergence permits interchanging the Riemann or Lebesgue integral with the infinite sum.
 \end{proof}
 
@@ -101,7 +101,7 @@ a_n=\frac{f^{(n)}(c)}{n!}.
 Consequently, two power series with the same sum on a neighborhood of their common center have identical coefficients.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-taylor-coefficients-and-the-identity-principle}
 Differentiate \(n\) times on any smaller closed interval inside the radius of convergence, where the differentiated power series converge uniformly. Terms of degree below \(n\) vanish under differentiation and those above \(n\) vanish at \(c\). The remaining term equals \(n!a_n\). Equal sums on a neighborhood have the same derivatives at its center for every \(n\), so their coefficients agree.
 \end{proof}
 
@@ -109,7 +109,7 @@ Differentiate \(n\) times on any smaller closed interval inside the radius of co
 If a power series centered at \(c\) vanishes on a nonempty open interval inside its radius, then every coefficient is zero.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Let \(I=(c-R,c+R)\) and
 \[
 Z=\{x\in I:f\text{ vanishes on a neighborhood of }x\}.

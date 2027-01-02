@@ -56,7 +56,7 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
 Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 1 · Exercises 1.
+Main sections 5 · Labeled worked examples 1 · Exercises 2.
 
 - [proposition L27](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L27)
 - [proof L31](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L31)
@@ -67,6 +67,7 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proposition L79](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L79)
 - [proof L83](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L83)
 - [solution L107](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L107) — compact
+- [solution L118](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L118)
 
 ## [subspaces-and-quotient-spaces](../../notes/general-topology/subspaces-and-quotient-spaces/index.md) · chapter
 
@@ -304,7 +305,7 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L75](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L75)
 - [theorem L87](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L87)
 - [proof L95](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L95)
-- [solution L146](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L146) — compact
+- [solution L150](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L150) — compact
 
 ## [compact-open-topology](../../notes/general-topology/compact-open-topology/index.md) · chapter
 
@@ -358,7 +359,7 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L75](../../notes/general-topology/stone-cech-compactification/index.md#L75)
 - [theorem L87](../../notes/general-topology/stone-cech-compactification/index.md#L87)
 - [proof L97](../../notes/general-topology/stone-cech-compactification/index.md#L97)
-- [solution L140](../../notes/general-topology/stone-cech-compactification/index.md#L140) — compact
+- [solution L142](../../notes/general-topology/stone-cech-compactification/index.md#L142) — compact
 
 ## [uniform-spaces](../../notes/general-topology/uniform-spaces/index.md) · chapter
 

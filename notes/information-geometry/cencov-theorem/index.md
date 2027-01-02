@@ -27,7 +27,7 @@ g_p(u,v)=c\sum_i\frac{u_iv_i}{p_i}.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The full theorem is proved by reducing the metric to its behavior under finite category refinements. Permutation invariance first removes preferred labels. Congruent embeddings then compare a point \(p\) with a refinement in which one mass \(p_i\) is split into \(ap_i\) and \((1-a)p_i\), while tangent vectors split in the same proportions. These comparisons force the metric to be diagonal in the coordinate tangent directions and force each diagonal coefficient to solve the splitting functional equation \(a(x)=c/x\). Summing over coordinates gives the displayed Fisher form, with a single constant \(c\) because permutations identify all coordinates.
 \end{proof}
 
@@ -43,7 +43,7 @@ Permutation symmetry and splitting maps force the metric coefficients to have Fi
 Permutation invariance makes the metric diagonal with coefficients depending only on the probability coordinate, and invariance under splitting a category forces that coefficient to be proportional to \(1/p_i\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Permutations exchange categories, so cross terms and diagonal terms must obey strong symmetry. A congruent embedding that splits one category into two subcategories preserves statistical distinguishability. Comparing the length of a tangent perturbation before and after such a split yields a functional equation for the coefficient \(a(p)\), whose solution is \(a(p)=c/p\).
 \end{proof}
 
@@ -85,7 +85,7 @@ g_p^{(n)}(u,v)=c\sum_{i=1}^n\frac{u_iv_i}{p_i}.
 Thus the Fisher metric is unique up to one common positive scale.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-cencov}
 At a uniform law the permutation-invariant quadratic form is a multiple \(a_n\) of the Euclidean one on the tangent hyperplane. The two lemmas below show \(a_n=cn\). For rational coordinates \(p_i=m_i/N\) with positive integer counts, split cell \(i\) into \(m_i\) equal pieces. The image is uniform and the tangent entries become \(u_i/m_i,v_i/m_i\). Isometry gives \(cN\sum_i m_i(u_i/m_i)(v_i/m_i)=c\sum_i u_iv_i/p_i\). Approximate each interior probability by rational interior points. The same tangent vectors are admissible throughout since they sum to zero. Continuity passes both sides to the limit. Positivity forces \(c>0\).
 \end{proof}
 
@@ -101,7 +101,7 @@ g_{\bar p_n}(u,v)=a_n\sum_{i=1}^n u_iv_i
 for some \(a_n>0\).
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The metric matrix at \(\bar p_n\)
 commutes with every permutation matrix. Such matrices have the form
 \(\alpha I+\beta\mathbf1\mathbf1^\top\). The second term vanishes on the
@@ -114,7 +114,7 @@ of \(\bar p_n\) into \(m\) equal subcells yields
 \(a_{nm}=ma_n\). Hence \(a_n=cn\) for a common \(c>0\).
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The embedded tangent vector
 repeats each coordinate \(u_i/m\) exactly \(m\) times. Isometry gives
 \[

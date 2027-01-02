@@ -26,7 +26,7 @@ D(P\|Q)=\sup_f\left\{\mathbb E_P f-\log \mathbb E_Q e^f\right\},
 where the supremum ranges over all real functions \(f\). If the supports agree, the optimizer on that support is \(f=\log(\mathrm{d}P/\mathrm{d}Q)+c\). Otherwise the supremum over finite critics need not be attained.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-donsker-varadhan-formula}
 Let \(Z=Qe^f\) and \(Q_f=e^f Q/Z\). Expanding gives \(D(P\|Q)-(Pf-\log Z)=D(P\|Q_f)\ge0\). Equality requires \(P=Q_f\). If \(P\) vanishes on part of the support of \(Q\), take \(f_m=\log(dP/dQ)\) wherever \(P>0\) and \(-m\) on the remaining support. Then \(Pf_m=D(P\|Q)\) and \(Qe^{f_m}\to1\). This proves the supremum even when there is no finite optimizer.
 \end{proof}
 
@@ -42,7 +42,7 @@ Thus log-moment generating functions and relative entropy are convex conjugates.
 
 <span id="proof-by-gibbs-inequality"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For any \(f\), define \(Q_f(x)=e^{f(x)}Q(x)/\mathbb E_Qe^f\). Gibbs inequality gives \(D(P\|Q_f)\ge0\), or
 \[
 D(P\|Q)\ge \mathbb E_P f-\log\mathbb E_Qe^f.
@@ -75,7 +75,7 @@ The optimizer is
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 \[
 D(P\|P_f)
 =D(P\|Q)-Pf+\log Qe^f\ge0.
@@ -93,7 +93,7 @@ D(P\|Q)=
 where the supremum ranges over bounded measurable \(f\), or a larger integrable class when justified.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The Gibbs principle gives
 \(Pf-\log Qe^f\le D(P\|Q)\). For
 \(f=\log(\mathrm{d}P/\mathrm{d}Q)\), truncation if needed, equality is approached or attained.
@@ -109,7 +109,7 @@ I(X;Y)=
 and the unique minimizer on the relevant support is \(Q_Y=P_Y\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 For every \(Q_Y\),
 \[
 \mathbb E_XD(P_{Y\mid X}\|Q_Y)
@@ -129,7 +129,7 @@ I(X;Y)\ge
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-donsker-varadhan-neural-lower-bounds}
 Take \(P=P_{XY}\) and \(Q=P_XP_Y\) in the variational bound. On finite alphabets positive joint mass forces both marginals positive. Each real critic yields a value no larger than the supremum, and the joint-to-product divergence equals mutual information.
 \end{proof}
 
@@ -148,7 +148,7 @@ with equality under standard regularity when the function class contains
 \(T=f'(\mathrm{d}P/\mathrm{d}Q)\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Fenchel-Young gives
 \(ut\le f(u)+f^*(t)\). Set
 \(u=\mathrm{d}P/\mathrm{d}Q\), \(t=T\), integrate under \(Q\), and rearrange. Equality is the pointwise equality condition \(T\in\partial f(u)\).
@@ -171,7 +171,7 @@ A''(\lambda)=\operatorname{Var}_{Q_\lambda}(f)\ge0.
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Differentiate under the integral. The first derivative divides the weighted first moment by the normalizing integral. Differentiating again gives weighted second moment minus squared weighted mean.
 \end{proof}
 
@@ -189,7 +189,7 @@ Pf-\frac1\eta D(P\|Q)\right\}.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-entropic-risk-and-robust-expectations}
 Put \(g=\eta f\) in entropy duality. For bounded \(f\) the tilted law is defined since \(0<Qe^{\eta f}<\infty\). Division by positive \(\eta\) preserves the supremum and gives the displayed formula with optimizer proportional to \(e^{\eta f}Q\).
 \end{proof}
 
@@ -206,7 +206,7 @@ C=\sup_{P_X}I(X;Y)
 This is the information-radius formula.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 For any input \(p\) with output \(q_p\) expand the log ratio through \(q_p\). This gives \(\sum p_xD(W_x\|q)=I(p,W)+D(q_p\|q)\). The maximum over rows thus bounds capacity from above for any \(q\).
 
 On finite alphabets \(I=H(q_p)-\sum p_xH(W_x)\) is continuous on the compact simplex. Let \(p_*\) maximize it. Its output \(q_*\) is positive on every reachable letter. Otherwise adding mass \(t\) on a row reaching a missing letter gains a positive multiple of \(t\log(1/t)\) in entropy while changes on the existing support and in conditional entropy are \(O(t)\). Differentiate the entropy expression at \(p_*\) toward a point mass at \(x\). The derivative is \(-\sum_y(W_x-q_*)\log q_* -H(W_x)+\sum p_{*i}H(W_i)=D(W_x\|q_*)-C\). It must be nonpositive for every row. Taking \(q=q_*\) achieves the matching upper bound.

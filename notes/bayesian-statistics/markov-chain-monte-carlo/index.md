@@ -37,7 +37,7 @@ If \(K\) satisfies detailed balance,
 then \(\Pi\) is invariant.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Integrate both sides of detailed balance over \(\theta\) and over \(\vartheta\in A\). The right side becomes \(\Pi(A)\), proving invariance.
 \end{proof}
 
@@ -54,7 +54,7 @@ Given proposal density \(q(\theta,\vartheta)\), accept the proposed \(\vartheta\
 \]
 \end{definition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For \(\theta\ne\vartheta\), the transition density is \(q(\theta,\vartheta)\alpha(\theta,\vartheta)\). Multiplying by \(\pi(\theta\mid X)\) gives the minimum of \(\pi(\theta)q(\theta,\vartheta)\) and \(\pi(\vartheta)q(\vartheta,\theta)\), which is symmetric in \(\theta,\vartheta\). The holding probability handles the diagonal.
 \end{proof}
 
@@ -70,7 +70,7 @@ For a Harris ergodic Markov chain with invariant law \(\Pi\), and integrable \(g
 almost surely.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Harris ergodicity gives convergence of the transition probabilities to \(\Pi\) and recurrence strong enough for the Markov-chain ergodic theorem. Applying that theorem to the integrable function \(g\) yields almost-sure convergence of time averages to the invariant expectation. In the stationary case this is the pointwise ergodic theorem; the general Harris case follows by regeneration or small-set approximation.
 \end{proof}
 
@@ -104,7 +104,7 @@ Detailed balance implies invariance:
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Integrate the detailed-balance identity over
 \(x\in\mathsf X\) and \(y\in A\):
 \[
@@ -127,7 +127,7 @@ Let \(q(y\mid x)\) be a proposal and define
 The transition that proposes \(Y\sim q(\cdot\mid x)\), accepts with probability \(\alpha(x,Y)\), and otherwise remains at \(x\), is reversible with respect to \(\pi\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 For \(x\ne y\), the accepted transition flow is
 \[
 \pi(x)q(y\mid x)\alpha(x,y)
@@ -150,7 +150,7 @@ If a Markov chain is positive Harris recurrent and aperiodic with invariant prob
 from every initial state outside a \(\pi\)-null exceptional set.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Start at stationarity. For an invariant path event \(A\) write \(f(x)=P_x(A)\). By invariance and the Markov property, \(f(\Theta_n)=E[1_A\mid\Theta_0,\ldots,\Theta_n]\). Bounded martingale convergence gives almost sure limit \(1_A\). This martingale has constant second moment by stationarity, so the expected square of each increment is zero. Thus \(f(\Theta_0)=1_A\) almost surely. If both level sets of \(f\) at zero and one had positive stationary mass, Harris recurrence would force visits to both from almost every start, contradicting constancy. The stationary shift is ergodic.
 
 Apply Birkhoff's ergodic theorem to the integrable first-coordinate function under the stationary shift. Its invariant conditional mean equals \(\pi g\). Integrating the failure probability \(P_x(\text{failure})\) against \(\pi\) now gives zero, so the conclusion holds for almost every start. Aperiodicity is unnecessary for this average.
@@ -176,7 +176,7 @@ where
 \end{theorem}
 {: data-result-status="external"}
 
-\begin{proof}[CLT input and variance calculation.]
+\begin{proof}[CLT input and variance calculation.]\label{proof-7}
 The distributional limit is an external input from Roberts and Rosenthal, *General state space Markov chains and MCMC algorithms*, Theorem 24. The stationary geometrically ergodic chain and the moment strictly above two are its required setting. To identify the long-run variance, count the \(N-k\) pairs at lag \(k\) in each direction:
 \[
 N\operatorname{Var}(\bar g_N)=\gamma_0+2\sum_{k=1}^{N-1}(1-k/N)\gamma_k.
@@ -208,7 +208,7 @@ Divide \(N=ab\) draws into \(a\) consecutive batches of length \(b\), with batch
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-batch-means-variance-estimation}
 Put \(Z_j=\sqrt b(\bar g_j-\pi g)\). By stationarity and the variance calculation above, \(E Z_1^2\to\sigma_{\mathrm{MCMC}}^2\). The stated covariance bound gives \(\operatorname{Var}(a^{-1}\sum_j Z_j^2)=o(1)\). Meanwhile \(E\bar Z^2=b\operatorname{Var}(\bar g_N)=O(1/a)\). The estimate equals \(a\{a^{-1}\sum Z_j^2-\bar Z^2\}/(a-1)\), proving convergence. A CLT alone would not justify the triangular array average of squared batches.
 \end{proof}
 

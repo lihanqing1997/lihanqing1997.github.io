@@ -43,7 +43,7 @@ Minimizing \(D(Q\|P)\) subject to \(\mathbb E_Q T_j=c_j\) gives, when a solution
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Use Lagrange multipliers for normalization and moment constraints. The first variation of \(\int q\log(q/p)\,\mathrm{d}\mu\) plus linear constraint terms gives \(\log(q/p)+1-\alpha-\lambda^jT_j=0\). Solving yields the exponential tilt, with \(\psi\) normalizing the density.
 \end{proof}
 
@@ -55,7 +55,7 @@ Maximum likelihood can be read as a KL projection in expectation coordinates.
 For an exponential family, the likelihood equations set model expectation parameters equal to empirical sufficient-statistic averages.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The log likelihood is \(\theta^i\bar T_i-\psi(\theta)\) up to constants. Differentiating gives \(\bar T_i-\partial_i\psi(\theta)\). Setting this to zero yields \(\eta_i(\theta)=\bar T_i\).
 \end{proof}
 
@@ -91,7 +91,7 @@ qualification, the minimizer of \(D(Q\|P)\) over \(\mathcal C\) has
 where \(\lambda\) is chosen to match the moments.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Introduce multipliers for
 normalization and moment constraints. The first variation of
 \(\int q\log(q/p)\,\mathrm{d}\mu\) in a signed direction \(h\) is
@@ -107,7 +107,7 @@ D(Q\|P)=D(Q\|Q_\lambda)+D(Q_\lambda\|P).
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Subtract the three KL terms.
 The remainder is
 \[
@@ -134,8 +134,10 @@ cyclic Bregman projections decrease the divergence to the intersection and,
 under standard Legendre and coercivity conditions, converge to its projection.
 \end{theorem}
 
-\begin{proof}
-Write \(x_{k+1}\) for the minimizer of \(D_\psi(\cdot,x_k)\) over the next affine set. Assume a finite cyclic list, interior minimizers, a strictly convex smooth potential, a common interior point \(z\), and a compact subset of the open domain containing the sublevel \(D_\psi(z,x)\le D_\psi(z,x_0)\). For every common point \(u\) the gradient difference \(\nabla\psi(x_{k+1})-\nabla\psi(x_k)\) is orthogonal to \(u-x_{k+1}\) by differentiation in both affine directions. The three-point formula gives \(D_\psi(u,x_k)=D_\psi(u,x_{k+1})+D_\psi(x_{k+1},x_k)\). Taking \(u=z\) keeps iterates in the compact set and makes step divergences summable. Step lengths tend to zero, since otherwise a convergent pair of subsequences with separated limits would have zero divergence. Every cluster point therefore belongs to all the closed sets by examining the next full cycle. Summed gradient differences annihilate the direction space of the intersection. At any cluster point this is the optimality condition for projecting \(x_0\) onto the intersection. Strict convexity makes the projection unique, hence the whole compact sequence converges.
+\begin{proof}\label{proof-of-theorem-finite-dimensional-bregman-alternation}
+Write \(x_{k+1}\) for the minimizer of \(D_\psi(\cdot,x_k)\) over the next affine set. Assume a finite cyclic list, interior minimizers, a strictly convex smooth potential, a common interior point \(z\), and a compact subset of the open domain containing the sublevel \(D_\psi(z,x)\le D_\psi(z,x_0)\). For every common point \(u\) the gradient difference \(\nabla\psi(x_{k+1})-\nabla\psi(x_k)\) is orthogonal to \(u-x_{k+1}\) by differentiation in both affine directions. The three-point formula gives \(D_\psi(u,x_k)=D_\psi(u,x_{k+1})+D_\psi(x_{k+1},x_k)\).
+
+Taking \(u=z\) keeps iterates in the compact set and makes step divergences summable. Step lengths tend to zero, since otherwise a convergent pair of subsequences with separated limits would have zero divergence. Every cluster point therefore belongs to all the closed sets by examining the next full cycle. Summed gradient differences annihilate the direction space of the intersection. At any cluster point this is the optimality condition for projecting \(x_0\) onto the intersection. Strict convexity makes the projection unique, hence the whole compact sequence converges.
 \end{proof}
 
 Iterative proportional fitting is the KL instance for marginal constraints.

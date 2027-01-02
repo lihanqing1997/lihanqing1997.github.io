@@ -32,7 +32,7 @@ for all vector fields \(X,Y,Z\).
 If \(\nabla\) is torsion-free, then the dual connection \(\nabla^*\), when it exists, is uniquely determined by \(g\) and \(\nabla\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For fixed \(X,Z\), the defining identity determines the covector \(Y\mapsto g(Y,\nabla_X^*Z)\). Nondegeneracy of \(g\) identifies this covector with a unique vector \(\nabla_X^*Z\).
 \end{proof}
 
@@ -48,7 +48,7 @@ If \(\nabla\) and \(\nabla^*\) are torsion-free and dual, then
 is the Levi-Civita connection of \(g\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The average connection is torsion-free. Adding the duality identity to the same identity with \(\nabla\) and \(\nabla^*\) exchanged shows that \(\nabla^{(0)}g=0\). By uniqueness of the torsion-free metric connection, it is Levi-Civita.
 \end{proof}
 
@@ -95,7 +95,7 @@ last index \(\Gamma_{ijk}=g_{k\ell}\Gamma^\ell{}_{ij}\),
 Moreover \((\nabla^*)^*=\nabla\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Apply the defining identity to
 \(X=\partial_i,Y=\partial_j,Z=\partial_k\):
 \[
@@ -121,7 +121,7 @@ C(X,Y,Z)=2g(K_XY,Z)
 is totally symmetric.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The average is torsion free.
 Adding the two duality identities with \(Y,Z\) interchanged shows
 \(\nabla^{(0)}g=0\), so uniqueness identifies the Levi--Civita connection.
@@ -141,7 +141,7 @@ g(R^\nabla(X,Y)Z,W)
 Therefore \(\nabla\) is flat if and only if \(\nabla^*\) is flat.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-curvature-duality}
 Expand \(XYg(Z,W)\) twice by duality. It equals \(g(\nabla_X\nabla_Y Z,W)+g(\nabla_Y Z,\nabla_X^*W)+g(\nabla_X Z,\nabla_Y^*W)+g(Z,\nabla_X^*\nabla_Y^*W)\). Subtract the expression with \(X,Y\) exchanged. The two mixed terms cancel. Subtract the duality formula for \([X,Y]g(Z,W)\) and the left side becomes zero. The remaining two terms are the curvature pairings. Nondegeneracy of \(g\) gives the equivalence of vanishing curvatures.
 \end{proof}
 

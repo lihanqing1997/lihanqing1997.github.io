@@ -44,7 +44,7 @@ If \(M\) is connected,
 \(H_{\mathrm{dR}}^0(M)\cong\mathbb R\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 A zero-form \(f\) is closed
 exactly when \(\mathrm{d}f=0\), hence when it is locally constant. On a
 connected manifold it is constant. There are no exact zero-forms other than
@@ -60,7 +60,7 @@ Consequently homotopy-equivalent manifolds have isomorphic de Rham
 cohomology.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For a homotopy
 \(F:M\times[0,1]\to N\), integration along the interval defines an operator
 \(K:\Omega^k(N)\to\Omega^{k-1}(M)\) satisfying
@@ -93,8 +93,10 @@ H^k(U)\oplus H^k(V)\to H^k(U\cap V)\to\cdots.
 \]
 \end{theorem}
 
-\begin{proof}
-In each degree restrict forms to the two open sets and send a pair to the difference on their overlap. The first map is injective and compatible pairs glue uniquely, so exactness holds in the middle. For a form \(\alpha\) on the overlap and subordinate partition \(\rho_U+\rho_V=1\), extend \(\rho_V\alpha\) by zero to \(U\) and \(-\rho_U\alpha\) by zero to \(V\). The supports make the extensions smooth and their difference is \(\alpha\). This proves surjectivity. Both maps commute with \(d\). The connecting map takes a closed overlap form, lifts to a pair, differentiates and glues. Changing lifts changes the result by an exact global form, and an exact overlap form has a lift that is itself a derivative. A zero connecting class lets us subtract a global primitive from a lift, leaving a closed lifting pair. A closed pair whose difference is exact can be adjusted by the derivative of a lift of that primitive to glue. Finally a global class vanishing on both opens has local primitives whose difference is closed and maps back to that class. These three kernel computations prove exactness at every degree.
+\begin{proof}\label{proof-of-theorem-mayer-vietoris}
+In each degree restrict forms to the two open sets and send a pair to the difference on their overlap. The first map is injective and compatible pairs glue uniquely, so exactness holds in the middle. For a form \(\alpha\) on the overlap and subordinate partition \(\rho_U+\rho_V=1\), extend \(\rho_V\alpha\) by zero to \(U\) and \(-\rho_U\alpha\) by zero to \(V\). The supports make the extensions smooth and their difference is \(\alpha\). This proves surjectivity. Both maps commute with \(d\). The connecting map takes a closed overlap form, lifts to a pair, differentiates and glues.
+
+Changing lifts changes the result by an exact global form, and an exact overlap form has a lift that is itself a derivative. A zero connecting class lets us subtract a global primitive from a lift, leaving a closed lifting pair. A closed pair whose difference is exact can be adjusted by the derivative of a lift of that primitive to glue. Finally a global class vanishing on both opens has local primitives whose difference is closed and maps back to that class. These three kernel computations prove exactness at every degree.
 \end{proof}
 
 A partition of unity produces the cochain-level splitting behind this

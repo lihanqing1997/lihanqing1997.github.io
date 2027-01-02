@@ -144,16 +144,16 @@ Main sections 11 · Labeled worked examples 1 · Exercises 1.
 - [proof L75](../../notes/statistical-learning/vc-dimension/index.md#L75)
 - [proposition L81](../../notes/statistical-learning/vc-dimension/index.md#L81)
 - [proof L94](../../notes/statistical-learning/vc-dimension/index.md#L94)
-- [proof L104](../../notes/statistical-learning/vc-dimension/index.md#L104) — scope
-- [theorem L120](../../notes/statistical-learning/vc-dimension/index.md#L120)
-- [proof L128](../../notes/statistical-learning/vc-dimension/index.md#L128)
-- [corollary L134](../../notes/statistical-learning/vc-dimension/index.md#L134)
-- [proof L142](../../notes/statistical-learning/vc-dimension/index.md#L142)
-- [theorem L148](../../notes/statistical-learning/vc-dimension/index.md#L148)
-- [proof L165](../../notes/statistical-learning/vc-dimension/index.md#L165)
-- [proposition L187](../../notes/statistical-learning/vc-dimension/index.md#L187)
-- [proof L198](../../notes/statistical-learning/vc-dimension/index.md#L198)
-- [solution L221](../../notes/statistical-learning/vc-dimension/index.md#L221)
+- [proof L106](../../notes/statistical-learning/vc-dimension/index.md#L106) — scope
+- [theorem L122](../../notes/statistical-learning/vc-dimension/index.md#L122)
+- [proof L130](../../notes/statistical-learning/vc-dimension/index.md#L130)
+- [corollary L136](../../notes/statistical-learning/vc-dimension/index.md#L136)
+- [proof L144](../../notes/statistical-learning/vc-dimension/index.md#L144)
+- [theorem L150](../../notes/statistical-learning/vc-dimension/index.md#L150)
+- [proof L167](../../notes/statistical-learning/vc-dimension/index.md#L167)
+- [proposition L191](../../notes/statistical-learning/vc-dimension/index.md#L191)
+- [proof L202](../../notes/statistical-learning/vc-dimension/index.md#L202)
+- [solution L225](../../notes/statistical-learning/vc-dimension/index.md#L225)
 
 ## [rademacher-complexity](../../notes/statistical-learning/rademacher-complexity/index.md) · chapter
 
@@ -178,7 +178,7 @@ Main sections 11 · Labeled worked examples 1 · Exercises 1.
 - [proof L203](../../notes/statistical-learning/rademacher-complexity/index.md#L203)
 - [theorem L223](../../notes/statistical-learning/rademacher-complexity/index.md#L223)
 - [proof L230](../../notes/statistical-learning/rademacher-complexity/index.md#L230)
-- [solution L256](../../notes/statistical-learning/rademacher-complexity/index.md#L256) — compact
+- [solution L258](../../notes/statistical-learning/rademacher-complexity/index.md#L258) — compact
 
 ## [covering-numbers-and-entropy](../../notes/statistical-learning/covering-numbers-and-entropy/index.md) · chapter
 
@@ -326,9 +326,9 @@ Main sections 13 · Labeled worked examples 1 · Exercises 1.
 - [proof L180](../../notes/statistical-learning/support-vector-machines/index.md#L180)
 - [theorem L186](../../notes/statistical-learning/support-vector-machines/index.md#L186)
 - [proof L195](../../notes/statistical-learning/support-vector-machines/index.md#L195)
-- [proposition L203](../../notes/statistical-learning/support-vector-machines/index.md#L203)
-- [proof L207](../../notes/statistical-learning/support-vector-machines/index.md#L207) — shortcut (“omitted”)
-- [solution L241](../../notes/statistical-learning/support-vector-machines/index.md#L241) — compact
+- [proposition L205](../../notes/statistical-learning/support-vector-machines/index.md#L205)
+- [proof L209](../../notes/statistical-learning/support-vector-machines/index.md#L209) — shortcut (“omitted”)
+- [solution L243](../../notes/statistical-learning/support-vector-machines/index.md#L243) — compact
 
 ## [high-dimensional-sparsity](../../notes/statistical-learning/high-dimensional-sparsity/index.md) · chapter
 
@@ -385,20 +385,20 @@ Main sections 12 · Labeled worked examples 1 · Exercises 1.
 - [theorem L38](../../notes/statistical-learning/stability-and-generalization/index.md#L38)
 - [proof L45](../../notes/statistical-learning/stability-and-generalization/index.md#L45)
 - [proposition L57](../../notes/statistical-learning/stability-and-generalization/index.md#L57)
-- [proof L61](../../notes/statistical-learning/stability-and-generalization/index.md#L61)
-- [theorem L69](../../notes/statistical-learning/stability-and-generalization/index.md#L69)
-- [proof L73](../../notes/statistical-learning/stability-and-generalization/index.md#L73)
-- [theorem L83](../../notes/statistical-learning/stability-and-generalization/index.md#L83)
-- [proof L93](../../notes/statistical-learning/stability-and-generalization/index.md#L93)
-- [proposition L122](../../notes/statistical-learning/stability-and-generalization/index.md#L122)
-- [proof L130](../../notes/statistical-learning/stability-and-generalization/index.md#L130) — shortcut (“omitted”)
-- [theorem L136](../../notes/statistical-learning/stability-and-generalization/index.md#L136)
-- [proof L150](../../notes/statistical-learning/stability-and-generalization/index.md#L150)
-- [theorem L162](../../notes/statistical-learning/stability-and-generalization/index.md#L162)
-- [proof L166](../../notes/statistical-learning/stability-and-generalization/index.md#L166)
-- [proposition L183](../../notes/statistical-learning/stability-and-generalization/index.md#L183)
-- [proof L192](../../notes/statistical-learning/stability-and-generalization/index.md#L192) — exchange (“Interchanging”)
-- [solution L214](../../notes/statistical-learning/stability-and-generalization/index.md#L214) — compact
+- [proof L65](../../notes/statistical-learning/stability-and-generalization/index.md#L65)
+- [theorem L73](../../notes/statistical-learning/stability-and-generalization/index.md#L73)
+- [proof L77](../../notes/statistical-learning/stability-and-generalization/index.md#L77) — exchange (“interchanged”)
+- [theorem L96](../../notes/statistical-learning/stability-and-generalization/index.md#L96)
+- [proof L106](../../notes/statistical-learning/stability-and-generalization/index.md#L106)
+- [proposition L135](../../notes/statistical-learning/stability-and-generalization/index.md#L135)
+- [proof L143](../../notes/statistical-learning/stability-and-generalization/index.md#L143)
+- [theorem L151](../../notes/statistical-learning/stability-and-generalization/index.md#L151)
+- [proof L164](../../notes/statistical-learning/stability-and-generalization/index.md#L164)
+- [theorem L177](../../notes/statistical-learning/stability-and-generalization/index.md#L177)
+- [proof L181](../../notes/statistical-learning/stability-and-generalization/index.md#L181)
+- [proposition L198](../../notes/statistical-learning/stability-and-generalization/index.md#L198)
+- [proof L207](../../notes/statistical-learning/stability-and-generalization/index.md#L207) — exchange (“Interchanging”)
+- [solution L229](../../notes/statistical-learning/stability-and-generalization/index.md#L229) — compact
 
 ## [boosting](../../notes/statistical-learning/boosting/index.md) · chapter
 
@@ -420,7 +420,7 @@ Main sections 12 · Labeled worked examples 1 · Exercises 1.
 - [proof L180](../../notes/statistical-learning/boosting/index.md#L180)
 - [theorem L190](../../notes/statistical-learning/boosting/index.md#L190)
 - [proof L198](../../notes/statistical-learning/boosting/index.md#L198)
-- [solution L226](../../notes/statistical-learning/boosting/index.md#L226) — compact
+- [solution L228](../../notes/statistical-learning/boosting/index.md#L228) — compact
 
 ## [deep-learning-theory-interfaces](../../notes/statistical-learning/deep-learning-theory-interfaces/index.md) · chapter
 
@@ -444,7 +444,7 @@ Main sections 13 · Labeled worked examples 1 · Exercises 1.
 - [proof L184](../../notes/statistical-learning/deep-learning-theory-interfaces/index.md#L184)
 - [proposition L202](../../notes/statistical-learning/deep-learning-theory-interfaces/index.md#L202)
 - [proof L214](../../notes/statistical-learning/deep-learning-theory-interfaces/index.md#L214)
-- [solution L247](../../notes/statistical-learning/deep-learning-theory-interfaces/index.md#L247) — compact
+- [solution L249](../../notes/statistical-learning/deep-learning-theory-interfaces/index.md#L249) — compact
 
 ## [distribution-shift-and-domain-adaptation](../../notes/statistical-learning/distribution-shift-and-domain-adaptation/index.md) · chapter
 
@@ -568,6 +568,6 @@ Main sections 14 · Labeled worked examples 1 · Exercises 1.
 - [proof L159](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L159)
 - [theorem L171](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L171)
 - [proof L185](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L185)
-- [theorem L210](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L210)
-- [proof L220](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L220)
-- [solution L257](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L257)
+- [theorem L212](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L212)
+- [proof L222](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L222)
+- [solution L259](../../notes/statistical-learning/minimax-rates-oracle-inequalities/index.md#L259)

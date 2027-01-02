@@ -41,7 +41,7 @@ G_x=\{g\in G:g\cdot x=x\}.
 The orbits partition \(X\), and \(G_x\le G\) for every \(x\in X\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The relation \(x\sim y\) if \(y=g\cdot x\) is reflexive, symmetric, and transitive, so its equivalence classes are the orbits. The stabilizer subgroup test follows from \((gh^{-1})\cdot x=g\cdot(h^{-1}\cdot x)=x\) when \(g,h\) fix \(x\).
 \end{proof}
 
@@ -56,7 +56,7 @@ If \(G\) is finite and acts on \(X\), then for every \(x\in X\),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The map \(G/G_x\to Gx\), \(gG_x\mapsto g\cdot x\), is well-defined and bijective. Well-definedness and injectivity both use exactly the condition that elements differ by something stabilizing \(x\).
 \end{proof}
 
@@ -70,7 +70,7 @@ If \(G\) is finite, conjugation gives the class equation
 where the sum runs over representatives of noncentral conjugacy classes and \(C_G(x_i)\) is the centralizer of \(x_i\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-conjugation-and-the-class-equation}
 Conjugacy classes are disjoint orbits for the conjugation action. The stabilizer of \(x\) consists of the elements commuting with it, namely \(C_G(x)\). Orbit-stabilizer gives the stated index. A singleton orbit is precisely a central element. Summing over all orbits proves the equation.
 \end{proof}
 
@@ -78,7 +78,7 @@ Conjugacy classes are disjoint orbits for the conjugation action. The stabilizer
 Every finite \(p\)-group has nontrivial center.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 In a \(p\)-group, every noncentral conjugacy class has size divisible by \(p\). The class equation gives \(|Z(G)|\equiv |G|\equiv0\pmod p\), so the center has at least \(p\) elements.
 \end{proof}
 
@@ -92,7 +92,7 @@ If a finite group \(G\) acts on a finite set \(X\), then the number of orbits is
 where \(X^g=\{x\in X:g\cdot x=x\}\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-burnside-counting}
 Count pairs \((g,x)\) with \(gx=x\). Summing by \(g\) gives the displayed numerator. Summing by \(x\) gives the sum of stabilizer sizes. In one orbit each stabilizer has size \(|G|/|O|\) by orbit-stabilizer, so that orbit contributes \(|G|\). Divide by \(|G|\).
 \end{proof}
 

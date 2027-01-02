@@ -36,7 +36,7 @@ An element \(\alpha\in L\) is algebraic over \(K\) if it is a root of a nonzero 
 If \([L:K]<\infty\), then \(L/K\) is algebraic.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For \(\alpha\in L\), the vectors \(1,\alpha,\ldots,\alpha^n\) are linearly dependent over \(K\) once \(n\ge[L:K]\). A nontrivial linear relation gives a polynomial over \(K\) vanishing at \(\alpha\).
 \end{proof}
 
@@ -55,7 +55,7 @@ K(\alpha)\cong K[x]/(m_{\alpha,K}),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Evaluation \(K[x]\to K(\alpha)\), \(f\mapsto f(\alpha)\), has kernel \((m_{\alpha,K})\) and image \(K[\alpha]=K(\alpha)\) because \(\alpha^{-1}\), when \(\alpha\ne0\), is a polynomial in \(\alpha\) modulo the minimal polynomial.
 \end{proof}
 
@@ -69,7 +69,7 @@ If \(K\subset E\subset L\), then
 whenever the degrees are finite.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 If \((u_i)\) is a basis of \(E/K\) and \((v_j)\) is a basis of \(L/E\), then the products \(v_ju_i\) form a basis of \(L/K\). Spanning and linear independence follow by grouping coefficients in \(E\).
 \end{proof}
 
@@ -89,7 +89,7 @@ A basis is \(1,\sqrt2,\sqrt3,\sqrt6\).
 If \(\alpha_1,\ldots,\alpha_n\) are algebraic over \(K\), then \(K(\alpha_1,\ldots,\alpha_n)/K\) is finite and algebraic.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-finite-generation-and-algebraicity}
 Each successive generator still satisfies its original polynomial over the enlarged base. Each adjoining step is therefore finite. The tower law multiplies finitely many finite degrees. Powers of any element of the resulting finite-dimensional space are linearly dependent over \(K\), giving algebraicity.
 \end{proof}
 

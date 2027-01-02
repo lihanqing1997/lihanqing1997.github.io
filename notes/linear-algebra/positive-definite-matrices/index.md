@@ -32,7 +32,7 @@ For any matrix \(B\), the matrix \(B^*B\) is positive semidefinite because \(x^*
 For a Hermitian matrix \(A\), the following are equivalent: \(A\succ0\); all eigenvalues of \(A\) are positive; there exists an invertible \(R\) with \(A=R^*R\); all leading principal minors are positive.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 By the spectral theorem, \(x^*Ax\) is a weighted sum of eigenvalues in an orthonormal eigenbasis, so positivity of the quadratic form is equivalent to positivity of all eigenvalues. If eigenvalues are positive, let \(R=A^{1/2}\). Conversely \(R^*R\) is positive definite when \(R\) is invertible. The principal-minor criterion follows from Gaussian elimination without row exchanges, or equivalently from Cholesky factorization.
 \end{proof}
 
@@ -46,7 +46,7 @@ A=LL^*.
 This is the Cholesky factorization.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-cholesky-factorization}
 For the first block write \(A\) with upper-left entry \(a>0\), lower-left column \(v\) and trailing block \(C\). The first column of \(L\) must be \((\sqrt a,v/\sqrt a)^\top\) in block notation by comparing the first columns of \(LL^*\) and \(A\). The remaining factor must factor \(C-vv^*/a\). This is positive definite because its quadratic form at \(z\ne0\) is the original one at \((-v^*z/a,z)\). Induct on dimension, starting with the unique positive scalar square root. Block multiplication verifies the constructed product.
 \end{proof}
 
@@ -68,7 +68,7 @@ A=\begin{pmatrix}B&C\\C^*&D\end{pmatrix}
 with \(B\succ0\), then \(A\succ0\) if and only if \(D-C^*B^{-1}C\succ0\). The matrix \(D-C^*B^{-1}C\) is the Schur complement of \(B\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Complete the square:
 \[
 \begin{pmatrix}x\\y\end{pmatrix}^*A\begin{pmatrix}x\\y\end{pmatrix}
@@ -105,7 +105,7 @@ principal minor
 is positive.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 If \(A\succ0\), every leading
 principal submatrix is positive definite and has positive eigenvalues, hence
 positive determinant. Conversely, \(\Delta_1>0\). Inductively write

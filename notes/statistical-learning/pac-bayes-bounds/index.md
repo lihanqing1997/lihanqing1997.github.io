@@ -44,7 +44,7 @@ Q\phi\le \operatorname{KL}(Q\|P_0)+\log P_0e^\phi.
 \]
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 By the Donsker-Varadhan variational identity,
 \[
 \log P_0e^\phi=\sup_Q\{Q\phi-\operatorname{KL}(Q\|P_0)\}.
@@ -65,7 +65,7 @@ R(Q)\le R_n(Q)+
 up to standard constants depending on the chosen Bernoulli-kl relaxation.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For each fixed \(h\), concentration controls the deviation between \(R_n(h)\) and \(R(h)\) in exponential form. Integrate the exponential inequality with respect to \(P_0\) and apply Markov's inequality to obtain a high-probability bound on \(\log P_0e^\phi\). The change-of-measure lemma transfers the result from \(P_0\) to any \(Q\). Finally, relax the Bernoulli-kl form to the displayed square-root form.
 \end{proof}
 
@@ -84,7 +84,7 @@ Q_\eta(\mathrm{d}h)\propto e^{-\eta nR_n(h)}P_0(\mathrm{d}h).
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Use the same variational identity with \(\phi=-\eta nR_n(h)\). The minimizing distribution is the exponentially tilted prior, and the minimum value is \(-(\eta n)^{-1}\log P_0e^{-\eta nR_n}\).
 \end{proof}
 
@@ -104,7 +104,7 @@ Equality is attained at
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Define \(Q^*\) by the displayed tilt. For arbitrary \(Q\ll P_0\),
 \[
 \operatorname{KL}(Q\|Q^*)
@@ -131,7 +131,7 @@ If losses lie in \([0,1]\), then with probability at least \(1-\delta\), simulta
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Fix a hypothesis and write \(p\) for its mean loss. For \(0<p<1\), the exponential of \(n\) times binary divergence is convex in the empirical mean. Conditional on all other losses each coordinate may therefore be replaced by an independent Bernoulli variable with mean \(p\) for an upper bound, using the chord between zero and one. The binomial probabilities then cancel the denominators in the exponential. The resulting expectation is
 \[
 S_n=\sum_{k=0}^n {n\choose k}(k/n)^k(1-k/n)^{n-k}
@@ -152,7 +152,7 @@ R(Q)\le R_n(Q)+
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-a-bernoulli-kl-pac-bayes-theorem}
 For fixed interior \(p\), the function \(\operatorname{kl}(q\|p)\) and its derivative vanish at \(q=p\). Its second derivative is \(1/[q(1-q)]\ge4\), so integration gives \(\operatorname{kl}(q\|p)\ge2(q-p)^2\). Extend by limits and substitute \(q=R_n(Q)\), \(p=R(Q)\) in the preceding theorem. Taking the positive square root proves the upper bound.
 \end{proof}
 
@@ -168,7 +168,7 @@ R(Q)\le
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Fix \(\lambda\) before sampling and put \(a=1-e^{-\lambda}\). The chord inequality \(e^{-\lambda u}\le1-au\) for \(u\in[0,1]\) and sample independence imply
 \[
 E\exp\{-n\lambda R_n(h)-n\log(1-aR(h))\}\le1.
@@ -193,7 +193,7 @@ R(B_Q)\le2R(Q).
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 If the majority vote is wrong at
 \((x,y)\), at least half of the \(Q\)-mass assigns the wrong label. Hence
 \[
@@ -217,7 +217,7 @@ Let
 A PAC-Bayes bound therefore balances local approximation error against logarithmic prior mass, mirroring Bayesian contraction theory.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-8}
 The conditional density is
 \(\mathbf1_B/P_0(B)\). Integrating its log under \(Q\) gives
 \(\log\{1/P_0(B)\}\).
@@ -243,7 +243,7 @@ e^{-\eta nR_n(h)}P_0(\mathrm{d}h)
 minimizes the sum of prior divergence and scaled empirical risk, but it equals an ordinary Bayesian posterior only when \(\eta nR_n(h)\) is a negative log-likelihood up to an \(h\)-independent constant. Otherwise it is a generalized posterior defined by a loss.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-pac-bayes-and-generalized-bayesian-posteriors}
 Let \(Z=P_0 e^{-\eta nR_n}\), finite and positive for bounded losses. Taking the log density ratio gives
 \[
 \operatorname{KL}(Q\|P_0)+\eta n R_n(Q)=\operatorname{KL}(Q\|Q_\eta)-\log Z .

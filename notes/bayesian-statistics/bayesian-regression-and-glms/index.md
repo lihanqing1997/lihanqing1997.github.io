@@ -28,7 +28,7 @@ b_n=V_n(V_0^{-1}b_0+\sigma^{-2}X^\top Y).
 \]
 \end{definition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The log posterior is the sum of two quadratic forms:
 \[
 -\frac{1}{2}(\beta-b_0)^\top V_0^{-1}(\beta-b_0)
@@ -48,7 +48,7 @@ If \(b_0=0\) and \(V_0=\tau^2 I\), then the posterior mode minimizes
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Multiplying the negative log posterior by \(2\sigma^2\) removes constants and yields the squared-error term plus the quadratic prior penalty.
 \end{proof}
 
@@ -76,7 +76,7 @@ In logistic regression, separation can destroy the maximum likelihood estimator 
 A proper prior with sufficiently light tails can regularize separated logistic regression by making the posterior normalizing integral finite.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The likelihood is bounded above by \(1\). Posterior propriety therefore follows if the prior is proper. The prior tail then determines whether posterior moments are finite.
 \end{proof}
 
@@ -103,7 +103,7 @@ b_n=V_n(X^\top y+V_0^{-1}b_0).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The negative log posterior kernel is
 \[
 \frac1{2\sigma^2}
@@ -125,7 +125,7 @@ E(\beta\mid y,\sigma^2)
 the ridge estimator. The Bayesian model additionally supplies a posterior covariance and predictive distribution; the equality of point estimates does not make cross-validated ridge and a fixed-prior Bayesian analysis identical.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-ridge-posterior-mean}
 Here \(V_0^{-1}=\lambda I_p\) and \(V_0^{-1}b_0=0\). Substitute both into the preceding posterior mean. Differentiating \(\|y-Xb\|^2+\lambda\|b\|^2\) gives the identical normal equations. For \(\lambda>0\) the positive definite Hessian makes the optimizer unique.
 \end{proof}
 
@@ -142,7 +142,7 @@ x_\star^\top b_n,\,
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Conditional on \(\beta\),
 \(y_\star=x_\star^\top\beta+\varepsilon_\star\), where
 \(\varepsilon_\star\sim N(0,\sigma^2)\) is independent of the posterior \(\beta\). Means add, and independent variances give
@@ -177,7 +177,7 @@ With prior density \(\pi(\beta)\), the log posterior is
 If \(b\) is convex and \(-\log\pi(\beta)\) is convex, then the negative log posterior is convex. If either likelihood curvature on the design span or prior curvature is strictly positive in every direction, the posterior mode is unique.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 The likelihood Hessian is
 \[
 \frac1{a(\phi)}
@@ -204,7 +204,7 @@ Thus, after introducing
 \(\omega_i\mid\beta\sim\mathrm{PG}(1,x_i^\top\beta)\), a Gaussian prior yields a Gaussian full conditional for \(\beta\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 Use the defining Laplace transform \(E e^{-t\omega}=\cosh^{-b}(\sqrt{t/2})\) of \(\mathrm{PG}(b,0)\) for \(t\ge0\). At \(t=\psi^2/2\), evenness removes the absolute value. Substitute \(1+e^\psi=2e^{\psi/2}\cosh(\psi/2)\) to obtain the identity. Exponential tilting by \(e^{-\omega\psi^2/2}\) gives the conditional Pólya–Gamma law.
 
 For binary data let \(\kappa_i=y_i-1/2\), \(\Omega=\operatorname{diag}(\omega_i)\) and use prior \(N(b,V)\), \(V\succ0\). The augmented kernel has log
@@ -220,7 +220,7 @@ The quadratic coefficient matrix \(H=X^\top\Omega X+V^{-1}\) is positive definit
 If logistic data are completely separated by a vector \(v\), then along \(\beta=cv\) the likelihood increases to a positive finite limit as \(c\to\infty\). Under a proper Gaussian prior the posterior is proper and has all moments; under a proper Cauchy prior it is proper, but some posterior means can fail to exist when a predictor is a solitary separator.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-8}
 Separation makes every fitted probability approach its observed binary outcome, so the likelihood approaches its supremum without finite maximizer. Multiplication by any proper prior remains integrable because the likelihood is bounded. Gaussian tails make every polynomial moment integrable. Cauchy tails decay only quadratically, and in a separation direction the likelihood supplies no exponential tail decay, so first moments may diverge in configurations where that direction enters a coefficient without cancellation.
 \end{proof}
 

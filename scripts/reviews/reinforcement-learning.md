@@ -390,18 +390,18 @@ Main sections 5 · Labeled worked examples 1 · Exercises 12.
 
 - [proposition L108](../../notes/reinforcement-learning/deep-q-networks/index.md#L108)
 - [proof L112](../../notes/reinforcement-learning/deep-q-networks/index.md#L112) — shortcut (“immediate”)
-- [solution L166](../../notes/reinforcement-learning/deep-q-networks/index.md#L166)
-- [solution L178](../../notes/reinforcement-learning/deep-q-networks/index.md#L178) — compact
-- [solution L190](../../notes/reinforcement-learning/deep-q-networks/index.md#L190) — compact
-- [solution L202](../../notes/reinforcement-learning/deep-q-networks/index.md#L202)
-- [solution L214](../../notes/reinforcement-learning/deep-q-networks/index.md#L214)
-- [solution L226](../../notes/reinforcement-learning/deep-q-networks/index.md#L226) — compact
-- [solution L238](../../notes/reinforcement-learning/deep-q-networks/index.md#L238)
-- [solution L250](../../notes/reinforcement-learning/deep-q-networks/index.md#L250)
-- [solution L262](../../notes/reinforcement-learning/deep-q-networks/index.md#L262) — compact
-- [solution L274](../../notes/reinforcement-learning/deep-q-networks/index.md#L274) — compact
-- [solution L286](../../notes/reinforcement-learning/deep-q-networks/index.md#L286) — compact
-- [solution L298](../../notes/reinforcement-learning/deep-q-networks/index.md#L298)
+- [solution L168](../../notes/reinforcement-learning/deep-q-networks/index.md#L168)
+- [solution L180](../../notes/reinforcement-learning/deep-q-networks/index.md#L180) — compact
+- [solution L192](../../notes/reinforcement-learning/deep-q-networks/index.md#L192) — compact
+- [solution L204](../../notes/reinforcement-learning/deep-q-networks/index.md#L204)
+- [solution L216](../../notes/reinforcement-learning/deep-q-networks/index.md#L216)
+- [solution L228](../../notes/reinforcement-learning/deep-q-networks/index.md#L228) — compact
+- [solution L240](../../notes/reinforcement-learning/deep-q-networks/index.md#L240)
+- [solution L252](../../notes/reinforcement-learning/deep-q-networks/index.md#L252)
+- [solution L264](../../notes/reinforcement-learning/deep-q-networks/index.md#L264) — compact
+- [solution L276](../../notes/reinforcement-learning/deep-q-networks/index.md#L276) — compact
+- [solution L288](../../notes/reinforcement-learning/deep-q-networks/index.md#L288) — compact
+- [solution L300](../../notes/reinforcement-learning/deep-q-networks/index.md#L300)
 
 ## [imitation-learning](../../notes/reinforcement-learning/imitation-learning/index.md) · chapter
 

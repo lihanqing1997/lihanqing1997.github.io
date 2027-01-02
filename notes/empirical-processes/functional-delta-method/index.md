@@ -56,7 +56,7 @@ r_n\{\phi(T_n)-\phi(\theta)\}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Define
 \[
 g_n(h)=r_n\{\phi(\theta+r_n^{-1}h)-\phi(\theta)\}
@@ -76,7 +76,7 @@ If \(\phi:\mathbb D\to\mathbb E\) is Hadamard differentiable at \(\theta\) tange
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-chain-rule}
 Let \(t_n\downarrow0\) and \(h_n\to h\) be any admissible perturbations. Put \(k_n=[\phi(\theta+t_nh_n)-\phi(\theta)]/t_n\). By the first derivative assumption \(k_n\to\phi'_\theta(h)\), an allowed direction for the second map. Apply its derivative to \(\phi(\theta)+t_nk_n\). The resulting quotient is exactly that of the composition, and its limit is the displayed continuous linear map of \(h\).
 \end{proof}
 
@@ -122,7 +122,7 @@ with density \(f(q_p)>0\). Then the quantile map
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Let \(t_n\to0\), \(h_n\to h\) uniformly, \(F_n=F+t_nh_n\), and \(q_n=F_n^{-1}(p)\). Monotonicity and local strict increase imply \(q_n\to q_p\). Up to a term \(o(t_n)\) caused by the generalized inverse,
 \[
 0=F_n(q_n)-F(q_p)
@@ -149,7 +149,7 @@ N\!\left(0,\frac{p(1-p)}{f(q_p)^2}\right).
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-sample-quantile}
 The empirical CDF process converges to \(B\circ F\) by [Chapter 6](/notes/empirical-processes/empirical-distribution-functions/#theorem-classical-donsker-theorem). Limit paths are continuous at the quantile. Apply the preceding quantile derivative and the functional delta method. The derivative evaluates the perturbation at \(q_p\) and multiplies it by \(-1/f(q_p)\), giving the stated first-order representation. The indicator at \(q_p\) is Bernoulli with mean \(p\), so the scalar CLT gives the indicated variance.
 \end{proof}
 

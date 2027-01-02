@@ -44,7 +44,7 @@ Let \(\Delta=\hat\beta-\beta^*\). If \(\lambda\ge 2\|X^\top\xi/n\|_\infty\), the
 \]
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Optimality of \(\hat\beta\) compared with \(\beta^*\) gives
 \[
 \frac1{2n}\|X\Delta\|_2^2
@@ -78,7 +78,7 @@ Under the basic-inequality event and the restricted eigenvalue condition,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The basic inequality implies the cone condition \(\|\Delta_{S^c}\|_1\le3\|\Delta_S\|_1\). Then \(\|\Delta_S\|_1\le\sqrt s\|\Delta_S\|_2\le \sqrt s\,\|X\Delta\|_2/(\sqrt n\kappa)\). Substitute this into the basic inequality and solve for \(\|X\Delta\|_2^2/n\). The \(\ell^1\) bound follows by combining the cone condition with the resulting \(\ell^2\) bound on \(\Delta_S\).
 \end{proof}
 
@@ -94,7 +94,7 @@ If columns of \(X\) have empirical norm at most \(1\) and \(\xi_i\) are sub-Gaus
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 For each coordinate, \(X_j^\top\xi/n\) is sub-Gaussian with scale at most \(\sigma/\sqrt n\). A union bound over \(p\) coordinates gives the \(\sqrt{\log p/n}\) maximum scale.
 \end{proof}
 
@@ -125,7 +125,7 @@ On the event
 for a universal constant \(C\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The basic inequality gives the cone
 \(\|\Delta_{S^c}\|_1\le3\|\Delta_S\|_1\) and
 \[
@@ -152,7 +152,7 @@ P\!\left(
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Each coordinate is centered normal with variance at most \(\sigma^2/n\). The Gaussian tail bound and a union bound over both signs and \(p\) coordinates give the display.
 \end{proof}
 
@@ -170,7 +170,7 @@ This is a slow-rate oracle inequality. Restricted curvature converts the linear 
 \(\lambda^2|S|/\kappa^2\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Compare the penalized objective at
 \(\widehat\beta\) and \(\beta\), expand \(Y=X\beta^*+\xi\), and bound
 \(2\xi^\top X(\widehat\beta-\beta)/n\) by
@@ -207,7 +207,7 @@ For disjoint groups assume \(Y=X\beta^*+\epsilon\), \(\epsilon\sim N(0,\sigma^2 
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-group-sparsity}
 Write \(D=\|X\Delta\|/\sqrt n\) for \(\Delta=\widehat\beta-\beta^*\), and \(J_A=\sum_{g\in A}w_g\|\Delta_g\|\). For each block the normalized noise correlation is a Gaussian vector with covariance bounded by \(\sigma^2 I/n\). Its squared norm is dominated by \(\sigma^2\chi^2_{|g|}/n\). Since \(E e^{\chi_k^2/4}=2^{k/2}\), Markov and a union bound give \(\|X_g^\top\epsilon/n\|\le\lambda w_g/2\) for all groups with probability at least \(1-\delta\).
 
 Expand the objective at \(\beta^*\). Cauchy–Schwarz and the triangle inequality give \(D^2/2\le\lambda(J_S+J_{S^c})/2+\lambda(J_S-J_{S^c})\). Thus \(J_{S^c}\le3J_S\) and \(D^2\le3\lambda J_S\). Use the restricted inequality on this cone to obtain \(D^2\le 3\lambda D\sqrt{\sum_{g\in S}w_g^2}/\kappa\). Divide if \(D>0\) and square. At \(D=0\) the bound already holds.
@@ -240,7 +240,7 @@ Its exact decomposition is
 If the second term is \(o_P(n^{-1/2})\), then conditional Gaussian or central-limit arguments make the first term asymptotically normal.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 Substitute
 \(Y-X\widehat\beta=\xi-X(\widehat\beta-\beta^*)\) into the definition and collect terms. The identity separates the leading score from the inverse-covariance approximation remainder.
 \end{proof}

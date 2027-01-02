@@ -67,7 +67,9 @@ p(y\mid\operatorname{do}(x),z,w).
 \end{theorem}
 
 \begin{proof}
-Work with disjoint variable sets in a causal DAG with the truncated-factorization intervention semantics and well-defined conditional laws. In the experiment fixing \(X=x\), split each \(Z\) node into its natural value and a supplied value sent to its children. To study a fixed setting \(z\), send that constant to each child and keep the natural draw for the conditioning comparison. For multiple \(Z\) nodes, route arrows between them through the supplied parent values as well. The natural draws no longer have outgoing arrows. Their joint conditional law with the other variables therefore factorizes according to the graph in the hypothesis. The global Markov property makes the law of \(Y\) at fixed \(w\) unchanged by conditioning on these natural draws being \(z\).
+Work with disjoint variable sets in a causal DAG with the truncated-factorization intervention semantics and well-defined conditional laws. In the experiment fixing \(X=x\), split each \(Z\) node into its natural value and a supplied value sent to its children. To study a fixed setting \(z\), send that constant to each child and keep the natural draw for the conditioning comparison.
+
+For multiple \(Z\) nodes, route arrows between them through the supplied parent values as well. The natural draws no longer have outgoing arrows. Their joint conditional law with the other variables therefore factorizes according to the graph in the hypothesis. The global Markov property makes the law of \(Y\) at fixed \(w\) unchanged by conditioning on these natural draws being \(z\).
 
 After marginalizing the natural draws the law is the intervention on both \(X\) and \(Z\). When these draws are conditioned to equal \(z\), each child sees exactly the input that it would have received in the ordinary experiment fixing \(X\) and observing \(Z=z\). The likelihood factors, including those for the natural draws, agree on this slice, hence the normalized conditional laws agree. For density versions use the factorization at common support points. These are the two sides of Rule 2.
 \end{proof}
@@ -89,7 +91,9 @@ p(y\mid\operatorname{do}(x),w).
 \end{theorem}
 
 \begin{proof}[Application of the intervention deletion theorem.]
-Use the intervention deletion theorem in Pearl, *Causality*, 2nd ed., Theorem 3.4.1, Rule 3. Its graphical soundness for multiple simultaneous interventions is the imported part. Apply it within a causal DAG with disjoint sets and positive conditioning probabilities or defined conditional densities. First delete incoming arrows to \(X\) since that intervention is held fixed on both sides. In this graph split \(Z\) according to whether a directed path reaches a node of \(W\). The nonancestors are precisely \(Z(W)\) and only their incoming edges are removed in the test graph. The stated separation is thus the theorem's deletion condition. It permits dropping the action on \(Z\) with \(w\) held fixed. If \(W\) is empty all of \(Z\) is eligible for edge removal. With a descendant in \(W\), deleting all incoming edges indiscriminately could instead erase a path induced by conditioning.
+Use the intervention deletion theorem in Pearl, *Causality*, 2nd ed., Theorem 3.4.1, Rule 3. Its graphical soundness for multiple simultaneous interventions is the imported part. Apply it within a causal DAG with disjoint sets and positive conditioning probabilities or defined conditional densities. First delete incoming arrows to \(X\) since that intervention is held fixed on both sides. In this graph split \(Z\) according to whether a directed path reaches a node of \(W\).
+
+The nonancestors are precisely \(Z(W)\) and only their incoming edges are removed in the test graph. The stated separation is thus the theorem's deletion condition. It permits dropping the action on \(Z\) with \(w\) held fixed. If \(W\) is empty all of \(Z\) is eligible for edge removal. With a descendant in \(W\), deleting all incoming edges indiscriminately could instead erase a path induced by conditioning.
 \end{proof}
 
 ### Back-door adjustment from the rules
@@ -151,7 +155,9 @@ For causal effects in semi-Markovian graphical models, if a query is identifiabl
 \end{theorem}
 
 \begin{proof}[Application of the completeness theorem.]
-This uses the completeness result of Shpitser and Pearl, [Identification of Joint Interventional Distributions](https://aaai.org/Papers/AAAI/2006/AAAI06-191.pdf), Theorem 7. The external ingredient is that the recursive ID construction either succeeds by transformations expressible in the rules or supplies a hedge witnessing nonidentification. Here the input law is observational, the graph is semi-Markovian and the target is an unconditional interventional distribution \(P_x(y)\) for disjoint observed sets. Under identifiability the second outcome is impossible, since its two models have the same observational law and different targets. The successful derivation therefore exists. Conditional, selection and transport queries require their own reductions.
+This uses the completeness result of Shpitser and Pearl, [Identification of Joint Interventional Distributions](https://aaai.org/Papers/AAAI/2006/AAAI06-191.pdf), Theorem 7. The external ingredient is that the recursive ID construction either succeeds by transformations expressible in the rules or supplies a hedge witnessing nonidentification.
+
+Here the input law is observational, the graph is semi-Markovian and the target is an unconditional interventional distribution \(P_x(y)\) for disjoint observed sets. Under identifiability the second outcome is impossible, since its two models have the same observational law and different targets. The successful derivation therefore exists. Conditional, selection and transport queries require their own reductions.
 \end{proof}
 
 ### Conditional effects and selection bias

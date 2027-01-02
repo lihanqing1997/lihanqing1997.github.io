@@ -43,7 +43,7 @@ For testing \(P^n\) versus \(Q^n\) with equal priors, the optimal Bayes error pr
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The likelihood-ratio test is optimal by Neyman-Pearson. Upper bounds follow from exponential Markov inequalities applied to likelihood ratios, producing \(\int p^{1-t}q^t\). Lower bounds use a change-of-measure argument at the tilted Chernoff distribution, showing that no test can beat the optimized exponent.
 \end{proof}
 
@@ -59,7 +59,7 @@ D(R_{t^*}\|P)=D(R_{t^*}\|Q)
 under differentiability and interior optimality.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Let \(\psi(t)=\log\int p^{1-t}q^t\,\mathrm{d}\mu\). The derivative is \(\psi'(t)=\mathbb E_{R_t}\log(q/p)\). Interior optimality gives \(\psi'(t^*)=0\). Expanding the two KL divergences from \(R_{t^*}\) to \(P\) and \(Q\) shows their difference is exactly \(\mathbb E_{R_{t^*}}\log(q/p)\).
 \end{proof}
 
@@ -96,7 +96,7 @@ If \(\log(q/p)\) is nonconstant, the minimizer \(s^*\) is unique whenever it is
 interior and satisfies \(E_{R_{s^*}}\log(q/p)=0\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Write \(L=\log(q/p)\) on the overlap. Choose \(\delta>0\) with \(s\pm2\delta\in(0,1)\). For \(|u-s|\le\delta\), the kernel \(pe^{uL}\) and its first two derivatives are dominated by
 \(C_\delta p(e^{(s-2\delta)L}+e^{(s+2\delta)L})\), since \((1+|L|^2)e^{-\delta |L|}\) is bounded. Each term is integrable by Hölder. Off the overlap the kernel vanishes identically. For \(Z=\int pe^{sL}\) over the overlap, differentiation under the integral therefore gives \(Z'/Z=E_{R_s}L\) and \(Z''/Z=E_{R_s}L^2\). Differentiate \(\log Z\) twice to obtain the variance. If \(L\) varies on sets of positive tilted mass this variance is positive, hence the derivative is strictly increasing and vanishes at any interior minimum.
 \end{proof}
@@ -112,7 +112,7 @@ C(P,Q)=-\psi(s^*)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Since
 \(\log(r_s/p)=s\log(q/p)-\psi(s)\),
 \[
@@ -137,7 +137,7 @@ Bayes error \(P_{e,n}^*\) satisfies
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-chernoff}
 Apply the [tilted likelihood argument](/notes/information-theory/information-hypothesis-testing/#theorem-chernoff-information-2) to the two product laws. It permits a common dominating measure and uses one-sided endpoint limits on the common positive support. Replacing \(s\) by \(1-s\) gives the integrand here. If the prior weights are \(a,b>0\), the pointwise weighted minimum lies between \(\min(a,b)\min(p^n,q^n)\) and \(\max(a,b)\min(p^n,q^n)\). Integrate and take negative normalized logarithms. The constant factors disappear, including the zero-error case by the infinite-exponent convention.
 \end{proof}
 

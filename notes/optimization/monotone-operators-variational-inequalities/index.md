@@ -37,7 +37,7 @@ If \(f\) is proper and convex, then \(\partial f\) is
 monotone. If \(f\) is also closed, \(\partial f\) is maximal monotone.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For
 \(u\in\partial f(x)\) and \(v\in\partial f(y)\),
 \[
@@ -75,7 +75,7 @@ minimization. A general monotone \(F\) can describe games and equilibria
 that have no scalar potential.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-normal-cone-formulation}
 The normal cone consists of \(v\) with \(\langle v,x-x^\star\rangle\le0\) for all \(x\in C\). Substitute \(v=-F(x^\star)\) for the equivalence. For a differentiable convex objective the supporting-plane inequality proves sufficiency. Differentiating toward any feasible point proves necessity. The map \((x,y)\mapsto(-y,x)\) is monotone since differences are orthogonal to the displacement, yet its nonsymmetric derivative precludes a scalar potential.
 \end{proof}
 
@@ -94,7 +94,7 @@ is defined on all of \(\mathbb R^d\), is single-valued, and satisfies
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Surjectivity of
 \(I+\eta T\) is Minty's characterization of maximal monotonicity in finite
 dimensions. Let \(p=J_{\eta T}x\) and \(q=J_{\eta T}y\). Then
@@ -124,7 +124,7 @@ satisfies, for every zero \(x^\star\),
 In finite dimensions, \(x_k\) converges to a zero of \(T\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Since
 \(J_{\eta T}x^\star=x^\star\), firm nonexpansiveness gives
 \[

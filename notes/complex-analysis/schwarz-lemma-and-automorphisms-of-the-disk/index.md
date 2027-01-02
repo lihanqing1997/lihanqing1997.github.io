@@ -22,7 +22,7 @@ If \(f:\mathbb D\to\mathbb D\) is holomorphic and \(f(0)=0\), then \(|f(z)|\le |
 
 <span id="proof-by-maximum-principle"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Define \(g(z)=f(z)/z\) for \(z\ne0\), and set \(g(0)=f'(0)\). The removable singularity theorem makes \(g\) holomorphic. On \(|z|=r\), \(|g(z)|\le1/r\); letting \(r\uparrow1\) gives \(|g|\le1\).
 
 On each disc of radius \(r\) the boundary estimate extends to its interior by the maximum principle, so the limit applies at every fixed point \(|z|<1\). At zero it yields the derivative bound and elsewhere the bound on \(f\) after multiplication by \(|z|\). Either equality case gives an interior value of \(g\) of modulus one. The maximum principle now makes \(g\) constant of modulus one, hence \(f(z)=e^{i\theta}z\).
@@ -34,7 +34,7 @@ On each disc of radius \(r\) the boundary estimate extends to its interior by th
 Every biholomorphic automorphism of \(\mathbb D\) has the form \[ e^{i\theta}\frac{z-a}{1-\overline a z},\qquad |a|<1. \] Compose with the automorphism sending \(a\) to \(0\), then apply Schwarz's lemma.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-automorphisms-of-the-disc}
 Put \(\phi_a(z)=(z-a)/(1-\overline a z)\). Subtracting squared moduli gives \(1-|\phi_a(z)|^2=(1-|a|^2)(1-|z|^2)/|1-\overline a z|^2\). The inverse is \(\phi_{-a}\), so this is a disc automorphism. For a given automorphism \(F\) take \(a=F^{-1}(0)\). Both \(H=F\circ\phi_a^{-1}\) and \(H^{-1}\) fix zero. Schwarz's lemma gives \(|H(z)|\le|z|\) and \(|z|\le|H(z)|\) on applying it to the inverse at \(H(z)\). Equality gives a rotation. Composing on the right by \(\phi_a\) proves the formula.
 \end{proof}
 
@@ -44,7 +44,7 @@ Put \(\phi_a(z)=(z-a)/(1-\overline a z)\). Subtracting squared moduli gives \(1-
 Holomorphic maps \(f:\mathbb D\to\mathbb D\) contract the pseudohyperbolic metric: \[ \left|\frac{f(z)-f(w)}{1-\overline{f(w)}f(z)}\right|\le \left|\frac{z-w}{1-\overline w z}\right|. \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-schwarz-pick-estimate}
 Fix \(w\) in the disc and let \(\phi_w\) be the preceding automorphism. The holomorphic self-map \(\phi_{f(w)}\circ f\circ\phi_w^{-1}\) fixes zero. Apply Schwarz's lemma at \(\phi_w(z)\) to obtain \(|\phi_{f(w)}(f(z))|\le|\phi_w(z)|\). Substitution gives the displayed bound, with nonzero denominators since the products inside them have modulus less than one.
 \end{proof}
 
@@ -54,7 +54,7 @@ Fix \(w\) in the disc and let \(\phi_w\) be the preceding automorphism. The holo
 A disc automorphism fixing an interior point is conjugate by a disc automorphism to a rotation. A nonidentity automorphism has at most one fixed point inside the disc.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-fixed-points}
 If \(F(a)=a\) then \(\phi_a\circ F\circ\phi_a^{-1}\) fixes zero. By the classification above this is a rotation. A second fixed point would give a nonzero \(w\) with \(e^{i\theta}w=w\), forcing \(e^{i\theta}=1\) and hence \(F\) to be the identity.
 \end{proof}
 
@@ -78,7 +78,7 @@ If equality holds at one nonzero point or in the derivative bound, then
 \(f(z)=e^{i\alpha}z\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Define
 \(g(z)=f(z)/z\) for \(z\ne0\) and \(g(0)=f'(0)\). For \(0<r<1\), the maximum
 principle on \(|z|\le r\) gives \(|g(z)|\le1/r\); let \(r\uparrow1\). Equality
@@ -120,7 +120,7 @@ Equality at one nontrivial pair or derivative point occurs exactly for disc
 automorphisms.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Apply Schwarz's lemma to
 \[
 \phi_{f(w)}\circ f\circ\phi_w,

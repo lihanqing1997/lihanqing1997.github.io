@@ -137,7 +137,9 @@ where \(\mathbb Z\) minimizes two-sided standard Brownian motion plus squared ti
 {: data-result-status="external"}
 
 \begin{proof}[Current-status limit and transformation of scale.]
-The local limit uses Groeneboom and Wellner, *Information Bounds and Nonparametric Maximum Likelihood Estimation* (1992), Theorem 5.1. Monotonicity, independent inspection and positive local design density match the current-status setting. To interpret the scale, write \(p=F_0(t_0)\) and change to inspection quantiles. The success curve there has slope \(f_0(t_0)/g(t_0)\) by the chain rule. The local Bernoulli variance is \(p(1-p)\), giving the displayed scale from the theorem in design coordinates. Multiplying the local inspection density by eight while keeping the event distribution fixed divides the scale by two. These calculations use the limit theorem, whose convex-minorant convergence is a separate result.
+The local limit uses Groeneboom and Wellner, *Information Bounds and Nonparametric Maximum Likelihood Estimation* (1992), Theorem 5.1. Monotonicity, independent inspection and positive local design density match the current-status setting. To interpret the scale, write \(p=F_0(t_0)\) and change to inspection quantiles. The success curve there has slope \(f_0(t_0)/g(t_0)\) by the chain rule.
+
+The local Bernoulli variance is \(p(1-p)\), giving the displayed scale from the theorem in design coordinates. Multiplying the local inspection density by eight while keeping the event distribution fixed divides the scale by two. These calculations use the limit theorem, whose convex-minorant convergence is a separate result.
 \end{proof}
 
 This non-Gaussian limit explains why ordinary Wald intervals fail. Likelihood-ratio inversion, subsampling, or properly calibrated bootstrap methods are used instead; the naive \(n\)-out-of-\(n\) bootstrap can be inconsistent for cube-root estimators.

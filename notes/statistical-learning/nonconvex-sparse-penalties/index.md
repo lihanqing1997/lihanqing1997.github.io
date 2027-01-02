@@ -30,7 +30,7 @@ SCAD and MCP choose \(p_\lambda\) concave on \([0,\infty)\), with derivative nea
 For an orthogonal design, a folded-concave penalty yields thresholding rules that set small coordinates to zero but apply less shrinkage to large coordinates than soft-thresholding.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Under orthogonality the objective separates coordinatewise. The derivative equation is \(\beta_j-z_j+p_\lambda'(|\beta_j|)\operatorname{sign}(\beta_j)=0\). Since \(p_\lambda'\) decreases to zero for large \(|\beta_j|\), large coordinates solve approximately \(\beta_j=z_j\), unlike Lasso where the shrinkage remains \(\lambda\).
 \end{proof}
 
@@ -40,7 +40,7 @@ Under orthogonality the objective separates coordinatewise. The derivative equat
 For least squares scaled by \(1/(2n)\) take a separable folded-concave penalty with right derivative \(\lambda>0\) at zero and constant beyond \(a\lambda\). Assume \(X_S\) has full column rank. If the least-squares fit \(b\) restricted to the true support satisfies \(\min_{j\in S}|b_j|>a\lambda\) and \(\|X_{S^c}^\top(Y-Xb)/n\|_\infty<\lambda\), it is a strict local minimum of the penalized criterion. If these events have probability tending to one, this local solution inherits the oracle law.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-oracle-property}
 Pad the restricted least-squares estimate \(b\) by zeros. By the strict signal inequality the penalty is constant on the active coordinates throughout a neighborhood of \(b\). Choose \(c\) strictly between the largest inactive absolute score and \(\lambda\). The right derivative at zero gives \(p_\lambda(t)-p_\lambda(0)\ge ct\) for small \(t\ge0\). For a small perturbation \(v\) the objective increase is therefore at least
 \[
 \|Xv\|^2/(2n)+(c-\|X_{S^c}^\top(Y-Xb)/n\|_\infty)\|v_{S^c}\|_1.
@@ -62,7 +62,7 @@ SCAD and MCP are specified by decreasing derivatives. MCP has \(p'_\lambda(t)=(\
 The derivative becoming zero for large coefficients is the source of reduced asymptotic bias compared with Lasso.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The KKT equation on a nonzero coordinate is score plus \(p'_\lambda(|\beta_j|)\operatorname{sign}(\beta_j)=0\). If \(p'_\lambda\) vanishes for large signals, the large-coordinate equation matches the unpenalized score equation.
 \end{proof}
 
@@ -111,7 +111,7 @@ z,&|z|>a\lambda.
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 By symmetry take \(z\ge0\).
 On \(0<\beta<a\lambda\), stationarity gives
 \(\beta-z+\lambda-\beta/a=0\), hence
@@ -130,7 +130,7 @@ p_\lambda(|t|)=\lambda|t|-q_\lambda(t),
 where \(q_\lambda\) is convex.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Define
 \(q_\lambda(t)=\lambda|t|-p_\lambda(|t|)\). For \(t>0\),
 \(q_\lambda'(t)=\lambda-p_\lambda'(t)\), which is nondecreasing because
@@ -151,7 +151,7 @@ Minimizing this majorizer gives a weighted Lasso update with weight
 \(p_\lambda'(|\beta_j^{(k)}|)\), and the original objective decreases after every exact update.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 A tangent line upper-bounds a concave function and touches it at the current iterate. The new surrogate value is no larger than the old one, and the true objective is bounded above by the surrogate at the new point.
 \end{proof}
 
@@ -171,7 +171,7 @@ If the empirical loss has restricted curvature
 \(\kappa>\mu_p\) on the relevant sparse cone, then the full objective retains restricted curvature \(\kappa-\mu_p\). Any stationary point in that region is locally unique and obeys oracle-style estimation bounds.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Along an admissible direction
 \(\Delta\), the loss contributes at least
 \(\kappa\|\Delta\|_2^2/2\) beyond its linearization. Penalty concavity can subtract at most
@@ -192,7 +192,7 @@ and the active Hessian is positive definite. Then
 \(\widehat\beta^{\,O}\) is a strict local minimum of SCAD- or MCP-penalized least squares.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 On active coordinates the penalty derivative is zero because the coefficients exceed \(a\lambda\), so the oracle least-squares score vanishes. On inactive coordinates the score lies strictly inside the subgradient interval \([-\lambda,\lambda]\), preventing sufficiently small coordinate activation from decreasing the objective. Positive active curvature gives strict growth for perturbations within \(S\). Combining active and inactive directions proves strict local minimality.
 \end{proof}
 

@@ -40,15 +40,15 @@ Main sections 12 · Labeled worked examples 1 · Exercises 1.
 - [proof L29](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L29)
 - [theorem L35](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L35)
 - [proof L39](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L39) — exchange (“passage to the limit”)
-- [proposition L45](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L45)
-- [proof L49](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L49)
-- [theorem L69](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L69)
-- [proof L79](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L79) — compact
-- [theorem L91](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L91)
-- [proof L102](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L102)
-- [proposition L128](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L128)
-- [proof L138](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L138) — compact
-- [solution L171](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L171) — compact
+- [proposition L47](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L47)
+- [proof L51](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L51)
+- [theorem L73](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L73)
+- [proof L83](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L83) — compact
+- [theorem L95](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L95)
+- [proof L106](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L106)
+- [proposition L132](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L132)
+- [proof L142](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L142) — compact
+- [solution L175](../../notes/complex-analysis/power-series-and-analytic-functions/index.md#L175) — compact
 
 ## [contour-integrals](../../notes/complex-analysis/contour-integrals/index.md) · chapter
 
@@ -80,14 +80,14 @@ Main sections 10 · Labeled worked examples 1 · Exercises 1.
 - [proof L23](../../notes/complex-analysis/cauchy-theorem/index.md#L23)
 - [theorem L29](../../notes/complex-analysis/cauchy-theorem/index.md#L29)
 - [proof L33](../../notes/complex-analysis/cauchy-theorem/index.md#L33)
-- [proposition L39](../../notes/complex-analysis/cauchy-theorem/index.md#L39)
-- [proof L45](../../notes/complex-analysis/cauchy-theorem/index.md#L45)
-- [theorem L69](../../notes/complex-analysis/cauchy-theorem/index.md#L69)
-- [proof L78](../../notes/complex-analysis/cauchy-theorem/index.md#L78)
-- [theorem L105](../../notes/complex-analysis/cauchy-theorem/index.md#L105)
-- [proof L115](../../notes/complex-analysis/cauchy-theorem/index.md#L115)
-- [proof L133](../../notes/complex-analysis/cauchy-theorem/index.md#L133) — scope, exchange (“differentiation under”)
-- [solution L183](../../notes/complex-analysis/cauchy-theorem/index.md#L183) — compact
+- [proposition L41](../../notes/complex-analysis/cauchy-theorem/index.md#L41)
+- [proof L47](../../notes/complex-analysis/cauchy-theorem/index.md#L47)
+- [theorem L71](../../notes/complex-analysis/cauchy-theorem/index.md#L71)
+- [proof L80](../../notes/complex-analysis/cauchy-theorem/index.md#L80)
+- [theorem L107](../../notes/complex-analysis/cauchy-theorem/index.md#L107)
+- [proof L117](../../notes/complex-analysis/cauchy-theorem/index.md#L117)
+- [proof L135](../../notes/complex-analysis/cauchy-theorem/index.md#L135) — scope, exchange (“differentiation under”)
+- [solution L187](../../notes/complex-analysis/cauchy-theorem/index.md#L187) — compact
 
 ## [cauchy-integral-formula](../../notes/complex-analysis/cauchy-integral-formula/index.md) · chapter
 
@@ -97,19 +97,19 @@ Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L19](../../notes/complex-analysis/cauchy-integral-formula/index.md#L19)
 - [proof L23](../../notes/complex-analysis/cauchy-integral-formula/index.md#L23)
-- [corollary L29](../../notes/complex-analysis/cauchy-integral-formula/index.md#L29)
-- [proof L35](../../notes/complex-analysis/cauchy-integral-formula/index.md#L35)
-- [corollary L48](../../notes/complex-analysis/cauchy-integral-formula/index.md#L48)
-- [proof L52](../../notes/complex-analysis/cauchy-integral-formula/index.md#L52)
-- [theorem L58](../../notes/complex-analysis/cauchy-integral-formula/index.md#L58)
-- [proof L62](../../notes/complex-analysis/cauchy-integral-formula/index.md#L62)
-- [theorem L76](../../notes/complex-analysis/cauchy-integral-formula/index.md#L76)
-- [proof L87](../../notes/complex-analysis/cauchy-integral-formula/index.md#L87)
-- [theorem L107](../../notes/complex-analysis/cauchy-integral-formula/index.md#L107)
-- [proof L119](../../notes/complex-analysis/cauchy-integral-formula/index.md#L119) — exchange (“differentiation under”)
-- [corollary L128](../../notes/complex-analysis/cauchy-integral-formula/index.md#L128)
-- [proof L137](../../notes/complex-analysis/cauchy-integral-formula/index.md#L137)
-- [solution L176](../../notes/complex-analysis/cauchy-integral-formula/index.md#L176) — compact
+- [corollary L31](../../notes/complex-analysis/cauchy-integral-formula/index.md#L31)
+- [proof L37](../../notes/complex-analysis/cauchy-integral-formula/index.md#L37)
+- [corollary L50](../../notes/complex-analysis/cauchy-integral-formula/index.md#L50)
+- [proof L54](../../notes/complex-analysis/cauchy-integral-formula/index.md#L54)
+- [theorem L60](../../notes/complex-analysis/cauchy-integral-formula/index.md#L60)
+- [proof L64](../../notes/complex-analysis/cauchy-integral-formula/index.md#L64)
+- [theorem L78](../../notes/complex-analysis/cauchy-integral-formula/index.md#L78)
+- [proof L89](../../notes/complex-analysis/cauchy-integral-formula/index.md#L89)
+- [theorem L109](../../notes/complex-analysis/cauchy-integral-formula/index.md#L109)
+- [proof L121](../../notes/complex-analysis/cauchy-integral-formula/index.md#L121) — exchange (“differentiation under”)
+- [corollary L130](../../notes/complex-analysis/cauchy-integral-formula/index.md#L130)
+- [proof L139](../../notes/complex-analysis/cauchy-integral-formula/index.md#L139)
+- [solution L178](../../notes/complex-analysis/cauchy-integral-formula/index.md#L178) — compact
 
 ## [cauchy-estimates-and-analyticity](../../notes/complex-analysis/cauchy-estimates-and-analyticity/index.md) · chapter
 
@@ -260,18 +260,17 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
 Editorial checks — none triggered
 
-Main sections 9 · Labeled worked examples 1 · Exercises 1.
+Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L19](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L19)
 - [proof L25](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L25)
 - [theorem L33](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L33)
-- [proof L37](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L37)
-- [proof L43](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L43)
-- [theorem L63](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L63)
-- [proof L76](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L76)
-- [theorem L92](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L92)
-- [proof L102](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L102)
-- [solution L148](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L148) — compact
+- [proof L39](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L39)
+- [theorem L59](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L59)
+- [proof L72](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L72)
+- [theorem L88](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L88)
+- [proof L98](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L98)
+- [solution L144](../../notes/complex-analysis/argument-principle-and-rouche-theorem/index.md#L144) — compact
 
 ## [evaluation-of-integrals-by-residues](../../notes/complex-analysis/evaluation-of-integrals-by-residues/index.md) · chapter
 
@@ -287,8 +286,8 @@ Main sections 12 · Labeled worked examples 1 · Exercises 1.
 - [proof L49](../../notes/complex-analysis/evaluation-of-integrals-by-residues/index.md#L49)
 - [lemma L90](../../notes/complex-analysis/evaluation-of-integrals-by-residues/index.md#L90)
 - [proof L99](../../notes/complex-analysis/evaluation-of-integrals-by-residues/index.md#L99) — exchange (“dominated convergence”)
-- [argument L134](../../notes/complex-analysis/evaluation-of-integrals-by-residues/index.md#L134) — prose
-- [solution L162](../../notes/complex-analysis/evaluation-of-integrals-by-residues/index.md#L162) — compact
+- [proof L134](../../notes/complex-analysis/evaluation-of-integrals-by-residues/index.md#L134)
+- [solution L169](../../notes/complex-analysis/evaluation-of-integrals-by-residues/index.md#L169) — compact
 
 ## [conformal-maps](../../notes/complex-analysis/conformal-maps/index.md) · chapter
 
@@ -314,11 +313,11 @@ Main sections 11 · Labeled worked examples 1 · Exercises 1.
 - [proof L39](../../notes/complex-analysis/mobius-transformations/index.md#L39)
 - [proposition L74](../../notes/complex-analysis/mobius-transformations/index.md#L74)
 - [proof L82](../../notes/complex-analysis/mobius-transformations/index.md#L82)
-- [theorem L91](../../notes/complex-analysis/mobius-transformations/index.md#L91)
-- [proof L97](../../notes/complex-analysis/mobius-transformations/index.md#L97)
-- [proposition L119](../../notes/complex-analysis/mobius-transformations/index.md#L119)
-- [proof L125](../../notes/complex-analysis/mobius-transformations/index.md#L125)
-- [solution L160](../../notes/complex-analysis/mobius-transformations/index.md#L160) — compact
+- [theorem L93](../../notes/complex-analysis/mobius-transformations/index.md#L93)
+- [proof L99](../../notes/complex-analysis/mobius-transformations/index.md#L99)
+- [proposition L121](../../notes/complex-analysis/mobius-transformations/index.md#L121)
+- [proof L127](../../notes/complex-analysis/mobius-transformations/index.md#L127)
+- [solution L162](../../notes/complex-analysis/mobius-transformations/index.md#L162) — compact
 
 ## [schwarz-lemma-and-automorphisms-of-the-disk](../../notes/complex-analysis/schwarz-lemma-and-automorphisms-of-the-disk/index.md) · chapter
 
@@ -350,19 +349,19 @@ Main sections 11 · Labeled worked examples 1 · Exercises 1.
 - [proof L29](../../notes/complex-analysis/harmonic-functions/index.md#L29)
 - [theorem L35](../../notes/complex-analysis/harmonic-functions/index.md#L35)
 - [proof L39](../../notes/complex-analysis/harmonic-functions/index.md#L39)
-- [corollary L45](../../notes/complex-analysis/harmonic-functions/index.md#L45)
-- [proof L49](../../notes/complex-analysis/harmonic-functions/index.md#L49)
-- [theorem L55](../../notes/complex-analysis/harmonic-functions/index.md#L55)
-- [proof L59](../../notes/complex-analysis/harmonic-functions/index.md#L59)
-- [proposition L80](../../notes/complex-analysis/harmonic-functions/index.md#L80)
-- [proof L90](../../notes/complex-analysis/harmonic-functions/index.md#L90) — shortcut (“similarly”)
-- [theorem L104](../../notes/complex-analysis/harmonic-functions/index.md#L104)
-- [proof L113](../../notes/complex-analysis/harmonic-functions/index.md#L113)
-- [theorem L121](../../notes/complex-analysis/harmonic-functions/index.md#L121)
-- [proof L136](../../notes/complex-analysis/harmonic-functions/index.md#L136)
-- [theorem L146](../../notes/complex-analysis/harmonic-functions/index.md#L146)
-- [proof L156](../../notes/complex-analysis/harmonic-functions/index.md#L156)
-- [solution L181](../../notes/complex-analysis/harmonic-functions/index.md#L181) — compact
+- [corollary L47](../../notes/complex-analysis/harmonic-functions/index.md#L47)
+- [proof L51](../../notes/complex-analysis/harmonic-functions/index.md#L51)
+- [theorem L57](../../notes/complex-analysis/harmonic-functions/index.md#L57)
+- [proof L61](../../notes/complex-analysis/harmonic-functions/index.md#L61)
+- [proposition L82](../../notes/complex-analysis/harmonic-functions/index.md#L82)
+- [proof L92](../../notes/complex-analysis/harmonic-functions/index.md#L92) — shortcut (“similarly”)
+- [theorem L106](../../notes/complex-analysis/harmonic-functions/index.md#L106)
+- [proof L115](../../notes/complex-analysis/harmonic-functions/index.md#L115)
+- [theorem L123](../../notes/complex-analysis/harmonic-functions/index.md#L123)
+- [proof L138](../../notes/complex-analysis/harmonic-functions/index.md#L138)
+- [theorem L148](../../notes/complex-analysis/harmonic-functions/index.md#L148)
+- [proof L158](../../notes/complex-analysis/harmonic-functions/index.md#L158)
+- [solution L183](../../notes/complex-analysis/harmonic-functions/index.md#L183) — compact
 
 ## [riemann-mapping-theorem](../../notes/complex-analysis/riemann-mapping-theorem/index.md) · chapter
 
@@ -391,11 +390,11 @@ Main sections 11 · Labeled worked examples 1 · Exercises 1.
 - [proof L29](../../notes/complex-analysis/analytic-continuation/index.md#L29)
 - [theorem L35](../../notes/complex-analysis/analytic-continuation/index.md#L35)
 - [proof L39](../../notes/complex-analysis/analytic-continuation/index.md#L39)
-- [theorem L73](../../notes/complex-analysis/analytic-continuation/index.md#L73)
-- [proof L80](../../notes/complex-analysis/analytic-continuation/index.md#L80)
-- [proposition L89](../../notes/complex-analysis/analytic-continuation/index.md#L89)
-- [proof L99](../../notes/complex-analysis/analytic-continuation/index.md#L99)
-- [solution L139](../../notes/complex-analysis/analytic-continuation/index.md#L139) — compact
+- [theorem L75](../../notes/complex-analysis/analytic-continuation/index.md#L75)
+- [proof L82](../../notes/complex-analysis/analytic-continuation/index.md#L82)
+- [proposition L91](../../notes/complex-analysis/analytic-continuation/index.md#L91)
+- [proof L101](../../notes/complex-analysis/analytic-continuation/index.md#L101)
+- [solution L141](../../notes/complex-analysis/analytic-continuation/index.md#L141) — compact
 
 ## [normal-families](../../notes/complex-analysis/normal-families/index.md) · chapter
 
@@ -405,18 +404,18 @@ Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L25](../../notes/complex-analysis/normal-families/index.md#L25)
 - [proof L29](../../notes/complex-analysis/normal-families/index.md#L29)
-- [lemma L35](../../notes/complex-analysis/normal-families/index.md#L35)
-- [proof L39](../../notes/complex-analysis/normal-families/index.md#L39)
-- [theorem L45](../../notes/complex-analysis/normal-families/index.md#L45)
-- [proof L49](../../notes/complex-analysis/normal-families/index.md#L49)
-- [example L55](../../notes/complex-analysis/normal-families/index.md#L55) — prose
-- [theorem L79](../../notes/complex-analysis/normal-families/index.md#L79)
-- [proof L84](../../notes/complex-analysis/normal-families/index.md#L84)
-- [theorem L96](../../notes/complex-analysis/normal-families/index.md#L96)
-- [proof L103](../../notes/complex-analysis/normal-families/index.md#L103)
-- [proposition L113](../../notes/complex-analysis/normal-families/index.md#L113)
-- [proof L118](../../notes/complex-analysis/normal-families/index.md#L118)
-- [solution L154](../../notes/complex-analysis/normal-families/index.md#L154) — compact
+- [lemma L37](../../notes/complex-analysis/normal-families/index.md#L37)
+- [proof L41](../../notes/complex-analysis/normal-families/index.md#L41)
+- [theorem L47](../../notes/complex-analysis/normal-families/index.md#L47)
+- [proof L51](../../notes/complex-analysis/normal-families/index.md#L51)
+- [example L57](../../notes/complex-analysis/normal-families/index.md#L57) — prose
+- [theorem L81](../../notes/complex-analysis/normal-families/index.md#L81)
+- [proof L86](../../notes/complex-analysis/normal-families/index.md#L86)
+- [theorem L98](../../notes/complex-analysis/normal-families/index.md#L98)
+- [proof L105](../../notes/complex-analysis/normal-families/index.md#L105)
+- [proposition L115](../../notes/complex-analysis/normal-families/index.md#L115)
+- [proof L120](../../notes/complex-analysis/normal-families/index.md#L120)
+- [solution L156](../../notes/complex-analysis/normal-families/index.md#L156) — compact
 
 ## [entire-functions-and-liouville-theorem](../../notes/complex-analysis/entire-functions-and-liouville-theorem/index.md) · chapter
 

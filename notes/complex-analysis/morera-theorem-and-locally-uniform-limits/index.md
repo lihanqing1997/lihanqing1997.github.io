@@ -20,7 +20,7 @@ note_chapter: 7
 If \(f\) is continuous on a domain \(U\) and \(\int_{\partial T}f(z)\,\mathrm{d}z=0\) for every triangle \(T\subset U\), then \(f\) is holomorphic. The vanishing triangle integrals construct local primitives, whose derivatives recover \(f\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-morera-theorem}
 Fix any disc in \(U\) with center \(a\). Define \(F(z)\) by integrating \(f\) on the segment from \(a\) to \(z\). The triangle with vertices \(a,z,z+h\) lies in the disc when \(h\) is small, so the hypothesis gives \(F(z+h)-F(z)=h\int_0^1 f(z+th)\,\mathrm dt\). Continuity makes the average tend to \(f(z)\). Hence \(F\) is holomorphic with \(F'=f\) on the disc. Cauchy's derivative formula makes \(F'\) holomorphic. These discs cover \(U\).
 \end{proof}
 
@@ -38,7 +38,7 @@ If \(f_n\) are holomorphic on \(U\) and \(f_n\to f\) locally uniformly, then \(f
 
 <span id="proof-by-morera"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Continuity follows from locally uniform convergence. For every triangle, \(\int f\,\mathrm{d}z=\lim_n\int f_n\,\mathrm{d}z=0\), since the convergence is uniform on the triangle boundary. Morera's theorem then gives holomorphicity.
 
 For a compact \(K\subset U\) choose \(\delta>0\) so the closed \(\delta\)-neighborhood \(L\) is compact in \(U\). Apply Cauchy's estimate to \(f_n-f\) on the circles of radius \(\delta\) centered at \(z\in K\). Then
@@ -54,7 +54,7 @@ The same radius works for every point of \(K\), which gives uniform convergence 
 If \(\sum f_n\) converges uniformly on compact subsets and each \(f_n\) is holomorphic, then the sum is holomorphic and may be differentiated term by term locally uniformly.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-normal-convergence-of-series}
 The partial sums are holomorphic by finite linearity and converge locally uniformly by assumption. Applying the preceding convergence theorem to them gives holomorphy of the limit and locally uniform convergence of each order of their derivatives. Those derivatives are the partial sums of the corresponding series of derivatives.
 \end{proof}
 
@@ -78,7 +78,7 @@ for every triangle \(\Delta\) whose closure lies in \(\Omega\), then \(f\) is
 holomorphic.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 On each disc \(D\Subset\Omega\),
 fix \(z_0\) and define \(F(z)=\int_{[z_0,z]}f\,\mathrm{d}z\). Triangle-integral
 vanishing shows this agrees with integration along any polygonal path in the
@@ -100,7 +100,7 @@ f_n^{(k)}\to f^{(k)}
 locally uniformly.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Local uniform convergence gives
 continuity of \(f\). Integrals over each triangle pass to the limit, so Morera
 gives holomorphy. For a compact \(K\Subset\Omega\), choose contours at positive
@@ -126,7 +126,7 @@ then the series is holomorphic and may be differentiated termwise locally
 uniformly.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-normally-convergent-series}
 For any compact \(K\) the uniform norm of a partial tail is at most the matching tail of \(\sum_n\sup_K|f_n|\), hence tends to zero. This proves locally uniform convergence. For derivatives, take a closed \(\delta\)-neighborhood \(L\) of \(K\) contained in \(\Omega\). Cauchy's circle estimate gives \(\sup_K |f_n^{(k)}|\le k!\delta^{-k}\sup_L|f_n|\). The derivative series therefore also converges uniformly on \(K\). Applying the holomorphic limit theorem to the partial sums identifies its sum with the derivative of the original limit.
 \end{proof}
 
@@ -148,7 +148,7 @@ is holomorphic, and if derivatives admit corresponding domination,
 \(F'(z)=\int\partial_z f(z,t)\,\nu(\mathrm{d}t)\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Dominated convergence gives
 continuity. Fubini and Cauchy's theorem make every triangle integral of \(F\)
 zero. Morera proves holomorphy. The derivative formula follows from Cauchy's

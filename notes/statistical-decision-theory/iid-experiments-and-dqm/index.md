@@ -50,7 +50,7 @@ P_{\theta_0}
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Take the squared \(L_2\)-norm of the DQM expansion:
 \[
 \sqrt{p_{\theta_0+h}}-\sqrt{p_{\theta_0}}
@@ -80,7 +80,7 @@ is continuous in \(L_2(\mu)\) at \(\theta_0\). Then the model is DQM with
 on \(\{p_{\theta_0}>0\}\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-a-practical-sufficient-condition}
 Put \(g_\theta=\sqrt{p_\theta}\). Along a segment the fundamental theorem of calculus gives the error after linearization as \(\int_0^1 h^\top(\dot g_{\theta_0+th}-\dot g_{\theta_0})\,\mathrm dt\). Its \(L_2\) norm is at most \(\|h\|\sup_{0\le t\le1}\|\dot g_{\theta_0+th}-\dot g_{\theta_0}\|_2=o(\|h\|)\) by continuity at the base point. At a zero of \(g_{\theta_0}\) the derivative is zero since a nonnegative differentiable function attains its minimum at the interior point. Thus the derivative equals half the score times the square root almost everywhere. Squaring the norm gives DQM.
 \end{proof}
 
@@ -126,7 +126,7 @@ For the location model
 on the positive-density set.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-location-models-with-rough-densities}
 Write \(g=\sqrt p\) and take its locally absolutely continuous representative in one dimension. The error in translating by \(-h\) after adding \(hg'\) equals \(\int_0^h\{g'(\cdot)-g'(\cdot-u)\}\,\mathrm du\). Its norm is at most \(|h|\) times the supremum of the translation difference norms over \(|u|\le|h|\). Translation is continuous in \(L_2\) by approximation with continuous compactly supported functions and isometry of translation. Hence the error is \(o(|h|)\). Nonnegativity gives zero derivative almost everywhere on the zero set. Identifying \(-g'\) with half the score times \(g\) on the positive set yields the stated score.
 \end{proof}
 
@@ -169,7 +169,7 @@ Its information is no larger:
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Differentiate expectations of bounded functions of \(T\):
 \[
 \left.\frac{\mathrm{d}}{\mathrm{d}t}

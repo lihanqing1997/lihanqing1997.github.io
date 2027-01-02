@@ -47,7 +47,7 @@ If \(Q_{\hat\theta}\) minimizes \(D(P\|Q_\theta)\) over a smooth model, then
 Equivalently, \(\int \partial_i\log q_{\hat\theta}\,\mathrm{d}P=\int \partial_i\log q_{\hat\theta}\,\mathrm{d}Q_{\hat\theta}=0\) when the model is normalized.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Differentiate \(D(P\|Q_\theta)=\int\log p\,\mathrm{d}P-\int\log q_\theta\,\mathrm{d}P\). At an interior minimum the derivative vanishes. The second equality uses the score mean-zero identity under \(Q_{\hat\theta}\).
 \end{proof}
 
@@ -59,7 +59,7 @@ The asymmetry has visible consequences in approximation.
 If \(\mathcal M\) is a restricted unimodal family approximating a multimodal \(P\), minimizing \(D(Q\|P)\) penalizes placing mass where \(P\) is small, while minimizing \(D(P\|Q)\) penalizes failing to cover mass of \(P\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Reverse KL integrates \(\log(Q/P)\) under \(Q\), so regions where \(Q>0\) and \(P\) is tiny are expensive; it can avoid a mode by putting little \(Q\)-mass there. Forward KL integrates \(\log(P/Q)\) under \(P\), so regions with \(P>0\) and tiny \(Q\) are expensive; it must cover the support carrying \(P\)-mass.
 \end{proof}
 
@@ -99,7 +99,7 @@ Strict convexity of \(\psi\) makes it unique when the target moment lies in the
 interior mean-parameter space.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Terms independent of \(\theta\)
 drop out:
 \[
@@ -143,7 +143,7 @@ Equality holds when \(\mathcal C\) is affine in the corresponding dual
 geometry.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-pythagorean-inequalities}
 In positive mixture coordinates differentiate along \(Q_t=Q^*+t(Q-Q^*)\) at \(t=0\) from the right. Feasibility and minimality imply \(\int(q-q^*)\log(q^*/p)\ge0\), since the constant part integrates to zero. Subtract the two terms on the right of the claimed inequality from the left and expand their logarithms. The remainder is exactly this integral. The argument requires finite divergences and differentiation under the integral along this segment, automatic for strictly positive finite probability vectors.
 \end{proof}
 

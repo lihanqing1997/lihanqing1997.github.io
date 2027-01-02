@@ -30,7 +30,7 @@ For a discrete memoryless channel with capacity \(C\), every rate \(R<C\) is ach
 
 <span id="random-coding-argument"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Choose an input with \(I>R\) and \(0<a<I-R\). With \(M_n=\lceil e^{nR}\rceil\) and threshold \(e^{n(R+a)}\) the bound below gives error at most the probability that average information density is at most \(R+a\), plus \(e^{-na}\). Memorylessness and independent inputs give iid summands of finite mean \(I\), so the first term vanishes by the law of large numbers. Some code realizes the bound, and rounding changes normalized log size by \(o(1)\).
 \end{proof}
 
@@ -64,7 +64,7 @@ For every input law \(P_X\) and rate
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Draw \(M=e^{nR}\) codewords iid from \(P_X^n\). Send message \(1\). Decode to the unique codeword jointly typical with \(Y^n\). Error occurs if the true pair is not jointly typical or if another codeword is jointly typical with the output. Conditional typicality makes the first probability vanish. Each independent competing codeword is jointly typical with probability at most
 \(e^{-n(I-\delta)}\), so the union bound gives
 \[
@@ -84,7 +84,7 @@ P\{\imath_{X^n;Y^n}(X^n;Y^n)\le\log\gamma\}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Draw \(M\) codewords independently from the input law. For a uniform sent index reject if its likelihood ratio to the induced output law does not exceed \(\gamma\), or if a rival exceeds that threshold. The first event has the displayed probability. Each rival and output have product law, under which the likelihood ratio has expectation at most one by integration. Markov bounds each false acceptance by \(1/\gamma\). A union bound proves the ensemble estimate. At least one code has no greater average error.
 \end{proof}
 
@@ -94,7 +94,7 @@ Draw \(M\) codewords independently from the input law. For a uniform sent index 
 If a code has average error at most \(\epsilon\), then at least half its codewords have conditional error at most \(2\epsilon\). Removing the others yields a code of size at least \(M/2\) and maximal error at most \(2\epsilon\).
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Markov's inequality applied to the \(M\) conditional error probabilities shows that fewer than \(M/2\) can exceed twice their average.
 \end{proof}
 
@@ -126,8 +126,10 @@ E_0(\rho,P_X)=
 \]
 \end{theorem}
 
-\begin{proof}
-For \(0<\rho\le1\) put \(a=1/(1+\rho)\). Conditional on a sent word \(x\) and possible output \(y\) the maximum-likelihood error indicator is at most \((\sum_{j\ne1}(W^n(y\mid X_j)/W^n(y\mid x))^a)^\rho\), since a winning rival contributes at least one. Average the independent rival words and use concavity of the power. Multiplying by the true likelihood leaves exponent \(1-a\rho=a\). Averaging the sent word and summing over outputs gives \((M-1)^\rho\sum_y[\sum_x P_X^n(x)W^n(y\mid x)^a]^{1+\rho}\). By product structure the sum equals \(e^{-nE_0(\rho,P_X)}\). Choose \(M=\lceil e^{nR}\rceil\), use the trivial error bound one at \(\rho=0\), and optimize. A deterministic code attains at most the ensemble average.
+\begin{proof}\label{proof-5}
+For \(0<\rho\le1\) put \(a=1/(1+\rho)\). Conditional on a sent word \(x\) and possible output \(y\) the maximum-likelihood error indicator is at most \((\sum_{j\ne1}(W^n(y\mid X_j)/W^n(y\mid x))^a)^\rho\), since a winning rival contributes at least one. Average the independent rival words and use concavity of the power. Multiplying by the true likelihood leaves exponent \(1-a\rho=a\).
+
+Averaging the sent word and summing over outputs gives \((M-1)^\rho\sum_y[\sum_x P_X^n(x)W^n(y\mid x)^a]^{1+\rho}\). By product structure the sum equals \(e^{-nE_0(\rho,P_X)}\). Choose \(M=\lceil e^{nR}\rceil\), use the trivial error bound one at \(\rho=0\), and optimize. A deterministic code attains at most the ensemble average.
 \end{proof}
 
 ### Capacity achievability
@@ -140,7 +142,7 @@ R<C=\max_{P_X}I(X;Y)
 is achievable.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-capacity-achievability}
 For each \(R<C\) a maximizing law exists by compactness and gives mutual information strictly greater than \(R\). Use that law in the threshold proof at the start of this chapter. The true information density concentrates above the chosen rate and the summed rival probability goes to zero.
 \end{proof}
 
@@ -157,7 +159,7 @@ nC-\sqrt{nV}\,\Phi^{-1}(1-\epsilon)
 where \(V\) is channel dispersion, the variance of information density under a capacity-achieving input with the appropriate optimization convention.
 \end{theorem}
 
-\begin{proof}[Application of the external finite-blocklength theorem.]
+\begin{proof}[Application of the external finite-blocklength theorem.]\label{proof-of-theorem-finite-blocklength-normal-approximation}
 Use the finite-blocklength approximation of [Polyanskiy, Poor and Verdú, Theorem 49](https://people.lids.mit.edu/yp/homepage/data/finite_block.pdf). This imports the matching coding and converse remainder bounds. The finite alphabets and fixed error in this range select the minimum information-density variance among capacity-achieving inputs, \(V=V_{\min}\). Their \(Q\) is the standard normal upper tail, so \(Q^{-1}(\epsilon)=\Phi^{-1}(1-\epsilon)\). Substitution in their log-size expansion gives the formula, with no square-root term when \(V_{\min}=0\). Use the same log base in \(C\) and in computing the variance.
 \end{proof}
 

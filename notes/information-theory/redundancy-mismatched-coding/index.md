@@ -153,7 +153,9 @@ Its optimizer is an information center of \(\mathcal P\); under compact convex c
 \end{theorem}
 
 \begin{proof}
-Use ideal log loss on a finite alphabet and a compact family of laws. The preceding identity identifies each excess length with divergence. For any finite mixture with proportions \(w_j\) and center \(m=\sum w_jP_j\), expanding the log ratio through \(m\) gives \(\sum w_j D(P_j\|Q)=I(J;X)+D(m\|Q)\). Thus the radius bounds the virtual channel capacity. A maximizing finite mixture exists because the pairs \((m,\sum w_jH(P_j))\) form the compact convex hull of \((P,H(P))\) in finite dimension and \(H(m)-\sum w_jH(P_j)\) is continuous. As in the capacity proof of Chapter 6, adding any law with mass outside the maximizing center's support would increase information by order \(t\log(1/t)\). The one-sided derivative toward any law in the family is then \(D(P\|m)-I(J;X)\le0\). Hence this center attains the radius and gives equality.
+Use ideal log loss on a finite alphabet and a compact family of laws. The preceding identity identifies each excess length with divergence. For any finite mixture with proportions \(w_j\) and center \(m=\sum w_jP_j\), expanding the log ratio through \(m\) gives \(\sum w_j D(P_j\|Q)=I(J;X)+D(m\|Q)\). Thus the radius bounds the virtual channel capacity.
+
+A maximizing finite mixture exists because the pairs \((m,\sum w_jH(P_j))\) form the compact convex hull of \((P,H(P))\) in finite dimension and \(H(m)-\sum w_jH(P_j)\) is continuous. As in the capacity proof of Chapter 6, adding any law with mass outside the maximizing center's support would increase information by order \(t\log(1/t)\). The one-sided derivative toward any law in the family is then \(D(P\|m)-I(J;X)\le0\). Hence this center attains the radius and gives equality.
 \end{proof}
 
 ### Support mismatch

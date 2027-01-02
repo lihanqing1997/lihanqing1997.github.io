@@ -41,7 +41,7 @@ P_k(\Omega,\ldots,\Omega)
 is closed, and its de Rham cohomology class is independent of the connection.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Invariance of \(P_k\) and the
 Bianchi identity imply
 \[
@@ -115,7 +115,7 @@ For a compact oriented Riemannian surface without boundary,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-gauss-bonnet-for-surfaces}
 Take a vector field with isolated zeros on the closed oriented surface, for instance the gradient of a Morse function. On the complement use its unit direction as the first vector of an oriented orthonormal frame and let \(\alpha=\langle\nabla e_1,e_2\rangle\). Then \(\nabla e_2=-\alpha e_1\) by compatibility. Substitution into the curvature commutator gives \(d\alpha=-K\,dA\) with \(K=\langle R(e_1,e_2)e_2,e_1\rangle\).
 
 Remove disjoint small coordinate disks around the zeros. In a smooth local oriented frame across each disk the form \(\alpha\) is the smooth connection form plus the angle differential of the unit direction. On the positively oriented small circle the first integral tends to zero by boundedness and shrinking length, and the second integral is \(2\pi\) times the index by the winding number definition. The boundary of the punctured surface has the opposite orientation. Stokes therefore gives \(-\int_M K\,dA=-2\pi\sum_p\operatorname{ind}_p X\) in the limit. Apply the preceding Poincaré–Hopf theorem. If there are no zeros Stokes directly gives zero on both sides.

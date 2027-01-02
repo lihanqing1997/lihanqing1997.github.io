@@ -46,7 +46,7 @@ C\int_0^{\operatorname{diam}(T)}
 for a universal constant \(C\), whenever the integral is finite.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Put \(D=\operatorname{diam}(T)\), \(\delta_j=2^{-j}D\), and choose a minimal \(\delta_j\)-net \(T_j\), with \(T_0=\{t_0\}\). Select \(\pi_j(t)\in T_j\) with \(d(t,\pi_jt)\leq\delta_j\). Separability permits passage from finite levels to \(T\), and
 \[
 Z_t-Z_{t_0}
@@ -81,8 +81,10 @@ If
 then \(Z\) has a version with bounded, uniformly \(d\)-continuous sample paths.
 \end{corollary}
 
-\begin{proof}
-Work first on a countable dense subset, available since the entropy condition gives finite nets at every positive scale. For \(d(s,t)\le\delta\), project both ends to a \(\delta\)-net. The projected points are within \(3\delta\). The finite sub-Gaussian maximum bound over at most \(N(\delta)^2\) pairs costs at most \(C\delta\sqrt{1+\log N(\delta)}\). For each endpoint telescope from that net down through scales \(2^{-j}\delta\). As in the preceding entropy proof, the expected sum of maximal increments is bounded by \(C\int_0^\delta\sqrt{1+\log N(u)}\,\mathrm du\). At a fixed point the projections converge in probability by the increment bound, so the telescoping limits agree almost surely on the countable set. The first cost is also bounded by the integral by monotonicity. The expected modulus thus tends to zero. The moduli decrease to a nonnegative variable with expectation zero. Uniform continuity follows almost surely and finite nets then imply boundedness. Extend continuously from the dense set. At each fixed original index, convergence in probability along approximating points identifies this extension as a version.
+\begin{proof}\label{proof-of-corollary-continuity}
+Work first on a countable dense subset, available since the entropy condition gives finite nets at every positive scale. For \(d(s,t)\le\delta\), project both ends to a \(\delta\)-net. The projected points are within \(3\delta\). The finite sub-Gaussian maximum bound over at most \(N(\delta)^2\) pairs costs at most \(C\delta\sqrt{1+\log N(\delta)}\). For each endpoint telescope from that net down through scales \(2^{-j}\delta\). As in the preceding entropy proof, the expected sum of maximal increments is bounded by \(C\int_0^\delta\sqrt{1+\log N(u)}\,\mathrm du\).
+
+At a fixed point the projections converge in probability by the increment bound, so the telescoping limits agree almost surely on the countable set. The first cost is also bounded by the integral by monotonicity. The expected modulus thus tends to zero. The moduli decrease to a nonnegative variable with expectation zero. Uniform continuity follows almost surely and finite nets then imply boundedness. Extend continuously from the dense set. At each fixed original index, convergence in probability along approximating points identifies this extension as a version.
 \end{proof}
 
 The version qualification matters when the index set is uncountable.
@@ -99,7 +101,7 @@ E\sup_t|Z_t-Z_{t_0}|
 For \(a\ge D\) just use the singleton projection and omit the integral.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-truncated-chains}
 For \(a<D\), project first to a minimal \(a\)-net. From there project the original indices to nets at radii \(2a,4a,\ldots\), ending with the singleton \(t_0\) once a radius reaches \(D\). The triangle inequality separates the first, unprojected remainder. A step starting at radius \(u\) has length at most \(3u\) and at most \(N(u)^2\) possible pairs. The sub-Gaussian maximum bound costs at most \(Cu\sqrt{1+\log N(u)}\). Charge it to the integral on \([u/2,u]\) using monotonicity, then sum the disjoint intervals. When \(a\ge D\) take the projection identically \(t_0\) and the integral zero. An arbitrary oversized net would not justify the cardinality bound.
 \end{proof}
 
@@ -117,8 +119,10 @@ E\sup_{t\in T}Z_t
 for a universal constant \(c>0\).
 \end{theorem}
 
-\begin{proof}
-Take \(m\ge2\) points separated by at least \(\varepsilon\). Independent normals \(Y_j=\varepsilon g_j/\sqrt2\) with \(g_j\) standard normal have squared increment distance \(\varepsilon^2\). The comparison theorem proved below gives \(E\sup Z_t\ge E\max_jY_j\). To bound the latter, let \(u=\sqrt{\log m}/2\). Integrating the normal density on \([u,u+1]\) gives \(mP(g_1>u)\ge m\exp(-(u+1)^2/2)/\sqrt{2\pi}\to\infty\). Therefore the probability of at least one exceedance tends to one. The negative part of the maximum is bounded by \(|g_1|\), giving expected maximum at least \(u/2\) for large \(m\). For the remaining finite range use \(E\max(g_1,g_2)=E|g_1-g_2|/2>0\) and reduce the constant. Take the supremum over finite packings and scales. This also covers infinite packing number by taking arbitrarily large finite subsets.
+\begin{proof}\label{proof-of-theorem-sudakov}
+Take \(m\ge2\) points separated by at least \(\varepsilon\). Independent normals \(Y_j=\varepsilon g_j/\sqrt2\) with \(g_j\) standard normal have squared increment distance \(\varepsilon^2\). The comparison theorem proved below gives \(E\sup Z_t\ge E\max_jY_j\). To bound the latter, let \(u=\sqrt{\log m}/2\). Integrating the normal density on \([u,u+1]\) gives \(mP(g_1>u)\ge m\exp(-(u+1)^2/2)/\sqrt{2\pi}\to\infty\).
+
+Therefore the probability of at least one exceedance tends to one. The negative part of the maximum is bounded by \(|g_1|\), giving expected maximum at least \(u/2\) for large \(m\). For the remaining finite range use \(E\max(g_1,g_2)=E|g_1-g_2|/2>0\) and reduce the constant. Take the supremum over finite packings and scales. This also covers infinite packing number by taking arbitrarily large finite subsets.
 \end{proof}
 
 Dudley gives an upper bound by adding all scales; Sudakov says that any single scale containing many well-separated points already forces a large supremum. Together they show why metric entropy is not merely a proof artifact.
@@ -137,7 +141,7 @@ E\sup_{t\in T}X_t\leq E\sup_{t\in T}Y_t.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For a finite index set use independent copies of the two vectors and let \(Z(u)=\sqrt u X+\sqrt{1-u}Y\). For \(\beta>0\) put \(F(x)=\log(\sum_i e^{\beta x_i})/\beta\) and \(p_i=e^{\beta x_i}/\sum_j e^{\beta x_j}\). Differentiation gives \(F_i=p_i\) and \(F_{ij}=\beta(p_i1_{i=j}-p_ip_j)\). Write \(\Delta\) for the covariance of \(X\) minus that of \(Y\). For \(0<u<1\), bounded first derivatives justify differentiation on compact subintervals. Gaussian integration by parts, applied to the independent standard normals generating each vector, gives
 \[
 \frac{\mathrm d}{\mathrm du}EF(Z(u))

@@ -36,7 +36,7 @@ A comparison with an existing BvM theorem should identify four objects: the mode
 For a sparse GLM BvM result, the natural comparison axes are: Gaussian linear model versus GLM likelihood, exact support recovery versus marginal functional normality, fixed support size versus growing sparsity, and asymptotic LAN versus nonasymptotic likelihood control.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Each axis changes one mathematical obstruction. GLM likelihoods require curvature control depending on the link. Support uncertainty changes mixture weights. Growing sparsity changes normal approximation dimension. Nonasymptotic control changes the statement from pointwise LAN to uniform high-probability quadratic approximation.
 \end{proof}
 
@@ -50,7 +50,7 @@ Sparse BvM papers differ by target: full vector posterior, low-dimensional linea
 With continuous slabs, total variation convergence to an oracle Gaussian supported on exactly the true coordinates requires selection consistency. A Gaussian marginal on one common coordinate alone does not imply this.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-questions-that-organize-the-literature}
 Take the event that the coefficient vector lies in the coordinate plane of the true support with every active coordinate nonzero. A nonsingular Gaussian on that plane gives it probability one. Under continuous slabs the posterior probability of this event is the true support weight. Total variation is at least the discrepancy on that event. In contrast, two models can give exactly the same marginal for a common coordinate while disagreeing about every other inclusion. Their mixture preserves that marginal regardless of their weights.
 \end{proof}
 
@@ -99,7 +99,7 @@ A typical oracle BvM proof decomposes into:
 None of the reverse implications holds in general.
 \end{proposition}
 
-\begin{proof}[Explanation.]
+\begin{proof}[Explanation.]\label{proof-2}
 Each arrow adds a new property: local metric concentration, combinatorial control, testing separation of zero and nonzero coordinates, and second-order likelihood shape. Counterexamples are obtained by respectively using diffuse model-size priors, sub-threshold signals, or nonregular likelihoods while retaining earlier properties.
 \end{proof}
 
@@ -146,7 +146,7 @@ In sparse model selection, wrong supports split into:
 - *overfitted supports* \(S\supsetneq S_0\), where one seeks model prior and marginal-likelihood dimension penalties.
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-of-lemma-underfitting-and-overfitting-arguments}
 For any wrong set \(S\), either \(S_0\subseteq S\) or at least one active coordinate is absent. In the former case inclusion is strict since the sets differ. The alternatives are disjoint. Neither classification by itself guarantees a posterior odds penalty.
 \end{proof}
 

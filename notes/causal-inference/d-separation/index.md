@@ -46,7 +46,9 @@ X\perp\!\!\!\perp Y\mid Z.
 \end{theorem}
 
 \begin{proof}
-For disjoint node sets restrict to ancestors of \(X,Y,Z\). Integrating the other kernels in reverse topological order removes them without changing the marginal law. Each remaining factor involves a child and its parents, a clique in the moral graph. By the criterion proved below, deleting \(Z\) disconnects \(X\) from \(Y\). Let \(A\) be the union of components meeting \(X\) and \(B\) the rest. A clique cannot touch both groups, so after fixing \(z\) the joint density factors into \(g(a,z)h(b,z)\), putting any factors involving only \(z\) into either group. Tonelli factors the normalizer into the two group integrals. Where the conditional density is defined and the normalizer is finite and positive, it is a product law. Marginalizing to \(X\) and \(Y\) gives the asserted independence almost surely.
+For disjoint node sets restrict to ancestors of \(X,Y,Z\). Integrating the other kernels in reverse topological order removes them without changing the marginal law. Each remaining factor involves a child and its parents, a clique in the moral graph. By the criterion proved below, deleting \(Z\) disconnects \(X\) from \(Y\). Let \(A\) be the union of components meeting \(X\) and \(B\) the rest.
+
+A clique cannot touch both groups, so after fixing \(z\) the joint density factors into \(g(a,z)h(b,z)\), putting any factors involving only \(z\) into either group. Tonelli factors the normalizer into the two group integrals. Where the conditional density is defined and the normalizer is finite and positive, it is a product law. Marginalizing to \(X\) and \(Y\) gives the asserted independence almost surely.
 \end{proof}
 
 ### The ancestral moralization algorithm
@@ -64,9 +66,13 @@ To test
 \begin{proof}
 Suppose a path is active. Each collider is an ancestor of \(Z\). From every noncollider one can follow an outgoing edge along the path until an endpoint or a collider is reached, so every vertex is ancestral. Replace each collider and its two incoming edges by the moral edge between its parents. The remaining vertices avoid \(Z\), yielding a connection after deletion.
 
-Conversely expand a connecting path in the moral graph, replacing each extra edge by the two arrows into a common ancestral child. This gives a walk whose noncollider occurrences avoid \(Z\). A collider without a descendant in \(Z\) and outside \(Z\) must have a directed path to an endpoint set, say \(X\) or \(Y\). No vertex on that directed path is in \(Z\). Replace the part of the walk between the corresponding end and the collider by that directed path, traversed backwards if it leads to \(X\). At the join the former collider now has a tail and is unblocked. No new collider is created and at least one bad collider is removed. Repeat until all colliders are active.
+Conversely expand a connecting path in the moral graph, replacing each extra edge by the two arrows into a common ancestral child. This gives a walk whose noncollider occurrences avoid \(Z\). A collider without a descendant in \(Z\) and outside \(Z\) must have a directed path to an endpoint set, say \(X\) or \(Y\).
 
-To remove a repeated vertex, splice its first occurrence to its last. At a vertex in \(Z\) both occurrences had incoming arrows, so the join is still an active collider. At a vertex outside \(Z\) the only possible obstruction is creating a collider with no descendant in \(Z\). In that case the deleted segment must have left along an outgoing arrow and returned against another outgoing arrow, since both original occurrences were noncolliders. Following the arrows along that segment reaches a collider before returning. That collider was active, making the repeated vertex an ancestor of \(Z\), a contradiction. Repetitions involving endpoints can simply be trimmed. This leaves an active path.
+No vertex on that directed path is in \(Z\). Replace the part of the walk between the corresponding end and the collider by that directed path, traversed backwards if it leads to \(X\). At the join the former collider now has a tail and is unblocked. No new collider is created and at least one bad collider is removed. Repeat until all colliders are active.
+
+To remove a repeated vertex, splice its first occurrence to its last. At a vertex in \(Z\) both occurrences had incoming arrows, so the join is still an active collider. At a vertex outside \(Z\) the only possible obstruction is creating a collider with no descendant in \(Z\).
+
+In that case the deleted segment must have left along an outgoing arrow and returned against another outgoing arrow, since both original occurrences were noncolliders. Following the arrows along that segment reaches a collider before returning. That collider was active, making the repeated vertex an ancestor of \(Z\), a contradiction. Repetitions involving endpoints can simply be trimmed. This leaves an active path.
 \end{proof}
 
 ### Bayes-ball propagation

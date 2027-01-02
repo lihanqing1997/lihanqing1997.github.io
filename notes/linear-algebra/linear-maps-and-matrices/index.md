@@ -33,7 +33,7 @@ for all \(v,v'\in V\) and \(a,b\in F\). Its kernel and image are
 The kernel is a subspace of \(V\), the image is a subspace of \(W\), and \(T\) is injective exactly when \(\ker T=\{0\}\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 If \(T(v)=T(v')=0\), then \(T(av+bv')=0\), so \(\ker T\) is a subspace. If \(w=T(v)\) and \(w'=T(v')\), then \(aw+bw'=T(av+bv')\), so the image is a subspace. Finally, \(T(v)=T(v')\) is equivalent to \(v-v'\in\ker T\).
 \end{proof}
 
@@ -73,7 +73,7 @@ If \(T:V\to V\) and \(B,C\) are bases, then
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Apply each matrix identity to a coordinate vector and use uniqueness of coordinates. Composition is read right-to-left: first express the input, then apply \(S\), then apply \(T\). The change-of-basis formula inserts the identity maps that convert between \(B\)-coordinates and \(C\)-coordinates.
 \end{proof}
 
@@ -83,7 +83,7 @@ Apply each matrix identity to a coordinate vector and use uniqueness of coordina
 For finite-dimensional spaces \(V,W\) with \(\dim V=\dim W\), the following are equivalent for \(T:V\to W\): \(T\) is injective; \(T\) is surjective; \(T\) is bijective; the matrix of \(T\) in any bases is invertible.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Rank-nullity gives \(\dim V=\dim\ker T+\dim\operatorname{im}T\). If the kernel is zero, then the image has dimension \(\dim W\), hence equals \(W\). If the image is \(W\), then the kernel has dimension zero. Matrix invertibility is the same statement after identifying \(V\) and \(W\) with coordinate spaces.
 \end{proof}
 
@@ -96,7 +96,7 @@ Let \(B=(v_1,
 \ldots,w_n\in W\), there is a unique linear map \(T\) with \(T(v_i)=w_i\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Every \(v\in V\) has a unique expansion \(v=\sum_i a_iv_i\). Linearity forces \(T(v)=\sum_i a_iT(v_i)\). This formula also defines a linear map for any prescribed values \(w_i\), and uniqueness of coordinates makes it well-defined.
 \end{proof}
 
@@ -106,7 +106,7 @@ Every \(v\in V\) has a unique expansion \(v=\sum_i a_iv_i\). Linearity forces \(
 If matrices \(A\) and \(B\) represent the same linear map in different bases, then \(B=PAQ\) for invertible matrices \(P,Q\). Hence \(A\) and \(B\) have the same rank. Rank is a property of the linear map, not of a particular coordinate description.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-rank-under-coordinate-changes}
 Convert the new input coordinates to the old ones with \(Q\), apply the matrix \(A\), then convert the old output coordinates to the new ones with \(P\). Each conversion is invertible by uniqueness of coordinates. Right multiplication by \(Q\) leaves the image unchanged and left multiplication carries it isomorphically to the new image, preserving dimension.
 \end{proof}
 

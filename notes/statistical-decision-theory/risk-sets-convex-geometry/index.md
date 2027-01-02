@@ -38,7 +38,7 @@ The attainable risk set and its upper closure are
 If randomized rules are allowed, \(\mathcal R\) and \(\mathcal S\) are convex. A rule is admissible exactly when its risk vector is a minimal element of \(\mathcal S\) under coordinatewise order.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Mixtures of rules produce convex combinations of risk vectors. Adding the convex cone \(\mathbb R_+^m\) preserves convexity. A vector \(r\in\mathcal R\) is dominated exactly when another \(s\in\mathcal R\) satisfies \(s\leq r\) coordinatewise with \(s\ne r\), equivalently when \(r\) is not minimal in \(\mathcal S\). \(\square\)
 \end{proof}
 
@@ -56,7 +56,7 @@ A rule is Bayes for \(\pi\) if and only if its risk vector lies in the exposed f
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-priors-as-supporting-normals}
 Averaging the coordinate risks with their prior masses gives the inner product. If a rule is Bayes no attainable vector can have a smaller inner product. Conversely any attainable minimizer gives a rule whose prior risk is no greater than that of any competitor. The supporting hyperplane at the minimum cuts out precisely this face when the minimum is attained.
 \end{proof}
 
@@ -77,7 +77,7 @@ Assume the upper risk set \(\mathcal S\subset\mathbb R^m\) is closed and convex.
 After normalization, \(\pi\) is a prior and any rule with risk \(r_0\) is Bayes for \(\pi\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Admissibility implies
 \[
 \mathcal S\cap
@@ -115,7 +115,7 @@ R(\theta_j,\delta^*)\leq c
 Then \(\delta^*\) is minimax, \(\pi^*\) is least favorable, and both values equal \(c\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Since \(\delta^*\) is Bayes,
 \[
 \inf_\delta\pi^{*\top}r(\delta)

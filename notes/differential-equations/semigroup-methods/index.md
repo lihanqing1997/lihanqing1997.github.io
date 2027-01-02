@@ -46,8 +46,10 @@ is a uniformly continuous semigroup with generator \(A\). Conversely, every
 uniformly continuous semigroup has a bounded generator and this form.
 \end{proposition}
 
-\begin{proof}
-Absolute operator-norm convergence follows by comparison with \(e^{t\|A\|}\). Multiply the series and collect equal powers by the binomial formula for the semigroup law. The derivative at zero is \(A\) in norm. Conversely, for a norm-continuous semigroup let \(B_h=\int_0^hT(s)\,ds\). Since \(B_h/h\to I\) in norm it is invertible for small fixed \(h\). Then \((T(t)-I)B_h/t\) equals the difference of the averages on \([h,h+t]\) and \([0,t]\), converging in norm to \(T(h)-I\). Multiply by \(B_h^{-1}\) to get a bounded generator on all of \(X\). Differentiating the semigroup identity yields \(T'=AT\). The derivative of \(e^{-tA}T(t)\) is zero and its initial value is \(I\).
+\begin{proof}\label{proof-of-proposition-strongly-continuous-semigroups}
+Absolute operator-norm convergence follows by comparison with \(e^{t\|A\|}\). Multiply the series and collect equal powers by the binomial formula for the semigroup law. The derivative at zero is \(A\) in norm. Conversely, for a norm-continuous semigroup let \(B_h=\int_0^hT(s)\,ds\). Since \(B_h/h\to I\) in norm it is invertible for small fixed \(h\).
+
+Then \((T(t)-I)B_h/t\) equals the difference of the averages on \([h,h+t]\) and \([0,t]\), converging in norm to \(T(h)-I\). Multiply by \(B_h^{-1}\) to get a bounded generator on all of \(X\). Differentiating the semigroup identity yields \(T'=AT\). The derivative of \(e^{-tA}T(t)\) is zero and its initial value is \(I\).
 \end{proof}
 
 Differential operators are normally unbounded. Their domain is therefore
@@ -66,7 +68,7 @@ A densely defined operator \(A\) generates a contraction
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-hille-yosida-contraction-case}
 For a contraction semigroup with generator \(A\) on a Banach space put \(R_\lambda x=\int_0^\infty e^{-\lambda t}T(t)x\,dt\). Its norm is at most \(\|x\|/\lambda\). Shifting the integral by \(h\) gives \((T(h)-I)R_\lambda x/h\to\lambda R_\lambda x-x\). Hence \((\lambda I-A)R_\lambda=I\). On \(D(A)\) integrate the derivative of \(e^{-\lambda t}T(t)x\) to obtain the other inverse identity. The bounded everywhere-defined inverse implies closedness. Density follows from \(\lambda R_\lambda x\to x\) by continuity at zero.
 
 Conversely let \(R_\lambda\) be the assumed resolvent and \(J_\lambda=\lambda R_\lambda\). These are contractions with \(J_\lambda x-x=R_\lambda Ax\to0\) on \(D(A)\) and hence strongly on \(X\) by density. Set \(A_\lambda=\lambda(J_\lambda-I)\). The exponential \(T_\lambda(t)=e^{-\lambda t}e^{\lambda tJ_\lambda}\) is a contraction, and \(A_\lambda x=J_\lambda Ax\to Ax\) on the domain. Resolvents commute by the resolvent identity. Differentiate \(T_\lambda(t-s)T_\mu(s)x\) and integrate to obtain
@@ -114,7 +116,7 @@ If \(u_0\in D(A)\) and \(f\) has suitable regularity, this is a classical
 solution.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For a classical solution,
 differentiate \(T(t-s)u(s)\) with respect to \(s\):
 \[

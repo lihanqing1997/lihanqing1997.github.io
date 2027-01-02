@@ -97,7 +97,7 @@ Main sections 11 · Labeled worked examples 1 · Exercises 1.
 - [proof L83](../../notes/numerical-analysis/discretization-consistency-convergence/index.md#L83)
 - [theorem L98](../../notes/numerical-analysis/discretization-consistency-convergence/index.md#L98)
 - [proof L102](../../notes/numerical-analysis/discretization-consistency-convergence/index.md#L102)
-- [solution L143](../../notes/numerical-analysis/discretization-consistency-convergence/index.md#L143) — compact
+- [solution L145](../../notes/numerical-analysis/discretization-consistency-convergence/index.md#L145) — compact
 
 ## [polynomial-interpolation](../../notes/numerical-analysis/polynomial-interpolation/index.md) · chapter
 
@@ -205,10 +205,10 @@ Main sections 11 · Labeled worked examples 1 · Exercises 1.
 - [proof L31](../../notes/numerical-analysis/direct-methods-linear-systems/index.md#L31) — exchange (“interchanges”)
 - [theorem L37](../../notes/numerical-analysis/direct-methods-linear-systems/index.md#L37)
 - [proof L41](../../notes/numerical-analysis/direct-methods-linear-systems/index.md#L41)
-- [argument L67](../../notes/numerical-analysis/direct-methods-linear-systems/index.md#L67) — prose
-- [theorem L77](../../notes/numerical-analysis/direct-methods-linear-systems/index.md#L77)
-- [proof L96](../../notes/numerical-analysis/direct-methods-linear-systems/index.md#L96)
-- [solution L150](../../notes/numerical-analysis/direct-methods-linear-systems/index.md#L150) — compact
+- [argument L69](../../notes/numerical-analysis/direct-methods-linear-systems/index.md#L69) — prose
+- [theorem L79](../../notes/numerical-analysis/direct-methods-linear-systems/index.md#L79)
+- [proof L98](../../notes/numerical-analysis/direct-methods-linear-systems/index.md#L98)
+- [solution L154](../../notes/numerical-analysis/direct-methods-linear-systems/index.md#L154) — compact
 
 ## [matrix-factorizations](../../notes/numerical-analysis/matrix-factorizations/index.md) · chapter
 
@@ -218,15 +218,15 @@ Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
 - [proposition L27](../../notes/numerical-analysis/matrix-factorizations/index.md#L27)
 - [proof L31](../../notes/numerical-analysis/matrix-factorizations/index.md#L31)
-- [theorem L37](../../notes/numerical-analysis/matrix-factorizations/index.md#L37)
-- [proof L41](../../notes/numerical-analysis/matrix-factorizations/index.md#L41)
-- [proposition L71](../../notes/numerical-analysis/matrix-factorizations/index.md#L71)
-- [proof L77](../../notes/numerical-analysis/matrix-factorizations/index.md#L77)
-- [theorem L95](../../notes/numerical-analysis/matrix-factorizations/index.md#L95)
-- [proof L109](../../notes/numerical-analysis/matrix-factorizations/index.md#L109)
-- [theorem L118](../../notes/numerical-analysis/matrix-factorizations/index.md#L118)
-- [proof L133](../../notes/numerical-analysis/matrix-factorizations/index.md#L133)
-- [solution L172](../../notes/numerical-analysis/matrix-factorizations/index.md#L172) — compact
+- [theorem L39](../../notes/numerical-analysis/matrix-factorizations/index.md#L39)
+- [proof L43](../../notes/numerical-analysis/matrix-factorizations/index.md#L43)
+- [proposition L73](../../notes/numerical-analysis/matrix-factorizations/index.md#L73)
+- [proof L79](../../notes/numerical-analysis/matrix-factorizations/index.md#L79)
+- [theorem L97](../../notes/numerical-analysis/matrix-factorizations/index.md#L97)
+- [proof L111](../../notes/numerical-analysis/matrix-factorizations/index.md#L111)
+- [theorem L120](../../notes/numerical-analysis/matrix-factorizations/index.md#L120)
+- [proof L135](../../notes/numerical-analysis/matrix-factorizations/index.md#L135)
+- [solution L174](../../notes/numerical-analysis/matrix-factorizations/index.md#L174) — compact
 
 ## [least-squares-problems](../../notes/numerical-analysis/least-squares-problems/index.md) · chapter
 
@@ -395,9 +395,9 @@ Main sections 11 · Labeled worked examples 1 · Exercises 1.
 - [proof L47](../../notes/numerical-analysis/multistep-methods/index.md#L47)
 - [theorem L79](../../notes/numerical-analysis/multistep-methods/index.md#L79)
 - [proof L85](../../notes/numerical-analysis/multistep-methods/index.md#L85)
-- [theorem L94](../../notes/numerical-analysis/multistep-methods/index.md#L94)
-- [proof L100](../../notes/numerical-analysis/multistep-methods/index.md#L100)
-- [solution L152](../../notes/numerical-analysis/multistep-methods/index.md#L152) — compact
+- [theorem L96](../../notes/numerical-analysis/multistep-methods/index.md#L96)
+- [proof L102](../../notes/numerical-analysis/multistep-methods/index.md#L102)
+- [solution L156](../../notes/numerical-analysis/multistep-methods/index.md#L156) — compact
 
 ## [boundary-value-problems](../../notes/numerical-analysis/boundary-value-problems/index.md) · chapter
 

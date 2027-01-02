@@ -28,7 +28,7 @@ The linear least-squares problem seeks \(x\) minimizing \(\|Ax-b\|_2\). If \(A\)
 The residual \(r=b-A\widehat x\) of a least-squares solution is orthogonal to the column space of \(A\). Thus least squares computes the orthogonal projection of \(b\) onto \(\operatorname{col}(A)\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-orthogonal-projection}
 For a minimizer vary \(\widehat x\) in direction \(v\). The derivative of squared residual at zero is \(-2v^\top A^\top r\). Vanishing for all directions gives \(A^\top r=0\). Conversely for any perturbation the squared residual becomes \(\|r\|^2+\|Av\|^2\) by orthogonality. Thus the fitted vector is exactly the projection.
 \end{proof}
 
@@ -38,7 +38,7 @@ For a minimizer vary \(\widehat x\) in direction \(v\). The derivative of square
 Solving least squares through \(A^\top A\) squares the condition number: \(\kappa(A^\top A)=\kappa(A)^2\). QR or SVD methods are therefore preferred when numerical accuracy matters.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-normal-equations-warning}
 For full column rank, the eigenvalues of \(A^\top A\) are the squared singular values of \(A\). The spectral condition number is the largest divided by the smallest, hence \((\sigma_1/\sigma_n)^2\). For rank deficiency the Gram matrix is singular. QR avoids explicitly replacing the singular values by their squares since \(\|Rx\|=\|Ax\|\) for an orthonormal reduced factor.
 \end{proof}
 
@@ -77,7 +77,7 @@ r=b-A\widehat x=(I-QQ^\top)b.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Orthogonal invariance gives
 \[
 \|Ax-b\|_2^2

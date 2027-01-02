@@ -36,7 +36,7 @@ A=U\Sigma V^*,
 where \(U\) and \(V\) are unitary or orthogonal, and \(\Sigma\) is diagonal rectangular with entries \(\sigma_1\ge\cdots\ge\sigma_r\gt0\) followed by zeros.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Apply the spectral theorem to \(A^*A\), obtaining an orthonormal eigenbasis \(v_i\) with eigenvalues \(\sigma_i^2\). For \(\sigma_i\gt0\), set \(u_i=Av_i/\sigma_i\). These \(u_i\)'s are orthonormal because \(\langle Av_i,Av_j\rangle=\langle v_i,A^*Av_j\rangle=\sigma_j^2\delta_{ij}\). Extend the \(u_i\)'s to an orthonormal basis of \(F^m\). The matrix of \(A\) in these bases is \(\Sigma\).
 \end{proof}
 
@@ -49,7 +49,7 @@ The map \(A\) sends the closed unit ball in \(F^n\) to a possibly degenerate sol
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-geometric-meaning}
 Write \(x=\sum_i c_iv_i\) in a full right singular basis. The constraint becomes \(\sum |c_i|^2\le1\) and the image is \(\sum_i\sigma_i c_i u_i\). Thus nonzero semiaxes have the claimed lengths. On the sphere the squared norm is at most \(\sigma_1^2\sum |c_i|^2=\sigma_1^2\), with equality at \(v_1\). If the kernel is nontrivial a kernel component can absorb unused length, so even sphere inputs may fill the solid image.
 \end{proof}
 
@@ -82,7 +82,7 @@ The rank of \(A\) is the number of positive singular values. The kernel is spann
 \sigma_i=0\), and the range is spanned by left singular vectors with \(\sigma_i\gt0\).
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-rank-kernel-and-range}
 Expand a vector in the complete right singular basis. Orthogonality of the left vectors implies its image is zero exactly when all coefficients corresponding to positive singular values vanish. Every such positive left direction lies in the range because \(Av_i/\sigma_i=u_i\). These vectors span the image and are independent, giving its dimension.
 \end{proof}
 
@@ -106,8 +106,10 @@ A_k=\sum_{i=1}^k\sigma_i u_iv_i^*
 is a best approximation of rank at most \(k\) to \(A\) in spectral norm and Frobenius norm. Moreover, \(\|A-A_k\|_2=\sigma_{k+1}\) and \(\|A-A_k\|_F^2=\sum_{i>k}\sigma_i^2\).
 \end{theorem}
 
-\begin{proof}
-The residual has just the omitted singular values, giving both displayed errors. For any matrix \(B\) of rank at most \(k\), its kernel meets the span of the first \(k+1\) right vectors in a unit vector \(x\) by dimension counting. Thus \(\|(A-B)x\|=\|Ax\|\ge\sigma_{k+1}\). For the Frobenius bound project onto the range of \(B\) with \(P\). Orthogonal decomposition gives \(\|A-B\|_F^2\ge\|(I-P)A\|_F^2=\sum_i\sigma_i^2(1-\|Pu_i\|^2)\). Each weight \(\|Pu_i\|^2\) lies in \([0,1]\) and their sum is at most \(k\) by the trace of \(P\). Moving weight to larger squared singular values can only increase captured energy, so at most the first \(k\) terms can be removed. When \(k\) reaches the rank the error is zero, with omitted singular values understood as zero.
+\begin{proof}\label{proof-of-theorem-best-low-rank-approximation}
+The residual has just the omitted singular values, giving both displayed errors. For any matrix \(B\) of rank at most \(k\), its kernel meets the span of the first \(k+1\) right vectors in a unit vector \(x\) by dimension counting. Thus \(\|(A-B)x\|=\|Ax\|\ge\sigma_{k+1}\). For the Frobenius bound project onto the range of \(B\) with \(P\).
+
+Orthogonal decomposition gives \(\|A-B\|_F^2\ge\|(I-P)A\|_F^2=\sum_i\sigma_i^2(1-\|Pu_i\|^2)\). Each weight \(\|Pu_i\|^2\) lies in \([0,1]\) and their sum is at most \(k\) by the trace of \(P\). Moving weight to larger squared singular values can only increase captured energy, so at most the first \(k\) terms can be removed. When \(k\) reaches the rank the error is zero, with omitted singular values understood as zero.
 \end{proof}
 
 \begin{remark}\label{remark-best-low-rank-approximation}
@@ -129,7 +131,7 @@ where \(U,V\) are unitary and \(\Sigma\) is rectangular diagonal with
 eigenvalues of \(A^*A\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The spectral theorem gives an
 orthonormal eigenbasis \(v_i\) of the positive semidefinite matrix \(A^*A\),
 with eigenvalues \(\sigma_i^2\). For \(\sigma_i>0\), set
@@ -173,7 +175,7 @@ then among matrices \(B\) of rank at most \(k\),
 with equality for \(B=A_k\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Since
 \(\dim\operatorname{span}(v_1,\ldots,v_{k+1})=k+1\), a rank-\(k\) map \(B\)
 annihilates some unit vector \(x\) in this span. Therefore

@@ -62,7 +62,7 @@ Then
 \]
 \end{example}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The likelihood kernel for \(\alpha_k\) is
 \[
 \alpha_k^{D_k}e^{-\alpha_kE_k(\beta)}.
@@ -87,7 +87,7 @@ for measurable time sets \(B\), where \(\alpha\) is a finite base measure on bou
 On a compact time interval with finite base measure \(\alpha\) and rate \(c>0\), a gamma random measure is almost surely purely atomic. Its cumulative hazard is nondecreasing and \(E\Lambda(B)=\alpha(B)/c\). If every nonempty open subinterval has positive base mass, every finite nonnegative measure is in the weak support.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Construct the measure from Poisson points \((t_i,z_i)\) with intensity \(\alpha(\mathrm dt)e^{-cz}\,\mathrm dz/z\) for \(z>0\). Set \(\Lambda=\sum_i z_i\delta_{t_i}\). The intensity integral of the jump sizes on \(B\) equals \(\alpha(B)\int_0^\infty e^{-cz}\,\mathrm dz=\alpha(B)/c\). The Poisson expectation formula therefore gives finite total mass almost surely. Disjoint sets give independent sums. For \(u\ge0\) the Poisson Laplace functional gives
 \[
 -\log E e^{-u\Lambda(B)}
@@ -116,7 +116,7 @@ Let \(L_\theta\) be the likelihood ratio for the observed sample relative to the
 Then \(\Pi(A_n\mid O^{(n)})\to0\) in sampling probability.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Write \(D_n\) for the event that the denominator reaches the stated lower bound. Split posterior mass into a part multiplied by the test and the remainder. On the bad event use the bound one. On the good event divide the remaining numerator by the denominator bound. Taking expectations gives
 \[
 E_0\Pi(A_n\mid O^{(n)})\le P_0(D_n^c)+E_0\phi_n+
@@ -140,7 +140,7 @@ Let \(h=\sqrt n(\beta-\beta_0)\), with fixed dimension and \(\widetilde I\succ0\
 Assume posterior mass outside these balls tends to zero in probability and \(\widetilde\Delta_n\Rightarrow N(0,\widetilde I)\). Put \(\widehat\beta=\beta_0+\widetilde I^{-1}\widetilde\Delta_n/\sqrt n\). Then the posterior of \(\sqrt n(\beta-\widehat\beta)\) converges in total variation in probability to \(N(0,\widetilde I^{-1})\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The Gaussian with mean \(\widetilde I^{-1}\widetilde\Delta_n\) and covariance \(\widetilde I^{-1}\) has tight random center. Its conditional second moment is \(O_P(1)\), so Markov bounds the outside probability by \(O_P(1)/M_n^2\). On the ball, completing the square shows that the ratio of the restricted normalized densities lies between \(e^{-2\eta_n}\) and \(e^{2\eta_n}\) for the displayed supremum \(\eta_n\). One factor comes from the kernel and one from normalization. Integrating and adding both outside probabilities proves convergence. Subtract the Gaussian center to conclude.
 \end{proof}
 
@@ -175,7 +175,7 @@ converges to a centered normal law with variance
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 The map
 \[
 (\beta,\Lambda)\mapsto
@@ -202,7 +202,7 @@ with a dimension prior satisfying approximately
 Let \(\varepsilon_n=\sqrt{s_0\log p/n}\) with \(s_0\log p\to\infty\) and \(s_0\log p=o(n)\). Assume the observed-data contraction theorem above applies and, on its sieve, \(d(\theta,\theta_0)\ge c\|\beta-\beta_0\|_2\) for a fixed \(c>0\). Then posterior mass outside the coefficient ball of radius \(M\varepsilon_n/c\) tends to zero in probability.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-sparse-contraction-template}
 On the sieve the target event implies \(d>M\varepsilon_n\). Off the sieve the same denominator calculation with no test bounds expected posterior mass by \(P_0(D_n^c)+e^{-r_n}\). Add the two bounds. A baseline rate needs a corresponding lower bound for the baseline distance.
 \end{proof}
 \begin{remark}[BvM boundary]\label{remark-bvm-boundary}

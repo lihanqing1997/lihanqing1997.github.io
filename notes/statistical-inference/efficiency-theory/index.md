@@ -174,7 +174,9 @@ E_0\inf_{a\in\mathbb R^k}\sum_j w_j L_{nj}\ell(a-d_{nj}).
 \]
 Indeed the actual action \(U_n\) is one candidate. The infimum can be taken over rational vectors by continuity. To avoid assuming uniform continuity on an unbounded action space, work first with a Lipschitz minorant.
 
-For integer \(m>0\) put \(\ell_m(x)=\inf_y\{\ell(y)+m\|x-y\|\}\). This is nonnegative, bounded and \(m\)-Lipschitz by the triangle inequality. It increases pointwise to \(\ell\) because approximate minimizers must approach \(x\). With this smaller loss the infimum changes by at most \(m\max_j\|d_{nj}-Dh_j\|\sum_j w_j L_{nj}\) on replacing \(d_{nj}\) by \(Dh_j\). Its expectation vanishes. The remaining infimum is Lipschitz in the likelihood ratios with weights \(w_j\|\ell\|_\infty\). Joint LAN convergence and the uniform integrability proved above give the finite-prior Bayes risk in the experiment \(Y\sim N(Ih,I)\). The pointwise infimum gives the Bayes risk by selecting the first rational action within an arbitrarily small tolerance.
+For integer \(m>0\) put \(\ell_m(x)=\inf_y\{\ell(y)+m\|x-y\|\}\). This is nonnegative, bounded and \(m\)-Lipschitz by the triangle inequality. It increases pointwise to \(\ell\) because approximate minimizers must approach \(x\). With this smaller loss the infimum changes by at most \(m\max_j\|d_{nj}-Dh_j\|\sum_j w_j L_{nj}\) on replacing \(d_{nj}\) by \(Dh_j\).
+
+Its expectation vanishes. The remaining infimum is Lipschitz in the likelihood ratios with weights \(w_j\|\ell\|_\infty\). Joint LAN convergence and the uniform integrability proved above give the finite-prior Bayes risk in the experiment \(Y\sim N(Ih,I)\). The pointwise infimum gives the Bayes risk by selecting the first rational action within an arbitrarily small tolerance.
 
 **Approximate a diffuse prior.** In the Gaussian experiment take \(h\sim N(0,b^2 I_d)\), with \(I_d\) the identity. First truncate this prior to a large ball, changing every averaged risk by at most the loss bound times the discarded mass. Round the truncated parameter to a finite mesh of radius \(\delta\) inside the ball. Uniformly over decision rules the change is bounded by
 \[
@@ -183,7 +185,9 @@ m\|D\|\delta+\|\ell\|_\infty\sup_{\|h-h'\|\le\delta}
 \]
 The last term vanishes by translation continuity of the Gaussian density in \(L^1\). The bound survives infimization. Thus after letting \(c\) grow the lower bound holds for this Gaussian prior at every fixed \(b,m\).
 
-**Evaluate a lower bound on its risk.** Completing the square yields posterior covariance \(V_b=(I+b^{-2}I_d)^{-1}\). For a centered posterior residual \(G_b\sim N(0,DV_bD^\top)\) the Bayes risk is \(\inf_a E\ell_m(a-G_b)\). To remove the minorant, use a uniform comparison over translations. For any threshold \(t\), if \(\ell_m(x)<t\), then \(x\) lies within \(t/m\) of the convex symmetric set \(\{\ell\le t\}\). Anderson's inequality (T. W. Anderson, 1955, *The Integral of a Symmetric Unimodal Function over a Symmetric Convex Set and Some Probability Inequalities*, Theorem 1, applied to a centered Gaussian density) applies to its closed \(t/m\) enlargement, including for singular Gaussians by adding vanishing isotropic noise and using outer enlargements. Consequently
+**Evaluate a lower bound on its risk.** Completing the square yields posterior covariance \(V_b=(I+b^{-2}I_d)^{-1}\). For a centered posterior residual \(G_b\sim N(0,DV_bD^\top)\) the Bayes risk is \(\inf_a E\ell_m(a-G_b)\). To remove the minorant, use a uniform comparison over translations. For any threshold \(t\), if \(\ell_m(x)<t\), then \(x\) lies within \(t/m\) of the convex symmetric set \(\{\ell\le t\}\).
+
+Anderson's inequality (T. W. Anderson, 1955, *The Integral of a Symmetric Unimodal Function over a Symmetric Convex Set and Some Probability Inequalities*, Theorem 1, applied to a centered Gaussian density) applies to its closed \(t/m\) enlargement, including for singular Gaussians by adding vanishing isotropic noise and using outer enlargements. Consequently
 \[
 P(\ell_m(a-G_b)<t)\le P\!\left(G_b\in\{\ell\le t\}+\overline B(0,t/m)\right).
 \]

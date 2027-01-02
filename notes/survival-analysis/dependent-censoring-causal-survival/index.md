@@ -239,7 +239,9 @@ then
 \end{theorem}
 
 \begin{proof}
-Write \(\phi(O;\psi,\eta)=m(O;\eta)-\psi\) and let \(D_k=m(\cdot;\widehat\eta_{-k})-m(\cdot;\eta_0)\). Solving the equation and subtracting the true influence average leaves a sum weighted by fold proportions of \(P D_k+(\mathbb P_k-P)D_k\). The assumed product bound makes each first term \(o_P(n^{-1/2})\). Conditional on that fold's training sample the second is centered with variance at most \(P D_k^2/n_k\). Conditional Chebyshev, truncating its probability bound at one, shows it is \(o_P(n^{-1/2})\) since fold proportions stay positive. Sum over the fixed number of folds. This argument conditions separately for each fold, without assuming the training sets independent.
+Write \(\phi(O;\psi,\eta)=m(O;\eta)-\psi\) and let \(D_k=m(\cdot;\widehat\eta_{-k})-m(\cdot;\eta_0)\). Solving the equation and subtracting the true influence average leaves a sum weighted by fold proportions of \(P D_k+(\mathbb P_k-P)D_k\). The assumed product bound makes each first term \(o_P(n^{-1/2})\).
+
+Conditional on that fold's training sample the second is centered with variance at most \(P D_k^2/n_k\). Conditional Chebyshev, truncating its probability bound at one, shows it is \(o_P(n^{-1/2})\) since fold proportions stay positive. Sum over the fixed number of folds. This argument conditions separately for each fold, without assuming the training sets independent.
 \end{proof}
 
 ### Hazard ratios and causal interpretation

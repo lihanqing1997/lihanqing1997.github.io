@@ -81,7 +81,7 @@ A continuous bijection that is open or closed is a homeomorphism.
 \end{proposition}
 
 \begin{proof}
-Let \(f:X\to Y\) be a continuous bijection. To show \(f^{-1}\) is continuous, it is enough to show inverse images of open sets under \(f^{-1}\) are open; these inverse images are exactly sets of the form \(f(U)\) with \(U\) open in \(X\). Thus an open bijection is a homeomorphism. If \(f\) is closed, apply the same argument to closed sets.
+Let \(f:X\to Y\) be a continuous bijection. To show \(f^{-1}\) is continuous, it is enough to show inverse images of open sets under \(f^{-1}\) are open; these inverse images are exactly sets of the form \(f(U)\) with \(U\) open in \(X\). Thus openness of this continuous bijection makes its inverse continuous and gives a homeomorphism. If \(f\) is closed, apply the same argument to closed sets.
 \end{proof}
 
 \begin{remark}\label{remark-open-and-closed-maps}
@@ -98,7 +98,7 @@ The identity from the discrete line to the usual line is continuous because all 
 
 \begin{exercises}
 \begin{exercise}\label{exercise-application}
-Is its inverse continuous?
+Is the inverse of the identity map from the discrete line to the usual line continuous?
 
 \begin{hint}
 Test a singleton.
@@ -106,6 +106,17 @@ Test a singleton.
 
 \begin{solution}
 The inverse image of an open discrete singleton is a singleton in the usual line, which is not open.
+\end{solution}
+\end{exercise}
+\begin{exercise}\label{exercise-open-bijection}
+Assume only that \(f:X\to Y\) is an open bijection. Which of \(f\) and \(f^{-1}\) must be continuous? Give a counterexample for the other direction.
+
+\begin{hint}
+Test \(f^{-1}\) on an open set in \(X\), then reverse the roles of the two topologies in the preceding problem.
+\end{hint}
+
+\begin{solution}
+For each open \(U\subset X\), its inverse image under \(f^{-1}\) is \(f(U)\), open in \(Y\). Thus \(f^{-1}\) is continuous. Take \(f\) to be the identity from the usual real line to the discrete real line. It is open because every subset of the target is open. Yet the inverse image under \(f\) of the open singleton \(\{0\}\) is a singleton, which is not open in the usual topology.
 \end{solution}
 \end{exercise}
 \end{exercises}

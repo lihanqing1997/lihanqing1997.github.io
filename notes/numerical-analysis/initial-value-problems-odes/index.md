@@ -34,7 +34,7 @@ Forward Euler uses \(y_{n+1}=y_n+h f(t_n,y_n)\). Backward Euler uses \(y_{n+1}=y
 The local truncation error measures the error made in one step starting from the exact solution. The global error accumulates these local errors through the stability behavior of the method.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-local-and-global-error}
 For a step map \(\Phi_h\) with Lipschitz bound \(1+Lh\), add and subtract the same step started from the exact value. The error obeys \(e_{j+1}\le(1+Lh)e_j+\tau_j\) where \(\tau_j\) is the local error norm. Iteration gives \(e_n\le e^{Lnh}(e_0+\sum_{j<n}\tau_j)\). Over a fixed time interval local bounds \(Ch^{p+1}\) thus contribute at most a constant times \(h^p\) globally.
 \end{proof}
 
@@ -44,7 +44,7 @@ For a step map \(\Phi_h\) with Lipschitz bound \(1+Lh\), add and subtract the sa
 Runge-Kutta methods approximate the integral form \(y(t+h)=y(t)+\int_t^{t+h} f(s,y(s))\,\mathrm{d}s\) by several staged slope evaluations. Order conditions determine which Taylor terms are matched.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-runge-kutta-methods}
 For stages with row sums \(c_i=\sum_j a_{ij}\), smoothness gives \(k_i=f+hc_i(f_t+f_y f)+O(h^2)\) by substituting \(k_j=f+O(h)\) in each stage equation. The update is \(y+h\sum b_i k_i\). Compare to \(y+hf+h^2(f_t+f_y f)/2+O(h^3)\). Matching yields \(\sum b_i=1\) and \(\sum b_i c_i=1/2\) for order two. These conditions are necessary by considering constant and time-linear right sides. They illustrate how staged slope evaluations match the integral expansion.
 \end{proof}
 
@@ -89,7 +89,7 @@ satisfies on \(0\le t_n-t_0\le T\)
 when \(\|y''\|\le M\), with the \(L=0\) limit understood.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Taylor's theorem and subtraction
 give
 \[

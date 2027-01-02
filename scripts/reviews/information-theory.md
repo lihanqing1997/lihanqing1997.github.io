@@ -202,7 +202,7 @@ Main sections 14 · Labeled worked examples 1 · Exercises 1.
 - [proof L201](../../notes/information-theory/entropy-rates-stochastic-processes/index.md#L201)
 - [theorem L211](../../notes/information-theory/entropy-rates-stochastic-processes/index.md#L211)
 - [proof L221](../../notes/information-theory/entropy-rates-stochastic-processes/index.md#L221) — scope
-- [solution L244](../../notes/information-theory/entropy-rates-stochastic-processes/index.md#L244) — compact
+- [solution L246](../../notes/information-theory/entropy-rates-stochastic-processes/index.md#L246) — compact
 
 ## [method-of-types](../../notes/information-theory/method-of-types/index.md) · chapter
 
@@ -232,18 +232,18 @@ Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L21](../../notes/information-theory/sanov-theorem-information-projections/index.md#L21)
 - [proof L29](../../notes/information-theory/sanov-theorem-information-projections/index.md#L29)
-- [proof L45](../../notes/information-theory/sanov-theorem-information-projections/index.md#L45)
-- [theorem L59](../../notes/information-theory/sanov-theorem-information-projections/index.md#L59)
-- [proof L73](../../notes/information-theory/sanov-theorem-information-projections/index.md#L73)
-- [corollary L87](../../notes/information-theory/sanov-theorem-information-projections/index.md#L87)
-- [proof L98](../../notes/information-theory/sanov-theorem-information-projections/index.md#L98) — compact
-- [theorem L116](../../notes/information-theory/sanov-theorem-information-projections/index.md#L116)
-- [proof L127](../../notes/information-theory/sanov-theorem-information-projections/index.md#L127)
-- [theorem L140](../../notes/information-theory/sanov-theorem-information-projections/index.md#L140)
-- [proof L150](../../notes/information-theory/sanov-theorem-information-projections/index.md#L150)
-- [proposition L172](../../notes/information-theory/sanov-theorem-information-projections/index.md#L172)
-- [proof L176](../../notes/information-theory/sanov-theorem-information-projections/index.md#L176)
-- [solution L198](../../notes/information-theory/sanov-theorem-information-projections/index.md#L198) — compact
+- [proof L47](../../notes/information-theory/sanov-theorem-information-projections/index.md#L47)
+- [theorem L61](../../notes/information-theory/sanov-theorem-information-projections/index.md#L61)
+- [proof L75](../../notes/information-theory/sanov-theorem-information-projections/index.md#L75)
+- [corollary L89](../../notes/information-theory/sanov-theorem-information-projections/index.md#L89)
+- [proof L100](../../notes/information-theory/sanov-theorem-information-projections/index.md#L100) — compact
+- [theorem L118](../../notes/information-theory/sanov-theorem-information-projections/index.md#L118)
+- [proof L129](../../notes/information-theory/sanov-theorem-information-projections/index.md#L129)
+- [theorem L142](../../notes/information-theory/sanov-theorem-information-projections/index.md#L142)
+- [proof L152](../../notes/information-theory/sanov-theorem-information-projections/index.md#L152)
+- [proposition L174](../../notes/information-theory/sanov-theorem-information-projections/index.md#L174)
+- [proof L178](../../notes/information-theory/sanov-theorem-information-projections/index.md#L178)
+- [solution L200](../../notes/information-theory/sanov-theorem-information-projections/index.md#L200) — compact
 
 ## [information-spectrum](../../notes/information-theory/information-spectrum/index.md) · chapter
 
@@ -279,11 +279,11 @@ Main sections 12 · Labeled worked examples 1 · Exercises 1.
 - [proof L133](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L133)
 - [theorem L147](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L147)
 - [proof L151](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L151)
-- [corollary L157](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L157)
-- [proof L162](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L162)
-- [proposition L168](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L168)
-- [proof L176](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L176)
-- [solution L198](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L198) — compact
+- [corollary L159](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L159)
+- [proof L164](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L164)
+- [proposition L170](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L170)
+- [proof L178](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L178)
+- [solution L200](../../notes/information-theory/prefix-codes-kraft-mcmillan/index.md#L200) — compact
 
 ## [lossless-source-coding-theorem](../../notes/information-theory/lossless-source-coding-theorem/index.md) · chapter
 
@@ -304,7 +304,7 @@ Main sections 12 · Labeled worked examples 1 · Exercises 1.
 - [proof L121](../../notes/information-theory/lossless-source-coding-theorem/index.md#L121)
 - [theorem L129](../../notes/information-theory/lossless-source-coding-theorem/index.md#L129)
 - [proof L141](../../notes/information-theory/lossless-source-coding-theorem/index.md#L141)
-- [solution L171](../../notes/information-theory/lossless-source-coding-theorem/index.md#L171) — compact
+- [solution L173](../../notes/information-theory/lossless-source-coding-theorem/index.md#L173) — compact
 
 ## [redundancy-mismatched-coding](../../notes/information-theory/redundancy-mismatched-coding/index.md) · chapter
 
@@ -320,7 +320,7 @@ Main sections 12 · Labeled worked examples 1 · Exercises 1.
 - [proof L123](../../notes/information-theory/redundancy-mismatched-coding/index.md#L123) — compact
 - [theorem L146](../../notes/information-theory/redundancy-mismatched-coding/index.md#L146)
 - [proof L155](../../notes/information-theory/redundancy-mismatched-coding/index.md#L155)
-- [solution L179](../../notes/information-theory/redundancy-mismatched-coding/index.md#L179) — compact
+- [solution L181](../../notes/information-theory/redundancy-mismatched-coding/index.md#L181) — compact
 
 ## [universal-source-coding-minimax-redundancy](../../notes/information-theory/universal-source-coding-minimax-redundancy/index.md) · chapter
 
@@ -338,9 +338,9 @@ Main sections 13 · Labeled worked examples 1 · Exercises 1.
 - [proof L148](../../notes/information-theory/universal-source-coding-minimax-redundancy/index.md#L148)
 - [theorem L160](../../notes/information-theory/universal-source-coding-minimax-redundancy/index.md#L160)
 - [proof L168](../../notes/information-theory/universal-source-coding-minimax-redundancy/index.md#L168)
-- [theorem L180](../../notes/information-theory/universal-source-coding-minimax-redundancy/index.md#L180)
-- [proof L188](../../notes/information-theory/universal-source-coding-minimax-redundancy/index.md#L188)
-- [solution L216](../../notes/information-theory/universal-source-coding-minimax-redundancy/index.md#L216) — compact
+- [theorem L182](../../notes/information-theory/universal-source-coding-minimax-redundancy/index.md#L182)
+- [proof L190](../../notes/information-theory/universal-source-coding-minimax-redundancy/index.md#L190)
+- [solution L220](../../notes/information-theory/universal-source-coding-minimax-redundancy/index.md#L220) — compact
 
 ## [kolmogorov-complexity-algorithmic-information](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md) · chapter
 
@@ -360,11 +360,11 @@ Main sections 13 · Labeled worked examples 1 · Exercises 1.
 - [proof L117](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L117) — shortcut (“immediately”)
 - [theorem L136](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L136)
 - [proof L142](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L142)
-- [theorem L150](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L150)
-- [proof L159](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L159)
-- [theorem L165](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L165)
-- [proof L173](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L173)
-- [solution L201](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L201) — compact
+- [theorem L152](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L152)
+- [proof L161](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L161)
+- [theorem L167](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L167)
+- [proof L175](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L175)
+- [solution L205](../../notes/information-theory/kolmogorov-complexity-algorithmic-information/index.md#L205) — compact
 
 ## [channels-stochastic-kernels-capacity](../../notes/information-theory/channels-stochastic-kernels-capacity/index.md) · chapter
 
@@ -404,11 +404,11 @@ Main sections 12 · Labeled worked examples 1 · Exercises 1.
 - [proof L97](../../notes/information-theory/channel-coding-achievability/index.md#L97) — compact
 - [theorem L110](../../notes/information-theory/channel-coding-achievability/index.md#L110)
 - [proof L129](../../notes/information-theory/channel-coding-achievability/index.md#L129) — shortcut (“trivial”)
-- [corollary L135](../../notes/information-theory/channel-coding-achievability/index.md#L135)
-- [proof L143](../../notes/information-theory/channel-coding-achievability/index.md#L143)
-- [theorem L149](../../notes/information-theory/channel-coding-achievability/index.md#L149)
-- [proof L160](../../notes/information-theory/channel-coding-achievability/index.md#L160) — scope
-- [solution L182](../../notes/information-theory/channel-coding-achievability/index.md#L182) — compact
+- [corollary L137](../../notes/information-theory/channel-coding-achievability/index.md#L137)
+- [proof L145](../../notes/information-theory/channel-coding-achievability/index.md#L145)
+- [theorem L151](../../notes/information-theory/channel-coding-achievability/index.md#L151)
+- [proof L162](../../notes/information-theory/channel-coding-achievability/index.md#L162) — scope
+- [solution L184](../../notes/information-theory/channel-coding-achievability/index.md#L184) — compact
 
 ## [channel-coding-converse](../../notes/information-theory/channel-coding-converse/index.md) · chapter
 
@@ -443,15 +443,15 @@ Main sections 13 · Labeled worked examples 1 · Exercises 1.
 - [proof L47](../../notes/information-theory/strong-converses-error-exponents/index.md#L47)
 - [theorem L55](../../notes/information-theory/strong-converses-error-exponents/index.md#L55)
 - [proof L64](../../notes/information-theory/strong-converses-error-exponents/index.md#L64)
-- [theorem L83](../../notes/information-theory/strong-converses-error-exponents/index.md#L83)
-- [proof L92](../../notes/information-theory/strong-converses-error-exponents/index.md#L92)
-- [theorem L100](../../notes/information-theory/strong-converses-error-exponents/index.md#L100)
-- [proof L119](../../notes/information-theory/strong-converses-error-exponents/index.md#L119)
-- [theorem L125](../../notes/information-theory/strong-converses-error-exponents/index.md#L125)
-- [proof L136](../../notes/information-theory/strong-converses-error-exponents/index.md#L136)
-- [theorem L158](../../notes/information-theory/strong-converses-error-exponents/index.md#L158)
-- [proof L169](../../notes/information-theory/strong-converses-error-exponents/index.md#L169) — scope
-- [solution L203](../../notes/information-theory/strong-converses-error-exponents/index.md#L203) — compact
+- [theorem L85](../../notes/information-theory/strong-converses-error-exponents/index.md#L85)
+- [proof L94](../../notes/information-theory/strong-converses-error-exponents/index.md#L94)
+- [theorem L102](../../notes/information-theory/strong-converses-error-exponents/index.md#L102)
+- [proof L121](../../notes/information-theory/strong-converses-error-exponents/index.md#L121)
+- [theorem L129](../../notes/information-theory/strong-converses-error-exponents/index.md#L129)
+- [proof L140](../../notes/information-theory/strong-converses-error-exponents/index.md#L140)
+- [theorem L162](../../notes/information-theory/strong-converses-error-exponents/index.md#L162)
+- [proof L173](../../notes/information-theory/strong-converses-error-exponents/index.md#L173) — scope
+- [solution L207](../../notes/information-theory/strong-converses-error-exponents/index.md#L207) — compact
 
 ## [continuous-alphabets-differential-entropy](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md) · chapter
 
@@ -529,16 +529,16 @@ Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L30](../../notes/information-theory/rate-distortion-theorem/index.md#L30)
 - [proof L36](../../notes/information-theory/rate-distortion-theorem/index.md#L36) — shortcut (“immediately”)
-- [proof L42](../../notes/information-theory/rate-distortion-theorem/index.md#L42)
-- [theorem L62](../../notes/information-theory/rate-distortion-theorem/index.md#L62)
-- [proof L70](../../notes/information-theory/rate-distortion-theorem/index.md#L70)
-- [theorem L85](../../notes/information-theory/rate-distortion-theorem/index.md#L85)
-- [proof L92](../../notes/information-theory/rate-distortion-theorem/index.md#L92)
-- [theorem L117](../../notes/information-theory/rate-distortion-theorem/index.md#L117)
-- [proof L130](../../notes/information-theory/rate-distortion-theorem/index.md#L130)
-- [theorem L149](../../notes/information-theory/rate-distortion-theorem/index.md#L149)
-- [proof L163](../../notes/information-theory/rate-distortion-theorem/index.md#L163) — scope
-- [solution L189](../../notes/information-theory/rate-distortion-theorem/index.md#L189) — compact
+- [proof L44](../../notes/information-theory/rate-distortion-theorem/index.md#L44)
+- [theorem L64](../../notes/information-theory/rate-distortion-theorem/index.md#L64)
+- [proof L72](../../notes/information-theory/rate-distortion-theorem/index.md#L72)
+- [theorem L87](../../notes/information-theory/rate-distortion-theorem/index.md#L87)
+- [proof L94](../../notes/information-theory/rate-distortion-theorem/index.md#L94)
+- [theorem L119](../../notes/information-theory/rate-distortion-theorem/index.md#L119)
+- [proof L132](../../notes/information-theory/rate-distortion-theorem/index.md#L132)
+- [theorem L153](../../notes/information-theory/rate-distortion-theorem/index.md#L153)
+- [proof L167](../../notes/information-theory/rate-distortion-theorem/index.md#L167) — scope
+- [solution L193](../../notes/information-theory/rate-distortion-theorem/index.md#L193) — compact
 
 ## [variational-characterization-rate-distortion](../../notes/information-theory/variational-characterization-rate-distortion/index.md) · chapter
 
@@ -594,13 +594,13 @@ Main sections 14 · Labeled worked examples 1 · Exercises 1.
 - [proposition L89](../../notes/information-theory/entropy-power-inequality/index.md#L89)
 - [proof L99](../../notes/information-theory/entropy-power-inequality/index.md#L99)
 - [proof L105](../../notes/information-theory/entropy-power-inequality/index.md#L105)
-- [theorem L115](../../notes/information-theory/entropy-power-inequality/index.md#L115)
-- [proof L123](../../notes/information-theory/entropy-power-inequality/index.md#L123)
-- [theorem L142](../../notes/information-theory/entropy-power-inequality/index.md#L142)
-- [proof L151](../../notes/information-theory/entropy-power-inequality/index.md#L151)
-- [proposition L163](../../notes/information-theory/entropy-power-inequality/index.md#L163)
-- [proof L168](../../notes/information-theory/entropy-power-inequality/index.md#L168)
-- [solution L199](../../notes/information-theory/entropy-power-inequality/index.md#L199) — compact
+- [theorem L117](../../notes/information-theory/entropy-power-inequality/index.md#L117)
+- [proof L125](../../notes/information-theory/entropy-power-inequality/index.md#L125)
+- [theorem L144](../../notes/information-theory/entropy-power-inequality/index.md#L144)
+- [proof L153](../../notes/information-theory/entropy-power-inequality/index.md#L153)
+- [proposition L165](../../notes/information-theory/entropy-power-inequality/index.md#L165)
+- [proof L170](../../notes/information-theory/entropy-power-inequality/index.md#L170)
+- [solution L201](../../notes/information-theory/entropy-power-inequality/index.md#L201) — compact
 
 ## [entropy-fisher-information](../../notes/information-theory/entropy-fisher-information/index.md) · chapter
 
@@ -610,23 +610,23 @@ Main sections 14 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L30](../../notes/information-theory/entropy-fisher-information/index.md#L30)
 - [proof L37](../../notes/information-theory/entropy-fisher-information/index.md#L37)
-- [corollary L43](../../notes/information-theory/entropy-fisher-information/index.md#L43)
-- [proof L51](../../notes/information-theory/entropy-fisher-information/index.md#L51)
-- [proposition L77](../../notes/information-theory/entropy-fisher-information/index.md#L77)
-- [proof L84](../../notes/information-theory/entropy-fisher-information/index.md#L84) — compact
-- [theorem L95](../../notes/information-theory/entropy-fisher-information/index.md#L95)
-- [proof L105](../../notes/information-theory/entropy-fisher-information/index.md#L105)
-- [corollary L122](../../notes/information-theory/entropy-fisher-information/index.md#L122)
-- [proof L126](../../notes/information-theory/entropy-fisher-information/index.md#L126)
-- [theorem L134](../../notes/information-theory/entropy-fisher-information/index.md#L134)
-- [proof L142](../../notes/information-theory/entropy-fisher-information/index.md#L142)
-- [theorem L150](../../notes/information-theory/entropy-fisher-information/index.md#L150)
-- [proof L159](../../notes/information-theory/entropy-fisher-information/index.md#L159)
-- [theorem L186](../../notes/information-theory/entropy-fisher-information/index.md#L186)
-- [proof L201](../../notes/information-theory/entropy-fisher-information/index.md#L201)
-- [corollary L207](../../notes/information-theory/entropy-fisher-information/index.md#L207)
-- [proof L215](../../notes/information-theory/entropy-fisher-information/index.md#L215)
-- [solution L246](../../notes/information-theory/entropy-fisher-information/index.md#L246) — compact
+- [corollary L45](../../notes/information-theory/entropy-fisher-information/index.md#L45)
+- [proof L53](../../notes/information-theory/entropy-fisher-information/index.md#L53)
+- [proposition L79](../../notes/information-theory/entropy-fisher-information/index.md#L79)
+- [proof L86](../../notes/information-theory/entropy-fisher-information/index.md#L86) — compact
+- [theorem L97](../../notes/information-theory/entropy-fisher-information/index.md#L97)
+- [proof L107](../../notes/information-theory/entropy-fisher-information/index.md#L107)
+- [corollary L124](../../notes/information-theory/entropy-fisher-information/index.md#L124)
+- [proof L128](../../notes/information-theory/entropy-fisher-information/index.md#L128)
+- [theorem L136](../../notes/information-theory/entropy-fisher-information/index.md#L136)
+- [proof L144](../../notes/information-theory/entropy-fisher-information/index.md#L144)
+- [theorem L152](../../notes/information-theory/entropy-fisher-information/index.md#L152)
+- [proof L161](../../notes/information-theory/entropy-fisher-information/index.md#L161)
+- [theorem L188](../../notes/information-theory/entropy-fisher-information/index.md#L188)
+- [proof L203](../../notes/information-theory/entropy-fisher-information/index.md#L203)
+- [corollary L209](../../notes/information-theory/entropy-fisher-information/index.md#L209)
+- [proof L217](../../notes/information-theory/entropy-fisher-information/index.md#L217)
+- [solution L250](../../notes/information-theory/entropy-fisher-information/index.md#L250) — compact
 
 ## [information-hypothesis-testing](../../notes/information-theory/information-hypothesis-testing/index.md) · chapter
 
@@ -636,19 +636,19 @@ Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L27](../../notes/information-theory/information-hypothesis-testing/index.md#L27)
 - [proof L35](../../notes/information-theory/information-hypothesis-testing/index.md#L35)
-- [theorem L41](../../notes/information-theory/information-hypothesis-testing/index.md#L41)
-- [proof L50](../../notes/information-theory/information-hypothesis-testing/index.md#L50)
-- [theorem L68](../../notes/information-theory/information-hypothesis-testing/index.md#L68)
-- [proof L74](../../notes/information-theory/information-hypothesis-testing/index.md#L74)
-- [theorem L102](../../notes/information-theory/information-hypothesis-testing/index.md#L102)
-- [proof L112](../../notes/information-theory/information-hypothesis-testing/index.md#L112)
-- [theorem L128](../../notes/information-theory/information-hypothesis-testing/index.md#L128)
-- [proof L137](../../notes/information-theory/information-hypothesis-testing/index.md#L137)
-- [theorem L153](../../notes/information-theory/information-hypothesis-testing/index.md#L153)
-- [proof L161](../../notes/information-theory/information-hypothesis-testing/index.md#L161)
-- [proposition L172](../../notes/information-theory/information-hypothesis-testing/index.md#L172)
-- [proof L183](../../notes/information-theory/information-hypothesis-testing/index.md#L183)
-- [solution L209](../../notes/information-theory/information-hypothesis-testing/index.md#L209) — compact
+- [theorem L43](../../notes/information-theory/information-hypothesis-testing/index.md#L43)
+- [proof L52](../../notes/information-theory/information-hypothesis-testing/index.md#L52)
+- [theorem L70](../../notes/information-theory/information-hypothesis-testing/index.md#L70)
+- [proof L76](../../notes/information-theory/information-hypothesis-testing/index.md#L76)
+- [theorem L104](../../notes/information-theory/information-hypothesis-testing/index.md#L104)
+- [proof L114](../../notes/information-theory/information-hypothesis-testing/index.md#L114)
+- [theorem L130](../../notes/information-theory/information-hypothesis-testing/index.md#L130)
+- [proof L139](../../notes/information-theory/information-hypothesis-testing/index.md#L139)
+- [theorem L155](../../notes/information-theory/information-hypothesis-testing/index.md#L155)
+- [proof L163](../../notes/information-theory/information-hypothesis-testing/index.md#L163)
+- [proposition L174](../../notes/information-theory/information-hypothesis-testing/index.md#L174)
+- [proof L185](../../notes/information-theory/information-hypothesis-testing/index.md#L185)
+- [solution L211](../../notes/information-theory/information-hypothesis-testing/index.md#L211) — compact
 
 ## [information-estimation-statistical-experiments](../../notes/information-theory/information-estimation-statistical-experiments/index.md) · chapter
 
@@ -664,12 +664,12 @@ Main sections 14 · Labeled worked examples 1 · Exercises 1.
 - [proof L85](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L85)
 - [theorem L109](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L109)
 - [proof L114](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L114)
-- [theorem L120](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L120)
-- [proof L135](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L135)
-- [theorem L144](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L144)
-- [proof L158](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L158)
-- [theorem L171](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L171)
-- [proof L181](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L181)
-- [proposition L202](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L202)
-- [proof L212](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L212)
-- [solution L238](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L238) — compact
+- [theorem L122](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L122)
+- [proof L137](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L137)
+- [theorem L146](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L146)
+- [proof L160](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L160)
+- [theorem L173](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L173)
+- [proof L183](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L183)
+- [proposition L204](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L204)
+- [proof L214](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L214)
+- [solution L240](../../notes/information-theory/information-estimation-statistical-experiments/index.md#L240) — compact

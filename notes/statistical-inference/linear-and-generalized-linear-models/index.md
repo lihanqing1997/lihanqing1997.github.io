@@ -49,7 +49,7 @@ X^\top e=0,\qquad
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Differentiating the least-squares criterion gives
 \[
 -2X^\top(Y-Xb)=0.
@@ -65,7 +65,7 @@ Rank \(p\) makes \(X^\top X\) invertible and yields \(\hat\beta\). Direct calcul
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The exact error identity
 \[
 \hat\beta-\beta
@@ -85,7 +85,7 @@ Among all linear unbiased estimators \(AY\) of \(\beta\), OLS has minimum covari
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Unbiasedness requires \(AX=I_p\). Write
 \[
 A=(X^\top X)^{-1}X^\top+D,
@@ -119,7 +119,7 @@ N\{\beta,\sigma^2(X^\top X)^{-1}\},
 and \(\hat\beta\) is independent of \(\operatorname{RSS}\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Both \(\hat\beta-\beta\) and \(e\) are linear transformations of a Gaussian vector. Their conditional covariance is
 \[
 \sigma^2(X^\top X)^{-1}X^\top(I-H)=0,
@@ -140,7 +140,7 @@ In the preceding Gaussian model with \(n>p\), for nonzero \(c\in\mathbb R^p\),
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-student-inference-for-a-contrast}
 Conditional on the full-rank design the contrast error divided by \(\sigma\sqrt{c^\top(X^\top X)^{-1}c}\) is standard normal. The preceding projection theorem gives an independent \(\operatorname{RSS}/\sigma^2\sim\chi^2_{n-p}\). Divide the normal by the square root of this chi-square divided by \(n-p\). This is the defining Student ratio and simplifies to the display.
 \end{proof}
 
@@ -177,7 +177,7 @@ Its mean and variance are
 \]
 \end{definition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Normalization implies
 \[
 \mathbb E\left[
@@ -228,7 +228,7 @@ W_{ii}=\frac{V(\mu_i)}{a(\phi)}.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 For one response,
 \[
 \frac{\partial\ell_i}{\partial\beta}
@@ -263,7 +263,7 @@ X^\top W^{(k)}z^{(k)}.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 Fisher scoring solves
 \[
 I(\beta^{(k)})
@@ -301,7 +301,7 @@ with \(I_0\) positive definite, a Lindeberg condition holds for score contributi
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-8}
 The score is a sum of independent centered vectors and satisfies
 \[
 n^{-1/2}U(\beta_0)\rightsquigarrow N(0,I_0).

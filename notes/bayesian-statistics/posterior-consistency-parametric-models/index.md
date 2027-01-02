@@ -138,7 +138,9 @@ then exponentially consistent tests of \(\theta_0\) against \(U^c\) exist.
 \end{proposition}
 
 \begin{proof}
-The image of the compact parameter set under a Hellinger-continuous model is compact in total variation, by Cauchy–Schwarz applied to the difference of square roots times their sum. Hellinger separation gives a positive total variation gap \(d\) since \((\sqrt p-\sqrt q)^2\le|p-q|\). For each alternative pick a set whose probability exceeds its null probability by more than \(d/2\), using its complement if needed. This gap remains above \(d/4\) within total variation \(d/4\) of the alternative. Total boundedness gives finitely many such balls centered in the alternative set. Reject if any corresponding empirical frequency exceeds its null mean by \(d/8\). Hoeffding bounds the null error by the number of balls times \(e^{-2n(d/8)^2}\), and the miss probability by the same exponential using the covering ball.
+The image of the compact parameter set under a Hellinger-continuous model is compact in total variation, by Cauchy–Schwarz applied to the difference of square roots times their sum. Hellinger separation gives a positive total variation gap \(d\) since \((\sqrt p-\sqrt q)^2\le|p-q|\). For each alternative pick a set whose probability exceeds its null probability by more than \(d/2\), using its complement if needed.
+
+This gap remains above \(d/4\) within total variation \(d/4\) of the alternative. Total boundedness gives finitely many such balls centered in the alternative set. Reject if any corresponding empirical frequency exceeds its null mean by \(d/8\). Hoeffding bounds the null error by the number of balls times \(e^{-2n(d/8)^2}\), and the miss probability by the same exponential using the covering ball.
 \end{proof}
 
 ### Bernoulli consistency directly

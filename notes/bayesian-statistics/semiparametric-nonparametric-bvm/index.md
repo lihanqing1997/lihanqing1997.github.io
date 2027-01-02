@@ -101,7 +101,9 @@ uniformly on \(A_{n,t}\). Assume the integral of the shifted likelihood on this 
 \end{theorem}
 
 \begin{proof}
-Put \(q_n=e^{\ell_n}\) relative to the prior. Rearranging the shifted likelihood expansion gives \(e^{tH_n}q_n=e^{t^2V_\psi/2+o_P(1)}q_n(\eta_{t,n})\) uniformly on the stated sets. Divide the integral by the total likelihood. Bounding the uniform error on either side and adding the negligible weighted complement gives \(E_\Pi e^{tH_n}\to e^{t^2V_\psi/2}\) in probability. To pass to laws, take any subsequence and extract almost sure convergence for all rational \(t\) near zero. Opposite nonzero rational points bound both tails by exponential Markov bounds and give uniform integrability for all interior exponential tests. Every subsequential limit therefore has the Gaussian transform on an interval by continuity. Uniqueness and the subsequence criterion give the conclusion.
+Put \(q_n=e^{\ell_n}\) relative to the prior. Rearranging the shifted likelihood expansion gives \(e^{tH_n}q_n=e^{t^2V_\psi/2+o_P(1)}q_n(\eta_{t,n})\) uniformly on the stated sets. Divide the integral by the total likelihood. Bounding the uniform error on either side and adding the negligible weighted complement gives \(E_\Pi e^{tH_n}\to e^{t^2V_\psi/2}\) in probability.
+
+To pass to laws, take any subsequence and extract almost sure convergence for all rational \(t\) near zero. Opposite nonzero rational points bound both tails by exponential Markov bounds and give uniform integrability for all interior exponential tests. Every subsequential limit therefore has the Gaussian transform on an interval by continuity. Uniqueness and the subsequence criterion give the conclusion.
 \end{proof}
 
 ### No-bias condition

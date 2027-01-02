@@ -93,7 +93,7 @@ R(\theta,\delta_\lambda)
 for every \(\theta\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 A convex combination of probability kernels is again a probability kernel, and measurability is preserved. Linearity of integration gives
 \[
 \begin{aligned}
@@ -154,7 +154,7 @@ Suppose a prior \(\Pi\) and regular conditional posterior \(\Pi(\mathrm{d}\theta
 for almost every prior-predictive \(x\), then \(a_\Pi\) is a Bayes rule.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Under the joint law
 \(\Pi(\mathrm{d}\theta)P_\theta(\mathrm{d}x)\), iterated expectation gives
 \[
@@ -171,7 +171,7 @@ where \(m_\Pi\) is the prior predictive law. Pointwise minimization of the brack
 Under squared-error loss, the posterior mean is Bayes; under absolute-error loss, any posterior median is Bayes; under \(0\)-\(1\) loss on a discrete parameter space, a posterior mode is Bayes.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-posterior-minimization}
 Assume finite posterior second moment for the square and finite first moment for the absolute loss. Expanding about the conditional mean gives posterior variance plus squared distance from that mean. For absolute loss the one-sided derivatives are \(2F(a-)-1\) and \(2F(a)-1\) by dominated convergence of the bounded difference quotients. Zero lies between these exactly at a median. Under zero-one loss the conditional risk is one minus the mass at the selected point, minimized by a mode. Integrate these conditional minima over the predictive law.
 \end{proof}
 

@@ -26,7 +26,7 @@ G/\ker\varphi\cong \operatorname{im}\varphi,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The proposed map is well-defined because \(g\ker\varphi=h\ker\varphi\) iff \(h^{-1}g\in\ker\varphi\), iff \(\varphi(g)=\varphi(h)\). It is a surjective homomorphism onto \(\operatorname{im}\varphi\), and its kernel is the identity coset.
 \end{proof}
 
@@ -46,7 +46,7 @@ K\longmapsto K/N,
 Normal subgroups correspond to normal subgroups.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-the-correspondence-theorem}
 For a subgroup \(K\), the inverse image of its image under the quotient map is \(KN\), equal to \(K\) if it contains \(N\). In the other direction surjectivity makes the image of each full preimage equal the original subgroup. These operations preserve inclusion. Conjugation commutes with taking the image, and every conjugating coset lifts to an element of \(G\), so normality holds on either side exactly when it holds on the other.
 \end{proof}
 
@@ -63,7 +63,7 @@ A/(A\cap N)\cong AN/N.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For the quotient map \(\pi:G\to G/N\), the image \(\pi(A)\) is a subgroup. Since \(\pi(x)=\pi(a)\) exactly when \(x\in aN\), its preimage is \(AN\), a subgroup containing \(N\). The restriction to \(A\) has kernel \(A\cap N\), normal in \(A\) because kernels are normal. Its image consists precisely of the cosets of \(N\) in \(AN\). The first isomorphism theorem thus gives \(A/(A\cap N)\cong AN/N\).
 \end{proof}
 
@@ -76,7 +76,7 @@ If \(N\trianglelefteq K\trianglelefteq G\), then \(K/N\trianglelefteq G/N\) and
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Define \(G/N\to G/K\) by \(gN\mapsto gK\). This is well-defined because \(N\subset K\). Its kernel is \(K/N\), and the first isomorphism theorem gives the result.
 \end{proof}
 

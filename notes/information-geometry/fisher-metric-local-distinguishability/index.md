@@ -28,7 +28,7 @@ D_{\mathrm{KL}}(p_\theta\|p_{\theta+\mathrm{d}\theta})
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Expand \(\ell_{\theta+\mathrm{d}\theta}\) around \(\theta\):
 \[
 \ell_{\theta+\mathrm{d}\theta}=\ell_\theta+s_i\mathrm{d}\theta^i+\frac12\partial_i\partial_j\ell_\theta\,\mathrm{d}\theta^i\mathrm{d}\theta^j+o(\|\mathrm{d}\theta\|^2).
@@ -49,7 +49,7 @@ H^2(p_\theta,p_{\theta+\mathrm{d}\theta})
 under the convention \(H^2(p,q)=\frac12\int(\sqrt p-\sqrt q)^2\,\mathrm{d}\mu\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Differentiate \(\sqrt{p_\theta}\): \(\partial_i\sqrt p=\frac12s_i\sqrt p\). The squared \(L^2(\mu)\) norm of the first-order change is \(\frac14 g_{ij}\mathrm{d}\theta^i\mathrm{d}\theta^j\). The extra factor \(1/2\) in the Hellinger convention gives \(1/8\).
 \end{proof}
 
@@ -64,7 +64,7 @@ For an unbiased estimator \(T\) of a scalar parameter \(\psi(\theta)\),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Differentiate \(\mathbb E_\theta T=\psi(\theta)\) to obtain \(\partial_i\psi=\operatorname{Cov}_\theta(T,s_i)\). For any vector \(a\), \(a^i\partial_i\psi=\operatorname{Cov}(T,a^is_i)\). Cauchy-Schwarz gives \((a^i\partial_i\psi)^2\le\operatorname{Var}(T)a^ig_{ij}a^j\). Optimize over \(a\) to obtain the bound.
 \end{proof}
 
@@ -94,7 +94,7 @@ H^2(P_\theta,P_{\theta+h})
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The Hellinger statement is the
 squared norm in the defining quadratic-mean expansion.  Under the additional
 uniform-integrability conditions needed to expand the log likelihood,
@@ -134,8 +134,10 @@ from a regular model and fixed \(h\),
 \]
 \end{theorem}
 
-\begin{proof}
-Work at an interior point with common positive support, three continuous log-density derivatives, integrable local envelope for third derivatives, square integrable centered score and integrable Hessian of mean \(-I_\theta\). These mean identities follow by differentiating the density normalization twice under integrable bounds for its derivatives. Taylor expansion of each log ratio has first term \(h^\top\dot\ell_i/\sqrt n\) and second term \(h^\top\ddot\ell_i h/(2n)\). The summed absolute remainder is at most \(\|h\|^3/(6\sqrt n)\) times the sample average of the envelope, hence tends to zero by the law of large numbers. That law also replaces the average Hessian by \(-I_\theta\) up to a vanishing error. The multivariate central limit theorem gives the displayed score limit. In the limit tilting the centered normal by \(\exp(h^\top\Delta-h^\top I_\theta h/2)\) shifts its mean by \(I_\theta h\), as follows by computing its moment generating function.
+\begin{proof}\label{proof-of-theorem-lan-consequence}
+Work at an interior point with common positive support, three continuous log-density derivatives, integrable local envelope for third derivatives, square integrable centered score and integrable Hessian of mean \(-I_\theta\). These mean identities follow by differentiating the density normalization twice under integrable bounds for its derivatives. Taylor expansion of each log ratio has first term \(h^\top\dot\ell_i/\sqrt n\) and second term \(h^\top\ddot\ell_i h/(2n)\).
+
+The summed absolute remainder is at most \(\|h\|^3/(6\sqrt n)\) times the sample average of the envelope, hence tends to zero by the law of large numbers. That law also replaces the average Hessian by \(-I_\theta\) up to a vanishing error. The multivariate central limit theorem gives the displayed score limit. In the limit tilting the centered normal by \(\exp(h^\top\Delta-h^\top I_\theta h/2)\) shifts its mean by \(I_\theta h\), as follows by computing its moment generating function.
 \end{proof}
 
 The local experiment is therefore Gaussian shift:
@@ -167,7 +169,7 @@ unbiased for a differentiable scalar functional \(\psi(\theta)\), then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Differentiating
 \(E_\theta T=\psi(\theta)\) gives
 \(\operatorname{Cov}_\theta(T,\dot\ell_\theta)=\nabla\psi(\theta)\).

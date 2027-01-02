@@ -172,7 +172,9 @@ A_n^2\rightsquigarrow
 \end{theorem}
 
 \begin{proof}
-By continuity the transformed observations are uniform. The uniform empirical process \(G_n\) converges in sup norm distribution to the Brownian bridge by Donsker's theorem. Taking a supremum of absolute values is Lipschitz. Integrated squares are continuous since the difference is bounded by the uniform difference times the sum of the norms. For the weighted statistic first restrict to \([\delta,1-\delta]\), where the weight is bounded. On the two omitted tails Tonelli and \(E G_n(t)^2=t(1-t)\) give expected contribution \(2\delta\). The bridge has exactly the same second moment, hence the same bound. Markov makes both tails uniformly negligible as \(\delta\downarrow0\), so the truncated convergence extends to the full statistic.
+By continuity the transformed observations are uniform. The uniform empirical process \(G_n\) converges in sup norm distribution to the Brownian bridge by Donsker's theorem. Taking a supremum of absolute values is Lipschitz. Integrated squares are continuous since the difference is bounded by the uniform difference times the sum of the norms.
+
+For the weighted statistic first restrict to \([\delta,1-\delta]\), where the weight is bounded. On the two omitted tails Tonelli and \(E G_n(t)^2=t(1-t)\) give expected contribution \(2\delta\). The bridge has exactly the same second moment, hence the same bound. Markov makes both tails uniformly negligible as \(\delta\downarrow0\), so the truncated convergence extends to the full statistic.
 \end{proof}
 
 Kolmogorov-Smirnov emphasizes the largest discrepancy, Cramer-von Mises aggregates squared discrepancy, and Anderson-Darling upweights tails. No one statistic is uniformly most powerful against every distributional departure.

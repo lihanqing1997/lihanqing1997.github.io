@@ -38,7 +38,7 @@ when logarithms are base two. With natural logarithms, replace \(1\) by \(\log 2
 
 <span id="proof-by-error-indicator"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Let \(E=\mathbf 1\{M\ne\widehat M\}\). Since \(E\) is determined by \((M,Y)\),
 \[
 H(M\mid Y)=H(E,M\mid Y)-H(E\mid M,Y)\le H(E)+H(M\mid E,Y).
@@ -70,7 +70,7 @@ P_e\ge1-\frac{I(V;X)+\log2}{\log M}.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Let
 \(E=\mathbf1\{\widehat V\ne V\}\). Because \(E\) is determined by
 \((V,X)\),
@@ -95,7 +95,7 @@ P_e\ge
 The bound is useful only when the prior entropy is large; cardinality alone can be misleading for concentrated priors.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-nonuniform-fano-inequality}
 For \(M>2\), condition on the error indicator. Its entropy is at most \(\log2\). On success \(V\) is determined and on error there are at most \(M-1\) choices. Thus \(H(V)-I(V;X)\le\log2+P_e\log(M-1)\), with no use of uniformity. Divide by the positive logarithm. For two labels retain the binary entropy term instead.
 \end{proof}
 
@@ -110,7 +110,7 @@ Let
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Decode
 \(\widehat V\) as the nearest packing point to \(\widehat\theta\). If
 \(d(\widehat\theta,\theta_V)<\delta\), separation makes the nearest point uniquely \(V\). Thus decoding error is contained in the estimation-error event. Apply Fano and note that worst-case error dominates average error.
@@ -127,7 +127,7 @@ I(V;X)=\frac1M\sum_jD(P_j\|\overline P)
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The equality is the expected posterior-change representation. Convexity of \(D(P_j\|\cdot)\) in its second argument gives
 \[
 D(P_j\|\overline P)
@@ -145,7 +145,7 @@ I(V;X)\le\frac1M\sum_jD(P_j\|Q).
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 The mixture \(\overline P\) minimizes
 \(\frac1M\sum_jD(P_j\|Q)\) over \(Q\), because
 \[
@@ -168,7 +168,7 @@ P_e\log M.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Let \(E\) indicate whether \(V\) is outside the list. Given \(E=0,X\), there are at most \(L\) possibilities; given \(E=1,X\), at most \(M\). Decompose conditional entropy through \(E\) as in the ordinary Fano proof.
 \end{proof}
 
@@ -192,7 +192,7 @@ I(V;X)\ge R_\pi(D).
 Therefore any \(D\) with \(R_\pi(D)>I(V;X)\) is unattainable.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-rate-distortion-fano-principle}
 The actual conditional law of the reconstruction given \(V\) is feasible in the infimum defining \(R_\pi(D)\), so its information is at least the infimum. The Markov condition gives \(I(V;X)=I(V;\widehat V)+I(V;X\mid\widehat V)\) by the chain rule, proving the second inequality.
 \end{proof}
 

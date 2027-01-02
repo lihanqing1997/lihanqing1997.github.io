@@ -45,7 +45,7 @@ For any class \(\mathcal G\) with integrable envelope,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Let \(Z_1',\ldots,Z_n'\) be an independent ghost sample. Jensen's inequality gives
 \[
 \mathbb E\sup_g(P-P_n)g
@@ -67,7 +67,7 @@ L\,\mathbb E_\varepsilon\sup_{g\in\mathcal G}\frac1n\sum_i\varepsilon_i g(Z_i).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 This is the Ledoux-Talagrand contraction inequality. The proof replaces coordinates one at a time and uses the fact that, conditional on the other signs, the two-point oscillation of \(\phi_i\circ g\) is at most \(L\) times the oscillation of \(g\). Iterating over coordinates gives the result.
 \end{proof}
 
@@ -83,7 +83,7 @@ Let \(\mathcal G=\{z\mapsto\langle w,z\rangle:\|w\|\le B\}\) for a norm with dua
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 By duality,
 \[
 \sup_{\|w\|\le B}\left\langle w,\sum_i\varepsilon_iZ_i\right\rangle
@@ -102,7 +102,7 @@ Pg\le P_ng+2\widehat{\mathfrak R}_n(\mathcal G)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Define
 \(\Phi(Z_1,\ldots,Z_n)=\sup_g(Pg-P_ng)\). Replacing one observation changes
 \(\Phi\) by at most \(1/n\), so bounded differences gives
@@ -130,7 +130,7 @@ Let
 \]
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 For every \(\lambda>0\),
 \[
 e^{\lambda\mathbb E\max_a\langle\varepsilon,a\rangle}
@@ -154,7 +154,7 @@ If
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-massart-s-finite-class-lemma}
 Apply the preceding lemma to the set of distinct evaluation vectors. Each squared length is at most \(nB^2\). Divide the resulting maximum by \(n\). For one vector its signed average has mean zero, giving equality without optimizing a parameter.
 \end{proof}
 
@@ -176,7 +176,7 @@ If instead \(\|w\|_1\le B\) and \(\|Z_i\|_\infty\le R\), then
 Thus an \(\ell^1\) constraint replaces ambient dimension \(p\) by \(\log p\).
 \end{example}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 In the Euclidean case, Jensen and sign orthogonality give
 \[
 \mathbb E_\varepsilon\Big\|\sum_i\varepsilon_iZ_i\Big\|_2
@@ -200,7 +200,7 @@ after subtracting the irrelevant constants \(\ell(0,Y_i)\). Consequently an ERM 
 \(\mathfrak R_n(\mathcal F)+\sqrt{\log(1/\delta)/n}\).
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 Constants disappear after multiplication by centered Rademacher signs in expectation. Apply the contraction inequality to each coordinate map
 \(u\mapsto\ell(u,Y_i)-\ell(0,Y_i)\), then combine with the data-dependent generalization theorem and the basic ERM inequality.
 \end{proof}
@@ -227,8 +227,10 @@ Pg_{\widehat f}\lesssim B\{r_*+\log(2/\delta)/n\}.
 \]
 \end{theorem}
 
-\begin{proof}
-Choose \(B\ge1\) and a nonzero sub-root bound. The class contains zero. On \(Pg\le u\) we have \(Pg^2\le Bu\). Symmetrizing the two one-sided deviations and using sign symmetry bounds the expected absolute supremum by \(4\psi(Bu)\). This function is itself sub-root in \(u\). For \(Bu\ge r_*\) it is at most \(4\sqrt{Bu r_*}\) by the fixed-point identity. At \(u_0=1024 B r_*\) this is at most \(u_0/8\). Apply the [localized argument](/notes/statistical-learning/empirical-risk-minimization/#theorem-a-localized-fixed-point-theorem) with \(M=1\) and starting radius \(u_0\). Its final radius is at most \(\max\{1024 B r_*,256(2+B)\log(2/\delta)/n\}\). This also works for signed excess losses when \(|g|\le1\).
+\begin{proof}\label{proof-8}
+Choose \(B\ge1\) and a nonzero sub-root bound. The class contains zero. On \(Pg\le u\) we have \(Pg^2\le Bu\). Symmetrizing the two one-sided deviations and using sign symmetry bounds the expected absolute supremum by \(4\psi(Bu)\). This function is itself sub-root in \(u\). For \(Bu\ge r_*\) it is at most \(4\sqrt{Bu r_*}\) by the fixed-point identity.
+
+At \(u_0=1024 B r_*\) this is at most \(u_0/8\). Apply the [localized argument](/notes/statistical-learning/empirical-risk-minimization/#theorem-a-localized-fixed-point-theorem) with \(M=1\) and starting radius \(u_0\). Its final radius is at most \(\max\{1024 B r_*,256(2+B)\log(2/\delta)/n\}\). This also works for signed excess losses when \(|g|\le1\).
 \end{proof}
 
 ### Gaussian complexity

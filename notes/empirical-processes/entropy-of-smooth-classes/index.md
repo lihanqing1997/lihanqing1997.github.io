@@ -34,7 +34,7 @@ N\!\left(
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 An \(\varepsilon\)-net \(\theta_1,\ldots,\theta_N\) of \(\Theta\) induces a net \(f_{\theta_1},\ldots,f_{\theta_N}\), because
 \[
 \|f_\theta-f_{\theta_j}\|_{Q,2}
@@ -76,10 +76,14 @@ C\varepsilon^{-d/s}.
 \]
 \end{theorem}
 
-\begin{proof}
-Let the mesh be \(h=1/k\). Record each derivative of order \(j\le m\) at each grid vertex to precision \(h^{s-j}\) by rounding. Visit the vertices in a path of adjacent grid points, reversing direction on alternating rows and recursively on successive slices. At the first point there are at most polynomially many choices in \(k\) since all derivatives are bounded. At a neighbor, Taylor prediction of a derivative of order \(j\) from the preceding records has error at most \(C h^{s-j}\). Indeed the Hölder remainder has this order, and each recorded error of order \(j+\ell\) is multiplied by a step of order \(h^\ell\). Thus only boundedly many new rounded values are possible per vertex. The log count is at most \(C(k+1)^d\). Taylor expansion from a nearest vertex gives sup distance at most \(C h^s\) for functions with the same code. Choosing a representative of every nonempty code and \(k\) of order \(\varepsilon^{-1/s}\) proves the upper bound.
+\begin{proof}\label{proof-2}
+Let the mesh be \(h=1/k\). Record each derivative of order \(j\le m\) at each grid vertex to precision \(h^{s-j}\) by rounding. Visit the vertices in a path of adjacent grid points, reversing direction on alternating rows and recursively on successive slices. At the first point there are at most polynomially many choices in \(k\) since all derivatives are bounded. At a neighbor, Taylor prediction of a derivative of order \(j\) from the preceding records has error at most \(C h^{s-j}\).
 
-For \(M>0\), put one fixed smooth bump of maximum one, supported in the middle half of the unit cube, into each of \(k^d\) small cubes. Rescale width by \(h\) and height by \(a h^s\). Each order-\(j\) derivative is bounded by \(Ca h^{s-j}\), and the order-\(m\) Hölder seminorm is at most \(Ca\) by scaling within a cube and separation across supports. A sufficiently small fixed \(a>0\) makes every sum of a subset of the bumps admissible. Distinct sums have distance \(a h^s\). Choose \(k\) of order \(\varepsilon^{-1/s}\) with \(a h^s>2\varepsilon\). A ball of radius \(\varepsilon\) contains at most one of the \(2^{k^d}\) sums. Taking logarithms gives the lower bound.
+Indeed the Hölder remainder has this order, and each recorded error of order \(j+\ell\) is multiplied by a step of order \(h^\ell\). Thus only boundedly many new rounded values are possible per vertex. The log count is at most \(C(k+1)^d\). Taylor expansion from a nearest vertex gives sup distance at most \(C h^s\) for functions with the same code. Choosing a representative of every nonempty code and \(k\) of order \(\varepsilon^{-1/s}\) proves the upper bound.
+
+For \(M>0\), put one fixed smooth bump of maximum one, supported in the middle half of the unit cube, into each of \(k^d\) small cubes. Rescale width by \(h\) and height by \(a h^s\). Each order-\(j\) derivative is bounded by \(Ca h^{s-j}\), and the order-\(m\) Hölder seminorm is at most \(Ca\) by scaling within a cube and separation across supports.
+
+A sufficiently small fixed \(a>0\) makes every sum of a subset of the bumps admissible. Distinct sums have distance \(a h^s\). Choose \(k\) of order \(\varepsilon^{-1/s}\) with \(a h^s>2\varepsilon\). A ball of radius \(\varepsilon\) contains at most one of the \(2^{k^d}\) sums. Taking logarithms gives the lower bound.
 \end{proof}
 
 \begin{corollary}[Donsker threshold]\label{corollary-donsker-threshold}
@@ -94,7 +98,7 @@ Since \(L_2(P)\)-distance is bounded by sup-norm distance,
 The power integral on the right is finite exactly when \(s>d/2\). Subject to measurability, a uniformly bounded Hölder ball is therefore universally Donsker when \(s>d/2\).
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-donsker-threshold}
 The sup cover works for every probability law, so its entropy bounds the supremum over finitely supported laws as well. Use the constant envelope \(M\) and integrate the power \(\varepsilon^{-d/(2s)}\). Its integral at zero is finite precisely for \(d/(2s)<1\). Apply the uniform criterion to the separable Hölder ball. This threshold is for the displayed sufficient bound. A law supported at one point can give a finite integral even below the threshold.
 \end{proof}
 
@@ -111,10 +115,12 @@ Let \(s>0\). Assume a bounded domain \(\Omega\subset\mathbb R^d\) has a Sobolev 
 In particular, the embedding \(W^{s,2}(\Omega)\hookrightarrow L_2(\Omega)\) is compact for \(s>0\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-sobolev-balls-and-compact-embeddings}
 By the norm comparison the ball lies between two fixed multiples of \(\{x:\sum_jj^{2s/d}x_j^2\le1\}\). It suffices to prove the estimate for this ellipsoid. Put \(a=s/d\).
 
-The first \(m\) coordinates contain a Euclidean ball of radius \(m^{-a}\). Choose \(m=\lfloor(2\varepsilon)^{-1/a}\rfloor\). The volume bound on any projected cover gives at least \(2^m\) balls. For the upper bound take \(J\) minimal with \(2^{-aJ}\le\varepsilon/2\). The norm of the tail on \(j\ge2^J\) is at most \(2^{-aJ}\) by the ellipsoid constraint. On each block \(2^k\le j<2^{k+1}\), \(0\le k<J\), cover a ball of radius \(2^{-ak}\) in dimension \(2^k\) at accuracy \(u_k=(\varepsilon/2)2^{k-J}\). These accuracies sum to at most \(\varepsilon/2\). The product cover, extended by zero, has total error at most \(\varepsilon\). By the volume covering estimate its log count is at most
+The first \(m\) coordinates contain a Euclidean ball of radius \(m^{-a}\). Choose \(m=\lfloor(2\varepsilon)^{-1/a}\rfloor\). The volume bound on any projected cover gives at least \(2^m\) balls. For the upper bound take \(J\) minimal with \(2^{-aJ}\le\varepsilon/2\). The norm of the tail on \(j\ge2^J\) is at most \(2^{-aJ}\) by the ellipsoid constraint.
+
+On each block \(2^k\le j<2^{k+1}\), \(0\le k<J\), cover a ball of radius \(2^{-ak}\) in dimension \(2^k\) at accuracy \(u_k=(\varepsilon/2)2^{k-J}\). These accuracies sum to at most \(\varepsilon/2\). The product cover, extended by zero, has total error at most \(\varepsilon\). By the volume covering estimate its log count is at most
 \[
 \sum_{k<J}2^k\log(1+2^{1-ak}/u_k)
 \le C_a\sum_{k<J}2^k(1+J-k)\le C'_a2^J.

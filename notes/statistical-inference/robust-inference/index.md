@@ -50,7 +50,7 @@ P\operatorname{IF}(\cdot;T,P)=0.
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Integrating the point-mass direction \(\delta_x-P\) over \(x\sim P\) gives the zero signed measure. Linearity of the derivative therefore gives
 \[
 0=\int \dot T_P(\delta_x-P)\,P(\mathrm{d}x)
@@ -73,7 +73,7 @@ N\{0,P\operatorname{IF}^2\}.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Centering makes the leading term
 \[
 \frac1{\sqrt n}\sum_{i=1}^n
@@ -111,7 +111,7 @@ In particular, the median has bounded influence
 away from the immaterial equality point.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Let \(F_\varepsilon=(1-\varepsilon)F+\varepsilon1_{\{x\le\cdot\}}\) and \(q_\varepsilon=q_p+\varepsilon a+o(\varepsilon)\). The equation \(F_\varepsilon(q_\varepsilon)=p\) gives
 \[
 p+\varepsilon\{a f(q_p)-p+1_{\{x\le q_p\}}\}
@@ -146,7 +146,7 @@ Then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Put \(P_\varepsilon=(1-\varepsilon)P+\varepsilon\delta_x\) and \(T(P_\varepsilon)=\theta_0+\varepsilon a+o(\varepsilon)\). Expanding
 \[
 0=P_\varepsilon\psi\{X-T(P_\varepsilon)\}
@@ -183,7 +183,7 @@ N\!\left(
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-asymptotic-variance}
 The centered estimating summands have variance \(P\psi^2\). Apply the ordinary finite-variance CLT, then divide by the nonzero sensitivity \(P\psi'\) in the linearization. Slutsky removes the vanishing remainder and division squares the sensitivity in the variance.
 \end{proof}
 
@@ -222,7 +222,7 @@ The sample mean has replacement breakdown \(1/n\). The sample median has breakdo
 approaching \(1/2\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Replacing one observation by an arbitrarily large value sends the mean to infinity, proving \(1/n\). Fewer than half of the observations cannot move the central order statistic beyond the range of the unreplaced majority. Once at least half are replaced, they can be placed arbitrarily far on one side and force the median there.
 \end{proof}
 

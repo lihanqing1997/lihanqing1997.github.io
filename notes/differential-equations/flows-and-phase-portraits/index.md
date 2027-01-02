@@ -35,7 +35,7 @@ defined. It is a local flow if
 whenever both sides are defined.
 \end{definition}
 
-\begin{proof}[Proof of the flow law.]
+\begin{proof}[Proof of the flow law.]\label{proof-1}
 Both
 \(t\mapsto\phi_{t+s}(x)\) and
 \(t\mapsto\phi_t(\phi_s(x))\) solve the same autonomous initial-value problem
@@ -59,7 +59,7 @@ solves
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Differentiate the integral
 equation
 \[
@@ -77,7 +77,7 @@ with respect to \(x\), justified by differentiable dependence on initial data.
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-liouville-formula}
 The derivative of the flow solves \(J'=Df(\phi_t(x))J\) with \(J(0)=I\). It is invertible by differentiating the inverse local flow identity. Jacobi's formula gives \((\det J)'=\det J\,\operatorname{tr}(J^{-1}Df\,J)=\det J\,\operatorname{div}f(\phi_t(x))\) by cyclicity. The scalar equation with initial determinant one integrates to the claimed exponential.
 \end{proof}
 

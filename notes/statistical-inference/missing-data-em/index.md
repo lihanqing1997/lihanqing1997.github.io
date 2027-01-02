@@ -69,7 +69,7 @@ p_{\theta,\eta}(y_{\mathrm{obs}},r)
 Therefore likelihood inference for \(\theta\) can ignore the first factor.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 MAR makes \(\pi_\eta(r\mid y)\) constant as a function of \(y_{\mathrm{mis}}\) for the observed pattern. Pull it outside the observed-density integral. Parameter distinctness makes maximizing or integrating the \(\theta\)-factor separable from the \(\eta\)-factor.
 \end{proof}
 
@@ -99,7 +99,7 @@ Every exact EM update satisfies
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Let
 \[
 k_t(y)=p_{\theta^{(t)}}(y\mid X).
@@ -135,7 +135,7 @@ Q(\theta^{(t+1)}\mid\theta^{(t)})
 Exact maximization is not required for monotonicity.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-generalized-em}
 The observed log likelihood increment is the increment in \(Q\) plus KL from the old conditional missing-data distribution to the new one, by factoring both joint densities. Under the preceding common-support and finiteness conditions the first term is nonnegative by the update and the second by Gibbs' inequality.
 \end{proof}
 
@@ -179,7 +179,7 @@ J_{\mathrm{obs}}(\theta;X)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Fisher's identity gives
 \[
 S_{\mathrm{obs}}(\theta;X)

@@ -126,7 +126,9 @@ where
 \begin{proof}
 With \(s_i=\sqrt{p_{\theta_0+h/\sqrt n}/p_{\theta_0}}(X_i)-1\), DQM gives \(s_i=h^\top\dot\ell_i/(2\sqrt n)+r_i\) and \(nE_0r_i^2=o(1)\). On the null-density-zero region the shifted law has mass \(o(1/n)\) by the same DQM integral. Hence \(2E_0s_i=-E_0s_i^2+o(1/n)\), and Cauchy–Schwarz yields \(nE_0s_i^2\to h^\top I h/4\). The score has mean zero by normalization and DQM.
 
-The sum of centered \(r_i\) has variance \(o(1)\), while \(\sum r_i^2=o_P(1)\) by Markov. The law of large numbers for squared scores and Cauchy–Schwarz now give \(\sum s_i^2\to h^\top I h/4\) in probability. The largest scaled score tends to zero by a union bound using the second moment restricted to \(|h^\top\dot\ell|>\delta\sqrt n\) for each \(\delta>0\). Therefore \(\max |s_i|=o_P(1)\). Expand \(2\log(1+s_i)\): the summed third-order bound is \(O(\max|s_i|\sum s_i^2)=o_P(1)\). The linear sum contributes \(h^\top\Delta_n-h^\top I h/4+o_P(1)\) by its mean adjustment, and the quadratic sum contributes the second negative quarter. The multivariate CLT gives the score limit.
+The sum of centered \(r_i\) has variance \(o(1)\), while \(\sum r_i^2=o_P(1)\) by Markov. The law of large numbers for squared scores and Cauchy–Schwarz now give \(\sum s_i^2\to h^\top I h/4\) in probability. The largest scaled score tends to zero by a union bound using the second moment restricted to \(|h^\top\dot\ell|>\delta\sqrt n\) for each \(\delta>0\).
+
+Therefore \(\max |s_i|=o_P(1)\). Expand \(2\log(1+s_i)\): the summed third-order bound is \(O(\max|s_i|\sum s_i^2)=o_P(1)\). The linear sum contributes \(h^\top\Delta_n-h^\top I h/4+o_P(1)\) by its mean adjustment, and the quadratic sum contributes the second negative quarter. The multivariate CLT gives the score limit.
 \end{proof}
 
 ### Local posterior coordinates

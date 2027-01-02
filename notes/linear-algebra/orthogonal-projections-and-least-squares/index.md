@@ -28,7 +28,7 @@ v=u+r,
 The vector \(u\) is the unique element of \(U\) minimizing \(\|v-w\|\) over \(w\in U\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Choose an orthonormal basis \(q_1,
 \ldots,q_k\) of \(U\) and set \(u=\sum_j\langle v,q_j\rangle q_j\). Then \(v-u\) is orthogonal to each \(q_j\), hence to \(U\). If \(w\in U\), then \(v-w=(v-u)+(u-w)\) with orthogonal summands, so
 \[
@@ -47,7 +47,7 @@ P=QQ^*.
 The matrix \(P\) satisfies \(P^2=P\) and \(P^*=P\). Conversely, any self-adjoint idempotent matrix is an orthogonal projection.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-projection-matrices}
 Since \(Q^*Q=I\), \(QQ^*x\) lies in the column space and \(Q^*(x-QQ^*x)=0\). Orthogonal decomposition identifies it as the projection. Multiplying twice gives \(Q(Q^*Q)Q^*=QQ^*\) and taking the adjoint gives the same matrix.
 \end{proof}
 
@@ -65,7 +65,7 @@ A^*A\hat x=A^*b.
 These are the normal equations.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The set \(\{Ax:x\in F^n\}\) is the column space of \(A\). The closest point \(A\hat x\) to \(b\) is the projection of \(b\) onto that column space. The residual \(b-A\hat x\) must therefore be orthogonal to every column of \(A\), which is exactly \(A^*(b-A\hat x)=0\).
 \end{proof}
 
@@ -79,7 +79,7 @@ If \(A\) has full column rank, then \(A^*A\) is invertible and the least-squares
 The projection matrix onto \(\operatorname{col}A\) is \(P=A(A^*A)^{-1}A^*\).
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-full-column-rank-formula}
 For \(x\ne0\) full rank implies \(x^*A^*Ax=\|Ax\|^2>0\). The normal equation \(A^*A\hat x=A^*b\) thus has exactly the asserted solution. Its residual is orthogonal to the columns, so the squared residual at any other vector increases by \(\|A(x-\hat x)\|^2\). Multiplying \(\hat x\) by \(A\) gives the stated projection applied to \(b\).
 \end{proof}
 
@@ -92,7 +92,7 @@ R\hat x=Q^*b.
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-qr-factorization}
 For each column \(a_j\) the Gram–Schmidt construction gives \(a_j=\sum_{i\le j}q_ir_{ij}\) where \(r_{jj}\) is the strictly positive residual norm. Collecting coefficients gives the triangular factor. Since \(Q^*A=R\), the normal equations reduce to \(R^*Rx=R^*Q^*b\). Cancel invertible \(R^*\) and solve backwards.
 \end{proof}
 
@@ -121,7 +121,7 @@ y=s+r,\qquad s\in S,\quad r\in S^\perp.
 The vector \(s=P_Sy\) uniquely minimizes \(\|y-z\|\) over \(z\in S\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Choose an orthonormal basis
 \((q_i)\) of \(S\) and set
 \[

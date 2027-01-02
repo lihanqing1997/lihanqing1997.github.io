@@ -40,7 +40,7 @@ The standard basis of \(F^n\) is \(e_1,
 In a finitely generated vector space, every spanning list contains a basis and every linearly independent list can be extended to a basis.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Starting from a spanning list, remove any vector that lies in the span of the others. The span is unchanged, and because the list is finite the process stops at an independent spanning list. Starting from an independent list inside a finite spanning set, add spanning vectors one at a time whenever they are not already in the current span; independence is preserved and the final span is all of \(V\).
 \end{proof}
 
@@ -50,7 +50,7 @@ Starting from a spanning list, remove any vector that lies in the span of the ot
 Any two bases of a finite-dimensional vector space have the same number of vectors. This common number is \(\dim V\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 If \(B\) has \(n\) vectors and \(C\) has \(m\) vectors, then \(B\) is an independent list contained in the span of \(C\), so the exchange lemma gives \(n\le m\). Reversing the roles gives \(m\le n\), hence \(m=n\).
 \end{proof}
 
@@ -64,7 +64,7 @@ If \(B=(v_1,
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-coordinates-and-change-of-basis}
 The inverse sends \(a\in F^n\) to \(\sum a_iv_i\). It is linear and composing either way gives the identity by existence and uniqueness of basis coefficients. Passing from \(B\) to \(C\) coordinates is \(\Phi_C\Phi_B^{-1}\). Its \(j\)th column is \([v_j]_C\) since the inverse sends the \(j\)th coordinate vector to \(v_j\). Reversing the bases gives its inverse.
 \end{proof}
 
@@ -86,7 +86,7 @@ If \(U,W\) are finite-dimensional subspaces of \(V\), then
 In particular, \(\dim(U\oplus W)=\dim U+\dim W\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Choose a basis of \(U\cap W\), extend it to a basis of \(U\), and separately extend it to a basis of \(W\). The union of the two extended bases spans \(U+W\), and the only overlap has already been counted in \(U\cap W\). Linear independence follows by separating the \(U\) and \(W\) parts.
 \end{proof}
 

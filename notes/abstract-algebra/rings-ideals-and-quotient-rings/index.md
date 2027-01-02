@@ -36,7 +36,7 @@ A two-sided ideal \(I\trianglelefteq R\) is an additive subgroup such that \(rI\
 The kernel of a ring homomorphism is an ideal, and the image is a subring. Conversely, every ideal \(I\trianglelefteq R\) is the kernel of the quotient map \(R\to R/I\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 If \(a,b\in\ker f\), then \(f(a-b)=0\). If \(r\in R\), then \(f(ra)=f(r)f(a)=0\) and similarly \(f(ar)=0\). For the image, \(f(a)-f(b)=f(a-b)\) and \(f(a)f(b)=f(ab)\) stay in the image. It contains \(0=f(0)\) and \(1_S=f(1_R)\), so it is a unital subring. The quotient map sends \(r\) to \(r+I\), whose zero coset is exactly \(I\).
 \end{proof}
 
@@ -50,7 +50,7 @@ If \(I\trianglelefteq R\), then the additive quotient \(R/I\) is a ring under
 The projection \(\pi:R\to R/I\) is a surjective ring homomorphism with kernel \(I\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 If \(r-r'\in I\) and \(s-s'\in I\), then \(rs-r's'=r(s-s')+(r-r')s'\in I\), using ideal absorption. Hence multiplication is well-defined; the ring axioms descend from \(R\).
 \end{proof}
 
@@ -70,7 +70,7 @@ Every class in \(F[x]/(f)\) has a representative of degree less than \(\deg f\),
 If \(f:R\to S\) is a ring homomorphism and \(I\subset\ker f\), then there is a unique homomorphism \(\overline f:R/I\to S\) such that \(f=\overline f\circ\pi\). It is given by \(\overline f(r+I)=f(r)\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-the-universal-property-of-quotients}
 If \(r+I=s+I\), then \(r-s\in I\subseteq\ker f\), so \(f(r)=f(s)\). The formula thus does not depend on representatives. Addition and multiplication of cosets are induced from \(R\), hence both operations are preserved. Surjectivity of \(\pi\) forces the value on every coset.
 \end{proof}
 

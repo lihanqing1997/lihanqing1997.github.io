@@ -20,7 +20,7 @@ note_chapter: 19
 Every nonempty simply connected proper domain \(U\subsetneq\mathbb C\) is biholomorphic to the unit disc. After choosing \(a\in U\), there is a unique biholomorphism \(f:U\to\mathbb D\) with \(f(a)=0\) and \(f'(a)>0\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 We first construct an injective holomorphic map to the disc. A nowhere-zero holomorphic \(h\) on \(U\) has a square root there. Indeed, a primitive \(L\) of \(h'/h\) exists by simple connectedness. Choose its additive constant so \(e^{L(a)}=h(a)\). Then \((he^{-L})'=0\) and \(he^{-L}=1\), so \(e^{L/2}\) works.
 
 Pick \(b\notin U\) and take \(q(z)=\sqrt{z-b}\) using this construction. Squaring shows injectivity. Its open image contains a disc \(D(q(a),r)\) and misses \(D(-q(a),r)\), since opposite nonzero values would have equal squares and would come from the same point. Therefore \(z\mapsto r/(2(q(z)+q(a)))\) is injective with modulus at most \(1/2\). A disc automorphism sends its value at \(a\) to zero and a rotation makes its nonzero derivative positive.
@@ -50,7 +50,7 @@ The strict improvement can be seen on an explicit map. The injection \(z\mapsto 
 If two biholomorphisms onto the disc satisfy \(f(a)=g(a)=0\) and positive real derivative at \(a\), then \(g\circ f^{-1}\) is an automorphism of \(\mathbb D\) fixing \(0\), hence a rotation. The derivative normalization forces the rotation to be the identity.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-uniqueness}
 Put \(H=g\circ f^{-1}\). Both \(H\) and its inverse fix zero. Schwarz's lemma applied in both directions implies \(|H(z)|=|z|\) throughout the disc, so \(H(z)=e^{i\theta}z\). The derivative at zero is \(g'(a)/f'(a)\), a positive real number. The only positive real number of modulus one is one. Thus \(H\) is the identity and \(g=f\).
 \end{proof}
 
@@ -80,7 +80,7 @@ f(z_0)=0,\qquad f'(z_0)>0.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-riemann-mapping}
 Apply the construction in the first theorem with \(U=\Omega\) and \(a=z_0\). The omitted point of the plane supplies the initial injection, and the compact convergence argument gives an injective map attaining the positive derivative supremum. The next proposition forces surjectivity. The local order argument in the first proof gives a holomorphic inverse. Two such maps differ by a disc rotation by the uniqueness proposition, and their positive derivatives force that rotation to be the identity.
 \end{proof}
 
@@ -101,7 +101,7 @@ A map
 \(f\in\mathcal F\) maximizing \(f'(z_0)\) is surjective onto \(\mathbb D\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Suppose \(b\in\mathbb D\) is omitted. Then \(s=|b|\) lies strictly between zero and one because \(f(z_0)=0\). Put \(\phi_b(w)=(w-b)/(1-\overline b w)\). The nonvanishing function \(\phi_b\circ f\) has a holomorphic square root \(g\) by the logarithm construction in the first proof. Squaring shows \(g\) is injective and \(|g|<1\).
 
 At \(z_0\) we have \(|g(z_0)|=\sqrt s\). Differentiate \(g^2=\phi_b\circ f\) and use \(\phi_b'(0)=1-s^2\) to get \(2\sqrt s\,|g'(z_0)|=(1-s^2)f'(z_0)\). Now set \(G=\phi_{g(z_0)}\circ g\). Since \(|\phi_c'(c)|=1/(1-|c|^2)\),
@@ -115,7 +115,7 @@ The last inequality is strict because \((1-\sqrt s)^2>0\). A rotation makes \(G'
 
 ### How the normalizations determine the map {#uniqueness-1}
 
-\begin{proof}[Proof of normalized uniqueness.]
+\begin{proof}[Proof of normalized uniqueness.]\label{proof-3}
 If
 \(f,g\) are normalized maps, then \(g\circ f^{-1}\) is a disc automorphism
 fixing zero. It is a rotation by Schwarz's lemma. Positivity of the derivatives

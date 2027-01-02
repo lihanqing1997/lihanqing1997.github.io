@@ -64,7 +64,7 @@ Then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For every \(a\in\mathbb R^k\), the scalar triangular array
 \(n^{-1/2}a^\top Y_n(X_{ni})\) has total variance tending to
 \(a^\top\Sigma a\). Its Lindeberg condition follows from
@@ -94,7 +94,7 @@ If, in addition, some \(f_n\in\mathcal F_n\) satisfies
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Donsker convergence implies asymptotic \(\rho_P\)-equicontinuity. The first display follows by evaluating its modulus at the diameter of \(\mathcal F_n\). For the second,
 \[
 \sup_{f\in\mathcal F_n}|\mathbb G_nf|
@@ -149,7 +149,7 @@ O_p\!\left(
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-growing-classes-and-sieve-dimension}
 Take measurable classes as in the uniform entropy inequality with \(v_n\ge1\), \(A_n\ge1\). Append zero, which increases covering numbers by at most a factor of two. The log count is then at most \(\log 2+v_n\log A_n+v_n\log(1/\varepsilon)\). The square root of the last term integrates to a constant times \(\sqrt{v_n}\) on \((0,1)\). The [uniform entropy bound](/notes/empirical-processes/entropy-and-maximal-inequalities/#theorem-uniform-entropy-inequality) gives the expected norm bound. Divide by \(\sqrt n\) and apply Markov's inequality to get the asserted stochastic order.
 \end{proof}
 
@@ -179,7 +179,7 @@ P_nF_n^2\,1\{F_n>\eta\sqrt n\}\longrightarrow0
 It holds, for example, if \(\sup_nP_nF_n^{2+\delta}<\infty\) for some \(\delta>0\).
 \end{lemma}
 
-\begin{proof}[Proof of the sufficient condition.]
+\begin{proof}[Proof of the sufficient condition.]\label{proof-3}
 On
 \(\{F_n>\eta\sqrt n\}\),
 \[
@@ -214,7 +214,7 @@ Hence, if the empirical process has the same tight Gaussian fluctuation under \(
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-drifting-laws-and-local-alternatives}
 Integrating the expansion against \(f\) gives the drift \(P(fh)\) plus \(\sqrt nP(fr_n)\). Cauchy–Schwarz bounds the latter in absolute value by \(\|f\|_{P,2}\sqrt n\|r_n\|_{P,2}\to0\). Add the assumed centered fluctuation and apply Slutsky. A process-level conclusion also requires uniform drift control, for instance a uniform bound on \(\|f\|_{P,2}\).
 
 For bounded \(f\), an \(L_1\) remainder suffices. For unbounded \(f\) consider the uniform law on \((0,1)\), \(h=0\), \(f(x)=x^{-1/4}\) and \(r_n=n^{-1}(n^2 1_{(0,n^{-2})}-1)\). The proposed density is nonnegative and integrates to one. Here \(\sqrt nP|r_n|\le2/\sqrt n\) and \(Pf^2=2\), yet \(\sqrt nP(fr_n)=\tfrac43(1-1/\sqrt n)\) by integrating \(x^{-1/4}\). The drift does not vanish.

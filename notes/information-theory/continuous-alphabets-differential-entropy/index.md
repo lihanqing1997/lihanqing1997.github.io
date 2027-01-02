@@ -36,7 +36,7 @@ h(Y)=h(X)+\mathbb E\log |\det Dg(X)|.
 Thus differential entropy depends on the coordinate scale.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-change-of-variables}
 The density substitution is \(f_Y(g(x))=f_X(x)/|\det Dg(x)|\). Take minus the logarithm and average under \(X\). The left expectation is precisely \(h(Y)\) by the pushforward law. The two terms on the right are integrable by the hypotheses, giving the sum.
 \end{proof}
 
@@ -48,7 +48,7 @@ Relative entropy and mutual information are invariant under measurable bijection
 
 <span id="proof-by-jacobian-cancellation"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Under a smooth bijection, densities acquire reciprocal Jacobian factors. In ratios such as \(f/g\), or \(f_{XY}/(f_Xf_Y)\), these factors cancel. Differential entropy alone has no ratio and keeps the Jacobian term.
 
 For the measurable version, push both laws through the same map and use data processing. The inverse recovers both original laws, so another application bounds the original divergence by the transformed one. For mutual information the product of the two transformations also sends the product of the marginals to the new product, as required.
@@ -79,7 +79,7 @@ h(Y)=h(X)+
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The transformed density is
 \(f_Y(g(x))=f_X(x)/|\det J_g(x)|\). Substitute into
 \(-\mathbb E\log f_Y(Y)\).
@@ -93,7 +93,7 @@ h(AX+b)=h(X)+\log|\det A|.
 In one dimension, \(h(aX+b)=h(X)+\log|a|\).
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-change-of-variables}
 The map \(g(x)=Ax+b\) has inverse \(A^{-1}(y-b)\) and constant Jacobian \(A\). The expected log absolute determinant in the previous theorem is therefore the constant \(\log|\det A|\). In one dimension the determinant is the nonzero slope.
 \end{proof}
 
@@ -118,7 +118,7 @@ H(X_\Delta)+\log\Delta\to h(X)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 For each half-open bin \(I_k=[k\Delta,(k+1)\Delta)\), set \(p_k=\int_{I_k}f\) and let \(f_\Delta=p_k/\Delta\) there. With \(0\log0=0\),
 \[
 -\int f_\Delta\log f_\Delta
@@ -136,7 +136,7 @@ D(P_X\|Q_X)=D(P_{g(X)}\|Q_{g(X)}).
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 If \(P_X\not\ll Q_X\), a witness set maps to a measurable witness for the transformed laws, so both divergences are infinite. Otherwise put \(r=\mathrm{d}P_X/\mathrm{d}Q_X\). Integrating \(r\circ g^{-1}\) over a measurable set \(B\) under the transformed reference law gives \(\int_{g^{-1}(B)}r\,\mathrm{d}Q_X=P_X(g^{-1}(B))\). Thus this is the transformed density ratio. Integrating its logarithm under the transformed first law gives exactly \(\int\log r\,\mathrm{d}P_X\).
 \end{proof}
 
@@ -151,7 +151,7 @@ when all displayed differential entropies exist without indeterminate
 \(\infty-\infty\). The KL definition remains valid more generally.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-mutual-information-for-continuous-variables}
 When the entropies are finite, expand the joint expectation of \(\log(f_{XY}/(f_Xf_Y))\). Marginal integration gives \(E\log f_X(X)=-h(X)\) and the corresponding identity for \(Y\). The joint term contributes \(-h(X,Y)\). For singular laws use the measure-level divergence directly, with infinity when absolute continuity fails.
 \end{proof}
 
@@ -182,7 +182,7 @@ h(X)=\frac12\log\{(2\pi e)^d\det\Sigma\}.
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 \[
 -\mathbb E\log f(X)
 =\frac d2\log(2\pi)+\frac12\log\det\Sigma+
@@ -197,7 +197,7 @@ The quadratic expectation is \(d\).
 Among densities supported on a measurable set \(A\) of finite volume, the uniform density maximizes differential entropy, with maximum \(\log\operatorname{vol}(A)\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Let \(U_A\) be uniform on \(A\). Then
 \[
 D(P\|U_A)=\log\operatorname{vol}(A)-h(P)\ge0.

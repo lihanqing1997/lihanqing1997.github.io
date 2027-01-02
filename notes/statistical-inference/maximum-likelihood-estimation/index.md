@@ -40,7 +40,7 @@ If \(\hat\theta\) maximizes \(L(\theta;x)\) and \(\psi=g(\theta)\), then the pro
 contains \(g(\hat\theta)\). If \(g\) is one-to-one, \(\hat\psi=g(\hat\theta)\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The fiber containing \(\hat\theta\) has profile likelihood at least \(L(\hat\theta;x)\), while no fiber can have a larger value than the global supremum. Hence \(g(\hat\theta)\) is a profile maximizer.
 \end{proof}
 
@@ -62,7 +62,7 @@ M_n(\hat\theta_n)\ge\sup_{\theta\in\Theta}M_n(\theta)-o_p(1).
 Then \(\hat\theta_n\to_p\theta_0\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Fix \(\varepsilon>0\) and let
 \[
 3\delta=M(\theta_0)-
@@ -115,7 +115,7 @@ then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Taylor's theorem in integral form gives
 \[
 S_n(\hat\theta_n)
@@ -140,7 +140,7 @@ then
 The inverse observed information \(J_n(\hat\theta_n)^{-1}\) estimates the first-order asymptotic covariance of \(\hat\theta_n\).
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-estimated-covariance}
 Under the preceding MLE limit with positive definite information, continuity of the symmetric square root yields \(\hat I_n^{1/2}\to_P I^{1/2}\). Slutsky gives covariance \(I^{1/2}I^{-1}I^{1/2}=I_d\) for the limit. Also \(nJ_n^{-1}=\hat I_n^{-1}\to_P I^{-1}\) by continuity of inversion. This estimates the asymptotic covariance at the stated scale. Convergence of actual second moments requires separate tail control.
 \end{proof}
 
@@ -179,7 +179,7 @@ At points where \(\hat\lambda_\psi\) is differentiable and solves \(\partial_\la
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The chain rule gives
 \[
 \frac{\mathrm{d}}{\mathrm{d}\psi}\ell_n(\psi,\hat\lambda_\psi)

@@ -30,7 +30,7 @@ V=\bigoplus_{\lambda}E_\lambda,
 the direct sum of its eigenspaces. Equivalently, the sum of the geometric multiplicities of all eigenvalues equals \(\dim V\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 A basis of eigenvectors is the same as choosing bases inside eigenspaces whose union is a basis of \(V\). Suppose \(\sum_\lambda v_\lambda=0\) with \(v_\lambda\in E_\lambda\). Fix \(\lambda_0\) and apply \(\prod_{\mu\ne\lambda_0}(T-\mu I)\), over the other eigenvalues. Every other summand vanishes, since the commuting polynomial factors include one that kills it. The remaining vector is \(\prod_{\mu\ne\lambda_0}(\lambda_0-\mu)v_{\lambda_0}\). Its scalar is nonzero, so \(v_{\lambda_0}=0\). Repeating this for each eigenvalue proves directness. The dimension condition says exactly that the direct sum fills \(V\).
 \end{proof}
 
@@ -40,7 +40,7 @@ A basis of eigenvectors is the same as choosing bases inside eigenspaces whose u
 If \(\chi_T\) splits into distinct linear factors, then \(T\) is diagonalizable. More generally, \(T\) is diagonalizable over \(F\) if and only if its minimal polynomial splits into distinct linear factors.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Distinct eigenvalues provide independent eigenspaces, and if there are \(n\) distinct roots in dimension \(n\), the corresponding eigenvectors already form a basis. For the minimal polynomial criterion, the squarefree polynomial splits into coprime factors \((t-
 \lambda)\); Bezout identities for these factors produce projections onto the eigenspaces. Repeated factors are exactly the obstruction created by nontrivial nilpotent parts.
 \end{proof}
@@ -51,7 +51,7 @@ Distinct eigenvalues provide independent eigenspaces, and if there are \(n\) dis
 If the characteristic polynomial of \(T\) splits over \(F\), then \(T\) has an upper triangular matrix in some basis. In particular, every complex matrix is triangularizable.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Since \(\chi_T\) splits, \(T\) has an eigenvector \(v_1\). Extend \(v_1\) to a basis; the first column has zeros below the first entry. The induced operator on \(V/\operatorname{span}(v_1)\) has characteristic polynomial \(\chi_T/(t-
 \lambda_1)\), which also splits. Induct on dimension.
 \end{proof}
@@ -71,7 +71,7 @@ If \(A\) is triangular with diagonal entries \(\lambda_1,
 Thus determinant and trace are sums and products of eigenvalues counted with algebraic multiplicity whenever \(\chi_A\) splits.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-information-visible-from-triangular-form}
 In the determinant of an upper triangular matrix a nonvanishing term requires \(\pi(i)\ge i\) for every row, hence equality throughout since the two index sums agree. Lower triangular matrices reverse the inequalities. Apply the product formula to \(tI-A\) for the characteristic polynomial. The trace is the diagonal sum by definition.
 \end{proof}
 
@@ -91,7 +91,7 @@ has only the eigenvalue \(1\). Its eigenspace is \(\ker(A-I)=\operatorname{span}
 If two diagonalizable operators \(S,T\) commute and their minimal polynomials split, then they can be simultaneously diagonalized. Each eigenspace of \(S\) is \(T\)-invariant, and diagonalizing \(T\) inside those eigenspaces gives a common eigenbasis.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-commuting-diagonalizable-operators}
 If \(Sv=\lambda v\) then \(S(Tv)=T(Sv)=\lambda Tv\). On this invariant space the restricted \(T\) has minimal polynomial dividing that of \(T\), which splits without repetitions because \(T\) is diagonal in an eigenbasis. The coprime-kernel decomposition gives a basis of \(T\) eigenvectors on each such space. Taking their union over the direct eigenspace sum for \(S\) gives a common eigenbasis.
 \end{proof}
 

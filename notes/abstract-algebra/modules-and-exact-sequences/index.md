@@ -36,7 +36,7 @@ A submodule \(N\subset M\) is an additive subgroup closed under scalar multiplic
 Kernels and images of module homomorphisms are submodules, and \(M/\ker f\cong\operatorname{im}f\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The subgroup and scalar-closure checks are direct from linearity. The isomorphism theorem is proved exactly as for groups: send \(m+\ker f\) to \(f(m)\).
 \end{proof}
 
@@ -68,7 +68,7 @@ A short exact sequence is an exact sequence \(0\to A\xrightarrow{i}B\xrightarrow
 A short exact sequence \(0\to A\to B\to C\to0\) splits iff \(B\cong A\oplus C\) in a way compatible with the maps.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-short-exact-sequences-and-splitting}
 Write \(i:A\to B\) and \(p:B\to C\). Given a section \(s\) with \(ps=1\), map \((a,c)\) to \(i(a)+s(c)\). For \(b\in B\) choose \(c=p(b)\) and solve \(i(a)=b-s(c)\) uniquely by exactness and injectivity. Thus the map is an isomorphism respecting both structure maps. Conversely the inclusion of the second summand followed by any such isomorphism gives a section. A retraction onto \(A\) equivalently gives the section by inverting \(p\) on its kernel.
 \end{proof}
 
@@ -117,7 +117,7 @@ B\cong A\oplus C
 through an isomorphism compatible with the sequence.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Given a section \(s\), every
 \(b\in B\) decomposes as
 \[

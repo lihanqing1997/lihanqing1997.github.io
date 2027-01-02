@@ -28,7 +28,7 @@ A spline of degree \(r\) with knots \(a=t_0\lt t_1\lt\cdots\lt t_m=b\) is a func
 B-spline bases have local support: changing one coefficient affects only a few neighboring intervals. This locality gives sparse matrices, stable evaluation, and good behavior under local refinement.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-local-support}
 Degree-zero B-splines are interval indicators. The degree-\(p\) recurrence combines the two neighboring degree-\((p-1)\) splines at indices \(i,i+1\), so induction bounds the support by \([t_i,t_{i+p+1}]\). Thus a single coefficient affects at most \(p+1\) nonempty spans. On a span only neighboring basis functions contribute to evaluation. Their nonnegative weights sum to one under the usual endpoint convention, so coefficient perturbations are bounded by their maximum absolute value at each point.
 \end{proof}
 
@@ -38,7 +38,7 @@ Degree-zero B-splines are interval indicators. The degree-\(p\) recurrence combi
 The natural cubic spline interpolant minimizes \(\int_a^b |s''(x)|^2\,\mathrm{d}x\) among twice continuously differentiable functions interpolating the same data and satisfying the same endpoint conditions. Thus smoothness is encoded variationally.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-cubic-splines}
 Let \(v=s+h\) interpolate the same values. Then \(h\) vanishes at every knot. On each interval integrate \(\int s''h''\) by parts twice. The fourth derivative is zero since \(s\) is cubic. Terms containing \(h\) vanish at knots. Contributions \(s''h'\) cancel across internal knots by continuity and vanish at endpoints since \(s\) is natural. Therefore \(\int|v''|^2=\int|s''|^2+\int|h''|^2\). Equality forces \(h\) affine and zero at the two endpoints, hence identically zero.
 \end{proof}
 
@@ -48,7 +48,7 @@ Let \(v=s+h\) interpolate the same values. Then \(h\) vanishes at every knot. On
 For example, on knots of maximal spacing \(h\) a continuous piecewise linear interpolant has sup error at most \(h^2\|f^{(2)}\|_\infty/8\) for twice continuously differentiable \(f\), and at most \(Lh^\alpha\) for an \(\alpha\)-Hölder function with constant \(L\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-approximation-order}
 On each interval \([a,b]\) the two-node interpolation formula gives error at most \(\|f^{(2)}\|_\infty(x-a)(b-x)/2\le\|f^{(2)}\|_\infty h^2/8\). For Hölder data subtract the linear interpolant as a convex average of endpoint differences. Each is bounded by \(Lh^\alpha\). Taking the maximum over intervals proves both estimates.
 \end{proof}
 
@@ -83,7 +83,7 @@ Among all \(f\in H^2(a,b)\) interpolating the data, it minimizes
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Existence and uniqueness reduce
 to a strictly diagonally dominant tridiagonal system for the knot second
 derivatives. For the variational statement, write \(f=s+g\) with

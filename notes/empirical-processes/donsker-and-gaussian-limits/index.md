@@ -64,7 +64,7 @@ If every \(f\in\mathcal F\) belongs to \(L_2(P)\), then the finite-dimensional d
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For every \(a=(a_1,\ldots,a_k)^\top\in\mathbb R^k\),
 \[
 \sum_{j=1}^k a_j\mathbb G_nf_j
@@ -90,7 +90,7 @@ P^*\!\left(
 for every \(\eta>0\). Conversely, Donsker convergence to such a bridge implies this asymptotic equicontinuity.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Fix \(\delta>0\) and choose a finite \(\delta\)-net \(f_1,\ldots,f_N\). Let \(\pi_\delta f\) be a net point satisfying \(\rho_P(f,\pi_\delta f)<\delta\). Then
 \[
 \|\mathbb G_n-\mathbb G_n\circ\pi_\delta\|_{\mathcal F}
@@ -123,8 +123,10 @@ J_{[]}(1,\mathcal F,L_2(P))
 then \(\mathcal F\) is \(P\)-Donsker.
 \end{theorem}
 
-\begin{proof}[Application of an external theorem.]
-Use the bracketing central limit theorem of van der Vaart and Wellner (1996), Theorem 2.5.6. Its general chaining proof for unbounded brackets is an external prerequisite. Here the normalized integral on \((0,1)\) becomes the ordinary bracketing integral up to \(\|F\|_{P,2}\) after the substitution \(u=\varepsilon\|F\|_{P,2}\). At every larger positive radius the bracket count is finite by monotonicity. One bracket \([-F,F]\) suffices beyond twice the envelope norm. This verifies finiteness over all scales using the unaugmented square root of log count. Every function is square integrable by domination. At zero envelope norm the entire process vanishes almost surely since the common envelope is zero on the sample. Thus the theorem gives the asserted limit.
+\begin{proof}[Application of an external theorem.]\label{proof-3}
+Use the bracketing central limit theorem of van der Vaart and Wellner (1996), Theorem 2.5.6. Its general chaining proof for unbounded brackets is an external prerequisite. Here the normalized integral on \((0,1)\) becomes the ordinary bracketing integral up to \(\|F\|_{P,2}\) after the substitution \(u=\varepsilon\|F\|_{P,2}\). At every larger positive radius the bracket count is finite by monotonicity.
+
+One bracket \([-F,F]\) suffices beyond twice the envelope norm. This verifies finiteness over all scales using the unaugmented square root of log count. Every function is square integrable by domination. At zero envelope norm the entire process vanishes almost surely since the common envelope is zero on the sample. Thus the theorem gives the asserted limit.
 \end{proof}
 
 ### Uniform covering entropy
@@ -183,7 +185,7 @@ The following operations preserve the Donsker property whenever the displayed cl
 4. products \(\mathcal F\mathcal G\) when both classes are uniformly bounded.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Subclasses require no new coordinates. Finite unions and linear combinations are continuous images of the joint process on a finite product of Donsker classes. If \(\phi\) is \(L\)-Lipschitz, then
 \[
 \|\phi\circ f-\phi\circ g\|_{Q,2}
@@ -207,7 +209,7 @@ If \(\mathcal F\) is \(P\)-Donsker, then
 Thus every Donsker class is Glivenko–Cantelli in probability.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-examples-and-permanence}
 The supremum norm is continuous and its value at the tight limit is finite almost surely. Thus \(\|\mathbb G_n\|_{\mathcal F}\) is bounded in outer probability. Multiplication by \(n^{-1/2}\) makes it converge to zero, and the defining identity of the empirical process gives the asserted rate.
 \end{proof}
 

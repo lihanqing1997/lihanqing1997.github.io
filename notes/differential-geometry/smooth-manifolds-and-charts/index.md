@@ -47,7 +47,7 @@ Every smooth atlas is
 contained in a unique maximal smooth atlas.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Add every chart smoothly
 compatible with all charts in the given atlas. Two newly added charts are
 compatible: on an overlap, insert any original chart around each point and
@@ -69,7 +69,7 @@ is smooth near \(\varphi(p)\). A bijection with smooth inverse is a
 diffeomorphism.
 \end{definition}
 
-\begin{proof}[Coordinate independence.]
+\begin{proof}[Coordinate independence.]\label{proof-2}
 Replacing
 \(\varphi,\psi\) by other charts composes the displayed map on both sides
 with smooth transition maps. The chain rule therefore preserves smoothness.
@@ -105,8 +105,10 @@ cover of a smooth manifold \(M\), there are smooth functions
 \]
 \end{theorem}
 
-\begin{proof}
-A second-countable Hausdorff manifold is paracompact. Use the [locally finite shrinking and bump construction](/notes/general-topology/paracompactness-and-partitions-of-unity/) for the given open cover. Choose locally finite relatively compact coordinate balls \(V_i\) with closures inside assigned \(U_{\alpha(i)}\) and smaller closed sets covering the manifold. Smooth nonnegative bumps supported in \(V_i\) and positive on those closed sets have positive locally finite sum \(s\). Set \(\rho_\alpha\) to the sum of all bumps assigned to \(\alpha\) divided by \(s\). Local finiteness makes each union of the corresponding closed supports closed, hence the support lies in \(U_\alpha\). The normalized functions sum to one.
+\begin{proof}\label{proof-of-theorem-partitions-of-unity}
+A second-countable Hausdorff manifold is paracompact. Use the [locally finite shrinking and bump construction](/notes/general-topology/paracompactness-and-partitions-of-unity/) for the given open cover. Choose locally finite relatively compact coordinate balls \(V_i\) with closures inside assigned \(U_{\alpha(i)}\) and smaller closed sets covering the manifold.
+
+Smooth nonnegative bumps supported in \(V_i\) and positive on those closed sets have positive locally finite sum \(s\). Set \(\rho_\alpha\) to the sum of all bumps assigned to \(\alpha\) divided by \(s\). Local finiteness makes each union of the corresponding closed supports closed, hence the support lies in \(U_\alpha\). The normalized functions sum to one.
 \end{proof}
 
 Partitions of unity turn local constructions into global ones. They build

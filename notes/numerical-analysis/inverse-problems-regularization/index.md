@@ -34,7 +34,7 @@ Tikhonov regularization replaces \(Ax\approx b\) by minimizing \(\|Ax-b\|^2+\lam
 In the SVD basis, regularization multiplies each noisy inverse coefficient by a filter factor. Truncated SVD discards small singular values; Tikhonov shrinks them continuously.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-spectral-filtering}
 Write \(A v_j=\sigma_j u_j\). In these coordinates the positive-mode inverse divides \(\langle y,u_j\rangle\) by \(\sigma_j\). A threshold retains only modes above it. Minimizing \(\|Ax-y\|^2+\lambda\|x\|^2\) separately gives \(x_j=\sigma_j\langle y,u_j\rangle/(\sigma_j^2+\lambda)\). Relative to the raw inverse this multiplies by \(\sigma_j^2/(\sigma_j^2+\lambda)\), with zero output in the kernel.
 \end{proof}
 
@@ -44,7 +44,7 @@ Write \(A v_j=\sigma_j u_j\). In these coordinates the positive-mode inverse div
 Regularization introduces bias to control noise amplification. Under source conditions and noise bounds, an appropriate choice of \(\lambda\) yields convergence rates determined by smoothness and singular-value decay.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-bias-variance-tradeoff}
 Take noisy data \(y=Ax+\eta\) with \(\|\eta\|\le\delta\) and \(x=(A^*A)^\nu w\), \(\|w\|\le M\), \(0<\nu\le1\). In the singular basis the Tikhonov bias multiplier on \(w\) is \(\lambda t^\nu/(t+\lambda)\) at \(t=\sigma^2\). It is at most \(\lambda^\nu\) since \(s^\nu\le1+s\). The noise multiplier \(\sqrt t/(t+\lambda)\) is at most \(1/(2\sqrt\lambda)\) by arithmetic-geometric mean. Thus total error is at most \(M\lambda^\nu+\delta/(2\sqrt\lambda)\). For fixed \(M\) choose \(\lambda=\delta^{2/(2\nu+1)}\) to get rate \(\delta^{2\nu/(2\nu+1)}\). A variance calculation with random noise would instead involve sums over the singular spectrum.
 \end{proof}
 
@@ -88,7 +88,7 @@ x_\alpha^\delta
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The strictly convex objective has
 normal equation
 \((K^*K+\alpha I)x=K^*y^\delta\). Expanding in the singular basis gives the

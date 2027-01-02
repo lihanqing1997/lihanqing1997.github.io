@@ -30,7 +30,7 @@ Under prior \(\Pi\), let
 almost surely under the prior predictive law, then \(a^*\) is Bayes.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-posterior-bayes-actions}
 For a nonnegative or integrable loss, disintegrate the joint prior and observation law. Given \(x\), the conditional risk of a randomized competitor is an average of \(\rho(a\mid x)\) under its action kernel. This average is at least \(\rho(a^*(x)\mid x)\) almost surely. Integrate against the predictive law. Measurability makes the minimizing choice an admissible decision rule for this comparison.
 \end{proof}
 
@@ -91,10 +91,12 @@ N_p(0,I^{-1})
 in total variation in probability.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 In local coordinates compare the posterior with the normal law having mean \(I^{-1}\Delta_n\) and covariance \(I^{-1}\). Its density is proportional to \(\exp(h^\top\Delta_n-h^\top Ih/2)\) by completion of the square. On every fixed ball the ratio of the unnormalized posterior to this kernel times the prior density at the truth converges uniformly in probability to one by uniform LAN and prior continuity. If the ratio is between \(1-\eta\) and \(1+\eta\), the two normalizers on that ball satisfy the same bounds, so the normalized ratio differs from one by at most \(2\eta/(1-\eta)\) there.
 
-The normal laws are tight in probability by tightness of the central sequence. The posterior concentration condition gives tightness on the same scale. Otherwise one could choose growing integer radii and a subsequence along which posterior tail mass exceeds a fixed tolerance with probability bounded away from zero. Extending those radii as a step sequence contradicts condition 3. Choose the fixed radius large to make both outer masses small with high probability. Conditioning a law on a ball costs its outside mass in total variation. Add the two tail costs to the conditional comparison and let the tolerances vanish. Recentring changes the Gaussian mean by \(o_p(1)\), which changes its law by \(o_p(1)\) in total variation by continuity of translations of the normal density.
+The normal laws are tight in probability by tightness of the central sequence. The posterior concentration condition gives tightness on the same scale. Otherwise one could choose growing integer radii and a subsequence along which posterior tail mass exceeds a fixed tolerance with probability bounded away from zero. Extending those radii as a step sequence contradicts condition 3.
+
+Choose the fixed radius large to make both outer masses small with high probability. Conditioning a law on a ball costs its outside mass in total variation. Add the two tail costs to the conditional comparison and let the tolerances vanish. Recentring changes the Gaussian mean by \(o_p(1)\), which changes its law by \(o_p(1)\) in total variation by continuity of translations of the normal density.
 \end{proof}
 
 ### Bayes estimators and efficient risk
@@ -110,8 +112,10 @@ I^{-1}\Delta_n+o_p(1)
 For regularity assume the LAN expansion along convergent local directions and contiguity. For local quadratic minimaxity also assume uniform integrability of the squared scaled errors over bounded local shifts.
 \end{corollary}
 
-\begin{proof}
-Truncate each local coordinate to \([-M,M]\). Its two expectations differ by at most \(2M\) times the posterior approximation error in total variation. Posterior first-moment tail control and tight Gaussian centers allow removal of the truncation in probability. Thus the posterior mean has the stated expansion and the score CLT gives its limit. Under each convergent local shift the remainder transfers by contiguity and the third lemma gives score mean shift \(Ih\). Subtracting the true shift cancels it. This is regularity. Under the additional uniform integrability, truncated quadratic risk convergence is uniform on compact shift sets by subsequence extraction. Chapter 16 gives attainment of the bound.
+\begin{proof}\label{proof-of-corollary-bayes-estimators-and-efficient-risk}
+Truncate each local coordinate to \([-M,M]\). Its two expectations differ by at most \(2M\) times the posterior approximation error in total variation. Posterior first-moment tail control and tight Gaussian centers allow removal of the truncation in probability. Thus the posterior mean has the stated expansion and the score CLT gives its limit.
+
+Under each convergent local shift the remainder transfers by contiguity and the third lemma gives score mean shift \(Ih\). Subtracting the true shift cancels it. This is regularity. Under the additional uniform integrability, truncated quadratic risk convergence is uniform on compact shift sets by subsequence extraction. Chapter 16 gives attainment of the bound.
 \end{proof}
 
 Total-variation convergence alone controls bounded posterior functionals. Posterior means involve an unbounded function and require uniform integrability of posterior local moments.
@@ -134,7 +138,7 @@ P_{\theta_0}(\theta_0\in C_n)\to1-\alpha.
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-credible-ellipsoids-and-frequentist-coverage}
 Under the centered approximating law the quadratic form is the squared norm of a standard normal vector. The posterior probability differs from its chi-square probability by at most the total variation distance. Under repeated sampling at the truth the standardized center has the same limiting normal law. Its squared norm converges to the same chi-square law, which has no mass at the cutoff.
 \end{proof}
 
@@ -158,7 +162,7 @@ H\sim N(I^{-1}\Delta,I^{-1}).
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-posterior-decisions-under-general-loss}
 Take any subsequence and a further weakly convergent joint subsequence of the risk functions and their minimizing actions, using the assumed tightness in the locally uniform topology and in Euclidean action space. Evaluation is continuous on continuous functions with that topology and converging arguments. For each fixed rational vector the minimizing inequality therefore passes to the limit by the closed-set bound. Intersect these countably many probability-one events and use continuity to cover all actions. Uniqueness identifies the limiting action and every subsequence gives the same law.
 \end{proof}
 

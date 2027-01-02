@@ -17,28 +17,28 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 | [Linear algebra](reviews/linear-algebra.md) | I | 20 | 89 | 20 | 87 | 0 | 0 | 0 | 2 | 21 | 0 | 0 | 0 | 0 |
 | [Abstract algebra](reviews/abstract-algebra.md) | I | 20 | 93 | 20 | 92 | 0 | 0 | 0 | 5 | 24 | 0 | 0 | 0 | 0 |
 | [Real analysis](reviews/real-analysis.md) | I | 50 | 285 | 50 | 281 | 0 | 0 | 0 | 19 | 68 | 39 | 1 | 1 | 0 |
-| [Complex analysis](reviews/complex-analysis.md) | I | 25 | 135 | 25 | 132 | 0 | 0 | 0 | 6 | 30 | 8 | 2 | 3 | 0 |
+| [Complex analysis](reviews/complex-analysis.md) | I | 25 | 135 | 25 | 132 | 0 | 0 | 0 | 6 | 30 | 8 | 2 | 2 | 0 |
 | [Functional analysis](reviews/functional-analysis.md) | I | 25 | 114 | 25 | 114 | 0 | 0 | 0 | 4 | 28 | 7 | 0 | 1 | 0 |
-| [General topology](reviews/general-topology.md) | I | 20 | 100 | 20 | 98 | 0 | 0 | 0 | 2 | 26 | 0 | 0 | 2 | 0 |
+| [General topology](reviews/general-topology.md) | I | 20 | 100 | 21 | 98 | 0 | 0 | 0 | 2 | 26 | 0 | 0 | 2 | 0 |
 | [Differential geometry](reviews/differential-geometry.md) | I | 20 | 52 | 20 | 53 | 0 | 0 | 3 | 0 | 24 | 2 | 3 | 1 | 0 |
 | [Number theory](reviews/number-theory.md) | I | 20 | 59 | 20 | 62 | 0 | 0 | 4 | 2 | 26 | 0 | 6 | 1 | 0 |
 | [Optimization](reviews/optimization.md) | I | 31 | 92 | 31 | 91 | 0 | 0 | 0 | 2 | 32 | 2 | 0 | 1 | 0 |
 | [Optimal transport](reviews/optimal-transport.md) | I | 29 | 135 | 56 | 139 | 0 | 0 | 13 | 13 | 36 | 28 | 28 | 1 | 0 |
 | [Numerical analysis](reviews/numerical-analysis.md) | I | 30 | 114 | 30 | 112 | 0 | 0 | 0 | 0 | 37 | 3 | 1 | 2 | 0 |
 | [Differential equations](reviews/differential-equations.md) | I | 20 | 56 | 20 | 55 | 0 | 0 | 1 | 1 | 25 | 5 | 2 | 2 | 0 |
-| [Probability theory](reviews/probability-theory.md) | I | 55 | 296 | 57 | 290 | 0 | 0 | 8 | 10 | 20 | 65 | 13 | 3 | 0 |
+| [Probability theory](reviews/probability-theory.md) | I | 55 | 296 | 58 | 290 | 0 | 0 | 8 | 8 | 19 | 65 | 13 | 3 | 0 |
 | [Statistical inference](reviews/statistical-inference.md) | II | 30 | 140 | 29 | 134 | 0 | 0 | 0 | 2 | 20 | 3 | 6 | 0 | 0 |
 | [Survival analysis](reviews/survival-analysis.md) | II | 19 | 97 | 18 | 94 | 0 | 0 | 3 | 0 | 7 | 3 | 5 | 0 | 0 |
 | [Bayesian statistics](reviews/bayesian-statistics.md) | II | 45 | 290 | 44 | 279 | 0 | 0 | 2 | 2 | 72 | 22 | 9 | 1 | 0 |
-| [Empirical processes](reviews/empirical-processes.md) | I | 28 | 129 | 30 | 132 | 0 | 0 | 5 | 4 | 24 | 7 | 9 | 0 | 0 |
+| [Empirical processes](reviews/empirical-processes.md) | I | 28 | 129 | 31 | 132 | 0 | 0 | 5 | 4 | 24 | 7 | 9 | 0 | 0 |
 | [Statistical decision theory](reviews/statistical-decision-theory.md) | I | 33 | 124 | 34 | 124 | 0 | 0 | 0 | 1 | 25 | 12 | 2 | 1 | 0 |
 | [Information theory](reviews/information-theory.md) | I | 30 | 212 | 30 | 206 | 0 | 0 | 0 | 5 | 59 | 4 | 4 | 0 | 0 |
-| [Information geometry](reviews/information-geometry.md) | I | 31 | 130 | 31 | 128 | 0 | 0 | 0 | 5 | 43 | 5 | 1 | 1 | 0 |
+| [Information geometry](reviews/information-geometry.md) | I | 31 | 130 | 31 | 128 | 0 | 0 | 0 | 4 | 42 | 5 | 1 | 1 | 0 |
 | [Causal inference](reviews/causal-inference.md) | I | 20 | 76 | 20 | 75 | 0 | 0 | 0 | 0 | 29 | 1 | 3 | 0 | 0 |
-| [Statistical learning](reviews/statistical-learning.md) | I | 23 | 187 | 23 | 185 | 0 | 0 | 0 | 2 | 31 | 4 | 3 | 0 | 0 |
+| [Statistical learning](reviews/statistical-learning.md) | I | 23 | 187 | 23 | 185 | 0 | 0 | 0 | 1 | 31 | 5 | 3 | 0 | 0 |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | I | 33 | 104 | 175 | 90 | 0 | 0 | 0 | 6 | 63 | 6 | 0 | 1 | 0 |
-| [Transformers](reviews/transformers.md) | I | 25 | 4 | 92 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
-| Total |  | 682 | 3113 | 920 | 3056 | 0 | 0 | 39 | 94 | 770 | 226 | 99 | 22 | 0 |
+| [Transformers](reviews/transformers.md) | I | 25 | 4 | 93 | 3 | 0 | 0 | 0 | 2 | 0 | 0 | 1 | 0 | 0 |
+| Total |  | 682 | 3113 | 924 | 3056 | 0 | 0 | 39 | 91 | 768 | 227 | 99 | 21 | 0 |
 
 ## How to use the cues
 
@@ -97,26 +97,26 @@ First three checks count pages needing review among non-lab pages. Numbering inc
 | [Real analysis](reviews/real-analysis.md) | 50 | 0 | 0 | 0 | 50 | 0 | 50 |
 | [Complex analysis](reviews/complex-analysis.md) | 25 | 0 | 0 | 0 | 25 | 0 | 25 |
 | [Functional analysis](reviews/functional-analysis.md) | 25 | 0 | 0 | 0 | 25 | 0 | 25 |
-| [General topology](reviews/general-topology.md) | 20 | 0 | 0 | 0 | 20 | 0 | 20 |
+| [General topology](reviews/general-topology.md) | 20 | 0 | 0 | 0 | 20 | 0 | 21 |
 | [Differential geometry](reviews/differential-geometry.md) | 20 | 0 | 0 | 0 | 20 | 0 | 20 |
 | [Number theory](reviews/number-theory.md) | 20 | 0 | 0 | 0 | 20 | 0 | 20 |
 | [Optimization](reviews/optimization.md) | 31 | 0 | 0 | 0 | 31 | 0 | 31 |
 | [Optimal transport](reviews/optimal-transport.md) | 29 | 0 | 0 | 0 | 28 | 0 | 56 |
 | [Numerical analysis](reviews/numerical-analysis.md) | 30 | 0 | 0 | 0 | 30 | 0 | 30 |
 | [Differential equations](reviews/differential-equations.md) | 20 | 0 | 0 | 0 | 20 | 0 | 20 |
-| [Probability theory](reviews/probability-theory.md) | 55 | 0 | 0 | 0 | 55 | 0 | 57 |
+| [Probability theory](reviews/probability-theory.md) | 55 | 0 | 0 | 0 | 55 | 0 | 58 |
 | [Statistical inference](reviews/statistical-inference.md) | 30 | 0 | 0 | 0 | 29 | 0 | 29 |
 | [Survival analysis](reviews/survival-analysis.md) | 19 | 0 | 0 | 0 | 18 | 0 | 18 |
 | [Bayesian statistics](reviews/bayesian-statistics.md) | 45 | 0 | 0 | 0 | 44 | 0 | 44 |
-| [Empirical processes](reviews/empirical-processes.md) | 28 | 0 | 0 | 0 | 28 | 0 | 30 |
+| [Empirical processes](reviews/empirical-processes.md) | 28 | 0 | 0 | 0 | 28 | 0 | 31 |
 | [Statistical decision theory](reviews/statistical-decision-theory.md) | 33 | 0 | 0 | 0 | 33 | 0 | 34 |
 | [Information theory](reviews/information-theory.md) | 30 | 0 | 0 | 0 | 30 | 0 | 30 |
 | [Information geometry](reviews/information-geometry.md) | 31 | 0 | 0 | 0 | 31 | 0 | 31 |
 | [Causal inference](reviews/causal-inference.md) | 20 | 0 | 0 | 0 | 20 | 0 | 20 |
 | [Statistical learning](reviews/statistical-learning.md) | 23 | 0 | 0 | 0 | 23 | 0 | 23 |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | 32 | 0 | 0 | 0 | 31 | 0 | 171 |
-| [Transformers](reviews/transformers.md) | 24 | 0 | 0 | 0 | 23 | 0 | 92 |
-| Total | 680 | 0 | 0 | 0 | 674 | 0 | 916 |
+| [Transformers](reviews/transformers.md) | 24 | 0 | 0 | 0 | 23 | 0 | 93 |
+| Total | 680 | 0 | 0 | 0 | 674 | 0 | 920 |
 
 ## Exercise distribution
 

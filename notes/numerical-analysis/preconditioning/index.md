@@ -28,7 +28,7 @@ A preconditioner \(M\) approximates \(A\) but is easier to invert. One may solve
 For symmetric positive definite systems, a preconditioner spectrally equivalent to the matrix bounds the condition number of the symmetrically preconditioned operator. The preconditioner should also be cheap enough that each iteration remains affordable.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-spectral-clustering}
 Suppose \(cM\preceq A\preceq CM\) with \(M\) positive definite and \(c>0\). Substitute \(x=M^{-1/2}v\) in the inequalities for the two quadratic forms. The Rayleigh quotient of \(M^{-1/2}AM^{-1/2}\) lies in \([c,C]\), hence its condition number is at most \(C/c\). This is useful when that ratio is small and applying the inverse preconditioner costs less than the work saved.
 \end{proof}
 
@@ -44,7 +44,7 @@ Incomplete LU or Cholesky factorization drops selected fill-in entries while app
 In a spectral two-grid model for the uniform one-dimensional Dirichlet Laplacian, one weighted Jacobi sweep and exact correction of the low sine modes contract the energy norm by at most \(1/3\), independent of the mesh size.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-multigrid-principle}
 Consider the one-dimensional uniform Dirichlet Laplacian. On a sine mode of angle \(\theta\) its diagonal-scaled eigenvalue is \(1-\cos\theta\). Weighted Jacobi with weight \(2/3\) multiplies the error by \(1/3+(2/3)\cos\theta\), at most \(1/3\) in magnitude for \(\pi/2\le\theta\le\pi\). In an ideal spectral two-grid method choose the coarse space as all lower modes. Exact Galerkin correction removes their coefficients since the modes are energy-orthogonal, leaving a contraction at most \(1/3\) independently of mesh size. For geometric coarse grids an approximation estimate is needed to replace this exact spectral separation.
 \end{proof}
 
@@ -91,7 +91,7 @@ Then eigenvalues of \(M^{-1}A\) lie in \([c,C]\), so preconditioned CG obeys
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Generalized eigenvalues satisfy
 \[
 \lambda=\frac{x^\top Ax}{x^\top Mx},

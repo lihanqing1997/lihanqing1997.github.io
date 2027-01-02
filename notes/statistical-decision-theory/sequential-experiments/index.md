@@ -59,7 +59,7 @@ Q(A)=E_P(L_\tau1_A)
 for every bounded stopping time \(\tau\) and \(A\in\mathcal F_\tau\). Thus \(L_\tau\) is the likelihood ratio of the stopped experiment.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The martingale property follows from iterated conditional expectation. For bounded \(\tau\), write
 \(A=\bigcup_t(A\cap\{\tau=t\})\) in discrete time. Each piece belongs to
 \(\mathcal F_t\), and
@@ -106,7 +106,7 @@ P_1(\text{accept})\leq B.
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 On rejection,
 \(\Lambda_\tau\geq A\). Since \(E_0\Lambda_\tau\leq1\) for a nonnegative stopped martingale,
 \[
@@ -144,7 +144,7 @@ t\mapsto h^\top I^{1/2}W_t-\frac12t\,h^\top Ih,
 where \(W_t\) is standard Brownian motion. Stopping rules that are continuous functionals of the path transfer to stopping times in this Brownian drift experiment.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-local-sequential-limit}
 For fixed \(h\) the linear map on score paths is continuous at the continuous limit. The drift with \(\lfloor nt\rfloor/n\) differs from the stated drift by at most \(h^\top Ih/(2n)\) uniformly. Add the uniform remainder and apply Slutsky. The joint map from a continuous path to the path and its stopping time is continuous wherever the stopping functional is continuous. Evaluation there is continuous as well. The functional must be nonanticipating to define a stopping time, and continuity is required almost surely under the limiting law.
 \end{proof}
 

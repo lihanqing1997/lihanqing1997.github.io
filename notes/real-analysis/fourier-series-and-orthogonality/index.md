@@ -130,7 +130,9 @@ At any such point of local bounded variation where \(f\) is continuous, the limi
 \end{theorem}
 
 \begin{proof}
-With \(m=N+1/2\) subtract the desired midpoint from the symmetrized Dirichlet kernel formula. The error is \(1/(2\pi)\) times the integral over \((0,\pi)\) of \(g(t)\sin(mt)/\sin(t/2)\), where \(g(t)=f(x+t)+f(x-t)-f(x+)-f(x-)\). Away from zero the factor multiplying the sine is integrable, so Riemann–Lebesgue applies. Near zero extend \(h(t)=tg(t)/\sin(t/2)\) by \(h(0)=0\). It has bounded variation and no jump at zero. The primitive \(A_m(s)=\int_0^s\sin(mt)/t\,dt\) is bounded uniformly in \(s,m\) by substitution and integration by parts from one upward. Stieltjes integration by parts bounds the near integral through \(\delta\) by \(\sup|A_m|(|h(\delta)|+\operatorname{Var}_{[0,\delta]}h)\). This tends to zero uniformly as \(\delta\downarrow0\) because the variation measure has no atom at zero. First choose \(\delta\), then let \(N\) tend to infinity.
+With \(m=N+1/2\) subtract the desired midpoint from the symmetrized Dirichlet kernel formula. The error is \(1/(2\pi)\) times the integral over \((0,\pi)\) of \(g(t)\sin(mt)/\sin(t/2)\), where \(g(t)=f(x+t)+f(x-t)-f(x+)-f(x-)\). Away from zero the factor multiplying the sine is integrable, so Riemann–Lebesgue applies. Near zero extend \(h(t)=tg(t)/\sin(t/2)\) by \(h(0)=0\). It has bounded variation and no jump at zero.
+
+The primitive \(A_m(s)=\int_0^s\sin(mt)/t\,dt\) is bounded uniformly in \(s,m\) by substitution and integration by parts from one upward. Stieltjes integration by parts bounds the near integral through \(\delta\) by \(\sup|A_m|(|h(\delta)|+\operatorname{Var}_{[0,\delta]}h)\). This tends to zero uniformly as \(\delta\downarrow0\) because the variation measure has no atom at zero. First choose \(\delta\), then let \(N\) tend to infinity.
 \end{proof}
 
 ### Least-squares projection onto frequencies

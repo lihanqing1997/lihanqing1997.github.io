@@ -36,7 +36,7 @@ A morphism \(f:A\to B\) is an isomorphism if there exists \(g:B\to A\) with \(gf
 An object satisfying a universal property is unique up to unique isomorphism, whenever the universal property specifies a representing object for a given mapping problem.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Suppose \(A\) and \(B\) both satisfy the same universal property. Applying the property of \(A\) to \(B\) gives a unique map \(A\to B\), and applying the property of \(B\) to \(A\) gives a unique map \(B\to A\). The composites satisfy the same defining property as identity maps, so uniqueness forces both composites to be identities.
 \end{proof}
 
@@ -76,7 +76,7 @@ The free group on \(S\) consists of reduced words in letters from \(S\) and thei
 Quotient groups, quotient rings, and quotient modules are universal among maps killing a specified normal subgroup, ideal, or submodule. Tensor products are universal among bilinear maps.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-universal-quotients-and-tensor-products}
 For any map killing the defining subgroup, ideal or submodule, two representatives of a class have equal images since their quotient or difference is killed. Mapping a class to this common value respects the induced operations. Every class has a representative, forcing uniqueness. For a tensor product start from the free module on pairs and kill the additivity and scalar relations in each slot. A bilinear map extends linearly to the free module and kills exactly the required relations in the sense that their span lies in the kernel. It thus descends uniquely by the quotient argument.
 \end{proof}
 
@@ -104,7 +104,7 @@ category \(\mathcal C\), an object \(A\), and a functor
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Given \(x\in F(A)\), define
 \[
 \eta_X(f:A\to X)=F(f)(x).

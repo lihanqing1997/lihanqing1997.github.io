@@ -27,7 +27,7 @@ The operator \(T\) is diagonalizable over \(F\) if and only if its minimal polyn
 \lambda)\) in \(m_T\) measures the largest Jordan block size for \(\lambda\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-minimal-polynomial}
 On an eigenbasis a polynomial kills \(T\) exactly when it vanishes at every eigenvalue. Its monic generator is the product over distinct roots. Conversely a square-free split annihilator gives a direct sum of the linear-factor kernels by repeatedly applying the coprime decomposition. On a Jordan block of size \(r\) at \(\lambda\), the shift \(T-\lambda I\) has \(r\)th power zero and nonzero \((r-1)\)st power. A polynomial factor nonzero at \(\lambda\) is invertible on that block by triangularity. Thus annihilation requires exactly the largest such block exponent.
 \end{proof}
 
@@ -52,7 +52,7 @@ V=\bigoplus_\lambda G_\lambda,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The powers \((t-
 \lambda)^{a_\lambda}\) are pairwise coprime. Bezout identities among these factors produce polynomial projection operators whose images are the generalized eigenspaces. The direct-sum decomposition follows from coprimeness, and dimensions agree with algebraic multiplicities by triangularizing \(T\).
 \end{proof}
@@ -85,8 +85,10 @@ J_r(\lambda)=
 \]
 \end{theorem}
 
-\begin{proof}
-Split the space by the coprime factors of the characteristic polynomial using Cayley–Hamilton. On the part for \(\lambda\) put \(N=T-\lambda I\), nilpotent. Define \(K_i=\ker N^i\) starting with \(K_0=0\) and ending with the whole part at \(K_r\). The map \(N:K_{i+1}/K_i\to K_i/K_{i-1}\) is injective since \(Nv\in K_{i-1}\) forces \(v\in K_i\). Choose representatives of a basis at the top quotient. In the next quotient their images under \(N\) are independent, so extend those images to a basis and choose representatives for the added vectors. Descending in this way produces chains. The selected vectors form a basis since at every step they give a basis modulo the preceding kernel. Order each chain from its last nonzero image back to its starting vector. Then \(N\) sends each member to its predecessor and kills the first. Adding \(\lambda I\) gives exactly the stated blocks.
+\begin{proof}\label{proof-of-theorem-jordan-chains}
+Split the space by the coprime factors of the characteristic polynomial using Cayley–Hamilton. On the part for \(\lambda\) put \(N=T-\lambda I\), nilpotent. Define \(K_i=\ker N^i\) starting with \(K_0=0\) and ending with the whole part at \(K_r\). The map \(N:K_{i+1}/K_i\to K_i/K_{i-1}\) is injective since \(Nv\in K_{i-1}\) forces \(v\in K_i\). Choose representatives of a basis at the top quotient.
+
+In the next quotient their images under \(N\) are independent, so extend those images to a basis and choose representatives for the added vectors. Descending in this way produces chains. The selected vectors form a basis since at every step they give a basis modulo the preceding kernel. Order each chain from its last nonzero image back to its starting vector. Then \(N\) sends each member to its predecessor and kills the first. Adding \(\lambda I\) gives exactly the stated blocks.
 \end{proof}
 
 ### Reading a Jordan form
@@ -112,7 +114,7 @@ J^m=\sum_{k=0}^{\min(m,r-1)}\binom{m}{k}\lambda^{m-k}N^k.
 This formula explains polynomial factors in powers of non-diagonalizable matrices.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-powers-and-functions-of-jordan-blocks}
 The binomial theorem applies because the scalar matrix commutes with \(N\). Terms with exponent at least \(r\) vanish. For nonnegative integer \(m\) only \(k\le m\) occurs, so the truncated formula never uses negative powers even if \(\lambda=0\). At \(m=0\) the zeroth matrix power is the identity.
 \end{proof}
 
@@ -152,7 +154,7 @@ v,\ Nv,\ \ldots,\ N^{r-1}v
 written in reverse order so that \(N\) has nilpotent Jordan blocks.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Put
 \(K_j=\ker N^j\). Choose a basis of \(K_1\), extend it to a basis of \(K_2\),
 and continue through

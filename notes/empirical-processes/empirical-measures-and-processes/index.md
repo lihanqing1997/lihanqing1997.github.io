@@ -50,7 +50,7 @@ and, for every \(n\),
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Centering gives the zero mean. Independence makes cross-observation covariances vanish, so
 \[
 \begin{aligned}
@@ -74,7 +74,7 @@ where
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-increment-variance}
 Put \(h=f-g\) and \(Y_i=h(X_i)-Ph\). Expanding \(n^{-1}E(\sum_iY_i)^2\) gives \(n\) equal diagonal terms and zero mixed terms by independence and centering. The result is \(EY_1^2=P(h-Ph)^2\).
 \end{proof}
 
@@ -92,7 +92,7 @@ where
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For every \(a\in\mathbb R^k\),
 \[
 \sum_{j=1}^ka_j\mathbb G_nf_j
@@ -115,7 +115,7 @@ If \(\mathcal F=\{f_1,\ldots,f_N\}\) is finite and every \(f_j\in L^1(P)\), then
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The strong law gives \((P_n-P)f_j\to0\) almost surely for each \(j\). The intersection of finitely many probability-one events still has probability one, and the maximum of finitely many convergent absolute values tends to zero.
 \end{proof}
 
@@ -136,7 +136,7 @@ Then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Apply the exponential maximum bound to the \(2N\) variables \(\{\mathbb G_nf,-\mathbb G_nf:f\in\mathcal F\}\):
 \[
 \begin{aligned}
@@ -159,7 +159,7 @@ If every \(f\in\mathcal F\) takes values in an interval of length \(b\), Hoeffdi
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-bounded-coordinates}
 A centered variable with range length \(b\) has moment generating function at most \(\exp(\lambda^2 b^2/8)\) by Hoeffding's lemma. Apply this at \(\lambda/\sqrt n\) and multiply the \(n\) bounds by independence. Comparing exponents with \(\lambda^2\sigma^2/2\) gives \(\sigma=b/2\) in the preceding maximum inequality.
 \end{proof}
 

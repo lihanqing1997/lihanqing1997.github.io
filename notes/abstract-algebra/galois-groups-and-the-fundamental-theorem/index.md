@@ -42,7 +42,7 @@ L^H=\{x\in L:\sigma(x)=x\text{ for all }\sigma\in H\}.
 Larger subgroups have smaller fixed fields: if \(H_1\subset H_2\), then \(L^{H_2}\subset L^{H_1}\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-fixed-fields}
 If an element is fixed by every member of \(H_2\) it is fixed by each member of the smaller group \(H_1\). Thus the fixed-field inclusion reverses the subgroup inclusion.
 \end{proof}
 
@@ -59,7 +59,7 @@ E\mapsto\operatorname{Gal}(L/E),\quad H\mapsto L^H.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-fundamental-theorem-of-galois-theory}
 For each subgroup \(H\), Artin's fixed-field theorem proved below gives \(\operatorname{Gal}(L/L^H)=H\). Conversely \(L/E\) remains separable and normal, being the splitting field over \(E\) of the same separable polynomials. Therefore \(|\operatorname{Gal}(L/E)|=[L:E]\). Artin gives that same degree over its fixed field, which contains \(E\). The tower law forces equality of the fields. Both maps reverse inclusion by the definition of fixing a set.
 \end{proof}
 
@@ -70,7 +70,7 @@ Under this correspondence, \(E/K\) is Galois iff \(\operatorname{Gal}(L/E)\trian
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The maps \(E\mapsto\operatorname{Gal}(L/E)\) and \(H\mapsto L^H\) reverse inclusions by definition. For finite Galois \(L/K\), Artin's fixed-field theorem gives \([L:L^H]=|H|\), while separability gives \([L:E]=|\operatorname{Gal}(L/E)|\). These degree equalities force the two constructions to be inverse. Normality of \(\operatorname{Gal}(L/E)\) is exactly the condition that automorphisms of \(L/K\) descend to automorphisms of \(E/K\).
 \end{proof}
 
@@ -105,7 +105,7 @@ Distinct field
 homomorphisms \(K\to L\) are linearly independent as functions.
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Suppose a shortest nontrivial
 relation \(\sum_{i=1}^na_i\sigma_i=0\) exists. Choose \(x\) with
 \(\sigma_1(x)\ne\sigma_n(x)\). Evaluate at \(xy\) and subtract
@@ -122,8 +122,10 @@ If a finite group
 \]
 \end{theorem}
 
-\begin{proof}
-Let \(F=L^G\) and \(m=|G|\). If \(m+1\) elements \(x_j\) were independent over \(F\), the \(m\) equations \(\sum_j\sigma(x_j)c_j=0\) indexed by \(\sigma\in G\) would have a nonzero solution over \(L\). Choose a solution of minimal support and normalize one nonzero entry to one. Applying any group member permutes the equations and sends this solution to another. Their difference has smaller support, so is zero. All coefficients thus lie in \(F\), contradicting independence in the identity row. Hence \([L:F]\le m\). The \(m\) distinct automorphisms are embeddings over \(F\), and there are at most \([L:F]\) such embeddings. Equality proves the degree assertion and leaves no room for additional automorphisms.
+\begin{proof}\label{proof-of-theorem-artin}
+Let \(F=L^G\) and \(m=|G|\). If \(m+1\) elements \(x_j\) were independent over \(F\), the \(m\) equations \(\sum_j\sigma(x_j)c_j=0\) indexed by \(\sigma\in G\) would have a nonzero solution over \(L\). Choose a solution of minimal support and normalize one nonzero entry to one. Applying any group member permutes the equations and sends this solution to another.
+
+Their difference has smaller support, so is zero. All coefficients thus lie in \(F\), contradicting independence in the identity row. Hence \([L:F]\le m\). The \(m\) distinct automorphisms are embeddings over \(F\), and there are at most \([L:F]\) such embeddings. Equality proves the degree assertion and leaves no room for additional automorphisms.
 \end{proof}
 
 
@@ -146,7 +148,7 @@ The extension \(E/K\) is Galois exactly when \(H\triangleleft G\), in which
 case \(\operatorname{Gal}(E/K)\cong G/H\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Artin's theorem gives
 \([L:L^H]=|H|\). For an intermediate field \(E\), separability and normality
 of \(L/K\) imply

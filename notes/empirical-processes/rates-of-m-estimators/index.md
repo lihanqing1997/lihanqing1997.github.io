@@ -48,7 +48,7 @@ d(\hat\theta_n,\theta_0)=O_p(\delta_n).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Consider shells
 \[
 S_{j,n}
@@ -144,7 +144,7 @@ r_n(\hat\theta_n-\theta_0)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-argmax-continuous-mapping}
 Let \(H_n\) denote the scaled maximizer and \(C\) a closed set. Fix a closed ball \(B_R\) centered at zero. If \(H_n\in C\cap B_R\), the supremum over \(C\cap B_R\) equals the supremum over \(B_R\) once that ball lies in \(K_n\). Ignore an empty intersection. Both suprema are Lipschitz in the uniform norm on this ball. Portmanteau for their difference being zero bounds the limsup probability by the corresponding equality probability for \(Z\). If the unique global maximizer of \(Z\) lies in \(B_R\), continuity on the compact intersection makes equality possible only if the maximizer belongs to \(C\). Therefore the closed-set bound is at most
 \[
 P(\hat h\in C)+P(\hat h\notin B_R)+\limsup_nP(H_n\notin B_R).
@@ -190,7 +190,7 @@ With quadratic curvature and the consistency and near-optimality hypotheses of [
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-entropy-generated-nonparametric-rates}
 Apply Dudley's bound in the specified increment metric. The integral equals \(\delta^{1-\gamma/2}/(1-\gamma/2)\) since \(\gamma<2\). Use that power as a majorant in the rate template, with exponent strictly below two. Balancing \(\sqrt n\,\delta^2=\delta^{1-\gamma/2}\) gives \(\delta^{1+\gamma/2}=n^{-1/2}\). The stated radius follows. Population covering numbers alone do not control empirical-process increments for arbitrary classes.
 \end{proof}
 

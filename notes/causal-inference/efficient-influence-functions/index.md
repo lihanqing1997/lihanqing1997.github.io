@@ -56,7 +56,7 @@ has efficient influence function
 where \(p_1=e\) and \(p_0=1-e\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Factor
 \(p(o)=p(y\mid a,x)p(a\mid x)p(x)\), so every score decomposes orthogonally as
 \(s=s_Y+s_A+s_X\). Perturbing \(p(y\mid a,x)\) differentiates \(m_a(x)\):
@@ -79,7 +79,7 @@ The ATE efficient influence function is
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-efficient-influence-function-for-a-treatment-specific-mean}
 Since \(\tau=\Psi_1-\Psi_0\), for each admissible score the derivative equals \(P[(\phi_1-\phi_0)s]\) by linearity. Both gradients belong to the closed tangent space, so their difference does too. Substitute \(p_1=e\), \(p_0=1-e\) and \(1\{A=0\}=1-A\). The subtraction gives the negative control residual and the centering term \(-\tau\). This requires square integrability of the weighted residuals for a finite efficiency bound.
 \end{proof}
 
@@ -97,8 +97,10 @@ An estimator with expansion
 attains the bound.
 \end{theorem}
 
-\begin{proof}
-Suppose \(\phi_\tau\in L_2(P)\) and let \(g\) be the centered square-integrable influence function of a regular estimator. On any differentiable parametric submodel with score \(s\), joint asymptotic normality of the sums of \(g\) and \(s\) gives covariance \(P(gs)\). Under a local shift \(h\) the third lemma shifts the first sum's limiting mean by \(hP(gs)\). Regularity requires this shift to equal the first-order change of the target, \(hP(\phi_\tau s)\). Thus \(g-\phi_\tau\) is orthogonal to every score, hence to the closed tangent space. The canonical gradient belongs to that space, so \(Pg^2=P\phi_\tau^2+P(g-\phi_\tau)^2\). The nonnegative second term gives the bound. With the displayed expansion the CLT for the centered gradient gives variance \(P\phi_\tau^2\) directly.
+\begin{proof}\label{proof-2}
+Suppose \(\phi_\tau\in L_2(P)\) and let \(g\) be the centered square-integrable influence function of a regular estimator. On any differentiable parametric submodel with score \(s\), joint asymptotic normality of the sums of \(g\) and \(s\) gives covariance \(P(gs)\). Under a local shift \(h\) the third lemma shifts the first sum's limiting mean by \(hP(gs)\).
+
+Regularity requires this shift to equal the first-order change of the target, \(hP(\phi_\tau s)\). Thus \(g-\phi_\tau\) is orthogonal to every score, hence to the closed tangent space. The canonical gradient belongs to that space, so \(Pg^2=P\phi_\tau^2+P(g-\phi_\tau)^2\). The nonnegative second term gives the bound. With the displayed expansion the CLT for the centered gradient gives variance \(P\phi_\tau^2\) directly.
 \end{proof}
 
 ### Variance decomposition
@@ -114,7 +116,7 @@ V_{\mathrm{eff}}=
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Conditional on \(X\), the two residual terms are mutually exclusive, centered, and have variances
 \(\sigma_1^2/e\) and \(\sigma_0^2/(1-e)\). The remaining conditional mean is \(\tau(X)-\tau\). Apply total variance.
 \end{proof}
@@ -149,7 +151,7 @@ under the convention \(\widehat P\phi_{\widehat P}=0\). Therefore
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Define the remainder by \(\operatorname{Rem}_2=\Psi(\widehat P)-\Psi(P)+P\phi_{\widehat P}\) whenever these expectations exist. The first equality is then exact. Adding \(P_n\phi_{\widehat P}\) gives the empirical difference applied to \(\phi_{\widehat P}\). Insert and subtract \(\phi_P\) inside this difference to obtain the second display. Pathwise differentiability by itself supplies no quadratic rate for this remainder.
 
 For the ATE, condition on the fitted functions and integrate over a fresh observation with law \(P\). Write \(d_a=\widehat m_a-m_a\). The fitted mean contrast contributes \(d_1-d_0\) after subtracting the true contrast. The two residual corrections contribute \(-e d_1/\widehat e\) and \((1-e)d_0/(1-\widehat e)\). The fitted centering constant cancels \(\Psi(\widehat P)\). Collecting terms yields exactly

@@ -48,8 +48,10 @@ I^{-1/2}Z+V,
 where \(Z\sim N_p(0,I_p)\) and \(V\sim M\) are independent.
 \end{theorem}
 
-\begin{proof}
-Use the [full joint characteristic-function proof](/notes/statistical-inference/efficiency-theory/#theorem-hajek-le-cam-convolution-theorem) with the target function equal to the identity. Its derivative is the identity matrix. Under the stated LAN and regularity assumptions, the residual in a joint subsequential limit is independent of the central sequence. The efficient component is \(I^{-1}\Delta\) with \(\Delta\sim N(0,I)\), hence has covariance \(I^{-1}\). Independence makes the sum a convolution. The marginal limit is fixed by regularity, and the Gaussian characteristic function never vanishes, so dividing the marginal characteristic function by it also identifies the same residual law for all subsequences.
+\begin{proof}\label{proof-1}
+Use the [full joint characteristic-function proof](/notes/statistical-inference/efficiency-theory/#theorem-hajek-le-cam-convolution-theorem) with the target function equal to the identity. Its derivative is the identity matrix. Under the stated LAN and regularity assumptions, the residual in a joint subsequential limit is independent of the central sequence.
+
+The efficient component is \(I^{-1}\Delta\) with \(\Delta\sim N(0,I)\), hence has covariance \(I^{-1}\). Independence makes the sum a convolution. The marginal limit is fixed by regularity, and the Gaussian characteristic function never vanishes, so dividing the marginal characteristic function by it also identifies the same residual law for all subsequences.
 \end{proof}
 
 The deep step is positivity of the quotient characteristic function. It arises from the experiment structure and equivariance, not from formal division alone.
@@ -67,7 +69,7 @@ I^{-1}+\operatorname{Cov}(M)
 Equality holds exactly when \(M\) is degenerate, up to a possible fixed asymptotic bias.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-covariance-and-convex-loss-consequences}
 On the independent representation the residual equals the full variable minus its Gaussian component. It has finite second moment by the squared triangle bound. Independence makes each cross covariance zero. For any \(v\) the quadratic form of the excess covariance is \(\operatorname{Var}(v^\top V)\ge0\). It vanishes for all \(v\) exactly when every coordinate of \(V\) is constant almost surely. A nonzero constant affects bias but leaves covariance unchanged.
 \end{proof}
 
@@ -81,7 +83,7 @@ E\ell(I^{-1/2}Z+V)
 whenever \(EV=0\).
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Conditional Jensen inequality gives
 \[
 E\{\ell(I^{-1/2}Z+V)\mid Z\}
@@ -108,7 +110,7 @@ r_n\{T_n-(\theta_0+r_n^{-1}h)\}
 Hence the estimator is regular with no residual convolution noise.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Under the local alternative,
 \(\Delta_n\rightsquigarrow N(Ih,I)\) by the third lemma, and contiguity transfers the \(o_p(1)\) remainder. Therefore
 \[

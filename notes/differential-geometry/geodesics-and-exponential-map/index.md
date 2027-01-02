@@ -38,7 +38,7 @@ For each
 \(\gamma(0)=p\), \(\dot\gamma(0)=v\). Its speed is constant.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The coordinate equation is a
 smooth first-order ODE on \(TM\), giving existence and uniqueness. Metric
 compatibility gives
@@ -64,7 +64,7 @@ diffeomorphism from a neighborhood of \(0\) onto a normal neighborhood of
 \(p\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Scaling the geodesic parameter
 gives \(\exp_p(tv)=\gamma_v(t)\). Therefore
 \[
@@ -96,7 +96,7 @@ For a variation \(\Gamma(s,t)\) of \(\gamma\), with variational field \(V\),
 Thus fixed-endpoint critical points of energy are geodesics.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Differentiate under the
 integral, use metric compatibility and torsion-freeness to interchange the
 covariant \(s\)- and \(t\)-derivatives, then integrate by parts:
@@ -112,8 +112,10 @@ orthogonal to the images under \(\exp_p\) of spheres in \(T_pM\). Consequently
 in a normal ball the radial geodesic uniquely minimizes length from \(p\) to each point of the ball, up to increasing reparametrization.
 \end{theorem}
 
-\begin{proof}
-Vary unit initial vectors \(u(s)\) and set \(F(t,s)=\exp_p(tu(s))\). With \(T=F_t\) and \(S=F_s\), torsion freedom gives \(\nabla_T S=\nabla_S T\). Metric compatibility and the geodesic equation give \(\partial_t\langle T,S\rangle=\frac12\partial_s\|T\|^2=0\). Since \(S=0\) at \(t=0\), the pairing vanishes. The tangent to any curve in polar coordinates now has squared speed equal to squared radial speed plus a nonnegative angular term. Its length from the center is at least the total change of radius. Equality requires no angular motion away from the center and no reversal of radius, giving the radial path. Leaving a normal ball costs at least its radius by applying this bound up to each smaller sphere, longer than the radial distance to any interior point.
+\begin{proof}\label{proof-of-theorem-gauss-lemma}
+Vary unit initial vectors \(u(s)\) and set \(F(t,s)=\exp_p(tu(s))\). With \(T=F_t\) and \(S=F_s\), torsion freedom gives \(\nabla_T S=\nabla_S T\). Metric compatibility and the geodesic equation give \(\partial_t\langle T,S\rangle=\frac12\partial_s\|T\|^2=0\). Since \(S=0\) at \(t=0\), the pairing vanishes. The tangent to any curve in polar coordinates now has squared speed equal to squared radial speed plus a nonnegative angular term.
+
+Its length from the center is at least the total change of radius. Equality requires no angular motion away from the center and no reversal of radius, giving the radial path. Leaving a normal ball costs at least its radius by applying this bound up to each smaller sphere, longer than the radial distance to any interior point.
 \end{proof}
 
 ### Completeness
@@ -125,7 +127,7 @@ geodesic completeness; compactness of closed bounded sets. Under these
 conditions every two points are joined by a minimizing geodesic.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-hopf-rinow}
 A metric-complete manifold has complete geodesics. A geodesic has constant speed, so a finite-time endpoint would give a Cauchy limit of its positions. In a compact coordinate neighborhood of that limit the bounded speed bounds coordinate velocities by positive definiteness. Smooth geodesic ODE continuation on this compact part of the tangent bundle extends past the endpoint.
 
 Suppose now every geodesic extends indefinitely. Fix \(p,q\) at distance \(r>0\) and a small normal sphere of radius \(\epsilon<r\) about \(p\). Every nearly shortest curve meets this compact sphere, so a point \(x\) on it minimizes distance to \(q\) with \(d(x,q)=r-\epsilon\), by the triangle inequality and passage to the infimum. Extend the unit radial geodesic \(\gamma\) through \(x\) to time \(r\). The set of \(t\) in \([\epsilon,r]\) with \(d(\gamma(t),q)=r-t\) is closed and nonempty. At such a time \(d(p,\gamma(t))=t\) by the triangle inequality.

@@ -72,7 +72,7 @@ Q(\beta)
 Moreover, \(Q(\beta)\le Q(\beta_0)=0\), with equality only at \(\beta_0\) under identifiability.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Replace the average event measure by its compensator:
 \[
 \frac1n\sum_i\mathrm{d}N_i(t)
@@ -96,7 +96,7 @@ Under the regularity conditions, any maximizer \(\widehat\beta\) of \(\ell_p\) o
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For every neighborhood \(U\) of \(\beta_0\), compactness and the unique maximum of \(Q\) give
 \[
 \sup_{\beta\notin U}Q(\beta)<Q(\beta_0).
@@ -113,7 +113,7 @@ n^{-1/2}U_n(\beta_0)\Rightarrow N_p(0,\Sigma).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The martingale representation is
 \[
 n^{-1/2}U_n(\beta_0)
@@ -151,7 +151,7 @@ where one version of the influence function is
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The score equation and the mean-value theorem give
 \[
 0=U_n(\widehat\beta)
@@ -173,7 +173,7 @@ estimates the first-order asymptotic covariance of \(\widehat\beta\). For any fi
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-asymptotic-linearity-and-normality}
 Uniform information convergence and consistency give \(I_n(\widehat\beta)/n\to_P\Sigma\succ0\). Inversion is continuous there, so \(na^\top I_n(\widehat\beta)^{-1}a\to_P a^\top\Sigma^{-1}a>0\) for \(a\ne0\). Multiply both numerator and denominator by \(\sqrt n\). The preceding normal limit for the contrast and Slutsky give the pivot.
 \end{proof}
 
@@ -189,7 +189,7 @@ n^{-1/2}U_n(\beta_0)\Rightarrow N_p(\Sigma h,\Sigma),
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 The partial log-likelihood is locally asymptotically quadratic:
 \[
 \ell_p(\beta_0+h/\sqrt n)-\ell_p(\beta_0)
@@ -214,7 +214,7 @@ the partial-likelihood estimator satisfies
 where \(B\) is the limiting covariance of \(n^{-1/2}U_n(\beta^\star)\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Uniform convergence and identification imply
 \(\widehat\beta\to\beta^\star\). Taylor expansion of the score gives
 \[

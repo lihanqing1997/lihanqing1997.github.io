@@ -68,10 +68,10 @@ Storing \(N\) weights in \(b_w\) bits ideally uses \(Nb_w/8\) bytes. A seven-bil
 
 ### How can we normalize attention before seeing the last key? {#online-softmax}
 
-For one new query, a block of keys supplies scores \(s_j\) and values \(v_j\). For that block keep the maximum score \(m\), the scaled mass \(z=\sum_j e^{s_j-m}\), and the scaled value sum \(u=\sum_j e^{s_j-m}v_j\). For a nonempty block its attention output is \(u/z\). If a later block contains a larger score, both previous sums must be rescaled.
+For one new query, a block of keys supplies scores \(s_j\) and values \(v_j\). For that block keep the maximum score \(m\), the scaled mass \(z=\sum_j e^{s_j-m}\), and the scaled value sum \(u=\sum_j e^{s_j-m}v_j\). For a block containing at least one unmasked score, with all unmasked scores finite, its attention output is \(u/z\). If a later block contains a larger score, both previous sums must be rescaled.
 
 \begin{proposition}[Merging two attention blocks]\label{merging-softmax-blocks}
-Let \((m_1,z_1,u_1)\) and \((m_2,z_2,u_2)\) summarize two disjoint nonempty blocks for the same query. At the common maximum \(m=\max(m_1,m_2)\), their combined summaries satisfy
+Let \((m_1,z_1,u_1)\) and \((m_2,z_2,u_2)\) summarize two disjoint blocks for the same query, each with at least one unmasked entry and all unmasked scores finite. Masked entries contribute zero mass. At the common maximum \(m=\max(m_1,m_2)\), their combined summaries satisfy
 \[
 z=e^{m_1-m}z_1+e^{m_2-m}z_2,\qquad
 u=e^{m_1-m}u_1+e^{m_2-m}u_2 .
@@ -144,6 +144,19 @@ Use the total unnormalized softmax mass in each block.
 
 \begin{solution}
 The block outputs are \(3\) and \(0\), so the program returns \(1.5\). The block masses are \(2\) and \(4\), giving weights \(1/3\) and \(2/3\). Exact attention returns \(1\), so the error is \(+0.5\). Even equal block lengths would not generally make their masses equal.
+\end{solution}
+\end{exercise}
+\begin{exercise}\label{exercise-masked-block}
+Design a neutral summary for a fully masked block. How should it merge with one active block or with another fully masked block? What happens if the entire row is masked?
+
+\begin{hint}
+Branch on whether the mass is zero before computing any difference of maxima.
+\end{hint}
+
+\begin{solution}
+Store an empty flag and zero mass and value sum. No finite maximum is needed in that state. If either input is empty, return the other summary without rescaling. Thus two empty inputs return an empty summary and an active input is unchanged. This is the correct identity because the omitted block contributes zero to both sums at any finite common maximum.
+
+If every block is empty, the total mass is zero, so no probability distribution is defined by softmax. Handle that case before division according to the model's masking convention, for example by returning a zero output if specified. This rule avoids both \((-\infty)-(-\infty)\) and \(0/0\).
 \end{solution}
 \end{exercise}
 \end{exercises}

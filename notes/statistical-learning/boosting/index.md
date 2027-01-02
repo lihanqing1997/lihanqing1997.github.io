@@ -196,7 +196,9 @@ P(YF(X)\le0)\le P_n(YF(X)\le\theta)
 \end{theorem}
 
 \begin{proof}
-For a fixed threshold \(a\), use the ramp equal to one at nonpositive margin, zero at margin at least \(a\), and linear between. It dominates classification error, is \(1/a\)-Lipschitz and its empirical mean is at most the frequency of margins at most \(a\). Symmetrization, contraction after subtracting the value at zero, and bounded differences give an upper error term \(4\mathfrak R_n(\mathcal H_\pm)/a+\sqrt{\log(1/\eta)/(2n)}\) with failure probability \(\eta\). Here \(\mathcal H_\pm\) includes both signs and zero, because a linear functional over the coefficient ball takes its supremum at a signed vertex or zero. Multiplication by the fixed labels preserves the sign law. On \(n\) points Sauer bounds the trace count by \(1+2(en/d)^d\), so Massart bounds the complexity by \(\sqrt{2\log(1+2(en/d)^d)/n}\).
+For a fixed threshold \(a\), use the ramp equal to one at nonpositive margin, zero at margin at least \(a\), and linear between. It dominates classification error, is \(1/a\)-Lipschitz and its empirical mean is at most the frequency of margins at most \(a\). Symmetrization, contraction after subtracting the value at zero, and bounded differences give an upper error term \(4\mathfrak R_n(\mathcal H_\pm)/a+\sqrt{\log(1/\eta)/(2n)}\) with failure probability \(\eta\).
+
+Here \(\mathcal H_\pm\) includes both signs and zero, because a linear functional over the coefficient ball takes its supremum at a signed vertex or zero. Multiplication by the fixed labels preserves the sign law. On \(n\) points Sauer bounds the trace count by \(1+2(en/d)^d\), so Massart bounds the complexity by \(\sqrt{2\log(1+2(en/d)^d)/n}\).
 
 Use \(a=2^{-k}\) for \(k\ge0\) and \(\eta=\delta 2^{-k-1}\). Summing failure probabilities costs \(\delta\). For any \(0<\theta\le1\) take \(\theta/2<a\le\theta\). Increasing the empirical threshold can only increase its frequency, and \(\sqrt{k+1}\le 2^k\le2/\theta\) absorbs the confidence cost.
 \end{proof}

@@ -50,7 +50,7 @@ Suppose:
 Then \(\hat\theta_n\to_p\theta_0\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 On
 \(d(\hat\theta_n,\theta_0)\geq\varepsilon\),
 \[
@@ -81,7 +81,7 @@ Then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Expand the estimating equation:
 \[
 \begin{aligned}
@@ -172,7 +172,7 @@ is continuously invertible, then the local solution map \(P\mapsto\theta(P)\) ha
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-implicit-functional-delta-method}
 Write \(u=Q-P\), \(v=\theta(Q)-\theta_0\) and \(B=\partial_P\Psi\). Subtracting the two zero equations gives \(0=Bu+Av+r(u,v)\) with \(\|r\|=o(\|u\|+\|v\|)\) since continuity gives \(v\to0\). For small \(u\), \(\|A^{-1}r\|\le(\|u\|+\|v\|)/2\). Thus
 \[
 \|v\|\le\|A^{-1}B\|\|u\|+(\|u\|+\|v\|)/2.

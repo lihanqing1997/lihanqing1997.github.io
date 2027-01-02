@@ -36,7 +36,7 @@ For nonnegative numbers \((a_i,b_i)\) with \(a=\sum_i a_i\) and \(b=\sum_i b_i\)
 For \(b>0\) and finite left side, equality holds exactly when \(a_i/b_i\) is constant on \(\{i:b_i>0\}\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-log-sum-inequality}
 If \(b_i=0<a_i\) the left side is infinite. Otherwise discard joint zeros and use Jensen for the strictly convex \(u\log u\) with weights \(b_i/b\). Their weighted mean of \(a_i/b_i\) is \(a/b\). Multiply by \(b\) and use strict convexity for equality. When \(b=0\) both sides are zero if \(a=0\) and infinite otherwise.
 \end{proof}
 
@@ -48,7 +48,7 @@ Taking \(a_i=P(i)\), \(b_i=Q(i)\), and \(a=b=1\) gives \(D(P\|Q)\ge0\). Equality
 
 <span id="proof-by-convexity"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 On probability vectors a constant ratio must equal one because both masses sum to one. For mixing weights \(\lambda_j\) apply log-sum separately at each point to \(a_j=\lambda_jP_j(x)\) and \(b_j=\lambda_j Q_j(x)\). Sum over \(x\). The left side is \(\sum_j\lambda_j D(P_j\|Q_j)\) and the right side is the divergence of the two mixtures.
 \end{proof}
 
@@ -69,7 +69,7 @@ with the usual extended-value conventions. Equality holds when
 \(a_i/b_i\) is constant over indices with \(a_i>0\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Put
 \(A=\sum_i a_i\), \(B=\sum_i b_i\),
 \(p_i=a_i/A\), and \(q_i=b_i/B\). The difference between the two sides is
@@ -89,7 +89,7 @@ with equality exactly when \(P=Q\). If \(P\not\ll Q\), then
 \(D(P\|Q)=+\infty\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Apply log-sum with
 \(a_x=P(x)\), \(b_x=Q(x)\); both sums equal one. Equality requires a constant ratio, which normalization forces to one.
 \end{proof}
@@ -104,7 +104,7 @@ H(P,Q)=-\sum_xP(x)\log Q(x)=H(P)+D(P\|Q).
 Thus coding or predicting \(P\)-data with \(Q\) incurs an excess expected log loss of exactly \(D(P\|Q)\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Add and subtract
 \(-\sum_xP(x)\log P(x)\) and collect the log ratio.
 \end{proof}
@@ -120,7 +120,7 @@ D(P\|Q)\ge
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Apply the log-sum inequality separately within each cell \(B_j\) and then sum over cells. This is data processing for a deterministic quantizer.
 \end{proof}
 
@@ -136,7 +136,7 @@ D(P_X\|Q_X)+
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Factor the likelihood ratio:
 \[
 \log\frac{p(x,y)}{q(x,y)}
@@ -158,7 +158,7 @@ D\{\lambda P_1+(1-\lambda)P_2\|
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 Apply log-sum at each alphabet point to
 \(a_1=\lambda p_1(x)\), \(a_2=(1-\lambda)p_2(x)\) and corresponding \(b\)-values, then sum over \(x\).
 \end{proof}
@@ -174,7 +174,7 @@ D(P\|Q)\ge2\|P-Q\|_{\mathrm{TV}}^2
 in nats.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-8}
 For any event \(A\) group each law into its mass on \(A\) and on the complement. Log-sum bounds the resulting binary divergence by the original divergence. With \(q=Q(A)\) fixed in \((0,1)\) the binary divergence at \(p\) vanishes with its derivative at \(p=q\) and has second derivative \(1/[p(1-p)]\ge4\). Integrating twice gives at least \(2(p-q)^2\). Take endpoint limits and the supremum over \(A\). If \(q\) is zero or one, either the probabilities agree or divergence is infinite.
 \end{proof}
 

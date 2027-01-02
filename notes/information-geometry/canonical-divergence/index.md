@@ -31,7 +31,7 @@ D(p,q)=\psi(\theta(p))+\psi^*(\eta(q))-\theta^i(p)\eta_i(q).
 The canonical divergence is nonnegative and vanishes exactly on the diagonal.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 By Fenchel's inequality, \(\psi(\theta)+\psi^*(\eta)\ge\theta^i\eta_i\). Equality holds exactly when \(\eta=\nabla\psi(\theta)\), which means the two coordinate descriptions refer to the same point.
 \end{proof}
 
@@ -46,7 +46,7 @@ D(p,q)=\psi(\theta_p)-\psi(\theta_q)-(\theta_p^i-\theta_q^i)\partial_i\psi(\thet
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Use \(\psi^*(\eta_q)=\theta_q^i\eta_i(q)-\psi(\theta_q)\) and \(\eta_i(q)=\partial_i\psi(\theta_q)\) in the definition.
 \end{proof}
 
@@ -58,7 +58,7 @@ The canonical divergence regenerates the Hessian metric and the dual flat connec
 The second mixed derivatives of \(D\) give \(g\), and the third derivatives give the flat dual connections associated with \(\theta\) and \(\eta\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 In Bregman form, differentiating twice at the diagonal gives the Hessian \(\partial_i\partial_j\psi\). Third derivatives with respect to the first affine coordinate vanish for the flat primal connection, while the corresponding dual derivatives encode the dual affine structure through the Legendre transform.
 \end{proof}
 
@@ -92,7 +92,7 @@ Fenchel--Young immediately gives \(\mathcal D(p,q)\ge0\), with equality only at
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 At \(q\),
 \(\varphi(\eta(q))=\theta(q)^\top\eta(q)-\psi(\theta(q))\). Substitute this
 into the definition:
@@ -117,7 +117,7 @@ while the appropriate third mixed derivatives vanish in primal affine
 coordinates for \(\nabla\) and in dual affine coordinates for \(\nabla^*\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-recovery-of-metric-and-connections}
 Write \(\mathcal D=\psi(\theta)+\varphi(\eta')-\theta^\top\eta'\) with primed and unprimed coordinates independent. In primal coordinates \(\partial_i\mathcal D=\eta_i-\eta'_i\), so \(-\partial_{j'}\partial_i\mathcal D=\partial_{j'}\eta'_i\) gives the Hessian on the diagonal. A second unprimed derivative makes the mixed expression independent of the unprimed point and hence gives zero connection coefficients there. Interchanging the two points and using the dual coordinates gives the same calculation with \(\varphi\) for the dual connection. These zero coefficients in their respective affine charts establish flatness.
 \end{proof}
 
@@ -137,7 +137,7 @@ divergence satisfies
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-symmetrization-and-energy}
 Write the canonical expression in both orders and add. At each point \(\psi(\theta)+\varphi(\eta)=\theta^\top\eta\) by Legendre duality. The two diagonal products minus the two crossed products factor as the displayed pairing. Positivity follows by adding the two supporting-plane inequalities for \(\psi\).
 \end{proof}
 

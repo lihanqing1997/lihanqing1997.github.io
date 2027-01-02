@@ -51,7 +51,7 @@ P_n\{(f-P_nf)(g-P_ng)\}.
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Since a bootstrap draw \(X^*\) has law \(P_n\), the conditional covariance of
 \(n^{-1/2}\sum_{j=1}^n\{f(X_j^*)-P_nf\}\) is the covariance of one draw:
 \[
@@ -77,7 +77,7 @@ E_*h(\mathbb G_n^*)-Eh(\mathbb G_P)
 \]
 \end{theorem}
 
-\begin{proof}[Application of the empirical bootstrap theorem.]
+\begin{proof}[Application of the empirical bootstrap theorem.]\label{proof-2}
 Invoke the empirical bootstrap theorem of van der Vaart and Wellner (1996), Theorem 3.6.1, for its conditional process convergence. Its bootstrap uses \(n\) independent draws from \(P_n\) conditional on the original i.i.d. sample and a measurable Donsker class. To verify the weighting convention, let \(I_j\) be the independent uniform indices. The number \(N_i\) of indices equal to \(i\) gives
 \[
 n^{-1/2}\sum_j(f(X_{I_j})-P_nf)=n^{-1/2}\sum_i(N_i-1)f(X_i).
@@ -123,7 +123,7 @@ conditionally in probability, the same limit as
 \(\sqrt n\{\phi(P_n)-\phi(P)\}\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Hadamard differentiability gives, uniformly along convergent tangent sequences,
 \[
 \frac{\phi(P+t_nh_n)-\phi(P)}{t_n}
@@ -165,8 +165,10 @@ with continuous strictly increasing limit distribution at its \((1-\alpha)\)-qua
 \(P(T_n\leq c_{n,1-\alpha}^*)\to1-\alpha\).
 \end{proposition}
 
-\begin{proof}
-Write \(c=c_{1-\alpha}\) and \(p=1-\alpha\). For every sufficiently small \(\delta>0\) the limiting CDF takes values strictly below and above \(p\) at \(c-\delta,c+\delta\). Uniform conditional CDF convergence preserves the two strict inequalities with probability tending to one. The conditional quantile then lies between the endpoints. Thus it converges in probability to \(c\). The rejection inequality can be written \(T_n-c_{n,1-\alpha}^*\le0\). By Slutsky the difference converges in law to \(T-c\), which has no atom at zero. Its probability of being nonpositive is \(p\). No independence between the observed statistic and its estimated critical value is needed.
+\begin{proof}\label{proof-of-proposition-from-conditional-laws-to-confidence-sets}
+Write \(c=c_{1-\alpha}\) and \(p=1-\alpha\). For every sufficiently small \(\delta>0\) the limiting CDF takes values strictly below and above \(p\) at \(c-\delta,c+\delta\). Uniform conditional CDF convergence preserves the two strict inequalities with probability tending to one. The conditional quantile then lies between the endpoints.
+
+Thus it converges in probability to \(c\). The rejection inequality can be written \(T_n-c_{n,1-\alpha}^*\le0\). By Slutsky the difference converges in law to \(T-c\), which has no atom at zero. Its probability of being nonpositive is \(p\). No independence between the observed statistic and its estimated critical value is needed.
 \end{proof}
 
 For process statistics such as \(\|\mathbb G_n\|_{\mathcal F}\), continuity of the supremum map is automatic in the supremum norm, but continuity of the limit distribution at the selected quantile must still be checked.

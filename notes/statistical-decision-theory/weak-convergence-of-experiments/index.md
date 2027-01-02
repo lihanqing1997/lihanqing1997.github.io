@@ -60,7 +60,7 @@ Q_0=\mu,\qquad
 Then \(\{Q_0,\ldots,Q_k\}\) is the weak limit experiment.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Nonnegativity and \(EL_j=1\) make each \(Q_j\) a probability measure. Under \(Q_0\), the coordinate map \(z\mapsto z_j\) is precisely the likelihood ratio \(\mathrm{d}Q_j/\mathrm{d}Q_0\). Hence the limiting vector has exactly the likelihood-ratio law of the canonical experiment. \(\square\)
 \end{proof}
 
@@ -82,7 +82,7 @@ E f(T^{(j)})=E\{L_jf(T)\}
 for every bounded continuous \(f\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-recovering-laws-under-other-parameters}
 Change measure to obtain \(E_{n,j}f(T_n)=E_{n,0}L_{n,j}f(T_n)\). Cap the likelihood ratio at \(M\). The capped product is bounded continuous, so joint weak convergence gives convergence of expectations. The omitted tails are bounded by \(\|f\|_\infty E[L_{n,j}1\{L_{n,j}>M\}]\), uniformly negligible by hypothesis. The limiting likelihood has mean one by the same argument with \(f=1\). Removing the cap gives the displayed probability law.
 \end{proof}
 
@@ -114,7 +114,7 @@ Suppose a finite experiment
 for every prior \(\pi\) on the finite parameter set.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Use the equally weighted mixture as reference for each finite experiment. The likelihood coordinates \(l_j\) are then bounded by the number of parameters, and the optimal prior risk is the expectation under that mixture of
 \[
 v(l)=\min_a\sum_j\pi_j l_j L(j,a).
@@ -132,8 +132,10 @@ If
 then \(\mathcal E_n\) converges weakly to \(\mathcal E\). The converse need not hold without compactness or uniformity.
 \end{proposition}
 
-\begin{proof}
-Restrict to any finite parameter set and use its equally weighted mixture as reference. Write \(l\) for the bounded density vector. For any finite maximum of linear forms in \(l\), its expected value is the optimal value of a finite reward problem with the forms as actions and the uniform prior. Affine constants can be incorporated because the coordinates sum to the parameter count. The two-way risk transfer of Chapter 9 implies convergence of these expectations. Their differences form a vector lattice containing constants and separating points on the compact likelihood simplex. Indeed sums of finite maxima are finite maxima, and \(\max(a-b,c-d)=\max(a+d,c+b)-(b+d)\). By the lattice Stone–Weierstrass theorem this class is uniformly dense in continuous functions. Thus the mixture likelihood vectors converge weakly.
+\begin{proof}\label{proof-of-proposition-weak-convergence-versus-le-cam-distance}
+Restrict to any finite parameter set and use its equally weighted mixture as reference. Write \(l\) for the bounded density vector. For any finite maximum of linear forms in \(l\), its expected value is the optimal value of a finite reward problem with the forms as actions and the uniform prior. Affine constants can be incorporated because the coordinates sum to the parameter count.
+
+The two-way risk transfer of Chapter 9 implies convergence of these expectations. Their differences form a vector lattice containing constants and separating points on the compact likelihood simplex. Indeed sums of finite maxima are finite maxima, and \(\max(a-b,c-d)=\max(a+d,c+b)-(b+d)\). By the lattice Stone–Weierstrass theorem this class is uniformly dense in continuous functions. Thus the mixture likelihood vectors converge weakly.
 
 For failure of the global converse take parameter set the positive integers and perfect observation as the limit. In experiment \(n\) report the parameter exactly up to \(n\) and report a common symbol for larger parameters. Every finite subexperiment eventually agrees. A simulator given that common symbol must approximate two disjoint point masses by the same law, incurring maximum total variation at least \(1/2\).
 \end{proof}

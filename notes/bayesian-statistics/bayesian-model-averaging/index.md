@@ -36,7 +36,7 @@ p(y\mid x)=\sum_{M\in\mathcal M}\Pi(M\mid x)\int p_M(y\mid x,\theta_M)\Pi_M(\mat
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Apply the law of total probability with respect to the posterior distribution of \(M\), then integrate over the posterior of parameters inside each model.
 \end{proof}
 
@@ -57,7 +57,7 @@ For two models \(M_1,M_0\),
 The second factor is the Bayes factor.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Divide the two posterior model probabilities. The common normalizing denominator over all models cancels.
 \end{proof}
 
@@ -80,7 +80,7 @@ p(\widetilde y\mid y,M_k).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Apply total probability over the posterior model index:
 \[
 p(\widetilde y\mid y)
@@ -112,7 +112,7 @@ E(\widetilde Y\mid y)=\sum_kw_k\mu_k,
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Apply total expectation and total variance conditional on the model index. The second term is between-model uncertainty and disappears after selecting one model.
 \end{proof}
 
@@ -143,7 +143,7 @@ the Bayes action includes variable \(j\) exactly when
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Posterior expected loss separates over coordinates. Inclusion costs
 \(c_{\mathrm{FP}}P(j\notin S_0\mid y)\); exclusion costs
 \(c_{\mathrm{FN}}P(j\in S_0\mid y)\). Compare them.
@@ -159,7 +159,7 @@ In Gaussian linear regression with orthogonal design, the same included posterio
 minimizes posterior expected predictive loss among single submodels.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Let \(b_j\) be the common included coefficient estimate and \(p_j\) its inclusion probability. Its model-averaged mean is \(p_j b_j\). By expanding squared error around the predictive mean, excess risk is the mean squared discrepancy from that mean. With diagonal future second moment \(D\), this is \(\sum_j D_{jj}b_j^2(1_{\{j\in S\}}-p_j)^2\). Each summand favors inclusion when \((1-p_j)^2\le p_j^2\), equivalently \(p_j\ge1/2\). Zero coefficients and ties admit either action. All coordinate choices are feasible by assumption.
 \end{proof}
 
@@ -183,7 +183,7 @@ P(M_{k_0}\mid Y^{(n)})\to1
 in probability provided the log evidence ratios to the target obey \(-nc_k+o_P(n)\), \(c_k>0\), for separated models and \(-\tfrac12(d_k-d_{k_0})\log n+O_P(1)\), \(d_k>d_{k_0}\), for regular larger models, with fixed positive prior weights. These expansions require a model-specific argument.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-finite-model-list}
 For each competitor, multiply its evidence ratio by its fixed prior odds. For a separated model the log odds go to minus infinity by the negative linear term. For a larger regular model the diverging negative dimension penalty dominates the tight term. The sum of finitely many odds therefore tends to zero in probability. The target weight is the reciprocal of one plus this sum.
 \end{proof}
 

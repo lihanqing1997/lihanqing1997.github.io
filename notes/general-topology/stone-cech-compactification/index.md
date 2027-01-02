@@ -36,7 +36,7 @@ The construction embeds \(X\) into a product of compact intervals using all boun
 Every Tychonoff space \(X\) has a Stone–Čech compactification.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Let \(\mathcal F=C_b(X,[0,1])\), and define \(e:X\to[0,1]^{\mathcal F}\) by \(e(x)=(f(x))_{f\in\mathcal F}\). Complete regularity makes \(e\) an embedding because bounded continuous functions separate points from closed sets. By Tychonoff's theorem the product cube is compact Hausdorff. Let \(\beta X=\overline{e(X)}\). Then \(\beta X\) is compact Hausdorff and contains \(X\) densely via \(e\).
 \end{proof}
 
@@ -52,7 +52,7 @@ The closure in the evaluation cube is designed to extend bounded continuous maps
 Every bounded continuous function \(f:X\to[0,1]\) extends continuously to \(\beta X\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 In the evaluation embedding, \(f\) is one coordinate projection on \([0,1]^{\mathcal F}\). Coordinate projections are continuous on the product and therefore restrict continuously to \(\beta X=\overline{e(X)}\).
 \end{proof}
 
@@ -60,7 +60,7 @@ In the evaluation embedding, \(f\) is one coordinate projection on \([0,1]^{\mat
 Every continuous map \(g:X\to K\) into a compact Hausdorff space \(K\) extends uniquely to \(\beta X\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Embed \(K\) into a product cube using continuous \([0,1]\)-valued functions on \(K\). Each coordinate of the composite \(X\to K\to[0,1]^J\) extends to \(\beta X\). These extensions define a map \(\beta X\to[0,1]^J\). Since \(g(X)\subseteq K\) and \(K\) is closed in the cube, density of \(X\) in \(\beta X\) forces the extended image to lie in \(K\). Uniqueness follows because two continuous maps from compact Hausdorff spaces that agree on a dense subset agree everywhere.
 \end{proof}
 
@@ -72,7 +72,7 @@ For discrete spaces, Stone–Čech compactification can be described by ultrafil
 If \(X\) is discrete, points of \(\beta X\) can be identified with ultrafilters on \(X\), with \(x\in X\) corresponding to the principal ultrafilter at \(x\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 A point of \(\beta X\) determines, for each subset \(A\subseteq X\), whether it lies in the closure of \(A\); because every subset of a discrete space is clopen, these choices form an ultrafilter. Conversely, an ultrafilter chooses a consistent point in the closures of sets according to the finite intersection property, producing a point of the compactification.
 \end{proof}
 
@@ -94,8 +94,10 @@ uniquely to
 \]
 \end{theorem}
 
-\begin{proof}
-For completely regular Hausdorff \(X\) embed it by all continuous \([0,1]\)-valued functions in their product cube. Point and closed-set separation makes this a topological embedding. Its closure is compact Hausdorff. Embed \(K\) by its analogous evaluation map. For each coordinate \(g\) of that cube, the composite \(g\circ f\) is a coordinate on the first cube and extends by projection. Together these projections give a continuous extension with values in the closed copy of \(K\) by density. Compose with the inverse embedding. Two extensions agree on dense \(X\) and the target diagonal is closed, proving uniqueness. Applying the property in both directions to two compactifications yields inverse maps since their composites fix \(X\).
+\begin{proof}\label{proof-of-theorem-universal-extension-property-2}
+For completely regular Hausdorff \(X\) embed it by all continuous \([0,1]\)-valued functions in their product cube. Point and closed-set separation makes this a topological embedding. Its closure is compact Hausdorff. Embed \(K\) by its analogous evaluation map. For each coordinate \(g\) of that cube, the composite \(g\circ f\) is a coordinate on the first cube and extends by projection.
+
+Together these projections give a continuous extension with values in the closed copy of \(K\) by density. Compose with the inverse embedding. Two extensions agree on dense \(X\) and the target diagonal is closed, proving uniqueness. Applying the property in both directions to two compactifications yields inverse maps since their composites fix \(X\).
 \end{proof}
 
 Embed \(X\) by evaluation into the cube

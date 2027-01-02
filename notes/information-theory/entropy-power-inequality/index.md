@@ -36,7 +36,7 @@ N(X+Y)\ge N(X)+N(Y).
 Equality holds in the scalar nondegenerate case when \(X\) and \(Y\) are Gaussian.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-entropy-power-inequality}
 The [normalized proof below](#proof-through-heat-flow) applies under these finite-moment assumptions. Use the two inputs divided by the square roots of their respective entropy-power shares as in the equivalence calculation. Their weighted sum is \(X+Y\) and both scaled powers equal the sum of the original powers. For independent scalar Gaussians entropy power equals variance, which adds.
 \end{proof}
 
@@ -52,7 +52,7 @@ The inequality resembles \(|A+B|^{1/d}\ge |A|^{1/d}+|B|^{1/d}\) for sets after t
 For Gaussian noise \(Z\) independent of \(X\), EPI gives \(I(X;X+Z)\ge(d/2)\log(1+N(X)/N(Z))\). This bound is attained for Gaussian input with covariance proportional to the noise covariance.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-consequences}
 Independence gives \(h(X+Z\mid X)=h(Z)\), so the information equals \((d/2)\log[N(X+Z)/N(Z)]\). Insert the EPI lower bound in the numerator. For proportional Gaussian covariances each entropy power is the determinant to power \(1/d\), and factoring out the common covariance gives equality.
 \end{proof}
 
@@ -80,7 +80,7 @@ N(X+Y)\ge N(X)+N(Y).
 Equality holds for Gaussian \(X,Y\) with proportional covariance matrices.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-entropy-power-inequality-2}
 The next proposition proves the equivalence with the normalized form, whose independent proof follows it. For Gaussian covariances \(\Sigma\) and \(c\Sigma\) the three powers are \((\det\Sigma)^{1/d}\), \(c(\det\Sigma)^{1/d}\) and \((1+c)(\det\Sigma)^{1/d}\), so the bound is exact.
 \end{proof}
 
@@ -96,14 +96,16 @@ h(\sqrt\lambda X+\sqrt{1-\lambda}Y)
 for independent vectors as above. This normalized form is equivalent to EPI through rescaling.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Under EPI, \(N(\sqrt\lambda X+\sqrt{1-\lambda}Y)\ge\lambda N(X)+(1-\lambda)N(Y)\). Taking logs and applying concavity of the logarithm gives the normalized entropy bound. Conversely apply the normalized bound proved in the heat-flow section to \(X/\sqrt\lambda\) and \(Y/\sqrt{1-\lambda}\) with \(\lambda=N(X)/(N(X)+N(Y))\). Both scaled entropy powers equal \(N(X)+N(Y)\), so the output power is at least this sum. This proves equivalence without assuming the desired direction in the heat-flow argument.
 \end{proof}
 
 ### Proof through heat flow
 
-\begin{proof}
-Let \(a=\sqrt\lambda\), \(b=\sqrt{1-\lambda}\) and add independent standard Gaussian noises with variance parameter \(t>0\) to obtain \(X_t,Y_t\). Set \(S_t=aX_t+bY_t\), which is \(S=aX+bY\) smoothed at the same variance because \(a^2+b^2=1\). Differentiating the convolution gives \(E[\rho_{X_t}(X_t)\mid S_t]=a\rho_{S_t}(S_t)\) and the corresponding identity with \(b\) for \(Y_t\). Indeed integration by parts against a smooth test function of the sum differentiates its argument with factor \(a\) or \(b\). Thus the score of \(S_t\) is the conditional mean of \(a\rho_{X_t}+b\rho_{Y_t}\). Jensen, independence and zero score means yield \(J(S_t)\le a^2J(X_t)+b^2J(Y_t)\).
+\begin{proof}\label{proof-2}
+Let \(a=\sqrt\lambda\), \(b=\sqrt{1-\lambda}\) and add independent standard Gaussian noises with variance parameter \(t>0\) to obtain \(X_t,Y_t\). Set \(S_t=aX_t+bY_t\), which is \(S=aX+bY\) smoothed at the same variance because \(a^2+b^2=1\). Differentiating the convolution gives \(E[\rho_{X_t}(X_t)\mid S_t]=a\rho_{S_t}(S_t)\) and the corresponding identity with \(b\) for \(Y_t\).
+
+Indeed integration by parts against a smooth test function of the sum differentiates its argument with factor \(a\) or \(b\). Thus the score of \(S_t\) is the conditional mean of \(a\rho_{X_t}+b\rho_{Y_t}\). Jensen, independence and zero score means yield \(J(S_t)\le a^2J(X_t)+b^2J(Y_t)\).
 
 By [de Bruijn's identity](/notes/information-theory/entropy-fisher-information/#theorem-de-bruijn-identity), the derivative of \(h(S_t)-a^2h(X_t)-b^2h(Y_t)\) is nonpositive. For any of these initial variables \(U\), conditioning on \(U\) gives \(h(U_t)\ge h(\sqrt t Z)\), and the Gaussian covariance upper bound gives a difference at most \(\frac12\log\det(I+\operatorname{Cov}(U)/t)\to0\). Hence the deficit tends to zero at infinity and is nonnegative for every \(t>0\).
 
@@ -120,7 +122,7 @@ For independent scalar \(X,Y\),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Let scores be
 \(\rho_X=X\)-density log derivatives. The convolution score identity gives
 \[
@@ -148,7 +150,7 @@ is nondecreasing along powers of two and bounded above by
 \(\tfrac12\log(2\pi e\sigma^2)\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Apply EPI to two independent normalized sums of size \(n\):
 \[
 N\left(\frac{S_n+S_n'}{\sqrt{2n}}\right)
@@ -165,7 +167,7 @@ Since
 \(N(X)\le\{\det\operatorname{Cov}(X)\}^{1/d}\) by Gaussian extremality, EPI links entropy growth under convolution to determinant inequalities for covariance. Equality throughout requires Gaussian summands with proportional covariance.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-vector-covariance-consequence}
 For independent vectors of positive definite covariances \(A,B\), the covariance of their sum is \(A+B\). Apply Gaussian extremality to the sum, then EPI, to get \(\det(A+B)^{1/d}\ge N(X+Y)\ge N(X)+N(Y)\). Choosing Gaussian summands gives the determinant inequality. For equality throughout the determinant comparison both individual entropy bounds must be tight, hence the laws Gaussian. Diagonalize \(A^{-1/2}BA^{-1/2}\) with eigenvalues \(r_i\). Jensen for the strictly convex \(t\mapsto\log(1+e^t)\) at \(\log r_i\) gives \(\prod(1+r_i)^{1/d}\ge1+\prod r_i^{1/d}\), with equality only when the \(r_i\) coincide. That is exactly proportionality.
 \end{proof}
 

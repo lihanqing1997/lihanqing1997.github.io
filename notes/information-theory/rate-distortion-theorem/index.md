@@ -33,13 +33,15 @@ For an iid finite-alphabet source with bounded distortion on a finite reproducti
 
 <span id="achievability-by-covering"></span>
 
-\begin{proof}
-Take finite alphabets, bounded distortion and an iid test pair with mean distortion at most \(D\) and information \(I<R\). Fix \(a>0\) with \(I+2a<R\). By the law of large numbers the event that average distortion is at most \(D+a\) and information density at most \(n(I+a)\) has joint probability tending to one. Except on a set of source probability tending to zero, its conditional probability given the source word is at least one half by Markov applied to the failure probability. For each such word the independent reproduction marginal assigns its acceptable set mass at least \(e^{-n(I+a)}/2\) by the density-ratio bound. Drawing \(\lceil e^{nR}\rceil\) words independently misses it with probability at most \(\exp(-e^{n(R-I-a)}/2)\). On failure pay at most the distortion bound. Some deterministic code attains at most the ensemble mean. Let \(a\downarrow0\). For the reverse inequality use the counting and chain-rule argument immediately below.
+\begin{proof}\label{proof-1}
+Take finite alphabets, bounded distortion and an iid test pair with mean distortion at most \(D\) and information \(I<R\). Fix \(a>0\) with \(I+2a<R\). By the law of large numbers the event that average distortion is at most \(D+a\) and information density at most \(n(I+a)\) has joint probability tending to one. Except on a set of source probability tending to zero, its conditional probability given the source word is at least one half by Markov applied to the failure probability.
+
+For each such word the independent reproduction marginal assigns its acceptable set mass at least \(e^{-n(I+a)}/2\) by the density-ratio bound. Drawing \(\lceil e^{nR}\rceil\) words independently misses it with probability at most \(\exp(-e^{n(R-I-a)}/2)\). On failure pay at most the distortion bound. Some deterministic code attains at most the ensemble mean. Let \(a\downarrow0\). For the reverse inequality use the counting and chain-rule argument immediately below.
 \end{proof}
 
 ### Converse by single-letterization
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For any code, let \(J\) be the message. Then \(\log M\ge I(X^n;J)\ge I(X^n;\widehat X^n)\). Independence gives \(H(X^n)=\sum_i H(X_i)\), while conditioning reduces each term of \(H(X^n\mid\widehat X^n)\) to at most \(H(X_i\mid\widehat X_i)\). Thus \(I(X^n;\widehat X^n)\ge\sum_i I(X_i;\widehat X_i)\ge\sum_i R(D_i)\ge nR(\sum_i D_i/n)\) by convexity, where \(D_i\) is the mean distortion at coordinate \(i\). Compactness of the finite channel simplex and continuity of information imply lower semicontinuity at the target by taking a convergent subsequence of optimizers. The rate is therefore at least \(R(D)\).
 \end{proof}
 
@@ -67,7 +69,7 @@ P\{d_n(X^n,\widehat X^n)>D+\varepsilon\}\to0.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Choose a test channel
 \(P_{\widehat X\mid X}\) with distortion below \(D+\varepsilon/2\) and information \(I(X;\widehat X)<R\). Generate
 \(M=e^{nR}\) reconstruction codewords independently from
@@ -89,7 +91,7 @@ Every code with expected distortion at most \(D\) satisfies
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 \[
 \log M\ge H(f_n(X^n))\ge I(X^n;\widehat X^n).
 \]
@@ -127,8 +129,10 @@ I_{Q_XV}(X;\widehat X).
 \]
 \end{theorem}
 
-\begin{proof}
-Take an optimal test channel. In each input row round all expected counts down and assign the remaining letters to a least-distortion reproduction in that row. The resulting conditional type has no greater distortion and joint probabilities differ by \(O(1/n)\) in total. The finite entropy formula changes by \(O(\log n/n)\) since \(-u\log u\) has this modulus at scale \(1/n\). For a fixed source word a random reproduction drawn uniformly from the induced marginal type has probability at least \(e^{-nI}/(n+1)^c\) of that joint type, by dividing the conditional type lower bound by the marginal type upper bound. Write this lower bound as \(p\). With \(\lceil(n\log|\mathcal X|+1)/p\rceil\) independent choices each word is missed with probability at most \(e^{-1}|\mathcal X|^{-n}\). The union bound leaves positive probability of covering every word. Taking logs gives the claimed overhead.
+\begin{proof}\label{proof-5}
+Take an optimal test channel. In each input row round all expected counts down and assign the remaining letters to a least-distortion reproduction in that row. The resulting conditional type has no greater distortion and joint probabilities differ by \(O(1/n)\) in total. The finite entropy formula changes by \(O(\log n/n)\) since \(-u\log u\) has this modulus at scale \(1/n\).
+
+For a fixed source word a random reproduction drawn uniformly from the induced marginal type has probability at least \(e^{-nI}/(n+1)^c\) of that joint type, by dividing the conditional type lower bound by the marginal type upper bound. Write this lower bound as \(p\). With \(\lceil(n\log|\mathcal X|+1)/p\rceil\) independent choices each word is missed with probability at most \(e^{-1}|\mathcal X|^{-n}\). The union bound leaves positive probability of covering every word. Taking logs gives the claimed overhead.
 \end{proof}
 
 ### d-tilted information
@@ -160,7 +164,7 @@ V(D)=\operatorname{Var}\{\jmath_X(X,D)\}.
 \]
 \end{theorem}
 
-\begin{proof}[Application of the external compression theorem.]
+\begin{proof}[Application of the external compression theorem.]\label{proof-of-theorem-second-order-rate-distortion}
 The external estimate is [Kostina and Verdú, Theorem 12 and Section IV-B](https://arxiv.org/pdf/1102.3944). The iid law and averaged single-letter distortion meet its memoryless and separability assumptions. Finite bounded distortion gives the ninth moment under the product with the optimal reproduction law. The interior target and unique optimizer specify the tilted information and its variance. The theorem controls the per-letter rate with remainder \(O(\log n/n)\). Multiply by \(n\) and substitute \(Q^{-1}(\epsilon)=\Phi^{-1}(1-\epsilon)\) for the inverse normal upper tail.
 \end{proof}
 

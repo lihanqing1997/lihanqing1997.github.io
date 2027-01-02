@@ -35,7 +35,7 @@ f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h.
 If \(f\) is differentiable at \(x\), then \(f(x+h)=f(x)+f'(x)h+o(h)\) as \(h\to0\), and \(f\) is continuous at \(x\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The definition says \((f(x+h)-f(x))/h=f'(x)+r(h)\) with \(r(h)\to0\). Multiplying by \(h\) gives the expansion. Since \(f(x+h)-f(x)=h(f'(x)+r(h))\to0\), continuity follows.
 \end{proof}
 
@@ -47,7 +47,7 @@ Differentiability is stable under the usual algebraic operations.
 If \(f,g\) are differentiable at \(x\), then \(f+g\), \(fg\), and \(f/g\) where \(g(x)\ne0\), are differentiable at \(x\). If \(g\) is differentiable at \(x\) and \(f\) is differentiable at \(g(x)\), then \((f\circ g)'(x)=f'(g(x))g'(x)\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Addition and scalar multiplication follow by adding the first-order expansions. For the product,
 \[
 \begin{aligned}
@@ -89,7 +89,7 @@ f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-
 for some \(\xi\) between \(a\) and \(x\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Assume \(x\ne a\) and let
 \[
 T_n(t)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(t-a)^k,\qquad
@@ -115,7 +115,7 @@ If \(|f^{(n+1)}(t)|\le M\) between \(a\) and \(x\), then
 For example, taking \(f(x)=e^x\) at \(a=0\) proves convergence of its Taylor polynomials uniformly on every bounded interval.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-quantitative-remainder}
 Take absolute values in Taylor's remainder and use the derivative bound along the entire segment, including reversed endpoints. The integral of \(M|x-t|^n/n!\) over that segment is \(M|x-a|^{n+1}/(n+1)!\). For the exponential on \([-R,R]\) all derivatives are bounded by \(e^R\), and the resulting uniform bound tends to zero since the ratio of successive bounds is \(R/(n+2)\).
 \end{proof}
 
@@ -129,7 +129,7 @@ f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 For \(n=0\), this is the fundamental theorem of calculus. If it holds for \(n-1\), integrate the last term by parts:
 \[
 \frac1{(n-1)!}\int_a^x f^{(n)}(t)(x-t)^{n-1}\,\mathrm{d}t
@@ -150,7 +150,7 @@ f(a+h)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}h^k+o(h^n).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Subtract the Taylor polynomial and write the remainder as \(R_n(h)\). Repeated Cauchy mean-value arguments give, for \(h\ne0\), a point \(\xi_h\) between \(a\) and \(a+h\) such that
 \[
 \frac{R_n(h)}{h^n}

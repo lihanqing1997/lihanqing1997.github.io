@@ -49,7 +49,7 @@ Consequently,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 If \(T\) is sufficient, a version of the conditional law
 \[
 K(t,A)=P_\theta(X\in A\mid T=t)
@@ -71,7 +71,7 @@ R(\theta,\rho)=R(\theta,\delta)
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Given \(T=t\), draw
 \(X'\sim K(t,\cdot)\), then apply \(\delta(X',\cdot)\). The composed rule is
 \[
@@ -91,7 +91,7 @@ p_\theta(x)=g_\theta(T(x))h(x)
 for nonnegative measurable \(g_\theta\) and \(h\), then \(T\) is sufficient. Under standard regularity and a common dominating measure, sufficiency also implies such a factorization up to \(\mu\)-null sets.
 \end{theorem}
 
-\begin{proof}[Proof of sufficiency.]
+\begin{proof}[Proof of sufficiency.]\label{proof-3}
 Define the measure
 \(\nu(\mathrm{d}x)=h(x)\mu(\mathrm{d}x)\). Conditional on \(T=t\), the factor \(g_\theta(t)\) is constant and cancels from normalized conditional probabilities. Hence the conditional law of \(X\) given \(T=t\) under \(P_\theta\) equals a version of the conditional law under \(\nu\), independent of \(\theta\). The kernel characterization applies. \(\square\)
 \end{proof}
@@ -123,7 +123,7 @@ R(\theta,\delta_T)\leq R(\theta,\delta)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Sufficiency makes the conditional distribution of \(X\) given \(T\), and hence \(\delta_T\), independent of the unknown parameter. Conditional Jensen inequality gives
 \[
 L\{\theta,E_\theta(\delta\mid T)\}
@@ -148,7 +148,7 @@ T=f(S)
 For a countable observation space discard points with likelihood identically zero. Suppose \(T(x)=T(y)\) exactly when the two likelihood vectors are proportional by a strictly positive factor independent of \(\theta\). Then \(T\) is minimal sufficient. The same proof applies in a dominated model when the normalized likelihood vector \(p_\theta(x)/m(x)\) for a positive dominating mixture density \(m\) factors measurably through \(T\), sufficient factorizations hold on common full-measure sets, and fiberwise constancy gives measurable factorization there. The proportionality test must include the zero pattern.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-likelihood-ratio-criterion}
 Take the common full-measure set on which the factorization holds. In the countable sample case choose one representative \(x_t\) per nonempty fiber with positive mixture mass. Proportionality gives \(p_\theta(x)=c(x)p_\theta(x_t)\) on that fiber with \(c\) independent of \(\theta\). This is a sufficient factorization. More generally, under the stated normalized representation \(p_\theta(x)=m(x)g_\theta(T(x))\) the factorization is already measurable.
 
 If \(S\) is sufficient, write \(p_\theta(x)=h(x)k_\theta(S(x))\). On each positive fiber of \(S\) the likelihood vectors are proportional, including their zero coordinates. Hence \(T\) is constant there. By the stipulated measurable factorization through such fibers \(T\) is a function of \(S\) almost surely. This proves minimality.

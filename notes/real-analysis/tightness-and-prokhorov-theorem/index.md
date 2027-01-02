@@ -59,7 +59,9 @@ On a Polish space, a family of probability measures is relatively compact for we
 \end{theorem}
 
 \begin{proof}
-Use the [compact cube and finite ball proof](/notes/probability-theory/weak-convergence-tightness/#proposition-tightness-and-prokhorov). A Polish space has exactly the two required features, a countable dense set for embedding and a compatible complete metric to make closed totally bounded sets compact. Tightness supplies increasing compact sets carrying mass \(1-2^{-j}\), so the cube limit there pulls back without loss of mass. Conversely compactness of the weak closure gives a uniform finite ball cover at each scale with summable omitted masses. Their closed intersections give the required compact cores. The bounded-Lipschitz result in Chapter 48 ensures that relative sequential compactness suffices.
+Use the [compact cube and finite ball proof](/notes/probability-theory/weak-convergence-tightness/#proposition-tightness-and-prokhorov). A Polish space has exactly the two required features, a countable dense set for embedding and a compatible complete metric to make closed totally bounded sets compact.
+
+Tightness supplies increasing compact sets carrying mass \(1-2^{-j}\), so the cube limit there pulls back without loss of mass. Conversely compactness of the weak closure gives a uniform finite ball cover at each scale with summable omitted masses. Their closed intersections give the required compact cores. The bounded-Lipschitz result in Chapter 48 ensures that relative sequential compactness suffices.
 \end{proof}
 
 \begin{definition}[Prokhorov metric]\label{definition-prokhorov-metric}

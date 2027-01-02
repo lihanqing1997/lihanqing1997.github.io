@@ -41,7 +41,7 @@ Also \(I(X;Y\mid Z)\ge0\), with equality if and only if \(X\) and \(Y\) are cond
 
 <span id="proof-from-relative-entropy"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The identity \(I(X;Y)=D(P_{XY}\|P_XP_Y)\) makes nonnegativity immediate. Conditional mutual information is the average of \(D(P_{XY\mid Z=z}\|P_{X\mid Z=z}P_{Y\mid Z=z})\) over \(z\). The chain rule follows by expanding conditional entropies and canceling adjacent terms.
 
 More explicitly the \(i\)th term is \(H(Y\mid Z,X_{<i})-H(Y\mid Z,X_{\le i})\). Telescoping leaves \(H(Y\mid Z)-H(Y\mid Z,X_1^n)\). Each conditional divergence vanishes exactly when the corresponding joint law factors on that positive-mass slice.
@@ -70,7 +70,7 @@ I(X;Y)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Expand
 \[
 \log\frac{p(x,y)}{p(x)p(y)}
@@ -83,7 +83,7 @@ and integrate. Rearranging with the entropy chain rule gives the other forms.
 \(I(X;Y)\ge0\), with equality exactly when \(X\) and \(Y\) are independent.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-equivalent-representations}
 The identity with \(D(P_{XY}\|P_XP_Y)\) follows by expanding the likelihood ratio. Gibbs gives nonnegativity. Its equality condition \(P_{XY}=P_XP_Y\) says exactly that every joint mass is the product of its marginals.
 \end{proof}
 
@@ -112,7 +112,7 @@ Equality holds exactly when
 \(X\perp\!\!\!\perp Y\mid Z\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Apply the mutual-information identity conditionally at each \(Z=z\) and average. Nonnegativity and equality follow from conditional KL divergence.
 \end{proof}
 
@@ -129,7 +129,7 @@ I(X;Y_1,\ldots,Y_n)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Write
 \(I(X;Y,Z)=H(X)-H(X\mid Y,Z)\), add and subtract
 \(H(X\mid Z)\), and iterate.
@@ -145,7 +145,7 @@ I(X;Y)=
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Disintegrate the joint KL
 \(D(P_{XY}\|P_XP_Y)\) first with respect to \(Y\), then with respect to \(X\), using the relative-entropy chain rule.
 \end{proof}
@@ -161,7 +161,7 @@ I(X;Y)\le\min\{H(X),H(Y)\}.
 Equality \(I(X;Y)=H(X)\) holds exactly when \(X\) is a function of \(Y\) almost surely.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 \(I(X;Y)=H(X)-H(X\mid Y)\le H(X)\), and symmetrically. Equality means \(H(X\mid Y)=0\).
 \end{proof}
 

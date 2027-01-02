@@ -420,12 +420,12 @@ Main sections 10 · Labeled worked examples 1 · Exercises 2.
 - [proof L162](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L162) — scope, exchange (“Tonelli”)
 - [proposition L189](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L189)
 - [proof L193](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L193)
-- [proposition L207](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L207)
-- [proof L215](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L215)
-- [theorem L223](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L223)
-- [proof L239](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L239) — exchange (“Interchanging”)
-- [solution L291](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L291)
-- [solution L303](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L303)
+- [proposition L209](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L209)
+- [proof L217](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L217)
+- [theorem L227](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L227)
+- [proof L243](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L243) — exchange (“Interchanging”)
+- [solution L295](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L295)
+- [solution L307](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L307)
 
 ## [projection-based-transport-in-high-dimensions](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md) · chapter
 
@@ -489,9 +489,9 @@ Main sections 10 · Labeled worked examples 1 · Exercises 2.
 - [proof L157](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L157) — scope
 - [theorem L186](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L186)
 - [proof L199](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L199) — shortcut (“immediately”)
-- [theorem L207](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L207) — external
-- [solution L259](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L259) — compact
-- [solution L271](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L271)
+- [theorem L209](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L209) — external
+- [solution L261](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L261) — compact
+- [solution L273](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L273)
 
 ## [multi-marginal-and-martingale-transport](../../notes/optimal-transport/multi-marginal-and-martingale-transport/index.md) · chapter
 

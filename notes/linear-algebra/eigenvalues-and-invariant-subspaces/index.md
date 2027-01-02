@@ -39,7 +39,7 @@ E_\lambda=\ker(T-\lambda I).
 Eigenvectors belonging to distinct eigenvalues are linearly independent.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Suppose \(v_1,
 \ldots,v_r\) have distinct eigenvalues \(\lambda_1,
 \ldots,
@@ -64,7 +64,7 @@ A scalar \(\lambda\) is an eigenvalue of \(A\) if and only if \(\chi_A(\lambda)=
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The equation \(Av=\lambda v\) with \(v\ne0\) is equivalent to \((\lambda I-A)v=0\) having a nonzero solution, which is equivalent to \(\lambda I-A\) being singular, hence determinant zero. The geometric multiplicity bound follows by choosing a basis adapted to \(E_\lambda\); the matrix of \(A\) begins with a \(\lambda I\) block, so \((t-
 \lambda)^{\dim E_\lambda}\) divides \(\chi_A(t)\).
 \end{proof}
@@ -92,7 +92,7 @@ If the characteristic polynomial of \(A\) splits with eigenvalues \(\lambda_1,
 These identities hold even when \(A\) is not diagonalizable.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Over a splitting field, triangularize \(A\). The diagonal entries of the triangular matrix are the eigenvalues counted with algebraic multiplicity. Trace and determinant are unchanged by similarity, and for a triangular matrix they are the sum and product of diagonal entries.
 \end{proof}
 
@@ -102,7 +102,7 @@ Over a splitting field, triangularize \(A\). The diagonal entries of the triangu
 If \(p(T)q(T)=0\) and \(p,q\) are coprime, then \(V=\ker p(T)\oplus\ker q(T)\). This is the algebraic mechanism behind decomposing a space into spectral pieces when the characteristic polynomial factors.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-invariant-subspaces-from-polynomials}
 Choose polynomials \(a,b\) with \(ap+bq=1\). Each vector is \(a(T)p(T)v+b(T)q(T)v\). The first summand is killed by \(q(T)\) and the second by \(p(T)\) since polynomials in \(T\) commute. For a vector in both kernels the same identity gives zero. Thus the sum is direct and exhaustive.
 \end{proof}
 

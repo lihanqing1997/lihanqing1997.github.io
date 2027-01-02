@@ -34,7 +34,7 @@ An algorithm is forward stable if its forward error is comparable to the unavoid
 If an algorithm is backward stable and the problem has relative condition number \(\kappa\), then the relative forward error is typically bounded by a constant times \(\kappa u\), up to higher-order terms. Thus poor conditioning cannot be repaired by a stable algorithm; instability can ruin even a well-conditioned problem.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-conditioning-stability-principle}
 Write the output as \(F(x+\Delta x)\) with \(\|\Delta x\|\le Cu\|x\|\). At differentiable nonzero data with \(F(x)\ne0\) use the backward-to-forward theorem below with \(\eta=Cu\). This gives relative error at most \(C\kappa u+o(u)\). The factor \(C\) belongs to the implementation, whereas \(\kappa\) measures data sensitivity.
 \end{proof}
 
@@ -44,7 +44,7 @@ Write the output as \(F(x+\Delta x)\) with \(\|\Delta x\|\le Cu\|x\|\). At diffe
 A small residual implies a small forward error only after multiplication by an appropriate condition number. For linear systems, \(\|r\|/\|b\|\) controls \(\|\widehat x-x\|/\|x\|\) through \(\kappa(A)\), not by itself.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-residual-versus-error}
 For invertible \(A\) let \(r=b-A\widehat x\) and \(x=A^{-1}b\ne0\). Then \(x-\widehat x=A^{-1}r\). Use \(\|b\|\le\|A\|\|x\|\) to obtain \(\|\widehat x-x\|/\|x\|\le\kappa(A)\|r\|/\|b\|\). For \(A=\operatorname{diag}(1,\epsilon)\), \(b=(1,0)\) and \(\widehat x=(1,1)\) the residual norm is \(\epsilon\) while relative error equals one.
 \end{proof}
 
@@ -78,7 +78,7 @@ If \(F\) is differentiable at \(x\ne0\) with \(F(x)\ne0\), \(\widehat y=F(x+\del
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-backward-to-forward-transfer}
 By differentiability \(F(x+\delta x)-F(x)=DF(x)\delta x+R\) with \(\|R\|/\|\delta x\|\to0\). Divide the norm bound by \(\|F(x)\|\). The linear term is bounded by \(\|DF(x)\|\|x\|\eta/\|F(x)\|\) and the remainder by \(o(1)\eta\|x\|/\|F(x)\|\). This proves the stated first-order estimate.
 \end{proof}
 
@@ -115,7 +115,7 @@ stage's backward perturbation can be pulled back through a locally stable
 inverse of the first map.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-composition-of-stable-stages}
 Write the composed output as \(G(F(x+\Delta x)+e)\). If the intermediate perturbation stays in the inverse chart and \(F^{-1}\) is Lipschitz there with constant \(L\), the input \(x'=F^{-1}(F(x+\Delta x)+e)\) satisfies \(\|x'-x\|\le\|\Delta x\|+L\|e\|\). Thus both stagewise \(O(u)\) errors pull back to one \(O(u)\) perturbation at fixed nonzero scales. Without a suitable inverse take \(F(x)=1\) and \(G(y)=y\). Computing the first exactly and the second as \(y(1+u)\) gives two backward-stable stages, yet no input perturbation changes the exact constant result to \(1+u\).
 \end{proof}
 
@@ -138,7 +138,7 @@ and \(b\), a common relative backward error is
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Any admissible perturbations
 satisfy
 \[

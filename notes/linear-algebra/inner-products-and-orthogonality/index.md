@@ -41,7 +41,7 @@ Consequently, \(\|u+v\|\le \|u\|+
 \|v\|\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 If \(v=0\) the result is clear. Otherwise choose \(a=\langle u,v\rangle/\langle v,v\rangle\). Positivity of \(\|u-av\|^2\) gives
 \[
 0\le \|u\|^2-\frac{|\langle u,v\rangle|^2}{\|v\|^2},
@@ -67,7 +67,7 @@ V=U\oplus U^\perp
 whenever \(V\) is finite-dimensional. More generally, every \(v\in V\) has a unique best approximation from \(U\), namely its orthogonal projection.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-orthogonal-complements}
 Take an orthonormal basis of \(U\) by the next construction. With inner product linear in the first slot let \(u=\sum_i\langle v,q_i\rangle q_i\) (conjugate the coefficient convention if necessary). Testing \(v-u\) against each basis vector gives zero. The intersection is zero since a vector orthogonal to itself has zero norm. For \(w\in U\), Pythagoras gives \(\|v-w\|^2=\|v-u\|^2+\|u-w\|^2\). Thus \(u\) is the unique best approximation even in an infinite-dimensional ambient space.
 \end{proof}
 
@@ -84,7 +84,7 @@ Every linearly independent list \((v_1,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-gram-schmidt-orthogonalization}
 At stage \(j\) subtract from \(v_j\) its components in the already orthonormal directions. Testing against each earlier vector gives zero by orthonormality. The residual cannot vanish because the earlier span equals that of the first \(j-1\) original vectors. Normalize by its positive norm. Since \(v_j\) is recovered by adding back the subtracted combination, the first \(j\) spans coincide. Start at \(v_1/\|v_1\|\) and proceed by induction.
 \end{proof}
 
@@ -123,7 +123,7 @@ This gives an orthonormal list \((q_1,q_2)\) with the same nested spans as \((v_
 A square real matrix \(Q\) is orthogonal, or a complex matrix is unitary, if \(Q^*Q=I\). Its columns form an orthonormal basis, \(Q^{-1}=Q^*\), and \(\|Qx\|=\|x\|\) for every \(x\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-orthogonal-matrices-and-unitary-matrices}
 The entries of \(Q^*Q\) are the column inner products. Thus the columns are orthonormal and, since there are as many as the dimension, form a basis. A left inverse of a square invertible matrix equals its inverse, giving \(Q^{-1}=Q^*\). Finally \(\|Qx\|^2=x^*Q^*Qx=x^*x\).
 \end{proof}
 
@@ -150,7 +150,7 @@ Then \((q_1,\ldots,q_n)\) is orthonormal and
 for every \(k\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Induct on \(k\). For \(i<k\),
 \[
 \langle u_k,q_i\rangle
@@ -184,7 +184,7 @@ For an orthonormal family
 Equality holds exactly when \(x\) lies in their span.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The residual
 \(r=x-\sum_j\langle x,e_j\rangle e_j\) is orthogonal to every \(e_j\).
 Pythagoras gives

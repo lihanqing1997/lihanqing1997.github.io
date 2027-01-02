@@ -47,7 +47,7 @@ A connection is torsion-free if \(T^\nabla=0\).
 In a coordinate frame, torsion-free means \(\Gamma^k_{ij}=\Gamma^k_{ji}\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Coordinate vector fields commute: \([\partial_i,\partial_j]=0\). Thus \(T(\partial_i,\partial_j)=(\Gamma^k_{ij}-\Gamma^k_{ji})\partial_k\). Vanishing torsion is equivalent to equality of the lower indices.
 \end{proof}
 
@@ -117,7 +117,7 @@ Under coordinates
 Thus Christoffel symbols are not tensor components.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Expand
 \(\nabla_{\partial_{\eta^a}}\partial_{\eta^b}\) using
 \(\partial_{\eta^a}=(\partial\theta^i/\partial\eta^a)\partial_{\theta^i}\)
@@ -173,7 +173,7 @@ connection satisfying \(\nabla g=0\). Its coefficients are
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-fundamental-theorem-of-riemannian-geometry}
 Lower the output index and write \(\Gamma_{ij,k}=g(\nabla_i\partial_j,\partial_k)\). Torsion freedom gives symmetry in \(i,j\), while compatibility gives \(\partial_i g_{jk}=\Gamma_{ij,k}+\Gamma_{ik,j}\). Add the identities for \(i,j\) and subtract that for \(k\) to isolate \(2\Gamma_{ij,k}\). Raise the last index to get the formula. Conversely the displayed coefficients define a connection in each chart and satisfy both identities by substitution. The two conditions are intrinsic. Uniqueness in each chart forces agreement on overlaps, yielding the global connection.
 \end{proof}
 

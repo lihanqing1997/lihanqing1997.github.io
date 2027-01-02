@@ -18,7 +18,7 @@ Stability theory studies how much an algorithm changes when one training point i
 
 ### Uniform stability
 
-Uniform stability is an algorithmic condition, not a property of the function class alone.
+Let \(S=(Z_1,\ldots,Z_n)\) consist of i.i.d. observations and let \(Z\) be an independent test observation with the same law. Write \(R(h)=E_Z\ell(h,Z)\) and \(R_n(h)=n^{-1}\sum_i\ell(h,Z_i)\). Assume the displayed expectations exist and are finite. Until the randomized examples, take the learning rule to be deterministic.
 
 \begin{definition}\label{definition-uniform-stability}
 An algorithm \(A\) has uniform stability \(\beta_n\) with respect to loss \(\ell\) if for any two samples \(S,S'\) differing in one observation,
@@ -42,7 +42,7 @@ If \(A\) has uniform stability \(\beta_n\), then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Let \(S^{(i)}\) replace \(Z_i\) by an independent copy \(Z_i'\). By exchangeability,
 \[
 \mathbb E R(A(S))=\frac1n\sum_i\mathbb E\,\ell(A(S^{(i)}),Z_i).
@@ -55,11 +55,15 @@ Compare this with \(n^{-1}\sum_i\mathbb E\,\ell(A(S),Z_i)\). Each term differs b
 Stability also gives concentration when the loss is bounded.
 
 \begin{proposition}\label{proposition-high-probability-stability}
-If \(0\le\ell\le M\) and \(A\) has stability \(\beta_n\), then the generalization gap concentrates at a scale controlled by \(\beta_n\) and \(M/\sqrt n\).
+If \(0\le\ell\le M\) and \(A\) has replace-one stability \(\beta_n\), then for \(0<\delta<1\), with probability at least \(1-\delta\),
+\[
+|R(A(S))-R_n(A(S))|
+\le \beta_n+(2n\beta_n+M)\sqrt{\frac{\log(2/\delta)}{2n}}.
+\]
 \end{proposition}
 
-\begin{proof}
-Changing one data point changes the generalization gap by at most a constant multiple of \(\beta_n+M/n\). Apply the bounded-differences inequality to the gap and combine it with the expected stability bound.
+\begin{proof}\label{proof-2}
+Write \(G=R(A(S))-R_n(A(S))\). A replacement changes population risk by at most \(\beta_n\), the \(n-1\) common empirical terms by at most \((n-1)\beta_n/n\) in total, and the remaining term by at most \(M/n\). Thus the bounded difference for each coordinate is at most \(c=2\beta_n+M/n\). McDiarmid's inequality for the independent observations gives \(P(|G-EG|>t)\le 2\exp(-2t^2/(nc^2))\) when \(c>0\). Set the right side equal to \(\delta\) and use \(|EG|\le\beta_n\). When \(c=0\) the loss is identically zero.
 \end{proof}
 
 ### Regularized ERM
@@ -67,11 +71,20 @@ Changing one data point changes the generalization gap by at most a constant mul
 Strong convexity is a common route from optimization geometry to stability.
 
 \begin{theorem}\label{theorem-regularized-erm}
-For \(L\)-Lipschitz losses and \(\lambda\)-strongly convex regularization, regularized ERM has stability of order \(L^2/(\lambda n)\).
+On a common convex domain suppose the losses are convex and \(L\)-Lipschitz, and \(r\) is \(\lambda\)-strongly convex with \(\lambda>0\). Suppose \(F_S(w)=R_n(w)+r(w)\) has a minimizer for each sample. Then this minimizer has replace-one stability at most \(2L^2/(\lambda n)\).
 \end{theorem}
 
-\begin{proof}
-Compare the two regularized objectives for samples differing in one point. Strong convexity controls the distance between minimizers, while Lipschitzness converts that distance into a difference in losses. Since only one empirical term changes, the factor \(1/n\) appears.
+\begin{proof}\label{proof-3}
+Let \(w,w'\) minimize \(F_S,F_{S'}\) for samples differing at \(i\). Convex losses make both objectives \(\lambda\)-strongly convex. Put \(d=\|w-w'\|\). By minimality and strong convexity,
+\[
+F_S(w)\le F_S((1-t)w+tw')\le(1-t)F_S(w)+tF_S(w')-\tfrac{\lambda}{2} t(1-t)d^2
+\]
+for \(0<t<1\). Divide the rearranged inequality by \(t\) and let \(t\downarrow0\), giving \(F_S(w')-F_S(w)\ge\lambda d^2/2\). Apply the same bound with the samples interchanged. Adding cancels the regularizer and the common observations, leaving
+\[
+\lambda d^2\le\frac{\ell(w',Z_i)-\ell(w,Z_i)+\ell(w,Z_i')-\ell(w',Z_i')}{n}
+\le\frac{2Ld}{n}.
+\]
+If \(d=0\) the losses agree. Otherwise divide by \(d\) and use Lipschitz continuity once more at any test point to obtain \(Ld\le2L^2/(\lambda n)\).
 \end{proof}
 
 ### Replace-one and remove-one conventions
@@ -90,7 +103,7 @@ R(A(S))-R_n(A(S))
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Write
 \(G(S)=R(A(S))-R_n(A(S))\). Its expectation is at most \(\beta\).
 Replacing \(Z_i\) changes the population-risk term by at most \(\beta\).
@@ -120,39 +133,41 @@ The expected leave-one-out stability is
 \end{definition}
 
 \begin{proposition}\label{proposition-average-stability-and-excess-risk}
-For ERM under a convex smooth loss, expected average stability often equals the expected optimism
+Let \(a_m=E R(A(S_m))\) for an independent sample of size \(m\), and \(G_n=E[R(A(S))-R_n(A(S))]\). For \(n\ge2\) the removal convention above gives
 \[
-\mathbb E\{R(A(S))-R_n(A(S))\}
+\operatorname{stab}(A)=G_n+a_{n-1}-a_n.
 \]
-up to the convention used for sample size.
+With independent replacement in place of deletion, the corresponding average is exactly \(G_n\).
 \end{proposition}
 
-\begin{proof}
-Replace a fresh test point in the population risk by a uniformly selected training index using exchangeability. The fitted rule trained without that index has the same joint law as a rule trained on an independent sample of size \(n-1\) evaluated at a fresh point. Subtract and add its loss at the omitted observation. Averaging produces the leave-one-out difference.
+\begin{proof}\label{proof-5}
+For each \(i\), \(S^{(-i)}\) has the law of an i.i.d. sample of size \(n-1\) and is independent of \(Z_i\). Thus \(E\ell(A(S^{(-i)}),Z_i)=a_{n-1}\). The other losses average to \(E R_n(A(S))\). Subtracting and adding \(a_n\) yields the formula. For independent replacement the training sample is still independent of \(Z_i\) but has size \(n\), so the first term is \(a_n\).
+
+For example, with squared loss and the sample mean of i.i.d. observations of variance \(v>0\), an independent test point has expected squared prediction error \(a_m=v+v/m\). The difference \(a_{n-1}-a_n=v/(n(n-1))\) is strictly positive. Even a smooth convex loss need not give equality under deletion.
 \end{proof}
 
 ### Stability of stochastic gradient methods
 
 \begin{theorem}\label{theorem-stability-of-stochastic-gradient-methods}
-Suppose each
-\(\ell(\cdot,z)\) is convex, \(L\)-Lipschitz, and \(\gamma\)-smooth. Couple two runs of stochastic gradient descent on neighboring datasets with the same sampled indices:
+Assume each loss on \(\mathbb R^d\) is convex, \(L\)-Lipschitz and has \(\gamma\)-Lipschitz gradient, with \(\gamma>0\). Start at the same \(w_0\) and use the same independent uniform indices and deterministic step sizes in two runs on samples differing at one index. For \(t=1,\ldots,T\) use
 \[
-w_{t+1}=w_t-\eta_t\nabla\ell(w_t,Z_{I_t}),
-\qquad \eta_t\le2/\gamma.
+w_t=w_{t-1}-\eta_t\nabla\ell(w_{t-1},Z_{I_t}),
+\qquad 0\le\eta_t\le2/\gamma.
 \]
-Then after \(T\) steps,
+Then
 \[
 \sup_z\mathbb E|\ell(w_T,z)-\ell(w_T',z)|
 \le\frac{2L^2}{n}\sum_{t=1}^T\eta_t.
 \]
 \end{theorem}
 
-\begin{proof}
-Gradient descent on a convex
-\(\gamma\)-smooth function is nonexpansive for \(\eta\le2/\gamma\).
-Thus the coupled distance can increase only when the sampled index is the differing example, an event of probability \(1/n\); in that case the increase is at most \(2L\eta_t\). Recursion gives
-\(\mathbb E\|w_T-w_T'\|\le(2L/n)\sum_t\eta_t\).
-Apply \(L\)-Lipschitzness of the test loss.
+\begin{proof}\label{proof-6}
+For a common loss \(f\), write \(d=x-y\) and \(g=\nabla f(x)-\nabla f(y)\). The convex function \(H(u)=f(u)-\langle\nabla f(y),u\rangle\) has minimum at \(y\). The smoothness bound \(H(x+v)\le H(x)+\langle g,v\rangle+\gamma\|v\|^2/2\) follows by integrating the gradient along the segment. Put \(v=-g/\gamma\). Since \(H(y)\le H(x+v)\), this gives \(H(x)-H(y)\ge\|g\|^2/(2\gamma)\). Add the corresponding inequality with \(x,y\) exchanged to obtain \(\langle d,g\rangle\ge\|g\|^2/\gamma\). Hence
+\[
+\|d-\eta_t g\|^2\le\|d\|^2+\eta_t(\eta_t-2/\gamma)\|g\|^2\le\|d\|^2.
+\]
+
+A common index therefore cannot increase the distance. At the differing index, insert the update using the first example at both iterates. Changing the second gradient then costs at most \(2L\eta_t\) since both gradients have norm at most \(L\). Conditional on all earlier updates this case has probability \(1/n\). Starting from distance zero and adding the expected increments gives \(E\|w_T-w'_T\|\le(2L/n)\sum_t\eta_t\). Every test loss is \(L\)-Lipschitz, so the bound holds uniformly in the test point.
 \end{proof}
 
 The bound grows with training time. Early stopping is therefore simultaneously an optimization choice and a stability regularizer.
@@ -163,7 +178,7 @@ The bound grows with training time. Early stopping is therefore simultaneously a
 On a closed convex constraint set assume every example loss is twice continuously differentiable with gradient norm at most \(L\) and Hessian between \(\mu I\) and \(\beta I\), \(\mu>0\). Projected SGD with independent uniform indices, common initialization and \(0\le\eta_t\le1/\beta\) has expected uniform stability at most \(2L^2/(\mu n)\) at every deterministic time.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 Couple the indices and starting point. For a common example the difference of the unprojected updates is \((I-\eta_t H)(w-w')\), where \(H\) is the Hessian averaged along the segment. Its eigenvalues before the update are in \([\mu,\beta]\), so the map contracts by at most \(1-\eta_t\mu\). If the examples differ, insert the common-example update at \(w'\) and pay an extra \(2L\eta_t\) by the gradient bound. Projection is nonexpansive. Conditional on the past the different index is hit with probability \(1/n\). Therefore expected distances obey
 \[
 d_{t+1}\le(1-\mu\eta_t)d_t+2L\eta_t/n.
@@ -189,7 +204,7 @@ P(A(S)\in B)\le e^\varepsilon P(A(S')\in B)
 for every measurable output event \(B\). For bounded losses, this multiplicative distributional stability implies expectation generalization bounds of order \(e^\varepsilon-1\) for the absolute value of the expected gap.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-differential-privacy-as-randomized-stability}
 Translate and rescale the loss to \([0,1]\). Integrate the privacy inequality for the events \(\{\ell(A,z)>u\}\) over \(0<u<1\). Interchanging the samples as well shows the two expected losses differ by at most \(e^\varepsilon-1\). Replace observation \(i\) by an independent copy and evaluate both algorithms at the original observation. The replaced algorithm is independent of that observation and has the same marginal law, so its expected loss is expected population risk. Averaging the other terms gives expected empirical risk. Undoing the rescaling multiplies the bound by the loss range.
 \end{proof}
 

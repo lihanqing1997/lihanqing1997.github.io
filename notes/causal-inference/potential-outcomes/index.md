@@ -85,9 +85,7 @@ Consistency alone does not identify
 \end{proposition}
 
 \begin{proof}
-The observed law identifies
-\(Y(1)\mid A=1\), but never observes \(Y(1)\mid A=0\). One may alter the latter distribution while leaving
-\(Y=AY(1)+(1-A)Y(0)\) unchanged. For example, keep all observed treated outcomes fixed and assign arbitrary counterfactual treated outcomes to controls. These completions induce the same observed law but different \(\math EY(1)\).
+Take \(P(A=1)=1/2\) and \(Y(0)=0\) always. Under the first law let \(Y(1)=0\) always. Under the second let \(Y(1)=1-A\). Both laws satisfy consistency with observed \(Y=AY(1)+(1-A)Y(0)=0\). Thus the observed pair has exactly the same distribution under both laws, while \(\mathbb E Y(1)\) is zero under the first and \(1/2\) under the second. This suffices to disprove identification in the model with consistency alone.
 \end{proof}
 
 ### Randomization identifies marginal means
@@ -133,14 +131,18 @@ where \(S_a^2\) and \(S_\tau^2\) are finite-population variances.
 \end{theorem}
 
 \begin{proof}
-Each unit has treatment probability
-\(n_1/N\), so linearity gives unbiasedness of each arm mean. The covariance structure of sampling without replacement gives
-\(\operatorname{Var}(\overline Y_a)=
-(1/n_a-1/N)S_a^2\). Expanding the covariance between the two arm means and using
-\(S_\tau^2=S_1^2+S_0^2-2S_{10}\) yields the formula.
+Assume both arms are nonempty. Let \(A_i\) indicate treatment and \(p=n_1/N\). Under complete randomization, \(E A_i=p\) and \(E(A_iA_j)=n_1(n_1-1)/(N(N-1))\) for distinct \(i,j\), by drawing two labels without replacement. Thus \(\operatorname{Var}(A_i)=p(1-p)\) and \(\operatorname{Cov}(A_i,A_j)=-p(1-p)/(N-1)\). Using \(E(1-A_i)=1-p\) as well proves unbiasedness for both arm means.
+
+Put \(u_i=Y_i(1)-\overline Y(1)\), \(v_i=Y_i(0)-\overline Y(0)\) using population means. The centered estimator is \(\sum_i A_i b_i\) with \(b_i=u_i/n_1+v_i/n_0\), since \(\sum_i v_i=0\). Also \(\sum_i b_i=0\), so \(\sum_{i\ne j}b_i b_j=-\sum_i b_i^2\). Substituting the covariances gives
+\[
+\operatorname{Var}(\widehat\tau)
+=\frac{n_1 n_0}{N(N-1)}\sum_i b_i^2
+=\frac{n_0 S_1^2}{N n_1}+\frac{n_1 S_0^2}{N n_0}+\frac{2S_{10}}{N},
+\]
+where \(S_{10}=\sum_i u_i v_i/(N-1)\) and the variances use the same denominator. Using \(n_1+n_0=N\) and \(S_\tau^2=S_1^2+S_0^2-2S_{10}\) gives the formula.
 \end{proof}
 
-The unobservable \(S_\tau^2\) prevents exact variance estimation without assumptions on effect heterogeneity. Dropping its nonnegative term gives the conservative Neyman variance estimator.
+The unobservable \(S_\tau^2\) prevents exact variance estimation without assumptions on effect heterogeneity. Dropping the subtracted term gives an upper bound. When both arms contain at least two units, substituting their unbiased sample variances gives the Neyman estimator, conservative in expectation.
 
 ### Multiple treatments and dose-response curves
 

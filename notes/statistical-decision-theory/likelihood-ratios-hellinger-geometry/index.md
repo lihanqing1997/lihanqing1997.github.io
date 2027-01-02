@@ -41,7 +41,7 @@ For a finite parameter set
 determines the experiment up to Blackwell equivalence.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Map the observation to its likelihood-ratio vector. Its distribution under \(\theta_0\) is \(\mu\), and under \(\theta_j\) it has density \(z_j\) with respect to \(\mu\), because
 \[
 E_{\theta_j}f(L)
@@ -77,7 +77,7 @@ The definition is independent of the dominating measure. Since
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Since
 \[
 |\sqrt p-\sqrt q|^2
@@ -110,7 +110,7 @@ P\varphi+Q(1-\varphi)
 Thus two measures close in Hellinger distance cannot simultaneously have small type-I and type-II errors.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-testing-affinity}
 The sum of errors equals \(1-(Q-P)\varphi\), bounded below by one minus total variation since \(0\le\varphi\le1\). For densities relative to \(P+Q\), factor \(|p-q|=|\sqrt p-\sqrt q|(\sqrt p+\sqrt q)\). Cauchy–Schwarz gives \(2\mathrm{TV}\le H\|\sqrt p+\sqrt q\|_2\le2H\) by the triangle inequality.
 \end{proof}
 
@@ -138,7 +138,7 @@ H^2\!\left(\bigotimes_iP_i,\bigotimes_iQ_i\right)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Fubini's theorem factors the integral of the square root of the product densities. The inequality follows from
 \(1-\prod_i(1-a_i)\leq\sum_i a_i\) for \(0\leq a_i\leq1\). \(\square\)
 \end{proof}
@@ -175,7 +175,7 @@ H^2(P,Q)\leq D_{\mathrm{KL}}(P\|Q).
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 With \(u=p/q\), the scalar inequality
 \[
 (\sqrt u-1)^2\leq u\log u-u+1

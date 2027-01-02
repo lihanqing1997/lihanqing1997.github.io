@@ -155,11 +155,11 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L55](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L55)
 - [theorem L74](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L74)
 - [proof L88](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L88)
-- [proposition L107](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L107)
-- [proof L115](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L115)
-- [theorem L146](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L146)
-- [proof L155](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L155)
-- [solution L210](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L210) — compact
+- [proposition L109](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L109)
+- [proof L117](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L117)
+- [theorem L148](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L148)
+- [proof L157](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L157)
+- [solution L212](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L212) — compact
 
 ## [inner-products-and-orthogonality](../../notes/linear-algebra/inner-products-and-orthogonality/index.md) · chapter
 
@@ -233,11 +233,11 @@ Main sections 11 · Labeled worked examples 1 · Exercises 1.
 - [proof L85](../../notes/linear-algebra/singular-value-decomposition/index.md#L85)
 - [theorem L101](../../notes/linear-algebra/singular-value-decomposition/index.md#L101)
 - [proof L109](../../notes/linear-algebra/singular-value-decomposition/index.md#L109) — shortcut (“omitted”)
-- [theorem L121](../../notes/linear-algebra/singular-value-decomposition/index.md#L121)
-- [proof L132](../../notes/linear-algebra/singular-value-decomposition/index.md#L132)
-- [theorem L163](../../notes/linear-algebra/singular-value-decomposition/index.md#L163)
-- [proof L176](../../notes/linear-algebra/singular-value-decomposition/index.md#L176)
-- [solution L203](../../notes/linear-algebra/singular-value-decomposition/index.md#L203) — compact
+- [theorem L123](../../notes/linear-algebra/singular-value-decomposition/index.md#L123)
+- [proof L134](../../notes/linear-algebra/singular-value-decomposition/index.md#L134)
+- [theorem L165](../../notes/linear-algebra/singular-value-decomposition/index.md#L165)
+- [proof L178](../../notes/linear-algebra/singular-value-decomposition/index.md#L178)
+- [solution L205](../../notes/linear-algebra/singular-value-decomposition/index.md#L205) — compact
 
 ## [bilinear-and-quadratic-forms](../../notes/linear-algebra/bilinear-and-quadratic-forms/index.md) · chapter
 

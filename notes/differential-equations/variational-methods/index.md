@@ -26,7 +26,7 @@ a reflexive Banach space and \(J:X\to(-\infty,\infty]\) be proper, coercive,
 and sequentially weakly lower semicontinuous. Then \(J\) attains its minimum.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Choose a minimizing sequence
 \((u_k)\). Coercivity makes it bounded. Reflexivity gives a weakly convergent
 subsequence \(u_{k_j}\rightharpoonup u\). Weak lower semicontinuity yields
@@ -67,7 +67,7 @@ L_z(x,u,\nabla u)
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For
 \(\varphi\in C_c^\infty(\Omega)\), differentiate
 \(J(u+t\varphi)\) at \(t=0\):
@@ -105,7 +105,7 @@ weakly. It may be chosen positive and \(\lambda_1\) is simple on a connected
 domain.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Normalize a minimizing
 sequence by \(\|u_k\|_2=1\). It is bounded in \(H_0^1\), hence converges weakly
 there and, by Rellich compactness, strongly in \(L^2\). The limit retains
@@ -127,7 +127,7 @@ c=\inf_{\gamma(0)=0,\,\gamma(1)=e}\max_{t\in[0,1]}J(\gamma(t))
 is a critical value of \(J\), with \(c\ge\alpha\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-mountain-pass-principle}
 Use continuous paths in a real Banach space. Every path crosses the radius-\(r\) sphere by continuity, so \(c\ge\alpha\) and the line segment gives a finite upper bound. Suppose no critical point lies at level \(c\). Then there are \(\delta,\eta>0\) with \(2\delta<c\) and \(\|J'\|\ge2\eta\) on the band \(|J-c|<2\delta\). Otherwise a sequence of values tending to \(c\) with derivatives tending to zero would have a convergent subsequence by Palais–Smale, producing a critical point.
 
 At each point of the band choose a unit vector \(v\) with \(J'v>\eta\) on a neighborhood by continuity. Construct a locally Lipschitz field \(V\) by averaging these vectors using a locally finite open refinement of the neighborhoods and weights equal to distances to the complements, normalized by their sum. Metric spaces are paracompact. Thus \(\|V\|\le1\) and \(J'V\ge\eta\). Multiply by a Lipschitz cutoff in \(J\) equal to one at distance at most \(\delta\) from \(c\) and zero beyond \(3\delta/2\). Extend by zero outside the band.

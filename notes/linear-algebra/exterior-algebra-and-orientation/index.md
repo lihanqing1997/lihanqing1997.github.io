@@ -43,7 +43,7 @@ e_{i_1}\wedge\cdots\wedge e_{i_k},
 form a basis of \(\bigwedge^kV\). Therefore \(\dim\bigwedge^kV=\binom nk\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Multilinearity expands any wedge product into wedges of basis vectors. Alternation kills repeated indices and allows the remaining indices to be sorted at the cost of a sign. The sorted wedges span. Independence follows by constructing coordinate alternating forms that pick out one sorted multi-index and vanish on the others.
 \end{proof}
 
@@ -56,7 +56,7 @@ Tv_1\wedge\cdots\wedge Tv_n=(\det T)(v_1\wedge\cdots\wedge v_n).
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-the-determinant-as-top-exterior-power}
 Choose a basis and expand each transformed vector in it. In the wedge expansion repeated indices contribute zero. Each remaining permutation contributes its sign times the corresponding product of matrix entries. The signed sum is the determinant, giving its action on the basis wedge. Since the top exterior power is one-dimensional this determines the action on every wedge.
 \end{proof}
 
@@ -82,7 +82,7 @@ T^*\omega(v_1,
 is an alternating \(k\)-form on \(V\). For top-degree forms, this pullback multiplies by the determinant when \(V=W\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-pullbacks-of-alternating-forms}
 Composition with \(T\) in each slot preserves linearity and sends repeated arguments to repeated arguments. Hence the form is alternating. For a subsequent map \(S\), evaluation of \((S\circ T)^*\omega\) inserts \(S(Tv_i)\) in every slot, exactly the evaluation of \(T^*(S^*\omega)\). For a top form pair it with the transformed basis wedge. The preceding determinant calculation gives \(T^*\omega=(\det T)\omega\).
 \end{proof}
 

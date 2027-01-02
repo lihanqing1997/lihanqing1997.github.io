@@ -32,7 +32,7 @@ u(t)\le a\exp\left(\int_{t_0}^tb(s)\,\mathrm{d}s\right).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Put
 \[
 v(t)=a+\int_{t_0}^tb(s)u(s)\,\mathrm{d}s.
@@ -69,7 +69,7 @@ a(s)b(s)
 under suitable regularity.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-inhomogeneous-form}
 Write \(v(t)=\int_{t_0}^t b(s)u(s)\,ds\). Nonnegativity of \(b\) gives \(v'\le b(a+v)\). Multiply by \(e^{-\int_{t_0}^t b}\) to bound the derivative of the weighted \(v\) by \(ab\) times the same weight. Integrate from \(t_0\), where \(v=0\), undo the weight and insert \(u\le a+v\). This proves the integral formula without requiring monotonicity of \(a\). When \(a\) is nondecreasing replace \(a(s)\) in the integral by \(a(t)\). The remaining integral equals \(e^{\int_{t_0}^t b}-1\) by differentiating the exponential in its lower endpoint.
 \end{proof}
 
@@ -100,7 +100,7 @@ u_n\le a\prod_{j=0}^{n-1}(1+h_jb_j)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Define \(v_n=a+\sum_{j<n}h_jb_ju_j\). Then \(v_0=a\) and \(u_n\le v_n\). Nonnegativity of \(h_nb_n\) gives
 \[
 v_{n+1}=v_n+h_nb_nu_n\le(1+h_nb_n)v_n.

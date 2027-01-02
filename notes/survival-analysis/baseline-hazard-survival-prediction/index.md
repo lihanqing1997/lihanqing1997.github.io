@@ -41,7 +41,7 @@ If the baseline cumulative hazard is allowed to jump only at observed event time
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The full log-likelihood terms involving the jump \(\alpha_j=\Delta\Lambda_0(t_j)\) are
 \[
 d_j\log\alpha_j-\alpha_jS_n^{(0)}(\beta,t_j).
@@ -90,7 +90,7 @@ B(t)=\int_0^t
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 At \(\beta_0\),
 \[
 \widehat\Lambda_0(t;\beta_0)-\Lambda_0(t)
@@ -130,7 +130,7 @@ converges jointly to a centered Gaussian element in
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Stack the martingale-integral representations of \(\widehat\beta\) and \(\widehat\Lambda_0\). Their predictable covariance functions converge uniformly, and their jumps vanish. The multivariate martingale FCLT gives joint Gaussian convergence. Substitution of the influence representation for \(\widehat\beta\) yields the displayed \(\phi_{\Lambda,t}\).
 \end{proof}
 
@@ -153,7 +153,7 @@ using
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-plug-in-covariance}
 Multiply the estimate by \(n\). For the product of the two true influence values, the law of large numbers gives their second cross moment, equal to their covariance by centering. Replacing the first factor changes the average by at most its empirical root mean square error times the empirical root second moment of the second factor, by Cauchy–Schwarz. This is \(o_P(1)O_P(1)\). Repeat for the second factor, noting the fitted first factor has bounded empirical norm in probability by the triangle inequality. This proves consistency at the first-order covariance scale.
 \end{proof}
 
@@ -194,7 +194,7 @@ and
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The derivative of
 \((\beta,\Lambda)\mapsto e^{\beta^\top z}\Lambda(t)\) in direction
 \((h,g)\) is
@@ -227,7 +227,7 @@ Its influence function is
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Uniform convergence directly bounds the integral error by
 \(\tau\|\widehat S-S\|_\infty\). The integration map is continuous and linear on \(\ell^\infty[0,\tau]\), so applying it to the process influence expansion gives the second statement.
 \end{proof}

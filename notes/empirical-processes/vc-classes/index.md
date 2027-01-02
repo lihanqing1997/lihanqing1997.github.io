@@ -49,7 +49,7 @@ In particular, for \(n\geq V\),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Write \(m(n,V)\) for the largest trace cardinality among classes of VC dimension at most \(V\). Fix a point \(x_n\). Separate traces on \(n\) points according to their restrictions on the first \(n-1\) points. Restrictions that occur with both choices for membership of \(x_n\) form a class of VC dimension at most \(V-1\); otherwise that class together with \(x_n\) would shatter \(V+1\) points. All restrictions form a class of dimension at most \(V\). Hence
 \[
 m(n,V)\leq m(n-1,V)+m(n-1,V-1).
@@ -81,7 +81,7 @@ Equivalently,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-vc-entropy-bound}
 For \(V=0\) all sets agree pointwise. Otherwise take a packing of \(M\ge2\) sets separated by more than \(\varepsilon\) in indicator distance. Each pair differs on a set of \(Q\)-probability exceeding \(\varepsilon^2\). A sample of size \(m=\lceil3\log M/\varepsilon^2\rceil\) fails to distinguish some pair with probability at most \(M^2e^{-m\varepsilon^2}\le1/M\). Thus one sample produces \(M\) distinct traces.
 
 If \(m<V\), then \(\log M<V\). Otherwise Sauer's bound gives \(M\le(em/V)^V\). Write \(u=(\log M)/V\). Since \(m\le5\log M/\varepsilon^2\), we obtain \(u\le\log(5e/\varepsilon^2)+\log u\). Using \(\log u\le u/2\) gives \(u\le2\log(5e/\varepsilon^2)\). This uniform finite bound lets a greedy packing stop after finitely many steps. At maximality its closed balls cover. Shrinking the radius by half also covers the open-ball convention.
@@ -96,7 +96,7 @@ A measurable VC class of sets is \(P\)-Glivenko–Cantelli and \(P\)-Donsker for
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-from-growth-to-metric-entropy}
 Indicators have envelope one. The covering bound is uniform in \(Q\) and the change of variables \(u=\log(1/\varepsilon)\) reduces the entropy integral to a constant times an integral of \(\sqrt{1+u}e^{-u}\) on the positive half-line, which is finite. Apply the uniform entropy criterion in [Chapter 8](/notes/empirical-processes/donsker-and-gaussian-limits/#theorem-uniform-entropy-criterion) under its measurability condition. The final corollary there gives uniform consistency.
 \end{proof}
 
@@ -125,7 +125,7 @@ N\!\left(
 for universal constants \(A,c\). If \(PF^2<\infty\) and measurability is controlled, \(\mathcal F\) is \(P\)-Donsker.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-vc-subgraph-classes}
 Assume \(0<QF^2<\infty\). Draw \(X\) with law \(F^2\,\mathrm dQ/QF^2\), then \(Y\) uniformly between \(-F(X)\) and \(F(X)\). The probability that the subgraphs of \(f,g\) disagree is
 \[
 \frac{Q(F|f-g|)}{2QF^2}\ge\frac{Q(f-g)^2}{4QF^2},
@@ -144,7 +144,7 @@ The following dimensions are exact:
 4. linear threshold functions \(1\{w^\top x>0\}\) on \(\mathbb R^d\): \(d\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-geometric-examples}
 Assume \(d\ge1\). For homogeneous thresholds, a basis is shattered by choosing the signs of its coordinates in the linear functional. For any dependent collection pick a nonzero linear relation with some positive coefficient. Label just the positive coefficients positive. Applying a realizing functional to the relation would give a strictly positive sum instead of zero. Affine halfspaces follow by lifting \(x\) to \((x,1)\) and using \(d+1\) affinely independent points.
 
 For balls take the vertices of a regular simplex on the unit sphere. Every labeling has a strictly separating affine inequality \(w^\top x>b\) by interpolation of values \(1,-1\). On the sphere the inequality is a ball test with center \(w\) and squared radius \(1+\|w\|^2-2b\) when the positive set is nonempty. A disjoint ball realizes the empty set. For \(d+2\) points take a nonzero dependence \(\sum c_i x_i=0\), \(\sum c_i=0\). For every center \(z\) and radius \(r\),
@@ -176,8 +176,10 @@ Finite VC dimension is preserved under complements, inverse images, finite union
 have finite VC dimension, with bounds depending only on \(k\) and the original dimensions.
 \end{proposition}
 
-\begin{proof}
-Complementing flips traces. A fixed inverse image takes its trace by applying the original class to the image sample. For unions or intersections, a trace is determined by the tuple of component traces. Their product count grows at most polynomially by Sauer's lemma for fixed \(k\), whereas shattering would require \(2^m\) traces at every size \(m\). For subgraphs and a fixed increasing transformation, each comparison becomes a threshold cut on the original values. A weak cut can be approximated by strict ones on the finitely many witnesses to any proposed shattering. A decreasing transformation reverses the comparison and uses the complement argument. The transformation must be fixed across the class.
+\begin{proof}\label{proof-of-proposition-permanence-under-operations}
+Complementing flips traces. A fixed inverse image takes its trace by applying the original class to the image sample. For unions or intersections, a trace is determined by the tuple of component traces. Their product count grows at most polynomially by Sauer's lemma for fixed \(k\), whereas shattering would require \(2^m\) traces at every size \(m\).
+
+For subgraphs and a fixed increasing transformation, each comparison becomes a threshold cut on the original values. A weak cut can be approximated by strict ones on the finitely many witnesses to any proposed shattering. A decreasing transformation reverses the comparison and uses the complement argument. The transformation must be fixed across the class.
 \end{proof}
 
 VC theory should be checked whenever a class is generated by finitely many inequalities, thresholds, order restrictions, or Boolean operations. It often supplies both the uniform law and the central limit theorem without any distribution-specific calculation.

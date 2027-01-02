@@ -46,7 +46,7 @@ P(Yf(X)\le0)\le P\phi(Yf(X)).
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The pointwise inequality \(\mathbf 1\{Yf(X)\le0\}\le \phi(Yf(X))\) holds for every observation. Taking expectations gives the result.
 \end{proof}
 
@@ -65,7 +65,7 @@ P(Yf(X)\le0)
 where \(\mathcal F_Y=\{(x,y)\mapsto yf(x):f\in\mathcal F\}\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Upper bound the zero-one loss by the ramp loss that equals \(1\) on \((-\infty,0]\), equals \(0\) on \([\gamma,\infty)\), and is \(1/\gamma\)-Lipschitz. Apply the Rademacher generalization bound to this loss class and use contraction to obtain the complexity term. The empirical ramp loss is bounded by \(P_n(Yf(X)\le\gamma)\).
 \end{proof}
 
@@ -98,7 +98,7 @@ For the affine hyperplane
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The closest point must lie on the normal line \(x-tw\). Solving
 \(w^\top(x-tw)+b=0\) gives
 \(t=(w^\top x+b)/\|w\|_2^2\). The signed length of the displacement along the unit normal \(w/\|w\|_2\) is the displayed ratio.
@@ -127,7 +127,7 @@ Let
 for homogeneous predictors and \(\gamma>0\). A bounded affine model can instead use augmented vectors \((x,1)\) with dimension \(p+1\) and radius \(\sqrt{R^2+1}\), bounding the entire augmented coefficient norm.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 For shattered points sum the signed inequalities and maximize over \(w\). This gives \(m\gamma\le B\|\sum_i s_ix_i\|-\sum_i s_ir_i\) for every sign vector. Average independent fair signs. The thresholds disappear, and Jensen bounds the expected norm by \(\sqrt{\sum_i\|x_i\|^2}\le R\sqrt m\) because mixed terms have zero mean. Squaring gives the integer bound.
 
 If \(m>p\), take a nonzero dependence \(\sum_i a_ix_i=0\). Choose \(s_i=\operatorname{sign}a_i\) on nonzero coordinates, multiply each inequality by \(|a_i|\), and sum to obtain \(-\sum a_ir_i\ge\gamma\sum |a_i|\). Opposite signs yield the reverse left side with the same strictly positive lower bound. This is impossible.
@@ -145,7 +145,7 @@ P(Yw^\top X\le0)
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Apply the preceding ramp-loss bound and the Rademacher estimate
 \(\widehat{\mathfrak R}_n(\mathcal F)\le
 B\{\sum_i\|X_i\|^2\}^{1/2}/n\le BR/\sqrt n\).
@@ -175,7 +175,7 @@ and the excess loss
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 For every \(t>0\),
 \[
 d(g,g^*)\le P(|2\eta-1|\le t)
@@ -201,7 +201,7 @@ This linear Bernstein condition can yield excess-risk rates of order
 \(d/n\) for VC classes, rather than the generic \(\sqrt{d/n}\) scale.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-massart-s-bounded-noise-regime}
 The conditional excess error is \(|2\eta-1|1\{g\ne g^*\}\). Integrating its lower bound gives the first inequality. Since \(Z_g^2=1\{g\ne g^*\}\), its second moment bounds the variance and equals the disagreement probability. The fast rate additionally needs a local complexity bound. For example the fixed-point argument of Chapter 3 applies if the expected local fluctuation is at most \(C\sqrt{rd/n}\), since \(r=64C^2d/n\) makes this at most \(r/8\).
 \end{proof}
 
@@ -218,7 +218,7 @@ Let
 The classification is robust to every such perturbation exactly when its functional margin exceeds \(\rho\|w\|_*\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 Hölder's inequality gives
 \(yw^\top\Delta\ge-\|w\|_*\|\Delta\|\ge-\rho\|w\|_*\). Equality is attained by a dual-norm maximizer in finite dimensions.
 \end{proof}

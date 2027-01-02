@@ -35,7 +35,7 @@ U^\star=\mathbb E(U\mid T)
 is the unique UMVU estimator of \(\mathbb E_\theta U\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Sufficiency makes \(U^\star\) a parameter-free function of \(T\), and iterated expectation preserves unbiasedness. Rao-Blackwell gives
 \[
 \operatorname{Var}_\theta(U^\star)
@@ -63,7 +63,7 @@ Dg(\theta)I(\theta)^{-1}Dg(\theta)^\top.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Differentiating \(\mathbb E_\theta U=g(\theta)\) gives
 \[
 \operatorname{Cov}_\theta(U,s_\theta)=Dg(\theta).
@@ -87,7 +87,7 @@ U-g(\theta)=Dg(\theta)I(\theta)^{-1}s_\theta(X)
 Thus exact attainment requires the estimation error to be a linear function of the score at every parameter value, a stringent structural condition.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-equality-condition}
 The difference between the covariance and its information lower bound is the covariance of the centered residual \(U-g(\theta)-Dg(\theta)I(\theta)^{-1}s_\theta\) from the projection calculation. Its trace is the expected squared norm. The matrix vanishes exactly when that nonnegative norm is zero almost surely.
 \end{proof}
 
@@ -115,7 +115,7 @@ H_1:\theta>\theta_0.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 For every fixed \(\theta_1>\theta_0\), monotone likelihood ratio makes the Neyman-Pearson rejection region for \(\theta_0\) versus \(\theta_1\) an upper set in \(T\). The same critical value \(c\), determined by size at \(\theta_0\), is therefore most powerful against every \(\theta_1>\theta_0\). Moreover, stochastic monotonicity of \(T\) implies
 \[
 \sup_{\theta\le\theta_0}\mathbb E_\theta\phi^\star
@@ -160,7 +160,7 @@ Suppose \(S\) is sufficient for a nuisance parameter under the null and the cond
 has unconditional size \(\alpha\) for every nuisance value \(\eta\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 By iterated expectation,
 \[
 \mathbb E_{\theta,\eta}\phi

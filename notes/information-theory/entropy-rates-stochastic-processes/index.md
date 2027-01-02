@@ -38,7 +38,7 @@ If the process is stationary, then \(h_n\) decreases to a limit and
 
 <span id="proof-by-monotonicity"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Conditioning reduces entropy, so \(H(X_n\mid X_1^{n-1})\) is monotone after rewriting by stationarity. The block entropy satisfies
 \[
 H(X_1^n)=\sum_{i=1}^n H(X_i\mid X_1^{i-1}),
@@ -57,7 +57,7 @@ If \((X_n)\) is a stationary Markov chain with transition matrix \(P(y\mid x)\) 
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-markov-chains}
 For every \(n\ge2\) the Markov property reduces the conditional entropy to \(H(X_n\mid X_{n-1})\). Stationarity gives \(P(X_{n-1}=x)=\pi(x)\) and the conditional law is the transition row. Average the row entropies and take the constant tail limit.
 \end{proof}
 
@@ -87,7 +87,7 @@ For a stationary finite-alphabet process,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Stationarity and subadditivity give
 \(H_{m+n}\le H_m+H_n\). Fekete's lemma yields
 \(\lim H_n/n=\inf H_n/n\).
@@ -111,7 +111,7 @@ H(X_0\mid X_{-1},X_{-2},\ldots),
 where conditional entropy is the limit along increasing finite pasts.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-conditioning-on-the-infinite-past}
 For each letter, conditional probabilities given the last \(m\) symbols are bounded martingales as \(m\) grows. They converge to the infinite-past conditional probabilities. Entropy is continuous and bounded by the log alphabet size, so dominated convergence passes to expectations. Stationarity identifies the finite-past expectations with \(h_{m+1}\).
 \end{proof}
 
@@ -125,7 +125,7 @@ If \(X_t\) is a stationary Markov chain with invariant law \(\pi\) and transitio
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The Markov property gives
 \[
 H(X_n\mid X_1^{n-1})=H(X_n\mid X_{n-1}).
@@ -198,7 +198,7 @@ For a stationary ergodic finite-alphabet process,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Use a two-sided stationary version and let \(p_m(a)\) be the conditional probability of letter \(a\) given the preceding \(m\) letters. These bounded martingales converge to \(p_\infty(a)\). The observed letter has positive limiting conditional probability almost surely, since \(P(X_0=a,p_\infty(a)=0)=E[p_\infty(a)1\{p_\infty(a)=0\}]=0\). Thus \(f_m=-\log p_m(X_0)\) converges to \(f_\infty\).
 
 For each letter stop at the first \(m\) with \(p_m(a)<e^{-u}\). Summing the probabilities of \(X_0=a\) on the disjoint first-crossing events gives at most \(e^{-u}\), by conditioning on each finite past. A union bound gives \(P(\sup_m f_m>u)\le|\mathcal X|e^{-u}\). This integrable envelope implies \(E g_k\to0\) for \(g_k=\sup_{m\ge k}|f_m-f_\infty|\).
@@ -218,8 +218,10 @@ A zero-mean stationary Gaussian process with spectral density \(f(\omega)>0\) ha
 with \(\operatorname{Cov}(X_0,X_k)=(2\pi)^{-1}\int e^{ik\omega}f(\omega)\,\mathrm d\omega\) and \(\log f\) integrable.
 \end{theorem}
 
-\begin{proof}[Application of the external determinant theorem.]
-The external input is the first Szegő limit theorem for Toeplitz determinants (Grenander and Szegő, *Toeplitz Forms and Their Applications*, Chapter 5). For nonnegative integrable symbol \(f\) with integrable logarithm it gives \(n^{-1}\log\det T_n(f)\to (2\pi)^{-1}\int\log f\). Here spectral mass equals the finite marginal variance, the log condition is assumed and the covariance entries are precisely the Toeplitz coefficients. Positive density makes each covariance positive definite by integrating the squared trigonometric polynomial of any nonzero vector against \(f\). Divide the Gaussian entropy \([n\log(2\pi e)+\log\det T_n(f)]/2\) by \(n\) and insert the limit.
+\begin{proof}[Application of the external determinant theorem.]\label{proof-of-theorem-spectral-formula-for-gaussian-processes}
+The external input is the first Szegő limit theorem for Toeplitz determinants (Grenander and Szegő, *Toeplitz Forms and Their Applications*, Chapter 5). For nonnegative integrable symbol \(f\) with integrable logarithm it gives \(n^{-1}\log\det T_n(f)\to (2\pi)^{-1}\int\log f\).
+
+Here spectral mass equals the finite marginal variance, the log condition is assumed and the covariance entries are precisely the Toeplitz coefficients. Positive density makes each covariance positive definite by integrating the squared trigonometric polynomial of any nonzero vector against \(f\). Divide the Gaussian entropy \([n\log(2\pi e)+\log\det T_n(f)]/2\) by \(n\) and insert the limit.
 \end{proof}
 
 This follows from Toeplitz determinant asymptotics applied to

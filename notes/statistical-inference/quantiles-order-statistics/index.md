@@ -50,7 +50,7 @@ F(X_{k:n})\sim\operatorname{Beta}(k,n+1-k).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The event \(X_{k:n}\le x\) occurs exactly when at least \(k\) observations do not exceed \(x\). Their count is \(\operatorname{Binomial}\{n,F(x)\}\), giving the first formula. By the probability integral transform, \(U_i=F(X_i)\) are i.i.d. uniform. Therefore \(F(X_{k:n})=U_{k:n}\), whose density is
 \[
 \frac{n!}{(k-1)!(n-k)!}
@@ -68,7 +68,7 @@ F(x)^{k-1}\{1-F(x)\}^{n-k}f(x).
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-density}
 Differentiate the binomial tail for \(P(X_{k:n}\le x)\) first in \(u=F(x)\). In summand \(j\), the positive coefficient \(j\binom nj=n\binom{n-1}{j-1}\) cancels the preceding negative coefficient when \(j>k\). Only the lower boundary \(n\binom{n-1}{k-1}u^{k-1}(1-u)^{n-k}\) remains. Multiply by \(f(x)\) by the chain rule almost everywhere.
 \end{proof}
 
@@ -90,7 +90,7 @@ f(x)f(y).
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Choose which \(i-1\) observations fall below \(x\), which \(j-i-1\) fall between \(x\) and \(y\), and which \(n-j\) exceed \(y\); place one observation in each infinitesimal interval \(\mathrm{d}x,\mathrm{d}y\). Multiplying multinomial probabilities and dividing by \(\mathrm{d}x\,\mathrm{d}y\) gives the density.
 \end{proof}
 
@@ -110,7 +110,7 @@ If \(q_p\) is the unique \(p\)-quantile and \(F\) is strictly below \(p\) to its
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 For every \(\varepsilon>0\),
 \[
 F(q_p-\varepsilon)\lt p
@@ -135,7 +135,7 @@ Suppose \(F\) is differentiable near \(q_p\), \(f\) is continuous there, and \(f
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Put \(q=q_p\) and take the generalized empirical inverse. For any fixed \(t\), the scaled centered increment
 \[
 \sqrt n\{(F_n-F)(q+t/\sqrt n)-(F_n-F)(q)\}
@@ -154,7 +154,7 @@ N\!\left(0,\frac{p(1-p)}{f(q_p)^2}\right).
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 The variable \(nF_n(q_p)\) is \(\operatorname{Binomial}(n,p)\), so
 \[
 \sqrt n\{F_n(q_p)-p\}
@@ -179,7 +179,7 @@ where
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Apply the Bahadur representation componentwise. The indicator vector
 \[
 \bigl(1_{\{X\le q_{p_j}\}}-p_j\bigr)_{j=1}^k

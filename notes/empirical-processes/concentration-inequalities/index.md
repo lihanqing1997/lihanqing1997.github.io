@@ -28,7 +28,7 @@ P\!\left\{\sum_{i=1}^nY_i
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For \(0<\lambda<3/b\), the power series and \(|Y_i|\leq b\) give
 \[
 E e^{\lambda Y_i}
@@ -65,7 +65,7 @@ P\{Z-EZ\geq t\}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Reveal the coordinates in order and write \(D_i=E(Z\mid X_1,\ldots,X_i)-E(Z\mid X_1,\ldots,X_{i-1})\). With the past fixed, averaging over the independent future preserves the range length bound \(c_i\) in the current coordinate. Subtracting the conditional mean preserves that length. Conditional Hoeffding gives \(E(e^{sD_i}\mid X_1,\ldots,X_{i-1})\le e^{s^2c_i^2/8}\). Iterated conditioning therefore bounds the moment generating function of \(Z-EZ=\sum_iD_i\) by \(\exp(s^2\sum_i c_i^2/8)\). Apply Markov at \(s=4t/\sum_i c_i^2\) for \(t>0\). If all bounds are zero, the variable is constant.
 \end{proof}
 
@@ -81,7 +81,7 @@ P\{Z-EZ\geq t\}
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-bounded-differences}
 For a measurable supremum, replacing one observation changes each empirical average by at most \(2b/n\). Taking absolute values and the supremum cannot increase that bound. The sum of squared change bounds is \(4b^2/n\). Substitute this value into the preceding theorem for \(t>0\) and \(b>0\). The case \(b=0\) is deterministic.
 \end{proof}
 
@@ -128,7 +128,7 @@ Suppose \(|f|\leq b\), \(\sup_fPf^2\leq\delta^2\), and \(\mathcal F\) obeys the 
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-a-high-probability-vc-bound}
 Take a countable or pointwise measurable class, \(0<\delta\le b\), \(v\ge1\), \(A\ge e\), and use a covering bound relative to the constant envelope \(b\). Apply the preceding theorem to both signs of \(f-Pf\). These variables have absolute bound \(2b\) and variance at most \(\delta^2\). With \(m=E\|\mathbb G_n\|_{\mathcal F}\), divide by \(\sqrt n\) to bound the norm by
 \[
 m+\sqrt{2\delta^2t+8bmt/\sqrt n}+2bt/(3\sqrt n).
@@ -163,7 +163,7 @@ P\!\left\{\left|\frac1n\sum_{i=1}^nY_i\right|>t\right\}
 for a universal constant \(c>0\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-sub-gaussian-and-sub-exponential-envelopes}
 With the convention \(Ee^{|Y_i|/K}\le2\), the power series gives \(E|Y_i|^k\le2k!K^k\). For \(|s|K\le1/2\), centering removes the linear term and
 \[
 Ee^{sY_i}\le1+2\sum_{k\ge2}(|s|K)^k\le e^{4s^2K^2}.

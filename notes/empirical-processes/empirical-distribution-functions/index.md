@@ -222,7 +222,7 @@ At \(n=200\) and confidence 0.95 the DKW half-width is \(\sqrt{\log(40)/400}\app
 
 \begin{exercises}
 \begin{exercise}\label{exercise-application}
-How many observations guarantee width at most 0.1 before clipping?
+Using the 95% DKW band above, how many observations guarantee width at most 0.1 before clipping?
 
 \begin{hint}
 The full width is twice the radius.
@@ -230,6 +230,21 @@ The full width is twice the radius.
 
 \begin{solution}
 Requiring radius at most 0.05 gives \(n\ge\log(40)/(2\cdot0.05^2)\approx737.78\). Round up to 738.
+\end{solution}
+\end{exercise}
+\begin{exercise}\label{exercise-bridge-time-change}
+Let \(B\) be a standard Brownian bridge. For a CDF \(F\) with a jump of size \(p\) at \(a\), compute the covariance of \(B(F(s))\) and \(B(F(t))\) and the variance of the jump of \(B\circ F\) at \(a\).
+
+\begin{hint}
+Use \(\operatorname{Cov}(B(u),B(v))=\min(u,v)-uv\) at the two CDF levels on either side of the atom.
+\end{hint}
+
+\begin{solution}
+Monotonicity of \(F\) gives covariance \(F(\min(s,t))-F(s)F(t)\). Write \(u=F(a-)\) and \(v=F(a)=u+p\). By continuity of the bridge its jump after the time change is \(B(v)-B(u)\). Expanding the variance gives
+\[
+v(1-v)+u(1-u)-2u(1-v)=(v-u)-(v-u)^2=p(1-p).
+\]
+This agrees with the variance of the centered indicator of the atom, including zero variance when the whole law is concentrated there.
 \end{solution}
 \end{exercise}
 \end{exercises}

@@ -155,7 +155,9 @@ In the nonparametric observed-data model with \(E Y^2<\infty\) and propensities 
 \end{theorem}
 
 \begin{proof}
-Use a bounded mean-zero score \(s\) and tilt the law by \(1+ts\) for small \(t\). The conditional mean is a quotient. Differentiating its numerator and denominator gives \(\dot m_a(x)=E[(Y-m_a(x))s\mid A=a,X=x]\). The marginal covariate derivative contributes \(E[(m_1-m_0-\Psi)s]\). To average \(\dot m_a\), multiply by \(1_{\{A=a\}}/P(A=a\mid X)\) and take expectation conditional on \(X\). The probability cancels, producing \(E[\dot m_a(X)]\). Subtract the control derivative from the treatment derivative and add the covariate term. The result is \(E[\phi_{\rm ATE}s]\). The residuals have zero conditional means, so this representative is centered. Uniform overlap and finite second moment make it square integrable. Bounded centered scores are dense by truncation and recentering in the full nonparametric tangent space. Hence the representative is unique there and efficient.
+Use a bounded mean-zero score \(s\) and tilt the law by \(1+ts\) for small \(t\). The conditional mean is a quotient. Differentiating its numerator and denominator gives \(\dot m_a(x)=E[(Y-m_a(x))s\mid A=a,X=x]\). The marginal covariate derivative contributes \(E[(m_1-m_0-\Psi)s]\). To average \(\dot m_a\), multiply by \(1_{\{A=a\}}/P(A=a\mid X)\) and take expectation conditional on \(X\). The probability cancels, producing \(E[\dot m_a(X)]\).
+
+Subtract the control derivative from the treatment derivative and add the covariate term. The result is \(E[\phi_{\rm ATE}s]\). The residuals have zero conditional means, so this representative is centered. Uniform overlap and finite second moment make it square integrable. Bounded centered scores are dense by truncation and recentering in the full nonparametric tangent space. Hence the representative is unique there and efficient.
 \end{proof}
 
 ### One-step estimation and remainder structure

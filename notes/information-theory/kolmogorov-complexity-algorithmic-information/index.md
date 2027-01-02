@@ -34,7 +34,7 @@ For integers \(0\le k\le n\), among binary strings of length \(n\) at most \(2^{
 
 <span id="proof-by-counting-programs"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For integer \(0\le k\le n\) the sum of possible program counts is \(\sum_{j=0}^{n-k-1}2^j=2^{n-k}-1\). Each halting program prints at most one string, even though a string may have many descriptions. Divide by \(2^n\) for the fraction under uniform sampling.
 \end{proof}
 
@@ -66,7 +66,7 @@ K_U(x)\le K_M(x)+c_M
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Universality lets \(U\) simulate \(M\) from a fixed self-delimiting description of \(M\) followed by an \(M\)-program. The interpreter description has constant length independent of \(x\).
 \end{proof}
 
@@ -80,7 +80,7 @@ K(x)\ge n-c.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 There are fewer than
 \(2^{n-c}\) binary programs shorter than \(n-c\). Each halting program outputs at most one string, so fewer than that many strings have complexity below \(n-c\).
 \end{proof}
@@ -91,7 +91,7 @@ There are fewer than
 \(K(x)\) is not computable.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 If \(K\) were computable, a program given \(n\) could search lexicographically for the first string \(x_n\) with \(K(x_n)>n\). The description “run this fixed search with input \(n\)” has length \(O(\log n)\), so
 \(K(x_n)\le O(\log n)\), contradicting \(K(x_n)>n\) for large \(n\).
 \end{proof}
@@ -114,7 +114,7 @@ K(x,y)=K(x)+K(y\mid x,K(x))+O(1),
 and symmetrically with \(x,y\) exchanged.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Use prefix complexity, a computable pairing and the coding construction immediately below. Concatenate a shortest prefix program for \(x\) with one for \(y\) conditional on \(x,K(x)\). After parsing the first program its length is known, so this gives the upper bound with a fixed decoder cost.
 
 For the reverse bound let \(m(x,y)\) be the joint universal program mass. Its marginal \(\sum_y m(x,y)\) is lower semicomputable with total mass at most one. The coding construction below bounds that marginal by \(C2^{-K(x)}\) for a fixed integer \(C\). For each condition \((x,k)\) enumerate the masses \(2^k m(x,y)/C\), truncating increments at total mass one so that the construction works even for incorrect guesses \(k\). When \(k=K(x)\) no truncation is necessary. The same code construction conditional on \((x,k)\) gives
@@ -139,10 +139,12 @@ K(x)=-\log_2m(x)+O(1).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 The shortest program contributes \(2^{-K(x)}\), giving one direction. For the other take any lower semicomputable mass function \(a\) of total at most one. For every integer \(j\ge0\) issue a request for a word of length \(j+1\) the first time the increasing approximation to \(a(x)\) exceeds \(2^{-j}\). The sum of requested weights for \(x\) is at most \(a(x)\) by a geometric series.
 
-Here is an effective allocation in request order. Keep a list of free prefix subtrees, initially the root, with at most one at each depth. For a depth-\(l\) request take the deepest free root of depth at most \(l\). If none existed, finitely many deeper roots would have total weight strictly less than \(2^{-l}\), contradicting the remaining capacity. Split along one path to depth \(l\), returning unused siblings to the free list. The choice of root ensures their depths are unoccupied. Assign the terminal word to \(x\). This gives a prefix machine by enumerating assignments. For \(a(x)>0\) a request occurs by \(j=\lfloor-\log_2 a(x)\rfloor+1\). Universality adds fixed overhead. Apply to \(m\), which is enumerated by dovetailing halting programs and satisfies Kraft. The procedure works uniformly with an auxiliary input.
+Here is an effective allocation in request order. Keep a list of free prefix subtrees, initially the root, with at most one at each depth. For a depth-\(l\) request take the deepest free root of depth at most \(l\). If none existed, finitely many deeper roots would have total weight strictly less than \(2^{-l}\), contradicting the remaining capacity. Split along one path to depth \(l\), returning unused siblings to the free list.
+
+The choice of root ensures their depths are unoccupied. Assign the terminal word to \(x\). This gives a prefix machine by enumerating assignments. For \(a(x)>0\) a request occurs by \(j=\lfloor-\log_2 a(x)\rfloor+1\). Universality adds fixed overhead. Apply to \(m\), which is enumerated by dovetailing halting programs and satisfies Kraft. The procedure works uniformly with an auxiliary input.
 \end{proof}
 
 ### Expected complexity of random samples
@@ -156,7 +158,7 @@ If \(P\) is computable and
 with convention-dependent lower-order terms.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 Use a computable law on a finite alphabet. The shortest prefix programs satisfy Kraft, giving the lower bound \(E K(X^n)\ge H_2(P^n)=nH_2(P)\). Assign each length \(n\ge1\) mass \(1/[n(n+1)]\) and within this length use \(P^n\). This computable semimeasure sums to one. The preceding construction yields \(K(x^n)\le-\log_2P^n(x^n)+\log_2(n(n+1))+O(1)\) on its support. Take expectations. The fixed overhead includes the algorithm for \(P\).
 \end{proof}
 
@@ -170,10 +172,12 @@ K(\omega_1^n)\ge n-c
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-martin-lof-randomness}
 For each \(c\) enumerate cylinders of strings \(x\) for which a program shorter than \(|x|-c\) appears. Their union is effectively open and has fair-coin measure at most \(\sum_x2^{-K(x)-c}\le2^{-c}\), summing over the enumerated strings. These unions form a Martin-Löf test, so a random sequence avoids one of them.
 
-Conversely let a sequence fail a uniformly effectively open test \(U_j\) of masses at most \(2^{-j}\). For each \(k\ge1\) enumerate \(U_{2k}\) as disjoint cylinders by subtracting previously enumerated cylinders from each new one. At a finite stage each difference is a finite union of cylinders obtained by splitting to a common depth. Request a program of length \(|x|-k\) for each resulting cylinder \([x]\). Its length is nonnegative since each cylinder has mass at most \(2^{-2k}\). Total requested weight is at most \(\sum_{k\ge1}2^k2^{-2k}=1\). The allocation above gives one prefix machine for all requests. At every \(k\) the failing sequence has a prefix with \(K(x)\le |x|-k+O(1)\), contradicting bounded deficiency.
+Conversely let a sequence fail a uniformly effectively open test \(U_j\) of masses at most \(2^{-j}\). For each \(k\ge1\) enumerate \(U_{2k}\) as disjoint cylinders by subtracting previously enumerated cylinders from each new one. At a finite stage each difference is a finite union of cylinders obtained by splitting to a common depth.
+
+Request a program of length \(|x|-k\) for each resulting cylinder \([x]\). Its length is nonnegative since each cylinder has mass at most \(2^{-2k}\). Total requested weight is at most \(\sum_{k\ge1}2^k2^{-2k}=1\). The allocation above gives one prefix machine for all requests. At every \(k\) the failing sequence has a prefix with \(K(x)\le |x|-k+O(1)\), contradicting bounded deficiency.
 \end{proof}
 
 This turns effective randomness tests into incompressibility of every prefix. It is stronger than merely having limiting frequency one half.

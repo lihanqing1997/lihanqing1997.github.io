@@ -104,10 +104,10 @@ Main sections 3 · Labeled worked examples 1 · Exercises 1.
 
 Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 1 · Exercises 1.
+Main sections 6 · Labeled worked examples 1 · Exercises 2.
 
 - [proposition L31](../../notes/probability-theory/moments-kurtosis-tail-behavior/index.md#L31)
-- [proof L38](../../notes/probability-theory/moments-kurtosis-tail-behavior/index.md#L38) — shortcut (“immediate”)
+- [proof L38](../../notes/probability-theory/moments-kurtosis-tail-behavior/index.md#L38)
 - [theorem L46](../../notes/probability-theory/moments-kurtosis-tail-behavior/index.md#L46)
 - [proof L57](../../notes/probability-theory/moments-kurtosis-tail-behavior/index.md#L57) — exchange (“Tonelli”)
 - [proposition L81](../../notes/probability-theory/moments-kurtosis-tail-behavior/index.md#L81)
@@ -119,6 +119,7 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proposition L151](../../notes/probability-theory/moments-kurtosis-tail-behavior/index.md#L151)
 - [proof L155](../../notes/probability-theory/moments-kurtosis-tail-behavior/index.md#L155)
 - [solution L173](../../notes/probability-theory/moments-kurtosis-tail-behavior/index.md#L173)
+- [solution L184](../../notes/probability-theory/moments-kurtosis-tail-behavior/index.md#L184)
 
 ## [lp-spaces-inequalities-uniform-integrability](../../notes/probability-theory/lp-spaces-inequalities-uniform-integrability/index.md) · chapter
 
@@ -636,7 +637,7 @@ Editorial checks — none triggered
 Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
 - [proposition L33](../../notes/probability-theory/renewal-random-walks/index.md#L33)
-- [proof L44](../../notes/probability-theory/renewal-random-walks/index.md#L44) — compact, shortcut (“similarly”)
+- [proof L44](../../notes/probability-theory/renewal-random-walks/index.md#L44)
 - [theorem L48](../../notes/probability-theory/renewal-random-walks/index.md#L48)
 - [proof L54](../../notes/probability-theory/renewal-random-walks/index.md#L54)
 - [theorem L77](../../notes/probability-theory/renewal-random-walks/index.md#L77)

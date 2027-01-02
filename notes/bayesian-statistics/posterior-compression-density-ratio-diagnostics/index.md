@@ -29,7 +29,7 @@ If \(0<c\le r\le C<\infty\), then for any bounded measurable \(f\),
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Since \(E_Pf-E_Qf=E_Q[(r-1)f]\), the result follows by the triangle inequality and \(|f|\le\|f\|_\infty\).
 \end{proof}
 
@@ -49,7 +49,7 @@ A Bayesian coreset replaces \(\ell_n(\theta)=\sum_{i=1}^n\ell_i(\theta)\) by a w
 If \(\sup_\theta|\ell_w(\theta)-\ell_n(\theta)|\le\varepsilon\), then the normalizing constants and posterior expectations of bounded functions are stable up to errors controlled by \(e^\varepsilon-1\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The likelihood ratio between weighted and full posterior kernels lies between \(e^{-\varepsilon}\) and \(e^\varepsilon\). Normalize both measures and apply the same multiplicative bound to integrals of bounded test functions.
 \end{proof}
 
@@ -86,7 +86,7 @@ and
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Kernel bounds imply
 \[
 e^{-\varepsilon}Z
@@ -119,7 +119,7 @@ in a reference Hilbert space \(L^2(\nu)\). A coreset chooses nonnegative sparse 
 If the residual log-likelihood function has \(L^2(\nu)\)-norm \(\delta\), then its mean-squared error under \(\nu\) is \(\delta^2\), but no uniform posterior bound follows without relating \(\nu\) to posterior mass and controlling residual tails.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-coreset-construction-in-a-hilbert-geometry}
 The first equality is the definition of the squared norm. For the second take a reference posterior equal to \(\nu\) and events \(A_m\) with mass \(e^{-m}\). Add log likelihood error \(2m1_{A_m}\). Its squared norm \(4m^2e^{-m}\) vanishes but the tilted event probability is \(e^m/(1-e^{-m}+e^m)\to1\). Thus total variation tends to one even in this favorable choice of reference measure.
 \end{proof}
 
@@ -142,7 +142,7 @@ Suppose the full and compressed log likelihoods satisfy, uniformly for bounded \
 If the full posterior satisfies regular BvM and the compressed posterior also localizes at root-\(n\) rate, then both have the same first-order Gaussian limit.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The uniform difference makes the compressed likelihood share the same LAN score and information. Prior continuity is unchanged. Apply the BvM normalization proof to the compressed posterior; localization controls the region outside the shared expansion.
 \end{proof}
 
@@ -163,7 +163,7 @@ so
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Apply Bayes' formula with equal class priors and rearrange.
 \end{proof}
 
@@ -195,7 +195,7 @@ Thus an idealized effective-sample fraction is approximately
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 By definition,
 \[
 \chi^2(\Pi\|Q)

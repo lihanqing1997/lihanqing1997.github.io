@@ -32,7 +32,7 @@ Every algebraic extension of a field of characteristic \(0\) is separable. In ch
 A polynomial \(f\in K[x]\) has a repeated root in an algebraic closure iff \(\gcd(f,f')\ne1\). An irreducible polynomial is inseparable iff \(f'=0\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 A repeated root is a common root of \(f\) and \(f'\), so the gcd is nontrivial. If \(f\) is irreducible, any common divisor is either \(1\) or an associate of \(f\), hence inseparability forces \(f\mid f'\). Since \(\deg f'<\deg f\) unless \(f'=0\), this is equivalent to \(f'=0\).
 \end{proof}
 
@@ -46,7 +46,7 @@ A field \(K\) is perfect if every algebraic extension of \(K\) is separable.
 Every field of characteristic \(0\) is perfect. A field of characteristic \(p>0\) is perfect iff the Frobenius map \(x\mapsto x^p\) is surjective.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-perfect-fields}
 In characteristic zero a nonconstant irreducible polynomial has nonzero derivative of smaller degree, hence is coprime to it. In characteristic \(p\) inseparability of an irreducible polynomial forces derivative zero, so every exponent is a multiple of \(p\). If Frobenius is onto, take \(p\)th roots of the coefficients. The polynomial would be a \(p\)th power, contradicting irreducibility. Conversely if \(a\) lacks a \(p\)th root, \(x^p-a\) has one repeated root in the algebraic closure. Its minimal polynomial has degree greater than one and only one distinct root. Hence it is inseparable.
 \end{proof}
 
@@ -54,7 +54,7 @@ In characteristic zero a nonconstant irreducible polynomial has nonzero derivati
 Every finite field is perfect.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-perfect-fields}
 In positive characteristic the Frobenius map on a field is injective, since \(x^p-y^p=(x-y)^p\) vanishes only for \(x=y\). On a finite set injectivity implies surjectivity. Apply the previous criterion.
 \end{proof}
 
@@ -78,7 +78,7 @@ For finite \(L/K\), the separable degree \([L:K]_s\) is the number of \(K\)-embe
 A finite extension \(L/K\) is separable iff \([L:K]_s=[L:K]\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-separable-degree}
 In a finite generating tower each embedding of the previous field extends in as many ways as there are distinct roots of the next minimal polynomial. This count is at most its degree, with equality when separable. For a separable extension each successive polynomial divides a separable one, giving equality throughout by multiplication. Conversely if one element is inseparable, start the tower with it. The strict inequality at that stage cannot be recovered at later stages.
 \end{proof}
 
@@ -88,7 +88,7 @@ In a finite generating tower each embedding of the previous field extends in as 
 A finite extension \(L/K\) is Galois iff it is normal and separable. In that case \(|\operatorname{Gal}(L/K)|=[L:K]\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-separable-plus-normal-equals-galois}
 A finite extension has at most its degree many embeddings and only embeddings with image \(L\) are automorphisms. Separability makes the count equal the degree by the previous criterion. Normality makes every image equal \(L\). Conversely having that many automorphisms forces both properties, since every embedding is already counted and all conjugates are obtained by extending embeddings of simple subfields.
 \end{proof}
 
@@ -105,7 +105,7 @@ L=K(\theta)
 for some \(\theta\in L\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 It suffices to combine two
 separable generators, \(L=K(\alpha,\beta)\). If \(K\) is finite, then
 \(L^\times\) is cyclic and any generator of \(L^\times\) generates \(L\) as
@@ -133,8 +133,10 @@ is separable if and only if the bilinear trace pairing
 is nondegenerate.
 \end{theorem}
 
-\begin{proof}
-In a separable extension choose a primitive element \(\alpha\). On its power basis the trace pairing matrix is \(V^\top V\) with \(V_{ij}=\sigma_i(\alpha)^{j-1}\), since the trace is the sum of the embeddings. The Vandermonde determinant is nonzero because the conjugates are distinct. In an inseparable extension choose an inseparable \(\alpha\). Its minimal polynomial has each distinct root repeated with multiplicity divisible by the characteristic. The trace of every polynomial in \(\alpha\) from \(K(\alpha)\) to \(K\) is the sum over roots counted with these multiplicities, hence zero. Transitivity of trace now makes every trace from \(L\) zero. This pairing is degenerate.
+\begin{proof}\label{proof-of-theorem-trace-pairing}
+In a separable extension choose a primitive element \(\alpha\). On its power basis the trace pairing matrix is \(V^\top V\) with \(V_{ij}=\sigma_i(\alpha)^{j-1}\), since the trace is the sum of the embeddings. The Vandermonde determinant is nonzero because the conjugates are distinct. In an inseparable extension choose an inseparable \(\alpha\).
+
+Its minimal polynomial has each distinct root repeated with multiplicity divisible by the characteristic. The trace of every polynomial in \(\alpha\) from \(K(\alpha)\) to \(K\) is the sum over roots counted with these multiplicities, hence zero. Transitivity of trace now makes every trace from \(L\) zero. This pairing is degenerate.
 \end{proof}
 
 For a separable simple extension, the embedding matrix has nonzero

@@ -43,7 +43,7 @@ d(\hat\theta_n,\theta_n^\circ)
 The second term is approximation bias. The first is stochastic estimation error within \(\Theta_n\), controlled by local curvature and entropy of the sieve criterion class.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-basic-sieve-decomposition}
 Insert the deterministic approximant \(\theta_n^\circ\) as the intermediate point in the triangle inequality. This separates the sample-dependent distance from the approximation error without assuming either tends to zero. A rate for the first distance requires additional identification and stochastic control.
 \end{proof}
 
@@ -72,7 +72,7 @@ k\asymp n^{d/(2s+d)},
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Write \(B\) for the sample basis matrix, \(G=B^\top B/n\), \(r_i=g_0(X_i)-g_k^\circ(X_i)\) and \(\epsilon_i=Y_i-g_0(X_i)\). On the event \(G\succeq cI\), the coefficient difference from the approximant equals \(G^{-1}B^\top(r+\epsilon)/n\). The operator \(G^{-1}B^\top/n\) times its transpose is \(G^{-1}/n\), so the first term has norm at most \(\|r\|_2/\sqrt{nc}\). Since \(E\|r\|_2^2/n\lesssim k^{-2s/d}\), Markov gives order \(O_p(k^{-s/d})\).
 
 Conditionally on the design the noise term has mean zero and covariance bounded by \(\sigma^2G^{-1}/n\). Its conditional expected squared norm is at most \(\sigma^2 k/(nc)\). Markov and the vanishing probability of the bad Gram event give order \(O_p(\sqrt{k/n})\). Population orthonormality turns coefficient norm into prediction norm. Add the approximation error by the triangle inequality. Setting \(k^{-2s/d}=k/n\) gives the stated dimension and rate.
@@ -114,7 +114,7 @@ Then, for every \(f\in\mathcal F\),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Optimality gives
 \[
 P_n(Y-\hat f)^2+\lambda J(\hat f)
@@ -148,7 +148,7 @@ Then the basic inequality implies, on this event,
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-an-abstract-oracle-inequality}
 Assume the penalty and its multiplier are nonnegative. Set \(a=\hat f-f_0\), \(b=f-f_0\) and use the empirical norm. Young's inequality gives \(2|\langle a,b\rangle|\le\|a\|^2/2+2\|b\|^2\). Therefore
 \[
 \tfrac12\|a-b\|^2\le\tfrac34\|a\|^2+\tfrac32\|b\|^2 .

@@ -44,7 +44,7 @@ for a nonnegative target weight \(h\).
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Apply iterated expectation to
 \(Y(1)-Y(0)\) conditional on \(X\).
 \end{proof}
@@ -69,7 +69,7 @@ m_1(X)-m_0(X)+
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The first equality is standardization. The inverse-weighted equality follows by conditioning each weighted outcome on \(X\). In the third line, each residual term has conditional expectation zero when its corresponding outcome regression is correct, so its expectation equals the first line.
 \end{proof}
 
@@ -88,7 +88,7 @@ Under mean exchangeability for \(Y(0)\) and positivity,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Consistency identifies
 \(\mathbb EY(1)\mid A=1\) as \(\mathbb E(Y\mid A=1)\). For the missing treated-group control mean,
 \[
@@ -135,7 +135,7 @@ P(G=g)\tau_g,
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-treatment-effect-heterogeneity}
 Write \(D=Y(1)-Y(0)\) and assume integrability. Since \(\sum_g1\{G=g\}=1\) almost surely, \(ED=\sum_gE[D1\{G=g\}]\). Each positive-mass term equals \(P(G=g)E[D\mid G=g]\). A zero-mass group contributes zero and its conditional mean need not be defined. This is a decomposition of the target, with no assumption about treatment assignment.
 \end{proof}
 
@@ -156,7 +156,7 @@ V(d)-V(0)=\mathbb E[d(X)\tau(X)].
 \]
 \end{definition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Pointwise,
 \(Y(d(X))=d(X)Y(1)+\{1-d(X)\}Y(0)\). Take conditional expectations given \(X\), then subtract \(\mathbb Em_0(X)\).
 \end{proof}
@@ -176,7 +176,7 @@ Under Bernoulli randomization with known probability \(p\), the Horvitz-Thompson
 is unbiased for the finite-sample average effect conditional on all potential outcomes.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Conditional on potential outcomes,
 \[
 \mathbb E_A\left(\frac{A_iY_i}{p}\right)=Y_i(1),

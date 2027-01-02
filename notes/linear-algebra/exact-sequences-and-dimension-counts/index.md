@@ -55,7 +55,7 @@ is a short exact sequence of finite-dimensional vector spaces, then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Identify \(U\) with its image in \(V\). The quotient map \(V\to W\) has kernel \(U\), so by the first isomorphism theorem \(V/U\cong W\). Therefore \(\dim W=\dim V-
 \dim U\).
 \end{proof}
@@ -73,7 +73,7 @@ V\cong U\oplus W.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Choose a basis \((w_j)\) of \(W\). Since \(p\) is surjective, choose \(v_j\in V\) with \(p(v_j)=w_j\), and define \(s(w_j)=v_j\). Then \(p\circ s=I_W\). Every \(v\in V\) decomposes as \((v-sp(v))+sp(v)\), with the first term in \(\ker p=\operatorname{im}i\).
 \end{proof}
 
@@ -91,7 +91,7 @@ V'&\xrightarrow{T'}&W'
 commutes means \(aT=T'b\), where \(b:V\to V'\) and \(a:W\to W'\) are the vertical maps.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-commutative-diagrams}
 Apply both paths to an arbitrary \(v\in V\). The upper then right path gives \(a(Tv)\), while the left then lower path gives \(T'(bv)\). These coincide for every \(v\) precisely when the displayed map identity holds. It suffices to check a basis by linearity.
 \end{proof}
 
@@ -112,7 +112,7 @@ is exact and all spaces are finite-dimensional, then the alternating sum of dime
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-dimension-from-long-exact-chains}
 Let \(r_i\) be the rank of the map out of \(V_i\) and set \(r_{-1}=r_n=0\) for the boundary maps. Exactness makes the kernel at \(V_i\) have dimension \(r_{i-1}\). Rank-nullity gives \(\dim V_i=r_{i-1}+r_i\). In the alternating sum each interior rank occurs twice with opposite signs and both boundary ranks vanish.
 \end{proof}
 

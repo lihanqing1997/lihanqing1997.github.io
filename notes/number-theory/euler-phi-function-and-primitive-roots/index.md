@@ -26,7 +26,7 @@ finite abelian group is cyclic.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For \(n=p^\alpha\), exactly
 \(p^{\alpha-1}\) residue classes are divisible by \(p\), so
 \(\varphi(p^\alpha)=p^\alpha-p^{\alpha-1}\). The Chinese remainder theorem
@@ -46,7 +46,7 @@ The multiplicative group
 \(\mathbb F_p^\times\) is cyclic of order \(p-1\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Let \(m\) be the exponent of
 the finite abelian group \(G=\mathbb F_p^\times\). Every element is a root of
 \(x^m-1\), so \(|G|\le m\); Lagrange gives \(m\le|G|\), hence
@@ -73,7 +73,7 @@ g^{(p-1)/q_i}\not\equiv1\pmod p
 for every distinct prime \(q_i\mid p-1\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The order of \(g\) divides
 \(p-1\). It is a proper divisor exactly when it divides
 \((p-1)/q_i\) for at least one prime divisor \(q_i\).
@@ -100,8 +100,10 @@ n=1,\ 2,\ 4,\ p^k,\ 2p^k,
 where \(p\) is an odd prime.
 \end{theorem}
 
-\begin{proof}
-By the Chinese remainder theorem the unit group is the product of its prime-power components. Two odd prime factors give two even-order components, whose product cannot be cyclic since element orders divide their least common multiple. The same obstruction applies to a factor four together with an odd prime. For \(2^k\) with \(k\ge3\) reduction onto the noncyclic group of units modulo eight rules out cyclicity. For \(1,2,4\) inspect the trivial groups and the group of order two. For an odd prime take a generator \(g\) of the finite field's multiplicative group. At least one of \(g,g+p\) has \((p-1)\)st power unequal to one modulo \(p^2\) by binomial expansion, since the difference divided by \(p\) reduces to \((p-1)g^{p-2}\ne0\). For that choice the power minus one has valuation one. Raising \(1+p^ju\) with \(p\nmid u\) to the \(p\)th power increases the valuation of its difference from one from \(j\) to \(j+1\) by the binomial theorem for odd \(p\). Thus the order modulo \(p^k\) is \((p-1)p^{k-1}\), using reduction modulo \(p\) and divisibility by the group order. A factor two adds only a trivial component.
+\begin{proof}\label{proof-of-theorem-which-moduli-have-primitive-roots}
+By the Chinese remainder theorem the unit group is the product of its prime-power components. Two odd prime factors give two even-order components, whose product cannot be cyclic since element orders divide their least common multiple. The same obstruction applies to a factor four together with an odd prime. For \(2^k\) with \(k\ge3\) reduction onto the noncyclic group of units modulo eight rules out cyclicity. For \(1,2,4\) inspect the trivial groups and the group of order two. For an odd prime take a generator \(g\) of the finite field's multiplicative group.
+
+At least one of \(g,g+p\) has \((p-1)\)st power unequal to one modulo \(p^2\) by binomial expansion, since the difference divided by \(p\) reduces to \((p-1)g^{p-2}\ne0\). For that choice the power minus one has valuation one. Raising \(1+p^ju\) with \(p\nmid u\) to the \(p\)th power increases the valuation of its difference from one from \(j\) to \(j+1\) by the binomial theorem for odd \(p\). Thus the order modulo \(p^k\) is \((p-1)p^{k-1}\), using reduction modulo \(p\) and divisibility by the group order. A factor two adds only a trivial component.
 \end{proof}
 
 For other moduli, the Chinese remainder decomposition produces too many

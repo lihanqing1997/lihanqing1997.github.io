@@ -40,7 +40,7 @@ in a tangent space and \(T\) is Hadamard differentiable at \(P\), then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Write \(t_n=n^{-1/2}\) and \(h_n=\sqrt n(P_n-P)\). Hadamard differentiability gives
 \[
 \frac{T(P+t_nh_n)-T(P)}{t_n}
@@ -81,7 +81,7 @@ and \(f\) has two continuous derivatives near \(x\). Then, as \(h\to0\) and \(nh
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 A change of variables gives
 \[
 \mathbb E\hat f_h(x)
@@ -110,7 +110,7 @@ The leading pointwise mean squared error is
 For positive leading coefficients, balancing the terms gives \(h\asymp n^{-1/5}\) and MSE of order \(n^{-4/5}\).
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-bandwidth-rate}
 Squared bias plus variance gives \(Ah^4+B/(nh)\) to leading order. For positive \(A,B\), differentiation gives \(4Ah^3-B/(nh^2)=0\) only at \(h=(B/(4An))^{1/5}\). The derivative changes from negative to positive and substitution gives the displayed order. If the leading bias coefficient is zero this optimization no longer determines the rate.
 \end{proof}
 
@@ -157,7 +157,7 @@ R_n^\star(\mathcal F)
 In Gaussian white noise on the unit cube, observe the coefficients of an orthonormal basis with independent \(N(0,1/n)\) errors. For a wavelet smoothness class with \(2^{jd}\) coefficients at level \(j\ge0\) bounded by \(C2^{-j(s+d/2)}\) in absolute value, \(s,C>0\), and finitely many bounded scaling coefficients, the minimax integrated squared risk satisfies \(R_n^\star\asymp n^{-2s/(2s+d)}\). Transfer to regression requires its own design argument.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Use resolution \(J\). Keeping all lower coefficients incurs total variance \(O(2^{Jd}/n)\). The squared bias is bounded by \(\sum_{j\ge J}C^2 2^{-2js}=O(2^{-2Js})\) by the coefficient bound. Choose \(2^J\asymp n^{1/(2s+d)}\).
 
 Conversely put independent fair signs on the \(2^{Jd}\) level-\(J\) coefficients with magnitude \(a=c2^{-J(s+d/2)}\), \(0<c\le C\). All other coefficients vanish. A wrong estimated sign costs at least \(a^2\) in that coordinate. Under this prior other observations are independent of each sign. Comparing the two normal densities gives optimal threshold zero and sign error \(\Phi(-a\sqrt n)\), bounded below by a positive constant. Sum the errors using Parseval. The worst risk dominates the average, at least a constant times \(2^{Jd}a^2\asymp 2^{-2Js}\).

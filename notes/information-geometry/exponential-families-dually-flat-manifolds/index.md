@@ -35,7 +35,7 @@ The expectation parameter is
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Differentiate the normalizing identity \(1=\int e^{\theta^iT_i-\psi(\theta)+c}\,\mathrm{d}\mu\). The derivative gives \(0=\mathbb E_\theta T_i-\partial_i\psi(\theta)\).
 \end{proof}
 
@@ -50,7 +50,7 @@ g_{ij}=\partial_i\partial_j\psi(\theta)=\operatorname{Cov}_\theta(T_i,T_j).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The score is \(s_i=T_i-\partial_i\psi\). Its covariance is \(\operatorname{Cov}(T_i,T_j)\). Differentiating \(\eta_i=\partial_i\psi=\mathbb E T_i\) gives \(\partial_j\eta_i=\operatorname{Cov}(T_i,T_j)\), hence the Hessian identity.
 \end{proof}
 
@@ -66,7 +66,7 @@ D(p_{\theta_1}\|p_{\theta_2})
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Take the expectation under \(p_{\theta_1}\) of \(\log p_{\theta_1}-\log p_{\theta_2}\). Terms involving \(c(x)\) cancel, and \(\mathbb E_{\theta_1}T_i=\eta_i(\theta_1)\).
 \end{proof}
 
@@ -106,7 +106,7 @@ natural coordinates are exponential-affine, and mean coordinates are
 mixture-affine. The family is dually flat.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Differentiating the log
 normalizer gives the mean and covariance identities. Since
 \(\partial_{ij}\log p_\theta=-\partial_{ij}\psi\) is independent of \(x\),
@@ -126,7 +126,7 @@ D(P_\theta\|P_\xi)
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-kl-as-the-canonical-divergence}
 Subtract the two exponential-family log densities. The base measure cancels, leaving \((\theta-\xi)^\top T-\psi(\theta)+\psi(\xi)\). Under \(P_\theta\) the mean statistic is \(\eta(\theta)\), yielding \(B_\psi(\xi,\theta)\). Use \(\psi^*(\eta(\theta))=\theta^\top\eta(\theta)-\psi(\theta)\) at both points and \(\nabla\psi^*(\eta(\xi))=\xi\) to obtain the dual expression with reversed order.
 \end{proof}
 
@@ -150,8 +150,10 @@ covariance is \(g(\theta_0)^{-1}/n\).
 In a minimal full exponential family with finite statistic support and positive base weights a finite MLE exists exactly for \(\bar T\) in the interior of the convex hull. At a boundary the fitted distributions converge to the extended family law on the smallest face containing \(\bar T\).
 \end{proposition}
 
-\begin{proof}
-For a minimal full family on a finite statistic support with positive base weights, the attainable mean at a finite parameter is a strictly positive mixture and lies in the interior. Conversely for an interior mean \(m\) there is a ball of radius \(r>0\) around \(m\) in the convex hull. Therefore \(\psi(\theta)-\theta^\top m\ge r\|\theta\|+\log w_{\min}\) by maximizing over support points. Coercivity and strict convexity give a unique minimum. On the boundary choose the smallest face containing \(m\). The same argument in its affine span gives the unique fitted law there. Tilt its finite face parameter along an exposing normal tending to infinity. All weights off the face vanish relative to the face weights. Every observation lies on that face since their average does. The log likelihood gap to the face optimum for any full-family parameter equals the divergence from the fitted face law to the candidate times the sample size, by equality of the mean statistics. Thus maximizing sequences converge in distribution to that face law by Pinsker, and no bounded subsequence of parameters is possible.
+\begin{proof}\label{proof-of-proposition-boundary-criterion}
+For a minimal full family on a finite statistic support with positive base weights, the attainable mean at a finite parameter is a strictly positive mixture and lies in the interior. Conversely for an interior mean \(m\) there is a ball of radius \(r>0\) around \(m\) in the convex hull. Therefore \(\psi(\theta)-\theta^\top m\ge r\|\theta\|+\log w_{\min}\) by maximizing over support points. Coercivity and strict convexity give a unique minimum. On the boundary choose the smallest face containing \(m\). The same argument in its affine span gives the unique fitted law there.
+
+Tilt its finite face parameter along an exposing normal tending to infinity. All weights off the face vanish relative to the face weights. Every observation lies on that face since their average does. The log likelihood gap to the face optimum for any full-family parameter equals the divergence from the fitted face law to the candidate times the sample size, by equality of the mean statistics. Thus maximizing sequences converge in distribution to that face law by Pinsker, and no bounded subsequence of parameters is possible.
 \end{proof}
 
 ### Curved exponential families

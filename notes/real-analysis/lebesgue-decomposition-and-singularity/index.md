@@ -36,7 +36,7 @@ Every sigma-finite measure splits into absolutely continuous and singular parts.
 If \(\nu\) and \(\mu\) are sigma-finite, then there are unique measures \(\nu_a,\nu_s\) such that \(\nu=\nu_a+\nu_s\), \(\nu_a\ll\mu\), and \(\nu_s\perp\mu\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Put \(\rho=\mu+\nu\). Both measures are absolutely continuous with respect to \(\rho\), so Radon-Nikodym gives
 \[
 f=\frac{\mathrm{d}\nu}{\mathrm{d}\rho},
@@ -70,7 +70,7 @@ The absolutely continuous part has the form
 where the notation denotes the Radon-Nikodym derivative of \(\nu_a\), not of the whole \(\nu\) unless \(\nu\ll\mu\).
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-lebesgue-decomposition-theorem}
 Apply Radon–Nikodym to \(\nu_a\ll\mu\) under the sigma-finiteness assumptions above. If signed, apply it to both Jordan parts and subtract. The density \(g\) satisfies \(\nu_a(E)=\int_E g\,d\mu\) for every measurable set. A nonzero singular component charges a \(\mu\)-null set on which every such integral is zero. Hence this density alone cannot represent that component.
 \end{proof}
 
@@ -82,7 +82,7 @@ On the line, finite measures correspond to increasing functions.
 A distribution function decomposes into an absolutely continuous part, a pure jump part, and a singular continuous part.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Let \(\mu_F\) be the Lebesgue-Stieltjes measure of \(F\). Lebesgue decomposition gives
 \[
 \mu_F=f\,m+\mu_s.
@@ -122,7 +122,7 @@ Singular and absolutely continuous parts never overlap.
 If \(\nu\ll\mu\) and \(\nu\perp\mu\), then \(\nu=0\).
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Singularity gives a set \(N\) with \(\mu(N)=0\) and \(\nu(X\setminus N)=0\). Absolute continuity gives \(\nu(N)=0\). Hence \(\nu(X)=0\).
 \end{proof}
 

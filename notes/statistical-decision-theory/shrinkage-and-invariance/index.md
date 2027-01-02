@@ -41,7 +41,7 @@ R(g\theta,\delta)=R(\theta,\delta).
 Hence its risk is constant on parameter orbits.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 If \(X\sim P_\theta\), then \(gX\sim P_{g\theta}\). Therefore
 \[
 \begin{aligned}
@@ -75,8 +75,10 @@ when there is only one vector observation. Its risk is
 Consider a group-invariant problem with randomized rules. Suppose probability averages of transforms exist and there are averaging measures asymptotically invariant in total variation under each fixed left translation. Assume the rule space is sequentially compact in a Hausdorff topology determined by bounded continuous linear tests on rules, the group action is continuous there and each parameter risk is lower semicontinuous. Assume linear tests commute with averaging. Then one can restrict minimax search to invariant rules.
 \end{theorem}
 
-\begin{proof}
-Let \(g\delta\) be the transformed rule acting at data \(x\) by transforming back a decision from \(\delta(g^{-1}x)\). Invariance gives \(R(\theta,g\delta)=R(g^{-1}\theta,\delta)\). Every finite convex combination therefore has maximum risk no larger than the original. Integrating gives the same conclusion for a measurable probability average. Let \(\delta_k\) be the average for measures \(\nu_k\) satisfying \(\|g\nu_k-\nu_k\|_{\rm TV}\to0\) for each fixed \(g\). For bounded continuous tests of the rules the difference of the two averages tends to zero by this variation bound. A convergent subsequence in the stated topology has limit \(\delta^*\), and continuity of the action gives \(g\delta^*=\delta^*\) for each fixed \(g\). Lower semicontinuity at each parameter gives the risk bound after taking the supremum. Applying this construction to arbitrary near-minimizers proves equality of the two infima.
+\begin{proof}\label{proof-of-theorem-huntstein-principle-informal-general-form}
+Let \(g\delta\) be the transformed rule acting at data \(x\) by transforming back a decision from \(\delta(g^{-1}x)\). Invariance gives \(R(\theta,g\delta)=R(g^{-1}\theta,\delta)\). Every finite convex combination therefore has maximum risk no larger than the original. Integrating gives the same conclusion for a measurable probability average. Let \(\delta_k\) be the average for measures \(\nu_k\) satisfying \(\|g\nu_k-\nu_k\|_{\rm TV}\to0\) for each fixed \(g\).
+
+For bounded continuous tests of the rules the difference of the two averages tends to zero by this variation bound. A convergent subsequence in the stated topology has limit \(\delta^*\), and continuity of the action gives \(g\delta^*=\delta^*\) for each fixed \(g\). Lower semicontinuity at each parameter gives the risk bound after taking the supremum. Applying this construction to arbitrary near-minimizers proves equality of the two infima.
 \end{proof}
 
 For a compact group, averaging uses normalized Haar measure:
@@ -98,7 +100,7 @@ E_\theta\{(X-\theta)^\top g(X)\}
 \]
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For each coordinate, integration by parts against the normal density gives
 \[
 E_\theta\{(X_j-\theta_j)g_j(X)\}
@@ -122,7 +124,7 @@ E_\theta\left[
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-stein-unbiased-risk-identity}
 Assume finite second moment of \(g(X)\) and the integrability and weak derivative hypotheses of Stein's identity for each component. Expanding \(\|X-\theta+g(X)\|^2\) gives mean \(p\sigma^2+E\|g(X)\|^2\) plus \(2\sum_iE[(X_i-\theta_i)g_i(X)]\). Conditional normal integration by parts in coordinate \(i\) gives \(\sigma^2E\partial_i g_i\) for each summand before the factor two. Summing the diagonal derivatives gives the divergence.
 \end{proof}
 
@@ -145,7 +147,7 @@ E_\theta\frac1{\|X\|^2}.
 Hence every \(0<a<2\sigma^2(p-2)\) dominates \(X\); the minimizing choice in this family is \(a=(p-2)\sigma^2\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Set
 \(g(x)=-ax/\|x\|^2\). Then
 \[

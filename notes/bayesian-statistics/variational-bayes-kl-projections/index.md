@@ -35,7 +35,7 @@ The identity
 holds whenever the terms are well-defined.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Use \(\pi(\theta\mid X)=p_\theta(X)\pi(\theta)/m(X)\). Then
 \[
 \mathrm{KL}(q\,\|\,\Pi)=\int q\log\frac{q\,m(X)}{p_\theta(X)\pi(\theta)}
@@ -54,7 +54,7 @@ If \(q(\theta)=\prod_{j=1}^k q_j(\theta_j)\), the other factors are fixed, and \
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Assume \(q_j^*=e^a/Z\) is feasible. Dropping constants independent of \(q_j\), the objective is
 \[
 \int q_j(a-\log q_j)=\log Z-\int q_j\log(q_j/q_j^*).
@@ -82,7 +82,7 @@ A good ELBO value does not automatically imply accurate credible sets.
 If the variational family excludes posterior dependence, then marginal variances can be systematically underestimated even when posterior means are accurate.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Dependence contributes covariance terms to uncertainty in linear functionals. A product approximation sets cross-covariances to zero, so the induced variance of sums or contrasts may be too small unless the missing covariance happens to vanish.
 \end{proof}
 
@@ -108,7 +108,7 @@ where
 is the evidence lower bound.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 \[
 \operatorname{KL}(q\|\pi)
 =E_q\log q-E_q\log p(x,\theta)+\log p(x).
@@ -123,7 +123,7 @@ Rearrange. Nonnegativity of KL gives
 Under the [coordinate update hypotheses](#theorem-mean-field-coordinate-updates), replacing factor \(q_j\) by its exact optimizer \(q_j^*\) increases the ELBO by \(\mathrm{KL}(q_j\|q_j^*)\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 For both values of the factor, the other factors, their entropy and the normalizing constant \(Z\) remain fixed. Subtract the two values \(\log Z-\mathrm{KL}(q_j^*\|q_j^*)\) and \(\log Z-\mathrm{KL}(q_j\|q_j^*)\) from the preceding identity. The first divergence is zero, so the difference equals the stated gain.
 \end{proof}
 
@@ -131,7 +131,7 @@ For both values of the factor, the other factors, their entropy and the normaliz
 Exact coordinate updates never decrease the ELBO, and each complete-cycle limit point under the continuity and uniqueness conditions below is a coordinatewise maximum. They need not reach the global optimum because the product-family ELBO is generally nonconcave jointly in all factors.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-mean-field-coordinate-updates}
 The objective with other factors fixed equals a constant minus KL to the normalized coordinate update. Thus the gain is the old coordinate's KL to the new one, nonnegative. Suppose the cycle maps and finite objective are continuous at a limit of complete cycles and along its updates, the objective is bounded above, and each coordinate optimum is unique. Monotone objective values converge, so a full cycle at the limit has zero gain by continuity. Each nonnegative gain is then zero, fixing every coordinate in turn. A simultaneous change is outside this comparison.
 \end{proof}
 
@@ -156,7 +156,7 @@ v_1=v_2=1-\rho^2.
 Thus each variational marginal variance is smaller than the true marginal variance \(1\).
 \end{example}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 The target precision is
 \[
 \Sigma^{-1}
@@ -202,7 +202,7 @@ and differentiation may pass under the integral. Then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 Rewrite the expectation as
 \[
 \int f\{T_\lambda(\varepsilon),\lambda\}r(\varepsilon)
@@ -231,7 +231,7 @@ The reverse-KL projection onto diagonal Gaussians has covariance
 not the diagonal of \(I^{-1}/n\) in general.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-8}
 Repeat the Gaussian mean-field calculation with target precision \(nI\). Each factor's optimal precision is the corresponding diagonal precision \(nI_{jj}\).
 \end{proof}
 

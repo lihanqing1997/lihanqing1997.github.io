@@ -65,7 +65,7 @@ Then, conditionally on \(X_1,X_2,\ldots\),
 in probability, in the bounded-Lipschitz metric.
 \end{theorem}
 
-\begin{proof}[Application of the multiplier limit theorem.]
+\begin{proof}[Application of the multiplier limit theorem.]\label{proof-1}
 Use the conditional multiplier central limit theorem of van der Vaart and Wellner (1996), Theorem 2.9.6, as the external tightness result. Here the data are i.i.d., the class is measurable and Donsker, and the independent i.i.d. multipliers have zero mean, variance one and finite tail integral as required. Check the centering explicitly. Replacing \(Pf\) by \(P_nf\) changes the process by
 \[
 -(P_n-P)f\, n^{-1/2}\sum_i\xi_i .
@@ -113,7 +113,7 @@ then the multiplier supremum is bounded by a constant multiple of
 \(C\|\xi\|_{2,1}\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-multiplier-inequalities}
 Condition first on all multipliers. Centering in the data permits symmetrization with factor two. Permute the independent observations in order of decreasing multiplier size and absorb the fixed signs into the Rademacher variables. Put \(a_k=|\xi|_{(k)}\), \(a_{n+1}=0\). Summation by parts expresses the weighted sum as the sum of the first \(k\) partial sums times \(a_k-a_{k+1}\). The triangle inequality and the assumed bound give
 \[
 \frac{2C}{\sqrt n}E\sum_{k=1}^n(a_k-a_{k+1})\sqrt k
@@ -164,8 +164,10 @@ t\mapsto\frac1{\sqrt n}\sum_{i=1}^n
 conditionally converges to the same Gaussian limit.
 \end{theorem}
 
-\begin{proof}
-For any fixed \(\delta>0\), with probability tending to one every estimated and true pair belongs to the common class and has empirical distance below \(\delta\). On this event the supremum of the process differences is bounded by the conditional modulus at \(\delta\). Equicontinuity lets its conditional exceedance probability tend to zero in probability by first taking a limsup in \(n\) and then sending \(\delta\) down to zero. For a bounded Lipschitz test, the conditional expectation difference is at most \(u\) plus twice the conditional probability of a process difference exceeding \(u\). Let \(u\) decrease to zero and apply the preceding multiplier theorem to the true class. The original linear expansion identifies the same limit for the estimator.
+\begin{proof}\label{proof-of-theorem-estimated-influence-functions}
+For any fixed \(\delta>0\), with probability tending to one every estimated and true pair belongs to the common class and has empirical distance below \(\delta\). On this event the supremum of the process differences is bounded by the conditional modulus at \(\delta\). Equicontinuity lets its conditional exceedance probability tend to zero in probability by first taking a limsup in \(n\) and then sending \(\delta\) down to zero.
+
+For a bounded Lipschitz test, the conditional expectation difference is at most \(u\) plus twice the conditional probability of a process difference exceeding \(u\). Let \(u\) decrease to zero and apply the preceding multiplier theorem to the true class. The original linear expansion identifies the same limit for the estimator.
 \end{proof}
 
 Quantiles of \(\sup_{t\in T}|\mathbb G_n^\xi\hat\psi_t|\) can then calibrate simultaneous confidence bands. The theorem also explains the two required checks: the original linear representation must be uniform, and replacing \(\psi_t\) by \(\hat\psi_t\) must be valid for the multiplier process, not only in pointwise \(L_2\).

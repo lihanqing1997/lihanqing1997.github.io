@@ -66,7 +66,7 @@ P_{\theta_0}
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The \(L_2\)-norm of every square-root density equals one. Expand
 \[
 \|\sqrt{p_{\theta_0+t}}\|_2^2-\|\sqrt{p_{\theta_0}}\|_2^2=0
@@ -97,8 +97,10 @@ where
 \]
 \end{theorem}
 
-\begin{proof}
-Use the [square-root likelihood proof](/notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/#theorem-dqm-implies-lan) with increment \(h/\sqrt n\). The one-observation remainder has squared integral \(o(1/n)\) by DQM, so the sum of its squared errors vanishes in probability by Markov. The linked argument uses normalization to center the linear term and controls the logarithmic remainder. It yields the displayed expansion. The multivariate CLT for the i.i.d. mean-zero square-integrable scores gives the normal limit. Interpret the ratio as the density ratio on the null support if local domination is absent. DQM makes the one-observation mass off that support \(o(1/n)\), so the probability of seeing any such point is \(o(1)\) by a union bound.
+\begin{proof}\label{proof-2}
+Use the [square-root likelihood proof](/notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/#theorem-dqm-implies-lan) with increment \(h/\sqrt n\). The one-observation remainder has squared integral \(o(1/n)\) by DQM, so the sum of its squared errors vanishes in probability by Markov. The linked argument uses normalization to center the linear term and controls the logarithmic remainder.
+
+It yields the displayed expansion. The multivariate CLT for the i.i.d. mean-zero square-integrable scores gives the normal limit. Interpret the ratio as the density ratio on the null support if local domination is absent. DQM makes the one-observation mass off that support \(o(1/n)\), so the probability of seeing any such point is \(o(1)\) by a union bound.
 \end{proof}
 
 ### Weak convergence to the Gaussian shift
@@ -116,7 +118,7 @@ converge weakly to the Gaussian shift experiment
 observed through its canonical statistic.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Under the base parameter, the vector of log likelihood ratios is
 \[
 \left(
@@ -136,7 +138,7 @@ Under
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-local-alternatives-and-the-central-sequence}
 Under the base law the score and log likelihood ratio converge jointly to \((Z,h^\top Z-h^\top Ih/2)\) with \(Z\sim N(0,I)\). The exponential of the second component has mean one by the Gaussian moment generating function. The third lemma therefore tilts the law of \(Z\) by that exponential. Multiplication of the normal density and completion of the square gives mean \(Ih\) and unchanged covariance \(I\).
 \end{proof}
 
@@ -152,7 +154,7 @@ I_\eta=J^{-\top}I_\theta J^{-1}.
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-reparameterization}
 Assume a differentiable local inverse, as supplied for a continuously differentiable map with nonsingular Jacobian. A displacement \(u\) in the new coordinates corresponds to \(J^{-1}u\) to first order. The new score is \(J^{-\top}\dot\ell_\theta\) by the chain rule, so its second moment matrix is \(J^{-\top}I_\theta J^{-1}\). For a LAN formulation use the expansion along convergent local directions to absorb the inverse map's little-oh term.
 \end{proof}
 

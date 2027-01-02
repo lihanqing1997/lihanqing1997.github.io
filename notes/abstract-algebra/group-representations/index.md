@@ -46,7 +46,7 @@ The permutation representation of \(S_n\) on \(F^n\) contains the invariant line
 If \(W\subset V\) is invariant, then \(W\) is a representation of \(G\), and \(V/W\) becomes a quotient representation by \(g\cdot(v+W)=gv+W\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Invariance ensures that the action restricts to \(W\) and that changing \(v\) by an element of \(W\) changes \(gv\) by an element of \(W\). The group action axioms descend from those on \(V\).
 \end{proof}
 
@@ -56,7 +56,7 @@ Invariance ensures that the action restricts to \(W\) and that changing \(v\) by
 If \(G\) is finite and \(\operatorname{char}F\nmid |G|\), then every finite-dimensional representation of \(G\) over \(F\) is completely reducible: it is a direct sum of irreducible representations.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Given an invariant subspace \(W\subset V\), choose any projection \(P:V\to W\). Average it over the group:
 \[
 P_G=\frac{1}{|G|}\sum_{g\in G}\rho(g)P\rho(g)^{-1}.
@@ -80,7 +80,7 @@ Over a suitable field, the regular representation contains every irreducible rep
 Representations of \(G\) over \(F\) are the same as left modules over the group algebra \(F[G]\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-representation-as-module-over-a-group-algebra}
 Extend a representation \(\rho\) by linearity to \((\sum a_g g)v=\sum a_g\rho(g)v\). Distributivity and \(\rho(gh)=\rho(g)\rho(h)\) give associativity, and the identity acts as the identity. Conversely restrict a unital group-algebra action to group elements. Their inverses act by inverse maps, yielding a representation. The constructions undo each other by linearity and preserve intertwining maps.
 \end{proof}
 
@@ -95,7 +95,7 @@ and \(\operatorname{char}F\nmid|G|\), every finite-dimensional
 representations.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Let \(W\subset V\) be invariant
 and choose any projection \(P:V\to W\). Average it:
 \[
@@ -129,7 +129,7 @@ Consequently
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The character of the regular
 representation is \(|G|\) at the identity and zero elsewhere. Its inner
 product with an irreducible character \(\chi_\pi\) is

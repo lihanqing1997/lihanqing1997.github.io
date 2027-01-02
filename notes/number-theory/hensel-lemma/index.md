@@ -32,7 +32,7 @@ f(a)=0,\qquad a\equiv a_1\pmod p.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Suppose
 \(f(a_n)\equiv0\pmod{p^n}\). Seek
 \(a_{n+1}=a_n+t_np^n\). Taylor expansion gives
@@ -73,7 +73,7 @@ is defined, converges at least quadratically in the p-adic norm, and its limit i
 unique root in \(|x-a_0|_p<d\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The strict inequality forces \(d>0\). An integral polynomial is 1-Lipschitz on \(\mathbb Z_p\) by factoring differences of powers. Thus inside the indicated ball the derivative differs from \(f'(a_0)\) by less than \(d\), so its norm stays \(d\). Put \(q_n=|f(a_n)|_p/d^2\), with \(q_0<1\). Whenever \(a_n\) is in the ball and \(q_n<1\), its Newton increment has norm \(dq_n<d\), keeping the next iterate inside by the ultrametric inequality. The integral polynomial expansion \(f(a+h)=f(a)+hf'(a)+h^2R\) has \(|R|_p\le1\) for integral inputs. Cancellation gives \(q_{n+1}\le q_n^2\). This closes the induction.
 
 For \(m>n\) the distance between iterates is bounded by the largest intervening increment, at most \(dq_0^{2^n}\). Completeness gives a limit within distance \(dq_0<d\) of \(a_0\), and continuity gives a root. The polynomial divided difference \(D(x,y)\) defined by \(f(x)-f(y)=(x-y)D(x,y)\) has integral coefficients and \(D(a_0,a_0)=f'(a_0)\). Varying each argument separately changes its value by less than \(d\) in this ball. Thus \(|D(x,y)|_p=d\), proving uniqueness. Taking \(y\) equal to the root shows that the error is \(dq_n\), hence the next error is at most the current squared error divided by \(d\).
@@ -91,8 +91,10 @@ then there are unique monic \(g,h\in\mathbb Z_p[x]\), reducing to the given
 factors, such that \(f=gh\).
 \end{theorem}
 
-\begin{proof}
-Choose monic lifts \(g_1,h_1\) of the prescribed degrees. Given a factorization modulo \(p^j\) correct by \(g_{j+1}=g_j+p^ju\) and \(h_{j+1}=h_j+p^jv\) with correction degrees strictly below the respective factor degrees. Modulo \(p\) the required equation is \(u\bar h+v\bar g=(f-g_jh_j)/p^j\). Its linear map is injective since coprimality would force \(\bar g\) to divide \(u\) in the kernel, hence \(u=v=0\) by degrees. Equal dimensions make it onto polynomials of degree below \(\deg f\). This gives unique corrections and keeps the factors monic. Completeness gives coefficientwise limits and the error is divisible by every power of \(p\), hence zero. Uniqueness at each stage gives uniqueness of the limits.
+\begin{proof}\label{proof-of-theorem-hensel-factorization-lemma}
+Choose monic lifts \(g_1,h_1\) of the prescribed degrees. Given a factorization modulo \(p^j\) correct by \(g_{j+1}=g_j+p^ju\) and \(h_{j+1}=h_j+p^jv\) with correction degrees strictly below the respective factor degrees. Modulo \(p\) the required equation is \(u\bar h+v\bar g=(f-g_jh_j)/p^j\).
+
+Its linear map is injective since coprimality would force \(\bar g\) to divide \(u\) in the kernel, hence \(u=v=0\) by degrees. Equal dimensions make it onto polynomials of degree below \(\deg f\). This gives unique corrections and keeps the factors monic. Completeness gives coefficientwise limits and the error is divisible by every power of \(p\), hence zero. Uniqueness at each stage gives uniqueness of the limits.
 \end{proof}
 
 This form lifts a coprime factorization rather than one root. It is central

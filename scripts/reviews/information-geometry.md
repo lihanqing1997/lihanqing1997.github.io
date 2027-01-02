@@ -82,9 +82,9 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L97](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L97)
 - [theorem L122](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L122)
 - [proof L137](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L137)
-- [theorem L161](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L161)
-- [proof L170](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L170)
-- [solution L200](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L200) — compact
+- [theorem L163](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L163)
+- [proof L172](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L172)
+- [solution L202](../../notes/information-geometry/fisher-metric-local-distinguishability/index.md#L202) — compact
 
 ## [fisher-rao-length-distance](../../notes/information-geometry/fisher-rao-length-distance/index.md) · chapter
 
@@ -348,12 +348,12 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [theorem L58](../../notes/information-geometry/bregman-divergences/index.md#L58)
 - [proof L66](../../notes/information-geometry/bregman-divergences/index.md#L66)
 - [proposition L96](../../notes/information-geometry/bregman-divergences/index.md#L96)
-- [proof L104](../../notes/information-geometry/bregman-divergences/index.md#L104) — compact, shortcut (“similarly”)
-- [lemma L112](../../notes/information-geometry/bregman-divergences/index.md#L112)
-- [proof L121](../../notes/information-geometry/bregman-divergences/index.md#L121) — compact
-- [theorem L126](../../notes/information-geometry/bregman-divergences/index.md#L126)
-- [proof L140](../../notes/information-geometry/bregman-divergences/index.md#L140) — compact
-- [solution L173](../../notes/information-geometry/bregman-divergences/index.md#L173) — compact
+- [proof L104](../../notes/information-geometry/bregman-divergences/index.md#L104)
+- [lemma L118](../../notes/information-geometry/bregman-divergences/index.md#L118)
+- [proof L127](../../notes/information-geometry/bregman-divergences/index.md#L127) — compact
+- [theorem L132](../../notes/information-geometry/bregman-divergences/index.md#L132)
+- [proof L146](../../notes/information-geometry/bregman-divergences/index.md#L146) — compact
+- [solution L179](../../notes/information-geometry/bregman-divergences/index.md#L179) — compact
 
 ## [dually-flat-manifolds](../../notes/information-geometry/dually-flat-manifolds/index.md) · chapter
 
@@ -441,7 +441,7 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L110](../../notes/information-geometry/information-projections/index.md#L110)
 - [theorem L131](../../notes/information-geometry/information-projections/index.md#L131)
 - [proof L137](../../notes/information-geometry/information-projections/index.md#L137)
-- [solution L163](../../notes/information-geometry/information-projections/index.md#L163) — compact
+- [solution L165](../../notes/information-geometry/information-projections/index.md#L165) — compact
 
 ## [exponential-families-dually-flat-manifolds](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md) · chapter
 
@@ -461,7 +461,7 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L129](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L129)
 - [proposition L149](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L149)
 - [proof L153](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L153)
-- [solution L182](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L182) — compact
+- [solution L184](../../notes/information-geometry/exponential-families-dually-flat-manifolds/index.md#L184) — compact
 
 ## [mixture-families-mixture-geometry](../../notes/information-geometry/mixture-families-mixture-geometry/index.md) · chapter
 

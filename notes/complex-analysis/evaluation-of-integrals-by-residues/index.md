@@ -125,14 +125,21 @@ derived from orientation.
 ### Keyhole contours and branch choices
 
 For integrals containing \(x^{\alpha-1}\) or \(\log x\), choose a branch of
-\(\Log z\) on a slit plane and integrate around a keyhole contour. Values on
+\(\operatorname{Log} z\) on a slit plane and integrate around a keyhole contour. Values on
 the two banks differ by the branch jump. For \(0<\alpha<1\),
 \[
 \int_0^\infty\frac{x^{\alpha-1}}{1+x}\,\mathrm{d}x
 =\frac{\pi}{\sin(\pi\alpha)}.
 \]
-The proof uses \(z^{\alpha-1}=e^{(\alpha-1)\Log z}\), whose lower-bank value is
-\(e^{2\pi i(\alpha-1)}x^{\alpha-1}\), and the residue at \(-1\).
+\begin{proof}
+Choose \(0<\arg z<2\pi\), so that \(z^{\alpha-1}=e^{(\alpha-1)\operatorname{Log} z}\). Integrate \(z^{\alpha-1}/(1+z)\) over the positively oriented boundary of \(\epsilon<|z|<R\) slit along the positive axis, where \(0<\epsilon<1<R\). One may first take arguments between \(\delta\) and \(2\pi-\delta\), then let \(\delta\downarrow0\). On each fixed radial segment the integrand has a uniform one-sided limit.
+
+The upper bank runs outward and the lower bank inward with multiplier \(e^{2\pi i(\alpha-1)}=e^{2\pi i\alpha}\). The only pole inside is \(-1\) with residue \(e^{i\pi(\alpha-1)}\). On the outer and inner arcs the integral magnitudes are bounded by \(2\pi R^\alpha/(R-1)\) and \(2\pi\epsilon^\alpha/(1-\epsilon)\). They vanish as \(R\to\infty\) and \(\epsilon\downarrow0\) precisely in the stated range. The real integral \(I\) converges since the end behaviors are \(x^{\alpha-1}\) at zero and \(x^{\alpha-2}\) at infinity. The residue formula yields
+\[
+(1-e^{2\pi i\alpha})I=2\pi i e^{i\pi(\alpha-1)}.
+\]
+Factoring \(-2i e^{i\pi\alpha}\sin(\pi\alpha)\) on the left gives the claimed value.
+\end{proof}
 
 ### Rectangular contours and periodic functions
 

@@ -123,7 +123,7 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L184](../../notes/statistical-inference/asymptotic-tools/index.md#L184)
 - [theorem L205](../../notes/statistical-inference/asymptotic-tools/index.md#L205)
 - [proof L212](../../notes/statistical-inference/asymptotic-tools/index.md#L212) — shortcut (“immediately”)
-- [solution L240](../../notes/statistical-inference/asymptotic-tools/index.md#L240) — compact
+- [solution L242](../../notes/statistical-inference/asymptotic-tools/index.md#L242) — compact
 
 ## [m-estimators-z-estimators](../../notes/statistical-inference/m-estimators-z-estimators/index.md) · chapter
 
@@ -354,9 +354,9 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L115](../../notes/statistical-inference/goodness-of-fit-chi-square/index.md#L115)
 - [theorem L161](../../notes/statistical-inference/goodness-of-fit-chi-square/index.md#L161)
 - [proof L174](../../notes/statistical-inference/goodness-of-fit-chi-square/index.md#L174) — shortcut (“omitted”), exchange (“Tonelli”)
-- [proposition L190](../../notes/statistical-inference/goodness-of-fit-chi-square/index.md#L190)
-- [proof L199](../../notes/statistical-inference/goodness-of-fit-chi-square/index.md#L199)
-- [solution L226](../../notes/statistical-inference/goodness-of-fit-chi-square/index.md#L226)
+- [proposition L192](../../notes/statistical-inference/goodness-of-fit-chi-square/index.md#L192)
+- [proof L201](../../notes/statistical-inference/goodness-of-fit-chi-square/index.md#L201)
+- [solution L228](../../notes/statistical-inference/goodness-of-fit-chi-square/index.md#L228)
 
 ## [bootstrap-jackknife](../../notes/statistical-inference/bootstrap-jackknife/index.md) · chapter
 
@@ -368,11 +368,11 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L56](../../notes/statistical-inference/bootstrap-jackknife/index.md#L56)
 - [theorem L69](../../notes/statistical-inference/bootstrap-jackknife/index.md#L69)
 - [proof L86](../../notes/statistical-inference/bootstrap-jackknife/index.md#L86)
-- [proposition L136](../../notes/statistical-inference/bootstrap-jackknife/index.md#L136)
-- [proof L151](../../notes/statistical-inference/bootstrap-jackknife/index.md#L151)
-- [theorem L155](../../notes/statistical-inference/bootstrap-jackknife/index.md#L155)
-- [proof L174](../../notes/statistical-inference/bootstrap-jackknife/index.md#L174)
-- [solution L217](../../notes/statistical-inference/bootstrap-jackknife/index.md#L217) — compact
+- [proposition L138](../../notes/statistical-inference/bootstrap-jackknife/index.md#L138)
+- [proof L153](../../notes/statistical-inference/bootstrap-jackknife/index.md#L153)
+- [theorem L157](../../notes/statistical-inference/bootstrap-jackknife/index.md#L157)
+- [proof L176](../../notes/statistical-inference/bootstrap-jackknife/index.md#L176)
+- [solution L219](../../notes/statistical-inference/bootstrap-jackknife/index.md#L219) — compact
 
 ## [higher-order-asymptotics](../../notes/statistical-inference/higher-order-asymptotics/index.md) · chapter
 
@@ -383,11 +383,11 @@ Main sections 10 · Labeled worked examples 1 · Exercises 1.
 - [proof L31](../../notes/statistical-inference/higher-order-asymptotics/index.md#L31) — scope, compact
 - [theorem L42](../../notes/statistical-inference/higher-order-asymptotics/index.md#L42)
 - [proof L56](../../notes/statistical-inference/higher-order-asymptotics/index.md#L56)
-- [proposition L68](../../notes/statistical-inference/higher-order-asymptotics/index.md#L68)
-- [proof L78](../../notes/statistical-inference/higher-order-asymptotics/index.md#L78)
-- [proposition L122](../../notes/statistical-inference/higher-order-asymptotics/index.md#L122)
-- [proof L135](../../notes/statistical-inference/higher-order-asymptotics/index.md#L135) — scope
-- [solution L194](../../notes/statistical-inference/higher-order-asymptotics/index.md#L194)
+- [proposition L70](../../notes/statistical-inference/higher-order-asymptotics/index.md#L70)
+- [proof L80](../../notes/statistical-inference/higher-order-asymptotics/index.md#L80)
+- [proposition L124](../../notes/statistical-inference/higher-order-asymptotics/index.md#L124)
+- [proof L137](../../notes/statistical-inference/higher-order-asymptotics/index.md#L137) — scope
+- [solution L196](../../notes/statistical-inference/higher-order-asymptotics/index.md#L196)
 
 ## [monte-carlo-for-inference](../../notes/statistical-inference/monte-carlo-for-inference/index.md) · chapter
 
@@ -470,7 +470,7 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L134](../../notes/statistical-inference/efficiency-theory/index.md#L134) — exchange (“pass to the limit”)
 - [theorem L155](../../notes/statistical-inference/efficiency-theory/index.md#L155)
 - [proof L170](../../notes/statistical-inference/efficiency-theory/index.md#L170)
-- [solution L263](../../notes/statistical-inference/efficiency-theory/index.md#L263)
+- [solution L267](../../notes/statistical-inference/efficiency-theory/index.md#L267)
 
 ## [semiparametric-inference-interface](../../notes/statistical-inference/semiparametric-inference-interface/index.md) · chapter
 
@@ -484,9 +484,9 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L94](../../notes/statistical-inference/semiparametric-inference-interface/index.md#L94)
 - [theorem L143](../../notes/statistical-inference/semiparametric-inference-interface/index.md#L143)
 - [proof L157](../../notes/statistical-inference/semiparametric-inference-interface/index.md#L157)
-- [proposition L177](../../notes/statistical-inference/semiparametric-inference-interface/index.md#L177)
-- [proof L193](../../notes/statistical-inference/semiparametric-inference-interface/index.md#L193)
-- [solution L235](../../notes/statistical-inference/semiparametric-inference-interface/index.md#L235)
+- [proposition L179](../../notes/statistical-inference/semiparametric-inference-interface/index.md#L179)
+- [proof L195](../../notes/statistical-inference/semiparametric-inference-interface/index.md#L195)
+- [solution L237](../../notes/statistical-inference/semiparametric-inference-interface/index.md#L237)
 
 ## [nonparametric-inference-interface](../../notes/statistical-inference/nonparametric-inference-interface/index.md) · chapter
 

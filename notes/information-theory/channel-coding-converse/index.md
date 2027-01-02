@@ -25,7 +25,7 @@ For a discrete memoryless channel with capacity \(C\), any sequence of \((n,M_n)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-converse-statement}
 For uniform messages Fano gives \((1-P_e^{(n)})\log M_n\le I(M;Y^n)+\log2\). By the single-letter calculation in the next lemma the right side is at most \(nC+\log2\). Divide by \(n(1-P_e^{(n)})\), positive eventually, and take the upper limit.
 \end{proof}
 
@@ -40,7 +40,7 @@ If \(M\) is uniform on \(\{1,\ldots,M_n\}\), then reliable decoding implies
 
 <span id="single-letterization"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Fano gives \((1-P_e)\log M_n\le I(M;Y^n)+\log2\). Data processing and memorylessness give \(I(M;Y^n)\le H(Y^n)-H(Y^n\mid X^n)\le\sum_i [H(Y_i)-H(Y_i\mid X_i)]\le nC\). Thus \(\log M_n=O(n)\) since \(P_e\to0\). Inserting \(P_e\log M_n=o(n)\) back into Fano proves the lemma without assuming bounded rates.
 \end{proof}
 
@@ -63,7 +63,7 @@ For any \((n,M)\) code on a DMC with average error \(P_e\),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Fano gives
 \(H(M\mid Y^n)\le\log2+P_e\log M\). Since \(H(M)=\log M\),
 \[
@@ -85,7 +85,7 @@ If \(P_e^{(n)}\to0\), then
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-fano-weak-converse}
 The sum of the \(n\) single-use mutual informations is at most \(nC\) even when the inputs are dependent. Insert that bound into Fano, divide by \(n\), and use \(1-P_e^{(n)}\to1\). This bounds the upper limit of every reliable rate sequence.
 \end{proof}
 
@@ -110,7 +110,7 @@ M\le
 where \(\beta_{1-\epsilon}(P,Q)\) is the minimum type-II error among tests with type-I acceptance probability at least \(1-\epsilon\), and \(P_{X^n}\) is the uniform distribution over codewords.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Use the decoder to test whether
 \((X^n,Y^n)\) came from the true channel joint law or from independent codeword and reference output. Under the true joint law, correct decoding has probability at least \(1-\epsilon\). Under independence, for each output the decoder selects at most one of \(M\) equiprobable codewords, so test acceptance probability is at most \(1/M\). Neyman-Pearson optimality implies
 \(\beta_{1-\epsilon}\le1/M\).
@@ -127,7 +127,7 @@ P\{\imath_{X^n;Y^n}\le\log M-\gamma\}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Let \(D_m\) be the correct decoding region. On the indicated event the conditional output measure given the input is dominated by \(Me^{-\gamma}P_{Y^n}\). Integrate over \(D_m\) and any encoder randomization for that message, then average over messages. Since the regions are disjoint, success on this event is at most \(e^{-\gamma}\). The remaining mass of the event is error. For randomized decoding replace indicators by decoding probabilities summing to one.
 \end{proof}
 
@@ -151,7 +151,7 @@ With per-codeword cost constraint
 Causal noiseless feedback does not increase DMC capacity.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Even when \(X_i\) depends on
 \(M,Y^{i-1}\),
 \[

@@ -32,7 +32,7 @@ Let \(Q\) be the posterior law of the displayed pair, \(Q_0\) its law conditiona
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 If \(w=1\) there is equality. Otherwise condition on the support event and its complement to write \(Q=wQ_0+(1-w)Q_1\). Subtract \(wG+(1-w)G\) and use the triangle inequality on any event. The difference of two probabilities is at most one, giving the bound after taking the supremum.
 \end{proof}
 
@@ -57,7 +57,7 @@ with \(\sup |r_n(S,h)|\to0\) in probability on the posterior local set.
 If at most \(s\le p\) coordinates vary and each support has probability at most \(\delta\) of violating a specified likelihood bound, the probability of any violation is at most \((ep/s)^s\delta\) for \(s\ge1\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Let \(x=s/p\le1\). Since \(x^j\ge x^s\) for \(j\le s\), the number of supports times \(x^s\) is bounded by \((1+x)^p\le e^s\). Divide by \(x^s\) and apply the union bound. This cost applies to a simultaneous guarantee, even if the individual events are dependent.
 \end{proof}
 
@@ -72,7 +72,7 @@ Assume the posterior weight of \(S_0\) tends to one in sampling probability. On 
 Assume both \(G_n(B_n^c)\) and the conditional posterior probability of \(B_n^c\) vanish in probability. These are localization conditions, also when \(s_0\) grows. With \(\widehat\beta_{S_0}=\beta_{0,S_0}+I^{-1}\Delta_n/\sqrt n\), the centered joint posterior in the opening definition converges in total variation to the stated product target.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 On \(B_n\), completing the square gives the unnormalized posterior density as a constant independent of \(h\) times the Gaussian density times \(e^{r_n(h)}\). Let \(\eta_n=\sup_{B_n}|r_n|\), bounded by the sum of the two uniform errors. Conditioning both laws on \(B_n\) divides that last factor by its conditional Gaussian average, between \(e^{-\eta_n}\) and \(e^{\eta_n}\). Thus the density ratio differs from one by at most \(e^{2\eta_n}-1\). Integrating over any event gives the same bound on the conditional total variation.
 
 Conditioning a law on a set of positive mass costs at most its outside probability, by the opening decomposition. Both restrictions are defined with probability tending to one. Removing them adds the two vanishing tails. Translate by \(-I^{-1}\Delta_n\), append the inactive zeros and apply the first bound to remove conditioning on \(S_0\). None of these operations requires fixed dimension.
@@ -108,7 +108,7 @@ The cubic rate is
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Third-order Taylor remainder is at most
 \[
 Cn\left\|\frac h{\sqrt n}\right\|_2^3
@@ -135,7 +135,7 @@ N_S\left(
 with point masses at zero outside \(S\), rather than by one full Gaussian.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-mixture-bvm-form}
 Take \(\widehat w_S=\Pi(S\mid X)/\Pi(\mathcal S_n\mid X)\) on the collection whenever its mass is positive. Conditioning costs at most the omitted mass by the opening bound. On each event, the difference between the two conditional mixtures is a weighted average of component differences. Its absolute value is bounded by the largest component total variation error because the weights sum to one. Both bounds tend to zero in probability.
 \end{proof}
 
@@ -152,8 +152,10 @@ e^{tH_n}q_n=e^{t^2v/2+r_{n,t}}q_{n,t}\quad\text{on }A_{n,t},
 Assume \(\int_{A_{n,t}}q_{n,t}\,\mathrm{d}\mu_n/\int q_n\,\mathrm{d}\mu_n\to1\) in probability and \(E_\Pi[e^{tH_n}1_{A_{n,t}^c}\mid X]=o_P(1)\). Then the posterior law of \(H_n\) tends weakly in probability to \(N(0,v)\).
 \end{theorem}
 
-\begin{proof}
-Integrate the identity and bound the last exponential error above and below by the exponential of plus or minus its supremum norm. The shifted mass ratio and the tail assumption give moment generating function convergence to \(e^{t^2v/2}\). From every subsequence extract one with almost sure convergence at all rational points in the interval by diagonal selection. Along it the transforms at two opposite nonzero rational points bound the exponential tails by Markov's inequality, giving tightness. For any rational strictly between them, those same bounds give uniform integrability of its exponential by domination in both tails. Every weak limit thus has the Gaussian transform on this dense set and by continuity on the smaller interval. Uniqueness of moment generating functions identifies the limit. The subsequence criterion gives convergence in probability.
+\begin{proof}\label{proof-5}
+Integrate the identity and bound the last exponential error above and below by the exponential of plus or minus its supremum norm. The shifted mass ratio and the tail assumption give moment generating function convergence to \(e^{t^2v/2}\). From every subsequence extract one with almost sure convergence at all rational points in the interval by diagonal selection. Along it the transforms at two opposite nonzero rational points bound the exponential tails by Markov's inequality, giving tightness.
+
+For any rational strictly between them, those same bounds give uniform integrability of its exponential by domination in both tails. Every weak limit thus has the Gaussian transform on this dense set and by continuity on the smaller interval. Uniqueness of moment generating functions identifies the limit. The subsequence criterion gives convergence in probability.
 \end{proof}
 
 In the Gaussian score approximation, completing the square shifts the local parameter by \(tI^{-1}a\) and gives \(v=a^\top I^{-1}a\). In a sparse model such translation can change the support. The shifted mass condition must then be verified for the actual prior and support mixture. Contraction in probability alone does not control exponentially weighted tails.

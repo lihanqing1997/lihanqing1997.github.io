@@ -40,7 +40,7 @@ On a finite horizon with a complete right-continuous filtration let \(X\) be a c
 \end{theorem}
 {: data-result-status="external"}
 
-\begin{proof}[Decomposition input and application to counts.]
+\begin{proof}[Decomposition input and application to counts.]\label{proof-1}
 We use the continuous-time decomposition theorem of Beiglböck, Schachermayer and Veliyev, *A short proof of the Doob–Meyer theorem*, Theorem 1.1. Its class D and path hypotheses are stated above. For the application, adapted increasing paths imply \(E[N_t\mid\mathcal F_s]\ge N_s\) when \(s\le t\). Every stopped count is dominated by \(N_\tau\), an integrable variable, which proves class D. Thus the theorem gives \(N-A=M\). In particular \(E[N_t-N_s\mid\mathcal F_s]=E[\int_s^t\lambda(u)\,\mathrm{d}u\mid\mathcal F_s]\) in the absolutely continuous case. Jump compensators need not have a density.
 \end{proof}
 
@@ -58,7 +58,7 @@ M_i(t)=N_i(t)-\int_0^tY_i(u)\alpha_i(u)\,\mathrm{d}u
 is a local martingale.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For bounded predictable simple \(H\),
 \[
 E\int H\,\mathrm{d}N_i
@@ -98,7 +98,7 @@ If \(N\) has continuous compensator
 For distinct subjects whose counting processes have no simultaneous jumps and are conditionally independent, \(\langle M_i,M_j\rangle=0\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Since \(A\) is continuous and of finite variation,
 \(\Delta M=\Delta N\), and the quadratic variation of \(M\) is
 \(\sum_{u\le t}(\Delta N(u))^2=N(t)\). The compensator of \(N\) is \(A\), hence \(\langle M\rangle=A\). No common jumps gives \([M_i,M_j]=0\), and its compensator is therefore zero.
@@ -121,7 +121,7 @@ E\left(H\mathbin{\boldsymbol\cdot}M(t)\right)^2
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 For
 \(H=\sum_kH_k1_{(t_k,t_{k+1}]}\) with \(H_k\in\mathcal F_{t_k}\), the integral is a sum of martingale increments. Cross terms have expectation zero by iterated conditioning, while each diagonal term equals the corresponding increment of \(\langle M\rangle\). Approximate a general predictable \(H\) in
 \(L^2(P\otimes\mathrm{d}\langle M\rangle)\) by simple processes and use completeness.
@@ -139,7 +139,7 @@ has predictable variation
 For square-integrable integrals with no common jumps, replacing the compensators by event increments gives an unbiased variance estimate for the sum at fixed time. Estimated integrands and fitted intensities require separate consistency arguments. This is the origin of observed-information and sandwich estimators.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-stochastic-integration-against-event-martingales}
 For a unit-jump count with continuous compensator, \([M_i]=N_i\) since squared jumps equal the jumps and the continuous part has zero quadratic variation. Stochastic integration multiplies each jump by the predictable value \(H_i\), hence the optional variation is \(\int H_i^2\,\mathrm{d}N_i\). Subtracting \(\int H_i^2\,\mathrm{d}A_i\) gives a local martingale by predictable integration, proving the bracket formula by uniqueness. Under square integrability, the expected optional variation equals the expected bracket. With no common jumps the cross variations vanish, giving the corresponding formula for the sum.
 \end{proof}
 
@@ -155,7 +155,7 @@ Relative to a reference intensity, the log-likelihood contribution of a counting
 For independent subjects, the full log-likelihood is the sum over subjects.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 On a fine partition, an interval containing a jump contributes approximately \(\lambda_\theta(t_k)\Delta t\), while an interval with no jump contributes \(1-\lambda_\theta(t_k)\Delta t\). Taking logarithms, summing, and sending the mesh to zero gives the two stochastic integrals. A rigorous derivation follows from the likelihood-ratio formula for point processes.
 \end{proof}
 
@@ -172,7 +172,7 @@ Thus \(\langle M_n\rangle(t)\xrightarrow{P}0\) implies
 \(\sup_{s\le t}|M_n(s)|\xrightarrow{P}0\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Stop at
 \(\tau=\inf\{s:|M(s)|\ge\eta\}\) and at the first time the bracket exceeds \(\delta\). Optional sampling applied to
 \(M^2-\langle M\rangle\) bounds
@@ -184,8 +184,10 @@ On \([0,\tau]\) let \(M_n\) be zero-start, locally square-integrable vector mart
 \end{theorem}
 {: data-result-status="external"}
 
-\begin{proof}[Functional CLT input and jump check.]
-Use the martingale functional CLT in Andersen, Borgan, Gill and Keiding, *Statistical Models Based on Counting Processes*, §II.5.1. The displayed jump condition implies each coordinate's Lindeberg condition by \(|x_j|\le\|x\|\), and the bracket convergence includes every cross term. For \(s\le t\) the limiting martingale increment after \(s\) is orthogonal to the value at \(s\), giving the stated covariance. For illustration, a sum scaled by \(1/\sqrt n\) of compensated unit counts without ties, with continuous compensators and uniformly bounded predictable vector weights of norm at most \(K\), has jumps at most \(K/\sqrt n\). Its large-jump integral is identically zero once \(n>(K/\epsilon)^2\). The bracket limit still needs verification for the risk sets.
+\begin{proof}[Functional CLT input and jump check.]\label{proof-7}
+Use the martingale functional CLT in Andersen, Borgan, Gill and Keiding, *Statistical Models Based on Counting Processes*, §II.5.1. The displayed jump condition implies each coordinate's Lindeberg condition by \(|x_j|\le\|x\|\), and the bracket convergence includes every cross term. For \(s\le t\) the limiting martingale increment after \(s\) is orthogonal to the value at \(s\), giving the stated covariance.
+
+For illustration, a sum scaled by \(1/\sqrt n\) of compensated unit counts without ties, with continuous compensators and uniformly bounded predictable vector weights of norm at most \(K\), has jumps at most \(K/\sqrt n\). Its large-jump integral is identically zero once \(n>(K/\epsilon)^2\). The bracket limit still needs verification for the risk sets.
 \end{proof}
 
 On later pages, every Cox score is written as

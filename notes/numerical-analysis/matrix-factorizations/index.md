@@ -28,8 +28,10 @@ A QR factorization writes \(A=QR\), where \(Q\) has orthonormal columns and \(R\
 If \(A\) is symmetric positive definite, then \(A=LL^\top\) with \(L\) lower triangular and positive diagonal. Cholesky is efficient and stable for positive definite systems, but it is not a remedy for indefiniteness.
 \end{proposition}
 
-\begin{proof}
-Apply the [Schur complement proof](/notes/linear-algebra/positive-definite-matrices/#theorem-cholesky-factorization) over the reals. Positive definiteness gives a positive pivot at each stage and a positive definite smaller Schur complement. Updating only the stored triangle halves the leading elimination work. For a completed floating-point factorization the dot products, divisions and square roots each contribute rounding factors to the identities \(a_{ij}=\sum_{k\le j}l_{ik}l_{jk}\) for \(i\ge j\). The product bound of Chapter 12 gives a componentwise residual at most \(\gamma_{cn}|\widehat L||\widehat L|^\top\), counting a rounded square root twice after squaring. A zero or negative computed pivot prevents this argument from guaranteeing completion.
+\begin{proof}\label{proof-of-proposition-cholesky-factorization}
+Apply the [Schur complement proof](/notes/linear-algebra/positive-definite-matrices/#theorem-cholesky-factorization) over the reals. Positive definiteness gives a positive pivot at each stage and a positive definite smaller Schur complement. Updating only the stored triangle halves the leading elimination work.
+
+For a completed floating-point factorization the dot products, divisions and square roots each contribute rounding factors to the identities \(a_{ij}=\sum_{k\le j}l_{ik}l_{jk}\) for \(i\ge j\). The product bound of Chapter 12 gives a componentwise residual at most \(\gamma_{cn}|\widehat L||\widehat L|^\top\), counting a rounded square root twice after squaring. A zero or negative computed pivot prevents this argument from guaranteeing completion.
 \end{proof}
 
 ### Singular value decomposition
@@ -38,7 +40,7 @@ Apply the [Schur complement proof](/notes/linear-algebra/positive-definite-matri
 Every real matrix has an SVD \(A=U\Sigma V^\top\), with orthogonal \(U,V\) and nonnegative singular values on the diagonal of \(\Sigma\). Singular values determine operator norm, rank, numerical rank, and least-squares sensitivity.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-singular-value-decomposition}
 Apply the [SVD construction](/notes/linear-algebra/singular-value-decomposition/#theorem-the-singular-value-decomposition) over the reals. Each positive singular direction is scaled by its singular value and a zero direction is killed, so rank counts the positive entries and norm takes their maximum. A chosen numerical cutoff counts retained entries. Least squares divides data components by retained values, so a small retained value can amplify noise.
 \end{proof}
 
@@ -74,7 +76,7 @@ rank, the reduced QR factorization with positive diagonal entries of \(R\) is
 unique.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 If
 \(Q_1R_1=Q_2R_2\), then
 \[
@@ -106,7 +108,7 @@ where \(U,V\) are orthogonal and
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-svd}
 Diagonalize the real symmetric positive semidefinite \(A^\top A\) with orthonormal eigenvectors \(v_i\) and eigenvalues \(\sigma_i^2\). For \(\sigma_i>0\) put \(u_i=Av_i/\sigma_i\). Their inner products are \(v_i^\top A^\top Av_j/(\sigma_i\sigma_j)=\delta_{ij}\). For zero eigenvalues \(Av_i=0\) by its squared norm. Complete the left list to an orthonormal basis. This gives the claimed product. Orthogonal factors preserve norm, while the largest absolute diagonal entry gives the norm of the rectangular diagonal matrix. The pseudoinverse reverses the factors and reciprocates just positive entries, giving \(1/\sigma_r\). At rank zero both norms are zero.
 \end{proof}
 
@@ -130,7 +132,7 @@ Then among matrices of rank at most \(k\),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 \(A_k\) attains the displayed
 errors by orthogonality. For any rank-\(k\) \(B\), its null space intersects
 \(\operatorname{span}(v_1,\ldots,v_{k+1})\) nontrivially; for a unit vector

@@ -28,7 +28,7 @@ A random function \(W\) on \(\mathcal X\) is a Gaussian process with mean \(m\) 
 A symmetric positive semidefinite kernel \(K\) defines consistent finite-dimensional Gaussian distributions.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Positive semidefiniteness gives valid covariance matrices on every finite set. Consistency under marginalization follows from the corresponding property of multivariate normal distributions, and Kolmogorov extension gives a stochastic process.
 \end{proof}
 
@@ -44,7 +44,7 @@ The reproducing-kernel Hilbert space \(\mathbb H\) associated with \(K\) is the 
 For many Gaussian measures on Banach spaces, the support is the closure of the RKHS in the Banach norm.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The Cameron-Martin space gives directions along which Gaussian measure can be shifted absolutely continuously. Small balls around RKHS elements have positive probability, and closure gives all support points; points outside the closure have separating neighborhoods of zero Gaussian mass.
 \end{proof}
 
@@ -100,8 +100,10 @@ W(t)=m(t)+\sum_{j\ge1}
 with convergence in \(L^2(\Omega\times T)\).
 \end{theorem}
 
-\begin{proof}
-Use a finite reference measure on a compact metric domain and a jointly measurable Gaussian process with continuous mean and covariance. The expected squared \(L^2\) norm after centering is \(\int K(t,t)\,\mathrm{d}\mu(t)<\infty\) by Tonelli. The integral operator is positive, self-adjoint and Hilbert–Schmidt. Expand the centered process in its orthonormal eigenbasis, including the null space. The coefficients are jointly Gaussian because integrals are mean-square limits of finite linear combinations of evaluations (partition into small sets and use mean-square continuity). Fubini gives covariance \(\langle K\phi_i,\phi_j\rangle=\lambda_i1_{\{i=j\}}\). Null coefficients vanish almost surely. Normalize the positive ones to obtain independent standard normals. Parseval bounds the squared tail by the integrable squared norm and gives pointwise convergence of that tail to zero. Dominated convergence yields the displayed product-space convergence.
+\begin{proof}\label{proof-3}
+Use a finite reference measure on a compact metric domain and a jointly measurable Gaussian process with continuous mean and covariance. The expected squared \(L^2\) norm after centering is \(\int K(t,t)\,\mathrm{d}\mu(t)<\infty\) by Tonelli. The integral operator is positive, self-adjoint and Hilbert–Schmidt. Expand the centered process in its orthonormal eigenbasis, including the null space.
+
+The coefficients are jointly Gaussian because integrals are mean-square limits of finite linear combinations of evaluations (partition into small sets and use mean-square continuity). Fubini gives covariance \(\langle K\phi_i,\phi_j\rangle=\lambda_i1_{\{i=j\}}\). Null coefficients vanish almost surely. Normalize the positive ones to obtain independent standard normals. Parseval bounds the squared tail by the integrable squared norm and gives pointwise convergence of that tail to zero. Dominated convergence yields the displayed product-space convergence.
 \end{proof}
 
 ### Reproducing kernel Hilbert space
@@ -137,7 +139,7 @@ h=\sum_jh_j\phi_j:
 with norm squared equal to the displayed sum.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The covariance operator maps
 \(\phi_j\) to \(\lambda_j\phi_j\). Its square-root range consists of coefficients
 \(h_j=\sqrt{\lambda_j}a_j\) for \((a_j)\in\ell^2\), giving norm
@@ -160,7 +162,7 @@ where the first term is interpreted as the associated Gaussian linear functional
 \end{theorem}
 {: data-result-status="external"}
 
-\begin{proof}[Change of measure and proof of singularity.]
+\begin{proof}[Change of measure and proof of singularity.]\label{proof-of-theorem-cameron-martin-shift}
 Use the Cameron–Martin change of measure for a centered Gaussian random element of a separable Banach space (van der Vaart and van Zanten, *Reproducing kernel Hilbert spaces of Gaussian priors*, Lemma 3.2). For \(h\) in its RKHS, the associated Gaussian variable has variance \(\|h\|^2\), so the displayed exponential has mean one and is strictly positive, giving equivalence.
 
 For the other direction, if \(|f(h)|\le C(E f(W)^2)^{1/2}\) for all continuous linear forms, the map \(f(W)\mapsto f(h)\) extends continuously to their closed Gaussian span. Riesz representation gives a variable \(U\) there with \(f(h)=E[Uf(W)]\) for every \(f\), exactly the RKHS representation of \(h\). Outside the RKHS choose \(f_j\) rescaled to have \(f_j(h)=1\) and variance below \(2^{-j}\). Chebyshev and Borel–Cantelli give \(f_j(W)\to0\) almost surely while \(f_j(W+h)\to1\). The two measurable limit sets separate the laws.
@@ -178,7 +180,7 @@ The support of a centered Gaussian measure in a separable Banach space \(\mathbb
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Fix a radius \(r>0\). Separability gives a countable cover by balls of radius \(r/2\), one of which has positive mass. Two independent copies have positive probability of falling there together. Their difference divided by \(\sqrt2\) has the original Gaussian law, so the ball at zero of radius \(r\) has positive mass. Equivalence under RKHS shifts transfers this to all RKHS centers, hence to their closure.
 
 For the reverse inclusion, each point outside the closed linear span is separated from it by a continuous linear functional vanishing on the RKHS. That functional has zero variance on the Gaussian element because the covariance representer belongs to the RKHS and pairing it with the functional gives the variance. Its nonzero set is an open null neighborhood of the chosen point. Thus no outside point belongs to the support.
@@ -202,7 +204,7 @@ This is the open-ball convention. Writing \(\varphi^\circ\) for this expression 
 Let the target alternative be \(d(f,f_0)>M\varepsilon_n\) in the observed experiment. Write \(r=n\varepsilon_n^2\to\infty\), and \(L_\theta\) for the likelihood ratio relative to the truth. Assume the denominator is at least \(e^{-Cr}\) with probability tending to one, the prior outside a sieve is at most \(e^{-(C+1)r}\), and on the sieve there is a test of the stated alternative with null error tending to zero and maximal miss probability at most \(e^{-(C+1)r}\). Then its posterior mass vanishes in sampling probability. A bound \(\varphi_{f_0}(\varepsilon_n)\lesssim n\varepsilon_n^2\) guides the small-ball calculation. Connecting it to likelihood neighborhoods requires a separate experiment-specific comparison.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-gp-contraction-template}
 On the denominator event, split the posterior probability into the test and the remaining numerator multiplied by \(e^{Cr}\). Taking expectations under truth, the latter is bounded by \(e^{Cr}\int_A E_\theta(1-\phi)\,\mathrm{d}\Pi(\theta)\) for the alternative \(A\), by Tonelli and change of law. Bound by the miss probability on the sieve and by one off it. This gives \(2e^{-r}\). The expected test and the probability of denominator failure vanish. Markov gives the claim.
 \end{proof}
 
@@ -233,7 +235,7 @@ K(x_\star,x_\star)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 The joint vector
 \((f(x_\star),y)\) is Gaussian with covariance blocks
 \[

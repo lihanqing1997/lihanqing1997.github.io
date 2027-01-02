@@ -20,7 +20,7 @@ note_chapter: 6
 If \(f\) is holomorphic on a neighborhood of \(\overline{D(a,R)}\) and \(|f|\le M\) on \(|\zeta-a|=R\), then \(|f^{(n)}(a)|\le n!M/R^n\). This follows directly from the derivative form of Cauchy's integral formula and the length estimate.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-cauchy-estimates}
 In the integral for \(f^{(n)}(a)\) the kernel has modulus \(R^{-n-1}\) and the contour has length \(2\pi R\). Taking absolute values gives \((n!/(2\pi))\,2\pi R\,M/R^{n+1}=n!M/R^n\). The holomorphy assumption on the closed disc is what permits use of the boundary circle.
 \end{proof}
 
@@ -30,7 +30,7 @@ In the integral for \(f^{(n)}(a)\) the kernel has modulus \(R^{-n-1}\) and the c
 If \(f\) is holomorphic on \(D(a,R)\), then its Taylor series at \(a\) converges to \(f\) on every smaller disc. Coefficients are controlled by Cauchy's estimates, and the integral formula identifies the sum.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-taylor-series-radius}
 For \(s<R\) choose \(s<r<R\) and write \(M_r=\max_{|\zeta-a|=r}|f(\zeta)|\). Cauchy's estimate bounds the Taylor terms on \(|z-a|\le s\) by \(M_r(s/r)^n\). Expanding the kernel on radius \(r\) as in Chapter 5 identifies the partial sums with the integral of its truncated geometric expansion. The integrated remainder has modulus at most \(M_r(s/r)^{N+1}/(1-s/r)\) after degree \(N\), which tends to zero uniformly.
 \end{proof}
 
@@ -46,7 +46,7 @@ If \(f\) is entire and bounded by \(M\), then \(|f'(a)|\le M/R\) for every \(R>0
 Bounds on a holomorphic function automatically give bounds on all derivatives in smaller discs. This is a major contrast with real differentiable functions, where a function can be small while its derivative is large.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-derivative-bounds}
 Suppose \(|f|\le M\) on \(D(a,R)\) and \(|z-a|\le s<R\). Every circle about \(z\) of radius \(0<\rho<R-s\) lies in that disc. Cauchy's estimate gives \(|f^{(k)}(z)|\le k!M/\rho^k\) independently of \(z\). Let \(\rho\uparrow R-s\) to obtain a bound \(k!M/(R-s)^k\) on the smaller closed disc.
 \end{proof}
 
@@ -56,7 +56,7 @@ Suppose \(|f|\le M\) on \(D(a,R)\) and \(|z-a|\le s<R\). Every circle about \(z\
 If \(f\) is holomorphic on a punctured disc and bounded near the puncture, then the singularity is removable. Cauchy's estimates force the negative Laurent coefficients to vanish.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-removable-singularity-criterion}
 Set \(F(z)=(z-a)^2 f(z)\) off \(a\) and \(F(a)=0\). Boundedness makes the difference quotient \((z-a)f(z)\) tend to zero, so \(F\) is holomorphic at \(a\) with derivative zero. Its Taylor expansion has no constant or linear term. Factoring \((z-a)^2\) leaves a holomorphic series agreeing with \(f\) off the center, giving the extension. In Laurent notation the same bound gives \(|c_{-k}|\le M\rho^k\to0\) for \(k\ge1\) on shrinking circles.
 \end{proof}
 
@@ -80,7 +80,7 @@ holomorphic on a neighborhood of
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Apply the derivative form of
 Cauchy's formula and the ML estimate:
 \[
@@ -100,7 +100,7 @@ for some integer \(m\ge0\), then \(f\) is a polynomial of degree at most
 \(m\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For \(n>m\), Cauchy's estimate
 on \(|z|=R\) gives
 \[
@@ -125,7 +125,7 @@ If
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Set \(q=r/R<1\). By the Taylor expansion on the open disk and Cauchy's estimate \(|a_n|\le M_R/R^n\), the remainder satisfies
 \[
 \left|\sum_{n=N+1}^\infty a_n(z-z_0)^n\right|
@@ -144,7 +144,7 @@ If \(f\) is holomorphic on
 \(a\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Put
 \(g(z)=(z-a)^2f(z)\) for \(z\ne a\) and \(g(a)=0\). Boundedness makes \(g\)
 complex differentiable at \(a\) with \(g'(a)=0\), so \(g\) is holomorphic.

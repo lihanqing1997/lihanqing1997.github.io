@@ -27,7 +27,7 @@ For proposal \(q_\phi(z\mid x)\) and samples \(z_1,\ldots,z_K\), the importance-
 \(\mathcal L_K\le \log p_\theta(x)\), and \(\mathcal L_K\) is nondecreasing in \(K\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Jensen gives the lower bound because the average importance weight has expectation \(p_\theta(x)\). Monotonicity follows by conditioning on \(K+1\) samples and averaging over subsets of size \(K\), then applying Jensen to the logarithm.
 \end{proof}
 
@@ -47,7 +47,7 @@ Normalizing flows use explicit invertible maps and Jacobian determinants; Stein 
 If \(z=T_\phi(\epsilon,x)\) with \(\epsilon\sim r\), gradients of reparameterized objectives can be written by differentiating through \(T_\phi\) under the expectation, provided domination conditions hold.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Express the objective as \(\int F(T_\phi(\epsilon,x),\phi)r(\epsilon)\,\mathrm{d}\epsilon\). If the derivative is dominated by an integrable envelope, dominated convergence permits interchange of differentiation and integration.
 \end{proof}
 
@@ -81,7 +81,7 @@ Then
 and the sequence is nondecreasing in \(K\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Jensen gives
 \[
 \mathcal L_K
@@ -125,7 +125,7 @@ E_\pi\left[
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 \[
 \pi\nabla\log\pi^\top\phi
 +\pi\nabla\cdot\phi
@@ -153,7 +153,7 @@ Under smoothness and integrability,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Change of variables gives
 \[
 \log q_\epsilon(T_\epsilon z)
@@ -188,7 +188,7 @@ k(Z,\cdot)\nabla\log\pi(Z)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Use the reproducing identities
 \[
 \phi(Z)=\langle\phi,k(Z,\cdot)\rangle_{\mathcal H^d},
@@ -247,7 +247,7 @@ or along a composition \(T_L\circ\cdots\circ T_1\),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-change-of-variables}
 For a bounded test \(f\), substitute \(z=T_\phi(u)\) in \(\int f(T_\phi(u))r(u)\,\mathrm{d}u\). The volume multiplier is \(|\det DT_\phi^{-1}(z)|\), giving the stated density since the test is arbitrary. Apply the chain rule and determinant multiplicativity to the composition. Each inverse determinant is reciprocal to its forward counterpart at the corresponding point. Taking logs where the base density is positive gives the sum.
 \end{proof}
 

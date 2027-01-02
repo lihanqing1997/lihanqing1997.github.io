@@ -145,18 +145,18 @@ It is positive and has mean one, so the first lemma gives mutual contiguity. The
 ### Local power
 
 \begin{example}\label{example-local-power}
-If a scalar statistic satisfies jointly
+In the LAN setting above, suppose a scalar statistic with limiting standard deviation \(\sigma>0\) satisfies jointly
 \[
-(T_n,\Delta_n)\rightsquig N\!\left(
+(T_n,\Delta_n)\rightsquigarrow N\!\left(
 0,
 \begin{pmatrix}\sigma^2&c^\top\\c&I\end{pmatrix}
 \right)
 \]
 under \(P_{n,0}\), then under \(P_{n,h}\),
 \[
-T_n\rightsquig N(c^\top h,\sigma^2).
+T_n\rightsquigarrow N(c^\top h,\sigma^2).
 \]
-A level-\(\alpha\) test rejecting for
+The joint normal law tilted by \(\exp(h^\top\Delta-\tfrac12h^\top Ih)\) shifts the scalar mean by its covariance \(c^\top h\) with \(h^\top\Delta\) and preserves its variance. An asymptotic level-\(\alpha\) test rejecting for
 \(T_n>\sigma z_{1-\alpha}\) has local limiting power
 \[
 1-\Phi\!\left(

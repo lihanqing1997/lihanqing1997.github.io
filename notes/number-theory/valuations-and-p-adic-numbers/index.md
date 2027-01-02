@@ -37,7 +37,7 @@ v_p(x)=k,\qquad |x|_p=p^{-v_p(x)},\qquad |0|_p=0.
 If \(|x|_p\ne|y|_p\), then equality holds in the second formula.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Additivity of \(v_p\) under
 multiplication proves the first identity. For addition,
 \[
@@ -73,7 +73,7 @@ a_n\in\{0,\ldots,p-1\},\quad a_k\ne0.
 It belongs to \(\mathbb Z_p\) exactly when \(k\ge0\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-completion-and-expansions}
 Write \(x=p^ku\) with \(k=v_p(x)\) and \(u\) a unit. Reduce \(u\) modulo \(p\) to choose \(a_k\ne0\), then replace \(u\) by \((u-a_k)/p\) and repeat the residue choice, allowing zeros thereafter. After digit \(m\) the remainder lies in \(p^{m+1}\mathbb Z_p\) and tends to zero in the \(p\)-adic metric. The first differing digit of two expansions would give their difference finite valuation equal to that index, contradicting equality. Membership in \(\mathbb Z_p\) is exactly \(k\ge0\).
 \end{proof}
 
@@ -92,7 +92,7 @@ powers of \(p\). For example, in every \(\mathbb Q_p\),
 Consequently \(\mathbb Z_p\) is compact, totally disconnected, and complete.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 A \(p\)-adic integer determines
 its compatible residues modulo every \(p^n\). Conversely, compatible residues
 determine successive digits and hence a Cauchy sequence. The inverse limit is
@@ -111,7 +111,7 @@ non-Archimedean field,
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Necessity is universal. For
 sufficiency, if \(m>n\),
 \[

@@ -35,7 +35,7 @@ Every derivation
 \(D:C^\infty(M)\to C^\infty(M)\) is induced by a unique smooth vector field.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Define \(X_p(f)=D(f)(p)\).
 The Leibniz rule makes \(X_p\) a tangent vector. In coordinates,
 \[
@@ -67,7 +67,7 @@ vector field has a unique maximal flow. Its domain is open,
 Each \(\Phi_t\) is a diffeomorphism with inverse \(\Phi_{-t}\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 In a chart the equation is a
 smooth Euclidean ODE, so local existence, uniqueness, and smooth dependence
 on initial conditions apply. Uniqueness lets overlapping local solutions
@@ -98,7 +98,7 @@ The local flows of
 \(X\) and \(Y\) commute if and only if \([X,Y]=0\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-lie-brackets}
 If \(\Phi_t\) is the flow of \(X\), differentiate \(D\Phi_t(p)^{-1}Y(\Phi_t p)\) at zero. The derivative of the inverse is \(-DX(p)\) and the second factor contributes \(DY(p)X(p)\), giving \([X,Y](p)\). By the flow law the derivative at time \(t\) is the pullback of the same bracket. Thus zero bracket makes \(\Phi_t\) preserve \(Y\). It sends \(Y\)-integral curves to \(Y\)-integral curves with transported initial values, giving local commutation by uniqueness. Conversely differentiate the commuting flow identity first in the \(Y\) time at zero to obtain preservation, then in the \(X\) time to get the zero bracket.
 \end{proof}
 

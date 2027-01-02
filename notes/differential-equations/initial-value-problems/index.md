@@ -32,7 +32,7 @@ x(t)=x_0+\int_{t_0}^t f(s,x(s))\,\mathrm{d}s
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Integrating the differential
 equation gives the integral identity. Conversely, continuity of the integrand
 and the fundamental theorem of calculus show that the right side is \(C^1\)
@@ -56,7 +56,7 @@ Let \(M=\sup_R\|f\|\) and choose
 on \([t_0-h,t_0+h]\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 On
 \(X=C([t_0-h,t_0+h];\overline{B(x_0,b)})\), define
 \[
@@ -77,8 +77,10 @@ locally Lipschitz in \(x\), uniformly for \(t\) on compact subrectangles, then
 there is a unique local solution through every \((t_0,x_0)\).
 \end{theorem}
 
-\begin{proof}
-Take an interior initial point and a closed cylinder \(|t-t_0|\le a\), \(\|x-x_0\|\le b\) in the domain with bound \(M\) and spatial Lipschitz constant \(L\). Choose \(0<h\le a\) with \(hM<b\) and \(hL<1\). Continuous paths into the closed ball form a complete space in sup norm. The operator \(Tu(t)=x_0+\int_{t_0}^t f(s,u(s))\,ds\) maps it into itself by the first inequality and contracts by the second. The unique fixed point is differentiable by continuity and solves the initial problem. Every other local solution stays in the cylinder for a shorter interval by continuity and satisfies the same integral equation there, hence agrees. Reapplying uniqueness at any point of agreement propagates it across the common interval.
+\begin{proof}\label{proof-of-theorem-picard-lindelof-uniqueness}
+Take an interior initial point and a closed cylinder \(|t-t_0|\le a\), \(\|x-x_0\|\le b\) in the domain with bound \(M\) and spatial Lipschitz constant \(L\). Choose \(0<h\le a\) with \(hM<b\) and \(hL<1\). Continuous paths into the closed ball form a complete space in sup norm. The operator \(Tu(t)=x_0+\int_{t_0}^t f(s,u(s))\,ds\) maps it into itself by the first inequality and contracts by the second.
+
+The unique fixed point is differentiable by continuity and solves the initial problem. Every other local solution stays in the cylinder for a shorter interval by continuity and satisfies the same integral equation there, hence agrees. Reapplying uniqueness at any point of agreement propagates it across the common interval.
 \end{proof}
 
 Existence and uniqueness follow by making the integral operator a contraction
@@ -104,7 +106,7 @@ If \(\sup\|f-g\|\le\varepsilon\), then for \(t\ge t_0\),
 with the obvious \(L=0\) limit.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The integral equations imply
 \[
 \|x(t)-y(t)\|

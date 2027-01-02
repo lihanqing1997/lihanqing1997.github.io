@@ -26,7 +26,7 @@ An analytic continuation extends a holomorphic function from one domain to a lar
 Suppose a germ admits continuation along a path by a chain of discs with holomorphic representatives agreeing near successive joining points. The terminal germ is then uniquely determined by the starting germ and the path. Existence of the chain is a hypothesis.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-continuation-along-chains}
 The representatives on two consecutive discs agree near the joining point. The intersection of two discs is convex and hence connected, so identity forces agreement on the entire intersection. Two choices of the next representative therefore agree on an open subset of its disc and then everywhere there. Repeating this proves uniqueness along the chain. For two different chains on one path, refine both parameter subdivisions so each piece lies in a disc of each chain. Their intersection contains that path piece and is connected, so the same argument carries agreement along the refinement.
 \end{proof}
 
@@ -36,8 +36,10 @@ The representatives on two consecutive discs agree near the joining point. The i
 If analytic continuation of a germ along paths in a simply connected domain is always possible, then the continuation is single-valued. Homotopic paths give the same branch by uniqueness and deformation through overlapping chains.
 \end{theorem}
 
-\begin{proof}
-Take a homotopy of two paths with fixed endpoints and fix one parameter \(s\). Along the path at \(s\), choose a finite subdivision into closed subarcs, each carried by a continuation disc, with each joining point inside the two adjacent discs. This follows by compactness of the parameter interval and restriction of local representatives. Each closed subarc is a positive distance from its disc's complement. Uniform continuity of the homotopy on the compact square therefore makes the same subdivision and the same representatives valid for all parameters sufficiently near \(s\). The endpoints stay fixed, so by uniqueness along a path the terminal germ is locally constant in \(s\). Connectedness of the parameter interval makes it constant. Simple connectedness relates all paths with the same endpoints in this way. Extending a path a short distance within its final disc shows that the assigned germs locally agree with one holomorphic representative. They therefore define a holomorphic function on the domain.
+\begin{proof}\label{proof-of-theorem-monodromy-theorem}
+Take a homotopy of two paths with fixed endpoints and fix one parameter \(s\). Along the path at \(s\), choose a finite subdivision into closed subarcs, each carried by a continuation disc, with each joining point inside the two adjacent discs. This follows by compactness of the parameter interval and restriction of local representatives. Each closed subarc is a positive distance from its disc's complement. Uniform continuity of the homotopy on the compact square therefore makes the same subdivision and the same representatives valid for all parameters sufficiently near \(s\).
+
+The endpoints stay fixed, so by uniqueness along a path the terminal germ is locally constant in \(s\). Connectedness of the parameter interval makes it constant. Simple connectedness relates all paths with the same endpoints in this way. Extending a path a short distance within its final disc shows that the assigned germs locally agree with one holomorphic representative. They therefore define a holomorphic function on the domain.
 \end{proof}
 
 ### Branch phenomena
@@ -77,7 +79,7 @@ connected domain \(\Omega\). Then all terminal germs at a point agree and define
 single-valued holomorphic function on \(\Omega\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Any two paths with the same
 endpoints are homotopic relative to endpoints. For each fixed path in that homotopy, the finite-disc argument above supplies a neighborhood of the parameter where the same chain works. Each terminal germ is therefore locally constant in the homotopy parameter, hence constant on its connected interval.
 Simple connectedness makes all endpoint paths homotopic. Local representatives
@@ -96,7 +98,7 @@ for every closed contour \(\gamma\). In particular, this holds on a simply
 connected domain.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 If \(f=e^g\), then
 \(f'/f=g'\) has zero periods. Conversely, zero periods make
 \[

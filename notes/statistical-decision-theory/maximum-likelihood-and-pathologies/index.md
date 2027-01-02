@@ -46,7 +46,7 @@ I_{\theta_0}^{-1}\Delta_n+o_p(1)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Consistency localizes the estimator. The separation condition strengthens localization to root-\(n\) tightness. On bounded local sets, uniform LAN makes the likelihood an \(o_p(1)\) perturbation of
 \[
 h\mapsto h^\top\Delta_n-\tfrac12h^\top I_{\theta_0}h,
@@ -154,8 +154,10 @@ B=P(\dot\ell_{\theta^\dagger}\dot\ell_{\theta^\dagger}^\top).
 \]
 \end{theorem}
 
-\begin{proof}
-The expected log likelihood differs from negative KL by a parameter-independent constant. Outside any fixed neighborhood separation gives a positive population gap. A uniform error smaller than one third of this gap forces the maximizer inside the neighborhood. Consistency follows. Integrate the negative average Hessian along the segment between the projection and the fit. By consistency and uniform convergence this integrated matrix tends in probability to \(A\). Multiplying the scaled estimation error by it yields the scaled score at the projection minus the negligible fitted score. The former converges to \(N(0,B)\) by the multivariate CLT. Invert and apply Slutsky.
+\begin{proof}\label{proof-of-theorem-misspecified-likelihood}
+The expected log likelihood differs from negative KL by a parameter-independent constant. Outside any fixed neighborhood separation gives a positive population gap. A uniform error smaller than one third of this gap forces the maximizer inside the neighborhood. Consistency follows. Integrate the negative average Hessian along the segment between the projection and the fit.
+
+By consistency and uniform convergence this integrated matrix tends in probability to \(A\). Multiplying the scaled estimation error by it yields the scaled score at the projection minus the negligible fitted score. The former converges to \(N(0,B)\) by the multivariate CLT. Invert and apply Slutsky.
 \end{proof}
 
 Under correct specification \(A=B=I\); under misspecification they differ. The inverse observed Hessian alone estimates \(A^{-1}\), not the sandwich covariance.

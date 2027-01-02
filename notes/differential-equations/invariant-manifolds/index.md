@@ -45,7 +45,9 @@ Write \(f(x)=Ax+F(x)\) with \(F(0)=DF(0)=0\). Cut \(F\) off smoothly outside a r
 
 On continuous forward paths use \(\|x\|_b=\sup_{t\ge0}e^{bt}\|x(t)\|\) with \(0<b<a\). The two integrals below have combined Lipschitz bound \(M\operatorname{Lip}(F)[1/(a-b)+1/(a+b)]\) by integrating the weighted exponentials. Make this less than one half. Banach's theorem gives a unique path for each stable initial coordinate \(\xi\), bounded in norm by \(2M\|\xi\|\). For small \(\xi\) it stays within the unmodified ball. Differentiating the integral equations gives the original ODE.
 
-The path operator is \(C^k\) in path and parameter. Its path derivatives are pointwise derivatives of \(F\) under the same bounded integrals. The derivatives are uniformly continuous and bounded after cutoff, and products of decaying increments still satisfy the chosen weight. The derivative of identity minus this operator is invertible in the path variable by the geometric series. Implicit differentiation therefore gives \(C^k\) dependence. At zero the nonlinear derivative vanishes, so the unstable coordinate at time zero has derivative zero. Its graph has tangent \(E^s\). A forward translate of a solution solves the same integral equations for its new stable coordinate, proving local invariance by uniqueness. Reverse time for the unstable graph.
+The path operator is \(C^k\) in path and parameter. Its path derivatives are pointwise derivatives of \(F\) under the same bounded integrals. The derivatives are uniformly continuous and bounded after cutoff, and products of decaying increments still satisfy the chosen weight. The derivative of identity minus this operator is invertible in the path variable by the geometric series.
+
+Implicit differentiation therefore gives \(C^k\) dependence. At zero the nonlinear derivative vanishes, so the unstable coordinate at time zero has derivative zero. Its graph has tangent \(E^s\). A forward translate of a solution solves the same integral equations for its new stable coordinate, proving local invariance by uniqueness. Reverse time for the unstable graph.
 \end{proof}
 
 ### Graph-transform mechanism
@@ -97,7 +99,9 @@ Tx(t)=e^{tA_c}\xi+
 \]
 In the norm \(\sup_t e^{-\beta|t|}\|x(t)\|\) for \(\beta=b,2b\) the Lipschitz constant is at most \(M\operatorname{Lip}(F)[1/(\beta-b/2)+2/(a-\beta)]\). Choose the cutoff radius so both constants are below one half. The fixed path \(x_\xi\) is unique, depends Lipschitz continuously on \(\xi\) in weight \(b\), and differentiating the integrals yields the ODE. Every orbit staying in the small ball satisfies these equations by sending the stable initial time to minus infinity and the unstable terminal time to plus infinity. Time translation preserves membership in the weighted space, giving invariance of the graph \(\xi\mapsto x_\xi(0)\).
 
-For differentiability solve the linearized integral equation with forcing \(e^{tA_c}h\) and \(DF(x_\xi)\) in the integrals. Its solution has weight-\(b\) norm at most \(2M\|h\|\). Subtract it from the path increment. The Taylor remainder is bounded pointwise by a constant times \(\|h\|^2e^{2b|t|}\) because the cutoff second derivative is bounded. Contraction in weight \(2b\) therefore bounds the remaining path norm by \(C\|h\|^2\). Subtracting two linearized equations gives the same estimate with \(\|h\|^2\) replaced by \(\|h\|\|\xi-\xi'\|\) by the Lipschitz bound on \(DF\). Evaluation at zero proves continuous differentiability, and \(DF(0)=0\) gives exactly the center inclusion as derivative.
+For differentiability solve the linearized integral equation with forcing \(e^{tA_c}h\) and \(DF(x_\xi)\) in the integrals. Its solution has weight-\(b\) norm at most \(2M\|h\|\). Subtract it from the path increment. The Taylor remainder is bounded pointwise by a constant times \(\|h\|^2e^{2b|t|}\) because the cutoff second derivative is bounded.
+
+Contraction in weight \(2b\) therefore bounds the remaining path norm by \(C\|h\|^2\). Subtracting two linearized equations gives the same estimate with \(\|h\|^2\) replaced by \(\|h\|\|\xi-\xi'\|\) by the Lipschitz bound on \(DF\). Evaluation at zero proves continuous differentiability, and \(DF(0)=0\) gives exactly the center inclusion as derivative.
 \end{proof}
 
 Center manifolds are generally not unique, though their finite Taylor jets

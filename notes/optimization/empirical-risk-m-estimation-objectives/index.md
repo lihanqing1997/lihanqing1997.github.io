@@ -63,7 +63,7 @@ If
 then \(\widehat\theta_n\xrightarrow{P}\theta_0\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Fix \(\delta>0\) and let
 the displayed separation be \(\eta_\delta>0\). On the event
 \[
@@ -102,7 +102,7 @@ satisfies
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-deterministic-localization}
 At the estimator the two bounds give \(c\|\widehat\theta-\theta_0\|^\alpha\le\delta\). Divide by positive \(c\) and use monotonicity of the positive \(\alpha\)th root. The neighborhood requirement matters since the first inequality is only local.
 \end{proof}
 
@@ -127,7 +127,7 @@ If
 covariance is \(V^{-1}\Sigma V^{-\top}\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The mean-value expansion is
 \[
 \nabla M_n(\widehat\theta_n)

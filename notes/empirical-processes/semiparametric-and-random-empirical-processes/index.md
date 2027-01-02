@@ -59,7 +59,7 @@ Then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 A Donsker process is asymptotically equicontinuous in its canonical semimetric, which is bounded by \(L_2(P)\)-distance. Apply the random-index lemma to
 \(\varphi_{\hat\eta}\) and \(\varphi_{\eta_0}\). \(\square\)
 \end{proof}
@@ -94,7 +94,7 @@ If \(\Psi\) is twice differentiable in \(\eta\), orthogonality and a bounded sec
 With several nuisance components, the remainder is often a product of their errors rather than the square of one norm.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Taylor's formula along the segment
 \(\eta_t=\eta_0+t(\hat\eta-\eta_0)\) gives
 \[
@@ -130,7 +130,7 @@ then
 \]
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Conditional on the training sample, the summands are i.i.d. and centered. Their conditional variance is at most
 \[
 P(\varphi_{\hat\eta}-\varphi_{\eta_0})^2=o_p(1).
@@ -206,7 +206,7 @@ A^{-1}P(\psi_0\psi_0^\top)A^{-\top}.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-a-general-orthogonal-score-theorem}
 Let \(I_k\) be a validation fold of size \(n_k\) and \(D_k\) the difference between fitted and true scores at \(\theta_0\) on that fold. Conditionally on its training data the scaled centered sum \(n_k^{-1/2}\sum_{i\in I_k}(D_k(W_i)-PD_k)\) has second moment at most \(P\|D_k\|^2=o_p(1)\). Bound the conditional exceedance probability by the smaller of one and this moment divided by the squared tolerance. Taking expectations gives convergence to zero. Multiplying by \(\sqrt{n_k/n}\) and summing finitely many terms preserves this order even though training samples overlap. The drift sum \(\sum_k(n_k/n)\sqrt n PD_k\) also vanishes by assumption 5.
 
 The equation and linearization now give \(0=\mathbb G_n\psi_0+A\sqrt n(\hat\theta-\theta_0)+o_p(1)\). Multiply by \(-A^{-1}\) and rearrange. The i.i.d. multivariate CLT applies to the centered square-integrable true scores. Transforming their limiting covariance on both sides by the inverse gives the displayed matrix.

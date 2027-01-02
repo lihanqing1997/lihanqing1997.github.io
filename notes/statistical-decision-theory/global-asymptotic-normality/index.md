@@ -91,7 +91,7 @@ I(\theta)^{-1}\frac{S_n(\theta)}{\sqrt n}
 uniformly on \(K\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Write
 \(J_n(\tilde\theta_n)^{-1}=n^{-1}I(\theta)^{-1}+o_p(n^{-1})\) uniformly. The score expansion gives
 \[
@@ -123,7 +123,7 @@ Assume conditional simulation error given the pilot is at most \(\varepsilon_n\)
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-patching-local-procedures}
 Condition on the pilot. On a good selection the conditional risk difference is at most the variation error because the loss lies between zero and one. On a bad selection use the range length one. Averaging gives at most \(\varepsilon_n+\eta_n\). An independent pilot permits use of a fixed-chart bound on fresh data. If data are reused, a marginal bound for each fixed chart need not apply after conditioning on selection.
 \end{proof}
 

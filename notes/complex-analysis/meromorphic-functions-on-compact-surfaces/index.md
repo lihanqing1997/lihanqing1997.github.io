@@ -25,7 +25,7 @@ A compact Riemann surface is a compact connected one-dimensional complex manifol
 A meromorphic function on a compact Riemann surface is the same as a holomorphic map to \(\widehat{\mathbb C}\) that is not identically \(\infty\). Poles are points mapped to \(\infty\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-meromorphic-functions-are-maps-to-the-sphere}
 In a local coordinate \(z\) near a pole, \(f=z^{-m}u\) with \(u(0)\ne0\). The target chart at infinity gives \(1/f=z^m/u\), holomorphic across zero. At a finite value the usual target chart already works. Conversely, at a point mapped to infinity the local representative \(1/f\) is holomorphic and vanishes. It cannot vanish identically on a neighborhood since identity and connectedness would give the excluded constant map. Its zero thus has finite order, and taking the reciprocal produces exactly a pole of that order.
 \end{proof}
 
@@ -35,7 +35,7 @@ In a local coordinate \(z\) near a pole, \(f=z^{-m}u\) with \(u(0)\ne0\). The ta
 Every complex-valued holomorphic function on a compact Riemann surface is constant. Its absolute value attains a maximum, so the maximum principle forces constancy.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-no-nonconstant-holomorphic-functions}
 Continuity gives a point maximizing \(|f|\) on the compact surface. In any connected coordinate disc about this point, the ordinary maximum principle makes \(f\) constant. More generally every maximizer has such a disc. The maximizer set is nonempty, open and closed, so it is the entire connected surface. Hence \(f\) is locally constant on every chart and connectedness makes the value global.
 \end{proof}
 
@@ -51,7 +51,7 @@ The divisor of a nonzero meromorphic function records zeros with positive multip
 The sum of residues of a meromorphic one-form on a compact Riemann surface is zero. There is no boundary; local residue contributions must cancel globally.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-residue-theorem-on-compact-surfaces}
 The poles are isolated and form a closed set on the compact surface, hence are finite. Remove disjoint small open coordinate discs about them. On the remaining oriented compact surface with boundary a local expression \(\omega=h(z)\,\mathrm dz\) has \(\mathrm d\omega=h'(z)\,\mathrm dz\wedge\mathrm dz=0\) since \(h\) is holomorphic. Stokes applied to the real and imaginary parts gives zero total boundary integral. Each boundary circle is oriented clockwise relative to its removed disc and therefore contributes \(-2\pi i\) times the local residue by Laurent expansion. Dividing the sum by \(-2\pi i\) proves the assertion.
 \end{proof}
 
@@ -81,7 +81,7 @@ nonconstant meromorphic \(f:X\to\widehat{\mathbb C}\) is surjective and has
 finite fibers.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 \(|f|\) attains a maximum on
 compact \(X\), so the maximum principle makes a complex-valued holomorphic
 function constant. A nonconstant map to the sphere is open, while its compact
@@ -107,7 +107,7 @@ Thus a meromorphic function has equally many zeros and poles, counted with
 multiplicity.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The logarithmic differential
 \(\mathrm{d}f/f\) is meromorphic with residue
 \(\operatorname{ord}_p(f)\) at \(p\). The sum of residues of a meromorphic
@@ -124,7 +124,7 @@ one-form \(\omega\) on compact \(X\),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Remove disjoint coordinate discs
 around the poles and triangulate the remaining compact surface. Integrals over
 internal edges cancel pairwise. Cauchy's theorem makes the total boundary

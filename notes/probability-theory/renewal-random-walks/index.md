@@ -42,7 +42,7 @@ Hence \(S_n\to+\infty\) when \(m>0\) and
 \end{proposition}
 
 \begin{proof}
-This is the strong law of large numbers. If \(m>0\), eventually \(S_n\ge mn/2\), and similarly for negative drift.
+The increments are independent, identically distributed and integrable, so their sample averages \(S_n/n\) converge almost surely to \(m\) by the strong law. On this event, eventually \(|S_n/n-m|<|m|/2\). For positive \(m\) this implies \(S_n>nm/2\to+\infty\). For negative \(m\) it gives \(S_n<nm/2\to-\infty\). In either case the walk eventually stays outside every fixed bounded interval.
 \end{proof}
 
 \begin{theorem}[simple symmetric walk]\label{theorem-simple-symmetric-walk}

@@ -26,8 +26,10 @@ M\cong R^r\oplus R/(d_1)\oplus\cdots\oplus R/(d_t),
 where \(d_i\ne0\), \(d_i\) is not a unit, and \(d_1\mid d_2\mid\cdots\mid d_t\). The integer \(r\) and the ideals \((d_i)\) are uniquely determined.
 \end{theorem}
 
-\begin{proof}
-Choose generators to get \(R^m\to M\) onto. A PID is Noetherian, so the kernel is finitely generated and is the image of a finite matrix. The Smith reduction proved below changes bases but preserves its cokernel. Each nonzero diagonal entry contributes \(R/(d_i)\), a unit gives zero and unused rows give free summands. For uniqueness tensor with the fraction field to recover the free rank. For each prime \(p\) take the intrinsic torsion submodule \(T\) and its \(p\)-primary part \(T_p\). The dimension of \(p^{k-1}T_p/p^kT_p\) over \(R/(p)\) counts the exponents of \(p\) at least \(k\), by splitting each cyclic quotient using the Chinese remainder theorem. Recover the ordered exponents for every prime this way. The largest number of positive exponents for one prime gives the number of nonunit factors because a prime dividing the first divides them all. Pad the other lists with initial zeros and multiply prime powers at each position. This determines the ideals uniquely.
+\begin{proof}\label{proof-of-theorem-finitely-generated-modules-over-a-pid}
+Choose generators to get \(R^m\to M\) onto. A PID is Noetherian, so the kernel is finitely generated and is the image of a finite matrix. The Smith reduction proved below changes bases but preserves its cokernel. Each nonzero diagonal entry contributes \(R/(d_i)\), a unit gives zero and unused rows give free summands. For uniqueness tensor with the fraction field to recover the free rank. For each prime \(p\) take the intrinsic torsion submodule \(T\) and its \(p\)-primary part \(T_p\).
+
+The dimension of \(p^{k-1}T_p/p^kT_p\) over \(R/(p)\) counts the exponents of \(p\) at least \(k\), by splitting each cyclic quotient using the Chinese remainder theorem. Recover the ordered exponents for every prime this way. The largest number of positive exponents for one prime gives the number of nonunit factors because a prime dividing the first divides them all. Pad the other lists with initial zeros and multiply prime powers at each position. This determines the ideals uniquely.
 \end{proof}
 
 \begin{definition}\label{definition-finitely-generated-modules-over-a-pid}
@@ -46,7 +48,7 @@ If \(A\) is a matrix over a PID, then elementary row and column operations trans
 This is the Smith normal form.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The Smith form algorithm repeatedly chooses a nonzero entry of minimal divisibility, uses row and column operations to make it divide all entries in its row and column, clears those entries, and then continues on the remaining submatrix. The PID hypothesis is what makes the gcd and divisibility steps possible. The diagonal form gives generators with relations \(d_ie_i=0\).
 \end{proof}
 
@@ -64,7 +66,7 @@ Every finitely generated abelian group is isomorphic to
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-finitely-generated-abelian-groups}
 A finitely generated abelian group is a finitely generated module over the PID \(\mathbb Z\) with integer action by repeated addition. Apply the structure theorem and take positive associates of the nonunit factors. The resulting ideals and the free rank are unique, so these positive generators are unique.
 \end{proof}
 
@@ -83,7 +85,7 @@ Combining coprime factors recovers invariant factors.
 The torsion part can also be decomposed as a direct sum of \(R/(p_i^{a_i})\), where the \(p_i\) are prime elements. These cyclic prime-power summands are the elementary divisors.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-elementary-divisors}
 Factor each invariant factor into prime powers. Distinct prime powers in one factor are pairwise comaximal by Bézout. The map to their residue classes has kernel the product ideal and is surjective by the Chinese remainder theorem. Thus each cyclic summand splits into the displayed prime-power components and the finite direct sum gives the decomposition.
 \end{proof}
 
@@ -101,7 +103,7 @@ If \(T:V\to V\) is a linear operator over \(F\), then \(V\) becomes an \(F[x]\)-
 Rational canonical form and Jordan form are module decompositions in disguise. The invariant factors correspond to companion blocks; over an algebraically closed field, elementary divisors correspond to Jordan blocks.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-linear-operators-as-modules-over-f-x}
 Give \(V\) its \(F[t]\)-action via \(tv=Tv\). Cayley–Hamilton kills the whole module, so it is torsion. In \(F[t]/(d)\) the basis of powers below \(\deg d\) makes multiplication by \(t\) the companion matrix by reduction of the highest power. If \(d\) is split, decompose into powers of distinct linear factors. In \(F[t]/((t-\lambda)^r)\) the reversed powers of \(t-\lambda\) make multiplication by \(t\) a Jordan block.
 \end{proof}
 
@@ -129,7 +131,7 @@ PAQ=\operatorname{diag}(d_1,\ldots,d_r,0,\ldots,0),
 The nonzero \(d_i\) are unique up to units.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 If all entries vanish stop. Move a nonzero entry \(a\) to the first position. For an entry \(b\) below it write \(d=ua+vb\) for a generator \(d\) of \((a,b)\). Apply the two-row matrix with rows \((u,v)\) and \((-b/d,a/d)\). It has determinant one and takes \((a,b)^\top\) to \((d,0)^\top\). Use the transpose operation on columns as needed. When \(a\) already divides the entry use subtraction of a multiple to clear it without changing the pivot. Each genuine replacement strictly enlarges the pivot ideal. Ascending chains of ideals stabilize in a PID because their union is principal and its generator lies in a finite stage.
 
 Once the pivot row and column are clear, if an entry of the remaining block is not divisible by the pivot, add its row to the first row. The offending entry is now available for another strict enlargement. Hence eventually the pivot divides the entire remaining block. Repeat in that block. Its entries remain multiples of the first pivot under all these operations, giving the divisibility chain inductively.

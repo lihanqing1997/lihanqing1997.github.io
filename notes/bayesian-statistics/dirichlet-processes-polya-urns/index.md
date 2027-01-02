@@ -31,7 +31,7 @@ A random probability measure \(P\) has distribution \(\operatorname{DP}(\alpha G
 \(\mathbb E P(A)=G_0(A)\) and \(\operatorname{Var}(P(A))=G_0(A)(1-G_0(A))/(\alpha+1)\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Use the mean and variance formulas for a beta random variable, since \(P(A)\sim\operatorname{Beta}(\alpha G_0(A),\alpha(1-G_0(A)))\).
 \end{proof}
 
@@ -46,7 +46,7 @@ P\mid X_{1:n}\sim\operatorname{DP}\left(\alpha G_0+\sum_{i=1}^n\delta_{X_i}\righ
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For any finite partition, the likelihood contributes multinomial counts to the cell probabilities. Dirichlet-multinomial conjugacy updates each partition parameter by its count. Since this holds for all finite partitions, the posterior process is the displayed Dirichlet process.
 \end{proof}
 
@@ -62,7 +62,7 @@ X_{n+1}\mid X_{1:n}\sim
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The predictive probability of \(A\) is \(\mathbb E\{P(A)\mid X_{1:n}\}\). Apply the posterior mean formula for the updated Dirichlet process.
 \end{proof}
 
@@ -107,7 +107,7 @@ E\{P(A)\}=G_0(A),
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Refine \(A,B\) to the partition
 \[
 A\cap B,\quad A\setminus B,\quad
@@ -135,7 +135,7 @@ P\mid X_{1:n}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 For any finite partition, observed cell counts have a multinomial likelihood. Dirichlet-multinomial conjugacy adds each count to the corresponding Dirichlet parameter. Since this holds consistently for every partition, the posterior random measure is the stated Dirichlet process.
 \end{proof}
 
@@ -149,7 +149,7 @@ E(P\mid X_{1:n})
 Thus \(\alpha\) acts as a prior precision relative to the empirical measure.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-conjugate-posterior-process}
 For a measurable set \(A\) the two cells \(A,A^c\) have posterior beta parameters \(\alpha G_0(A)+n\mathbb P_n(A)\) and its complement to \(\alpha+n\). Divide the first by the total to obtain the mean, with zero-mass cells deterministic. Equality on every \(A\) proves the measure identity.
 \end{proof}
 
@@ -165,7 +165,7 @@ X_{n+1}\mid X_{1:n}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 \[
 P(X_{n+1}\in A\mid X_{1:n})
 =E\{P(A)\mid X_{1:n}\}.
@@ -194,7 +194,7 @@ E(K_n)
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 Let \(I_i\) indicate that observation \(i\) starts a new cluster. The predictive rule gives
 \[
 P(I_i=1)=\frac{\alpha}{\alpha+i-1}.
@@ -224,10 +224,12 @@ P=\sum_{h=1}^\infty w_h\delta_{\theta_h}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-8}
 The residual stick after \(m\) breaks decreases to zero almost surely because its expectation is \((\alpha/(1+\alpha))^m\). For a fixed partition with base masses \(p_j\), the vector of masses consequently satisfies \(X\overset d=Ve_J+(1-V)X'\), where \(P(J=j)=p_j\), \(X'\) is an independent copy, and the break and index are independent. This recursion determines a unique law: coupling any two starting vectors through the same \(m\) breaks bounds their expected \(\ell^1\) distance by twice the expected residual.
 
-To verify the Dirichlet fixed point, drop zero cells and normalize independent gamma variables of shapes \(\alpha p_j\) with common unit rate. Their sum is independent of the proportions by the gamma change of variables. Add an independent unit-rate exponential to cell \(J\). Its fraction of the new total is \(\mathrm{Beta}(1,\alpha)\), independent of the old proportions. Given \(J=j\), the new proportions thus have Dirichlet law with parameter \(\alpha p+e_j\). Its density relative to the original is \(x_j/p_j\) by the gamma recurrence. Mixing with weights \(p_j\) gives density ratio \(\sum_j x_j=1\). For one nonempty cell the vector is constant. This proves the recursion and hence the process law on every partition.
+To verify the Dirichlet fixed point, drop zero cells and normalize independent gamma variables of shapes \(\alpha p_j\) with common unit rate. Their sum is independent of the proportions by the gamma change of variables. Add an independent unit-rate exponential to cell \(J\). Its fraction of the new total is \(\mathrm{Beta}(1,\alpha)\), independent of the old proportions.
+
+Given \(J=j\), the new proportions thus have Dirichlet law with parameter \(\alpha p+e_j\). Its density relative to the original is \(x_j/p_j\) by the gamma recurrence. Mixing with weights \(p_j\) gives density ratio \(\sum_j x_j=1\). For one nonempty cell the vector is constant. This proves the recursion and hence the process law on every partition.
 \end{proof}
 
 ### Dirichlet process mixtures

@@ -89,13 +89,13 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 - [proof L29](../../notes/abstract-algebra/sylow-theory/index.md#L29)
 - [theorem L35](../../notes/abstract-algebra/sylow-theory/index.md#L35)
 - [proof L44](../../notes/abstract-algebra/sylow-theory/index.md#L44)
-- [proposition L54](../../notes/abstract-algebra/sylow-theory/index.md#L54)
-- [proof L58](../../notes/abstract-algebra/sylow-theory/index.md#L58)
-- [theorem L68](../../notes/abstract-algebra/sylow-theory/index.md#L68)
-- [proof L72](../../notes/abstract-algebra/sylow-theory/index.md#L72) — shortcut (“trivial”)
-- [proposition L82](../../notes/abstract-algebra/sylow-theory/index.md#L82)
-- [proof L86](../../notes/abstract-algebra/sylow-theory/index.md#L86)
-- [solution L116](../../notes/abstract-algebra/sylow-theory/index.md#L116) — compact
+- [proposition L56](../../notes/abstract-algebra/sylow-theory/index.md#L56)
+- [proof L60](../../notes/abstract-algebra/sylow-theory/index.md#L60)
+- [theorem L70](../../notes/abstract-algebra/sylow-theory/index.md#L70)
+- [proof L74](../../notes/abstract-algebra/sylow-theory/index.md#L74) — shortcut (“trivial”)
+- [proposition L84](../../notes/abstract-algebra/sylow-theory/index.md#L84)
+- [proof L88](../../notes/abstract-algebra/sylow-theory/index.md#L88)
+- [solution L118](../../notes/abstract-algebra/sylow-theory/index.md#L118) — compact
 
 ## [rings-ideals-and-quotient-rings](../../notes/abstract-algebra/rings-ideals-and-quotient-rings/index.md) · chapter
 
@@ -141,7 +141,7 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 - [proof L71](../../notes/abstract-algebra/euclidean-domains-pids-and-ufds/index.md#L71)
 - [theorem L77](../../notes/abstract-algebra/euclidean-domains-pids-and-ufds/index.md#L77)
 - [proof L85](../../notes/abstract-algebra/euclidean-domains-pids-and-ufds/index.md#L85)
-- [solution L123](../../notes/abstract-algebra/euclidean-domains-pids-and-ufds/index.md#L123) — compact
+- [solution L125](../../notes/abstract-algebra/euclidean-domains-pids-and-ufds/index.md#L125) — compact
 
 ## [modules-and-exact-sequences](../../notes/abstract-algebra/modules-and-exact-sequences/index.md) · chapter
 
@@ -165,17 +165,17 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L21](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L21)
 - [proof L29](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L29)
-- [theorem L39](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L39)
-- [proof L49](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L49)
-- [corollary L59](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L59)
-- [proof L67](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L67)
-- [theorem L82](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L82)
-- [proof L86](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L86)
-- [corollary L100](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L100)
-- [proof L104](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L104)
-- [theorem L122](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L122)
-- [proof L132](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L132)
-- [solution L179](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L179) — compact
+- [theorem L41](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L41)
+- [proof L51](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L51)
+- [corollary L61](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L61)
+- [proof L69](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L69)
+- [theorem L84](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L84)
+- [proof L88](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L88)
+- [corollary L102](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L102)
+- [proof L106](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L106)
+- [theorem L124](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L124)
+- [proof L134](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L134)
+- [solution L181](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md#L181) — compact
 
 ## [field-extensions](../../notes/abstract-algebra/field-extensions/index.md) · chapter
 
@@ -227,7 +227,7 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L108](../../notes/abstract-algebra/separable-extensions/index.md#L108)
 - [theorem L127](../../notes/abstract-algebra/separable-extensions/index.md#L127)
 - [proof L136](../../notes/abstract-algebra/separable-extensions/index.md#L136)
-- [solution L161](../../notes/abstract-algebra/separable-extensions/index.md#L161) — compact
+- [solution L163](../../notes/abstract-algebra/separable-extensions/index.md#L163) — compact
 
 ## [galois-groups-and-the-fundamental-theorem](../../notes/abstract-algebra/galois-groups-and-the-fundamental-theorem/index.md) · chapter
 
@@ -245,9 +245,9 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L108](../../notes/abstract-algebra/galois-groups-and-the-fundamental-theorem/index.md#L108)
 - [theorem L117](../../notes/abstract-algebra/galois-groups-and-the-fundamental-theorem/index.md#L117)
 - [proof L125](../../notes/abstract-algebra/galois-groups-and-the-fundamental-theorem/index.md#L125)
-- [theorem L133](../../notes/abstract-algebra/galois-groups-and-the-fundamental-theorem/index.md#L133)
-- [proof L149](../../notes/abstract-algebra/galois-groups-and-the-fundamental-theorem/index.md#L149)
-- [solution L176](../../notes/abstract-algebra/galois-groups-and-the-fundamental-theorem/index.md#L176)
+- [theorem L135](../../notes/abstract-algebra/galois-groups-and-the-fundamental-theorem/index.md#L135)
+- [proof L151](../../notes/abstract-algebra/galois-groups-and-the-fundamental-theorem/index.md#L151)
+- [solution L178](../../notes/abstract-algebra/galois-groups-and-the-fundamental-theorem/index.md#L178)
 
 ## [finite-fields](../../notes/abstract-algebra/finite-fields/index.md) · chapter
 
@@ -285,15 +285,15 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L54](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L54) — compact
 - [theorem L58](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L58)
 - [proof L62](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L62)
-- [theorem L68](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L68)
-- [proof L72](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L72)
-- [theorem L86](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L86)
-- [proof L90](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L90)
-- [proposition L110](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L110)
-- [proof L120](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L120)
-- [theorem L131](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L131)
-- [proof L138](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L138) — shortcut (“trivial”)
-- [solution L167](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L167) — compact, shortcut (“trivial”)
+- [theorem L70](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L70)
+- [proof L74](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L74)
+- [theorem L88](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L88)
+- [proof L92](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L92)
+- [proposition L116](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L116)
+- [proof L126](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L126)
+- [theorem L137](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L137)
+- [proof L144](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L144) — shortcut (“trivial”)
+- [solution L173](../../notes/abstract-algebra/solvable-groups-and-radicals/index.md#L173) — compact, shortcut (“trivial”)
 
 ## [group-representations](../../notes/abstract-algebra/group-representations/index.md) · chapter
 
@@ -323,15 +323,15 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L33](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L33) — compact
 - [theorem L46](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L46)
 - [proof L50](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L50)
-- [proposition L56](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L56)
-- [proof L65](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L65)
-- [theorem L75](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L75)
-- [proof L79](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L79)
-- [proposition L89](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L89)
-- [proof L98](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L98)
-- [theorem L121](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L121)
-- [proof L132](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L132)
-- [solution L193](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L193) — compact
+- [proposition L58](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L58)
+- [proof L67](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L67)
+- [theorem L77](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L77)
+- [proof L81](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L81)
+- [proposition L91](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L91)
+- [proof L100](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L100)
+- [theorem L123](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L123)
+- [proof L134](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L134)
+- [solution L195](../../notes/abstract-algebra/characters-and-orthogonality/index.md#L195) — compact
 
 ## [categories-functors-and-universal-properties](../../notes/abstract-algebra/categories-functors-and-universal-properties/index.md) · chapter
 
@@ -357,6 +357,6 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L34](../../notes/abstract-algebra/noetherian-and-artinian-conditions/index.md#L34)
 - [theorem L50](../../notes/abstract-algebra/noetherian-and-artinian-conditions/index.md#L50)
 - [proof L55](../../notes/abstract-algebra/noetherian-and-artinian-conditions/index.md#L55)
-- [theorem L65](../../notes/abstract-algebra/noetherian-and-artinian-conditions/index.md#L65)
-- [proof L69](../../notes/abstract-algebra/noetherian-and-artinian-conditions/index.md#L69)
-- [solution L113](../../notes/abstract-algebra/noetherian-and-artinian-conditions/index.md#L113) — compact
+- [theorem L67](../../notes/abstract-algebra/noetherian-and-artinian-conditions/index.md#L67)
+- [proof L71](../../notes/abstract-algebra/noetherian-and-artinian-conditions/index.md#L71)
+- [solution L115](../../notes/abstract-algebra/noetherian-and-artinian-conditions/index.md#L115) — compact

@@ -137,7 +137,7 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 - [proof L89](../../notes/statistical-decision-theory/blackwell-comparison-and-transitions/index.md#L89) — scope
 - [corollary L127](../../notes/statistical-decision-theory/blackwell-comparison-and-transitions/index.md#L127)
 - [proof L137](../../notes/statistical-decision-theory/blackwell-comparison-and-transitions/index.md#L137)
-- [solution L167](../../notes/statistical-decision-theory/blackwell-comparison-and-transitions/index.md#L167) — compact
+- [solution L169](../../notes/statistical-decision-theory/blackwell-comparison-and-transitions/index.md#L169) — compact
 
 ## [deficiency-and-distance](../../notes/statistical-decision-theory/deficiency-and-distance/index.md) · chapter
 
@@ -206,7 +206,7 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 - [proof L117](../../notes/statistical-decision-theory/weak-convergence-of-experiments/index.md#L117)
 - [proposition L127](../../notes/statistical-decision-theory/weak-convergence-of-experiments/index.md#L127)
 - [proof L135](../../notes/statistical-decision-theory/weak-convergence-of-experiments/index.md#L135)
-- [solution L184](../../notes/statistical-decision-theory/weak-convergence-of-experiments/index.md#L184) — compact
+- [solution L186](../../notes/statistical-decision-theory/weak-convergence-of-experiments/index.md#L186) — compact
 
 ## [le-cam-lemmas](../../notes/statistical-decision-theory/le-cam-lemmas/index.md) · chapter
 
@@ -250,13 +250,13 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L69](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L69)
 - [theorem L80](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L80)
 - [proof L100](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L100)
-- [theorem L106](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L106)
-- [proof L119](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L119)
-- [corollary L131](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L131)
-- [proof L139](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L139)
-- [proposition L147](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L147)
-- [proof L155](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L155)
-- [solution L197](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L197) — compact
+- [theorem L108](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L108)
+- [proof L121](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L121)
+- [corollary L133](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L133)
+- [proof L141](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L141)
+- [proposition L149](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L149)
+- [proof L157](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L157)
+- [solution L199](../../notes/statistical-decision-theory/local-asymptotic-normality/index.md#L199) — compact
 
 ## [local-asymptotic-minimax-theory](../../notes/statistical-decision-theory/local-asymptotic-minimax-theory/index.md) · chapter
 
@@ -282,13 +282,13 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L39](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L39)
 - [proof L51](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L51)
-- [corollary L59](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L59)
-- [proof L70](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L70)
-- [corollary L74](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L74)
-- [proof L84](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L84) — compact
-- [proposition L96](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L96)
-- [proof L111](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L111)
-- [solution L181](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L181) — compact
+- [corollary L61](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L61)
+- [proof L72](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L72)
+- [corollary L76](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L76)
+- [proof L86](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L86) — compact
+- [proposition L98](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L98)
+- [proof L113](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L113)
+- [solution L183](../../notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/index.md#L183) — compact
 
 ## [shrinkage-and-invariance](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md) · chapter
 
@@ -300,13 +300,13 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L44](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L44)
 - [theorem L74](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L74)
 - [proof L78](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L78)
-- [lemma L91](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L91)
-- [proof L101](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L101)
-- [corollary L111](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L111)
-- [proof L125](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L125)
-- [theorem L131](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L131)
-- [proof L148](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L148)
-- [solution L195](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L195)
+- [lemma L93](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L93)
+- [proof L103](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L103)
+- [corollary L113](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L113)
+- [proof L127](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L127)
+- [theorem L133](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L133)
+- [proof L150](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L150)
+- [solution L197](../../notes/statistical-decision-theory/shrinkage-and-invariance/index.md#L197)
 
 ## [poisson-and-infinitely-divisible-experiments](../../notes/statistical-decision-theory/poisson-and-infinitely-divisible-experiments/index.md) · chapter
 
@@ -380,13 +380,13 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L33](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L33)
 - [theorem L63](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L63)
 - [proof L94](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L94)
-- [corollary L102](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L102)
-- [proof L113](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L113)
-- [corollary L121](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L121)
-- [proof L137](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L137)
-- [proposition L145](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L145)
-- [proof L161](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L161) — exchange (“passes to the limit”)
-- [solution L189](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L189) — compact
+- [corollary L104](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L104)
+- [proof L115](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L115)
+- [corollary L125](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L125)
+- [proof L141](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L141)
+- [proposition L149](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L149)
+- [proof L165](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L165) — exchange (“passes to the limit”)
+- [solution L193](../../notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/index.md#L193) — compact
 
 ## [sequential-experiments](../../notes/statistical-decision-theory/sequential-experiments/index.md) · chapter
 
@@ -498,7 +498,7 @@ Main sections 10 · Labeled worked examples 1 · Exercises 1.
 - [proof L49](../../notes/statistical-decision-theory/maximum-likelihood-and-pathologies/index.md#L49)
 - [theorem L142](../../notes/statistical-decision-theory/maximum-likelihood-and-pathologies/index.md#L142)
 - [proof L157](../../notes/statistical-decision-theory/maximum-likelihood-and-pathologies/index.md#L157)
-- [solution L183](../../notes/statistical-decision-theory/maximum-likelihood-and-pathologies/index.md#L183)
+- [solution L185](../../notes/statistical-decision-theory/maximum-likelihood-and-pathologies/index.md#L185)
 
 ## [random-sample-sizes-and-stopping-rules](../../notes/statistical-decision-theory/random-sample-sizes-and-stopping-rules/index.md) · chapter
 
@@ -526,6 +526,6 @@ Main sections 11 · Labeled worked examples 1 · Exercises 1.
 - [proof L50](../../notes/statistical-decision-theory/synthesis-experiments-to-procedures/index.md#L50)
 - [theorem L58](../../notes/statistical-decision-theory/synthesis-experiments-to-procedures/index.md#L58)
 - [proof L69](../../notes/statistical-decision-theory/synthesis-experiments-to-procedures/index.md#L69)
-- [proposition L94](../../notes/statistical-decision-theory/synthesis-experiments-to-procedures/index.md#L94)
-- [proof L108](../../notes/statistical-decision-theory/synthesis-experiments-to-procedures/index.md#L108)
-- [solution L162](../../notes/statistical-decision-theory/synthesis-experiments-to-procedures/index.md#L162)
+- [proposition L96](../../notes/statistical-decision-theory/synthesis-experiments-to-procedures/index.md#L96)
+- [proof L110](../../notes/statistical-decision-theory/synthesis-experiments-to-procedures/index.md#L110)
+- [solution L164](../../notes/statistical-decision-theory/synthesis-experiments-to-procedures/index.md#L164)

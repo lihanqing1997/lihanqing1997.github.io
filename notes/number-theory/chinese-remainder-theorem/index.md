@@ -30,7 +30,7 @@ If \(\gcd(m,n)=1\), the map
 is a ring isomorphism.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Choose \(r,s\in\mathbb Z\) with
 \(rm+sn=1\). For prescribed residues \(a\bmod m\), \(b\bmod n\), set
 \[
@@ -52,7 +52,7 @@ x\equiv a_i\pmod{n_i},\qquad1\le i\le r,
 has a unique solution modulo \(N=n_1\cdots n_r\).
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-several-moduli-and-explicit-idempotents}
 For positive pairwise coprime moduli, \(N_i=N/n_i\) is coprime to \(n_i\). By Bézout choose \(u_iN_i\equiv1\) modulo \(n_i\). The term \(a_iu_iN_i\) has the desired \(i\)th residue and vanishes at every other modulus. Add the terms for existence. Any difference of solutions is divisible by each modulus and hence their product by pairwise coprimality.
 \end{proof}
 
@@ -95,7 +95,7 @@ When solvable, the solution is unique modulo
 \(\operatorname{lcm}(m,n)\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Subtracting the congruences
 makes the compatibility condition necessary. If it holds, write
 \(d=\gcd(m,n)\), \(b-a=dc\), and solve

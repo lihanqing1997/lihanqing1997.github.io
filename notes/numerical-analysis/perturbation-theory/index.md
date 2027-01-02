@@ -22,7 +22,7 @@ Perturbation theory turns sensitivity into inequalities. It is the language behi
 If \(\Phi\) is differentiable at \(x\), then \(\Phi(x+\Delta x)-\Phi(x)=D\Phi(x)\Delta x+o(\|\Delta x\|)\). The derivative is therefore the first-order amplifier of data error.
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-of-lemma-first-order-perturbation-expansion}
 Fréchet differentiability means that a bounded linear map \(D\) exists with \(\|\Phi(x+h)-\Phi(x)-Dh\|/\|h\|\to0\). Multiplying this ratio by \(\|h\|\) gives the asserted remainder. Taking increments along unit directions and then the supremum gives the operator norm of \(D\) as the worst first-order absolute sensitivity.
 \end{proof}
 
@@ -32,7 +32,7 @@ Fréchet differentiability means that a bounded linear map \(D\) exists with \(\
 For \(Ax=b\), perturbations satisfy approximately \(A\Delta x=\Delta b-\Delta A\,x\). Hence \(\|\Delta x\|/\|x\|\) is controlled by \(\kappa(A)(\|\Delta A\|/\|A\|+\|\Delta b\|/\|b\|)\), when the perturbations are small.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-linear-systems}
 Subtract \(Ax=b\) from \((A+\Delta A)(x+\Delta x)=b+\Delta b\). For invertible \(A\) the exact equation is \((I+A^{-1}\Delta A)\Delta x=A^{-1}(\Delta b-\Delta A\,x)\). If \(\|A^{-1}\|\|\Delta A\|<1\) the Neumann series bounds the inverse by \(1/(1-\|A^{-1}\|\|\Delta A\|)\). Divide by nonzero \(\|x\|\) and use \(\|b\|\le\|A\|\|x\|\). Omitting the denominator's higher-order correction gives the claimed first-order bound.
 \end{proof}
 
@@ -42,7 +42,7 @@ Subtract \(Ax=b\) from \((A+\Delta A)(x+\Delta x)=b+\Delta b\). For invertible \
 If \(\lambda\) is algebraically simple, \(A v=\lambda v\) and \(w^\ast A=\lambda w^\ast\) with \(w^\ast v\ne0\), then a perturbation \(E\) changes the eigenvalue by \(\Delta\lambda=(w^\ast E v)/(w^\ast v)+o(\|E\|)\). Non-normal matrices may therefore have very sensitive eigenvalues.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-simple-eigenvalues}
 Fix the normalization \(w^*v(E)=w^*v\). The linearization in eigenvector and eigenvalue is \((h,a)\mapsto((A-\lambda I)h-av,w^*h)\). A kernel vector has \(a=0\) by multiplication by \(w^*\), then \(h\) is a multiple of \(v\) by simplicity, hence zero by normalization. The square linearization is invertible, so the implicit function theorem gives differentiable local eigenpairs. Multiply the perturbed equation by \(w^*\) and subtract the old one. This yields \(\Delta\lambda\,w^*v=w^*Ev(E)\). Since \(v(E)=v+O(\|E\|)\), division gives the formula.
 \end{proof}
 
@@ -54,7 +54,7 @@ The sensitivity of a least-squares solution depends on both the condition of \(A
 
 <span id="proof-strategy"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Take a full-column-rank design with \(A^\top r=0\), \(r=b-Ax\). Differentiate the normal equation in directions \(E,d\) for the matrix and vector respectively. Its linear terms are \(E^\top r+A^\top(d-Ex-A\Delta x)=0\). Solving gives
 \[
 \Delta x=A^\dagger(d-Ex)+(A^\top A)^{-1}E^\top r
@@ -83,7 +83,7 @@ Let
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Subtraction gives
 \[
 (A+\Delta A)\Delta x=\Delta b-\Delta A x.
@@ -107,7 +107,7 @@ simple eigenvalue branch satisfies
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Differentiate
 \(A(t)x(t)=\lambda(t)x(t)\) at zero and left-multiply by \(y^*\). Terms
 containing \(x'(0)\) cancel because \(y^*A=\lambda y^*\), leaving the formula.
@@ -132,7 +132,7 @@ If
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 If
 \(\mu\notin\sigma(A)\), singularity of
 \(\mu I-A-E\) implies

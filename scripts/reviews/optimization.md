@@ -337,7 +337,7 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proof L73](../../notes/optimization/splitting-methods-admm/index.md#L73)
 - [theorem L87](../../notes/optimization/splitting-methods-admm/index.md#L87)
 - [proof L99](../../notes/optimization/splitting-methods-admm/index.md#L99)
-- [solution L148](../../notes/optimization/splitting-methods-admm/index.md#L148) — compact
+- [solution L150](../../notes/optimization/splitting-methods-admm/index.md#L150) — compact
 
 ## [sparse-optimization-coordinate-proximal-methods](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md) · chapter
 
@@ -377,10 +377,10 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L43](../../notes/optimization/em-mm-algorithms/index.md#L43)
 - [proof L73](../../notes/optimization/em-mm-algorithms/index.md#L73)
 - [theorem L106](../../notes/optimization/em-mm-algorithms/index.md#L106)
-- [proof L116](../../notes/optimization/em-mm-algorithms/index.md#L116) — shortcut (“omitted”)
-- [proposition L131](../../notes/optimization/em-mm-algorithms/index.md#L131)
-- [proof L143](../../notes/optimization/em-mm-algorithms/index.md#L143)
-- [solution L199](../../notes/optimization/em-mm-algorithms/index.md#L199) — compact
+- [proof L115](../../notes/optimization/em-mm-algorithms/index.md#L115) — shortcut (“omitted”)
+- [proposition L130](../../notes/optimization/em-mm-algorithms/index.md#L130)
+- [proof L142](../../notes/optimization/em-mm-algorithms/index.md#L142)
+- [solution L197](../../notes/optimization/em-mm-algorithms/index.md#L197) — compact
 
 ## [empirical-risk-m-estimation-objectives](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md) · chapter
 

@@ -57,7 +57,7 @@ For
 there exists a finitely generated faithful \(\mathbb Z[\alpha]\)-module.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 A monic relation reduces every
 power of \(\alpha\) to the span of
 \(1,\alpha,\ldots,\alpha^{d-1}\). The second condition implies the third.
@@ -78,8 +78,10 @@ If \([K:\mathbb Q]=n\), then
 \((\omega_1,\ldots,\omega_n)\) is an integral basis.
 \end{theorem}
 
-\begin{proof}
-Multiply a rational basis by suitable positive integers to obtain an integral basis of the vector space over \(\mathbb Q\), say \(b_i\). Indeed scaling each algebraic number by a common denominator of its monic rational equation gives a monic integral equation. The trace matrix \((\operatorname{Tr}(b_ib_j))\) has nonzero integer determinant \(D\) by separability and integrality. For any algebraic integer \(x=\sum t_i b_i\) the traces \(\operatorname{Tr}(xb_j)\) are integers. Cramer's rule gives \(Dt_i\in\mathbb Z\). Thus \(\mathcal O_K\) lies between the integer span of the \(b_i\) and its \(1/D\) dilation. A subgroup of a free abelian group of finite rank is free, and containment of the original span forces rank \(n\).
+\begin{proof}\label{proof-of-theorem-integral-bases-and-discriminants}
+Multiply a rational basis by suitable positive integers to obtain an integral basis of the vector space over \(\mathbb Q\), say \(b_i\). Indeed scaling each algebraic number by a common denominator of its monic rational equation gives a monic integral equation. The trace matrix \((\operatorname{Tr}(b_ib_j))\) has nonzero integer determinant \(D\) by separability and integrality.
+
+For any algebraic integer \(x=\sum t_i b_i\) the traces \(\operatorname{Tr}(xb_j)\) are integers. Cramer's rule gives \(Dt_i\in\mathbb Z\). Thus \(\mathcal O_K\) lies between the integer span of the \(b_i\) and its \(1/D\) dilation. A subgroup of a free abelian group of finite rank is free, and containment of the original span forces rank \(n\).
 \end{proof}
 
 \begin{definition}\label{definition-integral-bases-and-discriminants}
@@ -111,7 +113,7 @@ For squarefree \(d\ne0,1\),
 The discriminant is \(d\) in the first case and \(4d\) in the second.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-quadratic-fields}
 For \(x=a+b\sqrt d\) with rational \(a,b\), integrality is equivalent to integral trace \(2a\) and norm \(a^2-db^2\) by its monic quadratic equation. Set \(u=2a\). Then \(d(2b)^2=u^2-4N(x)\) is integral. Squarefreeness forces \(v=2b\) integral by considering the denominator in lowest terms. The condition reduces to \(u^2\equiv dv^2\pmod4\). For \(d\equiv1\) the parities must agree. Otherwise both must be even since the only squares modulo four are zero and one. This gives the two bases. The discriminant of \(1,\omega\) is \((\omega-\overline\omega)^2\), using the nonidentity conjugation, yielding \(d\) and \(4d\) respectively.
 \end{proof}
 

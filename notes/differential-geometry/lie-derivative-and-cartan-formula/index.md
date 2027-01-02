@@ -40,7 +40,7 @@ For a vector field \(Y\), it is
 and \(\mathcal L_X\) is a derivation for tensor products and contractions.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-definition-by-flow}
 Differentiating \(f(\Phi_t p)\) at zero gives \(Xf\). For a vector field differentiate \((D\Phi_t)^{-1}Y(\Phi_t p)\) at zero to get \(DY\,X-DX\,Y=[X,Y]\). A diffeomorphism pulls a tensor product back to the product of pullbacks, so differentiation gives the two Leibniz terms. Pullback also commutes with contraction since the tangent and cotangent transformations are inverse duals. Differentiating that equality proves compatibility.
 \end{proof}
 
@@ -72,7 +72,7 @@ For every differential form,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Both sides are degree-zero
 derivations of the exterior algebra and commute with pullback. It is enough
 to check functions and their differentials, which locally generate forms.
@@ -96,7 +96,7 @@ On forms,
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-commutator-identities}
 Naturality of \(d\) under the flow gives the first identity by differentiation. Pullback of \(\iota_Y\omega\) equals contraction of the pulled-back form by the pulled-back field. Differentiate and subtract the term acting on \(\omega\) to get the second identity. For the last use Cartan's formula \(\mathcal L_Y=d\iota_Y+\iota_Yd\). Commute \(\mathcal L_X\) past \(d\) using the first equality and replace the contraction commutator using the second. The result is \(d\iota_{[X,Y]}+\iota_{[X,Y]}d\).
 \end{proof}
 

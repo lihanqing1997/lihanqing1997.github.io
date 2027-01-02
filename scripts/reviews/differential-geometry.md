@@ -27,7 +27,7 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proof L72](../../notes/differential-geometry/smooth-manifolds-and-charts/index.md#L72) — scope, compact
 - [theorem L98](../../notes/differential-geometry/smooth-manifolds-and-charts/index.md#L98)
 - [proof L108](../../notes/differential-geometry/smooth-manifolds-and-charts/index.md#L108)
-- [solution L133](../../notes/differential-geometry/smooth-manifolds-and-charts/index.md#L133) — compact
+- [solution L135](../../notes/differential-geometry/smooth-manifolds-and-charts/index.md#L135) — compact
 
 ## [tangent-spaces-and-differentials](../../notes/differential-geometry/tangent-spaces-and-differentials/index.md) · chapter
 
@@ -75,12 +75,12 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L31](../../notes/differential-geometry/submanifolds-and-immersions/index.md#L31)
 - [proof L40](../../notes/differential-geometry/submanifolds-and-immersions/index.md#L40)
-- [argument L44](../../notes/differential-geometry/submanifolds-and-immersions/index.md#L44) — prose
-- [theorem L50](../../notes/differential-geometry/submanifolds-and-immersions/index.md#L50)
-- [proof L60](../../notes/differential-geometry/submanifolds-and-immersions/index.md#L60)
-- [proposition L88](../../notes/differential-geometry/submanifolds-and-immersions/index.md#L88)
-- [proof L93](../../notes/differential-geometry/submanifolds-and-immersions/index.md#L93)
-- [solution L126](../../notes/differential-geometry/submanifolds-and-immersions/index.md#L126) — compact
+- [argument L46](../../notes/differential-geometry/submanifolds-and-immersions/index.md#L46) — prose
+- [theorem L52](../../notes/differential-geometry/submanifolds-and-immersions/index.md#L52)
+- [proof L62](../../notes/differential-geometry/submanifolds-and-immersions/index.md#L62)
+- [proposition L90](../../notes/differential-geometry/submanifolds-and-immersions/index.md#L90)
+- [proof L95](../../notes/differential-geometry/submanifolds-and-immersions/index.md#L95)
+- [solution L128](../../notes/differential-geometry/submanifolds-and-immersions/index.md#L128) — compact
 
 ## [differential-forms](../../notes/differential-geometry/differential-forms/index.md) · chapter
 
@@ -132,8 +132,8 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proof L63](../../notes/differential-geometry/de-rham-cohomology/index.md#L63)
 - [theorem L88](../../notes/differential-geometry/de-rham-cohomology/index.md#L88)
 - [proof L96](../../notes/differential-geometry/de-rham-cohomology/index.md#L96)
-- [theorem L113](../../notes/differential-geometry/de-rham-cohomology/index.md#L113) — external
-- [solution L145](../../notes/differential-geometry/de-rham-cohomology/index.md#L145) — compact
+- [theorem L115](../../notes/differential-geometry/de-rham-cohomology/index.md#L115) — external
+- [solution L147](../../notes/differential-geometry/de-rham-cohomology/index.md#L147) — compact
 
 ## [lie-derivative-and-cartan-formula](../../notes/differential-geometry/lie-derivative-and-cartan-formula/index.md) · chapter
 
@@ -187,9 +187,9 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proof L99](../../notes/differential-geometry/geodesics-and-exponential-map/index.md#L99) — exchange (“Differentiate under”)
 - [theorem L109](../../notes/differential-geometry/geodesics-and-exponential-map/index.md#L109)
 - [proof L115](../../notes/differential-geometry/geodesics-and-exponential-map/index.md#L115)
-- [theorem L121](../../notes/differential-geometry/geodesics-and-exponential-map/index.md#L121)
-- [proof L128](../../notes/differential-geometry/geodesics-and-exponential-map/index.md#L128)
-- [solution L161](../../notes/differential-geometry/geodesics-and-exponential-map/index.md#L161) — compact
+- [theorem L123](../../notes/differential-geometry/geodesics-and-exponential-map/index.md#L123)
+- [proof L130](../../notes/differential-geometry/geodesics-and-exponential-map/index.md#L130)
+- [solution L163](../../notes/differential-geometry/geodesics-and-exponential-map/index.md#L163) — compact
 
 ## [curvature-tensors](../../notes/differential-geometry/curvature-tensors/index.md) · chapter
 
@@ -201,9 +201,9 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L41](../../notes/differential-geometry/curvature-tensors/index.md#L41)
 - [theorem L58](../../notes/differential-geometry/curvature-tensors/index.md#L58)
 - [proof L78](../../notes/differential-geometry/curvature-tensors/index.md#L78) — exchange (“interchange”)
-- [theorem L118](../../notes/differential-geometry/curvature-tensors/index.md#L118)
-- [proof L126](../../notes/differential-geometry/curvature-tensors/index.md#L126)
-- [solution L161](../../notes/differential-geometry/curvature-tensors/index.md#L161) — compact
+- [theorem L120](../../notes/differential-geometry/curvature-tensors/index.md#L120)
+- [proof L128](../../notes/differential-geometry/curvature-tensors/index.md#L128)
+- [solution L163](../../notes/differential-geometry/curvature-tensors/index.md#L163) — compact
 
 ## [submanifold-geometry](../../notes/differential-geometry/submanifold-geometry/index.md) · chapter
 
@@ -217,7 +217,7 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proof L94](../../notes/differential-geometry/submanifold-geometry/index.md#L94)
 - [theorem L122](../../notes/differential-geometry/submanifold-geometry/index.md#L122)
 - [proof L132](../../notes/differential-geometry/submanifold-geometry/index.md#L132)
-- [solution L152](../../notes/differential-geometry/submanifold-geometry/index.md#L152) — compact
+- [solution L154](../../notes/differential-geometry/submanifold-geometry/index.md#L154) — compact
 
 ## [lie-groups-and-lie-algebras](../../notes/differential-geometry/lie-groups-and-lie-algebras/index.md) · chapter
 
@@ -232,7 +232,7 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L94](../../notes/differential-geometry/lie-groups-and-lie-algebras/index.md#L94)
 - [theorem L122](../../notes/differential-geometry/lie-groups-and-lie-algebras/index.md#L122)
 - [proof L127](../../notes/differential-geometry/lie-groups-and-lie-algebras/index.md#L127)
-- [solution L153](../../notes/differential-geometry/lie-groups-and-lie-algebras/index.md#L153) — compact
+- [solution L155](../../notes/differential-geometry/lie-groups-and-lie-algebras/index.md#L155) — compact
 
 ## [principal-bundles-and-connections](../../notes/differential-geometry/principal-bundles-and-connections/index.md) · chapter
 
@@ -265,9 +265,9 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L41](../../notes/differential-geometry/symplectic-manifolds/index.md#L41)
 - [proof L50](../../notes/differential-geometry/symplectic-manifolds/index.md#L50)
-- [proposition L74](../../notes/differential-geometry/symplectic-manifolds/index.md#L74)
-- [proof L79](../../notes/differential-geometry/symplectic-manifolds/index.md#L79)
-- [solution L152](../../notes/differential-geometry/symplectic-manifolds/index.md#L152) — compact
+- [proposition L76](../../notes/differential-geometry/symplectic-manifolds/index.md#L76)
+- [proof L81](../../notes/differential-geometry/symplectic-manifolds/index.md#L81)
+- [solution L154](../../notes/differential-geometry/symplectic-manifolds/index.md#L154) — compact
 
 ## [holonomy-and-parallel-transport](../../notes/differential-geometry/holonomy-and-parallel-transport/index.md) · chapter
 
@@ -277,7 +277,7 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
 - [proposition L57](../../notes/differential-geometry/holonomy-and-parallel-transport/index.md#L57)
 - [proof L67](../../notes/differential-geometry/holonomy-and-parallel-transport/index.md#L67)
-- [theorem L75](../../notes/differential-geometry/holonomy-and-parallel-transport/index.md#L75) — external
-- [proposition L89](../../notes/differential-geometry/holonomy-and-parallel-transport/index.md#L89)
-- [proof L99](../../notes/differential-geometry/holonomy-and-parallel-transport/index.md#L99)
-- [solution L155](../../notes/differential-geometry/holonomy-and-parallel-transport/index.md#L155) — compact
+- [theorem L77](../../notes/differential-geometry/holonomy-and-parallel-transport/index.md#L77) — external
+- [proposition L91](../../notes/differential-geometry/holonomy-and-parallel-transport/index.md#L91)
+- [proof L101](../../notes/differential-geometry/holonomy-and-parallel-transport/index.md#L101)
+- [solution L157](../../notes/differential-geometry/holonomy-and-parallel-transport/index.md#L157) — compact

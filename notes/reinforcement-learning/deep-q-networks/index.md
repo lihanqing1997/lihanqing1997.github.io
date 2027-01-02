@@ -110,7 +110,9 @@ For finite state and action sets, \(0\le\gamma<1\), \(1\le p<\infty\) and reward
 \end{proposition}
 
 \begin{proof}\label{proof-distributional-contraction}
-Minkowski bounds each backup norm by the reward norm plus \(\gamma\) times the largest continuation norm, so the operator stays in the stated space. Couple both backups with the same \((R,S',A')\). Conditional on the successor pair, take an optimal coupling of its two continuation laws. The immediate rewards cancel and the remaining difference is scaled by \(\gamma\). Conditioning and averaging gives an expected \(p\)th power difference of at most \(\gamma^p\max_{s,a} W_p^p(Z(s,a),U(s,a))\). Infimize over backup couplings, take the root, and maximize over initial pairs. On a general index set use a supremum, uniform moment bounds and measurable couplings, for example common conditional quantiles for real-valued laws. Changing the greedy action between backups invalidates the common-action step.
+Minkowski bounds each backup norm by the reward norm plus \(\gamma\) times the largest continuation norm, so the operator stays in the stated space. Couple both backups with the same \((R,S',A')\). Conditional on the successor pair, take an optimal coupling of its two continuation laws. The immediate rewards cancel and the remaining difference is scaled by \(\gamma\).
+
+Conditioning and averaging gives an expected \(p\)th power difference of at most \(\gamma^p\max_{s,a} W_p^p(Z(s,a),U(s,a))\). Infimize over backup couplings, take the root, and maximize over initial pairs. On a general index set use a supremum, uniform moment bounds and measurable couplings, for example common conditional quantiles for real-valued laws. Changing the greedy action between backups invalidates the common-action step.
 \end{proof}
 
 For categorical prediction, distribute an atom between adjacent grid points in proportion to the distances to the opposite endpoints. Clip out-of-range atoms to the nearest endpoint.

@@ -30,13 +30,13 @@ For an iid finite-alphabet source with entropy \(H(X)\), every rate \(R>H(X)\) i
 
 <span id="achievability-by-typical-sets"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Encode typical strings injectively and send a special error symbol for atypical strings. The AEP gives a typical set of size at most \(\exp(n(H+\eta))\) and probability tending to one. Thus any \(R>H\) eventually leaves enough codewords.
 \end{proof}
 
 ### Converse by counting
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Any code with \(M_n\le\exp(nR)\) can decode correctly on at most \(M_n\) strings. For \(0<\eta<H-R\), the correctly decoded mass is at most the atypical probability plus \(e^{nR}e^{-n(H-\eta)}\). Both vanish, so error tends to one.
 \end{proof}
 
@@ -61,7 +61,7 @@ For an iid finite-alphabet source,
 every rate \(R>H(X)\) is achievable with \(\epsilon_n\to0\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Choose
 \(\varepsilon>0\) with \(H+\varepsilon<R\). Assign distinct indices to sequences in the typical set
 \(\mathcal T_\varepsilon^{(n)}\), whose cardinality is at most
@@ -75,7 +75,7 @@ If \(R<H(X)\), every sequence of codes with
 \(\limsup n^{-1}\log M_n\le R\) has error probability bounded away from zero; in fact \(\epsilon_n\to1\) for the iid finite-alphabet source.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The decoder can reproduce correctly on at most \(M_n\) source strings. Fix
 \(\varepsilon>0\) with \(R<H-\varepsilon\). AEP gives probability tending to one to strings each having probability at most
 \(e^{-n(H-\varepsilon)}\). Hence correct-decoding probability on the typical set is at most
@@ -95,7 +95,7 @@ If \(\epsilon_n\to0\), then
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Let \(\widehat X^n\) be the decoded sequence. Data processing gives
 \[
 \log M_n\ge H(f_n(X^n))\ge I(X^n;\widehat X^n)
@@ -118,7 +118,7 @@ in bits. For iid blocks,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-variable-length-lossless-coding}
 By Chapter 12 every binary prefix length has mean at least \(H_2(X)\). Ceiling the ideal lengths yields a prefix code with mean strictly below \(H_2(X)+1\). Use the same bounds on a block of iid letters, replace its entropy by \(nH_2(X)\), and divide by \(n\). The two endpoints differ by \(1/n\).
 \end{proof}
 
@@ -138,8 +138,10 @@ nH(X)+\sqrt{nV}\,\Phi^{-1}(1-\epsilon)
 for a finite-alphabet iid source, with logarithms in nats.
 \end{theorem}
 
-\begin{proof}
-Let \(S_n=-\log P^n(X^n)\) and \(a=nH+\sqrt{nV}\Phi^{-1}(1-\epsilon)\). Finite support gives a finite third absolute moment. Berry–Esseen gives uniform CDF error at most \(B/\sqrt n\). The normal density is positive at the fixed quantile, so choose a constant \(c\) large enough that eventually \(P(S_n\le a-c)\le1-\epsilon-1/\sqrt n\) and \(P(S_n\le a+c)\ge1-\epsilon\). Any successful set must contain mass at least \(1/\sqrt n\) above \(a-c\), where each string has probability below \(e^{-a+c}\). It therefore has at least \(e^{a-c}/\sqrt n\) members. Conversely take all strings through \(a+c\). Each unit interval of \(S_n\) has probability at most \(C/\sqrt n\) by the same CDF bound and bounded normal density. The interval ending at \(a+c-j\) contains at most \(Ce^{a+c-j}/\sqrt n\) strings. Sum for integer \(j\ge0\) and take logarithms. This bounded-remainder conclusion needs no nonlattice assumption.
+\begin{proof}\label{proof-6}
+Let \(S_n=-\log P^n(X^n)\) and \(a=nH+\sqrt{nV}\Phi^{-1}(1-\epsilon)\). Finite support gives a finite third absolute moment. Berry–Esseen gives uniform CDF error at most \(B/\sqrt n\). The normal density is positive at the fixed quantile, so choose a constant \(c\) large enough that eventually \(P(S_n\le a-c)\le1-\epsilon-1/\sqrt n\) and \(P(S_n\le a+c)\ge1-\epsilon\). Any successful set must contain mass at least \(1/\sqrt n\) above \(a-c\), where each string has probability below \(e^{-a+c}\).
+
+It therefore has at least \(e^{a-c}/\sqrt n\) members. Conversely take all strings through \(a+c\). Each unit interval of \(S_n\) has probability at most \(C/\sqrt n\) by the same CDF bound and bounded normal density. The interval ending at \(a+c-j\) contains at most \(Ce^{a+c-j}/\sqrt n\) strings. Sum for integer \(j\ge0\) and take logarithms. This bounded-remainder conclusion needs no nonlattice assumption.
 \end{proof}
 
 ### Sources with memory

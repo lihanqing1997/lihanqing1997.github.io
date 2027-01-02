@@ -52,7 +52,7 @@ where
 {% include_relative _figure1.html %}
 {:/nomarkdown}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Expand the right side:
 \[
 -\frac12u^\top J_nu
@@ -81,7 +81,7 @@ The one-step estimator
 is asymptotically equivalent to the local maximum-likelihood estimator.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The quadratic criterion has a unique maximizer \(\hat u_n=J_n^{-1}S_n\). Uniform \(o_p(1)\) perturbation on every bounded set and tightness of both maximizers imply, by the argmax theorem,
 \[
 r_n(\hat\theta_n-\tilde\theta_n)-\hat u_n=o_p(1).
@@ -119,7 +119,7 @@ S_n^\top J_n^{-1}S_n+o_p(1).
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-likelihood-ratio-gain}
 Complete the square in \(u^\top S_n-u^\top J_n u/2\). The maximum occurs at \(u^*=J_n^{-1}S_n\) and has value \(S_n^\top J_n^{-1}S_n/2\) for positive definite \(J_n\). The two tight local maximizers lie in a common large ball with arbitrarily high probability. There the absolute difference between the two maxima is at most the supremum of the approximation error, which is \(o_p(1)\). Subtract the value at zero and multiply by two.
 \end{proof}
 
@@ -140,7 +140,7 @@ The likelihood-ratio statistic is
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Completing the square shows that maximizing the quadratic over \(T\) is equivalent to minimizing
 \(\|u-\hat u_n\|_{J_n}^2\) over \(u\in T\). The difference between unrestricted and constrained maxima is one half the squared distance; multiplying by two gives the statistic. \(\square\)
 \end{proof}

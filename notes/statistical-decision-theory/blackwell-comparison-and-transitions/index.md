@@ -44,7 +44,7 @@ is a Markov transition and
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-markov-transitions-and-composition}
 For fixed \(C\) the integrand is bounded measurable. Approximate it from below by simple functions and integrate against \(K(x,\cdot)\) to obtain a measurable function of \(x\). For fixed \(x\) the total mass is one and countable additivity follows by monotone convergence on disjoint unions. Finally integrating \(L(y,C)\) against \(PK\) equals iterated integration against \(K\) then \(P\), first for simple functions and then by monotone convergence. This gives associativity on every \(C\).
 \end{proof}
 
@@ -72,7 +72,7 @@ If
 \(\mathcal E\succeq_B\mathcal F\), then for every action space, loss, prior, and rule \(\rho\) in \(\mathcal F\), a rule \(\delta\) in \(\mathcal E\) exists with identical risk function. Therefore every Bayes, minimax, or constrained value in \(\mathcal E\) is no larger than the corresponding value in \(\mathcal F\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Set \(\delta=K\rho\). Under \(P_\theta\), first simulating \(Y\sim K(X,\cdot)\) gives \(Y\sim Q_\theta\), after which \(\rho\) generates exactly the same action law as in \(\mathcal F\). Hence all risks agree. Taking infima over the larger collection of rules available in \(\mathcal E\) gives the value comparison. \(\square\)
 \end{proof}
 
@@ -86,7 +86,7 @@ Suppose \(\Theta\), \(\mathcal X\), and \(\mathcal Y\) are finite. The following
 3. every risk vector attainable in \(\mathcal F\) is attainable in \(\mathcal E\).
 \end{theorem}
 
-\begin{proof}[Proof of the converse.]
+\begin{proof}[Proof of the converse.]\label{proof-2}
 Identify an experiment with its stochastic matrix whose rows are parameter distributions. The set
 \[
 \mathcal C=\{PK:K\text{ is a stochastic matrix}\}
@@ -134,8 +134,10 @@ D_f(Q_\theta\|Q_{\theta'})
 In particular, total variation cannot increase and Hellinger affinity cannot decrease under garbling.
 \end{corollary}
 
-\begin{proof}
-Let \(M=P_\theta+P_{\theta'}\) and write \(p,q\) for the input densities relative to \(M\). Under the joint law \(M(\mathrm dx)K(x,\mathrm dy)/2\), the output densities relative to \(MK\) are \(E(p\mid Y)\) and \(E(q\mid Y)\) by testing against output indicators. The perspective \(G(u,v)=v f(u/v)\) is convex with the lower semicontinuous boundary convention. Indeed for positive denominators apply convexity of \(f\) with weights proportional to the two weighted denominators, then take boundary limits. Conditional Jensen and integration therefore contract the divergence. Use \(f(t)=|t-1|/2\) for total variation and \(f(t)=(\sqrt t-1)^2\) for squared Hellinger distance. Since the latter equals twice one minus twice the affinity, affinity increases.
+\begin{proof}\label{proof-of-corollary-data-processing}
+Let \(M=P_\theta+P_{\theta'}\) and write \(p,q\) for the input densities relative to \(M\). Under the joint law \(M(\mathrm dx)K(x,\mathrm dy)/2\), the output densities relative to \(MK\) are \(E(p\mid Y)\) and \(E(q\mid Y)\) by testing against output indicators. The perspective \(G(u,v)=v f(u/v)\) is convex with the lower semicontinuous boundary convention.
+
+Indeed for positive denominators apply convexity of \(f\) with weights proportional to the two weighted denominators, then take boundary limits. Conditional Jensen and integration therefore contract the divergence. Use \(f(t)=|t-1|/2\) for total variation and \(f(t)=(\sqrt t-1)^2\) for squared Hellinger distance. Since the latter equals twice one minus twice the affinity, affinity increases.
 \end{proof}
 
 Pairwise divergence inequalities are necessary but generally not sufficient for the Blackwell order. A single kernel must simulate all parameter distributions simultaneously; pairwise summaries can lose the compatibility information across \(\Theta\).

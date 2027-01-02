@@ -32,7 +32,7 @@ s_B^2=\frac1{B-1}\sum_{b=1}^B(Y_b-\bar Y_B)^2,
 the estimated Monte Carlo standard error is \(s_B/\sqrt B\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The ordinary central limit theorem gives the first convergence. The law of large numbers gives \(s_B^2\to_p\tau^2\), so studentization follows by Slutsky.
 \end{proof}
 
@@ -54,7 +54,7 @@ The plug-in standard error is
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-binomial-simulation-error}
 Each independent replication contributes a Bernoulli variable of mean \(p\) and variance \(p(1-p)\). The sum counts successes in \(B\) independent trials and has variance \(Bp(1-p)\). Divide by \(B^2\) and take square roots. Substitution estimates the unknown \(p\), but observing no rejections does not prove that the true probability vanishes.
 \end{proof}
 
@@ -85,7 +85,7 @@ Its variance is
 Positive covariance can make paired simulation substantially more precise than two independent studies.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Apply the variance identity to \(D=L^A-L^B\), then divide by \(B\) for an average of independent replicate differences.
 \end{proof}
 
@@ -108,7 +108,7 @@ and
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Expand
 \[
 \operatorname{Var}(Y^{(a)})
@@ -141,7 +141,7 @@ q^\star(x)=\frac{h(x)p(x)}m
 makes every weighted observation equal to \(m\), giving zero variance.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Under \(q^\star\),
 \[
 h(X)\frac{p(X)}{q^\star(X)}=m

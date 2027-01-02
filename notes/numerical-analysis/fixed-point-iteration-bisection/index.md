@@ -28,7 +28,7 @@ Given \(F:X\to Y\), the nonlinear equation problem is to find \(x\) such that \(
 If \(f\) is continuous on \([a,b]\) and \(f(a)f(b)\le0\), bisection produces intervals of length \((b-a)2^{-k}\) containing a root. It is slow but globally reliable under only continuity and a sign change.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-bisection-theorem}
 If an endpoint or midpoint is a root, return it. Otherwise one half has opposite signs at its endpoints. Keep that half and apply continuity and the intermediate value theorem to retain a root. After \(k\) halvings the length is \((b-a)2^{-k}\) unless exact termination has occurred. Nested closed intervals of lengths tending to zero intersect in one point and continuity makes this point a root.
 \end{proof}
 
@@ -44,7 +44,7 @@ A fixed-point method rewrites \(F(x)=0\) as \(x=G(x)\) and iterates \(x_{k+1}=G(
 If \(G\) maps a complete metric space into itself and \(d(Gx,Gy)\le qd(x,y)\) with \(q\lt1\), then \(G\) has a unique fixed point and the iteration converges linearly to it.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-contraction-mapping-theorem}
 Consecutive iterate distances satisfy \(d(x_{j+1},x_j)\le q^jd(x_1,x_0)\). Sum the finite tail to bound \(d(x_m,x_k)\le q^kd(x_1,x_0)/(1-q)\) for \(m>k\) and \(0\le q<1\). Completeness gives a limit. Lipschitz continuity makes it fixed, and two fixed points must have distance at most \(q\) times that same distance, forcing equality of the points. Applying contraction to the error gives a geometric bound at every step.
 \end{proof}
 
@@ -71,7 +71,7 @@ The midpoint error is at most
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The intermediate value theorem
 puts a root in the initial bracket. At each step, one half retains a sign
 change, so induction preserves a root and halves length. Any point in the
@@ -98,7 +98,7 @@ then \(x_{k+1}=g(x_k)\) converges to the unique fixed point, with
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-contraction-iteration}
 A closed interval is complete and the self-map condition keeps the iterates inside. Apply the contraction theorem to obtain the unique limit. Iteration against the fixed point bounds the error by \(q^k|x_0-x^*|\). The triangle inequality \(|x_0-x^*|\le|x_1-x_0|+q|x_0-x^*|\) yields the remaining estimate.
 \end{proof}
 

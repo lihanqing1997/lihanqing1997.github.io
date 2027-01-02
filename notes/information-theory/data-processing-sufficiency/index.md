@@ -37,7 +37,7 @@ D(PK\|QK)\le D(P\|Q).
 
 <span id="proof-by-conditional-mutual-information"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The chain rule gives
 \[
 I(U;X,Y)=I(U;X)+I(U;Y\mid X)=I(U;Y)+I(U;X\mid Y).
@@ -57,7 +57,7 @@ D(P_\theta\|P_{\theta'})=D(P_\theta T^{-1}\|P_{\theta'}T^{-1})
 for all \(\theta,\theta'\). In finite models with common positive support this is equivalent to the usual factorization form of sufficiency.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-sufficiency-as-equality}
 On the common support split the log likelihood ratio into the log ratio of the statistic laws plus the log ratio of the conditional laws on each fiber. Taking expectation gives the divergence of the statistic plus the average conditional divergence. Equality forces every positive fiber law to coincide by Gibbs. Thus these conditionals supply a common factor \(h\), with \(g_\theta\) the law of \(T\). Conversely such a factor cancels when conditioning, so every conditional divergence is zero. Without shared support an equality of infinite divergences need not identify a conditional law.
 \end{proof}
 
@@ -73,7 +73,7 @@ I(X;Z)\le I(X;Y).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 By the chain rule,
 \[
 I(X;Y,Z)=I(X;Y)+I(X;Z\mid Y)=I(X;Y)
@@ -93,7 +93,7 @@ D(PK\|QK)\le D(P\|Q).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Define joint laws
 \(P_{XY}=P_XK_{Y\mid X}\) and
 \(Q_{XY}=Q_XK_{Y\mid X}\). The KL chain rule gives
@@ -119,7 +119,7 @@ under common-support conditions. Equivalently, there is a reverse kernel \(L\) s
 \(PKL=P\) and \(QKL=Q\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Equality in the preceding chain-rule decomposition is equivalent to zero conditional KL, hence equal reverse conditional laws. Taking this common conditional law as \(L\) reconstructs both inputs. Conversely, a common reverse kernel and two applications of data processing give
 \[
 D(P\|Q)=D(PKL\|QKL)\le D(PK\|QK)\le D(P\|Q).
@@ -140,7 +140,7 @@ p_\theta(x)=g_\theta\{T(x)\}h(x).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Replace the dominating measure by an equivalent probability \(\mu\) by assigning summable positive weights to a countable partition of finite-measure pieces. There is a countable subfamily whose supports cover every support up to null sets. Indeed, approximate the supremum of \(\mu\)-mass of countable unions by a sequence of such unions and take their union. Adding any further support cannot increase its mass. A mixture \(M\) of the resulting countable laws with positive weights dominates every \(P_\theta\). Write \(m=dM/d\mu\).
 
 If a common conditional kernel \(K\) exists it disintegrates \(M\) as well. Let \(r_\theta=dP_\theta^T/dM^T\). Then for every event \(A\),
@@ -158,7 +158,7 @@ D(P_\theta^T\|P_{\theta'}^T)
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-statistical-sufficiency}
 The statistic is a deterministic kernel, so processing cannot increase divergence. A common conditional distribution of \(X\) given \(T\) is a reverse kernel recovering both original laws. Applying the same inequality in reverse proves equality, including infinite values.
 \end{proof}
 
@@ -174,7 +174,7 @@ Equality holds exactly when
 \(\Theta\perp\!\!\!\perp X\mid T\), that is, when the posterior based on \(X\) depends on \(X\) only through \(T\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Since
 \(\Theta\to X\to T\), data processing gives the inequality. The information loss is
 \[

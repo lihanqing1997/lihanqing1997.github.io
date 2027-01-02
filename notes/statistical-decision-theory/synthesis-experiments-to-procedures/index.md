@@ -27,7 +27,7 @@ then every rule \(\rho\) in \(\mathcal F=\{Q_\theta\}\) has a rule
 \(K\rho\) in \(\mathcal E=\{P_\theta\}\) with identical risk function. If kernels exist in both directions, the experiments have identical attainable risk sets for every decision problem.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-exact-simulation}
 For any measurable action set \(A\), iterated integration gives \((P_\theta K)\rho(A)=P_\theta(K\rho)(A)\). The left side equals \(Q_\theta\rho(A)\) by simulation. Thus action distributions agree, and integrating the loss gives equal risks whenever defined. Simulating in each direction yields both inclusions of the risk sets.
 \end{proof}
 
@@ -47,7 +47,7 @@ then every rule in \(\mathcal F_n\) under loss \(0\leq L\leq C\) can be simulate
 all bounded-loss decision values and procedures transfer asymptotically in both directions.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-approximate-simulation}
 Choose a kernel within \(\eta\) of the deficiency infimum. At parameter \(\theta\) average the loss under the proposed action kernel conditional on its input. This gives a function valued in \([0,C]\). Its expectations under the target and simulated laws differ by at most \(C\) times their total variation. The composed rule attains exactly the simulated expectation. In the two-way limit choose \(\eta=1/n\) for each direction. Taking prior means or suprema and then infima preserves the uniform bound.
 \end{proof}
 
@@ -66,8 +66,10 @@ If every finite local subexperiment of \(\mathcal E_n\) converges weakly to a li
 Maximizing these Bayes lower bounds over increasingly rich finite priors yields local minimax lower bounds.
 \end{theorem}
 
-\begin{proof}
-Restrict to the support of the prior and take its predictive mixture over the positive weights as reference. The posterior probability vector lies in the compact simplex. Its law converges under weak convergence of the finite experiments since it is the vector of likelihood ratios against that mixture times the prior weights. The optimal conditional value \(v(p)=\inf_a\sum_j p_jL(j,a)\) is Lipschitz in the sum norm with constant \(\sup|L|\). Its expectation equals the optimal Bayes risk even without a measurable exact minimizer. Indeed cover the simplex by finitely many small balls and choose a near-minimizing action at each center. Partition by the first covering ball and use its action. The excess risk is bounded by the center tolerance plus twice the Lipschitz constant times the radius. Send both to zero. Convergence of the expectations of \(v\) proves the bound. Each such average is bounded by the maximum over the same finite set, yielding the minimax comparison.
+\begin{proof}\label{proof-of-theorem-weak-convergence-and-lower-bounds}
+Restrict to the support of the prior and take its predictive mixture over the positive weights as reference. The posterior probability vector lies in the compact simplex. Its law converges under weak convergence of the finite experiments since it is the vector of likelihood ratios against that mixture times the prior weights. The optimal conditional value \(v(p)=\inf_a\sum_j p_jL(j,a)\) is Lipschitz in the sum norm with constant \(\sup|L|\). Its expectation equals the optimal Bayes risk even without a measurable exact minimizer.
+
+Indeed cover the simplex by finitely many small balls and choose a near-minimizing action at each center. Partition by the first covering ball and use its action. The excess risk is bounded by the center tolerance plus twice the Lipschitz constant times the radius. Send both to zero. Convergence of the expectations of \(v\) proves the bound. Each such average is bounded by the maximum over the same finite set, yielding the minimax comparison.
 \end{proof}
 
 Weak convergence is enough for lower bounds because a finite prior sees only a finite subexperiment. Constructive upper bounds generally require an explicit estimator, test, or reverse simulation.
@@ -105,7 +107,7 @@ Then the composed rules
 attain the limit risk uniformly on \(\Theta_n\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Under \(P_{n,\theta}\), the simulated limit observation has law within \(o(1)\) total variation of \(Q_\theta\). The expected bounded loss after applying \(\delta^*\) therefore differs by \(o(1)\), uniformly in \(\theta\). \(\square\)
 \end{proof}
 

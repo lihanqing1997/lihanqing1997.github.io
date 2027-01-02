@@ -28,7 +28,7 @@ For scalar root finding, the secant method replaces \(f'(x_k)\) by the slope thr
 For a \(C^2\) scalar function at a simple root with nonzero second derivative, the secant method from two distinct sufficiently close initial points either terminates or converges superlinearly with order \((1+\sqrt5)/2\). It is slower than Newton per iteration but often cheaper per step.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-order-of-secant-convergence}
 Write \(e_j=x_j-x^*\). Divide the secant formula by the first divided difference to get
 \[
 e_{j+1}=e_j e_{j-1}\frac{f[x_j,x_{j-1},x^*]}{f[x_j,x_{j-1}]}.
@@ -54,7 +54,7 @@ For systems, a quasi-Newton matrix \(B_k\) approximates the Jacobian and is upda
 Broyden updates choose a low-rank correction satisfying the secant equation while changing the current Jacobian approximation as little as possible in a chosen norm. They are useful for large nonlinear systems.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-broyden-methods}
 In the Frobenius norm and for \(s\ne0\) put \(r=y-Bs\). The correction \(E_0=rs^\top/(s^\top s)\) has rank at most one and gives \(E_0s=r\). Any other correction is \(E_0+H\) with \(Hs=0\). Its cross inner product with \(E_0\) is \(r^\top Hs/(s^\top s)=0\), so the squared norm increases by \(\|H\|_F^2\). This is the good Broyden formula.
 \end{proof}
 
@@ -85,7 +85,7 @@ then the secant method has order
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Divided-difference error analysis
 gives asymptotically
 \[
@@ -113,7 +113,7 @@ B_{k+1}
 \]
 is the smallest Frobenius-norm change satisfying that condition.
 
-\begin{proof}[Proof of minimal change.]
+\begin{proof}[Proof of minimal change.]\label{proof-2}
 Write
 \(\Delta=B_{k+1}-B_k\). The constraint is
 \(\Delta s=r=y-B_ks\). Among all matrices with \(\Delta s=r\), orthogonal
@@ -140,7 +140,7 @@ Let \(F\) be continuously differentiable near its root \(x^*\), let \(x_k\to x^*
 and the approximate Jacobians remain uniformly nonsingular.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-dennis-more-criterion-schematic}
 Put \(e_k=x_k-x^*\). Uniform boundedness of \(B_k^{-1}\) and \(F(x_k)=J^*e_k+o(\|e_k\|)\) give \(s_k=O(\|e_k\|)\). Then \(J^*e_{k+1}=J^*e_k-F(x_k)+(J^*-B_k)s_k=o(\|e_k\|)\) by the directional bound. Multiplication by the fixed inverse gives the ratio limit, unless iteration has already reached the root.
 \end{proof}
 

@@ -56,7 +56,7 @@ Let \(P_0,P_1\) be dominated by \(\mu\), with densities \(p_0,p_1\). Choose \(c\
 has \(P_0\phi^\star=\alpha\), whenever exact equality can be achieved. Then \(\phi^\star\) is most powerful among all tests \(\phi\) with \(P_0\phi\le\alpha\). Conversely, every most powerful test has this form up to null sets, apart from regions on which both densities vanish.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Pointwise,
 \[
 (\phi^\star-\phi)(p_1-cp_0)\ge0,
@@ -116,7 +116,7 @@ p(x)=\inf\{\alpha:x\in R_\alpha\}
 is valid.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The forward direction is the defining inequality at \(u=\alpha\). For the converse, right-continuity gives \(\{p\le u\}=R_u\) up to boundary conventions. Therefore
 \[
 \sup_{P\in\mathcal P_0}P(p\le u)
@@ -132,7 +132,7 @@ p(X)=\sup_{P\in\mathcal P_0}P\{T\ge T(X)\}
 is valid when the tail is computed with the appropriate discrete randomization or conservatively with \(\ge\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-tail-probability-construction}
 Fix any null \(P\). For \(U\) independent uniform the randomized upper tail \(P(T'>T\mid T)+U P(T'=T\mid T)\), using an independent copy \(T'\), is uniform by the randomized distribution transform. Indeed splitting the mass at any upper quantile fills exactly the interval of tail probabilities skipped by its jump. The inclusive tail dominates this variable and the supremum dominates the inclusive tail for \(P\). Thus the event that the supremum is at most \(\alpha\) has probability at most \(\alpha\). This assumes measurability of the reported value.
 \end{proof}
 

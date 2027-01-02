@@ -26,7 +26,7 @@ A dilution prior assigns smaller total prior mass to clusters of similar models.
 If two predictors are nearly identical, a DPP prior with similarity kernel \(K\) assigns small prior mass to including both because \(\det(K_{\{j,k\}})=K_{jj}K_{kk}-K_{jk}^2\) is small when \(K_{jk}^2\approx K_{jj}K_{kk}\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For a two-by-two kernel submatrix, compute the determinant. Near collinearity makes the two columns nearly linearly dependent, and determinant measures squared volume.
 \end{proof}
 
@@ -49,7 +49,7 @@ Projection targets predictive preservation, not exact recovery of the true suppo
 If columns indexed by \(S\) are represented by feature vectors \(v_j\), then \(\det(V_S^\top V_S)\) is the squared volume of the parallelepiped spanned by those vectors. A DPP prior therefore penalizes nearly collinear sets.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The Gram determinant formula states that the squared \(s\)-dimensional volume of \(v_{j_1},\ldots,v_{j_s}\) is \(\det(V_S^\top V_S)\). Near linear dependence makes this determinant small.
 \end{proof}
 
@@ -89,7 +89,7 @@ Let \(L\succeq0\) be a \(p\times p\) similarity-quality matrix. An \(L\)-ensembl
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Diagonalize
 \[
 L=U\operatorname{diag}(\lambda_1,\ldots,\lambda_p)U^\top.
@@ -114,7 +114,7 @@ with normalized feature vectors \(v_j\), then
 The first factor rewards individual quality; the Gram determinant penalizes collinearity.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-determinantal-point-process-model-prior}
 Write \(D_S\) for the diagonal matrix of qualities and stack the feature vectors as columns of \(V_S\). Then \(L_S=D_S V_S^\top V_S D_S\). Multiplicativity of determinants gives two copies of \(\prod q_j\). If the columns are dependent the Gram matrix is singular, so the weight is zero even when all qualities are large.
 \end{proof}
 
@@ -165,7 +165,7 @@ P_S=X_S(X_S^\top X_S)^\dagger X_S^\top.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 KL divergence between normals with common variance is proportional to squared mean difference:
 \[
 \|X\beta^\star-X_S\beta_S\|_2^2.
@@ -193,7 +193,7 @@ Projecting each reference posterior draw and retaining the collection
 propagates uncertainty from the reference predictive distribution into the submodel parameters. Projecting only the reference posterior mean generally understates this uncertainty because projection is nonlinear.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 For nonlinear map \(T\),
 \[
 T(E\theta^\star)\ne E\{T(\theta^\star)\}

@@ -24,7 +24,7 @@ Hölder gives the basic dual pairing.
 If \(1\le p\lt \infty\), \(1/p+1/q=1\), and \(g\in L^q\), then \(T_g(f)=\int fg\,\mathrm{d}\mu\) defines a bounded linear functional on \(L^p\) with \(\|T_g\|\le\|g\|_q\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Linearity is immediate. Hölder gives \(|T_g(f)|\le\|f\|_p\|g\|_q\), so \(\|T_g\|\le\|g\|_q\). For \(1<p<\infty\), truncate
 \[
 f=\operatorname{sgn}(\overline g)|g|^{q-1}
@@ -40,7 +40,7 @@ For sigma-finite measure spaces, every functional arises from an \(L^q\) functio
 If \(1\lt p\lt \infty\) and the measure space is sigma-finite, then \((L^p)^*=L^q\), isometrically under the pairing \(\int fg\,\mathrm{d}\mu\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 First suppose \(\mu(X)<\infty\). Define \(\nu(A)=T(\mathbf1_A)\). If \(A_n\downarrow\varnothing\), then
 \[
 \|\mathbf1_{A_n}\|_p=\mu(A_n)^{1/p}\longrightarrow0,
@@ -72,8 +72,10 @@ On a sigma-finite measure space,
 isometrically. In contrast, the dual of \(L^\infty\) is generally strictly larger than \(L^1\); finitely additive functionals appear.
 \end{theorem}
 
-\begin{proof}
-For a continuous functional \(T\) exhaust the space by increasing finite-measure sets \(E_k\). On each define \(\nu_k(A)=T(1_A)\) for measurable \(A\subset E_k\). Countable additivity follows from \(L^1\) convergence of partial disjoint sums. Since \(|\nu_k(A)|\le\|T\|\mu(A)\), the variation has the same bound by summing over partitions. Radon–Nikodym gives \(g_k\) with \(|g_k|\le\|T\|\) almost everywhere. Uniqueness makes these densities agree on overlaps, so paste them to a bounded \(g\). Linearity and density of integrable simple functions give \(T(f)=\int fg\). Hölder gives the reverse norm bound, proving isometry. For contrast on counting measure extend the limit functional on convergent sequences to all bounded sequences by Hahn–Banach. It vanishes on every coordinate vector but is one on the constant sequence, impossible for an \(\ell^1\) pairing. Evaluating it on indicators gives a finitely additive set function.
+\begin{proof}\label{proof-of-theorem-endpoint-p-1}
+For a continuous functional \(T\) exhaust the space by increasing finite-measure sets \(E_k\). On each define \(\nu_k(A)=T(1_A)\) for measurable \(A\subset E_k\). Countable additivity follows from \(L^1\) convergence of partial disjoint sums. Since \(|\nu_k(A)|\le\|T\|\mu(A)\), the variation has the same bound by summing over partitions. Radon–Nikodym gives \(g_k\) with \(|g_k|\le\|T\|\) almost everywhere. Uniqueness makes these densities agree on overlaps, so paste them to a bounded \(g\).
+
+Linearity and density of integrable simple functions give \(T(f)=\int fg\). Hölder gives the reverse norm bound, proving isometry. For contrast on counting measure extend the limit functional on convergent sequences to all bounded sequences by Hahn–Banach. It vanishes on every coordinate vector but is one on the constant sequence, impossible for an \(\ell^1\) pairing. Evaluating it on indicators gives a finitely additive set function.
 \end{proof}
 
 ### Weak convergence in \(L^p\)
@@ -88,7 +90,7 @@ Weak convergence is convergence under all continuous linear tests.
 Strong \(L^p\) convergence implies weak \(L^p\) convergence.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 If \(\|f_n-f\|_p\to0\), then for each \(g\in L^q\), Hölder gives \(|\int(f_n-f)g|\le\|f_n-f\|_p\|g\|_q\to0\).
 \end{proof}
 
@@ -96,7 +98,7 @@ If \(\|f_n-f\|_p\to0\), then for each \(g\in L^q\), Hölder gives \(|\int(f_n-f)
 Every weakly convergent sequence is norm bounded.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 For each \(g\in L^q\), the scalar sequence \(\int f_ng\) converges and is therefore bounded. Regard \(f_n\) as bounded linear functionals on \(L^q\). The uniform boundedness principle yields
 \[
 \sup_n\|f_n\|_p<\infty.
@@ -119,7 +121,7 @@ Reflexivity gives weak compactness of bounded sets.
 For \(1\lt p\lt \infty\), \(L^p\) is reflexive.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 The dual of \(L^p\) is \(L^q\), and the dual of \(L^q\) is \(L^p\). Under these identifications, the canonical embedding of \(L^p\) into its double dual maps \(f\) to the functional \(g\mapsto\int fg\), which is onto.
 \end{proof}
 
@@ -131,7 +133,7 @@ Norms behave well under weak limits.
 If \(f_n\rightharpoonup f\) in \(L^p\), then \(\|f\|_p\le\liminf_n\|f_n\|_p\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 For \(f\ne0\), choose \(g\in L^q\) with \(\|g\|_q=1\) and \(\int fg\) arbitrarily close to \(\|f\|_p\). Weak convergence gives \(\int f_ng\to\int fg\), while Hölder gives \(|\int f_ng|\le\|f_n\|_p\). Take the liminf and then optimize over \(g\).
 \end{proof}
 
@@ -139,7 +141,7 @@ For \(f\ne0\), choose \(g\in L^q\) with \(\|g\|_q=1\) and \(\int fg\) arbitraril
 For \(1<p<\infty\), if \(f_n\rightharpoonup f\) in \(L^p\) and \(\|f_n\|_p\to\|f\|_p\), then \(f_n\to f\) strongly in \(L^p\).
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 The midpoint \((f_n+f)/2\) converges weakly to \(f\). Weak lower semicontinuity and the triangle inequality squeeze its norm to \(\|f\|_p\). Thus the integral of \(D(a,b)=(|a|^p+|b|^p)/2-|(a+b)/2|^p\) at \(a=f_n,b=f\) tends to zero. Fix \(\eta>0\). On the compact set \(|a|^p+|b|^p=1\), \(|a-b|^p\ge\eta\), strict convexity gives \(D\ge c_\eta>0\) when the set is nonempty. Homogeneity and \(|a-b|^p\le2^{p-1}(|a|^p+|b|^p)\) now give \(|a-b|^p\le\eta(|a|^p+|b|^p)+2^{p-1}D/c_\eta\) everywhere. Integrate, take the upper limit and then send \(\eta\) to zero.
 \end{proof}
 

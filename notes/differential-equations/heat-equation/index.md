@@ -47,7 +47,7 @@ For every multi-index \(\alpha\),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Direct differentiation gives
 \(\partial_t\Gamma_t=\Delta\Gamma_t\); differentiation under the convolution
 therefore proves the equation. The family \((\Gamma_t)\) is an approximate
@@ -89,7 +89,7 @@ sufficiently regular solution of \(u_t-\Delta u=0\) on a bounded domain
 Consequently the solution with prescribed initial data is unique.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Multiply the equation by \(u\),
 integrate, and use the boundary condition:
 \[
@@ -129,8 +129,10 @@ u(t)=e^{t\Delta}u_0+\int_0^t e^{(t-s)\Delta}f(s)\,\mathrm{d}s.
 \]
 \end{theorem}
 
-\begin{proof}
-Take \(u_0\in L^2\) and an orthonormal eigenbasis. Each coefficient solves \(v_k'+\lambda_k v_k=0\) with \(v_k(0)=u_k\). Parseval bounds squared tails uniformly by \(\sum_{k>N}|u_k|^2\), so the series converges continuously in \(L^2\) through time zero. For \(t\ge a>0\) the factors \(\lambda_k e^{-a\lambda_k}\) are bounded, justifying termwise differentiation in \(L^2\) and the Dirichlet operator equation. For \(f\in L^1([0,T];L^2)\) solve the scalar equations by multiplying by \(e^{\lambda_k t}\) and integrating. The convolution is a well-defined \(L^2\) integral because each semigroup is contractive by the same coefficient bound. Testing it against each eigenfunction gives precisely those scalar solutions. Completeness gives uniqueness in the continuous mild class.
+\begin{proof}\label{proof-of-theorem-spectral-solution}
+Take \(u_0\in L^2\) and an orthonormal eigenbasis. Each coefficient solves \(v_k'+\lambda_k v_k=0\) with \(v_k(0)=u_k\). Parseval bounds squared tails uniformly by \(\sum_{k>N}|u_k|^2\), so the series converges continuously in \(L^2\) through time zero. For \(t\ge a>0\) the factors \(\lambda_k e^{-a\lambda_k}\) are bounded, justifying termwise differentiation in \(L^2\) and the Dirichlet operator equation.
+
+For \(f\in L^1([0,T];L^2)\) solve the scalar equations by multiplying by \(e^{\lambda_k t}\) and integrating. The convolution is a well-defined \(L^2\) integral because each semigroup is contractive by the same coefficient bound. Testing it against each eigenfunction gives precisely those scalar solutions. Completeness gives uniqueness in the continuous mild class.
 \end{proof}
 
 \begin{example}[loss of information backward in time]\label{example-loss-of-information-backward-in-time}

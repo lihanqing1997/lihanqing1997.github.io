@@ -37,10 +37,10 @@ Convexity gives \(\varphi(x)\ge\varphi(y)+\langle\nabla\varphi(y),x-y\rangle\). 
 
 ### Metric and dual coordinates
 
-The Hessian of the potential is the metric in primal affine coordinates.
+For a \(C^2\) potential the Hessian determines the local quadratic term. It gives a Riemannian metric when it is smooth and positive definite. Strict convexity alone allows degeneracy, as for \(\varphi(x)=x^4\) at zero.
 
 \begin{proposition}\label{proposition-metric-and-dual-coordinates}
-The local quadratic expansion is
+At an interior point of a \(C^2\) potential the local quadratic expansion is
 \[
 D_\varphi(x,x+\mathrm{d}x)
 =\frac12\partial_i\partial_j\varphi(x)\,\mathrm{d}x^i\mathrm{d}x^j+o(\|\mathrm{d}x\|^2).
@@ -48,7 +48,7 @@ D_\varphi(x,x+\mathrm{d}x)
 \end{proposition}
 
 \begin{proof}
-Taylor expand \(\varphi(x+\mathrm{d}x)\) and \(\nabla\varphi(x+\mathrm{d}x)\) in the definition. First-order terms cancel, leaving half the Hessian quadratic form.
+Write \(h=\mathrm dx\), \(g=\nabla\varphi(x)\) and \(H=\nabla^2\varphi(x)\). The two expansions give \(\varphi(x)-\varphi(x+h)=-g^\top h-h^\top Hh/2+o(\|h\|^2)\) and \(\nabla\varphi(x+h)^\top h=g^\top h+h^\top Hh+o(\|h\|^2)\). Adding them cancels the linear terms and leaves the claimed quadratic coefficient.
 \end{proof}
 
 ### Generalized Pythagorean theorem
@@ -77,7 +77,7 @@ For projection onto an affine set, the first-order condition makes this inner pr
 KL on exponential families is a Bregman divergence of the log-partition function.
 
 \begin{remark}\label{remark-examples}
-Squared Euclidean distance comes from \(\varphi(x)=\|x\|^2/2\). KL divergence between members of the same exponential family comes from the cumulant potential.
+The potential \(\varphi(x)=\|x\|^2/2\) gives half the squared Euclidean distance, since \((\|x\|^2-\|y\|^2)/2-y^\top(x-y)=\|x-y\|^2/2\). KL divergence between members of the same exponential family comes from the cumulant potential.
 \end{remark}
 
 <!-- rigorous-expansion-2026 -->
@@ -102,9 +102,15 @@ B_\psi(x,y)=B_{\psi^*}(y^*,x^*).
 \end{proposition}
 
 \begin{proof}
-Fenchel equality gives
-\(\psi(x)+\psi^*(x^*)=\langle x,x^*\rangle\), and similarly for \(y\).
-Substitute these identities into the right side and simplify.
+Put \(y^*=\nabla\psi(y)\). Legendre duality gives \(\nabla\psi^*(x^*)=x\) and \(\psi^*(u^*)=\langle u,u^*\rangle-\psi(u)\) for \(u=x,y\). Thus
+\[
+\begin{aligned}
+B_{\psi^*}(y^*,x^*)
+&=\langle y,y^*\rangle-\psi(y)-\langle x,x^*\rangle+\psi(x)-\langle x,y^*-x^*\rangle\\
+&=\psi(x)-\psi(y)-\langle y^*,x-y\rangle=B_\psi(x,y).
+\end{aligned}
+\]
+The derivative of the dual potential is evaluated at the second argument, which explains the reversed order.
 \end{proof}
 
 ### The three-point identity

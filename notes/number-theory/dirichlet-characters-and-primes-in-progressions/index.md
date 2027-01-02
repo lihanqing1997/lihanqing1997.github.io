@@ -45,7 +45,7 @@ and for characters \(\chi,\psi\),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 If a character \(\eta\) is
 nontrivial, choose \(g\) with \(\eta(g)\ne1\). Translation by \(g\) permutes
 the finite group, so
@@ -83,8 +83,10 @@ L(1,\chi)\ne0.
 \]
 \end{theorem}
 
-\begin{proof}
-Take the product \(F(s)\) of all character \(L\)-series of this modulus \(q\). Write \(h=\varphi(q)\). For \(p\nmid q\) the character values on \(p\) run through all \(d\)th roots equally often, where \(d\) is its order in the unit group, by character orthogonality. The local factor is \((1-p^{-ds})^{-h/d}\). Thus \(F\) has nonnegative coefficients and coefficient at least one at \(m^h\) whenever \((m,q)=1\). If any nonprincipal factor vanished at one, it would cancel the only pole of the principal factor. All nonprincipal series are holomorphic for real part positive by partial summation with bounded periodic partial sums. The principal factor is zeta times a finite product. Hence \(F\) would be holomorphic throughout that half-plane. Expand \(F(2-t)\) at \(t=0\). Its Taylor series converges for \(0\le t<2\). Differentiation in the absolute convergence region and summation of nonnegative terms give \(F(2-t)=\sum_n a_n n^{-2}\sum_k(t\log n)^k/k!=\sum_n a_n n^{t-2}\). At \(2-t=1/h\) the subseries at the indicated powers dominates the divergent harmonic sum over \(m\) coprime to \(q\). This contradiction proves nonvanishing.
+\begin{proof}\label{proof-of-theorem-nonvanishing-at-one}
+Take the product \(F(s)\) of all character \(L\)-series of this modulus \(q\). Write \(h=\varphi(q)\). For \(p\nmid q\) the character values on \(p\) run through all \(d\)th roots equally often, where \(d\) is its order in the unit group, by character orthogonality. The local factor is \((1-p^{-ds})^{-h/d}\). Thus \(F\) has nonnegative coefficients and coefficient at least one at \(m^h\) whenever \((m,q)=1\). If any nonprincipal factor vanished at one, it would cancel the only pole of the principal factor.
+
+All nonprincipal series are holomorphic for real part positive by partial summation with bounded periodic partial sums. The principal factor is zeta times a finite product. Hence \(F\) would be holomorphic throughout that half-plane. Expand \(F(2-t)\) at \(t=0\). Its Taylor series converges for \(0\le t<2\). Differentiation in the absolute convergence region and summation of nonnegative terms give \(F(2-t)=\sum_n a_n n^{-2}\sum_k(t\log n)^k/k!=\sum_n a_n n^{t-2}\). At \(2-t=1/h\) the subseries at the indicated powers dominates the divergent harmonic sum over \(m\) coprime to \(q\). This contradiction proves nonvanishing.
 \end{proof}
 
 For complex characters this follows from positivity after combining
@@ -107,7 +109,7 @@ In fact,
 \]
 \end{theorem}
 
-\begin{proof}[Analytic reduction.]
+\begin{proof}[Analytic reduction.]\label{proof-2}
 Orthogonality
 extracts the residue class:
 \[

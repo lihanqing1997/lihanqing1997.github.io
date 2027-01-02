@@ -26,11 +26,11 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L74](../../notes/causal-inference/potential-outcomes/index.md#L74)
 - [proposition L82](../../notes/causal-inference/potential-outcomes/index.md#L82)
 - [proof L87](../../notes/causal-inference/potential-outcomes/index.md#L87)
-- [theorem L95](../../notes/causal-inference/potential-outcomes/index.md#L95)
-- [proof L109](../../notes/causal-inference/potential-outcomes/index.md#L109) — compact
-- [theorem L117](../../notes/causal-inference/potential-outcomes/index.md#L117)
-- [proof L135](../../notes/causal-inference/potential-outcomes/index.md#L135)
-- [solution L184](../../notes/causal-inference/potential-outcomes/index.md#L184) — compact
+- [theorem L93](../../notes/causal-inference/potential-outcomes/index.md#L93)
+- [proof L107](../../notes/causal-inference/potential-outcomes/index.md#L107) — compact
+- [theorem L115](../../notes/causal-inference/potential-outcomes/index.md#L115)
+- [proof L133](../../notes/causal-inference/potential-outcomes/index.md#L133)
+- [solution L186](../../notes/causal-inference/potential-outcomes/index.md#L186) — compact
 
 ## [consistency-exchangeability-and-positivity](../../notes/causal-inference/consistency-exchangeability-and-positivity/index.md) · chapter
 
@@ -115,7 +115,7 @@ Main sections 10 · Labeled worked examples 1 · Exercises 1.
 - [proof L90](../../notes/causal-inference/directed-acyclic-graphs/index.md#L90)
 - [theorem L122](../../notes/causal-inference/directed-acyclic-graphs/index.md#L122)
 - [proof L127](../../notes/causal-inference/directed-acyclic-graphs/index.md#L127) — scope
-- [solution L163](../../notes/causal-inference/directed-acyclic-graphs/index.md#L163) — compact
+- [solution L165](../../notes/causal-inference/directed-acyclic-graphs/index.md#L165) — compact
 
 ## [d-separation](../../notes/causal-inference/d-separation/index.md) · chapter
 
@@ -125,9 +125,9 @@ Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L40](../../notes/causal-inference/d-separation/index.md#L40)
 - [proof L48](../../notes/causal-inference/d-separation/index.md#L48) — exchange (“Tonelli”)
-- [proposition L54](../../notes/causal-inference/d-separation/index.md#L54)
-- [proof L64](../../notes/causal-inference/d-separation/index.md#L64)
-- [solution L130](../../notes/causal-inference/d-separation/index.md#L130) — compact
+- [proposition L56](../../notes/causal-inference/d-separation/index.md#L56)
+- [proof L66](../../notes/causal-inference/d-separation/index.md#L66)
+- [solution L136](../../notes/causal-inference/d-separation/index.md#L136) — compact
 
 ## [back-door-adjustment](../../notes/causal-inference/back-door-adjustment/index.md) · chapter
 
@@ -153,15 +153,15 @@ Main sections 11 · Labeled worked examples 1 · Exercises 1.
 - [proof L48](../../notes/causal-inference/do-calculus/index.md#L48)
 - [theorem L55](../../notes/causal-inference/do-calculus/index.md#L55)
 - [proof L69](../../notes/causal-inference/do-calculus/index.md#L69)
-- [theorem L77](../../notes/causal-inference/do-calculus/index.md#L77)
-- [proof L91](../../notes/causal-inference/do-calculus/index.md#L91) — scope
-- [proposition L97](../../notes/causal-inference/do-calculus/index.md#L97)
-- [proof L106](../../notes/causal-inference/do-calculus/index.md#L106)
-- [theorem L118](../../notes/causal-inference/do-calculus/index.md#L118)
-- [proof L128](../../notes/causal-inference/do-calculus/index.md#L128)
-- [theorem L149](../../notes/causal-inference/do-calculus/index.md#L149)
-- [proof L153](../../notes/causal-inference/do-calculus/index.md#L153) — scope
-- [solution L181](../../notes/causal-inference/do-calculus/index.md#L181) — compact
+- [theorem L79](../../notes/causal-inference/do-calculus/index.md#L79)
+- [proof L93](../../notes/causal-inference/do-calculus/index.md#L93) — scope
+- [proposition L101](../../notes/causal-inference/do-calculus/index.md#L101)
+- [proof L110](../../notes/causal-inference/do-calculus/index.md#L110)
+- [theorem L122](../../notes/causal-inference/do-calculus/index.md#L122)
+- [proof L132](../../notes/causal-inference/do-calculus/index.md#L132)
+- [theorem L153](../../notes/causal-inference/do-calculus/index.md#L153)
+- [proof L157](../../notes/causal-inference/do-calculus/index.md#L157) — scope
+- [solution L187](../../notes/causal-inference/do-calculus/index.md#L187) — compact
 
 ## [front-door-adjustment](../../notes/causal-inference/front-door-adjustment/index.md) · chapter
 
@@ -233,11 +233,11 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L82](../../notes/causal-inference/efficient-influence-functions/index.md#L82)
 - [theorem L88](../../notes/causal-inference/efficient-influence-functions/index.md#L88)
 - [proof L100](../../notes/causal-inference/efficient-influence-functions/index.md#L100)
-- [proposition L106](../../notes/causal-inference/efficient-influence-functions/index.md#L106)
-- [proof L117](../../notes/causal-inference/efficient-influence-functions/index.md#L117)
-- [theorem L137](../../notes/causal-inference/efficient-influence-functions/index.md#L137)
-- [proof L152](../../notes/causal-inference/efficient-influence-functions/index.md#L152)
-- [solution L195](../../notes/causal-inference/efficient-influence-functions/index.md#L195) — compact
+- [proposition L108](../../notes/causal-inference/efficient-influence-functions/index.md#L108)
+- [proof L119](../../notes/causal-inference/efficient-influence-functions/index.md#L119)
+- [theorem L139](../../notes/causal-inference/efficient-influence-functions/index.md#L139)
+- [proof L154](../../notes/causal-inference/efficient-influence-functions/index.md#L154)
+- [solution L197](../../notes/causal-inference/efficient-influence-functions/index.md#L197) — compact
 
 ## [instrumental-variables](../../notes/causal-inference/instrumental-variables/index.md) · chapter
 

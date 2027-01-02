@@ -28,7 +28,7 @@ A floating-point system stores numbers as \(\pm m\beta^e\), where the base \(\be
 For correctly rounded arithmetic to nearest with representable inputs and a defined normalized operation \(\circ\in\{+,-,\times,/\}\), the computed result is modeled as \(\mathrm{fl}(a\circ b)=(a\circ b)(1+\delta)\), with \(|\delta|\le u\), provided no overflow or underflow occurs. The constant \(u\) is the unit roundoff.
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-of-lemma-standard-rounding-model}
 In a base-\(\beta\) format with \(p\) significant digits, positive numbers in \([\beta^e,\beta^{e+1})\) have spacing \(\beta^{e-p+1}\). Rounding to nearest keeps the absolute error at most half that spacing. Divide by the magnitude of the exact result, at least \(\beta^e\), to get \(u=\beta^{1-p}/2\). Negative results obey the same bound by symmetry. For an exact zero use \(\delta=0\).
 \end{proof}
 
@@ -38,7 +38,7 @@ In a base-\(\beta\) format with \(p\) significant digits, positive numbers in \(
 Subtracting nearly equal numbers can turn small relative input errors into large relative output errors. If \(x\approx y\), then the relative condition of \(x-y\) with respect to perturbations in \(x,y\) is proportional to \((|x|+|y|)/|x-y|\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-catastrophic-cancellation}
 Perturb the inputs by at most \(\epsilon|x|\) and \(\epsilon|y|\). Their difference changes by at most \(\epsilon(|x|+|y|)\), attained for opposite perturbation signs in real arithmetic. Divide by the nonzero output magnitude. At equality of inputs relative error is undefined. The amplification concerns inherited input errors even when the subtraction itself is exact.
 \end{proof}
 
@@ -50,7 +50,7 @@ Summing in a fixed order may lose small terms when magnitudes vary. Pairwise sum
 
 ### Backward stability of elementary operations
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The standard rounding model can be rewritten as an exact operation on slightly perturbed inputs. This observation is the seed of backward error analysis: a computed answer is accepted when it solves a nearby problem and the nearby problem is statistically or physically indistinguishable from the original one.
 \end{proof}
 
@@ -84,7 +84,7 @@ If
 for \(\rho_i\in\{-1,1\}\).
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Each direct factor lies between \(1-u\) and \(1+u\). Since \((1-u)(1+u)\le1\), both the direct factors and their reciprocals lie in \([1-u,1/(1-u)]\). All are positive. Multiplying the bounds gives
 \[
 1-nu\le(1-u)^n\le 1+\theta_n\le(1-u)^{-n}\le(1-nu)^{-1}.
@@ -109,7 +109,7 @@ Hence
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Unroll each rounded addition.
 Each input is multiplied by the rounding factors from its insertion through the
 last addition. Apply the product lemma and the triangle inequality.

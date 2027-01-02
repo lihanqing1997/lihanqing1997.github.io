@@ -45,7 +45,7 @@ P^\star(Z_n\in A)\to P(Z\in A)
 when asymptotic measurability removes the inner-outer gap.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For a closed set \(F\), define
 \[
 h_\varepsilon(x)
@@ -79,7 +79,7 @@ The enlargement \(K^\delta\) accommodates nonmeasurability and spaces in which e
 On a complete separable metric space, a family of probability measures is relatively compact for weak convergence if and only if it is tight.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-prokhorov-theorem}
 Apply the [two directions of Prokhorov’s theorem](/notes/probability-theory/weak-convergence-tightness/#proposition-tightness-and-prokhorov) to this family. The complete separable metric makes the space Polish. The compact-closure argument there produces a common compact set at every tolerance, and the converse embeds the tight family into a compact cube and pulls back its subsequential limits.
 \end{proof}
 
@@ -103,7 +103,7 @@ Z_n\rightsquigarrow Z.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Every subsequence has a further weakly convergent subsequence by asymptotic tightness and Prokhorov-type compactness. Coordinate evaluation is continuous at the relevant paths or can be handled by the finite-dimensional assumption, so the subsequential limit has the prescribed finite-dimensional distributions. Uniqueness makes its law equal to that of \(Z\). Since every subsequence has a further subsequence with the same limit, the original sequence converges.
 \end{proof}
 
@@ -135,7 +135,7 @@ g_n(Z_n)\rightsquigarrow g(Z),
 subject to asymptotic measurability.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Take any closed \(C\subset T\). Write \(D_m\) for the closure of \(\bigcup_{n\ge m}g_n^{-1}(C)\). For \(n\ge m\), the event \(g_n(Z_n)\in C\) implies \(Z_n\in D_m\). The closed-set Portmanteau bound gives a limsup of outer probabilities at most \(P(Z\in D_m)\). Since the sets decrease, send \(m\) to infinity.
 
 If \(x\in S_0\cap\bigcap_mD_m\), choose recursively \(n_k>n_{k-1}\) and \(x_k\) within \(1/k\) of \(x\) with \(g_{n_k}(x_k)\in C\), using the closure with \(m>n_{k-1}\). Fill the other sequence positions with \(x\). The mapping hypothesis and closedness imply \(g(x)\in C\). Thus the limiting upper bound is at most \(P(g(Z)\in C)\). Portmanteau gives the conclusion for a Borel limit \(g(Z)\) under the stated measurability convention.
@@ -153,7 +153,7 @@ Hence if \(Z_n\rightsquigarrow Z\) in \(\ell^\infty(T)\), then
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-supremum-functional}
 For each \(t\), \(|z(t)|\le |w(t)|+\|z-w\|_T\). Take the supremum and interchange \(z,w\) for the reverse inequality. The resulting Lipschitz map is continuous everywhere, so the mapping theorem applies with the same map at every \(n\).
 \end{proof}
 

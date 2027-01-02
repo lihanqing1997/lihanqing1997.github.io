@@ -32,7 +32,7 @@ Given draws \(\theta_1,\ldots,\theta_N\), the Monte Carlo estimator is \(\hat I_
 If \(\theta_s\) are iid from the posterior and \(\mathbb E|g(\theta)|<\infty\), then \(\hat I_N\to I\) almost surely.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 This is the strong law of large numbers applied to the iid sequence \(g(\theta_s)\).
 \end{proof}
 
@@ -47,7 +47,7 @@ If \(\operatorname{Var}\{g(\theta)\}<\infty\), then
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Apply the classical central limit theorem to \(g(\theta_s)\). A consistent estimate of the variance gives standard Monte Carlo error estimates.
 \end{proof}
 
@@ -79,7 +79,7 @@ N_{\mathrm{eff}}=\frac{1}{\sum_s\bar w_s^2}
 equals \(N\) for equal weights and approaches \(1\) when one draw dominates.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The expression is the reciprocal of the squared \(\ell^2\)-norm of the normalized weight vector. It is maximized by the uniform vector and minimized by a point mass.
 \end{proof}
 
@@ -108,7 +108,7 @@ and
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Linearity gives unbiasedness. Independence eliminates cross-covariances, giving the variance. The iid central limit theorem gives the Gaussian limit.
 \end{proof}
 
@@ -124,7 +124,7 @@ a Monte Carlo standard error is
 This measures numerical integration uncertainty conditional on the observed data; it is distinct from posterior standard deviation \(\sigma_g\).
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-independent-monte-carlo-error}
 Independence makes the variance of the sum \(N\sigma_g^2\). Division by \(N^2\) gives the variance of the mean. Since \(s_g^2=N(\overline{g^2}-\bar g^2)/(N-1)\), the two laws of large numbers under finite second moment give \(s_g^2\to\sigma_g^2\) almost surely. Substitute and take the square root.
 \end{proof}
 
@@ -146,7 +146,7 @@ N\ge\frac{1-p}{pr^2}
 independent draws.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 The indicators are Bernoulli\((p)\), so
 \(\operatorname{Var}(\widehat p_N)=p(1-p)/N\). Divide its standard deviation by \(p\) and solve the inequality.
 \end{proof}
@@ -176,7 +176,7 @@ converges almost surely to
 \(E_\pi g\), provided \(E_q|wg|<\infty\) and \(E_qw<\infty\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 The strong law gives
 \[
 \frac1N\sum_sw_sg(\theta_s)
@@ -208,7 +208,7 @@ E_q[w^2(g-\mu)^2]}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 Apply the bivariate CLT to sample means of \((wg,w)\), then the delta method to the ratio map \(a/b\). The gradient at
 \((ZE_\pi g,Z)\) is \((1/Z,-\mu/Z)\), producing the displayed variance.
 \end{proof}
@@ -258,7 +258,7 @@ E_{\pi_1}\{h(\theta)\widetilde\pi_0(\theta)\}
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-8}
 Both numerator and denominator integrate the common quantity
 \(h(\theta)\widetilde\pi_0(\theta)\widetilde\pi_1(\theta)\); the first is divided by \(Z_0\) and the second by \(Z_1\). Taking their ratio gives \(Z_1/Z_0\).
 \end{proof}

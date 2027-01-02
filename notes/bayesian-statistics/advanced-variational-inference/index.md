@@ -36,7 +36,7 @@ If \(\mathcal Q=\{\prod_{j=1}^m q_j(\theta_j)\}\), the coordinate ascent update 
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Hold all other factors fixed and maximize the ELBO over \(q_j\) under the constraint \(\int q_j=1\). The variational derivative gives \(E_{-j}\log p(X,\theta)-\log q_j-1+\lambda=0\), hence the displayed update.
 \end{proof}
 
@@ -60,7 +60,7 @@ If \(Q\) is a variational distribution and \(\Pi\) is the exact posterior, then
 Thus optimizing the ELBO is exactly reverse-KL projection when optimization is exact.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Write \(\pi(\theta\mid X)=p_\theta(X)\pi(\theta)/m(X)\) and integrate \(\log q-\log\pi(\theta\mid X)\) against \(Q\). Rearranging gives the identity.
 \end{proof}
 
@@ -105,7 +105,7 @@ The optimizer has density
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Let \(Q^\star\) be the exponential tilt. For any \(Q\ll\Pi\),
 \[
 \operatorname{KL}(Q\|Q^\star)
@@ -140,7 +140,7 @@ D_\alpha(P\|Q)\to\operatorname{KL}(P\|Q).
 \]
 \end{definition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Expand
 \[
 p^\alpha q^{1-\alpha}
@@ -194,7 +194,7 @@ Then
 and \(\mathcal L_K\uparrow\log p(x)\) for positive integrable weights covering the target support, \(0<p(x)<\infty\), and uniformly integrable log sample means as \(K\to\infty\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 With \(K+1\) draws, delete one index uniformly. The conditional average of the remaining means equals the full mean, so Jensen for the logarithm gives \(\mathcal L_{K+1}\ge\mathcal L_K\) after expectation. Applying Jensen directly and using \(Ew=p(x)\) gives the upper bound. The strong law and continuity give almost sure convergence of the log means to \(\log p(x)\). Uniform integrability allows expectations to converge. In particular, positive lower and finite upper bounds on weights suffice.
 \end{proof}
 
@@ -227,7 +227,7 @@ E_{\pi_t}g(\theta)
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Differentiate the exponentially tilted expectation; the quotient rule gives covariance, as in prior sensitivity.
 \end{proof}
 
@@ -255,7 +255,7 @@ N(I^{-1}\Delta,I^{-1})\}.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-regular-mean-field-limit}
 For any convergent subsequence of optimizers the lower-bound part of epi-convergence puts the limiting objective at its limit point below or equal to the liminf of the optimal values. A recovery sequence for the unique limiting minimizer bounds their limsup by the limiting minimum, since every optimizer does at least as well as that sequence. The limit point is therefore the minimizer. Relative compactness ensures every subsequence has such a further subsequence, proving convergence.
 \end{proof}
 

@@ -57,7 +57,7 @@ In coordinates,
 \]
 \end{theorem}
 
-\begin{proof}[Proof of \(\mathrm{d}^2=0\).]
+\begin{proof}[Proof of \(\mathrm{d}^2=0\).]\label{proof-1}
 It
 suffices to calculate in coordinates:
 \[
@@ -77,7 +77,7 @@ smooth \(F:M\to N\),
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-naturality}
 In a target chart write a form as a sum of \(f\,dy^{i_1}\wedge\cdots\wedge dy^{i_k}\). Pullback replaces \(f\) by \(f\circ F\) and \(dy^i\) by \(dF^i\). The exterior product rule and \(d^2=0\) leave only \(d(f\circ F)\) wedged with those factors. By the chain rule this first term is \(F^*(df)\). The resulting equality is local on the source, hence global.
 \end{proof}
 
@@ -98,7 +98,7 @@ Every closed
 exact.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Let \(H_t(x)=tx\) and let
 \(R=\sum_ix^i\partial_i\) be the radial field. Define
 \[

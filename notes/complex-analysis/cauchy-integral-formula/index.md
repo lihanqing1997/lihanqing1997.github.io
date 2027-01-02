@@ -20,8 +20,10 @@ note_chapter: 5
 If \(f\) is holomorphic on a neighborhood of \(\overline{D(a,r)}\), then for \(|z-a|<r\), \[ f(z)=\frac{1}{2\pi i}\int_{|\zeta-a|=r}\frac{f(\zeta)}{\zeta-z}\,\mathrm{d}\zeta. \] Values inside the circle are determined by boundary values.
 \end{theorem}
 
-\begin{proof}
-Center a smaller circle of radius \(\epsilon<r-|z-a|\) at \(z\). The circles can be deformed into one another in the punctured disc with its outer boundary included. Indeed move the center linearly from \(a\) to \(z\) and the radius linearly from \(r\) to \(\epsilon\). Each moving disc stays inside the original one by convexity and contains \(z\) strictly. Homotopy invariance for \(f(\zeta)/(\zeta-z)\) makes the integrals equal. On the small circle \(\zeta=z+\epsilon e^{it}\) the integral divided by \(2\pi i\) becomes the average of \(f(z+\epsilon e^{it})\). Its distance from \(f(z)\) is at most the maximum oscillation from \(f(z)\) on that circle, tending to zero by continuity.
+\begin{proof}\label{proof-of-theorem-integral-representation}
+Center a smaller circle of radius \(\epsilon<r-|z-a|\) at \(z\). The circles can be deformed into one another in the punctured disc with its outer boundary included. Indeed move the center linearly from \(a\) to \(z\) and the radius linearly from \(r\) to \(\epsilon\). Each moving disc stays inside the original one by convexity and contains \(z\) strictly.
+
+Homotopy invariance for \(f(\zeta)/(\zeta-z)\) makes the integrals equal. On the small circle \(\zeta=z+\epsilon e^{it}\) the integral divided by \(2\pi i\) becomes the average of \(f(z+\epsilon e^{it})\). Its distance from \(f(z)\) is at most the maximum oscillation from \(f(z)\) on that circle, tending to zero by continuity.
 \end{proof}
 
 ### Derivative formula
@@ -32,7 +34,7 @@ Under the same hypotheses, \[ f^{(n)}(z)=\frac{n!}{2\pi i}\int_{|\zeta-a|=r}\fra
 
 <span id="proof-mechanism"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Fix \(z\) and put \(d=r-|z-a|>0\). On the contour, for \(|h|<d/2\) and integer \(k\ge1\),
 \[
 \frac{(\zeta-z-h)^{-k}-(\zeta-z)^{-k}}{h}
@@ -49,7 +51,7 @@ Start with the formula for \(f\) and differentiate using this identity for \(k=1
 For a circle centered at \(a\), Cauchy's formula implies \(f(a)=(2\pi)^{-1}\int_0^{2\pi}f(a+re^{it})\,\mathrm{d}t\). Holomorphic functions equal their circular averages.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-mean-value-property}
 Set \(z=a\) in the integral formula. Along \(\zeta=a+re^{it}\) one has \(\mathrm d\zeta=ire^{it}\,\mathrm dt\). Dividing by \(\zeta-a=re^{it}\) leaves \(i\,\mathrm dt\), so division by \(2\pi i\) yields precisely the stated average.
 \end{proof}
 
@@ -59,7 +61,7 @@ Set \(z=a\) in the integral formula. Along \(\zeta=a+re^{it}\) one has \(\mathrm
 Expanding \((\zeta-z)^{-1}\) as a geometric series inside the contour gives a convergent power series for \(f\). Hence every holomorphic function is analytic.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-analyticity-follows}
 On \(|z-a|\le s<r\) the identity \(1/(\zeta-z)=\sum_{n\ge0}(z-a)^n/(\zeta-a)^{n+1}\) has terms bounded by \((s/r)^n/r\) on the circle. The continuous numerator is bounded there, so the integrated tail tends uniformly to zero by the length estimate. The \(n\)th coefficient is \((2\pi i)^{-1}\int f(\zeta)(\zeta-a)^{-n-1}\,\mathrm d\zeta=f^{(n)}(a)/n!\). Every interior point of a holomorphy domain admits such a circle.
 \end{proof}
 
@@ -84,7 +86,7 @@ let \(f\) be holomorphic on \(\Omega\). For
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Define
 \[
 g(\zeta)=
@@ -116,7 +118,7 @@ f^{(n)}(z)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 On a compact subdisc, the
 denominator stays uniformly away from zero, so differentiation under the
 contour integral is justified by uniform convergence. Repeatedly differentiating
@@ -134,7 +136,7 @@ f(z)=\sum_{n=0}^{\infty}
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 On the contour,
 \[
 \frac1{\zeta-z}

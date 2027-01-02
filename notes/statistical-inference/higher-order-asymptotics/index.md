@@ -58,7 +58,9 @@ Use the [smoothing proof in Probability Theory](/notes/probability-theory/berry-
 \[
 n\log\varphi_X(t/\sqrt n)=-t^2/2+\kappa_3(it)^3/(6\sqrt n)+O(|t|^{3+a}n^{-(1+a)/2}).
 \]
-For \(|t|\le c\sqrt n\) choose \(c\) small so the error is bounded by \(t^2/4\). The cubic is imaginary. Using the quadratic bound for the error after its linear term, the transform discrepancy is bounded by \(Ce^{-t^2/4}(|t|^{3+a}n^{-(1+a)/2}+|t|^6/n)\). After division by \(|t|\) its integral is \(o(n^{-1/2})\). For the remaining frequencies up to \(n\), Cramér's condition and continuity bound the standardized-sum transform by \(\rho^n\), \(\rho<1\), since modulus one at a nonzero point would imply lattice support. The Gaussian correction tail is exponentially small too. The linked smoothing inequality costs \(O(1/n)\) because the corrected density is uniformly bounded. Integrating the density correction \((x^3-3x)\phi(x)\) gives \((1-x^2)\phi(x)\), fixing the sign.
+For \(|t|\le c\sqrt n\) choose \(c\) small so the error is bounded by \(t^2/4\). The cubic is imaginary. Using the quadratic bound for the error after its linear term, the transform discrepancy is bounded by \(Ce^{-t^2/4}(|t|^{3+a}n^{-(1+a)/2}+|t|^6/n)\). After division by \(|t|\) its integral is \(o(n^{-1/2})\).
+
+For the remaining frequencies up to \(n\), Cramér's condition and continuity bound the standardized-sum transform by \(\rho^n\), \(\rho<1\), since modulus one at a nonzero point would imply lattice support. The Gaussian correction tail is exponentially small too. The linked smoothing inequality costs \(O(1/n)\) because the corrected density is uniformly bounded. Integrating the density correction \((x^3-3x)\phi(x)\) gives \((1-x^2)\phi(x)\), fixing the sign.
 \end{proof}
 
 For lattice variables, an additional oscillating continuity-correction term appears. A smooth polynomial correction alone is therefore not uniformly valid for a Bernoulli sum.

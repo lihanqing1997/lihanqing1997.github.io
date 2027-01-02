@@ -26,8 +26,10 @@ P(\widehat P_n\in\Gamma)\approx \exp\{-n\inf_{Q\in\Gamma}D(Q\|P)\},
 with the usual interior and closure qualifications for exact lower and upper bounds.
 \end{theorem}
 
-\begin{proof}
-For any admissible type \(q\), the preceding type estimate bounds its probability between \((n+1)^{-|\mathcal X|}e^{-nD(q\|P)}\) and \(e^{-nD(q\|P)}\). Summing over at most \((n+1)^{|\mathcal X|}\) types gives an upper log limit bounded by \(-\inf_{\overline\Gamma}D\). For each \(q\) in the relative interior of \(\Gamma\) in the probability simplex with finite divergence, round counts within the support of \(P\) to approximate \(q\) with error at most \(|\mathcal X|/n\). These types belong to \(\Gamma\) eventually and divergence is continuous on that face. Use just their probability for the lower log limit and optimize to obtain \(-\inf_{\Gamma^\circ}D\). The exponents agree if the two infima coincide. An isolated irrational distribution need never be a type.
+\begin{proof}\label{proof-of-theorem-empirical-measure-deviations}
+For any admissible type \(q\), the preceding type estimate bounds its probability between \((n+1)^{-|\mathcal X|}e^{-nD(q\|P)}\) and \(e^{-nD(q\|P)}\). Summing over at most \((n+1)^{|\mathcal X|}\) types gives an upper log limit bounded by \(-\inf_{\overline\Gamma}D\). For each \(q\) in the relative interior of \(\Gamma\) in the probability simplex with finite divergence, round counts within the support of \(P\) to approximate \(q\) with error at most \(|\mathcal X|/n\).
+
+These types belong to \(\Gamma\) eventually and divergence is continuous on that face. Use just their probability for the lower log limit and optimize to obtain \(-\inf_{\Gamma^\circ}D\). The exponents agree if the two infima coincide. An isolated irrational distribution need never be a type.
 \end{proof}
 
 ### Information projection
@@ -42,7 +44,7 @@ It is the most likely empirical law among those satisfying the constraint.
 
 ### Proof from types
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Group sequences by type. The number of possible types is polynomial in \(n\), while the probability of a type class is exponential with rate \(-D(Q\|P)\). Polynomial factors vanish on the \(n^{-1}\log\) scale, so the largest admissible type controls the probability.
 \end{proof}
 
@@ -70,7 +72,7 @@ Let \(X_i\) be iid with law \(P\) on a finite alphabet and let \(\widehat P_n\) 
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For the upper bound, sum
 \(P^n(T_Q)\le e^{-nD(Q\|P)}\) over polynomially many types in
 \(\overline\Gamma\). For the lower bound, choose
@@ -95,7 +97,7 @@ I(z)=\inf_{Q:Qf=z}D(Q\|P).
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The sample mean is the continuous map
 \(Q\mapsto Qf\) applied to the empirical measure. Apply the contraction principle to Sanov's large-deviation principle.
 \end{proof}
@@ -124,7 +126,7 @@ P(x)\exp\left\{
 where \(A(\lambda)\) normalizes the mass and \(\lambda\) is chosen to satisfy the constraints.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Form the Lagrangian
 \[
 \sum_xq(x)\log\frac{q(x)}{p(x)}
@@ -147,7 +149,7 @@ D(Q\|P)\ge D(Q\|Q^*)+D(Q^*\|P).
 Equality holds for affine constraint sets under regularity.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Consider
 \(Q_t=(1-t)Q^*+tQ\). Optimality makes the right derivative of
 \(D(Q_t\|P)\) at zero nonnegative. Computing the derivative yields
@@ -173,7 +175,7 @@ Thus maximizing entropy under constraints is equivalent to projecting the unifor
 Suppose a closed constraint set \(\mathcal C\) has a unique finite-divergence I-projection \(Q^*\) and \(n^{-1}\log P(\widehat P_n\in\mathcal C)\to-D(Q^*\|P)\), as when the interior infimum agrees. For each fixed \(k\) the conditional law of the first \(k\) symbols given \(\widehat P_n\in\mathcal C\) converges to \((Q^*)^{\otimes k}\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Outside any open neighborhood of \(Q^*\) the closed constraint set is compact and the divergence infimum is strictly larger by uniqueness and lower semicontinuity. The type upper bound on that set divided by the assumed probability of the conditioning event tends to zero exponentially. Thus the conditional type converges in probability to \(Q^*\).
 
 Given a type, all strings of that type have equal probability. Their first \(k\) coordinates are draws without replacement. Couple to draws with replacement by using the same sampled indices unless an index repeats. The chance of repetition is at most \(k(k-1)/(2n)\). The replacement law is the product of the type with itself \(k\) times. Each of its atom probabilities is a bounded continuous polynomial, so conditional expectations converge to the corresponding product probabilities at \(Q^*\).

@@ -26,7 +26,7 @@ An entire function is holomorphic on all of \(\mathbb C\). Polynomials, exponent
 Every bounded entire function is constant. Cauchy's estimate gives \(|f'(a)|\le M/R\) on every circle of radius \(R\), and letting \(R\to\infty\) yields \(f'(a)=0\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-liouville-theorem}
 Let \(M\) be the global bound. At any \(a\) the radius \(R\) in the derivative estimate can be arbitrarily large because the function is entire. Thus \(0\le|f'(a)|\le M/R\) for all \(R>0\), giving \(f'(a)=0\). Integrating the derivative along any straight segment shows the values at its endpoints agree.
 \end{proof}
 
@@ -36,7 +36,7 @@ Let \(M\) be the global bound. At any \(a\) the radius \(R\) in the derivative e
 Every nonconstant complex polynomial has a root. If a polynomial \(p\) had no zeros, then \(1/p\) would be bounded entire, hence constant, forcing \(p\) constant.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-fundamental-theorem-of-algebra}
 Write \(p(z)=c_d z^d+\cdots+c_0\) with \(d\ge1\). The lower-order terms divided by \(z^d\) tend to zero as \(|z|\to\infty\), so outside a large disc \(|p(z)|\ge |c_d||z|^d/2\). If \(p\) had no root, \(|p|\) would also have a positive minimum on the closed disc by compactness. Thus \(1/p\) would be entire and bounded on both pieces. Liouville gives a constant reciprocal, contradicting \(d\ge1\).
 \end{proof}
 
@@ -46,7 +46,7 @@ Write \(p(z)=c_d z^d+\cdots+c_0\) with \(d\ge1\). The lower-order terms divided 
 For an integer \(m\ge0\), if an entire function satisfies \(|f(z)|\le C(1+|z|)^m\), then \(f\) is a polynomial of degree at most \(m\). Cauchy's estimates force all derivatives of order greater than \(m\) to vanish.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-growth-and-degree}
 For every integer \(k>m\), Cauchy's estimate gives \(|f^{(k)}(0)|\le k! C(1+R)^m/R^k\). For \(R\ge1\) this is at most \(k! C 2^m R^{m-k}\), which tends to zero. Thus all such Taylor coefficients vanish. The Taylor series represents the function on every finite disc since it is entire, so the same finite polynomial works on the whole plane.
 \end{proof}
 
@@ -85,7 +85,7 @@ Every nonconstant complex
 polynomial has a zero.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 If polynomial \(p\) had no zero,
 \(1/p\) would be entire. Since \(|p(z)|\to\infty\), \(1/p\to0\) at infinity and
 is bounded outside a large disc; it is bounded on the remaining compact disc.
@@ -116,7 +116,7 @@ are \(a_k\), counted with multiplicity. Then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Divide \(f\) by the finite
 Blaschke-type factors that remove its zeros while preserving boundary modulus
 up to \(R/|a_k|\). The logarithm of the modulus of the resulting nonvanishing

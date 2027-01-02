@@ -47,7 +47,7 @@ E\ell(Z),
 attained by \(\delta(Y)=Y\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Assume a measurable nonnegative loss and positive definite \(I\). For any centered Gaussian \(U\) with nonsingular covariance and symmetric convex set \(C\), translating \(C\) cannot increase its Gaussian probability. To see this, intersect with a centered Gaussian density superlevel ellipsoid \(D\). The sets \((C+a)\cap D\) and \((C-a)\cap D\) are reflections. Their midpoint sum is contained in \(C\cap D\) by convexity, and Brunn–Minkowski bounds its volume below by their common volume. Integrating over density levels proves the probability claim. Apply it to each loss sublevel and integrate the complementary probabilities to get \(E\ell(U-a)\ge E\ell(U)\).
 
 For prior \(N(0,t^2 I^{-1})\), completing the square gives posterior mean \(bY\) and covariance \(bI^{-1}\) where \(b=t^2/(1+t^2)\). The translation argument shows that the posterior mean is Bayes with risk \(E\ell(\sqrt b Z)\). Every maximum risk dominates this Bayes risk. As \(t\to\infty\) the densities converge pointwise to the density of \(Z\), so Fatou gives a lower limit at least \(E\ell(Z)\). The rule \(Y\) has this constant risk, giving the reverse inequality.
@@ -73,7 +73,7 @@ E\ell(I^{-1/2}Z),
 The same conclusion for unbounded lower-semicontinuous losses follows by truncation when the required moment control holds.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Fix a finite set
 \(H=\{h_1,\ldots,h_k\}\) and a prior \(\pi\) on it. Weak convergence of the local finite experiments to the corresponding Gaussian subexperiment implies that the limiting Bayes risk of any sequence \(T_n\) is at least the optimal Gaussian Bayes risk:
 \[
@@ -99,7 +99,7 @@ Under quadratic loss, no estimator sequence can have uniformly smaller local asy
 over expanding root-\(n\) neighborhoods.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-a-covariance-lower-bound}
 Use bounded truncations \(\ell_M(u)=\min(\|u\|^2,M)\) in the preceding local minimax inequality with root-\(n\) scaling. Each is dominated by squared loss. Monotone convergence as \(M\) increases gives the Gaussian second moment, the sum of the component variances \(\operatorname{tr}(I^{-1})\). The expanding-neighborhood supremum is essential to this conclusion.
 \end{proof}
 
@@ -116,7 +116,7 @@ r_n\{T_n-(\theta_0+r_n^{-1}h)\}
 under \(P_{n,\theta_0+r_n^{-1}h}\), and the losses are uniformly integrable. Then \(T_n\) attains the local asymptotic minimax bound for quadratic loss.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-attaining-the-bound}
 For any fixed finite radius and truncation level, uniform weak convergence gives uniform convergence of the bounded continuous truncated quadratic risks. Uniform integrability removes the truncation uniformly in that radius, and the Gaussian tail expectation vanishes as well. Hence the limiting supremum on each fixed ball equals the Gaussian trace. Increasing the radius after the sample limit leaves it unchanged, matching the preceding lower bound.
 \end{proof}
 

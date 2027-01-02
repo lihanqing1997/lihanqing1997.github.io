@@ -25,7 +25,7 @@ There is a unique function \(\det:M_n(F)\to F\) such that, as a function of the 
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Multilinearity expands each column \(A_j=\sum_i a_{ij}e_i\). Alternation kills every term in which two selected basis vectors are equal. The surviving terms select a permutation \(\sigma\), and alternation assigns the sign \(\operatorname{sgn}(\sigma)\). This proves uniqueness and gives the formula; the formula itself is visibly multilinear, alternating, and normalized.
 \end{proof}
 
@@ -35,7 +35,7 @@ Multilinearity expands each column \(A_j=\sum_i a_{ij}e_i\). Alternation kills e
 Swapping two rows changes the sign of the determinant, multiplying a row by \(c\) multiplies the determinant by \(c\), and adding a multiple of one row to another leaves the determinant unchanged. A square matrix is invertible if and only if its determinant is nonzero.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The row operation rules follow from the same alternating multilinear properties applied to rows, or from \(\det A=\det A^\top\). Row reduction changes any matrix into an echelon matrix. If a zero row appears, the determinant is zero; otherwise the matrix reduces to the identity using operations whose determinant factors are nonzero, so the original determinant is nonzero.
 \end{proof}
 
@@ -48,7 +48,7 @@ For square matrices \(A,B\in M_n(F)\),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Fix \(A\) and view \(B\mapsto\det(AB)\) as a function of the columns of \(B\). It is alternating and multilinear, because multiplication by \(A\) is linear on columns. By uniqueness of the determinant, it must be \(c\det B\). Evaluating at \(B=I\) gives \(c=
 \det A\).
 \end{proof}
@@ -61,7 +61,7 @@ Over \(\mathbb R\), if the columns of \(A\) are \(v_1,
 \ldots,v_n)\) has the same orientation as the standard basis.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-volume-and-orientation}
 For dependent columns the parallelepiped lies in a proper linear subspace of volume zero and the determinant vanishes. For independent columns reduce to the identity by elementary column operations. Swaps preserve volume, rescaling a column multiplies volume by its absolute scale, and adding a multiple of another column translates slices parallel to that other column without changing their lengths. Integration of slice lengths preserves volume. Absolute determinant obeys the same three rules by multilinearity and alternation. Both quantities are one at the identity, so reversing the operations proves equality.
 \end{proof}
 
@@ -101,7 +101,7 @@ x_j=\frac{\det A_j(b)}{\det A},
 where \(A_j(b)\) replaces column \(j\) by \(b\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-cofactors-and-cramer-s-rule}
 In the permutation expansion group terms according to the column chosen in row \(i\). Move row \(i\) and that column \(j\) to the first positions by \(i-1+j-1\) adjacent swaps. The remaining signed sum is the corresponding minor, giving the cofactor formula. Now write \(b=\sum_\ell x_\ell A_{\cdot\ell}\) and expand the determinant in the replaced column. Each term except \(\ell=j\) has a repeated column, leaving \(x_j\det A\). Divide by the nonzero determinant.
 \end{proof}
 

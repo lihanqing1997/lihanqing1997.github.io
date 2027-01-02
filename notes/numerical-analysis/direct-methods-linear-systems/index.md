@@ -39,7 +39,9 @@ Gaussian elimination with partial pivoting computes the exact solution of \((A+\
 \end{theorem}
 
 \begin{proof}
-Use the factorization estimate below. The same scalar rounding argument in forward and backward substitution gives \((\widehat L+E_L)y=Pb\) and \((\widehat U+E_U)\widehat x=y\) with componentwise errors at most \(\gamma_{cn}\) times the respective absolute factors. Indeed each computed row is a sequence of rounded subtractions of products and a final division. Dividing through by their rounding factors yields the exact row with each coefficient multiplied by a product of at most \(cn\) factors or reciprocals. Multiply the two triangular equations and subtract \(PA\). The total perturbation is bounded entrywise by \((3\gamma_{cn}+\gamma_{cn}^2)|\widehat L||\widehat U|\). Apply \(P^\top\) to return to the original order. Large factor growth can outweigh small roundoff.
+Use the factorization estimate below. The same scalar rounding argument in forward and backward substitution gives \((\widehat L+E_L)y=Pb\) and \((\widehat U+E_U)\widehat x=y\) with componentwise errors at most \(\gamma_{cn}\) times the respective absolute factors. Indeed each computed row is a sequence of rounded subtractions of products and a final division.
+
+Dividing through by their rounding factors yields the exact row with each coefficient multiplied by a product of at most \(cn\) factors or reciprocals. Multiply the two triangular equations and subtract \(PA\). The total perturbation is bounded entrywise by \((3\gamma_{cn}+\gamma_{cn}^2)|\widehat L||\widehat U|\). Apply \(P^\top\) to return to the original order. Large factor growth can outweigh small roundoff.
 \end{proof}
 
 ### Pivot growth
@@ -94,7 +96,9 @@ for a fixed implementation constant \(c\) with \(cnu<1\), provided all eliminati
 \end{theorem}
 
 \begin{proof}
-Follow one entry through the eventual pivot ordering. Each update is \(a_{k+1}=(a_k-\widehat l_{ik}\widehat u_{kj}(1+\delta_k))(1+\epsilon_k)\) with both errors bounded by \(u\). Solve backward for \(a_k\). Repeated substitution expresses the initial permuted entry as a sum of computed products times factors \((1+\delta_k)\prod_{s<k}(1+\epsilon_s)^{-1}\). The terminal entry is an upper entry or a multiplier times its pivot divided by one final rounding factor. Each coefficient thus contains at most \(cn\) factors or reciprocals for a fixed implementation constant. For \(m u<1\) these products are between \((1-u)^m\) and \((1-u)^{-m}\), hence within \(\gamma_m=mu/(1-mu)\) of one by Bernoulli's inequality. Subtract the exact product of the computed factors and sum absolute values entrywise. Take maximum row sums, use submultiplicativity, then substitute the definition of \(\rho\). Even with bounded multipliers the row norm of the lower factor can grow with \(n\).
+Follow one entry through the eventual pivot ordering. Each update is \(a_{k+1}=(a_k-\widehat l_{ik}\widehat u_{kj}(1+\delta_k))(1+\epsilon_k)\) with both errors bounded by \(u\). Solve backward for \(a_k\). Repeated substitution expresses the initial permuted entry as a sum of computed products times factors \((1+\delta_k)\prod_{s<k}(1+\epsilon_s)^{-1}\). The terminal entry is an upper entry or a multiplier times its pivot divided by one final rounding factor.
+
+Each coefficient thus contains at most \(cn\) factors or reciprocals for a fixed implementation constant. For \(m u<1\) these products are between \((1-u)^m\) and \((1-u)^{-m}\), hence within \(\gamma_m=mu/(1-mu)\) of one by Bernoulli's inequality. Subtract the exact product of the computed factors and sum absolute values entrywise. Take maximum row sums, use submultiplicativity, then substitute the definition of \(\rho\). Even with bounded multipliers the row norm of the lower factor can grow with \(n\).
 \end{proof}
 
 The proof accumulates local dot-product errors in each Schur-complement

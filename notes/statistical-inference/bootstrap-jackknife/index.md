@@ -53,7 +53,7 @@ P^\star\!\left\{
 where \(S_n^2=P_n(X-\bar X)^2\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Conditionally on the data, \(X_i^\star-\bar X\) are i.i.d. with mean zero and variance \(S_n^2\). The conditional Lindeberg condition is
 \[
 \frac1{nS_n^2}\sum_{i=1}^n
@@ -83,8 +83,10 @@ If \(T\) is Hadamard differentiable at \(P\), with a continuous linear derivativ
 the same limit as \(\sqrt n\{T(P_n)-T(P)\}\).
 \end{theorem}
 
-\begin{proof}
-Write \(H_n=\sqrt n(P_n-P)\), \(K_n=\sqrt n(P_n^\star-P_n)\). Conditional weak convergence implies unconditional tightness of \(K_n\) by averaging bounded Lipschitz tests. The pair is tight and every joint limit is supported on the product of the closed linear tangent spaces. Apply the ordinary functional delta argument to the map \((u,v)\mapsto T(u+v)-T(u)\) at \((P,0)\). Its derivative is \(T'_P(h+k)-T'_P(h)=T'_P k\). More explicitly, on any convergent subsequence represent the pair on one probability space with almost sure convergence. Hadamard differentiability along both paths gives a difference from \(T'_P K_n\) tending to zero there. Thus the remainder is unconditionally \(o_P(1)\). Its conditional probability of exceeding any tolerance has expectation tending to zero and hence vanishes in probability. Conditional continuous mapping for the bounded linear derivative and conditional Slutsky finish the proof.
+\begin{proof}\label{proof-2}
+Write \(H_n=\sqrt n(P_n-P)\), \(K_n=\sqrt n(P_n^\star-P_n)\). Conditional weak convergence implies unconditional tightness of \(K_n\) by averaging bounded Lipschitz tests. The pair is tight and every joint limit is supported on the product of the closed linear tangent spaces. Apply the ordinary functional delta argument to the map \((u,v)\mapsto T(u+v)-T(u)\) at \((P,0)\). Its derivative is \(T'_P(h+k)-T'_P(h)=T'_P k\).
+
+More explicitly, on any convergent subsequence represent the pair on one probability space with almost sure convergence. Hadamard differentiability along both paths gives a difference from \(T'_P K_n\) tending to zero there. Thus the remainder is unconditionally \(o_P(1)\). Its conditional probability of exceeding any tolerance has expectation tending to zero and hence vanishes in probability. Conditional continuous mapping for the bounded linear derivative and conditional Slutsky finish the proof.
 \end{proof}
 
 ### Bootstrap confidence intervals
@@ -148,7 +150,7 @@ and
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-jackknife-bias-and-variance-estimates}
 By definition \(J_i=n\hat\theta-(n-1)\hat\theta_{(-i)}\). Subtract the average to get \(J_i-\bar J=-(n-1)(\hat\theta_{(-i)}-\bar\theta_{(-\cdot)})\). Squaring and summing proves the identity. Also \(\hat\theta-\bar J=(n-1)(\bar\theta_{(-\cdot)}-\hat\theta)\), explaining the bias correction. Accuracy of that correction is a separate smoothness question.
 \end{proof}
 
@@ -171,7 +173,7 @@ n\,\widehat{\operatorname{Var}}_{\mathrm{jack}}(\hat\theta)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The leave-one-out expansion is
 \[
 \hat\theta_{(-i)}-\theta

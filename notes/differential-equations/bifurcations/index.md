@@ -27,7 +27,7 @@ If
 \(x=x(\mu)\), with unchanged stable and unstable dimensions.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The implicit function theorem
 gives the branch. Eigenvalues vary continuously, so none cross the imaginary
 axis in a sufficiently small neighborhood.
@@ -52,7 +52,7 @@ then smooth coordinate and parameter changes reduce the local equilibrium
 equation to the saddle-node form up to a nonzero factor.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-scalar-saddle-node-conditions}
 Assume \(f\) smooth. Since \(f_\mu\ne0\), the implicit function theorem writes equilibria as \(\mu=h(x)\). Differentiating twice gives \(h'(0)=0\) and \(h''(0)=-f_{xx}/f_\mu\ne0\). Taylor with integral remainder gives \(h(x)=x^2 a(x)\) with \(a(0)=h''(0)/2\). Then \(y=x\sqrt{|a(x)|}\) is a smooth local coordinate with nonzero derivative. Factor \(f(x,\mu)=(\mu-h(x))\int_0^1f_\mu(x,h(x)+s(\mu-h(x)))\,ds\). The last factor stays nonzero. The remaining equation is \(\mu=\operatorname{sign}(a(0))y^2\), the saddle-node form after a possible parameter reversal.
 \end{proof}
 

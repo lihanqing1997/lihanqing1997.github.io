@@ -26,7 +26,7 @@ Let \(f\in K[x]\). A splitting field of \(f\) over \(K\) is an extension \(L/K\)
 Every nonconstant polynomial has a splitting field, unique up to \(K\)-isomorphism.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Existence follows by adjoining one root of an irreducible factor and inducting on the degree. Uniqueness follows by extending a \(K\)-isomorphism step by step along roots of corresponding irreducible polynomials.
 \end{proof}
 
@@ -40,7 +40,7 @@ An algebraic extension \(L/K\) is normal if every irreducible polynomial in \(K[
 A finite extension \(L/K\) is normal iff \(L\) is the splitting field over \(K\) of some polynomial in \(K[x]\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-normal-extensions}
 If \(L/K\) is finite normal choose finitely many generators and multiply their minimal polynomials. Normality puts every root in \(L\), while the chosen roots generate it, proving it is the splitting field. Conversely a \(K\)-embedding into an algebraic closure permutes the distinct roots of a defining polynomial and therefore preserves its splitting field. Each conjugate of an element is the image of that element by an embedding of its simple subfield, which extends across a finite tower by choosing roots of the successive minimal polynomials. Thus every conjugate lies in \(L\), proving normality.
 \end{proof}
 
@@ -50,7 +50,7 @@ If \(L/K\) is finite normal choose finitely many generators and multiply their m
 Let \(L/K\) be finite inside an algebraic closure \(\overline K\). Then \(L/K\) is normal iff every \(K\)-embedding \(L\hookrightarrow\overline K\) has image \(L\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 A \(K\)-embedding sends a root of an irreducible polynomial to another root of the same polynomial. Normality says all those conjugate roots already lie in \(L\), so the embedding lands in \(L\). Conversely, if every embedding preserves \(L\), then conjugates of elements of \(L\) stay in \(L\), forcing splitting.
 \end{proof}
 

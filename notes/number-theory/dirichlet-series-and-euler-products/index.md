@@ -39,7 +39,7 @@ D_{a*b}(s)=D_a(s)D_b(s).
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Absolute convergence permits
 rearrangement:
 \[
@@ -64,7 +64,7 @@ D_a(s)=\prod_p(1-a(p)p^{-s})^{-1}.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Expand a finite product over
 \(p\le P\). Unique factorization gives exactly the terms \(a(n)n^{-s}\) whose
 prime divisors are at most \(P\). Absolute convergence allows passage to the
@@ -87,7 +87,7 @@ Since no Euler factor vanishes and the logarithm converges absolutely,
 \]
 where \(\Lambda(p^k)=\log p\) and is zero otherwise.
 
-\begin{proof}[Logarithmic derivative.]
+\begin{proof}[Logarithmic derivative.]\label{proof-3}
 \[
 \log\zeta(s)=\sum_p\sum_{k\ge1}\frac1{k p^{ks}}.
 \]
@@ -110,7 +110,7 @@ If
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-abel-summation}
 For \(x\ge1\) write \(f(n)=f(x)-\int_n^x f'(t)\,dt\) in the finite sum. The first parts add to \(A(x)f(x)\). Exchange the finite sum with the integral. At each \(t\) the terms present have \(n\le t\) and sum to \(A(t)\), giving the formula including integer endpoints.
 \end{proof}
 

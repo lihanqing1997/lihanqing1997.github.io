@@ -35,7 +35,7 @@ If \(V\) is finite-dimensional, then \(\dim V^*=\dim V\), and every \(\varphi\in
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-linear-functionals-and-dual-bases}
 Evaluate the proposed expansion on each \(v_j\). Only \(v^j\) survives, giving \(\varphi(v_j)\). Two linear maps agreeing on a basis agree everywhere. The same evaluations recover every coefficient uniquely, so these \(n\) functionals form a basis.
 \end{proof}
 
@@ -58,7 +58,7 @@ If \(V\) is finite-dimensional and \(U\subset V\) is a subspace, then
 Moreover, \((V/U)^*\cong U^\circ\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Extend a basis \((u_1,
 \ldots,u_k)\) of \(U\) to a basis \((u_1,
 \ldots,u_k,v_{k+1},
@@ -86,7 +86,7 @@ In dual bases, the matrix of \(T':W^*\to V^*\) is the transpose of the matrix of
 in finite dimension.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-transpose-maps}
 If \(Tv_j=\sum_i a_{ij}w_i\), then \((T'w^i)(v_j)=a_{ij}\), giving the transpose. The composition \(\psi T\) is zero exactly when \(\psi\) vanishes on the image. Its image functionals all vanish on \(\ker T\). Conversely a functional vanishing there defines \(\psi(Tv)=\varphi(v)\) independently of the preimage. Extend this functional from the image to the codomain by completing a basis. This proves the image identity and rank equality by dimension.
 \end{proof}
 
@@ -111,7 +111,7 @@ The evaluation map
 is always injective. If \(V\) is finite-dimensional, it is an isomorphism.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 If \(v\ne0\), extend \(v\) to a basis and take the dual coordinate functional that sends \(v\) to \(1\); hence \(\eta(v)\ne0\). In finite dimension, \(\dim V=\dim V^*=\dim V^{**}\), so an injective map \(V\to V^{**}\) is bijective.
 \end{proof}
 
@@ -121,7 +121,7 @@ If \(v\ne0\), extend \(v\) to a basis and take the dual coordinate functional th
 A proper subspace \(H\subset V\) has codimension one if and only if \(H=\ker\varphi\) for some nonzero functional \(\varphi\in V^*\). Thus nonzero linear functionals are exactly homogeneous linear equations whose solution sets are hyperplanes.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-hyperplanes-and-linear-equations}
 A nonzero scalar-valued functional has rank one, so its quotient by the kernel is one-dimensional. Conversely if \(V/H\) is one-dimensional choose an isomorphism from it to the scalar field and compose with the quotient map. The resulting nonzero functional has exactly kernel \(H\).
 \end{proof}
 

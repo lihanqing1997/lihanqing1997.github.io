@@ -34,7 +34,7 @@ If \(\alpha\) is irrational, infinitely many \(p/q\) satisfy
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Place the \(Q+1\) fractional
 parts
 \[
@@ -75,8 +75,10 @@ If \(0<q<q_{n+1}\), then
 for every integer \(p\). Thus convergents are best approximations.
 \end{theorem}
 
-\begin{proof}
-Write \(t\) for the complete quotient after the \(n\)th convergent. The recurrence gives \(\alpha=(p_nt+p_{n-1})/(q_nt+q_{n-1})\) with \(t>a_{n+1}\). The adjacent determinant is \(\pm1\), so \(|q_n\alpha-p_n|=1/(q_nt+q_{n-1})<1/q_{n+1}\). Denominators are nondecreasing, with a possible initial tie. For optimality express \((p,q)\) as an integer combination of the adjacent vectors at \(n,n+1\) using unimodularity. The first coefficient cannot vanish. If the second vanishes the assertion follows by taking a nonzero multiple. Otherwise the coefficients have opposite signs because \(0<q<q_{n+1}\). The two adjacent signed errors alternate, so their weighted contributions have the same sign and magnitude at least that of the first error in total.
+\begin{proof}\label{proof-of-theorem-continued-fractions}
+Write \(t\) for the complete quotient after the \(n\)th convergent. The recurrence gives \(\alpha=(p_nt+p_{n-1})/(q_nt+q_{n-1})\) with \(t>a_{n+1}\). The adjacent determinant is \(\pm1\), so \(|q_n\alpha-p_n|=1/(q_nt+q_{n-1})<1/q_{n+1}\). Denominators are nondecreasing, with a possible initial tie. For optimality express \((p,q)\) as an integer combination of the adjacent vectors at \(n,n+1\) using unimodularity.
+
+The first coefficient cannot vanish. If the second vanishes the assertion follows by taking a nonzero multiple. Otherwise the coefficients have opposite signs because \(0<q<q_{n+1}\). The two adjacent signed errors alternate, so their weighted contributions have the same sign and magnitude at least that of the first error in total.
 \end{proof}
 
 \begin{example}\label{example-continued-fractions}
@@ -102,8 +104,10 @@ Every irrational
 The constant \(1/\sqrt5\) is optimal.
 \end{theorem}
 
-\begin{proof}
-The exact error formula gives \(1/(q_n|q_n\alpha-p_n|)=a_{n+1}+[0;a_{n+2},\ldots]+q_{n-1}/q_n\). If infinitely many partial quotients are at least three this exceeds \(\sqrt5\) infinitely often. If eventually all are at most two and infinitely many are two, the following tail exceeds \(1/3\) at these indices, again giving \(2+1/3>\sqrt5\). Otherwise all late digits are one. The forward tail is \(1/\phi\) for \(\phi=(1+\sqrt5)/2\). The rational backward ratios iterate \(r\mapsto1/(1+r)\), alternating strictly around its irrational fixed point \(1/\phi\). Infinitely many sums therefore exceed \(1+2/\phi=\sqrt5\). For sharpness, at \(\alpha=\phi\) the nonzero integer \(p^2-pq-q^2\) has absolute value at least one. Factoring it implies \(q^2|\phi-p/q|\ge1/|p/q-(1-\sqrt5)/2|\). Along any sequence approaching \(\phi\) the right side tends to \(1/\sqrt5\), excluding infinitely many solutions for any smaller constant.
+\begin{proof}\label{proof-of-theorem-hurwitz}
+The exact error formula gives \(1/(q_n|q_n\alpha-p_n|)=a_{n+1}+[0;a_{n+2},\ldots]+q_{n-1}/q_n\). If infinitely many partial quotients are at least three this exceeds \(\sqrt5\) infinitely often. If eventually all are at most two and infinitely many are two, the following tail exceeds \(1/3\) at these indices, again giving \(2+1/3>\sqrt5\). Otherwise all late digits are one. The forward tail is \(1/\phi\) for \(\phi=(1+\sqrt5)/2\).
+
+The rational backward ratios iterate \(r\mapsto1/(1+r)\), alternating strictly around its irrational fixed point \(1/\phi\). Infinitely many sums therefore exceed \(1+2/\phi=\sqrt5\). For sharpness, at \(\alpha=\phi\) the nonzero integer \(p^2-pq-q^2\) has absolute value at least one. Factoring it implies \(q^2|\phi-p/q|\ge1/|p/q-(1-\sqrt5)/2|\). Along any sequence approaching \(\phi\) the right side tends to \(1/\sqrt5\), excluding infinitely many solutions for any smaller constant.
 \end{proof}
 
 A number is badly approximable if

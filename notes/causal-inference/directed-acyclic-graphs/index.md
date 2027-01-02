@@ -125,7 +125,9 @@ d-separation relations if and only if they have the same undirected skeleton and
 \end{theorem}
 
 \begin{proof}[Necessity and an external equivalence criterion.]
-For necessity, adjacent vertices admit no separating set disjoint from the endpoints, because their edge stays active. For two nonadjacent vertices, take the parents of a vertex for which the other is a nondescendant. Every path entering through a parent is blocked there. A path starting outward must meet a collider before reaching a nondescendant, and that collider is a descendant of the starting vertex, so neither it nor its descendants can be in the parent set. Thus the separations determine the skeleton. In an unshielded triple each separating set for the endpoints must contain the middle vertex if it is a noncollider and must exclude it if it is a collider. This recovers the unshielded colliders.
+For necessity, adjacent vertices admit no separating set disjoint from the endpoints, because their edge stays active. For two nonadjacent vertices, take the parents of a vertex for which the other is a nondescendant. Every path entering through a parent is blocked there.
+
+A path starting outward must meet a collider before reaching a nondescendant, and that collider is a descendant of the starting vertex, so neither it nor its descendants can be in the parent set. Thus the separations determine the skeleton. In an unshielded triple each separating set for the endpoints must contain the middle vertex if it is a noncollider and must exclude it if it is a collider. This recovers the unshielded colliders.
 
 For sufficiency use the graph-theoretic equivalence criterion of Verma and Pearl, as stated in [Chickering (1995), Theorem 1](https://maxchickering.com/publications/uai95.pdf). This external direction applies to finite directed acyclic graphs on the same labeled vertex set. Equality of skeletons supplies the same adjacencies and equality of unshielded colliders supplies exactly the same v-structures. Its conclusion is equality of the conditional independence models. No faithfulness assumption about a sampled distribution is needed for this comparison of graphs.
 \end{proof}

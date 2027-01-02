@@ -41,7 +41,7 @@ At a fixed center \(\theta_0\), suppose the alternatives outside each radius \(\
 For a single uniformly consistent estimator assume additionally that for each radius \(\varepsilon>0\) there is a finite list of centers whose \(\varepsilon/2\)-balls cover the parameter space. Each center must admit a test with uniformly vanishing rejection probability on its inner ball and uniformly vanishing acceptance probability outside its \(\varepsilon\)-ball.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-consistency-from-uniformly-consistent-tests}
 At a fixed scale reject the center if any component test rejects. A finite union bound gives vanishing rejection probability at the center, and on any covered alternative the miss probability is at most the miss probability of its covering test. This only tests a particular center.
 
 For the uniform version use a finite list of candidate centers at each scale. Choose the first accepted one, using the first by default if none are accepted. At any truth choose an inner ball containing it. An error larger than the outer radius requires either rejection of this particular center or acceptance of some center whose outer ball misses the truth. A union bound over the fixed finite list makes this probability vanish uniformly. For radius \(1/k\) choose increasing integers \(N_k\) so the uniform error probability is at most \(1/k\) at every \(n\ge N_k\). Use the scale \(1/k\) for \(N_k\le n<N_{k+1}\). This single estimator is uniformly consistent.
@@ -100,7 +100,7 @@ I_{\theta_0}^{-1}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Substitute the score expansion:
 \[
 \begin{aligned}
@@ -154,7 +154,7 @@ with equality for
 \(\varphi_{\mathrm{eff}}=I_{\theta_0}^{-1}\dot\ell_{\theta_0}\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Le Cam's third lemma says that under local parameter \(h\), the asymptotic mean shift of
 \(n^{-1/2}\sum\varphi(X_i)\) is
 \(P(\varphi\dot\ell^\top)h\). Regularity requires this shift to equal \(h\), proving the identity. In the Hilbert space \(L_2(P)\), write

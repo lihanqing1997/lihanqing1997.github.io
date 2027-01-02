@@ -34,14 +34,10 @@ There are finitely many such points inside. Otherwise compactness gives an accum
 For the same type of contour, if \(f\) and \(g\) are holomorphic on a neighborhood of the contour and its interior and \(|g|<|f|\) on \(\gamma\), then \(f\) and \(f+g\) have the same number of zeros inside \(\gamma\), counted with multiplicity.
 \end{theorem}
 
+<span id="homotopy-proof-of-rouché"></span>
+
 \begin{proof}
 Let \(F_t=f+tg\) for \(0\le t\le1\). On the contour \(|F_t|\ge |f|-|g|\), whose minimum is strictly positive by compactness. Thus \(F_t'/F_t\) depends continuously on \(t\) uniformly along the contour. Its integral divided by \(2\pi i\) varies continuously in \(t\) and by the argument principle is an integer counting the zeros of \(F_t\) with multiplicity. A continuous integer-valued function on an interval is constant. Compare \(t=0\) and \(t=1\).
-\end{proof}
-
-### Homotopy proof of Rouché
-
-\begin{proof}
-For \(0\le t\le1\), the functions \(f+tg\) do not vanish on \(\gamma\). Their winding numbers around zero are constant in \(t\), so the argument principle gives the same zero count for \(f\) and \(f+g\).
 \end{proof}
 
 ### Polynomial example

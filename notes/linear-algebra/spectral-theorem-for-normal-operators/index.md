@@ -40,7 +40,7 @@ A=U\Lambda U^*
 for a unitary \(U\) and diagonal \(\Lambda\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Since \(\mathbb C\) is algebraically closed, \(T\) has an eigenvector. If \(Tv=\lambda v\) and \(T\) is normal, then \(T^*v=\overline{\lambda}v\); this follows from \(\|(T-
 \lambda I)v\|=\|(T-
 \lambda I)^*v\|\). The orthogonal complement of \(v\) is invariant under both \(T\) and \(T^*\), so induction gives an orthonormal eigenbasis. The converse is immediate for diagonal matrices in an orthonormal basis.
@@ -52,7 +52,7 @@ Since \(\mathbb C\) is algebraically closed, \(T\) has an eigenvector. If \(Tv=\
 If \(T=T^*\), then all eigenvalues of \(T\) are real and eigenspaces belonging to distinct eigenvalues are orthogonal. Thus a real symmetric matrix has an orthonormal basis of real eigenvectors.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 If \(Tv=\lambda v\), then \(\lambda\langle v,v\rangle=\langle Tv,v\rangle=\langle v,Tv\rangle=\overline{\lambda}\langle v,v\rangle\), so \(\lambda\) is real. If \(Tu=\lambda u\) and \(Tv=\mu v\), then \(\lambda\langle u,v\rangle=\langle Tu,v\rangle=\langle u,Tv\rangle=\mu\langle u,v\rangle\), so \(\langle u,v\rangle=0\) when \(\lambda\ne\mu\).
 \end{proof}
 
@@ -66,7 +66,7 @@ If \(A=A^*\) has eigenvalues \(\lambda_1\le\cdots\le\lambda_n\), then for \(\|x\
 The minimum and maximum are attained at eigenvectors for \(\lambda_1\) and \(\lambda_n\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Write \(x=\sum_i c_iq_i\) in an orthonormal eigenbasis. Then
 \[
 x^*Ax=\sum_i\lambda_i|c_i|^2,
@@ -85,7 +85,7 @@ f(A)=Uf(\Lambda)U^*,
 where \(f(\Lambda)\) is diagonal with entries \(f(\lambda_i)\). This defines square roots, exponentials, and spectral projections for normal matrices.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-functional-calculus}
 Multiplication cancels every intervening \(U^*U\), giving \(A^j=U\Lambda^jU^*\) including \(j=0\). Linearity gives the polynomial case. For a function on the finite spectrum use its Lagrange interpolation polynomial at the distinct eigenvalues. Any two interpolants give the same diagonal entries. Within each eigenspace the resulting action is scalar and independent of the chosen orthonormal basis.
 \end{proof}
 
@@ -103,7 +103,7 @@ A complex operator
 of eigenvectors.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The characteristic polynomial
 has a root \(\lambda\), so choose a unit eigenvector \(v\). Normality implies
 \[

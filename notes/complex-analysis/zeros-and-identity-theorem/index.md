@@ -26,7 +26,7 @@ If \(f\) is holomorphic near \(a\) and not identically zero, then \(a\) is a zer
 On a connected domain the zeros of a holomorphic function that is not identically zero are isolated. If zeros accumulated inside the domain, the Taylor expansion at the accumulation point would have all coefficients zero, forcing the function to vanish nearby.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-isolated-zeros}
 Let \(E\) consist of the points where every derivative, including order zero, vanishes. Continuity of the derivatives makes \(E\) relatively closed. A Taylor series based at a point of \(E\) vanishes on a disc, making \(E\) open. Connectedness and \(f\not\equiv0\) imply \(E\) is empty. At a zero \(a\), let \(m\) be the first order with \(f^{(m)}(a)\ne0\). Factoring the series gives \((z-a)^m g(z)\) with \(g(a)=f^{(m)}(a)/m!\ne0\). Continuity keeps \(g\) nonzero near \(a\), so no other zero occurs there.
 \end{proof}
 
@@ -36,7 +36,7 @@ Let \(E\) consist of the points where every derivative, including order zero, va
 If two holomorphic functions on a connected domain agree on a set with an accumulation point in the domain, then they agree everywhere. Apply isolated zeros to their difference.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-identity-theorem}
 The difference is holomorphic and has zeros approaching an interior point. By continuity the limit point is also a zero, violating isolation unless the difference is identically zero on this connected domain.
 \end{proof}
 
@@ -46,7 +46,7 @@ The difference is holomorphic and has zeros approaching an interior point. By co
 A holomorphic continuation, if it exists along a connected overlap, is unique. Local agreement propagates across overlapping discs by the identity theorem.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-analytic-continuation-uniqueness}
 On the connected overlap, subtract the two proposed continuations. They agree on an open neighborhood carrying the original germ, so the difference has a nonisolated zero. The identity theorem makes it zero throughout the overlap. For a finite chain carry this equality from each overlap to the next using the same argument.
 \end{proof}
 
@@ -56,7 +56,7 @@ On the connected overlap, subtract the two proposed continuations. They agree on
 Orders add under multiplication: \(\operatorname{ord}_a(fg)=\operatorname{ord}_a f+\operatorname{ord}_a g\), with poles treated later as negative orders. This arithmetic of orders underlies the argument principle.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-multiplicity-and-products}
 Write \(f=(z-a)^m u\) and \(g=(z-a)^n v\), where the remaining factors are holomorphic and nonzero at \(a\). Then \(fg=(z-a)^{m+n}uv\) and \(u(a)v(a)\ne0\), giving exactly order \(m+n\). The computation permits negative integers when a pole is present, including cancellation to order zero.
 \end{proof}
 
@@ -84,7 +84,7 @@ for a holomorphic \(g\) with \(g(a)\ne0\). The integer \(m\) is the order of
 the zero.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Factor the first nonzero term
 from the Taylor series:
 \[
@@ -102,7 +102,7 @@ If holomorphic functions
 then \(f\equiv g\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Apply local factorization to
 \(h=f-g\). Unless \(h\) vanishes identically near the accumulation point, its
 zeros there are isolated, contradicting accumulation. The set on which \(h\)
@@ -134,7 +134,7 @@ holomorphic \(f_n\) converge locally uniformly to \(f\) on a domain, then either
 \(f\) is nonvanishing or \(f\equiv0\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 If \(f\not\equiv0\) has a zero
 at \(a\), choose a small circle around \(a\) on which \(f\ne0\). Uniform
 convergence and Rouché's theorem imply \(f_n\) and \(f\) have the same positive

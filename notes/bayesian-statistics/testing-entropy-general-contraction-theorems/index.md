@@ -32,7 +32,7 @@ where \(V(P_0,P)=P_0[\log(p_0/p)-K(P_0,P)]^2\).
 If \(\Pi(B_n(P_0,\varepsilon_n))\ge \exp(-C n\varepsilon_n^2)\), then the posterior denominator is not smaller than \(\exp(-(C+c)n\varepsilon_n^2)\) with high \(P_0\)-probability.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Integrate the likelihood ratio over the KL-variance ball. The mean and variance bounds for log likelihood ratios imply, through exponential or Chebyshev-type control, that the integrated likelihood is not exponentially smaller than its prior mass on that ball.
 \end{proof}
 
@@ -48,7 +48,7 @@ The covering number \(N(\varepsilon,\mathcal F,d)\) is the smallest number of \(
 Let \(r=n\varepsilon_n^2\) and cover the separated alternatives in the sieve by \(N\le e^{Ar}\) sets. Suppose each set has a test \(\phi_j\in[0,1]\) with null rejection probability at most \(e^{-Br}\) and miss probability uniformly at most \(e^{-Cr}\) on that set. If \(B>A\) and \(C>0\), a single test attains errors at most \(e^{-(B-A)r}\) and \(e^{-Cr}\) respectively.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Take \(\phi=\max_{j\le N}\phi_j\). Since all the tests are nonnegative,
 \[
 E_0\phi\le\sum_{j=1}^N E_0\phi_j\le Ne^{-Br}\le e^{-(B-A)r}.
@@ -64,7 +64,7 @@ The theorem combines the denominator, sieve, and testing bounds.
 If the prior mass, sieve entropy, sieve complement mass, and testing conditions all hold at \(\varepsilon_n\), then the posterior contracts at rate \(\varepsilon_n\) up to a sufficiently large constant.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Decompose the posterior outside the target ball into the part inside the sieve and the sieve complement. Tests control the expected numerator on the sieve. The prior controls the sieve complement. The KL mass lower bound controls the denominator. Markov's inequality converts expected bounds into convergence in probability.
 \end{proof}
 
@@ -95,7 +95,7 @@ D(2\varepsilon,\mathcal F,d)
 \]
 \end{definition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Any \(\varepsilon\)-cover can contain at most one point of a \(2\varepsilon\)-packing in each ball, giving the first inequality. A maximal \(\varepsilon\)-packing is an \(\varepsilon\)-cover, because any uncovered point could be added, giving the second.
 \end{proof}
 
@@ -117,7 +117,7 @@ with \(C<c\), then there is one test of \(P_0\) against
 whose errors are exponentially small.
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Use covering centers in the alternative, as required for the testing hypothesis. Cover the alternative by \(N\) local balls and let \(\phi\) be the maximum of their tests. Under \(P_0\), a union bound gives error at most
 \[
 Ne^{-cn\varepsilon^2}
@@ -145,8 +145,10 @@ Then for sufficiently large \(M\),
 \]
 \end{theorem}
 
-\begin{proof}
-Put \(r=n\varepsilon_n^2\) and \(C=C_1+2\). The denominator lemma in Chapter 28 gives a lower bound \(e^{-Cr}\) with probability tending to one. From each radius-\(\varepsilon_n\) covering ball meeting the sieve alternative pick one alternative center inside. Its doubled ball covers the intersection by the triangle inequality. The maximum of these tests has null error at most \(e^{(C_2-cM^2)r}\) by the union bound, and miss probability at most \(e^{-cM^2r}\) at every sieve alternative. Choose \(cM^2>\max(C_2,C+1)\). On the denominator event, split the posterior probability into the test and the remaining numerator multiplied by \(e^{Cr}\). Taking expectations under truth, the latter is bounded by \(e^{Cr}\int_A E_\theta(1-\phi)\,\mathrm{d}\Pi(\theta)\) for the alternative \(A\), by Tonelli and change of law. Bound by the miss probability on the sieve and by one off it. This gives \(2e^{-r}\). The expected test and the probability of denominator failure vanish. Markov gives the claim.
+\begin{proof}\label{proof-6}
+Put \(r=n\varepsilon_n^2\) and \(C=C_1+2\). The denominator lemma in Chapter 28 gives a lower bound \(e^{-Cr}\) with probability tending to one. From each radius-\(\varepsilon_n\) covering ball meeting the sieve alternative pick one alternative center inside. Its doubled ball covers the intersection by the triangle inequality. The maximum of these tests has null error at most \(e^{(C_2-cM^2)r}\) by the union bound, and miss probability at most \(e^{-cM^2r}\) at every sieve alternative.
+
+Choose \(cM^2>\max(C_2,C+1)\). On the denominator event, split the posterior probability into the test and the remaining numerator multiplied by \(e^{Cr}\). Taking expectations under truth, the latter is bounded by \(e^{Cr}\int_A E_\theta(1-\phi)\,\mathrm{d}\Pi(\theta)\) for the alternative \(A\), by Tonelli and change of law. Bound by the miss probability on the sieve and by one off it. This gives \(2e^{-r}\). The expected test and the probability of denominator failure vanish. Markov gives the claim.
 \end{proof}
 
 ### Non-iid and experiment-specific forms
@@ -169,7 +171,7 @@ in inverse problems, it is often the norm after the forward operator. Contractio
 Assume the KL and variance neighborhood condition in Chapter 28 with rate \(\bar\varepsilon_n\) and mass exponent \(C_1\), \(r=n\bar\varepsilon_n^2\to\infty\). At the larger rate \(\varepsilon_n\ge\bar\varepsilon_n\) assume tests for \(d>M\varepsilon_n\) inside the sieve with vanishing null error and maximal miss probability at most \(e^{-(C_1+3)n\varepsilon_n^2}\). If the prior sieve tail is at most \(e^{-(C_1+3)r}\), the posterior contracts at the larger rate.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-two-rate-version}
 Apply the denominator lemma in Chapter 28 with \(r=n\bar\varepsilon_n^2\) and constant \(C=C_1+2\). On the denominator event, split the posterior probability into the test and the remaining numerator multiplied by \(e^{Cr}\). Taking expectations under truth, the latter is bounded by \(e^{Cr}\int_A E_\theta(1-\phi)\,\mathrm{d}\Pi(\theta)\) for the alternative \(A\), by Tonelli and change of law. Bound by the miss probability on the sieve and by one off it. This gives \(2e^{-r}\). The expected test and the probability of denominator failure vanish. Markov gives the claim.
 \end{proof}
 
@@ -194,7 +196,7 @@ R_n^{1/(2\beta+1)}.
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-7}
 Apply the interpolation inequality on the high-posterior-probability sieve and substitute the two bounds. The posterior probability of leaving the sieve or the \(L^2\) ball vanishes.
 \end{proof}
 

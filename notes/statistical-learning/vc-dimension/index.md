@@ -96,7 +96,9 @@ Thresholds realize both labels at one point but cannot select just the larger of
 
 For boxes use the \(2p\) signed coordinate vectors. Start with \([-1,1]^p\) and move the face corresponding to each excluded point halfway toward zero. For the upper bound choose one point attaining each coordinate minimum and maximum. A box containing these at most \(2p\) witnesses contains all the points, so any extra point cannot be independently excluded.
 
-For balls take the \(p+1\) vertices of a regular simplex on the unit sphere. Affine independence allows an affine function \(w^\top x+b\) taking arbitrary prescribed signs there. On the unit sphere \(w^\top x+b\ge0\) is the ball inequality \(\|x-w/2\|^2\le1+\|w\|^2/4+b\) when at least one vertex is selected. A distant small ball realizes the empty set. Conversely any \(p+2\) points admit nonzero coefficients \(a_i\) with \(\sum a_i=0\) and \(\sum a_ix_i=0\). For every ball the weighted sum of scores \(r^2-\|x_i-c\|^2\) is the fixed number \(-\sum a_i\|x_i\|^2\). Selecting the positive coefficients and excluding the negative ones forces this sum positive. Reversing the labels forces it negative. Both cannot occur.
+For balls take the \(p+1\) vertices of a regular simplex on the unit sphere. Affine independence allows an affine function \(w^\top x+b\) taking arbitrary prescribed signs there. On the unit sphere \(w^\top x+b\ge0\) is the ball inequality \(\|x-w/2\|^2\le1+\|w\|^2/4+b\) when at least one vertex is selected. A distant small ball realizes the empty set.
+
+Conversely any \(p+2\) points admit nonzero coefficients \(a_i\) with \(\sum a_i=0\) and \(\sum a_ix_i=0\). For every ball the weighted sum of scores \(r^2-\|x_i-c\|^2\) is the fixed number \(-\sum a_i\|x_i\|^2\). Selecting the positive coefficients and excluding the negative ones forces this sum positive. Reversing the labels forces it negative. Both cannot occur.
 \end{proof}
 
 ### A complete Sauer-Shelah induction
@@ -163,7 +165,9 @@ n\gtrsim\frac{d+\log(1/\delta)}{\varepsilon^2}.
 \end{theorem}
 
 \begin{proof}
-Assume iid observations, measurable selections and suprema, and \(0<\varepsilon,\delta<1/2\). For a realizable sample an ERM has no errors. If such a classifier has true error \(q>\varepsilon\), the independent ghost sample contains at least \(n\varepsilon/2\) errors with probability at least \(1-4/(nq)\ge1/2\) for \(n\varepsilon\ge8\), by Chebyshev. Randomly split the pooled sample in half. For each error trace with \(k\ge n\varepsilon/2\) errors the probability all land in the ghost half is at most \(2^{-k}\) by sampling without replacement. The trace count is bounded by the growth function since the labels are fixed. Thus failure has probability at most \(2(2en/d)^d2^{-n\varepsilon/2}\) by Sauer's lemma for \(1\le d\le n\). To see the sample size, use \(\log u\le cu+\log(1/c)\) with \(u=n\varepsilon/d\), \(c=(\log2)/4\), leaving exponential decay in \(n\varepsilon\) after paying \(d\log(2e/(c\varepsilon))\). Dimension zero means all rules agree.
+Assume iid observations, measurable selections and suprema, and \(0<\varepsilon,\delta<1/2\). For a realizable sample an ERM has no errors. If such a classifier has true error \(q>\varepsilon\), the independent ghost sample contains at least \(n\varepsilon/2\) errors with probability at least \(1-4/(nq)\ge1/2\) for \(n\varepsilon\ge8\), by Chebyshev. Randomly split the pooled sample in half. For each error trace with \(k\ge n\varepsilon/2\) errors the probability all land in the ghost half is at most \(2^{-k}\) by sampling without replacement.
+
+The trace count is bounded by the growth function since the labels are fixed. Thus failure has probability at most \(2(2en/d)^d2^{-n\varepsilon/2}\) by Sauer's lemma for \(1\le d\le n\). To see the sample size, use \(\log u\le cu+\log(1/c)\) with \(u=n\varepsilon/d\), \(c=(\log2)/4\), leaving exponential decay in \(n\varepsilon\) after paying \(d\log(2e/(c\varepsilon))\). Dimension zero means all rules agree.
 
 An ERM is itself a learner. Conversely, if \(2n\) points are shattered, give them equal mass and independent fair target labels. Even with randomization a learner errs with probability one half on each unseen point, and at least half the mass is unseen. Expected error at least \(1/4\) contradicts a PAC guarantee with \(\varepsilon+\delta<1/4\) after averaging over targets.
 

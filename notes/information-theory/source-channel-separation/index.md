@@ -22,7 +22,7 @@ Separation theorems say that source representation and channel transmission can 
 For an iid source with entropy \(H(X)\) and a discrete memoryless channel of capacity \(C\), reliable transmission is possible if \(H(X)<C\) and impossible if \(H(X)>C\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-lossless-separation}
 With one channel use per symbol, choose an intermediate rate between entropy and capacity. Source coding gives vanishing block error and channel coding gives vanishing maximal error after removing the worst half of a slightly higher rate code. A union bound suffices. Conversely Fano bounds residual source block entropy by \(\log2+P_e n\log|\mathcal S|=o(n)\) on a finite alphabet. Data processing bounds transmitted information by \(nC\). Divide \(nH(S)\le nC+o(n)\) by \(n\).
 \end{proof}
 
@@ -34,7 +34,7 @@ For distortion level \(D\), lossy communication is possible when \(R(D)<C\) and 
 
 <span id="proof-by-concatenation-and-converse"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Take \(k=n\) in the separation proof below. For bounded distortion a maximal channel error \(\epsilon_n\) adds at most \(d_{\max}\epsilon_n\) to the source coding distortion, and expurgation makes this vanish. Conversely data processing and the two single-letter bounds give \(nR(D_n)\le nC\) for achieved mean distortion \(D_n\). Lower semicontinuity gives \(R(D)\le C\) in the limit.
 \end{proof}
 
@@ -66,7 +66,7 @@ Conversely, every achievable \(D\) must satisfy
 
 <span id="achievability"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Choose rates
 \[
 R(D)<R_s<R_c/\rho<C/\rho.
@@ -80,7 +80,7 @@ The source indices need not be equiprobable. Use a channel code at the intermedi
 
 ### Converse
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Let \(\widehat S^k\) be the final reconstruction. Rate-distortion converse gives
 \[
 kR(D)\le I(S^k;\widehat S^k).
@@ -99,7 +99,7 @@ Divide by \(n\) to obtain \(\rho R(D)\le C\).
 Under Hamming distortion \(R(0)=H(S)\). Reliable lossless transmission is possible for \(\rho H(S)<C\) and impossible for \(\rho H(S)>C\).
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-lossless-separation}
 At zero Hamming distortion a reconstruction equals the source almost surely. Therefore its information equals source entropy and identity reproduction attains that value. Applying the block-error proof at ratio \(k/n\) multiplies source entropy by \(\rho\). For example a uniform bit through a noiseless binary channel at ratio one is transmitted exactly at equality. The strict first-order bounds alone do not settle the boundary.
 \end{proof}
 

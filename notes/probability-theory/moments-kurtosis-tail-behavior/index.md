@@ -36,7 +36,7 @@ On a probability space, if \(0\lt p\le q\) and \(\mathbb E|X|^q\lt\infty\), then
 \end{proposition}
 
 \begin{proof}
-If \(p\lt q\), Jensen's inequality applied to the concave function \(u\mapsto u^{p/q}\) gives \(\mathbb E|X|^p=\mathbb E[(|X|^q)^{p/q}]\le(\mathbb E|X|^q)^{p/q}\). Taking \(p\)-th roots gives the stated norm inequality. The case \(p=q\) is immediate.
+If \(p\lt q\), Jensen's inequality applied to the concave function \(u\mapsto u^{p/q}\) gives \(\mathbb E|X|^p=\mathbb E[(|X|^q)^{p/q}]\le(\mathbb E|X|^q)^{p/q}\). Taking \(p\)-th roots gives the stated inequality. When \(p=q\) the two sides coincide. Here \(\|X\|_p=(\mathbb E|X|^p)^{1/p}\) is a quasi-norm for \(0<p<1\). Jensen's argument needs no triangle inequality.
 \end{proof}
 
 ### Tail integrals for powers
@@ -172,6 +172,17 @@ Use a power tail with exponent three.
 
 \begin{solution}
 Take \(P(X>x)=x^{-3}\) above one and one below. Tail integration yields \(EX^2=1+2\int_1^\infty x^{-2}\,\mathrm{d}x=3\), but the fourth moment integrates a positive constant to infinity. For \(X>2EX\), the centered absolute value exceeds \(X/2\), so centering cannot restore the fourth moment.
+\end{solution}
+\end{exercise}
+\begin{exercise}\label{exercise-moment-equality}
+For \(0<p<q\) and \(\mathbb E|X|^q<\infty\), characterize equality in \(\|X\|_p\le\|X\|_q\). Can equality hold for a nonconstant random variable?
+
+\begin{hint}
+Check strict concavity and identify the random variable to which Jensen was applied.
+\end{hint}
+
+\begin{solution}
+The function \(u^{p/q}\) is strictly concave on \([0,\infty)\), so equality holds exactly when \(|X|^q\) is constant almost surely. Equivalently \(|X|=c\) almost surely for some \(c\ge0\). Both sides then equal \(c\). The sign can still vary. For example, take the values \(-1\) and \(1\) with equal probabilities.
 \end{solution}
 \end{exercise}
 \end{exercises}

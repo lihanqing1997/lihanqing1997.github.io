@@ -40,7 +40,7 @@ D(p,r)-D(p,q)-D(q,r)
 \]
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Write each divergence in Bregman form and cancel the potential terms. The remaining linear terms collect into the displayed pairing between primal and dual coordinate differences.
 \end{proof}
 
@@ -55,7 +55,7 @@ D(p,r)=D(p,q)+D(q,r).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The tangent of the primal geodesic is represented by \(\theta(p)-\theta(q)\); the tangent of the dual geodesic is represented by \(\eta(r)-\eta(q)\). Orthogonality makes their pairing zero. The three-point identity then gives the equality.
 \end{proof}
 
@@ -92,7 +92,7 @@ For any \(p,q,r\),
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Write all three canonical
 divergences as
 \(\psi(\theta_a)+\varphi(\eta_b)-\theta_a^\top\eta_b\). Potential terms cancel,
@@ -108,7 +108,7 @@ primal geodesic \(q\to p\) is orthogonal at \(q\) to the dual geodesic
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-pythagorean-theorem}
 Subtract the two shorter divergences from \(\mathcal D(p,r)\) using the canonical formula. Legendre equality at \(q\) leaves \((\theta(p)-\theta(q))^\top(\eta(q)-\eta(r))\). In the paired affine coordinates the metric contracts a primal and dual vector by their ordinary coordinate pairing. The two geodesic initial velocities have precisely these displacements up to reversal of the second. Orthogonality therefore makes the remainder zero.
 \end{proof}
 
@@ -130,7 +130,7 @@ geodesic from \(q\) to \(p\) is orthogonal to
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 First-order optimality says the
 gradient of the objective at \(q\) annihilates every tangent direction in the
 affine set. Under Legendre duality that gradient is the dual-coordinate

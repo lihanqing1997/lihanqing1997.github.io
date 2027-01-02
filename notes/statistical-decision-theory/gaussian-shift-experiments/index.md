@@ -49,7 +49,7 @@ h^\top\Delta-\frac12h^\top Ih.
 {% include_relative _figure1.html %}
 {:/nomarkdown}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The log density ratio is
 \[
 -\frac12(Y-h)^\top I(Y-h)
@@ -84,7 +84,7 @@ H^2(P_h,P_0)=2\{1-e^{-h^\top Ih/8}\}.
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-whitening-and-information-ellipsoids}
 Writing the normal densities relative to Lebesgue measure gives log ratio \(h^\top IY-h^\top Ih/2\). Its mean at \(h\) is \(h^\top Ih/2\). For affinity, average the two log densities. Completing the square leaves the log density with mean \(h/2\) and the same covariance, minus \(h^\top Ih/8\). Exponentiate and integrate the normalized density to get the affinity. Expand the squared difference of square roots to obtain \(2-2\rho\).
 \end{proof}
 
@@ -103,7 +103,7 @@ R(h,Y)=\operatorname{tr}(WI^{-1}).
 It is minimax.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Since \(Y-h=Z\),
 \[
 R(h,Y)=E(Z^\top WZ)=\operatorname{tr}(WI^{-1}).
@@ -155,7 +155,7 @@ m_{\mathrm{post}}
 The posterior mean shrinks \(Y\) toward \(m\) according to prior precision relative to experimental information.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-normal-priors-and-shrinkage}
 The joint kernel in \(h\) has negative twice log density \(h^\top(V^{-1}+I)h-2h^\top(V^{-1}m+IY)\) up to constants. The positive definite precision allows completion of the square at the displayed posterior mean. Integrating the centered Gaussian gives the claimed covariance. Expanding conditional squared loss around the mean adds only squared distance from the mean to the posterior trace, proving optimality.
 \end{proof}
 

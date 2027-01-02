@@ -51,7 +51,7 @@ G_k(z)=\sum_{(m,n)\ne(0,0)}(mz+n)^{-k}
 converges absolutely and is a modular form of weight \(k\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Absolute convergence is locally
 uniform for \(k>2\). Reindexing the lattice sum by the bijection
 \((m,n)\mapsto(ma+nc,mb+nd)\) gives
@@ -91,7 +91,7 @@ L(f,s)=\sum_{n\ge1}\frac{a_n}{n^s}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-hecke-operators-and-euler-products}
 Use the usual full-level normalization \((T_m f)(z)=m^{k-1}\sum_{ad=m}d^{-k}\sum_{b=0}^{d-1}f((az+b)/d)\). Summing the roots of unity kills frequencies not divisible by \(d\), leaving coefficient \(\sum_{r\mid(m,n)}r^{k-1}a_{mn/r^2}\) at \(q^n\). At \(n=1\) this identifies the eigenvalue as \(a_m\) because \(a_1=1\). For coprime indices only the term \(r=1\) remains. Taking \(m=p,n=p^j\) gives the two-term recurrence for \(j\ge1\). Multiplying the local generating series by \(1-a_pt+p^{k-1}t^2\) cancels all positive coefficients. Substitute \(t=p^{-s}\) and use multiplicativity in the region of absolute convergence.
 \end{proof}
 
@@ -113,7 +113,7 @@ extends to an entire function and satisfies
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Insert the Fourier expansion
 and integrate termwise to obtain the Mellin identity. Split the integral at
 \(1\), substitute \(y\mapsto1/y\) in \((0,1)\), and use

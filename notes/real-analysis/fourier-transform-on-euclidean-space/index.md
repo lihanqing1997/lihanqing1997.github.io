@@ -28,7 +28,7 @@ For \(f\in L^1(\mathbb R^d)\), define \(\widehat f(\xi)=\int_{\mathbb R^d}e^{-ix
 \(\widehat f\) is bounded and uniformly continuous, with \(\|\widehat f\|_\infty\le\|f\|_1\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The bound is immediate from \(|e^{-ix\cdot\xi}|=1\). Moreover,
 \[
 \sup_{\xi\in\mathbb R^d}|\widehat f(\xi+h)-\widehat f(\xi)|
@@ -45,7 +45,7 @@ If \(f\in L^1(\mathbb R^d)\), then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For \(g\in C_c^1\), integration by parts in a coordinate \(j\) for which \(|\xi_j|\ge\|\xi\|/\sqrt d\) gives
 \[
 |\widehat g(\xi)|
@@ -67,7 +67,7 @@ Fourier transform turns convolution into multiplication.
 If \(f,g\in L^1(\mathbb R^d)\), then \(\widehat{f*g}=\widehat f\,\widehat g\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Use Fubini:
 \[
 \widehat{f*g}(\xi)=\int e^{-ix\cdot\xi}\int f(x-y)g(y)\,\mathrm{d}y\,\mathrm{d}x.
@@ -86,7 +86,7 @@ f(x)=(2\pi)^{-d}\int_{\mathbb R^d}e^{ix\cdot\xi}\widehat f(\xi)\,\mathrm{d}\xi.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Let
 \[
 G_\varepsilon(x)=(4\pi\varepsilon)^{-d/2}e^{-|x|^2/(4\varepsilon)},
@@ -112,7 +112,7 @@ Fourier transform extends from \(L^1\cap L^2\) to a unitary operator on \(L^2\).
 With the standard normalization, \(\|\widehat f\|_2=(2\pi)^{d/2}\|f\|_2\) for \(f\in L^2\), after defining the transform by density.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 For Schwartz \(f,g\), inversion and Fubini give
 \[
 \int_{\mathbb R^d}f(x)\overline{g(x)}\,\mathrm{d}x
@@ -134,7 +134,7 @@ Smoothness in one domain corresponds to decay in the other.
 For Schwartz \(f\), \(\widehat{\partial^\alpha f}(\xi)=(i\xi)^\alpha\widehat f(\xi)\) and \(\widehat{x^\alpha f}=i^{|\alpha|}\partial^\alpha_\xi\widehat f\), up to the chosen sign convention.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 The derivative identity follows by integration by parts, with boundary terms vanishing because \(f\) is rapidly decreasing. The multiplication identity follows by differentiating under the integral sign with respect to \(\xi\).
 \end{proof}
 
@@ -148,7 +148,7 @@ For a Schwartz function,
 Thus square-integrable derivatives are equivalent to polynomially weighted Fourier energy.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-sobolev-energy-in-frequency}
 Each differentiation under the Fourier convention here multiplies by \(i\xi_j\) by integration by parts with vanishing Schwartz boundary terms. Repeating gives \(\widehat{\partial^\alpha f}=(i\xi)^\alpha\widehat f\). Substitute in Plancherel and use \(|i^{|\alpha|}|=1\) to obtain the formula.
 \end{proof}
 

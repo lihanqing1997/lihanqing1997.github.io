@@ -32,7 +32,7 @@ Tensor products exist and are unique up to unique isomorphism. If \((v_i)\) is a
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Construct \(V\otimes W\) with basis symbols \(v_i\otimes w_j\). Define \(v\otimes w\) by expanding \(v\) and \(w\) in bases and distributing coefficients. Any bilinear map is then determined by its values on pairs \((v_i,w_j)\), so it extends uniquely to a linear map from the constructed space. The universal property gives uniqueness.
 \end{proof}
 
@@ -56,7 +56,7 @@ S\otimes T:V\otimes W\to V'\otimes W'
 satisfying \((S\otimes T)(v\otimes w)=S(v)\otimes T(w)\). In bases, its matrix is the Kronecker product.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-tensor-products-of-maps}
 The map \((v,w)\mapsto Sv\otimes Tw\) is linear separately in both variables. The defining universal property factors it uniquely through the tensor product. Uniqueness can also be checked on pure tensors, since they span the domain. In tensor bases the coefficient at row \((i,j)\) and column \((a,b)\) is \(S_{ia}T_{jb}\) by expanding both factors. This is the Kronecker product in lexicographic order.
 \end{proof}
 
@@ -71,7 +71,7 @@ There are natural isomorphisms
 in finite dimension. Thus a bilinear form is the same thing as a linear functional on a tensor product.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-bilinear-forms-and-tensors}
 Each bilinear form corresponds to a unique functional by the universal property. Send \(\varphi\otimes\psi\) to the form \((v,w)\mapsto\varphi(v)\psi(w)\). In dual bases these products evaluate to one on exactly one basis pair and zero on the others. They therefore correspond to the dual basis of the tensor product in finite dimension. The defining formula uses no chosen basis.
 \end{proof}
 
@@ -86,7 +86,7 @@ Tensor products are associative and distributive up to canonical isomorphism:
 These identifications are determined by the universal property.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-associativity-and-parentheses}
 Both parenthesizations represent trilinear maps, so the rebracketing rule on pure tensors extends linearly with the reverse rule as inverse. For distribution send \(u\otimes(v,w)\) to \((u\otimes v,u\otimes w)\) by bilinearity. The reverse map adds the two tensor maps induced by the summand inclusions. Their composites fix the spanning pure tensors on both sides.
 \end{proof}
 
@@ -108,7 +108,7 @@ which corresponds to a sum of rank-one matrices. The tensor product is not the s
 The bilinear map \((x,y)\mapsto xy^\top\) realizes \(F^m\otimes F^n\) as the vector space of \(m\times n\) matrices after bases have been chosen.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The matrices \(E_{ij}=e_i e_j^\top\) form a basis of the matrix space, and they are the images of \(e_i\otimes e_j\). Since the \(e_i\otimes e_j\) form a basis of \(F^m\otimes F^n\), the induced linear map is a bijection.
 \end{proof}
 

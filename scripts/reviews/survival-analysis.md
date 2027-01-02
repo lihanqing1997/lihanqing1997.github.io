@@ -72,7 +72,7 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 - [proof L175](../../notes/survival-analysis/counting-processes-martingales/index.md#L175)
 - [theorem L182](../../notes/survival-analysis/counting-processes-martingales/index.md#L182) — external
 - [proof L187](../../notes/survival-analysis/counting-processes-martingales/index.md#L187) — scope
-- [solution L214](../../notes/survival-analysis/counting-processes-martingales/index.md#L214) — compact
+- [solution L216](../../notes/survival-analysis/counting-processes-martingales/index.md#L216) — compact
 
 ## [cox-proportional-hazards-model](../../notes/survival-analysis/cox-proportional-hazards-model/index.md) · chapter
 
@@ -180,10 +180,10 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L123](../../notes/survival-analysis/model-diagnostics-and-alternatives/index.md#L123)
 - [theorem L142](../../notes/survival-analysis/model-diagnostics-and-alternatives/index.md#L142)
 - [proof L154](../../notes/survival-analysis/model-diagnostics-and-alternatives/index.md#L154)
-- [proof L178](../../notes/survival-analysis/model-diagnostics-and-alternatives/index.md#L178) — scope
-- [proposition L210](../../notes/survival-analysis/model-diagnostics-and-alternatives/index.md#L210)
-- [proof L219](../../notes/survival-analysis/model-diagnostics-and-alternatives/index.md#L219)
-- [solution L271](../../notes/survival-analysis/model-diagnostics-and-alternatives/index.md#L271)
+- [proof L180](../../notes/survival-analysis/model-diagnostics-and-alternatives/index.md#L180) — scope
+- [proposition L212](../../notes/survival-analysis/model-diagnostics-and-alternatives/index.md#L212)
+- [proof L221](../../notes/survival-analysis/model-diagnostics-and-alternatives/index.md#L221)
+- [solution L273](../../notes/survival-analysis/model-diagnostics-and-alternatives/index.md#L273)
 
 ## [accelerated-failure-time-transformation-models](../../notes/survival-analysis/accelerated-failure-time-transformation-models/index.md) · chapter
 
@@ -217,9 +217,9 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L95](../../notes/survival-analysis/interval-censoring-and-truncation/index.md#L95)
 - [theorem L129](../../notes/survival-analysis/interval-censoring-and-truncation/index.md#L129) — external
 - [proof L139](../../notes/survival-analysis/interval-censoring-and-truncation/index.md#L139) — scope
-- [theorem L157](../../notes/survival-analysis/interval-censoring-and-truncation/index.md#L157)
-- [proof L169](../../notes/survival-analysis/interval-censoring-and-truncation/index.md#L169)
-- [solution L214](../../notes/survival-analysis/interval-censoring-and-truncation/index.md#L214)
+- [theorem L159](../../notes/survival-analysis/interval-censoring-and-truncation/index.md#L159)
+- [proof L171](../../notes/survival-analysis/interval-censoring-and-truncation/index.md#L171)
+- [solution L216](../../notes/survival-analysis/interval-censoring-and-truncation/index.md#L216)
 
 ## [competing-risks-multistate-models](../../notes/survival-analysis/competing-risks-multistate-models/index.md) · chapter
 
@@ -304,13 +304,13 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L52](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L52)
 - [theorem L59](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L59)
 - [proof L67](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L67)
-- [theorem L92](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L92)
-- [proof L114](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L114)
-- [corollary L131](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L131)
-- [proof L140](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L140)
-- [theorem L175](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L175)
-- [proof L191](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L191)
-- [solution L245](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L245)
+- [theorem L94](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L94)
+- [proof L116](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L116)
+- [corollary L133](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L133)
+- [proof L142](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L142)
+- [theorem L177](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L177)
+- [proof L193](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L193)
+- [solution L247](../../notes/survival-analysis/high-dimensional-cox-regression/index.md#L247)
 
 ## [bayesian-cox-bvm](../../notes/survival-analysis/bayesian-cox-bvm/index.md) · chapter
 
@@ -349,7 +349,7 @@ Main sections 9 · Labeled worked examples 1 · Exercises 1.
 - [proof L209](../../notes/survival-analysis/dependent-censoring-causal-survival/index.md#L209)
 - [theorem L222](../../notes/survival-analysis/dependent-censoring-causal-survival/index.md#L222)
 - [proof L241](../../notes/survival-analysis/dependent-censoring-causal-survival/index.md#L241)
-- [solution L277](../../notes/survival-analysis/dependent-censoring-causal-survival/index.md#L277)
+- [solution L279](../../notes/survival-analysis/dependent-censoring-causal-survival/index.md#L279)
 
 ## [research-directions-and-reading](../../notes/survival-analysis/research-directions-and-reading/index.md) · research
 

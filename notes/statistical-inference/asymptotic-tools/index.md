@@ -45,7 +45,7 @@ X_nZ_n=o_p(a_nc_n).
 If \(X_n=o_p(a_n)\), then \(X_n=O_p(a_n)\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Tightness of \(X_n/a_n\) and \(Y_n/b_n\) implies joint tightness of the pair by the union bound. Products and sums are continuous images of a tight vector, giving the first two claims. For the mixed product, fix \(\varepsilon,\eta>0\). Choose \(M\) so that \(P(|X_n|>Ma_n)\lt\eta\) eventually, then
 \[
 P(|X_nZ_n|>\varepsilon a_nc_n)
@@ -66,7 +66,7 @@ X_nY_n\rightsquigarrow cX.
 If \(c\ne0\), then \(X_n/Y_n\rightsquigarrow X/c\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-slutsky-theorem}
 The pairs \((X_n,Y_n)\) and \((X_n,c)\) differ by a norm tending to zero in probability. For any bounded Lipschitz test function, split according to whether this norm exceeds \(\epsilon\). The expectation difference is bounded by the Lipschitz constant times \(\epsilon\) plus twice the uniform bound times the exceedance probability. Let \(n\) grow and then decrease \(\epsilon\) to zero. Testing \((X_n,c)\) reduces to testing \(X_n\), so the pairs converge to \((X,c)\). Apply continuity of addition and multiplication, and of division off a null denominator. When \(c\ne0\), define the ratio arbitrarily on \(Y_n=0\), whose probability tends to zero.
 \end{proof}
 
@@ -91,7 +91,7 @@ r_n\{g(T_n)-g(\theta)\}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Differentiability means
 \[
 g(\theta+h)-g(\theta)=Dg(\theta)h+\|h\|r(h),
@@ -112,7 +112,7 @@ n\{g(T_n)-g(\theta)\}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Taylor's theorem gives
 \[
 g(\theta+h)-g(\theta)
@@ -149,7 +149,7 @@ N\{0,P(\phi_P\phi_P^\top)\}.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Multiply the expansion by \(\sqrt n\):
 \[
 \sqrt n\{T_n-T(P)\}
@@ -181,7 +181,7 @@ r_n\{T(X_n)-T(x)\}\rightsquigarrow T_x'X.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Let \(H_n=r_n(X_n-x)\). In the separable complete setting the Skorokhod representation theorem supplies copies converging almost surely to a copy of \(X\). On each convergent path with limit in the tangent space, apply the defining Hadamard limit along \(t_n=1/r_n\) and these directions, which are feasible almost surely because each copy has the original law. The resulting quotients converge to the continuous derivative applied to the limit. Almost sure convergence implies convergence in law, and the copies preserve both laws.
 \end{proof}
 
@@ -209,8 +209,10 @@ Suppose random processes \(Z_n(h)\) converge weakly in \(\ell^\infty(K)\) to \(Z
 \]
 \end{theorem}
 
-\begin{proof}
-For a closed set \(F\), choose a compact ball \(K\) with both minimizers outside it with probability at most \(\delta\) each for all sufficiently large \(n\), using tightness. If \(F\cap K\) is empty the required upper bound follows immediately. Otherwise the functional \(z\mapsto\inf_{F\cap K}z-\inf_K z\) is twice Lipschitz in uniform norm. When \(\hat h_n\in F\cap K\) this gap is at most the global optimization error. By weak convergence and the closed-set bound, the limsup of \(P(\hat h_n\in F)\) is at most \(\delta+P(\inf_{F\cap K}Z-\inf_K Z\le\epsilon)\) for every \(\epsilon>0\). Decrease \(\epsilon\) to zero. Continuity gives attainment on both compact sets. On \(\hat h\in K\), uniqueness forces \(\hat h\in F\) when the gap vanishes. The upper bound becomes \(2\delta+P(\hat h\in F)\). Send \(\delta\) to zero and apply Portmanteau.
+\begin{proof}\label{proof-of-theorem-localized-argmin-theorem}
+For a closed set \(F\), choose a compact ball \(K\) with both minimizers outside it with probability at most \(\delta\) each for all sufficiently large \(n\), using tightness. If \(F\cap K\) is empty the required upper bound follows immediately. Otherwise the functional \(z\mapsto\inf_{F\cap K}z-\inf_K z\) is twice Lipschitz in uniform norm. When \(\hat h_n\in F\cap K\) this gap is at most the global optimization error.
+
+By weak convergence and the closed-set bound, the limsup of \(P(\hat h_n\in F)\) is at most \(\delta+P(\inf_{F\cap K}Z-\inf_K Z\le\epsilon)\) for every \(\epsilon>0\). Decrease \(\epsilon\) to zero. Continuity gives attainment on both compact sets. On \(\hat h\in K\), uniqueness forces \(\hat h\in F\) when the gap vanishes. The upper bound becomes \(2\delta+P(\hat h\in F)\). Send \(\delta\) to zero and apply Portmanteau.
 \end{proof}
 
 The tightness condition prevents minimizers from escaping beyond every compact set. In smooth regular problems, \(Z(h)\) is a random quadratic form and \(\hat h\) is Gaussian. For cube-root or change-point problems, \(Z\) is nonquadratic and the same theorem produces nonnormal limits.

@@ -48,7 +48,7 @@ Pm_{\theta_0}>
 Every approximate M-estimator with optimization error \(o_p(1)\) then satisfies \(\hat\theta_n\to_p\theta_0\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 This is the argmax theorem applied to \(M_n(\theta)=P_nm_\theta\) and \(M(\theta)=Pm_\theta\). For a fixed \(\varepsilon\), the population separation gives a positive gap. Uniform convergence and the vanishing optimization error preserve that gap with probability tending to one, excluding all approximate maximizers outside the \(\varepsilon\)-ball.
 \end{proof}
 
@@ -65,7 +65,7 @@ Then
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Work off the common null set where continuity fails, setting criteria to zero there. Write \(w_\delta(x)\) for the supremum of \(|m_s(x)-m_t(x)|\) over \(d(s,t)<\delta\). A countable dense subset exists by taking the union of finite \(1/k\)-nets. Continuity and the strict distance condition let us compute the supremum over pairs from this subset, proving measurability. Compactness gives uniform continuity for each such observation, so \(w_\delta\to0\). Since \(w_\delta\le2M\), dominated convergence gives \(Pw_\delta\to0\).
 
 For a finite open \(\delta\)-net \(T_\delta\), compare each parameter to a net point within \(\delta\). The empirical and population differences are bounded separately:
@@ -97,7 +97,7 @@ and \(\sqrt nP_n\psi_{\hat\theta_n}=o_p(1)\). Then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Decompose
 \[
 P_n\psi_{\hat\theta_n}
@@ -129,7 +129,7 @@ N(0,A^{-1}BA^{-\top}).
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-sandwich-limit}
 At the root the mean score is zero. The multivariate CLT gives a centered Gaussian limit with covariance \(B\) for the scaled empirical score. The preceding expansion multiplies it by \(-A^{-1}\) and adds a term vanishing in probability. Slutsky and \( (-A^{-1})B(-A^{-1})^\top=A^{-1}BA^{-\top}\) give the result.
 \end{proof}
 
@@ -151,7 +151,7 @@ where \(V\) is positive definite and \(Z_n\rightsquigarrow Z\). If \(\sqrt n(\ha
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Complete the square:
 \[
 h^\top Z_n-\frac12h^\top Vh
@@ -204,7 +204,7 @@ Then, under the Z-estimator regularity conditions,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 A second-order expansion gives
 \[
 P_n\psi_{\tilde\theta_n}

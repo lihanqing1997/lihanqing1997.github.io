@@ -24,7 +24,7 @@ I(V;X)\ll \log N.
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-fano-lower-bound-for-estimation}
 Decode the nearest parameter. Estimation distance less than \(\delta\) forces the correct index by separation. Expected distance averaged over the packing is therefore at least \(\delta\) times the decoder error probability. By Fano this is at least \(\delta[1-(I(V;X)+\log2)/\log N]\). For growing \(N\) with the stated little-order condition this exceeds \(\delta/2\) eventually. Maximum risk dominates the average.
 \end{proof}
 
@@ -37,7 +37,7 @@ For two separated parameters, testing affinity, total variation, Hellinger dista
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-le-cam-two-point-principle}
 Take distance at least \(2\delta\) and use the nearer parameter as the test. A wrong choice forces distance at least \(\delta\) to the truth. The sum of the two test errors is bounded below by the integral of the smaller density relative to \(P_0+P_1\), equal to \(1-\mathrm{TV}\). Divide by two and take the infimum.
 \end{proof}
 
@@ -82,7 +82,7 @@ I_\pi(\Theta;Y)\le I_\pi(\Theta;X),
 every pairwise \(f\)-divergence contracts, and every decision problem has Bayes risk under \(\mathcal E\) no larger than under \(\mathcal F\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The Markov chain
 \(\Theta\to X\to Y\) gives information contraction. Pairwise divergence contraction is data processing. Any rule based on \(Y\) can be simulated by first generating \(Y\) from \(X\), so the rule class available under \(\mathcal E\) contains all randomized rules from \(\mathcal F\).
 \end{proof}
@@ -111,8 +111,10 @@ If losses are bounded by \(M\), then corresponding minimax and Bayes risks in tw
 \(M\Delta(\mathcal E,\mathcal F)\).
 \end{theorem}
 
-\begin{proof}
-For any \(\eta>0\) choose a simulation kernel from the first experiment to the second within \(\eta\) of the directed deficiency in uniform total variation. Compose with an arbitrary randomized decision rule on the second. Its expected loss changes at any parameter by at most \(2M(\delta+\eta)\) since \(|\ell|\le M\) and the total absolute mass difference is twice total variation. Taking suprema over parameters or integrating under a common prior preserves this bound. Infimize over rules and let \(\eta\) decrease to zero. Reverse the experiments and use the maximum of the directed deficiencies. For losses in \([0,M]\) the factor two can be dropped by integrating the loss tails.
+\begin{proof}\label{proof-2}
+For any \(\eta>0\) choose a simulation kernel from the first experiment to the second within \(\eta\) of the directed deficiency in uniform total variation. Compose with an arbitrary randomized decision rule on the second. Its expected loss changes at any parameter by at most \(2M(\delta+\eta)\) since \(|\ell|\le M\) and the total absolute mass difference is twice total variation.
+
+Taking suprema over parameters or integrating under a common prior preserves this bound. Infimize over rules and let \(\eta\) decrease to zero. Reverse the experiments and use the maximum of the directed deficiencies. For losses in \([0,M]\) the factor two can be dropped by integrating the loss tails.
 \end{proof}
 
 ### Mutual information lower bounds for estimation
@@ -132,7 +134,7 @@ R_\pi\{\mathbb Ed(\Theta,\widehat\Theta)\}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 \(\Theta\to X\to\widehat\Theta\) gives
 \(I(\Theta;\widehat\Theta)\le I(\Theta;X)\). By definition, any reproduction achieving distortion \(D\) has information at least \(R_\pi(D)\).
 \end{proof}
@@ -155,7 +157,7 @@ I(\pi)=\int\frac{\{\pi'(\theta)\}^2}{\pi(\theta)}\,\mathrm{d}\theta.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Under the joint law, integrate by parts to obtain
 \[
 \mathbb E[
@@ -178,7 +180,7 @@ I(\Theta;Y_\gamma)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-i-mmse-in-a-gaussian-experiment}
 Take an independent standard Gaussian \(Z\) and square-integrable \(\Theta\). The [integrated identity in Chapter 28](/notes/information-theory/entropy-fisher-information/#corollary-mutual-information-as-integrated-estimation-error) applies with input \(X=\Theta\). The minimizing squared-error predictor is the conditional mean by orthogonal projection, giving precisely the integrand here.
 \end{proof}
 
@@ -209,7 +211,7 @@ I(\Theta;X)-I(\Theta;T)
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 The first equality is the mutual-information chain rule because \(T\) is a function of \(X\). The second is conditional mutual information represented as expected KL between the full posterior and the posterior using only \(T\).
 \end{proof}
 

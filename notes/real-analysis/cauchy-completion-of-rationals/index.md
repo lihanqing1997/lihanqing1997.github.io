@@ -28,7 +28,7 @@ A rational sequence \((q_n)\) is Cauchy if for every \(\varepsilon>0\) there is 
 Every Cauchy sequence of rationals is bounded.
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Choose \(N\) such that \(|q_n-q_N|\lt 1\) for \(n\ge N\). The tail is bounded by \(|q_N|+1\), and the finitely many initial terms have a maximum absolute value.
 \end{proof}
 
@@ -44,7 +44,7 @@ Let \(\mathcal C\) be the set of rational Cauchy sequences and \(\mathcal N\) th
 Coordinatewise addition and multiplication are well-defined on \(\mathcal C/\mathcal N\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-equivalence-classes-of-approximations}
 Let \(a-a'\) and \(b-b'\) be null sequences. Their sum is null by the triangle inequality. For products use \(ab-a'b'=a(b-b')+b'(a-a')\) coordinatewise. Cauchy sequences are bounded, so both terms tend to zero. The same decomposition comparing two coordinates shows that sums and products of Cauchy sequences are Cauchy. Thus the operations stay in the space and are independent of representatives.
 \end{proof}
 
@@ -54,7 +54,7 @@ has a multiplicative inverse, and constant rational sequences embed
 \(\mathbb Q\) as a dense subfield of \(\mathcal C/\mathcal N\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 If \([q_n]\ne0\), then
 \((q_n)\) is not null. Cauchyness implies that there are
 \(\delta>0,N\) such that \(|q_n|\ge\delta\) for \(n\ge N\); otherwise a
@@ -77,7 +77,7 @@ rational class \(q_N\) is within \(\varepsilon\) of \(x\), proving
 density.
 \end{proof}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Sums and products of Cauchy sequences are Cauchy; products use boundedness of Cauchy sequences. If \(q_n-r_n\to0\) and \(u_n-v_n\to0\), then \((q_n+u_n)-(r_n+v_n)\to0\), and \(q_nu_n-r_nv_n=q_n(u_n-v_n)+v_n(q_n-r_n)\to0\) by boundedness.
 \end{proof}
 
@@ -93,7 +93,7 @@ A class \([q_n]\) is positive if there exist \(\delta>0\) and \(N\) such that \(
 This order is total and compatible with the field operations.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The preceding inverse
 argument shows that a nonzero class has a representative eventually
 bounded away from zero. Cauchyness then prevents sign changes in its
@@ -114,7 +114,7 @@ The construction is designed so that Cauchy approximations converge.
 The metric field \(\mathcal C/\mathcal N\) is complete.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Let \((x_k)\) be Cauchy
 in the completion. Choose indices \(k_j\uparrow\infty\) such that
 \(|x_{k_j}-x_{k_{j+1}}|<2^{-j}\). By density of the embedded rationals,

@@ -152,7 +152,9 @@ converges to the same Gaussian limit as \(\mathbb U_n\), for i.i.d. multipliers 
 \end{theorem}
 
 \begin{proof}
-Fix a finite grid. For any vector of coefficients the conditional variance of the corresponding combination is the quadratic form in the estimated covariance matrix, which converges by assumption. Its largest coefficient on a multiplier is \(o_P(1)\) by the maximal condition. For threshold \(\epsilon\), the conditional Lindeberg sum is bounded by the variance times \(E[\xi^2 1_{\{|\xi|>\epsilon/b_n\}}]\), where \(b_n\) is that maximal absolute coefficient and the tail is zero for \(b_n=0\). Finite variance makes this vanish. On every subsequence take a further subsequence with these data-dependent bounds converging almost surely and apply the scalar triangular CLT, then Cramér–Wold. Thus conditional finite-dimensional convergence holds in probability. Conditional tightness on the continuous path space gives the process conclusion because evaluation on a countable dense grid determines a continuous function.
+Fix a finite grid. For any vector of coefficients the conditional variance of the corresponding combination is the quadratic form in the estimated covariance matrix, which converges by assumption. Its largest coefficient on a multiplier is \(o_P(1)\) by the maximal condition. For threshold \(\epsilon\), the conditional Lindeberg sum is bounded by the variance times \(E[\xi^2 1_{\{|\xi|>\epsilon/b_n\}}]\), where \(b_n\) is that maximal absolute coefficient and the tail is zero for \(b_n=0\).
+
+Finite variance makes this vanish. On every subsequence take a further subsequence with these data-dependent bounds converging almost surely and apply the scalar triangular CLT, then Cramér–Wold. Thus conditional finite-dimensional convergence holds in probability. Conditional tightness on the continuous path space gives the process conclusion because evaluation on a countable dense grid determines a continuous function.
 \end{proof}
 
 Supremum statistics such as

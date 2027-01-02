@@ -41,7 +41,7 @@ and the partial-sum process satisfies the usual stochastic equicontinuity in tim
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Donsker's theorem gives
 \[
 t\mapsto\frac{S_{\lfloor nt\rfloor}}{\sqrt n}
@@ -79,7 +79,7 @@ where
 Thus information at the \(\sqrt n\) scale is \(\tau I\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-random-size-lan}
 The vector functional CLT for the centered i.i.d. scores gives \(n^{-1/2}\sum_{i\le nt}\dot\ell_i\Rightarrow I^{1/2}W_t\) on any fixed compact time interval. Joint convergence with \(N_n/n\) follows because its limit is constant. Evaluate at the random time using continuity of the Brownian limit. For \(K>\tau\) the probability of exceeding \(Kn\) vanishes. On its complement the stopped likelihood remainder is bounded by the assumed uniform remainder. The quadratic term \(-(N_n/n)h^\top Ih/2\) converges to the stated drift. This proves the expansion.
 \end{proof}
 
@@ -91,7 +91,7 @@ If one instead normalizes by \(\sqrt{N_n}\), the information returns to \(I\), p
 Suppose \(N_n/n\) and the scaled score process converge jointly to \((T,I^{1/2}W)\) where \(0<T<\infty\) almost surely, \(T\) is nondegenerate and independent of the Brownian motion \(W\). Under the same stopped likelihood and uniform remainder assumptions, the limiting score is conditionally Gaussian with covariance \(TI\) and the local experiment is locally asymptotically mixed normal.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-random-information-fractions}
 On a fixed time interval joint convergence and evaluation at a continuous path give the limit \(I^{1/2}W_T\). Remove the time cutoff using tightness of \(N_n/n\). By independence, conditionally on \(T=t\) the Brownian vector has law \(N(0,tI_p)\). Hence the joint limit can be represented as \((T,\sqrt T I^{1/2}Z)\) with \(Z\) independent standard normal. The assumed uniform LAN expansion supplies the random drift \(-Th^\top Ih/2\), giving the mixed normal experiment.
 
 Stable convergence of the time alone is insufficient. In a normal location model under mean zero stop at \(n\) when the first standardized sum is positive and otherwise at \(2n\). The limiting time is one on \(W_1>0\) and two otherwise. Given time one, the stopped score is positive almost surely and cannot be centered normal.

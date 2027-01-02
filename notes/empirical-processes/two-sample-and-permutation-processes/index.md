@@ -52,7 +52,7 @@ in \(\ell^\infty(\mathcal F)\), where the two bridges are independent. The limit
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Algebra gives
 \[
 \begin{aligned}
@@ -74,7 +74,7 @@ Under \(H_0:P=Q=R\),
 because \((1-\lambda)+\lambda=1\). The balanced scaling therefore removes the limiting dependence on the sampling fraction.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-equality-null}
 The drift vanishes under the null. The two bridges in the preceding theorem are independent with the same covariance \(K\). Their weighted difference is centered Gaussian with covariance \((1-\lambda)K+\lambda K=K\). The tight Gaussian law is determined by its finite-dimensional distributions, proving the result.
 \end{proof}
 
@@ -113,7 +113,7 @@ P_N\{(f-P_Nf)(g-P_Ng)\},
 where \(P_N=N^{-1}\sum_{i=1}^N\delta_{Z_i}\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Rewrite
 \[
 \mathbb T_{m,n}^{\pi}f
@@ -143,12 +143,16 @@ Under \(H_0:P=Q=R\), if \(\mathcal F\) is \(R\)-Donsker and measurability is con
 in probability.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-conditional-permutation-convergence}
 Let \(N=m+n\), \(m/N\to\lambda\in(0,1)\) and put \(w_i=\sqrt{n/m}\) in the first permuted group and \(-\sqrt{m/n}\) in the second. The process is \(N^{-1/2}\sum_i w_i f(X_i)\). The weights sum to zero, their mean square equals one and their magnitudes are uniformly bounded for large \(N\).
 
-Take two independent permutations of the same observations. For centered fixed coordinates, conditional on the permutations the two finite-dimensional vectors satisfy the triangular-array CLT. Indeed bounded weights times fixed square-integrable functions give Lindeberg by truncation at a constant times \(\sqrt N\). Their cross covariance is the ordinary covariance times \(N^{-1}\sum_iw_i w_i'\). The latter has mean zero and variance \(1/(N-1)\) since the second permutation has diagonal second moment one and off-diagonal moment \(-1/(N-1)\) by its zero sum. Hence the cross term tends to zero in probability. Along every subsequence choose a further subsequence on which it vanishes almost surely. Conditional convergence there and bounded convergence of characteristic functions give the unconditional joint finite-dimensional limit of independent bridges.
+Take two independent permutations of the same observations. For centered fixed coordinates, conditional on the permutations the two finite-dimensional vectors satisfy the triangular-array CLT. Indeed bounded weights times fixed square-integrable functions give Lindeberg by truncation at a constant times \(\sqrt N\). Their cross covariance is the ordinary covariance times \(N^{-1}\sum_iw_i w_i'\).
 
-Each permuted process has the unconditional law of the original two-sample process by exchangeability. Marginal tightness thus gives joint tightness by a union bound. For each bounded Lipschitz test \(h\), the conditional expectation over permutations has first moment tending to \(Eh(\mathbb G_R)\) and second moment tending to its square by the joint limit. This gives convergence in probability. To make it uniform, choose a compact set carrying all but \(\eta\) of the limiting law. The expected conditional probability outside its open \(\eta\)-neighborhood has limsup at most \(\eta\) by Portmanteau. Markov bounds that conditional tail in probability. On the compact set take a finite uniform \(\eta\)-net of restricted unit bounded Lipschitz tests by Arzelà–Ascoli. Their approximation error grows to at most \(3\eta\) on the neighborhood. Use convergence for that finite list, bound the rest by twice the tail probability and then let \(\eta\) decrease to zero.
+The latter has mean zero and variance \(1/(N-1)\) since the second permutation has diagonal second moment one and off-diagonal moment \(-1/(N-1)\) by its zero sum. Hence the cross term tends to zero in probability. Along every subsequence choose a further subsequence on which it vanishes almost surely. Conditional convergence there and bounded convergence of characteristic functions give the unconditional joint finite-dimensional limit of independent bridges.
+
+Each permuted process has the unconditional law of the original two-sample process by exchangeability. Marginal tightness thus gives joint tightness by a union bound. For each bounded Lipschitz test \(h\), the conditional expectation over permutations has first moment tending to \(Eh(\mathbb G_R)\) and second moment tending to its square by the joint limit. This gives convergence in probability. To make it uniform, choose a compact set carrying all but \(\eta\) of the limiting law.
+
+The expected conditional probability outside its open \(\eta\)-neighborhood has limsup at most \(\eta\) by Portmanteau. Markov bounds that conditional tail in probability. On the compact set take a finite uniform \(\eta\)-net of restricted unit bounded Lipschitz tests by Arzelà–Ascoli. Their approximation error grows to at most \(3\eta\) on the neighborhood. Use convergence for that finite list, bound the rest by twice the tail probability and then let \(\eta\) decrease to zero.
 \end{proof}
 
 Under the sharp equality null, the pooled observations are exchangeable, so the permutation test is finite-sample exact for any statistic whose randomization distribution includes all labelings with the observed group sizes. The process theorem additionally explains its Gaussian large-sample approximation.

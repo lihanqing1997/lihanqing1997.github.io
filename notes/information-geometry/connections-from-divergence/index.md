@@ -42,7 +42,7 @@ Let \(D\) generate metric \(g_{ij}=-\partial_i\partial_{j'}D|_{\mathrm{diag}}\).
 Then \(\Gamma\) and \(\Gamma^*\) are coefficients of torsion-free dual connections.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Symmetry of second derivatives in the unprimed pair gives \(\Gamma_{ijk}=\Gamma_{jik}\), and similarly for the primed pair, so both connections are torsion-free. Differentiating the metric expression along the diagonal gives \(\partial_kg_{ij}=\Gamma_{kij}+\Gamma^*_{kji}\), which is the coordinate duality condition.
 \end{proof}
 
@@ -54,7 +54,7 @@ For KL divergence, the induced pair is the exponential and mixture connections.
 On a regular positive model, \(D_{\mathrm{KL}}(p_\theta\|p_{\theta'})\) induces the Fisher metric and the standard dual pair of exponential and mixture connections.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The second mixed derivative of KL gives the Fisher metric by the usual score-Hessian identity. The two possible third derivatives keep track of whether differentiation acts on the source or target argument; these yield the two Amari connections \(\alpha=\pm1\) under standard sign conventions.
 \end{proof}
 
@@ -86,7 +86,7 @@ the formulas define torsion-free affine connections dual with respect to
 \(g\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Symmetry of repeated partial
 derivatives in \(i,j\) makes both connections torsion free. Differentiate
 \(g_{jk}=-\partial_j\partial_{k'}\mathcal D|\) along the diagonal; both
@@ -141,7 +141,7 @@ preserves the mixed-derivative metric and connections whenever the adjusted
 function still vanishes to first order on the diagonal.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-gauge-freedom}
 Every indicated derivative includes at least one derivative in each argument. The derivative of \(a(p)\) in the second argument vanishes, and the derivative of \(b(q)\) in the first vanishes. Commuting smooth derivatives kills both added terms before restriction to the diagonal. The inverse metric used to raise an index is also unchanged. Vanishing value and first derivatives on the diagonal remain separate requirements for a divergence.
 \end{proof}
 

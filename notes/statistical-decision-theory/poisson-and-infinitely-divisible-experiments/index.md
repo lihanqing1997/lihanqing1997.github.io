@@ -38,7 +38,7 @@ E_\mu\exp\left\{-\int f\,\mathrm{d}N\right\}
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-laplace-functional}
 For a nonnegative simple function \(\sum_j a_j1_{A_j}\) on disjoint finite-intensity sets, independence factors the transform. The Poisson series gives \(E e^{-a_jN(A_j)}=\exp\{\mu(A_j)(e^{-a_j}-1)\}\). Multiply and rewrite the exponent as the integral. For a sigma-finite intensity increase simple functions on finite-mass supports to \(f\). The exponential on the left is bounded by one and converges pointwise. On the right apply monotone convergence to \(1-e^{-f}\), allowing an infinite integral.
 \end{proof}
 
@@ -60,7 +60,7 @@ Let
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For a simple function
 \(\lambda_\theta=\sum_jc_j1_{A_j}\) on disjoint sets, the counts are independent Poisson variables. The ratio of their mass functions is
 \[
@@ -91,7 +91,7 @@ For Poisson random measures with mean measures \(\mu\) and \(\nu\),
 where \(\lambda\) dominates \(\mu,\nu\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-hellinger-geometry-of-poisson-laws}
 First take finite intensities and use reference measure \(\lambda=\mu+\nu\) with densities \(p,q\). Conditional on \(k\) points the locations have the normalized intensity law. Multiplying by the Poisson count mass gives the symmetric joint density \(e^{-\mu(S)}\prod_i p(x_i)/k!\) on the \(k\)-point component relative to \(\lambda^k\), and likewise for \(q\). The density ratio depends only on the point measure, so ordering loses no affinity. Integrating the square root of the product and summing gives
 \[
 e^{-(\mu(S)+\nu(S))/2}\sum_{k=0}^\infty\frac{(\int\sqrt{pq}\,\mathrm d\lambda)^k}{k!}
@@ -118,7 +118,7 @@ Then
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The probability-generating function is
 \[
 \prod_i\{1+p_{ni}(z-1)\}.

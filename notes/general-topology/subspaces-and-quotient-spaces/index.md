@@ -28,7 +28,7 @@ If \(A\subseteq X\), the subspace topology on \(A\) is \(\mathcal T_A=\{A\cap U:
 A map \(f:Y\to A\) is continuous into the subspace \(A\) if and only if the composite \(Y\to A\hookrightarrow X\) is continuous.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 If \(f:Y\to A\) is continuous, composing with the inclusion is continuous. Conversely, if the composite \(i\circ f:Y\to X\) is continuous and \(A\cap U\) is open in \(A\), then \(f^{-1}(A\cap U)=(i\circ f)^{-1}(U)\), open in \(Y\).
 \end{proof}
 
@@ -36,7 +36,7 @@ If \(f:Y\to A\) is continuous, composing with the inclusion is continuous. Conve
 For \(B\subseteq A\subseteq X\), the closure of \(B\) in \(A\) is \(A\cap\overline B^X\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The set \(A\cap\overline B^X\) is closed in \(A\) and contains \(B\). If \(C\) is closed in \(A\) and contains \(B\), then \(C=A\cap F\) for some closed \(F\subseteq X\) with \(B\subseteq F\), so \(\overline B^X\subseteq F\) and \(A\cap\overline B^X\subseteq C\).
 \end{proof}
 
@@ -52,7 +52,7 @@ Let \(q:X\to Y\) be a surjective map. The quotient topology on \(Y\) is defined 
 The quotient topology is a topology, and \(q:X\to Y\) is continuous by construction.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 The empty set and \(Y\) pull back to \(\varnothing\) and \(X\). Inverse images preserve arbitrary unions and finite intersections, so the declared open sets are closed under the topology operations. Since an open set \(V\subseteq Y\) is defined by \(q^{-1}(V)\) being open, \(q\) is continuous.
 \end{proof}
 
@@ -64,7 +64,7 @@ The quotient topology is best understood by how maps out of the quotient are tes
 Let \(q:X\to Y\) be a quotient map and \(Z\) a topological space. A map \(g:Y\to Z\) is continuous if and only if \(g\circ q:X\to Z\) is continuous.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 If \(g\) is continuous, then \(g\circ q\) is continuous. Conversely, suppose \(g\circ q\) is continuous. For an open set \(W\subseteq Z\), \((g\circ q)^{-1}(W)=q^{-1}(g^{-1}(W))\) is open in \(X\). By the definition of quotient topology, \(g^{-1}(W)\) is open in \(Y\), so \(g\) is continuous.
 \end{proof}
 
@@ -72,7 +72,7 @@ If \(g\) is continuous, then \(g\circ q\) is continuous. Conversely, suppose \(g
 To define a continuous map on a quotient \(X/{\sim}\), it is enough to define a continuous map on \(X\) that is constant on equivalence classes.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Such a map factors uniquely through the quotient set. The universal property then gives continuity of the induced map.
 \end{proof}
 
@@ -88,7 +88,7 @@ A subset \(A\subseteq X\) is saturated with respect to \(q:X\to Y\) if \(A=q^{-1
 For a quotient map \(q:X\to Y\), open subsets of \(Y\) correspond exactly to open saturated subsets of \(X\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 If \(V\subseteq Y\) is open, then \(q^{-1}(V)\) is open and saturated. Conversely, if \(A\subseteq X\) is open and saturated, then \(A=q^{-1}(q(A))\); by the quotient definition, \(q(A)\) is open in \(Y\).
 \end{proof}
 
@@ -118,7 +118,7 @@ R=\{(x,y):x\sim y\}\subset X\times X
 is closed, then \(X/{\sim}\) is compact Hausdorff.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-quotients-can-destroy-separation}
 Write \(q\) for the quotient map. Each equivalence class is closed by taking a slice of \(R\), hence compact. For closed \(F\) the saturation \(q^{-1}q(F)\) is the projection of \(R\cap(X\times F)\), a compact subset of the Hausdorff space \(X\) after projection and hence closed. Thus \(q\) is closed. Distinct classes have disjoint open neighborhoods by normality of compact Hausdorff spaces. Replace each neighborhood \(U\) by the saturated open set \(X\setminus q^{-1}q(X\setminus U)\), still containing its class. Their images separate the two quotient points. Compactness follows from continuity and surjectivity of \(q\).
 \end{proof}
 

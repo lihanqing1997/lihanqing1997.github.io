@@ -31,7 +31,7 @@ where \(\partial M\) has the outward-normal-first orientation.
 
 <span id="reduction-to-a-half-space-chart"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Choose an oriented partition
 of unity subordinate to interior charts and boundary charts. By linearity it
 suffices to prove the result when \(\omega\) is supported in one chart.
@@ -90,7 +90,7 @@ has no boundary, then \(\int_M\mathrm{d}\omega=0\). In particular, an exact
 top form cannot have nonzero integral.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-consequences}
 A smooth form on compact \(M\) is compactly supported. Stokes therefore applies and the integral over the empty boundary is zero. An exact top form is \(d\omega\) for a globally defined form of degree one less, so its integral vanishes by the same identity.
 \end{proof}
 

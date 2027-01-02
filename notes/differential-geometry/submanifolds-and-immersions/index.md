@@ -37,8 +37,10 @@ F(x^1,\ldots,x^m)=(x^1,\ldots,x^r,0,\ldots,0).
 \]
 \end{theorem}
 
-\begin{proof}
-Choose charts and reorder coordinates so the first \(r\) output components have an invertible minor in the first \(r\) inputs. The map formed by those components followed by the remaining input coordinates is locally invertible by the inverse function theorem. In these new coordinates write \(F(u,v)=(u,H(u,v))\). Its first \(r\) columns are independent, so constant rank forces every remaining column \((0,\partial_v H)\) to vanish. Shrink to a product box. Integration along the \(v\) segments gives \(H(u,v)=h(u)\). The target coordinate change \((a,b)\mapsto(a,b-h(a))\) has inverse given by addition and yields the required form. For rank zero the segment argument gives local constancy directly.
+\begin{proof}\label{proof-of-theorem-constant-rank}
+Choose charts and reorder coordinates so the first \(r\) output components have an invertible minor in the first \(r\) inputs. The map formed by those components followed by the remaining input coordinates is locally invertible by the inverse function theorem. In these new coordinates write \(F(u,v)=(u,H(u,v))\).
+
+Its first \(r\) columns are independent, so constant rank forces every remaining column \((0,\partial_v H)\) to vanish. Shrink to a product box. Integration along the \(v\) segments gives \(H(u,v)=h(u)\). The target coordinate change \((a,b)\mapsto(a,b-h(a))\) has inverse given by addition and yields the required form. For rank zero the segment argument gives local constancy directly.
 \end{proof}
 
 The proof is the inverse function theorem applied after selecting a
@@ -57,7 +59,7 @@ T_pF^{-1}(q)=\ker\mathrm{d}F_p.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The submersion normal form
 gives local coordinates in which \(F(x)=(x^1,\ldots,x^n)\). The level set is
 then cut out by \(x^1=\cdots=x^n=\text{constant}\), so the remaining
@@ -90,7 +92,7 @@ If \(F:M\to N\) is a
 proper injective immersion, then \(F\) is an embedding.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 A proper map between locally
 compact Hausdorff spaces is closed. Thus the continuous bijection
 \(F:M\to F(M)\) is closed and has continuous inverse. Together with the

@@ -53,7 +53,7 @@ W_n^2\rightsquigarrow\int_0^1B(u)^2\,\mathrm{d}u.
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The maps
 \[
 z\mapsto\|z\|_\infty,
@@ -74,10 +74,12 @@ P\left\{\sup_{0\leq u\leq1}|B(u)|\leq x\right\}
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-kolmogorov-distribution}
 Let \(W\) be Brownian motion from zero and \(\tau\) its first exit from \((-x,x)\). For any Borel \(A\subset(-x,x)\) consider the bounded sum \(\sum_{k\in\mathbb Z}(-1)^k1\{W_1\in2kx+(-1)^k A\}\). The translated reflected intervals have disjoint interiors. When \(\tau>1\), only the \(k=0\) term can contribute. On \(\tau\le1\), reflection of the path after hitting \(x\) pairs index \(k\) with \(1-k\), and reflection after hitting \(-x\) pairs it with \(-1-k\). The signs reverse and the paths have the same law by the strong Markov property. Thus the sum has expectation \(P(\tau>1,W_1\in A)\).
 
-Take \(A=(-a,a)\) with \(0<a<x\), divide by \(P(W_1\in A)\) and send \(a\) to zero. The normal density ratio gives \(\sum_{k\in\mathbb Z}(-1)^ke^{-2k^2x^2}\) by domination by a summable Gaussian tail. Since \(W_t-tW_1\) is a bridge independent of \(W_1\) by zero Gaussian covariance, its supremum in absolute value differs from that of \(W\) by at most \(a\) on the conditioning event. At each continuity point of the bridge maximum distribution the ratio thus converges to that CDF. The series is continuous for positive \(x\) by locally uniform convergence. Approximating any positive \(x\) by decreasing continuity points and using right continuity proves equality everywhere. Pairing opposite indices gives the formula.
+Take \(A=(-a,a)\) with \(0<a<x\), divide by \(P(W_1\in A)\) and send \(a\) to zero. The normal density ratio gives \(\sum_{k\in\mathbb Z}(-1)^ke^{-2k^2x^2}\) by domination by a summable Gaussian tail. Since \(W_t-tW_1\) is a bridge independent of \(W_1\) by zero Gaussian covariance, its supremum in absolute value differs from that of \(W\) by at most \(a\) on the conditioning event.
+
+At each continuity point of the bridge maximum distribution the ratio thus converges to that CDF. The series is continuous for positive \(x\) by locally uniform convergence. Approximating any positive \(x\) by decreasing continuity points and using right continuity proves equality everywhere. Pairing opposite indices gives the formula.
 \end{proof}
 
 The reflection principle applied repeatedly between the two barriers \(\pm x\) gives this alternating image sum. It is distribution-free because the continuous \(F_0\) disappears under the probability integral transform.
@@ -91,7 +93,7 @@ If \(Z_1,Z_2,\ldots\) are independent \(N(0,1)\), then
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The Brownian-bridge covariance operator on \(L_2[0,1]\) has kernel
 \(K(s,t)=s\wedge t-st\). Its eigenfunctions and eigenvalues are
 \[
@@ -128,7 +130,7 @@ Uniformly in \(x\),
 Hence the limit is a centered Gaussian process with covariance obtained from the corrected functions inside the brackets.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Add and subtract \(F_{\theta_0}\):
 \[
 \sqrt n(F_n-F_{\hat\theta})
@@ -161,8 +163,10 @@ Suppose \(\hat\theta\to_p\theta_0\). For every deterministic sequence \(\theta_n
 3. compute the statistic from \(F_n^*-F_{\hat\theta^*}\).
 \end{proposition}
 
-\begin{proof}
-Fix such a sequence of generating parameters. Add and subtract the generating CDF in the scaled difference. The first term is the raw centered process. The second is minus the fitted derivative times the scaled estimation error plus a negligible remainder, so the limit is \(B-\dot F_{\theta_0}V\) by joint convergence and continuity. Along any subsequence of the actual estimates, take a further subsequence converging almost surely to \(\theta_0\). On each such path the conditional bootstrap experiment is the deterministic experiment just analyzed. Its bounded-Lipschitz distance to the limit therefore tends to zero almost surely on that further subsequence, proving convergence in probability. Apply the continuous mapping theorem for the statistic.
+\begin{proof}\label{proof-of-proposition-parametric-bootstrap-calibration}
+Fix such a sequence of generating parameters. Add and subtract the generating CDF in the scaled difference. The first term is the raw centered process. The second is minus the fitted derivative times the scaled estimation error plus a negligible remainder, so the limit is \(B-\dot F_{\theta_0}V\) by joint convergence and continuity.
+
+Along any subsequence of the actual estimates, take a further subsequence converging almost surely to \(\theta_0\). On each such path the conditional bootstrap experiment is the deterministic experiment just analyzed. Its bounded-Lipschitz distance to the limit therefore tends to zero almost surely on that further subsequence, proving convergence in probability. Apply the continuous mapping theorem for the statistic.
 \end{proof}
 
 Re-estimation is essential. Comparing \(F_n^*\) only with the fixed \(F_{\hat\theta}\) would simulate an unprojected bridge and therefore calibrate the wrong null law.
@@ -180,7 +184,7 @@ n\sum_{j=1}^k\frac{\{P_n(A_j)-p_j\}^2}{p_j}
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The multinomial central limit theorem gives
 \[
 \sqrt n(P_n(A_1)-p_1,\ldots,P_n(A_k)-p_k)^\top
@@ -211,7 +215,7 @@ W_n^2\rightsquigarrow
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-local-alternatives}
 Insert the generating CDF between the empirical and null CDFs. The resulting centered process converges by hypothesis and the deterministic summand converges uniformly. Slutsky gives the process claim. The supremum norm is Lipschitz, and the integral functional is continuous because \(|\int(u^2-v^2)\,\mathrm dF_0|\le\|u-v\|_\infty(\|u\|_\infty+\|v\|_\infty)\). Both conclusions follow by continuous mapping.
 \end{proof}
 

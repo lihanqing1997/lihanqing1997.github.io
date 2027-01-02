@@ -28,9 +28,9 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 - [proof L59](../../notes/differential-equations/initial-value-problems/index.md#L59)
 - [theorem L74](../../notes/differential-equations/initial-value-problems/index.md#L74)
 - [proof L80](../../notes/differential-equations/initial-value-problems/index.md#L80)
-- [theorem L90](../../notes/differential-equations/initial-value-problems/index.md#L90)
-- [proof L107](../../notes/differential-equations/initial-value-problems/index.md#L107)
-- [solution L166](../../notes/differential-equations/initial-value-problems/index.md#L166) — compact
+- [theorem L92](../../notes/differential-equations/initial-value-problems/index.md#L92)
+- [proof L109](../../notes/differential-equations/initial-value-problems/index.md#L109)
+- [solution L168](../../notes/differential-equations/initial-value-problems/index.md#L168) — compact
 
 ## [picard-iteration-and-contraction](../../notes/differential-equations/picard-iteration-and-contraction/index.md) · chapter
 
@@ -134,9 +134,9 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L31](../../notes/differential-equations/invariant-manifolds/index.md#L31)
 - [proof L43](../../notes/differential-equations/invariant-manifolds/index.md#L43)
-- [theorem L86](../../notes/differential-equations/invariant-manifolds/index.md#L86)
-- [proof L90](../../notes/differential-equations/invariant-manifolds/index.md#L90)
-- [solution L131](../../notes/differential-equations/invariant-manifolds/index.md#L131) — compact
+- [theorem L88](../../notes/differential-equations/invariant-manifolds/index.md#L88)
+- [proof L92](../../notes/differential-equations/invariant-manifolds/index.md#L92)
+- [solution L135](../../notes/differential-equations/invariant-manifolds/index.md#L135) — compact
 
 ## [bifurcations](../../notes/differential-equations/bifurcations/index.md) · chapter
 
@@ -171,11 +171,11 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L43](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L43)
 - [theorem L59](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L59)
 - [proof L73](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L73) — exchange (“passes to the limit”)
-- [theorem L101](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L101)
-- [proof L113](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L113)
-- [theorem L130](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L130)
-- [proof L139](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L139)
-- [solution L164](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L164) — compact
+- [theorem L103](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L103)
+- [proof L115](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L115)
+- [theorem L134](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L134)
+- [proof L143](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L143)
+- [solution L170](../../notes/differential-equations/sobolev-spaces-and-traces/index.md#L170) — compact
 
 ## [weak-formulations](../../notes/differential-equations/weak-formulations/index.md) · chapter
 
@@ -213,9 +213,9 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L48](../../notes/differential-equations/maximum-principles/index.md#L48)
 - [theorem L56](../../notes/differential-equations/maximum-principles/index.md#L56)
 - [proof L61](../../notes/differential-equations/maximum-principles/index.md#L61)
-- [corollary L72](../../notes/differential-equations/maximum-principles/index.md#L72)
-- [proof L82](../../notes/differential-equations/maximum-principles/index.md#L82) — compact
-- [solution L118](../../notes/differential-equations/maximum-principles/index.md#L118) — compact
+- [corollary L74](../../notes/differential-equations/maximum-principles/index.md#L74)
+- [proof L84](../../notes/differential-equations/maximum-principles/index.md#L84) — compact
+- [solution L120](../../notes/differential-equations/maximum-principles/index.md#L120) — compact
 
 ## [heat-equation](../../notes/differential-equations/heat-equation/index.md) · chapter
 
@@ -229,7 +229,7 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proof L92](../../notes/differential-equations/heat-equation/index.md#L92)
 - [theorem L117](../../notes/differential-equations/heat-equation/index.md#L117)
 - [proof L132](../../notes/differential-equations/heat-equation/index.md#L132)
-- [solution L162](../../notes/differential-equations/heat-equation/index.md#L162) — compact
+- [solution L164](../../notes/differential-equations/heat-equation/index.md#L164) — compact
 
 ## [wave-equation](../../notes/differential-equations/wave-equation/index.md) · chapter
 
@@ -267,11 +267,11 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
 - [proposition L39](../../notes/differential-equations/semigroup-methods/index.md#L39)
 - [proof L49](../../notes/differential-equations/semigroup-methods/index.md#L49)
-- [theorem L59](../../notes/differential-equations/semigroup-methods/index.md#L59)
-- [proof L69](../../notes/differential-equations/semigroup-methods/index.md#L69) — exchange (“pass to the limit”)
-- [theorem L103](../../notes/differential-equations/semigroup-methods/index.md#L103)
-- [proof L117](../../notes/differential-equations/semigroup-methods/index.md#L117)
-- [solution L166](../../notes/differential-equations/semigroup-methods/index.md#L166) — compact
+- [theorem L61](../../notes/differential-equations/semigroup-methods/index.md#L61)
+- [proof L71](../../notes/differential-equations/semigroup-methods/index.md#L71) — exchange (“pass to the limit”)
+- [theorem L105](../../notes/differential-equations/semigroup-methods/index.md#L105)
+- [proof L119](../../notes/differential-equations/semigroup-methods/index.md#L119)
+- [solution L168](../../notes/differential-equations/semigroup-methods/index.md#L168) — compact
 
 ## [variational-methods](../../notes/differential-equations/variational-methods/index.md) · chapter
 

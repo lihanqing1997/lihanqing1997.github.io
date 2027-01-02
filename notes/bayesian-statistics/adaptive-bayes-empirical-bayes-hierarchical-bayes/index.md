@@ -116,7 +116,9 @@ Write \(r=n\varepsilon_{n,\star}^2\to\infty\). Suppose a hyperparameter set has 
 \end{theorem}
 
 \begin{proof}
-Integrate the conditional prior bound over the good hyperparameters. The resulting marginal KL mass is at least \(e^{-(A+B)r}\). The denominator lemma with \(C=A+B+2\) applies to this mixture. The assumed tests cover the whole union, so no extra union factor is needed. On the denominator event, split the posterior probability into the test and the remaining numerator multiplied by \(e^{Cr}\). Taking expectations under truth, the latter is bounded by \(e^{Cr}\int_A E_\theta(1-\phi)\,\mathrm{d}\Pi(\theta)\) for the alternative \(A\), by Tonelli and change of law. Bound by the miss probability on the sieve and by one off it. This gives \(2e^{-r}\). The expected test and the probability of denominator failure vanish. Markov gives the claim.
+Integrate the conditional prior bound over the good hyperparameters. The resulting marginal KL mass is at least \(e^{-(A+B)r}\). The denominator lemma with \(C=A+B+2\) applies to this mixture. The assumed tests cover the whole union, so no extra union factor is needed. On the denominator event, split the posterior probability into the test and the remaining numerator multiplied by \(e^{Cr}\).
+
+Taking expectations under truth, the latter is bounded by \(e^{Cr}\int_A E_\theta(1-\phi)\,\mathrm{d}\Pi(\theta)\) for the alternative \(A\), by Tonelli and change of law. Bound by the miss probability on the sieve and by one off it. This gives \(2e^{-r}\). The expected test and the probability of denominator failure vanish. Markov gives the claim.
 \end{proof}
 
 ### Empirical Bayes marginal likelihood

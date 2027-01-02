@@ -26,7 +26,7 @@ h(X)\le \frac12\log\big((2\pi e)^d\det\Sigma\big),
 with equality if and only if \(X\) is Gaussian with covariance \(\Sigma\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-maximum-entropy-at-fixed-covariance}
 Let \(G\) be Gaussian with the same mean and covariance. The negative log density of \(G\) is a constant plus half the squared Mahalanobis distance. Under either law that quadratic has expectation \(\operatorname{tr}(\Sigma^{-1}\Sigma)=d\). Thus \(D(P_X\|G)=h(G)-h(X)\ge0\). Substitution of the Gaussian normalizer gives the displayed value, and equality in Gibbs requires identical laws.
 \end{proof}
 
@@ -41,7 +41,7 @@ C=\frac12\log\left(1+\frac PN\right).
 
 <span id="proof-by-entropy-bound"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For any input satisfying the power constraint,
 \[
 I(X;Y)=h(Y)-h(Z)\le \frac12\log(2\pi e(P+N))-\frac12\log(2\pi eN).
@@ -70,7 +70,7 @@ h(X)\le\frac12\log\{(2\pi e)^d\det\Sigma\},
 with equality exactly for \(N_d(\mu,\Sigma)\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Let \(G\) have the matching Gaussian law. Nonnegativity of KL gives
 \[
 0\le D(P_X\|P_G)
@@ -95,7 +95,7 @@ C=\frac12\log\left(1+\frac PN\right)
 nats per channel use, achieved by \(X\sim N(0,P)\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 \[
 I(X;Y)=h(Y)-h(Z).
 \]
@@ -121,7 +121,7 @@ P_i=(\nu-N_i)_+
 for a water level \(\nu\) satisfying the power constraint.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Independent Gaussian inputs are optimal by vector Gaussian extremality and diagonal noise covariance. KKT stationarity for active coordinates gives
 \[
 \frac1{2(N_i+P_i)}=\lambda,
@@ -144,7 +144,7 @@ I+\Sigma_Z^{-1/2}H\Sigma_XH^\top
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Assume \(\Sigma_Z\) positive definite and independent noise. At fixed input covariance \(S\), \(h(Y\mid X)=h(Z)\) and output covariance is \(\Sigma_Z+HSH^\top\). The Gaussian entropy bound therefore gives half the log ratio of this determinant to \(\det\Sigma_Z\). Factor \(\Sigma_Z^{1/2}\) on both sides to get the displayed determinant. A centered Gaussian input of covariance \(S\) attains this bound, including singular \(S\) since the noise is nonsingular. The feasible covariance set is closed and bounded, so continuity gives a maximum.
 \end{proof}
 
@@ -161,7 +161,7 @@ R(D)=
 and \(R(D)=0\) for \(D\ge\sigma^2\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-gaussian-rate-distortion-preview}
 For a feasible reconstruction write \(E=X-\widehat X\). Then \(h(X\mid\widehat X)=h(E\mid\widehat X)\le h(E)\le\frac12\log(2\pi eD)\) by the second-moment bound. Subtract from \(h(X)\) for the converse. For equality take independent Gaussians \(\widehat X\sim N(0,\sigma^2-D)\) and \(E\sim N(0,D)\), and set \(X=\widehat X+E\). This joint law has the required source marginal and its conditional reconstruction law is feasible. For \(D\ge\sigma^2\) the constant zero costs no information.
 \end{proof}
 
@@ -175,7 +175,7 @@ The optimal test channel is Gaussian and can be represented backward as
 Under covariance constraints, Gaussian noise minimizes mutual information \(I(X;X+Z)\) for Gaussian \(X\) among independent noises with the same covariance.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Center the noise by translation and let \(G\) be independent Gaussian noise of the same nonsingular covariance. Assume densities and finite entropies. The matched-moment calculation above gives \(h(G)-h(Z)=D(P_Z\|P_G)\) and \(h(X+G)-h(X+Z)=D(P_{X+Z}\|P_{X+G})\), since \(X\) is Gaussian. Adding an independent copy of \(X\) is a common kernel, so the second divergence cannot exceed the first. Rearranging gives \(I(X;X+Z)\ge I(X;X+G)\).
 \end{proof}
 

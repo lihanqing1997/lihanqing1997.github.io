@@ -104,13 +104,12 @@ q_k(z)&=p_{\theta_k}(z\mid x),\\
 \end{definition}
 
 \begin{theorem}[Likelihood monotonicity]\label{theorem-likelihood-monotonicity}
-Every
-exact EM iteration satisfies
+Assume the observed likelihood is finite and positive at both iterates and all expected complete log likelihoods and entropy terms in the comparison are finite. With the exact conditional law at the E-step, every exact EM iteration satisfies
 \[
 \ell(\theta_{k+1})\ge\ell(\theta_k).
 \]
 The same conclusion holds for a generalized EM step that merely increases
-the expected complete-data log likelihood.
+the expected complete-data log likelihood at that same conditional law.
 \end{theorem}
 
 \begin{proof}
@@ -123,7 +122,7 @@ Tightness at the E-step gives
 \]
 Finally,
 \(\ell(\theta_{k+1})\ge\mathcal L(q_k,\theta_{k+1})\) because the omitted
-KL divergence is nonnegative.
+KL divergence is nonnegative. This proves monotonicity of the observed log likelihood. The comparison is between consecutive iterates and gives no bound on the gap to the global optimum.
 \end{proof}
 
 ### Score identity at an EM fixed point
@@ -170,8 +169,7 @@ The E-step computes responsibilities
 \]
 The M-step replaces unobserved component indicators by these conditional
 means, giving weighted updates such as
-\(\mu_k^+=\sum_i\tau_{ik}x_i/\sum_i\tau_{ik}\). The likelihood increases,
-but different initializations can converge to different local maxima or
+\(\mu_k^+=\sum_i\tau_{ik}x_i/\sum_i\tau_{ik}\). With positive component weights and nonsingular covariances, responsibilities have positive column sums. On well-defined finite EM steps the likelihood cannot decrease. Different initializations can converge to different local maxima or
 singular configurations.
 \end{example}
 

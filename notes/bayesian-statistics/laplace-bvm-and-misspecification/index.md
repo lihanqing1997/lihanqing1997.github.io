@@ -153,7 +153,9 @@ in total variation. With uniform integrability in probability of posterior squar
 \end{theorem}
 
 \begin{proof}
-The log prior ratio is uniformly negligible on fixed local balls. On each ball completion of the square and normalization bound the total variation error by \(e^{2\eta_n}-1\), with \(\eta_n\) the maximum absolute error in the combined log kernel relative to the quadratic. The two outside probabilities can be made small by tightness. This proves the approximation on increasing the radius after the sample-size limit. Uniform integrability of the squared local norm extends bounded-test convergence to first and second moments by truncation. The sampling covariance in the limiting normal law follows by applying \(I^{-1}\) to the score limit, independently of this posterior calculation.
+The log prior ratio is uniformly negligible on fixed local balls. On each ball completion of the square and normalization bound the total variation error by \(e^{2\eta_n}-1\), with \(\eta_n\) the maximum absolute error in the combined log kernel relative to the quadratic. The two outside probabilities can be made small by tightness.
+
+This proves the approximation on increasing the radius after the sample-size limit. Uniform integrability of the squared local norm extends bounded-test convergence to first and second moments by truncation. The sampling covariance in the limiting normal law follows by applying \(I^{-1}\) to the score limit, independently of this posterior calculation.
 \end{proof}
 
 ### Coverage mismatch

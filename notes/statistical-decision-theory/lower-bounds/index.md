@@ -33,7 +33,7 @@ E_{\theta_j}d(\hat\theta,\theta_j)^r
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Define a test that chooses the parameter closer to \(\hat\theta\). If it chooses incorrectly under \(\theta_j\), the triangle inequality forces
 \(d(\hat\theta,\theta_j)\geq s\). Hence
 \[
@@ -70,7 +70,7 @@ I(J;X)
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Let \(E=1\{\hat J\ne J\}\). The chain rule for entropy gives
 \[
 H(J\mid X)
@@ -101,7 +101,7 @@ s^r\left(
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-packing-lower-bound}
 Given an estimator choose a nearest packing point, breaking ties by the smallest index. If distance from the truth is below \(s\), every other candidate is farther by the triangle inequality. Thus the average risk for \(r>0\) is at least \(s^r\) times the uniform-index decoding error. The mutual information equals the average divergence to the mixture. Replacing the mixture by \(P_{\theta_0}\) adds its nonnegative KL divergence to that reference, by splitting the log density ratio. Apply Fano's inequality with \(M\ge2\) and bound the worst risk below by the average. The argument holds for every estimator.
 \end{proof}
 
@@ -126,7 +126,7 @@ where \(\bar P_{j,b}\) averages \(P_\omega\) over vertices with
 \(\omega_j=b\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-assouad}
 Average over the uniform distribution on the cube. Each bit is equally likely to be zero or one. Conditional on that bit the observation follows its corresponding mixture over the other bits. The average error in decoding bit \(j\) is therefore at least half of one minus the total variation between those mixtures by the binary testing result of Chapter 3. Multiply by \(s_j\) and add using the assumed loss bound. The maximum risk dominates this uniform average for each rule, so taking the infimum proves the claim.
 \end{proof}
 
@@ -149,7 +149,7 @@ H^2\!\left(\bigotimes_iP_i,\bigotimes_iQ_i\right)
 \]
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-product-divergence-calculations}
 For finitely many factors the product log likelihood ratio is the sum of the coordinate log ratios. Integrate under the product law to obtain the KL identity. If a factor lacks absolute continuity the corresponding marginal event lifts to a cylinder showing infinite product divergence as well. For affinity, Tonelli factors the integral of the product of the square-root densities into \(\prod_i\rho_i\). Now \(H^2=2(1-\rho)\) and \(1-\prod_i\rho_i\le\sum_i(1-\rho_i)\) by expanding the telescoping difference, since \(0\le\rho_i\le1\).
 \end{proof}
 

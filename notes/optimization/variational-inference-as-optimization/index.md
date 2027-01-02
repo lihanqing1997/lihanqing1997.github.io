@@ -51,7 +51,7 @@ The ELBO gap to \(\log p(x)\) is exactly the reverse-KL approximation
 error.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-variational-projection}
 Assume \(0<p(x)<\infty\) and well-defined expectations. Substitute \(p(x,z)=p(x)\pi(z\mid x)\) in \(E_q\log[p(x,z)/q(z)]\). This equals \(\log p(x)-D(q\|\pi)\) by integration. The constant is independent of \(q\), so the order of candidates reverses and the sets of optimizers coincide even if empty.
 \end{proof}
 
@@ -76,7 +76,7 @@ q_j^\star(z_j)
 whenever the normalizing integral is finite.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Terms independent of
 \(q_j\) may be discarded. The coordinate objective is
 \[

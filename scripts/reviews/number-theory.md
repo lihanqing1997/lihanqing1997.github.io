@@ -130,7 +130,7 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proof L76](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L76) — compact
 - [theorem L94](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L94)
 - [proof L103](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L103) — shortcut (“trivial”)
-- [solution L131](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L131) — compact
+- [solution L133](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L133) — compact
 
 ## [dirichlet-series-and-euler-products](../../notes/number-theory/dirichlet-series-and-euler-products/index.md) · chapter
 
@@ -170,9 +170,9 @@ Main sections 4 · Labeled worked examples 1 · Exercises 1.
 - [proof L48](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L48)
 - [theorem L78](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L78)
 - [proof L86](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L86)
-- [theorem L98](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L98)
-- [proof L110](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L110) — scope
-- [solution L157](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L157) — compact
+- [theorem L100](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L100)
+- [proof L112](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L112) — scope
+- [solution L159](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L159) — compact
 
 ## [number-fields-and-algebraic-integers](../../notes/number-theory/number-fields-and-algebraic-integers/index.md) · chapter
 
@@ -184,9 +184,9 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proof L60](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L60)
 - [theorem L75](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L75)
 - [proof L81](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L81)
-- [theorem L101](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L101)
-- [proof L114](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L114)
-- [solution L144](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L144) — compact
+- [theorem L103](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L103)
+- [proof L116](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L116)
+- [solution L146](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L146) — compact
 
 ## [ideals-in-dedekind-domains](../../notes/number-theory/ideals-in-dedekind-domains/index.md) · chapter
 
@@ -200,7 +200,7 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proof L61](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L61)
 - [proposition L81](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L81)
 - [proof L97](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L97)
-- [solution L143](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L143) — compact
+- [solution L145](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L145) — compact
 
 ## [class-group-and-failure-of-unique-factorization](../../notes/number-theory/class-group-and-failure-of-unique-factorization/index.md) · chapter
 
@@ -224,7 +224,7 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proof L33](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L33)
 - [theorem L62](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L62)
 - [proof L71](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L71)
-- [solution L126](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L126) — compact
+- [solution L128](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L128) — compact
 
 ## [valuations-and-p-adic-numbers](../../notes/number-theory/valuations-and-p-adic-numbers/index.md) · chapter
 
@@ -254,7 +254,7 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proof L76](../../notes/number-theory/hensel-lemma/index.md#L76)
 - [theorem L84](../../notes/number-theory/hensel-lemma/index.md#L84)
 - [proof L94](../../notes/number-theory/hensel-lemma/index.md#L94)
-- [solution L126](../../notes/number-theory/hensel-lemma/index.md#L126) — compact
+- [solution L128](../../notes/number-theory/hensel-lemma/index.md#L128) — compact
 
 ## [diophantine-approximation](../../notes/number-theory/diophantine-approximation/index.md) · chapter
 
@@ -266,10 +266,10 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proof L37](../../notes/number-theory/diophantine-approximation/index.md#L37)
 - [theorem L65](../../notes/number-theory/diophantine-approximation/index.md#L65)
 - [proof L78](../../notes/number-theory/diophantine-approximation/index.md#L78)
-- [theorem L96](../../notes/number-theory/diophantine-approximation/index.md#L96)
-- [proof L105](../../notes/number-theory/diophantine-approximation/index.md#L105)
-- [theorem L116](../../notes/number-theory/diophantine-approximation/index.md#L116) — external
-- [solution L158](../../notes/number-theory/diophantine-approximation/index.md#L158) — compact
+- [theorem L98](../../notes/number-theory/diophantine-approximation/index.md#L98)
+- [proof L107](../../notes/number-theory/diophantine-approximation/index.md#L107)
+- [theorem L120](../../notes/number-theory/diophantine-approximation/index.md#L120) — external
+- [solution L162](../../notes/number-theory/diophantine-approximation/index.md#L162) — compact
 
 ## [elliptic-curves](../../notes/number-theory/elliptic-curves/index.md) · chapter
 
@@ -279,10 +279,10 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L39](../../notes/number-theory/elliptic-curves/index.md#L39)
 - [proof L53](../../notes/number-theory/elliptic-curves/index.md#L53) — scope
-- [theorem L81](../../notes/number-theory/elliptic-curves/index.md#L81) — external
-- [argument L90](../../notes/number-theory/elliptic-curves/index.md#L90) — prose
-- [theorem L120](../../notes/number-theory/elliptic-curves/index.md#L120) — external
-- [solution L151](../../notes/number-theory/elliptic-curves/index.md#L151) — compact
+- [theorem L83](../../notes/number-theory/elliptic-curves/index.md#L83) — external
+- [argument L92](../../notes/number-theory/elliptic-curves/index.md#L92) — prose
+- [theorem L122](../../notes/number-theory/elliptic-curves/index.md#L122) — external
+- [solution L153](../../notes/number-theory/elliptic-curves/index.md#L153) — compact
 
 ## [modular-forms-and-l-functions](../../notes/number-theory/modular-forms-and-l-functions/index.md) · chapter
 

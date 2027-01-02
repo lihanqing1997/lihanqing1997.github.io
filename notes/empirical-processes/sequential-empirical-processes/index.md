@@ -37,7 +37,7 @@ For fixed \(f\), \(t\mapsto\mathbb K_P(t,f)\) is Brownian motion with variance p
 \(\operatorname{Var}_P f\). At \(t=1\), \(f\mapsto\mathbb K_P(1,f)\) is the \(P\)-Brownian bridge. The term “bridge” here refers to centering functions by \(P\), not tying the time coordinate to zero at \(t=1\).
 
 \begin{theorem}[sequential Donsker theorem]\label{theorem-sequential-donsker-theorem}
-If \(\mathcal F\) is a measurable \(P\)-Donsker class with square-integrable envelope, then
+For i.i.d. observations with law \(P\), if \(\mathcal F\) is a measurable \(P\)-Donsker class with square-integrable envelope, then
 \[
 \alpha_n\rightsquigarrow\mathbb K_P
 \qquad\text{in }\ell^\infty([0,1]\times\mathcal F).
@@ -45,7 +45,9 @@ If \(\mathcal F\) is a measurable \(P\)-Donsker class with square-integrable env
 \end{theorem}
 
 \begin{proof}[Application of the sequential limit theorem.]
-The sequential extension of the empirical central limit theorem is the external process result in van der Vaart and Wellner (1996), Theorem 2.12.1. The sample is i.i.d., the class is measurable and Donsker, and the centered functions have the square-integrable envelope \(F+PF\). The sequential process of the theorem at time \(t\) is the first \(\lfloor nt\rfloor\) centered observations divided by \(\sqrt n\), exactly the process used here. At times \(s,t\) there are \(\lfloor n\min(s,t)\rfloor\) common summands. The others contribute zero covariance by independence. Dividing the common count by \(n\) and taking the limit gives \((s\wedge t)(Pfg-PfPg)\), identifying the Gaussian law furnished by the theorem. A Donsker assumption by itself need not supply an entropy integral, so a product-class entropy proof would require extra hypotheses.
+The sequential extension of the empirical central limit theorem is the external process result in van der Vaart and Wellner (1996), Theorem 2.12.1. The sample is i.i.d., the class is measurable and Donsker, and the centered functions have the square-integrable envelope \(F+PF\). The sequential process of the theorem at time \(t\) is the first \(\lfloor nt\rfloor\) centered observations divided by \(\sqrt n\), exactly the process used here.
+
+At times \(s,t\) there are \(\lfloor n\min(s,t)\rfloor\) common summands. The others contribute zero covariance by independence. Dividing the common count by \(n\) and taking the limit gives \((s\wedge t)(Pfg-PfPg)\), identifying the Gaussian law furnished by the theorem. A Donsker assumption by itself need not supply an entropy integral, so a product-class entropy proof would require extra hypotheses.
 \end{proof}
 
 ### Tying down the time coordinate
@@ -76,14 +78,14 @@ whose covariance is
 \begin{proof}
 The map
 \(z\mapsto\{z(t,f)-tz(1,f)\}\) is continuous in the supremum norm, and
-\(\sup_t|\lfloor nt\rfloor/n-t|\leq1/n\). Apply the continuous-mapping theorem and calculate covariance bilinearly. \(\square\)
+\(\sup_t|\lfloor nt\rfloor/n-t|\leq1/n\). The rounding error in the process norm is at most \(\|\alpha_n(1,\cdot)\|_\infty/n=o_P(1)\) by tightness. The continuous mapping theorem followed by Slutsky's lemma gives the stated limit. Factoring out \(P(fg)-Pf\,Pg\) from the four covariance terms leaves \((s\wedge t)-ts-st+st=(s\wedge t)-st\).
 \end{proof}
 
 \begin{example}[mean change]\label{example-mean-change}
-For \(f(x)=x\), \(EX^2<\infty\), and variance \(\sigma^2\),
+For \(f(x)=x\), \(EX^2<\infty\), and variance \(\sigma^2>0\),
 \[
 \frac1{\sigma}\sup_{0\leq t\leq1}|\mathbb U_n(t,f)|
-\rightsquig
+\rightsquigarrow
 \sup_{0\leq t\leq1}|B(t)|,
 \]
 where \(B\) is a standard Brownian bridge. A large value indicates that an early partial-sample mean differs from the full-sample mean.
@@ -92,11 +94,11 @@ where \(B\) is a standard Brownian bridge. A large value indicates that an early
 ### Local change-point alternatives
 
 \begin{proposition}\label{proposition-local-change-point-alternatives}
-Suppose observations before \(\tau n\) have law \(P\), while those after \(\tau n\) have laws \(P_n\) satisfying
+Fix \(0<\tau<1\) and an integrable \(f\). Suppose the first \(\lfloor n\tau\rfloor\) observations have law \(P\), while the others have law \(P_n\) satisfying
 \[
 \sqrt n(P_n-P)f\to\Delta(f).
 \]
-Then the tied-down process acquires the deterministic drift
+Then the mean of the tied-down process at this \(f\) converges uniformly in \(t\) to the deterministic drift
 \[
 d_\tau(t)\Delta(f),
 \qquad
@@ -110,9 +112,11 @@ up to the sign convention used for the post-change contrast.
 \end{proposition}
 
 \begin{proof}[Derivation.]
-The expected partial sum contains no drift before \(\tau\), and
-\((t-\tau)\sqrt n(P_n-P)f\) after \(\tau\). The full-sample centering subtracts
-\(t(1-\tau)\sqrt n(P_n-P)f\). Combining the two pieces yields the triangular function above. Its absolute value is largest at \(t=\tau\), explaining why CUSUM localizes a single change point. \(\square\)
+Write \(k=\lfloor nt\rfloor\), \(j=\lfloor n\tau\rfloor\). Only the post-change summands have nonzero means after subtracting \(Pf\). There are \((k-j)_+\) such summands up to time \(t\) and \(n-j\) in the full sample. Thus
+\[
+E\mathbb U_n(t,f)=\left\{\frac{(k-j)_+}{n}-\frac kn\left(1-\frac jn\right)\right\}\sqrt n(P_n-P)f.
+\]
+Rounding changes the bracket by at most \(4/n\) since the positive part is 1-Lipschitz. Its limit is \((t-\tau)_+-t(1-\tau)\), giving the two displayed branches. The scalar on the right converges by assumption. This proves uniform convergence of the means. A distributional approximation also requires a limit theorem for the centered triangular array.
 \end{proof}
 
 ### Sequential distribution functions

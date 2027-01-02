@@ -212,7 +212,7 @@ Main sections 5 · Labeled worked examples 1 · Exercises 4.
 
 Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 1 · Exercises 4.
+Main sections 6 · Labeled worked examples 1 · Exercises 5.
 
 - [proposition L73](../../notes/transformers/serving-and-cache/index.md#L73)
 - [proof L81](../../notes/transformers/serving-and-cache/index.md#L81)
@@ -220,6 +220,7 @@ Main sections 6 · Labeled worked examples 1 · Exercises 4.
 - [solution L121](../../notes/transformers/serving-and-cache/index.md#L121)
 - [solution L133](../../notes/transformers/serving-and-cache/index.md#L133)
 - [solution L145](../../notes/transformers/serving-and-cache/index.md#L145)
+- [solution L156](../../notes/transformers/serving-and-cache/index.md#L156) — shortcut (“omitted”)
 
 ## [retrieval-and-tools](../../notes/transformers/retrieval-and-tools/index.md) · chapter
 

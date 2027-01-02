@@ -36,7 +36,7 @@ A proper ideal \(\mathfrak p\subset R\) is prime if \(ab\in\mathfrak p\) implies
 An ideal \(\mathfrak p\) is prime iff \(R/\mathfrak p\) is an integral domain.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 In \(R/\mathfrak p\), the product \((a+\mathfrak p)(b+\mathfrak p)\) is zero iff \(ab\in\mathfrak p\). The absence of zero divisors is exactly the defining implication for a prime ideal.
 \end{proof}
 
@@ -50,7 +50,7 @@ A proper ideal \(\mathfrak m\subset R\) is maximal if there is no ideal strictly
 An ideal \(\mathfrak m\) is maximal iff \(R/\mathfrak m\) is a field. Hence every maximal ideal is prime.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Ideals of \(R/\mathfrak m\) correspond to ideals of \(R\) containing \(\mathfrak m\). Thus \(\mathfrak m\) is maximal iff the quotient has only the zero ideal and the whole ring, which is equivalent to being a field.
 \end{proof}
 
@@ -78,7 +78,7 @@ An ideal is radical if \(I=\sqrt I\).
 The nilpotent elements of \(R/I\) correspond exactly to \(\sqrt I/I\). Thus \(I\) is radical iff \(R/I\) has no nonzero nilpotents.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-radicals-and-nilpotents}
 The class \(r+I\) is nilpotent exactly when \((r+I)^m=I\) for some \(m\ge1\). This is equivalent to \(r^m\in I\), which defines membership in \(\sqrt I\). All such classes are zero exactly when \(\sqrt I=I\).
 \end{proof}
 
@@ -99,7 +99,7 @@ ideals \(\mathfrak p\subset R\) disjoint from \(S\), through extension and
 contraction.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 If \(\mathfrak p\cap S\) is
 empty, then
 \[

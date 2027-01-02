@@ -49,7 +49,7 @@ Hence every excluded coordinate satisfies
 \(|\nabla_j\mathcal L_n(\widehat\beta)|\le\lambda\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The objective is convex. Fermat's rule gives
 \(0\in\nabla\mathcal L_n(\widehat\beta)+\lambda\partial\|\widehat\beta\|_1\). The coordinatewise subdifferential of the absolute value gives the displayed conditions.
 \end{proof}
@@ -64,8 +64,10 @@ P(\|\nabla\mathcal L_n(\beta_0)\|_\infty>K\sqrt{2\log(2p/\delta)/n})\le\delta.
 Twice this threshold suffices for the score event below.
 \end{theorem}
 
-\begin{proof}
-Index failures by order, padding up to \(n\) with zeros. Reveal the next event time and its risk set before revealing the failing subject. Under the conditional Cox probabilities the event covariate minus its risk-set weighted mean has conditional mean zero. For each coordinate its conditional range has length at most \(2K\). By Hoeffding's lemma its conditional exponential moment at \(t\) is at most \(\exp(t^2 K^2/2)\), also for a padded zero. Iterate conditional expectations. Exponential Markov with \(t=x/K^2\) bounds each upper tail for the average by \(e^{-nx^2/(2K^2)}\). Apply the same bound to the negative coordinate and union over all \(p\). Substitute the claimed threshold.
+\begin{proof}\label{proof-2}
+Index failures by order, padding up to \(n\) with zeros. Reveal the next event time and its risk set before revealing the failing subject. Under the conditional Cox probabilities the event covariate minus its risk-set weighted mean has conditional mean zero. For each coordinate its conditional range has length at most \(2K\).
+
+By Hoeffding's lemma its conditional exponential moment at \(t\) is at most \(\exp(t^2 K^2/2)\), also for a padded zero. Iterate conditional expectations. Exponential Markov with \(t=x/K^2\) bounds each upper tail for the average by \(e^{-nx^2/(2K^2)}\). Apply the same bound to the negative coordinate and union over all \(p\). Substitute the claimed threshold.
 \end{proof}
 
 ### Restricted curvature
@@ -111,7 +113,7 @@ for a universal constant \(C\). Under a restricted eigenvalue condition,
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Put
 \(\delta=\widehat\beta-\beta_0\). Optimality gives the basic inequality
 \[
@@ -137,7 +139,7 @@ If the score and compatibility conditions hold with probability tending to one, 
 \]
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-oracle-inequalities}
 The preceding inequalities hold on events with probability tending to one. Substitute \(\lambda\le C\sqrt{\log p/n}\) to bound the curvature by a constant times \(s\log p/n\), which vanishes. The first inequality bounds the coefficient error by a constant times \(s\sqrt{\log p/n}\). This last rate need not vanish without the stronger condition \(s^2\log p/n\to0\).
 \end{proof}
 
@@ -188,7 +190,7 @@ Under correct specification,
 \(\sigma_j^2=\Theta_j^\top\Sigma\Theta_j\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Taylor expansion gives
 \[
 \nabla\mathcal L_n(\widehat\beta)

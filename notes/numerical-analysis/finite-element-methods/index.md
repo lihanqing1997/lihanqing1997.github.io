@@ -34,7 +34,7 @@ Given a finite-dimensional subspace \(V_h\subset V\), the Galerkin approximation
 If \(a\) is continuous and coercive, then \(\|u-u_h\|_V\le (M/\alpha)\inf_{v_h\in V_h}\|u-v_h\|_V\). Thus finite element error is controlled by best approximation in the chosen space.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-cea-lemma}
 Let \(e=u-u_h\). Subtract the variational equations on \(V_h\) to obtain \(a(e,w_h)=0\). For any \(v_h\) coercivity and boundedness give \(\alpha\|e\|^2\le a(e,e)=a(e,u-v_h)\le M\|e\|\|u-v_h\|\). Divide when the error is positive, otherwise the claim is already true. Take the infimum over the discrete space.
 \end{proof}
 
@@ -44,7 +44,7 @@ Let \(e=u-u_h\). Subtract the variational equations on \(V_h\) to obtain \(a(e,w
 Local basis functions lead to sparse stiffness matrices because most basis functions have disjoint support. Mesh geometry influences both approximation error and conditioning of the resulting linear system.
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-of-proposition-element-basis-functions}
 In a local form such as \(\int\nabla\phi_i\cdot\nabla\phi_j\) the integrand vanishes almost everywhere for disjoint element interiors of the two support patches. Only neighboring nodes can contribute. For an affine element map \(x=B\widehat x+b\) gradients transform by \(B^{-\top}\) and volume by \(|\det B|\). Thus small singular values of \(B\) can amplify gradients even when few matrix entries are nonzero.
 \end{proof}
 
@@ -84,7 +84,7 @@ then the weak problem has a unique solution and
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-lax-milgram}
 On a real Hilbert space use Riesz to write \(A(u,v)=\langle Tu,v\rangle\) for a bounded linear operator and \(F(v)=\langle f,v\rangle\). Coercivity implies \(\|Tu\|\ge\alpha\|u\|\) by Cauchy–Schwarz. Thus \(T\) is injective and its range is closed since convergence of images makes preimages Cauchy. If \(v\) is perpendicular to that range then \(\langle Tv,v\rangle=0\) forces \(v=0\). The range is dense and closed, hence all of the space. Solve \(Tu=f\) and use the lower bound together with \(\|f\|=\|F\|\).
 \end{proof}
 
@@ -103,7 +103,7 @@ A(u_h,v_h)=F(v_h)\quad(v_h\in V_h).
 \]
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Galerkin orthogonality gives
 \[
 A(u-u_h,v_h)=0\quad(v_h\in V_h).

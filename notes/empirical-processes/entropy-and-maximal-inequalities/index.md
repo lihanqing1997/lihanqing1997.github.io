@@ -39,7 +39,7 @@ E^*\|\mathbb G_n\|_{\mathcal F}
 for a universal constant \(C\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Symmetrization gives
 \[
 E^*\|\mathbb G_n\|_{\mathcal F}
@@ -73,7 +73,7 @@ E^*\|\mathbb G_n\|_{\mathcal F}
 when \(A\) is regarded as a fixed constant.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-vc-type-class}
 Take \(v\ge1\) and \(A\ge e\) by enlarging the parameters if necessary. Adjoining zero at most doubles the covering count. Insert the logarithm of this count into the preceding inequality. The square root is bounded by \(C\sqrt v(\sqrt{\log A}+\sqrt{\log(1/\varepsilon)})\). The second term integrates to a constant by \(u=\log(1/\varepsilon)\). For fixed \(A\) this gives the result.
 \end{proof}
 
@@ -100,7 +100,7 @@ E^*\|\mathbb G_n\|_{\mathcal F}
 whenever \(0<\delta\leq b\), with a universal \(C\).
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-of-theorem-localized-maximal-inequality}
 Use \(A\ge e\), \(v\ge1\), a pointwise measurable class and envelope \(F\le b\). Let \(R\) be the expectation over data and signs of the supremum of the absolute normalized sign sums, and \(D^2=\sup_f P_n f^2\). Conditional on the data, adjoin zero and apply the sub-Gaussian chain bound with empirical distances. The diameter is at most \(2D\). For \(0<u\le b\) the log covering count is at most \(\log 2+v\log(Ab/u)\), using the envelope bound and a single zero center at larger radii. The entropy integral up to \(2D\) is bounded by
 \[
 C(D+\delta)\sqrt{v\log(Ab/\delta)}.
@@ -140,7 +140,7 @@ C J_{[]}(\delta,\mathcal F,L_2(P))
 \]
 \end{theorem}
 
-\begin{proof}[Application of an external inequality.]
+\begin{proof}[Application of an external inequality.]\label{proof-of-theorem-bracketing-maximal-inequality}
 Use the bounded bracketing maximal inequality in van der Vaart and Wellner (1996), Lemma 3.4.2. Its chaining argument with truncation at each bracket scale is imported here. For \(b>0\) apply the unit-envelope version to \(f/b\), whose second moment is at most \((\delta/b)^2\). Dividing bracket endpoints by \(b\) divides their width by \(b\), so the new entropy integral at \(\delta/b\) equals \(J_{[]}(\delta)/b\) by a change of variables. The correction is thus \([J_{[]}(\delta)/b]/[(\delta/b)^2\sqrt n]\). Multiplying the full bound by \(b\) restores the original process and gives the display. A zero envelope gives a zero process.
 \end{proof}
 
@@ -168,7 +168,7 @@ P^*\!\left\{
 \]
 \end{lemma}
 
-\begin{proof}
+\begin{proof}\label{proof-of-lemma-peeling-principle}
 Assume \(a\) is strictly positive on the radii under consideration. If the supremum exceeds one, some \(f\) realizes a ratio strictly above one. Its radius belongs to exactly one shell. On that shell \(|Z_n(f)|>a(r(f))\) is above the shell infimum. The event is contained in the union of the displayed shell events. Countable subadditivity of outer probability gives the bound without a measurable maximizer.
 \end{proof}
 
@@ -195,7 +195,7 @@ where \(\phi(r)/r^\beta\) is nonincreasing for some \(0\le\beta<\alpha\), then a
 For \(M_n=P_nm_\theta\), \(M=Pm_\theta\), \(r_n\downarrow0\), consistency and a maximization deficit \(o_p(r_n^\alpha)\), \(d(\hat\theta_n,\theta_0)=O_p(r_n)\).
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 By consistency we can restrict to \(d\le r_0/2\) with probability tending to one. Also restrict to a deficit at most \(c r_n^\alpha/2\). On \(2^{j-1}r_n<d\le2^jr_n\), \(j\ge1\), curvature and near-optimality force the absolute centered difference to be at least \(c(2^{j-1}r_n)^\alpha/2\). For any shell meeting the restricted region its upper radius is at most \(r_0\). Markov's inequality bounds the shell probability on these events by
 \[
 C\frac{\phi(2^jr_n)}{\sqrt n(2^{j-1}r_n)^\alpha}

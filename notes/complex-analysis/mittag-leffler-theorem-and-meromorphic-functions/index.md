@@ -28,7 +28,7 @@ The Mittag-Leffler theorem says that for a set of points having no accumulation 
 
 <span id="convergence-correction"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For a finite set just add the principal parts. In the infinite case label the distinct points \(a_n\) and call their principal parts \(P_n\). We first construct corrections in the plane, where \(|a_n|\to\infty\). Keep any principal part at zero separately. For \(a_n\ne0\), the Taylor series of \(P_n\) at zero converges uniformly on \(|z|\le |a_n|/2\), because the nearest singularity is at \(a_n\). Choose a polynomial \(Q_n\) making the error at most \(2^{-n}\) on that disc. Every fixed compact set eventually lies in all these discs, regardless of how slowly \(|a_n|\) grows.
 
 In a proper domain the analogous approximation uses the coordinates constructed in the general proof below. In either case \(Q_n\) is holomorphic on the domain and on each compact set the tail of \(\sum_n(P_n-Q_n)\) converges uniformly by the geometric bound. Near a prescribed point choose a closed disc containing no other prescribed point. All terms there except that single principal part combine into a holomorphic function. This gives exactly the required singular part and excludes poles elsewhere.
@@ -52,7 +52,7 @@ Weierstrass builds holomorphic functions with prescribed zeros; Mittag-Leffler b
 On the complex plane, meromorphic functions can be represented as quotients of entire functions. Use Weierstrass products to create a denominator with the prescribed poles, then remove the poles from the product.
 \end{corollary}
 
-\begin{proof}
+\begin{proof}\label{proof-of-corollary-quotient-representation}
 List the poles of \(f\) with their orders. They have no finite accumulation point, so Chapter 23 supplies an entire \(g\) with precisely those zeros and orders. If there are no poles take \(g=1\). At a pole \(a\) of order \(m\) write \(f=(z-a)^{-m}u\) and \(g=(z-a)^m v\) with \(u(a)v(a)\ne0\). The product extends there as \(uv\), which is holomorphic and nonzero at \(a\). Thus \(h=fg\) extends to an entire function, and \(f=h/g\) with no common zeros.
 \end{proof}
 
@@ -72,7 +72,7 @@ There exists a meromorphic \(f\) on \(\Omega\) whose principal part at each
 
 <span id="convergence-corrections"></span>
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Handle finitely many prescribed points by direct addition. For infinitely many, we need holomorphic functions \(Q_n\) on \(\Omega\) approximating \(P_n\) on every fixed compact set for all sufficiently large \(n\). The plane construction appears above. Suppose \(\mathbb C\setminus\Omega\) is nonempty.
 
 **Choose a coordinate adapted to each point.** Put \(d_n=\operatorname{dist}(a_n,\mathbb C\setminus\Omega)>0\) and choose a closest point \(b_n\) in that closed complement. Existence follows by minimizing on the intersection with a sufficiently large closed disc around \(a_n\). Set
@@ -117,7 +117,7 @@ a domain in \(\mathbb C\) is locally, and globally on a planar domain, a
 quotient of holomorphic functions with no common zeros.
 \end{theorem}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 For the plane the quotient corollary above applies. In a proper domain use the coordinates \(w_n\) from the preceding proof for the poles \(a_n\), repeating a coordinate according to the order of the pole. Repetition preserves \(w_n\to0\) uniformly on compact sets because each multiplicity is finite. Set \(g=\prod_n E_n(w_n)\) using Chapter 23. On each compact set the logarithms on the tail are bounded by \(2^{-n}\) as soon as \(|w_n|\le1/2\). The tail product is therefore holomorphic and nonvanishing locally.
 
 The factor \(E_n(w_n)\) has a simple zero at \(a_n\) since \(w_n(a_n)=1\) and \(w_n'(a_n)\ne0\), and has no other zero. Thus \(g\) vanishes precisely to the prescribed orders. For finitely many poles use a finite product, or \(g=1\) if there are none. At each pole the product \(h=fg\) extends to a nonzero value by cancellation of the exact order. This gives \(f=h/g\) without common zeros.

@@ -195,7 +195,9 @@ R_{01}(\widehat f_n)-R_{01}^*\xrightarrow{P}0.
 \begin{proof}
 Use the minimizer of empirical hinge loss plus \(\lambda_n\|f\|_K^2\) with no unpenalized intercept. Comparison with zero bounds its norm by \(\lambda_n^{-1/2}\). For \(K(x,x)\le C^2\), the signed average over this ball has expected supremum at most \(C/\sqrt{n\lambda_n}\) by duality and \(E_\epsilon\|\sum\epsilon_i K_{X_i}\|^2=\sum K(X_i,X_i)\). Center the hinge at its value at zero. Symmetrization and Lipschitz contraction bound the expected uniform absolute deviation by at most \(4C/\sqrt{n\lambda_n}\), which vanishes. Call the deviation \(D_n\).
 
-For any fixed RKHS function \(g\), optimality and the deviation bound give \(R_h(\widehat f_n)\le R_h(g)+2D_n+\lambda_n\|g\|_K^2\) eventually. On a compact metric space continuous functions are dense in \(L^1(P_X)\) by regularity. Approximate the Bayes sign by one of these and then uniformly by an RKHS function using universality. The hinge risk error is bounded by the sum of the two approximation errors. Thus the hinge excess tends to zero in probability. Conditionally the minimum hinge risk is \(2\min(\eta,1-\eta)\), and a wrong sign has conditional hinge risk at least one. Its hinge excess covers the classification excess \(|2\eta-1|\), proving the assertion.
+For any fixed RKHS function \(g\), optimality and the deviation bound give \(R_h(\widehat f_n)\le R_h(g)+2D_n+\lambda_n\|g\|_K^2\) eventually. On a compact metric space continuous functions are dense in \(L^1(P_X)\) by regularity. Approximate the Bayes sign by one of these and then uniformly by an RKHS function using universality.
+
+The hinge risk error is bounded by the sum of the two approximation errors. Thus the hinge excess tends to zero in probability. Conditionally the minimum hinge risk is \(2\min(\eta,1-\eta)\), and a wrong sign has conditional hinge risk at least one. Its hinge excess covers the classification excess \(|2\eta-1|\), proving the assertion.
 \end{proof}
 
 ### Leave-one-out support-vector bound
