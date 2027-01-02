@@ -76,6 +76,10 @@ The free group on \(S\) consists of reduced words in letters from \(S\) and thei
 Quotient groups, quotient rings, and quotient modules are universal among maps killing a specified normal subgroup, ideal, or submodule. Tensor products are universal among bilinear maps.
 \end{proposition}
 
+\begin{proof}
+For any map killing the defining subgroup, ideal or submodule, two representatives of a class have equal images since their quotient or difference is killed. Mapping a class to this common value respects the induced operations. Every class has a representative, forcing uniqueness. For a tensor product start from the free module on pairs and kill the additivity and scalar relations in each slot. A bilinear map extends linearly to the free module and kills exactly the required relations in the sense that their span lies in the kernel. It thus descends uniquely by the quotient argument.
+\end{proof}
+
 \begin{remark}\label{remark-universal-quotients-and-tensor-products}
 Universal properties make constructions portable. Once an object is characterized by its mapping property, any two concrete models are canonically isomorphic.
 \end{remark}

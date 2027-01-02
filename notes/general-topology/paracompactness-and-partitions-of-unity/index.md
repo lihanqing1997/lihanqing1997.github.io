@@ -92,6 +92,10 @@ smooth manifold, and a continuous partition under standard complete
 regularity hypotheses.
 \end{theorem}
 
+\begin{proof}
+For regularity separate a point \(x\) from a closed \(F\). For each \(y\in F\) choose an open neighborhood with closure missing \(x\) by Hausdorffness. Add \(X\setminus F\) and take a locally finite open refinement. The union of closures of members meeting \(F\) is closed by local finiteness, misses \(x\), and contains an open neighborhood of \(F\). This proves regularity. Repeat with a closed set in place of \(x\), now using regularity to choose the neighborhoods. This proves normality. For any open cover choose a locally finite open refinement \(V_i\) whose closures lie inside original members by first shrinking point neighborhoods using regularity. Repeat to get a locally finite refinement with closures inside the \(V_i\). Group its closures by containing \(V_i\) to obtain closed \(F_i\subset V_i\) covering \(X\). Urysohn gives functions in \([0,1]\) equal to one on \(F_i\) and zero outside \(V_i\). The locally finite sum is positive. Divide by it to obtain a continuous subordinate partition. On a smooth manifold use a locally finite cover by relatively compact coordinate balls with closures inside original members for \(V_i\). Each compact \(F_i\) is covered by finitely many smaller coordinate balls with smooth bumps positive there and supported in \(V_i\). Sum these bumps for each \(i\) and normalize as before.
+\end{proof}
+
 Local finiteness is the crucial condition: at each point only finitely many
 summands are nonzero, so
 \[

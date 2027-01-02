@@ -93,20 +93,12 @@ Once \(\lambda(x)\) is sufficiently small, the full Newton step is
 feasible and its next decrement is of order \(\lambda(x)^2\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Restrict \(F\) to
-the Newton ray and integrate the Hessian-variation bounds. They produce the
-one-dimensional inequalities
-\[
-F(x+h)\le F(x)+\nabla F(x)^\top h+
-[-\|h\|_x-\log(1-\|h\|_x)]
-\]
-for \(\|h\|_x<1\), together with the corresponding lower bound. Substitute
-\(h=tp_N\) and minimize the upper bound in
-\(t\in[0,1/\lambda)\), obtaining \(t=(1+\lambda)^{-1}\) and the damped
-decrease. Comparing with the unknown minimizer gives the gap bound.
-Applying Hessian variation after a full step controls the new gradient and
-yields the quadratic decrement recursion.
+\begin{proof}
+Assume positive definite Hessians. On the segment in direction \(h\), put \(r=\|h\|_x\) and \(v(t)=\|h\|_{x+th}\). Self-concordance gives \(|v'|\le v^2\) for \(r>0\). Integrating the reciprocal yields \(r/(1+tr)\le v(t)\le r/(1-tr)\), the upper bound for \(tr<1\). Integrate \(v(t)^2\) with weight \(1-t\) in Taylor's formula. Above the linear tangent the increase is at least \(r-\log(1+r)\) and, for \(r<1\), at most \(-r-\log(1-r)\). A segment of local length below one stays feasible, since otherwise the upper bound stays finite up to an excluded boundary point, contradicting closedness on the open effective domain.
+
+For the minimizer the linear term is at least \(-\lambda r\) by duality. Maximizing \(\lambda r-r+\log(1+r)\) over \(r\ge0\) gives \(r=\lambda/(1-\lambda)\) and the first estimate. For the damped displacement \(r=\lambda/(1+\lambda)\) the linear term is \(-\lambda r\). Insert it into the upper bound to obtain the stated decrease.
+
+For a full step \(p\) with \(\lambda<1\), \(\nabla F(x)+H_xp=0\). The new gradient is \(\int_0^1(H_{x+tp}-H_x)p\,dt\). The preceding Hessian comparison bounds its old dual norm by \(\lambda\int_0^1[(1-t\lambda)^{-2}-1]\,dt=\lambda^2/(1-\lambda)\). Changing to the new dual norm costs at most another factor \(1/(1-\lambda)\). This is quadratic near zero. A zero decrement means \(p=0\) and all estimates hold directly.
 \end{proof}
 
 ### Logarithmic barriers and the central path

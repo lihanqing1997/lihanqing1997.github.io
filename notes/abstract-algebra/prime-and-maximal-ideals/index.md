@@ -78,6 +78,10 @@ An ideal is radical if \(I=\sqrt I\).
 The nilpotent elements of \(R/I\) correspond exactly to \(\sqrt I/I\). Thus \(I\) is radical iff \(R/I\) has no nonzero nilpotents.
 \end{proposition}
 
+\begin{proof}
+The class \(r+I\) is nilpotent exactly when \((r+I)^m=I\) for some \(m\ge1\). This is equivalent to \(r^m\in I\), which defines membership in \(\sqrt I\). All such classes are zero exactly when \(\sqrt I=I\).
+\end{proof}
+
 ### Geometric intuition
 
 \begin{remark}\label{remark-geometric-intuition}

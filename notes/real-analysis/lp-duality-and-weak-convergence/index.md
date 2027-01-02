@@ -72,6 +72,10 @@ On a sigma-finite measure space,
 isometrically. In contrast, the dual of \(L^\infty\) is generally strictly larger than \(L^1\); finitely additive functionals appear.
 \end{theorem}
 
+\begin{proof}
+For a continuous functional \(T\) exhaust the space by increasing finite-measure sets \(E_k\). On each define \(\nu_k(A)=T(1_A)\) for measurable \(A\subset E_k\). Countable additivity follows from \(L^1\) convergence of partial disjoint sums. Since \(|\nu_k(A)|\le\|T\|\mu(A)\), the variation has the same bound by summing over partitions. Radon–Nikodym gives \(g_k\) with \(|g_k|\le\|T\|\) almost everywhere. Uniqueness makes these densities agree on overlaps, so paste them to a bounded \(g\). Linearity and density of integrable simple functions give \(T(f)=\int fg\). Hölder gives the reverse norm bound, proving isometry. For contrast on counting measure extend the limit functional on convergent sequences to all bounded sequences by Hahn–Banach. It vanishes on every coordinate vector but is one on the constant sequence, impossible for an \(\ell^1\) pairing. Evaluating it on indicators gives a finitely additive set function.
+\end{proof}
+
 ### Weak convergence in \(L^p\)
 
 Weak convergence is convergence under all continuous linear tests.
@@ -135,12 +139,8 @@ For \(f\ne0\), choose \(g\in L^q\) with \(\|g\|_q=1\) and \(\int fg\) arbitraril
 For \(1<p<\infty\), if \(f_n\rightharpoonup f\) in \(L^p\) and \(\|f_n\|_p\to\|f\|_p\), then \(f_n\to f\) strongly in \(L^p\).
 \end{corollary}
 
-\begin{proof}[Proof outline.]
-The spaces \(L^p\), \(1<p<\infty\), are uniformly convex. If \(\|f_n-f\|_p\) stayed above \(\varepsilon\), uniform convexity would force the midpoint norms
-\[
-\left\|\frac{f_n+f}{2}\right\|_p
-\]
-to stay strictly below the common limiting norm. But the midpoints converge weakly to \(f\), and weak lower semicontinuity gives the opposite inequality. Hence the norm difference must vanish.
+\begin{proof}
+The midpoint \((f_n+f)/2\) converges weakly to \(f\). Weak lower semicontinuity and the triangle inequality squeeze its norm to \(\|f\|_p\). Thus the integral of \(D(a,b)=(|a|^p+|b|^p)/2-|(a+b)/2|^p\) at \(a=f_n,b=f\) tends to zero. Fix \(\eta>0\). On the compact set \(|a|^p+|b|^p=1\), \(|a-b|^p\ge\eta\), strict convexity gives \(D\ge c_\eta>0\) when the set is nonempty. Homogeneity and \(|a-b|^p\le2^{p-1}(|a|^p+|b|^p)\) now give \(|a-b|^p\le\eta(|a|^p+|b|^p)+2^{p-1}D/c_\eta\) everywhere. Integrate, take the upper limit and then send \(\eta\) to zero.
 \end{proof}
 
 ### A worked application {#worked-application}

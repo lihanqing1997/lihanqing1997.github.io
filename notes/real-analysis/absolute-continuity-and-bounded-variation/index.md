@@ -116,8 +116,8 @@ f=f_{\mathrm{ac}}+f_{\mathrm{jump}}+f_{\mathrm{sc}},
 where \(f_{\mathrm{ac}}\) is absolutely continuous, \(f_{\mathrm{jump}}\) is a sum of jumps, and \(f_{\mathrm{sc}}\) is continuous singular: its derivative is zero almost everywhere but it may be nonconstant.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Associate to \(f\) its finite signed Stieltjes measure \(\nu_f\). Lebesgue decomposition splits it as \(g\,m+\nu_s\), and the singular part splits uniquely into its atomic and nonatomic parts. Integrating these three measures from \(a\) to \(x\) produces \(f_{\mathrm{ac}}\), \(f_{\mathrm{jump}}\), and \(f_{\mathrm{sc}}\). Uniqueness follows from uniqueness of the measure decompositions.
+\begin{proof}
+Represent the right-continuous function by its finite signed Stieltjes measure \(\nu((s,t])=f(t)-f(s)\), obtained by subtracting the measures of its two increasing Jordan components. Decompose \(\nu=g\,dx+\nu_s\) by the Lebesgue decomposition theorem in Chapter 34. For each \(m\) only finitely many atoms can have absolute mass at least \(1/m\) since total variation is finite. Their countable sum \(\sum_t\nu_s(\{t\})\delta_t\) converges in variation and is singular. Subtracting it leaves an atomless singular measure. Taking the three cumulative masses on \((a,x]\) gives an absolutely continuous integral, an absolutely convergent series of steps, and a continuous singular function since the remaining measure has no atoms. Their sum is \(f(x)-f(a)\). Uniqueness of the measure decomposition and the forced sizes of the jumps give uniqueness after normalizing each part at \(a\).
 \end{proof}
 
 ### A worked application {#worked-application}

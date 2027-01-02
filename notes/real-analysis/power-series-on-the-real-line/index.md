@@ -101,6 +101,10 @@ a_n=\frac{f^{(n)}(c)}{n!}.
 Consequently, two power series with the same sum on a neighborhood of their common center have identical coefficients.
 \end{corollary}
 
+\begin{proof}
+Differentiate \(n\) times on any smaller closed interval inside the radius of convergence, where the differentiated power series converge uniformly. Terms of degree below \(n\) vanish under differentiation and those above \(n\) vanish at \(c\). The remaining term equals \(n!a_n\). Equal sums on a neighborhood have the same derivatives at its center for every \(n\), so their coefficients agree.
+\end{proof}
+
 \begin{theorem}\label{theorem-taylor-coefficients-and-the-identity-principle}
 If a power series centered at \(c\) vanishes on a nonempty open interval inside its radius, then every coefficient is zero.
 \end{theorem}

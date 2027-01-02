@@ -67,16 +67,8 @@ then
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The endpoint
-\[
-\|f*g\|_\infty\le\|f\|_p\|g\|_{p'}
-\]
-is Hölder, while
-\[
-\|f*g\|_p\le\|f\|_p\|g\|_1
-\]
-follows from Minkowski's integral inequality. Applying the Riesz-Thorin interpolation theorem to the convolution operator \(T_gf=f*g\), and then symmetrizing in \(f,g\), yields every exponent triple on the plane \(1+1/r=1/p+1/q\). A direct proof is obtained by splitting the integrand into powers and applying generalized Hölder twice; interpolation packages exactly those exponent calculations.
+\begin{proof}
+Use absolute values. For finite \(r\) the exponent relation gives \(r\ge p,q\). Factor the integrand as \((|f(x-y)|^p|g(y)|^q)^{1/r}|f(x-y)|^{1-p/r}|g(y)|^{1-q/r}\). The Hölder reciprocal exponents \(1/r,1/p-1/r,1/q-1/r\) sum to one, with zero entries omitted. Raise the bound to power \(r\) to get at most \(\|f\|_p^{r-p}\|g\|_q^{r-q}\int |f(x-y)|^p|g(y)|^q\,dy\). Integrate in \(x\) and apply Tonelli and translation invariance. The remaining double integral equals \(\|f\|_p^p\|g\|_q^q\). Take the root. For \(r=\infty\) the exponents \(p,q\) are conjugate and ordinary Hölder at each \(x\) gives the result, including \(1,\infty\).
 \end{proof}
 
 \begin{theorem}[Minkowski integral inequality]\label{theorem-minkowski-integral-inequality}
@@ -121,6 +113,10 @@ More generally, any finite \(p\)-th moment gives
 \mathbb P(|X|\ge t)\le t^{-p}\mathbb E|X|^p.
 \]
 \end{corollary}
+
+\begin{proof}
+For \(t,p>0\) the pointwise inequality \(t^p1\{|X|\ge t\}\le |X|^p\) integrates to the second assertion. Apply it to \(X-EX\) with \(p=2\) to obtain the first, since the centered second moment is the variance.
+\end{proof}
 
 ### A worked application {#worked-application}
 

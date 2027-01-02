@@ -82,6 +82,10 @@ Then
 \]
 \end{proposition}
 
+\begin{proof}
+Write \(u\) for the exact minimizer and \(v\) for the algorithm output on a convex domain. Minimality at the point \((1-t)u+tv\) and strong convexity yield \(0\le t[M_n(v)-M_n(u)]-\mu t(1-t)\|v-u\|^2/2\). Divide by \(t>0\) and take \(t\downarrow0\). Insert the assumed error bound and take square roots.
+\end{proof}
+
 If statistical estimation error is \(r_n\) in parameter norm, making
 algorithmic error negligible requires
 \(\varepsilon_{\mathrm{opt}}=o(\mu r_n^2)\). For an asymptotically linear

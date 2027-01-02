@@ -40,6 +40,10 @@ An algebraic extension \(L/K\) is normal if every irreducible polynomial in \(K[
 A finite extension \(L/K\) is normal iff \(L\) is the splitting field over \(K\) of some polynomial in \(K[x]\).
 \end{theorem}
 
+\begin{proof}
+If \(L/K\) is finite normal choose finitely many generators and multiply their minimal polynomials. Normality puts every root in \(L\), while the chosen roots generate it, proving it is the splitting field. Conversely a \(K\)-embedding into an algebraic closure permutes the distinct roots of a defining polynomial and therefore preserves its splitting field. Each conjugate of an element is the image of that element by an embedding of its simple subfield, which extends across a finite tower by choosing roots of the successive minimal polynomials. Thus every conjugate lies in \(L\), proving normality.
+\end{proof}
+
 ### Embedding criterion
 
 \begin{proposition}\label{proposition-embedding-criterion}

@@ -56,6 +56,10 @@ Tv_1\wedge\cdots\wedge Tv_n=(\det T)(v_1\wedge\cdots\wedge v_n).
 \]
 \end{proposition}
 
+\begin{proof}
+Choose a basis and expand each transformed vector in it. In the wedge expansion repeated indices contribute zero. Each remaining permutation contributes its sign times the corresponding product of matrix entries. The signed sum is the determinant, giving its action on the basis wedge. Since the top exterior power is one-dimensional this determines the action on every wedge.
+\end{proof}
+
 ### Oriented volume
 
 \begin{definition}\label{definition-oriented-volume}
@@ -77,6 +81,10 @@ T^*\omega(v_1,
 \]
 is an alternating \(k\)-form on \(V\). For top-degree forms, this pullback multiplies by the determinant when \(V=W\).
 \end{proposition}
+
+\begin{proof}
+Composition with \(T\) in each slot preserves linearity and sends repeated arguments to repeated arguments. Hence the form is alternating. For a subsequent map \(S\), evaluation of \((S\circ T)^*\omega\) inserts \(S(Tv_i)\) in every slot, exactly the evaluation of \(T^*(S^*\omega)\). For a top form pair it with the transformed basis wedge. The preceding determinant calculation gives \(T^*\omega=(\det T)\omega\).
+\end{proof}
 
 \begin{remark}\label{remark-pullbacks-of-alternating-forms}
 Exterior algebra is often where linear algebra becomes geometry. The wedge product refuses to count dependent directions twice, so it naturally measures area, volume, and orientation.

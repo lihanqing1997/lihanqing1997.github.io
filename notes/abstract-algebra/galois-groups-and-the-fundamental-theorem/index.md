@@ -42,6 +42,10 @@ L^H=\{x\in L:\sigma(x)=x\text{ for all }\sigma\in H\}.
 Larger subgroups have smaller fixed fields: if \(H_1\subset H_2\), then \(L^{H_2}\subset L^{H_1}\).
 \end{proposition}
 
+\begin{proof}
+If an element is fixed by every member of \(H_2\) it is fixed by each member of the smaller group \(H_1\). Thus the fixed-field inclusion reverses the subgroup inclusion.
+\end{proof}
+
 ### Fundamental theorem of Galois theory
 
 \begin{theorem}\label{theorem-fundamental-theorem-of-galois-theory}
@@ -54,6 +58,10 @@ If \(L/K\) is finite Galois with group \(G\), then there is an inclusion-reversi
 E\mapsto\operatorname{Gal}(L/E),\quad H\mapsto L^H.
 \]
 \end{theorem}
+
+\begin{proof}
+For each subgroup \(H\), Artin's fixed-field theorem proved below gives \(\operatorname{Gal}(L/L^H)=H\). Conversely \(L/E\) remains separable and normal, being the splitting field over \(E\) of the same separable polynomials. Therefore \(|\operatorname{Gal}(L/E)|=[L:E]\). Artin gives that same degree over its fixed field, which contains \(E\). The tower law forces equality of the fields. Both maps reverse inclusion by the definition of fixing a set.
+\end{proof}
 
 \begin{theorem}\label{theorem-fundamental-theorem-of-galois-theory-2}
 Under this correspondence, \(E/K\) is Galois iff \(\operatorname{Gal}(L/E)\trianglelefteq G\). In that case
@@ -114,13 +122,11 @@ If a finite group
 \]
 \end{theorem}
 
-Linear independence gives \([L:L^G]\ge|G|\). Conversely, orbit
-polynomials
-\[
-\prod_{\sigma\in G}(t-\sigma(\alpha))
-\]
-have coefficients in \(L^G\), so every \(\alpha\) has degree at most
-\(|G|\); a finite generating argument gives the reverse inequality.
+\begin{proof}
+Let \(F=L^G\) and \(m=|G|\). If \(m+1\) elements \(x_j\) were independent over \(F\), the \(m\) equations \(\sum_j\sigma(x_j)c_j=0\) indexed by \(\sigma\in G\) would have a nonzero solution over \(L\). Choose a solution of minimal support and normalize one nonzero entry to one. Applying any group member permutes the equations and sends this solution to another. Their difference has smaller support, so is zero. All coefficients thus lie in \(F\), contradicting independence in the identity row. Hence \([L:F]\le m\). The \(m\) distinct automorphisms are embeddings over \(F\), and there are at most \([L:F]\) such embeddings. Equality proves the degree assertion and leaves no room for additional automorphisms.
+\end{proof}
+
+
 
 ### Fundamental correspondence
 

@@ -70,6 +70,10 @@ Every class in \(F[x]/(f)\) has a representative of degree less than \(\deg f\),
 If \(f:R\to S\) is a ring homomorphism and \(I\subset\ker f\), then there is a unique homomorphism \(\overline f:R/I\to S\) such that \(f=\overline f\circ\pi\). It is given by \(\overline f(r+I)=f(r)\).
 \end{theorem}
 
+\begin{proof}
+If \(r+I=s+I\), then \(r-s\in I\subseteq\ker f\), so \(f(r)=f(s)\). The formula thus does not depend on representatives. Addition and multiplication of cosets are induced from \(R\), hence both operations are preserved. Surjectivity of \(\pi\) forces the value on every coset.
+\end{proof}
+
 \begin{remark}\label{remark-the-universal-property-of-quotients}
 Quotient rings are not merely sets of congruence classes. They are the universal way of forcing all elements of \(I\) to become zero.
 \end{remark}

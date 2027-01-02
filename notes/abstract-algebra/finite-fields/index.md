@@ -32,6 +32,10 @@ The prime subfield is \(\mathbb F_p\), and the field is a finite-dimensional vec
 If \(f\in\mathbb F_p[x]\) is irreducible of degree \(n\), then \(\mathbb F_p[x]/(f)\) is a field with \(p^n\) elements.
 \end{proposition}
 
+\begin{proof}
+Irreducibility over a field makes the polynomial ideal maximal by Bézout, so the quotient is a field. Polynomial division gives a unique representative of degree below \(n\). Each of the \(n\) coefficients has \(p\) choices, giving \(p^n\) elements.
+\end{proof}
+
 \begin{example}\label{example-construction-by-irreducible-polynomials}
 Since \(x^2+x+1\) is irreducible over \(\mathbb F_2\),
 \[
@@ -45,6 +49,10 @@ If \(\alpha=x+(x^2+x+1)\), then \(\alpha^2=\alpha+1\).
 \begin{theorem}\label{theorem-multiplicative-group}
 The multiplicative group \(\mathbb F_q^\times\) of a finite field is cyclic of order \(q-1\).
 \end{theorem}
+
+\begin{proof}
+Put \(m=q-1\) and let \(e\) be the least common multiple of element orders. Lagrange gives \(e\mid m\). Every nonzero element solves \(x^e-1=0\), so the root bound gives \(m\le e\). For each maximal prime power dividing \(e\) choose an element whose order contains that power and raise it to eliminate the coprime part of its order. These elements commute and have pairwise coprime orders. Their product has order \(e=m\) because a power killing it must kill each component. This gives a generator, including the trivial case \(m=1\).
+\end{proof}
 
 \begin{remark}\label{remark-multiplicative-group}
 A generator of \(\mathbb F_q^\times\) is called a primitive element. This theorem is one of the most useful places where finite field theory uses finite abelian group structure.
@@ -66,6 +74,10 @@ In characteristic \(p\), \((x+y)^p=x^p+y^p\), so Frobenius is a homomorphism. It
 The subfields of \(\mathbb F_{p^n}\) are exactly \(\mathbb F_{p^d}\) for \(d\mid n\).
 \end{proposition}
 
+\begin{proof}
+A subfield of degree \(d\) over the prime field requires \(d\mid n\) by the tower law. Conversely if \(d\mid n\), then \(p^d-1\) divides \(p^n-1\). In the cyclic multiplicative group there are exactly \(p^d-1\) solutions to \(x^{p^d-1}=1\). With zero these are precisely the fixed points of the \(d\)th Frobenius power, hence form a field. Every field of that order must consist of these roots, proving uniqueness.
+\end{proof}
+
 \begin{calculation}\label{calculation-subfields}
 The field \(\mathbb F_{2^6}\) has subfields \(\mathbb F_2\), \(\mathbb F_4\), \(\mathbb F_8\), and \(\mathbb F_{64}\), corresponding to divisors \(1,2,3,6\) of \(6\).
 \end{calculation}
@@ -75,6 +87,10 @@ The field \(\mathbb F_{2^6}\) has subfields \(\mathbb F_2\), \(\mathbb F_4\), \(
 \begin{proposition}\label{proposition-irreducible-polynomials-and-roots}
 An irreducible polynomial \(f\in\mathbb F_q[x]\) of degree \(d\) divides \(x^{q^n}-x\) iff \(d\mid n\). Equivalently, its roots lie in \(\mathbb F_{q^n}\) exactly when \(d\mid n\).
 \end{proposition}
+
+\begin{proof}
+For a root \(\alpha\), the field \(\mathbb F_q(\alpha)\) has \(q^d\) elements. Its inclusion in \(\mathbb F_{q^n}\) is equivalent to \(d\mid n\) by the subfield criterion. The roots of \(x^{q^n}-x\) are exactly the elements of that field. Having one root there is equivalent to its minimal polynomial dividing the displayed polynomial, which also puts all the roots there.
+\end{proof}
 
 <!-- quality-consolidation -->
 

@@ -115,6 +115,10 @@ If \(|f^{(n+1)}(t)|\le M\) between \(a\) and \(x\), then
 For example, taking \(f(x)=e^x\) at \(a=0\) proves convergence of its Taylor polynomials uniformly on every bounded interval.
 \end{corollary}
 
+\begin{proof}
+Take absolute values in Taylor's remainder and use the derivative bound along the entire segment, including reversed endpoints. The integral of \(M|x-t|^n/n!\) over that segment is \(M|x-a|^{n+1}/(n+1)!\). For the exponential on \([-R,R]\) all derivatives are bounded by \(e^R\), and the resulting uniform bound tends to zero since the ratio of successive bounds is \(R/(n+2)\).
+\end{proof}
+
 ### Integral remainder
 
 \begin{theorem}\label{theorem-integral-remainder}

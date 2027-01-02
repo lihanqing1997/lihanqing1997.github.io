@@ -64,6 +64,10 @@ If \(B=(v_1,
 \]
 \end{proposition}
 
+\begin{proof}
+The inverse sends \(a\in F^n\) to \(\sum a_iv_i\). It is linear and composing either way gives the identity by existence and uniqueness of basis coefficients. Passing from \(B\) to \(C\) coordinates is \(\Phi_C\Phi_B^{-1}\). Its \(j\)th column is \([v_j]_C\) since the inverse sends the \(j\)th coordinate vector to \(v_j\). Reversing the bases gives its inverse.
+\end{proof}
+
 \begin{calculation}\label{calculation-coordinates-and-change-of-basis}
 To find \(P_{C\leftarrow B}\), put the \(C\)-coordinates of the \(B\)-basis vectors into the columns:
 \[

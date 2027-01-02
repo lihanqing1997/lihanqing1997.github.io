@@ -52,6 +52,10 @@ If \(R\) is a commutative Noetherian ring, then \(R[x]\) is Noetherian. Hence \(
 \ldots,x_n]\) is Noetherian for every finite \(n\).
 \end{theorem}
 
+\begin{proof}
+For an ideal \(I\subset R[x]\), let \(J_d\) be the ideal of coefficients of \(x^d\) in members of \(I\) of degree at most \(d\), including zero. Multiplication by \(x\) gives \(J_d\subseteq J_{d+1}\). This chain stabilizes at some \(N\). For \(0\le d\le N\) choose finitely many witnesses generating \(J_d\) by their coefficients, possible by Noetherianity. For a polynomial of degree \(m\) in \(I\), express its leading coefficient using the witnesses at \(d=\min(m,N)\). Subtract the same linear combination of these witnesses multiplied by \(x^{m-d}\). The degree falls. Induction expresses every member of \(I\) using the finite witness list. Reapply this one-variable result successively.
+\end{proof}
+
 \begin{remark}\label{remark-hilbert-basis-theorem}
 This theorem is the algebraic reason polynomial ideals in finitely many variables have finite generating sets, even when finding such generators is difficult.
 \end{remark}

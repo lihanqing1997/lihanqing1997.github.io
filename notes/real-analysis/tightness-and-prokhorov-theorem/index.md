@@ -58,20 +58,8 @@ Polish spaces admit the same compactness criterion.
 On a Polish space, a family of probability measures is relatively compact for weak convergence if and only if it is tight.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-A Polish space has a countable convergence-determining family of bounded uniformly continuous functions. Tightness reduces each such function, uniformly over the family of measures, to its values on compact sets; diagonal extraction therefore constructs a positive limiting functional. The Daniell-Stone representation theorem turns it into a probability measure, with tightness preventing loss of total mass.
-
-For the converse, let \(\mathcal C=\overline{\mathcal P}\) be weakly compact and fix \(\varepsilon>0\). Choose \(\varepsilon_m>0\) with \(\sum_m\varepsilon_m<\varepsilon\) and radii \(r_m\downarrow0\). Every \(P\in\mathcal C\) is tight, so choose compact \(K_{P,m}\) with \(P(K_{P,m})>1-\varepsilon_m\). Portmanteau makes
-\[
-\{Q:Q(K_{P,m}^{\,r_m})>1-\varepsilon_m\}
-\]
-a weak neighborhood of \(P\). Finitely many of these neighborhoods cover compact \(\mathcal C\). Let \(C_m\) be the finite union of the corresponding closed \(r_m\)-neighborhoods. Then \(Q(C_m)>1-\varepsilon_m\) for every \(Q\in\mathcal C\).
-
-Set \(L_m=\bigcap_{j\le m}C_j\) and \(K=\bigcap_mL_m\). Each \(C_m\) lies within distance \(r_m\) of a finite union of compact sets. Since \(r_m\to0\), \(K\) is totally bounded; it is closed in the complete space, hence compact. Moreover,
-\[
-Q(L_m)\ge1-\sum_{j\le m}\varepsilon_j,
-\]
-so continuity from above gives \(Q(K)\ge1-\varepsilon\) uniformly over \(Q\in\mathcal C\). Thus \(\mathcal P\) is tight.
+\begin{proof}
+Use the [compact cube and finite ball proof](/notes/probability-theory/weak-convergence-tightness/#proposition-tightness-and-prokhorov). A Polish space has exactly the two required features, a countable dense set for embedding and a compatible complete metric to make closed totally bounded sets compact. Tightness supplies increasing compact sets carrying mass \(1-2^{-j}\), so the cube limit there pulls back without loss of mass. Conversely compactness of the weak closure gives a uniform finite ball cover at each scale with summable omitted masses. Their closed intersections give the required compact cores. The bounded-Lipschitz result in Chapter 48 ensures that relative sequential compactness suffices.
 \end{proof}
 
 \begin{definition}[Prokhorov metric]\label{definition-prokhorov-metric}

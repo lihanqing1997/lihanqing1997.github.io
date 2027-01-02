@@ -75,6 +75,10 @@ minimization. A general monotone \(F\) can describe games and equilibria
 that have no scalar potential.
 \end{proposition}
 
+\begin{proof}
+The normal cone consists of \(v\) with \(\langle v,x-x^\star\rangle\le0\) for all \(x\in C\). Substitute \(v=-F(x^\star)\) for the equivalence. For a differentiable convex objective the supporting-plane inequality proves sufficiency. Differentiating toward any feasible point proves necessity. The map \((x,y)\mapsto(-y,x)\) is monotone since differences are orthogonal to the displacement, yet its nonsymmetric derivative precludes a scalar potential.
+\end{proof}
+
 ### Resolvents are firmly nonexpansive
 
 \begin{theorem}[Minty resolvent theorem]\label{theorem-minty-resolvent-theorem}

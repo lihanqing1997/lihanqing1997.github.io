@@ -93,29 +93,21 @@ solution; and the unaugmented Lagrangian has a saddle point
 r^k\to0,\qquad s^k\to0,\qquad
 f(x^k)+g(z^k)\to f(x^\star)+g(z^\star).
 \]
-The dual sequence converges to a dual solution. Under standard rank or
-strong-convexity conditions, the primal variables also converge.
+The dual sequence converges to a dual solution. If \(A\) and \(B\) each have full column rank, the primal variables also converge.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Monotonicity of
-\(\partial f\) and \(\partial g\), applied to the subproblem optimality
-equations and the KKT equations at the saddle point, yields the Lyapunov
-inequality
+\begin{proof}
+Take \(\rho>0\). Suppress superscript \(k+1\) on the new variables and put \(d=B(z-z^k)\), \(w=B(z-z^\star)\), \(r=Ax+Bz-c\). The two subgradients are \(-A^\top(y-\rho d)\) and \(-B^\top y\). Compare to the saddle subgradients using monotonicity and \(A(x-x^\star)=r-w\). Adding gives
 \[
-\rho\|B(z^{k+1}-z^\star)\|^2
-+\rho^{-1}\|y^{k+1}-y^\star\|^2
-\le
-\rho\|B(z^k-z^\star)\|^2
-+\rho^{-1}\|y^k-y^\star\|^2
--\rho\|r^{k+1}\|^2
--\rho\|B(z^{k+1}-z^k)\|^2.
+\langle y-y^\star,r\rangle+\rho\langle d,w\rangle\le\rho\langle d,r\rangle\le0 .
 \]
-Summation proves square summability of primal and dual residuals and hence
-their convergence to zero. Weak duality bounds the objective error above
-and below by terms involving \(r^k\) and \(y^k\), proving value
-convergence. Cluster points satisfy KKT; additional identifiability
-conditions make the primal limit unique.
+The last sign follows by comparing the consecutive \(g\) subgradients and using \(y-y^k=\rho r\) for \(k\ge1\). Expand the squared norms with \(y^k=y-\rho r\) and \(B(z^k-z^\star)=w-d\). For \(V_k=\|y^k-y^\star\|^2/\rho+\rho\|B(z^k-z^\star)\|^2\) this yields
+\[
+V_k-V_{k+1}\ge\rho(\|r\|^2+\|d\|^2).
+\]
+Thus both residuals tend to zero and \(y,Bz,Ax\) stay bounded. The saddle inequality bounds the objective gap below by \(-\langle y^\star,r\rangle\). The new subgradients bound it above by \(-\langle y,r\rangle+\rho\langle d,r-w\rangle\). Both vanish.
+
+To justify dual convergence take any cluster point \(\bar y\) of \(y\) and pass to a further subsequence with \(Ax,Bz\) convergent. The dual minimization objective is \(F(u)+G(u)+c^\top u\) with \(F(u)=f^*(-A^\top u)\) and \(G(u)=g^*(-B^\top u)\). By conjugate equality \(-Ax\in\partial F(y-\rho d)\) and \(-Bz\in\partial G(y)\). Closedness of these subgradient graphs puts their limits in the two subdifferentials at \(\bar y\). Their sum plus \(c\) is zero, so \(\bar y\) is dual optimal. Pair it with the original primal optimum, which again gives a saddle point by equality of values. Along the same subsequence monotonicity of the two \(g\) subgradients at different iterates gives no need to identify \(z\) itself. In fact, with \(b=\lim Bz\) on this subsequence, \(-b\in\partial G(\bar y)\) and \(b-c\in\partial F(\bar y)\). Comparing the current subgradients of \(F,G\) with these two limiting ones gives exactly the displayed descent inequality with \(y^\star=\bar y\) and \(Bz^\star=b\). The resulting nonnegative energy tends to zero along the subsequence, so it tends to zero everywhere. Consequently \(y,Bz\) converge and \(Ax=c-Bz+r\) converges. Full column ranks give continuous left inverses and convergence of \(x,z\) themselves.
 \end{proof}
 
 ### Consensus splitting

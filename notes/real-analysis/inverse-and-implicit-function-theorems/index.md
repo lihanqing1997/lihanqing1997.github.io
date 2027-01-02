@@ -89,6 +89,10 @@ c\|x-z\|\le\|F(x)-F(z)\|\le C\|x-z\|,
 Thus the theorem supplies not only a local inverse but quantitative stability of that inverse.
 \end{corollary}
 
+\begin{proof}
+Write \(A=DF(x_0)\) and \(m=1/\|A^{-1}\|>0\). On a small convex ball continuity gives \(\|DF-A\|\le m/2\). Integrate \(DF\) along the segment from \(z\) to \(x\). The difference from \(A(x-z)\) has norm at most \((m/2)\|x-z\|\). The triangle inequalities give constants \(m/2\) and \(\|A\|+m/2\), and the lower bound gives the reciprocal Lipschitz bound on the inverse.
+\end{proof}
+
 ### Implicit function theorem
 
 Equations can be solved locally for variables whose derivative block is invertible.

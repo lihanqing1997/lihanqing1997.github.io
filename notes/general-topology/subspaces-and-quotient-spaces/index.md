@@ -118,6 +118,10 @@ R=\{(x,y):x\sim y\}\subset X\times X
 is closed, then \(X/{\sim}\) is compact Hausdorff.
 \end{proposition}
 
+\begin{proof}
+Write \(q\) for the quotient map. Each equivalence class is closed by taking a slice of \(R\), hence compact. For closed \(F\) the saturation \(q^{-1}q(F)\) is the projection of \(R\cap(X\times F)\), a compact subset of the Hausdorff space \(X\) after projection and hence closed. Thus \(q\) is closed. Distinct classes have disjoint open neighborhoods by normality of compact Hausdorff spaces. Replace each neighborhood \(U\) by the saturated open set \(X\setminus q^{-1}q(X\setminus U)\), still containing its class. Their images separate the two quotient points. Compactness follows from continuity and surjectivity of \(q\).
+\end{proof}
+
 Closedness of \(R\) separates inequivalent classes by saturated
 neighborhoods; compactness makes the saturation argument finite. This
 criterion explains why gluing closed faces of a compact polygon produces

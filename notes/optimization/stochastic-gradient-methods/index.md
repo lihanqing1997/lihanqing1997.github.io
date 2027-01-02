@@ -85,18 +85,10 @@ then \(x_k\to x^\star\) almost surely. With
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The squared-distance
-recursion has the form
-\[
-\mathbb E[V_{k+1}\mid\mathcal F_k]
-\le V_k-2\mu\eta_kV_k+\eta_k^2G^2.
-\]
-Since the final terms are summable, the Robbins-Siegmund almost-supermartingale
-theorem implies that \(V_k\) converges and
-\(\sum_k\eta_kV_k<\infty\). The divergent sum of \(\eta_k\) forces the
-limit of \(V_k\) to be zero. For \(\eta_k=1/(\mu(k+1))\), induction in the
-deterministic expectation recursion yields the stated \(1/k\) bound.
+\begin{proof}
+Take deterministic positive steps and square-integrable initial error. Let \(D_k=\|x_k-x^\star\|^2\) and \(T_k=G^2\sum_{i\ge k}\eta_i^2\). The preceding recursion yields \(E[D_{k+1}+T_{k+1}\mid\mathcal F_k]\le D_k+T_k-2\mu\eta_kD_k\). The nonnegative supermartingale converges almost surely and \(T_k\to0\), so \(D_k\) converges. Sum the expectation inequalities. The nonnegative series \(\sum\eta_kD_k\) has finite expectation and hence is finite almost surely. A positive limit of \(D_k\) would contradict \(\sum\eta_k=\infty\).
+
+For the specified steps put \(A=G^2/\mu^2\). At \(k=0\) the recursion gives \(ED_1\le A\). If \(ED_k\le A/k\) for \(k\ge1\), then \(ED_{k+1}\le A(k-1)/(k(k+1))+A/(k+1)^2\le A/(k+1)\). Induction gives the rate.
 \end{proof}
 
 ### Constant steps reach a noise floor

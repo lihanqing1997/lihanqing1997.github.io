@@ -87,8 +87,8 @@ On a separable metric space,
 for every \(f\) satisfying \(\|f\|_\infty\le1\) and \(\operatorname{Lip}(f)\le1\). The supremum of these integral differences defines the bounded-Lipschitz metric, which metrizes weak convergence.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-One direction is immediate because bounded Lipschitz functions are bounded continuous. Conversely, approximate a bounded continuous function uniformly on a large compact set by Lipschitz infimal and supremal convolutions. Tightness of the single limit measure, together with the portmanteau inequalities, controls the complement. Separability supplies a countable determining subclass and turns the supremum into a metric.
+\begin{proof}
+Weak convergence implies convergence for each indicated function. Conversely the functions \(\max(1-kd(x,F),0)\) for closed nonempty \(F\) belong to the test class after division by \(k\ge1\). They decrease to its indicator. Taking the upper limit of masses and then sending \(k\) to infinity gives the closed-set Portmanteau bound. The same argument separates measures, so the supremum of absolute differences is a metric by the triangle inequality. To obtain uniform convergence, fix \(\eta>0\) and take finitely many open radius-\(\eta\) balls covering limit mass above \(1-\eta\) using separability. Their union eventually has mass above \(1-2\eta\) under \(\mu_n\). Quantize the values at the finitely many centers in bins of width \(\eta\) and choose one test function per occupied pattern. Two functions in a common pattern differ by at most \(3\eta\) on the union and by at most two elsewhere. The supremum discrepancy is thus bounded by the largest discrepancy for finitely many representatives plus \(12\eta\). Take limits in this order.
 \end{proof}
 
 ### Continuous mapping theorem

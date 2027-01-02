@@ -102,6 +102,10 @@ Over a splitting field, triangularize \(A\). The diagonal entries of the triangu
 If \(p(T)q(T)=0\) and \(p,q\) are coprime, then \(V=\ker p(T)\oplus\ker q(T)\). This is the algebraic mechanism behind decomposing a space into spectral pieces when the characteristic polynomial factors.
 \end{proposition}
 
+\begin{proof}
+Choose polynomials \(a,b\) with \(ap+bq=1\). Each vector is \(a(T)p(T)v+b(T)q(T)v\). The first summand is killed by \(q(T)\) and the second by \(p(T)\) since polynomials in \(T\) commute. For a vector in both kernels the same identity gives zero. Thus the sum is direct and exhaustive.
+\end{proof}
+
 \begin{remark}\label{remark-invariant-subspaces-from-polynomials}
 Eigenvalues are not merely roots of a polynomial. They signal a decomposition problem: can the whole space be assembled from invariant one-dimensional or generalized invariant pieces?
 \end{remark}

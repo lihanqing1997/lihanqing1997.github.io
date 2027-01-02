@@ -94,6 +94,10 @@ is continuous if and only if its adjoint
 is continuous when \(C(X,Y)\) has the compact-open topology.
 \end{theorem}
 
+\begin{proof}
+If \(F\) is continuous and \(F(\{z\}\times K)\subset U\) for compact \(K\) and open \(U\), choose product neighborhoods inside \(F^{-1}U\) covering \(\{z\}\times K\). Finitely many suffice. Intersect their first factors to see that \(\widehat F^{-1}[K,U]\) is open. Conversely evaluation is continuous. For \(f(x)\in U\) choose a neighborhood \(V\) of \(x\) with compact closure in \(f^{-1}U\) by local compactness and Hausdorff regularity. Then \([\overline V,U]\times V\) evaluates inside \(U\). Compose evaluation with \((z,x)\mapsto(\widehat F(z),x)\).
+\end{proof}
+
 The subbasic sets
 \[
 [K,U]=\{f:f(K)\subset U\},

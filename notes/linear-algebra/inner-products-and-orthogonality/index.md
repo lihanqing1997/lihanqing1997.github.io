@@ -67,6 +67,10 @@ V=U\oplus U^\perp
 whenever \(V\) is finite-dimensional. More generally, every \(v\in V\) has a unique best approximation from \(U\), namely its orthogonal projection.
 \end{theorem}
 
+\begin{proof}
+Take an orthonormal basis of \(U\) by the next construction. With inner product linear in the first slot let \(u=\sum_i\langle v,q_i\rangle q_i\) (conjugate the coefficient convention if necessary). Testing \(v-u\) against each basis vector gives zero. The intersection is zero since a vector orthogonal to itself has zero norm. For \(w\in U\), Pythagoras gives \(\|v-w\|^2=\|v-u\|^2+\|u-w\|^2\). Thus \(u\) is the unique best approximation even in an infinite-dimensional ambient space.
+\end{proof}
+
 ### Gram-Schmidt orthogonalization
 
 \begin{theorem}\label{theorem-gram-schmidt-orthogonalization}
@@ -79,6 +83,10 @@ Every linearly independent list \((v_1,
 \ldots,v_k).
 \]
 \end{theorem}
+
+\begin{proof}
+At stage \(j\) subtract from \(v_j\) its components in the already orthonormal directions. Testing against each earlier vector gives zero by orthonormality. The residual cannot vanish because the earlier span equals that of the first \(j-1\) original vectors. Normalize by its positive norm. Since \(v_j\) is recovered by adding back the subtracted combination, the first \(j\) spans coincide. Start at \(v_1/\|v_1\|\) and proceed by induction.
+\end{proof}
 
 \begin{calculation}\label{calculation-gram-schmidt-orthogonalization}
 With the linear-in-the-first convention, the projection of \(v_k\) onto the unit vector \(q_j\) is
@@ -114,6 +122,10 @@ This gives an orthonormal list \((q_1,q_2)\) with the same nested spans as \((v_
 \begin{proposition}\label{proposition-orthogonal-matrices-and-unitary-matrices}
 A square real matrix \(Q\) is orthogonal, or a complex matrix is unitary, if \(Q^*Q=I\). Its columns form an orthonormal basis, \(Q^{-1}=Q^*\), and \(\|Qx\|=\|x\|\) for every \(x\).
 \end{proposition}
+
+\begin{proof}
+The entries of \(Q^*Q\) are the column inner products. Thus the columns are orthonormal and, since there are as many as the dimension, form a basis. A left inverse of a square invertible matrix equals its inverse, giving \(Q^{-1}=Q^*\). Finally \(\|Qx\|^2=x^*Q^*Qx=x^*x\).
+\end{proof}
 
 \begin{remark}\label{remark-orthogonal-matrices-and-unitary-matrices}
 Orthogonality is the algebraic form of no interference. When subspaces are orthogonal, dimensions add cleanly, projections are stable, and computations avoid the amplification that appears in nearly dependent coordinate systems.

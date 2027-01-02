@@ -31,6 +31,10 @@ G^{(n+1)}=[G^{(n)},G^{(n)}].
 The quotient \(G/[G,G]\) is abelian, and every homomorphism from \(G\) to an abelian group factors uniquely through \(G/[G,G]\).
 \end{proposition}
 
+\begin{proof}
+Commutators become identity in the quotient, so the images of any two elements commute. A homomorphism to an abelian group sends each commutator to the identity and hence kills their generated subgroup. It is constant on its cosets and so descends to the quotient. Surjectivity of the quotient map forces uniqueness.
+\end{proof}
+
 ### Solvable groups
 
 \begin{definition}\label{definition-solvable-groups}
@@ -55,11 +59,19 @@ If \(G\) is nonabelian simple, then \([G,G]\) is a nontrivial normal subgroup. H
 The alternating group \(A_5\) is simple and nonabelian. Therefore \(A_5\) and \(S_5\) are not solvable.
 \end{theorem}
 
+\begin{proof}
+In \(A_5\) the nonidentity cycle types are double transpositions, three-cycles and five-cycles. Their centralizers in \(S_5\) have sizes \(8,6,5\) respectively by permuting matching cycles and rotating them. The first two contain odd permutations while the last consists of powers of a five-cycle. Their centralizer sizes in \(A_5\) are thus \(4,3,5\). The class sizes are \(15,20,12\), with two classes of size \(12\) since there are \(24\) five-cycles. A normal subgroup contains the identity and a union of these classes. Adding one to the proper nonempty subset sums of \(15,20,12,12\) gives no divisor of \(60\). Thus \(A_5\) is simple. Overlapping three-cycles need not commute, so the commutator subgroup is nontrivial and hence all of \(A_5\). Its derived series never ends. A subgroup of a solvable group is solvable by inclusion of derived series, ruling out solvability of \(S_5\) too.
+\end{proof}
+
 ### Extensions of solvable groups
 
 \begin{theorem}\label{theorem-extensions-of-solvable-groups}
 If \(N\trianglelefteq G\), and both \(N\) and \(G/N\) are solvable, then \(G\) is solvable.
 \end{theorem}
+
+\begin{proof}
+If the quotient derived series terminates at stage \(r\), the \(r\)th derived subgroup of \(G\) lies in \(N\), since taking commutators commutes with a surjective image. Each further step lies in the corresponding derived subgroup of \(N\). If that series ends after \(s\) steps the series of \(G\) ends by \(r+s\).
+\end{proof}
 
 \begin{remark}\label{remark-extensions-of-solvable-groups}
 This theorem is the main reason solvability is stable under building groups by layers. It also explains why composition factors matter.
@@ -74,6 +86,12 @@ A radical extension is built by repeatedly adjoining elements \(\alpha\) such th
 \begin{theorem}\label{theorem-radical-extensions}
 Over a field of characteristic zero, a polynomial is solvable by radicals only if its Galois group is solvable. Under standard hypotheses, the converse also holds.
 \end{theorem}
+
+\begin{proof}
+First adjoin the roots of unity for all radical exponents in the tower. This is an abelian Galois extension because automorphisms act by units modulo the common multiple. Inductively assume a normal field containing the previous stage has been built. To include a root of \(t^m-a\), adjoin roots of all conjugate equations over that field. They split there after adjoining one root per equation since the roots of unity are present. The resulting field is normal over the base because embeddings permute the equations. Its relative Galois group injects into a product of groups of \(m\)th roots of unity by the ratios of transformed nonzero roots to themselves. These ratios multiply under composition since roots of unity are fixed. A zero radicand adds nothing. The extension lemma above proves solvability inductively. Restriction to the splitting field of the original polynomial gives a solvable quotient.
+
+Conversely let \(L/K\) be the splitting field with solvable group \(G\). Adjoin a primitive \(|G|\)th root of unity to \(K\) by a radical step. The compositum with \(L\) now has group over the enlarged base isomorphic by restriction to a subgroup of \(G\). Refine a solvable series into cyclic prime-order quotients. By Galois correspondence this gives a tower of cyclic extensions of prime degree \(p\) over fields containing a primitive \(p\)th root \(\zeta\). For a generator \(\sigma\) of one such extension the operator \(\sum_{j=0}^{p-1}\zeta^{-j}\sigma^j\) is nonzero by independence of distinct automorphisms. Choose a nonzero value \(u\). Reindexing gives \(\sigma u=\zeta u\), so \(u^p\) is fixed while \(u\) is not. Prime degree forces \(u\) to generate the whole step. Each step is therefore radical.
+\end{proof}
 
 ### The quintic boundary
 

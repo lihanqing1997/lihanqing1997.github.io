@@ -35,6 +35,10 @@ If \(V\) is finite-dimensional, then \(\dim V^*=\dim V\), and every \(\varphi\in
 \]
 \end{proposition}
 
+\begin{proof}
+Evaluate the proposed expansion on each \(v_j\). Only \(v^j\) survives, giving \(\varphi(v_j)\). Two linear maps agreeing on a basis agree everywhere. The same evaluations recover every coefficient uniquely, so these \(n\) functionals form a basis.
+\end{proof}
+
 ### Annihilators
 
 \begin{definition}\label{definition-annihilators}
@@ -82,6 +86,10 @@ In dual bases, the matrix of \(T':W^*\to V^*\) is the transpose of the matrix of
 in finite dimension.
 \end{proposition}
 
+\begin{proof}
+If \(Tv_j=\sum_i a_{ij}w_i\), then \((T'w^i)(v_j)=a_{ij}\), giving the transpose. The composition \(\psi T\) is zero exactly when \(\psi\) vanishes on the image. Its image functionals all vanish on \(\ker T\). Conversely a functional vanishing there defines \(\psi(Tv)=\varphi(v)\) independently of the preimage. Extend this functional from the image to the codomain by completing a basis. This proves the image identity and rank equality by dimension.
+\end{proof}
+
 ### Adjoints under an inner product
 
 \begin{definition}\label{definition-adjoints-under-an-inner-product}
@@ -112,6 +120,10 @@ If \(v\ne0\), extend \(v\) to a basis and take the dual coordinate functional th
 \begin{proposition}\label{proposition-hyperplanes-and-linear-equations}
 A proper subspace \(H\subset V\) has codimension one if and only if \(H=\ker\varphi\) for some nonzero functional \(\varphi\in V^*\). Thus nonzero linear functionals are exactly homogeneous linear equations whose solution sets are hyperplanes.
 \end{proposition}
+
+\begin{proof}
+A nonzero scalar-valued functional has rank one, so its quotient by the kernel is one-dimensional. Conversely if \(V/H\) is one-dimensional choose an isomorphism from it to the scalar field and compose with the quotient map. The resulting nonzero functional has exactly kernel \(H\).
+\end{proof}
 
 \begin{remark}\label{remark-hyperplanes-and-linear-equations}
 The algebraic dual \(V^*\) and the inner-product identification \(V\cong V^*\) should not be confused. An inner product turns covectors into vectors, but the construction depends on the chosen inner product.

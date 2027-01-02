@@ -70,6 +70,10 @@ The absolutely continuous part has the form
 where the notation denotes the Radon-Nikodym derivative of \(\nu_a\), not of the whole \(\nu\) unless \(\nu\ll\mu\).
 \end{corollary}
 
+\begin{proof}
+Apply Radon–Nikodym to \(\nu_a\ll\mu\) under the sigma-finiteness assumptions above. If signed, apply it to both Jordan parts and subtract. The density \(g\) satisfies \(\nu_a(E)=\int_E g\,d\mu\) for every measurable set. A nonzero singular component charges a \(\mu\)-null set on which every such integral is zero. Hence this density alone cannot represent that component.
+\end{proof}
+
 ### Decomposition of distribution functions
 
 On the line, finite measures correspond to increasing functions.

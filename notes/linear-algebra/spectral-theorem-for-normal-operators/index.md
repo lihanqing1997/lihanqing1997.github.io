@@ -85,6 +85,10 @@ f(A)=Uf(\Lambda)U^*,
 where \(f(\Lambda)\) is diagonal with entries \(f(\lambda_i)\). This defines square roots, exponentials, and spectral projections for normal matrices.
 \end{proposition}
 
+\begin{proof}
+Multiplication cancels every intervening \(U^*U\), giving \(A^j=U\Lambda^jU^*\) including \(j=0\). Linearity gives the polynomial case. For a function on the finite spectrum use its Lagrange interpolation polynomial at the distinct eigenvalues. Any two interpolants give the same diagonal entries. Within each eigenspace the resulting action is scalar and independent of the chosen orthonormal basis.
+\end{proof}
+
 \begin{remark}\label{remark-functional-calculus}
 Spectral theorems are diagonalization theorems plus orthogonality. Ordinary diagonalization changes coordinates; unitary diagonalization changes coordinates without distorting lengths or angles.
 \end{remark}

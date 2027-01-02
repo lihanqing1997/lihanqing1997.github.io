@@ -58,8 +58,8 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [theorem L117](../../notes/optimization/convex-functions-subdifferentials/index.md#L117)
 - [proof L125](../../notes/optimization/convex-functions-subdifferentials/index.md#L125)
 - [theorem L144](../../notes/optimization/convex-functions-subdifferentials/index.md#L144)
-- [proof L159](../../notes/optimization/convex-functions-subdifferentials/index.md#L159) — outline, shortcut (“immediately”)
-- [solution L189](../../notes/optimization/convex-functions-subdifferentials/index.md#L189) — compact
+- [proof L159](../../notes/optimization/convex-functions-subdifferentials/index.md#L159)
+- [solution L193](../../notes/optimization/convex-functions-subdifferentials/index.md#L193) — compact
 
 ## [smoothness-strong-convexity-condition-numbers](../../notes/optimization/smoothness-strong-convexity-condition-numbers/index.md) · chapter
 
@@ -126,10 +126,10 @@ Editorial checks — none triggered
 Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L65](../../notes/optimization/kkt-conditions/index.md#L65)
-- [proof L77](../../notes/optimization/kkt-conditions/index.md#L77) — outline
-- [theorem L100](../../notes/optimization/kkt-conditions/index.md#L100)
-- [proof L110](../../notes/optimization/kkt-conditions/index.md#L110)
-- [solution L168](../../notes/optimization/kkt-conditions/index.md#L168) — compact
+- [proof L77](../../notes/optimization/kkt-conditions/index.md#L77)
+- [theorem L89](../../notes/optimization/kkt-conditions/index.md#L89)
+- [proof L99](../../notes/optimization/kkt-conditions/index.md#L99)
+- [solution L157](../../notes/optimization/kkt-conditions/index.md#L157) — compact
 
 ## [normal-cones-projected-optimality](../../notes/optimization/normal-cones-projected-optimality/index.md) · chapter
 
@@ -154,10 +154,10 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proposition L38](../../notes/optimization/saddle-points-minimax-formulations/index.md#L38)
 - [proof L48](../../notes/optimization/saddle-points-minimax-formulations/index.md#L48)
 - [theorem L68](../../notes/optimization/saddle-points-minimax-formulations/index.md#L68)
-- [proof L81](../../notes/optimization/saddle-points-minimax-formulations/index.md#L81) — outline
-- [theorem L96](../../notes/optimization/saddle-points-minimax-formulations/index.md#L96)
-- [proof L110](../../notes/optimization/saddle-points-minimax-formulations/index.md#L110)
-- [solution L163](../../notes/optimization/saddle-points-minimax-formulations/index.md#L163) — compact
+- [proof L81](../../notes/optimization/saddle-points-minimax-formulations/index.md#L81)
+- [theorem L89](../../notes/optimization/saddle-points-minimax-formulations/index.md#L89)
+- [proof L103](../../notes/optimization/saddle-points-minimax-formulations/index.md#L103)
+- [solution L156](../../notes/optimization/saddle-points-minimax-formulations/index.md#L156) — compact
 
 ## [gradient-descent](../../notes/optimization/gradient-descent/index.md) · chapter
 
@@ -188,8 +188,8 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [theorem L59](../../notes/optimization/accelerated-gradient-methods/index.md#L59)
 - [proof L70](../../notes/optimization/accelerated-gradient-methods/index.md#L70)
 - [theorem L101](../../notes/optimization/accelerated-gradient-methods/index.md#L101)
-- [proof L118](../../notes/optimization/accelerated-gradient-methods/index.md#L118) — outline
-- [solution L174](../../notes/optimization/accelerated-gradient-methods/index.md#L174) — compact
+- [proof L118](../../notes/optimization/accelerated-gradient-methods/index.md#L118)
+- [solution L166](../../notes/optimization/accelerated-gradient-methods/index.md#L166) — compact
 
 ## [coordinate-descent-block-methods](../../notes/optimization/coordinate-descent-block-methods/index.md) · chapter
 
@@ -210,10 +210,10 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [lemma L47](../../notes/optimization/stochastic-gradient-methods/index.md#L47)
 - [proof L58](../../notes/optimization/stochastic-gradient-methods/index.md#L58)
 - [theorem L74](../../notes/optimization/stochastic-gradient-methods/index.md#L74)
-- [proof L88](../../notes/optimization/stochastic-gradient-methods/index.md#L88) — outline
-- [proposition L104](../../notes/optimization/stochastic-gradient-methods/index.md#L104)
-- [proof L116](../../notes/optimization/stochastic-gradient-methods/index.md#L116) — compact
-- [solution L166](../../notes/optimization/stochastic-gradient-methods/index.md#L166) — compact
+- [proof L88](../../notes/optimization/stochastic-gradient-methods/index.md#L88)
+- [proposition L96](../../notes/optimization/stochastic-gradient-methods/index.md#L96)
+- [proof L108](../../notes/optimization/stochastic-gradient-methods/index.md#L108) — compact
+- [solution L158](../../notes/optimization/stochastic-gradient-methods/index.md#L158) — compact
 
 ## [mirror-descent-bregman-geometry](../../notes/optimization/mirror-descent-bregman-geometry/index.md) · chapter
 
@@ -252,8 +252,8 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proposition L61](../../notes/optimization/quasi-newton-secant-methods/index.md#L61)
 - [proof L67](../../notes/optimization/quasi-newton-secant-methods/index.md#L67)
 - [theorem L101](../../notes/optimization/quasi-newton-secant-methods/index.md#L101)
-- [proof L116](../../notes/optimization/quasi-newton-secant-methods/index.md#L116) — outline
-- [solution L157](../../notes/optimization/quasi-newton-secant-methods/index.md#L157) — compact
+- [proof L114](../../notes/optimization/quasi-newton-secant-methods/index.md#L114)
+- [solution L146](../../notes/optimization/quasi-newton-secant-methods/index.md#L146) — compact
 
 ## [gauss-newton-fisher-scoring-irwls](../../notes/optimization/gauss-newton-fisher-scoring-irwls/index.md) · chapter
 
@@ -290,10 +290,10 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [theorem L40](../../notes/optimization/self-concordance-interior-point-newton/index.md#L40)
 - [proof L50](../../notes/optimization/self-concordance-interior-point-newton/index.md#L50)
 - [theorem L76](../../notes/optimization/self-concordance-interior-point-newton/index.md#L76)
-- [proof L96](../../notes/optimization/self-concordance-interior-point-newton/index.md#L96) — outline
-- [proposition L138](../../notes/optimization/self-concordance-interior-point-newton/index.md#L138)
-- [proof L146](../../notes/optimization/self-concordance-interior-point-newton/index.md#L146)
-- [solution L190](../../notes/optimization/self-concordance-interior-point-newton/index.md#L190) — compact
+- [proof L96](../../notes/optimization/self-concordance-interior-point-newton/index.md#L96)
+- [proposition L130](../../notes/optimization/self-concordance-interior-point-newton/index.md#L130)
+- [proof L138](../../notes/optimization/self-concordance-interior-point-newton/index.md#L138)
+- [solution L182](../../notes/optimization/self-concordance-interior-point-newton/index.md#L182) — compact
 
 ## [proximal-maps-moreau-envelopes](../../notes/optimization/proximal-maps-moreau-envelopes/index.md) · chapter
 
@@ -336,8 +336,8 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 - [proposition L60](../../notes/optimization/splitting-methods-admm/index.md#L60)
 - [proof L73](../../notes/optimization/splitting-methods-admm/index.md#L73)
 - [theorem L87](../../notes/optimization/splitting-methods-admm/index.md#L87)
-- [proof L100](../../notes/optimization/splitting-methods-admm/index.md#L100) — outline
-- [solution L156](../../notes/optimization/splitting-methods-admm/index.md#L156) — compact
+- [proof L99](../../notes/optimization/splitting-methods-admm/index.md#L99)
+- [solution L148](../../notes/optimization/splitting-methods-admm/index.md#L148) — compact
 
 ## [sparse-optimization-coordinate-proximal-methods](../../notes/optimization/sparse-optimization-coordinate-proximal-methods/index.md) · chapter
 
@@ -359,12 +359,13 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
 - [proposition L35](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L35)
 - [proof L40](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L40)
-- [proposition L68](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L68) — trace
-- [theorem L80](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L80)
-- [proof L93](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L93)
-- [theorem L109](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L109)
-- [proof L123](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L123)
-- [solution L170](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L170) — compact
+- [proposition L68](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L68)
+- [proof L78](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L78)
+- [theorem L84](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L84)
+- [proof L97](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L97)
+- [theorem L113](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L113)
+- [proof L127](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L127)
+- [solution L174](../../notes/optimization/monotone-operators-variational-inequalities/index.md#L174) — compact
 
 ## [em-mm-algorithms](../../notes/optimization/em-mm-algorithms/index.md) · chapter
 
@@ -389,10 +390,11 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L49](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L49)
 - [proof L66](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L66)
-- [proposition L89](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L89) — trace
-- [theorem L111](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L111)
-- [proof L126](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L126)
-- [solution L165](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L165) — compact
+- [proposition L89](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L89)
+- [proof L105](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L105)
+- [theorem L115](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L115)
+- [proof L130](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L130)
+- [solution L169](../../notes/optimization/empirical-risk-m-estimation-objectives/index.md#L169) — compact
 
 ## [natural-gradient-information-geometric-optimization](../../notes/optimization/natural-gradient-information-geometric-optimization/index.md) · chapter
 
@@ -412,10 +414,11 @@ Editorial checks — none triggered
 
 Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L41](../../notes/optimization/variational-inference-as-optimization/index.md#L41) — trace
-- [theorem L61](../../notes/optimization/variational-inference-as-optimization/index.md#L61)
-- [proof L75](../../notes/optimization/variational-inference-as-optimization/index.md#L75)
-- [solution L154](../../notes/optimization/variational-inference-as-optimization/index.md#L154) — compact
+- [proposition L41](../../notes/optimization/variational-inference-as-optimization/index.md#L41)
+- [proof L54](../../notes/optimization/variational-inference-as-optimization/index.md#L54)
+- [theorem L65](../../notes/optimization/variational-inference-as-optimization/index.md#L65)
+- [proof L79](../../notes/optimization/variational-inference-as-optimization/index.md#L79)
+- [solution L158](../../notes/optimization/variational-inference-as-optimization/index.md#L158) — compact
 
 ## [optimization-error-statistical-error](../../notes/optimization/optimization-error-statistical-error/index.md) · chapter
 
@@ -425,10 +428,11 @@ Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L37](../../notes/optimization/optimization-error-statistical-error/index.md#L37)
 - [proof L49](../../notes/optimization/optimization-error-statistical-error/index.md#L49)
-- [proposition L70](../../notes/optimization/optimization-error-statistical-error/index.md#L70) — trace
-- [theorem L112](../../notes/optimization/optimization-error-statistical-error/index.md#L112)
-- [proof L130](../../notes/optimization/optimization-error-statistical-error/index.md#L130)
-- [solution L170](../../notes/optimization/optimization-error-statistical-error/index.md#L170) — compact
+- [proposition L70](../../notes/optimization/optimization-error-statistical-error/index.md#L70)
+- [proof L85](../../notes/optimization/optimization-error-statistical-error/index.md#L85)
+- [theorem L116](../../notes/optimization/optimization-error-statistical-error/index.md#L116)
+- [proof L134](../../notes/optimization/optimization-error-statistical-error/index.md#L134)
+- [solution L174](../../notes/optimization/optimization-error-statistical-error/index.md#L174) — compact
 
 ## [entropic-vi-mirror-descent](../../notes/optimization/entropic-vi-mirror-descent/index.md) · chapter
 

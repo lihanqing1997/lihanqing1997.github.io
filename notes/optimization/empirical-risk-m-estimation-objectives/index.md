@@ -102,6 +102,10 @@ satisfies
 \]
 \end{proposition}
 
+\begin{proof}
+At the estimator the two bounds give \(c\|\widehat\theta-\theta_0\|^\alpha\le\delta\). Divide by positive \(c\) and use monotonicity of the positive \(\alpha\)th root. The neighborhood requirement matters since the first inequality is only local.
+\end{proof}
+
 Quadratic curvature corresponds to \(\alpha=2\). Sharp nonsmooth risks can
 have \(\alpha=1\). The curvature exponent changes how stochastic objective
 fluctuations translate into an estimation rate.

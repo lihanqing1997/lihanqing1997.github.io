@@ -56,6 +56,10 @@ S\otimes T:V\otimes W\to V'\otimes W'
 satisfying \((S\otimes T)(v\otimes w)=S(v)\otimes T(w)\). In bases, its matrix is the Kronecker product.
 \end{proposition}
 
+\begin{proof}
+The map \((v,w)\mapsto Sv\otimes Tw\) is linear separately in both variables. The defining universal property factors it uniquely through the tensor product. Uniqueness can also be checked on pure tensors, since they span the domain. In tensor bases the coefficient at row \((i,j)\) and column \((a,b)\) is \(S_{ia}T_{jb}\) by expanding both factors. This is the Kronecker product in lexicographic order.
+\end{proof}
+
 ### Bilinear forms and tensors
 
 \begin{proposition}\label{proposition-bilinear-forms-and-tensors}
@@ -67,6 +71,10 @@ There are natural isomorphisms
 in finite dimension. Thus a bilinear form is the same thing as a linear functional on a tensor product.
 \end{proposition}
 
+\begin{proof}
+Each bilinear form corresponds to a unique functional by the universal property. Send \(\varphi\otimes\psi\) to the form \((v,w)\mapsto\varphi(v)\psi(w)\). In dual bases these products evaluate to one on exactly one basis pair and zero on the others. They therefore correspond to the dual basis of the tensor product in finite dimension. The defining formula uses no chosen basis.
+\end{proof}
+
 ### Associativity and parentheses
 
 \begin{theorem}\label{theorem-associativity-and-parentheses}
@@ -77,6 +85,10 @@ Tensor products are associative and distributive up to canonical isomorphism:
 \]
 These identifications are determined by the universal property.
 \end{theorem}
+
+\begin{proof}
+Both parenthesizations represent trilinear maps, so the rebracketing rule on pure tensors extends linearly with the reverse rule as inverse. For distribution send \(u\otimes(v,w)\) to \((u\otimes v,u\otimes w)\) by bilinearity. The reverse map adds the two tensor maps induced by the summand inclusions. Their composites fix the spanning pure tensors on both sides.
+\end{proof}
 
 \begin{remark}\label{remark-associativity-and-parentheses}
 The safest way to reason about tensor products is not by coordinates but by the universal property: to define a linear map out of \(V\otimes W\), define a bilinear map out of \(V\times W\).

@@ -122,20 +122,15 @@ and passage to the limit yields Parseval.
 \end{proof}
 
 \begin{theorem}[Dirichlet-Jordan pointwise criterion]\label{theorem-dirichlet-jordan-pointwise-criterion}
-If a \(2\pi\)-periodic function has bounded variation near \(x\), then
+If an integrable \(2\pi\)-periodic function has bounded variation near \(x\), then
 \[
 S_Nf(x)\longrightarrow\frac{f(x+)+f(x-)}2.
 \]
-In particular, convergence is to \(f(x)\) at every continuity point.
+At any such point of local bounded variation where \(f\) is continuous, the limit is \(f(x)\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Symmetrize the convolution formula to write the error as an oscillatory integral involving
-\[
-\frac{f(x+t)+f(x-t)-f(x+)-f(x-)}{2\sin(t/2)}
-\sin((N+\tfrac12)t).
-\]
-Bounded variation makes the amplitude integrable in the Riemann-Stieltjes sense near zero. The Dirichlet test then makes the oscillatory integral vanish. The midpoint value appears because the symmetric kernel samples the two one-sided limits equally.
+\begin{proof}
+With \(m=N+1/2\) subtract the desired midpoint from the symmetrized Dirichlet kernel formula. The error is \(1/(2\pi)\) times the integral over \((0,\pi)\) of \(g(t)\sin(mt)/\sin(t/2)\), where \(g(t)=f(x+t)+f(x-t)-f(x+)-f(x-)\). Away from zero the factor multiplying the sine is integrable, so Riemann–Lebesgue applies. Near zero extend \(h(t)=tg(t)/\sin(t/2)\) by \(h(0)=0\). It has bounded variation and no jump at zero. The primitive \(A_m(s)=\int_0^s\sin(mt)/t\,dt\) is bounded uniformly in \(s,m\) by substitution and integration by parts from one upward. Stieltjes integration by parts bounds the near integral through \(\delta\) by \(\sup|A_m|(|h(\delta)|+\operatorname{Var}_{[0,\delta]}h)\). This tends to zero uniformly as \(\delta\downarrow0\) because the variation measure has no atom at zero. First choose \(\delta\), then let \(N\) tend to infinity.
 \end{proof}
 
 ### Least-squares projection onto frequencies

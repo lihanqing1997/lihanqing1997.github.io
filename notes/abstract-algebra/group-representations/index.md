@@ -80,6 +80,10 @@ Over a suitable field, the regular representation contains every irreducible rep
 Representations of \(G\) over \(F\) are the same as left modules over the group algebra \(F[G]\).
 \end{proposition}
 
+\begin{proof}
+Extend a representation \(\rho\) by linearity to \((\sum a_g g)v=\sum a_g\rho(g)v\). Distributivity and \(\rho(gh)=\rho(g)\rho(h)\) give associativity, and the identity acts as the identity. Conversely restrict a unital group-algebra action to group elements. Their inverses act by inverse maps, yielding a representation. The constructions undo each other by linearity and preserve intertwining maps.
+\end{proof}
+
 <!-- quality-consolidation -->
 
 ### Maschke decomposition

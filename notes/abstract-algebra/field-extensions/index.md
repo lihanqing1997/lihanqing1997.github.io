@@ -89,6 +89,10 @@ A basis is \(1,\sqrt2,\sqrt3,\sqrt6\).
 If \(\alpha_1,\ldots,\alpha_n\) are algebraic over \(K\), then \(K(\alpha_1,\ldots,\alpha_n)/K\) is finite and algebraic.
 \end{proposition}
 
+\begin{proof}
+Each successive generator still satisfies its original polynomial over the enlarged base. Each adjoining step is therefore finite. The tower law multiplies finitely many finite degrees. Powers of any element of the resulting finite-dimensional space are linearly dependent over \(K\), giving algebraicity.
+\end{proof}
+
 \begin{remark}\label{remark-finite-generation-and-algebraicity}
 This proposition is one reason algebraic extensions behave like finite-dimensional linear algebra locally: every finitely generated subextension is finite.
 \end{remark}

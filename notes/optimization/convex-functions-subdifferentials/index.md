@@ -156,14 +156,18 @@ and continuous at some point of \(A(\mathbb R^d)\), then
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The inclusions from
-right to left follow immediately by adding or composing subgradient
-inequalities. For the reverse inclusions, separate the epigraph of the
-relevant perturbation function from a point strictly below it. The relative
-interior or continuity assumption prevents an abnormal separating
-hyperplane with zero vertical component. Normalizing the vertical
-component produces the required decomposition of the supporting slope.
+\begin{proof}
+Use the finite-dimensional supporting-hyperplane theorem at a relative interior point. For \(v\in\partial(f+g)(x)\) consider the convex value function
+\[
+p(u)=\inf_z\{f(z)-v^\top z+g(z-u)\}.
+\]
+The subgradient inequality gives finite \(p(0)=f(x)-v^\top x+g(x)\). The relative-interior intersection puts zero in the relative interior of \(\operatorname{dom} f-\operatorname{dom}g\) by the relative-interior rule for linear images of convex sets. The infimum cannot be minus infinity elsewhere in that set, since extending a short distance in the opposite direction and using convexity would force \(p(0)=-\infty\). Take a supporting slope \(a\) at zero. Substituting \(u=z-w\) gives
+\[
+f(z)-v^\top z+g(w)\ge p(0)+a^\top(z-w).
+\]
+Set \(w=x\) and then \(z=x\) to get \(v+a\in\partial f(x)\) and \(-a\in\partial g(x)\). Conversely add the two subgradient inequalities.
+
+For the composition apply the sum rule in product space to \(h(w)\) and the indicator of the graph \(w=Az\). Continuity at a range point ensures the graph meets the relative interior of the first domain. A subgradient \(v\) of the composition is equivalent to \((v,0)\) supporting the sum at \((x,Ax)\). The two subdifferentials are \((0,b)\) for \(b\in\partial h(Ax)\) and \((-A^\top c,c)\) for arbitrary \(c\) by orthogonality to the graph. Thus \(c=-b\) and \(v=A^\top b\). The reverse inclusion follows by substitution. Outside the effective domains both sides are empty.
 \end{proof}
 
 The qualification is substantive. Without it, the right side can be

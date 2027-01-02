@@ -64,8 +64,8 @@ A bounded \(f\) is Riemann integrable with integral \(I\) if and only if for eve
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-If a partition \(P_0\) has small Darboux gap, then any sufficiently fine tagged partition can cross only finitely many points of \(P_0\). The contribution of crossing intervals is bounded by \(2\|f\|_\infty\) times their total length, while on all remaining intervals the tagged sum is squeezed between the corresponding lower and upper sums. Conversely, if every fine tagged sum is close to \(I\), choose on each interval tags approaching its supremum and infimum. The resulting upper and lower sums must be close, so the Darboux criterion applies.
+\begin{proof}
+Let \(|f|\le M\) and choose a fixed partition with upper minus lower sum below \(\varepsilon/2\). Insert its interior breakpoints into a fine tagged partition, retaining tags on unaffected intervals. The new tagged sum lies between the fixed lower and upper sums, as does \(I\). At most \(k\) old intervals are split if there are \(k\) breakpoints. The change is bounded by \(2Mk\) times the mesh. Make this less than \(\varepsilon/2\). Conversely take a partition of mesh below the asserted threshold. Over all choices of tags the supremum of its sums is its upper sum and the infimum is its lower sum, since finitely many interval suprema can be approached independently. Both are within \(\varepsilon\) of \(I\). Sending \(\varepsilon\) to zero gives equality of the Darboux integrals with value \(I\).
 \end{proof}
 
 ### Continuous functions are integrable

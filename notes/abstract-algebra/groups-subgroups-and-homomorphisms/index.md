@@ -85,6 +85,10 @@ The order \(|g|\) of \(g\in G\) is the order of \(\langle g\rangle\). If no posi
 If \(G\) is finite, then \(|g|\) divides \(|G|\) for every \(g\in G\), and \(g^{|G|}=e\).
 \end{corollary}
 
+\begin{proof}
+The powers of \(g\) form the cyclic subgroup \(\langle g\rangle\) with \(|g|\) elements. Its left cosets partition \(G\) into classes of that size. Thus \(|G|=m|g|\) and \(g^{|G|}=(g^{|g|})^m=e\).
+\end{proof}
+
 \begin{remark}\label{remark-orders-and-arithmetic-restrictions}
 The order of an element is often the first invariant to compute. In \(S_n\), the order of a permutation is the least common multiple of the lengths of its disjoint cycles.
 \end{remark}

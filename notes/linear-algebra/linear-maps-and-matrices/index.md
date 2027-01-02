@@ -106,6 +106,10 @@ Every \(v\in V\) has a unique expansion \(v=\sum_i a_iv_i\). Linearity forces \(
 If matrices \(A\) and \(B\) represent the same linear map in different bases, then \(B=PAQ\) for invertible matrices \(P,Q\). Hence \(A\) and \(B\) have the same rank. Rank is a property of the linear map, not of a particular coordinate description.
 \end{proposition}
 
+\begin{proof}
+Convert the new input coordinates to the old ones with \(Q\), apply the matrix \(A\), then convert the old output coordinates to the new ones with \(P\). Each conversion is invertible by uniqueness of coordinates. Right multiplication by \(Q\) leaves the image unchanged and left multiplication carries it isomorphically to the new image, preserving dimension.
+\end{proof}
+
 {::nomarkdown}
 {% include_relative _figure1.html %}
 {:/nomarkdown}

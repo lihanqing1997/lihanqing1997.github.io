@@ -115,22 +115,14 @@ f(x_k)-f^\star
 where \(C\) depends on the initial point and momentum state.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Apply the
-smoothness upper model at the extrapolated point and the strong-convexity
-lower model at \(x^\star\). With
-\(q=\sqrt{\mu/L}\), introduce the shifted state
-\(z_k=x_k+q^{-1}(x_k-x_{k-1})\). Direct substitution of
-\(\beta=(1-q)/(1+q)\) cancels the mixed terms and gives a Lyapunov
-recursion of the form
+\begin{proof}
+Set \(q=\sqrt{\mu/L}\) and \(v_k=x_k+(1-q)(x_k-x_{k-1})/q\). Then \(y=(x_k+qv_k)/(1+q)\) and with \(g=\nabla f(y)\) the update gives
 \[
-f(x_{k+1})-f^\star+\frac\mu2\|z_{k+1}-x^\star\|^2
-\le(1-q)
-\left[f(x_k)-f^\star+\frac\mu2\|z_k-x^\star\|^2\right].
+v_{k+1}=(1-q)v_k+qy-qg/\mu.
 \]
-Iteration yields the displayed rate. The square root enters because the
-momentum coefficient is chosen to equalize contraction over the extreme
-curvatures \(\mu\) and \(L\).
+Write \(w=(1-q)v_k+qy\). Smoothness gives \(f(x_{k+1})\le f(y)-\|g\|^2/(2L)\). Expanding \(\mu\|v_{k+1}-x^\star\|^2/2\) cancels this last term because \(q^2/\mu=1/L\), leaving \(\mu\|w-x^\star\|^2/2-qg^\top(w-x^\star)\).
+
+For the gradient term use \(q(w-x^\star)=(1-q)(y-x_k)+q(y-x^\star)\). Apply strong convexity at \(y\) toward \(x_k\) and \(x^\star\) with weights \(1-q,q\). This bounds \(f(y)-qg^\top(w-x^\star)\) by \((1-q)f(x_k)+q f^\star\) minus \(\mu[(1-q)\|x_k-y\|^2+q\|x^\star-y\|^2]/2\). By convexity of the squared norm \(\|w-x^\star\|^2\le(1-q)\|v_k-x^\star\|^2+q\|y-x^\star\|^2\). Cancel the matching terms. Thus \(E_{k+1}\le(1-q)E_k\) for \(E_k=f(x_k)-f^\star+\mu\|v_k-x^\star\|^2/2\). Iterate with \(C=E_0\).
 \end{proof}
 
 Ordinary gradient descent needs order

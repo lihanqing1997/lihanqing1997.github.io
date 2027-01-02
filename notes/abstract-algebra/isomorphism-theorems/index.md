@@ -46,6 +46,10 @@ K\longmapsto K/N,
 Normal subgroups correspond to normal subgroups.
 \end{theorem}
 
+\begin{proof}
+For a subgroup \(K\), the inverse image of its image under the quotient map is \(KN\), equal to \(K\) if it contains \(N\). In the other direction surjectivity makes the image of each full preimage equal the original subgroup. These operations preserve inclusion. Conjugation commutes with taking the image, and every conjugating coset lifts to an element of \(G\), so normality holds on either side exactly when it holds on the other.
+\end{proof}
+
 \begin{remark}\label{remark-the-correspondence-theorem}
 This theorem says quotienting does not destroy subgroup information above the kernel; it repackages it inside \(G/N\).
 \end{remark}

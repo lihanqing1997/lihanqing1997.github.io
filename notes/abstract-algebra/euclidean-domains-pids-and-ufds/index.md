@@ -30,6 +30,10 @@ A nonzero nonunit \(p\) is irreducible if \(p=ab\) forces \(a\) or \(b\) to be a
 Prime elements are irreducible in any integral domain.
 \end{proposition}
 
+\begin{proof}
+If a prime \(p\) factors as \(ab\) then \(p\) divides \(a\) or \(b\). In the first case write \(a=pc\) and cancel the nonzero \(p\) in \(p=pcb\), giving \(cb=1\). The other case forces \(a\) to be a unit. A prime is a nonzero nonunit by definition, so this is irreducibility.
+\end{proof}
+
 ### Euclidean domains
 
 \begin{definition}\label{definition-euclidean-domains}
@@ -77,6 +81,14 @@ There is a chain of implications
 \]
 and neither converse holds in general.
 \end{theorem}
+
+\begin{proof}
+The preceding two theorems give the forward implications. For a UFD outside the PIDs use \(F[x,y]\), a UFD by applying Gauss's lemma twice. A generator of \((x,y)\) would divide both relatively prime variables and hence be a unit, yet evaluation at the origin kills the ideal.
+
+For the other direction put \(R=\mathbb Z[\omega]\) with \(\omega=(1+i\sqrt{19})/2\) and \(\omega^2-\omega+5=0\). In the plane \(R\) is a lattice of fundamental area \(\sqrt{19}/2\). A nonzero ideal \(I\) has finite index \(m\) since it contains a nonzero principal ideal \((a)\) of index \(|a|^2\), the absolute determinant of multiplication by \(a\). Its lattice has area \(m\sqrt{19}/2\). Choose \(r\) with \(2\sqrt{19}m/\pi<r^2<3m\). A disk of radius \(r/2\) has more area than that lattice cell. Cutting it into translated cells and translating back gives overlapping pieces, hence two distinct points differing by \(0\ne z\in I\) with \(|z|<r\). Then \([I:(z)]=|z|^2/m<3\). Index two would make \(I/(z)\) an additive group of order two on which multiplication by \(\omega\) satisfies \(t^2-t+5=0\). Neither element of its endomorphism ring \(\mathbb F_2\) does. Thus the index is one and every ideal is principal.
+
+If a Euclidean function existed, choose a nonzero nonunit \(b\) of least Euclidean value. Every residue modulo \(b\) would be represented by zero or a unit by division. The only units are \(\pm1\) because \(|a+c\omega|^2=(a+c/2)^2+19c^2/4\) for integers \(a,c\). Every nonzero nonunit has norm at least four by the same formula. Consequently \(R/(b)\) has at least four elements, contradicting the three possible representatives.
+\end{proof}
 
 \begin{example}\label{example-strictness-of-the-hierarchy}
 \(F[x,y]\) is a UFD but not a PID, since the ideal \((x,y)\) is not principal. Some rings of algebraic integers are PIDs but not Euclidean, showing the first converse can fail as well.

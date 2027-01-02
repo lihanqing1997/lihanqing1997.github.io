@@ -71,6 +71,10 @@ If \(A\) is triangular with diagonal entries \(\lambda_1,
 Thus determinant and trace are sums and products of eigenvalues counted with algebraic multiplicity whenever \(\chi_A\) splits.
 \end{proposition}
 
+\begin{proof}
+In the determinant of an upper triangular matrix a nonvanishing term requires \(\pi(i)\ge i\) for every row, hence equality throughout since the two index sums agree. Lower triangular matrices reverse the inequalities. Apply the product formula to \(tI-A\) for the characteristic polynomial. The trace is the diagonal sum by definition.
+\end{proof}
+
 ### Non-diagonalizable matrices
 
 \begin{counterexample}\label{counterexample-non-diagonalizable-matrices}
@@ -86,6 +90,10 @@ has only the eigenvalue \(1\). Its eigenspace is \(\ker(A-I)=\operatorname{span}
 \begin{proposition}\label{proposition-commuting-diagonalizable-operators}
 If two diagonalizable operators \(S,T\) commute and their minimal polynomials split, then they can be simultaneously diagonalized. Each eigenspace of \(S\) is \(T\)-invariant, and diagonalizing \(T\) inside those eigenspaces gives a common eigenbasis.
 \end{proposition}
+
+\begin{proof}
+If \(Sv=\lambda v\) then \(S(Tv)=T(Sv)=\lambda Tv\). On this invariant space the restricted \(T\) has minimal polynomial dividing that of \(T\), which splits without repetitions because \(T\) is diagonal in an eigenbasis. The coprime-kernel decomposition gives a basis of \(T\) eigenvectors on each such space. Taking their union over the direct eigenspace sum for \(S\) gives a common eigenbasis.
+\end{proof}
 
 ### Repeated eigenvalues and missing eigenvectors
 

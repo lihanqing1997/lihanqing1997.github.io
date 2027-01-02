@@ -78,17 +78,10 @@ semicontinuous and concave on \(Y\) for every \(x\). Then
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Fix
-\(\alpha<\inf_x\sup_yL(x,y)\). For each \(y\), let
-\(U_y=\{x:L(x,y)>\alpha\}\). Concavity in \(y\) and convexity in \(x\)
-imply the finite-intersection property needed to show that finitely many
-such sets cover \(X\) only if a convex combination of their \(y\)-values
-produces a single \(y_\alpha\) with
-\(\inf_xL(x,y_\alpha)>\alpha\). Compactness supplies the finite
-subcover step, and semicontinuity supplies open level sets. Hence
-\(\sup_y\inf_xL(x,y)\ge\alpha\); let \(\alpha\) increase to the upper
-value and combine with weak minimax.
+\begin{proof}
+Let \(a<\inf_x\sup_y L(x,y)\). The open sets \(\{x:L(x,y)>a\}\) cover \(X\) by lower semicontinuity. Choose a finite subcover indexed by \(y_1,\ldots,y_m\). In \(\mathbb R^m\) consider the upper set \(U\) of vectors \(v\) dominating \((L(x,y_i))_i\) for some \(x\). Convexity in \(x\) gives convexity of \(U\). For a convergent sequence of such vectors, compactness gives a convergent subnet of their witnesses and lower semicontinuity makes the limiting point a witness. Thus \(U\) is closed.
+
+The constant vector \(a\mathbf1\) is outside \(U\). Strictly separate it from \(U\), orienting the normal \(p\) so that \(p^\top a\mathbf1<\inf_{v\in U}p^\top v\). All entries of \(p\) must be nonnegative because \(U\) is upward closed. Normalize their sum to one. For \(y=\sum p_i y_i\in Y\), concavity gives \(L(x,y)\ge\sum p_iL(x,y_i)\), uniformly bounded below by that infimum, strictly above \(a\). Let \(a\) increase to the right side. The reverse inequality follows by comparing both extrema with each \(L(x,y)\). This proves the stated real-valued convex-concave case for nonempty sets.
 \end{proof}
 
 ### Lagrangian saddle points and strong duality

@@ -51,6 +51,10 @@ The ELBO gap to \(\log p(x)\) is exactly the reverse-KL approximation
 error.
 \end{proposition}
 
+\begin{proof}
+Assume \(0<p(x)<\infty\) and well-defined expectations. Substitute \(p(x,z)=p(x)\pi(z\mid x)\) in \(E_q\log[p(x,z)/q(z)]\). This equals \(\log p(x)-D(q\|\pi)\) by integration. The constant is independent of \(q\), so the order of candidates reverses and the sets of optimizers coincide even if empty.
+\end{proof}
+
 The equality follows immediately from the decomposition because
 \(\log p(x)\) is fixed with respect to \(q\). It also shows that an increasing
 ELBO need not imply an accurate posterior unless the variational family can

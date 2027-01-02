@@ -70,6 +70,10 @@ If \(G\) is finite, conjugation gives the class equation
 where the sum runs over representatives of noncentral conjugacy classes and \(C_G(x_i)\) is the centralizer of \(x_i\).
 \end{theorem}
 
+\begin{proof}
+Conjugacy classes are disjoint orbits for the conjugation action. The stabilizer of \(x\) consists of the elements commuting with it, namely \(C_G(x)\). Orbit-stabilizer gives the stated index. A singleton orbit is precisely a central element. Summing over all orbits proves the equation.
+\end{proof}
+
 \begin{corollary}\label{corollary-conjugation-and-the-class-equation}
 Every finite \(p\)-group has nontrivial center.
 \end{corollary}
@@ -87,6 +91,10 @@ If a finite group \(G\) acts on a finite set \(X\), then the number of orbits is
 \]
 where \(X^g=\{x\in X:g\cdot x=x\}\).
 \end{theorem}
+
+\begin{proof}
+Count pairs \((g,x)\) with \(gx=x\). Summing by \(g\) gives the displayed numerator. Summing by \(x\) gives the sum of stabilizer sizes. In one orbit each stabilizer has size \(|G|/|O|\) by orbit-stabilizer, so that orbit contributes \(|G|\). Divide by \(|G|\).
+\end{proof}
 
 \begin{example}\label{example-burnside-counting}
 The rotations of a square act on colorings of its vertices with two colors. Burnside counting averages the number of colorings fixed by rotations of angles \(0,90,180,270\) degrees, giving \((16+2+4+2)/4=6\) rotational colorings.

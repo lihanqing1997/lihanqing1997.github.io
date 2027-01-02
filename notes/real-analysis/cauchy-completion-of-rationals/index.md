@@ -44,6 +44,10 @@ Let \(\mathcal C\) be the set of rational Cauchy sequences and \(\mathcal N\) th
 Coordinatewise addition and multiplication are well-defined on \(\mathcal C/\mathcal N\).
 \end{proposition}
 
+\begin{proof}
+Let \(a-a'\) and \(b-b'\) be null sequences. Their sum is null by the triangle inequality. For products use \(ab-a'b'=a(b-b')+b'(a-a')\) coordinatewise. Cauchy sequences are bounded, so both terms tend to zero. The same decomposition comparing two coordinates shows that sums and products of Cauchy sequences are Cauchy. Thus the operations stay in the space and are independent of representatives.
+\end{proof}
+
 \begin{proposition}\label{proposition-equivalence-classes-of-approximations-2}
 Every nonzero class
 has a multiplicative inverse, and constant rational sequences embed

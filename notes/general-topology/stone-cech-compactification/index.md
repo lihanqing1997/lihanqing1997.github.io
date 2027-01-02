@@ -94,6 +94,10 @@ uniquely to
 \]
 \end{theorem}
 
+\begin{proof}
+For completely regular Hausdorff \(X\) embed it by all continuous \([0,1]\)-valued functions in their product cube. Point and closed-set separation makes this a topological embedding. Its closure is compact Hausdorff. Embed \(K\) by its analogous evaluation map. For each coordinate \(g\) of that cube, the composite \(g\circ f\) is a coordinate on the first cube and extends by projection. Together these projections give a continuous extension with values in the closed copy of \(K\) by density. Compose with the inverse embedding. Two extensions agree on dense \(X\) and the target diagonal is closed, proving uniqueness. Applying the property in both directions to two compactifications yields inverse maps since their composites fix \(X\).
+\end{proof}
+
 Embed \(X\) by evaluation into the cube
 \[
 [0,1]^{C(X,[0,1])},\qquad

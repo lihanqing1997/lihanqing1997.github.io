@@ -100,8 +100,7 @@ The update incorporates the curvature observed over this accepted step.
 
 \begin{theorem}[Local superlinear convergence]\label{theorem-local-superlinear-convergence}
 Suppose \(f\) is twice continuously differentiable, strongly convex near
-\(x^\star\), and its Hessian is Lipschitz there. Under a line search that
-eventually accepts unit steps and the Dennis-More condition
+\(x^\star\), and its Hessian is Lipschitz there. Assume \(x_k\to x^\star\) with \(\nabla f(x^\star)=0\) and stop if the solution is reached. Under a line search that eventually accepts unit steps and the Dennis-More condition
 \[
 \frac{\|(B_k-\nabla^2f(x^\star))s_k\|}{\|s_k\|}\to0,
 \]
@@ -109,25 +108,15 @@ the quasi-Newton iterates satisfy
 \[
 \frac{\|x_{k+1}-x^\star\|}{\|x_k-x^\star\|}\to0.
 \]
-BFGS with a Wolfe line search satisfies this condition under the stated
-local regularity.
+For a BFGS application one must separately verify the step acceptance and directional approximation conditions.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Taylor expansion
-gives
-\(\nabla f(x_k)=\nabla^2f(x^\star)e_k+O(\|e_k\|^2)\).
-With a unit step,
+\begin{proof}
+Put \(H=\nabla^2 f(x^\star)\) and \(e_k=x_k-x^\star\). Local strong convexity gives \(\|H^{-1}\|\le1/\mu\). Integrating the Hessian along the segment to \(x_k\) gives \(\nabla f(x_k)=He_k+r_k\) with \(\|r_k\|\le L_H\|e_k\|^2/2\). Eventually the accepted displacement satisfies \(B_ks_k=-\nabla f(x_k)\), so
 \[
-e_{k+1}
-=e_k-B_k^{-1}\nabla f(x_k)
-=B_k^{-1}(B_k-\nabla^2f(x^\star))e_k+O(\|e_k\|^2).
+He_{k+1}=(H-B_k)s_k-r_k.
 \]
-Uniform positive definiteness bounds \(B_k^{-1}\). The Dennis-More
-condition makes the first term \(o(\|e_k\|)\), and the remainder is also
-\(o(\|e_k\|)\). For BFGS, the rank-two variational update and Wolfe
-curvature condition imply that the accumulated secant errors vanish in
-the step directions, establishing Dennis-More.
+Let \(\epsilon_k=\|(H-B_k)s_k\|/\|s_k\|\). Since \(\|s_k\|\le\|e_{k+1}\|+\|e_k\|\), moving the next-error term to the left gives \((\mu-\epsilon_k)\|e_{k+1}\|\le(\epsilon_k+L_H\|e_k\|/2)\|e_k\|\). The left coefficient is eventually positive and the right coefficient tends to zero. Divide to obtain the limit.
 \end{proof}
 
 ### Limited-memory BFGS

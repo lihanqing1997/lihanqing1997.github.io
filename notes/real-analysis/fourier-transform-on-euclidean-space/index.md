@@ -148,6 +148,10 @@ For a Schwartz function,
 Thus square-integrable derivatives are equivalent to polynomially weighted Fourier energy.
 \end{corollary}
 
+\begin{proof}
+Each differentiation under the Fourier convention here multiplies by \(i\xi_j\) by integration by parts with vanishing Schwartz boundary terms. Repeating gives \(\widehat{\partial^\alpha f}=(i\xi)^\alpha\widehat f\). Substitute in Plancherel and use \(|i^{|\alpha|}|=1\) to obtain the formula.
+\end{proof}
+
 \begin{example}[Gaussian self-similarity]\label{example-gaussian-self-similarity}
 With the present convention,
 \[

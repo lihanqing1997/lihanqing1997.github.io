@@ -46,6 +46,10 @@ A=LL^*.
 This is the Cholesky factorization.
 \end{theorem}
 
+\begin{proof}
+For the first block write \(A\) with upper-left entry \(a>0\), lower-left column \(v\) and trailing block \(C\). The first column of \(L\) must be \((\sqrt a,v/\sqrt a)^\top\) in block notation by comparing the first columns of \(LL^*\) and \(A\). The remaining factor must factor \(C-vv^*/a\). This is positive definite because its quadratic form at \(z\ne0\) is the original one at \((-v^*z/a,z)\). Induct on dimension, starting with the unique positive scalar square root. Block multiplication verifies the constructed product.
+\end{proof}
+
 \begin{calculation}\label{calculation-cholesky-factorization}
 The first pivot is \(a_{11}\gt0\). Write
 \[

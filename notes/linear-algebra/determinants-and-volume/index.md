@@ -61,6 +61,10 @@ Over \(\mathbb R\), if the columns of \(A\) are \(v_1,
 \ldots,v_n)\) has the same orientation as the standard basis.
 \end{proposition}
 
+\begin{proof}
+For dependent columns the parallelepiped lies in a proper linear subspace of volume zero and the determinant vanishes. For independent columns reduce to the identity by elementary column operations. Swaps preserve volume, rescaling a column multiplies volume by its absolute scale, and adding a multiple of another column translates slices parallel to that other column without changing their lengths. Integration of slice lengths preserves volume. Absolute determinant obeys the same three rules by multilinearity and alternation. Both quantities are one at the identity, so reversing the operations proves equality.
+\end{proof}
+
 ### A two-dimensional calculation
 
 \begin{calculation}\label{calculation-a-two-dimensional-calculation}
@@ -96,6 +100,10 @@ x_j=\frac{\det A_j(b)}{\det A},
 \]
 where \(A_j(b)\) replaces column \(j\) by \(b\).
 \end{proposition}
+
+\begin{proof}
+In the permutation expansion group terms according to the column chosen in row \(i\). Move row \(i\) and that column \(j\) to the first positions by \(i-1+j-1\) adjacent swaps. The remaining signed sum is the corresponding minor, giving the cofactor formula. Now write \(b=\sum_\ell x_\ell A_{\cdot\ell}\) and expand the determinant in the replaced column. Each term except \(\ell=j\) has a repeated column, leaving \(x_j\det A\). Divide by the nonzero determinant.
+\end{proof}
 
 \begin{remark}\label{remark-cofactors-and-cramer-s-rule}
 Cramer's rule is conceptually important but usually computationally inefficient. Gaussian elimination is better for solving systems; determinants are better for structural statements about invertibility, volume, and characteristic polynomials.

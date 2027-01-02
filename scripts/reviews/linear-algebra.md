@@ -53,10 +53,11 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L43](../../notes/linear-algebra/bases-and-dimension/index.md#L43)
 - [theorem L49](../../notes/linear-algebra/bases-and-dimension/index.md#L49)
 - [proof L53](../../notes/linear-algebra/bases-and-dimension/index.md#L53)
-- [proposition L59](../../notes/linear-algebra/bases-and-dimension/index.md#L59) — trace
-- [proposition L77](../../notes/linear-algebra/bases-and-dimension/index.md#L77)
-- [proof L85](../../notes/linear-algebra/bases-and-dimension/index.md#L85)
-- [solution L109](../../notes/linear-algebra/bases-and-dimension/index.md#L109) — compact
+- [proposition L59](../../notes/linear-algebra/bases-and-dimension/index.md#L59)
+- [proof L67](../../notes/linear-algebra/bases-and-dimension/index.md#L67)
+- [proposition L81](../../notes/linear-algebra/bases-and-dimension/index.md#L81)
+- [proof L89](../../notes/linear-algebra/bases-and-dimension/index.md#L89)
+- [solution L113](../../notes/linear-algebra/bases-and-dimension/index.md#L113) — compact
 
 ## [linear-maps-and-matrices](../../notes/linear-algebra/linear-maps-and-matrices/index.md) · chapter
 
@@ -72,8 +73,9 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 - [proof L86](../../notes/linear-algebra/linear-maps-and-matrices/index.md#L86)
 - [proposition L92](../../notes/linear-algebra/linear-maps-and-matrices/index.md#L92)
 - [proof L99](../../notes/linear-algebra/linear-maps-and-matrices/index.md#L99)
-- [proposition L105](../../notes/linear-algebra/linear-maps-and-matrices/index.md#L105) — trace
-- [solution L129](../../notes/linear-algebra/linear-maps-and-matrices/index.md#L129) — compact
+- [proposition L105](../../notes/linear-algebra/linear-maps-and-matrices/index.md#L105)
+- [proof L109](../../notes/linear-algebra/linear-maps-and-matrices/index.md#L109)
+- [solution L133](../../notes/linear-algebra/linear-maps-and-matrices/index.md#L133) — compact
 
 ## [rank-nullity-and-quotient-spaces](../../notes/linear-algebra/rank-nullity-and-quotient-spaces/index.md) · chapter
 
@@ -101,9 +103,11 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 - [proof L38](../../notes/linear-algebra/determinants-and-volume/index.md#L38)
 - [theorem L44](../../notes/linear-algebra/determinants-and-volume/index.md#L44)
 - [proof L51](../../notes/linear-algebra/determinants-and-volume/index.md#L51)
-- [proposition L58](../../notes/linear-algebra/determinants-and-volume/index.md#L58) — trace
-- [proposition L88](../../notes/linear-algebra/determinants-and-volume/index.md#L88) — trace
-- [solution L120](../../notes/linear-algebra/determinants-and-volume/index.md#L120) — compact
+- [proposition L58](../../notes/linear-algebra/determinants-and-volume/index.md#L58)
+- [proof L64](../../notes/linear-algebra/determinants-and-volume/index.md#L64)
+- [proposition L92](../../notes/linear-algebra/determinants-and-volume/index.md#L92)
+- [proof L104](../../notes/linear-algebra/determinants-and-volume/index.md#L104)
+- [solution L128](../../notes/linear-algebra/determinants-and-volume/index.md#L128) — compact
 
 ## [eigenvalues-and-invariant-subspaces](../../notes/linear-algebra/eigenvalues-and-invariant-subspaces/index.md) · chapter
 
@@ -117,8 +121,9 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 - [proof L67](../../notes/linear-algebra/eigenvalues-and-invariant-subspaces/index.md#L67)
 - [proposition L84](../../notes/linear-algebra/eigenvalues-and-invariant-subspaces/index.md#L84)
 - [proof L95](../../notes/linear-algebra/eigenvalues-and-invariant-subspaces/index.md#L95)
-- [proposition L101](../../notes/linear-algebra/eigenvalues-and-invariant-subspaces/index.md#L101) — trace
-- [solution L125](../../notes/linear-algebra/eigenvalues-and-invariant-subspaces/index.md#L125) — compact
+- [proposition L101](../../notes/linear-algebra/eigenvalues-and-invariant-subspaces/index.md#L101)
+- [proof L105](../../notes/linear-algebra/eigenvalues-and-invariant-subspaces/index.md#L105)
+- [solution L129](../../notes/linear-algebra/eigenvalues-and-invariant-subspaces/index.md#L129) — compact
 
 ## [diagonalization-and-triangularization](../../notes/linear-algebra/diagonalization-and-triangularization/index.md) · chapter
 
@@ -132,9 +137,11 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L43](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L43)
 - [theorem L50](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L50)
 - [proof L54](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L54)
-- [proposition L61](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L61) — trace
-- [proposition L86](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L86) — trace
-- [solution L120](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L120) — compact
+- [proposition L61](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L61)
+- [proof L74](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L74)
+- [proposition L90](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L90)
+- [proof L94](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L94)
+- [solution L128](../../notes/linear-algebra/diagonalization-and-triangularization/index.md#L128) — compact
 
 ## [jordan-form-and-minimal-polynomials](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md) · chapter
 
@@ -142,14 +149,17 @@ Editorial checks — none triggered
 
 Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L25](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L25) — trace
-- [theorem L42](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L42)
-- [proof L51](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L51)
-- [theorem L70](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L70) — trace
-- [proposition L99](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L99) — trace
-- [theorem L134](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L134)
-- [proof L143](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L143)
-- [solution L198](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L198) — compact
+- [proposition L25](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L25)
+- [proof L30](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L30)
+- [theorem L46](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L46)
+- [proof L55](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L55)
+- [theorem L74](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L74)
+- [proof L88](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L88)
+- [proposition L107](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L107)
+- [proof L115](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L115)
+- [theorem L146](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L146)
+- [proof L155](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L155)
+- [solution L210](../../notes/linear-algebra/jordan-form-and-minimal-polynomials/index.md#L210) — compact
 
 ## [inner-products-and-orthogonality](../../notes/linear-algebra/inner-products-and-orthogonality/index.md) · chapter
 
@@ -159,14 +169,17 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L35](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L35)
 - [proof L44](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L44)
-- [theorem L62](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L62) — trace
-- [theorem L72](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L72) — trace
-- [proposition L114](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L114) — trace
-- [theorem L126](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L126)
-- [proof L141](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L141)
-- [proposition L166](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L166)
-- [proof L175](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L175)
-- [solution L201](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L201) — compact
+- [theorem L62](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L62)
+- [proof L70](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L70)
+- [theorem L76](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L76)
+- [proof L87](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L87)
+- [proposition L122](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L122)
+- [proof L126](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L126)
+- [theorem L138](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L138)
+- [proof L153](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L153)
+- [proposition L178](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L178)
+- [proof L187](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L187)
+- [solution L213](../../notes/linear-algebra/inner-products-and-orthogonality/index.md#L213) — compact
 
 ## [orthogonal-projections-and-least-squares](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md) · chapter
 
@@ -176,14 +189,17 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L21](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L21)
 - [proof L31](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L31)
-- [proposition L42](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L42) — trace
-- [theorem L52](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L52)
-- [proof L64](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L64)
-- [corollary L70](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L70) — trace
-- [proposition L80](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L80) — trace
-- [theorem L102](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L102)
-- [proof L112](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L112)
-- [solution L168](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L168) — compact
+- [proposition L42](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L42)
+- [proof L50](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L50)
+- [theorem L56](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L56)
+- [proof L68](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L68)
+- [corollary L74](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L74)
+- [proof L82](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L82)
+- [proposition L88](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L88)
+- [proof L95](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L95)
+- [theorem L114](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L114)
+- [proof L124](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L124)
+- [solution L180](../../notes/linear-algebra/orthogonal-projections-and-least-squares/index.md#L180) — compact
 
 ## [spectral-theorem-for-normal-operators](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md) · chapter
 
@@ -197,10 +213,11 @@ Main sections 8 · Labeled worked examples 1 · Exercises 1.
 - [proof L55](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md#L55)
 - [proposition L61](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md#L61)
 - [proof L69](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md#L69)
-- [proposition L80](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md#L80) — trace
-- [theorem L96](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md#L96)
-- [proof L102](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md#L102)
-- [solution L151](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md#L151) — compact
+- [proposition L80](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md#L80)
+- [proof L88](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md#L88)
+- [theorem L100](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md#L100)
+- [proof L106](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md#L106)
+- [solution L155](../../notes/linear-algebra/spectral-theorem-for-normal-operators/index.md#L155) — compact
 
 ## [singular-value-decomposition](../../notes/linear-algebra/singular-value-decomposition/index.md) · chapter
 
@@ -210,14 +227,17 @@ Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L31](../../notes/linear-algebra/singular-value-decomposition/index.md#L31)
 - [proof L39](../../notes/linear-algebra/singular-value-decomposition/index.md#L39)
-- [proposition L45](../../notes/linear-algebra/singular-value-decomposition/index.md#L45) — trace
-- [corollary L76](../../notes/linear-algebra/singular-value-decomposition/index.md#L76) — trace
-- [theorem L93](../../notes/linear-algebra/singular-value-decomposition/index.md#L93) — trace
-- [theorem L109](../../notes/linear-algebra/singular-value-decomposition/index.md#L109)
-- [proof L120](../../notes/linear-algebra/singular-value-decomposition/index.md#L120)
-- [theorem L151](../../notes/linear-algebra/singular-value-decomposition/index.md#L151)
-- [proof L164](../../notes/linear-algebra/singular-value-decomposition/index.md#L164)
-- [solution L191](../../notes/linear-algebra/singular-value-decomposition/index.md#L191) — compact
+- [proposition L45](../../notes/linear-algebra/singular-value-decomposition/index.md#L45)
+- [proof L52](../../notes/linear-algebra/singular-value-decomposition/index.md#L52)
+- [corollary L80](../../notes/linear-algebra/singular-value-decomposition/index.md#L80)
+- [proof L85](../../notes/linear-algebra/singular-value-decomposition/index.md#L85)
+- [theorem L101](../../notes/linear-algebra/singular-value-decomposition/index.md#L101)
+- [proof L109](../../notes/linear-algebra/singular-value-decomposition/index.md#L109) — shortcut (“omitted”)
+- [theorem L121](../../notes/linear-algebra/singular-value-decomposition/index.md#L121)
+- [proof L132](../../notes/linear-algebra/singular-value-decomposition/index.md#L132)
+- [theorem L163](../../notes/linear-algebra/singular-value-decomposition/index.md#L163)
+- [proof L176](../../notes/linear-algebra/singular-value-decomposition/index.md#L176)
+- [solution L203](../../notes/linear-algebra/singular-value-decomposition/index.md#L203) — compact
 
 ## [bilinear-and-quadratic-forms](../../notes/linear-algebra/bilinear-and-quadratic-forms/index.md) · chapter
 
@@ -241,12 +261,13 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L31](../../notes/linear-algebra/positive-definite-matrices/index.md#L31)
 - [proof L35](../../notes/linear-algebra/positive-definite-matrices/index.md#L35)
-- [theorem L41](../../notes/linear-algebra/positive-definite-matrices/index.md#L41) — trace
-- [proposition L59](../../notes/linear-algebra/positive-definite-matrices/index.md#L59)
-- [proof L67](../../notes/linear-algebra/positive-definite-matrices/index.md#L67) — compact
-- [theorem L94](../../notes/linear-algebra/positive-definite-matrices/index.md#L94)
-- [proof L104](../../notes/linear-algebra/positive-definite-matrices/index.md#L104)
-- [solution L146](../../notes/linear-algebra/positive-definite-matrices/index.md#L146) — compact
+- [theorem L41](../../notes/linear-algebra/positive-definite-matrices/index.md#L41)
+- [proof L49](../../notes/linear-algebra/positive-definite-matrices/index.md#L49)
+- [proposition L63](../../notes/linear-algebra/positive-definite-matrices/index.md#L63)
+- [proof L71](../../notes/linear-algebra/positive-definite-matrices/index.md#L71) — compact
+- [theorem L98](../../notes/linear-algebra/positive-definite-matrices/index.md#L98)
+- [proof L108](../../notes/linear-algebra/positive-definite-matrices/index.md#L108)
+- [solution L150](../../notes/linear-algebra/positive-definite-matrices/index.md#L150) — compact
 
 ## [matrix-norms-and-condition-numbers](../../notes/linear-algebra/matrix-norms-and-condition-numbers/index.md) · chapter
 
@@ -271,14 +292,17 @@ Editorial checks — none triggered
 
 Main sections 8 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L31](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L31) — trace
-- [proposition L48](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L48)
-- [proof L57](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L57)
-- [proposition L76](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L76) — trace
-- [theorem L97](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L97)
-- [proof L106](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L106)
-- [proposition L112](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L112) — trace
-- [solution L146](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L146) — compact
+- [proposition L31](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L31)
+- [proof L38](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L38)
+- [proposition L52](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L52)
+- [proof L61](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L61)
+- [proposition L80](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L80)
+- [proof L89](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L89)
+- [theorem L105](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L105)
+- [proof L114](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L114)
+- [proposition L120](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L120)
+- [proof L124](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L124)
+- [solution L158](../../notes/linear-algebra/dual-spaces-and-adjoints/index.md#L158) — compact
 
 ## [tensor-products-and-multilinear-maps](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md) · chapter
 
@@ -288,12 +312,15 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L28](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L28)
 - [proof L35](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L35)
-- [proposition L51](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L51) — trace
-- [proposition L61](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L61) — trace
-- [theorem L72](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L72) — trace
-- [proposition L95](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L95)
-- [proof L99](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L99)
-- [solution L119](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L119) — compact
+- [proposition L51](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L51)
+- [proof L59](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L59)
+- [proposition L65](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L65)
+- [proof L74](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L74)
+- [theorem L80](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L80)
+- [proof L89](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L89)
+- [proposition L107](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L107)
+- [proof L111](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L111)
+- [solution L131](../../notes/linear-algebra/tensor-products-and-multilinear-maps/index.md#L131) — compact
 
 ## [exterior-algebra-and-orientation](../../notes/linear-algebra/exterior-algebra-and-orientation/index.md) · chapter
 
@@ -303,9 +330,11 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L36](../../notes/linear-algebra/exterior-algebra-and-orientation/index.md#L36)
 - [proof L46](../../notes/linear-algebra/exterior-algebra-and-orientation/index.md#L46)
-- [proposition L52](../../notes/linear-algebra/exterior-algebra-and-orientation/index.md#L52) — trace
-- [proposition L71](../../notes/linear-algebra/exterior-algebra-and-orientation/index.md#L71) — trace
-- [solution L115](../../notes/linear-algebra/exterior-algebra-and-orientation/index.md#L115) — compact
+- [proposition L52](../../notes/linear-algebra/exterior-algebra-and-orientation/index.md#L52)
+- [proof L59](../../notes/linear-algebra/exterior-algebra-and-orientation/index.md#L59)
+- [proposition L75](../../notes/linear-algebra/exterior-algebra-and-orientation/index.md#L75)
+- [proof L85](../../notes/linear-algebra/exterior-algebra-and-orientation/index.md#L85)
+- [solution L123](../../notes/linear-algebra/exterior-algebra-and-orientation/index.md#L123) — compact
 
 ## [exact-sequences-and-dimension-counts](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md) · chapter
 
@@ -317,6 +346,8 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L58](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md#L58)
 - [theorem L65](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md#L65)
 - [proof L76](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md#L76)
-- [proposition L82](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md#L82) — trace
-- [proposition L100](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md#L100) — trace
-- [solution L131](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md#L131) — compact
+- [proposition L82](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md#L82)
+- [proof L94](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md#L94)
+- [proposition L104](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md#L104)
+- [proof L115](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md#L115)
+- [solution L139](../../notes/linear-algebra/exact-sequences-and-dimension-counts/index.md#L139) — compact

@@ -74,21 +74,10 @@ minimizer. Let
 are linearly independent, then KKT multipliers exist.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Under LICQ, the
-feasible-direction cone is described to first order by
-\[
-\langle\nabla g_i(x^\star),v\rangle\le0
-\quad(i\in I(x^\star)),\qquad
-\langle\nabla h_j(x^\star),v\rangle=0.
-\]
-Local optimality rules out a vector satisfying these relations and
-\(\langle\nabla f(x^\star),v\rangle<0\). The separating alternative for
-linear inequalities, equivalently Farkas' lemma, therefore represents
-\(-\nabla f(x^\star)\) as a nonnegative combination of active inequality
-gradients plus a linear combination of equality gradients. Set inactive
-multipliers to zero. This gives stationarity, dual feasibility, and
-complementary slackness.
+\begin{proof}
+List the active inequalities and all equalities as the first coordinates of a map \(\Phi\) and complete their independent gradient rows to a basis using linear functions. The derivative is invertible at \(x^\star\), so \(\Phi\) supplies local coordinates by the inverse function theorem. Shrink the neighborhood until all inactive inequalities remain strict.
+
+In these coordinates each free coordinate varies both ways, so its objective derivative vanishes. Each active inequality coordinate may decrease from zero, so its derivative is nonpositive at a local minimum. Equality coordinates cannot move, so their derivatives are unrestricted. Applying the chain rule to \(f=(f\circ\Phi^{-1})\circ\Phi\) expresses its gradient as a linear combination of the coordinate gradients with precisely these coefficients. Negate the active and equality coefficients to obtain the multipliers, and assign zero to inactive constraints. Stationarity, feasibility, nonnegativity and complementary slackness follow.
 \end{proof}
 
 Constraint qualifications cannot simply be omitted. Minimizing \(x\)

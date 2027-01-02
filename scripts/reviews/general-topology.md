@@ -86,8 +86,9 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 - [proof L75](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L75) — compact
 - [proposition L87](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L87)
 - [proof L91](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L91)
-- [proposition L112](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L112) — trace
-- [solution L151](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L151) — compact
+- [proposition L112](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L112)
+- [proof L121](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L121)
+- [solution L155](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L155) — compact
 
 ## [product-topology](../../notes/general-topology/product-topology/index.md) · chapter
 
@@ -301,8 +302,9 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L63](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L63)
 - [theorem L71](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L71)
 - [proof L75](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L75)
-- [theorem L87](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L87) — trace
-- [solution L142](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L142) — compact
+- [theorem L87](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L87)
+- [proof L95](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L95)
+- [solution L146](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L146) — compact
 
 ## [compact-open-topology](../../notes/general-topology/compact-open-topology/index.md) · chapter
 
@@ -318,10 +320,11 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L59](../../notes/general-topology/compact-open-topology/index.md#L59)
 - [corollary L67](../../notes/general-topology/compact-open-topology/index.md#L67)
 - [proof L71](../../notes/general-topology/compact-open-topology/index.md#L71)
-- [theorem L83](../../notes/general-topology/compact-open-topology/index.md#L83) — trace
-- [proposition L106](../../notes/general-topology/compact-open-topology/index.md#L106)
-- [proof L114](../../notes/general-topology/compact-open-topology/index.md#L114)
-- [solution L138](../../notes/general-topology/compact-open-topology/index.md#L138) — compact
+- [theorem L83](../../notes/general-topology/compact-open-topology/index.md#L83)
+- [proof L97](../../notes/general-topology/compact-open-topology/index.md#L97)
+- [proposition L110](../../notes/general-topology/compact-open-topology/index.md#L110)
+- [proof L118](../../notes/general-topology/compact-open-topology/index.md#L118)
+- [solution L142](../../notes/general-topology/compact-open-topology/index.md#L142) — compact
 
 ## [baire-spaces](../../notes/general-topology/baire-spaces/index.md) · chapter
 
@@ -353,8 +356,9 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L63](../../notes/general-topology/stone-cech-compactification/index.md#L63)
 - [proposition L71](../../notes/general-topology/stone-cech-compactification/index.md#L71)
 - [proof L75](../../notes/general-topology/stone-cech-compactification/index.md#L75)
-- [theorem L87](../../notes/general-topology/stone-cech-compactification/index.md#L87) — trace
-- [solution L136](../../notes/general-topology/stone-cech-compactification/index.md#L136) — compact
+- [theorem L87](../../notes/general-topology/stone-cech-compactification/index.md#L87)
+- [proof L97](../../notes/general-topology/stone-cech-compactification/index.md#L97)
+- [solution L140](../../notes/general-topology/stone-cech-compactification/index.md#L140) — compact
 
 ## [uniform-spaces](../../notes/general-topology/uniform-spaces/index.md) · chapter
 

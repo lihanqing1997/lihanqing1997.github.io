@@ -73,15 +73,16 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
 - [lemma L27](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L27)
 - [proof L31](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L31)
-- [proposition L43](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L43) — trace
-- [proposition L47](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L47)
-- [proof L53](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L53)
-- [proof L76](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L76)
-- [proposition L88](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L88)
-- [proof L92](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L92)
-- [theorem L109](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L109)
-- [proof L113](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L113)
-- [solution L159](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L159) — compact
+- [proposition L43](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L43)
+- [proof L47](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L47)
+- [proposition L51](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L51)
+- [proof L57](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L57)
+- [proof L80](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L80)
+- [proposition L92](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L92)
+- [proof L96](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L96)
+- [theorem L113](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L113)
+- [proof L117](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L117)
+- [solution L163](../../notes/real-analysis/cauchy-completion-of-rationals/index.md#L163) — compact
 
 ## [completeness-principles](../../notes/real-analysis/completeness-principles/index.md) · chapter
 
@@ -297,12 +298,13 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 - [proof L50](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L50)
 - [theorem L84](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L84)
 - [proof L92](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L92)
-- [corollary L109](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L109) — trace
-- [theorem L120](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L120)
-- [proof L128](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L128)
-- [theorem L142](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L142)
-- [proof L149](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L149)
-- [solution L187](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L187) — compact
+- [corollary L109](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L109)
+- [proof L118](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L118)
+- [theorem L124](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L124)
+- [proof L132](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L132)
+- [theorem L146](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L146)
+- [proof L153](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L153)
+- [solution L191](../../notes/real-analysis/differentiability-and-taylor-expansion/index.md#L191) — compact
 
 ## [mean-value-theorems](../../notes/real-analysis/mean-value-theorems/index.md) · chapter
 
@@ -363,7 +365,7 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [theorem L42](../../notes/real-analysis/riemann-integration/index.md#L42)
 - [proof L46](../../notes/real-analysis/riemann-integration/index.md#L46)
 - [theorem L60](../../notes/real-analysis/riemann-integration/index.md#L60)
-- [proof L67](../../notes/real-analysis/riemann-integration/index.md#L67) — outline
+- [proof L67](../../notes/real-analysis/riemann-integration/index.md#L67)
 - [theorem L75](../../notes/real-analysis/riemann-integration/index.md#L75)
 - [proof L79](../../notes/real-analysis/riemann-integration/index.md#L79)
 - [theorem L87](../../notes/real-analysis/riemann-integration/index.md#L87)
@@ -403,7 +405,7 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [theorem L71](../../notes/real-analysis/absolute-continuity-and-bounded-variation/index.md#L71)
 - [proof L75](../../notes/real-analysis/absolute-continuity-and-bounded-variation/index.md#L75)
 - [theorem L111](../../notes/real-analysis/absolute-continuity-and-bounded-variation/index.md#L111)
-- [proof L119](../../notes/real-analysis/absolute-continuity-and-bounded-variation/index.md#L119) — outline
+- [proof L119](../../notes/real-analysis/absolute-continuity-and-bounded-variation/index.md#L119)
 - [solution L139](../../notes/real-analysis/absolute-continuity-and-bounded-variation/index.md#L139) — compact
 
 ## [fundamental-theorem-of-calculus-and-change-of-variables](../../notes/real-analysis/fundamental-theorem-of-calculus-and-change-of-variables/index.md) · chapter
@@ -440,10 +442,11 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L63](../../notes/real-analysis/power-series-on-the-real-line/index.md#L63)
 - [proposition L80](../../notes/real-analysis/power-series-on-the-real-line/index.md#L80)
 - [proof L88](../../notes/real-analysis/power-series-on-the-real-line/index.md#L88) — exchange (“interchanging”)
-- [corollary L96](../../notes/real-analysis/power-series-on-the-real-line/index.md#L96) — trace
-- [theorem L104](../../notes/real-analysis/power-series-on-the-real-line/index.md#L104)
-- [proof L108](../../notes/real-analysis/power-series-on-the-real-line/index.md#L108)
-- [solution L149](../../notes/real-analysis/power-series-on-the-real-line/index.md#L149) — compact
+- [corollary L96](../../notes/real-analysis/power-series-on-the-real-line/index.md#L96)
+- [proof L104](../../notes/real-analysis/power-series-on-the-real-line/index.md#L104)
+- [theorem L108](../../notes/real-analysis/power-series-on-the-real-line/index.md#L108)
+- [proof L112](../../notes/real-analysis/power-series-on-the-real-line/index.md#L112)
+- [solution L153](../../notes/real-analysis/power-series-on-the-real-line/index.md#L153) — compact
 
 ## [multivariable-differentiation](../../notes/real-analysis/multivariable-differentiation/index.md) · chapter
 
@@ -479,12 +482,13 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L31](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L31)
 - [theorem L54](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L54)
 - [proof L58](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L58)
-- [corollary L83](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L83) — trace
-- [theorem L96](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L96)
-- [proof L100](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L100)
-- [corollary L124](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L124)
-- [proof L131](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L131) — compact
-- [solution L173](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L173) — compact
+- [corollary L83](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L83)
+- [proof L92](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L92)
+- [theorem L100](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L100)
+- [proof L104](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L104)
+- [corollary L128](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L128)
+- [proof L135](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L135) — compact
+- [solution L177](../../notes/real-analysis/inverse-and-implicit-function-theorems/index.md#L177) — compact
 
 ## [sigma-algebras-and-measures](../../notes/real-analysis/sigma-algebras-and-measures/index.md) · chapter
 
@@ -672,12 +676,13 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
 - [theorem L35](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L35)
 - [proof L39](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L39) — shortcut (“clearly”)
-- [corollary L65](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L65) — trace
-- [proposition L77](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L77)
-- [proof L81](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L81)
-- [corollary L117](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L117)
-- [proof L121](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L121) — compact
-- [solution L141](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L141) — compact
+- [corollary L65](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L65)
+- [proof L73](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L73)
+- [proposition L81](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L81)
+- [proof L85](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L85)
+- [corollary L121](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L121)
+- [proof L125](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L125) — compact
+- [solution L145](../../notes/real-analysis/lebesgue-decomposition-and-singularity/index.md#L145) — compact
 
 ## [distribution-functions-and-lebesgue-stieltjes-measures](../../notes/real-analysis/distribution-functions-and-lebesgue-stieltjes-measures/index.md) · chapter
 
@@ -722,14 +727,14 @@ Editorial checks — none triggered
 Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
 - [lemma L38](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L38)
-- [proof L45](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L45) — outline
+- [proof L45](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L45)
 - [theorem L53](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L53)
-- [proof L67](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L67) — outline
-- [theorem L83](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L83)
-- [proof L87](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L87)
-- [theorem L95](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L95)
-- [proof L108](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L108)
-- [solution L134](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L134) — compact
+- [proof L67](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L67)
+- [theorem L75](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L75)
+- [proof L79](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L79)
+- [theorem L87](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L87)
+- [proof L100](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L100)
+- [solution L126](../../notes/real-analysis/differentiation-of-measures-and-density-theorems/index.md#L126) — compact
 
 ## [modes-of-convergence](../../notes/real-analysis/modes-of-convergence/index.md) · chapter
 
@@ -798,13 +803,14 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [theorem L47](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L47)
 - [proof L51](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L51)
 - [theorem L59](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L59)
-- [proof L70](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L70) — outline
-- [theorem L82](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L82)
-- [proof L94](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L94) — exchange (“monotone convergence”)
-- [proposition L106](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L106)
-- [proof L110](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L110)
-- [corollary L114](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L114) — trace
-- [solution L141](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L141) — compact
+- [proof L70](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L70) — shortcut (“omitted”), exchange (“Tonelli”)
+- [theorem L74](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L74)
+- [proof L86](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L86) — exchange (“monotone convergence”)
+- [proposition L98](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L98)
+- [proof L102](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L102)
+- [corollary L106](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L106)
+- [proof L117](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L117)
+- [solution L137](../../notes/real-analysis/inequalities-in-lp-spaces/index.md#L137) — compact
 
 ## [lp-duality-and-weak-convergence](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md) · chapter
 
@@ -816,17 +822,18 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L27](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L27) — shortcut (“immediate”)
 - [theorem L39](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L39)
 - [proof L43](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L43) — exchange (“monotone convergence”)
-- [theorem L67](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L67) — trace
-- [proposition L83](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L83)
-- [proof L87](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L87) — compact
-- [proposition L91](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L91)
-- [proof L95](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L95)
-- [theorem L114](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L114)
-- [proof L118](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L118)
-- [proposition L126](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L126)
-- [proof L130](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L130)
-- [corollary L134](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L134)
-- [proof L138](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L138) — outline
+- [theorem L67](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L67)
+- [proof L75](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L75)
+- [proposition L87](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L87)
+- [proof L91](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L91) — compact
+- [proposition L95](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L95)
+- [proof L99](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L99)
+- [theorem L118](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L118)
+- [proof L122](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L122)
+- [proposition L130](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L130)
+- [proof L134](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L134)
+- [corollary L138](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L138)
+- [proof L142](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L142)
 - [solution L162](../../notes/real-analysis/lp-duality-and-weak-convergence/index.md#L162) — compact
 
 ## [egorov-lusin-and-approximation-theorems](../../notes/real-analysis/egorov-lusin-and-approximation-theorems/index.md) · chapter
@@ -900,8 +907,8 @@ Main sections 7 · Labeled worked examples 1 · Exercises 1.
 - [theorem L105](../../notes/real-analysis/fourier-series-and-orthogonality/index.md#L105)
 - [proof L114](../../notes/real-analysis/fourier-series-and-orthogonality/index.md#L114) — shortcut (“trivial”), exchange (“passage to the limit”)
 - [theorem L124](../../notes/real-analysis/fourier-series-and-orthogonality/index.md#L124)
-- [proof L132](../../notes/real-analysis/fourier-series-and-orthogonality/index.md#L132) — outline
-- [solution L165](../../notes/real-analysis/fourier-series-and-orthogonality/index.md#L165) — compact
+- [proof L132](../../notes/real-analysis/fourier-series-and-orthogonality/index.md#L132)
+- [solution L160](../../notes/real-analysis/fourier-series-and-orthogonality/index.md#L160) — compact
 
 ## [fourier-transform-on-euclidean-space](../../notes/real-analysis/fourier-transform-on-euclidean-space/index.md) · chapter
 
@@ -921,8 +928,9 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [proof L115](../../notes/real-analysis/fourier-transform-on-euclidean-space/index.md#L115) — exchange (“Fubini”)
 - [proposition L133](../../notes/real-analysis/fourier-transform-on-euclidean-space/index.md#L133)
 - [proof L137](../../notes/real-analysis/fourier-transform-on-euclidean-space/index.md#L137) — exchange (“differentiating under”)
-- [corollary L141](../../notes/real-analysis/fourier-transform-on-euclidean-space/index.md#L141) — trace
-- [solution L177](../../notes/real-analysis/fourier-transform-on-euclidean-space/index.md#L177) — compact
+- [corollary L141](../../notes/real-analysis/fourier-transform-on-euclidean-space/index.md#L141)
+- [proof L151](../../notes/real-analysis/fourier-transform-on-euclidean-space/index.md#L151) — exchange (“differentiation under”)
+- [solution L181](../../notes/real-analysis/fourier-transform-on-euclidean-space/index.md#L181) — compact
 
 ## [weak-convergence-of-measures](../../notes/real-analysis/weak-convergence-of-measures/index.md) · chapter
 
@@ -933,7 +941,7 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [theorem L39](../../notes/real-analysis/weak-convergence-of-measures/index.md#L39)
 - [proof L53](../../notes/real-analysis/weak-convergence-of-measures/index.md#L53)
 - [theorem L80](../../notes/real-analysis/weak-convergence-of-measures/index.md#L80)
-- [proof L90](../../notes/real-analysis/weak-convergence-of-measures/index.md#L90) — outline, shortcut (“immediate”)
+- [proof L90](../../notes/real-analysis/weak-convergence-of-measures/index.md#L90)
 - [theorem L98](../../notes/real-analysis/weak-convergence-of-measures/index.md#L98)
 - [proof L106](../../notes/real-analysis/weak-convergence-of-measures/index.md#L106)
 - [theorem L125](../../notes/real-analysis/weak-convergence-of-measures/index.md#L125)
@@ -952,10 +960,10 @@ Main sections 6 · Labeled worked examples 1 · Exercises 1.
 - [theorem L39](../../notes/real-analysis/tightness-and-prokhorov-theorem/index.md#L39)
 - [proof L43](../../notes/real-analysis/tightness-and-prokhorov-theorem/index.md#L43)
 - [theorem L57](../../notes/real-analysis/tightness-and-prokhorov-theorem/index.md#L57)
-- [proof L61](../../notes/real-analysis/tightness-and-prokhorov-theorem/index.md#L61) — outline
-- [proposition L96](../../notes/real-analysis/tightness-and-prokhorov-theorem/index.md#L96)
-- [proof L100](../../notes/real-analysis/tightness-and-prokhorov-theorem/index.md#L100)
-- [solution L128](../../notes/real-analysis/tightness-and-prokhorov-theorem/index.md#L128) — compact
+- [proof L61](../../notes/real-analysis/tightness-and-prokhorov-theorem/index.md#L61) — shortcut (“omitted”)
+- [proposition L84](../../notes/real-analysis/tightness-and-prokhorov-theorem/index.md#L84)
+- [proof L88](../../notes/real-analysis/tightness-and-prokhorov-theorem/index.md#L88)
+- [solution L116](../../notes/real-analysis/tightness-and-prokhorov-theorem/index.md#L116) — compact
 
 ## [parameter-dependent-integrals](../../notes/real-analysis/parameter-dependent-integrals/index.md) · chapter
 
