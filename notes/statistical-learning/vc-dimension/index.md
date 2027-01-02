@@ -91,9 +91,12 @@ The following VC dimensions hold:
 \]
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-Thresholds can realize both labels on one point but cannot realize \(1,0\) on two ordered points. Intervals shatter two points but not the alternating labeling on three. For rectangles, take two extreme points on each coordinate axis for the lower bound; every rectangle is determined by \(2p\) coordinate thresholds, and an extremal-coordinate argument gives the upper bound. Balls lift to halfspaces through
-\(\|x-c\|^2\le r^2\iff \|x\|^2-2c^\top x+\|c\|^2-r^2\le0\); affine independence gives the matching lower bound.
+\begin{proof}
+Thresholds realize both labels at one point but cannot select just the larger of two points. Intervals select any subset of two distinct points, while an interval containing both extremes of three must contain the middle one.
+
+For boxes use the \(2p\) signed coordinate vectors. Start with \([-1,1]^p\) and move the face corresponding to each excluded point halfway toward zero. For the upper bound choose one point attaining each coordinate minimum and maximum. A box containing these at most \(2p\) witnesses contains all the points, so any extra point cannot be independently excluded.
+
+For balls take the \(p+1\) vertices of a regular simplex on the unit sphere. Affine independence allows an affine function \(w^\top x+b\) taking arbitrary prescribed signs there. On the unit sphere \(w^\top x+b\ge0\) is the ball inequality \(\|x-w/2\|^2\le1+\|w\|^2/4+b\) when at least one vertex is selected. A distant small ball realizes the empty set. Conversely any \(p+2\) points admit nonzero coefficients \(a_i\) with \(\sum a_i=0\) and \(\sum a_ix_i=0\). For every ball the weighted sum of scores \(r^2-\|x_i-c\|^2\) is the fixed number \(-\sum a_i\|x_i\|^2\). Selecting the positive coefficients and excluding the negative ones forces this sum positive. Reversing the labels forces it negative. Both cannot occur.
 \end{proof}
 
 ### A complete Sauer-Shelah induction
@@ -122,10 +125,10 @@ P\!\left(\sup_{C\in\mathcal C}|P_nC-PC|>\varepsilon\right)
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Introduce an independent ghost sample \(P_n'\). A binomial concentration argument shows that if
-\(|P_nC-PC|>\varepsilon\), then with conditional probability at least \(1/2\),
-\(|P_nC-P_n'C|>\varepsilon/2\). Thus the target probability is at most twice the symmetrized probability. Conditional on the pooled \(2n\) observations, \(\mathcal C\) induces at most \(\Pi_{\mathcal C}(2n)\) binary vectors. Randomly swapping each observation pair converts the difference into a Rademacher sum. Hoeffding's inequality and a union bound over the induced vectors produce the display.
+\begin{proof}
+Assume measurable suprema and witnesses, as for a countable class. On failure select a violating set using only the original sample. Its independent ghost frequency has conditional variance at most \(1/(4n)\), hence lies within \(\varepsilon/2\) of its mean with probability at least \(1-1/(n\varepsilon^2)\ge1/2\). The original probability is therefore at most twice the probability of a two-sample discrepancy exceeding \(\varepsilon/2\).
+
+Independently swap each original and ghost observation with probability \(1/2\). Exchangeability preserves their joint law. Given the pooled observations, each fixed trace now has discrepancy \(n^{-1}\sum_i\epsilon_i a_i\) with fixed \(|a_i|\le1\) and independent random signs. Hoeffding gives two-sided probability at most \(2e^{-n\varepsilon^2/8}\). There are at most \(\Pi_{\mathcal C}(2n)\) traces. Summing and multiplying by two gives even the smaller bound \(4\Pi_{\mathcal C}(2n)e^{-n\varepsilon^2/8}\).
 \end{proof}
 
 \begin{corollary}\label{corollary-symmetrized-vc-deviation-bound}
@@ -153,14 +156,18 @@ If the VC dimension is \(d\), a sufficient realizable sample size is
 \[
 n\gtrsim\frac{d\log(1/\varepsilon)+\log(1/\delta)}{\varepsilon},
 \]
-while the agnostic rate is of order
+while a sufficient agnostic sample size is
 \[
 n\gtrsim\frac{d+\log(1/\delta)}{\varepsilon^2}.
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Finite VC dimension and the growth bound give uniform convergence, which implies agnostic ERM learning; in the realizable case a one-sided argument controls the probability that a zero-training-error classifier has true error above \(\varepsilon\), improving the dependence on \(\varepsilon\). Conversely, if \(\mathcal C\) shatters arbitrarily large finite sets, place a distribution on a shattered set and reveal only part of its random labeling in the sample. Labels of unseen points remain independent fair bits, forcing every learner to incur nonvanishing error with positive probability.
+\begin{proof}
+Assume iid observations, measurable selections and suprema, and \(0<\varepsilon,\delta<1/2\). For a realizable sample an ERM has no errors. If such a classifier has true error \(q>\varepsilon\), the independent ghost sample contains at least \(n\varepsilon/2\) errors with probability at least \(1-4/(nq)\ge1/2\) for \(n\varepsilon\ge8\), by Chebyshev. Randomly split the pooled sample in half. For each error trace with \(k\ge n\varepsilon/2\) errors the probability all land in the ghost half is at most \(2^{-k}\) by sampling without replacement. The trace count is bounded by the growth function since the labels are fixed. Thus failure has probability at most \(2(2en/d)^d2^{-n\varepsilon/2}\) by Sauer's lemma for \(1\le d\le n\). To see the sample size, use \(\log u\le cu+\log(1/c)\) with \(u=n\varepsilon/d\), \(c=(\log2)/4\), leaving exponential decay in \(n\varepsilon\) after paying \(d\log(2e/(c\varepsilon))\). Dimension zero means all rules agree.
+
+An ERM is itself a learner. Conversely, if \(2n\) points are shattered, give them equal mass and independent fair target labels. Even with randomization a learner errs with probability one half on each unseen point, and at least half the mass is unseen. Expected error at least \(1/4\) contradicts a PAC guarantee with \(\varepsilon+\delta<1/4\) after averaging over targets.
+
+For the agnostic upper bound take any empirical \(L^2\) packing of binary error vectors of size \(M\ge2\) at separation \(u\in(0,1]\). Each pair disagrees with frequency at least \(u^2\). Drawing \(k=\lceil3\log M/u^2\rceil\) indices with replacement separates every pair with positive probability by the union bound. If \(k<d\), \(\log M\le d\). Otherwise Sauer gives \(v=\log M/d\le\log(5ev/u^2)\), hence \(v\le2\log(5e/u^2)\) using \(\log v\le v/2\). A maximal packing covers. The chaining inequality in Chapter 8 now bounds expected sign complexity by \(C\sqrt{d/n}\) since \(\int_0^1\sqrt{\log(5e/u^2)}\,\mathrm du<\infty\). Symmetrize each one-sided deviation and apply bounded differences with sensitivities \(1/n\). With probability \(1-\delta\) their sum is at most \(C'\sqrt{(d+\log(2/\delta))/n}\). Empirical optimality bounds excess risk by that sum.
 \end{proof}
 
 ### Pseudo-dimension and real-valued classes

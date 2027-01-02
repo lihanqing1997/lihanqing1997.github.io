@@ -206,15 +206,20 @@ Suppose a nondecreasing function \(\psi\) satisfies
 and \(r\mapsto\psi(r)/\sqrt r\) is nonincreasing. If \(r_*\) solves
 \(\psi(r_*)\le r_*/8\), then, under boundedness and the Bernstein condition, an ERM satisfies with high probability
 \[
-P g_{\widehat f}\lesssim r_*+\frac{\log(1/\delta)}{n}
+P g_{\widehat f}\lesssim r_*+\frac{\log(2/\delta)}{n}
 \]
 with constants depending on the envelope and \(B\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Partition the class into shells
-\(2^jr_*<Pg_f\le2^{j+1}r_*\). Symmetrization and concentration control the empirical process on each shell by a fixed fraction of \(Pg_f\); the scaling property of \(\psi\) propagates the fixed-point inequality from \(r_*\) to every shell. A union bound then gives
-\((P_n-P)g_f>-\tfrac12Pg_f\) for all \(f\) outside the innermost shell. Such an \(f\) cannot minimize empirical risk because \(P_ng_{f^*}=0\). Hence the ERM lies in the inner shell.
+\begin{proof}
+Assume a countable class or a countable reduction preserving all the suprema and let \(|g|\le M\), \(Pg^2\le B Pg\). On \(Pg\le u\) apply [Bousquet's inequality](/notes/empirical-processes/concentration-inequalities/#theorem-talagrandbousquet-concentration) to the centered functions \(Pg-g\). Their bound is \(2M\), their variance is at most \(Bu\), and the expected supremum of their averages is at most \(\psi(u)\). Thus, except on an event of probability \(e^{-t}\),
+\[
+\sup_{Pg\le u}(P-P_n)g\le\psi(u)+
+\sqrt{2(Bu+4M\psi(u))t/n}+2Mt/(3n).
+\]
+For \(u\ge r_*>0\) sub-root scaling gives \(\psi(u)\le\sqrt{ur_*}/8\le u/8\). Choosing \(t=nu/[256(1+B+M)]\) makes the right side strictly less than \(u/2\). Hence a function with \(u/2<Pg\le u\) has \(P_ng>0\), whereas the population minimizer has empirical excess zero.
+
+Set \(a=\max\{r_*,256(1+B+M)\log(2/\delta)/n\}\) and take \(u=2^{j+1}a\), \(j\ge0\). Since \(2^{j+1}\ge j+1\), the exceptional probabilities sum to at most \(\sum_{j\ge0}(\delta/2)^{j+1}\le\delta\). On their complement an empirical minimizer lies within \(Pg\le a\).
 \end{proof}
 
 ### When ERM is inconsistent

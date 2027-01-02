@@ -60,13 +60,16 @@ Matching with replacement can reuse a close control and reduce bias, but creates
 ### The dimensionality of matching bias
 
 \begin{proposition}\label{proposition-the-dimensionality-of-matching-bias}
-Suppose \(X\in[0,1]^d\) has a density bounded away from zero and infinity. The distance from a point to its nearest neighbor among \(m\) independent controls is typically of order \(m^{-1/d}\). If \(m_0(x)=\mathbb E(Y(0)\mid X=x)\) is Lipschitz, nearest-neighbor matching bias is therefore of order \(m^{-1/d}\).
+Suppose the control covariate distribution on \([0,1]^d\) has a density bounded above and bounded away from zero throughout the cube. Fix an independent query point there. The distance from a point to its nearest neighbor among \(m\) independent controls is typically of order \(m^{-1/d}\). If \(m_0(x)=\mathbb E(Y(0)\mid X=x)\) is Lipschitz, the expected absolute discrepancy in this regression is \(O(m^{-1/d})\). Under conditional exchangeability and consistency this also bounds the magnitude of the corresponding matching bias.
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-A ball of radius \(r\) has probability of order \(r^d\). The probability that none of \(m\) controls lies in it is approximately
-\((1-cr^d)^m\approx e^{-cmr^d}\), which changes scale at
-\(r\asymp m^{-1/d}\). Lipschitz continuity converts covariate distance to outcome-regression difference.
+\begin{proof}
+Fix \(x\) and write \(q_r\) for the control probability of its radius-\(r\) ball and \(D_m\) for the nearest distance. For \(0<r\le1/2\) at least one orthant of the ball lies inside the cube by choosing each coordinate direction toward the longer side. The density bounds thus give \(cr^d\le q_r\le Cr^d\) uniformly, even at corners. Independence gives
+\[
+P(D_m>r\mid x)=(1-q_r)^m\le e^{-cmr^d},
+\quad P(D_m\le r\mid x)\le Cmr^d.
+\]
+At \(r=a m^{-1/d}\) a small constant \(a\) makes the second probability at most a half. Integrating the first tail up to \(1/2\) with substitution \(u=m^{1/d}r\) gives an upper bound \(m^{-1/d}\int_0^\infty e^{-cu^d}\,\mathrm du\). The remaining tail contributes at most \(\sqrt d\,e^{-cm/2^d}\) by bounded diameter. These estimates bound the mean distance above and below at the stated scale. A Lipschitz constant \(L\) bounds the absolute regression difference by \(LD_m\). This is only an upper bound on bias, since a constant regression has no bias at all.
 \end{proof}
 
 This curse of dimensionality motivates matching on a scalar balancing score or low-dimensional prognostic representation. Such compression reduces geometric bias only if its balancing assumptions are credible.

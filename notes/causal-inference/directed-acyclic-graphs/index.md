@@ -48,8 +48,8 @@ The factorization implies the local Markov property:
 every node is conditionally independent of its nondescendants other than parents, given its parents.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Marginalize descendants in reverse topological order; their conditional kernels integrate to one. In the resulting joint density of a node, its parents, and nondescendants, the only factor involving the node is its own conditional density given parents. The conditional law of the node therefore does not depend on the remaining nondescendants.
+\begin{proof}
+Fix a vertex \(v\). Its nondescendants together with \(v\) form an ancestral set. Integrate out all descendants in reverse topological order. At each step the current vertex has no remaining child, so only its own conditional kernel involves it and that kernel integrates to one. In the remaining product the only factor containing \(v\) is its own conditional law given the parents. Conditioning on the nondescendants cancels the other factors wherever the marginal density is positive. The conditional law therefore depends on the nondescendants only through the parents, exactly the local Markov property.
 \end{proof}
 
 ### Structural causal models
@@ -124,8 +124,10 @@ Two DAGs entail the same set of
 d-separation relations if and only if they have the same undirected skeleton and the same unshielded colliders.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Different skeletons produce a conditional independence involving a missing adjacency. Different unshielded colliders reverse whether a length-two path is open without conditioning. Conversely, once skeleton and unshielded colliders agree, edge orientations differ only through covered-edge reversals, each of which preserves the set of active paths.
+\begin{proof}[Necessity and an external equivalence criterion.]
+For necessity, adjacent vertices admit no separating set disjoint from the endpoints, because their edge stays active. For two nonadjacent vertices, take the parents of a vertex for which the other is a nondescendant. Every path entering through a parent is blocked there. A path starting outward must meet a collider before reaching a nondescendant, and that collider is a descendant of the starting vertex, so neither it nor its descendants can be in the parent set. Thus the separations determine the skeleton. In an unshielded triple each separating set for the endpoints must contain the middle vertex if it is a noncollider and must exclude it if it is a collider. This recovers the unshielded colliders.
+
+For sufficiency use the graph-theoretic equivalence criterion of Verma and Pearl, as stated in [Chickering (1995), Theorem 1](https://maxchickering.com/publications/uai95.pdf). This external direction applies to finite directed acyclic graphs on the same labeled vertex set. Equality of skeletons supplies the same adjacencies and equality of unshielded colliders supplies exactly the same v-structures. Its conclusion is equality of the conditional independence models. No faithfulness assumption about a sampled distribution is needed for this comparison of graphs.
 \end{proof}
 
 Observational conditional independences therefore identify at best a Markov-equivalence class without extra assumptions, interventions, temporal order, or functional restrictions.

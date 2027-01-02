@@ -66,8 +66,10 @@ p(y\mid\operatorname{do}(x),z,w).
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Removing outgoing arrows from \(Z\) neutralizes its downstream causal influence while testing whether the mechanism assigning \(Z\) carries additional information about \(Y\). The d-separation condition makes the conditional law of \(Y\) invariant to whether the value \(z\) was observed or externally set, after \(X,W\) are fixed.
+\begin{proof}
+Work with disjoint variable sets in a causal DAG with the truncated-factorization intervention semantics and well-defined conditional laws. In the experiment fixing \(X=x\), split each \(Z\) node into its natural value and a supplied value sent to its children. To study a fixed setting \(z\), send that constant to each child and keep the natural draw for the conditioning comparison. For multiple \(Z\) nodes, route arrows between them through the supplied parent values as well. The natural draws no longer have outgoing arrows. Their joint conditional law with the other variables therefore factorizes according to the graph in the hypothesis. The global Markov property makes the law of \(Y\) at fixed \(w\) unchanged by conditioning on these natural draws being \(z\).
+
+After marginalizing the natural draws the law is the intervention on both \(X\) and \(Z\). When these draws are conditioned to equal \(z\), each child sees exactly the input that it would have received in the ordinary experiment fixing \(X\) and observing \(Z=z\). The likelihood factors, including those for the natural draws, agree on this slice, hence the normalized conditional laws agree. For density versions use the factorization at common support points. These are the two sides of Rule 2.
 \end{proof}
 
 ### Rule 3: insertion and deletion of actions
@@ -86,8 +88,8 @@ p(y\mid\operatorname{do}(x),w).
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The modified graph removes incoming arrows to those \(Z\)-nodes that are not ancestors of the conditioning variables after intervention on \(X\). The stated separation means their intervention cannot change the conditional distribution of \(Y\) given \(X,W\). Nodes ancestral to \(W\) are excluded from deletion because intervening on them can alter selection into \(W=w\).
+\begin{proof}[Application of the intervention deletion theorem.]
+Use the intervention deletion theorem in Pearl, *Causality*, 2nd ed., Theorem 3.4.1, Rule 3. Its graphical soundness for multiple simultaneous interventions is the imported part. Apply it within a causal DAG with disjoint sets and positive conditioning probabilities or defined conditional densities. First delete incoming arrows to \(X\) since that intervention is held fixed on both sides. In this graph split \(Z\) according to whether a directed path reaches a node of \(W\). The nonancestors are precisely \(Z(W)\) and only their incoming edges are removed in the test graph. The stated separation is thus the theorem's deletion condition. It permits dropping the action on \(Z\) with \(w\) held fixed. If \(W\) is empty all of \(Z\) is eligible for edge removal. With a descendant in \(W\), deleting all incoming edges indiscriminately could instead erase a path induced by conditioning.
 \end{proof}
 
 ### Back-door adjustment from the rules
@@ -123,14 +125,14 @@ p(y\mid\operatorname{do}(x))
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-First,
-\(p(m\mid\operatorname{do}(x))=p(m\mid x)\) by Rule 2 because there is no unblocked back-door path from \(X\) to \(M\). Second, all directed \(X\to Y\) paths pass through \(M\), so after intervening on \(M\), Rule 3 removes the action on \(X\). Finally, back-door paths from \(M\) to \(Y\) are blocked by \(X\), so
+\begin{proof}
+Factor the interventional law over the mediator:
 \[
-p(y\mid\operatorname{do}(m))
-=\sum_{x'}p(y\mid m,x')p(x').
+p_x(y)=\sum_m p_x(y\mid m)p_x(m).
 \]
-Sum over the interventional mediator distribution.
+No open back-door path from \(X\) to \(M\) implies \(p_x(m)=p(m\mid x)\) by Rule 2. For the first factor, fixing \(X\) cuts its incoming arrows. The front-door condition that \(X\) blocks all mediator–outcome back-door paths therefore permits exchanging the observation of \(M\) for an action by Rule 2, giving \(p_{x,m}(y)\). All directed paths from \(X\) to \(Y\) go through \(M\). Once \(M\) is fixed, removing incoming arrows to \(X\) leaves no active path from \(X\) to \(Y\) without conditioning, so Rule 3 gives \(p_{x,m}(y)=p_m(y)\).
+
+Expand \(p_m(y)=\sum_{x'}p_m(y\mid x')p_m(x')\). A mediator downstream of \(X\) cannot affect \(X\) by intervention, giving \(p_m(x')=p(x')\). Adjustment for \(X\) blocks the back-door paths from \(M\) to \(Y\), so Rule 2 gives \(p_m(y\mid x')=p(y\mid m,x')\). Substitute both identities in the first sum. These conditionals require observational support for the combinations being averaged.
 \end{proof}
 
 ### Identification and the ID algorithm
@@ -148,8 +150,8 @@ A hedge for
 For causal effects in semi-Markovian graphical models, if a query is identifiable from the observational distribution, then it can be derived by do-calculus together with ordinary probability manipulations.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The ID algorithm is complete: failure occurs exactly when it finds a hedge, which constructs observationally equivalent models disagreeing on the query. Every successful recursive ID step can be represented as an application of a do-calculus rule and marginalization or conditioning. Therefore every identifiable query has a do-calculus derivation.
+\begin{proof}[Application of the completeness theorem.]
+This uses the completeness result of Shpitser and Pearl, [Identification of Joint Interventional Distributions](https://aaai.org/Papers/AAAI/2006/AAAI06-191.pdf), Theorem 7. The external ingredient is that the recursive ID construction either succeeds by transformations expressible in the rules or supplies a hedge witnessing nonidentification. Here the input law is observational, the graph is semi-Markovian and the target is an unconditional interventional distribution \(P_x(y)\) for disjoint observed sets. Under identifiability the second outcome is impossible, since its two models have the same observational law and different targets. The successful derivation therefore exists. Conditional, selection and transport queries require their own reductions.
 \end{proof}
 
 ### Conditional effects and selection bias

@@ -170,40 +170,35 @@ When \(\mathcal H=\{\pm h_1,\ldots,\pm h_M\}\), an additive model is
 ### Maximum margin as an implicit limit
 
 \begin{theorem}\label{theorem-maximum-margin-as-an-implicit-limit}
-On separable data, minimizing exponential loss over the linear span of weak learners drives coefficient norm to infinity, but under suitable nondegeneracy the normalized direction converges toward the solution of
+For a finite dictionary and separable data, let \(\beta_c\) minimize the sum of exponential losses subject to \(\|\beta\|_1\le c\). As \(c\to\infty\), \(\|\beta_c\|_1\to\infty\) and each limiting normalized direction solves
 \[
-\max_{\|\beta\|_1\le1}\min_i
-y_i\sum_j\beta_jh_j(x_i).
+\max_{\|\beta\|_1\le1}\min_i y_i\sum_j\beta_jh_j(x_i).
 \]
+Uniqueness gives convergence.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Along a ray \(c\beta\), exponential loss is dominated as \(c\to\infty\) by the smallest margin:
+\begin{proof}
+Write \(m(u)=\min_i y_iF_u(x_i)\), \(\rho=\max_{\|u\|_1\le1}m(u)>0\) by separability and compactness. For \(u_c=\beta_c/c\), compare to a maximizing direction \(v\). The sum of exponentials lies between its largest term and \(n\) times that term, so
 \[
-\log\sum_i e^{-c y_iF_\beta(x_i)}
-=-c\min_i y_iF_\beta(x_i)+O(1).
+e^{-cm(u_c)}\le L(\beta_c)\le L(cv)\le ne^{-c\rho}.
 \]
-Thus directions with larger minimum normalized margin eventually have exponentially smaller loss. Coordinate-descent dynamics must be controlled to turn this variational observation into convergence, but the limiting optimization problem follows from the log-sum-exp asymptotics.
+Hence \(\rho-(\log n)/c\le m(u_c)\le\rho\). Every limit point maximizes the margin. Since \(m(u_c)\le\rho\|u_c\|_1\), the norm tends to one. With a unique maximizer compactness implies convergence and normalizing by \(\|\beta_c\|_1\) gives the same limit. This argument concerns constrained minimizers. Individual boosting updates need a separate convergence argument.
 \end{proof}
 
 ### Margin-distribution generalization
 
 \begin{theorem}\label{theorem-margin-distribution-generalization}
-Suppose
-\(h(x)\in[-1,1]\) for \(h\in\mathcal H\), and let
-\(F\) lie in the \(\ell^1\)-convex hull of \(\mathcal H\).
-With high probability, for every \(\theta>0\),
+For binary weak learners of VC dimension \(1\le d\le n\) and \(Y\in\{-1,1\}\), with probability at least \(1-\delta\) every finite combination \(F\) of coefficient norm \(\|\beta\|_1\le1\) satisfies simultaneously for \(0<\theta\le1\)
 \[
-P(YF(X)\le0)
-\lesssim P_n(YF(X)\le\theta)
-+\frac1\theta
-\sqrt{\frac{d\log^2(n/d)+\log(1/\delta)}{n}},
+P(YF(X)\le0)\le P_n(YF(X)\le\theta)
++\frac C\theta\sqrt{\frac{d\log(en/d)+\log(2/\delta)}n}.
 \]
-when \(\mathcal H\) has VC dimension \(d\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Approximate a convex combination by an average of finitely many independently sampled base classifiers. Hoeffding controls the approximation of margins, while Sauer-Shelah controls the number of label patterns of each sampled base learner. Apply a union bound to the resulting finite approximating class and optimize the number of sampled learners.
+\begin{proof}
+For a fixed threshold \(a\), use the ramp equal to one at nonpositive margin, zero at margin at least \(a\), and linear between. It dominates classification error, is \(1/a\)-Lipschitz and its empirical mean is at most the frequency of margins at most \(a\). Symmetrization, contraction after subtracting the value at zero, and bounded differences give an upper error term \(4\mathfrak R_n(\mathcal H_\pm)/a+\sqrt{\log(1/\eta)/(2n)}\) with failure probability \(\eta\). Here \(\mathcal H_\pm\) includes both signs and zero, because a linear functional over the coefficient ball takes its supremum at a signed vertex or zero. Multiplication by the fixed labels preserves the sign law. On \(n\) points Sauer bounds the trace count by \(1+2(en/d)^d\), so Massart bounds the complexity by \(\sqrt{2\log(1+2(en/d)^d)/n}\).
+
+Use \(a=2^{-k}\) for \(k\ge0\) and \(\eta=\delta 2^{-k-1}\). Summing failure probabilities costs \(\delta\). For any \(0<\theta\le1\) take \(\theta/2<a\le\theta\). Increasing the empirical threshold can only increase its frequency, and \(\sqrt{k+1}\le 2^k\le2/\theta\) absorbs the confidence cost.
 \end{proof}
 
 ### Noise sensitivity and robust alternatives

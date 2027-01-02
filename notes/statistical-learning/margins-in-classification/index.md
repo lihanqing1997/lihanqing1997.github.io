@@ -124,19 +124,13 @@ Let
 \operatorname{fat}_\gamma(\mathcal F)
 \le \min\!\left\{p,\left\lfloor\frac{B^2R^2}{\gamma^2}\right\rfloor\right\}
 \]
-up to an absolute constant when affine offsets are included.
+for homogeneous predictors and \(\gamma>0\). A bounded affine model can instead use augmented vectors \((x,1)\) with dimension \(p+1\) and radius \(\sqrt{R^2+1}\), bounding the entire augmented coefficient norm.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-If \(m\) points are
-\(\gamma\)-shattered, average the inequalities over independent random signs and choose the realizing \(w_s\). Duality gives
-\[
-m\gamma\le
-\mathbb E_s\sup_{\|w\|\le B}\sum_{i=1}^m s_iw^\top x_i
-=B\,\mathbb E_s\Big\|\sum_i s_ix_i\Big\|_2
-\le BR\sqrt m.
-\]
-Hence \(m\le B^2R^2/\gamma^2\). Pseudo-dimension gives the ambient-dimensional bound.
+\begin{proof}
+For shattered points sum the signed inequalities and maximize over \(w\). This gives \(m\gamma\le B\|\sum_i s_ix_i\|-\sum_i s_ir_i\) for every sign vector. Average independent fair signs. The thresholds disappear, and Jensen bounds the expected norm by \(\sqrt{\sum_i\|x_i\|^2}\le R\sqrt m\) because mixed terms have zero mean. Squaring gives the integer bound.
+
+If \(m>p\), take a nonzero dependence \(\sum_i a_ix_i=0\). Choose \(s_i=\operatorname{sign}a_i\) on nonzero coordinates, multiply each inequality by \(|a_i|\), and sum to obtain \(-\sum a_ir_i\ge\gamma\sum |a_i|\). Opposite signs yield the reverse left side with the same strictly positive lower bound. This is impossible.
 \end{proof}
 
 ### A norm-margin sample bound
@@ -206,6 +200,10 @@ R(g)-R(g^*)\ge h\,P_X(g\ne g^*),
 This linear Bernstein condition can yield excess-risk rates of order
 \(d/n\) for VC classes, rather than the generic \(\sqrt{d/n}\) scale.
 \end{corollary}
+
+\begin{proof}
+The conditional excess error is \(|2\eta-1|1\{g\ne g^*\}\). Integrating its lower bound gives the first inequality. Since \(Z_g^2=1\{g\ne g^*\}\), its second moment bounds the variance and equals the disagreement probability. The fast rate additionally needs a local complexity bound. For example the fixed-point argument of Chapter 3 applies if the expected local fluctuation is at most \(C\sqrt{rd/n}\), since \(r=64C^2d/n\) makes this at most \(r/8\).
+\end{proof}
 
 ### Margins under adversarial perturbation
 

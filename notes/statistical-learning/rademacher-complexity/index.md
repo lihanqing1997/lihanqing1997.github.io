@@ -154,6 +154,10 @@ If
 \]
 \end{corollary}
 
+\begin{proof}
+Apply the preceding lemma to the set of distinct evaluation vectors. Each squared length is at most \(nB^2\). Divide the resulting maximum by \(n\). For one vector its signed average has mean zero, giving equality without optimizing a parameter.
+\end{proof}
+
 ### Euclidean and sparse linear prediction
 
 \begin{example}\label{example-euclidean-and-sparse-linear-prediction}
@@ -212,28 +216,24 @@ For an excess-loss class
 \frac1n\sum_{i=1}^n\varepsilon_i g(Z_i).
 \]
 A sub-root function \(\psi\) is nonnegative, nondecreasing, and has
-\(\psi(r)/\sqrt r\) nonincreasing. It has a unique positive fixed point
+\(\psi(r)/\sqrt r\) nonincreasing. Unless identically zero, it has a unique positive fixed point
 \(r_*\) satisfying \(\psi(r_*)=r_*\).
 \end{definition}
 
 \begin{theorem}\label{theorem-local-rademacher-complexity}
-Assume \(0\le g\le1\),
-\(Pg^2\le B\,Pg\), and \(\mathfrak R_n(r)\le\psi(r)\) for a sub-root
-\(\psi\). Then an ERM satisfies
+Assume \(|g|\le1\), \(Pg^2\le B Pg\) for \(B\ge1\), and \(\mathfrak R_n(r)\le\psi(r)\) for a nonzero sub-root function. Under the measurability conditions of Chapter 3 an ERM satisfies with probability at least \(1-\delta\)
 \[
-Pg_{\widehat f}\lesssim r_*+
-\frac{B\log(1/\delta)}{n}
+Pg_{\widehat f}\lesssim B\{r_*+\log(2/\delta)/n\}.
 \]
-with probability at least \(1-\delta\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The Bernstein condition converts an excess-risk radius into an \(L^2(P)\) radius. On dyadic shells, symmetrization and concentration bound empirical fluctuations by \(\psi(B\,2^jr_*)\), which is at most a constant fraction of \(2^jr_*\) by the sub-root property. Peeling and a union bound show that no function with excess risk substantially above the fixed point can beat \(f^*\) empirically.
+\begin{proof}
+Choose \(B\ge1\) and a nonzero sub-root bound. The class contains zero. On \(Pg\le u\) we have \(Pg^2\le Bu\). Symmetrizing the two one-sided deviations and using sign symmetry bounds the expected absolute supremum by \(4\psi(Bu)\). This function is itself sub-root in \(u\). For \(Bu\ge r_*\) it is at most \(4\sqrt{Bu r_*}\) by the fixed-point identity. At \(u_0=1024 B r_*\) this is at most \(u_0/8\). Apply the [localized argument](/notes/statistical-learning/empirical-risk-minimization/#theorem-a-localized-fixed-point-theorem) with \(M=1\) and starting radius \(u_0\). Its final radius is at most \(\max\{1024 B r_*,256(2+B)\log(2/\delta)/n\}\). This also works for signed excess losses when \(|g|\le1\).
 \end{proof}
 
 ### Gaussian complexity
 
-Replacing Rademacher signs by iid standard Gaussians defines Gaussian complexity. Comparison inequalities show that the two complexities agree up to universal constants for symmetric classes. Gaussian processes are often algebraically easier, while signs give sharper bounded-difference arguments and direct data-dependent estimates.
+Replacing Rademacher signs by iid standard Gaussians defines Gaussian complexity. For a Gaussian vector, condition on its signs and apply Jensen to its magnitudes. The Gaussian complexity is at least \(\sqrt{2/\pi}\) times the sign complexity. A reverse universal constant fails even for the signed coordinate vectors, where the two unnormalized maxima have expectations \(E\max_i|G_i|\) and one respectively. The former diverges since \(P(\max_i|G_i|\le t)=P(|G_1|\le t)^n\to0\) for fixed \(t\). Gaussian processes are often algebraically easier, while signs give sharper bounded-difference arguments and direct data-dependent estimates.
 
 Metric entropy provides a multiscale upper bound for these complexities; that relation is developed on the <a href="{{ '/notes/statistical-learning/covering-numbers-and-entropy/' | relative_url }}">covering numbers and entropy</a> page.
 

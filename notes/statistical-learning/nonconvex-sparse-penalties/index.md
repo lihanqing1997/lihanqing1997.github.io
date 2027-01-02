@@ -37,8 +37,16 @@ Under orthogonality the objective separates coordinatewise. The derivative equat
 ### Oracle property
 
 \begin{theorem}\label{theorem-oracle-property}
-Under beta-min, local concavity, and suitable design conditions, folded-concave penalized estimators can have the oracle property: they recover the true support and estimate active coefficients as if the support were known.
+For least squares scaled by \(1/(2n)\) take a separable folded-concave penalty with right derivative \(\lambda>0\) at zero and constant beyond \(a\lambda\). Assume \(X_S\) has full column rank. If the least-squares fit \(b\) restricted to the true support satisfies \(\min_{j\in S}|b_j|>a\lambda\) and \(\|X_{S^c}^\top(Y-Xb)/n\|_\infty<\lambda\), it is a strict local minimum of the penalized criterion. If these events have probability tending to one, this local solution inherits the oracle law.
 \end{theorem}
+
+\begin{proof}
+Pad the restricted least-squares estimate \(b\) by zeros. By the strict signal inequality the penalty is constant on the active coordinates throughout a neighborhood of \(b\). Choose \(c\) strictly between the largest inactive absolute score and \(\lambda\). The right derivative at zero gives \(p_\lambda(t)-p_\lambda(0)\ge ct\) for small \(t\ge0\). For a small perturbation \(v\) the objective increase is therefore at least
+\[
+\|Xv\|^2/(2n)+(c-\|X_{S^c}^\top(Y-Xb)/n\|_\infty)\|v_{S^c}\|_1.
+\]
+The active linear term vanishes by the normal equations. A nonzero inactive change makes the second term positive. Otherwise full column rank makes the first positive for nonzero \(v\). This establishes strict local optimality. On the given event the support and coefficients are exactly the oracle ones. Establishing that a specific algorithm enters this neighborhood is a separate question.
+\end{proof}
 
 \begin{remark}\label{remark-oracle-property}
 The price is nonconvexity. Computation, initialization, and local minima become part of the statistical theorem rather than merely implementation details.

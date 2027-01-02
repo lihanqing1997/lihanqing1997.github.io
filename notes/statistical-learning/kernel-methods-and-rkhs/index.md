@@ -144,13 +144,12 @@ has an infinite-dimensional feature space and is universal on compact subsets of
 ### Mercer expansion
 
 \begin{theorem}\label{theorem-mercer-expansion}
-Let \(\mathcal X\) be compact,
-\(K\) continuous, and \(P_X\) have full support. The integral operator
+Let \(\mathcal X\) be compact metric, \(K\) a continuous real symmetric positive semidefinite kernel, and \(P_X\) a Borel probability with full support. The integral operator
 \[
 (Tf)(x)=\int K(x,x')f(x')\,P_X(\mathrm{d}x')
 \]
 is compact, positive, and self-adjoint on \(L^2(P_X)\). There are eigenpairs
-\((\mu_j,\varphi_j)\) with \(\mu_j\ge0\) such that
+\((\mu_j,\varphi_j)\) indexed over the positive eigenvalues \(\mu_j>0\), with multiplicities and orthonormal eigenfunctions, such that
 \[
 K(x,x')=\sum_{j\ge1}\mu_j\varphi_j(x)\varphi_j(x')
 \]
@@ -164,12 +163,12 @@ uniformly under the standard Mercer assumptions, and
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The spectral theorem applies to the compact positive operator \(T\). The kernel expansion follows from Mercer's theorem. In feature coordinates
-\(\Phi(x)=(\sqrt{\mu_j}\varphi_j(x))_j\), a function represented by coefficient vector \(a\in\ell^2\) is
-\(f(x)=\sum_ja_j\sqrt{\mu_j}\varphi_j(x)\). Thus
-\(f_j=a_j\sqrt{\mu_j}\) and the Hilbert norm is
-\(\sum_ja_j^2=\sum_jf_j^2/\mu_j\).
+\begin{proof}
+Let \(J:\mathcal H_K\to L^2(P_X)\) send a function to its equivalence class. Continuity of \(x\mapsto K_x\) follows by expanding \(\|K_x-K_y\|^2=K(x,x)+K(y,y)-2K(x,y)\). The reproducing formula now gives a uniformly bounded equicontinuous unit ball. Arzelà–Ascoli makes \(J\) compact and full support makes it injective, since a continuous function nonzero somewhere is nonzero on an open set of positive mass. Evaluating the adjoint against \(K_x\) shows \(T=JJ^*\), proving all three operator properties.
+
+Apply the compact self-adjoint spectral theorem. The positive modes have continuous representatives \(\varphi_j=T\varphi_j/\mu_j\). Set \(e_j=J^*\varphi_j/\sqrt{\mu_j}\). Taking inner products shows these vectors are orthonormal. A vector orthogonal to all of them has image under \(J\) orthogonal to all positive modes and also to \(\ker T=\ker J^*\), hence is zero by injectivity. Thus they form a basis and \(Je_j=\sqrt{\mu_j}\varphi_j\). Parseval gives exactly the stated coefficient norm and its converse.
+
+Expand \(\langle K_x,K_{x'}\rangle\) in this basis. The diagonal tail is \(\|(I-P_m)K_x\|^2\) for the first \(m\) basis projection. These continuous functions decrease to zero on a compact space, so Dini gives uniform convergence. Cauchy–Schwarz bounds the absolute off-diagonal tail by the geometric mean of the diagonal tails.
 \end{proof}
 
 ### Population kernel ridge regression

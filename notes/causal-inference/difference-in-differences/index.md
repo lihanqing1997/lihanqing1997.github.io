@@ -118,8 +118,12 @@ Two-way fixed-effects regressions with staggered adoption can compare already-tr
 Under homogeneous treatment effects and a correctly specified additive untreated outcome model, the two-way fixed-effects coefficient recovers the common effect. Under heterogeneous \(\operatorname{ATT}(g,t)\), it generally does not equal a convex average of them.
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-Frisch-Waugh-Lovell residualizes treatment with respect to unit and time indicators. The coefficient is the covariance of residualized treatment and outcome divided by residualized treatment variance. Substituting cohort-time treatment effects yields weights proportional to residualized treatment values, which can be negative for already-treated comparison cells.
+\begin{proof}
+In a balanced panel let \(D\) be the treatment indicator and \(\widetilde D\) its residual after projecting onto unit and time effects. Assume the untreated conditional mean is additive in those effects, untreated errors are orthogonal to \(\widetilde D\) in expectation, and \(\sum\widetilde D^2>0\). Frisch–Waugh–Lovell and \(\sum\widetilde D D=\sum\widetilde D^2\) give the population coefficient conditional on the design as
+\[
+\frac{\sum_{i,t:D_{it}=1}\widetilde D_{it}\tau_{it}}{\sum_{i,t}\widetilde D_{it}^2}.
+\]
+The weights sum to one, giving the common effect under homogeneity. For equal-size cohorts with treatment histories \((0,1,1)\) and \((0,0,1)\), subtract row and column means and add the grand mean \(1/2\). The first cohort's last residual is \(1-2/3-1+1/2=-1/6\). If only that cell has a positive effect and all others have zero effect, the coefficient is negative. It lies outside the range of the effects.
 \end{proof}
 
 ### Group-time estimators

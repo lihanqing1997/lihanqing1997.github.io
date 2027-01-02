@@ -70,11 +70,13 @@ The E-value is a summary bound, not a universal measure of robustness. It depend
 \begin{proposition}\label{proposition-partial-r-2-sensitivity-in-linear-regression}
 Let
 \(R^2_{A\sim U\mid X}\) measure residual association between treatment and omitted confounder, and
-\(R^2_{Y\sim U\mid A,X}\) its residual outcome association. In linear regression, omitted-variable bias relative to the standard error of the treatment coefficient is determined by these two partial \(R^2\) values and the residual degrees of freedom.
+\(R^2_{Y\sim U\mid A,X}\) its residual outcome association. For one omitted scalar in a full-rank ordinary least squares regression, the absolute coefficient change relative to the conventional homoscedastic standard error in the reduced fit is determined by these two partial \(R^2\) values and the residual degrees of freedom.
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-Residualize \(A,Y,U\) on \(X\). Frisch-Waugh-Lovell reduces the problem to three centered variables. The omitted-variable bias is the coefficient of \(U\) in the full outcome regression times the coefficient from regressing \(U\) on residualized \(A\). Express both through correlations and residual variances, then rewrite squared correlations as partial \(R^2\).
+\begin{proof}
+Residualize \(A,U,Y\) against \(X\), including an intercept, to obtain \(a,u,y\). Write \(u_\perp,y_\perp\) for their residuals after additionally removing \(a\). Put \(r_A^2=(a^\top u)^2/(\|a\|^2\|u\|^2)\) and \(r_Y^2=(u_\perp^\top y_\perp)^2/(\|u_\perp\|^2\|y_\perp\|^2)\), assuming nonzero denominators. The full coefficient of \(U\) is \(b=u_\perp^\top y_\perp/\|u_\perp\|^2\). Projecting the full regression back onto \(a\) shows that the reduced minus full treatment coefficient is \(b(a^\top u)/\|a\|^2\).
+
+The reduced squared standard error is \(\|y_\perp\|^2/(\nu\|a\|^2)\) with residual degrees of freedom \(\nu>0\). Divide the squared change by it, substitute the two partial correlations and use \(\|u_\perp\|^2=\|u\|^2(1-r_A^2)\). The result is \(\nu r_Y^2r_A^2/(1-r_A^2)\). Its square root gives the magnitude. The partial squares do not determine the sign or a robust standard error.
 \end{proof}
 
 ### Negative controls

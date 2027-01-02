@@ -135,6 +135,10 @@ P(G=g)\tau_g,
 \]
 \end{proposition}
 
+\begin{proof}
+Write \(D=Y(1)-Y(0)\) and assume integrability. Since \(\sum_g1\{G=g\}=1\) almost surely, \(ED=\sum_gE[D1\{G=g\}]\). Each positive-mass term equals \(P(G=g)E[D\mid G=g]\). A zero-mass group contributes zero and its conditional mean need not be defined. This is a decomposition of the target, with no assumption about treatment assignment.
+\end{proof}
+
 A zero ATE can conceal large effects of opposite signs. Subgroup discovery, however, is a model-selection problem: estimating many \(\tau_g\) on the same data without honest splitting creates adaptive bias. Causal forests and meta-learners require complexity control and overlap within subgroups.
 
 ### Policy value is not the ATE

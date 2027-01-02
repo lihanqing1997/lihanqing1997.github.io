@@ -71,9 +71,8 @@ Suppose treatment probability, rather than treatment itself, jumps at \(c\). Und
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Treat threshold eligibility
-\(Z=\mathbf1(R\ge c)\) as a local instrument. Continuity replaces exact randomization by equality of limiting potential-outcome distributions at the cutoff. The reduced-form outcome jump equals the first-stage treatment jump times the local average effect among units whose treatment responds to eligibility. Divide as in the Wald theorem.
+\begin{proof}
+Let \(Z=1\{R\ge c\}\), \(A(z)\) the potential treatments, and assume the conditional means of \(A(z)\) and \(Y(A(z))\) are continuous at \(c\) for each \(z\). By consistency, exclusion and these limits, the denominator jump is \(E[A(1)-A(0)\mid R=c]\) and the numerator is \(E[Y(A(1))-Y(A(0))\mid R=c]\). For binary treatment the inner difference equals \((A(1)-A(0))(Y(1)-Y(0))\). Monotonicity makes the first factor exactly the complier indicator. Its conditional mean is positive by the nonzero first stage, so dividing gives the conditional mean effect among compliers at the threshold.
 \end{proof}
 
 ### Local polynomial estimation

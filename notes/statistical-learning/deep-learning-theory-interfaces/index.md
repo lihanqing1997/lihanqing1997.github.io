@@ -103,20 +103,20 @@ Multiplying the preactivation at layer \(\ell\) by \(c\) multiplies its ReLU out
 ### A spectral-complexity bound
 
 \begin{theorem}\label{theorem-a-spectral-complexity-bound}
-For depth-\(L\) ReLU networks on
-\(\|x\|_2\le R\), a representative margin bound has complexity
+Consider bias-free scalar ReLU networks with linear output on \(\|x\|\le R\), labels \(\pm1\), fixed architecture, and fixed positive spectral and Frobenius upper bounds \(s_\ell,b_\ell\) with \(b_\ell\ge s_\ell\). Write \(D=\max d_\ell\) for the largest number of entries in any one layer. For fixed \(\gamma>0\), with probability at least \(1-\delta\) every such network satisfies
 \[
-\frac{R}{\gamma\sqrt n}
-\left(\prod_{\ell=1}^L\|W_\ell\|_{\mathrm{op}}\right)
-\left\{\sum_{\ell=1}^L
-\frac{\|W_\ell\|_F^{2/3}}
-{\|W_\ell\|_{\mathrm{op}}^{2/3}}\right\}^{3/2},
+P(YF\le0)\le P_n(YF\le\gamma)+\sqrt{\frac{\log(1/\delta)}{2n}}
++C\frac{R\sqrt D\log(en)}{\gamma\sqrt n}
+\left(\prod_\ell s_\ell\right)
+\left\{\sum_\ell (b_\ell/s_\ell)^{2/3}\right\}^{3/2}.
 \]
-up to logarithmic factors and architectural constants.
+This elementary bound displays its width dependence explicitly.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Cover each normalized layer in spectral/Frobenius geometry, propagate perturbations through the network using ReLU's Lipschitz property, and optimize how the total covering accuracy is allocated across layers. Dudley chaining converts the resulting entropy to Rademacher complexity. Finally apply the ramp-loss margin bound. The product of spectral norms controls Lipschitz amplification, while the normalized Frobenius terms measure effective layer ranks.
+\begin{proof}
+Set \(A=R\prod s_\ell\) and \(q_\ell=b_\ell/s_\ell\). The score magnitude is at most \(A\) by induction. Replace one layer at a time by a net representative in its constraint set. If the Frobenius mesh is \(s_\ell u_\ell\), the hidden input norm is at most \(R\prod_{j<\ell}s_j\). Later layers amplify the perturbation by at most \(\prod_{j>\ell}s_j\) since ReLU is 1-Lipschitz. Thus the total uniform score error is at most \(A\sum u_\ell\). A maximal separated set in each matrix ball has size at most \((1+2q_\ell/u_\ell)^{d_\ell}\) by disjoint half-radius balls. For \(u_\ell\le1\) use \(\log(1+2q_\ell/u_\ell)\le 2q_\ell^2/u_\ell^2\).
+
+Put \(S=\sum q_\ell^{2/3}\), \(u_\ell=(v/A)q_\ell^{2/3}/S\) for \(0<v\le A\). Multiplying cover sizes gives \(\log N(v)\le 2D A^2 S^3/v^2\). Integrate the square root in Chapter 8 from \(A/\sqrt n\) to at most \(A\), obtaining a complexity bound \(C A\sqrt D S^{3/2}\log(en)/\sqrt n\). If the diameter is less than twice the cutoff, use a single representative and the diameter bound instead. Apply the fixed-threshold ramp argument in Chapter 17 to convert this to the displayed risk bound. The dimension factor here comes from covering all matrix entries.
 \end{proof}
 
 ### Gradient flow in homogeneous linear classification
@@ -137,8 +137,18 @@ where
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Vanishing empirical loss forces every margin to diverge, so no finite minimizer exists. The gradient is a positive combination of vectors \(y_ix_i\), with weights exponentially concentrated on the smallest-margin observations. KKT analysis shows that any limiting normalized direction must satisfy the hard-margin support-vector equations. Strict convexity of the norm makes that direction unique.
+\begin{proof}
+Write \(z_i=y_ix_i\), \(m_i=z_i^\top\beta\) and \(L=\sum_i\ell(m_i)\), with \(\ell(m)=e^{-m}\) or \(\log(1+e^{-m})\). Take \(\dot\beta=-\nabla L\) from any finite starting point. Loss decreases at rate \(-\|\nabla L\|^2\), so on this sublevel set each \(|\ell'|\) is bounded and the flow exists for all time. For any fixed comparator \(v\), convexity gives
+\[
+\tfrac12\frac{\mathrm d}{\mathrm dt}\|\beta-v\|^2\le L(v)-L(\beta).
+\]
+Integration and monotonicity imply \(L(\beta(t))\le L(v)+\|\beta(0)-v\|^2/(2t)\). Scale a separator to make \(L(v)\) arbitrarily small. Consequently every \(m_i\to\infty\) and the norm diverges.
+
+Let \(u\) be the unit maximum-margin direction with margin \(\rho=1/\|\widehat\beta_{\rm mm}\|>0\). Uniqueness follows by strict convexity of the squared norm on the feasible set. Put \(a_i=-\ell'(m_i)\). Since \(a_i/\ell(m_i)\to1\), for any \(\epsilon>0\) eventually
+\[
+\|\dot\beta\|\ge u^\top\dot\beta\ge\rho\sum_i a_i\ge\rho(1-\epsilon)L.
+\]
+Hence \(( -\log L)'=\|\dot\beta\|^2/L\ge\rho(1-\epsilon)\|\dot\beta\|\). Integrating bounds the change in norm by the length of the curve, giving \(-\log L(t)\ge\rho(1-\epsilon)\|\beta(t)\|-C_\epsilon\). For positive margins both losses are at least \(e^{-m}/2\). Thus \(\min_i m_i\ge-\log L-\log2\). Divide by the diverging norm and let \(\epsilon\downarrow0\). Every subsequential unit direction attains \(\rho\), so compactness and uniqueness give convergence.
 \end{proof}
 
 This theorem is exact for linear predictors. In multilayer homogeneous networks, the implicit norm is architecture-dependent and the parameter-space max-margin problem need not be convex.
@@ -201,10 +211,10 @@ In an isotropic Gaussian linear model with aspect ratio \(p/n\to\gamma\), the no
 under the standard normalization. Signal bias appears for \(\gamma>1\) because the row space misses a fraction of the target.
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-Below interpolation, conditional variance is proportional to
-\(\operatorname{tr}(X^\top X)^{-1}\). Above interpolation, the minimum-norm estimator uses \(X^\top(XX^\top)^{-1}\), so variance involves
-\(\operatorname{tr}(XX^\top)^{-1}\). Marchenko-Pastur limits evaluate the normalized inverse traces and diverge at unit aspect ratio. Rotational symmetry gives the missing-row-space signal bias.
+\begin{proof}
+Take independent standard Gaussian design rows, independent centered noise of covariance \(\sigma^2 I\), and an independent isotropic test vector. Averaging over the test vector turns squared prediction error into squared coefficient error. Conditional noise variance therefore equals \(\sigma^2\operatorname{tr}(X^\top X)^{-1}\) for \(n>p\) and \(\sigma^2\operatorname{tr}(XX^\top)^{-1}\) for \(p>n\), by inserting the least-squares inverse and minimum-norm right inverse respectively.
+
+For a tall \(m\) by \(k\) standard Gaussian matrix \(G\), a diagonal entry of \((G^\top G)^{-1}\) is the reciprocal squared length of the corresponding column after projection off the others by the Schur complement. Conditional on the others that squared length is \(\chi^2_{m-k+1}\) by rotational symmetry and full rank almost surely. Integrating the gamma density gives reciprocal mean \(1/(m-k-1)\) for \(m>k+1\) and infinity otherwise. Thus mean noise variance equals \(\sigma^2 k/(m-k-1)\) with \(m=\max(n,p)\) and \(k=\min(n,p)\). Taking the ratio limit away from one yields the formula. For \(p>n\) the estimator projects the signal onto a random \(n\)-plane. Its mean projector is \((n/p)I\) by rotation invariance and trace, giving mean squared bias \((1-n/p)\|\beta^*\|^2\).
 \end{proof}
 
 ### Four errors that must remain separate

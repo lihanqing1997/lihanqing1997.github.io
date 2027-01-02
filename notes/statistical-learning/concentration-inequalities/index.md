@@ -144,11 +144,10 @@ P(|X|>t)\le2e^{-t^2/K^2},\qquad
 \]
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-Tail integration,
-\(\mathbb E|X|^p=p\int_0^\infty t^{p-1}P(|X|>t)\,\mathrm{d}t\),
-turns the Gaussian tail into a Gamma integral of order \(K^p p^{p/2}\). Moment growth implies exponential integrability by expanding
-\(\mathbb E\exp(X^2/c^2)\) into a power series. Markov's inequality applied to the exponential moment recovers the tail bound.
+\begin{proof}
+Take \(K>0\). The tail bound gives \(P(e^{X^2/(3K^2)}>u)\le 2u^{-3}\) for \(u\ge1\). Integrating this tail from one and adding one bounds the exponential moment by two. Conversely Markov applied to that exponential moment at scale \(A\) gives the tail at scale \(A\). To pass to moments, maximize \(v^{p/2}e^{-v}\) at \(p/2\). With \(v=X^2/A^2\) this gives \(E|X|^p\le 2A^p(p/(2e))^{p/2}\) for \(p\ge1\).
+
+Finally suppose \(\|X\|_p\le D\sqrt p\). By monotone convergence the exponential moment at scale \(A\) equals one plus a series whose \(k\)th term is at most \((2kD^2/A^2)^k/k!\). Since \(k!\ge(k/e)^k\), choosing \(A^2=4eD^2\) bounds the series by \(\sum_{k\ge1}2^{-k}=1\). If \(D=0\), \(X=0\) almost surely.
 \end{proof}
 
 ### Variance-adaptive empirical means
@@ -207,13 +206,17 @@ Then, with probability at least \(1-\delta\), simultaneously for all \(t\),
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-For fixed \(\theta\), conditional sub-Gaussianity makes
+\begin{proof}
+Take \(\lambda,R>0\) and \(0<\delta<1\). For fixed \(u\), define
 \[
-\exp\!\left\{\theta^\top S_t-\frac{R^2}{2}
-\theta^\top(V_t-\lambda I)\theta\right\}
+M_t(u)=\exp\{u^\top S_t/R-u^\top(V_t-\lambda I)u/2\}.
 \]
-a nonnegative supermartingale. Mix this process over a centered Gaussian distribution for \(\theta\), evaluate the Gaussian integral by completing the square, and apply Ville's inequality. The determinant is the normalization constant of the mixed Gaussian process.
+The conditional mean of its multiplicative increment is at most one by the sub-Gaussian bound at predictable argument \(u^\top v_t/R\). Integrate with respect to \(N(0,\lambda^{-1}I)\). Conditional Tonelli preserves the supermartingale inequality, and the starting value is one. In the integral the exponent becomes
+\[
+-\tfrac12(u-V_t^{-1}S_t/R)^\top V_t(u-V_t^{-1}S_t/R)
++\|S_t\|_{V_t^{-1}}^2/(2R^2).
+\]
+The Gaussian normalizer contributes \(\det(\lambda I)^{1/2}/\det(V_t)^{1/2}\). Stop the mixture at its first crossing of \(1/\delta\) or at a deterministic horizon, whichever comes first. Its expectation is at most one, so the crossing probability by that horizon is at most \(\delta\). Increase the horizon to infinity and take logarithms on the no-crossing event. For \(R=0\) every increment is almost surely zero.
 \end{proof}
 
 This self-normalized form is the basic confidence-ellipsoid tool for linear bandits and adaptive least squares. Ordinary iid concentration is insufficient there because the design vectors depend on past observations.
@@ -230,11 +233,16 @@ P\!\left(\left\|\sum_iX_i\right\|_{\mathrm{op}}\ge t\right)
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The scalar exponential-moment argument is replaced by the trace Laplace transform:
-\(P(\lambda_{\max}(S)\ge t)\le e^{-\theta t}\mathbb E\operatorname{tr}e^{\theta S}\).
-Lieb's concavity theorem and the matrix mgf bound control this trace by
-\(d\exp\{v\theta^2/[2(1-L\theta/3)]\}\). Optimization gives the upper-tail bound; apply the same argument to \(-S\) for the lower tail.
+\begin{proof}[Proof using an external trace inequality.]
+Let \(0<\theta<3/L\). For \(|x|\le L\), the exponential series and \(k!\ge2\cdot3^{k-2}\) for \(k\ge2\) give \(e^{\theta x}\le1+\theta x+c x^2\) with \(c=\theta^2/[2(1-\theta L/3)]\). Diagonalize each summand, average, and use centering. Operator monotonicity of the logarithm then gives \(\log E e^{\theta X_i}\preceq\log(I+cEX_i^2)\preceq cEX_i^2\).
+
+The external matrix-analysis input is the trace moment inequality in Tropp, *User-Friendly Tail Bounds for Sums of Random Matrices*, Lemma 3.4. For independent self-adjoint summands with finite exponential moments it gives
+\[
+E\,\mathrm{tr}\exp(\theta\textstyle\sum_i X_i)
+\le\mathrm{tr}\exp(\textstyle\sum_i\log Ee^{\theta X_i})
+\le d\,e^{cv}.
+\]
+Bounded spectra ensure finiteness. For the last step every eigenvalue of the sum in the exponent is at most \(cv\). The trace dominates the exponential of the largest eigenvalue, so Markov gives \(d\exp(cv-\theta t)\). Take \(\theta=t/(v+Lt/3)\) for \(t,v>0\), and repeat for \(-X_i\). The union bounds the norm. If \(v=0\) the sum of all expected squared column norms vanishes and every summand is zero almost surely.
 \end{proof}
 
 \begin{example}\label{example-matrix-bernstein-inequality}

@@ -200,14 +200,18 @@ Its dual norm is
 \end{definition}
 
 \begin{proposition}\label{proposition-group-sparsity}
-If the true support consists of
-\(s_G\) groups and a group restricted-eigenvalue condition holds, then the prediction rate has order
+For disjoint groups assume \(Y=X\beta^*+\epsilon\), \(\epsilon\sim N(0,\sigma^2 I)\), and \(\|X_g\|_{\rm op}\le\sqrt n\). Set \(\lambda=4\sigma/\sqrt n\) and \(w_g^2=|g|+\log(|\mathcal G|/\delta)\) for \(0<\delta<1\). Let \(S\) be the active groups. Assume \(\|Xv\|/\sqrt n\ge\kappa\|v_S\|\) with \(\kappa>0\) whenever the weighted inactive norm is at most three times its active counterpart. With probability at least \(1-\delta\),
 \[
-\frac{\sigma^2}{n}
-\left\{\sum_{g\in S}|g|+s_G\log|\mathcal G|\right\},
+\|X(\widehat\beta-\beta^*)\|^2/n\le\frac{144\sigma^2}{\kappa^2 n}
+\{\textstyle\sum_{g\in S}|g|+|S|\log(|\mathcal G|/\delta)\}.
 \]
-up to design constants and weighting conventions.
 \end{proposition}
+
+\begin{proof}
+Write \(D=\|X\Delta\|/\sqrt n\) for \(\Delta=\widehat\beta-\beta^*\), and \(J_A=\sum_{g\in A}w_g\|\Delta_g\|\). For each block the normalized noise correlation is a Gaussian vector with covariance bounded by \(\sigma^2 I/n\). Its squared norm is dominated by \(\sigma^2\chi^2_{|g|}/n\). Since \(E e^{\chi_k^2/4}=2^{k/2}\), Markov and a union bound give \(\|X_g^\top\epsilon/n\|\le\lambda w_g/2\) for all groups with probability at least \(1-\delta\).
+
+Expand the objective at \(\beta^*\). Cauchy–Schwarz and the triangle inequality give \(D^2/2\le\lambda(J_S+J_{S^c})/2+\lambda(J_S-J_{S^c})\). Thus \(J_{S^c}\le3J_S\) and \(D^2\le3\lambda J_S\). Use the restricted inequality on this cone to obtain \(D^2\le 3\lambda D\sqrt{\sum_{g\in S}w_g^2}/\kappa\). Divide if \(D>0\) and square. At \(D=0\) the bound already holds.
+\end{proof}
 
 The first term estimates coefficients within active groups; the second searches over groups. This decomposition generalizes the scalar sparse complexity \(s\log(p/s)\).
 

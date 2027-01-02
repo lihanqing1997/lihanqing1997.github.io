@@ -79,6 +79,10 @@ The ATE efficient influence function is
 \]
 \end{corollary}
 
+\begin{proof}
+Since \(\tau=\Psi_1-\Psi_0\), for each admissible score the derivative equals \(P[(\phi_1-\phi_0)s]\) by linearity. Both gradients belong to the closed tangent space, so their difference does too. Substitute \(p_1=e\), \(p_0=1-e\) and \(1\{A=0\}=1-A\). The subtraction gives the negative control residual and the centering term \(-\tau\). This requires square integrability of the weighted residuals for a finite efficiency bound.
+\end{proof}
+
 ### The efficiency bound
 
 \begin{theorem}\label{theorem-the-efficiency-bound}
@@ -93,11 +97,8 @@ An estimator with expansion
 attains the bound.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Any regular estimator's influence function must represent the same pathwise derivative. Its projection onto the tangent space is the canonical gradient \(\phi_\tau\). Orthogonal projection gives
-\(\|\phi\|_2^2=\|\phi_\tau\|_2^2+
-\|\phi-\phi_\tau\|_2^2\ge\|\phi_\tau\|_2^2\).
-The stated expansion and central limit theorem attain equality.
+\begin{proof}
+Suppose \(\phi_\tau\in L_2(P)\) and let \(g\) be the centered square-integrable influence function of a regular estimator. On any differentiable parametric submodel with score \(s\), joint asymptotic normality of the sums of \(g\) and \(s\) gives covariance \(P(gs)\). Under a local shift \(h\) the third lemma shifts the first sum's limiting mean by \(hP(gs)\). Regularity requires this shift to equal the first-order change of the target, \(hP(\phi_\tau s)\). Thus \(g-\phi_\tau\) is orthogonal to every score, hence to the closed tangent space. The canonical gradient belongs to that space, so \(Pg^2=P\phi_\tau^2+P(g-\phi_\tau)^2\). The nonnegative second term gives the bound. With the displayed expansion the CLT for the centered gradient gives variance \(P\phi_\tau^2\) directly.
 \end{proof}
 
 ### Variance decomposition
@@ -148,8 +149,14 @@ under the convention \(\widehat P\phi_{\widehat P}=0\). Therefore
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Integrate the pathwise derivative along a smooth path from \(P\) to \(\widehat P\) and isolate the derivative at one endpoint. Add the empirical influence correction, then add and subtract \((P_n-P)\phi_P\). For the ATE, direct conditional-expectation algebra yields the exact product remainder.
+\begin{proof}
+Define the remainder by \(\operatorname{Rem}_2=\Psi(\widehat P)-\Psi(P)+P\phi_{\widehat P}\) whenever these expectations exist. The first equality is then exact. Adding \(P_n\phi_{\widehat P}\) gives the empirical difference applied to \(\phi_{\widehat P}\). Insert and subtract \(\phi_P\) inside this difference to obtain the second display. Pathwise differentiability by itself supplies no quadratic rate for this remainder.
+
+For the ATE, condition on the fitted functions and integrate over a fresh observation with law \(P\). Write \(d_a=\widehat m_a-m_a\). The fitted mean contrast contributes \(d_1-d_0\) after subtracting the true contrast. The two residual corrections contribute \(-e d_1/\widehat e\) and \((1-e)d_0/(1-\widehat e)\). The fitted centering constant cancels \(\Psi(\widehat P)\). Collecting terms yields exactly
+\[
+P\left[(\widehat e-e)\left\{\frac{d_1}{\widehat e}+\frac{d_0}{1-\widehat e}\right\}\right].
+\]
+If fitted probabilities stay in \([c,1-c]\), Cauchy–Schwarz bounds its magnitude by \(\|\widehat e-e\|_2(\|d_1\|_2+\|d_0\|_2)/c\).
 \end{proof}
 
 ### Nonregular targets
@@ -159,7 +166,7 @@ The optimal treatment value
 \[
 \Psi(P)=\mathbb E\max\{m_1(X),m_0(X)\}
 \]
-is not pathwise differentiable at laws assigning positive probability to
+can fail to be pathwise differentiable when regular submodels can perturb the two conditional means separately on a set of positive probability where
 \(m_1(X)=m_0(X)\). The maximizing treatment changes discontinuously under local perturbations. Ordinary influence-function normal inference can fail without a margin condition or a smoothed target.
 \end{example}
 

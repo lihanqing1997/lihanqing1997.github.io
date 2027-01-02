@@ -131,18 +131,16 @@ If losses lie in \([0,1]\), then with probability at least \(1-\delta\), simulta
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-For each fixed hypothesis \(h\), the binomial method of types gives
+\begin{proof}
+Fix a hypothesis and write \(p\) for its mean loss. For \(0<p<1\), the exponential of \(n\) times binary divergence is convex in the empirical mean. Conditional on all other losses each coordinate may therefore be replaced by an independent Bernoulli variable with mean \(p\) for an upper bound, using the chord between zero and one. The binomial probabilities then cancel the denominators in the exponential. The resulting expectation is
 \[
-\mathbb E\exp\{n\operatorname{kl}(R_n(h)\|R(h))\}\le2\sqrt n.
+S_n=\sum_{k=0}^n {n\choose k}(k/n)^k(1-k/n)^{n-k}
 \]
-Integrate over \(P_0\) and apply Markov's inequality. On the resulting event, use the change-of-measure lemma with
-\(\phi(h)=n\operatorname{kl}(R_n(h)\|R(h))\).
-Joint convexity of binary KL and Jensen's inequality yield
-\[
-\operatorname{kl}\{QR_n(h)\|QR(h)\}
-\le Q\operatorname{kl}\{R_n(h)\|R(h)\}.
-\]
+with endpoint terms one. When \(p\) is an endpoint the original expectation is just one.
+
+Here are details for the constant. Stirling's bounds \(\sqrt{2\pi m}(m/e)^m\le m!\le e^{1/(12m)}\sqrt{2\pi m}(m/e)^m\) give each interior term at most \(e^{1/(12n)}\sqrt{n/(2\pi k(n-k))}\). The sum of \(1/\sqrt{k(n-k)}\) is at most the integral from zero to \(n\), namely \(\pi\), since the function is convex and each centered unit interval has average at least its midpoint value. Thus \(S_n\le2+e^{1/(12n)}\sqrt{\pi n/2}\le2\sqrt n\) for \(n\ge8\). Direct substitution for \(n=1,\ldots,7\) gives upper bounds \(2,2.5,2.89,3.22,3.52,3.78,4.02\) respectively.
+
+Integrate over the independent prior by Tonelli. Markov bounds the prior exponential integral by \(2\sqrt n/\delta\) on one common event. On this event apply the preceding change-of-measure lemma with \(\phi(h)=n\operatorname{kl}(R_n(h)\|R(h))\), truncating and increasing to the limit if needed. Joint convexity of binary divergence bounds the divergence of the two averaged risks by the average divergence. Divide by \(n\) to finish.
 \end{proof}
 
 \begin{corollary}\label{corollary-a-bernoulli-kl-pac-bayes-theorem}
@@ -153,6 +151,10 @@ R(Q)\le R_n(Q)+
 \log(2\sqrt n/\delta)}{2n}}.
 \]
 \end{corollary}
+
+\begin{proof}
+For fixed interior \(p\), the function \(\operatorname{kl}(q\|p)\) and its derivative vanish at \(q=p\). Its second derivative is \(1/[q(1-q)]\ge4\), so integration gives \(\operatorname{kl}(q\|p)\ge2(q-p)^2\). Extend by limits and substitute \(q=R_n(Q)\), \(p=R(Q)\) in the preceding theorem. Taking the positive square root proves the upper bound.
+\end{proof}
 
 ### A Catoni bound
 
@@ -166,11 +168,12 @@ R(Q)\le
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-For
-\(U\in[0,1]\), convexity of \(e^{-\lambda U}\) gives
-\(\mathbb Ee^{-\lambda U}\le1-(1-e^{-\lambda})\mathbb EU\).
-Apply this independently to empirical losses, rearrange to an exponential supermartingale involving population risk, integrate under the prior, use Markov, and transfer to \(Q\) by Donsker-Varadhan. Solve the resulting inequality for \(R(Q)\).
+\begin{proof}
+Fix \(\lambda\) before sampling and put \(a=1-e^{-\lambda}\). The chord inequality \(e^{-\lambda u}\le1-au\) for \(u\in[0,1]\) and sample independence imply
+\[
+E\exp\{-n\lambda R_n(h)-n\log(1-aR(h))\}\le1.
+\]
+Integrate over the independent prior and apply Markov. With probability at least \(1-\delta\) the log prior integral is at most \(\log(1/\delta)\). The change-of-measure lemma bounds the \(Q\)-average of the exponent by \(\operatorname{KL}(Q\|P_0)+\log(1/\delta)\) simultaneously. Convexity of \(-\log(1-ar)\) allows replacing the average by its value at \(R(Q)\) on the left. Divide by \(n\), move the empirical term to the right, negate, exponentiate and divide by \(a>0\).
 \end{proof}
 
 ### Gibbs classifiers and majority votes
@@ -237,8 +240,16 @@ The Gibbs posterior
 Q_\eta(\mathrm{d}h)\propto
 e^{-\eta nR_n(h)}P_0(\mathrm{d}h)
 \]
-minimizes the PAC-Bayes objective, but it equals an ordinary Bayesian posterior only when \(\eta nR_n(h)\) is a negative log-likelihood up to an \(h\)-independent constant. Otherwise it is a generalized posterior defined by a loss.
+minimizes the sum of prior divergence and scaled empirical risk, but it equals an ordinary Bayesian posterior only when \(\eta nR_n(h)\) is a negative log-likelihood up to an \(h\)-independent constant. Otherwise it is a generalized posterior defined by a loss.
 \end{proposition}
+
+\begin{proof}
+Let \(Z=P_0 e^{-\eta nR_n}\), finite and positive for bounded losses. Taking the log density ratio gives
+\[
+\operatorname{KL}(Q\|P_0)+\eta n R_n(Q)=\operatorname{KL}(Q\|Q_\eta)-\log Z .
+\]
+Thus \(Q_\eta\) uniquely minimizes this linearized objective. With the same prior, equality to a likelihood posterior means their normalized densities agree prior-almost everywhere. The ratio of normalizing constants is independent of \(h\), so taking logs gives exactly the claimed additive constant. Conversely that constant cancels on normalization.
+\end{proof}
 
 PAC-Bayes bounds are frequentist high-probability statements over the sample, valid for every data-dependent \(Q\) on one event. Bayesian posterior concentration is a statement about a particular likelihood-based random measure under a specified data law. Their variational algebra overlaps, but their inferential meanings remain distinct.
 

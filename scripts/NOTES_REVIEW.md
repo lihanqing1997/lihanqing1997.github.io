@@ -34,11 +34,11 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 | [Statistical decision theory](reviews/statistical-decision-theory.md) | I | 33 | 124 | 34 | 124 | 0 | 0 | 0 | 1 | 25 | 12 | 2 | 1 | 0 |
 | [Information theory](reviews/information-theory.md) | I | 30 | 163 | 30 | 206 | 33 | 75 | 0 | 2 | 60 | 2 | 0 | 0 | 0 |
 | [Information geometry](reviews/information-geometry.md) | I | 31 | 117 | 31 | 128 | 0 | 13 | 0 | 5 | 43 | 3 | 1 | 1 | 0 |
-| [Causal inference](reviews/causal-inference.md) | I | 20 | 74 | 20 | 75 | 14 | 2 | 0 | 1 | 29 | 0 | 0 | 0 | 0 |
-| [Statistical learning](reviews/statistical-learning.md) | I | 23 | 179 | 23 | 185 | 26 | 8 | 0 | 2 | 31 | 0 | 2 | 0 | 0 |
+| [Causal inference](reviews/causal-inference.md) | I | 20 | 76 | 20 | 75 | 0 | 0 | 0 | 0 | 29 | 1 | 3 | 0 | 0 |
+| [Statistical learning](reviews/statistical-learning.md) | I | 23 | 187 | 23 | 185 | 0 | 0 | 0 | 2 | 31 | 4 | 3 | 0 | 0 |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | I | 33 | 104 | 175 | 90 | 0 | 0 | 0 | 6 | 63 | 6 | 0 | 1 | 0 |
 | [Transformers](reviews/transformers.md) | I | 25 | 4 | 92 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
-| Total |  | 682 | 2746 | 920 | 3056 | 93 | 415 | 30 | 85 | 771 | 205 | 91 | 22 | 0 |
+| Total |  | 682 | 2756 | 920 | 3056 | 53 | 405 | 30 | 84 | 771 | 210 | 95 | 22 | 0 |
 
 ## How to use the cues
 

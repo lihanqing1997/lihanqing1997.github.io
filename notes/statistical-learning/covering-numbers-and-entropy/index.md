@@ -128,7 +128,7 @@ X_g=\frac1n\sum_{i=1}^n\varepsilon_i g(Z_i),
 \qquad
 d_n(g,h)=\left\{\frac1n\sum_{i=1}^n(g(Z_i)-h(Z_i))^2\right\}^{1/2}.
 \]
-Conditional on \(Z_1,\ldots,Z_n\), for every \(\alpha>0\),
+Conditional on \(Z_1,\ldots,Z_n\), suppose the diameter \(D\) is finite and positive. For \(0<\alpha\le D/2\),
 \[
 \widehat{\mathfrak R}_n(\mathcal G)
 \le4\alpha+
@@ -138,9 +138,10 @@ Conditional on \(Z_1,\ldots,Z_n\), for every \(\alpha>0\),
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Choose minimal nets at scales \(2^{-k}\) down to \(\alpha\), and represent each \(g\) by the telescoping sum of its successive projections. Rademacher increments are sub-Gaussian with standard deviation \(d_n(g,h)/\sqrt n\). Massart's finite-class lemma controls the maximum at each scale by
-\(2^{-k}\sqrt{\log N(2^{-k})/n}\). Sum the scales, compare the Riemann sum with the integral, and bound the unresolved final increment by \(4\alpha\).
+\begin{proof}
+Let \(r_k=D2^{-k}\) and choose a singleton at level zero and minimal \(r_k\)-nets thereafter, using nearest representatives \(\pi_k g\). Stop at the largest \(K\ge0\) with \(r_K\ge2\alpha\). If a required covering number is infinite, the integral is infinite. The initial signed sum has mean zero. Cauchy–Schwarz bounds the unresolved difference \(|X_g-X_{\pi_Kg}|\) by \(r_K<4\alpha\).
+
+Telescope the intermediate differences. At level \(k\) there are at most \(N(r_k)^2\) possible pairs and their distances are at most \(r_k+r_{k-1}=3r_k\). Massart's lemma bounds the expected maximum at this level by \(6r_k\sqrt{\log N(r_k)/n}\). Since the integrand is nonincreasing, \(r_k\sqrt{\log N(r_k)}\) is at most twice its integral from \(r_k/2\) to \(r_k\). These intervals are disjoint apart from endpoints and lie in \([\alpha,D/2]\). Summing gives the claim. For diameter zero the complexity itself is zero.
 \end{proof}
 
 ### Polynomial and logarithmic entropy regimes
@@ -184,9 +185,8 @@ Let
 as \(\varepsilon\downarrow0\), up to constants depending on \(d,s,L\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-For the upper bound, partition the domain into cubes of side length
-\(h\asymp\varepsilon^{1/s}\), approximate each function by local Taylor polynomials, and quantize the finitely many coefficients consistently with Hölder constraints. The number of cubes is \(h^{-d}\asymp\varepsilon^{-d/s}\), producing exponential covering size. For the lower bound, place disjoint smooth bumps of width \(h\) and amplitude \(h^s\), choose their signs independently, and use a Varshamov-Gilbert subset. Distinct sign patterns are separated in sup norm by a constant times \(\varepsilon\).
+\begin{proof}
+Use the convention \(s=k+\beta\) with \(k\) a nonnegative integer and \(0<\beta\le1\), including the Lipschitz endpoint. Bound all derivatives through order \(k\) and the order-\(k\) Hölder seminorm by \(L>0\). This is the class of the [smooth entropy proof](/notes/empirical-processes/entropy-of-smooth-classes/#theorem-kolmogorovtikhomirov-entropy) with \(M=L\). Equivalently divide the functions by \(L\), which takes a sup-norm cover at radius \(\varepsilon\) to one at radius \(\varepsilon/L\) and preserves packing correspondences in both directions. Substitution in the upper and lower estimates there gives \((L/\varepsilon)^{d/s}\) up to constants.
 \end{proof}
 
 ### Bracketing laws of large numbers and central limits
@@ -201,8 +201,10 @@ If an integrable envelope exists and
 then, under standard measurability conditions, \(\mathcal G\) is \(P\)-Donsker.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-A finite \(L^1\)-bracketing cover reduces the uniform law to finitely many endpoint laws plus bracket widths. For the central limit theorem, bracketing entropy controls asymptotic equicontinuity of the empirical process through a maximal inequality; finite-dimensional convergence follows from the multivariate central limit theorem. Tightness and finite-dimensional convergence yield weak convergence in \(\ell^\infty(\mathcal G)\).
+\begin{proof}
+Clip each bracket endpoint to the integrable envelope and its negative. For \(\ell\le g\le u\) in a bracket of width at most \(\varepsilon\), \(P_ng-Pg\le(P_n-P)u+\varepsilon\), and \(Pg-P_ng\le(P-P_n)\ell+\varepsilon\). For a finite cover the maximum of the endpoint errors vanishes almost surely by the strong law. Intersect these events for widths \(1/m\) and then send \(m\) to infinity.
+
+For the second conclusion apply the [bracketing central limit theorem](/notes/empirical-processes/donsker-and-gaussian-limits/#theorem-bracketing-central-limit-theorem). Take pointwise measurable classes with measurable brackets and envelope. Its integral includes an additional one under the square root, which costs at most one since \(\sqrt{1+a}\le1+\sqrt a\). Square integrability and the required integral are thus available. When \(\|F\|_2=0\) every function vanishes off a common null set, and the process is identically zero almost surely.
 \end{proof}
 
 ### Sudakov lower bound
@@ -217,8 +219,8 @@ For a centered Gaussian process
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Restrict the process to a maximal \(\varepsilon\)-packing. Gaussian comparison reduces to the maximum of nearly independent normal variables whose pairwise increment variances are at least \(\varepsilon^2\). The expected maximum of \(M\) such variables is of order \(\varepsilon\sqrt{\log M}\). Thus large entropy is not merely an artifact of Dudley's upper bound; it forces a large stochastic supremum.
+\begin{proof}
+Take a finite \(\varepsilon\)-separated subset of size \(m\). Its increments have variances at least \(\varepsilon^2\), those of \(m\) independent \(N(0,\varepsilon^2/2)\) variables. The [Gaussian comparison and maximum calculation](/notes/empirical-processes/chaining-and-gaussian-comparison/#theorem-sudakov) therefore lower bounds the expected maximum on this subset by \(c\varepsilon\sqrt{\log m}\). The full measurable supremum dominates every such maximum. Let \(m\) increase to the packing number, allowing infinity. A singleton gives zero on the right.
 \end{proof}
 
 For full empirical-process versions of these results, including outer probability and asymptotic equicontinuity, see <a href="{{ '/notes/empirical-processes/covering-and-bracketing-numbers/' | relative_url }}">covering and bracketing numbers</a> and the following entropy chapters.

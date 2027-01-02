@@ -160,16 +160,15 @@ The bound grows with training time. Early stopping is therefore simultaneously a
 ### Strong convexity removes time dependence
 
 \begin{theorem}\label{theorem-strong-convexity-removes-time-dependence}
-If the population of per-example objectives is additionally \(\mu\)-strongly convex, contractive recursions yield SGD stability of order
-\[
-\frac{L^2}{\mu n}
-\]
-under suitable decreasing step sizes, uniformly over long training horizons.
+On a closed convex constraint set assume every example loss is twice continuously differentiable with gradient norm at most \(L\) and Hessian between \(\mu I\) and \(\beta I\), \(\mu>0\). Projected SGD with independent uniform indices, common initialization and \(0\le\eta_t\le1/\beta\) has expected uniform stability at most \(2L^2/(\mu n)\) at every deterministic time.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Strong convexity turns the nonexpansive factor into \(1-\mu\eta_t\). The neighboring-example shock at time \(t\) has size \(2L\eta_t/n\), but it is multiplied by
-\(\prod_{s>t}(1-\mu\eta_s)\) before the final iterate. Summing this damped impulse response is \(O(L/(\mu n))\), and Lipschitzness supplies the second factor \(L\).
+\begin{proof}
+Couple the indices and starting point. For a common example the difference of the unprojected updates is \((I-\eta_t H)(w-w')\), where \(H\) is the Hessian averaged along the segment. Its eigenvalues before the update are in \([\mu,\beta]\), so the map contracts by at most \(1-\eta_t\mu\). If the examples differ, insert the common-example update at \(w'\) and pay an extra \(2L\eta_t\) by the gradient bound. Projection is nonexpansive. Conditional on the past the different index is hit with probability \(1/n\). Therefore expected distances obey
+\[
+d_{t+1}\le(1-\mu\eta_t)d_t+2L\eta_t/n.
+\]
+Starting from zero, induction bounds every \(d_t\) by \(2L/(\mu n)\). The gradient bound makes every test loss \(L\)-Lipschitz, giving the stated stability.
 \end{proof}
 
 ### Stability does not imply good approximation
@@ -187,8 +186,12 @@ An
 \[
 P(A(S)\in B)\le e^\varepsilon P(A(S')\in B)
 \]
-for every measurable output event \(B\). For bounded losses, this multiplicative distributional stability implies expectation generalization bounds of order \(e^\varepsilon-1\), with stronger high-probability statements available under approximate privacy.
+for every measurable output event \(B\). For bounded losses, this multiplicative distributional stability implies expectation generalization bounds of order \(e^\varepsilon-1\) for the absolute value of the expected gap.
 \end{proposition}
+
+\begin{proof}
+Translate and rescale the loss to \([0,1]\). Integrate the privacy inequality for the events \(\{\ell(A,z)>u\}\) over \(0<u<1\). Interchanging the samples as well shows the two expected losses differ by at most \(e^\varepsilon-1\). Replace observation \(i\) by an independent copy and evaluate both algorithms at the original observation. The replaced algorithm is independent of that observation and has the same marginal law, so its expected loss is expected population risk. Averaging the other terms gives expected empirical risk. Undoing the rescaling multiplies the bound by the loss range.
+\end{proof}
 
 Uniform stability is a pointwise deterministic comparison of losses; differential privacy compares output laws. Neither subsumes the other without extra assumptions, but both formalize limited dependence on one individual observation.
 
