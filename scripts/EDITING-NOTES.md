@@ -47,6 +47,11 @@ The first factor tends to \(f'(a)\) and the second tends to zero.
   renumbering. Check numeric references in prose after inserting a result.
 - Write `\begin{proof}` for a full proof or `\begin{proof}[Proof outline.]`
   for an outline. A proof's optional title is its complete displayed label.
+  To keep a proof link stable, use an explicit label such as
+  `\begin{proof}\label{proof-of-continuity}`. Check unlabeled proofs
+  before inserting a new proof earlier in a chapter. Their automatic
+  numbers follow position, so a familiar link could lead to a different
+  argument. Preserve old link targets with explicit labels where needed.
   Math History keeps unnumbered labels.
 - Use the [chapter template](templates/note-chapter.md) for learning
   goals, exercises, hints, solutions and sources. Put each exercise inside

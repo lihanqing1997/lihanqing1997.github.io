@@ -56,7 +56,7 @@ for(const r of audit.records) {
     layoutRows.push(row([link,...layout(p)]));
     if(r.level==="II") researchRows.push(row([link,teaching(p).length,...prompts.map(k=>size(p,c=>c.lesson?.research.includes(k))),outlook]));
     structure.push(row([link,...editorial(p),outlook]));
-    const lines=["# "+title+" · Standard "+r.level,"","[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#"+slug+") · Outlook — "+outlook,"",
+    const lines=["# "+title+" · Standard "+r.level,"","[Review index](../NOTES_REVIEW.md) · [Revision record](../NOTES_AUDIT.md#revision-record) · [Original close reading](../NOTES_AUDIT.md#"+slug+") · Outlook — "+outlook,"",
         "Each link opens the Markdown source at the argument or claim. Read the preceding assumptions. Unmarked entries still require review. A trace flag may reflect a shared proof or a reference elsewhere.","",...legend,""];
     lines.push("Check motivation, prerequisites, proof strategy, all assumptions and implications, counterexamples, applications and exercise solutions. "+
         (r.level==="II"?"Trace core arguments to papers, test limitations and verify the subject outlook. Typical practice range 5–10.":"Preserve useful advanced arguments. Typical practice range 3–6.")+" Counts are guidance only.","");

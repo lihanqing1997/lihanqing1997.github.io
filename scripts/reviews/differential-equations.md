@@ -1,6 +1,6 @@
 # Differential equations · Standard I
 
-[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#differential-equations) · Outlook — Optional
+[Review index](../NOTES_REVIEW.md) · [Revision record](../NOTES_AUDIT.md#revision-record) · [Original close reading](../NOTES_AUDIT.md#differential-equations) · Outlook — Optional
 
 Each link opens the Markdown source at the argument or claim. Read the preceding assumptions. Unmarked entries still require review. A trace flag may reflect a shared proof or a reference elsewhere.
 

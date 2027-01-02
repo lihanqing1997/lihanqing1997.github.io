@@ -12,7 +12,7 @@ The [first revision](https://github.com/lihanqing1997/lihanqing1997.github.io/co
 
 ### Research subjects
 
-Each of the 91 original chapters now includes a worked application, a separate transfer problem with hint and solution, a learning goal and a source. Three new guided reading chapters connect results to papers and bounded projects. One independent exercise per chapter is a starting set. The usual range in the standard remains a guide for further problem selection.
+Each of the 91 original research chapters now includes a worked application, a separate transfer problem with hint and solution, a learning goal and a source. Three new guided reading chapters connect results to papers and bounded projects. One independent exercise per chapter is a starting set. The usual range in the standard remains a guide for further problem selection.
 
 - Bayesian Statistics. In Chapter 15 the coordinate proof now normalizes the exponential tilt and shows the exact gain by a KL difference. Chapter 29 separates the union bound under the null from the single covering test under an alternative. Chapter 35 separates conditional Gaussian error from missed support mass. Chapters 36–44 distinguish prediction, posterior shape and approximation error.
 - Statistical Inference. The revisions address the LAN remainder, the convolution argument and the conditional bootstrap step. The exercises include support-dependent score identities, a boundary likelihood ratio and the effect of a nuisance product at the critical exponent.
@@ -31,15 +31,60 @@ The two background sequences now have practice material across all 61 chapters. 
 
 A learning goal, worked application, problem, separate hint and solution, and suggested reading now accompany the 385 remaining chapters in mathematics, optimization, numerical analysis, differential equations, information theory, information geometry, causal inference and statistical learning. Worked cases also supplement the existing problem sets in 28 Optimal Transport chapters and 13 Reinforcement Learning chapters, topics or appendices. Probability Theory and Transformers already had these components. The new instructional material is in the same Markdown files as the arguments. Section labels distinguish repeated topics while keeping their old links.
 
-This completes a presentation and practice pass across the technical inventory. It does not close the separate proof queue. See the [proof counts](NOTES_REVIEW.md#proof-coverage) and each subject ledger for outstanding outlines, claims without paired proof blocks, qualifications and other review cues. Exercise ranges are guidance. The first addition to a chapter that had no exercises is one solved transfer problem.
+### Proof review across the remaining subjects
+
+The [research revision](https://github.com/lihanqing1997/lihanqing1997.github.io/commit/049c976640321cf5240000ec107a080ecd1e4c58) and [empirical process and decision theory revision](https://github.com/lihanqing1997/lihanqing1997.github.io/commit/94e6d6251d6785771706f318ac1c16feb999781a) were followed by the [mathematics](https://github.com/lihanqing1997/lihanqing1997.github.io/commit/170f64a6d95f4b54e56e71fd9e99b23949921ab0) and [remaining practice material](https://github.com/lihanqing1997/lihanqing1997.github.io/commit/137010379486fc0c587dfe28c7301c346c8439fe). At that point 93 outlines and 415 claims still needed attention. The following revisions address those passages. The links show the statements, proofs and surrounding text together.
+
+| Subjects | Selected checks and corrections |
+|---|---|
+| [Causal inference and statistical learning](https://github.com/lihanqing1997/lihanqing1997.github.io/commit/c70901ff1be574167a66b631033f6273133e3dcc) | Separate the assumptions on treatment assignment from those on observed outcomes. Trace the graphical separation argument and the roles of independence and coupling in generalization bounds. |
+| [Information theory and information geometry](https://github.com/lihanqing1997/lihanqing1997.github.io/commit/eacd3f82fe20185e841ed06d7a296b8571e14756) | Correct the direction of the normalized maximum likelihood comparison. Distinguish strict rate separation from equality at capacity. State the support and integrability assumptions behind exponential tilting. |
+| [Optimization, analysis, algebra and topology](https://github.com/lihanqing1997/lihanqing1997.github.io/commit/e7578b1693db072422e3ccb30f1d32390662cf02) | Give the matrix factorizations and approximation lower bounds, track the descent inequalities in ADMM, and explain how tightness prevents escape of mass in the compactness argument. |
+| [Differential geometry, number theory and optimal transport](https://github.com/lihanqing1997/lihanqing1997.github.io/commit/9ce68bff5fefd04f1515e6b2272b21575e6ec61f) | Check the domains of flows and geometric extensions. Separate the algebraic and lattice steps in the unit theorem. Distinguish proved transport results from imported regularity theorems. |
+| [Numerical analysis and differential equations](https://github.com/lihanqing1997/lihanqing1997.github.io/commit/070a8e09668f65f16cfa98ba175141fda019caeb) | Bound reciprocal perturbations on both sides, integrate over an unoriented interval for norm estimates, and check the sign of the perturbation in the maximum principle. |
+| [Complex analysis](https://github.com/lihanqing1997/lihanqing1997.github.io/commit/38e220554a3f0194c38779652bc5199d7db1184e) | State the contour index restriction, distinguish cancellation from a simple pole, compute the strict derivative improvement for an extremal map, and construct holomorphic corrections to prescribed principal parts even for poles approaching the boundary. |
+
+### Additional checks on January 2, 2027
+
+The [last content revision](https://github.com/lihanqing1997/lihanqing1997.github.io/commit/f529890a08013375b4e79af50078d02544d2f09b) also covered arguments outside the outline and trace lists.
+
+- [Stability and generalization](../notes/statistical-learning/stability-and-generalization/index.md) now includes the sample-size term for deletion. Replacing one point keeps the sample size fixed. With squared loss the sample mean gives a correction of $v/(n(n-1))$ for variance $v>0$. The chapter also derives the regularized minimizer bound and the coupled gradient recursion.
+- [Sequential empirical processes](../notes/empirical-processes/sequential-empirical-processes/index.md) separates the mean drift of the tied-down process from convergence of its centered fluctuations. [Potential outcomes](../notes/causal-inference/potential-outcomes/index.md) gives two explicit laws with the same observations and expands the randomization variance from the assignment covariances.
+- [Bregman divergences](../notes/information-geometry/bregman-divergences/index.md) corrects a factor of two and checks the order of the dual arguments. [Contour integration](../notes/complex-analysis/evaluation-of-integrals-by-residues/index.md) computes the branch jump and both arc bounds.
+- Additional solved problems address equality in the [moment inequality](../notes/probability-theory/moments-kurtosis-tail-behavior/index.md), a [bridge after a CDF jump](../notes/empirical-processes/empirical-distribution-functions/index.md), the [direction of continuity](../notes/general-topology/continuity-and-homeomorphisms/index.md) and the [empty attention block](../notes/transformers/serving-and-cache/index.md). A zero-mass row needs an explicit convention before division.
+
+### Results and limits of the checks
+
+| Measure | Original audit | Revised pages |
+|---|---:|---:|
+| Technical pages | 679 | 682 |
+| Formal claims | 3,061 | 3,056 |
+| Proof blocks | 2,615 | 3,113 |
+| Outlines | 160 | 0 |
+| Claims without a paired proof or an external designation | 556 | 0 |
+| Explicit external results | 20 | 39 |
+| Solutions | 387 | 924 |
+| Empty proof or solution blocks | 0 | 0 |
+
+Five passages in the Bayesian literature maps now appear as remarks because they organize reading strategies and comparisons. Their text and link targets remain available. An imported theorem is a dependency. The 39 explicit entries appear on 29 pages and are separate from locally proved results. Other proofs may also use standard prerequisites. The [review ledgers](NOTES_REVIEW.md#proof-coverage) retain the checks for compact arguments, interchanges, shortcuts, scope and reasoning in prose. Those cues overlap. Even a proof with no cues requires mathematical judgment.
+
+All 680 non-lab pages passed the numbering, collapsed contents and quick-link checks. The 674 teaching pages contain 679 labeled worked examples and 920 exercises with solutions. The Reinforcement Learning reading guide supplies four more solutions. There are 584 teaching pages with a single exercise. Additional independent problems remain useful, especially in the research chapters. The ranges in the standard are advisory.
+
+Source, language, build and structural checks passed, as did all ten scanner tests. The original 13,890 article IDs were present in the rebuilt pages. Checking the text at proof targets as well as the IDs identified shifted numeric links, which were restored. All 53,712 mathematical expressions extracted from the rendered technical articles passed a separate KaTeX syntax check. The site uses MathJax. The local build covered the notes and shared templates. The link check examined 47,995 internal references. All 47 distinct targets outside that checkout were present in the repository. There were no unresolved fragments.
+
+The live site was checked at desktop and phone widths, including the section list, study links, expandable hints and solutions, a horizontally scrollable research table and project checks. The three new guides and examples of both editorial standards were inspected on the deployed site. The lab experiments were not rerun. This review does not establish that every proof, source or exercise is correct.
+
+---
 
 ## Scope and decisions
+
+**Historical record.** Everything below describes the original source snapshot, including the findings and proposed revision order. For the current state, see the [revision record](#revision-record) and [current inventory](NOTES_REVIEW.md).
 
 All 24 technical subjects were checked against their sources and rendered lessons. The 679 pages comprise 663 chapters, six topics, five appendices, two labs, two research pages and one reading guide. Math History is excluded. The internal assignment affects editorial expectations only. None of the four public categories or subject placements changed.
 
 The inventory covers 3,061 formal claims, 2,615 proof blocks and 387 solutions. The automated checks found no empty proof or solution blocks and no structural failures. They identified 160 outlines across 121 pages, 556 claims to trace across 285 pages and 20 explicitly marked external results across 13 pages. Counts overlap. A trace flag can indicate a shared proof, an imported result or an actual omission. A successful build cannot establish validity.
 
-The close readings below cover selected passages in every subject, including arguments that attracted no warning. They are not a certification of all arguments, exercises or sources. The links identify the source reviewed. Proposed repairs remain open. The [earlier findings](NOTES_PROOF_REVIEW.md) document earlier revisions separately.
+The close readings below cover selected passages in every subject, including arguments that attracted no warning. They are not a certification of all arguments, exercises or sources. The links identify the source reviewed. The revision record above tracks subsequent repairs. The [earlier findings](NOTES_PROOF_REVIEW.md) document earlier revisions separately.
 
 | Standard | Subjects | Pages | Outlines | Claims to trace | Pages missing all three shared components |
 |---|---:|---:|---:|---:|---:|
