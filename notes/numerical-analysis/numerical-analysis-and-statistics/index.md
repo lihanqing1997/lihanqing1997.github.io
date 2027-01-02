@@ -27,6 +27,10 @@ Computation-aware inference treats the reported estimator, posterior summary, or
 Numerical likelihoods may involve quadrature, ODE solvers, matrix factorizations, or iterative optimization. If the numerical tolerance is larger than the statistical uncertainty, inference can be dominated by computation rather than sampling.
 \end{proposition}
 
+\begin{proof}
+In a unit-variance Gaussian location model the negative average log likelihood differs from \((\theta-\bar X)^2/2\) by a constant. Returning \(\bar X+\epsilon_n\) has numerical parameter error \(\epsilon_n\) and objective gap \(\epsilon_n^2/2\). Since the sampling standard deviation is \(n^{-1/2}\), taking \(\epsilon_n=n^{-1/4}\) makes the numerical shift \(n^{1/4}\) standard deviations even while the objective gap tends to zero. This illustrates why one must compare tolerances on a common scale.
+\end{proof}
+
 ### Monte Carlo versus deterministic error
 
 \begin{definition}\label{definition-monte-carlo-versus-deterministic-error}

@@ -34,11 +34,19 @@ Consistency requires the method to reproduce constant solutions and first deriva
 A linear multistep method is zero-stable exactly when every root of \(\rho\) lies in the closed unit disk and roots on the unit circle are simple. This prevents parasitic modes from growing when \(h\to0\).
 \end{theorem}
 
+\begin{proof}
+Store the last \(k\) perturbations as a vector. With zero right side each step multiplies by the companion matrix of \(\rho\). The root condition proved below is exactly boundedness of its powers. The same bound controls the response to each additive defect by propagating it with the remaining powers and summing.
+\end{proof}
+
 ### Dahlquist equivalence
 
 \begin{theorem}\label{theorem-dahlquist-equivalence}
-For linear multistep methods, consistency plus zero-stability is equivalent to convergence. This is the ODE analogue of the consistency-stability-convergence pattern.
+For fixed-coefficient linear multistep methods on smooth Lipschitz initial-value problems with arbitrary consistent starts, consistency plus zero-stability is equivalent to convergence on fixed time intervals. This is the ODE analogue of the consistency-stability-convergence pattern.
 \end{theorem}
+
+\begin{proof}
+For sufficiency use the detailed recurrence argument below. For necessity the zero equation with arbitrary vanishing perturbations of starting values forces zero-stability as proved there. Convergence on the constant solution one implies \(\rho(1)=0\) by taking limits in the first step. For the exact solution \(y(t)=t\) the step defect is \(h[\rho'(1)-\sigma(1)]\). Sum the error recurrence over \(N\) steps with \(Nh\to T>0\). Since \(\rho(1)=0\) all interior coefficients cancel, leaving finitely many endpoint errors tending to zero. Hence \(T[\rho'(1)-\sigma(1)]=0\). These two identities are consistency.
+\end{proof}
 
 ### Adams and BDF families
 
@@ -74,6 +82,10 @@ multistep method is zero stable if and only if every root of \(\rho\) lies in
 \(|\zeta|\le1\), and every root on the unit circle is simple.
 \end{theorem}
 
+\begin{proof}
+Divide by the nonzero leading coefficient and use the companion matrix of the homogeneous recurrence. Its characteristic and minimal polynomials both equal the monic version of \(\rho\) since a companion matrix has a cyclic vector. Thus each distinct root has one Jordan block of the full multiplicity. Inside the disk its powers decay despite polynomial factors, with a nilpotent block eventually zero. A root outside the disk grows exponentially. On the unit circle a size-two or larger block has an entry growing linearly, whereas a simple block stays bounded. This gives both directions of power boundedness, equivalent to uniform propagation of starting perturbations as the time step shrinks.
+\end{proof}
+
 The homogeneous perturbation recurrence has modes
 \(n^\ell\zeta^n\). Roots outside the unit disc grow exponentially; repeated
 unit-modulus roots grow polynomially. The root condition is exactly uniform
@@ -84,6 +96,10 @@ A
 consistent linear multistep method is convergent if and only if it is zero
 stable.
 \end{theorem}
+
+\begin{proof}
+Let \(e_i\) be the numerical error and let the local residuals have norm at most \(h\eta(h)\) with \(\eta(h)\to0\) by consistency. Subtract the exact and numerical recurrences. Each step advances the vector of the last \(k\) errors by the companion matrix plus a last component bounded by \(Ch(\eta(h)+\sum_{i=j}^{j+k}\|e_i\|)\) by the Lipschitz assumption. Iterating and using the power bound counts each error at most \(k+1\) times. For \(nh\le T\) this gives \(\|e_n\|\le C_T(E_0+\eta(h))+C_T h\sum_{i=k}^n\|e_i\|\) with \(E_0\) the largest starting error. Absorb the last term for small \(h\). Induction bounds the rest by \(2C_T(E_0+\eta(h))(1+2C_T h)^n\), which tends to zero with consistent starts. For an implicit method the current step exists uniquely for small \(h\) by contraction of the right side in the newest value. Conversely if powers are unbounded choose indices \(n_j\) and unit vectors \(v_j\) with \(\|C^{n_j}v_j\|\to\infty\). Use the zero differential equation with initial vector \(v_j/\|C^{n_j}v_j\|\) and step \(T/(n_j+k)\). The starts tend to zero but a later error vector has norm one, contradicting convergence.
+\end{proof}
 
 The proof writes the global error recurrence as the stable propagation of
 local truncation errors. Necessity follows by applying convergence to perturbed

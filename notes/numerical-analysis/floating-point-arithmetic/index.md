@@ -25,14 +25,22 @@ A floating-point system stores numbers as \(\pm m\beta^e\), where the base \(\be
 ### Standard rounding model
 
 \begin{lemma}\label{lemma-standard-rounding-model}
-For a normalized operation \(\circ\in\{+,-,\times,/\}\), the computed result is modeled as \(\mathrm{fl}(a\circ b)=(a\circ b)(1+\delta)\), with \(|\delta|\le u\), provided no overflow or underflow occurs. The constant \(u\) is the unit roundoff.
+For correctly rounded arithmetic to nearest with representable inputs and a defined normalized operation \(\circ\in\{+,-,\times,/\}\), the computed result is modeled as \(\mathrm{fl}(a\circ b)=(a\circ b)(1+\delta)\), with \(|\delta|\le u\), provided no overflow or underflow occurs. The constant \(u\) is the unit roundoff.
 \end{lemma}
+
+\begin{proof}
+In a base-\(\beta\) format with \(p\) significant digits, positive numbers in \([\beta^e,\beta^{e+1})\) have spacing \(\beta^{e-p+1}\). Rounding to nearest keeps the absolute error at most half that spacing. Divide by the magnitude of the exact result, at least \(\beta^e\), to get \(u=\beta^{1-p}/2\). Negative results obey the same bound by symmetry. For an exact zero use \(\delta=0\).
+\end{proof}
 
 ### Catastrophic cancellation
 
 \begin{proposition}\label{proposition-catastrophic-cancellation}
 Subtracting nearly equal numbers can turn small relative input errors into large relative output errors. If \(x\approx y\), then the relative condition of \(x-y\) with respect to perturbations in \(x,y\) is proportional to \((|x|+|y|)/|x-y|\).
 \end{proposition}
+
+\begin{proof}
+Perturb the inputs by at most \(\epsilon|x|\) and \(\epsilon|y|\). Their difference changes by at most \(\epsilon(|x|+|y|)\), attained for opposite perturbation signs in real arithmetic. Divide by the nonzero output magnitude. At equality of inputs relative error is undefined. The amplification concerns inherited input errors even when the subtraction itself is exact.
+\end{proof}
 
 ### Stable summation
 

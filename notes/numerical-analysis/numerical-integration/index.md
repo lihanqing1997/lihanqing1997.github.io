@@ -28,17 +28,29 @@ A quadrature rule approximates \(\int_a^b f(x)\,\mathrm{d}x\) by \(\sum_{j=1}^n 
 Newton-Cotes rules integrate the polynomial interpolant through equally spaced nodes. The trapezoidal and Simpson rules are the most stable low-order examples; high-order closed Newton-Cotes rules may have undesirable weights.
 \end{proposition}
 
+\begin{proof}
+Integrate the Lagrange formula at equally spaced nodes to obtain weights \(w_j=\int_a^b\ell_j(x)\,dx\). The two-node weights are \((b-a)(1,1)/2\) and the three-node weights \((b-a)(1,4,1)/6\) by elementary integration. In both cases the sum of absolute weights equals \(b-a\), the minimum allowed by exactness on constants. Thus input errors bounded by \(\epsilon\) contribute at most \((b-a)\epsilon\). With negative weights the absolute sum is larger and opposing signs of errors can attain that amplification.
+\end{proof}
+
 ### Gaussian quadrature
 
 \begin{theorem}\label{theorem-gaussian-quadrature}
 For a positive weight on an interval, the \(n\)-point Gaussian quadrature rule chooses nodes as zeros of an orthogonal polynomial and is exact for all polynomials of degree at most \(2n-1\).
 \end{theorem}
 
+\begin{proof}
+A degree-\(n\) orthogonal polynomial must have \(n\) distinct interior sign changes. Otherwise multiply by the product of the linear factors at its sign changes. This polynomial has smaller degree and the product has constant sign with nonzero integral against the positive weight, contradicting orthogonality. For any polynomial of degree at most \(2n-1\) divide by the orthogonal polynomial. The quotient has degree below \(n\), so the multiple integrates to zero and vanishes at every node. The remainder of degree below \(n\) is integrated exactly by the interpolatory weights. Applying exactness to each squared cardinal polynomial gives positivity of its weight.
+\end{proof}
+
 ### Error representation
 
 \begin{proposition}\label{proposition-error-representation}
 Quadrature error can be expressed through derivatives, Peano kernels, or orthogonal polynomial remainders. Each representation emphasizes a different cause of error: smoothness, endpoint behavior, or projection residual.
 \end{proposition}
+
+\begin{proof}
+Let the linear error functional \(E\) annihilate polynomials of degree below \(m\). Taylor with integral remainder writes \(f\) as that polynomial plus \(\int_a^b (x-t)_+^{m-1}f^{(m)}(t)/(m-1)!\,dt\) for \(m\ge2\). Apply \(E\) and interchange the finite quadrature sum and the ordinary integrals for continuous data. This gives \(E(f)=\int K(t)f^{(m)}(t)\,dt\) with \(K(t)=E((x-t)_+^{m-1})/(m-1)!\). The absolute error is bounded by \(\|K\|_1\|f^{(m)}\|_\infty\).
+\end{proof}
 
 ### Oscillatory and singular integrals
 

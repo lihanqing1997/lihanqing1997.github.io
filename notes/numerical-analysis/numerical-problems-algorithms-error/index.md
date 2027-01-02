@@ -39,10 +39,10 @@ The backward error of an approximation \(\widehat y\) is the smallest perturbati
 In a finite computation the total error is usually decomposed as approximation error plus propagated rounding error. For a discretization parameter \(h\) and floating-point unit roundoff \(u\), one often obtains a bound of the form \(C_1h^p+C_2u h^{-q}\), which explains why simply making \(h\) smaller can eventually make the answer worse.
 \end{proposition}
 
-### Proof by comparison
+<span id="proof-by-comparison"></span>
 
 \begin{proof}
-A typical numerical proof compares three objects: the exact continuum solution, the exact discrete solution, and the computed discrete solution. The first gap is controlled by approximation theory; the second by stability of the discrete algorithm.
+Write \(y\) for the true answer, \(y_h\) for the exact discrete one and \(\widehat y_h\) for its computed value. If the errors of approximation and computation are bounded by \(C_1h^p\) and \(C_2u h^{-q}\) respectively, insert \(y_h\) and use the triangle inequality. With positive constants and exponents the derivative of this upper bound has the sign of \(pC_1h^{p+q}-qC_2u\). The minimizing scale is \((qC_2u/(pC_1))^{1/(p+q)}\). It minimizes the guarantee, while actual rounding errors can vary from step to step.
 \end{proof}
 
 <!-- rigorous-expansion-2026 -->

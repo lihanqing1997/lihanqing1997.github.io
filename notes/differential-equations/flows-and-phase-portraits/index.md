@@ -77,6 +77,10 @@ with respect to \(x\), justified by differentiable dependence on initial data.
 \]
 \end{corollary}
 
+\begin{proof}
+The derivative of the flow solves \(J'=Df(\phi_t(x))J\) with \(J(0)=I\). It is invertible by differentiating the inverse local flow identity. Jacobi's formula gives \((\det J)'=\det J\,\operatorname{tr}(J^{-1}Df\,J)=\det J\,\operatorname{div}f(\phi_t(x))\) by cyclicity. The scalar equation with initial determinant one integrates to the claimed exponential.
+\end{proof}
+
 This follows from Jacobi's determinant formula. Divergence-free flows
 preserve volume; negative divergence contracts it.
 

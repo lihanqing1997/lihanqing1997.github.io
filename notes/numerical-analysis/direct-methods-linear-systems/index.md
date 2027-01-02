@@ -28,11 +28,19 @@ Gaussian elimination factors a matrix into triangular factors by eliminating sub
 If the leading pivots are nonzero, \(A=LU\) with \(L\) unit lower triangular and \(U\) upper triangular. With row pivoting, one obtains \(PA=LU\), which greatly improves numerical reliability.
 \end{proposition}
 
+\begin{proof}
+For a nonzero first pivot \(a\), subtract \(v_i/a\) times the first row from each lower row with first entry \(v_i\). The inverse of these operations is unit lower triangular with first subcolumn \(v/a\). Induct on the trailing Schur complement. The pivot assumptions allow every step, and the accumulated inverse elimination multipliers form \(L\). With row interchanges also exchange previously stored multipliers in those rows so all permutations collect into one \(P\). Choosing the largest available absolute pivot bounds each exact multiplier by one, although updated entries can still grow.
+\end{proof}
+
 ### Backward stability with pivoting
 
 \begin{theorem}\label{theorem-backward-stability-with-pivoting}
 Gaussian elimination with partial pivoting computes the exact solution of \((A+\Delta A)\widehat x=b\), where \(\|\Delta A\|\) is small relative to \(\|A\|\) up to a growth factor. In most practical problems this gives stable solutions.
 \end{theorem}
+
+\begin{proof}
+Use the factorization estimate below. The same scalar rounding argument in forward and backward substitution gives \((\widehat L+E_L)y=Pb\) and \((\widehat U+E_U)\widehat x=y\) with componentwise errors at most \(\gamma_{cn}\) times the respective absolute factors. Indeed each computed row is a sequence of rounded subtractions of products and a final division. Dividing through by their rounding factors yields the exact row with each coefficient multiplied by a product of at most \(cn\) factors or reciprocals. Multiply the two triangular equations and subtract \(PA\). The total perturbation is bounded entrywise by \((3\gamma_{cn}+\gamma_{cn}^2)|\widehat L||\widehat U|\). Apply \(P^\top\) to return to the original order. Large factor growth can outweigh small roundoff.
+\end{proof}
 
 ### Pivot growth
 
@@ -78,12 +86,16 @@ PA+\Delta A=\widehat L\widehat U,
 Consequently,
 \[
 \|\Delta A\|_\infty
-\lesssim nu\,\rho\,\|A\|_\infty,
+\le\gamma_{cn}\|\widehat L\|_\infty\,\rho\,\|A\|_\infty,
 \qquad
 \rho=\frac{\|\widehat U\|_\infty}{\|A\|_\infty},
 \]
-up to modest factors.
+for a fixed implementation constant \(c\) with \(cnu<1\), provided all elimination steps finish without breakdown, overflow or underflow. The multiplier norm must be retained in this consequence.
 \end{theorem}
+
+\begin{proof}
+Follow one entry through the eventual pivot ordering. Each update is \(a_{k+1}=(a_k-\widehat l_{ik}\widehat u_{kj}(1+\delta_k))(1+\epsilon_k)\) with both errors bounded by \(u\). Solve backward for \(a_k\). Repeated substitution expresses the initial permuted entry as a sum of computed products times factors \((1+\delta_k)\prod_{s<k}(1+\epsilon_s)^{-1}\). The terminal entry is an upper entry or a multiplier times its pivot divided by one final rounding factor. Each coefficient thus contains at most \(cn\) factors or reciprocals for a fixed implementation constant. For \(m u<1\) these products are between \((1-u)^m\) and \((1-u)^{-m}\), hence within \(\gamma_m=mu/(1-mu)\) of one by Bernoulli's inequality. Subtract the exact product of the computed factors and sum absolute values entrywise. Take maximum row sums, use submultiplicativity, then substitute the definition of \(\rho\). Even with bounded multipliers the row norm of the lower factor can grow with \(n\).
+\end{proof}
 
 The proof accumulates local dot-product errors in each Schur-complement
 update and reinterprets them as perturbations to the original entries. Growth

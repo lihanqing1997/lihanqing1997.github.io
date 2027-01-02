@@ -28,11 +28,19 @@ The forward difference \((f(x+h)-f(x))/h\), backward difference \((f(x)-f(x-h))/
 If \(f\) is smooth, Taylor expansion gives first-order error for one-sided differences and second-order error for centered differences. Higher-order formulas are obtained by forcing more Taylor coefficients to cancel.
 \end{proposition}
 
+\begin{proof}
+Taylor at \(x\) gives \(f(x+h)-f(x)=hf'(x)+h^2 f^{(2)}(x)/2+O(h^3)\). Division by \(h\) leaves a first-order term. Subtract the expansion at \(-h\) from that at \(h\). Even powers cancel, so division by \(2h\) leaves \(h^2 f^{(3)}(x)/6+o(h^2)\) for \(C^3\) data. In a weighted stencil each Taylor coefficient is multiplied by the corresponding power moment of the offsets. Matching those moments cancels lower-order errors.
+\end{proof}
+
 ### Roundoff barrier
 
 \begin{theorem}\label{theorem-roundoff-barrier}
 For finite precision data, the differentiation error has the typical form \(C_1h^p+C_2u/h\). The optimal step size balances truncation error against cancellation and is not obtained by taking \(h\) as small as possible.
 \end{theorem}
+
+\begin{proof}
+Errors of size \(O(u)\) in numerator values cost \(O(u/h)\) after division by step length. Add the truncation bound \(C_1h^p\). For positive constants the derivative of the sum vanishes at \(pC_1h^{p+1}=C_2u\) and changes from negative to positive there. Thus the minimizing step scales as \(u^{1/(p+1)}\), explaining the failure of indefinite refinement.
+\end{proof}
 
 ### Ill-posedness
 
@@ -45,6 +53,10 @@ Differentiation is not a continuous operation from uniform noisy data to uniform
 \begin{proposition}\label{proposition-complex-step-derivative}
 For analytic real-valued functions extendable to complex inputs, \(\operatorname{Im} f(x+ih)/h\) approximates \(f'(x)\) without subtractive cancellation. This is a useful computational trick when complex arithmetic is available.
 \end{proposition}
+
+\begin{proof}
+For a holomorphic extension real on the real axis, the Taylor coefficients at the real point are real. Hence the imaginary part at \(x+ih\) is \(hf'(x)-h^3 f^{(3)}(x)/6+O(h^5)\). Divide by \(h\). No nearby real function values are subtracted. The implementation must preserve the imaginary perturbation, so an operation such as taking a real absolute value can invalidate the estimate.
+\end{proof}
 
 <!-- rigorous-expansion-2026 -->
 

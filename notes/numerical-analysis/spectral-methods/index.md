@@ -28,6 +28,10 @@ A spectral method approximates a function by a truncated expansion in global bas
 For analytic functions, coefficients in suitable spectral expansions decay exponentially. Truncation error can therefore decay faster than any algebraic power of the resolution parameter.
 \end{theorem}
 
+\begin{proof}
+For example let a \(2\pi\)-periodic function extend holomorphically to \(|\operatorname{Im}z|<a\). For \(0<b<a\) let \(M_b\) bound it on the closed substrip by periodicity. Shift the Fourier coefficient contour down by \(b\) for positive frequencies and up for negative frequencies. Vertical sides cancel by periodicity and Cauchy gives \(|\widehat f(k)|\le M_be^{-b|k|}\). The uniform error after frequency \(N\) is at most \(2M_be^{-b(N+1)}/(1-e^{-b})\) by geometric summation. This hypothesis concerns the periodic extension, so unmatched endpoints can destroy the rate.
+\end{proof}
+
 ### Pseudospectral collocation
 
 \begin{definition}\label{definition-pseudospectral-collocation}
@@ -39,6 +43,10 @@ A pseudospectral method represents the solution globally but enforces equations 
 \begin{proposition}\label{proposition-aliasing}
 Nonlinear products generate frequencies beyond the truncated basis. Without dealiasing, these unresolved modes fold back into lower modes and contaminate the computation.
 \end{proposition}
+
+\begin{proof}
+On the grid \(x_j=2\pi j/N\), frequencies \(k\) and \(k+mN\) agree because \(e^{imNx_j}=1\). Multiplication adds frequencies. For \(N=8\) the product of two frequency-three modes has frequency six, sampled exactly like frequency minus two. A transform on this grid cannot distinguish the product from a low mode without additional samples or filtering.
+\end{proof}
 
 ### Smoothness boundary
 

@@ -37,8 +37,12 @@ A discretization is stable if perturbations in the discrete data or residual pro
 ### Lax equivalence principle
 
 \begin{theorem}\label{theorem-lax-equivalence-principle}
-For a well-posed linear initial-value problem and a consistent finite-difference discretization, stability is equivalent to convergence. In short: consistency tells us we approximated the right equation, stability tells us the approximation error is not amplified, and convergence is the consequence.
+For a well-posed linear evolution and a consistent linear scheme in the common-space formulation below, stability on each fixed time interval is equivalent to convergence for all initial data.
 \end{theorem}
+
+\begin{proof}
+The evolution proof below works on each fixed time interval. For smooth initial data sum the one-step defects propagated by the remaining powers. A uniform power bound times \(O(1/h)\) defects of size \(o(h)\) tends to zero. Extend by density using the bound. In reverse, convergence for every datum makes all those powers pointwise bounded, so the uniform boundedness principle applies.
+\end{proof}
 
 ### Meaning of order
 
@@ -92,14 +96,14 @@ must be stated: a scheme can be stable in one norm and unstable in another.
 ### Lax equivalence for linear evolution schemes
 
 \begin{theorem}[Lax--Richtmyer, schematic]\label{theorem-lax-richtmyer-schematic}
-For a well-posed linear initial-value problem and a consistent linear finite-
-difference approximation, stability is equivalent to convergence.
+Let \(S(t)\) be a strongly continuous exact semigroup on a Banach space. For bounded linear steps \(B_h\) with \(h\) in a sequence decreasing to zero suppose that for a dense class of \(x\) the defects \(\|B_h S(jh)x-S((j+1)h)x\|\) are uniformly \(o(h)\) on \(0\le jh\le T\). Then uniform boundedness of \(\|B_h^n\|\) for \(nh\le T\) is equivalent to \(\sup_{nh\le T}\|B_h^n x-S(nh)x\|\to0\) for every \(x\).
 \end{theorem}
 
-The forward implication is the error equation above. For the converse,
-pointwise boundedness of discrete evolution operators on a dense class follows
-from convergence; the uniform boundedness principle upgrades it to an operator
-stability bound. Linearity and well-posedness are essential. Nonlinear schemes
+\begin{proof}
+For \(x\) in the dense class telescope \(B_h^nx-S(nh)x=\sum_{j=0}^{n-1}B_h^{n-1-j}(B_hS(jh)x-S((j+1)h)x)\). A uniform power bound \(M\) gives sup error at most \(MT\,o(h)/h\), tending to zero. Strong continuity and uniform boundedness give \(K=\sup_{0\le t\le T}\|S(t)\|<\infty\). Replacing any \(x\) by a dense-class \(z\) thus costs at most \((M+K)\|x-z\|\) in the error, proving convergence by approximation. Conversely for each \(x\) convergence bounds \(\|B_h^nx\|\) over all sufficiently small mesh sizes and grid times. The finitely many larger meshes each contribute finitely many operators. Uniform boundedness on the entire Banach space now gives one operator norm bound.
+\end{proof}
+
+Pointwise boundedness on a dense class alone is insufficient for the converse. For instance \(T_nx=nx_n\) on \(\ell^2\) converges to zero on every finitely supported sequence while its operator norm is \(n\). Linearity and well-posedness are essential. Nonlinear schemes
 need different compactness or monotonicity arguments.
 
 ### Order and regularity

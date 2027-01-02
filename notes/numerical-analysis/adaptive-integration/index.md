@@ -28,6 +28,10 @@ An adaptive quadrature method estimates the local error on an interval by compar
 If \(S(a,b)\) denotes Simpson's rule and \(S(a,m)+S(m,b)\) its split version, then their difference estimates the leading error term. Recursion continues until the estimated contribution meets the tolerance.
 \end{proposition}
 
+\begin{proof}
+On a smooth interval the leading Simpson error scales as the fifth power of its length. Splitting halves the length and doubles the number of panels, multiplying that term by \(2/2^5=1/16\). If the coarse error is \(E=I-S\), the difference \(S_{\rm split}-S\) has leading term \(15E/16\). Hence the refined error estimate is the difference divided by fifteen. This uses a common leading derivative, which can fail on underresolved panels.
+\end{proof}
+
 ### Reliability caveat
 
 \begin{remark}\label{remark-reliability-caveat}
@@ -39,6 +43,10 @@ A posteriori estimates can miss narrow spikes, discontinuities, or cancellation 
 \begin{proposition}\label{proposition-termination-and-tolerance}
 Practical adaptive routines combine absolute and relative tolerances, recursion limits, and safeguards against roundoff stagnation. A returned tolerance is an algorithmic diagnostic, not a theorem unless the required regularity assumptions hold.
 \end{proposition}
+
+\begin{proof}
+For any finite set of evaluation nodes \(x_i\) the smooth function \(\prod_i(x-x_i)^2\) vanishes at every sample but has positive integral over a nontrivial interval. A deterministic adaptive run on the zero function and on this polynomial using the nodes of that run has identical observations. Scaling the polynomial increases the missed integral arbitrarily. Thus a reported tolerance needs additional function-class assumptions for a rigorous guarantee.
+\end{proof}
 
 ### Higher-dimensional boundary
 

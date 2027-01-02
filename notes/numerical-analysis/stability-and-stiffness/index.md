@@ -37,8 +37,12 @@ A problem is stiff when stability forces explicit methods to take much smaller s
 ### A-stability
 
 \begin{theorem}\label{theorem-a-stability}
-A method is A-stable if its stability region contains the entire left half-plane. Backward Euler is A-stable; no explicit Runge-Kutta method is A-stable.
+A method is A-stable if its stability region contains the entire left half-plane. Backward Euler is A-stable; no consistent explicit Runge-Kutta method is A-stable.
 \end{theorem}
+
+\begin{proof}
+For \(z=h\lambda\) backward Euler gives multiplier \(1/(1-z)\). If \(\operatorname{Re}z\le0\) then \(|1-z|\ge1\), proving the bound. In an explicit Runge–Kutta scheme each successive stage on the scalar test problem is polynomial in \(z\) after scaling by the starting value. The update is therefore polynomial and consistency gives linear coefficient one. A nonconstant polynomial is unbounded along the negative real axis.
+\end{proof}
 
 ### Implicit cost
 
@@ -93,10 +97,20 @@ Jacobian variation also matter.
 ### Dahlquist barriers
 
 \begin{theorem}[second Dahlquist barrier]\label{theorem-second-dahlquist-barrier}
-No
-explicit linear multistep method is A-stable, and an A-stable linear multistep
-method has order at most two.
+For consistent linear multistep methods with real coefficients and coprime defining polynomials, no explicit method is A-stable and an A-stable method has order at most two.
 \end{theorem}
+
+\begin{proof}
+Write \(\rho(\zeta)-z\sigma(\zeta)\) for the characteristic polynomial on the scalar test equation. In an explicit method its leading coefficient is independent of \(z\) and some lower coefficient grows without bound as \(z\) tends to minus infinity. If all roots stayed in the closed unit disk, Vieta would bound every normalized coefficient by a binomial coefficient. This proves the explicit obstruction.
+
+Suppose now the method is A-stable and has order at least three. The rational function \(R=\rho/\sigma\) has positive real part on \(|\zeta|>1\). Indeed a value with negative real part contradicts the root condition for that test parameter. A pole or a purely imaginary value there would also produce negative real parts nearby by the open mapping theorem, using the reciprocal at a pole. This also applies at infinity in its local coordinate. Consistency and coprimality give \(\sigma(1)\ne0\). The order conditions yield \(R(e^z)=z+O(z^4)\).
+
+The transform \(g(w)=R((1+w)/(1-w))\) maps the right half-plane holomorphically into itself, with a removable value at \(w=1\). For small real \(x>0\), \(g(x)=2x+2x^3/3+O(x^4)\) by expanding the logarithm. For \(0<t<x\) the half-plane Schwarz lemma gives
+\[
+\left|\frac{g(x)-g(t)}{g(x)+g(t)}\right|\le\frac{x-t}{x+t}.
+\]
+This follows by conjugating source and target by the half-plane to disk maps sending \(t\) and \(g(t)\) to zero. Both images \(g(x),g(t)\) are positive real, so cross multiplication gives \(g(x)/x\le g(t)/t\). Let \(t\downarrow0\). The resulting upper bound two contradicts the positive cubic term. Hence order at least three is impossible.
+\end{proof}
 
 This impossibility motivates implicit Runge--Kutta methods, whose Gauss
 families are A-stable of arbitrarily high order, and BDF methods, which trade

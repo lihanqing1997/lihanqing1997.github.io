@@ -54,7 +54,7 @@ If
 \[
 u(t)\le a(t)+\int_{t_0}^tb(s)u(s)\,\mathrm{d}s,
 \]
-where \(a\) is nonnegative and nondecreasing, then
+for \(t\ge t_0\) with continuous functions \(u,a,b\), \(b\ge0\) and \(a\) nonnegative and nondecreasing, then
 \[
 u(t)\le a(t)
 \exp\left(\int_{t_0}^tb(s)\,\mathrm{d}s\right).
@@ -68,6 +68,10 @@ a(s)b(s)
 \]
 under suitable regularity.
 \end{theorem}
+
+\begin{proof}
+Write \(v(t)=\int_{t_0}^t b(s)u(s)\,ds\). Nonnegativity of \(b\) gives \(v'\le b(a+v)\). Multiply by \(e^{-\int_{t_0}^t b}\) to bound the derivative of the weighted \(v\) by \(ab\) times the same weight. Integrate from \(t_0\), where \(v=0\), undo the weight and insert \(u\le a+v\). This proves the integral formula without requiring monotonicity of \(a\). When \(a\) is nondecreasing replace \(a(s)\) in the integral by \(a(t)\). The remaining integral equals \(e^{\int_{t_0}^t b}-1\) by differentiating the exponential in its lower endpoint.
+\end{proof}
 
 ### Bellman--Gronwall kernel form
 

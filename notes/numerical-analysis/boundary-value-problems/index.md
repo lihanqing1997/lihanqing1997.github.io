@@ -34,6 +34,10 @@ Shooting converts a boundary value problem into an initial value problem with un
 Replacing derivatives by finite differences turns a linear boundary value problem into a linear algebra problem. For second-order elliptic problems the resulting matrix often has sparse, structured, positive definite form.
 \end{proposition}
 
+\begin{proof}
+For \(-u^{(2)}=f\) with fixed Dirichlet data on a uniform mesh the centered stencil gives \(-u_{i-1}+2u_i-u_{i+1}=h^2f_i\). Move known endpoint terms to the right. The interior matrix is tridiagonal, and its quadratic form at \(v\) with zero endpoint extension is \(\sum_i(v_{i+1}-v_i)^2\). This vanishes only for a constant vector with zero boundary, hence only for zero. Symmetry and positive definiteness follow.
+\end{proof}
+
 ### Collocation
 
 \begin{definition}\label{definition-collocation}

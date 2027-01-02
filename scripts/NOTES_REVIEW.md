@@ -24,8 +24,8 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 | [Number theory](reviews/number-theory.md) | I | 20 | 59 | 20 | 62 | 0 | 0 | 4 | 2 | 26 | 0 | 6 | 1 | 0 |
 | [Optimization](reviews/optimization.md) | I | 31 | 92 | 31 | 91 | 0 | 0 | 0 | 2 | 32 | 2 | 0 | 1 | 0 |
 | [Optimal transport](reviews/optimal-transport.md) | I | 29 | 135 | 56 | 139 | 0 | 0 | 13 | 13 | 36 | 28 | 28 | 1 | 0 |
-| [Numerical analysis](reviews/numerical-analysis.md) | I | 30 | 40 | 30 | 112 | 0 | 76 | 0 | 0 | 37 | 0 | 1 | 2 | 0 |
-| [Differential equations](reviews/differential-equations.md) | I | 20 | 41 | 20 | 55 | 0 | 16 | 0 | 1 | 25 | 3 | 3 | 2 | 0 |
+| [Numerical analysis](reviews/numerical-analysis.md) | I | 30 | 114 | 30 | 112 | 0 | 0 | 0 | 0 | 37 | 3 | 1 | 2 | 0 |
+| [Differential equations](reviews/differential-equations.md) | I | 20 | 56 | 20 | 55 | 0 | 0 | 1 | 1 | 25 | 5 | 2 | 2 | 0 |
 | [Probability theory](reviews/probability-theory.md) | I | 55 | 296 | 57 | 290 | 0 | 0 | 8 | 10 | 20 | 65 | 13 | 3 | 0 |
 | [Statistical inference](reviews/statistical-inference.md) | II | 30 | 140 | 29 | 134 | 0 | 0 | 0 | 2 | 20 | 3 | 6 | 0 | 0 |
 | [Survival analysis](reviews/survival-analysis.md) | II | 19 | 97 | 18 | 94 | 0 | 0 | 3 | 0 | 7 | 3 | 5 | 0 | 0 |
@@ -38,7 +38,7 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 | [Statistical learning](reviews/statistical-learning.md) | I | 23 | 187 | 23 | 185 | 0 | 0 | 0 | 2 | 31 | 4 | 3 | 0 | 0 |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | I | 33 | 104 | 175 | 90 | 0 | 0 | 0 | 6 | 63 | 6 | 0 | 1 | 0 |
 | [Transformers](reviews/transformers.md) | I | 25 | 4 | 92 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
-| Total |  | 682 | 2956 | 920 | 3056 | 0 | 170 | 38 | 92 | 770 | 217 | 100 | 22 | 0 |
+| Total |  | 682 | 3045 | 920 | 3056 | 0 | 78 | 39 | 92 | 770 | 222 | 99 | 22 | 0 |
 
 ## How to use the cues
 

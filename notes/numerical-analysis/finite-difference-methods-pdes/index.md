@@ -28,17 +28,29 @@ A finite difference operator replaces derivatives by differences of nearby grid 
 The standard finite difference discretization of the Dirichlet Poisson problem produces a sparse linear system whose matrix is a discrete Laplacian. Maximum principles and energy estimates give stability.
 \end{proposition}
 
+\begin{proof}
+In a rectangular grid each second derivative contributes a diagonal term and two neighbors along its axis. Thus the negative Laplacian in \(d\) dimensions has at most \(2d+1\) entries per row. With zero boundary extension its quadratic form is a sum over grid edges of squared differences divided by the corresponding squared spacings. A vector of zero energy is constant on each component connected to the boundary, hence zero under Dirichlet data.
+\end{proof}
+
 ### Heat equation stability
 
 \begin{theorem}\label{theorem-heat-equation-stability}
 For the explicit heat scheme, stability requires a parabolic step restriction of the form \(\Delta t\le C h^2\). Implicit schemes relax this restriction but require linear solves.
 \end{theorem}
 
+\begin{proof}
+For \(u_t=\kappa u_{xx}\) with centered differences and forward Euler, a Fourier mode of angle \(\theta\) has multiplier \(1-4r\sin^2(\theta/2)\), where \(r=\kappa\Delta t/h^2\). Absolute value at most one for all modes requires and suffices that \(0\le r\le1/2\) on a periodic grid admitting the alternating mode. At these values the physical stencil is also a convex average. Backward Euler has multiplier \(1/(1+4r\sin^2(\theta/2))\), bounded for every \(r\ge0\), and requires solving a coupled system.
+\end{proof}
+
 ### Hyperbolic CFL condition
 
 \begin{theorem}\label{theorem-hyperbolic-cfl-condition}
-For wave or transport equations, the time step must respect a Courant-Friedrichs-Lewy condition: numerical information must propagate at least as fast as physical information. Otherwise convergence fails even if the formal truncation error is small.
+For a convergent explicit local scheme for wave or transport equations, the limiting numerical domain of dependence must contain the physical one. Otherwise convergence fails even if the formal truncation error is small.
 \end{theorem}
+
+\begin{proof}
+For \(u_t+a u_x=0\) the solution at \((x,T)\) equals the initial value at \(x-aT\). A fixed explicit stencil reaching at most \(m\) neighbors per step sees initial points only within \(m h T/\Delta t\) of \(x\) after \(T/\Delta t\) steps. If the limiting radius is strictly below \(|a|T\) along a subsequence, choose two smooth initial functions agreeing on the numerical interval but differing near the physical foot. The computed values agree but the exact ones differ, contradicting convergence for both. For waves both characteristic feet must be included by the same argument.
+\end{proof}
 
 ### Discrete conservation
 

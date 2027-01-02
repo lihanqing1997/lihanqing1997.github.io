@@ -25,8 +25,12 @@ A stationary linear iteration has the form \(x_{k+1}=Gx_k+c\). It converges for 
 ### Jacobi and Gauss-Seidel
 
 \begin{proposition}\label{proposition-jacobi-and-gauss-seidel}
-Splitting \(A=D-L-U\) gives Jacobi and Gauss-Seidel iterations by solving with different easy parts of \(A\). Their convergence depends on matrix structure such as diagonal dominance or positive definiteness.
+Splitting \(A=D-L-U\) gives Jacobi and Gauss-Seidel iterations by solving with different easy parts of \(A\). Strict row diagonal dominance suffices for both. Positive definiteness alone does not guarantee Jacobi convergence.
 \end{proposition}
+
+\begin{proof}
+Rearranging \(Ax=b\) gives Jacobi \(Dx^+=(L+U)x+b\) and Gauss–Seidel \((D-L)x^+=Ux+b\). With strict row dominance \(q=\max_i\sum_{j\ne i}|a_{ij}|/|a_{ii}|<1\). Jacobi reduces the max error by at least the factor \(q\). Gauss–Seidel uses already updated lower components, each bounded by the old maximum by induction on rows, giving the same upper bound. For positive definiteness alone take a three-by-three matrix with ones on the diagonal and \(3/4\) elsewhere. Its eigenvalues are \(5/2,1/4,1/4\) but Jacobi has eigenvalue \(-3/2\) on the constant vector.
+\end{proof}
 
 ### Residual correction
 
@@ -39,6 +43,10 @@ Most iterative methods can be read as repeatedly correcting the residual \(r_k=b
 \begin{theorem}\label{theorem-conjugate-gradient}
 For symmetric positive definite \(A\), conjugate gradient minimizes the \(A\)-norm of the error over \(x_0+\mathcal K_k(A,r_0)\). Its convergence depends on the distribution of eigenvalues, especially the effective condition number.
 \end{theorem}
+
+\begin{proof}
+Orthogonalize the Krylov directions in the \(A\) inner product, as in conjugate gradients in exact arithmetic. Each line minimization eliminates the corresponding error component without affecting earlier ones. Thus \(x^*-x_k\) is \(A\)-orthogonal to the Krylov space. For any competing displacement \(w\) in that space, \(\|x^*-x_k-w\|_A^2=\|x^*-x_k\|_A^2+\|w\|_A^2\). The possible errors are \(p(A)(x^*-x_0)\) with \(p(0)=1\) and degree at most \(k\), since \(r_0=A(x^*-x_0)\). Diagonalization bounds their relative energy norm by \(\max_i|p(\lambda_i)|\), displaying the spectral dependence.
+\end{proof}
 
 ### Stopping rules
 

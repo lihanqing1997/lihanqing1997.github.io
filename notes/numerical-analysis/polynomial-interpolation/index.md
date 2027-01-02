@@ -28,11 +28,19 @@ Given distinct nodes \(x_0,\ldots,x_n\) and values \(f(x_j)\), the interpolation
 The interpolant is \(p_n(x)=\sum_{j=0}^n f(x_j)\ell_j(x)\), where \(\ell_j(x)=\prod_{m\ne j}(x-x_m)/(x_j-x_m)\). This formula proves existence and uniqueness, but is not always the best computational form.
 \end{proposition}
 
+\begin{proof}
+At node \(x_i\) every product except the \(i\)th contains the zero factor \(x_i-x_i\). The \(i\)th product is one because the nodes are distinct. The sum is thus a polynomial of degree at most \(n\) with the required values. The difference of two such polynomials has \(n+1\) distinct roots and degree at most \(n\), so is identically zero.
+\end{proof}
+
 ### Error formula
 
 \begin{theorem}\label{theorem-error-formula}
 If \(f\in C^{n+1}[a,b]\), then for each \(x\) there is \(\xi_x\in(a,b)\) such that \(f(x)-p_n(x)=f^{(n+1)}(\xi_x)\prod_{j=0}^n(x-x_j)/(n+1)!\). The node geometry is therefore as important as smoothness.
 \end{theorem}
+
+\begin{proof}
+At a node both sides vanish. Otherwise put \(\omega(t)=\prod_j(t-x_j)\) and \(c=(f(x)-p_n(x))/\omega(x)\). The real function \(f-p_n-c\omega\) has the \(n+1\) distinct nodes and \(x\) as zeros. Repeated Rolle gives a zero of its \((n+1)\)st derivative in the interior. Since \(\omega\) is monic that derivative equals \(f^{(n+1)}-c(n+1)!\). Solve for \(c\).
+\end{proof}
 
 ### Runge phenomenon
 

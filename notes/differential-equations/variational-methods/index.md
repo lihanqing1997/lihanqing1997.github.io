@@ -127,6 +127,14 @@ c=\inf_{\gamma(0)=0,\,\gamma(1)=e}\max_{t\in[0,1]}J(\gamma(t))
 is a critical value of \(J\), with \(c\ge\alpha\).
 \end{theorem}
 
+\begin{proof}
+Use continuous paths in a real Banach space. Every path crosses the radius-\(r\) sphere by continuity, so \(c\ge\alpha\) and the line segment gives a finite upper bound. Suppose no critical point lies at level \(c\). Then there are \(\delta,\eta>0\) with \(2\delta<c\) and \(\|J'\|\ge2\eta\) on the band \(|J-c|<2\delta\). Otherwise a sequence of values tending to \(c\) with derivatives tending to zero would have a convergent subsequence by Palais–Smale, producing a critical point.
+
+At each point of the band choose a unit vector \(v\) with \(J'v>\eta\) on a neighborhood by continuity. Construct a locally Lipschitz field \(V\) by averaging these vectors using a locally finite open refinement of the neighborhoods and weights equal to distances to the complements, normalized by their sum. Metric spaces are paracompact. Thus \(\|V\|\le1\) and \(J'V\ge\eta\). Multiply by a Lipschitz cutoff in \(J\) equal to one at distance at most \(\delta\) from \(c\) and zero beyond \(3\delta/2\). Extend by zero outside the band.
+
+The negative field generates a continuous flow for every finite forward time by local Lipschitz continuity and bounded speed, which gives a Cauchy limit at any finite endpoint. Energy never increases and decreases at rate at least \(\eta\) in the inner band. Flow a path with maximum below \(c+\delta/2\) for time \(2\delta/\eta\). Both endpoints are fixed because their energies are nonpositive. Every point finishes at energy at most \(c-\delta/2\), since otherwise it stayed in the inner band for the full time. This contradicts the defining infimum.
+\end{proof}
+
 The geometry forces every path from \(0\) to \(e\) over an energy barrier.
 The Palais-Smale condition prevents an almost-critical sequence at that
 height from escaping or oscillating without a convergent subsequence.

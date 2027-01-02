@@ -52,6 +52,10 @@ then smooth coordinate and parameter changes reduce the local equilibrium
 equation to the saddle-node form up to a nonzero factor.
 \end{theorem}
 
+\begin{proof}
+Assume \(f\) smooth. Since \(f_\mu\ne0\), the implicit function theorem writes equilibria as \(\mu=h(x)\). Differentiating twice gives \(h'(0)=0\) and \(h''(0)=-f_{xx}/f_\mu\ne0\). Taylor with integral remainder gives \(h(x)=x^2 a(x)\) with \(a(0)=h''(0)/2\). Then \(y=x\sqrt{|a(x)|}\) is a smooth local coordinate with nonzero derivative. Factor \(f(x,\mu)=(\mu-h(x))\int_0^1f_\mu(x,h(x)+s(\mu-h(x)))\,ds\). The last factor stays nonzero. The remaining equation is \(\mu=\operatorname{sign}(a(0))y^2\), the saddle-node form after a possible parameter reversal.
+\end{proof}
+
 The conditions express a simple fold: the equilibrium equation loses rank
 in one direction, varies transversely with the parameter, and has nonzero
 quadratic curvature.
@@ -72,19 +76,18 @@ saddle-node behavior; it is not generic among arbitrary one-parameter systems.
 
 ### Hopf bifurcation
 
-\begin{theorem}[Hopf, schematic]\label{theorem-hopf-schematic}
-Suppose an
-equilibrium has a simple conjugate pair
+\begin{theorem}[External result. Hopf, schematic]\label{theorem-hopf-schematic}
+Suppose a smooth family of vector fields has a smooth equilibrium branch and its linearization has a simple conjugate pair
 \[
 \lambda_{1,2}(\mu)=\alpha(\mu)\pm i\omega(\mu),
 \qquad
 \alpha(0)=0,\quad\alpha'(0)\ne0,\quad\omega(0)\ne0,
 \]
 while all other eigenvalues have nonzero real part. If the first Lyapunov
-coefficient \(l_1\ne0\), a branch of small periodic orbits bifurcates. Its
-stability and the side on which it exists are determined by the signs of
-\(\alpha'\) and \(l_1\).
+coefficient \(l_1\ne0\), a branch of small periodic orbits bifurcates. Its radial stability and the side on which it exists are determined by the signs of \(\alpha'\) and \(l_1\). A positive transverse real part makes the orbit unstable in the full system.
 \end{theorem}
+
+**Imported result.** Use the local Hopf theorem in Kuznetsov, [*Andronov–Hopf bifurcation*, multidimensional case](https://www.scholarpedia.org/article/Andronov-Hopf_bifurcation). The center reduction and existence of the periodic branch are the external inputs. Simplicity isolates the two central directions. All other directions are hyperbolic, and nonzero crossing and first Lyapunov coefficients give transversality and nondegeneracy. In the normal form below take \(\beta=\alpha'(0)\) in the chosen time scale. On the branch \(r^2=-\beta\mu/l_1+o(|\mu|)\) must be positive. Differentiating the radial field there gives \(2l_1r^2+o(r^2)\), so a negative coefficient gives radial attraction. Other unstable directions persist transversely.
 
 Center-manifold reduction and normal-form transformations yield the radial
 equation

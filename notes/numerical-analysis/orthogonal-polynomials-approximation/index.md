@@ -28,11 +28,19 @@ For a normed space \(X\) and finite-dimensional subspace \(V_n\), a best approxi
 In a Hilbert space, the best approximation from a closed subspace \(V\) is the orthogonal projection \(P_Vf\), characterized by \(\langle f-P_Vf,v\rangle=0\) for every \(v\in V\). This is the prototype of Galerkin methods.
 \end{theorem}
 
+\begin{proof}
+Let \(d\) be the infimum of distances and take a minimizing sequence \(v_j\). The parallelogram identity gives \(\|v_i-v_j\|^2\le2\|f-v_i\|^2+2\|f-v_j\|^2-4d^2\) using the midpoint. Thus it is Cauchy with limit in the closed subspace. The minimizer \(v\) has \(\langle f-v,w\rangle=0\) for every \(w\) by differentiating squared distance along \(w\) and, over complex scalars, \(iw\). Conversely this orthogonality gives \(\|f-u\|^2=\|f-v\|^2+\|u-v\|^2\), proving optimality and uniqueness.
+\end{proof}
+
 ### Orthogonal polynomial expansion
 
 \begin{proposition}\label{proposition-orthogonal-polynomial-expansion}
 If \(\{p_k\}\) is orthogonal for weight \(w\) on \([a,b]\), then the least-squares polynomial approximation is obtained by truncating the series of coefficients \(\langle f,p_k\rangle_w/\langle p_k,p_k\rangle_w\).
 \end{proposition}
+
+\begin{proof}
+For nonzero orthogonal polynomials of degrees \(0\) through \(n\) the residual is orthogonal to each \(p_j\) exactly when \(\langle f,p_j\rangle-c_j\|p_j\|^2=0\) under the first-slot linear convention. These polynomials span the degree-\(n\) space by their distinct leading degrees. The projection theorem gives the unique minimizing coefficients.
+\end{proof}
 
 ### Chebyshev approximation
 

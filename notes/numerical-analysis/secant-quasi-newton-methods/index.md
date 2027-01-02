@@ -25,8 +25,22 @@ For scalar root finding, the secant method replaces \(f'(x_k)\) by the slope thr
 ### Order of secant convergence
 
 \begin{theorem}\label{theorem-order-of-secant-convergence}
-Under standard smoothness and simple-root assumptions, the secant method converges superlinearly with order \((1+\sqrt5)/2\). It is slower than Newton per iteration but often cheaper per step.
+For a \(C^2\) scalar function at a simple root with nonzero second derivative, the secant method from two distinct sufficiently close initial points either terminates or converges superlinearly with order \((1+\sqrt5)/2\). It is slower than Newton per iteration but often cheaper per step.
 \end{theorem}
+
+\begin{proof}
+Write \(e_j=x_j-x^*\). Divide the secant formula by the first divided difference to get
+\[
+e_{j+1}=e_j e_{j-1}\frac{f[x_j,x_{j-1},x^*]}{f[x_j,x_{j-1}]}.
+\]
+This follows by subtracting the two slopes from the common endpoint \(x_j\). The denominator stays away from zero near the simple root and the numerator is bounded by \(\sup|f^{(2)}|/2\) by repeated Rolle. Thus \(|e_{j+1}|\le C|e_je_{j-1}|\). Choose a starting radius with \(Cr<1\). The errors decrease geometrically unless the root is reached. Consecutive distinct points remain distinct since a zero step would require a zero function value.
+
+For a nonterminating sequence let \(\phi=(1+\sqrt5)/2\) and \(a_j=\log|e_j|-\phi\log|e_{j-1}|\). Since \(\phi-1=1/\phi\) the recurrence gives
+\[
+a_{j+1}=-a_j/\phi+\log|f^{(2)}(x^*)/(2f'(x^*))|+o(1).
+\]
+Subtract the constant fixed point. The remaining coefficient has magnitude below one, so geometric summation sends the initial term and any vanishing forcing to zero. Thus \(|e_{j+1}|/|e_j|^\phi\) tends to a positive finite limit. If the second derivative is zero this last conclusion need not hold.
+\end{proof}
 
 ### Quasi-Newton equation
 
@@ -39,6 +53,10 @@ For systems, a quasi-Newton matrix \(B_k\) approximates the Jacobian and is upda
 \begin{proposition}\label{proposition-broyden-methods}
 Broyden updates choose a low-rank correction satisfying the secant equation while changing the current Jacobian approximation as little as possible in a chosen norm. They are useful for large nonlinear systems.
 \end{proposition}
+
+\begin{proof}
+In the Frobenius norm and for \(s\ne0\) put \(r=y-Bs\). The correction \(E_0=rs^\top/(s^\top s)\) has rank at most one and gives \(E_0s=r\). Any other correction is \(E_0+H\) with \(Hs=0\). Its cross inner product with \(E_0\) is \(r^\top Hs/(s^\top s)=0\), so the squared norm increases by \(\|H\|_F^2\). This is the good Broyden formula.
+\end{proof}
 
 ### Derivative-free boundary
 
@@ -114,13 +132,17 @@ preconditioned Krylov solves can be more robust in large problems.
 ### Superlinear convergence
 
 \begin{theorem}[Dennis--Moré criterion, schematic]\label{theorem-dennis-more-criterion-schematic}
-Let \(x_k\to x^*\), with nonsingular
+Let \(F\) be continuously differentiable near its root \(x^*\), let \(x_k\to x^*\) with full steps \(B_k s_k=-F(x_k)\), and assume nonsingular
 \(J^*=F'(x^*)\). A quasi-Newton iteration is superlinear if
 \[
 \frac{\|(B_k-J^*)s_k\|}{\|s_k\|}\to0
 \]
 and the approximate Jacobians remain uniformly nonsingular.
 \end{theorem}
+
+\begin{proof}
+Put \(e_k=x_k-x^*\). Uniform boundedness of \(B_k^{-1}\) and \(F(x_k)=J^*e_k+o(\|e_k\|)\) give \(s_k=O(\|e_k\|)\). Then \(J^*e_{k+1}=J^*e_k-F(x_k)+(J^*-B_k)s_k=o(\|e_k\|)\) by the directional bound. Multiplication by the fixed inverse gives the ratio limit, unless iteration has already reached the root.
+\end{proof}
 
 The criterion asks for accuracy only along actual steps, not convergence of
 the entire matrix \(B_k\). Broyden updates can accumulate enough directional

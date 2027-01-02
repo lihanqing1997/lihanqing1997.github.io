@@ -25,8 +25,12 @@ The eigenvalue problem asks for \((\lambda,v)\) with \(Av=\lambda v\) and \(v\ne
 ### Power method
 
 \begin{proposition}\label{proposition-power-method}
-If \(A\) has a dominant eigenvalue separated in modulus from the rest and the starting vector has a component in its eigenvector direction, normalized powers \(A^k x\) converge to the dominant invariant direction.
+If \(A\) has a simple nonzero dominant eigenvalue strictly separated in modulus and \(x\) has nonzero spectral projection onto it, normalized powers approach its eigenline. Their sign or complex phase may still change.
 \end{proposition}
+
+\begin{proof}
+Decompose \(x=cv+w\) into the dominant right eigenvector and the invariant sum of the other generalized eigenspaces. Here \(c\ne0\). In Jordan coordinates terms of \(\lambda_1^{-k}A^kw\) are bounded by constants times a fixed polynomial in \(k\) times \((|\lambda_i|/|\lambda_1|)^k\) for nonzero subdominant eigenvalues. Nilpotent blocks vanish eventually. Each remaining ratio is below one, so the scaled vector tends to \(cv\). Dividing by its length preserves the line, while a negative dominant eigenvalue can alternate signs.
+\end{proof}
 
 ### QR algorithm
 
@@ -34,11 +38,19 @@ If \(A\) has a dominant eigenvalue separated in modulus from the rest and the st
 The QR algorithm repeatedly factors \(A_k=Q_kR_k\) and sets \(A_{k+1}=R_kQ_k\). With shifts and preliminary Hessenberg reduction, it is the standard stable method for dense eigenvalue computation.
 \end{theorem}
 
+\begin{proof}
+Orthogonality gives \(Q_k^*A_kQ_k=R_kQ_k\), so the iteration preserves the characteristic polynomial by similarity. If \(A_k-\sigma I=Q_kR_k\), adding \(\sigma I\) after reversal gives the same similarity identity. Hessenberg reduction is another orthogonal similarity. Products of these changes of basis have norm one, explaining their role in avoiding amplification from the basis changes themselves. Convergence rates still depend on shifts and spectral separation.
+\end{proof}
+
 ### Symmetric perturbation
 
 \begin{proposition}\label{proposition-symmetric-perturbation}
 For symmetric matrices, eigenvalues are Lipschitz in operator norm: \(\max_j |\widehat\lambda_j-\lambda_j|\le \|E\|_2\) after suitable ordering. Eigenvectors require eigenvalue gaps for stability.
 \end{proposition}
+
+\begin{proof}
+For a unit vector \(x\), \(|x^\top E x|\le\|E\|_2\). Thus on each subspace the extreme Rayleigh quotients change by at most that amount. The min–max formula over subspaces gives the ordered eigenvalue bound in both directions. To see the role of gaps compare \(\operatorname{diag}(0,\epsilon)\) with \(\operatorname{diag}(\epsilon,0)\). The perturbation norm is \(\epsilon\) while the leading eigenlines are orthogonal.
+\end{proof}
 
 ### Pseudospectra
 
