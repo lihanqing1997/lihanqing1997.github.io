@@ -27,9 +27,9 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 | [Numerical analysis](reviews/numerical-analysis.md) | I | 30 | 40 | 0 | 112 | 0 | 76 | 0 | 0 | 7 | 0 | 1 | 2 | 0 |
 | [Differential equations](reviews/differential-equations.md) | I | 20 | 41 | 0 | 55 | 0 | 16 | 0 | 1 | 5 | 3 | 3 | 2 | 0 |
 | [Probability theory](reviews/probability-theory.md) | I | 55 | 296 | 57 | 290 | 0 | 0 | 8 | 10 | 20 | 65 | 13 | 3 | 0 |
-| [Statistical inference](reviews/statistical-inference.md) | II | 29 | 127 | 0 | 134 | 10 | 13 | 0 | 0 | 10 | 2 | 6 | 0 | 0 |
-| [Survival analysis](reviews/survival-analysis.md) | II | 18 | 93 | 0 | 94 | 7 | 4 | 0 | 0 | 3 | 2 | 2 | 0 | 0 |
-| [Bayesian statistics](reviews/bayesian-statistics.md) | II | 44 | 273 | 0 | 284 | 26 | 22 | 0 | 2 | 50 | 11 | 7 | 0 | 0 |
+| [Statistical inference](reviews/statistical-inference.md) | II | 30 | 140 | 29 | 134 | 0 | 0 | 0 | 2 | 20 | 3 | 6 | 0 | 0 |
+| [Survival analysis](reviews/survival-analysis.md) | II | 19 | 97 | 18 | 94 | 0 | 0 | 3 | 0 | 7 | 3 | 5 | 0 | 0 |
+| [Bayesian statistics](reviews/bayesian-statistics.md) | II | 45 | 290 | 44 | 279 | 0 | 0 | 2 | 2 | 72 | 22 | 9 | 1 | 0 |
 | [Empirical processes](reviews/empirical-processes.md) | I | 28 | 82 | 4 | 132 | 11 | 52 | 0 | 3 | 2 | 3 | 4 | 0 | 0 |
 | [Statistical decision theory](reviews/statistical-decision-theory.md) | I | 33 | 76 | 3 | 124 | 5 | 48 | 0 | 0 | 3 | 5 | 2 | 1 | 0 |
 | [Information theory](reviews/information-theory.md) | I | 30 | 163 | 0 | 206 | 33 | 75 | 0 | 2 | 30 | 2 | 0 | 0 | 0 |
@@ -38,7 +38,7 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 | [Statistical learning](reviews/statistical-learning.md) | I | 23 | 179 | 0 | 185 | 26 | 8 | 0 | 2 | 10 | 0 | 2 | 0 | 0 |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | I | 33 | 104 | 175 | 90 | 0 | 0 | 0 | 6 | 63 | 6 | 0 | 1 | 0 |
 | [Transformers](reviews/transformers.md) | I | 25 | 4 | 92 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
-| Total |  | 679 | 2617 | 387 | 3061 | 152 | 554 | 20 | 78 | 312 | 179 | 81 | 21 | 0 |
+| Total |  | 682 | 2651 | 478 | 3056 | 109 | 515 | 25 | 80 | 348 | 192 | 86 | 22 | 0 |
 
 ## How to use the cues
 
@@ -61,30 +61,30 @@ Counts refer to pages needing a check. A prose example may already meet the obje
 | Subject | Goals | Exercises | Sources | Examples | Repeated headings | Outlook |
 |---|---|---|---|---|---|---|
 | [Linear algebra](reviews/linear-algebra.md) | 20 | 20 | 20 | 0 | 0 | Optional |
-| [Abstract algebra](reviews/abstract-algebra.md) | 20 | 20 | 20 | 0 | 0 | Optional |
+| [Abstract algebra](reviews/abstract-algebra.md) | 20 | 20 | 20 | 0 | 2 | Optional |
 | [Real analysis](reviews/real-analysis.md) | 50 | 50 | 50 | 24 | 0 | Optional |
-| [Complex analysis](reviews/complex-analysis.md) | 25 | 25 | 25 | 6 | 0 | Optional |
+| [Complex analysis](reviews/complex-analysis.md) | 25 | 25 | 25 | 6 | 9 | Optional |
 | [Functional analysis](reviews/functional-analysis.md) | 25 | 25 | 25 | 6 | 0 | Optional |
-| [General topology](reviews/general-topology.md) | 20 | 20 | 20 | 4 | 0 | Optional |
+| [General topology](reviews/general-topology.md) | 20 | 20 | 20 | 4 | 1 | Optional |
 | [Differential geometry](reviews/differential-geometry.md) | 20 | 20 | 20 | 3 | 0 | Optional |
 | [Number theory](reviews/number-theory.md) | 20 | 20 | 20 | 3 | 0 | Optional |
 | [Optimization](reviews/optimization.md) | 31 | 31 | 31 | 8 | 0 | Optional |
 | [Optimal transport](reviews/optimal-transport.md) | 0 | 0 | 0 | 8 | 0 | Optional |
-| [Numerical analysis](reviews/numerical-analysis.md) | 30 | 30 | 30 | 29 | 0 | Optional |
+| [Numerical analysis](reviews/numerical-analysis.md) | 30 | 30 | 30 | 29 | 10 | Optional |
 | [Differential equations](reviews/differential-equations.md) | 20 | 20 | 20 | 11 | 0 | Optional |
 | [Probability theory](reviews/probability-theory.md) | 0 | 0 | 0 | 0 | 0 | Optional |
-| [Statistical inference](reviews/statistical-inference.md) | 29 | 29 | 29 | 7 | 0 | Identify or complete |
-| [Survival analysis](reviews/survival-analysis.md) | 18 | 18 | 18 | 5 | 0 | Identify or complete |
-| [Bayesian statistics](reviews/bayesian-statistics.md) | 44 | 44 | 44 | 18 | 0 | Identify or complete |
+| [Statistical inference](reviews/statistical-inference.md) | 0 | 0 | 0 | 0 | 0 | Present |
+| [Survival analysis](reviews/survival-analysis.md) | 0 | 0 | 0 | 0 | 0 | Present |
+| [Bayesian statistics](reviews/bayesian-statistics.md) | 0 | 0 | 0 | 0 | 0 | Present |
 | [Empirical processes](reviews/empirical-processes.md) | 26 | 26 | 26 | 3 | 0 | Optional |
 | [Statistical decision theory](reviews/statistical-decision-theory.md) | 31 | 31 | 31 | 13 | 0 | Optional |
-| [Information theory](reviews/information-theory.md) | 30 | 30 | 30 | 21 | 0 | Optional |
-| [Information geometry](reviews/information-geometry.md) | 31 | 31 | 31 | 16 | 0 | Optional |
+| [Information theory](reviews/information-theory.md) | 30 | 30 | 30 | 21 | 13 | Optional |
+| [Information geometry](reviews/information-geometry.md) | 31 | 31 | 31 | 16 | 2 | Optional |
 | [Causal inference](reviews/causal-inference.md) | 20 | 20 | 20 | 9 | 0 | Optional |
 | [Statistical learning](reviews/statistical-learning.md) | 23 | 23 | 23 | 10 | 0 | Optional |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | 0 | 0 | 0 | 12 | 0 | Optional |
 | [Transformers](reviews/transformers.md) | 0 | 0 | 0 | 0 | 0 | Optional |
-| Total | 533 | 533 | 533 | 216 | 0 |  |
+| Total | 442 | 442 | 442 | 186 | 37 |  |
 
 ## Presentation and practice
 
@@ -105,9 +105,9 @@ First three checks count pages needing review among non-lab pages. Numbering inc
 | [Numerical analysis](reviews/numerical-analysis.md) | 30 | 0 | 0 | 30 | 30 | 30 | 0 |
 | [Differential equations](reviews/differential-equations.md) | 20 | 0 | 0 | 20 | 20 | 20 | 0 |
 | [Probability theory](reviews/probability-theory.md) | 55 | 0 | 0 | 0 | 55 | 0 | 57 |
-| [Statistical inference](reviews/statistical-inference.md) | 29 | 0 | 0 | 29 | 29 | 29 | 0 |
-| [Survival analysis](reviews/survival-analysis.md) | 18 | 0 | 0 | 18 | 18 | 18 | 0 |
-| [Bayesian statistics](reviews/bayesian-statistics.md) | 44 | 0 | 0 | 44 | 44 | 44 | 0 |
+| [Statistical inference](reviews/statistical-inference.md) | 30 | 0 | 0 | 0 | 29 | 0 | 29 |
+| [Survival analysis](reviews/survival-analysis.md) | 19 | 0 | 0 | 0 | 18 | 0 | 18 |
+| [Bayesian statistics](reviews/bayesian-statistics.md) | 45 | 0 | 0 | 0 | 44 | 0 | 44 |
 | [Empirical processes](reviews/empirical-processes.md) | 28 | 0 | 0 | 26 | 28 | 27 | 4 |
 | [Statistical decision theory](reviews/statistical-decision-theory.md) | 33 | 0 | 0 | 31 | 33 | 31 | 3 |
 | [Information theory](reviews/information-theory.md) | 30 | 0 | 0 | 30 | 30 | 30 | 0 |
@@ -116,7 +116,7 @@ First three checks count pages needing review among non-lab pages. Numbering inc
 | [Statistical learning](reviews/statistical-learning.md) | 23 | 0 | 0 | 23 | 23 | 23 | 0 |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | 32 | 0 | 0 | 0 | 31 | 13 | 171 |
 | [Transformers](reviews/transformers.md) | 24 | 0 | 0 | 0 | 23 | 0 | 92 |
-| Total | 677 | 0 | 0 | 533 | 674 | 575 | 383 |
+| Total | 680 | 0 | 0 | 442 | 674 | 484 | 474 |
 
 ## Exercise distribution
 
@@ -137,9 +137,9 @@ Teaching pages only. Compare the counts with 3–6 for I and 5–10 for II. Coun
 | [Numerical analysis](reviews/numerical-analysis.md) | 3–6 | 30 | 0 | 0 | 0 |
 | [Differential equations](reviews/differential-equations.md) | 3–6 | 20 | 0 | 0 | 0 |
 | [Probability theory](reviews/probability-theory.md) | 3–6 | 0 | 55 | 0 | 0 |
-| [Statistical inference](reviews/statistical-inference.md) | 5–10 | 29 | 0 | 0 | 0 |
-| [Survival analysis](reviews/survival-analysis.md) | 5–10 | 18 | 0 | 0 | 0 |
-| [Bayesian statistics](reviews/bayesian-statistics.md) | 5–10 | 44 | 0 | 0 | 0 |
+| [Statistical inference](reviews/statistical-inference.md) | 5–10 | 0 | 29 | 0 | 0 |
+| [Survival analysis](reviews/survival-analysis.md) | 5–10 | 0 | 18 | 0 | 0 |
+| [Bayesian statistics](reviews/bayesian-statistics.md) | 5–10 | 0 | 44 | 0 | 0 |
 | [Empirical processes](reviews/empirical-processes.md) | 3–6 | 26 | 2 | 0 | 0 |
 | [Statistical decision theory](reviews/statistical-decision-theory.md) | 3–6 | 31 | 2 | 0 | 0 |
 | [Information theory](reviews/information-theory.md) | 3–6 | 30 | 0 | 0 | 0 |
@@ -155,6 +155,6 @@ Counts show teaching pages where a text search found no cue for the indicated to
 
 | Subject | Teaching | assumption analysis | limitations | research connection | Outlook |
 |---|---|---|---|---|---|
-| [Statistical inference](reviews/statistical-inference.md) | 29 | 2 | 11 | 28 | Identify or complete |
-| [Survival analysis](reviews/survival-analysis.md) | 18 | 1 | 4 | 18 | Identify or complete |
-| [Bayesian statistics](reviews/bayesian-statistics.md) | 44 | 8 | 15 | 42 | Identify or complete |
+| [Statistical inference](reviews/statistical-inference.md) | 29 | 0 | 0 | 0 | Present |
+| [Survival analysis](reviews/survival-analysis.md) | 18 | 0 | 0 | 0 | Present |
+| [Bayesian statistics](reviews/bayesian-statistics.md) | 44 | 0 | 0 | 0 | Present |

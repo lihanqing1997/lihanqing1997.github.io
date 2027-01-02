@@ -11,6 +11,9 @@ note_chapter: 26
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate latent and predictive Gaussian process variance.
+{: .note-learning-goal}
+
 Gaussian process priors put Gaussian laws on function spaces. Their geometry is governed by covariance kernels, reproducing-kernel Hilbert spaces, and small-ball probabilities.
 
 ### Gaussian processes
@@ -87,7 +90,7 @@ where \(K\) is symmetric and positive semidefinite:
 \end{definition}
 
 \begin{theorem}[Karhunen-Loève representation]\label{theorem-karhunen-loeve-representation}
-Let \(K\) be a continuous covariance kernel on a compact domain with eigenpairs
+For a jointly measurable Gaussian process with continuous mean let \(K\) be its continuous covariance kernel on a compact metric domain with finite reference measure with eigenpairs
 \((\lambda_j,\phi_j)\) in \(L^2\). Then
 \[
 W(t)=m(t)+\sum_{j\ge1}
@@ -97,13 +100,8 @@ W(t)=m(t)+\sum_{j\ge1}
 with convergence in \(L^2(\Omega\times T)\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The covariance operator is compact, self-adjoint, and positive, so the spectral theorem supplies eigenpairs. Coefficients
-\[
-Z_j=\lambda_j^{-1/2}
-\int(W-m)\phi_j
-\]
-are centered jointly Gaussian with identity covariance and hence independent. Parseval's identity makes the mean-square remainder equal the tail sum of eigenvalues, which vanishes.
+\begin{proof}
+Use a finite reference measure on a compact metric domain and a jointly measurable Gaussian process with continuous mean and covariance. The expected squared \(L^2\) norm after centering is \(\int K(t,t)\,\mathrm{d}\mu(t)<\infty\) by Tonelli. The integral operator is positive, self-adjoint and Hilbert–Schmidt. Expand the centered process in its orthonormal eigenbasis, including the null space. The coefficients are jointly Gaussian because integrals are mean-square limits of finite linear combinations of evaluations (partition into small sets and use mean-square continuity). Fubini gives covariance \(\langle K\phi_i,\phi_j\rangle=\lambda_i1_{\{i=j\}}\). Null coefficients vanish almost surely. Normalize the positive ones to obtain independent standard normals. Parseval bounds the squared tail by the integrable squared norm and gives pointwise convergence of that tail to zero. Dominated convergence yields the displayed product-space convergence.
 \end{proof}
 
 ### Reproducing kernel Hilbert space
@@ -160,6 +158,13 @@ Let \(\mathcal L(W)\) be a centered Gaussian measure on a separable Banach space
 \]
 where the first term is interpreted as the associated Gaussian linear functional.
 \end{theorem}
+{: data-result-status="external"}
+
+\begin{proof}[Change of measure and proof of singularity.]
+Use the Cameron–Martin change of measure for a centered Gaussian random element of a separable Banach space (van der Vaart and van Zanten, *Reproducing kernel Hilbert spaces of Gaussian priors*, Lemma 3.2). For \(h\) in its RKHS, the associated Gaussian variable has variance \(\|h\|^2\), so the displayed exponential has mean one and is strictly positive, giving equivalence.
+
+For the other direction, if \(|f(h)|\le C(E f(W)^2)^{1/2}\) for all continuous linear forms, the map \(f(W)\mapsto f(h)\) extends continuously to their closed Gaussian span. Riesz representation gives a variable \(U\) there with \(f(h)=E[Uf(W)]\) for every \(f\), exactly the RKHS representation of \(h\). Outside the RKHS choose \(f_j\) rescaled to have \(f_j(h)=1\) and variance below \(2^{-j}\). Chebyshev and Borel–Cantelli give \(f_j(W)\to0\) almost surely while \(f_j(W+h)\to1\). The two measurable limit sets separate the laws.
+\end{proof}
 
 The RKHS therefore measures the exponential cost of translating the prior toward an approximating function. Typical GP draws usually lie outside their RKHS, just as Brownian paths are almost surely nondifferentiable while its RKHS consists of absolutely continuous paths with square-integrable derivative.
 
@@ -173,11 +178,13 @@ The support of a centered Gaussian measure in a separable Banach space \(\mathbb
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Cameron-Martin equivalence implies that every neighborhood of an RKHS element has positive probability whenever a neighborhood of zero does. Closure extends this inclusion. Conversely, a point outside the closed RKHS can be separated by a continuous linear functional that vanishes on the RKHS. That functional has zero Gaussian variance and hence is almost surely zero under the prior, excluding a neighborhood of the point.
+\begin{proof}
+Fix a radius \(r>0\). Separability gives a countable cover by balls of radius \(r/2\), one of which has positive mass. Two independent copies have positive probability of falling there together. Their difference divided by \(\sqrt2\) has the original Gaussian law, so the ball at zero of radius \(r\) has positive mass. Equivalence under RKHS shifts transfers this to all RKHS centers, hence to their closure.
+
+For the reverse inclusion, each point outside the closed linear span is separated from it by a continuous linear functional vanishing on the RKHS. That functional has zero variance on the Gaussian element because the covariance representer belongs to the RKHS and pairing it with the functional gives the variance. Its nonzero set is an open null neighborhood of the chosen point. Thus no outside point belongs to the support.
 \end{proof}
 
-### Concentration function
+### Open balls and a posterior contraction criterion {#concentration-function-1}
 
 \begin{definition}\label{definition-concentration-function-2}
 For truth \(f_0\in\mathbb B\),
@@ -188,17 +195,16 @@ For truth \(f_0\in\mathbb B\),
 \frac12\|h\|_{\mathbb H_K}^2
 -\log P(\|W\|_{\mathbb B}<\varepsilon).
 \]
-The first term is approximation cost; the second is centered small-ball cost.
+This is the open-ball convention. Writing \(\varphi^\circ\) for this expression and \(\varphi^{\rm cl}\) for the [closed-ball definition](#definition-concentration-function), we have \(\varphi^{\rm cl}(\varepsilon)\le\varphi^\circ(\varepsilon)\le\varphi^{\rm cl}(\varepsilon/2)\) for \(\varepsilon>0\). Each inclusion enlarges the feasible approximation set and the probability of the ball, decreasing both costs.
 \end{definition}
 
 \begin{theorem}[GP contraction template]\label{theorem-gp-contraction-template}
-In a regular Gaussian or regression experiment, if
-\[
-\varphi_{f_0}(\varepsilon_n)
-\lesssim n\varepsilon_n^2,
-\]
-and suitable sieve entropy and tail conditions hold, then the posterior contracts at rate \(\varepsilon_n\) in the experiment's natural metric.
+Let the target alternative be \(d(f,f_0)>M\varepsilon_n\) in the observed experiment. Write \(r=n\varepsilon_n^2\to\infty\), and \(L_\theta\) for the likelihood ratio relative to the truth. Assume the denominator is at least \(e^{-Cr}\) with probability tending to one, the prior outside a sieve is at most \(e^{-(C+1)r}\), and on the sieve there is a test of the stated alternative with null error tending to zero and maximal miss probability at most \(e^{-(C+1)r}\). Then its posterior mass vanishes in sampling probability. A bound \(\varphi_{f_0}(\varepsilon_n)\lesssim n\varepsilon_n^2\) guides the small-ball calculation. Connecting it to likelihood neighborhoods requires a separate experiment-specific comparison.
 \end{theorem}
+
+\begin{proof}
+On the denominator event, split the posterior probability into the test and the remaining numerator multiplied by \(e^{Cr}\). Taking expectations under truth, the latter is bounded by \(e^{Cr}\int_A E_\theta(1-\phi)\,\mathrm{d}\Pi(\theta)\) for the alternative \(A\), by Tonelli and change of law. Bound by the miss probability on the sieve and by one off it. This gives \(2e^{-r}\). The expected test and the probability of denominator failure vanish. Markov gives the claim.
+\end{proof}
 
 ### Conjugate GP regression
 
@@ -246,6 +252,32 @@ Matérn kernels have polynomial spectral tails and finite smoothness controlled 
 W^a(t)=W(at)
 \]
 changes effective length scale and RKHS geometry. A hyperprior on \(a\) can adapt when it allocates enough mass near the oracle scale while controlling extreme scales. Posterior learning of a length scale is a concentration problem, not merely maximizing a covariance marginal likelihood.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For two latent values of unit variance with covariance 0.6, observing the first with independent noise variance 0.5 leaves conditional variance \(1-0.6^2/1.5=0.76\) for the second.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Repeat the measurement independently at the first site indefinitely. Does uncertainty disappear at the second?
+
+\begin{hint}
+Use the variance of the average noise.
+\end{hint}
+
+\begin{solution}
+With \(m\) measurements replace 0.5 by \(0.5/m\). The limit is \(1-0.36=0.64\). Knowing one latent value still leaves an independent residual.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart and van Zanten (2008), *Reproducing kernel Hilbert spaces of Gaussian priors*, Lemmas 3.2 and 5.1. Distinguish shifts of law from support.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

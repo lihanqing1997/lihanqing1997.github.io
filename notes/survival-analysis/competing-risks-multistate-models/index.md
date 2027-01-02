@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a crude incidence in the presence of competing risks.
+{: .note-learning-goal}
+
 When more than one event type can occur first, the observable outcome is a pair \((T,J)\): first-event time and cause. A competing event is not ordinary censoring, because it changes the probability that the event of interest can ever be observed. Multistate models generalize this idea from one first transition to an entire transition history.
 
 ### Cause-specific hazards and cumulative incidence
@@ -284,6 +287,32 @@ This integrates entry into illness at \(u\), survival healthy until \(u\), and s
 \end{example}
 
 If future transition risk depends on time since entry into the current state rather than only calendar time and current state, the process is semi-Markov. One must then augment the state or model clock-reset hazards; applying Markov Aalen-Johansen without this distinction changes the estimand.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Constant cause-specific rates 0.1 and 0.2 give survival \(e^{-0.3t}\). Integrating \(0.1e^{-0.3s}\) from zero to \(t\) gives first-cause incidence \((1-e^{-0.3t})/3\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compare its long-run limit with one minus survival formed from the first rate alone.
+
+\begin{hint}
+Compute both limits.
+\end{hint}
+
+\begin{solution}
+The crude probability approaches \(1/3\). Ignoring competing events yields \(1-e^{-0.1t}\to1\). This describes a different process retaining everyone at risk until the first cause occurs.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Fine and Gray (1999), *A Proportional Hazards Model for the Subdistribution of a Competing Risk*, §2 on the subdistribution risk set.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

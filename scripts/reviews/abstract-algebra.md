@@ -138,7 +138,7 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 ## [structure-theorem-over-a-pid](../../notes/abstract-algebra/structure-theorem-over-a-pid/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Smith normal form, quick links, review worked example
 
 Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
@@ -211,7 +211,7 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 ## [finite-fields](../../notes/abstract-algebra/finite-fields/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Existence and uniqueness, quick links, review worked example
 
 Main sections 9 · Labeled worked examples 0 · Exercises 0.
 

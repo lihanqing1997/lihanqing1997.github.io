@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate posterior prediction from plug-in prediction.
+{: .note-learning-goal}
+
 Prediction and marginal likelihood are obtained by integrating out the unknown parameter. The same normalizing constant that makes the posterior a probability measure also scores the model's predictive fit.
 
 ### Prior predictive and posterior predictive laws
@@ -182,8 +185,7 @@ Localization makes the integral outside an \(n^{-1/2}\)-neighborhood negligible,
 \end{proof}
 
 \begin{corollary}\label{corollary-laplace-expansion-of-the-marginal-likelihood}
-If
-\(J_n(\widehat\theta)=nI(\theta_0)+o_P(n)\), then
+Under the preceding Laplace assumptions in fixed dimension with positive definite limiting information, if \(J_n(\widehat\theta)=nI(\theta_0)+o_P(n)\), then
 \[
 \log m(x^{(n)})
 =\ell_n(\widehat\theta)
@@ -195,6 +197,10 @@ If
 \]
 The term \(-(d/2)\log n\) is the regular Occam penalty underlying BIC.
 \end{corollary}
+
+\begin{proof}
+In the preceding Laplace formula write \(J_n=n(I+E_n)\), where here \(I=I(\theta_0)\succ0\) and \(E_n=o_P(1)\) in fixed dimension. Then \(\log|J_n|=d\log n+\log|I+E_n|=d\log n+\log|I|+o_P(1)\) by continuity. Substitute and take logs, using \(\log(1+o_P(1))=o_P(1)\) for the positive relative factor.
+\end{proof}
 
 ### Prediction under logarithmic score
 
@@ -215,6 +221,34 @@ with equality exactly when \(p=q\) almost everywhere.
 \end{proof}
 
 This strict propriety explains why posterior predictive distributions should be assessed as distributions, not only through point predictions. It also clarifies the difference between evidence, which scores sequential prior prediction, and cross-validation, which estimates prediction after fitting to nearly all the observed data.
+
+### A worked application {#worked-application}
+
+Plugging in the posterior mean fails for a joint forecast because it removes the dependence created by sharing a latent probability.
+
+\begin{workedexample}\label{worked-application-case}
+Given \(p\mid X\sim\mathrm{Beta}(2,2)\), two future trials sharing \(p\) both succeed with probability \(E(p^2)=2\cdot3/(4\cdot5)=0.3\), exceeding \(E(p)^2=0.25\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What is the covariance of the two future indicators? What if each trial gets a fresh independent draw of \(p\)?
+
+\begin{hint}
+Compute joint success first.
+\end{hint}
+
+\begin{solution}
+The covariance is \(0.30-0.25=0.05\). Independent redraws factor the joint probability into two means, giving zero covariance with the same marginal forecasts.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapters 1–2 on conditional and predictive distributions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

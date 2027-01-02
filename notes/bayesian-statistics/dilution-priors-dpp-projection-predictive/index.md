@@ -11,6 +11,9 @@ note_chapter: 42
 ---
 {% capture lesson %}
 
+**Learning goal.** Measure a determinant penalty for redundancy.
+{: .note-learning-goal}
+
 ### Redundancy problem
 
 When predictors are strongly correlated, many models represent nearly the same predictive information. Ordinary independent model priors can overcount a scientific idea just because it has many redundant encodings.
@@ -111,6 +114,10 @@ with normalized feature vectors \(v_j\), then
 The first factor rewards individual quality; the Gram determinant penalizes collinearity.
 \end{proposition}
 
+\begin{proof}
+Write \(D_S\) for the diagonal matrix of qualities and stack the feature vectors as columns of \(V_S\). Then \(L_S=D_S V_S^\top V_S D_S\). Multiplicativity of determinants gives two copies of \(\prod q_j\). If the columns are dependent the Gram matrix is singular, so the weight is zero even when all qualities are large.
+\end{proof}
+
 ### Fixed-size DPP and model dimension
 
 A \(k\)-DPP conditions on \(|S|=k\):
@@ -197,6 +204,34 @@ in general, and the single value \(T(E\theta^\star)\) has no between-draw variab
 ### DPP and projection answer different stages
 
 A DPP is a prior over candidate models that discourages redundant subsets before or during Bayesian model averaging. Projection predictive inference starts from a fitted reference predictive distribution and seeks a compact surrogate afterward. They can be combined, but determinant prior mass should not be interpreted as projected predictive fidelity, and projection loss should not be interpreted as posterior model probability.
+
+### A worked application {#worked-application}
+
+A determinant prior with two exactly parallel features excludes their joint inclusion. A finite likelihood cannot restore posterior mass to that pair.
+
+\begin{workedexample}\label{worked-application-case}
+Two unit features with inner product 0.9 and unit qualities have pair determinant \(1-0.9^2=0.19\). An orthogonal pair of equal qualities has determinant 1.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can doubling one quality overcome this penalty?
+
+\begin{hint}
+The determinant uses squared qualities.
+\end{hint}
+
+\begin{solution}
+The new determinant is \(4(0.19)=0.76\), still below one. A quality above \(1/\sqrt{0.19}\) would reverse the ranking.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Kulesza and Taskar (2012), *Determinantal Point Processes for Machine Learning*, §2. Compare the marginal kernel with the matrix defining an L-ensemble.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

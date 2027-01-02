@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate a mean count from an event probability.
+{: .note-learning-goal}
+
 Recurrent-event data record a sequence
 \[
 0<T_{i1}<T_{i2}<\cdots
@@ -219,6 +222,34 @@ Possible targets include the composite burden \(\mu(t)\), a while-alive rate, jo
 ### Robustness and frailty
 
 A sandwich covariance protects standard errors against some misspecified within-subject correlation while retaining the fitted mean or score target. A frailty model instead specifies a latent dependence mechanism and changes both likelihood and marginal interpretation. Robust covariance, frailty, and event-number stratification are therefore complementary modeling choices, not interchangeable variance options.
+
+### A worked application {#worked-application}
+
+For repeated failures within people, treating all event rows as independent can underestimate uncertainty. A model for the mean count alone cannot determine the within-person covariance.
+
+\begin{workedexample}\label{worked-application-case}
+For a Poisson process of rate 0.5 per year, the mean count by year 4 is two but the probability of any event is \(1-e^{-2}\). Recurrent events allow a mean greater than one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can the mean count alone determine the probability of any event? Construct two laws.
+
+\begin{hint}
+Compare a fixed count with a mixture.
+\end{hint}
+
+\begin{solution}
+A count identically two gives probability one. A count taking zero and four with equal probability has the same mean two and probability one half. Distributional assumptions drive the Poisson conversion.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Andersen and Gill (1982), *Cox’s Regression Model for Counting Processes: A Large Sample Study*, §2. Check when a subject can resume contributing to a risk set.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

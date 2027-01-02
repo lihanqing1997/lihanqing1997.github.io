@@ -11,6 +11,9 @@ note_chapter: 32
 ---
 {% capture lesson %}
 
+**Learning goal.** Quantify second-order nuisance bias.
+{: .note-learning-goal}
+
 Semiparametric and nonparametric BvM theorems ask when some low-dimensional functional has a Gaussian posterior limit even though the full parameter is infinite-dimensional.
 
 ### Functionals and influence functions
@@ -90,46 +93,15 @@ The minimum-norm representer \(\widetilde\psi\) is the efficient influence funct
 ### Least-favorable local perturbation
 
 \begin{theorem}[semiparametric BvM template]\label{theorem-semiparametric-bvm-template}
-Suppose a posterior concentrates around nuisance parameter \(\eta_0\), and the likelihood admits a uniform expansion along a least-favorable path:
+Take an efficient expansion \(\widehat\psi_n=\psi(\eta_0)+n^{-1}\sum_i\widetilde\psi(X_i)+o_P(n^{-1/2})\) with \(V_\psi=P_0\widetilde\psi^2>0\), \(P_0\widetilde\psi=0\). Write \(H_n=\sqrt n(\psi(\eta)-\widehat\psi_n)\). For each \(t\) near zero suppose a least-favorable perturbation \(\eta_{t,n}\) gives
 \[
-\ell_n(\eta_{t/\sqrt n})
--\ell_n(\eta)
-=t\Delta_{n,\psi}
--\frac12t^2V_\psi
-+o_{P_0}(1),
+\ell_n(\eta_{t,n})-\ell_n(\eta)=tH_n-t^2V_\psi/2+o_P(1)
 \]
-where
-\[
-\Delta_{n,\psi}
-=\frac1{\sqrt n}\sum_{i=1}^n
-\widetilde\psi(X_i)
-\Rightarrow N(0,V_\psi),
-\qquad
-V_\psi=P_0\widetilde\psi^2.
-\]
-If the prior is stable under this local change of variables and nuisance bias is \(o(n^{-1/2})\), then
-\[
-\Pi\left(
-\sqrt n\{\psi(\eta)-\widehat\psi_n\}
-\in\cdot\mid X^{(n)}
-\right)
-\rightsquigarrow N(0,V_\psi),
-\]
-where
-\[
-\widehat\psi_n
-=\psi(\eta_0)+
-\frac1n\sum_i\widetilde\psi(X_i)
-+o_P(n^{-1/2}).
-\]
+uniformly on \(A_{n,t}\). Assume the integral of the shifted likelihood on this set against the prior divided by the original evidence tends to one, and \(E_\Pi[e^{tH_n}1_{A_{n,t}^c}\mid X]=o_P(1)\). Then the centered posterior of \(H_n\) converges weakly in probability to \(N(0,V_\psi)\). The sign of the path matters: in a normal location model use \(\eta_{t,n}=\eta-t/\sqrt n\) for unit variance.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Evaluate the posterior Laplace transform of the centered functional. Shift the integration variable along the least-favorable path by \(t/\sqrt n\). The likelihood ratio contributes
-\[
-t\Delta_{n,\psi}+\frac12t^2V_\psi
-\]
-after centering, while prior stability makes the transformed prior ratio tend to one. Uniform remainder and posterior localization permit integration. Convergence of Laplace transforms identifies the Gaussian posterior limit.
+\begin{proof}
+Put \(q_n=e^{\ell_n}\) relative to the prior. Rearranging the shifted likelihood expansion gives \(e^{tH_n}q_n=e^{t^2V_\psi/2+o_P(1)}q_n(\eta_{t,n})\) uniformly on the stated sets. Divide the integral by the total likelihood. Bounding the uniform error on either side and adding the negligible weighted complement gives \(E_\Pi e^{tH_n}\to e^{t^2V_\psi/2}\) in probability. To pass to laws, take any subsequence and extract almost sure convergence for all rational \(t\) near zero. Opposite nonzero rational points bound both tails by exponential Markov bounds and give uniform integrability for all interior exponential tests. Every subsequential limit therefore has the Gaussian transform on an interval by continuity. Uniqueness and the subsequence criterion give the conclusion.
 \end{proof}
 
 ### No-bias condition
@@ -251,6 +223,32 @@ Cross-fitting can make flexible nuisance estimation compatible with asymptotic l
 7. Is convergence pointwise in \(P_0\) or uniform over a class?
 
 Only after these questions are answered do posterior quantiles inherit frequentist validity.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For a remainder bounded by \(\sqrt n\,r_n^2\) and \(r_n=n^{-1/3}\) the bound is \(n^{-1/6}\). At \(r_n=n^{-1/4}\) the bound stays constant.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can two nuisance rates of \(n^{-1/5}\) and \(n^{-1/3}\) suffice for a product remainder?
+
+\begin{hint}
+Add the exponents.
+\end{hint}
+
+\begin{solution}
+Their sum is \(8/15>1/2\), so the scaled product is \(n^{-1/30}\). Neither rate by itself determines whether this particular remainder vanishes.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Castillo and Rousseau (2015), *A Bernstein–von Mises theorem for smooth functionals in semiparametric models*, §2. Identify the local change of variables.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

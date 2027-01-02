@@ -5,10 +5,14 @@ breadcrumb_child_label_fr: "44. Carte bibliographique pour les recherches actuel
 breadcrumb_child_label_zh: "44. 当前研究的文献图谱"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/"
+note_next_url: "/notes/bayesian-statistics/research-directions-and-reading/"
 note_kind: chapter
 note_chapter: 44
 ---
 {% capture lesson %}
+
+**Learning goal.** Identify which model summaries a theorem actually controls.
+{: .note-learning-goal}
 
 ### Sparse Bayesian inference
 
@@ -34,9 +38,9 @@ A useful literature map records: problem, model, prior or estimator, main theore
 A useful map records four coordinates: model class, prior or approximation family, target of inference, and metric of validity.
 \end{definition}
 
-\begin{proposition}\label{proposition-how-to-classify-a-paper-quickly}
-Most modern Bayesian theory papers can be read as proving one of three implications: prior thickness plus tests imply contraction; contraction plus local quadratic expansion implies Gaussian approximation; or variational/projection error plus posterior control implies approximate decision validity.
-\end{proposition}
+\begin{remark}\label{proposition-how-to-classify-a-paper-quickly}
+Three questions guide this reading list. Check the additional assumptions needed in each case: prior thickness plus tests imply contraction; contraction plus local quadratic expansion implies Gaussian approximation; or variational/projection error plus posterior control implies approximate decision validity.
+\end{remark}
 
 \begin{remark}\label{remark-how-to-classify-a-paper-quickly}
 For personal research notes, record which implication a paper proves before recording the technical lemmas. That prevents a literature map from becoming an unstructured bibliography.
@@ -67,7 +71,7 @@ Two papers are directly comparable only after these coordinates are aligned. A f
 
 ### Five recurring proof engines
 
-\begin{proposition}\label{proposition-five-recurring-proof-engines}
+\begin{remark}\label{proposition-five-recurring-proof-engines}
 Most results in this note are assembled from five engines:
 
 1. *disintegration and convexity:* posterior formulas and Bayes actions;
@@ -75,7 +79,7 @@ Most results in this note are assembled from five engines:
 3. *LAN and change of variables:* BvM and Laplace limits;
 4. *restricted geometry and model counting:* sparse contraction and selection;
 5. *variational comparison and transport:* approximate posterior risk.
-\end{proposition}
+\end{remark}
 
 A paper's novelty often lies not in inventing a sixth engine, but in making one engine work for a new likelihood, prior, target, or growing-dimensional regime.
 
@@ -130,7 +134,7 @@ This ledger prevents a technical condition from being copied into a new project 
 
 ### Counterexample field
 
-\begin{proposition}\label{proposition-counterexample-field}
+\begin{remark}\label{proposition-counterexample-field}
 Every theorem record should include one nearest failure regime. Examples are:
 
 - truth outside prior support for consistency;
@@ -140,7 +144,7 @@ Every theorem record should include one nearest failure regime. Examples are:
 - nuisance bias larger than \(n^{-1/2}\) for functional BvM;
 - omitted modes for reverse-KL variational inference;
 - infinite importance-weight variance for correction.
-\end{proposition}
+\end{remark}
 
 A theorem is better understood by the nearest counterexample than by a long unclassified assumption list.
 
@@ -181,6 +185,32 @@ For each paper, record:
 8. connection to a current research question.
 
 This is detailed enough to support an oral explanation, reproduce a proof, and identify a genuine extension without turning the note into an unstructured bibliography.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On two binary inclusions compare equal mass on 00 and 11 to equal mass on 01 and 10. Both inclusion probabilities are one half under both laws, yet the event of exactly one inclusion has probabilities zero and one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Would control of all singleton inclusion errors imply convergence of the joint law for fixed dimension two?
+
+\begin{hint}
+Take a constant sequence of the second law.
+\end{hint}
+
+\begin{solution}
+Both singleton errors are identically zero while the two laws are supported on disjoint sets. Total variation remains one. A joint guarantee needs a richer family of events.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hoeting et al. (1999), *Bayesian Model Averaging: A Tutorial*, §2 on averaging over models. Check which joint probabilities are required by a specific summary.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

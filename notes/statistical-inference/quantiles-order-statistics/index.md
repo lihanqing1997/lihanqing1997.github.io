@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Translate quantile coverage into binomial counts.
+{: .note-learning-goal}
+
 Order statistics provide exact finite-sample distribution theory, while quantiles are nonlinear functionals whose first-order behavior is governed by the density at the target probability. Central quantiles have root-\(n\) Gaussian limits; extreme order statistics live on a different scale.
 
 ### Quantile conventions
@@ -64,6 +67,10 @@ f_{k:n}(x)
 F(x)^{k-1}\{1-F(x)\}^{n-k}f(x).
 \]
 \end{corollary}
+
+\begin{proof}
+Differentiate the binomial tail for \(P(X_{k:n}\le x)\) first in \(u=F(x)\). In summand \(j\), the positive coefficient \(j\binom nj=n\binom{n-1}{j-1}\) cancels the preceding negative coefficient when \(j>k\). Only the lower boundary \(n\binom{n-1}{k-1}u^{k-1}(1-u)^{n-k}\) remains. Multiply by \(f(x)\) by the chain rule almost everywhere.
+\end{proof}
 
 ### Joint law and spacings
 
@@ -128,17 +135,14 @@ Suppose \(F\) is differentiable near \(q_p\), \(f\) is continuous there, and \(f
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-First, binomial tail bounds at \(q_p\pm M/\sqrt n\) show \(\hat q_p-q_p=O_p(n^{-1/2})\). On that shrinking neighborhood,
+\begin{proof}
+Put \(q=q_p\) and take the generalized empirical inverse. For any fixed \(t\), the scaled centered increment
 \[
-F(\hat q_p)-F(q_p)
-=f(q_p)(\hat q_p-q_p)+o_p(n^{-1/2}).
+\sqrt n\{(F_n-F)(q+t/\sqrt n)-(F_n-F)(q)\}
 \]
-Stochastic equicontinuity of the empirical process over intervals of length \(O_p(n^{-1/2})\) gives
-\[
-(F_n-F)(\hat q_p)-(F_n-F)(q_p)=o_p(n^{-1/2}).
-\]
-Since \(F_n(\hat q_p)=p+O(n^{-1})\) under the generalized-inverse convention, rearrangement yields the representation.
+has variance at most the probability of the intervening interval, tending to zero. This holds jointly on a finite grid in \([-M,M]\). Between adjacent grid points monotonicity sandwiches the empirical increment, while the scaled population increment changes by at most the local density bound times the mesh. Refine the grid to get a uniform \(o_P(1)\) bound on that compact interval.
+
+Consequently \(\sqrt n(F_n(q+t/\sqrt n)-p)=Z_n+tf(q)+o_P(1)\) uniformly there with \(Z_n=\sqrt n(F_n(q)-p)=O_P(1)\) by the CLT. For fixed \(\epsilon>0\), take \(M\) large enough that \(-Z_n/f(q)\pm\epsilon\) lie in the interval with arbitrarily high probability. At these two points the signs are negative and positive with probability approaching that bound. The empirical inverse lies between them in scaled units. Let the tolerance decrease to conclude.
 \end{proof}
 
 \begin{corollary}[Quantile central limit theorem]\label{corollary-quantile-central-limit-theorem}
@@ -197,6 +201,32 @@ indices \(r,s\) can be chosen from binomial tails to obtain an exact confidence 
 ### Central, intermediate, and extreme order statistics
 
 If \(k_n/n\to p\in(0,1)\), \(X_{k_n:n}\) is a central order statistic and has the root-\(n\) quantile limit above. If \(k_n\to\infty\) but \(k_n/n\to0\), it is intermediate and estimates a moving tail quantile. If \(k\) stays fixed, \(X_{n-k+1:n}\) is extreme; its normalization depends on the tail domain of attraction and is generally not root-\(n\) Gaussian. Treating an extreme quantile as an ordinary central quantile is therefore a change of asymptotic regime, not a harmless extrapolation.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A continuous population median lies between the minimum and maximum of five independent draws unless all five fall on the same side. Coverage is \(1-2/32=15/16\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute coverage between order statistics two and four.
+
+\begin{hint}
+Count observations below the median.
+\end{hint}
+
+\begin{solution}
+Exactly two or three must fall below it, up to a null tie event. Coverage is \([\binom52+\binom53]/32=5/8\). Removing extremes substantially changes uncertainty.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 21 on quantiles and order statistics.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

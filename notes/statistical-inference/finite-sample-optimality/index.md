@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate the gain from conditioning an unbiased estimator.
+{: .note-learning-goal}
+
 Finite-sample optimality compares procedures without taking \(n\to\infty\). Strong universal optima are rare, so classical theory obtains them by restricting the comparison class: unbiased estimators, level-\(\alpha\) tests, invariant procedures, or one-sided alternatives in monotone-likelihood-ratio families. Admissibility and minimaxity over unrestricted risk functions belong to <a href="{{ '/notes/statistical-decision-theory/' | relative_url }}">statistical decision theory</a>.
 
 ### Minimum-variance unbiased estimation
@@ -83,6 +86,10 @@ U-g(\theta)=Dg(\theta)I(\theta)^{-1}s_\theta(X)
 \]
 Thus exact attainment requires the estimation error to be a linear function of the score at every parameter value, a stringent structural condition.
 \end{corollary}
+
+\begin{proof}
+The difference between the covariance and its information lower bound is the covariance of the centered residual \(U-g(\theta)-Dg(\theta)I(\theta)^{-1}s_\theta\) from the projection calculation. Its trace is the expected squared norm. The matrix vanishes exactly when that nonnegative norm is zero almost surely.
+\end{proof}
 
 ### Monotone likelihood ratios
 
@@ -163,6 +170,32 @@ By iterated expectation,
 \end{proof}
 
 Fisher's exact test conditions on fixed margins so that the remaining hypergeometric law no longer contains the nuisance success probabilities. Such exactness is model-specific: conditioning can also discard power when the chosen statistic is not genuinely ancillary or sufficient for nuisance structure.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With two independent Bernoulli trials, estimating \(p\) by the first outcome has variance \(p(1-p)\). Given the sum, symmetry gives conditional expectation equal to half the sum and halves the variance.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Condition the indicator of first success and second failure on the sum.
+
+\begin{hint}
+Only a split pair contributes.
+\end{hint}
+
+\begin{solution}
+Given sum one, either order is equally probable for interior \(p\). At sums zero and two the event is impossible. Thus the estimator is half the indicator of sum one and has mean \(p(1-p)\), including at both endpoints.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Casella and Berger (2002), *Statistical Inference*, 2nd ed., Chapters 7–8 on evaluating estimators and tests.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

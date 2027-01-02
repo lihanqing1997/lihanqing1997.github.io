@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Update odds without confusing prior and likelihood.
+{: .note-learning-goal}
+
 Bayesian inference starts from a joint probability law on parameters and observations. The posterior is not an informal update rule; it is a regular conditional distribution obtained by disintegrating that joint law.
 
 ### Bayesian experiments and joint laws
@@ -204,6 +207,32 @@ Equal sampling laws give likelihood ratio one for every sample outside a common 
 \end{proof}
 
 Prior support is necessary for learning the truth, but it is not sufficient for a useful posterior rate. The likelihood must separate neighborhoods, and the prior must place enough local mass near the data-generating distribution. These requirements become the testing and concentration conditions used later in the note.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Prior odds \(1:4\) and a likelihood ratio of \(6\) give odds \(3:2\), hence posterior probability \(3/5\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+A second report repeats the same data. Should the odds become \(9:1\)?
+
+\begin{hint}
+Condition on the first report.
+\end{hint}
+
+\begin{solution}
+The conditional probability of a deterministic duplicate is one under either model. Its conditional likelihood ratio is one. Multiplying by six again would count the same observation twice.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapters 1–2 on conditional and predictive distributions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

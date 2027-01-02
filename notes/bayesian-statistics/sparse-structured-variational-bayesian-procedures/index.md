@@ -11,6 +11,9 @@ note_chapter: 33
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate variational error from statistical error.
+{: .note-learning-goal}
+
 Modern Bayesian procedures often combine sparsity, structure, and variational approximation. The mathematical question is whether computationally tractable posteriors still concentrate near the truth with calibrated uncertainty.
 
 ### Sparse priors
@@ -125,7 +128,7 @@ over \(\mathcal Q\). Suppose there exists \(Q^\star\in\mathcal Q\), concentrated
 +E_{Q^\star}K_n(P_0,P_\theta)
 \le Cn\varepsilon_n^2.
 \]
-Under an exponential testing condition for loss \(d^2\), one obtains
+For a data-independent comparator, with integrable log ratios, assume the exponential posterior bound \(E_0\log E_{\Pi(\cdot\mid X)}\exp(\lambda n d^2)\le C^\prime n\varepsilon_n^2\) for fixed \(\lambda>0\). Then
 \[
 E_0E_{\widehat Q}
 d^2(P_\theta,P_0)
@@ -134,8 +137,12 @@ d^2(P_\theta,P_0)
 up to constants and testing remainders.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The variational optimum is no worse in posterior KL than \(Q^\star\). Use the ELBO identity to express this comparison as empirical loss plus prior KL. An exponential test or PAC-Bayes change-of-measure inequality converts the empirical criterion into expected statistical loss uniformly over \(Q\). The comparison-distribution bound yields the rate.
+\begin{proof}
+Let \(P_X^*\) denote the posterior and \(D_n\) the evidence relative to truth. For a deterministic comparator, taking expectations in the KL objective gives the comparator cost plus \(E_0\log D_n\le\log E_0D_n\le0\). By optimality \(E_0\operatorname{KL}(\widehat Q\|P_X^*)\le Cn\varepsilon_n^2\). For any \(Q\) of finite KL, tilt the posterior by \(\exp(\lambda n d^2)\) and normalize. Nonnegativity of KL to the tilted law gives
+\[
+\lambda n E_Q d^2\le\operatorname{KL}(Q\|P_X^*)+\log E_{P_X^*}\exp(\lambda n d^2).
+\]
+Use truncation and monotone convergence if needed. Insert the optimum and take expectations. Divide by \(\lambda n\) to obtain the result.
 \end{proof}
 
 The theorem does not require \(\widehat Q\) to be close to the exact posterior in total variation. It proves statistical accuracy directly through one well-chosen variational approximation to truth.
@@ -148,7 +155,7 @@ In
 Y=X\beta_0+\varepsilon,\qquad
 \varepsilon\sim N(0,\sigma^2I_n),
 \]
-suppose \(\beta_0\) is \(s_0\)-sparse, the design satisfies a sparse compatibility condition, and a spike-and-slab variational family uses a complexity prior and slabs with sufficient local mass. Then
+suppose \(\beta_0\) is \(s_0\)-sparse, the design satisfies a sparse compatibility condition, and a spike-and-slab variational family uses a complexity prior and slabs with sufficient local mass. Specifically assume the comparator and exponential posterior bounds above for prediction loss at squared rate \(s_0\log p/n\). Then
 \[
 E_{\widehat Q}
 \frac{\|X(\beta-\beta_0)\|_2^2}{n}
@@ -156,9 +163,7 @@ E_{\widehat Q}
 \frac{s_0\log p}{n}
 \right),
 \]
-and typically
-\[
-E_{\widehat Q}\|\beta-\beta_0\|_2^2
+and if \(\|Xv\|^2/n\ge c\|v\|^2\) for \(\widehat Q\)-almost every \(v=\beta-\beta_0\) with high sampling probability, \(c>0\), then \[ E_{\widehat Q}\|\beta-\beta_0\|_2^2
 =O_{P_0}\left(
 \frac{s_0\log p}{n}
 \right)
@@ -166,12 +171,8 @@ E_{\widehat Q}\|\beta-\beta_0\|_2^2
 under restricted eigenvalues.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Choose \(Q^\star\) supported on the true model, with slab factors in balls of radius \(n^{-1/2}\) around active coefficients. Prior and entropy cost is
-\[
-O\{s_0\log p\},
-\]
-matching the sparse model count. Gaussian likelihood KL is proportional to prediction loss. Apply the oracle variational theorem, then restricted eigenvalues convert prediction to coefficient loss.
+\begin{proof}
+Set \(d^2=\|X(\beta-\beta_0)\|^2/n\) and \(\varepsilon_n^2=s_0\log p/n\). The preceding inequality bounds the expected variational prediction risk by \((C+C^\prime)\varepsilon_n^2/\lambda\). Markov gives the stated stochastic order. Integrating the pointwise restricted inequality under the fit and dividing by its positive constant proves the coefficient bound on an event of probability tending to one. A restriction valid only for sparse vectors requires separate tail control if the fit also assigns mass to dense vectors.
 \end{proof}
 
 ### Selection and thresholding
@@ -233,6 +234,32 @@ where \(s_G\) is the number of active groups. A coordinatewise variational famil
 ### Calibration strategies
 
 Possible corrections include linear-response covariance, importance weighting of variational draws, refitting an exact sampler on selected coordinates, bootstrap calibration, and one-step debiasing of a target functional. Each addresses a different discrepancy. A correction should be validated for the reported functional, not justified by a generic claim that variational Bayes is “close.”
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If \(E\mathrm{KL}(\widehat Q\|\Pi_X)\le2r\) and \(E\log E_{\Pi_X}\exp(nd^2)\le3r\), tilting bounds \(EE_{\widehat Q}d^2\) by \(5r/n\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How much additional optimization error can the rate absorb?
+
+\begin{hint}
+Add the objective gap before dividing by \(n\).
+\end{hint}
+
+\begin{solution}
+An expected gap \(G\) changes the bound to \((5r+G)/n\). Every \(G=O(r)\) preserves the order. This does not imply closeness in total variation.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ray and Szabó (2019), [Variational Bayes for high-dimensional linear regression with sparse priors](https://arxiv.org/abs/1904.07150). Compare the statistical bound with the numerical study of coordinate order.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

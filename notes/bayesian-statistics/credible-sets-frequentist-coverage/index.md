@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Translate a posterior radius into sampling coverage.
+{: .note-learning-goal}
+
 Credible sets are posterior probability statements; confidence sets are repeated-sampling statements. The two agree only under additional conditions.
 
 ### Credibility and coverage
@@ -220,6 +223,32 @@ For any reported credible set, identify:
 6. whether inflation, undersmoothing, or bias correction is required.
 
 Simulation over representative fixed truths can reveal finite-sample undercoverage, but it cannot establish uniform honesty over an infinite class.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If \(\sqrt n(\hat\theta-\theta_0)\sim N(0,4)\), an interval of half-width \(1.96/\sqrt n\) covers with probability \(2\Phi(0.98)-1\), about 0.67.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can multiplying this radius by two correct first-order bias as well?
+
+\begin{hint}
+Add a fixed shift to the limiting distribution.
+\end{hint}
+
+\begin{solution}
+With scaled bias \(b\), the larger interval covers with probability \(\Phi((3.92-b)/2)-\Phi((-3.92-b)/2)\). This depends on \(b\) and is maximized at zero bias, where it is about 0.95.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 7 and 10. Compare the local likelihood expansion with the extra concentration step in posterior convergence.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

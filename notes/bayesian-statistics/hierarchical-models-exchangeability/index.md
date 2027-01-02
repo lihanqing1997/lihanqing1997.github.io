@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Quantify partial pooling and marginal dependence.
+{: .note-learning-goal}
+
 Hierarchical Bayes introduces latent structure and shared hyperparameters. Exchangeability explains why such models are natural for repeated units that have no intrinsic ordering.
 
 ### Conditional independence and partial pooling
@@ -130,8 +133,10 @@ p^{x_i}(1-p)^{1-x_i}\,\Pi(\mathrm{d}p)
 for every \(n\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The reverse direction follows because a mixture of iid laws is invariant under permutations. For the forward direction, exchangeability makes the empirical proportions \(S_n/n\) a reverse-martingale sequence relative to the tail of symmetric \(\sigma\)-fields, so they converge almost surely to a random \(P\). Conditional mixed moments of \(P\) reproduce all finite exchangeable probabilities, yielding conditional iid Bernoulli sampling given \(P\).
+\begin{proof}
+Any mixture on the right is invariant under permutations because the integrand depends only on the number of ones. Conversely let \(S_N=\sum_{i=1}^N X_i\). The laws of \(S_N/N\) on the compact interval have a weakly convergent subsequence with limit \(\Pi\). Conditional on \(S_N=m\) every placement of the ones is equally likely by exchangeability. The first \(n\) entries therefore have the law of sampling without replacement from this population.
+
+Instead sample \(n\) independent uniform indices. Conditional on no collision the two sampling schemes agree, and a union bound puts the collision probability at most \(n(n-1)/(2N)\). Consequently the probability of any fixed pattern with \(k\) ones differs from \(E[(S_N/N)^k(1-S_N/N)^{n-k}]\) by at most that bound. Let \(N\) tend to infinity along the same subsequence for every fixed pattern. Bounded continuity of the polynomial yields the formula.
 \end{proof}
 
 \begin{remark}[Finite exchangeability]\label{remark-finite-exchangeability}
@@ -212,6 +217,32 @@ Apply total variance conditional on \((\mu,\tau)\). Conditional mean is \(\mu\),
 \end{proof}
 
 Prediction for a new group is generally more uncertain than estimation of the population mean. Confusing these targets is a common source of intervals that are much too narrow.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(Y_i=\mu+e_i\) with independent centered errors of variance 3 independent of a common random mean of variance 1, distinct observations have covariance 1 and correlation \(1/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does averaging 100 such observations remove all variation around the population mean?
+
+\begin{hint}
+Separate the shared and individual terms.
+\end{hint}
+
+\begin{solution}
+The average equals \(\mu+\bar e\). Its variance is \(1+3/100\). Further replication within this group cannot remove the random variation of \(\mu\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapter 5 on partial pooling.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

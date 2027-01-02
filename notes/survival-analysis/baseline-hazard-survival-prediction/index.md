@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Build a prediction from Breslow increments.
+{: .note-learning-goal}
+
 Partial likelihood estimates relative risk without specifying the baseline hazard. Absolute survival prediction requires putting that nuisance parameter back. The natural target is the cumulative baseline hazard, whose estimator is a weighted Nelson-Aalen process evaluated at the fitted regression coefficient.
 
 ### Breslow estimator
@@ -132,7 +135,7 @@ Stack the martingale-integral representations of \(\widehat\beta\) and \(\wideha
 \end{proof}
 
 \begin{proposition}[plug-in covariance]\label{proposition-plug-in-covariance}
-A consistent covariance estimator is obtained from empirical influence values
+For fixed \(s,t\), assume i.i.d. centered square-integrable true influence values and empirical mean squared error \(o_P(1)\) of the estimated influences at both times. A consistent asymptotic covariance estimator is obtained from empirical influence values
 \[
 \widehat\phi_{\Lambda,t,i}
 =\int_0^t
@@ -149,6 +152,10 @@ using
 \widehat\phi_{\Lambda,t,i}.
 \]
 \end{proposition}
+
+\begin{proof}
+Multiply the estimate by \(n\). For the product of the two true influence values, the law of large numbers gives their second cross moment, equal to their covariance by centering. Replacing the first factor changes the average by at most its empirical root mean square error times the empirical root second moment of the second factor, by Cauchy–Schwarz. This is \(o_P(1)O_P(1)\). Repeat for the second factor, noting the fitted first factor has bounded empirical norm in probability by the triangle inequality. This proves consistency at the first-order covariance scale.
+\end{proof}
 
 ### Conditional survival prediction
 
@@ -244,6 +251,32 @@ It can be approximated by multiplier draws
 \qquad E\xi_i=0,\quad E\xi_i^2=1,
 \]
 conditional on the data. This preserves the covariance across time and is therefore preferable to a collection of unrelated pointwise intervals.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With one event at each of two times and risk-score sums 10 and 5, the estimated baseline cumulative hazard increases by \(1/10+1/5=0.3\). For a risk score of two, predicted survival is \(e^{-0.6}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Show that adding a constant to every linear predictor leaves this prediction unchanged when the baseline is refitted.
+
+\begin{hint}
+Track the denominators and the new subject together.
+\end{hint}
+
+\begin{solution}
+A shift \(c\) multiplies every risk-score sum by \(e^c\). Each baseline increment is therefore multiplied by \(e^{-c}\). The new subject's score gains \(e^c\), cancelling the factor in the predicted cumulative hazard.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Andersen and Gill (1982), *Cox’s Regression Model for Counting Processes: A Large Sample Study*, §§2–3. Follow the predictable risk process into the partial likelihood and its limits.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

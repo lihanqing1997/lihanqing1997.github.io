@@ -11,6 +11,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare curvature with sandwich covariance.
+{: .note-learning-goal}
+
 Under misspecification, the posterior often concentrates around the KL projection of the truth rather than a true parameter. The limiting covariance then differs from ordinary Fisher information.
 
 ### Pseudo-true parameters
@@ -138,7 +141,7 @@ Solve and apply Slutsky's theorem.
 ### Misspecified local asymptotic normality
 
 \begin{theorem}[misspecified BvM]\label{theorem-misspecified-bvm-2}
-Under posterior concentration at \(\theta^\star\), local quadratic likelihood expansion, and a prior positive and continuous at \(\theta^\star\),
+Assume a consistent center with \(\sqrt n(\widehat\theta-\theta^\star)=I^{-1}\Delta_n+o_P(1)\), \(\Delta_n\Rightarrow N(0,J)\), and \(I\succ0\). In \(h=\sqrt n(\theta-\widehat\theta)\) assume posterior tightness in probability, a log likelihood ratio relative to the center of \(-h^\top I h/2+o_P(1)\) uniformly on each fixed ball and a positive continuous prior density at the target. Then
 \[
 \Pi\left(
 \sqrt n(\theta-\widehat\theta)
@@ -146,21 +149,11 @@ Under posterior concentration at \(\theta^\star\), local quadratic likelihood ex
 \right)
 \approx N(0,I^{-1})
 \]
-in total variation. The exact posterior covariance is therefore
-\(I^{-1}/n\), while repeated-sampling variation of its center is
-\(I^{-1}JI^{-\top}/n\).
+in total variation. With uniform integrability in probability of posterior squared local norms, posterior covariance is \(I^{-1}/n+o_P(n^{-1})\). The limiting sampling covariance of the scaled center is \(I^{-1}JI^{-\top}\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The empirical log likelihood around
-\(\theta^\star+h/\sqrt n\) expands as
-\[
-h^\top\Delta_n-\frac12h^\top Ih+o_P(1),
-\qquad
-\Delta_n=n^{-1/2}\sum_i\dot\ell_{\theta^\star}(X_i)
-\Rightarrow N(0,J).
-\]
-Conditional on the data, completing the square gives covariance \(I^{-1}\) and random center \(I^{-1}\Delta_n\). Localization and prior continuity complete the same normalization argument as regular BvM.
+\begin{proof}
+The log prior ratio is uniformly negligible on fixed local balls. On each ball completion of the square and normalization bound the total variation error by \(e^{2\eta_n}-1\), with \(\eta_n\) the maximum absolute error in the combined log kernel relative to the quadratic. The two outside probabilities can be made small by tightness. This proves the approximation on increasing the radius after the sample-size limit. Uniform integrability of the squared local norm extends bounded-test convergence to first and second moments by truncation. The sampling covariance in the limiting normal law follows by applying \(I^{-1}\) to the score limit, independently of this posterior calculation.
 \end{proof}
 
 ### Coverage mismatch
@@ -239,6 +232,32 @@ is the best model member under KL divergence. Posterior predictive uncertainty a
 p_0-p_{\theta^\star}.
 \]
 Posterior predictive checks and out-of-sample scoring remain necessary even when misspecified BvM holds perfectly.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Fit a unit-variance Gaussian location model to independent observations with true variance 9. The negative expected Hessian is 1, while the score variance is 9. The sample mean varies three times as much in standard deviation as the model predicts.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the scalar likelihood power matching the dispersion under a flat prior.
+
+\begin{hint}
+Power multiplies the quadratic coefficient.
+\end{hint}
+
+\begin{solution}
+A power \(w\) gives variance \(1/(nw)\). Set it to \(9/n\) to get \(w=1/9\). In several dimensions a single power can only rescale the entire covariance matrix.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Kleijn and van der Vaart (2012), *The Bernstein–von-Mises theorem under misspecification*, Theorem 2.1. Track the random centering separately from the conditional spread.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

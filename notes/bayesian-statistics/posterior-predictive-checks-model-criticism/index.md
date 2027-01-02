@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct a check for dependence missed by marginal frequencies.
+{: .note-learning-goal}
+
 Posterior predictive checks ask whether data replicated from the fitted model resemble the observed data in scientifically relevant ways. They are model criticism, not proof that the model is true.
 
 ### Replicated data
@@ -162,6 +165,32 @@ Histograms reveal global miscalibration; plotting transformed residuals against 
 ### Model expansion after failure
 
 A failed check should lead to a controlled expansion: heavier tails, nonlinear predictors, group-specific variation, dependence, or an explicit observation process. Recheck both the targeted discrepancy and previously adequate features. An ever more flexible model can reproduce the sample while degrading prediction, so expansion should be evaluated by held-out scoring and scientific interpretability as well as in-sample replication.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With four fair independent flips the expected number of changes is \(3/2\), since each of three adjacent pairs changes with probability one half. The sequence HHHH has zero changes.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Condition on exactly two heads. What is the chance of a single change under exchangeability?
+
+\begin{hint}
+Enumerate the equally likely placements.
+\end{hint}
+
+\begin{solution}
+There are six placements. Only HHTT and TTHH change once, so the conditional probability is \(1/3\). Conditioning removes the unknown common Bernoulli probability.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapter 6 on model checking.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

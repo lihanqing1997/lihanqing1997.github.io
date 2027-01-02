@@ -11,6 +11,9 @@ note_chapter: 37
 ---
 {% capture lesson %}
 
+**Learning goal.** Bound curvature changes in a sparse GLM.
+{: .note-learning-goal}
+
 ### Exponential-family form
 
 Bayesian GLMs combine prior regularization with likelihoods whose curvature depends on the link and variance function. In high dimension, the local likelihood geometry must be controlled on sparse cones.
@@ -142,17 +145,21 @@ For Poisson regression,
 \[
 b''(\eta)=e^\eta.
 \]
-Curvature can vanish for very negative predictors and explode for very positive predictors. Uniform Taylor control requires bounds on
+Curvature can vanish for very negative predictors and explode for very positive predictors. A sufficient way to obtain uniform Taylor control is to bound
 \[
 \max_i|x_i^\top(\beta-\beta_0)|
 \]
-and on the true intensity range.
+and the true intensity range.
 \end{proposition}
+
+\begin{proof}
+The log mass is \(y\eta-e^\eta-\log(y!)\). Differentiate \(b=e^\eta\) twice. Along the segment from \(\eta_0\) to \(\eta_0+u\) the third derivative is at most \(e^{\eta_0+|u|}\), giving Taylor error at most \(e^{\eta_0+|u|}|u|^3/6\). The two stated controls make this coefficient uniform.
+\end{proof}
 
 ### Sparse GLM contraction
 
 \begin{theorem}[schematic]\label{theorem-schematic}
-Suppose \(\beta_0\) is \(s_0\)-sparse, the design satisfies a weighted restricted eigenvalue condition at truth, covariates are controlled, and a spike-and-slab prior has compatible complexity and slab mass. If
+Suppose \(\beta_0\) is \(s_0\)-sparse, the design satisfies a weighted restricted eigenvalue condition at truth, covariates are controlled, and a spike-and-slab prior satisfies the following conditions for the displayed prediction alternative. Put \(r=s_0\log p\to\infty\). Require a likelihood-ratio denominator at least \(e^{-Cr}\) with high probability, prior sieve tail at most \(e^{-(C+1)r}\), and a test on the sieve with vanishing null error and maximal miss probability at most \(e^{-(C+1)r}\). If
 \[
 s_0\log p=o(n),
 \]
@@ -164,17 +171,11 @@ then
 \middle|Y
 \right)\to0.
 \]
-Weighted restricted eigenvalues convert this to
-\(\ell^2\)-coefficient contraction.
+If on the sieve \(\|Xv\|/\sqrt n\ge c\|v\|_2\) for all relevant differences \(v\), coefficient errors exceeding the prediction radius divided by \(c>0\) imply prediction failure. The discarded sieve mass also vanishes by the denominator bound.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Score concentration controls
-\[
-\|X^\top(Y-\mu_0)\|_\infty
-\]
-at order \(\sqrt{n\log p}\). Local likelihood curvature converts prediction displacement into KL separation. Sparse covering entropy and model prior cost are
-\(s_0\log p\), while the slab supplies local mass. Apply the general contraction theorem within a predictor-bounded sieve.
+\begin{proof}
+On the denominator event, split the posterior probability into the test and the remaining numerator multiplied by \(e^{Cr}\). Taking expectations under truth, the latter is bounded by \(e^{Cr}\int_A E_\theta(1-\phi)\,\mathrm{d}\Pi(\theta)\) for the alternative \(A\), by Tonelli and change of law. Bound by the miss probability on the sieve and by one off it. This gives \(2e^{-r}\). The expected test and the probability of denominator failure vanish. Markov gives the claim.
 \end{proof}
 
 ### Self-concordant likelihood control
@@ -224,6 +225,32 @@ A proper sparse prior makes a logistic posterior proper under separation, but se
 ### Unknown dispersion and nuisance parameters
 
 For noncanonical or overdispersed GLMs, dispersion and nuisance functions alter score covariance and information. A sparse BvM theorem for \(\beta\) must either estimate them fast enough, prove orthogonality, or include them in the local Gaussian block. Plugging in a dispersion estimate without accounting for its uncertainty is a separate approximation.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In Poisson regression shifting each linear predictor by at most \(\log 2\) puts the new weights between half and twice their original values. Summing weighted squared projections gives the same comparison for information quadratic forms.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does this create positive curvature along a design null vector?
+
+\begin{hint}
+Evaluate each squared projection.
+\end{hint}
+
+\begin{solution}
+For \(Xv=0\) every \(x_i^\top v=0\), so the quadratic form remains zero regardless of the weights. Curvature stability cannot replace a design condition.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Castillo, Schmidt-Hieber and van der Vaart (2015), *Bayesian linear regression with sparse priors*, §2. Check the design and signal conditions for each target before adapting the Gaussian argument.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

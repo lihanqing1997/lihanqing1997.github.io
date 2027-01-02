@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Convert autocorrelation into integration error.
+{: .note-learning-goal}
+
 Markov chain Monte Carlo replaces independent posterior draws by a Markov chain whose invariant law is the posterior. Correctness is about invariance and ergodic averages, not about visual randomness of the path.
 
 ### Invariant distributions
@@ -147,8 +150,10 @@ If a Markov chain is positive Harris recurrent and aperiodic with invariant prob
 from every initial state outside a \(\pi\)-null exceptional set.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Regeneration theory splits a positive Harris chain into iid tours between returns to a small set. The renewal-reward theorem gives the ratio of accumulated rewards to accumulated tour lengths as \(\pi g\). Aperiodicity removes cyclic subsequences, and truncation extends the result from bounded to integrable \(g\).
+\begin{proof}
+Start at stationarity. For an invariant path event \(A\) write \(f(x)=P_x(A)\). By invariance and the Markov property, \(f(\Theta_n)=E[1_A\mid\Theta_0,\ldots,\Theta_n]\). Bounded martingale convergence gives almost sure limit \(1_A\). This martingale has constant second moment by stationarity, so the expected square of each increment is zero. Thus \(f(\Theta_0)=1_A\) almost surely. If both level sets of \(f\) at zero and one had positive stationary mass, Harris recurrence would force visits to both from almost every start, contradicting constancy. The stationary shift is ergodic.
+
+Apply Birkhoff's ergodic theorem to the integrable first-coordinate function under the stationary shift. Its invariant conditional mean equals \(\pi g\). Integrating the failure probability \(P_x(\text{failure})\) against \(\pi\) now gives zero, so the conclusion holds for almost every start. Aperiodicity is unnecessary for this average.
 \end{proof}
 
 Invariance alone is insufficient: a kernel that never moves preserves every distribution. Irreducibility, recurrence, and adequate mixing are the properties that turn invariance into useful integration.
@@ -156,7 +161,7 @@ Invariance alone is insufficient: a kernel that never moves preserves every dist
 ### Markov-chain central limit theorem
 
 \begin{theorem}\label{theorem-markov-chain-central-limit-theorem}
-Under geometric ergodicity and a suitable moment condition,
+For a stationary geometrically ergodic Harris chain with \(\pi |g|^{2+\delta}<\infty\) for some \(\delta>0\), assume also absolute summability of the autocovariances and uniform integrability of \(N(\bar g_N-\pi g)^2\) for the variance identification. Then
 \[
 \sqrt N(\bar g_N-\pi g)
 \Rightarrow N(0,\sigma_{\mathrm{MCMC}}^2),
@@ -169,18 +174,14 @@ where
 \gamma_k=\operatorname{Cov}_\pi\{g(\Theta_0),g(\Theta_k)\}.
 \]
 \end{theorem}
+{: data-result-status="external"}
 
-\begin{proof}[Proof outline.]
-Solve the Poisson equation
+\begin{proof}[CLT input and variance calculation.]
+The distributional limit is an external input from Roberts and Rosenthal, *General state space Markov chains and MCMC algorithms*, Theorem 24. The stationary geometrically ergodic chain and the moment strictly above two are its required setting. To identify the long-run variance, count the \(N-k\) pairs at lag \(k\) in each direction:
 \[
-h-Kh=g-\pi g.
+N\operatorname{Var}(\bar g_N)=\gamma_0+2\sum_{k=1}^{N-1}(1-k/N)\gamma_k.
 \]
-Then the partial sum decomposes into a martingale
-\[
-\sum_{s=1}^N
-\{h(\Theta_s)-Kh(\Theta_{s-1})\}
-\]
-plus telescoping boundary terms. Geometric ergodicity controls the solution and makes the boundary negligible. The martingale CLT gives the limit, and expanding its variance yields the autocovariance sum.
+Absolute summability permits dominated convergence over lags. Uniform integrability of the squared normalized errors permits convergence of their expectations to the second moment of the CLT limit. These two calculations give the stated equality.
 \end{proof}
 
 \begin{definition}\label{definition-markov-chain-central-limit-theorem}
@@ -198,8 +199,7 @@ where \(\rho_k=\gamma_k/\gamma_0\). They depend on \(g\): one chain has no singl
 
 \begin{proposition}\label{proposition-batch-means-variance-estimation}
 Divide \(N=ab\) draws into \(a\) consecutive batches of length \(b\), with batch means
-\(\bar g_j\). Under a Markov-chain CLT and standard growth conditions
-\(a,b\to\infty\),
+\(\bar g_j\). Under the preceding stationary variance conditions with \(a,b\to\infty\), suppose the scaled batches \(Z_j=\sqrt b(\bar g_j-\pi g)\) have fourth moments and \(a^{-2}\sum_{j,k}|\operatorname{Cov}(Z_j^2,Z_k^2)|\to0\). Then
 \[
 \widehat\sigma_{\mathrm{BM}}^2
 =\frac{b}{a-1}
@@ -207,6 +207,10 @@ Divide \(N=ab\) draws into \(a\) consecutive batches of length \(b\), with batch
 \xrightarrow{P}\sigma_{\mathrm{MCMC}}^2.
 \]
 \end{proposition}
+
+\begin{proof}
+Put \(Z_j=\sqrt b(\bar g_j-\pi g)\). By stationarity and the variance calculation above, \(E Z_1^2\to\sigma_{\mathrm{MCMC}}^2\). The stated covariance bound gives \(\operatorname{Var}(a^{-1}\sum_j Z_j^2)=o(1)\). Meanwhile \(E\bar Z^2=b\operatorname{Var}(\bar g_N)=O(1/a)\). The estimate equals \(a\{a^{-1}\sum Z_j^2-\bar Z^2\}/(a-1)\), proving convergence. A CLT alone would not justify the triangular array average of squared batches.
+\end{proof}
 
 The Monte Carlo standard error is
 \(\widehat\sigma_{\mathrm{BM}}/\sqrt N\). Reporting posterior standard deviation without MCSE says nothing about numerical precision.
@@ -251,6 +255,32 @@ Values appreciably above one indicate that chains have not mixed to a common dis
 - high autocorrelation in the actual decision functional.
 
 Convergence cannot be certified from finite output alone. Reliable practice combines multiple dispersed initializations, geometry-aware algorithms, function-specific ESS and MCSE, rank plots, and problem-specific invariants or simulated-data calibration.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For unit variance and autocorrelation \(\rho^k\), the asymptotic variance is \(1+2\rho/(1-\rho)\). At \(\rho=0.8\) this equals 9, so 900 draws have the asymptotic mean precision of 100 independent draws.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can effective sample size exceed the draw count?
+
+\begin{hint}
+Try negative correlation.
+\end{hint}
+
+\begin{solution}
+For \(\rho=-1/2\) the factor is \(1/3\). Effective size for the mean is about \(3N\). Alternating errors cancel, though this need not hold for other functionals.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapter 11 on Markov chain simulation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Invert a pivot with parameter-dependent support.
+{: .note-learning-goal}
+
 A confidence set is a random subset of the parameter space whose sampling coverage is controlled before the data are observed. After observation, the set is fixed and the frequentist parameter is not random. Exact, asymptotic, pointwise, and uniform coverage are distinct claims and should be labeled accordingly.
 
 ### Coverage and honesty
@@ -156,6 +159,34 @@ Coverage alone does not rank procedures. For scalar intervals one may compare ex
 \mathbb E_\theta\{\operatorname{length}(C_n)\},
 \]
 subject to the same coverage constraint. In several dimensions one may use volume, diameter, or a loss adapted to the target. Any such comparison must retain uniform coverage; a very short set obtained by undercoverage is not more efficient.
+
+### A worked application {#worked-application}
+
+The power law for the maximum requires independent draws. Under exact replication of one draw the pivot is uniform for every nominal sample size.
+
+\begin{workedexample}\label{worked-application-case}
+For \(n\) independent \(U(0,\theta)\) observations the maximum \(M\) has \(P(M/\theta\le u)=u^n\) on \([0,1]\). Thus \([M,M/\alpha^{1/n}]\) covers with probability \(1-\alpha\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Obtain an equal-tail interval.
+
+\begin{hint}
+Put probability \(\alpha/2\) in each tail of the pivot.
+\end{hint}
+
+\begin{solution}
+The quantiles are \(a=(\alpha/2)^{1/n}\) and \(b=(1-\alpha/2)^{1/n}\). Solving \(a\le M/\theta\le b\) gives \([M/b,M/a]\). Division reverses the order of endpoints.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Casella and Berger (2002), *Statistical Inference*, 2nd ed., Chapter 9 on interval estimation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

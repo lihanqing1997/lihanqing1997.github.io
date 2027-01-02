@@ -123,7 +123,7 @@ for (const note of registrySlugs) {
             }
             if (!/class="math-statement (?:example|counterexample|calculation)"/.test(body) && !["research","reading"].includes(kind))
                 issues.add("review application or example in prose");
-            const headings = [...body.matchAll(/<h3[^>]*>(.*?)<\/h3>/gs)].map(m=>stripMarkup(m[1]));
+            const headings = [...body.matchAll(/<h3[^>]*>(.*?)<\/h3>/gs)].map(m=>stripMarkup(m[1]).replace(/^(?:[A-Z]?\d+|[A-Z])\.\d+\s+/,""));
             for (const h of headings) if (headings.filter(v=>v===h).length>1) issues.add("review repeated heading: "+h);
         }
         const lesson=inspectLesson(body,chapter,note,kind);

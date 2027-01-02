@@ -11,6 +11,9 @@ note_chapter: 41
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate within-model and between-model predictive uncertainty.
+{: .note-learning-goal}
+
 ### Model index
 
 Bayesian model averaging treats the model itself as an unknown quantity. Predictions and summaries should average over posterior model uncertainty rather than condition on a single selected model.
@@ -149,15 +152,15 @@ Posterior expected loss separates over coordinates. Inclusion costs
 ### Median probability model
 
 \begin{theorem}[orthogonal prediction setting]\label{theorem-orthogonal-prediction-setting}
-In Gaussian linear regression with orthogonal design, common shrinkage structure, and squared-error prediction for future responses with matching design covariance, the model containing all variables with
+In Gaussian linear regression with orthogonal design, the same included posterior mean for a coordinate in every model containing it, all subsets available, and squared-error prediction for future responses with diagonal future predictor second moment and zero conditional mean noise, the model containing all variables with
 \[
 \operatorname{PIP}_j\ge1/2
 \]
 minimizes posterior expected predictive loss among single submodels.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Orthogonality makes predictive risk decompose coordinatewise. For coordinate \(j\), including its posterior conditional estimate is preferable exactly when posterior inclusion probability exceeds one half under symmetric inclusion/exclusion predictive costs. Summing independent coordinate decisions gives the median probability model.
+\begin{proof}
+Let \(b_j\) be the common included coefficient estimate and \(p_j\) its inclusion probability. Its model-averaged mean is \(p_j b_j\). By expanding squared error around the predictive mean, excess risk is the mean squared discrepancy from that mean. With diagonal future second moment \(D\), this is \(\sum_j D_{jj}b_j^2(1_{\{j\in S\}}-p_j)^2\). Each summand favors inclusion when \((1-p_j)^2\le p_j^2\), equivalently \(p_j\ge1/2\). Zero coefficients and ties admit either action. All coordinate choices are feasible by assumption.
 \end{proof}
 
 The theorem is not universal. Correlated predictors create joint predictive effects, and the optimal submodel need not be formed by marginal PIP thresholding.
@@ -177,8 +180,12 @@ If one model \(M_{k_0}\) contains the true distribution, every other model is at
 \[
 P(M_{k_0}\mid Y^{(n)})\to1
 \]
-under standard identifiability and proper-prior conditions.
+in probability provided the log evidence ratios to the target obey \(-nc_k+o_P(n)\), \(c_k>0\), for separated models and \(-\tfrac12(d_k-d_{k_0})\log n+O_P(1)\), \(d_k>d_{k_0}\), for regular larger models, with fixed positive prior weights. These expansions require a model-specific argument.
 \end{theorem}
+
+\begin{proof}
+For each competitor, multiply its evidence ratio by its fixed prior odds. For a separated model the log odds go to minus infinity by the negative linear term. For a larger regular model the diverging negative dimension penalty dominates the tight term. The sum of finitely many odds therefore tends to zero in probability. The target weight is the reciprocal of one plus this sum.
+\end{proof}
 
 When several models contain truth, posterior mass can favor the smallest regular true model through Occam factors. Under misspecification, it tends toward models with best KL approximation plus complexity effects. With expanding model spaces, multiplicity priors and signal conditions become essential.
 
@@ -198,6 +205,34 @@ Exact enumeration is impossible for \(2^p\) subsets. Stochastic search variable 
 ### Reporting model uncertainty
 
 Report posterior predictive distributions, inclusion probabilities or grouped inclusion probabilities, sensitivity to model and slab priors, and the distribution of model size. A single selected formula conceals between-model uncertainty and can make subsequent standard errors conditional on a decision that the posterior itself regarded as uncertain.
+
+### A worked application {#worked-application}
+
+A single conditional predictive variance cannot account for uncertainty across model means. The missing term persists even when all models agree about the conditional noise.
+
+\begin{workedexample}\label{worked-application-case}
+Two models predict means 0 and 4 with weights 0.75 and 0.25 and common conditional variance 1. The predictive mean is 1 and variance \(1+0.75(0.25)4^2=4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What expected squared loss does using the modal model's mean add?
+
+\begin{hint}
+Expand around the mixture mean.
+\end{hint}
+
+\begin{solution}
+The cross term has expectation zero. The added loss is \((0-1)^2=1\). Total predictive risk increases from 4 to 5.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hoeting et al. (1999), *Bayesian Model Averaging: A Tutorial*, §2. Reconstruct a mixture of predictions from posterior model weights.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

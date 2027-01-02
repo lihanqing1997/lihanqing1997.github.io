@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify the symmetry that validates an exact sign test.
+{: .note-learning-goal}
+
 Permutation tests obtain exactness from group invariance, sign tests from symmetry of labels or median restrictions, and rank tests from the distribution-free ordering of continuous samples. These are precise structural assumptions; “nonparametric” does not mean assumption-free.
 
 ### Group invariance
@@ -164,6 +167,32 @@ relative to the two-sample \(t\)-test, while under heavier tails it can be more 
 ### Ties and restricted randomization
 
 Ties alter rank variances and must be handled through midranks, exact enumeration, or explicit randomization. In blocked, paired, clustered, or covariate-adaptive experiments, transformations must respect the assignment mechanism: permuting across blocks destroys the null symmetry. The valid group is determined by the design, not selected after seeing which permutation distribution is favorable.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For four independent continuous differences with median zero, all 16 sign patterns are equally likely. Four positive signs give one-sided probability \(1/16\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if all four differences equal a single continuous symmetric draw?
+
+\begin{hint}
+Count the possible sign patterns.
+\end{hint}
+
+\begin{solution}
+Only all positive or all negative can occur. Each has probability \(1/2\). Marginal symmetry cannot justify independent sign flips.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 13–15 on ranks and testing.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

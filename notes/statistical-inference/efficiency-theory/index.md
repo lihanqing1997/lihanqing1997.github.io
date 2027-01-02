@@ -11,6 +11,9 @@ note_chapter: 26
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a nuisance-adjusted information bound.
+{: .note-learning-goal}
+
 Efficiency theory asks how much unavoidable uncertainty remains in an experiment after regularity has ruled out unstable, pointwise tricks. Finite-sample information inequalities concern unbiased estimators; asymptotic convolution and local minimax theorems concern estimator sequences under contiguous alternatives.
 
 ### Regular estimator sequences
@@ -238,6 +241,34 @@ The limit depends on \(h\), so the estimator is not regular.
 \end{example}
 
 Superefficiency at isolated points is purchased by poor behavior in shrinking neighborhoods. Efficiency bounds are therefore local-uniform statements, not pointwise prohibitions.
+
+### A worked application {#worked-application}
+
+The usual inverse information bound fails when the target score lies in the span of the nuisance scores. With perfect linear dependence its residual has variance zero.
+
+\begin{workedexample}\label{worked-application-case}
+For score covariance matrix with diagonal \((4,2)\) and cross term 2, subtracting the nuisance score from the target score gives covariance zero with the nuisance and variance \(4-4/2=2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if the cross term is zero? Compare the variance bounds.
+
+\begin{hint}
+The projection coefficient equals covariance divided by nuisance variance.
+\end{hint}
+
+\begin{solution}
+The coefficient vanishes, so adjusted information is four. Its inverse is \(1/4\) instead of \(1/2\). Orthogonality removes the first-order cost of estimating the nuisance.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 8 on efficiency bounds.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

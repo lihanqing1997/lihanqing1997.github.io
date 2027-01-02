@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Account for fitted constraints in a Pearson statistic.
+{: .note-learning-goal}
+
 Goodness-of-fit tests compare an entire observed distribution with a null model. Finite partitions lead to multinomial chi-square geometry; continuous distribution functions lead to empirical-process functionals. Estimating null parameters changes the tangent space and therefore changes the limiting law.
 
 ### Multinomial sampling
@@ -168,8 +171,8 @@ A_n^2\rightsquigarrow
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Donsker's theorem gives weak convergence of the uniform empirical process in \(\ell^\infty[0,1]\). The supremum and unweighted \(L^2\) maps are continuous at continuous paths, giving the first two limits by continuous mapping. The Anderson-Darling weight is singular at the endpoints; weighted empirical-process tightness and the Brownian-bridge endpoint rate justify truncation at \([\varepsilon,1-\varepsilon]\) followed by \(\varepsilon\downarrow0\).
+\begin{proof}
+By continuity the transformed observations are uniform. The uniform empirical process \(G_n\) converges in sup norm distribution to the Brownian bridge by Donsker's theorem. Taking a supremum of absolute values is Lipschitz. Integrated squares are continuous since the difference is bounded by the uniform difference times the sum of the norms. For the weighted statistic first restrict to \([\delta,1-\delta]\), where the weight is bounded. On the two omitted tails Tonelli and \(E G_n(t)^2=t(1-t)\) give expected contribution \(2\delta\). The bridge has exactly the same second moment, hence the same bound. Markov makes both tails uniformly negligible as \(\delta\downarrow0\), so the truncated convergence extends to the full statistic.
 \end{proof}
 
 Kolmogorov-Smirnov emphasizes the largest discrepancy, Cramer-von Mises aggregates squared discrepancy, and Anderson-Darling upweights tails. No one statistic is uniformly most powerful against every distributional departure.
@@ -203,6 +206,32 @@ Multiplication by \(\sqrt n\) then diverges.
 \end{proof}
 
 The empirical-process results used here, including Brownian bridges, Donsker classes, and bootstrap analogues, are developed in <a href="{{ '/notes/empirical-processes/' | relative_url }}">empirical processes</a>.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Under equal cell probabilities, counts \((12,8,10)\) give expected counts \((10,10,10)\) and statistic \(8/10\). The fixed total leaves two independent contrast directions.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Fit probabilities \((p,p,1-2p)\) instead. Find the fitted counts and remaining dimension.
+
+\begin{hint}
+Pool the first two cells.
+\end{hint}
+
+\begin{solution}
+The combined fraction \(20/30\) estimates \(2p\), so \(\hat p=1/3\) and the fitted counts stay at ten. Their first two residuals sum to zero, and the third vanishes, leaving one direction.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 17 on chi-square tests.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

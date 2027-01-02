@@ -56,7 +56,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [perturbation-theory](../../notes/numerical-analysis/perturbation-theory/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Linear systems, review repeated heading: Simple eigenvalues, quick links, review worked example
 
 Main sections 9 · Labeled worked examples 0 · Exercises 0.
 
@@ -98,7 +98,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [orthogonal-polynomials-approximation](../../notes/numerical-analysis/orthogonal-polynomials-approximation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Chebyshev approximation, quick links, review worked example
 
 Main sections 9 · Labeled worked examples 0 · Exercises 0.
 
@@ -135,7 +135,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [numerical-integration](../../notes/numerical-analysis/numerical-integration/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Gaussian quadrature, quick links, review worked example
 
 Main sections 9 · Labeled worked examples 0 · Exercises 0.
 
@@ -171,7 +171,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [matrix-factorizations](../../notes/numerical-analysis/matrix-factorizations/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: QR factorization, review repeated heading: Singular value decomposition, review repeated heading: Rank-revealing factorizations, quick links, review worked example
 
 Main sections 9 · Labeled worked examples 0 · Exercises 0.
 
@@ -196,7 +196,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [eigenvalue-problems](../../notes/numerical-analysis/eigenvalue-problems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Symmetric perturbation, quick links, review worked example
 
 Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
@@ -295,7 +295,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [stability-and-stiffness](../../notes/numerical-analysis/stability-and-stiffness/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Stiffness, quick links, review worked example
 
 Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
@@ -304,7 +304,7 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 ## [multistep-methods](../../notes/numerical-analysis/multistep-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Adams and BDF families, quick links, review worked example
 
 Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
@@ -315,7 +315,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [boundary-value-problems](../../notes/numerical-analysis/boundary-value-problems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Collocation, quick links, review worked example
 
 Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
@@ -337,7 +337,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [finite-element-methods](../../notes/numerical-analysis/finite-element-methods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Weak formulation, quick links, review worked example
 
 Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
@@ -361,7 +361,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [inverse-problems-regularization](../../notes/numerical-analysis/inverse-problems-regularization/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Tikhonov regularization, quick links, review worked example
 
 Main sections 11 · Labeled worked examples 0 · Exercises 0.
 

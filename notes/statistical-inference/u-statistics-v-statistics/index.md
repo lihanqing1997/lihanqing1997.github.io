@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate diagonal bias from off-diagonal averaging.
+{: .note-learning-goal}
+
 U-statistics are the canonical unbiased estimators of parameters expressible as expectations of fixed-order kernels. Their Hoeffding decomposition is an orthogonal analysis-of-variance expansion: the first nonzero projection determines the rate and limit law. V-statistics include repeated indices and are natural plug-in functionals, but their diagonal terms can create bias.
 
 ### Kernels and symmetrization
@@ -173,21 +176,12 @@ nU_nh
 where \(Z_j\) are independent \(N(0,1)\), with convergence of the series in \(L^2\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The spectral theorem gives
+\begin{proof}
+The spectral expansion of the symmetric kernel in \(L^2(P^2)\) has terms \(\lambda_j e_j(x)e_j(y)\). Nonzero eigenfunctions are centered since \(K1=0\) and \(K\) is self-adjoint. For each term the scaled U-statistic without its eigenvalue is
 \[
-h(x,y)=\sum_j\lambda_je_j(x)e_j(y)
+\frac{n}{n-1}\left[\left(n^{-1/2}\sum_i e_j(X_i)\right)^2-n^{-1}\sum_i e_j(X_i)^2\right].
 \]
-in \(L^2(P^2)\), where \(Pe_j=0\) and \(Pe_je_k=\delta_{jk}\). For a finite-rank truncation,
-\[
-nU_nh
-=\frac{n}{n-1}\sum_j\lambda_j
-\left[
-\left\{\frac1{\sqrt n}\sum_i e_j(X_i)\right\}^2
--\frac1n\sum_i e_j(X_i)^2
-\right].
-\]
-The multivariate CLT and law of large numbers give the finite sum of \(\lambda_j(Z_j^2-1)\). Hilbert-Schmidt summability \(\sum_j\lambda_j^2\lt\infty\) controls the truncated tail in \(L^2\).
+For a finite truncation the vector CLT gives independent standard normals by orthonormality and the second averages converge to one. For the residual kernel \(r\), terms from disjoint pairs are independent and pairs sharing one index have covariance zero by conditional centering. Hence \(E(nU_nr)^2=2n\|r\|_2^2/(n-1)\le4\|r\|_2^2\). This vanishes uniformly as the truncation increases by Parseval. The limiting tail has second moment \(2\sum_{j>J}\lambda_j^2\to0\). Testing against bounded Lipschitz functions, the two tail errors are bounded by the respective root mean squares times the Lipschitz constant. This proves the limit.
 \end{proof}
 
 This non-Gaussian limit is common in kernel independence tests, maximum mean discrepancy under the null, and quadratic goodness-of-fit statistics. Bootstrapping a degenerate statistic requires a scheme that reproduces its degeneracy.
@@ -235,6 +229,34 @@ Then
 (\hat\phi_i-\bar{\hat\phi})^2
 \]
 is consistent for \(m^2P\phi^2\) under standard moments. This is the infinitesimal-jackknife form of the U-statistic variance estimator.
+
+### A worked application {#worked-application}
+
+The factor \(1-1/n\) fails for kernels with a nonzero diagonal. For general kernels compute the diagonal contribution before applying a bias correction.
+
+\begin{workedexample}\label{worked-application-case}
+For \(h(x,y)=(x-y)^2/2\) and independent identically distributed data of finite variance \(\sigma^2\), the off-diagonal mean estimates \(\sigma^2\) without bias. Diagonal terms vanish, so the all-pairs mean has expectation \((1-1/n)\sigma^2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Repeat for \(h(x,y)=xy\) with mean \(\mu\).
+
+\begin{hint}
+Use the diagonal second moment.
+\end{hint}
+
+\begin{solution}
+Off-diagonal products have expectation \(\mu^2\). Each diagonal adds \(\mu^2+\sigma^2\) instead. Their fraction is \(1/n\), giving bias \(\sigma^2/n\) in the all-pairs mean.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 12 on U-statistics.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 21
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare fixed and local alternatives in model selection.
+{: .note-learning-goal}
+
 Bayesian testing compares posterior probabilities of hypotheses or models. Asymptotically, the answer depends on testing separation, prior mass, and the dimensional penalty in marginal likelihoods.
 
 ### Posterior odds
@@ -207,6 +210,32 @@ It increases the asymptotic penalty on alternatives whose parameters lie near th
 \end{definition}
 
 Testing claims must always report the model prior, slab scale, and whether asymptotics concern fixed alternatives, local alternatives, or growing model spaces. “Bayesian consistency” without that regime is incomplete.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If an extra parameter improves log likelihood by 2 and \(n=1000\), the regular log evidence difference ignoring bounded terms is \(2-\log(1000)/2\approx-1.45\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+If twice the gain is \(c\log n\), which model wins asymptotically?
+
+\begin{hint}
+Keep the coefficient of \(\log n\).
+\end{hint}
+
+\begin{solution}
+The leading log odds are \((c-1)\log n/2\). For fixed positive prior weights the larger model wins when \(c>1\) and loses when \(c<1\). Bounded terms matter at equality.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Kass and Raftery (1995), *Bayes Factors*, §§2 and 4. Compare the prior odds calculation with the large-sample approximation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

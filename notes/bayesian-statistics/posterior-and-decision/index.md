@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Choose an action from posterior losses.
+{: .note-learning-goal}
+
 Bayesian inference becomes decision theory once a loss function is specified. The posterior distribution is then used through posterior risk, not only through point summaries.
 
 ### Posterior risk
@@ -223,6 +226,32 @@ Subtract the minimum posterior risk, which is the posterior variance.
 \end{proof}
 
 Decision-theoretic comparisons, minimaxity, admissibility, and least favorable priors are developed in <a href="{{ '/notes/statistical-decision-theory/' | relative_url }}">statistical decision theory</a>.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A false positive costs 3 and a false negative costs 2. At posterior probability \(p\), positive and negative decisions cost \(3(1-p)\) and \(2p\). Choose positive above \(3/5\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+An abstention costs 0.9. When is it strictly optimal?
+
+\begin{hint}
+Compare with both actions separately.
+\end{hint}
+
+\begin{solution}
+Require \(0.9<2p\) and \(0.9<3(1-p)\), giving \(0.45<p<0.70\). At either endpoint abstention ties a decision.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapter 9 on decision analysis.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

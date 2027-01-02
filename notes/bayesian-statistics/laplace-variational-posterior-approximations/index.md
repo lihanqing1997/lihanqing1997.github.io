@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish local curvature from global uncertainty.
+{: .note-learning-goal}
+
 Approximate inference replaces exact posterior integration by a tractable approximation. The approximation should be understood as a mathematical object with its own error, not as a different posterior.
 
 ### Laplace approximation
@@ -192,6 +195,34 @@ A small reverse KL is therefore strong enough to control bounded expectations, b
 ### Laplace versus variational approximation
 
 Laplace uses local curvature at a mode and is asymptotically accurate in regular unimodal fixed-dimensional models. Variational inference chooses the closest member of a restricted family under a specified divergence and can represent non-Gaussian shapes if the family is rich. Laplace has no global optimization gap after a mode is found but can miss other modes; variational methods can cover larger models but add family restriction and optimization error. Both should be checked against simulation, importance correction, or known marginals on representative datasets.
+
+### A worked application {#worked-application}
+
+A local Hessian cannot reveal how much posterior mass sits at a distant mode. Compare separate initializations before interpreting a local variance as a global one.
+
+\begin{workedexample}\label{worked-application-case}
+For an equally weighted mixture of \(N(-3,1)\) and \(N(3,1)\), total variance is \(1+9=10\). A single mode with variance near one misses the between-mode term.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What variance remains if the right mode has mass 0.1?
+
+\begin{hint}
+Use the squared separation of the means.
+\end{hint}
+
+\begin{solution}
+The conditional variance remains one and the between-mode variance is \(0.1(0.9)6^2=3.24\). The total is 4.24 even with a small secondary mode.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Blei, Kucukelbir and McAuliffe (2017), *Variational Inference: A Review for Statisticians*, §2. Reconstruct the difference between log evidence and the objective.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

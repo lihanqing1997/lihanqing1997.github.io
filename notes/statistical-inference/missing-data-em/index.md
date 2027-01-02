@@ -11,6 +11,9 @@ note_chapter: 23
 ---
 {% capture lesson %}
 
+**Learning goal.** Analyze the convergence speed of an EM update.
+{: .note-learning-goal}
+
 Missingness is a stochastic observation mechanism. The observed-data law combines the complete-data distribution with the probability of observing each pattern. Whether that mechanism can be ignored is an identifiability and likelihood-factorization question, not a property conferred by the EM algorithm.
 
 ### Observed data and missingness patterns
@@ -132,6 +135,10 @@ Q(\theta^{(t+1)}\mid\theta^{(t)})
 Exact maximization is not required for monotonicity.
 \end{corollary}
 
+\begin{proof}
+The observed log likelihood increment is the increment in \(Q\) plus KL from the old conditional missing-data distribution to the new one, by factoring both joint densities. Under the preceding common-support and finiteness conditions the first term is nonnegative by the update and the second by Gibbs' inequality.
+\end{proof}
+
 ### Gaussian-mixture example
 
 \begin{example}\label{example-gaussian-mixture-example}
@@ -207,6 +214,34 @@ is consistent if either the response model or the outcome model is correct under
 ### Positivity and nonidentifiability
 
 If \(\pi(X)\) approaches zero, inverse weights explode and the observed data contain little information about outcomes in that region. Under MNAR, different complete-data laws and response mechanisms can induce the same observed-data distribution. Sensitivity parameters, selection models, pattern-mixture models, or external information are then needed; no optimization algorithm can recover information absent from the observed law.
+
+### A worked application {#worked-application}
+
+Monotonicity cannot guarantee a useful rate of convergence. With \(m\) missing out of \(n\) trials here, the update retains a fraction \(m/n\) of the previous error.
+
+\begin{workedexample}\label{worked-application-case}
+Among ten Bernoulli trials, six are observed with four successes and four are missing completely at random. EM updates \(p\) to \((4+4p)/10\). Its fixed point is \(2/3\), the observed success fraction.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How many iterations guarantee error below 0.01 from every starting value in \([0,1]\) using the continuous update?
+
+\begin{hint}
+Subtract the fixed point.
+\end{hint}
+
+\begin{solution}
+After \(k\) updates the absolute error is at most \((2/3)0.4^k\), attained from zero. At four updates it is about 0.0171 and at five about 0.00683. Five suffice.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dempster, Laird and Rubin (1977), *Maximum Likelihood from Incomplete Data via the EM Algorithm*, §3, Theorem 1 on monotonicity.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

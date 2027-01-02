@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Check the convex hull before maximizing empirical likelihood.
+{: .note-learning-goal}
+
 Empirical likelihood assigns probabilities directly to the observed sample points and chooses them by entropy maximization subject to estimating equations. It produces likelihood-ratio-shaped confidence regions without specifying a full parametric density, but its feasibility and chi-square calibration depend on the geometry and rank of the moment restrictions.
 
 ### Moment restrictions and identification
@@ -143,7 +146,7 @@ For \(g_i(\mu)=X_i-\mu\), the profile empirical likelihood for \(\mu\) uses weig
 \[
 p_i(\mu)=\frac1{n\{1+\lambda(X_i-\mu)\}}.
 \]
-It is feasible exactly when \(\mu\) lies between the sample minimum and maximum. At the true mean, the empirical likelihood ratio converges to \(\chi_1^2\) without separately inserting a variance estimator.
+It is feasible exactly when \(\mu\) lies between the sample minimum and maximum. At the true mean with positive finite variance, minus twice the log empirical likelihood ratio converges to \(\chi_1^2\) without separately inserting a variance estimator.
 \end{example}
 
 ### Profiling over the parameter
@@ -152,7 +155,7 @@ When \(r\ge p\), define
 \[
 \hat\theta_{\mathrm{EL}}\in\arg\max_{\theta\in\Theta}R_n(\theta).
 \]
-Under smooth identification,
+Assume \(G=\partial_\theta E g(X,\theta_0)\) has full column rank, the local expansions below hold uniformly on each bounded set (including the uniform empirical likelihood quadratic approximation), and the unconstrained and constrained solutions are root-\(n\) tight. For the restrictions assume a smooth full-rank Jacobian at the true null. Under these hypotheses,
 \[
 \sqrt n(\hat\theta_{\mathrm{EL}}-\theta_0)
 \rightsquigarrow
@@ -160,8 +163,8 @@ N\!\left(0,(G^\top\Omega^{-1}G)^{-1}\right).
 \]
 For testing \(q\) smooth restrictions \(a(\theta)=0\), the difference between constrained and unconstrained empirical log-likelihood ratios converges to \(\chi_q^2\). Testing the overidentifying restrictions themselves produces \(r-p\) degrees of freedom.
 
-\begin{proof}[Proof outline.]
-Uniformly for \(\theta=\theta_0+h/\sqrt n\),
+\begin{proof}
+Uniformly for bounded \(h\) and \(\theta=\theta_0+h/\sqrt n\),
 \[
 \sqrt n\,P_ng_\theta
 =\sqrt n\,P_ng_{\theta_0}+Gh+o_p(1).
@@ -178,7 +181,9 @@ Minimizing this quadratic form yields
 =-(G^\top\Omega^{-1}G)^{-1}
 G^\top\Omega^{-1}\sqrt n\,P_ng_{\theta_0}+o_p(1).
 \]
-Orthogonal projection in the \(\Omega^{-1}\) inner product gives the chi-square degrees of freedom for constrained differences.
+For clarity let \(U_n=\Omega^{-1/2}\sqrt n P_ng_{\theta_0}\Rightarrow N(0,I_r)\) and \(B=\Omega^{-1/2}G\). The local quadratic is \(\|U_n+Bh\|^2\). Moving away from its optimizer costs at least the smallest eigenvalue of \(B^\top B\) times squared displacement, so uniform \(o_P(1)\) error on tight balls changes the minimizer by \(o_P(1)\). The optimizer's covariance limit is \((B^\top B)^{-1}\). The remaining squared norm is the projection onto the orthogonal complement of the columns of \(B\), of dimension \(r-p\).
+
+For the constrained fit let \(A\) be the restriction Jacobian. Locally the implicit function theorem parametrizes the null by \(p-q\) coordinates with derivative spanning \(\ker A\). On bounded local sets the parametrization differs from its tangent by \(o(1)\) after scaling, so the constrained fit uses \(B\ker A\). Its extra squared residual is the projection onto the \(q\)-dimensional orthogonal difference within the full column space. In an orthonormal basis these projected Gaussian coordinates are independent standard normals. Thus the minimized statistic has \(r-p\) degrees of freedom and the increment in minus twice log empirical likelihood has \(q\).
 \end{proof}
 
 ### Relation to GMM and exponential tilting
@@ -196,6 +201,33 @@ corresponding to the opposite entropy orientation. These generalized empirical l
 ### Misspecification, boundaries, and growing moments
 
 If no \(\theta\) satisfies \(Pg_\theta=0\), the Lagrange multiplier need not be \(O_p(n^{-1/2})\), and the central chi-square expansion fails. Boundary points can make the convex-hull event nonuniform. If \(r=r_n\) grows with \(n\), remainder control requires dimension-dependent rates, and a fixed-\(r\) Wilks theorem is not valid. Bootstrap or adjusted empirical likelihood can improve calibration, but only after the corresponding high-dimensional or misspecified limit has been established.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On observations \(0,2\), a mean constraint of \(1/2\) fixes weights \((3/4,1/4)\). Relative to equal weights, the likelihood ratio is \((3/16)/(1/4)=3/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the ratio at any proposed mean \(m\) and describe the endpoints.
+
+\begin{hint}
+Solve \(2w_2=m\).
+\end{hint}
+
+\begin{solution}
+The weights are \((1-m/2,m/2)\), giving ratio \(m(2-m)\) inside \([0,2]\). Endpoints force one zero weight, hence zero product. Outside this interval even nonnegative weights cannot work.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 3 and 5 on the delta method and estimating equations.
+- Owen (2001), *Empirical Likelihood*, Chapter 2 on the univariate mean. Check convex feasibility before solving for a multiplier.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

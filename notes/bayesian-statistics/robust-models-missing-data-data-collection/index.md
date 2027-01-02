@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Measure sensitivity to a missing-data assumption.
+{: .note-learning-goal}
+
 Robust Bayesian modeling changes the likelihood or prior so that inference is less brittle under outliers, missingness, or data-collection mechanisms.
 
 ### Heavy-tailed observation models
@@ -233,6 +236,32 @@ U(d)
 -c(d).
 \]
 Adaptive designs update after interim data and choose the next design action. If the stopping rule depends only on observed data and has no parameter-dependent factor beyond the likelihood, posterior inference conditional on the realized data obeys the likelihood principle. Operating characteristics such as type-I error, power, and sample-size distribution still depend on the stopping rule and remain essential for regulatory or repeated-use evaluation.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If 80% respond and 60% of respondents report success, the population proportion is \(0.48+0.2q\) where \(q\) is success among nonrespondents. Data alone allow \([0.48,0.68]\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Which missing-group proportions reverse a conclusion of majority success?
+
+\begin{hint}
+Solve against one half.
+\end{hint}
+
+\begin{solution}
+A majority requires \(0.48+0.2q>0.5\), hence \(q>0.1\). The boundary gives a tie. A posterior concentrating solely from observed responses cannot establish this inequality without restrictions on \(q\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapters 8 and 18 on data collection and missing values.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

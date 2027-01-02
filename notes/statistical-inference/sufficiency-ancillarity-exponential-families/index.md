@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Factor out a sufficient statistic and inspect the conditional law.
+{: .note-learning-goal}
+
 Sufficiency asks whether a statistic preserves the entire experiment; ancillarity asks whether a statistic has a parameter-free distribution. Completeness is a uniqueness property of expectations. Together these notions explain why certain exact procedures reduce the data without losing information and why some reductions admit unique unbiased estimators.
 
 ### Sufficiency and factorization
@@ -225,6 +228,34 @@ then they should lead to the same evidential conclusion about \(\theta\).
 \end{definition}
 
 Bayesian updating with a fixed prior obeys this principle because the proportionality constant cancels in posterior normalization. Frequentist procedures are calibrated over repetitions of an experiment, so stopping rules and sampling plans can change their error probabilities even when the observed likelihoods are proportional. Sufficiency, conditionality, and frequentist calibration are therefore related but not interchangeable ideas.
+
+### A worked application {#worked-application}
+
+This reduction requires the relative exposure of the two counts to be known. If their ratio also needs estimation, the split carries information about it.
+
+\begin{workedexample}\label{worked-application-case}
+For two independent \(\mathrm{Pois}(\lambda)\) counts the joint mass is \(e^{-2\lambda}\lambda^{x+y}/(x!y!)\). Conditional on sum 3, the four splits have probabilities \((1,3,3,1)/8\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Repeat for independent means \(\lambda\) and \(2\lambda\), given sum \(m\).
+
+\begin{hint}
+Divide by the Poisson mass at \(m\) with mean \(3\lambda\).
+\end{hint}
+
+\begin{solution}
+For first count \(k\) the ratio is \(m!2^{m-k}/[k!(m-k)!3^m]\). This is \(\mathrm{Bin}(m,1/3)\), independent of \(\lambda>0\). The sum still suffices.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Casella and Berger (2002), *Statistical Inference*, 2nd ed., Chapter 6 on data reduction.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

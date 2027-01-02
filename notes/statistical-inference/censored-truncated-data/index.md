@@ -11,6 +11,9 @@ note_chapter: 24
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate a censoring likelihood from a truncation likelihood.
+{: .note-learning-goal}
+
 Censoring records that an event lies beyond or within an observed bound; truncation removes units outside an observation window entirely. They therefore induce different likelihoods. Independent observation mechanisms permit factorization, but independence must be conditional on the covariates included in the analysis when censoring depends on prognosis.
 
 ### Survival and hazard parametrizations
@@ -188,6 +191,32 @@ Under a multiplicative intensity model,
 M_i(t)=N_i(t)-\int_0^tY_i(u)\lambda_i(u)\,\mathrm{d}u
 \]
 is a martingale. This representation yields Nelson-Aalen, Cox partial likelihood, martingale residuals, and rigorous variance formulas. Their detailed development is in <a href="{{ '/notes/survival-analysis/' | relative_url }}">survival analysis</a>.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For an exponential lifetime of rate \(\lambda\), a failure at 5 after entry at 2 contributes \(f(5)/S(2)=\lambda e^{-3\lambda}\). A right censoring at 5 instead contributes \(S(5)/S(2)=e^{-3\lambda}\) under independent observation.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the MLE for these two independent records together.
+
+\begin{hint}
+Add observed time at risk.
+\end{hint}
+
+\begin{solution}
+The log likelihood up to a constant is \(\log\lambda-6\lambda\). Its derivative vanishes at \(1/6\) and its second derivative is negative. Counting time before entry would overstate exposure.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Klein and Moeschberger (2003), *Survival Analysis: Techniques for Censored and Truncated Data*, 2nd ed., Chapter 3 on the observation mechanism.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

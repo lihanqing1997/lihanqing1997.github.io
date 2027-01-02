@@ -11,6 +11,9 @@ note_chapter: 24
 ---
 {% capture lesson %}
 
+**Learning goal.** Update predictive mass under a Dirichlet process.
+{: .note-learning-goal}
+
 The Dirichlet process is the basic conjugate prior on probability measures. Its finite-dimensional Dirichlet distributions and Pólya urn prediction rule are two faces of the same object.
 
 ### Finite-dimensional definition
@@ -146,6 +149,10 @@ E(P\mid X_{1:n})
 Thus \(\alpha\) acts as a prior precision relative to the empirical measure.
 \end{corollary}
 
+\begin{proof}
+For a measurable set \(A\) the two cells \(A,A^c\) have posterior beta parameters \(\alpha G_0(A)+n\mathbb P_n(A)\) and its complement to \(\alpha+n\). Divide the first by the total to obtain the mean, with zero-mass cells deterministic. Equality on every \(A\) proves the measure identity.
+\end{proof}
+
 ### Blackwell-MacQueen prediction
 
 \begin{theorem}\label{theorem-blackwell-macqueen-prediction}
@@ -217,13 +224,10 @@ P=\sum_{h=1}^\infty w_h\delta_{\theta_h}
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Since
-\[
-E\{-\log(1-V_h)\}=1/\alpha>0,
-\]
-the remaining stick
-\(\prod_{\ell\le h}(1-V_\ell)\) tends to zero almost surely, so weights sum to one. For every partition, independently label atoms by their \(G_0\) cell. Beta-gamma algebra shows that the sums of weights in the cells have the required Dirichlet law. The finite-dimensional characterization then identifies the process.
+\begin{proof}
+The residual stick after \(m\) breaks decreases to zero almost surely because its expectation is \((\alpha/(1+\alpha))^m\). For a fixed partition with base masses \(p_j\), the vector of masses consequently satisfies \(X\overset d=Ve_J+(1-V)X'\), where \(P(J=j)=p_j\), \(X'\) is an independent copy, and the break and index are independent. This recursion determines a unique law: coupling any two starting vectors through the same \(m\) breaks bounds their expected \(\ell^1\) distance by twice the expected residual.
+
+To verify the Dirichlet fixed point, drop zero cells and normalize independent gamma variables of shapes \(\alpha p_j\) with common unit rate. Their sum is independent of the proportions by the gamma change of variables. Add an independent unit-rate exponential to cell \(J\). Its fraction of the new total is \(\mathrm{Beta}(1,\alpha)\), independent of the old proportions. Given \(J=j\), the new proportions thus have Dirichlet law with parameter \(\alpha p+e_j\). Its density relative to the original is \(x_j/p_j\) by the gamma recurrence. Mixing with weights \(p_j\) gives density ratio \(\sum_j x_j=1\). For one nonempty cell the vector is constant. This proves the recursion and hence the process law on every partition.
 \end{proof}
 
 ### Dirichlet process mixtures
@@ -256,6 +260,32 @@ A gamma hyperprior on \(\alpha\) allows data-informed clustering. Its posterior 
 \prod_{k=1}^{K_n}\Gamma(n_k).
 \]
 Auxiliary-variable updates or numerical sampling are used. Large \(\alpha\) favors more, smaller clusters and makes \(P\) concentrate near \(G_0\); small \(\alpha\) favors fewer, larger clusters and greater random discreteness.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With diffuse base and concentration 2, observations \(a,a,b\) give probability \(2/5\) of repeating \(a\), \(1/5\) of repeating \(b\) and \(2/5\) of a new value.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+If the next observation is new, what is the probability of another new value after it?
+
+\begin{hint}
+Track the denominator.
+\end{hint}
+
+\begin{solution}
+The diffuse base puts no mass on the four observed values. Its weight becomes \(2/(2+4)=1/3\) since the concentration stays fixed.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ferguson (1973), *A Bayesian Analysis of Some Nonparametric Problems*, definition of the Dirichlet process and posterior updating theorem. Start with a partition into two sets.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

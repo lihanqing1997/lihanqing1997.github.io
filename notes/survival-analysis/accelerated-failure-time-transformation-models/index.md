@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Translate an accelerated time scale into a hazard ratio.
+{: .note-learning-goal}
+
 Proportional hazards is one way to compare event-time distributions, not the definition of survival regression. Accelerated failure-time models act directly on the time scale, while transformation models provide a common framework containing proportional hazards and proportional odds.
 
 ### Accelerated failure-time structure
@@ -142,18 +145,14 @@ It is the subgradient of a convex rank-loss function, up to sign.
 \end{definition}
 
 \begin{proposition}[unbiasedness at the AFT parameter]\label{proposition-unbiasedness-at-the-aft-parameter}
-Under independent censoring after the required conditioning and the AFT model,
+For independent subjects with integrable covariates and i.i.d. continuous AFT errors independent of the covariates and residual censoring times,
 \[
 E\{U_G(\beta_0)\}=0.
 \]
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-At \(\beta_0\), uncensored residual event times share the common error law. For each ordered pair \((i,j)\), exchangeability makes the expected contribution
-\[
-\Delta_i(Z_i-Z_j)1\{e_j\ge e_i\}
-\]
-cancel with its reversed-pair counterpart after accounting for independent censoring through the observed risk indicator. A counting-process derivation writes the rank score as an integral of centered covariates against residual-time martingales, whose expectation is zero.
+\begin{proof}
+Condition on all covariates and residual censoring times \(c_i=\log C_i-\beta_0^\top Z_i\). Let the independent residual event times have common continuous cdf \(F\). An uncensored event of subject \(i\) at \(u\) contributes to its ordered pair with \(j\) exactly when \(u\le\min(c_i,c_j)\) and the other event residual exceeds \(u\), ignoring null ties. Its conditional probability is \(\int_{-\infty}^{\min(c_i,c_j)}(1-F(u))\,\mathrm{d}F(u)\). This is symmetric in the pair even with different censoring times. The covariate difference reverses sign. Add both orders, discard zero diagonal terms and remove the conditioning.
 \end{proof}
 
 Solving \(U_G(\beta)=0\) gives a root-\(n\) estimator under regularity. Its nonsmooth objective can be handled by linear programming, induced smoothing, or convex optimization. Other weights generate log-rank-type rank estimators with different efficiency across error laws.
@@ -218,6 +217,32 @@ PH, AFT, proportional odds, restricted mean, and quantile models encode differen
 - quantile regression targets selected conditional event-time quantiles.
 
 The model should follow the scientific contrast and observed shape, not a default software routine. Comparing residual processes, survival-curve crossings, and time-scale interpretations is more informative than choosing solely by one global likelihood value.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Take baseline \(S_0(t)=e^{-t^2}\). Doubling all lifetimes gives \(S_1(t)=S_0(t/2)=e^{-t^2/4}\), so the hazard ratio equals \(1/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does doubling lifetimes always imply proportional hazards? Use \(S_0(t)=1/(1+t)\).
+
+\begin{hint}
+Differentiate the negative log survival.
+\end{hint}
+
+\begin{solution}
+The two hazards are \(1/(1+t)\) and \(1/(2+t)\). Their ratio \((1+t)/(2+t)\) varies from \(1/2\) toward one. The time multiplier remains constant.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Kalbfleisch and Prentice (2002), *The Statistical Analysis of Failure Time Data*, 2nd ed., treatment of log-linear lifetime models. Compare time and hazard scales.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

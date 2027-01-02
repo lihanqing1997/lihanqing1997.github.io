@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify what the likelihood learns with collinear predictors.
+{: .note-learning-goal}
+
 Regression models combine likelihood geometry with prior regularization. In linear Gaussian models everything is explicit; in generalized linear models the same ideas appear through curvature and approximation.
 
 ### Gaussian linear regression
@@ -109,8 +112,7 @@ The negative log posterior kernel is
 +(\beta-b_0)^\top V_0^{-1}(\beta-b_0)
 \right].
 \]
-Collecting quadratic and linear terms in \(\beta\) gives precision
-\(X^\top X+V_0^{-1}\) and mean satisfying the stated normal equations.
+Collecting quadratic and linear terms in \(\beta\) gives precision \((X^\top X+V_0^{-1})/\sigma^2\) and mean satisfying the stated normal equations.
 \end{proof}
 
 \begin{corollary}[ridge posterior mean]\label{corollary-ridge-posterior-mean}
@@ -122,6 +124,10 @@ E(\beta\mid y,\sigma^2)
 \]
 the ridge estimator. The Bayesian model additionally supplies a posterior covariance and predictive distribution; the equality of point estimates does not make cross-validated ridge and a fixed-prior Bayesian analysis identical.
 \end{corollary}
+
+\begin{proof}
+Here \(V_0^{-1}=\lambda I_p\) and \(V_0^{-1}b_0=0\). Substitute both into the preceding posterior mean. Differentiating \(\|y-Xb\|^2+\lambda\|b\|^2\) gives the identical normal equations. For \(\lambda>0\) the positive definite Hessian makes the optimizer unique.
+\end{proof}
 
 ### Posterior prediction in linear regression
 
@@ -198,19 +204,14 @@ Thus, after introducing
 \(\omega_i\mid\beta\sim\mathrm{PG}(1,x_i^\top\beta)\), a Gaussian prior yields a Gaussian full conditional for \(\beta\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Rewrite
+\begin{proof}
+Use the defining Laplace transform \(E e^{-t\omega}=\cosh^{-b}(\sqrt{t/2})\) of \(\mathrm{PG}(b,0)\) for \(t\ge0\). At \(t=\psi^2/2\), evenness removes the absolute value. Substitute \(1+e^\psi=2e^{\psi/2}\cosh(\psi/2)\) to obtain the identity. Exponential tilting by \(e^{-\omega\psi^2/2}\) gives the conditional Pólya–Gamma law.
+
+For binary data let \(\kappa_i=y_i-1/2\), \(\Omega=\operatorname{diag}(\omega_i)\) and use prior \(N(b,V)\), \(V\succ0\). The augmented kernel has log
 \[
-\frac{e^{a\psi}}{(1+e^\psi)^b}
-=2^{-b}e^{(a-b/2)\psi}
-\cosh^{-b}(\psi/2).
+-\tfrac12\beta^\top (X^\top\Omega X+V^{-1})\beta+\beta^\top(X^\top\kappa+V^{-1}b)+\mathrm{const}.
 \]
-The defining Laplace transform of a Pólya-Gamma variable is
-\[
-E(e^{-\omega\psi^2/2})
-=\cosh^{-b}(\psi/2).
-\]
-Conditional on \(\omega_i\), the log likelihood is quadratic in each \(x_i^\top\beta\), giving normal conjugacy.
+The quadratic coefficient matrix \(H=X^\top\Omega X+V^{-1}\) is positive definite. Completing the square gives covariance \(H^{-1}\) and mean \(H^{-1}(X^\top\kappa+V^{-1}b)\). See Polson, Scott and Windle (2013), Theorem 1, for the augmentation law.
 \end{proof}
 
 ### Separation and tail behavior
@@ -224,6 +225,34 @@ Separation makes every fitted probability approach its observed binary outcome, 
 \end{proof}
 
 Prior scale should therefore be chosen after standardizing continuous predictors and considering plausible changes on the response scale. Posterior regularization is a modeling claim about effect sizes, not merely a numerical fix for optimization.
+
+### A worked application {#worked-application}
+
+Likelihood identification requires distinct fitted predictors for distinct coefficient values. A proper prior can stabilize computation while leaving allocation between duplicate columns prior-sensitive.
+
+\begin{workedexample}\label{worked-application-case}
+For duplicate columns \(x\), the likelihood depends on \(b_1+b_2\). Independent \(N(0,1)\) priors make the sum and difference jointly normal with covariance zero, so the contrast retains its \(N(0,2)\) prior.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does this remain true with independent prior variances 1 and 4?
+
+\begin{hint}
+Regress the difference on the sum.
+\end{hint}
+
+\begin{solution}
+Their covariance is \(1-4=-3\) and the sum has variance 5. The conditional mean of the contrast is \(-3(b_1+b_2)/5\). Updating the sum can therefore move the contrast through prior dependence.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapters 14 and 16 on regression and generalized linear models.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

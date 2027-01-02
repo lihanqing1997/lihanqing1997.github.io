@@ -11,6 +11,9 @@ note_chapter: 34
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate prior odds against a sparsity penalty.
+{: .note-learning-goal}
+
 ### Coordinate sparsity
 
 Sparse Bayesian inference encodes the belief that the signal has many exactly or effectively zero coordinates. The prior must both search over supports and estimate coefficients on a selected support.
@@ -176,39 +179,21 @@ The global scale \(\tau\) pushes most \(\kappa_j\) toward one, while heavy-taile
 ### Horseshoe singularity and tails
 
 \begin{proposition}\label{proposition-horseshoe-singularity-and-tails}
-After integrating a half-Cauchy local scale, the horseshoe marginal density has an infinite spike at zero and Cauchy-like polynomial tails. Consequently it strongly shrinks noise while exerting bounded relative shrinkage on very large signals.
+After integrating a half-Cauchy local scale, the horseshoe marginal density has an infinite spike at zero and Cauchy-like polynomial tails. These are statements about the prior density. Posterior shrinkage also depends on the observation variance and the global scale.
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-The marginal density is a normal scale mixture
-\[
-p(\beta\mid\tau)
-=\int_0^\infty
-\varphi(\beta;0,\tau^2\lambda^2)
-\frac{2}{\pi(1+\lambda^2)}
-\,\mathrm{d}\lambda.
-\]
-Near \(\beta=0\), contributions from small scales produce logarithmic divergence. For large \(|\beta|\), large \(\lambda\) dominates and the half-Cauchy mixing tail yields polynomial decay. Exact constants depend on parameterization.
+\begin{proof}
+At unit global scale, integrating the normal density against the half-Cauchy gives a constant times \(\int_0^\infty e^{-x^2/(2s^2)}[s(1+s^2)]^{-1}\,\mathrm{d}s\). Put \(u=s^{-2}\) to get half the same constant times \(\int_0^\infty e^{-x^2u/2}/(1+u)\,\mathrm{d}u\). At zero this diverges logarithmically. For nonzero \(x\), substitute \(v=x^2u/2\). After multiplying the density by \(x^2\), the integrand apart from the constant tends to \(e^{-v}\) and is bounded by it. Dominated convergence gives a finite positive limit. A fixed positive global scale rescales the argument and the density without changing the tail exponent.
 \end{proof}
 
 ### Posterior contraction in sparse normal means
 
 \begin{theorem}[rate template]\label{theorem-rate-template}
-If
-\(\beta_0\) has at most \(s_0\) nonzero coordinates and a spike-and-slab or suitably scaled global-local prior assigns enough mass near sparse vectors while controlling effective model size, then
-\[
-\Pi\left(
-\|\beta-\beta_0\|_2
->M\sqrt{s_0\log(p/s_0)}
-\mid Y
-\right)\to0
-\]
-in a unit-noise normal-means experiment. With regression noise scale \(n^{-1/2}\), divide the rate by \(\sqrt n\).
+In unit-noise normal means put \(r=s_0\log(p/s_0)\to\infty\), \(s_0<p\), and \(A=\{\|\beta-\beta_0\|_2>M\sqrt r\}\). Assume a denominator at least \(e^{-Cr}\) with probability tending to one, prior sieve tail at most \(e^{-(C+1)r}\) and a test for \(A\) on the sieve with vanishing null error and maximal miss probability at most \(e^{-(C+1)r}\). Then \(\Pi(A\mid Y)\to0\) in probability. For noise of scale \(1/\sqrt n\), apply the result to the rescaled mean \(\sqrt n\beta\) with the induced prior satisfying the same conditions, giving radius \(M\sqrt{r/n}\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Sparse testing separates Euclidean shells at exponential rate in squared distance. A complexity prior pays order
-\(s_0\log(p/s_0)\) to locate the support, and the slab supplies local mass around active coefficients. Sieve model-counting entropy has the same order. The contraction theorem gives the rate.
+\begin{proof}
+On the denominator event, split the posterior probability into the test and the remaining numerator multiplied by \(e^{Cr}\). Taking expectations under truth, the latter is bounded by \(e^{Cr}\int_A E_\theta(1-\phi)\,\mathrm{d}\Pi(\theta)\) for the alternative \(A\), by Tonelli and change of law. Bound by the miss probability on the sieve and by one off it. This gives \(2e^{-r}\). The expected test and the probability of denominator failure vanish. Markov gives the claim.
 \end{proof}
 
 ### Beta-min and uncertainty near zero
@@ -241,6 +226,32 @@ Group, fused, tree, matrix, and low-rank priors replace coordinate count by the 
 - heredity priors requiring interactions to include main effects.
 
 The contraction rate combines parameter count within the chosen structure and logarithmic cost of locating that structure. A prior should penalize the actual combinatorial model class, not reuse an independent-coordinate penalty blindly.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Prior inclusion probability \(1/p\) gives odds \(1/(p-1)\). With \(p=101\) and a Bayes factor of 20 the posterior odds are \(1/5\), hence inclusion probability \(1/6\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the minimum Bayes factor for inclusion probability at least 0.9.
+
+\begin{hint}
+Convert 0.9 to odds.
+\end{hint}
+
+\begin{solution}
+Odds of at least 9 require a factor of at least \(9(p-1)=900\). This comparison assumes the factor already averages over all other coordinates.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Castillo, Schmidt-Hieber and van der Vaart (2015), *Bayesian linear regression with sparse priors*, §2. Check the design and signal conditions for each target before adapting the Gaussian argument.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Recover survival from a changing hazard.
+{: .note-learning-goal}
+
 Survival analysis begins with an event time, but its distinctive mathematics comes from observing that time through censoring, truncation, and evolving risk sets. This page fixes the distributional and observational objects used throughout the note. Measure-theoretic probability and likelihood theory are developed in the notes on <a href="{{ '/notes/probability-theory/' | relative_url }}">probability theory</a> and <a href="{{ '/notes/statistical-inference/' | relative_url }}">statistical inference</a>.
 
 ### Event-time distributions
@@ -172,6 +175,32 @@ Even under independent censoring, \(S_T(t)\) is nonparametrically estimable only
 \]
 Statements of consistency and Gaussian limits below are therefore made on \([0,\tau_0]\) with \(\tau_0<\tau\), or under an explicit positive-risk condition. Extrapolating beyond the last informative risk set is a model assumption, not a consequence of censoring theory.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+At rates 0.1 for the first two years and 0.3 thereafter, the cumulative hazard at year four is \(0.2+0.6=0.8\). Survival is \(e^{-0.8}\), about 0.449.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the median survival and check which interval contains it.
+
+\begin{hint}
+Compare \(\log 2\) with 0.2.
+\end{hint}
+
+\begin{solution}
+Survival at two exceeds one half. In the second interval solve \(0.2+0.3(t-2)=\log 2\), giving \(t=2+(\log 2-0.2)/0.3\approx3.64\) years.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Klein and Moeschberger (2003), *Survival Analysis: Techniques for Censored and Truncated Data*, 2nd ed., Chapters 2–4 on lifetime distributions, observation and estimation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

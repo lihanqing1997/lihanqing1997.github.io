@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Calibrate a likelihood ratio at a parameter boundary.
+{: .note-learning-goal}
+
 Likelihood-ratio, Wald, and score tests are three coordinate descriptions of the same local quadratic experiment. Their first-order equivalence holds in regular interior models; their finite-sample behavior, invariance, and behavior at boundaries can differ sharply.
 
 ### A smooth composite null
@@ -128,6 +131,34 @@ not \(\chi_1^2\). More general inequality constraints produce chi-bar-square mix
 ### Robust versions under misspecification
 
 For a misspecified likelihood, the score variance \(B\) and negative expected Hessian \(A\) differ. A naive likelihood-ratio statistic need not have a standard chi-square limit. Wald and score-type tests can be repaired using sandwich covariance, while generalized likelihood-ratio calibration may require eigenvalue corrections or resampling. The exact formulas are developed on the misspecification page.
+
+### A worked application {#worked-application}
+
+The ordinary chi-square calibration fails because the local parameter set is a half-line. A negative score pushes the maximizer onto the boundary.
+
+\begin{workedexample}\label{worked-application-case}
+With \(Y\sim N(\theta,1)\) and \(\theta\ge0\), the MLE is \(\max(Y,0)\). Twice the log likelihood gain over zero is \(\max(Y,0)^2\), with null atom \(1/2\) at zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What size results from the usual 95th percentile of \(\chi^2_1\)?
+
+\begin{hint}
+Identify the retained normal tail.
+\end{hint}
+
+\begin{solution}
+The chi-square cutoff is the square of the 97.5th standard normal percentile. Only the positive tail rejects, giving size 0.025. For size 0.05 square the 95th normal percentile.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Casella and Berger (2002), *Statistical Inference*, 2nd ed., Chapter 8 on testing hypotheses.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

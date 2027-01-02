@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Track how estimating-equation normalization affects precision.
+{: .note-learning-goal}
+
 M-estimation describes estimators obtained from empirical optimization; Z-estimation describes roots of empirical equations. Smooth interior M-estimators are Z-estimators through their first-order conditions, but the broader formulations also cover nonsmooth losses, constrained optima, quantiles, robust estimators, generalized estimating equations, and semiparametric procedures.
 
 ### Definitions and population targets
@@ -126,6 +129,10 @@ N(0,A^{-1}BA^{-\top}).
 \]
 \end{corollary}
 
+\begin{proof}
+At the root the mean score is zero. The multivariate CLT gives a centered Gaussian limit with covariance \(B\) for the scaled empirical score. The preceding expansion multiplies it by \(-A^{-1}\) and adds a term vanishing in probability. Slutsky and \( (-A^{-1})B(-A^{-1})^\top=A^{-1}BA^{-\top}\) give the result.
+\end{proof}
+
 The matrices have distinct meanings: \(A\) is sensitivity of the population equation to the parameter, while \(B\) is variability of its empirical fluctuation. Equality \(B=-A\) is the likelihood information identity and generally fails for arbitrary equations or misspecified likelihoods.
 
 ### Smooth M-estimator expansion
@@ -221,6 +228,32 @@ contains both an empirical-process term and a nuisance-estimation bias. Neyman o
 P\psi_{\theta_0,\eta_0+t h}\right|_{t=0}=0,
 \]
 removes the first-order nuisance effect. Cross-fitting can then decouple empirical evaluation from nuisance fitting. This is the estimating-equation foundation of modern debiased and double-machine-learning procedures.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\psi=2(X-\theta)\) with finite variance \(\sigma^2\), the mean derivative is \(-2\) and variance is \(4\sigma^2\). The sandwich variance of the scaled root is \(\sigma^2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What happens for \(\psi=(X-\theta)^3\) if \(X\) equals a constant \(c\) almost surely?
+
+\begin{hint}
+Check the derivative at the root.
+\end{hint}
+
+\begin{solution}
+The unique sample root is \(c\), with zero error. The derivative at \(c\) vanishes, leaving a singular linearization. A root can exist even when the inverse-derivative argument fails.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 3 and 5 on the delta method and estimating equations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

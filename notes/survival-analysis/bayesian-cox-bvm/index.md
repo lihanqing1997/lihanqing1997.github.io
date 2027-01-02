@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Test whether a conditional posterior approximation survives model averaging.
+{: .note-learning-goal}
+
 A Bayesian Cox analysis must place a prior on both regression coefficients and the baseline cumulative hazard. A prior on \(\beta\) combined only with partial likelihood is a generalized Bayesian procedure; a full posterior requires an event-time likelihood and a baseline-hazard prior.
 
 ### Full semiparametric posterior
@@ -81,15 +84,24 @@ for measurable time sets \(B\), where \(\alpha\) is a finite base measure on bou
 \end{definition}
 
 \begin{proposition}\label{proposition-process-priors-for-cumulative-hazards}
-A gamma process is almost surely nondecreasing and purely atomic, while its expectation is
-\[
-E\{\Lambda(B)\}=\frac{\alpha(B)}{c}.
-\]
-It nevertheless has full weak support around many continuous cumulative hazards when the base measure charges every interval.
+On a compact time interval with finite base measure \(\alpha\) and rate \(c>0\), a gamma random measure is almost surely purely atomic. Its cumulative hazard is nondecreasing and \(E\Lambda(B)=\alpha(B)/c\). If every nonempty open subinterval has positive base mass, every finite nonnegative measure is in the weak support.
 \end{proposition}
 
 \begin{proof}
-Independent gamma increments are nonnegative, so cumulative sums are nondecreasing. The Lévy measure of the gamma process has infinitely many positive jumps, giving pure atomicity. The expectation follows from the gamma mean. Approximation of a continuous increasing function by step functions, together with positive gamma density for every finite collection of positive increments, gives positive mass to finite-dimensional neighborhoods; tightness extends this to weak neighborhoods.
+Construct the measure from Poisson points \((t_i,z_i)\) with intensity \(\alpha(\mathrm dt)e^{-cz}\,\mathrm dz/z\) for \(z>0\). Set \(\Lambda=\sum_i z_i\delta_{t_i}\). The intensity integral of the jump sizes on \(B\) equals \(\alpha(B)\int_0^\infty e^{-cz}\,\mathrm dz=\alpha(B)/c\). The Poisson expectation formula therefore gives finite total mass almost surely. Disjoint sets give independent sums. For \(u\ge0\) the Poisson Laplace functional gives
+\[
+-\log E e^{-u\Lambda(B)}
+=\alpha(B)\int_0^\infty(1-e^{-uz})e^{-cz}\frac{\mathrm dz}{z}
+=\alpha(B)\int_0^u\frac{\mathrm dv}{c+v}.
+\]
+The last equality uses \((1-e^{-uz})/z=\int_0^u e^{-vz}\,\mathrm dv\) and Tonelli's theorem. The resulting transform \((c/(c+u))^{\alpha(B)}\) identifies the gamma law, including a point mass at zero if \(\alpha(B)=0\). The construction has no drift, so all its mass is in positive jumps.
+
+For weak support, fix a target \(\mu\), finitely many continuous test functions bounded by \(M\) and a tolerance \(\epsilon>0\). Partition the interval into \(k\) cells of positive length so that each function oscillates by at most \(\eta\) on each cell. This is possible by uniform continuity. By independence and positivity of the gamma densities there is positive probability that every cell mass differs from its target by less than \(\delta/k\), even for target mass zero. On this event \(\Lambda\) has total mass at most \(\mu([0,\tau])+\delta\). Replacing a function by one value per cell in both integrals therefore gives the error bound
+\[
+\left|\int f\,\mathrm d(\Lambda-\mu)\right|
+\le \eta(2\mu([0,\tau])+\delta)+M\delta.
+\]
+First choose \(\delta<1\) with \(M\delta<\epsilon/2\), then \(\eta\) small enough for the other term. This puts all the integrals inside their prescribed neighborhoods at once.
 \end{proof}
 
 ### Posterior consistency and contraction
@@ -212,6 +224,33 @@ Useful algorithms include:
 - Laplace and variational approximations for large \(p\), followed by calibration checks because covariance is often underestimated.
 
 Posterior predictive checking should compare event counts over time, risk-set residuals, survival calibration, and patterns of censoring. A good fit to partial likelihood alone does not validate the baseline hazard or absolute-risk predictions. The broader posterior, contraction, sparse-prior, and variational theory is developed in <a href="{{ '/notes/bayesian-statistics/' | relative_url }}">Bayesian statistics</a>.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Suppose the true support has posterior mass 0.94 and its conditional law for a contrast is within 0.03 of a Gaussian in total variation. Convexity gives overall distance at most \(0.94(0.03)+0.06=0.0882\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Give a lower bound if the other models all put the contrast exactly at zero and the Gaussian is nondegenerate.
+
+\begin{hint}
+Test the singleton at zero.
+\end{hint}
+
+\begin{solution}
+The mixture assigns at least 0.06 to that singleton. The Gaussian gives it zero. Total variation is therefore at least 0.06 even if the conditional approximation is exact.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Kim (2006), *The Bernstein–von Mises theorem for the proportional hazard model*. Track the baseline prior and fixed regression dimension before considering sparse extensions.
+- Kingman (1993), *Poisson Processes*, Chapter 3, for the sum over points and its Laplace transform.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

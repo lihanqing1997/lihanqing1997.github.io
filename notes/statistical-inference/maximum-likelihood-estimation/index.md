@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate a likelihood supremum from an attained maximum.
+{: .note-learning-goal}
+
 Maximum likelihood turns the sample log-likelihood into a random optimization problem. Its familiar Gaussian limit is not a consequence of maximization alone: it combines identification of the population criterion, uniform stochastic convergence, local differentiability, a score central limit theorem, and nonsingular information.
 
 ### Exact and approximate maximizers
@@ -134,8 +137,12 @@ then
 \hat I_n^{1/2}\sqrt n(\hat\theta_n-\theta_0)
 \rightsquigarrow N(0,I_d).
 \]
-The inverse observed information \(J_n(\hat\theta_n)^{-1}\) estimates the covariance of \(\hat\theta_n\).
+The inverse observed information \(J_n(\hat\theta_n)^{-1}\) estimates the first-order asymptotic covariance of \(\hat\theta_n\).
 \end{corollary}
+
+\begin{proof}
+Under the preceding MLE limit with positive definite information, continuity of the symmetric square root yields \(\hat I_n^{1/2}\to_P I^{1/2}\). Slutsky gives covariance \(I^{1/2}I^{-1}I^{1/2}=I_d\) for the limit. Also \(nJ_n^{-1}=\hat I_n^{-1}\to_P I^{-1}\) by continuity of inversion. This estimates the asymptotic covariance at the stated scale. Convergence of actual second moments requires separate tail control.
+\end{proof}
 
 ### Local quadratic likelihood
 
@@ -185,6 +192,32 @@ The second term vanishes by the constrained score equation.
 ### Boundary and singular likelihoods
 
 If \(\theta_0\) lies on a boundary, the local parameter set is a cone rather than all of \(\mathbb R^d\); likelihood-ratio limits may be mixtures of chi-square laws. If information is singular, the quadratic approximation cannot identify all directions and rates can differ from \(\sqrt n\). In finite mixtures, change-points, support-boundary models, and weakly identified models, the regular MLE theorem must not be invoked by analogy. The local geometry of the particular experiment determines the rate and limit.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(n\) successes the Bernoulli likelihood \(p^n\) increases up to one. On \((0,1)\) it has no maximizer. On \([0,1]\) the maximum lies at one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+For \(0<p<1\), how often does the open-model MLE fail to exist?
+
+\begin{hint}
+Identify both extreme samples.
+\end{hint}
+
+\begin{solution}
+Only all successes and all failures lack an interior solution, since otherwise the strictly concave log likelihood has its zero score at the sample proportion. Their total probability is \(p^n+(1-p)^n\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Casella and Berger (2002), *Statistical Inference*, 2nd ed., Chapter 7 on point estimation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

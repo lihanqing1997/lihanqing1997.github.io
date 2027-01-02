@@ -11,6 +11,9 @@ note_chapter: 31
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate the extra cost of adaptation.
+{: .note-learning-goal}
+
 Adaptive Bayes tries to learn unknown regularity or sparsity while still quantifying uncertainty. Empirical Bayes and hierarchical Bayes differ in whether the hyperparameter is estimated or integrated out.
 
 ### Hierarchical adaptation
@@ -109,23 +112,11 @@ m_\lambda(X)=\int p_f(X)\Pi_\lambda(\mathrm{d}f).
 \end{definition}
 
 \begin{theorem}[hierarchical adaptation template]\label{theorem-hierarchical-adaptation-template}
-Suppose a set
-\[
-\Lambda_n^\star
-=\{\lambda:
-\varepsilon_n(\lambda)
-\le M\varepsilon_{n,\star}\}
-\]
-has hyperprior mass at least
-\[
-e^{-Cn\varepsilon_{n,\star}^2},
-\]
-and the union of relevant \(\lambda\)-sieves has entropy and prior-tail bounds at scale \(\varepsilon_{n,\star}\). Then the hierarchical posterior contracts at rate
-\(\varepsilon_{n,\star}\), up to constants and any entropy cost of searching over \(\lambda\).
+Write \(r=n\varepsilon_{n,\star}^2\to\infty\). Suppose a hyperparameter set has mass at least \(e^{-Ar}\) and every conditional prior there gives the Chapter 28 KL and variance neighborhood mass at least \(e^{-Br}\) at the target rate. Assume a joint sieve of prior tail at most \(e^{-(A+B+3)r}\) and a test of \(d>M\varepsilon_{n,\star}\) there with vanishing null error and maximal miss probability at most that same bound. Then the hierarchical posterior contracts at the target rate.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The mixture prior assigns enough KL mass by integrating over \(\Lambda_n^\star\). Cover the union sieve jointly in \(f\) and hyperparameter; hyperparameter discretization adds its search entropy. Apply the general contraction theorem to the marginal mixture prior. Posterior concentration of \(\lambda\) itself is unnecessary if all retained hyperparameters yield near-oracle \(f\)-contraction.
+\begin{proof}
+Integrate the conditional prior bound over the good hyperparameters. The resulting marginal KL mass is at least \(e^{-(A+B)r}\). The denominator lemma with \(C=A+B+2\) applies to this mixture. The assumed tests cover the whole union, so no extra union factor is needed. On the denominator event, split the posterior probability into the test and the remaining numerator multiplied by \(e^{Cr}\). Taking expectations under truth, the latter is bounded by \(e^{Cr}\int_A E_\theta(1-\phi)\,\mathrm{d}\Pi(\theta)\) for the alternative \(A\), by Tonelli and change of law. Bound by the miss probability on the sieve and by one off it. This gives \(2e^{-r}\). The expected test and the probability of denominator failure vanish. Markov gives the claim.
 \end{proof}
 
 ### Empirical Bayes marginal likelihood
@@ -211,34 +202,42 @@ These conditions prevent long stretches of nearly zero coefficients followed by 
 ### Adaptive credible balls
 
 \begin{theorem}[schematic coverage result]\label{theorem-schematic-coverage-result}
-In conjugate Gaussian sequence models, under self-similarity or polished tails, an empirical or hierarchical Bayes credible ball
-\[
-C_n
-=\{f:\|f-\widehat f\|_2\le Lr_{n,\alpha}\},
-\]
-where \(r_{n,\alpha}\) is the posterior \(1-\alpha\) radius and \(L>1\) is a fixed inflation constant, can satisfy
-\[
-\inf_{f_0\in\mathcal F_{\mathrm{ss}}}
-P_{f_0}(f_0\in C_n)\to1
-\]
-while its radius adapts at the minimax order over smoothness classes in
-\(\mathcal F_{\mathrm{ss}}\).
+In a Gaussian sequence problem let \(r_n=r_n(f_0)\) denote the target rate on a given class. Suppose uniformly over that class the center error is at most \(B r_n\) with probability tending to one and the posterior \(1-\alpha\) radius satisfies \(b r_n\le r_{n,\alpha}\le B' r_n\) with probability tending to one, where \(b>0\). For \(L>B/b\) the inflated ball about this center has uniform coverage tending to one and radius of order \(r_n\). Self-similarity can help establish such bounds, but the constants must be verified for the fitted hyperparameter rule.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Decompose
-\[
-\|f_0-\widehat f\|
-\le
-\|\widehat f-E_{f_0}\widehat f\|
-+\|E_{f_0}\widehat f-f_0\|.
-\]
-The posterior radius and stochastic term are of the same oracle order. Self-similarity bounds bias by a constant multiple of that radius. Inflation absorbs both terms uniformly. Without the lower energy condition, bias can dominate while the radius remains small.
+\begin{proof}
+On the intersection of the two high-probability events the error is at most \(B r_n\le (B/b)r_{n,\alpha}\), while the inflated radius lies between \(Lb r_n\) and \(LB' r_n\). The supremum of the failure probability is bounded by the sum of the two uniform error probabilities. Both tend to zero. This separates the need for a lower radius bound from rate adaptation. For instance, a center with deterministic bias \(2r_n\) and radius \(r_n\) would miss for every inflation below two.
 \end{proof}
 
 ### Empirical versus hierarchical uncertainty
 
 Hierarchical Bayes averages over hyperparameter uncertainty; empirical Bayes plugs in one estimate. In large regular problems their first-order behavior may agree, but near weak identification or multimodal hyperposteriors the difference can be substantial. A hyperposterior credible interval is not automatically calibrated merely because it is wider; the same bias and topology issues remain.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A uniform prior on \(n^2\) candidate smoothness levels costs \(2\log n\) in negative log mass at one good level. This is negligible relative to \(n^{1/3}\) but comparable to \(\log n\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if there are \(\exp(\sqrt n)\) candidates and only one useful level?
+
+\begin{hint}
+Compare the negative log mass with \(n^{1/3}\).
+\end{hint}
+
+\begin{solution}
+The cost is of order \(\sqrt n\), larger by \(n^{1/6}\). A single good conditional prior no longer supplies the desired mixture mass through this bound.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ghosal, Ghosh and van der Vaart (2000), *Convergence rates of posterior distributions*, Theorem 2.1. Compare the entropy, prior concentration and sieve-tail budgets.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

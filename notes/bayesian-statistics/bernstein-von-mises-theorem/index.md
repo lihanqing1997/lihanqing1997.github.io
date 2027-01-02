@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify the centering required by posterior normality.
+{: .note-learning-goal}
+
 The Bernstein-von Mises theorem says that, in regular finite-dimensional models, the posterior is asymptotically Gaussian and prior effects disappear at first order.
 
 ### Total variation formulation
@@ -73,7 +76,7 @@ Let
 2. \(I_{\theta_0}\) is nonsingular;
 3. the prior has a density continuous and positive at \(\theta_0\);
 4. the posterior is consistent and localizes at \(n^{-1/2}\) rate;
-5. the LAN remainder is uniform on posterior-relevant local sets.
+5. the LAN remainder is uniform on every fixed ball in local coordinates.
 
 Then
 \[
@@ -93,16 +96,10 @@ for any efficient estimator satisfying
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Change variables to
-\(h=\sqrt n(\theta-\theta_0)\). On a fixed compact set, LAN and prior continuity make the unnormalized posterior density converge in probability to
-\[
-\exp\left\{
--\frac12(h-I^{-1}\Delta_n)^\top
-I(h-I^{-1}\Delta_n)
-\right\}.
-\]
-Posterior localization makes the mass outside a growing compact set negligible. Uniform LAN controls the intermediate annulus, while Gaussian tails control the limiting kernel. Scheffé's lemma converts \(L^1\) convergence of normalized densities to total variation. Recenter using the efficient expansion of \(\widehat\theta_n\).
+\begin{proof}
+Use \(h=\sqrt n(\theta-\theta_0)\). On any fixed ball the log prior ratio tends uniformly to zero by continuity and positivity. The uniform likelihood expansion and completion of the square give a density proportional to \(e^{r_n(h)}\) times the \(N(I^{-1}\Delta_n,I^{-1})\) density, with supremum error \(\eta_n=\sup|r_n|=o_P(1)\). Conditional on the ball both the weight and its Gaussian average lie in \([e^{-\eta_n},e^{\eta_n}]\), bounding conditional total variation by \(e^{2\eta_n}-1\).
+
+Given a tolerance, make both outside probabilities small with arbitrarily high probability by first choosing a large radius. This uses posterior tightness in local coordinates and tightness of the Gaussian center. Restricting a law costs at most its outside mass. Now increase \(n\) at that fixed radius. Finally translate by the estimated center. Its difference from \(I^{-1}\Delta_n\) is \(o_P(1)\), and Gaussian densities are continuous under translation in \(L^1\).
 \end{proof}
 
 ### Consequences for posterior moments
@@ -214,6 +211,34 @@ In an overfitted finite mixture, component labels are nonidentified and extra co
 \end{example}
 
 In high-dimensional and nonparametric problems, BvM must be restated for a specified low-dimensional functional and topology. A global Gaussian approximation to the whole posterior is usually false.
+
+### A worked application {#worked-application}
+
+The usual fixed-prior argument requires local stability on the likelihood scale. A sequence of increasingly precise priors can change the limiting center without changing the leading curvature.
+
+\begin{workedexample}\label{worked-application-case}
+With \(n\) unit-variance normal observations and \(N(0,1)\) prior the posterior mean is \(n\bar X/(n+1)\). Its scaled difference from \(\bar X\) is \(-\sqrt n\,\bar X/(n+1)=o_P(1)\) at fixed truth.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace prior precision by \(\sqrt n\). Does the centering error vanish?
+
+\begin{hint}
+Compare precision to sample size after scaling.
+\end{hint}
+
+\begin{solution}
+The scaled difference becomes \(-n\bar X/(n+\sqrt n)\to_P-\theta_0\). Unless the truth is zero this produces a nonvanishing shift even though scaled posterior variance tends to one.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 7 and 10. Compare the local likelihood expansion with the extra concentration step in posterior convergence.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 23
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish random measures by joint evaluations.
+{: .note-learning-goal}
+
 A prior on probability measures treats the sampling distribution itself as unknown. The central questions are support, conjugacy, and weak convergence.
 
 ### Random probability measures
@@ -100,15 +103,15 @@ where \(\mathcal P(\mathcal X)\) carries its Borel \(\sigma\)-field under weak t
 \end{definition}
 
 \begin{proposition}\label{proposition-random-probability-measures-as-measurable-maps}
-The law of a random probability measure is determined by the joint laws of
+On a Polish space the law of a random probability measure is determined by the joint laws of
 \[
 \{P(A_1),\ldots,P(A_k)\}
 \]
 over finite measurable partitions \((A_1,\ldots,A_k)\) from a generating algebra, provided these finite-dimensional laws are projectively consistent.
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-Evaluation maps on a countable generating algebra generate the Borel \(\sigma\)-field of \(\mathcal P(\mathcal X)\). Consistent finite-dimensional laws define a probability law on the coordinate product by Kolmogorov extension. Additivity and total mass one, imposed on the finite partitions, restrict this law to probability-measure-valued coordinates.
+\begin{proof}
+For a Polish space with a countable generating algebra, any finite collection of algebra sets can be refined to one finite partition. Its masses determine the requested evaluations by summation. Thus both candidate laws agree on cylinders of algebra evaluations. These cylinders form a generating intersection-stable class: the sets whose evaluations are measurable with respect to these coordinates contain the algebra and are closed under monotone limits by countable additivity. By the monotone class theorem they contain every Borel set. Bounded continuous integrals are then measurable by simple approximation, so this sigma-field contains the weak Borel field by second countability of the weak topology. Conversely evaluations on open sets are lower semicontinuous by the open-set characterization of weak convergence, and a monotone class argument extends measurability to all Borel sets. Uniqueness on cylinders finishes the proof. This argument assumes actual random probability measures. Consistent partitions alone would only give finite additivity without a continuity condition.
 \end{proof}
 
 ### Completely random measures and normalization
@@ -179,11 +182,11 @@ Randomness of \(P\) therefore induces positive or negative dependence among obse
 ### Weak support criterion
 
 \begin{proposition}\label{proposition-weak-support-criterion}
-Suppose a prior on \(\mathcal P(\mathcal X)\) can assign positive probability to arbitrary finite probability vectors over every finite measurable partition whose boundaries have \(P_0\)-mass zero. Then \(P_0\) belongs to its weak support.
+Suppose a prior on \(\mathcal P(\mathcal X)\) can assign positive probability to every neighborhood of the true cell probability vector over every finite measurable partition whose boundaries have \(P_0\)-mass zero. Then \(P_0\) belongs to its weak support.
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-A basic weak neighborhood of \(P_0\) is determined by finitely many bounded continuous integrals. Approximate each function by a simple function on a sufficiently fine partition with \(P_0\)-null boundaries. Closeness of cell masses then makes all integrals close. Positive prior mass for the cell-mass neighborhood gives positive mass to the weak neighborhood.
+\begin{proof}
+A basic weak neighborhood constrains finitely many bounded continuous integrals within some tolerance \(\delta>0\). Partition each function's bounded range into intervals of length below \(\delta/4\), choosing endpoints outside the at most countable atoms of its distribution under \(P_0\). Use the common refinement of their inverse images. The boundaries are \(P_0\)-null by continuity. Approximating each function by a constant per cell costs less than \(\delta/4\) for either law. The difference of the approximating integrals is at most the largest absolute coefficient times the sum of absolute cell-mass errors. Make that sum small enough for the remaining half tolerance. The assumed positive probability of this neighborhood of the cell vector gives positive prior mass to the original weak neighborhood.
 \end{proof}
 
 ### Discrete draws and smooth observations
@@ -214,6 +217,32 @@ P\mapsto f_P.
 \]
 If two mixing measures generate the same sampling density, the data can identify only their equivalence class even when the prior lives on a rich space. Density contraction can be much faster and more stable than recovery of the mixing distribution itself.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If \(P\) is a random point mass at a uniform location, then \(E P(A)\) equals the length of \(A\) on the unit interval. For a half interval the variance is \(1/4\), unlike the fixed uniform measure.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the covariance of masses on disjoint sets of lengths \(a,b\).
+
+\begin{hint}
+A single point cannot lie in both.
+\end{hint}
+
+\begin{solution}
+The product of the masses vanishes, whereas the product of their expectations is \(ab\). The covariance is \(-ab\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ferguson (1973), *A Bayesian Analysis of Some Nonparametric Problems*, definition of the Dirichlet process and posterior updating theorem. Start with a partition into two sets.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

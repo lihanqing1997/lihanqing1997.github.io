@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Translate score convergence into coefficient uncertainty.
+{: .note-learning-goal}
+
 The asymptotic theory of the Cox estimator combines three ingredients: uniform laws of large numbers for random risk-set sums, a martingale central limit theorem for the score, and a local Taylor expansion of a concave criterion. Writing the assumptions explicitly reveals where censoring, support, and covariate regularity enter.
 
 ### Population risk-set moments
@@ -152,11 +155,9 @@ where one version of the influence function is
 The score equation and the mean-value theorem give
 \[
 0=U_n(\widehat\beta)
-=U_n(\beta_0)-I_n(\widetilde\beta)
-(\widehat\beta-\beta_0)
+=U_n(\beta_0)-\overline I_n(\widehat\beta-\beta_0)
 \]
-for an intermediate \(\widetilde\beta\). Consistency and uniform convergence imply
-\(n^{-1}I_n(\widetilde\beta)\xrightarrow{P}\Sigma\). Invert this matrix and combine with the score CLT. Replacing the empirical risk-set mean by its limit in the martingale sum costs \(o_P(1)\), yielding the influence representation.
+where \(\overline I_n=\int_0^1 I_n(\beta_0+t(\widehat\beta-\beta_0))\,\mathrm{d}t\). This integral avoids imposing the same intermediate point on different coordinates. Consistency and uniform convergence imply \(n^{-1}\overline I_n\xrightarrow{P}\Sigma\). Invert this matrix and combine with the score CLT. Replacing the empirical risk-set mean by its limit in the martingale sum costs \(o_P(1)\), yielding the influence representation.
 \end{proof}
 
 \begin{corollary}\label{corollary-asymptotic-linearity-and-normality}
@@ -164,13 +165,17 @@ The inverse observed information
 \[
 I_n(\widehat\beta)^{-1}
 \]
-consistently estimates the covariance of \(\widehat\beta\). For any fixed \(a\),
+estimates the first-order asymptotic covariance of \(\widehat\beta\). For any fixed nonzero \(a\),
 \[
 \frac{a^\top(\widehat\beta-\beta_0)}
 {\{a^\top I_n(\widehat\beta)^{-1}a\}^{1/2}}
 \Rightarrow N(0,1).
 \]
 \end{corollary}
+
+\begin{proof}
+Uniform information convergence and consistency give \(I_n(\widehat\beta)/n\to_P\Sigma\succ0\). Inversion is continuous there, so \(na^\top I_n(\widehat\beta)^{-1}a\to_P a^\top\Sigma^{-1}a>0\) for \(a\ne0\). Multiply both numerator and denominator by \(\sqrt n\). The preceding normal limit for the contrast and Slutsky give the pivot.
+\end{proof}
 
 ### Local alternatives
 
@@ -220,6 +225,34 @@ A martingale or independent-cluster CLT supplies the covariance \(B\), and Sluts
 \end{proof}
 
 The model-based information identity \(A=B\) holds under the correctly specified Cox intensity. Under misspecification or within-cluster dependence, a robust estimator uses empirical score-residual outer products for \(B\). This changes the variance, not the pseudo-true target \(\beta^\star\); scientific interpretation must therefore be reconsidered rather than rescued by robust standard errors alone.
+
+### A worked application {#worked-application}
+
+A derivative evaluated only at the truth cannot justify the substitution of a random root. Control throughout a neighborhood is one way to establish convergence of the integrated derivative.
+
+\begin{workedexample}\label{worked-application-case}
+If \(U_n(\beta_0)/\sqrt n\) converges to \(N(0,4)\) and average information along the segment to a consistent score root converges to 4, the scaled estimation error has variance limit in the normal approximation \(4/4^2=1/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if the score limit has variance 9 with the same derivative limit?
+
+\begin{hint}
+Solve the integrated score equation before taking limits.
+\end{hint}
+
+\begin{solution}
+The scaled root difference is the normalized score divided by average information. Slutsky's theorem gives \(N(0,9/16)\). Using inverse information alone would give \(1/4\), understating dispersion.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Andersen and Gill (1982), *Cox’s Regression Model for Counting Processes: A Large Sample Study*, §§2–3. Follow the predictable risk process into the partial likelihood and its limits.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

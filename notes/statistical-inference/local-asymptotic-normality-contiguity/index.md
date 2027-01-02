@@ -11,6 +11,9 @@ note_chapter: 25
 ---
 {% capture lesson %}
 
+**Learning goal.** Use likelihood-ratio limits to track a local shift.
+{: .note-learning-goal}
+
 Local asymptotic normality says that, within \(n^{-1/2}\) neighborhoods, a regular statistical experiment has the same log-likelihood geometry as observing a Gaussian shift. Contiguity identifies sequences of laws that share asymptotically negligible events, allowing stochastic expansions proved under the null to remain usable under local alternatives.
 
 ### Local likelihood expansion
@@ -54,31 +57,8 @@ Then the product experiments are LAN with
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Put \(h_n=h/\sqrt n\) and define the square-root likelihood increment
-\[
-r_{n}(x)
-=2\left\{
-\sqrt{\frac{p_{\theta_0+h_n}(x)}
-{p_{\theta_0}(x)}}-1
-\right\}.
-\]
-Quadratic-mean differentiability gives
-\[
-r_n=h_n^\top\dot\ell_{\theta_0}
-+o_{L^2(P_{\theta_0})}(n^{-1/2}),
-\]
-together with
-\[
-P_{\theta_0}r_n
-=-\frac14h_n^\top I_{\theta_0}h_n+o(n^{-1}).
-\]
-Expand
-\[
-2\log(1+r_n/2)
-=r_n-\frac14r_n^2+\text{remainder}
-\]
-and sum over observations. Truncation controls the remainder, the linear terms produce \(h^\top\Delta_n\), and the quadratic terms converge to \(\frac12h^\top I_{\theta_0}h\). The multivariate central limit theorem gives the limit of \(\Delta_n\).
+\begin{proof}
+Apply the [i.i.d. DQM expansion](/notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/#theorem-dqm-implies-lan) with the same score and local shifts \(\theta_0+h/\sqrt n\) in the parameter space. The summed squared root-density remainders are \(n\,o(\|h/\sqrt n\|^2)=o(1)\) for each fixed nonzero \(h\). For zero shift the ratio is one. The linked proof gives \(h^\top\Delta_n-h^\top I_{\theta_0}h/2+o_P(1)\), and the centered square-integrable scores give the Gaussian central sequence by the multivariate CLT.
 \end{proof}
 
 \begin{example}[normal location]\label{example-normal-location}
@@ -220,6 +200,32 @@ or, after whitening, \(I_{\theta_0}^{1/2}h+N(0,I_d)\). The likelihood-ratio test
 ### When LAN fails
 
 Moving supports, change-points, mixture singularities, weak identification, cusp models, and boundaries can produce different local rates and nonquadratic likelihood processes. In such problems, forcing a Fisher-information expansion suppresses the very feature that determines the limit experiment.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For independent unit-variance normal observations, shifting the mean from zero to \(h/\sqrt n\) gives log ratio \(hZ-h^2/2\) with \(Z=\sqrt n\bar X\). Its exponential has null expectation one by the normal moment generating function.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Derive local power for rejection at \(Z>z_{1-\alpha}\).
+
+\begin{hint}
+Find the shifted distribution of \(Z\).
+\end{hint}
+
+\begin{solution}
+Under the alternative \(Z\) has mean \(h\) and variance one exactly. Power is \(1-\Phi(z_{1-\alpha}-h)\), which returns \(\alpha\) at \(h=0\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 6–7 on contiguity and local normality.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

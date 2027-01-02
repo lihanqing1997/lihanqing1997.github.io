@@ -5,10 +5,14 @@ breadcrumb_child_label_fr: "29. Thèmes modernes d’inférence"
 breadcrumb_child_label_zh: "29. 现代推断主题"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/nonparametric-inference-interface/"
+note_next_url: "/notes/statistical-inference/research-directions-and-reading/"
 note_kind: chapter
 note_chapter: 29
 ---
 {% capture lesson %}
+
+**Learning goal.** Quantify the effect of screening before testing.
+{: .note-learning-goal}
 
 Modern inference often follows adaptive modeling, high-dimensional regularization, or prediction. The classical principles remain: define the target under a probability law, state the conditioning and uniformity class, isolate a leading pivot or exchangeability argument, and account for every data-dependent choice that affects its law.
 
@@ -200,6 +204,32 @@ Every adaptive procedure should identify:
 - the effect of tuning, splitting, and repeated use of the data.
 
 Multiple testing, debiasing, orthogonal scores, selective inference, and conformal prediction are developed further from prediction and complexity viewpoints in <a href="{{ '/notes/statistical-learning/' | relative_url }}">statistical learning</a>.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For 20 independent true nulls with uniform p-values, reporting the minimum and testing it at 0.05 gives false-positive probability \(1-0.95^{20}\approx0.642\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find a cutoff controlling this probability at 0.05, and a safe one under arbitrary dependence.
+
+\begin{hint}
+Use the product rule, then the union bound.
+\end{hint}
+
+\begin{solution}
+Independence gives \(1-(1-c)^{20}=0.05\), hence \(c=1-0.95^{1/20}\). Without independence, the union probability is at most \(20c\), so \(0.05/20\) suffices.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Benjamini and Hochberg (1995), *Controlling the False Discovery Rate*, Theorem 1. Distinguish the expected false discovery proportion from familywise error.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

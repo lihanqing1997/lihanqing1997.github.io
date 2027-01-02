@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Check how a prior transforms under a change of coordinates.
+{: .note-learning-goal}
+
 Prior construction balances invariance, information, support, and posterior propriety. Weak information does not mean no information; it means deliberately controlled information.
 
 ### Jeffreys prior and reparametrization
@@ -195,6 +198,34 @@ at zero. The quotient rule gives posterior covariance.
 \end{proof}
 
 This identity identifies directions of prior sensitivity, while refitting a scientifically plausible family of priors reveals global changes. Sensitivity analysis is most useful for decisions, tail probabilities, and weakly identified components, not merely posterior means that are already data-dominated.
+
+### A worked application {#worked-application}
+
+Invariance under reparameterization requires the Jacobian. A flat prior in one coordinate is generally informative in another and can even give an improper posterior.
+
+\begin{workedexample}\label{worked-application-case}
+For Bernoulli \(p\), Jeffreys density is proportional to \([p(1-p)]^{-1/2}\). In log odds \(u\) the Jacobian is \(p(1-p)\), leaving density proportional to \(\sqrt{p(1-p)}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What does a flat prior on log odds imply after observing only successes?
+
+\begin{hint}
+Transform back and inspect the endpoint at one.
+\end{hint}
+
+\begin{solution}
+The induced density is proportional to \(1/[p(1-p)]\). With \(n\) successes the kernel is \(p^{n-1}/(1-p)\), whose integral diverges near one. The posterior is improper.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapter 2 on prior choice and transformations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

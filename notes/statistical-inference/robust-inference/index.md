@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Relate contamination sensitivity to a score bound.
+{: .note-learning-goal}
+
 Robust statistics studies stability under departures from an ideal law. Three notions should be separated: local sensitivity to an infinitesimal contaminating mass, resistance to a finite fraction of arbitrary replacements, and uniform performance over an explicit neighborhood of distributions.
 
 ### Contamination neighborhoods
@@ -180,6 +183,10 @@ N\!\left(
 \]
 \end{corollary}
 
+\begin{proof}
+The centered estimating summands have variance \(P\psi^2\). Apply the ordinary finite-variance CLT, then divide by the nonzero sensitivity \(P\psi'\) in the linearization. Slutsky removes the vanishing remainder and division squares the sensitivity in the variance.
+\end{proof}
+
 ### Gross-error sensitivity and rejection
 
 \begin{definition}\label{definition-gross-error-sensitivity-and-rejection}
@@ -229,6 +236,32 @@ For a regression M-estimator solving
 \frac{Y_i-X_i^\top\beta}{s}\right)=0,
 \]
 the asymptotic covariance is a sandwich built from the derivative of the estimating equation and the variance of \(X_i\psi(\varepsilon_i/s)\). A robust point estimate paired with model-based Gaussian standard errors is only half a robust procedure. Scale estimation, leverage, clustering, and dependence must also be reflected in the covariance.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(F_\epsilon=(1-\epsilon)N(0,1)+\epsilon\delta_{100}\) the mean moves by \(100\epsilon\). The median for small positive \(\epsilon\) solves \((1-\epsilon)\Phi(m)=1/2\), giving derivative \(1/[2\phi(0)]\) at zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace 100 by a fixed negative number. How does the median derivative change?
+
+\begin{hint}
+The contaminant now contributes its entire mass below the median.
+\end{hint}
+
+\begin{solution}
+Differentiate \((1-\epsilon)\Phi(m)+\epsilon=1/2\) at zero. This yields \(-1/2+\phi(0)m'+1=0\), so \(m'=-1/[2\phi(0)]\), independent of the negative point's magnitude.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Huber (1964), *Robust Estimation of a Location Parameter*, location under contamination. Compare bounded and unbounded scores.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

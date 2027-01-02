@@ -11,6 +11,9 @@ note_chapter: 27
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish mixture density estimation from label recovery.
+{: .note-learning-goal}
+
 Mixture priors model densities by averaging kernels against an unknown mixing distribution. They are central because they turn discrete random measures into smooth density priors.
 
 ### Kernel mixtures
@@ -198,6 +201,34 @@ Label switching is therefore not an MCMC defect. Component-specific summaries re
 ### Posterior computation
 
 Blocked stick-breaking truncation, slice sampling, marginal Chinese-restaurant samplers, split-merge moves, and sequential Monte Carlo expose different aspects of mixture geometry. A large occupied-cluster autocorrelation can coexist with stable density estimates, while apparently stable component labels can conceal mode trapping. Diagnostics should target the invariant quantity used in inference.
+
+### A worked application {#worked-application}
+
+A density likelihood cannot identify an arbitrary component label. For symmetric continuous priors compare posterior densities or masses of corresponding neighborhoods under a relabeling.
+
+\begin{workedexample}\label{worked-application-case}
+Swapping the two means and replacing mixing weight \(p\) by \(1-p\) leaves \(p f_1+(1-p)f_2\) unchanged. With symmetric priors the two labelings have equal posterior density whenever these densities exist and the prior density is symmetric.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+For component means 0 and 4 with weights 0.75 and 0.25, compare the mixture mean and the average first label over both permutations.
+
+\begin{hint}
+Move each weight with its component.
+\end{hint}
+
+\begin{solution}
+The mixture mean remains \(0.75(0)+0.25(4)=1\). Averaging the first label gives \((0+4)/2=2\), which is a different estimand.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapter 22 on finite mixture models. Follow the likelihood through a permutation of the labels.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

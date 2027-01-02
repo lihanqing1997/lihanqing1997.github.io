@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare prior odds and predictive evidence.
+{: .note-learning-goal}
+
 Bayesian model comparison can be based on marginal likelihood, predictive performance, or decision loss. These criteria answer different questions and should not be conflated.
 
 ### Bayes factors and posterior model odds
@@ -233,6 +236,32 @@ Each summand is the logarithm of a positive affine function of \(w\), hence conc
 \end{proof}
 
 Posterior model probabilities estimate belief in a model index under an \(M\)-closed assumption that one listed model generated the data. Stacking chooses a predictive mixture under an \(M\)-open view in which every listed model may be wrong. These are different inferential goals, so their weights need not agree.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Two models have prior weights 0.8 and 0.2. A Bayes factor of 3 favoring the second gives posterior odds \(3/4\) for it and posterior weight \(3/7\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+A model wins on held-out log score but loses on evidence. Is that contradictory?
+
+\begin{hint}
+Identify the conditioning set.
+\end{hint}
+
+\begin{solution}
+Evidence integrates the full data density over the prior. A held-out score integrates the test density over a posterior trained on the complementary sample. A diffuse prior can depress the former while training yields accurate test forecasts.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapter 7 on predictive comparisons.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

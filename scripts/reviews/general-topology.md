@@ -323,7 +323,7 @@ Main sections 4 · Labeled worked examples 0 · Exercises 0.
 
 ## [stone-cech-compactification](../../notes/general-topology/stone-cech-compactification/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Universal extension property, quick links, review worked example
 
 Main sections 5 · Labeled worked examples 0 · Exercises 0.
 

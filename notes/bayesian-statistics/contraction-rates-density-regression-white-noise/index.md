@@ -11,6 +11,9 @@ note_chapter: 30
 ---
 {% capture lesson %}
 
+**Learning goal.** Calculate a contraction rate from a complexity exponent.
+{: .note-learning-goal}
+
 Contraction rates become concrete in density estimation, nonparametric regression, and Gaussian white noise. Each model has its own testing geometry but the same bias-complexity-prior-mass logic.
 
 ### White-noise sequence model
@@ -251,6 +254,34 @@ Estimating
 ### Logarithmic factors
 
 Log factors arise from prior small-ball probabilities, random dimension penalties, tail truncation, adaptation over smoothness, or sup-norm testing. They are not always proof artifacts. A claimed minimax rate should specify whether it is exact, up to logarithms, pointwise in smoothness, or adaptive across a scale.
+
+### A worked application {#worked-application}
+
+Entropy alone cannot determine a posterior rate. A prior placing zero mass near the truth fails the local mass condition regardless of how few balls cover its support.
+
+\begin{workedexample}\label{worked-application-case}
+If log covering numbers scale as \(\varepsilon^{-2}\), balancing them with \(n\varepsilon^2\) gives \(\varepsilon=n^{-1/4}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What changes with an extra \(\log(1/\varepsilon)\) factor?
+
+\begin{hint}
+Try a power of \(\log n\) times the old rate.
+\end{hint}
+
+\begin{solution}
+The balance becomes \(n\varepsilon^4\asymp\log(1/\varepsilon)\). Taking \((\log n/n)^{1/4}\) makes both sides of order \(\log n\). Prior thickness and tests must still hold.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ghosal, Ghosh and van der Vaart (2000), *Convergence rates of posterior distributions*, Theorem 2.1. Compare the entropy, prior concentration and sieve-tail budgets.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

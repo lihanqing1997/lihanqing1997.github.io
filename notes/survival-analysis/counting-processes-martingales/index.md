@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish a compensator from an observed event count.
+{: .note-learning-goal}
+
 Counting-process notation separates an observed event history into a predictable compensator and an unpredictable martingale residual. It is not merely shorthand: predictability identifies which covariates may legitimately enter a hazard, brackets provide variance formulas, and martingale limit theorems supply the asymptotics of nonparametric and Cox estimators.
 
 ### Filtrations, counting processes, and predictability
@@ -33,19 +36,12 @@ This distinction prevents using knowledge of the event occurring at \(t\) to pre
 ### Compensators and intensities
 
 \begin{theorem}[Doob-Meyer decomposition]\label{theorem-doob-meyer-decomposition}
-Let \(X\) be a càdlàg submartingale of class \(D\). Then there is a unique decomposition
-\[
-X(t)=X(0)+M(t)+A(t),
-\]
-where \(M\) is a càdlàg uniformly integrable martingale with \(M(0)=0\), and \(A\) is predictable, integrable, increasing, and satisfies \(A(0)=0\). For a counting process \(N\), \(A\) is its compensator. If
-\[
-A(t)=\int_0^t\lambda(u)\,\mathrm{d}u,
-\]
-then the predictable nonnegative process \(\lambda\) is an intensity.
+On a finite horizon with a complete right-continuous filtration let \(X\) be a càdlàg submartingale of class D, meaning its stopped values are uniformly integrable. Then \(X=X_0+M+A\) uniquely up to indistinguishability with \(M\) a uniformly integrable càdlàg martingale and \(A\) predictable, integrable and increasing, both starting at zero. For a counting process \(N\) starting at zero with \(E N_\tau<\infty\), this \(A\) is its compensator. If \(A(t)=\int_0^t\lambda(u)\,\mathrm{d}u\) with predictable nonnegative \(\lambda\), then \(\lambda\) is an intensity.
 \end{theorem}
+{: data-result-status="external"}
 
-\begin{proof}[Proof outline.]
-On a finite partition, subtract from each submartingale increment its conditional expectation given the preceding \(\sigma\)-field. The accumulated conditional expectations form a discrete predictable increasing process. Uniform integrability and weak compactness yield limits as partitions refine; right-continuous modification produces \(M\) and \(A\). If two decompositions exist, their difference is simultaneously a predictable finite-variation process and a martingale, hence is indistinguishably constant. This establishes uniqueness; existence in continuous time is the limiting part of the argument.
+\begin{proof}[Decomposition input and application to counts.]
+We use the continuous-time decomposition theorem of Beiglböck, Schachermayer and Veliyev, *A short proof of the Doob–Meyer theorem*, Theorem 1.1. Its class D and path hypotheses are stated above. For the application, adapted increasing paths imply \(E[N_t\mid\mathcal F_s]\ge N_s\) when \(s\le t\). Every stopped count is dominated by \(N_\tau\), an integrable variable, which proves class D. Thus the theorem gives \(N-A=M\). In particular \(E[N_t-N_s\mid\mathcal F_s]=E[\int_s^t\lambda(u)\,\mathrm{d}u\mid\mathcal F_s]\) in the absolutely continuous case. Jump compensators need not have a density.
 \end{proof}
 
 \begin{proposition}[multiplicative intensity model]\label{proposition-multiplicative-intensity-model}
@@ -140,8 +136,12 @@ has predictable variation
 \[
 \int_0^tH_i(u)^2Y_i(u)\alpha_i(u)\,\mathrm{d}u.
 \]
-Consequently, sums of covariate-weighted residual increments have variance obtained by replacing the unobserved compensator with event increments. This is the origin of observed-information and sandwich estimators.
+For square-integrable integrals with no common jumps, replacing the compensators by event increments gives an unbiased variance estimate for the sum at fixed time. Estimated integrands and fitted intensities require separate consistency arguments. This is the origin of observed-information and sandwich estimators.
 \end{corollary}
+
+\begin{proof}
+For a unit-jump count with continuous compensator, \([M_i]=N_i\) since squared jumps equal the jumps and the continuous part has zero quadratic variation. Stochastic integration multiplies each jump by the predictable value \(H_i\), hence the optional variation is \(\int H_i^2\,\mathrm{d}N_i\). Subtracting \(\int H_i^2\,\mathrm{d}A_i\) gives a local martingale by predictable integration, proving the bracket formula by uniqueness. Under square integrability, the expected optional variation equals the expected bracket. With no common jumps the cross variations vanish, giving the corresponding formula for the sum.
+\end{proof}
 
 ### Likelihood for a multiplicative intensity
 
@@ -180,21 +180,12 @@ Stop at
 \end{proof}
 
 \begin{theorem}[Rebolledo martingale FCLT]\label{theorem-rebolledo-martingale-fclt}
-Let \(M_n\) be \(d\)-dimensional locally square-integrable martingales. Suppose on \([0,\tau]\):
-
-1. \(\langle M_n\rangle(t)\xrightarrow{P}V(t)\) uniformly, where \(V\) is deterministic and continuous;
-2. for every \(\varepsilon>0\), the predictable contribution of jumps larger than \(\varepsilon\) converges to zero.
-
-Then
-\[
-M_n\rightsquigarrow G\quad\text{in }D([0,\tau],\mathbb R^d),
-\]
-where \(G\) is the continuous centered Gaussian martingale satisfying
-\(\operatorname{Cov}\{G(s),G(t)\}=V(s\wedge t)\).
+On \([0,\tau]\) let \(M_n\) be zero-start, locally square-integrable vector martingales. Assume predictable brackets converge uniformly in probability to deterministic continuous \(V\). For every \(\epsilon>0\) require \(\int_0^\tau\int_{\|x\|>\epsilon}\|x\|^2\,\nu_n(\mathrm{d}u,\mathrm{d}x)\to_P0\), with \(\nu_n\) the compensator of the jump measure. Then \(M_n\) converges in law in the Skorokhod space to a continuous centered Gaussian martingale with covariance \(V(s\wedge t)\).
 \end{theorem}
+{: data-result-status="external"}
 
-\begin{proof}[Proof outline.]
-Bracket convergence and Lenglart's inequality imply tightness through a stopping-time criterion. The jump condition makes every subsequential limit continuous. For each \(a\in\mathbb R^d\), the exponential-martingale expansion identifies \(a^\top M_n\) with a Gaussian martingale of variance \(a^\top Va\). Cramér-Wold identifies all finite-dimensional laws, and uniqueness of the Gaussian martingale problem identifies the process limit.
+\begin{proof}[Functional CLT input and jump check.]
+Use the martingale functional CLT in Andersen, Borgan, Gill and Keiding, *Statistical Models Based on Counting Processes*, §II.5.1. The displayed jump condition implies each coordinate's Lindeberg condition by \(|x_j|\le\|x\|\), and the bracket convergence includes every cross term. For \(s\le t\) the limiting martingale increment after \(s\) is orthogonal to the value at \(s\), giving the stated covariance. For illustration, a sum scaled by \(1/\sqrt n\) of compensated unit counts without ties, with continuous compensators and uniformly bounded predictable vector weights of norm at most \(K\), has jumps at most \(K/\sqrt n\). Its large-jump integral is identically zero once \(n>(K/\epsilon)^2\). The bracket limit still needs verification for the risk sets.
 \end{proof}
 
 On later pages, every Cox score is written as
@@ -203,6 +194,32 @@ n^{-1/2}\sum_{i=1}^n\int_0^\tau
 \{Z_i(t)-\bar Z(t)\}\,\mathrm{d}M_i(t).
 \]
 The bracket determines its information matrix, and the martingale FCLT turns it into the Gaussian term in the estimator expansion.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For a single failure time of constant rate 0.2 and follow-up to time 4, a failure at 3 gives compensator \(0.2\cdot3=0.6\) and martingale value \(1-0.6=0.4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Check that the martingale has mean zero at time 4 with no other censoring.
+
+\begin{hint}
+Integrate the probability of remaining at risk.
+\end{hint}
+
+\begin{solution}
+The expected compensator is \(\int_0^4 0.2e^{-0.2s}\,\mathrm ds=1-e^{-0.8}\). This equals the failure probability by 4, so the difference has mean zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Andersen and Gill (1982), *Cox’s Regression Model for Counting Processes: A Large Sample Study*, §§2–3. Follow the predictable risk process into the partial likelihood and its limits.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

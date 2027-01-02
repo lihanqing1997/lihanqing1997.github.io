@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Select the correct scale when the first derivative vanishes.
+{: .note-learning-goal}
+
 This page is a working calculus for statistical expansions. The underlying probability theorems, weak convergence, tightness, and central limit theory are proved in <a href="{{ '/notes/probability-theory/' | relative_url }}">probability theory</a>; here they are organized around the operations repeatedly needed for estimators and tests.
 
 ### Stochastic order
@@ -62,6 +65,10 @@ X_nY_n\rightsquigarrow cX.
 \]
 If \(c\ne0\), then \(X_n/Y_n\rightsquigarrow X/c\).
 \end{theorem}
+
+\begin{proof}
+The pairs \((X_n,Y_n)\) and \((X_n,c)\) differ by a norm tending to zero in probability. For any bounded Lipschitz test function, split according to whether this norm exceeds \(\epsilon\). The expectation difference is bounded by the Lipschitz constant times \(\epsilon\) plus twice the uniform bound times the exceedance probability. Let \(n\) grow and then decrease \(\epsilon\) to zero. Testing \((X_n,c)\) reduces to testing \(X_n\), so the pairs converge to \((X,c)\). Apply continuity of addition and multiplication, and of division off a null denominator. When \(c\ne0\), define the ratio arbitrarily on \(Y_n=0\), whose probability tends to zero.
+\end{proof}
 
 Thus, if \(\sqrt n(T_n-\theta)\rightsquigarrow N(0,V)\) and \(\hat V_n\to_pV>0\), then
 \[
@@ -166,20 +173,16 @@ whenever \(t_n\downarrow0\), \(h_n\to h\in\mathbb D_0\), and \(x+t_nh_n\in\mathb
 \begin{theorem}[Functional delta method]\label{theorem-functional-delta-method}
 If
 \[
-r_n(X_n-x)\rightsquigarrow X
+r_n(X_n-x)\rightsquigarrow X,\quad r_n\to+\infty,
 \]
-with \(X\) supported on \(\mathbb D_0\), and \(T\) is Hadamard differentiable at \(x\) tangentially to \(\mathbb D_0\), then
+with measurable directions in a separable Banach space, measurable quotients and \(X\) supported on \(\mathbb D_0\), and \(T\) is Hadamard differentiable at \(x\) tangentially to \(\mathbb D_0\), then
 \[
 r_n\{T(X_n)-T(x)\}\rightsquigarrow T_x'X.
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-On a Skorokhod representation space, realize \(r_n(X_n-x)\to X\) almost surely along subsequences for which the representation theorem applies. Put \(t_n=r_n^{-1}\) and \(h_n=r_n(X_n-x)\). Hadamard differentiability gives
-\[
-r_n\{T(x+t_nh_n)-T(x)\}\to T_x'X.
-\]
-Transfer back to weak convergence. The extended continuous-mapping theorem gives the same argument without an explicit representation.
+\begin{proof}
+Let \(H_n=r_n(X_n-x)\). In the separable complete setting the Skorokhod representation theorem supplies copies converging almost surely to a copy of \(X\). On each convergent path with limit in the tangent space, apply the defining Hadamard limit along \(t_n=1/r_n\) and these directions, which are feasible almost surely because each copy has the original law. The resulting quotients converge to the continuous derivative applied to the limit. Almost sure convergence implies convergence in law, and the copies preserve both laws.
 \end{proof}
 
 \begin{example}[quantile derivative]\label{example-quantile-derivative}
@@ -200,17 +203,49 @@ Applied to the empirical process, this yields the quantile influence function
 ### Argmin and argmax mappings
 
 \begin{theorem}[Localized argmin theorem]\label{theorem-localized-argmin-theorem}
-Suppose random processes \(Z_n(h)\) converge weakly in \(\ell^\infty(K)\) to \(Z(h)\) on every compact \(K\subseteq\mathbb R^d\), the limit has an almost surely unique minimizer \(\hat h\), and approximate minimizers \(\hat h_n\) are tight. Then
+Suppose random processes \(Z_n(h)\) converge weakly in \(\ell^\infty(K)\) to \(Z(h)\) on every compact \(K\subseteq\mathbb R^d\), the limit has almost surely continuous paths and an almost surely unique minimizer \(\hat h\), and measurable approximate minimizers \(\hat h_n\) are tight with global objective error \(o_P(1)\). Then
 \[
 \hat h_n\rightsquigarrow\hat h.
 \]
 \end{theorem}
+
+\begin{proof}
+For a closed set \(F\), choose a compact ball \(K\) with both minimizers outside it with probability at most \(\delta\) each for all sufficiently large \(n\), using tightness. If \(F\cap K\) is empty the required upper bound follows immediately. Otherwise the functional \(z\mapsto\inf_{F\cap K}z-\inf_K z\) is twice Lipschitz in uniform norm. When \(\hat h_n\in F\cap K\) this gap is at most the global optimization error. By weak convergence and the closed-set bound, the limsup of \(P(\hat h_n\in F)\) is at most \(\delta+P(\inf_{F\cap K}Z-\inf_K Z\le\epsilon)\) for every \(\epsilon>0\). Decrease \(\epsilon\) to zero. Continuity gives attainment on both compact sets. On \(\hat h\in K\), uniqueness forces \(\hat h\in F\) when the gap vanishes. The upper bound becomes \(2\delta+P(\hat h\in F)\). Send \(\delta\) to zero and apply Portmanteau.
+\end{proof}
 
 The tightness condition prevents minimizers from escaping beyond every compact set. In smooth regular problems, \(Z(h)\) is a random quadratic form and \(\hat h\) is Gaussian. For cube-root or change-point problems, \(Z\) is nonquadratic and the same theorem produces nonnormal limits.
 
 ### Converging under changing laws
 
 Many inferential statements must remain valid under local alternatives \(P_{\theta+h/\sqrt n}^{(n)}\), not only under \(P_\theta^{(n)}\). Ordinary \(o_{P_\theta}(1)\) terms need not remain negligible automatically. Contiguity is the condition that transfers such negligibility, and Le Cam's third lemma shifts Gaussian limits under local alternatives. Both are developed with local asymptotic normality on page 25.
+
+### A worked application {#worked-application}
+
+The linear approximation fails at zero because the derivative vanishes. A normal interval based on the fitted derivative can therefore have poor coverage near zero.
+
+\begin{workedexample}\label{worked-application-case}
+For independent \(N(0,1)\) data, \(\sqrt n\bar X^2=Z^2/\sqrt n\) in law with \(Z\) standard normal. Multiplying by \(n\) instead gives \(\chi_1^2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Center at the true square under \(\mu_n=h/\sqrt n\). What is the limit at scale \(n\)?
+
+\begin{hint}
+Write \(\sqrt n\bar X=h+Z\).
+\end{hint}
+
+\begin{solution}
+The scaled difference equals \((h+Z)^2-h^2=2hZ+Z^2\) in law for every \(n\). The quadratic term survives even at nonzero fixed \(h\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 3 and 5 on the delta method and estimating equations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

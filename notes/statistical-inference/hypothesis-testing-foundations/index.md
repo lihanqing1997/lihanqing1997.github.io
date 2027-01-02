@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Calibrate randomization at a discrete testing threshold.
+{: .note-learning-goal}
+
 A test is a measurable decision rule between sets of probability laws. Its null calibration and alternative performance are different mathematical requirements. A reported \(p\)-value is valid only when an entire nested family of tests is calibrated, not merely because the observed number is small.
 
 ### Tests, size, and power
@@ -129,6 +132,10 @@ p(X)=\sup_{P\in\mathcal P_0}P\{T\ge T(X)\}
 is valid when the tail is computed with the appropriate discrete randomization or conservatively with \(\ge\).
 \end{proposition}
 
+\begin{proof}
+Fix any null \(P\). For \(U\) independent uniform the randomized upper tail \(P(T'>T\mid T)+U P(T'=T\mid T)\), using an independent copy \(T'\), is uniform by the randomized distribution transform. Indeed splitting the mass at any upper quantile fills exactly the interval of tail probabilities skipped by its jump. The inclusive tail dominates this variable and the supremum dominates the inclusive tail for \(P\). Thus the event that the supremum is at most \(\alpha\) has probability at most \(\alpha\). This assumes measurability of the reported value.
+\end{proof}
+
 A \(p\)-value is not \(P(H_0\mid X)\), is not the probability that the result arose “by chance,” and does not quantify effect size. It records how extreme the chosen statistic is under a specified null calibration.
 
 ### Local alternatives and detection
@@ -149,6 +156,34 @@ The shift \(\delta(h)\) exposes which directions are detectable at the parametri
 ### Tests as dual objects
 
 Because \(0\le\phi\le1\), tests lie in \(L^\infty\), while probability laws or signed differences of laws act on them by the pairing \(P\phi\). This functional-analytic viewpoint makes randomization convex and turns comparison of experiments into comparison of attainable risk sets; it is developed in <a href="{{ '/notes/statistical-decision-theory/tests-decision-functions-dual-pairings/' | relative_url }}">tests, decision functions, and dual pairings</a>.
+
+### A worked application {#worked-application}
+
+Exact size requires a random decision at the boundary here. A nonrandom upper-tail rule cannot attain every prescribed size.
+
+\begin{workedexample}\label{worked-application-case}
+For \(X\sim\mathrm{Bin}(3,1/2)\) under the null, rejecting at 3 uses size \(1/8\). To reach \(1/4\), reject with probability \((1/8)/(3/8)=1/3\) at 2.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute power at \(p=3/4\).
+
+\begin{hint}
+Weight each rejection probability by its alternative mass.
+\end{hint}
+
+\begin{solution}
+The two contributions are \(27/64\) and \((1/3)(27/64)\). The sum is \(36/64=9/16\). Rejecting only at 3 loses \(9/64\) power.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Casella and Berger (2002), *Statistical Inference*, 2nd ed., Chapter 8 on testing hypotheses.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

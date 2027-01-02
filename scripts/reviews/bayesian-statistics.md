@@ -1,6 +1,6 @@
 # Bayesian statistics · Standard II
 
-[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#bayesian-statistics) · Outlook — Identify or complete
+[Review index](../NOTES_REVIEW.md) · [Current close reading](../NOTES_AUDIT.md#bayesian-statistics) · Outlook — Present
 
 Each link opens the Markdown source at the argument or claim. Read the preceding assumptions. Unmarked entries still require review. A trace flag may reflect a shared proof or a reference elsewhere.
 
@@ -18,865 +18,930 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [bayesian-models-priors-posteriors](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L27](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L27)
-- [proof L35](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L35)
-- [theorem L43](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L43)
-- [proof L54](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L54)
-- [proposition L67](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L67)
-- [proof L71](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L71)
-- [theorem L91](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L91)
-- [proof L104](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L104)
-- [theorem L110](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L110)
-- [proof L123](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L123)
-- [proposition L137](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L137)
-- [proof L147](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L147) — shortcut (“omitted”)
-- [proposition L191](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L191)
-- [proof L202](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L202) — compact
+- [proposition L30](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L30)
+- [proof L38](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L38)
+- [theorem L46](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L46)
+- [proof L57](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L57)
+- [proposition L70](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L70)
+- [proof L74](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L74)
+- [theorem L94](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L94)
+- [proof L107](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L107)
+- [theorem L113](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L113)
+- [proof L126](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L126)
+- [proposition L140](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L140)
+- [proof L150](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L150) — shortcut (“omitted”)
+- [proposition L194](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L194)
+- [proof L205](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L205) — compact
+- [solution L227](../../notes/bayesian-statistics/bayesian-models-priors-posteriors/index.md#L227)
 
 ## [posterior-prediction-marginal-likelihood](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — assumption analysis, limitations, research connection
+Editorial checks — none triggered
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0.
+Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L28)
-- [proof L32](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L32)
-- [proposition L48](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L48)
-- [proof L56](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L56)
-- [proposition L64](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L64)
-- [proof L73](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L73) — compact
-- [theorem L87](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L87)
-- [proof L102](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L102)
-- [proposition L138](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L138)
-- [proof L147](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L147) — compact
-- [theorem L155](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L155)
-- [proof L172](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L172)
-- [corollary L184](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L184) — trace
-- [proposition L201](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L201)
-- [proof L209](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L209) — compact
+- [proposition L31](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L31)
+- [proof L35](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L35)
+- [proposition L51](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L51)
+- [proof L59](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L59)
+- [proposition L67](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L67)
+- [proof L76](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L76) — compact
+- [theorem L90](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L90)
+- [proof L105](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L105)
+- [proposition L141](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L141)
+- [proof L150](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L150) — compact
+- [theorem L158](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L158)
+- [proof L175](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L175)
+- [corollary L187](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L187)
+- [proof L201](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L201)
+- [proposition L207](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L207)
+- [proof L215](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L215) — compact
+- [solution L243](../../notes/bayesian-statistics/posterior-prediction-marginal-likelihood/index.md#L243) — compact
 
 ## [posterior-and-decision](../../notes/bayesian-statistics/posterior-and-decision/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0.
+Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L28](../../notes/bayesian-statistics/posterior-and-decision/index.md#L28)
-- [proof L32](../../notes/bayesian-statistics/posterior-and-decision/index.md#L32) — exchange (“Fubini”)
-- [proposition L45](../../notes/bayesian-statistics/posterior-and-decision/index.md#L45)
-- [proof L49](../../notes/bayesian-statistics/posterior-and-decision/index.md#L49)
-- [proposition L73](../../notes/bayesian-statistics/posterior-and-decision/index.md#L73)
-- [proof L77](../../notes/bayesian-statistics/posterior-and-decision/index.md#L77)
-- [theorem L83](../../notes/bayesian-statistics/posterior-and-decision/index.md#L83)
-- [proof L91](../../notes/bayesian-statistics/posterior-and-decision/index.md#L91)
-- [theorem L102](../../notes/bayesian-statistics/posterior-and-decision/index.md#L102)
-- [proof L111](../../notes/bayesian-statistics/posterior-and-decision/index.md#L111)
-- [proposition L144](../../notes/bayesian-statistics/posterior-and-decision/index.md#L144)
-- [proof L155](../../notes/bayesian-statistics/posterior-and-decision/index.md#L155) — compact
-- [theorem L179](../../notes/bayesian-statistics/posterior-and-decision/index.md#L179)
-- [proof L183](../../notes/bayesian-statistics/posterior-and-decision/index.md#L183) — exchange (“Fubini”)
-- [proposition L207](../../notes/bayesian-statistics/posterior-and-decision/index.md#L207)
-- [proof L215](../../notes/bayesian-statistics/posterior-and-decision/index.md#L215)
+- [theorem L31](../../notes/bayesian-statistics/posterior-and-decision/index.md#L31)
+- [proof L35](../../notes/bayesian-statistics/posterior-and-decision/index.md#L35) — exchange (“Fubini”)
+- [proposition L48](../../notes/bayesian-statistics/posterior-and-decision/index.md#L48)
+- [proof L52](../../notes/bayesian-statistics/posterior-and-decision/index.md#L52)
+- [proposition L76](../../notes/bayesian-statistics/posterior-and-decision/index.md#L76)
+- [proof L80](../../notes/bayesian-statistics/posterior-and-decision/index.md#L80)
+- [theorem L86](../../notes/bayesian-statistics/posterior-and-decision/index.md#L86)
+- [proof L94](../../notes/bayesian-statistics/posterior-and-decision/index.md#L94)
+- [theorem L105](../../notes/bayesian-statistics/posterior-and-decision/index.md#L105)
+- [proof L114](../../notes/bayesian-statistics/posterior-and-decision/index.md#L114)
+- [proposition L147](../../notes/bayesian-statistics/posterior-and-decision/index.md#L147)
+- [proof L158](../../notes/bayesian-statistics/posterior-and-decision/index.md#L158) — compact
+- [theorem L182](../../notes/bayesian-statistics/posterior-and-decision/index.md#L182)
+- [proof L186](../../notes/bayesian-statistics/posterior-and-decision/index.md#L186) — exchange (“Fubini”)
+- [proposition L210](../../notes/bayesian-statistics/posterior-and-decision/index.md#L210)
+- [proof L218](../../notes/bayesian-statistics/posterior-and-decision/index.md#L218)
+- [solution L246](../../notes/bayesian-statistics/posterior-and-decision/index.md#L246) — compact
 
 ## [conjugacy-hierarchical-models-and-computation](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — assumption analysis, limitations, research connection
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L32](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L32)
-- [proof L39](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L39)
-- [proposition L66](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L66)
-- [proof L77](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L77)
-- [theorem L95](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L95)
-- [proof L117](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L117)
-- [theorem L166](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L166)
-- [proof L194](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L194)
-- [proposition L208](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L208)
-- [proof L216](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L216)
+- [proposition L35](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L35)
+- [proof L42](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L42)
+- [proposition L69](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L69)
+- [proof L80](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L80)
+- [theorem L98](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L98)
+- [proof L120](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L120)
+- [theorem L169](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L169)
+- [proof L197](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L197)
+- [proposition L211](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L211)
+- [proof L219](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L219)
+- [solution L251](../../notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/index.md#L251) — compact
 
 ## [prior-construction-jeffreys-weak-information](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — assumption analysis, research connection
+Editorial checks — none triggered
 
-Main sections 8 · Labeled worked examples 0 · Exercises 0.
+Main sections 9 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L28)
-- [proof L32](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L32)
-- [proposition L68](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L68)
-- [proof L72](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L72)
-- [theorem L78](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L78)
-- [proof L87](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L87)
-- [theorem L110](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L110)
-- [proof L120](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L120)
-- [proposition L150](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L150)
-- [proof L160](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L160) — compact
-- [proposition L171](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L171)
-- [proof L188](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L188)
+- [proposition L31](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L31)
+- [proof L35](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L35)
+- [proposition L71](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L71)
+- [proof L75](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L75)
+- [theorem L81](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L81)
+- [proof L90](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L90)
+- [theorem L113](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L113)
+- [proof L123](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L123)
+- [proposition L153](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L153)
+- [proof L163](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L163) — compact
+- [proposition L174](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L174)
+- [proof L191](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L191)
+- [solution L220](../../notes/bayesian-statistics/prior-construction-jeffreys-weak-information/index.md#L220)
 
 ## [hierarchical-models-exchangeability](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — none triggered
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0.
+Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L30](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L30)
-- [proof L34](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L34)
-- [theorem L59](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L59)
-- [proof L63](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L63)
-- [theorem L77](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L77)
-- [proof L99](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L99)
-- [theorem L122](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L122)
-- [proof L133](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L133) — outline
-- [proposition L150](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L150)
-- [proof L166](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L166) — compact
-- [proposition L194](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L194)
-- [proof L210](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L210) — compact
+- [proposition L33](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L33)
+- [proof L37](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L37)
+- [theorem L62](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L62)
+- [proof L66](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L66)
+- [theorem L80](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L80)
+- [proof L102](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L102)
+- [theorem L125](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L125)
+- [proof L136](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L136)
+- [proposition L155](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L155)
+- [proof L171](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L171) — compact
+- [proposition L199](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L199)
+- [proof L215](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L215) — compact
+- [solution L237](../../notes/bayesian-statistics/hierarchical-models-exchangeability/index.md#L237) — compact
 
 ## [bayesian-regression-and-glms](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — assumption analysis, research connection
+Editorial checks — none triggered
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0.
+Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
-- [proof L28](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L28)
-- [proposition L41](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L41)
-- [proof L48](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L48) — compact
-- [proposition L72](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L72)
-- [proof L76](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L76)
-- [theorem L82](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L82)
-- [proof L103](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L103)
-- [corollary L116](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L116) — trace
-- [proposition L128](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L128)
-- [proof L139](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L139)
-- [proposition L170](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L170)
-- [proof L174](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L174)
-- [theorem L186](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L186)
-- [proof L201](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L201) — outline
-- [proposition L218](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L218)
-- [proof L222](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L222)
+- [proof L31](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L31)
+- [proposition L44](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L44)
+- [proof L51](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L51) — compact
+- [proposition L75](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L75)
+- [proof L79](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L79)
+- [theorem L85](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L85)
+- [proof L106](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L106)
+- [corollary L118](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L118)
+- [proof L128](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L128)
+- [proposition L134](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L134)
+- [proof L145](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L145)
+- [proposition L176](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L176)
+- [proof L180](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L180)
+- [theorem L192](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L192)
+- [proof L207](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L207)
+- [proposition L219](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L219)
+- [proof L223](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L223)
+- [solution L247](../../notes/bayesian-statistics/bayesian-regression-and-glms/index.md#L247)
 
 ## [robust-models-missing-data-data-collection](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L28)
-- [proof L32](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L32)
-- [proposition L47](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L47)
-- [proof L51](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L51)
-- [proposition L67](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L67)
-- [proof L71](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L71)
-- [theorem L77](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L77)
-- [proof L91](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L91)
-- [proposition L123](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L123)
-- [proof L132](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L132) — compact
-- [theorem L154](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L154)
-- [proof L167](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L167)
-- [proposition L181](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L181)
-- [proof L200](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L200) — compact
-- [proposition L206](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L206)
-- [proof L210](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L210)
+- [proposition L31](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L31)
+- [proof L35](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L35)
+- [proposition L50](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L50)
+- [proof L54](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L54)
+- [proposition L70](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L70)
+- [proof L74](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L74)
+- [theorem L80](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L80)
+- [proof L94](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L94)
+- [proposition L126](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L126)
+- [proof L135](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L135) — compact
+- [theorem L157](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L157)
+- [proof L170](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L170)
+- [proposition L184](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L184)
+- [proof L203](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L203) — compact
+- [proposition L209](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L209)
+- [proof L213](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L213)
+- [solution L256](../../notes/bayesian-statistics/robust-models-missing-data-data-collection/index.md#L256)
 
 ## [posterior-predictive-checks-model-criticism](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L39](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L39)
-- [proof L43](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L43)
-- [proposition L80](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L80)
-- [proof L84](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L84) — scope
-- [proposition L90](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L90)
-- [proof L98](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L98) — compact
-- [theorem L120](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L120)
-- [proof L137](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L137)
+- [proposition L42](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L42)
+- [proof L46](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L46)
+- [proposition L83](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L83)
+- [proof L87](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L87) — scope
+- [proposition L93](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L93)
+- [proof L101](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L101) — compact
+- [theorem L123](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L123)
+- [proof L140](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L140)
+- [solution L185](../../notes/bayesian-statistics/posterior-predictive-checks-model-criticism/index.md#L185)
 
 ## [model-comparison-cross-validation-bayes-factors](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [proof L32](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L32) — compact
-- [proposition L40](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L40)
-- [proof L47](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L47)
-- [proposition L71](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L71)
-- [proof L75](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L75)
-- [theorem L98](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L98)
-- [proof L109](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L109) — compact
-- [proof L145](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L145) — scope
-- [proposition L168](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L168)
-- [proof L172](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L172)
-- [theorem L218](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L218)
-- [proof L231](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L231)
+- [proof L35](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L35) — compact
+- [proposition L43](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L43)
+- [proof L50](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L50)
+- [proposition L74](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L74)
+- [proof L78](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L78)
+- [theorem L101](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L101)
+- [proof L112](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L112) — compact
+- [proof L148](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L148) — scope
+- [proposition L171](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L171)
+- [proof L175](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L175)
+- [theorem L221](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L221)
+- [proof L234](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L234)
+- [solution L256](../../notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/index.md#L256)
 
 ## [monte-carlo-integration-simulation-error](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0.
+Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L28](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L28)
-- [proof L32](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L32) — compact
-- [proposition L40](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L40)
-- [proof L47](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L47) — compact
-- [proposition L71](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L71)
-- [proof L79](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L79)
-- [theorem L85](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L85)
-- [proof L108](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L108) — compact
-- [corollary L112](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L112) — trace
-- [proposition L126](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L126)
-- [proof L142](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L142) — compact
-- [theorem L151](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L151)
-- [proof L172](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L172) — compact
-- [theorem L184](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L184)
-- [proof L204](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L204)
-- [proposition L241](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L241)
-- [proof L254](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L254)
+- [theorem L31](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L31)
+- [proof L35](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L35) — compact
+- [proposition L43](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L43)
+- [proof L50](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L50) — compact
+- [proposition L74](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L74)
+- [proof L82](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L82)
+- [theorem L88](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L88)
+- [proof L111](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L111) — compact
+- [corollary L115](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L115)
+- [proof L127](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L127)
+- [proposition L133](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L133)
+- [proof L149](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L149) — compact
+- [theorem L158](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L158)
+- [proof L179](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L179) — compact
+- [theorem L191](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L191)
+- [proof L211](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L211)
+- [proposition L248](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L248)
+- [proof L261](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L261)
+- [solution L284](../../notes/bayesian-statistics/monte-carlo-integration-simulation-error/index.md#L284) — compact
 
 ## [markov-chain-monte-carlo](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0.
+Main sections 13 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L28)
-- [proof L37](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L37) — compact
-- [proof L54](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L54)
-- [theorem L62](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L62)
-- [proof L70](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L70)
-- [proposition L97](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L97)
-- [proof L104](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L104)
-- [theorem L116](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L116)
-- [proof L127](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L127)
-- [theorem L139](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L139)
-- [proof L150](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L150) — outline
-- [theorem L158](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L158)
-- [proof L173](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L173) — outline
-- [proposition L199](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L199) — trace
+- [proposition L31](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L31)
+- [proof L40](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L40) — compact
+- [proof L57](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L57)
+- [theorem L65](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L65)
+- [proof L73](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L73)
+- [proposition L100](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L100)
+- [proof L107](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L107)
+- [theorem L119](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L119)
+- [proof L130](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L130)
+- [theorem L142](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L142)
+- [proof L153](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L153)
+- [theorem L163](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L163) — external
+- [proof L179](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L179) — scope, exchange (“dominated convergence”)
+- [proposition L200](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L200)
+- [proof L211](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L211)
+- [solution L275](../../notes/bayesian-statistics/markov-chain-monte-carlo/index.md#L275)
 
 ## [hamiltonian-monte-carlo-diagnostics](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L27](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L27)
-- [proof L31](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L31) — compact
-- [proposition L39](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L39)
-- [proof L43](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L43)
-- [theorem L92](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L92)
-- [proof L99](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L99)
-- [proposition L125](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L125)
-- [proof L129](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L129)
-- [theorem L135](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L135)
-- [proof L145](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L145)
+- [proposition L30](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L30)
+- [proof L34](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L34) — compact
+- [proposition L42](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L42)
+- [proof L46](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L46)
+- [theorem L95](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L95)
+- [proof L102](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L102)
+- [proposition L128](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L128)
+- [proof L132](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L132)
+- [theorem L138](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L138)
+- [proof L148](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L148)
+- [solution L226](../../notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/index.md#L226)
 
 ## [laplace-variational-posterior-approximations](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L20)
-- [proof L29](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L29)
-- [proposition L41](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L41)
-- [proof L45](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L45) — compact
-- [proposition L68](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L68)
-- [proof L75](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L75)
-- [theorem L81](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L81)
-- [proof L98](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L98) — scope
-- [theorem L128](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L128)
-- [proof L139](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L139) — exchange (“dominated convergence”)
-- [proposition L164](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L164)
-- [proof L181](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L181) — compact
+- [theorem L23](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L23)
+- [proof L32](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L32)
+- [proposition L44](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L44)
+- [proof L48](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L48) — compact
+- [proposition L71](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L71)
+- [proof L78](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L78)
+- [theorem L84](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L84)
+- [proof L101](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L101) — scope
+- [theorem L131](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L131)
+- [proof L142](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L142) — exchange (“dominated convergence”)
+- [proposition L167](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L167)
+- [proof L184](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L184) — compact
+- [solution L217](../../notes/bayesian-statistics/laplace-variational-posterior-approximations/index.md#L217) — compact
 
 ## [variational-bayes-kl-projections](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L27](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L27)
-- [proof L35](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L35)
-- [theorem L47](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L47)
-- [proof L54](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L54)
-- [proposition L74](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L74)
-- [proof L78](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L78)
-- [theorem L84](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L84)
-- [proof L104](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L104) — compact
-- [theorem L115](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L115)
-- [proof L127](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L127)
-- [proposition L141](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L141) — trace
-- [proof L166](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L166)
-- [theorem L195](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L195)
-- [proof L212](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L212) — exchange (“Differentiate under”)
-- [proposition L226](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L226)
-- [proof L241](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L241) — compact
+- [proposition L30](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L30)
+- [proof L38](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L38)
+- [theorem L50](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L50)
+- [proof L57](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L57)
+- [proposition L81](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L81)
+- [proof L85](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L85)
+- [theorem L91](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L91)
+- [proof L111](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L111) — compact
+- [theorem L122](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L122)
+- [proof L126](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L126)
+- [proposition L130](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L130)
+- [proof L134](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L134)
+- [proof L159](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L159)
+- [theorem L188](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L188)
+- [proof L205](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L205) — exchange (“Differentiate under”)
+- [proposition L219](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L219)
+- [proof L234](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L234) — compact
+- [solution L268](../../notes/bayesian-statistics/variational-bayes-kl-projections/index.md#L268)
 
 ## [posterior-consistency-parametric-models](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L36](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L36)
-- [proof L45](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L45)
-- [theorem L53](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L53)
-- [proof L57](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L57)
-- [theorem L95](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L95)
-- [proof L110](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L110) — exchange (“Fubini”)
-- [proposition L128](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L128)
-- [proof L137](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L137) — outline
-- [proposition L174](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L174)
-- [proof L182](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L182)
-- [proposition L194](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L194)
-- [proof L202](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L202) — compact
+- [proposition L39](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L39)
+- [proof L48](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L48)
+- [theorem L56](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L56)
+- [proof L60](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L60)
+- [theorem L98](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L98)
+- [proof L113](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L113) — exchange (“Fubini”)
+- [proposition L131](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L131)
+- [proof L140](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L140)
+- [proposition L172](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L172)
+- [proof L180](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L180)
+- [proposition L192](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L192)
+- [proof L200](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L200) — compact
+- [solution L222](../../notes/bayesian-statistics/posterior-consistency-parametric-models/index.md#L222)
 
 ## [local-asymptotic-normality-laplace-approximation](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L37](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L37)
-- [proof L44](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L44)
-- [proposition L52](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L52)
-- [proof L60](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L60)
-- [theorem L102](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L102)
-- [proof L123](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L123) — outline
-- [proposition L137](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L137)
-- [proof L158](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L158)
-- [proposition L175](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L175)
-- [proof L186](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L186)
-- [theorem L200](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L200)
-- [proof L209](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L209)
+- [theorem L40](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L40)
+- [proof L47](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L47)
+- [proposition L55](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L55)
+- [proof L63](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L63)
+- [theorem L105](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L105)
+- [proof L126](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L126)
+- [proposition L134](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L134)
+- [proof L155](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L155)
+- [proposition L172](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L172)
+- [proof L183](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L183)
+- [theorem L197](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L197)
+- [proof L206](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L206)
+- [solution L258](../../notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/index.md#L258) — compact
 
 ## [bernstein-von-mises-theorem](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — assumption analysis, research connection
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L37](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L37)
-- [proof L41](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L41) — exchange (“dominated convergence”)
-- [corollary L49](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L49)
-- [proof L53](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L53)
-- [theorem L67](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L67)
-- [proof L96](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L96) — outline
-- [proposition L110](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L110)
-- [proof L124](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L124)
-- [theorem L130](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L130)
-- [proof L148](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L148)
+- [theorem L40](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L40)
+- [proof L44](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L44) — exchange (“dominated convergence”)
+- [corollary L52](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L52)
+- [proof L56](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L56)
+- [theorem L70](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L70)
+- [proof L99](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L99)
+- [proposition L107](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L107)
+- [proof L121](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L121)
+- [theorem L127](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L127)
+- [proof L145](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L145)
+- [solution L233](../../notes/bayesian-statistics/bernstein-von-mises-theorem/index.md#L233)
 
 ## [credible-sets-frequentist-coverage](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0.
+Main sections 13 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L35](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L35)
-- [proof L39](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L39)
-- [proposition L47](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L47)
-- [proof L51](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L51) — compact
-- [theorem L65](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L65)
-- [proof L89](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L89)
-- [proposition L121](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L121)
-- [proof L125](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L125) — compact
-- [proposition L135](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L135)
-- [proof L153](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L153)
-- [proposition L174](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L174)
-- [proof L187](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L187)
+- [theorem L38](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L38)
+- [proof L42](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L42)
+- [proposition L50](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L50)
+- [proof L54](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L54) — compact
+- [theorem L68](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L68)
+- [proof L92](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L92)
+- [proposition L124](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L124)
+- [proof L128](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L128) — compact
+- [proposition L138](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L138)
+- [proof L156](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L156)
+- [proposition L177](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L177)
+- [proof L190](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L190)
+- [solution L243](../../notes/bayesian-statistics/credible-sets-frequentist-coverage/index.md#L243)
 
 ## [laplace-bvm-and-misspecification](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L29](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L29)
-- [proof L33](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L33) — exchange (“interchange”)
-- [theorem L57](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L57)
-- [proof L61](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L61)
-- [proposition L87](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L87)
-- [proof L94](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L94) — exchange (“interchanging”)
-- [theorem L112](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L112)
-- [proof L122](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L122)
-- [theorem L140](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L140)
-- [proof L154](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L154) — outline
-- [proposition L168](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L168)
-- [proof L172](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L172)
-- [proposition L193](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L193)
-- [proof L200](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L200) — compact
+- [proposition L32](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L32)
+- [proof L36](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L36) — exchange (“interchange”)
+- [theorem L60](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L60)
+- [proof L64](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L64)
+- [proposition L90](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L90)
+- [proof L97](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L97) — exchange (“interchanging”)
+- [theorem L115](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L115)
+- [proof L125](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L125)
+- [theorem L143](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L143)
+- [proof L155](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L155)
+- [proposition L161](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L161)
+- [proof L165](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L165)
+- [proposition L186](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L186)
+- [proof L193](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L193) — compact
+- [solution L252](../../notes/bayesian-statistics/laplace-bvm-and-misspecification/index.md#L252)
 
 ## [bayesian-testing-model-selection-asymptotics](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0.
+Main sections 13 · Labeled worked examples 1 · Exercises 1.
 
-- [proof L30](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L30) — compact
-- [proposition L38](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L38)
-- [proof L42](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L42) — compact
-- [proposition L50](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L50)
-- [proof L54](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L54)
-- [theorem L68](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L68)
-- [proof L82](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L82)
-- [theorem L97](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L97)
-- [proof L105](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L105)
-- [theorem L111](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L111)
-- [proof L119](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L119)
-- [proposition L149](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L149)
-- [proof L162](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L162) — compact
-- [theorem L173](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L173)
-- [proof L187](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L187) — scope
+- [proof L33](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L33) — compact
+- [proposition L41](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L41)
+- [proof L45](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L45) — compact
+- [proposition L53](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L53)
+- [proof L57](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L57)
+- [theorem L71](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L71)
+- [proof L85](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L85)
+- [theorem L100](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L100)
+- [proof L108](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L108)
+- [theorem L114](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L114)
+- [proof L122](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L122)
+- [proposition L152](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L152)
+- [proof L165](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L165) — compact
+- [theorem L176](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L176)
+- [proof L190](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L190) — scope
+- [solution L230](../../notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/index.md#L230)
 
 ## [function-space-priors-random-series](../../notes/bayesian-statistics/function-space-priors-random-series/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0.
+Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L28)
-- [proof L32](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L32) — compact
-- [proposition L40](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L40)
-- [proof L44](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L44)
-- [proposition L60](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L60)
-- [proof L64](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L64)
-- [proof L90](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L90) — compact
-- [proposition L115](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L115)
-- [proof L128](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L128)
-- [theorem L157](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L157)
-- [proof L181](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L181) — outline
-- [theorem L198](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L198)
+- [proposition L31](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L31)
+- [proof L35](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L35) — compact
+- [proposition L43](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L43)
+- [proof L47](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L47)
+- [proposition L63](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L63)
+- [proof L67](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L67)
+- [proof L93](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L93) — compact
+- [proposition L118](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L118)
+- [proof L131](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L131)
+- [theorem L160](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L160)
+- [proof L164](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L164)
+- [theorem L174](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L174)
+- [proof L190](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L190)
+- [proposition L206](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L206)
 - [proof L214](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L214)
-- [proposition L230](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L230)
-- [proof L238](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L238)
+- [solution L236](../../notes/bayesian-statistics/function-space-priors-random-series/index.md#L236) — compact
 
 ## [priors-on-probability-measures](../../notes/bayesian-statistics/priors-on-probability-measures/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — assumption analysis, limitations, research connection
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L35](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L35)
-- [proof L39](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L39)
-- [proposition L47](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L47)
-- [proof L57](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L57) — compact
-- [proposition L102](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L102)
-- [proof L110](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L110) — outline
-- [proposition L157](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L157)
-- [proof L167](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L167)
-- [proposition L181](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L181)
-- [proof L185](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L185) — outline
+- [proposition L38](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L38)
+- [proof L42](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L42)
+- [proposition L50](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L50)
+- [proof L60](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L60) — compact
+- [proposition L105](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L105)
+- [proof L113](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L113)
+- [proposition L160](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L160)
+- [proof L170](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L170)
+- [proposition L184](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L184)
+- [proof L188](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L188)
+- [solution L237](../../notes/bayesian-statistics/priors-on-probability-measures/index.md#L237) — compact
 
 ## [dirichlet-processes-polya-urns](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L27](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L27)
-- [proof L31](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L31) — compact
-- [theorem L39](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L39)
-- [proof L46](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L46)
-- [corollary L54](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L54)
-- [proof L62](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L62) — compact
-- [proposition L91](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L91)
-- [proof L107](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L107)
-- [theorem L118](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L118)
-- [proof L135](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L135)
-- [corollary L139](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L139) — trace
-- [theorem L151](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L151)
-- [proof L161](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L161) — compact
-- [proposition L181](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L181)
-- [proof L190](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L190)
-- [theorem L200](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L200)
-- [proof L220](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L220) — outline
+- [proposition L30](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L30)
+- [proof L34](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L34) — compact
+- [theorem L42](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L42)
+- [proof L49](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L49)
+- [corollary L57](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L57)
+- [proof L65](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L65) — compact
+- [proposition L94](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L94)
+- [proof L110](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L110)
+- [theorem L121](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L121)
+- [proof L138](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L138)
+- [corollary L142](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L142)
+- [proof L152](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L152)
+- [theorem L158](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L158)
+- [proof L168](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L168) — compact
+- [proposition L188](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L188)
+- [proof L197](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L197)
+- [theorem L207](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L207)
+- [proof L227](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L227)
+- [solution L280](../../notes/bayesian-statistics/dirichlet-processes-polya-urns/index.md#L280) — compact
 
 ## [polya-trees-histograms-tail-free-priors](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0.
+Main sections 13 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L28)
-- [proof L32](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L32) — compact
-- [proposition L40](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L40)
-- [proof L47](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L47)
-- [proposition L91](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L91)
-- [proof L95](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L95)
-- [proposition L101](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L101)
-- [proof L115](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L115)
-- [theorem L121](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L121)
-- [proof L136](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L136)
-- [theorem L147](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L147)
-- [proof L160](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L160) — outline
-- [proposition L190](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L190)
-- [proof L194](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L194)
+- [proposition L31](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L31)
+- [proof L35](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L35) — compact
+- [proposition L43](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L43)
+- [proof L50](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L50)
+- [proposition L94](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L94)
+- [proof L98](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L98)
+- [proposition L104](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L104)
+- [proof L118](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L118)
+- [theorem L124](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L124)
+- [proof L139](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L139)
+- [theorem L150](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L150)
+- [proof L163](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L163) — exchange (“monotone convergence”)
+- [proposition L197](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L197)
+- [proof L201](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L201)
+- [solution L225](../../notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/index.md#L225)
 
 ## [gaussian-process-priors-rkhs-geometry](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L24](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L24)
-- [proof L28](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L28)
-- [theorem L40](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L40)
-- [proof L44](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L44)
-- [theorem L89](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L89)
-- [proof L100](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L100) — outline
-- [proposition L130](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L130)
-- [proof L142](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L142)
-- [theorem L151](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L151) — trace
-- [theorem L168](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L168)
-- [proof L176](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L176) — outline
-- [theorem L194](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L194) — trace
-- [theorem L205](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L205)
-- [proof L230](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L230)
+- [proposition L27](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L27)
+- [proof L31](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L31)
+- [theorem L43](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L43)
+- [proof L47](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L47)
+- [theorem L92](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L92)
+- [proof L103](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L103) — exchange (“Tonelli”)
+- [proposition L128](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L128)
+- [proof L140](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L140)
+- [theorem L149](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L149) — external
+- [proof L163](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L163) — scope
+- [theorem L173](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L173)
+- [proof L181](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L181)
+- [theorem L201](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L201)
+- [proof L205](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L205) — exchange (“Tonelli”)
+- [theorem L211](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L211)
+- [proof L236](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L236)
+- [solution L272](../../notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/index.md#L272) — compact
 
 ## [mixture-priors-density-estimation](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — none triggered
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0.
+Main sections 13 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L27](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L27)
-- [proof L31](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L31) — compact
-- [proposition L51](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L51)
-- [proof L55](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L55)
-- [proposition L84](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L84)
-- [proof L92](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L92) — exchange (“dominated convergence”)
-- [theorem L99](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L99)
-- [proof L109](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L109) — exchange (“Dominated convergence”)
-- [proposition L121](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L121)
-- [proof L129](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L129)
-- [theorem L136](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L136)
-- [proof L151](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L151)
-- [proposition L184](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L184)
-- [proof L188](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L188)
+- [proposition L30](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L30)
+- [proof L34](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L34) — compact
+- [proposition L54](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L54)
+- [proof L58](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L58)
+- [proposition L87](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L87)
+- [proof L95](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L95) — exchange (“dominated convergence”)
+- [theorem L102](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L102)
+- [proof L112](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L112) — exchange (“Dominated convergence”)
+- [proposition L124](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L124)
+- [proof L132](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L132)
+- [theorem L139](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L139)
+- [proof L154](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L154)
+- [proposition L187](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L187)
+- [proof L191](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L191)
+- [solution L223](../../notes/bayesian-statistics/mixture-priors-density-estimation/index.md#L223) — compact
 
 ## [consistency-and-contraction](../../notes/bayesian-statistics/consistency-and-contraction/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0.
+Main sections 13 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L27](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L27)
-- [proof L31](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L31)
-- [theorem L39](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L39)
-- [proof L43](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L43)
-- [proposition L91](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L91)
-- [proof L105](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L105)
-- [lemma L115](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L115)
-- [proof L135](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L135) — outline
-- [theorem L141](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L141)
-- [proof L152](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L152)
-- [proposition L166](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L166)
-- [proof L179](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L179)
+- [theorem L30](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L30)
+- [proof L34](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L34)
+- [theorem L42](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L42)
+- [proof L46](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L46)
+- [proposition L94](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L94)
+- [proof L108](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L108)
+- [lemma L118](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L118)
+- [proof L138](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L138)
+- [theorem L144](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L144)
+- [proof L155](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L155)
+- [proposition L169](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L169)
+- [proof L182](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L182)
+- [solution L239](../../notes/bayesian-statistics/consistency-and-contraction/index.md#L239) — compact
 
 ## [testing-entropy-general-contraction-theorems](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L28)
-- [proof L32](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L32)
-- [proposition L44](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L44)
-- [proof L48](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L48)
-- [theorem L56](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L56)
-- [proof L60](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L60)
-- [proof L91](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L91)
-- [lemma L97](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L97)
-- [proof L113](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L113)
-- [theorem L124](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L124)
-- [proof L141](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L141)
-- [theorem L172](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L172) — trace
-- [proposition L186](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L186)
-- [proof L203](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L203)
+- [proposition L31](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L31)
+- [proof L35](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L35)
+- [proposition L47](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L47)
+- [proof L51](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L51)
+- [theorem L63](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L63)
+- [proof L67](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L67)
+- [proof L98](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L98)
+- [lemma L104](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L104)
+- [proof L120](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L120)
+- [theorem L131](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L131)
+- [proof L148](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L148) — exchange (“Tonelli”)
+- [theorem L168](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L168)
+- [proof L172](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L172) — exchange (“Tonelli”)
+- [proposition L180](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L180)
+- [proof L197](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L197)
+- [solution L225](../../notes/bayesian-statistics/testing-entropy-general-contraction-theorems/index.md#L225)
 
 ## [contraction-rates-density-regression-white-noise](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L27](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L27)
-- [proof L31](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L31)
-- [proposition L47](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L47)
-- [proof L51](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L51)
-- [theorem L79](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L79)
-- [proof L93](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L93) — scope
-- [proposition L109](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L109)
-- [proof L133](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L133)
-- [proposition L153](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L153)
-- [proof L161](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L161)
-- [theorem L175](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L175)
-- [proof L193](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L193)
-- [proposition L228](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L228)
-- [proof L245](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L245)
+- [proposition L30](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L30)
+- [proof L34](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L34)
+- [proposition L50](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L50)
+- [proof L54](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L54)
+- [theorem L82](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L82)
+- [proof L96](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L96) — scope
+- [proposition L112](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L112)
+- [proof L136](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L136)
+- [proposition L156](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L156)
+- [proof L164](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L164)
+- [theorem L178](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L178)
+- [proof L196](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L196)
+- [proposition L231](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L231)
+- [proof L248](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L248)
+- [solution L276](../../notes/bayesian-statistics/contraction-rates-density-regression-white-noise/index.md#L276)
 
 ## [adaptive-bayes-empirical-bayes-hierarchical-bayes](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L27](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L27)
-- [proof L31](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L31)
-- [proposition L55](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L55)
-- [proof L59](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L59)
-- [theorem L111](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L111)
-- [proof L127](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L127) — outline
-- [proposition L146](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L146)
-- [proof L155](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L155)
-- [theorem L213](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L213)
-- [proof L228](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L228) — outline
+- [proposition L30](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L30)
+- [proof L34](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L34)
+- [proposition L58](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L58)
+- [proof L62](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L62)
+- [theorem L114](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L114)
+- [proof L118](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L118) — exchange (“Tonelli”)
+- [proposition L137](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L137)
+- [proof L146](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L146)
+- [theorem L204](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L204)
+- [proof L208](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L208)
+- [solution L232](../../notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/index.md#L232) — compact
 
 ## [semiparametric-nonparametric-bvm](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 13 · Labeled worked examples 0 · Exercises 0.
+Main sections 14 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L37](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L37)
-- [proof L45](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L45)
-- [corollary L61](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L61)
-- [proof L65](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L65) — compact
-- [theorem L92](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L92)
-- [proof L127](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L127) — outline
-- [proposition L137](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L137)
-- [proof L155](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L155)
-- [proposition L204](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L204)
-- [proof L209](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L209)
+- [theorem L40](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L40)
+- [proof L48](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L48)
+- [corollary L64](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L64)
+- [proof L68](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L68) — compact
+- [theorem L95](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L95)
+- [proof L103](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L103)
+- [proposition L109](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L109)
+- [proof L127](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L127)
+- [proposition L176](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L176)
+- [proof L181](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L181)
+- [solution L243](../../notes/bayesian-statistics/semiparametric-nonparametric-bvm/index.md#L243) — compact
 
 ## [sparse-structured-variational-bayesian-procedures](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0.
+Main sections 13 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L27](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L27)
-- [proof L31](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L31)
-- [theorem L39](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L39)
-- [proof L47](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L47)
-- [proposition L71](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L71)
-- [proof L75](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L75)
-- [proposition L94](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L94)
-- [proof L109](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L109)
-- [theorem L116](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L116)
-- [proof L137](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L137) — outline
-- [theorem L145](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L145)
-- [proof L169](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L169) — outline
+- [proposition L30](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L30)
+- [proof L34](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L34)
+- [theorem L42](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L42)
+- [proof L50](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L50)
+- [proposition L74](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L74)
+- [proof L78](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L78)
+- [proposition L97](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L97)
+- [proof L112](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L112)
+- [theorem L119](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L119)
+- [proof L140](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L140) — exchange (“monotone convergence”)
+- [theorem L152](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L152)
+- [proof L174](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L174)
+- [solution L254](../../notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/index.md#L254) — compact
 
 ## [sparse-priors-and-shrinkage](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L26](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L26)
-- [proof L30](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L30)
-- [theorem L50](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L50)
-- [proof L54](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L54)
-- [proposition L77](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L77)
-- [proof L87](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L87) — compact
-- [proof L128](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L128)
-- [proposition L152](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L152)
-- [proof L162](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L162)
-- [proposition L178](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L178)
-- [proof L182](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L182) — outline
-- [theorem L196](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L196)
-- [proof L209](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L209) — outline
-- [proposition L216](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L216)
-- [proof L226](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L226)
+- [proposition L29](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L29)
+- [proof L33](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L33)
+- [theorem L53](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L53)
+- [proof L57](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L57)
+- [proposition L80](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L80)
+- [proof L90](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L90) — compact
+- [proof L131](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L131)
+- [proposition L155](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L155)
+- [proof L165](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L165)
+- [proposition L181](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L181)
+- [proof L185](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L185) — exchange (“Dominated convergence”)
+- [theorem L191](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L191)
+- [proof L195](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L195) — exchange (“Tonelli”)
+- [proposition L201](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L201)
+- [proof L211](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L211)
+- [solution L246](../../notes/bayesian-statistics/sparse-priors-and-shrinkage/index.md#L246) — compact
 
 ## [sparse-bvm-high-dimensional-posterior-normality](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 9 · Labeled worked examples 0 · Exercises 0.
+Main sections 10 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L25](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L25)
-- [proof L32](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L32)
-- [proposition L53](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L53)
-- [proof L57](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L57)
-- [theorem L63](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L63)
-- [proof L72](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L72)
-- [proposition L82](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L82)
-- [proof L108](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L108)
-- [theorem L121](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L121)
-- [proof L135](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L135) — shortcut (“omitted”)
-- [theorem L143](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L143)
-- [proof L152](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L152)
+- [theorem L28](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L28)
+- [proof L35](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L35)
+- [proposition L56](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L56)
+- [proof L60](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L60)
+- [theorem L66](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L66)
+- [proof L75](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L75)
+- [proposition L85](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L85)
+- [proof L111](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L111)
+- [theorem L124](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L124)
+- [proof L138](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L138) — shortcut (“omitted”)
+- [theorem L146](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L146)
+- [proof L155](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L155)
+- [solution L209](../../notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/index.md#L209)
 
 ## [sparse-bvm-literature-map](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L18](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L18) — trace
-- [proposition L32](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L32)
-- [proof L36](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L36)
-- [proposition L46](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L46) — trace
-- [proposition L69](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L69)
-- [proof L95](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L95) — scope
-- [proposition L125](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L125) — trace
-- [lemma L135](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L135) — trace
+- [proposition L35](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L35)
+- [proof L39](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L39)
+- [proposition L49](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L49)
+- [proof L53](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L53)
+- [proposition L76](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L76)
+- [proof L102](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L102) — scope
+- [remark L132](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L132) — prose
+- [lemma L142](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L142)
+- [proof L149](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L149)
+- [solution L194](../../notes/bayesian-statistics/sparse-bvm-literature-map/index.md#L194)
 
 ## [bayesian-glms-high-dimensional-likelihoods](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — none triggered
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0.
+Main sections 13 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L26](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L26)
-- [proof L34](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L34)
-- [proposition L54](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L54)
-- [proof L58](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L58)
-- [proposition L90](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L90)
-- [proof L106](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L106)
-- [proposition L120](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L120)
-- [proof L130](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L130) — compact
-- [proposition L140](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L140) — trace
-- [theorem L154](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L154)
-- [proof L171](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L171) — outline
-- [proposition L182](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L182)
-- [proof L192](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L192)
+- [proposition L29](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L29)
+- [proof L37](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L37)
+- [proposition L57](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L57)
+- [proof L61](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L61)
+- [proposition L93](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L93)
+- [proof L109](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L109)
+- [proposition L123](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L123)
+- [proof L133](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L133) — compact
+- [proposition L143](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L143)
+- [proof L155](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L155)
+- [theorem L161](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L161)
+- [proof L177](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L177) — exchange (“Tonelli”)
+- [proposition L183](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L183)
+- [proof L193](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L193)
+- [solution L245](../../notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/index.md#L245) — compact
 
 ## [advanced-variational-inference](../../notes/bayesian-statistics/advanced-variational-inference/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — assumption analysis, research connection
+Editorial checks — none triggered
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0.
+Main sections 13 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L29](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L29)
-- [proof L36](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L36)
-- [proposition L52](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L52)
-- [proof L60](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L60) — compact
-- [theorem L88](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L88)
-- [proof L105](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L105)
-- [proof L140](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L140)
-- [theorem L176](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L176)
-- [proof L194](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L194) — outline
-- [proposition L216](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L216)
-- [proof L227](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L227) — compact
-- [theorem L235](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L235) — trace
+- [proposition L32](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L32)
+- [proof L39](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L39)
+- [proposition L55](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L55)
+- [proof L63](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L63) — compact
+- [theorem L91](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L91)
+- [proof L108](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L108)
+- [proof L143](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L143)
+- [theorem L179](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L179)
+- [proof L197](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L197)
+- [proposition L219](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L219)
+- [proof L230](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L230) — compact
+- [theorem L238](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L238)
+- [proof L258](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L258)
+- [solution L290](../../notes/bayesian-statistics/advanced-variational-inference/index.md#L290)
 
 ## [importance-weighted-stein-flow-variational-inference](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — none triggered
 
-Main sections 12 · Labeled worked examples 0 · Exercises 0.
+Main sections 13 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L23](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L23)
-- [proof L27](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L27)
-- [proposition L43](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L43)
-- [proof L47](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L47) — exchange (“dominated convergence”)
-- [theorem L63](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L63)
-- [proof L81](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L81)
-- [theorem L110](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L110)
-- [proof L125](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L125)
-- [theorem L136](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L136)
-- [proof L153](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L153)
-- [theorem L171](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L171)
-- [proof L188](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L188)
-- [theorem L225](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L225) — trace
+- [proposition L26](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L26)
+- [proof L30](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L30)
+- [proposition L46](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L46)
+- [proof L50](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L50) — exchange (“dominated convergence”)
+- [theorem L66](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L66)
+- [proof L84](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L84)
+- [theorem L113](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L113)
+- [proof L128](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L128)
+- [theorem L139](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L139)
+- [proof L156](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L156)
+- [theorem L174](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L174)
+- [proof L191](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L191)
+- [theorem L228](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L228)
+- [proof L250](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L250)
+- [solution L278](../../notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/index.md#L278) — compact
 
 ## [entropic-variational-inference](../../notes/bayesian-statistics/entropic-variational-inference/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — research connection
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L26](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L26)
-- [proof L30](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L30)
-- [theorem L42](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L42)
-- [proof L49](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L49)
-- [theorem L61](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L61)
-- [proof L79](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L79)
-- [theorem L94](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L94)
-- [proof L115](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L115)
-- [theorem L150](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L150)
-- [proof L168](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L168)
-- [proof L199](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L199) — scope
-- [proposition L217](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L217)
-- [proof L232](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L232)
+- [proposition L29](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L29)
+- [proof L33](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L33)
+- [theorem L45](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L45)
+- [proof L52](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L52)
+- [theorem L64](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L64)
+- [proof L82](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L82)
+- [theorem L97](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L97)
+- [proof L118](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L118)
+- [theorem L153](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L153)
+- [proof L171](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L171)
+- [proof L202](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L202) — scope
+- [proposition L220](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L220)
+- [proof L235](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L235)
+- [solution L266](../../notes/bayesian-statistics/entropic-variational-inference/index.md#L266) — compact
 
 ## [bayesian-model-averaging](../../notes/bayesian-statistics/bayesian-model-averaging/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — none triggered
 
-Main sections 13 · Labeled worked examples 0 · Exercises 0.
+Main sections 14 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L29](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L29)
-- [proof L36](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L36) — compact
-- [proposition L48](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L48)
-- [proof L57](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L57) — compact
-- [theorem L69](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L69)
-- [proof L80](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L80)
-- [proposition L92](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L92)
-- [proof L112](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L112)
-- [proposition L128](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L128)
-- [proof L143](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L143)
-- [theorem L151](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L151)
-- [proof L159](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L159) — outline
-- [theorem L175](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L175) — trace
+- [proposition L32](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L32)
+- [proof L39](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L39) — compact
+- [proposition L51](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L51)
+- [proof L60](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L60) — compact
+- [theorem L72](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L72)
+- [proof L83](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L83)
+- [proposition L95](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L95)
+- [proof L115](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L115)
+- [proposition L131](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L131)
+- [proof L146](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L146)
+- [theorem L154](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L154)
+- [proof L162](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L162)
+- [theorem L178](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L178)
+- [proof L186](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L186)
+- [solution L227](../../notes/bayesian-statistics/bayesian-model-averaging/index.md#L227) — compact
 
 ## [dilution-priors-dpp-projection-predictive](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — limitations, research connection
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L22](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L22)
-- [proof L26](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L26)
-- [proposition L45](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L45)
-- [proof L49](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L49)
-- [theorem L82](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L82)
-- [proof L89](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L89)
-- [proposition L100](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L100) — trace
-- [theorem L142](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L142)
-- [proof L161](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L161)
-- [proposition L181](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L181)
-- [proof L189](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L189)
+- [proposition L25](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L25)
+- [proof L29](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L29)
+- [proposition L48](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L48)
+- [proof L52](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L52)
+- [theorem L85](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L85)
+- [proof L92](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L92)
+- [proposition L103](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L103)
+- [proof L117](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L117)
+- [theorem L149](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L149)
+- [proof L168](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L168)
+- [proposition L188](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L188)
+- [proof L196](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L196)
+- [solution L226](../../notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/index.md#L226) — compact
 
 ## [posterior-compression-density-ratio-diagnostics](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example, research cues absent — assumption analysis, research connection
+Editorial checks — none triggered
 
-Main sections 10 · Labeled worked examples 0 · Exercises 0.
+Main sections 11 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L22](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L22)
-- [proof L29](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L29) — compact
-- [proposition L45](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L45)
-- [proof L49](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L49)
-- [theorem L55](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L55)
-- [proof L86](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L86)
-- [proposition L115](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L115) — trace
-- [theorem L123](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L123)
-- [proof L138](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L138)
-- [theorem L146](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L146)
-- [proof L159](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L159) — compact
-- [proposition L177](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L177)
-- [proof L191](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L191) — compact
+- [proposition L25](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L25)
+- [proof L32](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L32) — compact
+- [proposition L48](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L48)
+- [proof L52](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L52)
+- [theorem L58](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L58)
+- [proof L89](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L89)
+- [proposition L118](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L118)
+- [proof L122](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L122)
+- [theorem L130](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L130)
+- [proof L145](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L145)
+- [theorem L153](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L153)
+- [proof L166](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L166) — compact
+- [proposition L184](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L184)
+- [proof L198](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L198) — compact
+- [solution L248](../../notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/index.md#L248)
 
 ## [literature-map-current-research](../../notes/bayesian-statistics/literature-map-current-research/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 11 · Labeled worked examples 0 · Exercises 0.
+Main sections 12 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L37](../../notes/bayesian-statistics/literature-map-current-research/index.md#L37) — trace
-- [proposition L70](../../notes/bayesian-statistics/literature-map-current-research/index.md#L70) — trace
-- [proposition L133](../../notes/bayesian-statistics/literature-map-current-research/index.md#L133) — trace
+- [solution L205](../../notes/bayesian-statistics/literature-map-current-research/index.md#L205)
+
+## [research-directions-and-reading](../../notes/bayesian-statistics/research-directions-and-reading/index.md) · research
+
+Editorial checks — none triggered
+
+Main sections 3 · Labeled worked examples 0 · Exercises 0.
+
+No indexed argument or formal claim. Inspect prose, calculations and examples directly.

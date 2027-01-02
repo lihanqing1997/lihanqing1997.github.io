@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Quantify how frailty changes a marginal hazard.
+{: .note-learning-goal}
+
 Frailty models introduce latent positive heterogeneity into an event intensity. They can represent shared cluster dependence or unmeasured subject susceptibility, but marginalizing the latent variable changes the hazard structure. Conditional and population-level interpretations must therefore be separated.
 
 ### Multiplicative frailty
@@ -209,6 +212,32 @@ Even after normalization, one event per independent subject provides little info
 \begin{remark}[Scientific distinction]\label{remark-scientific-distinction}
 A frailty variance is not automatically “unmeasured confounding.” Frailty is a model for latent outcome dependence. Confounding concerns common causes of treatment and outcome and requires an assignment model or causal assumptions. Adding a random effect can improve dependence modeling while leaving a causal bias untouched.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With exponential frailty of mean one and conditional rate \(z\lambda\), mixing gives \(S(t)=\int_0^\infty e^{-z(1+\lambda t)}\,\mathrm dz=1/(1+\lambda t)\). The marginal hazard decreases as \(\lambda/(1+\lambda t)\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the mean frailty among survivors.
+
+\begin{hint}
+Multiply the prior density by the conditional survival.
+\end{hint}
+
+\begin{solution}
+After normalization the density is \((1+\lambda t)e^{-(1+\lambda t)z}\) on the positive half-line. Its mean is \(1/(1+\lambda t)\). Multiplying by \(\lambda\) recovers the decreasing marginal hazard.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Vaupel, Manton and Stallard (1979), *The Impact of Heterogeneity in Individual Frailty on the Dynamics of Mortality*. Trace the change in frailty among survivors.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish information identities from formal differentiation.
+{: .note-learning-goal}
+
 Likelihood compares parameter values after the data have been observed. Its first derivative is the random local direction in which the data favor moving the parameter; its quadratic variation is Fisher information. These objects become reliable asymptotic coordinates only under explicit regularity conditions.
 
 ### Likelihood and score
@@ -200,6 +203,34 @@ The proposed residual is orthogonal to \(s_\lambda\) because
 \]
 Expanding its covariance gives the Schur complement.
 \end{proof}
+
+### A worked application {#worked-application}
+
+A score test built from interior derivatives alone fails here because the support moves. The largest observation carries boundary information.
+
+\begin{workedexample}\label{worked-application-case}
+For one \(U(0,\theta)\) observation the interior score is \(-1/\theta\), whose expectation is nonzero. Differentiating \(\int_0^\theta dx/\theta=1\) contributes a boundary term \(1/\theta\) that cancels it.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does the negative expected interior second derivative equal the score second moment?
+
+\begin{hint}
+Differentiate at fixed interior \(x\).
+\end{hint}
+
+\begin{solution}
+The second derivative is \(1/\theta^2\), so its negative is strictly negative. The score second moment is \(1/\theta^2\). Moving support invalidates the regular identity.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Casella and Berger (2002), *Statistical Inference*, 2nd ed., Chapters 6–7 on sampling models and information.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

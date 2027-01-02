@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Read conjugate updates in units of information.
+{: .note-learning-goal}
+
 Conjugacy is not merely a computational trick. It identifies families of priors that are stable under likelihood multiplication and therefore makes the update algebra explicit.
 
 ### Conjugate priors in exponential families
@@ -226,6 +229,34 @@ A composition of invariant kernels remains invariant.
 \end{proof}
 
 Conjugate full conditionals can make a hierarchical posterior computationally convenient even when its marginal posterior has no closed form. Invariance alone does not guarantee rapid mixing; dependence between blocks may still make Gibbs updates move slowly.
+
+### A worked application {#worked-application}
+
+Adding the nominal sample size to the precision requires conditionally independent unit-variance measurements. Ten exact copies of a single draw cannot supply ten independent units of information.
+
+\begin{workedexample}\label{worked-application-case}
+A \(N(0,4)\) prior and one \(N(\theta,1)\) observation at 5 give precision \(1/4+1\) and posterior mean \(5/(5/4)=4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How many independent unit-variance observations reduce posterior variance to at most 0.1?
+
+\begin{hint}
+Add precisions.
+\end{hint}
+
+\begin{solution}
+Solve \((1/4+n)^{-1}\le0.1\). This gives \(n\ge9.75\), so ten observations suffice. The realized values affect the mean only.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapters 2 and 5 on conjugacy and hierarchical models.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

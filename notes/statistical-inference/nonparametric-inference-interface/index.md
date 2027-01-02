@@ -11,6 +11,9 @@ note_chapter: 28
 ---
 {% capture lesson %}
 
+**Learning goal.** Choose a bandwidth by balancing leading risk terms.
+{: .note-learning-goal}
+
 Nonparametric inference estimates a distribution, regression function, density, or other infinite-dimensional object without a fixed finite-dimensional parametrization. Its central balance is between stochastic fluctuation and approximation bias. Smooth finite-dimensional functionals can still be root-\(n\) regular, while pointwise function estimation usually has slower rates.
 
 ### Empirical distribution and regular functionals
@@ -104,8 +107,12 @@ The leading pointwise mean squared error is
 \frac{h^4\mu_2(K)^2}{4}f''(x)^2
 +\frac{f(x)R(K)}{nh}.
 \]
-Balancing the terms gives \(h\asymp n^{-1/5}\) and MSE of order \(n^{-4/5}\).
+For positive leading coefficients, balancing the terms gives \(h\asymp n^{-1/5}\) and MSE of order \(n^{-4/5}\).
 \end{corollary}
+
+\begin{proof}
+Squared bias plus variance gives \(Ah^4+B/(nh)\) to leading order. For positive \(A,B\), differentiation gives \(4Ah^3-B/(nh^2)=0\) only at \(h=(B/(4An))^{1/5}\). The derivative changes from negative to positive and substitution gives the displayed order. If the leading bias coefficient is zero this optimization no longer determines the rate.
+\end{proof}
 
 The optimal bandwidth depends on unknown curvature. Cross-validation, plug-in rules, and Lepski-type selection estimate this tradeoff. Inference additionally requires controlling or removing smoothing bias; a bandwidth optimized for estimation MSE need not give valid confidence intervals.
 
@@ -147,14 +154,13 @@ R_n^\star(\mathcal F)
 \end{definition}
 
 \begin{theorem}[Canonical smoothness rate]\label{theorem-canonical-smoothness-rate}
-For estimating an \(s\)-smooth function on \([0,1]^d\) under squared \(L^2\) loss in standard Gaussian regression or white noise,
-\[
-R_n^\star\asymp n^{-2s/(2s+d)}.
-\]
+In Gaussian white noise on the unit cube, observe the coefficients of an orthonormal basis with independent \(N(0,1/n)\) errors. For a wavelet smoothness class with \(2^{jd}\) coefficients at level \(j\ge0\) bounded by \(C2^{-j(s+d/2)}\) in absolute value, \(s,C>0\), and finitely many bounded scaling coefficients, the minimax integrated squared risk satisfies \(R_n^\star\asymp n^{-2s/(2s+d)}\). Transfer to regression requires its own design argument.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-An estimator with resolution \(J\) per coordinate has approximately \(J^d\) coefficients, producing variance \(J^d/n\); smoothness gives squared approximation bias \(J^{-2s}\). Balancing yields \(J\asymp n^{1/(2s+d)}\) and the upper rate. For the lower bound, construct a packing of localized bumps at this resolution whose pairwise \(L^2\) separation has the target order while their Kullback-Leibler divergences remain bounded by a constant times the logarithm of the packing size. Fano's lemma then gives the matching rate.
+\begin{proof}
+Use resolution \(J\). Keeping all lower coefficients incurs total variance \(O(2^{Jd}/n)\). The squared bias is bounded by \(\sum_{j\ge J}C^2 2^{-2js}=O(2^{-2Js})\) by the coefficient bound. Choose \(2^J\asymp n^{1/(2s+d)}\).
+
+Conversely put independent fair signs on the \(2^{Jd}\) level-\(J\) coefficients with magnitude \(a=c2^{-J(s+d/2)}\), \(0<c\le C\). All other coefficients vanish. A wrong estimated sign costs at least \(a^2\) in that coordinate. Under this prior other observations are independent of each sign. Comparing the two normal densities gives optimal threshold zero and sign error \(\Phi(-a\sqrt n)\), bounded below by a positive constant. Sum the errors using Parseval. The worst risk dominates the average, at least a constant times \(2^{Jd}a^2\asymp 2^{-2Js}\).
 \end{proof}
 
 The dimension \(d\) in the denominator is the curse of dimensionality. Additivity, sparsity, manifold structure, or compositional assumptions improve rates by reducing the effective model size, not by defeating the unrestricted lower bound.
@@ -193,6 +199,32 @@ Estimators can often adapt to unknown smoothness up to logarithmic factors. Hone
 If data identify \(Kf\) for a compact operator \(K\), recovering \(f\) amplifies noise along singular vectors with small singular values. Spectral cutoff, Tikhonov regularization, and Bayesian priors trade inverse amplification against bias. Rates depend jointly on smoothness of \(f\) and decay of the singular values of \(K\); the direct nonparametric rate above no longer applies.
 
 Empirical-process tools for uniform stochastic control are developed in <a href="{{ '/notes/empirical-processes/' | relative_url }}">empirical processes</a>, while prediction-oriented complexity and regularization are developed in <a href="{{ '/notes/statistical-learning/' | relative_url }}">statistical learning</a>.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With leading error \(h^4+1/(nh)\), differentiation gives \(4h^5=1/n\). The minimum occurs at \((4n)^{-1/5}\) and has order \(n^{-4/5}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What changes for variance \(1/(nh^d)\) with fixed \(d>0\)?
+
+\begin{hint}
+Multiply the derivative by \(h^{d+1}\).
+\end{hint}
+
+\begin{solution}
+The derivative has the sign of \(4h^{d+4}-d/n\). Its unique zero gives \(h=(d/(4n))^{1/(d+4)}\) and risk order \(n^{-4/(d+4)}\). The exponent deteriorates with dimension.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 19–20 and 24 on empirical processes, differentiability and smoothing.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

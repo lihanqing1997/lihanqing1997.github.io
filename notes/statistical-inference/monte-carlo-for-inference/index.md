@@ -11,6 +11,9 @@ note_chapter: 22
 ---
 {% capture lesson %}
 
+**Learning goal.** Quantify simulation uncertainty in a reported tail area.
+{: .note-learning-goal}
+
 Monte Carlo computation introduces a second source of randomness beyond the data. Its error is controlled by the simulation size \(B\), dependence between draws, and variance of the chosen estimator. Numerical output should separate Monte Carlo uncertainty from sampling uncertainty in the statistical problem.
 
 ### Independent Monte Carlo averages
@@ -50,6 +53,10 @@ The plug-in standard error is
 \sqrt{\frac{\hat p(1-\hat p)}B}.
 \]
 \end{proposition}
+
+\begin{proof}
+Each independent replication contributes a Bernoulli variable of mean \(p\) and variance \(p(1-p)\). The sum counts successes in \(B\) independent trials and has variance \(Bp(1-p)\). Divide by \(B^2\) and take square roots. Substitution estimates the unknown \(p\), but observing no rejections does not prove that the true probability vanishes.
+\end{proof}
 
 \begin{example}\label{example-estimated-rejection-probabilities-and-coverage}
 To estimate a nominal size near \(0.05\) with Monte Carlo standard error at most \(0.001\), one needs approximately
@@ -172,6 +179,32 @@ A principled simulation can continue until a confidence interval for the Monte C
 ### Reproducibility and numerical design
 
 A simulation report should specify the data-generating law, estimand, procedure, number of independent replicates, random-number generator and seed policy, failure handling, and Monte Carlo standard errors. In parallel computation, independent streams or reproducible substreams are needed; reusing the same seed in every worker silently duplicates draws.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With 25 exceedances in 1,000 independent replicates the estimated tail area is 0.025. Its plug-in standard error is \(\sqrt{0.025(0.975)/1000}\approx0.00494\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+With zero exceedances, find a one-sided exact 95 percent upper bound.
+
+\begin{hint}
+Invert the probability of no hits.
+\end{hint}
+
+\begin{solution}
+Solve \((1-p)^{1000}=0.05\) to obtain \(1-0.05^{1/1000}\approx0.00299\). The zero plug-in error would hide this uncertainty.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapter 10 on independent simulation and Monte Carlo precision.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

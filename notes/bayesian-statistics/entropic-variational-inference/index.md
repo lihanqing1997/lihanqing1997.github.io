@@ -11,6 +11,9 @@ note_chapter: 40
 ---
 {% capture lesson %}
 
+**Learning goal.** Calculate the effect of temperature on posterior odds.
+{: .note-learning-goal}
+
 ### Entropic regularization
 
 Entropic VI is useful when the goal is not only tractability but also preserving dependence or spreading mass. The mathematical object is a tradeoff between fidelity to the target and entropy of the approximation.
@@ -243,6 +246,32 @@ Integrate from \(0\), where \(Z(0)=1\), to \(1\), where \(Z(1)=p(X)\).
 \end{proof}
 
 Annealing can bridge separated distributions, but a schedule with too few temperatures creates weight degeneracy or mode loss. Effective sample size across temperature steps is a computational diagnostic, not proof that all modes were found.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With equal base weights and losses 0 and 2, a Gibbs law proportional to \(e^{-L/T}\) gives odds \(e^{2/T}\) for the first state. At \(T=2\) the odds are \(e\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+For what temperature is its probability 0.8?
+
+\begin{hint}
+Translate the target into odds.
+\end{hint}
+
+\begin{solution}
+The target odds are four. Solving \(2/T=\log 4\) gives \(T=1/\log 2\). Cooling further increases preference for the lower loss.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Bissiri, Holmes and Walker (2016), *A general framework for updating belief distributions*, §2 on cumulative loss and divergence to a reference law.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

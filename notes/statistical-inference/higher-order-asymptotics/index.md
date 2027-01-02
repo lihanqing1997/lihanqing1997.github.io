@@ -11,6 +11,9 @@ note_chapter: 21
 ---
 {% capture lesson %}
 
+**Learning goal.** Check the order of a skewness correction.
+{: .note-learning-goal}
+
 First-order asymptotics identify a limit law while discarding the approximation error. Higher-order theory expands that error in powers of \(n^{-1/2}\), revealing skewness, bias, studentization effects, and corrections that can improve coverage. Such expansions require stronger moments, smoothness, and usually a nonlattice condition.
 
 ### Cumulant scaling
@@ -50,22 +53,12 @@ P(Z_n\le x)
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Expand the log characteristic function near zero:
+\begin{proof}
+Use the [smoothing proof in Probability Theory](/notes/probability-theory/berry-esseen-rates/#theorem-first-order-edgeworth-expansion). Here is the modification for the weaker moment in this statement. Set \(a=\min(1,\delta)\). For real \(u\) the error of the cubic Taylor polynomial for \(e^{iu}\) is at most \(C|u|^{3+a}\): use the fourth-order bound below one and bound each term separately above one. Taking expectations and expanding the log near one gives
 \[
-\log\mathbb Ee^{itX/\sqrt n}
-=-\frac{t^2}{2n}
-+\frac{\kappa_3(it)^3}{6n^{3/2}}
-+O(n^{-2}|t|^4).
+n\log\varphi_X(t/\sqrt n)=-t^2/2+\kappa_3(it)^3/(6\sqrt n)+O(|t|^{3+a}n^{-(1+a)/2}).
 \]
-Multiplication by \(n\) and exponentiation give
-\[
-\varphi_{Z_n}(t)
-=e^{-t^2/2}
-\left\{1+\frac{\kappa_3(it)^3}{6\sqrt n}\right\}
-+O(n^{-1})
-\]
-on an expanding central frequency range. Fourier inversion identifies the correction because derivatives of the Gaussian density produce Hermite polynomials. The Cramer condition controls the outer-frequency integral, and smoothing yields uniformity in \(x\).
+For \(|t|\le c\sqrt n\) choose \(c\) small so the error is bounded by \(t^2/4\). The cubic is imaginary. Using the quadratic bound for the error after its linear term, the transform discrepancy is bounded by \(Ce^{-t^2/4}(|t|^{3+a}n^{-(1+a)/2}+|t|^6/n)\). After division by \(|t|\) its integral is \(o(n^{-1/2})\). For the remaining frequencies up to \(n\), Cramér's condition and continuity bound the standardized-sum transform by \(\rho^n\), \(\rho<1\), since modulus one at a nonzero point would imply lattice support. The Gaussian correction tail is exponentially small too. The linked smoothing inequality costs \(O(1/n)\) because the corrected density is uniformly bounded. Integrating the density correction \((x^3-3x)\phi(x)\) gives \((1-x^2)\phi(x)\), fixing the sign.
 \end{proof}
 
 For lattice variables, an additional oscillating continuity-correction term appears. A smooth polynomial correction alone is therefore not uniformly valid for a Bernoulli sum.
@@ -181,6 +174,32 @@ The exponent is the Legendre transform governing large deviations, while the pre
 ### Limits of higher-order claims
 
 Near parameter boundaries, under weak identification, with growing dimension, or for nonsmooth estimators, the expansion parameter may not be \(n^{-1/2}\) and regular corrections can be misleading. Higher-order accuracy is meaningful only after the first-order local experiment and its uniformity class have been established.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A centered exponential variable of rate one has variance one and third central moment \(6-3\cdot2+3-1=2\). The normalized sum of \(n\) independent copies has skewness \(2/\sqrt n\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if half the terms have reversed signs and \(n\) is even?
+
+\begin{hint}
+Only pure cubes survive in the third moment.
+\end{hint}
+
+\begin{solution}
+Mixed products contain an independent centered factor and vanish. The \(n/2\) positive and \(n/2\) negative third moments cancel. The variance stays one after scaling. A zero third moment alone cannot imply normality.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hall (1992), *The Bootstrap and Edgeworth Expansion*, Chapter 2. Follow the standardized cumulants in the first correction term.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

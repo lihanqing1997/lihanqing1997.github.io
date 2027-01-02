@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute the direction of Gaussian mean-field bias.
+{: .note-learning-goal}
+
 Variational Bayes is best read as projection of the posterior onto a tractable family. The chosen KL direction determines the geometry and the typical bias of the approximation.
 
 ### Evidence lower bound
@@ -45,14 +48,18 @@ Use \(\pi(\theta\mid X)=p_\theta(X)\pi(\theta)/m(X)\). Then
 Mean-field VB turns the variational problem into a sequence of conditional expectation calculations.
 
 \begin{theorem}\label{theorem-mean-field-coordinate-updates}
-If \(q(\theta)=\prod_{j=1}^k q_j(\theta_j)\), then the coordinate optimizer satisfies
+If \(q(\theta)=\prod_{j=1}^k q_j(\theta_j)\), the other factors are fixed, and \(a(\theta_j)=E_{-j}\log\{p_\theta(X)\pi(\theta)\}\) has \(0<Z=\int e^a<\infty\), the coordinate optimizer among unrestricted densities with well-defined finite objective satisfies
 \[
 \log q_j^*(\theta_j)=\mathbb E_{-j}\log\{p_\theta(X)\pi(\theta)\}+\mathrm{constant}.
 \]
 \end{theorem}
 
 \begin{proof}
-Hold all other factors fixed and keep only terms depending on \(q_j\). The objective is a linear functional of \(q_j\) minus \(\int q_j\log q_j\), subject to normalization. The Euler equation gives the displayed exponential form.
+Assume \(q_j^*=e^a/Z\) is feasible. Dropping constants independent of \(q_j\), the objective is
+\[
+\int q_j(a-\log q_j)=\log Z-\int q_j\log(q_j/q_j^*).
+\]
+The last integral is nonnegative by Gibbs' inequality and vanishes exactly at equality of the densities almost everywhere. Thus \(q_j^*\) attains the maximum, and its logarithm has the asserted form.
 \end{proof}
 
 ### Reverse and forward KL
@@ -110,37 +117,23 @@ Rearrange. Nonnegativity of KL gives
 \(\mathcal L(q)\le\log p(x)\).
 \end{proof}
 
-### Mean-field coordinate updates
+### An exact gain formula for one coordinate {#mean-field-coordinate-updates-1}
 
 \begin{theorem}\label{theorem-mean-field-coordinate-updates-2}
-For a product family
-\[
-q(\theta)=\prod_{j=1}^mq_j(\theta_j),
-\]
-holding \(q_{-j}\) fixed, the ELBO-maximizing factor satisfies
-\[
-\log q_j^\star(\theta_j)
-=E_{q_{-j}}\log p(x,\theta)+C_j.
-\]
+Under the [coordinate update hypotheses](#theorem-mean-field-coordinate-updates), replacing factor \(q_j\) by its exact optimizer \(q_j^*\) increases the ELBO by \(\mathrm{KL}(q_j\|q_j^*)\).
 \end{theorem}
 
 \begin{proof}
-Terms depending on \(q_j\) are
-\[
-\int q_j(\theta_j)
-E_{q_{-j}}\log p(x,\theta)\,\mathrm{d}\theta_j
--\int q_j\log q_j.
-\]
-Adding a Lagrange multiplier for normalization and taking the functional derivative gives
-\[
-E_{q_{-j}}\log p-\log q_j-1+\lambda=0.
-\]
-Exponentiation and normalization yield the update.
+For both values of the factor, the other factors, their entropy and the normalizing constant \(Z\) remain fixed. Subtract the two values \(\log Z-\mathrm{KL}(q_j^*\|q_j^*)\) and \(\log Z-\mathrm{KL}(q_j\|q_j^*)\) from the preceding identity. The first divergence is zero, so the difference equals the stated gain.
 \end{proof}
 
 \begin{proposition}\label{proposition-mean-field-coordinate-updates}
-Exact coordinate updates never decrease the ELBO, and every limit point satisfying regularity is coordinatewise stationary. They need not reach the global optimum because the product-family ELBO is generally nonconcave jointly in all factors.
+Exact coordinate updates never decrease the ELBO, and each complete-cycle limit point under the continuity and uniqueness conditions below is a coordinatewise maximum. They need not reach the global optimum because the product-family ELBO is generally nonconcave jointly in all factors.
 \end{proposition}
+
+\begin{proof}
+The objective with other factors fixed equals a constant minus KL to the normalized coordinate update. Thus the gain is the old coordinate's KL to the new one, nonnegative. Suppose the cycle maps and finite objective are continuous at a limit of complete cycles and along its updates, the objective is bounded above, and each coordinate optimum is unique. Monotone objective values converge, so a full cycle at the limit has zero gain by continuity. Each nonnegative gain is then zero, fixing every coordinate in turn. A simultaneous change is outside this comparison.
+\end{proof}
 
 ### A Gaussian mean-field calculation
 
@@ -253,6 +246,34 @@ A practical variational result contains:
 3. *optimization error:* the algorithm has not reached the best member of \(\mathcal Q\).
 
 An ELBO trace diagnoses only the third. Enlarging \(\mathcal Q\) may reduce the second while worsening the optimization landscape. Theoretical guarantees should state which of these errors they control and in which metric.
+
+### A worked application {#worked-application}
+
+An independent approximation cannot represent posterior dependence. Even the direction of the divergence matters for how the marginal dispersion adjusts.
+
+\begin{workedexample}\label{worked-application-case}
+For unit marginal variances and correlation 0.8, diagonal entries of the precision are \(1/(1-0.8^2)\). Reverse KL optimizes each independent variance at its reciprocal, 0.36.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Derive this optimum and compare forward KL.
+
+\begin{hint}
+Keep only terms involving one variance \(v\).
+\end{hint}
+
+\begin{solution}
+Reverse KL contributes \((v/0.36-\log v)/2\), minimized at 0.36 by differentiation. Forward KL contributes \((\log v+1/v)/2\), whose derivative has the sign of \(v-1\). It matches the marginal variance.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Blei, Kucukelbir and McAuliffe (2017), *Variational Inference: A Review for Statisticians*, §2. Reconstruct the difference between log evidence and the objective.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

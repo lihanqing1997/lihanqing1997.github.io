@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Build a risk set using only past exposure information.
+{: .note-learning-goal}
+
 A time-dependent Cox model compares covariate values just before each event among subjects currently at risk. Its formulas look like the baseline-covariate formulas, but validity now depends critically on filtration, predictability, and how histories are encoded.
 
 ### Predictable covariate histories
@@ -185,6 +188,32 @@ At a landmark time \(s\), restrict to subjects with \(Y_i(s)=1\), summarize hist
 P(T_i>s+u\mid T_i>s,H_i(s)).
 \]
 Landmarking respects the information available at prediction time and can be repeated over \(s\). It estimates a sequence of conditional prediction laws, not automatically one globally coherent joint process. That tradeoff is often preferable to extrapolating an internal biomarker path that is not yet observed.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Treatment begins at time 3 and failure occurs at 5. With convention \((a,b]\), rows \((0,3]\) and \((3,5]\) have covariates 0 and 1. At another person's event at 2 this person contributes weight one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What distortion results if this individual is labeled treated from entry at hazard ratio 2?
+
+\begin{hint}
+Track the denominator at time 2.
+\end{hint}
+
+\begin{solution}
+The contribution doubles to two and the denominator increases by one. The treated group would receive guaranteed pre-treatment survival time because reaching treatment required staying alive. This creates immortal time bias.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Andersen and Gill (1982), *Cox’s Regression Model for Counting Processes: A Large Sample Study*, §§2–3. Follow the predictable risk process into the partial likelihood and its limits.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

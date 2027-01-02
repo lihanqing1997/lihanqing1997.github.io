@@ -11,6 +11,9 @@ note_chapter: 22
 ---
 {% capture lesson %}
 
+**Learning goal.** Balance truncation and estimation error.
+{: .note-learning-goal}
+
 Nonparametric Bayes places priors on functions or measures. Random series priors make this concrete by randomizing coefficients in a basis or frame.
 
 ### Random series priors
@@ -155,42 +158,15 @@ The prior adapts through the random effective dimension \(J\).
 \end{definition}
 
 \begin{theorem}[Gaussian sequence contraction]\label{theorem-gaussian-sequence-contraction}
-Observe
-\[
-Y_j=\theta_{0j}+n^{-1/2}\varepsilon_j,
-\qquad
-\varepsilon_j\stackrel{\mathrm{iid}}{\sim}N(0,1),
-\]
-and suppose \(\theta_0\in\mathcal H^\beta(R)\). If a random truncation prior assigns at least
-\[
-\exp\{-C J\log n\}
-\]
-mass to \(J\) near
-\[
-J_n\asymp(n/\log n)^{1/(2\beta+1)}
-\]
-and coefficient densities are positive near the truth, then a typical contraction rate is
-\[
-\varepsilon_n
-\asymp
-\left(\frac n{\log n}\right)^{-\beta/(2\beta+1)}
-\]
-in \(\ell^2\), up to prior-dependent logarithmic factors.
+Observe \(Y_j=\theta_{0j}+n^{-1/2}\varepsilon_j\) with independent standard Gaussian errors and \(\sum j^{2\beta}\theta_{0j}^2\le R^2\), \(\beta>0\). Set \(J_n\asymp(n/\log n)^{1/(2\beta+1)}\). Given truncation dimension \(K\), take independent standard Gaussian coefficients through \(K\) and zeros beyond. If the posterior puts asymptotically all mass on \(J_n/2\le K\le 2J_n\) in sampling probability, the posterior contracts in \(\ell^2\) at rate \(J_n^{-\beta}\). This includes deterministic \(K=J_n\). Prior mass near the desired dimension alone does not establish posterior localization.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Truncation bias is
+\begin{proof}
+Let \(J=J_n\). Under a fixed truncation with independent standard normal coefficients through \(J\) and zeros afterward the posterior is a product with means \(nY_j/(n+1)\) and variances \(1/(n+1)\) on the retained coordinates. Under the true sampling law its expected posterior squared error is at most
 \[
-\|\theta_0-\theta_{0,1:J}\|_2
-\lesssim J^{-\beta}.
+2J/n+\|\theta_0\|_2^2/(n+1)^2+R^2 J^{-2\beta}.
 \]
-A \(J\)-dimensional coefficient ball of radius \(\varepsilon\) has prior concentration cost of order
-\(J\log(1/\varepsilon)\), while likelihood testing allows cost
-\(n\varepsilon^2\). Balance
-\[
-J^{-2\beta}\asymp\frac{J\log n}{n},
-\]
-giving \(J_n\) and \(\varepsilon_n\). Sieve entropy and the tail of \(\pi_J\) verify the general contraction theorem.
+Indeed the retained error splits into posterior variance, sampling variance of the mean and squared shrinkage bias. Beyond \(J\), use \(j^{2\beta}\ge J^{2\beta}\). The first term is smaller than \(J^{-2\beta}\) by order \(1/\log n\). Thus the retained squared error divided by \(J^{-2\beta}\) vanishes in mean, and Markov controls the posterior probability of exceeding any radius \(M J^{-\beta}\) with \(M>R\). For a random dimension restricted in posterior probability to \([J/2,2J]\), the same calculation bounds the retained error by using all coordinates through \(2J\) and the tail from \(J/2\). Add the outside posterior mass and take \(M>2^\beta R\).
 \end{proof}
 
 ### Conjugate white-noise posterior
@@ -240,6 +216,32 @@ Approximate \(f_0\) by a finite expansion within \(\varepsilon/3\). Positive fin
 \end{proof}
 
 Full support is qualitative. Contraction rates depend on how much, not merely whether, prior mass enters a shrinking neighborhood.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For tail squared error \(J^{-2}\) and noise cost \(J/n\), equalizing them gives \(J=n^{1/3}\) and risk \(2n^{-2/3}\) at that choice.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Optimize the constant when \(J\) is treated as continuous.
+
+\begin{hint}
+Differentiate the sum.
+\end{hint}
+
+\begin{solution}
+The derivative is \(-2J^{-3}+1/n\), giving \(J=(2n)^{1/3}\) with positive second derivative. Integer rounding preserves the rate.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ghosal and van der Vaart (2017), *Fundamentals of Nonparametric Bayesian Inference*, discussion of random series priors. Track the coefficient tail.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

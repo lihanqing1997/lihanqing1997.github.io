@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Condition an interval likelihood on delayed entry.
+{: .note-learning-goal}
+
 Right censoring reveals that an event lies after one time. Interval censoring reveals only that it lies between two inspection times; truncation determines whether the subject is observed at all. These schemes lead to different likelihoods and, in current-status problems, different convergence rates.
 
 ### Interval-censored likelihood
@@ -124,21 +127,17 @@ The NPMLE is isotonic regression of \(\Delta_i\) on ordered inspection times.
 \end{definition}
 
 \begin{theorem}[local limit, schematic]\label{theorem-local-limit-schematic}
-If \(F_0\) and the inspection-time distribution have positive continuous densities \(f_0\) and \(g\) at an interior point \(t_0\), then
+For i.i.d. current-status observations with event time independent of inspection time, take the monotone likelihood estimator. At an interior point with \(0<F_0(t_0)<1\), assume positive continuous densities \(f_0,g\) of event and inspection time nearby. Then
 \[
-n^{1/3}\{\widehat F(t_0)-F_0(t_0)\}
-\Rightarrow
-c(t_0)\,\mathbb Z,
+n^{1/3}(\widehat F(t_0)-F_0(t_0))\Rightarrow
+\{4F_0(t_0)(1-F_0(t_0))f_0(t_0)/g(t_0)\}^{1/3}\mathbb Z,
 \]
-where \(\mathbb Z\) has the Chernoff distribution, the location of the minimum of two-sided Brownian motion plus a quadratic drift, and
-\[
-c(t_0)
-\]
-depends on \(F_0(t_0)\{1-F_0(t_0)\}\), \(f_0(t_0)\), and \(g(t_0)\).
+where \(\mathbb Z\) minimizes two-sided standard Brownian motion plus squared time.
 \end{theorem}
+{: data-result-status="external"}
 
-\begin{proof}[Proof outline.]
-The cumulative-sum diagram of ordered Bernoulli responses has stochastic fluctuations of order \(n^{-1/2}\) over a time window of width \(h\), while monotonicity creates deterministic curvature of order \(h^2\). Balancing the local noise \(n^{-1/2}h^{1/2}\) with \(h^2\) gives \(h\asymp n^{-1/3}\). After localization and rescaling, the greatest convex minorant converges to that of Brownian motion plus quadratic drift; its slope at zero has the Chernoff law.
+\begin{proof}[Current-status limit and transformation of scale.]
+The local limit uses Groeneboom and Wellner, *Information Bounds and Nonparametric Maximum Likelihood Estimation* (1992), Theorem 5.1. Monotonicity, independent inspection and positive local design density match the current-status setting. To interpret the scale, write \(p=F_0(t_0)\) and change to inspection quantiles. The success curve there has slope \(f_0(t_0)/g(t_0)\) by the chain rule. The local Bernoulli variance is \(p(1-p)\), giving the displayed scale from the theorem in design coordinates. Multiplying the local inspection density by eight while keeping the event distribution fixed divides the scale by two. These calculations use the limit theorem, whose convex-minorant convergence is a separate result.
 \end{proof}
 
 This non-Gaussian limit explains why ordinary Wald intervals fail. Likelihood-ratio inversion, subsampling, or properly calibrated bootstrap methods are used instead; the naive \(n\)-out-of-\(n\) bootstrap can be inconsistent for cube-root estimators.
@@ -195,6 +194,32 @@ Unlike ordinary delayed entry, observation depends on both earlier and later sur
 ### Inspection and truncation assumptions
 
 Independent inspection or truncation is not empirically guaranteed. Scheduled visits may depend on symptoms, and recruitment may depend on prognosis. The correct assumption is conditional independence after measured history. If inspection is informative, a joint observation-process model or inverse-intensity weighting is needed. As always, positivity is essential: no method recovers event-time behavior in regions that the observation mechanism never reveals.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For an exponential rate \(\lambda\), entry at 1 and failure known to lie in \((2,4]\) give probability \((e^{-2\lambda}-e^{-4\lambda})/e^{-\lambda}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if the inspection interval is \((0,4]\) and entry is still at 1?
+
+\begin{hint}
+Intersect the event with the selection event.
+\end{hint}
+
+\begin{solution}
+Entry implies \(T>1\). The numerator becomes \(e^{-\lambda}-e^{-4\lambda}\) and division by \(e^{-\lambda}\) gives \(1-e^{-3\lambda}\). Using the unadjusted lower endpoint would count impossible events.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Turnbull (1976), *The Empirical Distribution Function with Arbitrarily Grouped, Censored and Truncated Data*. Follow the likelihood contributions for intervals.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

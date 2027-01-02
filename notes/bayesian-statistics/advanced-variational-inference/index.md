@@ -11,6 +11,9 @@ note_chapter: 38
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate approximation, optimization and amortization errors.
+{: .note-learning-goal}
+
 ### Variational objective
 
 Variational inference is not a single algorithm. It is a family of projection problems whose statistical behavior depends on the variational family, the KL direction, and the optimization error.
@@ -188,11 +191,11 @@ Then
 \[
 \mathcal L_1\le\mathcal L_K\le\log p(x),
 \]
-and \(\mathcal L_K\uparrow\log p(x)\) under integrability as \(K\to\infty\).
+and \(\mathcal L_K\uparrow\log p(x)\) for positive integrable weights covering the target support, \(0<p(x)<\infty\), and uniformly integrable log sample means as \(K\to\infty\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Jensen gives the upper bound because the average weight is unbiased for \(p(x)\). The lower bound and monotonicity follow by representing the \(K\)-sample average as the conditional expectation of a larger randomly subsampled average and applying conditional Jensen. The strong law and uniform integrability give convergence.
+\begin{proof}
+With \(K+1\) draws, delete one index uniformly. The conditional average of the remaining means equals the full mean, so Jensen for the logarithm gives \(\mathcal L_{K+1}\ge\mathcal L_K\) after expectation. Applying Jensen directly and using \(Ew=p(x)\) gives the upper bound. The strong law and continuity give almost sure convergence of the log means to \(\log p(x)\). Uniform integrability allows expectations to converge. In particular, positive lower and finite upper bounds on weights suffice.
 \end{proof}
 
 A tighter evidence bound need not make the finite-\(K\) inference network gradient better; normalized weights can degenerate and reduce effective signal for \(\phi\).
@@ -242,7 +245,7 @@ converges to
 N(I^{-1}\Delta,I^{-1}),
 \]
 and the rescaled variational family converges to a closed family
-\(\mathcal Q_\infty\). Under epi-convergence and uniqueness,
+\(\mathcal Q_\infty\). For a fixed realization with epi-convergence of the extended KL objectives in the weak topology (infinite outside the family), relative compactness of minimizers and a unique finite limiting optimum,
 \[
 q_n^\star(h)
 \Longrightarrow
@@ -251,6 +254,10 @@ q_n^\star(h)
 N(I^{-1}\Delta,I^{-1})\}.
 \]
 \end{theorem}
+
+\begin{proof}
+For any convergent subsequence of optimizers the lower-bound part of epi-convergence puts the limiting objective at its limit point below or equal to the liminf of the optimal values. A recovery sequence for the unique limiting minimizer bounds their limsup by the limiting minimum, since every optimizer does at least as well as that sequence. The limit point is therefore the minimizer. Relative compactness ensures every subsequence has such a further subsequence, proving convergence.
+\end{proof}
 
 For diagonal Gaussian \(\mathcal Q_\infty\), the limit mean is efficient but covariance uses inverse diagonal precision, not the full inverse information. Variational normality is therefore not the same as exact BvM.
 
@@ -261,6 +268,34 @@ If the final action minimizes posterior expected loss, an approximation should c
 \rho_\Pi(a_Q)-\inf_a\rho_\Pi(a),
 \]
 not necessarily a global divergence between distributions. For Lipschitz losses, Wasserstein error can be more relevant; for bounded losses, total variation suffices; for tail-risk decisions, neither a small mean error nor ELBO gap may suffice. Approximation quality is target-dependent.
+
+### A worked application {#worked-application}
+
+A comparison of objective values requires a common target and the same normalization. Comparing different likelihoods can conflate changes in fit with changes in approximation error.
+
+\begin{workedexample}\label{worked-application-case}
+Suppose the log evidence is 0, the best family ELBO is \(-2\), the fitted local ELBO is \(-2.3\) and the amortized output achieves \(-3\). The family gap is 2 and the amortized output loses 1 beyond that optimum.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does the observed difference 0.7 measure the full amortization gap relative to the family optimum?
+
+\begin{hint}
+Compare both outputs with the optimum.
+\end{hint}
+
+\begin{solution}
+The difference omits the local optimization loss \(-2-(-2.3)=0.3\). Adding 0.3 to 0.7 recovers 1. Without a certified optimum the difference need not identify that gap.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Blei, Kucukelbir and McAuliffe (2017), *Variational Inference: A Review for Statisticians*, §§2–3 on the objective and its optimization.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

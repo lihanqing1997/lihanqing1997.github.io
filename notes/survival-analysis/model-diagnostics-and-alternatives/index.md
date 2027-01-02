@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Interpret the sign of a Schoenfeld residual.
+{: .note-learning-goal}
+
 A fitted Cox model makes several distinct claims: proportional relative hazards, a specified linear predictor, correctly formed risk sets, noninformative censoring, and adequate absolute-risk calibration. No single residual can test all of them. Diagnostics should be tied to the martingale or conditional-moment identity implied by the particular claim.
 
 ### Martingale and Cox-Snell residuals
@@ -140,21 +143,16 @@ where \(\bar h_n\) is the fitted risk-set weighted mean. Under the fitted model,
 Let
 \(\widehat\phi_i(t)\) be estimated subject-level influence processes for
 \(\mathbb U_n(t)\), including the effect of estimating \(\beta\) and
-\(\Lambda_0\). If the relevant class is Donsker or satisfies an appropriate martingale tightness condition, then conditionally on the data,
+\(\Lambda_0\). For continuous paths on a compact time interval assume conditional tightness in probability in the uniform topology, pointwise convergence in probability of \(n^{-1}\sum_i\widehat\phi_i(s)\widehat\phi_i(t)\) to the target covariance, and \(\max_i|\widehat\phi_i(t)|/\sqrt n=o_P(1)\) for each \(t\). For a continuous Gaussian limit, then conditionally on the data,
 \[
 \mathbb U_n^\xi(t)
 =\frac1{\sqrt n}\sum_i\xi_i\widehat\phi_i(t)
 \]
-converges to the same Gaussian limit as \(\mathbb U_n\), for independent multipliers with mean zero and variance one.
+converges to the same Gaussian limit as \(\mathbb U_n\), for i.i.d. multipliers independent of the data with mean zero and variance one. Step processes require a separate tightness argument in an appropriate path space.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Asymptotic linearization reduces the process to a sum of independent mean-zero influence functions. Conditional multiplier central limit theory gives the same covariance kernel because
-\[
-E_\xi\{\mathbb U_n^\xi(s)\mathbb U_n^\xi(t)\}
-=\frac1n\sum_i\widehat\phi_i(s)\widehat\phi_i(t).
-\]
-Stochastic equicontinuity transfers convergence from finite-dimensional distributions to the supremum norm. Parameter-estimation corrections are necessary to reproduce the projected covariance.
+\begin{proof}
+Fix a finite grid. For any vector of coefficients the conditional variance of the corresponding combination is the quadratic form in the estimated covariance matrix, which converges by assumption. Its largest coefficient on a multiplier is \(o_P(1)\) by the maximal condition. For threshold \(\epsilon\), the conditional Lindeberg sum is bounded by the variance times \(E[\xi^2 1_{\{|\xi|>\epsilon/b_n\}}]\), where \(b_n\) is that maximal absolute coefficient and the tail is zero for \(b_n=0\). Finite variance makes this vanish. On every subsequence take a further subsequence with these data-dependent bounds converging almost surely and apply the scalar triangular CLT, then Cramér–Wold. Thus conditional finite-dimensional convergence holds in probability. Conditional tightness on the continuous path space gives the process conclusion because evaluation on a countable dense grid determines a continuous function.
 \end{proof}
 
 Supremum statistics such as
@@ -253,6 +251,32 @@ A residual pattern can be caused by:
 - a wrong event type in the presence of competing risks.
 
 Diagnosis is therefore iterative: derive the moment restriction, inspect a process targeted to it, fit a scientifically plausible alternative, and reassess prediction and interpretation. Passing a battery of plots does not establish the censoring or causal assumptions, which are not fully testable from observed data.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With covariates \((0,1,1)\) at risk and equal weights, an unexposed failure gives residual \(-2/3\). A single negative residual can occur under a correct proportional hazards model.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the residual mean and variance under this fitted risk law.
+
+\begin{hint}
+List both possible failure covariates.
+\end{hint}
+
+\begin{solution}
+The two values are \(-2/3\) with probability \(1/3\) and \(1/3\) with probability \(2/3\). Their mean is zero and second moment \(4/27+2/27=2/9\). A systematic time trend would be more informative.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Grambsch and Therneau (1994), *Proportional hazards tests and diagnostics based on weighted residuals*. Compare residual trends with time-varying effects.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

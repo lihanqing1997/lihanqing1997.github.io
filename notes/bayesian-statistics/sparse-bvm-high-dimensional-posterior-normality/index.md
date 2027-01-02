@@ -11,6 +11,9 @@ note_chapter: 35
 ---
 {% capture lesson %}
 
+**Learning goal.** Transfer a Gaussian approximation across support selection.
+{: .note-learning-goal}
+
 ### What has to be approximated? {#oracle-posterior-normality}
 
 Sparse BvM theory tries to recover the fixed-dimensional BvM theorem after the posterior has learned a low-dimensional active set. The target is usually an oracle Gaussian law on the true or selected coordinates.
@@ -186,6 +189,32 @@ Claims increase in strength:
 
 A theorem at one level does not imply the next. In particular, minimax contraction at
 \(\sqrt{s\log p/n}\) permits uncertainty among many supports and does not justify oracle covariance.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With oracle weight 0.96 and conditional total variation error 0.03, the overall error is bounded by \(0.04+0.96(0.03)=0.0688\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can exact conditional normality compensate for a fixed 0.1 probability of excluding an active variable?
+
+\begin{hint}
+Consider a point mass at zero.
+\end{hint}
+
+\begin{solution}
+The coordinate is zero on exclusion. A nonsingular normal gives that point mass zero, so the total variation distance is at least 0.1 even with perfect conditional fits.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Castillo, Schmidt-Hieber and van der Vaart (2015), *Bayesian linear regression with sparse priors*, §2. Check the design and signal conditions for each target before adapting the Gaussian argument.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

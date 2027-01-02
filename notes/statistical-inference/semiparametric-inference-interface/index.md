@@ -11,6 +11,9 @@ note_chapter: 27
 ---
 {% capture lesson %}
 
+**Learning goal.** Check a product-rate requirement for a nuisance remainder.
+{: .note-learning-goal}
+
 Semiparametric models contain a finite-dimensional target and an infinite-dimensional nuisance law. Their first-order geometry lives in the Hilbert space \(L_0^2(P)\). Scores generate tangent directions, pathwise derivatives identify influence functions, and orthogonal projection produces the unique influence function with minimum variance.
 
 ### Regular parametric submodels
@@ -138,7 +141,7 @@ e(x)=P(A=1\mid X=x).
 \]
 
 \begin{theorem}[Efficient influence function for the ATE]\label{theorem-efficient-influence-function-for-the-ate}
-In the nonparametric observed-data model,
+In the nonparametric observed-data model with \(E Y^2<\infty\) and propensities bounded away from zero and one,
 \[
 \begin{aligned}
 \phi_{\mathrm{ATE}}(O)
@@ -151,14 +154,8 @@ In the nonparametric observed-data model,
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Factor the observed density into \(p(y\mid a,x)p(a\mid x)p(x)\), and decompose every score orthogonally into outcome, treatment, and covariate components. Differentiating \(m_a(x)\) along the outcome component produces
-\[
-\frac{1_{\{A=a\}}}{P(A=a\mid X)}
-\{Y-m_a(X)\}.
-\]
-Differentiating the marginal expectation over \(X\) produces
-\(m_1(X)-m_0(X)-\Psi(P)\). The treatment-score derivative is zero because the target does not depend on \(p(a\mid x)\). Summing the orthogonal components gives the displayed function, which lies in the full tangent space and is therefore canonical.
+\begin{proof}
+Use a bounded mean-zero score \(s\) and tilt the law by \(1+ts\) for small \(t\). The conditional mean is a quotient. Differentiating its numerator and denominator gives \(\dot m_a(x)=E[(Y-m_a(x))s\mid A=a,X=x]\). The marginal covariate derivative contributes \(E[(m_1-m_0-\Psi)s]\). To average \(\dot m_a\), multiply by \(1_{\{A=a\}}/P(A=a\mid X)\) and take expectation conditional on \(X\). The probability cancels, producing \(E[\dot m_a(X)]\). Subtract the control derivative from the treatment derivative and add the covariate term. The result is \(E[\phi_{\rm ATE}s]\). The residuals have zero conditional means, so this representative is centered. Uniform overlap and finite second moment make it square integrable. Bounded centered scores are dense by truncation and recentering in the full nonparametric tangent space. Hence the representative is unique there and efficient.
 \end{proof}
 
 ### One-step estimation and remainder structure
@@ -216,6 +213,34 @@ Orthogonality makes nuisance error enter at second order. Cross-fitting estimate
 If the pathwise derivative is not continuous in the \(L^2(P)\) tangent norm, no square-integrable influence function exists and regular root-\(n\) estimation is impossible. Point evaluation of an unrestricted density is the standard example: increasingly concentrated score perturbations can change \(f(x_0)\) without bounded \(L^2\) derivative. Smoothing or stronger model restrictions then determine a slower rate.
 
 Empirical-process conditions used to control estimated influence functions are developed in <a href="{{ '/notes/empirical-processes/' | relative_url }}">empirical processes</a>; the Hilbert-space projection foundations are in <a href="{{ '/notes/functional-analysis/' | relative_url }}">functional analysis</a>.
+
+### A worked application {#worked-application}
+
+Cross-fitting helps control the fluctuation of the fitted score. It cannot eliminate a nonvanishing mean remainder, even if that score is evaluated on independent data.
+
+\begin{workedexample}\label{worked-application-case}
+If the absolute remainder is bounded by a product of errors of orders \(n^{-1/3}\) and \(n^{-1/4}\), then multiplying by \(\sqrt n\) leaves order \(n^{-1/12}\), which vanishes.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Do two errors of order \(O_P(n^{-1/4})\) suffice?
+
+\begin{hint}
+Inspect the boundary case with deterministic errors.
+\end{hint}
+
+\begin{solution}
+Taking both exactly \(n^{-1/4}\) and the remainder equal to their product gives scaled error one. A little-oh improvement in either bound suffices if the other order holds.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 25 on nuisance tangent spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Test whether the prior can reach the truth.
+{: .note-learning-goal}
+
 Posterior consistency means that the posterior eventually concentrates near the data-generating parameter. In parametric models, the key ingredients are identifiability, prior mass near the truth, and likelihood separation away from it.
 
 ### Consistency neighborhoods
@@ -126,7 +129,7 @@ The test contribution \(\phi_n\) vanishes under truth. A positive-prior KL neigh
 ### Tests from likelihood separation
 
 \begin{proposition}\label{proposition-tests-from-likelihood-separation}
-In a dominated finite-dimensional model with compact \(\Theta\), if Hellinger distance satisfies
+For i.i.d. observations in a dominated model continuous in Hellinger distance on compact \(\Theta\), if Hellinger distance satisfies
 \[
 \inf_{\theta\in U^c}
 h(P_{\theta_0},P_\theta)>0,
@@ -134,13 +137,8 @@ h(P_{\theta_0},P_\theta)>0,
 then exponentially consistent tests of \(\theta_0\) against \(U^c\) exist.
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-For one fixed alternative, Neyman-Pearson tests have total error bounded by a power of the Hellinger affinity
-\[
-\rho(P_{\theta_0},P_\theta)^n
-=\{1-h^2(P_{\theta_0},P_\theta)\}^n.
-\]
-Continuity and compactness cover \(U^c\) by finitely many Hellinger balls whose centers remain separated from truth. The maximum of the finitely many tests retains exponential error bounds.
+\begin{proof}
+The image of the compact parameter set under a Hellinger-continuous model is compact in total variation, by Cauchy–Schwarz applied to the difference of square roots times their sum. Hellinger separation gives a positive total variation gap \(d\) since \((\sqrt p-\sqrt q)^2\le|p-q|\). For each alternative pick a set whose probability exceeds its null probability by more than \(d/2\), using its complement if needed. This gap remains above \(d/4\) within total variation \(d/4\) of the alternative. Total boundedness gives finitely many such balls centered in the alternative set. Reject if any corresponding empirical frequency exceeds its null mean by \(d/8\). Hoeffding bounds the null error by the number of balls times \(e^{-2n(d/8)^2}\), and the miss probability by the same exponential using the covering ball.
 \end{proof}
 
 ### Bernoulli consistency directly
@@ -204,6 +202,32 @@ The posterior is absolutely continuous with respect to the prior whenever it is 
 \end{proof}
 
 Data reweight prior support; they do not create support that the model excluded. In misspecified models, consistency is instead toward a Kullback-Leibler minimizing set, treated on page 20.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A prior restricted to Bernoulli probabilities below 0.4 assigns zero mass to a small neighborhood of 0.7. Multiplication by any finite likelihood keeps that mass zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does positive density at every point except exactly 0.7 preclude consistency there?
+
+\begin{hint}
+Compare points and neighborhoods.
+\end{hint}
+
+\begin{solution}
+No. Every open interval around 0.7 can still have positive prior mass. For Bernoulli probabilities near 0.7, KL is continuous, so sufficiently small intervals also give KL support. Tests remain a separate requirement.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 7 and 10. Compare the local likelihood expansion with the extra concentration step in posterior convergence.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

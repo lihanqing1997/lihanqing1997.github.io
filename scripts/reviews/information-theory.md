@@ -39,7 +39,7 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 ## [relative-entropy-log-sum-inequality](../../notes/information-theory/relative-entropy-log-sum-inequality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Gibbs inequality, quick links, review worked example
 
 Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
@@ -63,7 +63,7 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 ## [mutual-information-conditional-mutual-information](../../notes/information-theory/mutual-information-conditional-mutual-information/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Chain rules, quick links, review worked example
 
 Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
@@ -83,7 +83,7 @@ Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
 ## [data-processing-sufficiency](../../notes/information-theory/data-processing-sufficiency/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Data-processing inequality, quick links, review worked example
 
 Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
@@ -186,7 +186,7 @@ Main sections 14 · Labeled worked examples 0 · Exercises 0.
 
 ## [method-of-types](../../notes/information-theory/method-of-types/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Types and type classes, quick links, review worked example
 
 Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
@@ -205,7 +205,7 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 ## [sanov-theorem-information-projections](../../notes/information-theory/sanov-theorem-information-projections/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Information projection, quick links, review worked example
 
 Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
@@ -293,7 +293,7 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 ## [universal-source-coding-minimax-redundancy](../../notes/information-theory/universal-source-coding-minimax-redundancy/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Normalized maximum likelihood, quick links, review worked example
 
 Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
@@ -334,7 +334,7 @@ Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
 ## [channels-stochastic-kernels-capacity](../../notes/information-theory/channels-stochastic-kernels-capacity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Concavity in the input law, quick links, review worked example
 
 Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
@@ -393,7 +393,7 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 ## [strong-converses-error-exponents](../../notes/information-theory/strong-converses-error-exponents/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Strong converse, quick links, review worked example
 
 Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
@@ -410,7 +410,7 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 ## [continuous-alphabets-differential-entropy](../../notes/information-theory/continuous-alphabets-differential-entropy/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Differential entropy, review repeated heading: Change of variables, quick links, review worked example
 
 Main sections 14 · Labeled worked examples 0 · Exercises 0.
 
@@ -470,7 +470,7 @@ Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
 ## [rate-distortion-theorem](../../notes/information-theory/rate-distortion-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Converse by single-letterization, quick links, review worked example
 
 Main sections 12 · Labeled worked examples 0 · Exercises 0.
 
@@ -506,7 +506,7 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 ## [source-channel-separation](../../notes/information-theory/source-channel-separation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Lossless separation, quick links, review worked example
 
 Main sections 15 · Labeled worked examples 0 · Exercises 0.
 
@@ -520,7 +520,7 @@ Main sections 15 · Labeled worked examples 0 · Exercises 0.
 
 ## [entropy-power-inequality](../../notes/information-theory/entropy-power-inequality/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Entropy power, review repeated heading: Entropy power inequality, quick links, review worked example
 
 Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
@@ -558,7 +558,7 @@ Main sections 13 · Labeled worked examples 0 · Exercises 0.
 
 ## [information-hypothesis-testing](../../notes/information-theory/information-hypothesis-testing/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Chernoff-Stein lemma, review repeated heading: Chernoff information, quick links, review worked example
 
 Main sections 12 · Labeled worked examples 0 · Exercises 0.
 

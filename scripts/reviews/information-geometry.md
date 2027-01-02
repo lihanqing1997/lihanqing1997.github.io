@@ -194,7 +194,7 @@ Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
 ## [dual-connections](../../notes/information-geometry/dual-connections/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Metric duality, quick links, review worked example
 
 Main sections 8 · Labeled worked examples 0 · Exercises 0.
 
@@ -393,7 +393,7 @@ Main sections 7 · Labeled worked examples 0 · Exercises 0.
 
 ## [information-projections](../../notes/information-geometry/information-projections/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Alternating projections, quick links, review worked example
 
 Main sections 7 · Labeled worked examples 0 · Exercises 0.
 

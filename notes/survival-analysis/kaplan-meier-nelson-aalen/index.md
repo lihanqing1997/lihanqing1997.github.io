@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Handle censoring between two failures.
+{: .note-learning-goal}
+
 The Kaplan-Meier estimator reconstructs survival by multiplying empirical conditional survival probabilities. The Nelson-Aalen estimator instead adds empirical hazard increments. Their finite-sample forms are elementary; their rigorous large-sample theory is most transparent through the counting-process martingales introduced on the next page.
 
 ### Risk sets and observed failures
@@ -213,6 +216,32 @@ maps \((0,1)\) to \(\mathbb R\) and respects cumulative-hazard geometry. If
 {|\widehat S(t)\log\widehat S(t)|}.
 \]
 Transforming a normal interval for \(g(S(t))\) back gives a pointwise interval inside \([0,1]\). Simultaneous Hall-Wellner or equal-precision bands instead use the functional Gaussian limit and a supremum critical value; replacing a pointwise \(z\)-quantile by the same number does not produce simultaneous coverage.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Five people enter. One fails, one is then censored and another fails. The product limit is \((4/5)(2/3)=8/15\) and cumulative hazard estimate \(1/5+1/3=8/15\). Equality of these two numbers here is accidental.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Move the censoring after the second failure. Recompute both quantities.
+
+\begin{hint}
+Only the second risk set changes.
+\end{hint}
+
+\begin{solution}
+It now contains four people. Survival becomes \((4/5)(3/4)=3/5\) and the cumulative hazard is \(1/5+1/4=9/20\). The date of censoring matters even with the same event count.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Klein and Moeschberger (2003), *Survival Analysis: Techniques for Censored and Truncated Data*, 2nd ed., Chapters 2–4 on lifetime distributions, observation and estimation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

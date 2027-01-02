@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Read a Cox score as an observed minus expected contrast.
+{: .note-learning-goal}
+
 Partial likelihood isolates the relative-risk parameter by conditioning on which member of a risk set fails. The baseline hazard cancels because every individual in that instantaneous comparison shares the same unknown multiplier.
 
 ### Risk-set conditioning
@@ -213,6 +216,32 @@ LR&=2\{\ell_p(\widehat\beta)-\ell_p(\widetilde\beta)\},
 \end{aligned}
 \]
 where \(\widetilde\beta\) maximizes under \(H_0\). Under regularity and a fixed-dimensional null of codimension \(q\), all converge to \(\chi_q^2\). Their equivalence follows from the same local quadratic expansion used on the next page.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With binary covariates \((0,0,1)\) in the risk set and the exposed subject failing, the partial likelihood term is \(e^\beta/(2+e^\beta)\). At zero the score is \(1-1/3=2/3\) and information is \(2/9\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute both at \(\beta=\log 2\) and decide whether this event alone yields a finite maximizer.
+
+\begin{hint}
+Treat the risk weights as a Bernoulli distribution.
+\end{hint}
+
+\begin{solution}
+The exposed probability becomes \(2/(2+2)=1/2\), giving score \(1/2\) and information \(1/4\). The score \(2/(2+e^\beta)\) stays positive for finite \(\beta\), so the supremum is approached only at infinity.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Andersen and Gill (1982), *Cox’s Regression Model for Counting Processes: A Large Sample Study*, §§2–3. Follow the predictable risk process into the partial likelihood and its limits.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Budget draws for a rare posterior event.
+{: .note-learning-goal}
+
 Monte Carlo methods approximate posterior expectations by random averages. The target is mathematical integration; simulation error must therefore be quantified like any other approximation error.
 
 ### Posterior expectations as integrals
@@ -120,6 +123,10 @@ a Monte Carlo standard error is
 \]
 This measures numerical integration uncertainty conditional on the observed data; it is distinct from posterior standard deviation \(\sigma_g\).
 \end{corollary}
+
+\begin{proof}
+Independence makes the variance of the sum \(N\sigma_g^2\). Division by \(N^2\) gives the variance of the mean. Since \(s_g^2=N(\overline{g^2}-\bar g^2)/(N-1)\), the two laws of large numbers under finite second moment give \(s_g^2\to\sigma_g^2\) almost surely. Substitute and take the square root.
+\end{proof}
 
 ### Estimating tail probabilities and quantiles
 
@@ -257,6 +264,32 @@ Both numerator and denominator integrate the common quantity
 \end{proof}
 
 Bridge sampling can estimate marginal likelihoods when posterior and reference samples overlap well. Harmonic-mean estimators correspond to a poor bridge and often have infinite variance; they should not be used merely because they require no additional simulation.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For an event of mass \(p\) estimated by \(N\) independent indicators, relative standard error is \(\sqrt{(1-p)/(Np)}\). At \(p=0.01\) and \(N=10^4\) it is about 0.10.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How many draws give relative standard error at most 5% if \(p=0.001\)?
+
+\begin{hint}
+Square the relative error bound.
+\end{hint}
+
+\begin{solution}
+Require \(N\ge0.999/(0.001\cdot0.05^2)=399600\). This is a precision calculation under independence, not a guarantee for dependent simulation.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapter 10 on simulation error.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

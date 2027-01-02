@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify the baseline nuisance direction in a Cox risk set.
+{: .note-learning-goal}
+
 The Cox model contains a finite-dimensional target \(\beta\) and an infinite-dimensional nuisance \(\Lambda_0\), together with nuisance laws for covariates and censoring. Semiparametric efficiency asks which component of the ordinary score remains after every nuisance direction has been projected away.
 
 ### Observed-data model and tangent directions
@@ -247,6 +250,34 @@ In each case the correct procedure is to specify the observed-data law, derive a
 \end{remark}
 
 The general Hilbert-space construction, pathwise differentiability, and one-step estimation are developed in <a href="{{ '/notes/statistical-inference/semiparametric-inference-interface/' | relative_url }}">semiparametric inference</a>.
+
+### A worked application {#worked-application}
+
+Identification requires some covariate variation within risk sets that contribute information. Variation between disjoint risk sets alone cannot separate a covariate effect from the baseline.
+
+\begin{workedexample}\label{worked-application-case}
+Suppose risk probabilities are \((1/4,3/4)\) at covariates 0 and 2. The constant minimizing weighted squared distance is the weighted mean \(3/2\). Centering gives \((-3/2,1/2)\) with weighted mean zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the remaining information and repeat when both covariates equal 2.
+
+\begin{hint}
+Take the weighted squared norm after projection.
+\end{hint}
+
+\begin{solution}
+The norm squared is \((1/4)(9/4)+(3/4)(1/4)=3/4\). For identical values the constant fits exactly, leaving zero information. A common risk multiplier can be absorbed into the baseline.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 25 on efficient scores by projection. Work out the baseline direction before taking the projection.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

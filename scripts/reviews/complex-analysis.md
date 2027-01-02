@@ -115,7 +115,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [morera-theorem-and-locally-uniform-limits](../../notes/complex-analysis/morera-theorem-and-locally-uniform-limits/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Weierstrass convergence theorem, quick links, review worked example
 
 Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
@@ -133,7 +133,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [maximum-principle](../../notes/complex-analysis/maximum-principle/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Open mapping theorem, quick links, review worked example
 
 Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
@@ -149,7 +149,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [zeros-and-identity-theorem](../../notes/complex-analysis/zeros-and-identity-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Identity theorem, quick links, review worked example
 
 Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
@@ -194,7 +194,7 @@ Main sections 9 · Labeled worked examples 0 · Exercises 0.
 
 ## [residue-theorem](../../notes/complex-analysis/residue-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Residue at infinity, quick links, review worked example
 
 Main sections 9 · Labeled worked examples 0 · Exercises 0.
 
@@ -260,7 +260,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [schwarz-lemma-and-automorphisms-of-the-disk](../../notes/complex-analysis/schwarz-lemma-and-automorphisms-of-the-disk/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, review repeated heading: Automorphisms of the disc, quick links, review worked example
 
 Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
@@ -294,7 +294,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [riemann-mapping-theorem](../../notes/complex-analysis/riemann-mapping-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Extremal construction, review repeated heading: Uniqueness, review repeated heading: Consequences, quick links, review worked example
 
 Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
@@ -338,7 +338,7 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 ## [entire-functions-and-liouville-theorem](../../notes/complex-analysis/entire-functions-and-liouville-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Fundamental theorem of algebra, quick links, review worked example
 
 Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
@@ -352,7 +352,7 @@ Main sections 11 · Labeled worked examples 0 · Exercises 0.
 
 ## [infinite-products-and-weierstrass-theorem](../../notes/complex-analysis/infinite-products-and-weierstrass-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Canonical factors, quick links, review worked example
 
 Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
@@ -365,7 +365,7 @@ Main sections 10 · Labeled worked examples 0 · Exercises 0.
 
 ## [mittag-leffler-theorem-and-meromorphic-functions](../../notes/complex-analysis/mittag-leffler-theorem-and-meromorphic-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Partial fractions, quick links, review worked example
 
 Main sections 11 · Labeled worked examples 0 · Exercises 0.
 

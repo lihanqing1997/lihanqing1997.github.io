@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Recognize which parameters induce distinct laws.
+{: .note-learning-goal}
+
 Statistical inference begins with an experiment, not with a particular estimator. The experiment specifies which probability laws can govern the observation; an inferential procedure is then a measurable rule applied to that observation. Keeping these two levels separate makes assumptions, identifiability, and optimality mathematically visible.
 
 ### Experiments, parameters, and procedures
@@ -156,6 +159,32 @@ The parameter \(\theta^\star\) is a property of the chosen working model, not ne
 ### Parametric, semiparametric, and nonparametric models
 
 A parametric model has \(\Theta\subseteq\mathbb R^d\) with fixed finite \(d\). A semiparametric model writes the law as \(P_{\theta,\eta}\), where \(\theta\in\mathbb R^d\) is the target and \(\eta\) is infinite-dimensional. A nonparametric model places no fixed finite-dimensional representation on the unknown law or function. The distinction concerns the local size of the model, not the visual complexity of a formula. Bayesian posterior analysis is developed in <a href="{{ '/notes/bayesian-statistics/' | relative_url }}">Bayesian statistics</a>; frequentist risk comparisons are developed in <a href="{{ '/notes/statistical-decision-theory/' | relative_url }}">statistical decision theory</a>.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With \(X\sim N(\theta^2,1)\), the likelihood ratio for \(\theta=2\) against \(-2\) is identically one. Any test has power equal to its size for this pair.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can an estimator be consistent for the signed parameter at both points?
+
+\begin{hint}
+Look at two disjoint neighborhoods.
+\end{hint}
+
+\begin{solution}
+Consistency at 2 forces \(P_2(|T_n-2|<1)\to1\). The laws at the two points coincide, so this also holds under \(-2\). Consistency there requires the disjoint interval \((-3,-1)\) to have probability tending to one, a contradiction.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Casella and Berger (2002), *Statistical Inference*, 2nd ed., Chapters 6–7 on sampling models and information.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

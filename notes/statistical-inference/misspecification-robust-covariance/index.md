@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute the effect of heteroscedasticity on a slope.
+{: .note-learning-goal}
+
 A working model can be useful without being literally true. Misspecification theory identifies the population functional estimated by a likelihood or estimating equation and derives uncertainty for that functional under the actual law. A robust covariance estimator repairs variance calibration; it does not make a scientifically inappropriate target meaningful.
 
 ### Kullback-Leibler projection
@@ -195,6 +198,34 @@ r(\hat\theta),
 \hat V=\hat A^{-1}\hat B\hat A^{-\top},
 \]
 and converges to \(\chi_q^2\) under regularity. A naive model-based Wald test generally has the wrong null scale when \(A\ne B\).
+
+### A worked application {#worked-application}
+
+A robust standard error cannot remove bias from a misspecified conditional mean. The variance calculation below assumes that the mean is linear through zero.
+
+\begin{workedexample}\label{worked-application-case}
+For independent errors with variances 1 and 4 at \(x=(1,2)\), the through-origin least squares slope has variance \((1+16)/25=17/25\). Treating both variances as one would give \(1/5\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the variance with inverse-variance weights.
+
+\begin{hint}
+Use weights \(1,1/4\).
+\end{hint}
+
+\begin{solution}
+Weighted information is \(1+4/4=2\). The weighted slope is \((Y_1+Y_2/2)/2\), whose variance is \((1+4/4)/4=1/2\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- White (1982), *Maximum Likelihood Estimation of Misspecified Models*, Theorems 2.2 and 3.2. Compare the limiting target with the covariance formula.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

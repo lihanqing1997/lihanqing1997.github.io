@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Convert a proportional hazard into absolute risk.
+{: .note-learning-goal}
+
 The Cox model is semiparametric: regression effects are finite-dimensional, while the baseline hazard remains an unrestricted increasing-function parameter. Its usefulness comes from a cancellation inside risk sets, not from pretending the baseline hazard is absent.
 
 ### Conditional proportional hazards
@@ -180,6 +183,32 @@ Insert the piecewise constant intensity
 \end{proof}
 
 As the partition is refined to the distinct event times and the \(\alpha_k\)'s are profiled out, the resulting likelihood for \(\beta\) approaches Cox partial likelihood. This supplies one concrete route from an ordinary full likelihood to the semiparametric construction.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A baseline survival of 0.8 and hazard ratio two imply survival \(0.8^2=0.64\). The risk ratio is \(0.36/0.2=1.8\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How does the same hazard ratio act when baseline survival is 0.4?
+
+\begin{hint}
+Factor the difference of squares.
+\end{hint}
+
+\begin{solution}
+The risk ratio is \((1-S_0^2)/(1-S_0)=1+S_0=1.4\). A constant hazard ratio need not produce a constant risk ratio.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Andersen and Gill (1982), *Cox’s Regression Model for Counting Processes: A Large Sample Study*, §§2–3. Follow the predictable risk process into the partial likelihood and its limits.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

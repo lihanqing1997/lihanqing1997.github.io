@@ -11,6 +11,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish resampling variation from population tail uncertainty.
+{: .note-learning-goal}
+
 Resampling replaces an unknown sampling law by a data-dependent law and recomputes the statistic. The central mathematical question is conditional consistency: does the resampled distribution approximate the original distribution in probability? Repeating a procedure many times does not by itself answer that question.
 
 ### Nonparametric bootstrap law
@@ -68,11 +71,11 @@ Suppose
 \[
 \sqrt n(P_n-P)\rightsquigarrow\mathbb G_P
 \]
-in a normed function space and, conditionally in probability,
+in a separable Banach space with measurable random elements and, conditionally in probability,
 \[
 \sqrt n(P_n^\star-P_n)\rightsquigarrow_P\mathbb G_P.
 \]
-If \(T\) is Hadamard differentiable at \(P\), tangentially to the support of \(\mathbb G_P\), then
+If \(T\) is Hadamard differentiable at \(P\), with a continuous linear derivative defined on the ambient space, tangentially to a closed linear subspace carrying \(\mathbb G_P\), then
 \[
 \sqrt n\{T(P_n^\star)-T(P_n)\}
 \rightsquigarrow_P T_P'\mathbb G_P,
@@ -80,13 +83,8 @@ If \(T\) is Hadamard differentiable at \(P\), tangentially to the support of \(\
 the same limit as \(\sqrt n\{T(P_n)-T(P)\}\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The ordinary functional delta method expands
-\[
-\sqrt n\{T(P+n^{-1/2}h_n)-T(P)\}
-=T_P'h_n+o(1)
-\]
-uniformly along convergent tangential sequences. Apply this expansion conditionally to \(P_n^\star-P_n\), while using consistency \(P_n\to P\) to replace the derivative at \(P_n\) by that at \(P\). The conditional continuous-mapping theorem then transfers the bootstrap empirical-process limit through \(T_P'\).
+\begin{proof}
+Write \(H_n=\sqrt n(P_n-P)\), \(K_n=\sqrt n(P_n^\star-P_n)\). Conditional weak convergence implies unconditional tightness of \(K_n\) by averaging bounded Lipschitz tests. The pair is tight and every joint limit is supported on the product of the closed linear tangent spaces. Apply the ordinary functional delta argument to the map \((u,v)\mapsto T(u+v)-T(u)\) at \((P,0)\). Its derivative is \(T'_P(h+k)-T'_P(h)=T'_P k\). More explicitly, on any convergent subsequence represent the pair on one probability space with almost sure convergence. Hadamard differentiability along both paths gives a difference from \(T'_P K_n\) tending to zero there. Thus the remainder is unconditionally \(o_P(1)\). Its conditional probability of exceeding any tolerance has expectation tending to zero and hence vanishes in probability. Conditional continuous mapping for the bounded linear derivative and conditional Slutsky finish the proof.
 \end{proof}
 
 ### Bootstrap confidence intervals
@@ -150,6 +148,10 @@ and
 \]
 \end{proposition}
 
+\begin{proof}
+By definition \(J_i=n\hat\theta-(n-1)\hat\theta_{(-i)}\). Subtract the average to get \(J_i-\bar J=-(n-1)(\hat\theta_{(-i)}-\bar\theta_{(-\cdot)})\). Squaring and summing proves the identity. Also \(\hat\theta-\bar J=(n-1)(\bar\theta_{(-\cdot)}-\hat\theta)\), explaining the bias correction. Accuracy of that correction is a separate smoothness question.
+\end{proof}
+
 \begin{theorem}[Jackknife consistency for asymptotically linear estimators]\label{theorem-jackknife-consistency-for-asymptotically-linear-estimators}
 If
 \[
@@ -195,6 +197,32 @@ Thus the bootstrap distribution has an asymptotic atom at zero for
 \end{example}
 
 Other failures occur for some boundary parameters, cube-root estimators, post-model-selection laws, infinite-variance means, and degenerate U-statistics under an alternative centering. Remedies are problem-specific: \(m\)-out-of-\(n\) bootstrap, subsampling, multiplier or wild bootstrap, null-imposed resampling, block bootstrap, or analytic nonregular limits. The resampling scheme must reproduce the mechanism that generates the leading stochastic term.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For a sample with a unique largest value the ordinary bootstrap maximum repeats it with probability \(1-(1-1/n)^n\to1-e^{-1}\). For uniform data the scaled population gap has a continuous exponential limit. The bootstrap atom signals failure.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Show the population limit directly for \(U(0,1)\) data.
+
+\begin{hint}
+Compute the probability that every draw is below \(1-t/n\).
+\end{hint}
+
+\begin{solution}
+For fixed \(t\ge0\) and \(n>t\), \(P(n(1-M)>t)=(1-t/n)^n\to e^{-t}\). There is no limiting mass at zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapter 23 on bootstrap consistency.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

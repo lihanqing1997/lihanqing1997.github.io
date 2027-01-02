@@ -11,6 +11,9 @@ note_chapter: 25
 ---
 {% capture lesson %}
 
+**Learning goal.** Track shrinkage down a probability tree.
+{: .note-learning-goal}
+
 Pólya trees construct random probability measures through recursive random splits. They make the relation between partitions, histograms, and nonparametric priors explicit.
 
 ### Recursive beta splits
@@ -53,7 +56,7 @@ Conditional on reaching a node, the split likelihood is binomial in \(V_\epsilon
 The smoothness of a Pólya tree draw depends on how quickly split variances decrease down the tree.
 
 \begin{remark}\label{remark-absolute-continuity}
-If split parameters grow sufficiently fast with depth, random measures are often absolutely continuous with respect to the centering measure. If not, draws can be singular or too rough.
+With a symmetric \(\mathrm{Beta}(a_m,a_m)\) split \(V\), the density multiplier \(2V\) has variance \(1/(2a_m+1)\). Choosing \(a_m=m^2\) makes these variances summable. The [density theorem](#theorem-sufficient-condition) explains why this controls the whole product. Its sufficient condition alone gives no converse for \(a_m=m\).
 \end{remark}
 
 ### Histograms and tail-free priors
@@ -142,7 +145,7 @@ V_\epsilon^{N_{\epsilon0}}
 Beta-binomial conjugacy gives the update. The likelihood factors over branch decisions, preserving posterior independence.
 \end{proof}
 
-### Absolute continuity
+### A square-integrable density under summable split variances {#absolute-continuity-1}
 
 \begin{theorem}[sufficient condition]\label{theorem-sufficient-condition}
 For a balanced tree with
@@ -154,11 +157,15 @@ if
 \[
 \sum_{m=1}^\infty a_m^{-1}<\infty,
 \]
-then a Pólya-tree draw is absolutely continuous with respect to the centering measure under standard regular partitions.
+then a Pólya-tree draw is absolutely continuous with respect to the centering measure for independent splits on generating nested partitions that halve the centering mass at each step.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The log density martingale along a nested path is a sum of centered log branch ratios. Its variance at level \(m\) is of order \(a_m^{-1}\). Summability makes the martingale \(L^2\)-bounded and hence convergent. Uniform integrability preserves total integral one, producing a Radon-Nikodym density. If branch variances fail to decay, multiplicative fluctuations can persist across infinitely many scales and yield singular draws.
+\begin{proof}
+Assume the nested binary partitions generate the measurable sets, the centering law \(G\) halves every parent and splits are independent. Let \(f_m\) be the piecewise constant ratio of random cell mass to \(G\)-mass. For each location the next multiplier is \(2V\) or \(2(1-V)\) with mean one and second moment \(1+1/(2a_m+1)\) by the beta moments. Thus
+\[
+E\int f_m^2\,\mathrm{d}G=\prod_{j=1}^m(1+1/(2a_j+1))\le \exp\left(\sum_j1/(2a_j+1)\right).
+\]
+For each realization the sequence is a spatial martingale under \(G\), since averaging on siblings returns the parent ratio. Its squared norms increase by orthogonality. By monotone convergence their supremum is finite almost surely. The squared distance between two levels equals their squared norm difference, hence \(f_m\) converges in \(L^2(G)\) and in \(L^1(G)\) to a nonnegative density. Every partition cell retains its mass in the limit. Uniqueness on the generating algebra identifies the random law.
 \end{proof}
 
 A common choice \(a_m\asymp m^2\) satisfies the condition. Constant \(a_m\) generally produces rough, singular random measures despite a smooth centering distribution.
@@ -196,6 +203,34 @@ Target cell probabilities determine finitely many target branch ratios in \((0,1
 \end{proof}
 
 As with all support arguments, positive mass at each fixed resolution is only the first step. Contraction rates require controlling how branch precisions and stopping depth allocate mass near increasingly fine approximations of the truth.
+
+### A worked application {#worked-application}
+
+The product-of-means argument fails for coupled splits. Conditional independence given a common hyperparameter need not survive integration over it.
+
+\begin{workedexample}\label{worked-application-case}
+At a node with a beta \((2,2)\) split, observing three left and one right gives posterior mean \(5/8\). A child with two left among those three has posterior mean \(4/7\) under the same independent prior. The mean mass of the left-left cell is \(5/14\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Why can the two posterior means be multiplied here?
+
+\begin{hint}
+Factor the likelihood into node contributions.
+\end{hint}
+
+\begin{solution}
+The likelihood is proportional to \(v^3(1-v)w^2(1-w)\) in parent and child splits. Independent priors therefore give independent posterior splits. A common random precision generally breaks this after marginalization.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lavine (1992), *Some Aspects of Pólya Tree Distributions for Statistical Modelling*, construction by recursive partitions. Check how the branch parameters enter.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

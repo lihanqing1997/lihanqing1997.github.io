@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify estimable contrasts in a rank-deficient design.
+{: .note-learning-goal}
+
 The Gaussian linear model is the finite-dimensional projection prototype for regression. Generalized linear models retain a linear predictor while replacing Gaussian constant variance by an exponential-family mean-variance relation and a link function.
 
 ### Linear projection and least squares
@@ -129,13 +132,17 @@ Let
 \[
 \hat\sigma^2=\frac{\operatorname{RSS}}{n-p}.
 \]
-For \(c\in\mathbb R^p\),
+In the preceding Gaussian model with \(n>p\), for nonzero \(c\in\mathbb R^p\),
 \[
 \frac{c^\top\hat\beta-c^\top\beta}
 {\hat\sigma\{c^\top(X^\top X)^{-1}c\}^{1/2}}
 \sim t_{n-p}.
 \]
 \end{corollary}
+
+\begin{proof}
+Conditional on the full-rank design the contrast error divided by \(\sigma\sqrt{c^\top(X^\top X)^{-1}c}\) is standard normal. The preceding projection theorem gives an independent \(\operatorname{RSS}/\sigma^2\sim\chi^2_{n-p}\). Divide the normal by the square root of this chi-square divided by \(n-p\). This is the defining Student ratio and simplifies to the display.
+\end{proof}
 
 ### Generalized least squares
 
@@ -313,6 +320,32 @@ where \(n^{-1}I_n(\tilde\beta)\to_pI_0\). Solve and apply Slutsky.
 In logistic regression, complete separation gives a direction \(v\) along which fitted probabilities approach the observed labels and the likelihood supremum occurs at \(\|\beta\|=\infty\). Existence must therefore be checked before reporting a Hessian-based standard error. Penalized or bias-reduced estimators change the target and finite-sample procedure.
 
 For Poisson regression, conditional variance exceeding the mean produces overdispersion. A quasi-likelihood can retain the mean model while estimating a dispersion factor, or a negative-binomial model can specify an explicit variance function. If only the conditional mean is trusted, sandwich covariance provides inference for the estimating-equation target. High-dimensional GLMs additionally require sparsity, restricted curvature, score concentration, and debiasing; fixed-\(p\) likelihood theory does not survive simply by replacing \(p\) with \(p_n\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With two identical nonzero columns \(x\), fitted means depend on \(\beta_1+\beta_2\). Moving by \((t,-t)\) leaves the fit unchanged while changing the difference by \(2t\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Assume independent errors with variance \(\sigma^2\) and mean zero. Estimate the sum and derive its variance.
+
+\begin{hint}
+Regress on one column without an intercept.
+\end{hint}
+
+\begin{solution}
+Writing \(s=\beta_1+\beta_2\) gives \(x^\top Y/(x^\top x)=s+x^\top\epsilon/(x^\top x)\). Independence gives numerator error variance \(\sigma^2 x^\top x\), hence variance \(\sigma^2/(x^\top x)\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- McCullagh and Nelder (1989), *Generalized Linear Models*, 2nd ed., Chapter 2 on the common model and estimation equations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

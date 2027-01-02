@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Determine when shrinkage improves squared error.
+{: .note-learning-goal}
+
 A point estimator replaces an unknown functional of the data-generating law by a measurable function of the sample. No estimator is intrinsically “best”: its quality is indexed by a model, a target, a loss, and either a finite-sample or asymptotic comparison.
 
 ### Loss, risk, bias, and dispersion
@@ -202,6 +205,32 @@ for scalar estimators, the asymptotic relative efficiency of \(T\) to \(S\) is \
 \end{definition}
 
 Rates and limit variances describe local large-sample behavior. They do not replace finite-sample risk, robustness under contamination, or uniformity near boundaries and singular points.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(Y\sim N(\theta,1)\), halving \(Y\) gives bias \(-\theta/2\) and variance \(1/4\). Risk falls below one exactly when \(|\theta|<\sqrt3\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Which constant multiplier minimizes worst risk on \([-2,2]\)?
+
+\begin{hint}
+Maximize over \(\theta\) before minimizing over the multiplier.
+\end{hint}
+
+\begin{solution}
+Worst risk is \(a^2+4(1-a)^2=5(a-4/5)^2+4/5\). Thus \(a=4/5\) wins among linear multipliers. This calculation cannot establish optimality among all estimators.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Casella and Berger (2002), *Statistical Inference*, 2nd ed., Chapter 7 on point estimation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

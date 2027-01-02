@@ -11,6 +11,9 @@ note_chapter: 28
 ---
 {% capture lesson %}
 
+**Learning goal.** Check whether a prior mass bound pays for the denominator.
+{: .note-learning-goal}
+
 Consistency asks whether posterior mass reaches every fixed neighborhood of the truth. Contraction asks how fast the posterior neighborhood can shrink.
 
 ### KL support and tests
@@ -132,8 +135,8 @@ P_0\{D_n<e^{-cn\varepsilon_n^2}\}\to0
 when \(n\varepsilon_n^2\to\infty\).
 \end{lemma}
 
-\begin{proof}[Proof outline.]
-Restrict the integral to the KL neighborhood and normalize the prior there. Jensen's inequality lower-bounds its log by the prior average log likelihood ratio. Its \(P_0\)-mean is at least \(-n\varepsilon_n^2\), and the variance condition controls deviations at scale \(n\varepsilon_n^2\). Multiply by the neighborhood's prior mass.
+\begin{proof}
+Normalize the prior on the stated KL set and average the log likelihood ratios there. The average \(Z\) has mean at least \(-r\), \(r=n\varepsilon_n^2\), and variance at most \(r\) by Jensen applied to the centered terms and independence within each likelihood. Thus \(P_0(Z<-(c-C)r)\le 1/[(c-C-1)^2 r]\to0\). On the complementary event Jensen for the exponential gives \(D_n\ge e^{-Cr}e^Z\ge e^{-cr}\).
 \end{proof}
 
 ### Testing separated alternatives
@@ -216,6 +219,32 @@ For a concrete prior and experiment, a rate proof should identify:
 3. *testing:* exponentially consistent tests in the metric of interest or a metric that controls it.
 
 The next page states the general theorem assembling these ingredients.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(r=n\varepsilon_n^2\) a KL neighborhood of mass \(e^{-2r}\) and restricted average log likelihood ratio at least \(-1.5r\) give denominator at least \(e^{-3.5r}\) by Jensen.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What numerator exponent suffices on this event?
+
+\begin{hint}
+Divide the two bounds.
+\end{hint}
+
+\begin{solution}
+A numerator at most \(e^{-ar}\) gives ratio at most \(e^{-(a-3.5)r}\). For \(r\to\infty\) this proves vanishing when \(a>3.5\). Equality gives no decay.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ghosal, Ghosh and van der Vaart (2000), *Convergence rates of posterior distributions*, Theorem 2.1. Compare the entropy, prior concentration and sieve-tail budgets.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

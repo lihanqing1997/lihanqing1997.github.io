@@ -11,6 +11,9 @@ note_chapter: 43
 ---
 {% capture lesson %}
 
+**Learning goal.** Detect posterior distortion from a small average log error.
+{: .note-learning-goal}
+
 ### Compressed posterior summaries
 
 Posterior compression replaces a complicated posterior object by a smaller representation whose fidelity can be checked. In redundant-predictor problems, regions or groups may be more stable than exact supports.
@@ -116,6 +119,10 @@ in a reference Hilbert space \(L^2(\nu)\). A coreset chooses nonnegative sparse 
 If the residual log-likelihood function has \(L^2(\nu)\)-norm \(\delta\), then its mean-squared error under \(\nu\) is \(\delta^2\), but no uniform posterior bound follows without relating \(\nu\) to posterior mass and controlling residual tails.
 \end{proposition}
 
+\begin{proof}
+The first equality is the definition of the squared norm. For the second take a reference posterior equal to \(\nu\) and events \(A_m\) with mass \(e^{-m}\). Add log likelihood error \(2m1_{A_m}\). Its squared norm \(4m^2e^{-m}\) vanishes but the tilted event probability is \(e^m/(1-e^{-m}+e^m)\to1\). Thus total variation tends to one even in this favorable choice of reference measure.
+\end{proof}
+
 Greedy Hilbert-coreset methods select contributions aligned with the current residual; sparse nonnegative least squares then refines weights. The reference distribution should cover posterior-relevant regions. A poor pilot can certify approximation in the wrong geometry.
 
 ### Local asymptotic preservation
@@ -219,6 +226,34 @@ A guarantee should name the retained metric: local likelihood ratio, KL, Wassers
 3. *Decision level:* compare predictions, credible limits, and posterior expected losses for the actual task.
 
 Agreement at one level need not imply agreement at another. Local score matching can preserve BvM while missing remote modes; predictive agreement can coexist with different parameter posteriors under nonidentifiability.
+
+### A worked application {#worked-application}
+
+A probability comparison requires normalized weights on a common model space. Comparing unnormalized scores can confound a harmless constant with a change in model odds.
+
+\begin{workedexample}\label{worked-application-case}
+For two equally likely models, adding log error \(\log 3\) to one multiplies its odds by three. Its new mass is \(3/4\), giving total variation \(1/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if the same log error is added to both models?
+
+\begin{hint}
+Track the normalizer.
+\end{hint}
+
+\begin{solution}
+Both unnormalized masses triple and so does their sum. The normalized posterior is unchanged. Absolute log errors can therefore exaggerate the effect of a common shift.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hoeting et al. (1999), *Bayesian Model Averaging: A Tutorial*, §2 on averaging over models. Check which joint probabilities are required by a specific summary.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

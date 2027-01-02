@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Check whether penalization uniquely identifies selected covariates.
+{: .note-learning-goal}
+
 When \(p\) is comparable to or larger than the number of observed events, the partial likelihood is no longer stabilized by classical information inversion. Sparsity and restricted risk-set geometry replace ordinary fixed-dimensional identifiability.
 
 ### Penalized partial likelihood
@@ -54,25 +57,15 @@ The objective is convex. Fermat's rule gives
 ### Score concentration
 
 \begin{theorem}\label{theorem-score-concentration}
-Suppose covariates are uniformly bounded by \(K\), the true Cox model holds, and risk-set denominators stay uniformly positive. Then for constants \(c_1,c_2>0\),
+Assume at most one failure per subject, no tied failures, predictable covariates bounded coordinatewise by \(K>0\), and conditional failure probabilities proportional to the true Cox risk scores on every nonempty event risk set. For \(0<\delta<1\),
 \[
-P\left(
-\|\nabla\mathcal L_n(\beta_0)\|_\infty
->c_1K\sqrt{\frac{\log(p/\delta)}{n}}
-\right)\le\delta
+P(\|\nabla\mathcal L_n(\beta_0)\|_\infty>K\sqrt{2\log(2p/\delta)/n})\le\delta.
 \]
-whenever \(\log(p/\delta)\le c_2n\). Thus
-\(\lambda\asymp\sqrt{\log p/n}\) dominates the stochastic score.
+Twice this threshold suffices for the score event below.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Each score coordinate is a normalized martingale integral
-\[
--\nabla_j\mathcal L_n(\beta_0)
-=\frac1n\sum_i\int
-\{Z_{ij}(t)-\bar Z_j(\beta_0,t)\}\,\mathrm{d}M_i(t).
-\]
-Its jumps are bounded by \(2K/n\), and its predictable variation is \(O(K^2/n)\). Freedman's martingale inequality gives an exponential tail for one coordinate. A union bound over \(p\) coordinates yields the result. Unbounded covariates require sub-Gaussian or truncation arguments.
+\begin{proof}
+Index failures by order, padding up to \(n\) with zeros. Reveal the next event time and its risk set before revealing the failing subject. Under the conditional Cox probabilities the event covariate minus its risk-set weighted mean has conditional mean zero. For each coordinate its conditional range has length at most \(2K\). By Hoeffding's lemma its conditional exponential moment at \(t\) is at most \(\exp(t^2 K^2/2)\), also for a padded zero. Iterate conditional expectations. Exponential Markov with \(t=x/K^2\) bounds each upper tail for the average by \(e^{-nx^2/(2K^2)}\). Apply the same bound to the negative coordinate and union over all \(p\). Substitute the claimed threshold.
 \end{proof}
 
 ### Restricted curvature
@@ -101,7 +94,7 @@ On the event
 \[
 \|\nabla\mathcal L_n(\beta_0)\|_\infty\le\lambda/2,
 \]
-and under the compatibility condition,
+and under the compatibility condition along the entire segment from truth to the fitted coefficient, for some intermediate \(\widetilde\beta\),
 \[
 \|\widehat\beta-\beta_0\|_1
 \le C\frac{s\lambda}{\kappa^2},
@@ -114,7 +107,7 @@ and under the compatibility condition,
 for a universal constant \(C\). Under a restricted eigenvalue condition,
 \[
 \|\widehat\beta-\beta_0\|_2
-\lesssim\frac{\sqrt s\,\lambda}{\kappa}.
+\lesssim\frac{\sqrt s\,\lambda}{\kappa^2}.
 \]
 \end{theorem}
 
@@ -132,19 +125,21 @@ Convexity and the score event imply
 +\frac{\lambda}{2}\|\delta_{S^c}\|_1
 \le\frac{3\lambda}{2}\|\delta_S\|_1,
 \]
-so \(\delta\in\mathcal C(S,3)\). Apply compatibility and
-\(\|\delta_S\|_1\le\sqrt s\|\delta_S\|_2\), then solve the resulting quadratic inequality. The restricted eigenvalue version directly controls \(\|\delta\|_2\).
+so \(\delta\in\mathcal C(S,3)\). Taylor's theorem along the segment makes the curvature term half the displayed quadratic form. For \(u=\|\delta_S\|_1\), compatibility gives \(\kappa^2u^2/s\le3\lambda u\). Hence \(u\le3s\lambda/\kappa^2\), also at zero. The cone gives \(\|\delta\|_1\le4u\) and the quadratic form is at most \(3\lambda u\). If the form is at least \(\kappa^2\|\delta\|_2^2\), taking square roots yields the last assertion.
 \end{proof}
 
 \begin{corollary}\label{corollary-oracle-inequalities}
-If
-\(\lambda\asymp\sqrt{\log p/n}\) and
+If the score and compatibility conditions hold with probability tending to one, \(\kappa\) is bounded away from zero, \(\lambda\asymp\sqrt{\log p/n}\) and
 \(s\log p/n\to0\), then the prediction curvature tends to zero and
 \[
 \|\widehat\beta-\beta_0\|_1
 =O_P\left(s\sqrt{\frac{\log p}{n}}\right).
 \]
 \end{corollary}
+
+\begin{proof}
+The preceding inequalities hold on events with probability tending to one. Substitute \(\lambda\le C\sqrt{\log p/n}\) to bound the curvature by a constant times \(s\log p/n\), which vanishes. The first inequality bounds the coefficient error by a constant times \(s\sqrt{\log p/n}\). This last rate need not vanish without the stronger condition \(s^2\log p/n\to0\).
+\end{proof}
 
 ### Support recovery
 
@@ -230,6 +225,32 @@ An \(\ell_1\)-consistent lasso may be adequate for risk prediction but not for r
 Cross-validation loss must respect risk sets; splitting rows from one subject across folds leaks information. Possible criteria include held-out partial deviance, inverse-censoring-weighted Brier score, and time-dependent log score. The concordance index measures ranking and cannot by itself tune calibrated absolute-risk predictions. Clustered or recurrent-event data should be split by subject or cluster.
 
 The underlying oracle-inequality, compatibility, and debiasing tools are developed more generally in <a href="{{ '/notes/statistical-learning/' | relative_url }}">statistical learning</a>.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Two identical columns give a Cox partial likelihood depending only on the sum \(s\). For fixed \(s>0\), every split \((u,s-u)\) with \(0\le u\le s\) has the same absolute penalty \(s\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does a positive squared penalty distinguish these splits?
+
+\begin{hint}
+Complete the square at fixed sum.
+\end{hint}
+
+\begin{solution}
+The sum of squares is \(2(u-s/2)^2+s^2/2\), uniquely minimized at \(u=s/2\). Equal allocation resolves a numerical ambiguity but cannot establish which predictor drives the effect.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Tibshirani (1997), *The lasso method for variable selection in the Cox model*. Compare the penalty with the score for a null coordinate.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

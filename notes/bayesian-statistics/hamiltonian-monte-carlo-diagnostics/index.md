@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Diagnose integration error in Hamiltonian proposals.
+{: .note-learning-goal}
+
 Hamiltonian Monte Carlo uses gradient information to propose distant moves with high acceptance probability. Its diagnostics reflect failures of numerical geometry.
 
 ### Hamiltonian augmentation
@@ -203,6 +206,32 @@ up to conventional normalization, where \(E_s=H(q_s,p_s)\). Small values indicat
 \end{definition}
 
 Energy histograms, divergences, tree depth, acceptance, rank-normalized \(\widehat R\), and function-specific ESS diagnose different failures. None validates the statistical model; simulation-based calibration and posterior predictive checks address separate questions.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With kinetic energy \(p^2/2\) and potential \(q^2/2\), start at \((1,0)\). One unit leapfrog step gives half momentum \(-1/2\), position \(1/2\), final momentum \(-3/4\). Energy falls from \(1/2\) to \(13/32\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute forward and reverse Metropolis acceptance probabilities for this pair.
+
+\begin{hint}
+Use the signed energy increment.
+\end{hint}
+
+\begin{solution}
+The forward change is \(-3/32\), so acceptance is one. Reversing with momentum flip changes the sign, giving \(\exp(-3/32)\). Deterministic reversibility does not imply exact energy conservation.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gelman et al. (2013), *Bayesian Data Analysis*, 3rd ed., Chapter 12 on advanced simulation, especially Hamiltonian dynamics.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

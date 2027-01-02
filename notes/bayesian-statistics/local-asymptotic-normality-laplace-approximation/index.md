@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Calculate a likelihood remainder at a growing radius.
+{: .note-learning-goal}
+
 LAN is the local quadratic approximation that connects likelihood theory, Laplace approximation, and Gaussian posterior limits.
 
 ### Local asymptotic normality
@@ -120,16 +123,10 @@ where
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-DQM expands the square-root likelihood ratio as
-\[
-\sqrt{\frac{p_{\theta_0+h/\sqrt n}}{p_{\theta_0}}}
-=1+\frac{h^\top\dot\ell_{\theta_0}}{2\sqrt n}
-+r_{n,h},
-\qquad P_{\theta_0}r_{n,h}^2=o(n^{-1}).
-\]
-Expand \(2\log(1+u)\) and sum over observations. The linear terms produce \(h^\top\Delta_n\); centering and the quadratic terms produce
-\(-h^\top I_{\theta_0}h/2\); remainder control follows from quadratic mean bounds and truncation. The multivariate CLT gives the score limit.
+\begin{proof}
+With \(s_i=\sqrt{p_{\theta_0+h/\sqrt n}/p_{\theta_0}}(X_i)-1\), DQM gives \(s_i=h^\top\dot\ell_i/(2\sqrt n)+r_i\) and \(nE_0r_i^2=o(1)\). On the null-density-zero region the shifted law has mass \(o(1/n)\) by the same DQM integral. Hence \(2E_0s_i=-E_0s_i^2+o(1/n)\), and Cauchy–Schwarz yields \(nE_0s_i^2\to h^\top I h/4\). The score has mean zero by normalization and DQM.
+
+The sum of centered \(r_i\) has variance \(o(1)\), while \(\sum r_i^2=o_P(1)\) by Markov. The law of large numbers for squared scores and Cauchy–Schwarz now give \(\sum s_i^2\to h^\top I h/4\) in probability. The largest scaled score tends to zero by a union bound using the second moment restricted to \(|h^\top\dot\ell|>\delta\sqrt n\) for each \(\delta>0\). Therefore \(\max |s_i|=o_P(1)\). Expand \(2\log(1+s_i)\): the summed third-order bound is \(O(\max|s_i|\sum s_i^2)=o_P(1)\). The linear sum contributes \(h^\top\Delta_n-h^\top I h/4+o_P(1)\) by its mean adjustment, and the quadratic sum contributes the second negative quarter. The multivariate CLT gives the score limit.
 \end{proof}
 
 ### Local posterior coordinates
@@ -241,6 +238,32 @@ with true \(\theta_0=0\), local parameter \(h=\sqrt n\,\theta\) is constrained t
 \]
 normalized as a truncated normal. Ordinary unconstrained BvM and symmetric credible intervals fail at the boundary.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If the third derivative magnitude is bounded by \(6n\), the cubic remainder for a displacement \(h/\sqrt n\) is at most \(|h|^3/\sqrt n\). On \(|h|\le n^{1/8}\) this is at most \(n^{-1/8}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What happens at radius \(n^{1/6}\)?
+
+\begin{hint}
+Check the exponent of \(n\).
+\end{hint}
+
+\begin{solution}
+The bound becomes one. It no longer proves uniform negligibility. A genuinely quadratic likelihood still has zero remainder, so this is a limit of the bound.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- van der Vaart (1998), *Asymptotic Statistics*, Chapters 7 and 10. Compare the local likelihood expansion with the extra concentration step in posterior convergence.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

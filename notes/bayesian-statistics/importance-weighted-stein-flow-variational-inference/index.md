@@ -11,6 +11,9 @@ note_chapter: 39
 ---
 {% capture lesson %}
 
+**Learning goal.** Check an importance-weighted bound by enumeration.
+{: .note-learning-goal}
+
 ### Importance-weighted bounds
 
 \begin{definition}\label{definition-importance-weighted-bounds}
@@ -227,7 +230,7 @@ If
 \[
 Z=T_\phi(\varepsilon)
 \]
-for a differentiable bijection \(T_\phi\) and base density \(r\), then
+for a \(C^1\) diffeomorphism \(T_\phi\) and base density \(r\), then
 \[
 q_\phi(z)
 =r\{T_\phi^{-1}(z)\}
@@ -244,11 +247,43 @@ or along a composition \(T_L\circ\cdots\circ T_1\),
 \]
 \end{theorem}
 
+\begin{proof}
+For a bounded test \(f\), substitute \(z=T_\phi(u)\) in \(\int f(T_\phi(u))r(u)\,\mathrm{d}u\). The volume multiplier is \(|\det DT_\phi^{-1}(z)|\), giving the stated density since the test is arbitrary. Apply the chain rule and determinant multiplicativity to the composition. Each inverse determinant is reciprocal to its forward counterpart at the corresponding point. Taking logs where the base density is positive gives the sum.
+\end{proof}
+
 Flows trade tractable Jacobians for representational flexibility. They can represent dependence and skewness but still struggle with disconnected modes unless architecture or base distribution supports them. Expressivity, gradient stability, and Jacobian cost must be evaluated together.
 
 ### Particle and flow diagnostics
 
 Useful checks include normalized-weight ESS, held-out log score, KSD under multiple kernels, particle diversity, mode occupancy, reverse importance estimates, and comparison with short exact chains on reduced problems. A visually dispersed particle cloud can still have incorrect weights, while a low ELBO gap estimate can miss an omitted mode.
+
+### A worked application {#worked-application}
+
+A larger sample of importance weights cannot recover a region missed by the proposal. The argument requires proposal support wherever the target has positive mass.
+
+\begin{workedexample}\label{worked-application-case}
+With independent weights equally likely to be 1 or 3, one draw gives expected log weight \(\log(3)/2\). Two draws have mean 1, 2 or 3 with probabilities \(1/4,1/2,1/4\), giving \(\log(2)/2+\log(3)/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How much of the log evidence gap remains after two draws?
+
+\begin{hint}
+The mean weight is two.
+\end{hint}
+
+\begin{solution}
+Subtract from \(\log 2\) to obtain \(\log(4/3)/4\). This is half the one-draw gap for this example. There is no universal halving rule.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Burda, Grosse and Salakhutdinov (2016), *Importance Weighted Autoencoders*, Theorem 1. Trace the averaging step inside the logarithm.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

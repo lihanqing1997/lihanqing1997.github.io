@@ -5,10 +5,14 @@ breadcrumb_child_label_fr: "18. Censure dépendante et paramètres causaux de su
 breadcrumb_child_label_zh: "18. 依赖删失与因果生存估计量"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/bayesian-cox-bvm/"
+note_next_url: "/notes/survival-analysis/research-directions-and-reading/"
 note_kind: chapter
 note_chapter: 18
 ---
 {% capture lesson %}
+
+**Learning goal.** Diagnose the variance cost of weak censoring positivity.
+{: .note-learning-goal}
 
 Independent censoring is often plausible only after conditioning on observed history. In treatment studies, one must additionally distinguish descriptive conditional hazards from causal survival contrasts. Inverse-probability weighting, outcome regression, and efficient influence functions connect these two problems through explicit observation and treatment mechanisms.
 
@@ -32,14 +36,14 @@ h(X,Z)
 \right]
 =E\{1(T\le\tau)h(T,Z)\},
 \]
-provided \(G>0\) on the relevant support and censoring is conditionally independent.
+provided \(G>0\) on the relevant support and, given the full event data \((T,Z)\) and the covariate path through \(T\), the probability of observing the event is \(G(T-\mid H)\). Here ties go to the event. For baseline history \(H=Z\) this follows from \(C\perp T\mid Z\). For evolving history use the conditional probability of remaining uncensored along that path. A statement about a single contemporaneous increment alone does not establish this assumption.
 \end{proposition}
 
 \begin{proof}
 Conditional on the full event time and observed history,
 \[
-E\{\Delta\mid T,H\}
-=P(C\ge T\mid T,H)
+E\{\Delta\mid T,Z,H\}
+=P(C\ge T\mid T,Z,H)
 =G(T-\mid H).
 \]
 Therefore the conditional expectation of the weighted term is
@@ -220,7 +224,7 @@ Let \(\eta\) collect treatment, censoring, and outcome nuisances, and let \(\phi
 \[
 \mathbb P_n\phi(O;\widehat\psi,\widehat\eta_{-k(i)})=0.
 \]
-If positivity and moment conditions hold and the relevant nuisance errors satisfy a product rate
+Assume i.i.d. subjects, fixed folds with positive limiting proportions, and a normalized score \(m(O;\eta)-\psi\) with \(P m(\cdot;\eta_0)=\psi_0\) and finite second moment. Require training-only fits with foldwise \(L^2(P)\) consistency of \(m\). Suppose the absolute bias of each fitted \(m\) is bounded by a fixed constant times the following product, which satisfies
 \[
 \|\widehat\eta_1-\eta_{01}\|
 \|\widehat\eta_2-\eta_{02}\|
@@ -234,8 +238,8 @@ then
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Expand the cross-fitted estimating equation at \((\psi_0,\eta_0)\). Orthogonality removes the first derivative in nuisance directions, leaving a second-order product remainder. Sample splitting makes the empirical-process term conditionally centered without requiring the fitted nuisance class itself to be Donsker. The product-rate condition makes the remainder \(o_P(n^{-1/2})\), and the ordinary CLT applies to the true influence function.
+\begin{proof}
+Write \(\phi(O;\psi,\eta)=m(O;\eta)-\psi\) and let \(D_k=m(\cdot;\widehat\eta_{-k})-m(\cdot;\eta_0)\). Solving the equation and subtracting the true influence average leaves a sum weighted by fold proportions of \(P D_k+(\mathbb P_k-P)D_k\). The assumed product bound makes each first term \(o_P(n^{-1/2})\). Conditional on that fold's training sample the second is centered with variance at most \(P D_k^2/n_k\). Conditional Chebyshev, truncating its probability bound at one, shows it is \(o_P(n^{-1/2})\) since fold proportions stay positive. Sum over the fixed number of folds. This argument conditions separately for each fold, without assuming the training sets independent.
 \end{proof}
 
 ### Hazard ratios and causal interpretation
@@ -253,6 +257,32 @@ F_k^a(t)=P(T^a\le t,J^a=k)
 is identified under ordinary treatment and censoring assumptions. A “direct effect eliminating the competing event” invokes a different intervention and generally requires cross-world or separable-effect assumptions. Treating the competing event as censoring silently changes from an observable total-effect target to a hypothetical latent event-time target that is not nonparametrically identified.
 
 The broader potential-outcome, longitudinal-treatment, and efficient-influence-function theory is developed in <a href="{{ '/notes/causal-inference/' | relative_url }}">causal inference</a>.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For a subject whose full outcome equals one and whose observation probability is \(g=0.1\), the inverse-weighted outcome is 10 with probability 0.1 and zero otherwise. Its mean is one and variance nine.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What happens if the weight is capped at 5?
+
+\begin{hint}
+Recompute both moments under the original observation law.
+\end{hint}
+
+\begin{solution}
+The mean drops to \(0.1(5)=0.5\) and the second moment is 2.5. Variance falls to 2.25 at the cost of bias \(-0.5\). A cap cannot restore the original identity without further adjustment.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Robins and Finkelstein (2000), *Correcting for Noncompliance and Dependent Censoring in an AIDS Clinical Trial with Inverse Probability of Censoring Weighted (IPCW) Log-Rank Tests*. Inspect the measured history used for weighting.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}
