@@ -100,6 +100,10 @@ n=1,\ 2,\ 4,\ p^k,\ 2p^k,
 where \(p\) is an odd prime.
 \end{theorem}
 
+\begin{proof}
+By the Chinese remainder theorem the unit group is the product of its prime-power components. Two odd prime factors give two even-order components, whose product cannot be cyclic since element orders divide their least common multiple. The same obstruction applies to a factor four together with an odd prime. For \(2^k\) with \(k\ge3\) reduction onto the noncyclic group of units modulo eight rules out cyclicity. For \(1,2,4\) inspect the trivial groups and the group of order two. For an odd prime take a generator \(g\) of the finite field's multiplicative group. At least one of \(g,g+p\) has \((p-1)\)st power unequal to one modulo \(p^2\) by binomial expansion, since the difference divided by \(p\) reduces to \((p-1)g^{p-2}\ne0\). For that choice the power minus one has valuation one. Raising \(1+p^ju\) with \(p\nmid u\) to the \(p\)th power increases the valuation of its difference from one from \(j\) to \(j+1\) by the binomial theorem for odd \(p\). Thus the order modulo \(p^k\) is \((p-1)p^{k-1}\), using reduction modulo \(p\) and divisibility by the group order. A factor two adds only a trivial component.
+\end{proof}
+
 For other moduli, the Chinese remainder decomposition produces too many
 independent cyclic factors. The Carmichael function
 \[

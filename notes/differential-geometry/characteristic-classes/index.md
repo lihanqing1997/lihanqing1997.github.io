@@ -89,15 +89,17 @@ so no global nowhere-zero section can exist.
 
 ### Euler class and zeros of vector fields
 
-\begin{theorem}[Poincaré-Hopf]\label{theorem-poincare-hopf}
+\begin{theorem}[External result. Poincaré-Hopf]\label{theorem-poincare-hopf}
 If \(M\) is
-a compact oriented manifold and \(X\) has isolated zeros, then
+a compact oriented manifold without boundary and \(X\) is a smooth vector field with isolated zeros, then
 \[
 \sum_{p:X(p)=0}\operatorname{ind}_p(X)
 =\langle e(TM),[M]\rangle
 =\chi(M).
 \]
 \end{theorem}
+
+**Imported result.** The index sum equal to \(\chi(M)\) is the closed-manifold case of the [Poincaré–Hopf theorem](https://encyclopediaofmath.org/wiki/Poincar%C3%A9-Hopf_theorem). Compactness makes the closed discrete zero set finite and there is no boundary term. To identify the middle expression, pull the oriented Thom class of \(TM\) back by the section \(X\). Scaling that section to zero shows its absolute class is \(e(TM)\). Away from the zeros the relative class vanishes. Excision reduces evaluation on the fundamental class to disjoint small oriented balls around the zeros. In each trivialization the local evaluation is the degree of \(X/\|X\|\) on the boundary sphere, precisely the index. Summing the local degrees gives the first equality.
 
 Thus the impossibility of combing a sphere is cohomological:
 \(\chi(S^{2m})=2\), so every vector field has a zero. On odd-dimensional
@@ -107,11 +109,17 @@ nowhere-zero field.
 ### Gauss-Bonnet
 
 \begin{theorem}[Gauss-Bonnet for surfaces]\label{theorem-gauss-bonnet-for-surfaces}
-For a compact oriented Riemannian surface,
+For a compact oriented Riemannian surface without boundary,
 \[
 \frac1{2\pi}\int_MK\,\mathrm{d}A=\chi(M).
 \]
 \end{theorem}
+
+\begin{proof}
+Take a vector field with isolated zeros on the closed oriented surface, for instance the gradient of a Morse function. On the complement use its unit direction as the first vector of an oriented orthonormal frame and let \(\alpha=\langle\nabla e_1,e_2\rangle\). Then \(\nabla e_2=-\alpha e_1\) by compatibility. Substitution into the curvature commutator gives \(d\alpha=-K\,dA\) with \(K=\langle R(e_1,e_2)e_2,e_1\rangle\).
+
+Remove disjoint small coordinate disks around the zeros. In a smooth local oriented frame across each disk the form \(\alpha\) is the smooth connection form plus the angle differential of the unit direction. On the positively oriented small circle the first integral tends to zero by boundedness and shrinking length, and the second integral is \(2\pi\) times the index by the winding number definition. The boundary of the punctured surface has the opposite orientation. Stokes therefore gives \(-\int_M K\,dA=-2\pi\sum_p\operatorname{ind}_p X\) in the limit. Apply the preceding Poincaré–Hopf theorem. If there are no zeros Stokes directly gives zero on both sides.
+\end{proof}
 
 The left side is geometric and depends pointwise on the metric; the right
 side is purely topological. Chern-Weil theory explains their equality:

@@ -37,6 +37,10 @@ F(x^1,\ldots,x^m)=(x^1,\ldots,x^r,0,\ldots,0).
 \]
 \end{theorem}
 
+\begin{proof}
+Choose charts and reorder coordinates so the first \(r\) output components have an invertible minor in the first \(r\) inputs. The map formed by those components followed by the remaining input coordinates is locally invertible by the inverse function theorem. In these new coordinates write \(F(u,v)=(u,H(u,v))\). Its first \(r\) columns are independent, so constant rank forces every remaining column \((0,\partial_v H)\) to vanish. Shrink to a product box. Integration along the \(v\) segments gives \(H(u,v)=h(u)\). The target coordinate change \((a,b)\mapsto(a,b-h(a))\) has inverse given by addition and yields the required form. For rank zero the segment argument gives local constancy directly.
+\end{proof}
+
 The proof is the inverse function theorem applied after selecting a
 nonzero \(r\times r\) Jacobian minor. It simultaneously generalizes the local
 normal forms for immersions and submersions.

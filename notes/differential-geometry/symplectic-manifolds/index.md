@@ -47,6 +47,10 @@ of a symplectic manifold there are coordinates
 \]
 \end{theorem}
 
+\begin{proof}
+Choose a symplectic basis at the point and place it at zero in a chart. Let \(\omega_0\) be the constant form with the same value there. On a star-shaped ball the closed form \(\omega-\omega_0\) equals \(d\alpha\) with \(\alpha_x(v)=\int_0^1 t(\omega-\omega_0)_{tx}(x,v)\,dt\) by the radial homotopy formula. In particular \(\alpha_0=0\). Shrink the ball so that every \(\omega_t=\omega_0+t\,d\alpha\) is nondegenerate for \(0\le t\le1\), by compactness in \(t\). Solve \(\iota_{X_t}\omega_t=-\alpha\). This smooth field vanishes at zero, so its flow exists through time one on a smaller neighborhood by continuous dependence. Cartan's formula gives \((d/dt)\Phi_t^*\omega_t=\Phi_t^*(d\alpha+d\iota_{X_t}\omega_t)=0\). Thus \(\Phi_1^*\omega=\omega_0\). The inverse flow provides the desired coordinates.
+\end{proof}
+
 Unlike Riemannian metrics, symplectic forms have no local curvature
 invariants. All of their geometry is global. Moser's path method proves the
 theorem by solving \(\iota_{X_t}\omega_t=-\alpha_t\) so that the flow of

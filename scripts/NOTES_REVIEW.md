@@ -20,10 +20,10 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 | [Complex analysis](reviews/complex-analysis.md) | I | 25 | 67 | 25 | 132 | 0 | 78 | 0 | 4 | 30 | 4 | 2 | 3 | 0 |
 | [Functional analysis](reviews/functional-analysis.md) | I | 25 | 114 | 25 | 114 | 0 | 0 | 0 | 4 | 28 | 7 | 0 | 1 | 0 |
 | [General topology](reviews/general-topology.md) | I | 20 | 100 | 20 | 98 | 0 | 0 | 0 | 2 | 26 | 0 | 0 | 2 | 0 |
-| [Differential geometry](reviews/differential-geometry.md) | I | 20 | 34 | 20 | 53 | 0 | 22 | 0 | 0 | 24 | 1 | 3 | 1 | 0 |
-| [Number theory](reviews/number-theory.md) | I | 20 | 44 | 20 | 62 | 2 | 19 | 0 | 1 | 26 | 0 | 5 | 1 | 0 |
+| [Differential geometry](reviews/differential-geometry.md) | I | 20 | 52 | 20 | 53 | 0 | 0 | 3 | 0 | 24 | 2 | 3 | 1 | 0 |
+| [Number theory](reviews/number-theory.md) | I | 20 | 59 | 20 | 62 | 0 | 0 | 4 | 2 | 26 | 0 | 6 | 1 | 0 |
 | [Optimization](reviews/optimization.md) | I | 31 | 92 | 31 | 91 | 0 | 0 | 0 | 2 | 32 | 2 | 0 | 1 | 0 |
-| [Optimal transport](reviews/optimal-transport.md) | I | 29 | 118 | 56 | 139 | 0 | 18 | 12 | 12 | 36 | 28 | 28 | 1 | 0 |
+| [Optimal transport](reviews/optimal-transport.md) | I | 29 | 135 | 56 | 139 | 0 | 0 | 13 | 13 | 36 | 28 | 28 | 1 | 0 |
 | [Numerical analysis](reviews/numerical-analysis.md) | I | 30 | 40 | 30 | 112 | 0 | 76 | 0 | 0 | 37 | 0 | 1 | 2 | 0 |
 | [Differential equations](reviews/differential-equations.md) | I | 20 | 41 | 20 | 55 | 0 | 16 | 0 | 1 | 25 | 3 | 3 | 2 | 0 |
 | [Probability theory](reviews/probability-theory.md) | I | 55 | 296 | 57 | 290 | 0 | 0 | 8 | 10 | 20 | 65 | 13 | 3 | 0 |
@@ -38,7 +38,7 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 | [Statistical learning](reviews/statistical-learning.md) | I | 23 | 187 | 23 | 185 | 0 | 0 | 0 | 2 | 31 | 4 | 3 | 0 | 0 |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | I | 33 | 104 | 175 | 90 | 0 | 0 | 0 | 6 | 63 | 6 | 0 | 1 | 0 |
 | [Transformers](reviews/transformers.md) | I | 25 | 4 | 92 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
-| Total |  | 682 | 2906 | 920 | 3056 | 2 | 229 | 30 | 90 | 770 | 216 | 99 | 22 | 0 |
+| Total |  | 682 | 2956 | 920 | 3056 | 0 | 170 | 38 | 92 | 770 | 217 | 100 | 22 | 0 |
 
 ## How to use the cues
 

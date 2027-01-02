@@ -56,14 +56,16 @@ Main sections 6 · Labeled worked examples 1 · Exercises 2.
 - [proof L46](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L46)
 - [theorem L78](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L78)
 - [proof L88](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L88) — scope
-- [corollary L114](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L114) — trace
-- [theorem L124](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L124)
-- [proof L132](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L132)
-- [corollary L165](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L165) — trace
-- [proposition L173](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L173)
-- [proof L177](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L177)
-- [solution L239](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L239)
-- [solution L251](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L251) — compact
+- [corollary L114](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L114)
+- [proof L122](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L122)
+- [theorem L128](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L128)
+- [proof L136](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L136)
+- [corollary L169](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L169)
+- [proof L173](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L173)
+- [proposition L181](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L181)
+- [proof L185](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L185)
+- [solution L247](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L247)
+- [solution L259](../../notes/optimal-transport/discrete-transport-and-assignment-problems/index.md#L259) — compact
 
 ## [wasserstein-distances](../../notes/optimal-transport/wasserstein-distances/index.md) · chapter
 
@@ -151,15 +153,16 @@ Main sections 6 · Labeled worked examples 1 · Exercises 2.
 - [proof L40](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L40)
 - [proposition L69](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L69)
 - [proof L78](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L78)
-- [corollary L107](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L107) — trace
-- [proposition L125](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L125)
-- [proof L129](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L129)
-- [theorem L149](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L149)
-- [proof L153](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L153) — scope
-- [proposition L210](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L210)
-- [proof L223](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L223)
-- [solution L276](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L276) — compact
-- [solution L288](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L288)
+- [corollary L107](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L107)
+- [proof L115](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L115)
+- [proposition L129](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L129)
+- [proof L133](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L133)
+- [theorem L153](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L153)
+- [proof L157](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L157) — scope
+- [proposition L214](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L214)
+- [proof L227](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L227)
+- [solution L280](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L280) — compact
+- [solution L292](../../notes/optimal-transport/c-transforms-and-c-convexity/index.md#L292)
 
 ## [brenier-theorem](../../notes/optimal-transport/brenier-theorem/index.md) · chapter
 
@@ -190,15 +193,16 @@ Main sections 11 · Labeled worked examples 1 · Exercises 2.
 - [proof L42](../../notes/optimal-transport/entropic-regularization/index.md#L42)
 - [theorem L71](../../notes/optimal-transport/entropic-regularization/index.md#L71)
 - [proof L94](../../notes/optimal-transport/entropic-regularization/index.md#L94)
-- [proposition L151](../../notes/optimal-transport/entropic-regularization/index.md#L151) — trace
-- [theorem L179](../../notes/optimal-transport/entropic-regularization/index.md#L179)
-- [proof L183](../../notes/optimal-transport/entropic-regularization/index.md#L183) — scope, exchange (“Differentiation under”)
-- [theorem L240](../../notes/optimal-transport/entropic-regularization/index.md#L240)
-- [proof L248](../../notes/optimal-transport/entropic-regularization/index.md#L248)
-- [proposition L290](../../notes/optimal-transport/entropic-regularization/index.md#L290)
-- [proof L294](../../notes/optimal-transport/entropic-regularization/index.md#L294)
-- [solution L359](../../notes/optimal-transport/entropic-regularization/index.md#L359)
-- [solution L371](../../notes/optimal-transport/entropic-regularization/index.md#L371)
+- [proposition L151](../../notes/optimal-transport/entropic-regularization/index.md#L151)
+- [proof L161](../../notes/optimal-transport/entropic-regularization/index.md#L161)
+- [theorem L183](../../notes/optimal-transport/entropic-regularization/index.md#L183)
+- [proof L187](../../notes/optimal-transport/entropic-regularization/index.md#L187) — scope, exchange (“Differentiation under”)
+- [theorem L244](../../notes/optimal-transport/entropic-regularization/index.md#L244)
+- [proof L252](../../notes/optimal-transport/entropic-regularization/index.md#L252)
+- [proposition L294](../../notes/optimal-transport/entropic-regularization/index.md#L294)
+- [proof L298](../../notes/optimal-transport/entropic-regularization/index.md#L298)
+- [solution L363](../../notes/optimal-transport/entropic-regularization/index.md#L363)
+- [solution L375](../../notes/optimal-transport/entropic-regularization/index.md#L375)
 
 ## [sinkhorn-divergences-and-semi-discrete-transport](../../notes/optimal-transport/sinkhorn-divergences-and-semi-discrete-transport/index.md) · chapter
 
@@ -224,13 +228,14 @@ Main sections 7 · Labeled worked examples 1 · Exercises 2.
 
 - [theorem L36](../../notes/optimal-transport/displacement-interpolation/index.md#L36)
 - [proof L44](../../notes/optimal-transport/displacement-interpolation/index.md#L44)
-- [corollary L67](../../notes/optimal-transport/displacement-interpolation/index.md#L67) — trace
-- [theorem L90](../../notes/optimal-transport/displacement-interpolation/index.md#L90)
-- [proof L98](../../notes/optimal-transport/displacement-interpolation/index.md#L98) — shortcut (“immediate”), exchange (“dominated convergence”)
-- [proposition L171](../../notes/optimal-transport/displacement-interpolation/index.md#L171)
-- [proof L183](../../notes/optimal-transport/displacement-interpolation/index.md#L183)
-- [solution L223](../../notes/optimal-transport/displacement-interpolation/index.md#L223)
-- [solution L235](../../notes/optimal-transport/displacement-interpolation/index.md#L235) — compact
+- [corollary L67](../../notes/optimal-transport/displacement-interpolation/index.md#L67)
+- [proof L76](../../notes/optimal-transport/displacement-interpolation/index.md#L76)
+- [theorem L94](../../notes/optimal-transport/displacement-interpolation/index.md#L94)
+- [proof L102](../../notes/optimal-transport/displacement-interpolation/index.md#L102) — shortcut (“immediate”), exchange (“dominated convergence”)
+- [proposition L175](../../notes/optimal-transport/displacement-interpolation/index.md#L175)
+- [proof L187](../../notes/optimal-transport/displacement-interpolation/index.md#L187)
+- [solution L227](../../notes/optimal-transport/displacement-interpolation/index.md#L227)
+- [solution L239](../../notes/optimal-transport/displacement-interpolation/index.md#L239) — compact
 
 ## [wasserstein-barycenters-and-frechet-geometry](../../notes/optimal-transport/wasserstein-barycenters-and-frechet-geometry/index.md) · chapter
 
@@ -309,16 +314,17 @@ Main sections 7 · Labeled worked examples 1 · Exercises 2.
 - [proof L44](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L44)
 - [proposition L68](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L68)
 - [proof L82](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L82)
-- [corollary L100](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L100) — trace
-- [proposition L118](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L118)
-- [proof L132](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L132)
-- [theorem L186](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L186) — external
-- [proposition L199](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L199)
-- [proof L207](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L207)
-- [theorem L267](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L267)
-- [proof L275](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L275) — exchange (“Fubini”)
-- [solution L319](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L319) — compact
-- [solution L331](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L331) — compact
+- [corollary L100](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L100)
+- [proof L109](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L109)
+- [proposition L121](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L121)
+- [proof L135](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L135)
+- [theorem L189](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L189) — external
+- [proposition L202](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L202)
+- [proof L210](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L210)
+- [theorem L270](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L270)
+- [proof L278](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L278) — exchange (“Fubini”)
+- [solution L322](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L322) — compact
+- [solution L334](../../notes/optimal-transport/gradient-flows-in-wasserstein-space/index.md#L334) — compact
 
 ## [diffusion-and-interaction-equations](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md) · chapter
 
@@ -328,19 +334,22 @@ Main sections 7 · Labeled worked examples 1 · Exercises 2.
 
 - [proposition L22](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L22)
 - [proof L38](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L38) — scope, exchange (“Dominated convergence”)
-- [corollary L68](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L68) — trace
-- [proposition L82](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L82)
-- [proof L92](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L92) — exchange (“dominated convergence”)
-- [theorem L120](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L120)
-- [proof L131](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L131) — scope
-- [theorem L155](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L155) — trace
-- [theorem L191](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L191)
-- [proof L202](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L202) — scope
-- [theorem L222](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L222) — trace
-- [theorem L242](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L242)
-- [proof L252](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L252) — scope, exchange (“pass to the limit”)
-- [solution L302](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L302) — compact
+- [corollary L68](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L68)
+- [proof L80](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L80)
+- [proposition L86](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L86)
+- [proof L96](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L96) — exchange (“dominated convergence”)
+- [theorem L124](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L124)
+- [proof L135](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L135) — scope
+- [theorem L159](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L159)
+- [proof L175](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L175)
+- [theorem L199](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L199)
+- [proof L210](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L210) — scope
+- [theorem L230](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L230)
+- [proof L241](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L241)
+- [theorem L254](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L254)
+- [proof L264](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L264) — scope, exchange (“pass to the limit”)
 - [solution L314](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L314) — compact
+- [solution L326](../../notes/optimal-transport/diffusion-and-interaction-equations/index.md#L326) — compact
 
 ## [talagrand-and-transport-inequalities](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md) · chapter
 
@@ -352,17 +361,18 @@ Main sections 7 · Labeled worked examples 1 · Exercises 2.
 - [proof L60](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L60) — exchange (“dominated convergence”)
 - [theorem L85](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L85)
 - [proof L94](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L94) — exchange (“dominated convergence”)
-- [corollary L134](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L134) — trace
-- [theorem L149](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L149)
-- [proof L156](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L156)
-- [proof L204](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L204) — scope, shortcut (“immediate”)
-- [theorem L223](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L223) — external
-- [proof L237](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L237) — scope, exchange (“monotone convergence”)
-- [theorem L271](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L271) — external
-- [proof L281](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L281) — scope
-- [proof L314](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L314) — scope, shortcut (“immediate”), exchange (“monotone convergence”)
-- [solution L356](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L356) — compact
-- [solution L368](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L368) — compact
+- [corollary L134](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L134)
+- [proof L141](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L141)
+- [theorem L152](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L152)
+- [proof L159](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L159)
+- [proof L207](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L207) — scope, shortcut (“immediate”)
+- [theorem L226](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L226) — external
+- [proof L240](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L240) — scope, exchange (“monotone convergence”)
+- [theorem L274](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L274) — external
+- [proof L284](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L284) — scope
+- [proof L317](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L317) — scope, shortcut (“immediate”), exchange (“monotone convergence”)
+- [solution L359](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L359) — compact
+- [solution L371](../../notes/optimal-transport/talagrand-and-transport-inequalities/index.md#L371) — compact
 
 ## [schrodinger-bridges-and-entropic-dynamics](../../notes/optimal-transport/schrodinger-bridges-and-entropic-dynamics/index.md) · chapter
 
@@ -408,12 +418,14 @@ Main sections 10 · Labeled worked examples 1 · Exercises 2.
 - [proof L91](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L91)
 - [proposition L143](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L143)
 - [proof L162](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L162) — scope, exchange (“Tonelli”)
-- [proposition L189](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L189) — trace
-- [proposition L201](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L201) — trace
-- [theorem L213](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L213)
-- [proof L229](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L229) — exchange (“Interchanging”)
-- [solution L281](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L281)
-- [solution L293](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L293)
+- [proposition L189](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L189)
+- [proof L193](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L193)
+- [proposition L207](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L207)
+- [proof L215](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L215)
+- [theorem L223](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L223)
+- [proof L239](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L239) — exchange (“Interchanging”)
+- [solution L291](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L291)
+- [solution L303](../../notes/optimal-transport/inference-for-transport-costs-maps-and-barycenters/index.md#L303)
 
 ## [projection-based-transport-in-high-dimensions](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md) · chapter
 
@@ -427,9 +439,10 @@ Main sections 10 · Labeled worked examples 1 · Exercises 2.
 - [proof L86](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md#L86)
 - [proposition L128](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md#L128)
 - [proof L140](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md#L140) — exchange (“Tonelli”)
-- [proposition L172](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md#L172) — trace
-- [solution L237](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md#L237) — compact
-- [solution L249](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md#L249) — compact
+- [proposition L172](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md#L172)
+- [proof L182](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md#L182)
+- [solution L241](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md#L241) — compact
+- [solution L253](../../notes/optimal-transport/projection-based-transport-in-high-dimensions/index.md#L253) — compact
 
 ## [monge-ampere-equation](../../notes/optimal-transport/monge-ampere-equation/index.md) · chapter
 
@@ -460,9 +473,9 @@ Main sections 8 · Labeled worked examples 1 · Exercises 2.
 - [proposition L87](../../notes/optimal-transport/regularity-of-optimal-maps-and-general-costs/index.md#L87)
 - [proof L96](../../notes/optimal-transport/regularity-of-optimal-maps-and-general-costs/index.md#L96)
 - [theorem L135](../../notes/optimal-transport/regularity-of-optimal-maps-and-general-costs/index.md#L135) — external
-- [proposition L171](../../notes/optimal-transport/regularity-of-optimal-maps-and-general-costs/index.md#L171) — trace
-- [solution L205](../../notes/optimal-transport/regularity-of-optimal-maps-and-general-costs/index.md#L205) — compact
-- [solution L217](../../notes/optimal-transport/regularity-of-optimal-maps-and-general-costs/index.md#L217)
+- [proposition L171](../../notes/optimal-transport/regularity-of-optimal-maps-and-general-costs/index.md#L171) — external
+- [solution L207](../../notes/optimal-transport/regularity-of-optimal-maps-and-general-costs/index.md#L207) — compact
+- [solution L219](../../notes/optimal-transport/regularity-of-optimal-maps-and-general-costs/index.md#L219)
 
 ## [unbalanced-optimal-transport](../../notes/optimal-transport/unbalanced-optimal-transport/index.md) · chapter
 
@@ -474,10 +487,11 @@ Main sections 10 · Labeled worked examples 1 · Exercises 2.
 - [proof L61](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L61) — scope
 - [proposition L150](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L150)
 - [proof L157](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L157) — scope
-- [theorem L186](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L186) — trace
-- [theorem L203](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L203) — external
-- [solution L255](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L255) — compact
-- [solution L267](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L267)
+- [theorem L186](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L186)
+- [proof L199](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L199) — shortcut (“immediately”)
+- [theorem L207](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L207) — external
+- [solution L259](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L259) — compact
+- [solution L271](../../notes/optimal-transport/unbalanced-optimal-transport/index.md#L271)
 
 ## [multi-marginal-and-martingale-transport](../../notes/optimal-transport/multi-marginal-and-martingale-transport/index.md) · chapter
 
@@ -514,17 +528,20 @@ Main sections 11 · Labeled worked examples 1 · Exercises 2.
 - [proof L67](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L67)
 - [theorem L87](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L87)
 - [proof L92](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L92) — shortcut (“immediate”)
-- [proposition L153](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L153) — trace
-- [proposition L184](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L184)
-- [proof L191](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L191) — shortcut (“similarly”)
-- [theorem L218](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L218)
-- [proof L236](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L236)
-- [proposition L290](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L290) — trace
-- [proposition L315](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L315)
-- [proof L324](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L324)
-- [corollary L342](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L342) — trace
-- [solution L375](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L375)
-- [solution L387](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L387) — compact
+- [proposition L153](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L153)
+- [proof L167](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L167)
+- [proposition L187](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L187)
+- [proof L194](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L194) — shortcut (“similarly”)
+- [theorem L221](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L221)
+- [proof L239](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L239)
+- [proposition L293](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L293)
+- [proof L297](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L297)
+- [proposition L324](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L324)
+- [proof L333](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L333)
+- [corollary L351](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L351)
+- [proof L362](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L362)
+- [solution L388](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L388)
+- [solution L400](../../notes/optimal-transport/gromov-wasserstein-geometry/index.md#L400) — compact
 
 ## [research-directions-and-reading](../../notes/optimal-transport/research-directions-and-reading/index.md) · research
 

@@ -119,6 +119,10 @@ p_{ij}>0\quad\Longrightarrow\quad u_i+v_j=c_{ij}.
 Thus positive transport occurs only along tight dual edges.
 \end{corollary}
 
+\begin{proof}\label{proof-of-corollary-complementary-slackness}
+Subtract the dual value from the primal value. The marginal equations give the gap \(\sum_{ij}p_{ij}(c_{ij}-u_i-v_j)\). Every summand is nonnegative by feasibility. The gap vanishes exactly when each positive entry has zero slack. Strong duality identifies gap zero with simultaneous optimality.
+\end{proof}
+
 ### Assignment and the Birkhoff polytope {#assignment-and-the-birkhoff-polytope}
 
 \begin{theorem}[Birkhoff--von Neumann theorem]\label{theorem-birkhoff-von-neumann-theorem}
@@ -165,6 +169,10 @@ which proves the assignment corollary after dividing by \(n\) for probability ma
 \begin{corollary}[Assignment corollary]\label{corollary-assignment-corollary}
 For equal-weight measures with \(m=n\), a linear transport cost has an optimal permutation plan. The Kantorovich relaxation therefore has the same value as the discrete assignment problem, though the relaxed optimizer may be nonunique.
 \end{corollary}
+
+\begin{proof}\label{proof-of-corollary-assignment-corollary}
+For equal masses \(1/n\), \(nP\) is doubly stochastic. Its Birkhoff decomposition writes \(P\) as a convex combination of matrices \(P_\sigma/n\). The cost is the same convex combination of their costs. At least one permutation has cost no larger than the average, and each scaled permutation is itself feasible. This proves both equality and attainment.
+\end{proof}
 
 ### Network structure and integrality {#network-structure-and-integrality}
 

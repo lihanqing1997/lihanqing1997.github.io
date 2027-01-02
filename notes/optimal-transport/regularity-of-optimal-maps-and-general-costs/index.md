@@ -168,9 +168,11 @@ With the sign convention used here, the Ma--Trudinger--Wang tensor is
 \]
 The weak MTW condition requires this quantity to be nonnegative; the strong condition requires a positive lower bound proportional to \(|\xi|^2|\eta|^2\).
 
-\begin{proposition}[Regularity roadmap (qualitative)]\label{proposition-regularity-roadmap-qualitative}
-Under smoothness, twist, nondegeneracy, suitable \(c\)-convexity of the domains, positive smooth densities, and an MTW condition, optimal maps are locally Hölder or smoother according to the strength of the assumptions. Failure of the weak MTW condition permits smooth positive data for which the optimal map is discontinuous.
+\begin{proposition}[External result. Regularity roadmap (qualitative)]\label{proposition-regularity-roadmap-qualitative}
+On bounded Euclidean domains assume a \(C^4\) cost on their closures, twist in both variables with invertible mixed Hessian, mutual strong \(c\)-convexity of the domains, and weak MTW. With probability densities bounded above and bounded away from zero on both domains, the optimal map has a locally Hölder continuous injective representative in the source interior. Without weak MTW there are examples with smooth positive data and discontinuous transport.
 \end{proposition}
+
+**Imported result.** The interior estimate uses [Figalli, Kim and McCann, Theorem 2.1](https://people.math.ethz.ch/~afigalli/papers-pdf/Holder-continuity-and-injectivity-of-optimal-maps.pdf). The stated cost hypotheses are the regularity, twist, strong domain convexity and weak cross-curvature hypotheses there. The upper and lower density bounds control both density ratios on the product, so take the full source interior for the local conclusion. The counterexample direction is Loeper, *On the regularity of solutions of optimal transportation problems*, §3, concerning failure of the weak condition. This is an existence of bad data claim. A particular pair of densities may still admit a continuous map. Neither conclusion follows from formal differentiation of the transport equation alone.
 
 The tensor measures how \(c\)-support functions bend relative to one another. Quadratic Euclidean cost has zero MTW curvature. On a Riemannian manifold, the squared geodesic distance connects this tensor to sectional curvature, while the cut locus creates an additional obstruction to smoothness.
 

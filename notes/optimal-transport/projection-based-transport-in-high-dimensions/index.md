@@ -179,6 +179,10 @@ W_p^p(P_{\theta_\ell\#}\mu,P_{\theta_\ell\#}\nu)
 is unbiased for \(\operatorname{SW}_p^p\). If the integrand has finite variance, its directional Monte Carlo error is \(O_{\mathbb P}(L^{-1/2})\).
 \end{proposition}
 
+\begin{proof}\label{proof-of-proposition-random-slicing}
+Conditional on the two laws, write \(A(\theta)\) for the projected cost. Uniform direction makes its expectation the defining spherical integral. By linearity the average has this expectation. Independence gives variance \(\operatorname{Var}(A)/L\), so Chebyshev at threshold \(t/\sqrt L\) bounds the tail by \(\operatorname{Var}(A)/t^2\). This proves the stochastic order for the powered quantity.
+\end{proof}
+
 With empirical measures there are two distinct errors: sample error in the projected laws and numerical integration error over directions. Their budgets should be balanced rather than conflated.
 
 ### Maximizing over subspaces {#maximizing-over-subspaces}

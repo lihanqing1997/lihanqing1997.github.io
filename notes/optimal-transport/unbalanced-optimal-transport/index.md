@@ -196,6 +196,10 @@ a+b-2\sqrt{ab}\,
 where \(\cos_+(r)=\cos(\min\{r,\pi/2\})\).
 \end{theorem}
 
+\begin{proof}\label{proof-of-theorem-dirac-formula-cone-theorem}
+Use the cone-lifting theorem specified immediately below. Write the two radial coordinates as \(r,s\) with squared moments \(4\delta^2a,4\delta^2b\) under a lift coupling. Whenever both radii are positive the base points are forced to be \(x,y\). The cone law of cosines therefore gives the sum of these squared moments minus twice the integrated product of the radii times the cosine of the angle capped at \(\pi\). If that cosine is nonnegative, Cauchy–Schwarz gives \(\int rs\le4\delta^2\sqrt{ab}\), attained by constant radii over the two points. For a negative cosine the minimum uses zero product. Give each of two atoms weight one half and pair \((2\delta\sqrt{2a},0)\) and \((0,2\delta\sqrt{2b})\) through the cone tip. This preserves both moments and attains zero product. Combining the two regimes yields the cosine capped at \(\pi/2\), also valid for a zero endpoint.
+\end{proof}
+
 The square root of mass is a radial coordinate on a metric cone over \(X\). Nearby Dirac masses are partly transported; beyond the cutoff angle it is cheaper to annihilate at \(x\) and recreate at \(y\). This gives a precise geometric meaning to the transport--reaction tradeoff.
 
 ### Dynamic Hellinger--Kantorovich formula {#dynamic-hellinger-kantorovich-formula}

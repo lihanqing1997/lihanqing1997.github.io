@@ -29,7 +29,7 @@ oriented smooth \(n\)-manifold with boundary and let
 where \(\partial M\) has the outward-normal-first orientation.
 \end{theorem}
 
-### Reduction to a half-space chart
+<span id="reduction-to-a-half-space-chart"></span>
 
 \begin{proof}
 Choose an oriented partition
@@ -54,6 +54,8 @@ remaining term gives, by the one-dimensional fundamental theorem,
 \]
 The induced boundary orientation contributes exactly this sign. Summing the
 partition pieces proves the theorem.
+
+To check the orientation, placing \(-\partial_n\) before the first \(n-1\) coordinate vectors contributes \((-1)^n\). The tangential restriction of the last summand already has factor \((-1)^{n-1}\). Their product is \(-1\), agreeing with the lower endpoint in the integral. Compact support and local finiteness reduce the chart sum to finitely many terms.
 \end{proof}
 
 ### Classical integral theorems
@@ -87,6 +89,10 @@ If \(M\) is compact and
 has no boundary, then \(\int_M\mathrm{d}\omega=0\). In particular, an exact
 top form cannot have nonzero integral.
 \end{corollary}
+
+\begin{proof}
+A smooth form on compact \(M\) is compactly supported. Stokes therefore applies and the integral over the empty boundary is zero. An exact top form is \(d\omega\) for a globally defined form of degree one less, so its integral vanishes by the same identity.
+\end{proof}
 
 If a closed curve \(\gamma\) bounds an oriented surface \(S\), then
 \[

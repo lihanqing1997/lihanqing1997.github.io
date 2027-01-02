@@ -98,6 +98,10 @@ The local flows of
 \(X\) and \(Y\) commute if and only if \([X,Y]=0\).
 \end{proposition}
 
+\begin{proof}
+If \(\Phi_t\) is the flow of \(X\), differentiate \(D\Phi_t(p)^{-1}Y(\Phi_t p)\) at zero. The derivative of the inverse is \(-DX(p)\) and the second factor contributes \(DY(p)X(p)\), giving \([X,Y](p)\). By the flow law the derivative at time \(t\) is the pullback of the same bracket. Thus zero bracket makes \(\Phi_t\) preserve \(Y\). It sends \(Y\)-integral curves to \(Y\)-integral curves with transported initial values, giving local commutation by uniqueness. Conversely differentiate the commuting flow identity first in the \(Y\) time at zero to obtain preservation, then in the \(X\) time to get the zero bracket.
+\end{proof}
+
 Infinitesimally, the commutator loop
 \(\Phi_{-t}^Y\Phi_{-t}^X\Phi_t^Y\Phi_t^X\) differs from the identity by
 \(t^2[X,Y]+o(t^2)\). Thus the bracket measures the failure of the two

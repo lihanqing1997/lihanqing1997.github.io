@@ -162,6 +162,9 @@ For \(p=2\),
 2\sum_{i,k,j,\ell}
 D^X_{ik}D^Y_{j\ell}P_{ij}P_{k\ell}.
 \]
+\end{proposition}
+
+\begin{proof}\label{proof-of-proposition-quadratic-expansion}
 Indeed, expand \((D^X_{ik}-D^Y_{j\ell})^2\) and use the marginal identities:
 \[
 \sum_{j,\ell}P_{ij}P_{k\ell}=\left(\sum_jP_{ij}\right)\left(\sum_\ell P_{k\ell}\right)=a_ia_k,
@@ -169,7 +172,7 @@ Indeed, expand \((D^X_{ik}-D^Y_{j\ell})^2\) and use the marginal identities:
 \sum_{i,k}P_{ij}P_{k\ell}=b_jb_\ell.
 \]
 The two square terms are therefore fixed by the marginals; the cross term is exactly the displayed four-index sum. Thus minimizing distortion is equivalent to maximizing that correlation.
-\end{proposition}
+\end{proof}
 
 If both spaces have \(n\) points with uniform weights and \(P\) is restricted to scaled permutation matrices \(P_\sigma/n\), this becomes a quadratic assignment problem. The relaxed coupling polytope allows soft correspondences and spaces with different numbers of points, but it does not make the objective convex.
 
@@ -288,8 +291,14 @@ A common numerical objective is
 Linearizing the quadratic distortion at the current coupling produces an ordinary entropic transport subproblem, which can be solved by Sinkhorn scaling. Alternating or conditional-gradient schemes repeat this step.
 
 \begin{proposition}[What entropy does not fix]\label{proposition-what-entropy-does-not-fix}
-Entropic regularization makes each linearized subproblem smooth and numerically stable, but it does not in general make the full Gromov--Wasserstein objective convex. Some special regimes admit global guarantees, including sufficiently strong regularization under quantitative hypotheses; these require separate analysis. Iterations may converge to different stationary points from different initializations; a small primal update is not a certificate of global optimality.
+For positive discrete marginals and positive regularization each linearized entropic problem has a unique positive solution. The full Gromov–Wasserstein objective can still be nonconvex and a stationary point need not be globally optimal.
 \end{proposition}
+
+\begin{proof}\label{proof-of-proposition-what-entropy-does-not-fix}
+For positive marginals a linear cost plus positive relative entropy is strictly convex on the coupling polytope and smooth at its positive optimizer. A zero entry can be perturbed toward the positive product coupling, gaining an entropy term of order \(t\log t\) against only order-\(t\) changes on the positive entries. The optimizer is therefore interior. Small regularization can still require log-domain calculations.
+
+For a counterexample take identical two-point spaces with unit distances and equal weights. Set both diagonal coupling entries to \(t/2\) and both off-diagonals to \((1-t)/2\). The two distances disagree for two independent pairs precisely when one pair is diagonal and the other is not. Thus the unhalved squared distortion is \(2t(1-t)\). Relative entropy from the product is \(t\log(2t)+(1-t)\log(2(1-t))\). At \(t=1/2\) the first derivative of their regularized sum vanishes and the second is \(-4+4\varepsilon\). For \(0<\varepsilon<1\) this is strictly negative. A stationary point can therefore fail even local minimality.
+\end{proof}
 
 ### Features, barycenters, and structured data {#features-barycenters-and-structured-data}
 
@@ -347,8 +356,12 @@ If \(X\) is compact and
 \longrightarrow0
 \quad\text{almost surely}.
 \]
-Indeed, compactness gives \(W_p(\widehat\mu_n,\mu)\to0\).
+
 \end{corollary}
+
+\begin{proof}\label{proof-of-corollary-empirical-consistency}
+By the strong law on a countable uniformly dense subset of \(C(X)\) and uniform approximation, the empirical laws converge weakly almost surely. Compactness bounds every distance moment uniformly, giving \(W_p\to0\) for finite \(p\ge1\). For independent pairs \((x,y),(x',y')\) drawn from a coupling on the common space, the triangle inequality bounds \(|d(x,x')-d(y,y')|\) by \(d(x,y)+d(x',y')\). Minkowski bounds its \(L^p\) norm by twice the coupling cost in root units. Infimizing gives the conclusion under either normalization of the distortion.
+\end{proof}
 
 Consistency does not by itself give a dimension-free rate, an identifiable pointwise correspondence, or reliable global optimization. Statistical error, symmetry-induced nonidentifiability, and numerical nonconvexity are three separate sources of uncertainty.
 

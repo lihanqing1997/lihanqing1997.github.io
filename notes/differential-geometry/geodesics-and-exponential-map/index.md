@@ -109,9 +109,12 @@ covariant \(s\)- and \(t\)-derivatives, then integrate by parts:
 \begin{theorem}[Gauss lemma]\label{theorem-gauss-lemma}
 Radial geodesics are
 orthogonal to the images under \(\exp_p\) of spheres in \(T_pM\). Consequently
-the radial geodesic in a normal neighborhood uniquely minimizes length from
-\(p\).
+in a normal ball the radial geodesic uniquely minimizes length from \(p\) to each point of the ball, up to increasing reparametrization.
 \end{theorem}
+
+\begin{proof}
+Vary unit initial vectors \(u(s)\) and set \(F(t,s)=\exp_p(tu(s))\). With \(T=F_t\) and \(S=F_s\), torsion freedom gives \(\nabla_T S=\nabla_S T\). Metric compatibility and the geodesic equation give \(\partial_t\langle T,S\rangle=\frac12\partial_s\|T\|^2=0\). Since \(S=0\) at \(t=0\), the pairing vanishes. The tangent to any curve in polar coordinates now has squared speed equal to squared radial speed plus a nonnegative angular term. Its length from the center is at least the total change of radius. Equality requires no angular motion away from the center and no reversal of radius, giving the radial path. Leaving a normal ball costs at least its radius by applying this bound up to each smaller sphere, longer than the radial distance to any interior point.
+\end{proof}
 
 ### Completeness
 
@@ -121,6 +124,16 @@ Riemannian manifold, the following are equivalent: metric completeness;
 geodesic completeness; compactness of closed bounded sets. Under these
 conditions every two points are joined by a minimizing geodesic.
 \end{theorem}
+
+\begin{proof}
+A metric-complete manifold has complete geodesics. A geodesic has constant speed, so a finite-time endpoint would give a Cauchy limit of its positions. In a compact coordinate neighborhood of that limit the bounded speed bounds coordinate velocities by positive definiteness. Smooth geodesic ODE continuation on this compact part of the tangent bundle extends past the endpoint.
+
+Suppose now every geodesic extends indefinitely. Fix \(p,q\) at distance \(r>0\) and a small normal sphere of radius \(\epsilon<r\) about \(p\). Every nearly shortest curve meets this compact sphere, so a point \(x\) on it minimizes distance to \(q\) with \(d(x,q)=r-\epsilon\), by the triangle inequality and passage to the infimum. Extend the unit radial geodesic \(\gamma\) through \(x\) to time \(r\). The set of \(t\) in \([\epsilon,r]\) with \(d(\gamma(t),q)=r-t\) is closed and nonempty. At such a time \(d(p,\gamma(t))=t\) by the triangle inequality.
+
+If its largest time were below \(r\), repeat the sphere construction at \(\gamma(t)\) with a sufficiently small radius \(s<r-t\). Joining the radial segment there to the new minimizing sphere point gives a path of length \(t+s\) whose endpoint is at distance \(r-t-s\) from \(q\). It minimizes from \(p\), again by the triangle inequality. It cannot have a corner. In normal coordinates around a corner of unequal unit directions \(v,w\), the two nearby points have coordinates \(-hv,hw\) and a straight coordinate shortcut has length \(h\|v+w\|+o(h)<2h\). Thus the new segment continues \(\gamma\), contradicting maximality. Hence \(\gamma(r)=q\) and it minimizes.
+
+The closed metric ball of radius \(R\) is consequently the image under \(\exp_p\) of the closed tangent ball of radius \(R\), compact by finite dimension. Every closed bounded set is a closed subset of such a ball. Conversely a Cauchy sequence is bounded and therefore has compact closure under this last condition. A convergent subsequence forces convergence of the full Cauchy sequence.
+\end{proof}
 
 \begin{example}\label{example-completeness}
 The punctured plane with its

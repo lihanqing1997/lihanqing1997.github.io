@@ -73,6 +73,10 @@ T_t=(1-t)\operatorname{id}+tT.
 For quadratic transport with \(\mu_0\) absolutely continuous, Brenier's theorem makes this the unique geodesic whenever the optimal plan is unique.
 \end{corollary}
 
+\begin{proof}\label{proof-of-corollary-interpolation-induced-by-a-map}
+Substitute \(\pi=(\mathrm{id},T)_\#\mu_0\) into interpolation of the coupled endpoints. Composition of pushforwards yields the formula. Conversely glue optimal couplings for the two segments of any constant-speed geodesic at time \(0<t<1\), obtaining \((X,Z,Y)\). Then \(W_2(\mu_0,\mu_1)\le\|Y-X\|_{L^2}\le\|Z-X\|_{L^2}+\|Y-Z\|_{L^2}=W_2(\mu_0,\mu_1)\). Thus the endpoint coupling is optimal. Equality in the Hilbert triangle inequality and the segment lengths force \(Z=(1-t)X+tY\) almost surely, including the constant case. Uniqueness of the endpoint plan therefore determines each intermediate law.
+\end{proof}
+
 \begin{example}[Translation]\label{example-translation}
 If \(T(x)=x+a\), then \(\mu_t=(x\mapsto x+ta)_\#\mu_0\). The entire distribution moves rigidly at constant speed.
 \end{example}

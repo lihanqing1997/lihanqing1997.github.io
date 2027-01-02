@@ -101,6 +101,10 @@ f(x)=\sum_{n\le x}\mu(n)G(x/n)
 with appropriate floor interpretation.
 \end{theorem}
 
+\begin{proof}
+Substitute the formula for \(G(x/n)\) into the right side and group pairs of positive integers by their product \(k\). All sums are finite. The resulting coefficient of \(f(x/k)\) is \(\sum_{n\mid k}\mu(n)\), equal to one for \(k=1\) and zero for \(k>1\) by the divisor identity. This leaves \(f(x)\) for \(x\ge1\).
+\end{proof}
+
 A basic consequence is the count of coprime integers:
 \[
 \#\{1\le k\le x:\gcd(k,n)=1\}

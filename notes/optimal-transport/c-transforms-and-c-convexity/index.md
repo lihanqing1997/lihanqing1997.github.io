@@ -112,6 +112,10 @@ If \(\varphi\) is an optimal Kantorovich potential and \(\pi\) is an optimal pla
 whenever the potentials and cost are continuous; in general the inclusion holds \(\pi\)-almost surely.
 \end{corollary}
 
+\begin{proof}\label{proof-of-corollary-the-c-superdifferential}
+For the optimal pair \((\varphi,\varphi^c)\) integrate the nonnegative slack \(c(x,y)-\varphi(x)-\varphi^c(y)\) under \(\pi\). Its integral is the primal-dual gap, zero by optimality and duality. Thus the equality defining the contact set holds almost surely. If the slack is continuous, a positive value at a support point would be positive on an open neighborhood of positive mass, impossible.
+\end{proof}
+
 ### Cyclical monotonicity {#cyclical-monotonicity}
 
 \begin{definition}[Cyclical monotonicity]\label{definition-cyclical-monotonicity}

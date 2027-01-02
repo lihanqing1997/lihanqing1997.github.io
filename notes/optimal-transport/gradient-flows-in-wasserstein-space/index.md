@@ -104,14 +104,17 @@ W_2(\mu_\tau^m,\mu_\tau^n)
 \le\sum_{k=m}^{n-1}W_2(\mu_\tau^k,\mu_\tau^{k+1})
 \le C\sqrt{t-s+\tau}.
 \]
-More precisely, writing \(C^2=2(\mathcal F(\mu_\tau^0)-\inf\mathcal F)\),
+\end{corollary}
+
+\begin{proof}\label{proof-of-corollary-temporal-modulus}
+Use the triangle inequality for the chain of iterates. Apply Cauchy–Schwarz to \(\sqrt\tau\) and each step distance divided by \(\sqrt\tau\), then use the preceding telescoped energy inequality. Writing \(C^2=2(\mathcal F(\mu_\tau^0)-\inf\mathcal F)\),
 \[
 \sum_{k=m}^{n-1}W_2(\mu_\tau^k,\mu_\tau^{k+1})
 \le\sqrt{(n-m)\tau}\left(\sum_{k=m}^{n-1}\frac{W_2^2(\mu_\tau^k,\mu_\tau^{k+1})}{\tau}\right)^{1/2}
 \le C\sqrt{t-s}.
 \]
 For arbitrary times of the piecewise constant interpolation, rounding to grid times changes \(t-s\) by at most \(\tau\), yielding the stated relaxed bound.
-\end{corollary}
+\end{proof}
 
 ### Euler equation of one step {#euler-equation-of-one-step}
 

@@ -75,6 +75,10 @@ The covariant derivative satisfies the second Bianchi identity
 \]
 \end{theorem}
 
+\begin{proof}
+Compute at a point in normal coordinates with \(R(X,Y)=[\nabla_X,\nabla_Y]-\nabla_{[X,Y]}\). Christoffel symbols and first metric derivatives vanish there. Lowering the last index gives \(2R_{ijkl}=g_{jl,ik}-g_{jk,il}-g_{il,jk}+g_{ik,jl}\) where commas denote partial derivatives. This follows by differentiating the Christoffel formula and subtracting with \(i,j\) exchanged. Symmetry of the metric and commuting partials give both skew symmetries and pair interchange. The cyclic sum over \(i,j,k\) cancels every second derivative with its opposite, proving the first Bianchi identity. For the second use the full curvature expression \(\partial_i\Gamma_j-\partial_j\Gamma_i+[\Gamma_i,\Gamma_j]\). At the chosen point every derivative of the product terms contains a zero Christoffel factor. Covariant differentiation reduces there to ordinary differentiation. The cyclic sum of \(\partial_k(\partial_i\Gamma_j-\partial_j\Gamma_i)\) vanishes by equality of mixed partials. Tensoriality extends the identities to every frame.
+\end{proof}
+
 ### Sectional, Ricci, and scalar curvature
 
 \begin{definition}\label{definition-sectional-ricci-and-scalar-curvature}
@@ -118,6 +122,10 @@ variational field \(J\) of a variation through geodesics satisfies
 \frac{D^2J}{\mathrm{d}t^2}+R(J,\dot\gamma)\dot\gamma=0.
 \]
 \end{theorem}
+
+\begin{proof}
+Let \(T\) and \(J\) be the time and variation fields of the two-parameter map. Their parameter directions commute. Hence \(\nabla_J T=\nabla_T J\) by torsion freedom. Differentiate \(\nabla_T T=0\) along the variation and use the curvature commutator. This gives \(0=\nabla_T\nabla_J T+R(J,T)T=\nabla_T^2 J+R(J,T)T\). Restrict to the central geodesic.
+\end{proof}
 
 Positive sectional curvature focuses nearby geodesics; negative curvature
 separates them. Jacobi fields also identify the differential of the

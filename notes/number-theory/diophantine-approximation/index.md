@@ -63,10 +63,10 @@ p_nq_{n-1}-p_{n-1}q_n=(-1)^{n-1}.
 \]
 
 \begin{theorem}\label{theorem-continued-fractions}
-Convergents satisfy
+For an irrational real number \(\alpha\) its simple continued fraction convergents satisfy
 \[
 \left|\alpha-\frac{p_n}{q_n}\right|
-<\frac1{q_nq_{n+1}}<\frac1{q_n^2}.
+<\frac1{q_nq_{n+1}}\le\frac1{q_n^2}.
 \]
 If \(0<q<q_{n+1}\), then
 \[
@@ -74,6 +74,10 @@ If \(0<q<q_{n+1}\), then
 \]
 for every integer \(p\). Thus convergents are best approximations.
 \end{theorem}
+
+\begin{proof}
+Write \(t\) for the complete quotient after the \(n\)th convergent. The recurrence gives \(\alpha=(p_nt+p_{n-1})/(q_nt+q_{n-1})\) with \(t>a_{n+1}\). The adjacent determinant is \(\pm1\), so \(|q_n\alpha-p_n|=1/(q_nt+q_{n-1})<1/q_{n+1}\). Denominators are nondecreasing, with a possible initial tie. For optimality express \((p,q)\) as an integer combination of the adjacent vectors at \(n,n+1\) using unimodularity. The first coefficient cannot vanish. If the second vanishes the assertion follows by taking a nonzero multiple. Otherwise the coefficients have opposite signs because \(0<q<q_{n+1}\). The two adjacent signed errors alternate, so their weighted contributions have the same sign and magnitude at least that of the first error in total.
+\end{proof}
 
 \begin{example}\label{example-continued-fractions}
 \[
@@ -98,6 +102,10 @@ Every irrational
 The constant \(1/\sqrt5\) is optimal.
 \end{theorem}
 
+\begin{proof}
+The exact error formula gives \(1/(q_n|q_n\alpha-p_n|)=a_{n+1}+[0;a_{n+2},\ldots]+q_{n-1}/q_n\). If infinitely many partial quotients are at least three this exceeds \(\sqrt5\) infinitely often. If eventually all are at most two and infinitely many are two, the following tail exceeds \(1/3\) at these indices, again giving \(2+1/3>\sqrt5\). Otherwise all late digits are one. The forward tail is \(1/\phi\) for \(\phi=(1+\sqrt5)/2\). The rational backward ratios iterate \(r\mapsto1/(1+r)\), alternating strictly around its irrational fixed point \(1/\phi\). Infinitely many sums therefore exceed \(1+2/\phi=\sqrt5\). For sharpness, at \(\alpha=\phi\) the nonzero integer \(p^2-pq-q^2\) has absolute value at least one. Factoring it implies \(q^2|\phi-p/q|\ge1/|p/q-(1-\sqrt5)/2|\). Along any sequence approaching \(\phi\) the right side tends to \(1/\sqrt5\), excluding infinitely many solutions for any smaller constant.
+\end{proof}
+
 A number is badly approximable if
 \[
 \left|\alpha-\frac pq\right|>\frac c{q^2}
@@ -105,7 +113,7 @@ A number is badly approximable if
 for some \(c>0\) and all \(p,q\). This is equivalent to bounded continued
 fraction coefficients. Quadratic irrationals are badly approximable.
 
-\begin{theorem}[Roth]\label{theorem-roth}
+\begin{theorem}[External result. Roth]\label{theorem-roth}
 If \(\alpha\) is
 algebraic irrational, then for every \(\varepsilon>0\),
 \[
@@ -113,6 +121,8 @@ algebraic irrational, then for every \(\varepsilon>0\),
 \]
 has only finitely many rational solutions.
 \end{theorem}
+
+**Imported result.** This is the main theorem of K. F. Roth, *Rational approximations to algebraic numbers*, Mathematika 2 (1955), 1–20, with corrigendum p. 168. The required multivariable auxiliary polynomial estimates go beyond the continued fraction argument. Fix a real algebraic irrational and take reduced fractions with positive denominators. For exponent \(2+\varepsilon>2\) the theorem gives a finite exceptional set. Taking one more than its largest denominator yields an eventual lower bound, without an effective value for that cutoff. At exponent two the earlier convergents show why the strict gap matters.
 
 Dirichlet shows exponent \(2\) is universal; Roth shows algebraic
 irrationals cannot improve it by any fixed power. Liouville's earlier,

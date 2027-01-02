@@ -158,6 +158,10 @@ v^{(k+1)}=b\oslash(K^\top u^{(k+1)}),
 where \(\oslash\) is componentwise division. Every row update enforces the first marginal exactly, and every column update enforces the second.
 \end{proposition}
 
+\begin{proof}\label{proof-of-proposition-sinkhorn-iterations}
+With positive marginals and strictly positive kernel all denominators are positive by induction. In \(\operatorname{diag}(u^{(k+1)})K\operatorname{diag}(v^{(k)})\) row \(i\) sums to \(u_i^{(k+1)}(Kv^{(k)})_i=a_i\). Replacing the last scaling by \(v^{(k+1)}\) makes column \(j\) sum to \(v_j^{(k+1)}(K^\top u^{(k+1)})_j=b_j\). This second change may alter the row sums, so the identities hold at their respective half steps.
+\end{proof}
+
 ### A practical scaling loop {#a-practical-scaling-loop}
 
 {::nomarkdown}

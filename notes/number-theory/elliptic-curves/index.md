@@ -44,11 +44,17 @@ abelian group. If \(P=(x_1,y_1)\), \(Q=(x_2,y_2)\), \(P\ne\pm Q\), then
 x_3=\lambda^2-x_1-x_2,\qquad
 y_3=\lambda(x_1-x_3)-y_1
 \]
-give \(P+Q=(x_3,y_3)\). For doubling,
+give \(P+Q=(x_3,y_3)\). For doubling with \(y_1\ne0\),
 \[
 \lambda=\frac{3x_1^2+A}{2y_1}.
 \]
 \end{theorem}
+
+\begin{proof}[Calculation and the divisor-class identification.]
+For finite distinct nonopposite points the line \(y=y_1+\lambda(x-x_1)\) has the displayed slope. Substituting into the cubic gives a monic cubic in \(x\) with quadratic coefficient \(-\lambda^2\). Its roots sum to \(\lambda^2\), so the third root is \(x_3\). Negate the line ordinate there to get \(y_3\). At a repeated point implicit differentiation gives \(2y_1\lambda=3x_1^2+A\). A vertical line instead meets the curve at \(O\) and gives the inverse pair, including doubling when \(y_1=0\).
+
+For associativity use the genus-one divisor-class identification in Silverman, *The Arithmetic of Elliptic Curves*, Chapter III, §3, Proposition 3.4. The external input identifies a point \(P\) on a smooth projective genus-one curve with chosen origin \(O\) with the class of \((P)-(O)\). Work over the algebraic closure. These hypotheses follow from the nonsingular cubic and its rational point at infinity. The divisor of a nonvertical line function is its three intersections counted with multiplicity minus \(3(O)\), using its order-three pole at infinity. For \(x-x_3\) the divisor is the two inverse points minus \(2(O)\). Subtraction shows the reflected third intersection represents the sum of the first two classes. A vertical line gives inverse classes and \(O\) represents zero. The abelian group laws follow from addition of divisor classes. The formulas preserve \(K\)-rational points, so they form a subgroup.
+\end{proof}
 
 A line intersects a cubic in three points counted with multiplicity.
 Define \(P+Q\) as the reflection of the third intersection across the
@@ -72,12 +78,14 @@ Rational input produces rational output, but denominators grow rapidly.
 
 ### Rational points
 
-\begin{theorem}[Mordell-Weil]\label{theorem-mordell-weil}
+\begin{theorem}[External result. Mordell-Weil]\label{theorem-mordell-weil}
 \[
 E(\mathbb Q)\cong E(\mathbb Q)_{\mathrm{tors}}\oplus\mathbb Z^r
 \]
 for a finite torsion group and a finite rank \(r\).
 \end{theorem}
+
+**Imported result.** Use Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., Chapter VIII, §§4–6, for the finite generation theorem by descent and heights. The curve here is nonsingular, has the rational point at infinity and is defined over the number field \(\mathbb Q\). The theorem thus makes its rational point group finitely generated. The structure theorem for finitely generated abelian groups splits off a free part of finite rank. The remaining finite cyclic factors consist exactly of torsion points. The splitting need not be canonical.
 
 The proof uses descent. A naive height \(h(x(P))\) measures arithmetic
 complexity, while the canonical height satisfies
@@ -109,11 +117,13 @@ computable approximations that bound the Mordell-Weil rank.
 
 ### Modularity
 
-\begin{theorem}[modularity]\label{theorem-modularity}
+\begin{theorem}[External result. modularity]\label{theorem-modularity}
 Every elliptic
 curve over \(\mathbb Q\) is modular: its \(L\)-function agrees with the
 \(L\)-function of a weight-two newform of matching level.
 \end{theorem}
+
+**Imported result.** Use Breuil, Conrad, Diamond and Taylor, [*On the modularity of elliptic curves over \(\mathbb Q\)*, Theorem A](https://math.stanford.edu/~conrad/papers/tswfinal.pdf). The required modularity lifting is external. A rational Weierstrass equation with nonzero discriminant and the specified rational origin defines an elliptic curve over \(\mathbb Q\), so the theorem applies without a semistability restriction. In newform language the level is the conductor. Comparing the Euler factors at a good prime gives \(a_p=p+1-\#E(\mathbb F_p)\) in the notation of the next chapter.
 
 This bridge between algebraic geometry and analysis supplied the route to
 Fermat's last theorem and motivates the Birch-Swinnerton-Dyer conjecture,

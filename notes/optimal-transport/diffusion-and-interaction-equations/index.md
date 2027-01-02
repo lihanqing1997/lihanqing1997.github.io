@@ -77,6 +77,10 @@ The formal \(W_2\)-gradient flow is
 \]
 \end{corollary}
 
+\begin{proof}\label{proof-of-corollary-gradient-flow-equation}
+Work formally with smooth positive densities, even interaction kernel, and integrable derivatives with zero boundary flux or sufficient decay. Perturb by a smooth zero-mass function \(\eta\). The first variation is \(\int (U'(\rho)+V+W*\rho)\eta\), since the two differentiated interaction terms coincide by exchanging variables. For \(\eta=-\nabla\cdot(\rho v)\) integration by parts gives the pairing of \(v\) with the gradient of that potential in \(L^2(\rho)\). Steepest descent uses its negative as velocity. Insert that velocity in the continuity equation for the stated sign.
+\end{proof}
+
 ### Energy dissipation {#energy-dissipation}
 
 \begin{proposition}[Dissipation identity]\label{proposition-dissipation-identity}
@@ -168,6 +172,10 @@ If \(Z=\int e^{-V}\,\mathrm{d}x<\infty\), its equilibrium is \(\gamma=Z^{-1}e^{-
 \]
 \end{theorem}
 
+\begin{proof}\label{proof-of-theorem-fokker-planck-flow}
+In the smooth positive regime with finite energy and integrable potential at equilibrium, \(U'(\rho)=1+\log\rho\) and \(\rho\nabla\log\rho=\nabla\rho\). Insert these into the formal flow with zero interaction. Since \(\nabla\gamma=-\gamma\nabla V\), equilibrium has zero flux. Finally \(\log(\rho/\gamma)=\log\rho+V+\log Z\). Integrating against \(\rho\) gives \(\mathcal F(\rho)+\log Z\) and evaluating at \(\gamma\) gives \(\mathcal F(\gamma)=-\log Z\).
+\end{proof}
+
 This is the forward equation of the Langevin diffusion
 \[
 \mathrm{d}X_t=-\nabla V(X_t)\,\mathrm{d}t+\sqrt2\,\mathrm{d}B_t.
@@ -229,6 +237,10 @@ the gradient flow is
 \partial_t\rho=\nabla\cdot\{\rho\nabla(W*\rho)\}.
 \]
 \end{theorem}
+
+\begin{proof}\label{proof-of-theorem-aggregation-equation}
+Assume an even differentiable kernel and smooth densities with the convolution and boundary operations justified. In the direction \(\eta\) the two terms in the derivative are equal by exchanging \(x,y\) and using \(W(x-y)=W(y-x)\). Their sum cancels the half, leaving \(\int(W*\rho)\eta\). The continuity equation with negative potential gradient gives the displayed flow. Without symmetry the first variation uses the even part of \(W\).
+\end{proof}
 
 Attractive kernels may concentrate mass, while repulsive kernels spread it. Adding entropy or power internal energy gives the aggregation--diffusion equation
 \[

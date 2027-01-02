@@ -77,6 +77,10 @@ smooth \(F:M\to N\),
 \]
 \end{proposition}
 
+\begin{proof}
+In a target chart write a form as a sum of \(f\,dy^{i_1}\wedge\cdots\wedge dy^{i_k}\). Pullback replaces \(f\) by \(f\circ F\) and \(dy^i\) by \(dF^i\). The exterior product rule and \(d^2=0\) leave only \(d(f\circ F)\) wedged with those factors. By the chain rule this first term is \(F^*(df)\). The resulting equality is local on the source, hence global.
+\end{proof}
+
 This identity can be checked in coordinates and then is intrinsic. It is
 the mechanism by which changes of variables preserve differential relations.
 

@@ -86,13 +86,16 @@ and integrate \(a\); zero period makes the primitive periodic.
 \end{example}
 
 \begin{theorem}[Mayer-Vietoris]\label{theorem-mayer-vietoris}
-If
-\(M=U\cup V\), there is a long exact sequence
+For an open cover \(M=U\cup V\), there is a long exact sequence
 \[
 \cdots\to H^{k-1}(U\cap V)\to H^k(M)\to
 H^k(U)\oplus H^k(V)\to H^k(U\cap V)\to\cdots.
 \]
 \end{theorem}
+
+\begin{proof}
+In each degree restrict forms to the two open sets and send a pair to the difference on their overlap. The first map is injective and compatible pairs glue uniquely, so exactness holds in the middle. For a form \(\alpha\) on the overlap and subordinate partition \(\rho_U+\rho_V=1\), extend \(\rho_V\alpha\) by zero to \(U\) and \(-\rho_U\alpha\) by zero to \(V\). The supports make the extensions smooth and their difference is \(\alpha\). This proves surjectivity. Both maps commute with \(d\). The connecting map takes a closed overlap form, lifts to a pair, differentiates and glues. Changing lifts changes the result by an exact global form, and an exact overlap form has a lift that is itself a derivative. A zero connecting class lets us subtract a global primitive from a lift, leaving a closed lifting pair. A closed pair whose difference is exact can be adjusted by the derivative of a lift of that primitive to glue. Finally a global class vanishing on both opens has local primitives whose difference is closed and maps back to that class. These three kernel computations prove exactness at every degree.
+\end{proof}
 
 A partition of unity produces the cochain-level splitting behind this
 sequence. Applying it to two contractible arcs of \(S^1\), or to hemispheres
@@ -107,13 +110,15 @@ H_{\mathrm{dR}}^k(S^n)\cong
 
 ### Integration and topology
 
-\begin{theorem}[de Rham]\label{theorem-de-rham}
+\begin{theorem}[External result. de Rham]\label{theorem-de-rham}
 Integration over
 smooth singular cycles induces an isomorphism
 \[
 H_{\mathrm{dR}}^k(M)\cong H^k_{\mathrm{sing}}(M;\mathbb R).
 \]
 \end{theorem}
+
+**Imported result.** Use Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 18, de Rham theorem and smooth approximation of chains. The global comparison of cohomology theories is the imported topological result. For a smooth singular simplex \(\sigma\) define \(I(\omega)(\sigma)=\int_{\Delta^k}\sigma^*\omega\). By naturality of the exterior derivative and Stokes on the simplex, \(I(d\omega)(\sigma)=I(\omega)(\partial\sigma)\). Thus a closed form gives a cocycle and changing its representative by an exact form adds a coboundary. The comparison theorem says exactly that the induced map for a smooth manifold with real coefficients is bijective. This also explains why its evaluation on cycles does not depend on the chosen representatives.
 
 Thus a differential invariant defined using charts and derivatives depends
 only on the underlying topology. For a compact oriented \(n\)-manifold,

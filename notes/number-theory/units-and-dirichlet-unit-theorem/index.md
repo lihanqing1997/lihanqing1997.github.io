@@ -68,15 +68,12 @@ where \(\mu(K)\) is the finite cyclic group of roots of unity in \(K\).
 Equivalently, \(L(\mathcal O_K^\times)\) is a full lattice in \(H\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The kernel of \(L\)
-consists of algebraic integers all of whose conjugates have absolute value
-\(1\). Bounded coefficients of their minimal polynomials show that only
-finitely many exist; Kronecker's theorem identifies them as roots of unity.
-Discreteness of the image follows by the same bounded-conjugate argument.
-Minkowski's convex-body theorem produces enough independent units to make
-the image span the \((r_1+r_2-1)\)-dimensional hyperplane. A discrete
-full-rank subgroup is a lattice, yielding the decomposition.
+\begin{proof}
+The images of algebraic integers under the real and complex embeddings form a lattice of full real dimension \(d=r_1+2r_2\) by the integral basis and its nonzero discriminant. A bounded set of log coordinates therefore contains only finitely many images of units, since it bounds all conjugate magnitudes. This proves discreteness and finiteness of the kernel. A finite subgroup of a field's multiplicative group is cyclic by the root count for \(t^m-1\) applied to its exponent. A unit is in the kernel exactly when it is a root of unity, since all kernel elements have finite order and roots of unity have conjugates of modulus one.
+
+For \(h\in H\) bound each real coordinate by \(Ce^{h_i}\) in absolute value and each complex coordinate by \(Ce^{h_i/2}\) in modulus. This symmetric convex box has volume \((2C)^{r_1}(\pi C^2)^{r_2}\) independent of \(h\). Choose \(C>1\) making it larger than \(2^d\) times lattice covolume. Translating pieces of the half-sized box into one fundamental cell forces an overlap. Subtracting the two points gives a nonzero integer \(\alpha\) in the original box. Thus \(L_i(\alpha)-h_i\le 2\log C\) and the sum of the differences is \(\log|N(\alpha)|\ge0\), giving a uniform lower bound for each as well.
+
+All such principal ideals have norm at most \(C^d\). Only finitely many ideals have bounded index, since an additive subgroup of index \(m\) contains \(m\mathcal O_K\) and the quotient is finite. Fix one generator for each of the principal ideals on this list. Dividing \(\alpha\) by the matching generator gives a unit whose log vector is at a uniformly bounded distance from \(h\). A proper subspace of \(H\) could not stay this close to every point. Choose a spanning independent set of log vectors. Its integer span has a compact fundamental parallelepiped containing only finitely many other image points by discreteness. Hence the log image is a finite-index enlargement of this lattice, freely generated in rank \(\dim H\). Lift a free basis to units. Their products split the map to the log lattice, leaving exactly the finite kernel.
 \end{proof}
 
 ### Real quadratic fields and Pell equations

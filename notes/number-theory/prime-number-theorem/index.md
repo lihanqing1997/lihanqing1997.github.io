@@ -95,14 +95,15 @@ a contradiction.
 
 ### Tauberian conclusion
 
-\begin{theorem}[Wiener-Ikehara theorem]\label{theorem-wiener-ikehara-theorem}
-If
-\(A(x)\) is nondecreasing and
+\begin{theorem}[External result. Wiener-Ikehara theorem]\label{theorem-wiener-ikehara-theorem}
+Let \(A(x)\) be nonnegative, right-continuous and nondecreasing on \([1,\infty)\) and zero to the left of one. Suppose its Mellin–Stieltjes transform converges for \(\operatorname{Re}s>1\) and for \(a>0\) the difference
 \[
 \int_{1^-}^{\infty}x^{-s}\,\mathrm{d}A(x)-\frac{a}{s-1}
 \]
-extends continuously to \(\operatorname{Re}s\ge1\), then \(A(x)\sim ax\).
+extends continuously to \(\operatorname{Re}s\ge1\). Then \(A(x)\sim ax\).
 \end{theorem}
+
+**Imported result.** The Tauberian implication is the Wiener–Ikehara theorem. See [Theorem 5, asymptotics lecture](https://www.cs.purdue.edu/homes/spa/talks/paris13.pdf#page=32) for the Dirichlet-series form needed here. In the application the jumps are \(\Lambda(n)\ge0\) and bounded by \(\log n\), so the series converges absolutely on the open right half-plane beyond one. Its logarithmic-derivative representation and the simple pole of zeta give residue one. Subtracting \(1/(s-1)\) removes this pole. Nonvanishing at all other points of the line gives the required local continuous extension, hence \(\psi(x)/x\to1\).
 
 Apply the theorem with \(A=\psi\) and
 \(-\zeta'/\zeta\). The pole at \(1\) has residue \(1\), and the zero-free

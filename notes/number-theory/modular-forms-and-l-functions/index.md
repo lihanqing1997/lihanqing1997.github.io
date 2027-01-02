@@ -78,7 +78,7 @@ has weight \(12\).
 
 \begin{theorem}\label{theorem-hecke-operators-and-euler-products}
 If a normalized cusp form
-\(f=\sum_{n\ge1}a_nq^n\) of weight \(k\) is a simultaneous Hecke eigenform,
+\(f=\sum_{n\ge1}a_nq^n\) of weight \(k\) for the full modular group is a simultaneous Hecke eigenform,
 then
 \[
 a_{mn}=a_ma_n\quad(\gcd(m,n)=1),\qquad
@@ -90,6 +90,10 @@ L(f,s)=\sum_{n\ge1}\frac{a_n}{n^s}
 =\prod_p(1-a_pp^{-s}+p^{k-1-2s})^{-1}.
 \]
 \end{theorem}
+
+\begin{proof}
+Use the usual full-level normalization \((T_m f)(z)=m^{k-1}\sum_{ad=m}d^{-k}\sum_{b=0}^{d-1}f((az+b)/d)\). Summing the roots of unity kills frequencies not divisible by \(d\), leaving coefficient \(\sum_{r\mid(m,n)}r^{k-1}a_{mn/r^2}\) at \(q^n\). At \(n=1\) this identifies the eigenvalue as \(a_m\) because \(a_1=1\). For coprime indices only the term \(r=1\) remains. Taking \(m=p,n=p^j\) gives the two-term recurrence for \(j\ge1\). Multiplying the local generating series by \(1-a_pt+p^{k-1}t^2\) cancels all positive coefficients. Substitute \(t=p^{-s}\) and use multiplicativity in the region of absolute convergence.
+\end{proof}
 
 The Hecke algebra turns geometric symmetries of modular curves into
 multiplicativity of Fourier coefficients.

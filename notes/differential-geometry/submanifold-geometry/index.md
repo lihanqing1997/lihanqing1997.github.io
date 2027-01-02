@@ -120,8 +120,7 @@ forms.
 ### First variation of volume
 
 \begin{theorem}\label{theorem-first-variation-of-volume}
-For a compactly supported
-normal variation with field \(V\),
+For a compactly supported normal variation with field \(V\), interpreting the change in volume on a compact region containing the support,
 \[
 \left.\frac{\mathrm{d}}{\mathrm{d}t}\right|_0
 \operatorname{Vol}(M_t)
@@ -129,6 +128,10 @@ normal variation with field \(V\),
 \]
 Hence minimal submanifolds are precisely critical points of volume.
 \end{theorem}
+
+\begin{proof}
+At time zero take an orthonormal tangent frame \(e_i\). Differentiating the induced metric in the variation gives \(\dot g_{ij}=\langle\overline\nabla_{e_i}V,e_j\rangle+\langle e_i,\overline\nabla_{e_j}V\rangle\) by commuting the parameter directions. The derivative of the volume density is half the metric trace of this expression times the density. Differentiating \(\langle V,e_i\rangle=0\) along \(e_i\) turns the trace factor into \(-\sum_i\langle V,\mathrm{II}(e_i,e_i)\rangle=-m\langle V,H\rangle\). Integrate over the compact support. If \(H\) vanishes all first variations vanish. Conversely test with \(V\) equal to \(H\) times a nonnegative smooth cutoff near any point with \(H\ne0\), using the normal exponential variation. This gives a strictly negative derivative.
+\end{proof}
 
 ### A worked application {#worked-application}
 

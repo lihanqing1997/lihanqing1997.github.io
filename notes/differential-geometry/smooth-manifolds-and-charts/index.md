@@ -105,6 +105,10 @@ cover of a smooth manifold \(M\), there are smooth functions
 \]
 \end{theorem}
 
+\begin{proof}
+A second-countable Hausdorff manifold is paracompact. Use the [locally finite shrinking and bump construction](/notes/general-topology/paracompactness-and-partitions-of-unity/) for the given open cover. Choose locally finite relatively compact coordinate balls \(V_i\) with closures inside assigned \(U_{\alpha(i)}\) and smaller closed sets covering the manifold. Smooth nonnegative bumps supported in \(V_i\) and positive on those closed sets have positive locally finite sum \(s\). Set \(\rho_\alpha\) to the sum of all bumps assigned to \(\alpha\) divided by \(s\). Local finiteness makes each union of the corresponding closed supports closed, hence the support lies in \(U_\alpha\). The normalized functions sum to one.
+\end{proof}
+
 Partitions of unity turn local constructions into global ones. They build
 Riemannian metrics, patch local differential forms, and permit integration
 without choosing a global chart. Their existence is the practical reason

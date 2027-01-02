@@ -190,6 +190,12 @@ The convergence used here is in \(L^2\)-distribution, not merely pointwise in th
 The ordinary empirical bootstrap is typically valid when \(\mathcal T_c\) is fully Hadamard differentiable with a unique linear derivative and the potential class is empirically regular. It may fail when the derivative is only directional, when the null is degenerate, or when the empirical support changes the active optimal face.
 \end{proposition}
 
+\begin{proof}\label{proof-of-proposition-bootstrap-principle}
+Write \(H_n=r_n(P_n-P)\) and \(H_n^*=r_n(P_n^*-P_n)\) for the perturbations of the pair of laws. Assume \(r_n\to\infty\), a tight weak limit \(G\) for \(H_n\), conditional weak convergence in probability of \(H_n^*\) to \(G\), joint asymptotic tightness tangentially to the derivative space, and Hadamard differentiability there with continuous linear derivative \(D\). On each compact set of tangent directions the first-order remainder is uniform along admissible perturbations approaching that set. Otherwise a violating sequence has a convergent subsequence of directions, contradicting Hadamard differentiability. Tightness lets us use that expansion at both \(H_n+H_n^*\) and \(H_n\) with vanishing remainder in joint probability. Subtract. The derivative terms reduce to \(DH_n^*\) by linearity. The conditional probability of a large remainder tends to zero in probability by Markov applied to that conditional probability. The continuous mapping theorem gives the desired conditional limit \(DG\), the same as for the original statistic.
+
+For a boundary example use the two-point transport cost with unit off-diagonal cost, \(|p-q|\). At \(p=q\) in the interior the derivative in the first coordinate is \(|h|\). For a fixed second law the ordinary centered bootstrap limit given the first perturbation \(z\) has the form \(|z+G'|-|z|\), with an independent nondegenerate Gaussian \(G'\). For \(z\ne0\) this has positive probability of being negative, whereas the target \(|G|\) never is. Thus the linearity assumption has real content.
+\end{proof}
+
 Possible remedies include subsampling, an \(m\)-out-of-\(n\) bootstrap, estimating the directional derivative and simulating its Gaussian argument, or using entropic regularization to obtain a smooth functional. Each remedy targets a different source of nonregularity and must be justified for the regime at hand.
 
 ### Estimating optimal potentials {#estimating-optimal-potentials}
@@ -203,8 +209,12 @@ For quadratic cost, estimate densities or potentials, solve an empirical or regu
 \[
 \|\widehat T-T\|_{L^2(\mu)}
 \]
-can be controlled by errors in the estimated potential, its gradient, or the source and target measures in stronger norms than weak convergence alone.
+equals the weighted gradient error and admits a square-root bound in the uniform potential error under the neighborhood assumptions below. Turning errors in the two measures into potential bounds is a separate regularity problem.
 \end{proposition}
+
+\begin{proof}\label{proof-of-proposition-plug-in-map-principle}
+Pointwise \(|\widehat T-T|=|\nabla(\widehat u-u)|\) wherever both gradients exist. Thus the weighted \(H^1\) seminorm of the potential error is precisely the map error. For an estimate in terms of values alone assume both potentials have \(L\)-Lipschitz gradients in a radius-\(h_0\) neighborhood of the source support and differ by at most \(\epsilon\) there after normalizing constants. For any unit \(v\) and \(0<h\le h_0\) the forward difference of their difference is bounded by \(2\epsilon/h\). Integrating the gradient along that segment bounds the directional derivative error relative to the difference quotient by \(Lh\). Take the supremum over directions and then the \(L^2(\mu)\) norm to get \(2\epsilon/h+Lh\). Choosing \(h=\sqrt{2\epsilon/L}\) when admissible gives \(2\sqrt{2L\epsilon}\). For zero error the gradients agree. This calculation requires neighborhood control, so convergence of the transport cost alone does not imply it.
+\end{proof}
 
 Raw empirical measures in dimension \(d\ge2\) usually yield a discrete plan rather than a globally defined map. A map estimator therefore requires interpolation, density smoothing, semi-discrete transport, or another structural regularization. Cost stability alone does not supply quantitative derivative error bounds or confidence statements for maps. Convexity does provide useful qualitative gradient stability, but rates require additional control of the potential class and the underlying distributions.
 

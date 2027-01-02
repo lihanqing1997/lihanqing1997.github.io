@@ -40,6 +40,10 @@ For a vector field \(Y\), it is
 and \(\mathcal L_X\) is a derivation for tensor products and contractions.
 \end{proposition}
 
+\begin{proof}
+Differentiating \(f(\Phi_t p)\) at zero gives \(Xf\). For a vector field differentiate \((D\Phi_t)^{-1}Y(\Phi_t p)\) at zero to get \(DY\,X-DX\,Y=[X,Y]\). A diffeomorphism pulls a tensor product back to the product of pullbacks, so differentiation gives the two Leibniz terms. Pullback also commutes with contraction since the tangent and cotangent transformations are inverse duals. Differentiating that equality proves compatibility.
+\end{proof}
+
 In coordinates, for a one-form \(\alpha\),
 \[
 (\mathcal L_X\alpha)_i=X^j\partial_j\alpha_i+\alpha_j\partial_iX^j.
@@ -91,6 +95,10 @@ On forms,
 [\mathcal L_X,\mathcal L_Y]=\mathcal L_{[X,Y]}.
 \]
 \end{proposition}
+
+\begin{proof}
+Naturality of \(d\) under the flow gives the first identity by differentiation. Pullback of \(\iota_Y\omega\) equals contraction of the pulled-back form by the pulled-back field. Differentiate and subtract the term acting on \(\omega\) to get the second identity. For the last use Cartan's formula \(\mathcal L_Y=d\iota_Y+\iota_Yd\). Commute \(\mathcal L_X\) past \(d\) using the first equality and replace the contraction commutator using the second. The result is \(d\iota_{[X,Y]}+\iota_{[X,Y]}d\).
+\end{proof}
 
 These relations form the Cartan calculus. They encode how flow,
 differentiation, and contraction interact and are indispensable in

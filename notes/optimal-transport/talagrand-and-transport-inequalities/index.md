@@ -132,17 +132,20 @@ Monotone convergence as \(R\uparrow\infty\) proves \(\nu d(x,x_0)<\infty\). Domi
 \end{proof}
 
 \begin{corollary}[Concentration]\label{corollary-concentration}
-Under \(T_1(C)\), every \(1\)-Lipschitz \(f\) satisfies
+Under \(T_1(C)\) with \(C>0\), for \(r\ge0\) every \(1\)-Lipschitz \(f\) satisfies
 \[
 \mu(f-\mu f\ge r)\le e^{-r^2/(2C)}.
 \]
+\end{corollary}
+
+\begin{proof}\label{proof-of-corollary-concentration}
 For \(r\ge0\) and \(\lambda>0\), Markov's inequality and the exponential-moment bound give
 \[
 \mu(f-\mu f\ge r)\le e^{-\lambda r}\mu e^{\lambda(f-\mu f)}
 \le\exp(-\lambda r+C\lambda^2/2).
 \]
 For \(r>0\), choose \(\lambda=r/C\), obtaining \(\exp(-r^2/(2C))\). For \(r=0\), the bound is simply \(\mu(f-\mu f\ge0)\le1\).
-\end{corollary}
+\end{proof}
 
 ### Talagrand's Gaussian \(T_2\) inequality {#talagrand-s-gaussian-t-2-inequality}
 

@@ -52,6 +52,10 @@ x\equiv a_i\pmod{n_i},\qquad1\le i\le r,
 has a unique solution modulo \(N=n_1\cdots n_r\).
 \end{corollary}
 
+\begin{proof}
+For positive pairwise coprime moduli, \(N_i=N/n_i\) is coprime to \(n_i\). By Bézout choose \(u_iN_i\equiv1\) modulo \(n_i\). The term \(a_iu_iN_i\) has the desired \(i\)th residue and vanishes at every other modulus. Add the terms for existence. Any difference of solutions is divisible by each modulus and hence their product by pairwise coprimality.
+\end{proof}
+
 Let \(N_i=N/n_i\) and choose \(u_iN_i\equiv1\pmod{n_i}\). Then
 \[
 e_i=u_iN_i

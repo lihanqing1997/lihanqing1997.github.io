@@ -82,8 +82,7 @@ For \(m>n\) the distance between iterates is bounded by the largest intervening 
 ### Factorization form
 
 \begin{theorem}[Hensel factorization lemma]\label{theorem-hensel-factorization-lemma}
-If a monic
-polynomial satisfies
+If a monic polynomial \(f\in\mathbb Z_p[x]\) has a factorization modulo \(p\) into monic factors satisfying
 \[
 \overline f=\overline g\,\overline h\quad\text{in }\mathbb F_p[x],
 \qquad\gcd(\overline g,\overline h)=1,
@@ -91,6 +90,10 @@ polynomial satisfies
 then there are unique monic \(g,h\in\mathbb Z_p[x]\), reducing to the given
 factors, such that \(f=gh\).
 \end{theorem}
+
+\begin{proof}
+Choose monic lifts \(g_1,h_1\) of the prescribed degrees. Given a factorization modulo \(p^j\) correct by \(g_{j+1}=g_j+p^ju\) and \(h_{j+1}=h_j+p^jv\) with correction degrees strictly below the respective factor degrees. Modulo \(p\) the required equation is \(u\bar h+v\bar g=(f-g_jh_j)/p^j\). Its linear map is injective since coprimality would force \(\bar g\) to divide \(u\) in the kernel, hence \(u=v=0\) by degrees. Equal dimensions make it onto polynomials of degree below \(\deg f\). This gives unique corrections and keeps the factors monic. Completeness gives coefficientwise limits and the error is divisible by every power of \(p\), hence zero. Uniqueness at each stage gives uniqueness of the limits.
+\end{proof}
 
 This form lifts a coprime factorization rather than one root. It is central
 to decomposing primes in local extensions and to algorithms for factoring

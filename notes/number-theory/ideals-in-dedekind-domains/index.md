@@ -32,8 +32,7 @@ IJ=\left\{\sum_{\ell} x_{\ell}y_{\ell}:x_{\ell}\in I,\ y_{\ell}\in J\right\}.
 
 \begin{definition}\label{definition-fractional-ideals-2}
 A Dedekind domain is a
-Noetherian, integrally closed domain of Krull dimension one; equivalently,
-every nonzero prime ideal is maximal.
+Noetherian integrally closed domain of Krull dimension one. In a domain that is not a field the dimension condition says exactly that every nonzero prime ideal is maximal.
 \end{definition}
 
 \begin{theorem}\label{theorem-fractional-ideals}
@@ -41,10 +40,11 @@ The ring of integers
 \(\mathcal O_K\) of every number field is a Dedekind domain.
 \end{theorem}
 
-Noetherianity follows from its finite \(\mathbb Z\)-module structure,
-integral closedness from the definition of all algebraic integers in \(K\),
-and dimension one from the norm: every nonzero quotient
-\(\mathcal O_K/\mathfrak a\) is finite.
+\begin{proof}
+The integral basis makes every ideal a subgroup of a finitely generated free abelian group and thus finitely generated even over \(\mathbb Z\). This gives Noetherianity. Integrality is transitive, so an element of \(K\) integral over \(\mathcal O_K\) is integral over \(\mathbb Z\) and already belongs to \(\mathcal O_K\). Any nonzero prime ideal contains a nonzero integer, the constant term of a minimal polynomial of any nonzero element of the ideal. Its quotient is a finite domain because the integral basis is finite, hence a field. Thus each nonzero prime is maximal. These are the Dedekind properties.
+\end{proof}
+
+The ring is not a field since \(1/2\) is rational but is not an algebraic integer.
 
 ### Invertibility and unique factorization
 
@@ -58,19 +58,14 @@ a unique factorization
 into nonzero prime ideals.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-For
-\(I\ne0\), define
-\[
-I^{-1}=\{x\in K:xI\subset R\}.
-\]
-Localization at a nonzero prime \(\mathfrak p\) turns \(R_\mathfrak p\) into
-a discrete valuation ring, where every ideal is a power of
-\(\mathfrak pR_\mathfrak p\). Hence
-\((II^{-1})_\mathfrak p=R_\mathfrak p\) for every \(\mathfrak p\), which
-implies \(II^{-1}=R\). The local exponents
-\(v_\mathfrak p(I)\) are zero except finitely often and determine \(I\);
-this proves existence and uniqueness of the global factorization.
+\begin{proof}
+First every nonzero proper ideal contains a product of nonzero primes. Otherwise take a maximal counterexample \(I\) by Noetherianity. It cannot be prime. Choose \(a,b\) outside \(I\) with \(ab\in I\). Both larger ideals \(I+(a)\) and \(I+(b)\) contain products of primes, counting the empty product for the unit ideal. Their product lies in \(I\), a contradiction.
+
+For a nonzero prime \(P\), take \(0\ne a\in P\) and a shortest product of primes contained in \((a)\). Some factor lies in \(P\) by primality and equals \(P\) by maximality. The product of the others contains a \(b\) outside \((a)\) by minimality. Thus \(b/a\notin R\) but \((b/a)P\subset R\). Define \(P^{-1}=\{x:xP\subset R\}\), a fractional ideal since \(aP^{-1}\subset R\). It strictly contains \(R\).
+
+No \(x\) outside \(R\) can send a nonzero integral ideal \(J\) into itself. Otherwise multiplication on a finite generating list is given by a matrix over \(R\). The adjugate identity for \(xI-A\) shows its monic determinant polynomial annihilates every generator, hence vanishes at \(x\) in the fraction field. Integral closedness forces \(x\in R\). Therefore \(PP^{-1}\) strictly contains \(P\) and is integral, hence is \(R\).
+
+Given any proper nonzero \(J\), choose a maximal \(P\) containing it. Then \(JP^{-1}\) is integral and strictly larger by the same argument. Iterating stops at \(R\) by the ascending chain condition. Multiplying back factors \(J\). In two factorizations any prime on one side contains a factor on the other, hence agrees with it by maximality. Cancel using invertibility and repeat. Finally clear a denominator of a fractional ideal and use invertibility of both the resulting integral ideal and the scaling principal ideal.
 \end{proof}
 
 ### Ideal norm and prime decomposition
@@ -98,6 +93,10 @@ then
 \sum_{i=1}^ge_if_i=[K:\mathbb Q].
 \]
 \end{proposition}
+
+\begin{proof}
+For a nonzero prime \(\mathfrak p\) each successive quotient \(\mathfrak p^j/\mathfrak p^{j+1}\) has dimension one over \(R/\mathfrak p\). Indeed it is unchanged by localization at \(\mathfrak p\) since every element outside acts by an invertible scalar. The localized ideal is principal because it is invertible in a local domain. In a representation \(1=\sum a_i b_i\) with \(a_i\) in that ideal and \(b_i\) in its inverse, one product is a unit and its \(a_i\) generates the ideal. Cancelling the \(j\)th power of a generator gives the residue field. Multiplying indices yields \(N(\mathfrak p^e)=N(\mathfrak p)^e\). The Chinese remainder theorem multiplies indices across distinct primes, proving multiplicativity by unique factorization. Finally \(N(pR)=p^{[K:\mathbb Q]}\) by an integral basis. Equate exponents in the given factorization.
+\end{proof}
 
 The integers \(e_i,f_i\) are the ramification indices and residue degrees.
 They separate how \(p\) branches from how its residue field grows.

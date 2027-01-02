@@ -110,6 +110,10 @@ If
 \]
 \end{proposition}
 
+\begin{proof}
+For \(x\ge1\) write \(f(n)=f(x)-\int_n^x f'(t)\,dt\) in the finite sum. The first parts add to \(A(x)f(x)\). Exchange the finite sum with the integral. At each \(t\) the terms present have \(n\le t\) and sum to \(A(t)\), giving the formula including integer endpoints.
+\end{proof}
+
 This is discrete integration by parts. Taking \(f(t)=t^{-s}\) links growth
 of \(A(x)\) with analytic continuation or convergence of its Dirichlet
 series. Tauberian theorems provide converses under positivity or boundary
