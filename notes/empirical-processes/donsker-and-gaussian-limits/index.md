@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 唐斯克定理"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/empirical-measures-and-gc/"
 note_next_url: "/notes/empirical-processes/stochastic-equicontinuity-and-applications/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The ordinary central limit theorem controls finitely many empirical averages. A 
 
 ### The \(P\)-Brownian bridge
 
-\begin{definition}
+\begin{definition}\label{definition-the-p-brownian-bridge}
 Let \(\mathcal F\subset L_2(P)\). A *\(P\)-Brownian bridge indexed by \(\mathcal F\)* is a centered Gaussian process
 \[
 \mathbb G_P=\{\mathbb G_Pf:f\in\mathcal F\}
@@ -37,7 +39,7 @@ The process depends only on equivalence classes modulo constants and \(P\)-null 
 \]
 \(L_2(P)\)-entropy is a convenient, slightly stronger way to control its paths.
 
-\begin{definition}
+\begin{definition}\label{definition-the-p-brownian-bridge-2}
 A class \(\mathcal F\) is *\(P\)-pre-Gaussian* if its covariance kernel admits a version of \(\mathbb G_P\) whose sample paths are bounded and uniformly continuous on \((\mathcal F,\rho_P)\). It is *\(P\)-Donsker* if
 \[
 \mathbb G_n=\sqrt n(P_n-P)\ \rightsquigarrow\ \mathbb G_P
@@ -50,7 +52,7 @@ Pre-Gaussianity is necessary for the usual Donsker conclusion, but it is not suf
 
 ### Finite-dimensional convergence and tightness
 
-\begin{proposition}
+\begin{proposition}\label{proposition-finite-dimensional-convergence-and-tightness}
 If every \(f\in\mathcal F\) belongs to \(L_2(P)\), then the finite-dimensional distributions of \(\mathbb G_n\) converge to those of the \(P\)-Brownian bridge. More precisely, for \(f_1,\ldots,f_k\in\mathcal F\),
 \[
 (\mathbb G_nf_1,\ldots,\mathbb G_nf_k)
@@ -73,7 +75,7 @@ P\left[\sum_{j=1}^ka_j(f_j-Pf_j)\right]^2.
 The Cramér–Wold device identifies the asserted Gaussian vector and its covariance matrix. \(\square\)
 \end{proof}
 
-\begin{theorem}[Theorem (Donsker criterion).]
+\begin{theorem}[Donsker criterion]\label{theorem-donsker-criterion}
 Suppose \((\mathcal F,\rho_P)\) is totally bounded and a version of \(\mathbb G_P\) has bounded, uniformly \(\rho_P\)-continuous paths. Then \(\mathcal F\) is \(P\)-Donsker if
 \[
 \lim_{\delta\downarrow0}\limsup_{n\to\infty}
@@ -102,7 +104,7 @@ This theorem isolates the two jobs in every Donsker proof. The multivariate cent
 
 A bracket \([l,u]\) contains every \(f\) satisfying \(l\leq f\leq u\) pointwise. Its \(L_2(P)\)-width is \(\|u-l\|_{P,2}\), and \(N_{[]}(\varepsilon,\mathcal F,L_2(P))\) is the least number of brackets of width at most \(\varepsilon\) needed to cover \(\mathcal F\).
 
-\begin{theorem}[Theorem (bracketing central limit theorem).]
+\begin{theorem}[bracketing central limit theorem]\label{theorem-bracketing-central-limit-theorem}
 Let \(\mathcal F\) be suitably measurable and admit an envelope \(F\) with \(PF^2<\infty\). If
 \[
 J_{[]}(1,\mathcal F,L_2(P))
@@ -143,7 +145,7 @@ J(1,\mathcal F)
 \]
 where the supremum is over finitely supported probability measures \(Q\) with \(\|F\|_{Q,2}>0\).
 
-\begin{theorem}[Theorem (uniform entropy criterion).]
+\begin{theorem}[uniform entropy criterion]\label{theorem-uniform-entropy-criterion}
 Let \(\mathcal F\) be pointwise measurable with measurable envelope \(F\), \(PF^2<\infty\), and \(J(1,\mathcal F)<\infty\). Then \(\mathcal F\) is \(P\)-Donsker.
 \end{theorem}
 
@@ -151,7 +153,7 @@ Conditionally on the observations, symmetrization turns \(\mathbb G_n\) into a R
 
 ### Examples and permanence
 
-\begin{example}[Example (distribution functions).]
+\begin{example}[distribution functions]\label{example-distribution-functions}
 For
 \[
 \mathcal F=\{1_{(-\infty,t]}:t\in\mathbb R\},
@@ -163,7 +165,7 @@ the class has VC dimension one and satisfies a uniform polynomial covering bound
 where \(B\) is a standard Brownian bridge and \(F\) is the distribution function of \(P\).
 \end{example}
 
-\begin{example}[Example (compact parametric class).]
+\begin{example}[compact parametric class]\label{example-compact-parametric-class}
 Suppose \(\Theta\subset\mathbb R^d\) is compact and
 \[
 |f_\theta(x)-f_\eta(x)|\leq L(x)\|\theta-\eta\|,
@@ -177,7 +179,7 @@ N(\varepsilon,\mathcal F,L_2(P))
 Since \(\int_0^1\sqrt{\log(C\varepsilon^{-d})}\,\mathrm{d}\varepsilon<\infty\), standard measurability conditions make \(\mathcal F=\{f_\theta:\theta\in\Theta\}\) Donsker.
 \end{example}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-examples-and-permanence}
 The following operations preserve the Donsker property whenever the displayed classes have square-integrable envelopes and the relevant maps are measurable:
 
 1. subclasses and finite unions;
@@ -200,7 +202,7 @@ so any applicable entropy bound transfers to the image class. For bounded produc
 and a product of nets yields a finite entropy integral. \(\square\)
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-examples-and-permanence}
 If \(\mathcal F\) is \(P\)-Donsker, then
 \[
 \|P_n-P\|_{\mathcal F}
@@ -212,7 +214,7 @@ Thus every Donsker class is Glivenko–Cantelli in probability.
 
 ### Why finite-dimensional convergence is insufficient
 
-\begin{example}[Counterexample.]
+\begin{example}[Counterexample]\label{example-counterexample}
 Let \(P\) be atomless and let \(\mathcal F\) contain the indicators of all finite subsets of the sample space. For every fixed \(f=1_A\in\mathcal F\), \(Pf=0\), so \(\mathbb G_nf=0\) almost surely and every fixed finite-dimensional distribution is degenerate. After observing \(X_1,\ldots,X_n\), however, the finite set \(A_n=\{X_1,\ldots,X_n\}\) belongs to the class and
 \[
 \sup_{f\in\mathcal F}\mathbb G_nf

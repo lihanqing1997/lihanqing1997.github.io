@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 竞争风险与多状态模型"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/interval-censoring-and-truncation/"
 note_next_url: "/notes/survival-analysis/recurrent-event-models/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ When more than one event type can occur first, the observable outcome is a pair 
 
 ### Cause-specific hazards and cumulative incidence
 
-\begin{definition}
+\begin{definition}\label{definition-cause-specific-hazards-and-cumulative-incidence}
 Let
 \(J\in\{1,\ldots,K\}\) denote the cause of failure. The cause-specific hazard is
 \[
@@ -33,7 +35,7 @@ F_k(t)=P(T\le t,J=k).
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cause-specific-hazards-and-cumulative-incidence}
 In the continuous case,
 \[
 S(t)=P(T>t)
@@ -57,7 +59,7 @@ The hazard of any first event is the sum of mutually exclusive cause-specific ha
 \(S(u-)\lambda_k(u)\,\mathrm{d}u\). Integration gives \(F_k\). Summing the differential identity over causes yields total probability.
 \end{proof}
 
-\begin{example}[Example (constant hazards).]
+\begin{example}[constant hazards]\label{example-constant-hazards}
 With two constant cause-specific hazards \(\lambda_1,\lambda_2\),
 \[
 F_1(t)
@@ -69,7 +71,7 @@ Increasing \(\lambda_2\) lowers \(F_1(t)\) even when \(\lambda_1\) is unchanged,
 
 ### Why competing events are not censoring
 
-\begin{proposition}
+\begin{proposition}\label{proposition-why-competing-events-are-not-censoring}
 Treating causes \(j\ne k\) as independent right censoring and applying Kaplan-Meier estimates
 \[
 1-\exp\{-\Lambda_k(t)\}
@@ -91,7 +93,7 @@ which is smaller whenever another cumulative hazard is positive.
 
 ### Nonparametric estimation
 
-\begin{definition}
+\begin{definition}\label{definition-nonparametric-estimation}
 Let
 \[
 N_{ik}(t)=1\{X_i\le t,\Delta_i=1,J_i=k\},
@@ -116,7 +118,7 @@ The Aalen-Johansen cumulative-incidence estimator is
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-nonparametric-estimation}
 Under independent censoring and positive limiting risk,
 \[
 \sup_{t\le\tau}
@@ -142,7 +144,7 @@ is continuous at cumulative hazards with controlled jumps, proving consistency. 
 
 ### Cause-specific regression and subdistribution hazards
 
-\begin{definition}
+\begin{definition}\label{definition-cause-specific-regression-and-subdistribution-hazards}
 A cause-specific Cox model is
 \[
 \lambda_k(t\mid Z)
@@ -151,7 +153,7 @@ A cause-specific Cox model is
 It models the instantaneous cause-\(k\) rate among subjects still free of every event.
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition-cause-specific-regression-and-subdistribution-hazards-2}
 The subdistribution hazard for cause \(k\) is
 \[
 \widetilde\lambda_k(t)
@@ -166,13 +168,13 @@ A Fine-Gray model assumes
 Its risk set formally retains individuals who have experienced a competing event, with suitable weighting when censoring is present.
 \end{definition}
 
-\begin{remark}[Interpretation.]
+\begin{remark}[Interpretation]\label{remark-interpretation}
 \(\beta_k\) describes etiologic association with the cause-specific rate among event-free subjects. \(\gamma_k\) describes a covariate effect on a transformed cumulative-incidence process. Neither coefficient determines the other, because \(F_k\) depends on all cause-specific hazards. For prediction, directly modeling or combining all cause-specific hazards often gives the clearest coherent probabilities.
 \end{remark}
 
 ### Latent failure times are not identified
 
-\begin{proposition}
+\begin{proposition}\label{proposition-latent-failure-times-are-not-identified}
 If one imagines latent cause-specific times
 \(T_1^\star,\ldots,T_K^\star\) with
 \[
@@ -193,7 +195,7 @@ This constrains the joint law only on regions where one component is the minimum
 
 ### Finite-state multistate processes
 
-\begin{definition}
+\begin{definition}\label{definition-finite-state-multistate-processes}
 Let \(X(t)\) take values in
 \(\{1,\ldots,m\}\). For \(h\ne j\), define transition counting and risk processes
 \[
@@ -213,7 +215,7 @@ Set diagonal entries
 \(\lambda_{hh}(t)=-\sum_{j\ne h}\lambda_{hj}(t)\).
 \end{definition}
 
-\begin{theorem}[Theorem (product-integral transition law).]
+\begin{theorem}[product-integral transition law]\label{theorem-product-integral-transition-law}
 Let
 \(A(t)\) be the matrix cumulative intensity. The transition matrix from \(s\) to \(t\) is
 \[
@@ -236,7 +238,7 @@ Chapman-Kolmogorov multiplies these conditional transition matrices over a parti
 
 ### Aalen-Johansen transition estimator
 
-\begin{definition}
+\begin{definition}\label{definition-aalen-johansen-transition-estimator}
 Estimate transition cumulative hazards by
 \[
 \mathrm{d}\widehat A_{hj}(t)
@@ -253,7 +255,7 @@ Then
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-aalen-johansen-transition-estimator}
 Under independent censoring, a Markov transition structure, and positive state-specific risks,
 \[
 \sup_{s\le t\le\tau}
@@ -266,7 +268,7 @@ Under independent censoring, a Markov transition structure, and positive state-s
 Every off-diagonal Nelson-Aalen estimator converges uniformly by a state-specific martingale argument. The diagonal follows by row-sum constraints. The product-integral map is locally Lipschitz in total variation on bounded cumulative-intensity sets, so uniform convergence of \(\widehat A\) implies uniform convergence of \(\widehat P\).
 \end{proof}
 
-\begin{example}[Example (illness-death model).]
+\begin{example}[illness-death model]\label{example-illness-death-model}
 States are healthy \(0\), ill \(1\), and dead \(2\), with transitions
 \[
 0\to1,\qquad0\to2,\qquad1\to2.

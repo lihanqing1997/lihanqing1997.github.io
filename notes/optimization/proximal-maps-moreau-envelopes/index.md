@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "21. 近端映射与莫罗包络"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/self-concordance-interior-point-newton/"
 note_next_url: "/notes/optimization/proximal-gradient-methods/"
+note_kind: chapter
+note_chapter: 21
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ gradient records the proximal displacement.
 
 ### Existence, uniqueness, and optimality
 
-\begin{definition}
+\begin{definition}\label{definition-existence-uniqueness-and-optimality}
 For a proper, closed,
 convex function \(g:\mathbb R^d\to(-\infty,+\infty]\) and \(\eta>0\),
 \[
@@ -27,7 +29,7 @@ convex function \(g:\mathbb R^d\to(-\infty,+\infty]\) and \(\eta>0\),
 \]
 \end{definition}
 
-\begin{proposition}[Resolvent identity.]
+\begin{proposition}[Resolvent identity]\label{proposition-resolvent-identity}
 The minimizer
 exists and is unique. A point \(z\) equals
 \(\operatorname{prox}_{\eta g}(x)\) if and only if
@@ -51,7 +53,7 @@ and rearranging gives the resolvent form.
 
 ### Firm nonexpansiveness
 
-\begin{theorem}[Proximal contraction inequality.]
+\begin{theorem}[Proximal contraction inequality]\label{theorem-proximal-contraction-inequality}
 For \(p=\operatorname{prox}_{\eta g}(x)\) and
 \(q=\operatorname{prox}_{\eta g}(y)\),
 \[
@@ -77,7 +79,7 @@ Rearrangement proves firm nonexpansiveness; Cauchy-Schwarz then gives
 
 ### The smooth Moreau envelope
 
-\begin{definition}
+\begin{definition}\label{definition-the-smooth-moreau-envelope}
 The Moreau envelope is
 \[
 g_\eta(x)
@@ -85,7 +87,7 @@ g_\eta(x)
 \]
 \end{definition}
 
-\begin{theorem}[Differentiability of the envelope.]
+\begin{theorem}[Differentiability of the envelope]\label{theorem-differentiability-of-the-envelope}
 The function \(g_\eta\) is finite, convex, and continuously differentiable,
 with
 \[
@@ -120,7 +122,7 @@ possibly set-valued subgradient by the single smooth vector
 
 ### Moreau decomposition
 
-\begin{theorem}[Primal-dual decomposition.]
+\begin{theorem}[Primal-dual decomposition]\label{theorem-primal-dual-decomposition}
 For
 every \(x\),
 \[
@@ -143,14 +145,14 @@ decomposition follows.
 
 ### Projection and thresholding
 
-\begin{example}[Indicator functions.]
+\begin{example}[Indicator functions]\label{example-indicator-functions}
 If
 \(g=\iota_C\) for a nonempty closed convex set, then
 \(\operatorname{prox}_{\eta g}=P_C\). The Moreau envelope is
 \(g_\eta(x)=\operatorname{dist}(x,C)^2/(2\eta)\).
 \end{example}
 
-\begin{example}[Soft thresholding.]
+\begin{example}[Soft thresholding]\label{example-soft-thresholding}
 For
 \(g(z)=\lambda\|z\|_1\), the problem separates by coordinate and
 \[

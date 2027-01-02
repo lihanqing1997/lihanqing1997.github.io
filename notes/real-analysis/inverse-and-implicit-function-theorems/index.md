@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "24. 反函数定理与隐函数定理"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/multivariable-differentiation/"
 note_next_url: "/notes/real-analysis/sigma-algebras-and-measures/"
+note_kind: chapter
+note_chapter: 24
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ The inverse and implicit function theorems say that a nonlinear map with inverti
 
 The key hypothesis is invertibility of the derivative at the base point.
 
-\begin{definition}
+\begin{definition}\label{definition-local-linear-invertibility}
 A \(C^1\) map \(F:U\subset\mathbb R^d\to\mathbb R^d\) has nonsingular derivative at \(x_0\) if the matrix \(DF(x_0)\) is invertible.
 \end{definition}
 
-\begin{lemma}
+\begin{lemma}\label{lemma-local-linear-invertibility}
 If \(DF(x_0)\) is invertible and \(DF\) is continuous, then \(DF(x)\) remains invertible for all \(x\) in a sufficiently small neighborhood of \(x_0\).
 \end{lemma}
 
@@ -46,7 +48,7 @@ in operator norm. Hence \(DF(x)\) is invertible there, and
 
 A \(C^1\) map with invertible derivative is locally a \(C^1\) coordinate change.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-inverse-function-theorem}
 If \(F\in C^1\) near \(x_0\) and \(DF(x_0)\) is invertible, then there are neighborhoods \(U_0\) of \(x_0\) and \(V_0\) of \(F(x_0)\) such that \(F:U_0\to V_0\) is bijective and \(F^{-1}\in C^1\).
 \end{theorem}
 
@@ -75,7 +77,7 @@ h=DF(x)^{-1}k+o(\|k\|).
 Thus \(D(F^{-1})(y)=DF(x)^{-1}\). Continuity of \(DF\) and continuity of matrix inversion make this derivative continuous.
 \end{proof}
 
-\begin{corollary}[Corollary (local bi-Lipschitz estimate).]
+\begin{corollary}[local bi-Lipschitz estimate]\label{corollary-local-bi-lipschitz-estimate}
 After shrinking \(U_0\), constants \(0<c\le C<\infty\) exist such that
 \[
 c\|x-z\|\le\|F(x)-F(z)\|\le C\|x-z\|,
@@ -88,7 +90,7 @@ Thus the theorem supplies not only a local inverse but quantitative stability of
 
 Equations can be solved locally for variables whose derivative block is invertible.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-implicit-function-theorem}
 Let \(G:\mathbb R^p\times\mathbb R^q\to\mathbb R^q\) be \(C^1\), \(G(a,b)=0\), and \(D_yG(a,b)\) invertible. Then locally the equation \(G(x,y)=0\) is equivalent to \(y=\varphi(x)\) for a \(C^1\) function \(\varphi\).
 \end{theorem}
 
@@ -116,7 +118,7 @@ Setting \(\varphi(u)=\psi(u,0)\) gives \(G(u,\varphi(u))=0\). Conversely, local 
 
 Differentiating the constraint gives the sensitivity formula.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-derivative-of-the-implicit-map}
 Under the implicit function theorem hypotheses,
 \[
 D\varphi(x)=-[D_yG(x,\varphi(x))]^{-1}D_xG(x,\varphi(x)).
@@ -131,7 +133,7 @@ Differentiate the identity \(G(x,\varphi(x))=0\). The chain rule gives \(D_xG+D_
 
 Many estimators are local solutions of score equations or first-order optimality conditions.
 
-\begin{remark}
+\begin{remark}\label{remark-estimating-equations-and-argmin-sensitivity}
 Suppose \(\Psi(\theta,\eta)=0\) defines \(\theta=\theta(\eta)\). If \(D_\theta\Psi\) is nonsingular, then
 \[
 D\theta(\eta)
@@ -141,7 +143,7 @@ D_\eta\Psi(\theta(\eta),\eta).
 For \(\Psi=\nabla_\theta M\), the inverse derivative is the inverse Hessian. This formula is the deterministic ancestor of influence-function calculations and local expansions for \(M\)- and \(Z\)-estimators; see <a href="{{ '/notes/statistical-inference/m-estimators-z-estimators/' | relative_url }}">Statistical inference</a>.
 \end{remark}
 
-\begin{example}[Example (a regular level set).]
+\begin{example}[a regular level set]\label{example-a-regular-level-set}
 Let \(G(x,y)=x^2+y^2-1\). At a point \((a,b)\) on the unit circle with \(b\ne0\), \(D_yG(a,b)=2b\ne0\), so the circle is locally the graph \(y=\varphi(x)\), and
 \[
 \varphi'(x)=-\frac{2x}{2\varphi(x)}=-\frac{x}{\varphi(x)}.

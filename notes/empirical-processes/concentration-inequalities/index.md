@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 集中不等式"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/entropy-and-maximal-inequalities/"
 note_next_url: "/notes/empirical-processes/changing-classes/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Maximal inequalities locate the expected size of an empirical supremum. Concentr
 
 ### Fixed functions
 
-\begin{theorem}[Theorem (Bernstein).]
+\begin{theorem}[Bernstein]\label{theorem-bernstein}
 Let \(Y_1,\ldots,Y_n\) be independent, centered, \(|Y_i|\leq b\), and
 \(\sum_iEY_i^2\leq v\). Then, for every \(t>0\),
 \[
@@ -51,7 +53,7 @@ with probability at least \(1-2e^{-t}\). The first term governs moderate deviati
 
 ### Bounded differences
 
-\begin{theorem}[Theorem (McDiarmid).]
+\begin{theorem}[McDiarmid]\label{theorem-mcdiarmid}
 Let \(Z=h(X_1,\ldots,X_n)\), with independent arguments. If replacing \(X_i\) by any \(X_i'\) changes \(h\) by at most \(c_i\), then
 \[
 P\{Z-EZ\geq t\}
@@ -71,7 +73,7 @@ Iteration and Chernoff optimization at
 \(\lambda=4t/\sum_i c_i^2\) prove the result. \(\square\)
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-bounded-differences}
 If \(|f|\leq b\) for every \(f\in\mathcal F\), then
 \[
 Z=\sup_{f\in\mathcal F}|(P_n-P)f|
@@ -87,7 +89,7 @@ Changing one observation changes every empirical average by at most \(2b/n\), an
 
 ### Talagrand–Bousquet concentration
 
-\begin{theorem}
+\begin{theorem}\label{theorem-talagrandbousquet-concentration}
 Let \(\mathcal F\) be countable, \(Pf=0\), \(|f|\leq b\), and
 \[
 \sigma^2=\sup_{f\in\mathcal F}Pf^2,
@@ -110,7 +112,7 @@ Unlike bounded differences, this inequality adapts to both the maximal variance 
 
 ### A high-probability VC bound
 
-\begin{corollary}
+\begin{corollary}\label{corollary-a-high-probability-vc-bound}
 Suppose \(|f|\leq b\), \(\sup_fPf^2\leq\delta^2\), and \(\mathcal F\) obeys the VC-type entropy bound with parameters \((A,v)\). There is a universal \(C\) such that, with probability at least \(1-e^{-t}\),
 \[
 \begin{aligned}
@@ -128,7 +130,7 @@ The first line is the expected complexity from the preceding page. The second li
 
 ### Sub-Gaussian and sub-exponential envelopes
 
-\begin{definition}
+\begin{definition}\label{definition-sub-gaussian-and-sub-exponential-envelopes}
 For \(\alpha\geq1\), the Orlicz norm
 \[
 \|Y\|_{\psi_\alpha}
@@ -138,7 +140,7 @@ For \(\alpha\geq1\), the Orlicz norm
 measures exponential tails. Finite \(\psi_2\)-norm means sub-Gaussian tails; finite \(\psi_1\)-norm means sub-exponential tails.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-sub-gaussian-and-sub-exponential-envelopes}
 If independent centered \(Y_i\) satisfy
 \(\|Y_i\|_{\psi_1}\leq K\), then
 \[
@@ -155,7 +157,7 @@ For an unbounded empirical-process envelope, one commonly truncates at a level \
 
 ### Expectation, deviation, and union bounds
 
-\begin{example}[Example (finite class).]
+\begin{example}[finite class]\label{example-finite-class}
 Let \(|f|\leq b\), \(Pf=0\), and \(|\mathcal F|=N\). Bernstein's inequality and a union bound give, with probability at least \(1-\eta\),
 \[
 \max_{f\in\mathcal F}|P_nf|

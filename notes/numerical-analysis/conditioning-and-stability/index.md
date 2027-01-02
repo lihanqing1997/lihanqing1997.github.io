@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 条件数与稳定性"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/floating-point-arithmetic/"
 note_next_url: "/notes/numerical-analysis/perturbation-theory/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Conditioning belongs to the mathematical problem; stability belongs to the algor
 
 ### Absolute and relative condition numbers
 
-\begin{definition}
+\begin{definition}\label{definition-absolute-and-relative-condition-numbers}
 For a differentiable map \(\Phi:X\to Y\), the absolute condition number at \(x\) is \(\|D\Phi(x)\|\). The relative condition number is \(\kappa_{\mathrm{rel}}(x)=\|D\Phi(x)\|\|x\|/\|\Phi(x)\|\), when the denominator is nonzero.
 \end{definition}
 
 ### Stability
 
-\begin{definition}
+\begin{definition}\label{definition-stability}
 An algorithm is forward stable if its forward error is comparable to the unavoidable conditioning error. It is backward stable if its computed output is the exact output for a small perturbation of the input.
 \end{definition}
 
 ### Conditioning-stability principle
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conditioning-stability-principle}
 If an algorithm is backward stable and the problem has relative condition number \(\kappa\), then the relative forward error is typically bounded by a constant times \(\kappa u\), up to higher-order terms. Thus poor conditioning cannot be repaired by a stable algorithm; instability can ruin even a well-conditioned problem.
 \end{theorem}
 
 ### Residual versus error
 
-\begin{proposition}
+\begin{proposition}\label{proposition-residual-versus-error}
 A small residual implies a small forward error only after multiplication by an appropriate condition number. For linear systems, \(\|r\|/\|b\|\) controls \(\|\widehat x-x\|/\|x\|\) through \(\kappa(A)\), not by itself.
 \end{proposition}
 
 ### Diagnostic interpretation
 
-\begin{remark}
+\begin{remark}\label{remark-diagnostic-interpretation}
 When a computation fails, the first question is whether the problem is ill conditioned or the algorithm is unstable. These require different fixes: reformulate or regularize the problem in the first case, change the algorithm in the second.
 \end{remark}
 
@@ -56,7 +58,7 @@ where \(C\) grows moderately with dimension. Combining backward stability with
 conditioning yields a forward-error bound of size
 \(C\kappa_{\mathrm{rel}}(x)u\) to first order.
 
-\begin{theorem}[Theorem (backward-to-forward transfer).]
+\begin{theorem}[backward-to-forward transfer]\label{theorem-backward-to-forward-transfer}
 If \(F\) is differentiable at \(x\), \(\widehat y=F(x+\delta x)\), and
 \(\|\delta x\|/\|x\|\le\eta\), then
 \[
@@ -90,7 +92,7 @@ which norm.
 
 ### Composition of stable stages
 
-\begin{proposition}
+\begin{proposition}\label{proposition-composition-of-stable-stages}
 Backward stability is not
 automatically preserved by composing two stable algorithms. It is preserved to
 first order when the intermediate map is well conditioned and the second
@@ -105,7 +107,7 @@ problem formulation, not to isolated subroutines.
 
 ### Residual-based backward error for linear systems
 
-\begin{proposition}
+\begin{proposition}\label{proposition-residual-based-backward-error-for-linear-systems}
 For
 \(r=b-A\widehat x\), the smallest normwise perturbation in \(b\) alone making
 \(\widehat x\) exact is \(\|r\|/\|b\|\). Allowing perturbations in both \(A\)

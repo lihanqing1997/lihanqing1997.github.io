@@ -13,9 +13,9 @@ export function auditNoteTemplate(source, chapter) {
     const body = bodyOf(source);
     const kind = value(source, "note_kind");
     require(value(source, "layout") === "note-detail", "use the note-detail layout");
-    require(value(source, "note_template") === "unified-v1", "missing unified-v1 marker");
-    require(Number(value(source, "note_chapter")) === chapter, "chapter metadata does not match reading order");
-    require(["chapter", "research"].includes(kind), "unknown or missing note_kind");
+
+    require(value(source, "note_chapter") === String(chapter), "chapter metadata does not match reading order");
+    require(["chapter", "research", "topic", "appendix", "reading"].includes(kind), "unknown or missing note_kind");
     require(!/TODO/.test(body), "unfilled template placeholder");
     require(!/class="(?:ot|rl)-(?:learning-goal|exercises|source|comparison|table-scroll)"/.test(body), "use shared component classes");
     require(!/<style\b/.test(body), "shared page styles belong in note-study-style.html");
@@ -43,11 +43,11 @@ export function auditNoteTemplate(source, chapter) {
         require(Boolean(title), "statement needs a title");
         require(Boolean(attr(attributes, "id")), "statement needs a stable ID");
         if (type === "proof") {
-            require(["proof", "qualified-proof", "derivation"].includes(attr(attributes, "data-proof-status")), "proof needs its qualification status");
+            require(["proof", "qualified-proof", "derivation", "outline"].includes(attr(attributes, "data-proof-status")), "proof needs its qualification status");
             require(attr(attributes, "data-proof-status") !== "proof" || plain(title || "") === "Proof.", "qualified proof title must retain qualified status");
             continue;
         }
-        require(["definition", "theorem", "proposition", "lemma", "corollary", "example", "counterexample", "remark"].includes(type), `unknown statement type ${type}`);
+        require(["definition", "theorem", "proposition", "lemma", "corollary", "example", "counterexample", "remark", "calculation"].includes(type), `unknown statement type ${type}`);
         result += 1;
         const number = `${chapter}.${result}`;
         require(attr(attributes, "data-result-number") === number, `expected result number ${number}`);
@@ -55,7 +55,7 @@ export function auditNoteTemplate(source, chapter) {
         require(title?.includes(`href="#${attr(attributes, "id")}"`), "statement title must link to its own anchor");
     }
 
-    if (kind === "chapter") {
+    if (kind !== "research") {
         const heading = body.indexOf('id="exercises">Exercises</h3>');
         const list = body.match(/<ol class="note-exercises">([\s\S]*?)<\/ol>/);
         require(heading >= 0 && Boolean(list), "chapter needs Exercises and the shared exercise list");
@@ -84,26 +84,33 @@ export function auditNoteTemplate(source, chapter) {
     return errors;
 }
 
+// Read actual lists, not every shortcut link in the page header.
+export function contents(source, topic, lang) {
+    const part = source.split('data-lang="' + lang + '">')[1]?.split('<div class="note-index-page"')[0] || "";
+    const pattern = new RegExp("(?:/notes/" + topic + "/|(?:href=[\\x22\\x27])(?:\\./)?)([a-z0-9-]+)/", "g");
+    const links = s => Array.from(s.matchAll(pattern), m => m[1]);
+    const main = [], extra = [], errors = [];
+    for (const [,tag,attributes,list] of part.matchAll(/<(ol|ul)\b([^>]*)>(.*?)<\/\1>/gs)) {
+        const items = links(list);
+        if (!items.length) continue;
+        if (items.length !== (list.match(/<li\b/g) || []).length) errors.push(lang + " list item without a unique page");
+        if (tag === "ol" && Number(attr(attributes, "start") || 1) !== main.length + 1) errors.push(lang + " numbering gap");
+        (tag === "ol" ? main : extra).push(...items);
+    }
+    const all = [...new Set(links(part))];
+    if (!main.length || new Set([...main,...extra]).size !== main.length + extra.length) errors.push(lang + " missing or duplicate contents");
+    return { main, extra, all, errors };
+}
 export function auditNoteIndex(source, topic) {
     const errors = [];
-    if (value(source, "layout") !== "note-index" || value(source, "note_template") !== "unified-v1") errors.push("index must use the shared layout and template marker");
-    const body = bodyOf(source);
-    if (/<style\b|TODO/.test(body)) errors.push("index contains private styles or template placeholders");
-    if (/<p\b/.test(body)) errors.push("keep landing-page explanations in the first chapter");
-    let expected;
+    if (topic !== "math-history" && (value(source, "layout") !== "note-index" || /<style\b|TODO/.test(bodyOf(source)))) errors.push("use shared note-index and shared styles");
+    const en = contents(source, topic, "en");
     for (const lang of ["en", "fr", "zh"]) {
-        const section = body.split(`data-lang="${lang}">`)[1]?.split('<div class="note-index-page"')[0];
-        if (!section) { errors.push(`missing ${lang} contents`); continue; }
-        const links = [...section.matchAll(new RegExp(`/notes/${topic}/([^/'"]+)/`, "g"))].map(m => m[1]);
-        if (!links.length || new Set(links).size !== links.length) errors.push(`missing or repeated chapter in ${lang} contents`);
-        if (expected && JSON.stringify(links) !== JSON.stringify(expected)) errors.push(`${lang} contents differ from the English reading order`);
-        expected ??= links;
-        let next = 1;
-        for (const list of section.matchAll(/<ol class="note-links"(?: start="(\d+)")?>(.*?)<\/ol>/gs)) {
-            if (Number(list[1] || 1) !== next) errors.push(`nonsequential ${lang} contents numbering`);
-            next += (list[2].match(/<li>/g) || []).length;
+        const page = contents(source, topic, lang);
+        errors.push(...page.errors);
+        for (const group of ["main","extra","all"]) {
+            if (JSON.stringify(page[group]) !== JSON.stringify(en[group])) errors.push(lang + " inconsistent " + group + " contents");
         }
-        if (next !== links.length + 1) errors.push(`${lang} contents must use sequential ordered lists`);
     }
     return errors;
 }

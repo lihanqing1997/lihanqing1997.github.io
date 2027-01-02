@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Modèles statistiques et expériences"
 breadcrumb_child_label_zh: "1. 统计模型与统计实验"
 note_back_url: "/notes/statistical-inference/"
 note_next_url: "/notes/statistical-inference/likelihood-score-information/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -12,7 +14,7 @@ Statistical inference begins with an experiment, not with a particular estimator
 
 ### Experiments, parameters, and procedures
 
-\begin{definition}[Definition (statistical experiment).]
+\begin{definition}[statistical experiment]\label{definition-statistical-experiment}
 A statistical experiment is
 \[
 \mathcal E=(\mathcal X,\mathcal A,\{P_\theta:\theta\in\Theta\}),
@@ -20,7 +22,7 @@ A statistical experiment is
 where \((\mathcal X,\mathcal A)\) is the sample space and each \(P_\theta\) is a probability measure on it. The parameter space \(\Theta\) is only an index set unless additional topology or geometry is specified. A parameter of interest is a map \(\psi:\Theta\to\Psi\).
 \end{definition}
 
-\begin{definition}[Definition (statistic and procedure).]
+\begin{definition}[statistic and procedure]\label{definition-statistic-and-procedure}
 A statistic is a measurable map \(T:(\mathcal X,\mathcal A)\to(\mathcal T,\mathcal B)\). An estimator of \(\psi(\theta)\) is a statistic with values in \(\Psi\). A nonrandomized test is a measurable \(\phi:\mathcal X\to\{0,1\}\); a randomized test has values in \([0,1]\), interpreted as the conditional rejection probability. A \(1-\alpha\) confidence set is a random set \(C(X)\subseteq\Psi\) satisfying
 \[
 \inf_{\theta\in\Theta}P_\theta\{\psi(\theta)\in C(X)\}\ge1-\alpha.
@@ -29,7 +31,7 @@ A statistic is a measurable map \(T:(\mathcal X,\mathcal A)\to(\mathcal T,\mathc
 
 The distinction between \(\theta\) and \(\psi(\theta)\) matters whenever nuisance parameters are present. For example, in \(N(\mu,\sigma^2)\) the target may be \(\mu\), while \(\sigma\) remains part of the experiment because it changes the sampling distribution.
 
-\begin{definition}[Definition (identifiability).]
+\begin{definition}[identifiability]\label{definition-identifiability}
 The model is identifiable if \(P_\theta=P_{\theta'}\) implies \(\theta=\theta'\). A functional \(\psi\) is identifiable if
 \[
 P_\theta=P_{\theta'}\quad\Longrightarrow\quad \psi(\theta)=\psi(\theta').
@@ -37,7 +39,7 @@ P_\theta=P_{\theta'}\quad\Longrightarrow\quad \psi(\theta)=\psi(\theta').
 Thus an overparameterized model can fail to identify \(\theta\) while still identifying a scientifically meaningful functional.
 \end{definition}
 
-\begin{example}[Example (a nonidentified mixture representation).]
+\begin{example}[a nonidentified mixture representation]\label{example-a-nonidentified-mixture-representation}
 The density
 \[
 p_{\pi,\mu_1,\mu_2}(x)
@@ -48,7 +50,7 @@ is unchanged when \((\pi,\mu_1,\mu_2)\) is replaced by \((1-\pi,\mu_2,\mu_1)\). 
 
 ### Dominated models and likelihood ratios
 
-\begin{definition}[Definition (domination).]
+\begin{definition}[domination]\label{definition-domination}
 The experiment is dominated if a \(\sigma\)-finite measure \(\mu\) satisfies \(P_\theta\ll\mu\) for every \(\theta\). A version
 \[
 p_\theta=\frac{\mathrm{d}P_\theta}{\mathrm{d}\mu}
@@ -63,7 +65,7 @@ The numerical value of a density depends on \(\mu\), but likelihood ratios do no
 \]
 Consequently, inferential statements based only on likelihood ratios are invariant to the chosen dominating measure.
 
-\begin{proposition}[Proposition (a universal dominating measure for countable models).]
+\begin{proposition}[a universal dominating measure for countable models]\label{proposition-a-universal-dominating-measure-for-countable-models}
 If \(\Theta=\{\theta_1,\theta_2,\ldots\}\), then
 \[
 \mu=\sum_{j=1}^{\infty}2^{-j}P_{\theta_j}
@@ -87,7 +89,7 @@ p_\theta^{(n)}(x_1,\ldots,x_n)=\prod_{i=1}^np_{\theta,i}(x_i)
 \]
 relative to \(\bigotimes_i\mu_i\). The i.i.d. experiment is the special case \(P_{\theta,i}=P_\theta\). Dependence is part of the model and cannot be repaired merely by writing a product likelihood.
 
-\begin{example}[Example (Bernoulli experiment).]
+\begin{example}[Bernoulli experiment]\label{example-bernoulli-experiment}
 For \(X_i\stackrel{\mathrm{iid}}{\sim}\operatorname{Bernoulli}(p)\),
 \[
 P_p^{(n)}(X=x)=p^{\sum_i x_i}(1-p)^{n-\sum_i x_i}.
@@ -97,7 +99,7 @@ The entire likelihood depends on \(x\) through \(S_n=\sum_iX_i\). This observati
 
 ### Kernels, randomization, and comparison of experiments
 
-\begin{definition}[Definition (Markov kernel).]
+\begin{definition}[Markov kernel]\label{definition-markov-kernel}
 A Markov kernel \(K\) from \((\mathcal X,\mathcal A)\) to \((\mathcal Y,\mathcal B)\) assigns a probability measure \(K(x,\cdot)\) to each \(x\), with \(x\mapsto K(x,B)\) measurable for each \(B\). It sends \(P\) to
 \[
 KP(B)=\int_{\mathcal X}K(x,B)\,P(\mathrm{d}x).
@@ -106,7 +108,7 @@ KP(B)=\int_{\mathcal X}K(x,B)\,P(\mathrm{d}x).
 
 A deterministic statistic \(T\) corresponds to \(K(x,B)=1_{\{T(x)\in B\}}\). If \(Q_\theta=KP_\theta\), the experiment \(\{Q_\theta\}\) can be simulated from \(\{P_\theta\}\) without knowing \(\theta\), so it cannot contain more decision-relevant information. Equality in both directions is the formal notion of equivalence used in <a href="{{ '/notes/statistical-decision-theory/blackwell-comparison-and-transitions/' | relative_url }}">Blackwell comparison of experiments</a>.
 
-\begin{proposition}[Data-processing inequality for total variation.]
+\begin{proposition}[Data-processing inequality for total variation]\label{proposition-data-processing-inequality-for-total-variation}
 For every Markov kernel \(K\),
 \[
 \|KP-KQ\|_{\mathrm{TV}}\le\|P-Q\|_{\mathrm{TV}}.
@@ -125,7 +127,7 @@ Since \(\|Kf\|_\infty\le\|f\|_\infty\), the last display is at most \(2\|P-Q\|_{
 
 ### Kullback-Leibler projection and misspecification
 
-\begin{proposition}[Proposition (population likelihood contrast).]
+\begin{proposition}[population likelihood contrast]\label{proposition-population-likelihood-contrast}
 Suppose \(P_0\) and \(P_\theta\) have densities \(p_0\) and \(p_\theta\) relative to \(\mu\). Whenever the integrals exist,
 \[
 \mathbb E_0\log p_0(X)-\mathbb E_0\log p_\theta(X)

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 黎曼与 Darboux 积分"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/convex-functions-and-monotone-functions/"
 note_next_url: "/notes/real-analysis/riemann-stieltjes-integration/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Riemann integration measures area by refining partitions of the domain. Darboux 
 
 The Riemann integral exists when all sufficiently fine upper and lower step approximations agree.
 
-\begin{definition}
+\begin{definition}\label{definition-upper-and-lower-darboux-sums}
 For a bounded \(f:[a,b]\to\mathbb R\) and partition \(P\), define \(U(f,P)=\sum_i M_i\Delta x_i\) and \(L(f,P)=\sum_i m_i\Delta x_i\), where \(M_i=\sup_{[x_{i-1},x_i]}f\) and \(m_i=\inf_{[x_{i-1},x_i]}f\).
 \end{definition}
 
-\begin{lemma}[Lemma (refinement monotonicity).]
+\begin{lemma}[refinement monotonicity]\label{lemma-refinement-monotonicity}
 If \(P'\) refines \(P\), then
 \[
 L(f,P)\le L(f,P')\le U(f,P')\le U(f,P).
@@ -34,7 +36,7 @@ L(f,P)\le L(f,P\cup Q)\le U(f,P\cup Q)\le U(f,Q).
 \]
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-upper-and-lower-darboux-sums}
 \(f\) is Riemann integrable if and only if for every \(\varepsilon>0\) there is a partition \(P\) with \(U(f,P)-L(f,P)\lt \varepsilon\).
 \end{theorem}
 
@@ -52,7 +54,7 @@ The lemma gives lower integral \(\le\) upper integral. If \(U(f,P)-L(f,P)<\varep
 so the two integrals agree. Conversely, if they agree at \(I\), choose \(P_1,P_2\) with \(U(f,P_1)<I+\varepsilon/2\) and \(L(f,P_2)>I-\varepsilon/2\). Their common refinement \(P=P_1\cup P_2\) satisfies \(U(f,P)-L(f,P)<\varepsilon\).
 \end{proof}
 
-\begin{theorem}[Theorem (tagged-sum criterion).]
+\begin{theorem}[tagged-sum criterion]\label{theorem-tagged-sum-criterion}
 A bounded \(f\) is Riemann integrable with integral \(I\) if and only if for every \(\varepsilon>0\) there is \(\delta>0\) such that every tagged partition \((P,\xi)\) with mesh \(\|P\|<\delta\) satisfies
 \[
 \left|\sum_i f(\xi_i)\Delta x_i-I\right|<\varepsilon.
@@ -67,7 +69,7 @@ If a partition \(P_0\) has small Darboux gap, then any sufficiently fine tagged 
 
 Uniform continuity on a compact interval controls oscillation on small subintervals.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-continuous-functions-are-integrable}
 Every continuous function on \([a,b]\) is Riemann integrable.
 \end{theorem}
 
@@ -79,7 +81,7 @@ By uniform continuity, choose \(\delta\) so that \(|x-y|\lt \delta\Rightarrow |f
 
 Riemann integrability is exactly continuity except on a null set.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lebesgue-criterion-for-riemann-integrability}
 A bounded function on \([a,b]\) is Riemann integrable if and only if its set of discontinuities has Lebesgue measure zero.
 \end{theorem}
 
@@ -99,7 +101,7 @@ Small neighborhoods of the finitely many endpoints add arbitrarily little length
 Conversely, suppose \(D\) is null and \(|f|\le M\). For a prescribed \(\varepsilon\), choose \(m\) so that \((b-a)/m<\varepsilon/2\). Cover compact \(D_m\) by finitely many open intervals of total length \(<\varepsilon/(8M)\). On the compact complement, every point has a neighborhood on which the oscillation is \(<1/m\); a finite subcover gives a partition fine enough that intervals not meeting the exceptional cover have oscillation \(<1/m\). Exceptional intervals contribute at most \(2M\) times total length, while the others contribute at most \((b-a)/m\). The Darboux gap is \(<\varepsilon\).
 \end{proof}
 
-\begin{example}[Example (Dirichlet and Thomae functions).]
+\begin{example}[Dirichlet and Thomae functions]\label{example-dirichlet-and-thomae-functions}
 The indicator \(\mathbf1_{\mathbb Q}\) is discontinuous everywhere, hence not Riemann integrable. Thomae's function
 \[
 t(x)=
@@ -115,7 +117,7 @@ is continuous at every irrational and discontinuous at every rational. Its disco
 
 Integrable functions form a stable ordered vector space.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-algebra-and-order}
 If \(f,g\) are Riemann integrable, then \(af+bg\), \(fg\), \(|f|\), \(\max(f,g)\), and \(\min(f,g)\) are Riemann integrable.
 \end{proposition}
 
@@ -127,7 +129,7 @@ The discontinuities of these combinations are contained in the union of the disc
 
 The Riemann integral is a special case of the Lebesgue integral.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-relation-to-lebesgue-integration}
 If \(f\) is Riemann integrable on \([a,b]\), then \(f\) is Lebesgue integrable and the two integrals agree.
 \end{theorem}
 

@@ -68,7 +68,7 @@ continuum hypothesis is
 Hilbert placed it first on his 1900 list, signaling that understanding the
 continuum had become a central test of the new set theory.
 
-G?del's constructible universe \(L\) is built by iterating definability
+Gödel's constructible universe \(L\) is built by iterating definability
 rather than the full power-set operation. It is an inner model of ZF and
 satisfies both choice and the generalized continuum hypothesis. Therefore,
 if ZF is consistent, it cannot refute CH.

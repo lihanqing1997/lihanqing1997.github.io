@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. 芬赫尔共轭与芬赫尔对偶"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/lagrange-multipliers/"
 note_next_url: "/notes/optimization/kkt-conditions/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ and regularization penalties into explicit dual constraints.
 
 ### Affine minorants and the conjugate
 
-\begin{definition}
+\begin{definition}\label{definition-affine-minorants-and-the-conjugate}
 For
 \(f:\mathbb R^d\to(-\infty,+\infty]\), its Fenchel conjugate is
 \[
@@ -29,7 +31,7 @@ The biconjugate is
 Regardless of whether \(f\) is convex, \(f^*\) is convex and lower
 semicontinuous because it is a supremum of affine continuous functions.
 
-\begin{theorem}[Fenchel-Young inequality and equality.]
+\begin{theorem}[Fenchel-Young inequality and equality]\label{theorem-fenchel-young-inequality-and-equality}
 For every \(x,y\),
 \[
 f(x)+f^*(y)\ge\langle x,y\rangle.
@@ -53,7 +55,7 @@ This is exactly \(y\in\partial f(x)\). Rewriting the same equality as
 
 ### Conjugates worth recognizing
 
-\begin{example}[Quadratic and norm.]
+\begin{example}[Quadratic and norm]\label{example-quadratic-and-norm}
 For
 \(f(x)=\frac12x^\top Qx\), \(Q\succ0\),
 \[
@@ -70,7 +72,7 @@ The second formula follows because
 violates the dual-norm inequality.
 \end{example}
 
-\begin{example}[Log-sum-exp and entropy.]
+\begin{example}[Log-sum-exp and entropy]\label{example-log-sum-exp-and-entropy}
 For
 \(f(x)=\log\sum_{i=1}^m e^{x_i}\),
 \[
@@ -88,7 +90,7 @@ mirror descent.
 
 ### Recovering a closed convex function
 
-\begin{theorem}[Fenchel-Moreau theorem.]
+\begin{theorem}[Fenchel-Moreau theorem]\label{theorem-fenchel-moreau-theorem}
 A proper
 function \(f:\mathbb R^d\to(-\infty,+\infty]\) satisfies
 \(f=f^{**}\) if and only if it is convex and lower semicontinuous.
@@ -114,7 +116,7 @@ every biconjugate is convex and lower semicontinuous.
 
 ### Dualizing a composite objective
 
-\begin{theorem}[Fenchel-Rockafellar duality.]
+\begin{theorem}[Fenchel-Rockafellar duality]\label{theorem-fenchel-rockafellar-duality}
 Let
 \(f:\mathbb R^m\to(-\infty,+\infty]\) and
 \(g:\mathbb R^d\to(-\infty,+\infty]\) be proper, closed, and convex, and

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "50. 伊藤公式"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/stochastic-integration-semimartingales/"
 note_next_url: "/notes/probability-theory/applications-ito-formula/"
+note_kind: chapter
+note_chapter: 50
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Ito's formula is Taylor's theorem evaluated on paths whose squared increments do
 
 ### Continuous one-dimensional formula
 
-\begin{theorem}[Theorem (Ito formula).]
+\begin{theorem}[Ito formula]\label{theorem-ito-formula}
 Let
 \(X=X_0+M+A\) be a continuous semimartingale and
 \(f\in C^2(\mathbb R)\). Then
@@ -47,7 +49,7 @@ Continuity makes the maximum increment tend to zero in probability, while the su
 \(\int f''(X_s)\,\mathrm{d}[X]_s\). Remove localization.
 \end{proof}
 
-\begin{corollary}[Corollary (Ito process).]
+\begin{corollary}[Ito process]\label{corollary-ito-process}
 If
 \[
 X_t=X_0+\int_0^tb_s\,\mathrm{d} s
@@ -66,7 +68,7 @@ f(X_t)=f(X_0)
 
 ### Time-dependent and multidimensional forms
 
-\begin{theorem}
+\begin{theorem}\label{theorem-time-dependent-and-multidimensional-forms}
 Let
 \(X=(X^1,\ldots,X^d)\) be a continuous semimartingale and
 \(f\in C^{1,2}([0,T]\times\mathbb R^d)\). Then
@@ -87,7 +89,7 @@ Apply multivariate Taylor expansion to
 \([t]=[t,X^i]=0\). Spatial quadratic products converge to the covariations. The same modulus-of-continuity remainder bound as in one dimension makes all terms of order higher than two vanish.
 \end{proof}
 
-\begin{corollary}[Corollary (product rule).]
+\begin{corollary}[product rule]\label{corollary-product-rule}
 For continuous semimartingales,
 \[
 \mathrm{d}(X_tY_t)
@@ -104,7 +106,7 @@ Apply the two-dimensional formula to
 
 ### Formula with jumps
 
-\begin{theorem}
+\begin{theorem}\label{theorem-formula-with-jumps}
 Let \(X\) be a cadlag semimartingale and \(f\in C^2(\mathbb R)\). Then
 \[
 \begin{aligned}
@@ -131,7 +133,7 @@ then let \(\varepsilon\downarrow0\).
 
 ### The differential mnemonic
 
-\begin{remark}
+\begin{remark}\label{remark-the-differential-mnemonic}
 For an Ito process
 \(\mathrm{d}X_t=b_t\,\mathrm{d}t+\sigma_t\,\mathrm{d}B_t\), the rules
 \[

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "37. 布朗运动的构造"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/gaussian-vectors-processes/"
 note_next_url: "/notes/probability-theory/brownian-path-properties/"
+note_kind: chapter
+note_chapter: 37
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Brownian motion is the continuous process whose increments are independent Gauss
 
 ### Equivalent defining data
 
-\begin{definition}
+\begin{definition}\label{definition-equivalent-defining-data}
 A standard Brownian motion is a real process
 \(B=(B_t)_{t\ge0}\) satisfying:
 
@@ -23,7 +25,7 @@ A standard Brownian motion is a real process
 4. sample paths are continuous almost surely.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-equivalent-defining-data}
 A centered continuous Gaussian process with covariance
 \[
 \mathbb E[B_sB_t]=s\wedge t
@@ -46,7 +48,7 @@ Any finite collection of increments is jointly Gaussian. Zero cross-covariances 
 
 ### Existence of Wiener measure
 
-\begin{theorem}
+\begin{theorem}\label{theorem-existence-of-wiener-measure}
 There is a unique probability measure \(W\) on
 \[
 C_0([0,\infty))
@@ -78,7 +80,7 @@ Taking \(p>2\), Kolmogorov-Chentsov produces a continuous modification. Its law 
 
 ### Independent increment factorization
 
-\begin{proposition}
+\begin{proposition}\label{proposition-independent-increment-factorization}
 For
 \(0=t_0<t_1<\cdots<t_n\), the joint density of
 \((B_{t_1},\ldots,B_{t_n})\) can be written through increments as
@@ -99,7 +101,7 @@ The linear map from positions
 
 ### Symmetries
 
-\begin{theorem}[Theorem (Brownian symmetries).]
+\begin{theorem}[Brownian symmetries]\label{theorem-brownian-symmetries}
 If \(B\) is Brownian motion, then:
 
 1. for \(c>0\),     \[     \widetilde B_t=c^{-1/2}B_{ct}     \]     is Brownian motion;
@@ -122,13 +124,13 @@ The shift statement follows directly from independent stationary increments. Rev
 Continuity at zero for the inverted process follows from the Gaussian tail bound and Borel-Cantelli along dyadic times, then continuity between them.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-symmetries}
 Brownian fluctuations at time scale \(h\) have spatial scale \(\sqrt h\). This parabolic relation is the common scaling of the heat equation, diffusion limits, and stochastic integration.
 \end{corollary}
 
 ### A series construction
 
-\begin{theorem}[Theorem (Levy-Ciesielski representation).]
+\begin{theorem}[Levy-Ciesielski representation]\label{theorem-levy-ciesielski-representation}
 On \([0,1]\), Brownian motion admits an almost surely uniformly convergent expansion
 \[
 B_t=Z_0t+\sum_{j=0}^{\infty}

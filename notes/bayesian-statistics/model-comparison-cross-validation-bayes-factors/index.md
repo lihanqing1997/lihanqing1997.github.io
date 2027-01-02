@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 模型比较、交叉验证与贝叶斯因子"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/posterior-predictive-checks-model-criticism/"
 note_next_url: "/notes/bayesian-statistics/monte-carlo-integration-simulation-error/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Bayesian model comparison can be based on marginal likelihood, predictive perfor
 
 Bayes factors compare models through their prior predictive densities.
 
-\begin{definition}
+\begin{definition}\label{definition-bayes-factors-and-posterior-model-odds}
 For models \(M_1,M_2\), the Bayes factor in favor of \(M_1\) over \(M_2\) is
 \[
 B_{12}=\frac{m_1(X)}{m_2(X)}.
@@ -35,7 +37,7 @@ Apply Bayes formula on the discrete model index. The likelihood for model \(M_j\
 
 Marginal likelihood automatically penalizes unused parameter volume.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-laplace-approximation-and-the-occam-factor}
 If a \(d\)-dimensional regular model has posterior mode \(\hat\theta\), then formally
 \[
 m(X)\approx p_{\hat\theta}(X)\pi(\hat\theta)(2\pi)^{d/2}\det\{-\nabla^2\log[p_\theta(X)\pi(\theta)]_{\hat\theta}\}^{-1/2}.
@@ -50,7 +52,7 @@ Second-order Taylor expansion of the log integrand at \(\hat\theta\) gives a Gau
 
 Cross-validation evaluates predictive accuracy under a chosen scoring rule rather than prior predictive evidence.
 
-\begin{definition}
+\begin{definition}\label{definition-cross-validation-and-predictive-scoring}
 Leave-one-out expected log predictive density estimates
 \[
 \sum_{i=1}^n \log p(y_i\mid y_{-i})
@@ -58,7 +60,7 @@ Leave-one-out expected log predictive density estimates
 where \(p(y_i\mid y_{-i})\) is the posterior predictive density fitted without observation \(i\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-cross-validation-and-predictive-scoring}
 Bayes factors are sensitive to prior mass on parameters; cross-validation is usually less sensitive to diffuse prior volume but targets predictive performance rather than posterior model probability.
 \end{remark}
 
@@ -66,7 +68,7 @@ Bayes factors are sensitive to prior mass on parameters; cross-validation is usu
 
 When no model is true, averaging for prediction can be preferable to selecting one model.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-stacking-and-model-averaging}
 Stacking chooses weights to maximize a cross-validated predictive score over convex combinations of predictive distributions.
 \end{proposition}
 
@@ -76,7 +78,7 @@ The criterion is a concave optimization problem in the weights for logarithmic s
 
 ### Bayes factors and prior sensitivity
 
-\begin{definition}
+\begin{definition}\label{definition-bayes-factors-and-prior-sensitivity}
 For models \(M_0,M_1\),
 \[
 BF_{10}
@@ -93,7 +95,7 @@ Posterior model odds satisfy
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (regular Bayes-factor expansion).]
+\begin{theorem}[regular Bayes-factor expansion]\label{theorem-regular-bayes-factor-expansion}
 If model \(M_k\) has regular dimension \(d_k\), then
 \[
 2\log BF_{10}
@@ -118,7 +120,7 @@ The \(O_P(1)\) prior term can matter greatly in finite samples, especially for w
 
 ### Jeffreys-Lindley phenomenon
 
-\begin{example}
+\begin{example}\label{example-jeffreys-lindley-phenomenon}
 Let
 \[
 \bar X\mid\theta\sim N(\theta,1/n).
@@ -148,7 +150,7 @@ Under \(H_0\),
 
 ### Expected log predictive density
 
-\begin{definition}
+\begin{definition}\label{definition-expected-log-predictive-density}
 Leave-one-out expected log predictive density is estimated by
 \[
 \widehat{\operatorname{elpd}}_{\mathrm{loo}}
@@ -163,7 +165,7 @@ p(y_i\mid y_{-i})
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-expected-log-predictive-density}
 Under exchangeable sampling, the expectation of one leave-one-out term equals the expected log score of a posterior predictive distribution trained on \(n-1\) fresh observations.
 \end{proposition}
 
@@ -190,7 +192,7 @@ can have heavy tails. Pareto-smoothed importance sampling regularizes their larg
 
 ### WAIC and effective complexity
 
-\begin{definition}
+\begin{definition}\label{definition-waic-and-effective-complexity}
 The widely applicable information criterion uses
 \[
 \operatorname{lppd}
@@ -213,7 +215,7 @@ WAIC is asymptotically related to leave-one-out prediction, including in some si
 
 ### Stacking predictive distributions
 
-\begin{theorem}
+\begin{theorem}\label{theorem-stacking-predictive-distributions}
 Given leave-one-out predictive densities \(p_{k,-i}(y_i)\), stacking solves
 \[
 \widehat w

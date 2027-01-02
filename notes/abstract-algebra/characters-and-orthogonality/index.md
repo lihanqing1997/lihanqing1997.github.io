@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 特征标与正交性"
 note_back_url: "/notes/abstract-algebra/"
 note_prev_url: "/notes/abstract-algebra/group-representations/"
 note_next_url: "/notes/abstract-algebra/categories-functors-and-universal-properties/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Characters compress representations into trace functions. For finite groups over
 
 ### Characters and class functions
 
-\begin{definition}
+\begin{definition}\label{definition-characters-and-class-functions}
 If \(\rho:G\to\operatorname{GL}(V)\) is a finite-dimensional complex representation, its character is
 \[
 \chi_\rho(g)=\operatorname{tr}(\rho(g)).
@@ -21,7 +23,7 @@ If \(\rho:G\to\operatorname{GL}(V)\) is a finite-dimensional complex representat
 A class function is a function constant on conjugacy classes.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-characters-and-class-functions}
 Characters are class functions.
 \end{proposition}
 
@@ -31,20 +33,20 @@ Since \(\rho(hgh^{-1})=\rho(h)\rho(g)\rho(h)^{-1}\), the matrices \(\rho(g)\) an
 
 ### Inner product of class functions
 
-\begin{definition}
+\begin{definition}\label{definition-inner-product-of-class-functions}
 For class functions \(\chi,\psi:G\to\mathbb C\), define
 \[
 \langle\chi,\psi\rangle=\frac{1}{|G|}\sum_{g\in G}\chi(g)\overline{\psi(g)}.
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-inner-product-of-class-functions}
 Irreducible characters form an orthonormal basis for the vector space of complex class functions on \(G\).
 \end{theorem}
 
 ### Decomposing representations
 
-\begin{proposition}
+\begin{proposition}\label{proposition-decomposing-representations}
 If \(V\cong\bigoplus_i m_iV_i\) is a decomposition into irreducibles with characters \(\chi_i\), then
 \[
 \chi_V=\sum_i m_i\chi_i,
@@ -53,23 +55,23 @@ m_i=\langle\chi_V,\chi_i\rangle.
 \]
 \end{proposition}
 
-\begin{example}
+\begin{example}\label{example-decomposing-representations}
 The permutation representation of \(S_3\) on \(\mathbb C^3\) has character values \(3,1,0\) on the conjugacy classes \(1\), transpositions, and \(3\)-cycles. It decomposes as the trivial representation plus the two-dimensional standard representation.
 \end{example}
 
 ### Row and column orthogonality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-row-and-column-orthogonality}
 Rows of the character table are orthonormal under the character inner product. Columns satisfy a dual orthogonality relation weighted by centralizer sizes.
 \end{theorem}
 
-\begin{remark}
+\begin{remark}\label{remark-row-and-column-orthogonality}
 Row orthogonality distinguishes irreducible representations. Column orthogonality reveals constraints on conjugacy classes and centralizers.
 \end{remark}
 
 ### Regular character
 
-\begin{proposition}
+\begin{proposition}\label{proposition-regular-character}
 The regular character \(\chi_{\mathrm{reg}}\) satisfies \(\chi_{\mathrm{reg}}(e)=|G|\) and \(\chi_{\mathrm{reg}}(g)=0\) for \(g\ne e\). If \(V_i\) are irreducible, then
 \[
 \chi_{\mathrm{reg}}=\sum_i (\dim V_i)\chi_i,
@@ -80,7 +82,7 @@ The regular character \(\chi_{\mathrm{reg}}\) satisfies \(\chi_{\mathrm{reg}}(e)
 
 ### A small character table
 
-\begin{example}
+\begin{example}\label{example-a-small-character-table}
 For \(S_3\), the irreducible dimensions are \(1,1,2\). The conjugacy classes are \(1\), transpositions, and \(3\)-cycles. The characters are
 \[
 \begin{array}{c|ccc}
@@ -97,7 +99,7 @@ and the squares of dimensions sum to \(1+1+4=6\).
 
 ### Schur orthogonality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-schur-orthogonality}
 For irreducible unitary
 representations \(\rho,\sigma\) of a finite group,
 \[
@@ -139,7 +141,7 @@ determined by their irreducible multiplicities
 m_\chi=\langle\chi_V,\chi\rangle.
 \]
 
-\begin{example}[Example (\(S_3\)).]
+\begin{example}[\(S_3\)]\label{example-s-3}
 The conjugacy
 classes have sizes \(1,3,2\). The irreducible characters are
 \[

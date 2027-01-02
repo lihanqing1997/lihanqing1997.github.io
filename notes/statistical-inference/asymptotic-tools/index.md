@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 推断中的渐近工具"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/maximum-likelihood-estimation/"
 note_next_url: "/notes/statistical-inference/m-estimators-z-estimators/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ This page is a working calculus for statistical expansions. The underlying proba
 
 ### Stochastic order
 
-\begin{definition}
+\begin{definition}\label{definition-stochastic-order}
 For deterministic \(a_n>0\),
 \[
 X_n=o_p(a_n)
@@ -30,7 +32,7 @@ X_n=O_p(a_n)
 The notation is interpreted componentwise or through a norm for vectors and matrices.
 \end{definition}
 
-\begin{proposition}[Stochastic-order algebra.]
+\begin{proposition}[Stochastic-order algebra]\label{proposition-stochastic-order-algebra}
 If \(X_n=O_p(a_n)\), \(Y_n=O_p(b_n)\), and \(Z_n=o_p(c_n)\), then
 \[
 X_n+Y_n=O_p(a_n+b_n),\qquad
@@ -52,7 +54,7 @@ whose limsup is at most \(\eta\). Let \(\eta\downarrow0\).
 
 ### Slutsky and studentization
 
-\begin{theorem}[Slutsky theorem.]
+\begin{theorem}[Slutsky theorem]\label{theorem-slutsky-theorem}
 If \(X_n\rightsquigarrow X\) and \(Y_n\to_pc\), then
 \[
 X_n+Y_n\rightsquigarrow X+c,\qquad
@@ -70,7 +72,7 @@ Replacing an unknown asymptotic scale by a consistent estimate is studentization
 
 ### First- and second-order delta methods
 
-\begin{theorem}[Multivariate delta method.]
+\begin{theorem}[Multivariate delta method]\label{theorem-multivariate-delta-method}
 If
 \[
 r_n(T_n-\theta)\rightsquigarrow Z
@@ -95,7 +97,7 @@ r_n\|T_n-\theta\|r(T_n-\theta)=O_p(1)o_p(1)=o_p(1).
 Apply Slutsky's theorem.
 \end{proof}
 
-\begin{theorem}[Second-order delta method.]
+\begin{theorem}[Second-order delta method]\label{theorem-second-order-delta-method}
 Suppose \(\sqrt n(T_n-\theta)\rightsquigarrow Z\), \(g\) is twice continuously differentiable near \(\theta\), and \(Dg(\theta)=0\). Then
 \[
 n\{g(T_n)-g(\theta)\}
@@ -112,7 +114,7 @@ g(\theta+h)-g(\theta)
 Set \(h=T_n-\theta=O_p(n^{-1/2})\), multiply by \(n\), and use continuous mapping and Slutsky.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-first-and-second-order-delta-methods}
 If \(\sqrt n\,\bar X_n\rightsquigarrow N(0,\sigma^2)\) and \(g(x)=x^2\), then
 \[
 n\bar X_n^2\rightsquigarrow\sigma^2\chi_1^2.
@@ -122,7 +124,7 @@ The ordinary first-order delta method would return the degenerate zero limit bec
 
 ### Asymptotic linearity
 
-\begin{definition}
+\begin{definition}\label{definition-asymptotic-linearity}
 An estimator \(T_n\) of \(T(P)\in\mathbb R^k\) is asymptotically linear at \(P\) with influence function \(\phi_P\in L_0^2(P)^k\) if
 \[
 T_n-T(P)
@@ -131,7 +133,7 @@ T_n-T(P)
 \]
 \end{definition}
 
-\begin{theorem}[Asymptotic linearity implies Gaussian inference.]
+\begin{theorem}[Asymptotic linearity implies Gaussian inference]\label{theorem-asymptotic-linearity-implies-gaussian-inference}
 If \(P\|\phi_P\|^2\lt\infty\), then
 \[
 \sqrt n\{T_n-T(P)\}
@@ -153,7 +155,7 @@ An influence function is not merely a variance formula. It is the first derivati
 
 ### Hadamard differentiability and the functional delta method
 
-\begin{definition}
+\begin{definition}\label{definition-hadamard-differentiability-and-the-functional-delta-method}
 Let \(T:\mathbb D\to\mathbb E\) be a map between normed spaces. It is Hadamard differentiable at \(x\), tangentially to \(\mathbb D_0\), if a continuous linear map \(T_x':\mathbb D_0\to\mathbb E\) satisfies
 \[
 \frac{T(x+t_nh_n)-T(x)}{t_n}\to T_x'h
@@ -161,7 +163,7 @@ Let \(T:\mathbb D\to\mathbb E\) be a map between normed spaces. It is Hadamard d
 whenever \(t_n\downarrow0\), \(h_n\to h\in\mathbb D_0\), and \(x+t_nh_n\in\mathbb D\).
 \end{definition}
 
-\begin{theorem}[Functional delta method.]
+\begin{theorem}[Functional delta method]\label{theorem-functional-delta-method}
 If
 \[
 r_n(X_n-x)\rightsquigarrow X
@@ -180,7 +182,7 @@ r_n\{T(x+t_nh_n)-T(x)\}\to T_x'X.
 Transfer back to weak convergence. The extended continuous-mapping theorem gives the same argument without an explicit representation.
 \end{proof}
 
-\begin{example}[Example (quantile derivative).]
+\begin{example}[quantile derivative]\label{example-quantile-derivative}
 Let \(q_p=F^{-1}(p)\), where \(F\) has a continuous positive density \(f(q_p)\). For a perturbation \(F+th\),
 \[
 (F+th)(q_p+t a)=p+t\{h(q_p)+a f(q_p)\}+o(t).
@@ -197,7 +199,7 @@ Applied to the empirical process, this yields the quantile influence function
 
 ### Argmin and argmax mappings
 
-\begin{theorem}[Localized argmin theorem.]
+\begin{theorem}[Localized argmin theorem]\label{theorem-localized-argmin-theorem}
 Suppose random processes \(Z_n(h)\) converge weakly in \(\ell^\infty(K)\) to \(Z(h)\) on every compact \(K\subseteq\mathbb R^d\), the limit has an almost surely unique minimizer \(\hat h\), and approximate minimizers \(\hat h_n\) are tight. Then
 \[
 \hat h_n\rightsquigarrow\hat h.

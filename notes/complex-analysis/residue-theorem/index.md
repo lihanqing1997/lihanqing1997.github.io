@@ -6,24 +6,26 @@ breadcrumb_child_label_zh: "12. 留数定理"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/laurent-series/"
 note_next_url: "/notes/complex-analysis/argument-principle-and-rouche-theorem/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
 ### Residue theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-residue-theorem}
 Let \(f\) be holomorphic on \(U\) except for finitely many isolated singularities \(a_1,\dots,a_N\), and let \(\gamma\) be a closed contour avoiding them. Then \[ \int_\gamma f(z)\,\mathrm{d}z=2\pi i\sum_{j=1}^N n(\gamma,a_j)\operatorname{Res}(f,a_j), \] where \(n(\gamma,a_j)\) is the winding number.
 \end{theorem}
 
 ### Simple pole residue
 
-\begin{proposition}
+\begin{proposition}\label{proposition-simple-pole-residue}
 If \(f=g/h\), where \(g,h\) are holomorphic, \(h(a)=0\), and \(h'(a)\ne0\), then \(a\) is a simple pole and \(\operatorname{Res}(f,a)=g(a)/h'(a)\).
 \end{proposition}
 
 ### Higher-order pole formula
 
-\begin{proposition}
+\begin{proposition}\label{proposition-higher-order-pole-formula}
 If \(f\) has a pole of order \(m\) at \(a\), then \[ \operatorname{Res}(f,a)=\frac{1}{(m-1)!}\left[\frac{\mathrm{d}^{m-1}}{\mathrm{d}z^{m-1}}(z-a)^m f(z)\right]_{z=a}. \]
 \end{proposition}
 
@@ -35,13 +37,13 @@ Remove small circles around each singularity. Cauchy's theorem applies on the pu
 
 ### Residue at infinity
 
-\begin{definition}
+\begin{definition}\label{definition-residue-at-infinity}
 For a meromorphic function near infinity, define \(\operatorname{Res}(f,\infty)=-\operatorname{Res}(z^{-2}f(1/z),0)\). On the Riemann sphere, the sum of all residues, including infinity, is zero.
 \end{definition}
 
 ### Computational principle
 
-\begin{remark}
+\begin{remark}\label{remark-computational-principle}
 Residues convert global contour integrals into local coefficient computations. The art is choosing a contour whose extra pieces vanish or combine into the desired integral.
 \end{remark}
 
@@ -49,7 +51,7 @@ Residues convert global contour integrals into local coefficient computations. T
 
 ### Residues as local contour invariants
 
-\begin{definition}
+\begin{definition}\label{definition-residues-as-local-contour-invariants}
 For an isolated singularity
 \(a\), the residue is the Laurent coefficient
 \[
@@ -58,7 +60,7 @@ For an isolated singularity
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (residue theorem).]
+\begin{theorem}[residue theorem]\label{theorem-residue-theorem-2}
 Let
 \(\Gamma\) be a cycle null-homologous in \(\Omega\), and let \(f\) be
 meromorphic inside it with finitely many poles \(a_j\) off \(\Gamma\). Then
@@ -90,7 +92,7 @@ punctures. Apply Cauchy's theorem and use
 
 ### Residue at infinity
 
-\begin{proposition}
+\begin{proposition}\label{proposition-residue-at-infinity}
 For a meromorphic function
 on the Riemann sphere,
 \[

@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Cadre de l’apprentissage supervisé"
 breadcrumb_child_label_zh: "1. 监督学习设定"
 note_back_url: "/notes/statistical-learning/"
 note_next_url: "/notes/statistical-learning/bayes-rules-and-excess-risk/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -14,7 +16,7 @@ Statistical learning formalizes prediction as risk minimization under an unknown
 
 A learning problem begins with a sample space, an action space, and a loss that tells us what prediction quality means.
 
-\begin{definition}
+\begin{definition}\label{definition-learning-problems-and-losses}
 Let \((\mathcal X,\mathcal A)\) be the feature space, \((\mathcal Y,\mathcal B)\) the response space, and \(\mathcal A_0\) an action space. A predictor is a measurable map \(f:\mathcal X\to\mathcal A_0\). Given a loss \(\ell:\mathcal A_0\times\mathcal Y\to[0,\infty)\) and a distribution \(P\) on \(\mathcal X\times\mathcal Y\), the risk is
 \[
 R(f)=P\ell_f=\int \ell(f(x),y)\,P(\mathrm{d}x,\mathrm{d}y).
@@ -22,7 +24,7 @@ R(f)=P\ell_f=\int \ell(f(x),y)\,P(\mathrm{d}x,\mathrm{d}y).
 The training sample is usually \(Z_i=(X_i,Y_i)\), \(i=1,\ldots,n\), drawn i.i.d. from \(P\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-learning-problems-and-losses}
 The word model can mean a probabilistic family for \(P\), a class of predictors \(\mathcal F\), or an algorithm. Statistical learning separates these: the distribution generates data, the class restricts candidates, and the algorithm chooses from the class.
 \end{remark}
 
@@ -30,7 +32,7 @@ The word model can mean a probabilistic family for \(P\), a class of predictors 
 
 The empirical risk is observable; the population risk is the target. The theory is the study of how close these two optimization problems are.
 
-\begin{definition}
+\begin{definition}\label{definition-population-and-empirical-risk}
 For a class \(\mathcal F\), define
 \[
 R_n(f)=P_n\ell_f=\frac1n\sum_{i=1}^n \ell(f(X_i),Y_i),
@@ -40,7 +42,7 @@ f_{\mathcal F}^*\in\operatorname*{argmin}_{f\in\mathcal F}R(f).
 An empirical risk minimizer satisfies \(R_n(\hat f_n)\le\inf_{f\in\mathcal F}R_n(f)+\eta_n\), where \(\eta_n\ge0\) is optimization error.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-population-and-empirical-risk}
 For any approximate ERM \(\hat f_n\),
 \[
 R(\hat f_n)-R(f_{\mathcal F}^*)\le
@@ -61,7 +63,7 @@ The middle term is at most \(\eta_n\) by approximate empirical optimality, and t
 
 Risk decomposes into statistical, approximation, and algorithmic pieces. Keeping the pieces separate prevents one from blaming estimation for a misspecified class or optimization for insufficient data.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-excess-risk-decomposition}
 Let \(f^*\) be the unrestricted Bayes rule, \(f_{\mathcal F}^*\) the best rule in \(\mathcal F\), and \(\hat f_n\) an approximate estimator in \(\mathcal F\). Then
 \[
 R(\hat f_n)-R(f^*)=
@@ -75,7 +77,7 @@ The first term is estimation plus optimization error; the second is approximatio
 Insert and subtract \(R(f_{\mathcal F}^*)\). No inequality is hidden here: the equality is useful because different assumptions control the two terms.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-excess-risk-decomposition}
 Modern learning theory often sharpens the first term by replacing a global complexity of \(\mathcal F\) with a localized complexity near \(f_{\mathcal F}^*\).
 \end{remark}
 
@@ -83,7 +85,7 @@ Modern learning theory often sharpens the first term by replacing a global compl
 
 The empirical-process notation \(P_n f\) silently assumes enough measurability to take suprema. This is a technical point, but it matters in proofs.
 
-\begin{definition}
+\begin{definition}\label{definition-measurability-and-random-classes}
 A class \(\mathcal G\) of measurable functions is \(P\)-Glivenko-Cantelli if
 \[
 \sup_{g\in\mathcal G}|P_ng-Pg|\to0
@@ -91,7 +93,7 @@ A class \(\mathcal G\) of measurable functions is \(P\)-Glivenko-Cantelli if
 in probability or almost surely. It is \(P\)-Donsker if the empirical process \(\sqrt n(P_n-P)\) indexed by \(\mathcal G\) converges weakly in \(\ell^\infty(\mathcal G)\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-measurability-and-random-classes}
 Learning bounds usually need Glivenko-Cantelli behavior. Distributional refinements, uncertainty quantification, and localized asymptotics need Donsker or related empirical-process control.
 \end{remark}
 
@@ -99,7 +101,7 @@ Learning bounds usually need Glivenko-Cantelli behavior. Distributional refineme
 
 Supervised prediction is a family of decision problems indexed by the observed feature. This conditional formulation produces Bayes rules pointwise and explains why different losses target different features of the conditional law \(P_{Y\mid X=x}\).
 
-\begin{definition}
+\begin{definition}\label{definition-conditional-decision-problems}
 A regular conditional distribution \(P_{Y\mid X=x}\) induces the conditional risk
 \[
 r(a,x)=\int_{\mathcal Y}\ell(a,y)\,P_{Y\mid X=x}(\mathrm{d}y).
@@ -111,7 +113,7 @@ f^*(x)\in\operatorname*{argmin}_{a\in\mathcal A_0}r(a,x)
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-conditional-decision-problems}
 If a measurable Bayes selector \(f^*\) exists, then \(R(f^*)\le R(f)\) for every measurable predictor \(f\).
 \end{proposition}
 
@@ -124,7 +126,7 @@ R(f)-R(f^*)
 The argument also shows that equality is possible only where the two actions have equal conditional risk.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-conditional-decision-problems}
 For squared loss and \(Y\in L^2(P)\),
 \[
 r(a,x)=\operatorname{Var}(Y\mid X=x)+\{a-\mathbb E(Y\mid X=x)\}^2,
@@ -134,7 +136,7 @@ so \(f^*(x)=\mathbb E(Y\mid X=x)\). For absolute loss, every conditional median 
 
 ### Learning rules and sources of randomness
 
-\begin{definition}
+\begin{definition}\label{definition-learning-rules-and-sources-of-randomness}
 A learning rule is a measurable map
 \[
 \mathsf A_n:(\mathcal X\times\mathcal Y)^n\longrightarrow\mathcal F,
@@ -150,7 +152,7 @@ where \((X,Y)\sim P\) is independent of \(D_n\). Its expected risk is
 
 The distinction between conditioning on the training data and averaging over repeated training samples is essential. A high-probability risk bound controls the random fitted rule; an expectation bound alone may hide rare catastrophic samples.
 
-\begin{definition}
+\begin{definition}\label{definition-learning-rules-and-sources-of-randomness-2}
 A sequence \(\hat f_n\) is risk consistent over a class of distributions \(\mathcal P\) if, for every \(P\in\mathcal P\),
 \[
 R_P(\hat f_n)-\inf_fR_P(f)\xrightarrow{P}0.
@@ -160,7 +162,7 @@ It is universally consistent when \(\mathcal P\) contains every distribution sat
 
 ### From uniform laws to consistency
 
-\begin{theorem}
+\begin{theorem}\label{theorem-from-uniform-laws-to-consistency}
 Let \(\mathcal F_n\) be possibly increasing classes, let
 \(f_n^*\in\operatorname*{argmin}_{f\in\mathcal F_n}R(f)\), and suppose
 \[
@@ -183,13 +185,13 @@ The basic ERM inequality gives
 \(R(f_n^*)-\inf_fR(f)\), which is exactly the approximation term. Each term on the right converges to zero by assumption.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-from-uniform-laws-to-consistency}
 This sieve argument exposes a genuine tradeoff. Enlarging \(\mathcal F_n\) decreases approximation error but usually increases \(\Delta_n\). Rates arise by balancing these two quantities, while computation contributes the separate term \(\eta_n\).
 \end{remark}
 
 ### Train, validation, and test samples
 
-\begin{proposition}
+\begin{proposition}\label{proposition-train-validation-and-test-samples}
 Let \(D_{\mathrm{test}}=\{Z_i'\}_{i=1}^m\) be independent of all training and model-selection operations, and assume \(0\le\ell\le M\). Conditional on the fitted predictor \(\hat f\),
 \[
 \widehat R_{\mathrm{test}}(\hat f)=\frac1m\sum_{i=1}^m\ell_{\hat f}(Z_i')

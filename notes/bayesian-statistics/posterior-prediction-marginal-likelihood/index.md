@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 后验预测与边际似然"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/bayesian-models-priors-posteriors/"
 note_next_url: "/notes/bayesian-statistics/posterior-and-decision/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Prediction and marginal likelihood are obtained by integrating out the unknown p
 
 Before observing data, uncertainty is averaged with the prior. After observing data, the averaging measure becomes the posterior.
 
-\begin{definition}
+\begin{definition}\label{definition-prior-predictive-and-posterior-predictive-laws}
 For a future observation \(Y\) with conditional law \(Q_\theta\), the prior predictive and posterior predictive laws are
 \[
 Q_\Pi(C)=\int Q_\theta(C)\,\Pi(\mathrm{d}\theta),\qquad
@@ -23,7 +25,7 @@ Q(C\mid X)=\int Q_\theta(C)\,\Pi(\mathrm{d}\theta\mid X).
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-prior-predictive-and-posterior-predictive-laws}
 If \(Y\perp X\mid\theta\), then \(Q(C\mid X)=\mathbb P(Y\in C\mid X)\).
 \end{proposition}
 
@@ -35,7 +37,7 @@ Under conditional independence, the joint law factors as \(P_\theta(\mathrm{d}x)
 
 The marginal likelihood is both a predictive density for the observed data and the denominator in Bayes formula.
 
-\begin{definition}
+\begin{definition}\label{definition-marginal-likelihood-as-a-normalizing-constant}
 In a dominated model, the marginal likelihood is
 \[
 m(x)=\int_\Theta p_\theta(x)\,\Pi(\mathrm{d}\theta).
@@ -43,7 +45,7 @@ m(x)=\int_\Theta p_\theta(x)\,\Pi(\mathrm{d}\theta).
 For independent observations \(X_1,\ldots,X_n\), \(m_n(x^{(n)})=\int\prod_{i=1}^n p_\theta(x_i)\,\Pi(\mathrm{d}\theta)\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-marginal-likelihood-as-a-normalizing-constant}
 The sequential predictive factorization is
 \[
 m_n(X_1,\ldots,X_n)=\prod_{i=1}^n p(X_i\mid X_1,\ldots,X_{i-1}),
@@ -59,7 +61,7 @@ Write \(m_i(x_{1:i})/m_{i-1}(x_{1:i-1})\). Cancelling the common integral over t
 
 Predictive means are posterior means of conditional means, and predictive variances split into noise and parameter uncertainty.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-posterior-predictive-expectations}
 If \(Y\mid\theta\) has conditional mean \(a(\theta)\) and variance \(v(\theta)\), then
 \[
 \mathbb E(Y\mid X)=\mathbb E(a(\theta)\mid X),
@@ -76,13 +78,13 @@ These are the tower property and the conditional variance identity applied with 
 
 A model with a large parameter space is not automatically favored, because predictive mass is averaged over the prior rather than maximized.
 
-\begin{remark}
+\begin{remark}\label{remark-model-evidence-and-occam-factors}
 The marginal likelihood rewards models that put high prior predictive mass near the observed data. Concentrated likelihood at a small prior volume can produce an Occam penalty, which is why Bayes factors differ from likelihood-ratio tests based only on maximized likelihoods.
 \end{remark}
 
 ### Predictive factorization of evidence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-predictive-factorization-of-evidence}
 For conditionally independent observations,
 \[
 m(x_{1:n})
@@ -114,7 +116,7 @@ Marginal likelihood is therefore cumulative prequential performance under logari
 
 ### Beta-binomial prediction
 
-\begin{example}
+\begin{example}\label{example-beta-binomial-prediction}
 Under the beta-binomial model,
 \[
 P(X_{n+1}=1\mid X_{1:n})
@@ -133,7 +135,7 @@ This distribution is wider than a binomial with success probability equal to the
 
 ### Posterior predictive variance decomposition
 
-\begin{proposition}
+\begin{proposition}\label{proposition-posterior-predictive-variance-decomposition}
 For a scalar future observation \(\widetilde X\),
 \[
 \operatorname{Var}(\widetilde X\mid x)
@@ -150,7 +152,7 @@ The first term is irreducible future noise; the second is parameter uncertainty.
 
 ### Laplace expansion of the marginal likelihood
 
-\begin{theorem}[Theorem (regular Laplace approximation).]
+\begin{theorem}[regular Laplace approximation]\label{theorem-regular-laplace-approximation}
 Let \(\theta\in\mathbb R^d\), let \(\widehat\theta\) be an interior likelihood maximizer, and assume the observed information
 \[
 J_n(\widehat\theta)
@@ -179,7 +181,7 @@ J_n(\widehat\theta)(\theta-\widehat\theta)
 Localization makes the integral outside an \(n^{-1/2}\)-neighborhood negligible, and the remainder is uniform inside it. Replace \(\pi(\theta)\) by \(\pi(\widehat\theta)\) and integrate the Gaussian kernel.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-laplace-expansion-of-the-marginal-likelihood}
 If
 \(J_n(\widehat\theta)=nI(\theta_0)+o_P(n)\), then
 \[
@@ -196,7 +198,7 @@ The term \(-(d/2)\log n\) is the regular Occam penalty underlying BIC.
 
 ### Prediction under logarithmic score
 
-\begin{proposition}
+\begin{proposition}\label{proposition-prediction-under-logarithmic-score}
 If the true predictive density is \(q\), the expected logarithmic score
 \[
 E_q\{\log p(X)\}

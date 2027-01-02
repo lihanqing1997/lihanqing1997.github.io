@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 作为典范例子的 KL 散度"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/connections-from-divergence/"
 note_next_url: "/notes/information-geometry/forward-reverse-kl-projections/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ KL divergence is the central example because it is both statistically operationa
 
 KL divergence is directed: its two arguments have different statistical roles.
 
-\begin{definition}
+\begin{definition}\label{definition-definition-and-asymmetry}
 For \(P\ll Q\),
 \[
 D_{\mathrm{KL}}(P\|Q)=\int \log\frac{\mathrm{d}P}{\mathrm{d}Q}\,\mathrm{d}P.
@@ -23,7 +25,7 @@ D_{\mathrm{KL}}(P\|Q)=\int \log\frac{\mathrm{d}P}{\mathrm{d}Q}\,\mathrm{d}P.
 In densities, \(D_{\mathrm{KL}}(p\|q)=\int p\log(p/q)\,\mathrm{d}\mu\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-definition-and-asymmetry}
 KL divergence is nonnegative and equals zero iff \(P=Q\) almost surely.
 \end{proposition}
 
@@ -39,7 +41,7 @@ Equality in Jensen requires \(Z\) to be constant \(P\)-a.s.; normalization gives
 
 The local quadratic term of KL is Fisher information.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fisher-metric-from-kl}
 For a regular model,
 \[
 D_{\mathrm{KL}}(p_\theta\|p_{\theta+\mathrm{d}\theta})
@@ -55,7 +57,7 @@ Taylor expand \(\ell_{\theta+\mathrm{d}\theta}\) inside \(\mathbb E_\theta(\ell_
 
 KL has an additive decomposition under joint distributions.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-chain-rule}
 For joint laws \(P_{XY},Q_{XY}\),
 \[
 D(P_{XY}\|Q_{XY})=D(P_X\|Q_X)+\mathbb E_{P_X}D(P_{Y|X}\|Q_{Y|X}).
@@ -75,7 +77,7 @@ Taking \(P\)-expectations of the logarithm gives the two terms.
 
 KL's asymmetry leads to different forward and reverse projection geometries.
 
-\begin{remark}
+\begin{remark}\label{remark-projection-behavior}
 Forward KL tends to cover mass under the first distribution, while reverse KL can be mode-seeking. In dually flat geometry these are tied to mixture and exponential projections.
 \end{remark}
 
@@ -91,7 +93,7 @@ It is nonnegative by Jensen's inequality, equals zero exactly when
 \(P=Q\), and is invariant under changes of dominating measure. Its asymmetry is
 statistical: the first argument supplies the averaging law.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-differential-structure-of-relative-entropy}
 For a regular model,
 \(D(P_\theta\|P_\eta)\) induces the Fisher metric and the exponential--mixture
 dual pair.
@@ -123,7 +125,7 @@ up to the stated argument convention. Their difference is \(C_{ijk}\).
 
 ### Chain rule and conditional geometry
 
-\begin{proposition}[Proposition (chain rule).]
+\begin{proposition}[chain rule]\label{proposition-chain-rule-2}
 For joint laws
 \(P_{XY}\) and \(Q_{XY}\),
 \[

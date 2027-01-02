@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 决策问题、规则与风险"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/overview-and-roadmap/"
 note_next_url: "/notes/statistical-decision-theory/tests-decision-functions-dual-pairings/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A decision rule maps data into consequences. Decision theory keeps the observati
 
 ### Measurable decision rules
 
-\begin{definition}
+\begin{definition}\label{definition-measurable-decision-rules}
 A statistical decision problem consists of:
 
 1. a parameter set \(\Theta\);
@@ -35,7 +37,7 @@ Standard Borel observation and action spaces ensure that conditional distributio
 
 ### Examples of actions and losses
 
-\begin{example}[Example (point estimation).]
+\begin{example}[point estimation]\label{example-point-estimation}
 For
 \(\mathbb A=\Theta\subset\mathbb R^p\) and quadratic loss
 \[
@@ -48,7 +50,7 @@ L(\theta,a)=(a-\theta)^\top W(\theta)(a-\theta)
 permits parameter-dependent geometry.
 \end{example}
 
-\begin{example}[Example (testing).]
+\begin{example}[testing]\label{example-testing}
 For
 \(H_0:\theta\in\Theta_0\) against \(H_1:\theta\in\Theta_1\), take
 \(\mathbb A=\{0,1\}\), where \(1\) denotes rejection, and
@@ -61,7 +63,7 @@ c_0\,1_{\Theta_0}(\theta)a
 The two pieces of risk are weighted type-I and type-II error probabilities.
 \end{example}
 
-\begin{example}[Example (confidence set).]
+\begin{example}[confidence set]\label{example-confidence-set}
 Let an action be a measurable subset \(C\subset\Theta\). A loss can trade noncoverage against size:
 \[
 L(\theta,C)=
@@ -72,7 +74,7 @@ where \(\nu\) is a volume or complexity measure. Thus confidence procedures also
 
 ### Convexification by randomization
 
-\begin{proposition}
+\begin{proposition}\label{proposition-convexification-by-randomization}
 If \(\delta_0,\delta_1\) are decision rules and \(0\leq\lambda\leq1\), the kernel
 \[
 \delta_\lambda
@@ -106,7 +108,7 @@ This mixture may be implemented by drawing one independent Bernoulli variable be
 
 ### Dominance and admissibility
 
-\begin{definition}
+\begin{definition}\label{definition-dominance-and-admissibility}
 A rule \(\delta_1\) dominates \(\delta_0\) if
 \[
 R(\theta,\delta_1)\leq R(\theta,\delta_0)
@@ -119,7 +121,7 @@ Admissibility is a Pareto property of the full risk function. It does not assert
 
 ### Bayes, minimax, and constrained values
 
-\begin{definition}
+\begin{definition}\label{definition-bayes-minimax-and-constrained-values}
 For a prior \(\Pi\), the Bayes value is
 \[
 r_\Pi^*=\inf_\delta\int R(\theta,\delta)\Pi(\mathrm{d}\theta).
@@ -139,7 +141,7 @@ These are different scalarizations of one risk set. A prior uses a positive line
 
 ### Posterior minimization
 
-\begin{theorem}[Theorem (Bayes rule by posterior loss).]
+\begin{theorem}[Bayes rule by posterior loss]\label{theorem-bayes-rule-by-posterior-loss}
 Suppose a prior \(\Pi\) and regular conditional posterior \(\Pi(\mathrm{d}\theta\mid x)\) exist. If a measurable action \(a_\Pi(x)\) minimizes
 \[
 \rho_\Pi(a\mid x)
@@ -162,7 +164,7 @@ r(\Pi,\delta)
 where \(m_\Pi\) is the prior predictive law. Pointwise minimization of the bracketed posterior expected loss minimizes its integral. \(\square\)
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-posterior-minimization}
 Under squared-error loss, the posterior mean is Bayes; under absolute-error loss, any posterior median is Bayes; under \(0\)-\(1\) loss on a discrete parameter space, a posterior mode is Bayes.
 \end{corollary}
 

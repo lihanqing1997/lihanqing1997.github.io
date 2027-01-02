@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 索伯列夫空间与迹"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/distributions-and-weak-derivatives/"
 note_next_url: "/notes/differential-equations/weak-formulations/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ posed and compactness is available.
 
 ### Definitions and completeness
 
-\begin{definition}
+\begin{definition}\label{definition-definitions-and-completeness}
 For \(k\in\mathbb N\) and
 \(1\le p\le\infty\),
 \[
@@ -30,7 +32,7 @@ with norm
 for \(p<\infty\). \(H^k=W^{k,2}\) is Hilbert.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-definitions-and-completeness}
 \(W^{k,p}(\Omega)\) is Banach;
 \(H^k(\Omega)\) is Hilbert.
 \end{theorem}
@@ -51,7 +53,7 @@ norm.
 
 ### Poincaré inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-poincare-inequality}
 If \(\Omega\) is bounded and
 connected with suitable boundary regularity, then for
 \(u\in W_0^{1,p}(\Omega)\),
@@ -90,7 +92,7 @@ Hölder representative:
 
 ### Trace theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-trace-theorem}
 On a bounded Lipschitz domain,
 restriction of smooth functions to the boundary extends uniquely to a bounded
 surjective map
@@ -110,7 +112,7 @@ The fractional space \(H^{1/2}\) is the exact natural boundary regularity for
 
 ### Compactness
 
-\begin{theorem}[Theorem (Rellich--Kondrachov).]
+\begin{theorem}[Rellich--Kondrachov]\label{theorem-rellich-kondrachov}
 For a
 bounded Lipschitz domain,
 \[

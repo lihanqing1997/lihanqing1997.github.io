@@ -12,13 +12,14 @@ note_chapter: 23
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Compute sliced discrepancies while keeping their statistical, directional, and geometric limitations separate.</p>
+**Learning goal.** Compute sliced discrepancies while keeping their statistical, directional, and geometric limitations separate.
+{: .note-learning-goal}
 
 Projection-based distances replace one difficult high-dimensional transport problem by a family of low-dimensional ones. Their appeal is mathematical as well as computational: one-dimensional transport is explicit, empirical rates improve, and the Cramér--Wold theorem preserves identifiability when all directions are retained.
 
 ### Sliced Wasserstein distance {#sliced-wasserstein-distance}
 
-\begin{definition}[[Definition 23.1 (Sliced Wasserstein distance).](#definition-sliced-wasserstein-distance){: .note-permalink aria-label="Link to definition 23.1"}]
+\begin{definition}[Sliced Wasserstein distance]\label{definition-sliced-wasserstein-distance}
 Let \(1\le p<\infty\) and \(\mu,\nu\in\mathcal P_p(\mathbb R^d)\). For \(\theta\in\mathbb S^{d-1}\), let \(P_\theta(x)=\theta^\top x\), and let \(\sigma\) be normalized surface measure on the sphere. Define
 \[
 \operatorname{SW}_p^p(\mu,\nu)
@@ -32,14 +33,12 @@ The max-sliced distance is
 W_p(P_{\theta\#}\mu,P_{\theta\#}\nu).
 \]
 \end{definition}
-{: #definition-sliced-wasserstein-distance data-result-number="23.1"}
 
-\begin{theorem}[[Theorem 23.2 (Metric property).](#theorem-metric-property){: .note-permalink aria-label="Link to theorem 23.2"}]
+\begin{theorem}[Metric property]\label{theorem-metric-property}
 \(\operatorname{SW}_p\) and \(\operatorname{MSW}_p\) are metrics on \(\mathcal P_p(\mathbb R^d)\).
 \end{theorem}
-{: #theorem-metric-property data-result-number="23.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Symmetry and nonnegativity are immediate. Write \(a_\theta=W_p(P_{\theta\#}\mu,P_{\theta\#}\nu)\), \(b_\theta=W_p(P_{\theta\#}\nu,P_{\theta\#}\eta)\). The one-dimensional triangle inequality and Minkowski give
 \[
 \begin{aligned}
@@ -73,20 +72,18 @@ Dominated convergence therefore gives
 \]
 Every frequency has the form \(r\theta\); uniqueness of characteristic functions gives \(\mu=\nu\). If \(\operatorname{MSW}_p=0\), every direction already has equal projected laws, so the same conclusion holds.
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 ### Comparison with ordinary Wasserstein distance {#comparison-with-ordinary-wasserstein-distance}
 
-\begin{proposition}[[Proposition 23.3 (Projection contraction).](#proposition-projection-contraction){: .note-permalink aria-label="Link to proposition 23.3"}]
+\begin{proposition}[Projection contraction]\label{proposition-projection-contraction}
 \[
 \operatorname{SW}_p(\mu,\nu)
 \le\operatorname{MSW}_p(\mu,\nu)
 \le W_p(\mu,\nu).
 \]
 \end{proposition}
-{: #proposition-projection-contraction data-result-number="23.3"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Surface measure \(\sigma\) is normalized to mass one. For the nonnegative function \(a_\theta=W_p(P_{\theta\#}\mu,P_{\theta\#}\nu)\),
 \[
 \int a_\theta^p\,\mathrm{d}\sigma\le(\sup_\theta a_\theta)^p\sigma(\mathbb S^{d-1})=(\operatorname{MSW}_p)^p.
@@ -102,7 +99,6 @@ Taking the infimum over \(\pi\), then the supremum over \(\theta\), and finally 
 \operatorname{SW}_p\le\operatorname{MSW}_p\le W_p.
 \]
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
 A reverse inequality requires restrictions such as compact support or regularity, and its constant generally deteriorates with dimension. Projection distances are therefore weaker quantitatively even though they identify the law.
 
@@ -129,7 +125,7 @@ The Fourier-slice theorem states that the one-dimensional Fourier transform in \
 
 ### Empirical behavior {#empirical-behavior}
 
-\begin{proposition}[[Proposition 23.4 (Reduction to one-dimensional rates).](#proposition-reduction-to-one-dimensional-rates){: .note-permalink aria-label="Link to proposition 23.4"}]
+\begin{proposition}[Reduction to one-dimensional rates]\label{proposition-reduction-to-one-dimensional-rates}
 For the empirical measure \(\widehat\mu_n\),
 \[
 \mathbb E\operatorname{SW}_p^p(\widehat\mu_n,\mu)
@@ -140,9 +136,8 @@ For the empirical measure \(\widehat\mu_n\),
 \]
 Any one-dimensional bound that is uniform in \(\theta\) therefore transfers directly to the sliced distance without the \(n^{-p/d}\) full-dimensional quantization barrier.
 \end{proposition}
-{: #proposition-reduction-to-one-dimensional-rates data-result-number="23.4"}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 For each Borel \(A\subset\mathbb R\),
 \[
 (P_{\theta\#}\widehat\mu_n)(A)
@@ -160,7 +155,6 @@ is nonnegative and jointly measurable: it is measurable in the samples and conti
 \]
 If the inner expectation is at most \(R_n\) for every direction, the right side is at most \(R_n\sigma(\mathbb S^{d-1})=R_n\).
 \end{proof}
-{: #proof-3 data-proof-status="proof"}
 
 The constants may still depend on dimension through projected moments or through uniformity over directions. Slicing mitigates the geometric curse of matching but does not make high-dimensional statistics entirely dimension free.
 
@@ -175,7 +169,7 @@ Uniform weak convergence over \(\theta\) requires empirical-process control of p
 
 ### Monte Carlo approximation over directions {#monte-carlo-approximation-over-directions}
 
-\begin{proposition}[[Proposition 23.5 (Random slicing).](#proposition-random-slicing){: .note-permalink aria-label="Link to proposition 23.5"}]
+\begin{proposition}[Random slicing]\label{proposition-random-slicing}
 For independent uniform directions \(\theta_1,\ldots,\theta_L\),
 \[
 \widehat{\operatorname{SW}}_{p,L}^p
@@ -184,13 +178,12 @@ W_p^p(P_{\theta_\ell\#}\mu,P_{\theta_\ell\#}\nu)
 \]
 is unbiased for \(\operatorname{SW}_p^p\). If the integrand has finite variance, its directional Monte Carlo error is \(O_{\mathbb P}(L^{-1/2})\).
 \end{proposition}
-{: #proposition-random-slicing data-result-number="23.5"}
 
 With empirical measures there are two distinct errors: sample error in the projected laws and numerical integration error over directions. Their budgets should be balanced rather than conflated.
 
 ### Maximizing over subspaces {#maximizing-over-subspaces}
 
-\begin{definition}[[Definition 23.6 (Maximizing over subspaces).](#definition-maximizing-over-subspaces){: .note-permalink aria-label="Link to definition 23.6"}]
+\begin{definition}[Maximizing over subspaces]\label{definition-maximizing-over-subspaces}
 For \(1\le k\le d\), define
 \[
 \operatorname{Proj}_{p,k}(\mu,\nu)
@@ -200,13 +193,12 @@ W_p(P_{E\#}\mu,P_{E\#}\nu),
 \]
 where \(P_E\) is orthogonal projection and \(\operatorname{Gr}(k,d)\) is the Grassmannian. At \(k=1\) this is max-sliced transport; at \(k=d\) it is ordinary \(W_p\).
 \end{definition}
-{: #definition-maximizing-over-subspaces data-result-number="23.6"}
 
 This is the supremum of projected Wasserstein distances. Some literature reserves “projection-robust Wasserstein” for a different sup–inf order; we specify the formula to avoid conflating them. The parameter \(k\) interpolates statistical tractability and geometric fidelity. Optimization over \(E\) is nonconvex, and a data-dependent maximizing subspace contributes additional uncertainty.
 
 ### Gaussian example {#gaussian-example}
 
-\begin{example}[[Example 23.7 (Projected Gaussians).](#example-projected-gaussians){: .note-permalink aria-label="Link to example 23.7"}]
+\begin{example}[Projected Gaussians]\label{example-projected-gaussians}
 If \(\mu=N(m_0,\Sigma_0)\), \(\nu=N(m_1,\Sigma_1)\), then
 \[
 W_2^2(P_{\theta\#}\mu,P_{\theta\#}\nu)
@@ -221,7 +213,6 @@ W_2^2(P_{\theta\#}\mu,P_{\theta\#}\nu)
 \]
 Slicing averages this explicit directional discrepancy; max-slicing searches for the direction where mean or variance differs most.
 \end{example}
-{: #example-projected-gaussians data-result-number="23.7"}
 
 ### Limitations {#limitations}
 
@@ -231,49 +222,31 @@ Different directions are not coupled consistently by separate one-dimensional op
 
 <p class="note-exercise-topic">what projections retain</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-23-1}
+For \(\mu=\delta_0\), \(\nu=\delta_a\), compute \(\operatorname{SW}_2\) and \(\operatorname{MSW}_2\).
 
-<li id="exercise-23-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-23-1">Exercise 23.1.</a></strong> For \(\mu=\delta_0\), \(\nu=\delta_a\), compute \(\operatorname{SW}_2\) and \(\operatorname{MSW}_2\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Project the displacement onto a unit direction, then distinguish averaging over directions from maximizing.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Rotational symmetry gives \(\int\theta\theta^\top\,\mathrm{d}\sigma=I/d\). Thus \(\operatorname{SW}_2=|a|/\sqrt d\), while \(\operatorname{MSW}_2=|a|\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-23-2}
+In two dimensions, can just the two coordinate projections identify a law?
 
-</li>
-
-<li id="exercise-23-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-23-2">Exercise 23.2.</a></strong> In two dimensions, can just the two coordinate projections identify a law?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Seek two joint distributions with identical coordinate marginals but different dependence.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 No. Compare equal mass at \((1,1),(-1,-1)\) with equal mass at \((1,-1),(-1,1)\). Coordinate marginals agree; a diagonal projection separates them.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

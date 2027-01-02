@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 双重差分"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/instrumental-variables/"
 note_next_url: "/notes/causal-inference/regression-discontinuity-designs/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Difference-in-differences identifies treatment effects from changes over time, u
 
 ### Two groups and two periods
 
-\begin{definition}
+\begin{definition}\label{definition-two-groups-and-two-periods}
 Let \(G\in\{0,1\}\) indicate the treated group and \(t\in\{0,1\}\) the period. Treatment occurs only when \(G=t=1\). Write \(Y_t(1)\) and \(Y_t(0)\) for period-\(t\) potential outcomes. The target is
 \[
 \operatorname{ATT}
@@ -23,7 +25,7 @@ Let \(G\in\{0,1\}\) indicate the treated group and \(t\in\{0,1\}\) the period. T
 
 ### Parallel trends
 
-\begin{definition}
+\begin{definition}\label{definition-parallel-trends}
 Unconditional parallel trends is
 \[
 \mathbb E\{Y_1(0)-Y_0(0)\mid G=1\}
@@ -32,7 +34,7 @@ Unconditional parallel trends is
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-parallel-trends}
 Under consistency, no anticipation, and parallel trends,
 \[
 \operatorname{ATT}
@@ -49,7 +51,7 @@ No anticipation and consistency identify treated-group baseline outcomes with \(
 
 ### Regression representation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-regression-representation}
 In the saturated two-by-two regression
 \[
 Y_{it}=\alpha+\gamma G_i+\lambda\,\mathbf1(t=1)
@@ -66,7 +68,7 @@ A saturated model reproduces the four cell means. Solving for the interaction co
 
 ### Conditional parallel trends
 
-\begin{definition}
+\begin{definition}\label{definition-conditional-parallel-trends}
 Conditional parallel trends requires
 \[
 \mathbb E\{Y_1(0)-Y_0(0)\mid G=1,X\}
@@ -75,7 +77,7 @@ Conditional parallel trends requires
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conditional-parallel-trends}
 Under conditional parallel trends and group overlap,
 \[
 \operatorname{ATT}
@@ -98,7 +100,7 @@ With multiple periods and a common treatment date, an event-study regression est
 
 ### Staggered adoption and heterogeneous effects
 
-\begin{definition}
+\begin{definition}\label{definition-staggered-adoption-and-heterogeneous-effects}
 Let \(G_i=g\) denote first treatment time. The cohort-time effect is
 \[
 \operatorname{ATT}(g,t)
@@ -109,7 +111,7 @@ Let \(G_i=g\) denote first treatment time. The cohort-time effect is
 
 Two-way fixed-effects regressions with staggered adoption can compare already-treated units with newly treated units. With heterogeneous or dynamic effects, the coefficient is a nontransparent weighted average that may include negative weights.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-staggered-adoption-and-heterogeneous-effects}
 Under homogeneous treatment effects and a correctly specified additive untreated outcome model, the two-way fixed-effects coefficient recovers the common effect. Under heterogeneous \(\operatorname{ATT}(g,t)\), it generally does not equal a convex average of them.
 \end{proposition}
 
@@ -131,7 +133,7 @@ Outcomes and treatment are correlated within units and often within assignment c
 
 ### Sensitivity to differential trends
 
-\begin{proposition}
+\begin{proposition}\label{proposition-sensitivity-to-differential-trends}
 If the treated group's untreated trend differs from the control trend by \(\delta\), then the DiD estimand equals
 \[
 \operatorname{ATT}+\delta.

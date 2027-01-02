@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "26. 效率理论"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/local-asymptotic-normality-contiguity/"
 note_next_url: "/notes/statistical-inference/semiparametric-inference-interface/"
+note_kind: chapter
+note_chapter: 26
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Efficiency theory asks how much unavoidable uncertainty remains in an experiment
 
 ### Regular estimator sequences
 
-\begin{definition}
+\begin{definition}\label{definition-regular-estimator-sequences}
 In a LAN model at \(\theta_0\), an estimator \(T_n\) of \(g(\theta)\in\mathbb R^k\) is regular at \(\theta_0\) if there is a law \(L_{\theta_0}\) such that, for every fixed \(h\in\mathbb R^d\),
 \[
 \sqrt n\{T_n-g(\theta_0+h/\sqrt n)\}
@@ -27,7 +29,7 @@ Regularity requires stable behavior throughout a local \(n^{-1/2}\) neighborhood
 
 ### Influence functions in a parametric model
 
-\begin{theorem}[Score identity for a regular asymptotically linear estimator.]
+\begin{theorem}[Score identity for a regular asymptotically linear estimator]\label{theorem-score-identity-for-a-regular-asymptotically-linear-estimator}
 Suppose
 \[
 T_n-g(\theta_0)
@@ -72,7 +74,7 @@ For the centered estimator to have the same limit for every \(h\), these shifts 
 
 ### Information bound by orthogonal decomposition
 
-\begin{theorem}[Asymptotic information bound.]
+\begin{theorem}[Asymptotic information bound]\label{theorem-asymptotic-information-bound}
 Every influence function satisfying the score identity obeys
 \[
 P(\phi\phi^\top)
@@ -104,7 +106,7 @@ P(\phi\phi^\top)
 Equality is equivalent to \(r=0\) almost surely.
 \end{proof}
 
-\begin{definition}
+\begin{definition}\label{definition-information-bound-by-orthogonal-decomposition}
 A regular estimator is asymptotically efficient at \(\theta_0\) if its limit covariance equals
 \[
 Dg(\theta_0)I(\theta_0)^{-1}Dg(\theta_0)^\top.
@@ -113,7 +115,7 @@ Dg(\theta_0)I(\theta_0)^{-1}Dg(\theta_0)^\top.
 
 ### Convolution theorem
 
-\begin{theorem}[H?jek-Le Cam convolution theorem.]
+\begin{theorem}[Hájek-Le Cam convolution theorem]\label{theorem-hajek-le-cam-convolution-theorem}
 In a LAN experiment, the limit law of every regular estimator of \(g(\theta)\) has the form
 \[
 L_{\theta_0}
@@ -134,7 +136,7 @@ The theorem is stronger than a covariance inequality: even a non-Gaussian regula
 
 ### Local asymptotic minimax theorem
 
-\begin{theorem}[Local minimax lower bound.]
+\begin{theorem}[Local minimax lower bound]\label{theorem-local-minimax-lower-bound}
 Let \(\ell:\mathbb R^k\to[0,\infty)\) be bounded, continuous, and bowl-shaped. For every estimator sequence \(T_n\),
 \[
 \lim_{c\to\infty}\liminf_{n\to\infty}
@@ -187,7 +189,7 @@ This finite-dimensional projection is the template for semiparametric tangent-sp
 
 ### Superefficiency and nonuniformity
 
-\begin{example}[Example (Hodges estimator).]
+\begin{example}[Hodges estimator]\label{example-hodges-estimator}
 If \(\bar X_n\sim N(\theta,1/n)\), define
 \[
 T_n=

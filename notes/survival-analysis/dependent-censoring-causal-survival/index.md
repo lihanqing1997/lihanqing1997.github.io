@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "18. Censure dépendante et paramètres causaux de su
 breadcrumb_child_label_zh: "18. 依赖删失与因果生存估计量"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/bayesian-cox-bvm/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -12,7 +14,7 @@ Independent censoring is often plausible only after conditioning on observed his
 
 ### Conditional independent censoring
 
-\begin{definition}
+\begin{definition}\label{definition-conditional-independent-censoring}
 Let \(H(t)\) be observed history immediately before \(t\), and let
 \[
 G(t\mid H)=P(C\ge t\mid H(t))
@@ -20,7 +22,7 @@ G(t\mid H)=P(C\ge t\mid H(t))
 denote conditional censoring survival. Conditional independent censoring means that, given \(H(t)\) and being event-free and uncensored at \(t\), the censoring increment carries no additional information about the future event increment.
 \end{definition}
 
-\begin{proposition}[Proposition (inverse-censoring identity).]
+\begin{proposition}[inverse-censoring identity]\label{proposition-inverse-censoring-identity}
 For any integrable function \(h(T,Z)\) and fixed \(\tau\),
 \[
 E\left[
@@ -50,7 +52,7 @@ which proves the identity after taking expectation.
 
 ### Weighted counting processes
 
-\begin{definition}
+\begin{definition}\label{definition-weighted-counting-processes}
 Define the censoring weight
 \[
 W_i(t)
@@ -72,7 +74,7 @@ where
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-weighted-counting-processes}
 If \(G\) is correct and positive, weighting restores the full-data risk-set moment:
 \[
 E\{W(t)1(C\ge t)Y^T(t)f(H(t))\}
@@ -96,7 +98,7 @@ Estimated weights add nuisance-estimation terms to the influence function. Extre
 
 ### Potential event times and causal assumptions
 
-\begin{definition}
+\begin{definition}\label{definition-potential-event-times-and-causal-assumptions}
 For treatment \(A\in\{0,1\}\), let \(T^a\) be the event time under intervention \(A=a\). Causal survival and restricted-mean targets are
 \[
 S_a(t)=P(T^a>t),
@@ -112,7 +114,7 @@ S_a(t)=P(T^a>t),
 \]
 \end{definition}
 
-\begin{definition}[Identification assumptions.]
+\begin{definition}[Identification assumptions]\label{definition-identification-assumptions}
 1. *Consistency:* \(T=T^A\).
 2. *Conditional exchangeability:* \((T^0,T^1)\perp A\mid L\).
 3. *Treatment positivity:* \(0<P(A=a\mid L)<1\) almost surely.
@@ -120,7 +122,7 @@ S_a(t)=P(T^a>t),
 5. *Censoring positivity:* \(P(C\ge t\mid A,L)>0\) wherever \(P(T\ge t\mid A,L)>0\).
 \end{definition}
 
-\begin{theorem}[Theorem (g-formula identification).]
+\begin{theorem}[g-formula identification]\label{theorem-g-formula-identification}
 Under consistency and conditional exchangeability,
 \[
 S_a(t)
@@ -141,7 +143,7 @@ Consistency replaces \(T^a\) by \(T\) among those with \(A=a\). Conditional inde
 
 ### Inverse-probability identification
 
-\begin{theorem}
+\begin{theorem}\label{theorem-inverse-probability-identification}
 Let
 \[
 e_a(L)=P(A=a\mid L),\qquad
@@ -180,7 +182,7 @@ leaving \(P(T^a>t)\).
 
 ### Augmented estimation
 
-\begin{definition}
+\begin{definition}\label{definition-augmented-estimation}
 Let
 \[
 m_a(t,L)=P(T>t\mid A=a,L).
@@ -196,7 +198,7 @@ Observed-data efficient influence functions replace the unavailable
 \(1(T>t)\) component by a censoring-martingale augmentation.
 \end{definition}
 
-\begin{proposition}[Proposition (double robustness in full data).]
+\begin{proposition}[double robustness in full data]\label{proposition-double-robustness-in-full-data}
 The estimating function obtained by substituting estimators \(\widehat e_a,\widehat m_a\) into \(\phi_{a,t}^{\mathrm{full}}\) has mean zero if either \(e_a\) or \(m_a\) is correctly specified.
 \end{proposition}
 
@@ -213,7 +215,7 @@ With censoring, genuine double robustness usually means consistency under a spec
 
 ### Cross-fitting and rate conditions
 
-\begin{theorem}[Theorem (orthogonal one-step template).]
+\begin{theorem}[orthogonal one-step template]\label{theorem-orthogonal-one-step-template}
 Let \(\eta\) collect treatment, censoring, and outcome nuisances, and let \(\phi(O;\psi,\eta)\) be a Neyman-orthogonal influence function for a scalar survival target \(\psi\). Estimate \(\eta\) on training folds and solve
 \[
 \mathbb P_n\phi(O;\widehat\psi,\widehat\eta_{-k(i)})=0.
@@ -238,7 +240,7 @@ Expand the cross-fitted estimating equation at \((\psi_0,\eta_0)\). Orthogonalit
 
 ### Hazard ratios and causal interpretation
 
-\begin{remark}
+\begin{remark}\label{remark-hazard-ratios-and-causal-interpretation}
 Even in a randomized trial, a hazard ratio at time \(t\) compares treatment groups among different sets of survivors. If treatment affects earlier survival, conditioning on survival can induce selection, so a marginal causal hazard ratio is difficult to interpret as an individual-level treatment effect. Survival differences, risk ratios at a fixed horizon, and RMST differences are often more transparent causal targets.
 \end{remark}
 

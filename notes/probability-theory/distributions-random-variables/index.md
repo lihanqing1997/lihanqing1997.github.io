@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 随机变量与分布"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/measures-extension-monotone-classes/"
 note_next_url: "/notes/probability-theory/independence/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ A random variable is a measurable map, and its distribution is the pushforward m
 
 Measurability is what makes events of the form \(\{X\in B\}\) legitimate.
 
-\begin{definition}
+\begin{definition}\label{definition-random-variables-as-measurable-maps}
 A random variable with values in a measurable space \((S,\mathcal S)\) is a measurable map \(X:(\Omega,\mathcal F)\to(S,\mathcal S)\). Its distribution, or law, is the probability measure \(P_X\) on \(S\) defined by \(P_X(B)=P(X\in B)\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-random-variables-as-measurable-maps}
 If \(S=\mathbb R^d\) with its Borel sigma-field, then \(X\) is measurable if and only if every coordinate \(X_j\) is measurable. For a real \(X\), it is enough to check
 \[
 \{X\le q\}\in\mathcal F\qquad(q\in\mathbb Q).
@@ -34,7 +36,7 @@ Coordinate projections are continuous, so measurability of \(X\) implies that of
 
 Every measurable calculation involving only \(X\) can be transferred to its law.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-distribution-determines-expectations}
 If \(g:S\to\mathbb R\) is measurable and either nonnegative or \(g(X)\in L^1(P)\), then
 \[
 \mathbb E[g(X)]=\int_S g(s)\,P_X(\mathrm{d}s).
@@ -45,7 +47,7 @@ If \(g:S\to\mathbb R\) is measurable and either nonnegative or \(g(X)\in L^1(P)\
 For indicators \(g=1_B\), the identity is the definition of \(P_X\). By linearity it holds for nonnegative simple functions. Monotone convergence gives the nonnegative measurable case, and decomposing \(g=g^+-g^-\) gives the integrable case.
 \end{proof}
 
-\begin{corollary}[Corollary (law of the unconscious statistician).]
+\begin{corollary}[law of the unconscious statistician]\label{corollary-law-of-the-unconscious-statistician}
 If a real \(X\) has density \(p\), then
 \[
 \mathbb E[g(X)]=\int_{\mathbb R}g(x)p(x)\,\mathrm{d}x.
@@ -55,7 +57,7 @@ If \(P(X=x_j)=p_j\), then \(\mathbb E[g(X)]=\sum_jg(x_j)p_j\). Both are instance
 
 ### Functions of random variables
 
-\begin{proposition}[Proposition (mapping of laws).]
+\begin{proposition}[mapping of laws]\label{proposition-mapping-of-laws}
 If \(T:S\to E\) is measurable, then
 \[
 P_{T(X)}=P_X\circ T^{-1}.
@@ -73,7 +75,7 @@ P_{T(X)}(B)
 \]
 \end{proof}
 
-\begin{example}[Example (distributional transform).]
+\begin{example}[distributional transform]\label{example-distributional-transform}
 If \(X\) has continuous strictly increasing cdf \(F\), then \(U=F(X)\) is uniform on \((0,1)\), because
 \[
 P(U\le u)=P(X\le F^{-1}(u))=u.
@@ -89,7 +91,7 @@ then \(F^{-1}(U)\) has cdf \(F\), even when \(F\) has jumps. This gives a canoni
 
 Two random variables may live on different probability spaces and still have the same probabilistic behavior.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-equality-in-distribution}
 Random variables \(X\) and \(Y\) are equal in distribution, written \(X\stackrel{d}=Y\), if \(P_X=P_Y\). If \(S\) is a metric space with Borel \(\sigma\)-field, it is enough to check probabilities on a pi-system generating the Borel sets.
 \end{proposition}
 
@@ -97,7 +99,7 @@ Random variables \(X\) and \(Y\) are equal in distribution, written \(X\stackrel
 If probabilities agree on a generating pi-system, the pi-lambda theorem implies agreement on the generated \(\sigma\)-field. Therefore all bounded measurable expectations agree, and the variables have the same law.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-equality-in-distribution}
 The hierarchy
 \[
 X=Y\text{ a.s.}\quad\Longrightarrow\quad X\stackrel d=Y

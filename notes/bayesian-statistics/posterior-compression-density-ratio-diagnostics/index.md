@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "43. 后验压缩与密度比诊断"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/"
 note_next_url: "/notes/bayesian-statistics/literature-map-current-research/"
+note_kind: chapter
+note_chapter: 43
 ---
 {% capture lesson %}
 
@@ -13,11 +15,11 @@ note_next_url: "/notes/bayesian-statistics/literature-map-current-research/"
 
 Posterior compression replaces a complicated posterior object by a smaller representation whose fidelity can be checked. In redundant-predictor problems, regions or groups may be more stable than exact supports.
 
-\begin{definition}
+\begin{definition}\label{definition-compressed-posterior-summaries}
 Let \(P\) be the full posterior predictive or posterior law and \(Q\) a compressed approximation. A density-ratio diagnostic studies \(r=\mathrm{d}P/\mathrm{d}Q\) on the sigma-field relevant to the summary. Exact fidelity is \(r=1\) \(Q\)-almost surely.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-compressed-posterior-summaries}
 If \(0<c\le r\le C<\infty\), then for any bounded measurable \(f\),
 \[
 |E_Pf-E_Qf|\le \|f\|_\infty E_Q|r-1|.
@@ -30,17 +32,17 @@ Since \(E_Pf-E_Qf=E_Q[(r-1)f]\), the result follows by the triangle inequality a
 
 ### Interpretability versus fidelity
 
-\begin{remark}
+\begin{remark}\label{remark-interpretability-versus-fidelity}
 A compressed summary is useful only when it preserves the inferential quantity at stake. Support compression, predictive compression, and credible-region compression are different mathematical targets.
 \end{remark}
 
 ### Coresets and weighted likelihoods
 
-\begin{definition}
+\begin{definition}\label{definition-coresets-and-weighted-likelihoods}
 A Bayesian coreset replaces \(\ell_n(\theta)=\sum_{i=1}^n\ell_i(\theta)\) by a weighted sparse sum \(\ell_w(\theta)=\sum_{i=1}^n w_i\ell_i(\theta)\), with many \(w_i=0\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-coresets-and-weighted-likelihoods}
 If \(\sup_\theta|\ell_w(\theta)-\ell_n(\theta)|\le\varepsilon\), then the normalizing constants and posterior expectations of bounded functions are stable up to errors controlled by \(e^\varepsilon-1\).
 \end{proposition}
 
@@ -50,7 +52,7 @@ The likelihood ratio between weighted and full posterior kernels lies between \(
 
 ### Posterior perturbation from log-kernel error
 
-\begin{theorem}
+\begin{theorem}\label{theorem-posterior-perturbation-from-log-kernel-error}
 Let
 \[
 \pi(\theta)=\frac{e^{\ell(\theta)}p(\theta)}{Z},
@@ -95,7 +97,7 @@ Uniform log-likelihood approximation is strong and often unrealistic over an unb
 
 ### Coreset construction in a Hilbert geometry
 
-\begin{definition}
+\begin{definition}\label{definition-coreset-construction-in-a-hilbert-geometry}
 Center log-likelihood contributions
 \[
 \widetilde\ell_i(\theta)
@@ -110,7 +112,7 @@ in a reference Hilbert space \(L^2(\nu)\). A coreset chooses nonnegative sparse 
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-coreset-construction-in-a-hilbert-geometry}
 If the residual log-likelihood function has \(L^2(\nu)\)-norm \(\delta\), then its mean-squared error under \(\nu\) is \(\delta^2\), but no uniform posterior bound follows without relating \(\nu\) to posterior mass and controlling residual tails.
 \end{proposition}
 
@@ -118,7 +120,7 @@ Greedy Hilbert-coreset methods select contributions aligned with the current res
 
 ### Local asymptotic preservation
 
-\begin{theorem}[Theorem (LAN preservation).]
+\begin{theorem}[LAN preservation]\label{theorem-lan-preservation}
 Suppose the full and compressed log likelihoods satisfy, uniformly for bounded \(h\),
 \[
 \ell_w(\theta_0+h/\sqrt n)
@@ -141,7 +143,7 @@ Matching the total log likelihood up to \(o(n)\) is insufficient for BvM; the lo
 
 ### Density-ratio estimation by classification
 
-\begin{theorem}
+\begin{theorem}\label{theorem-density-ratio-estimation-by-classification}
 Let samples come from \(P\) with class label \(Y=1\) and from \(Q\) with \(Y=0\), using equal class probabilities. The Bayes classifier satisfies
 \[
 \eta(x)=P(Y=1\mid X=x)
@@ -162,7 +164,7 @@ Training a calibrated probabilistic classifier to distinguish exact-posterior re
 
 ### Importance correction of an approximate posterior
 
-\begin{definition}
+\begin{definition}\label{definition-importance-correction-of-an-approximate-posterior}
 If
 \(\theta_s\sim Q\) and the exact unnormalized posterior is
 \(\widetilde\pi\), use
@@ -172,7 +174,7 @@ w_s=\frac{\widetilde\pi(\theta_s)}{q(\theta_s)}
 to estimate exact posterior expectations by normalized weighting.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-importance-correction-of-an-approximate-posterior}
 The chi-square divergence controls asymptotic weight efficiency:
 \[
 E_Q\left(

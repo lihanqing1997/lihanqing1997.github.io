@@ -8,15 +8,19 @@ note_prev_url: "/notes/reinforcement-learning/linear-quadratic-control/"
 note_next_url: "/notes/reinforcement-learning/average-reward-ergodic-control/"
 note_template: unified-v1
 note_kind: topic
+note_chapter: T4
 ---
 {% capture lesson %}
+
+**Learning goal.** Distinguish an expected-cost constraint from a risk-sensitive objective using the same distribution of returns.
+{: .note-learning-goal}
 
 {::nomarkdown}
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
 {:/nomarkdown}
 
 {::nomarkdown}
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">Sources and further reading</a></nav>
 {:/nomarkdown}
 
 {::nomarkdown}
@@ -48,7 +52,7 @@ L(d,\lambda)=\langle r,d\rangle-\sum_i\lambda_i(\langle c_i,d\rangle-b_i),
 \]
 For feasible \(d\), \(L(d,\lambda)\ge\langle r,d\rangle\), so \(g(\lambda)\) is an upper bound on the constrained optimum. **External theorem input:** finite-dimensional linear-programming strong duality gives equality with \(\min_{\lambda\ge0}g(\lambda)\) when the displayed finite LP is feasible (its objective is bounded by compactness). This is an LP theorem, not a claim of strong duality for arbitrary neural-policy parameterizations.
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 At a primal-dual optimal pair \(d_*,\lambda_*\), equality of the primal and dual values gives
 \[
 0=g(\lambda_*)-\langle r,d_*\rangle
@@ -67,7 +71,6 @@ so \(b_i-\langle c_i,d_\lambda\rangle\) is a subgradient of \(g\).
 Projected descent therefore increases the multiplier when a cost exceeds its budget:
 \(\lambda_i^+=[\lambda_i+\eta(\langle c_i,d_\lambda\rangle-b_i)]_+\).
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 {::nomarkdown}
 <span class="rl-anchor" id="lesson-1"></span>
@@ -87,7 +90,7 @@ Now let \(C\) denote a *cost* on a finite outcome space with probabilities \(p_i
 \(\mathcal R_\eta(C)=\eta^{-1}\log\sum_i p_i e^{\eta C_i}\).
 Positive \(\eta\) penalizes upper-tail cost; negative \(\eta\) has the opposite tilt.
 
-\begin{proposition}[[Proposition T4.1 (entropic variational identity).](#proposition-entropic-variational-identity){: .note-permalink}]
+\begin{proposition}[entropic variational identity]\label{proposition-entropic-variational-identity}
 \[
 \mathcal R_\eta(C)=
 \begin{cases}
@@ -98,13 +101,12 @@ Positive \(\eta\) penalizes upper-tail cost; negative \(\eta\) has the opposite 
 \end{cases}
 \]
 \end{proposition}
-{: #proposition-entropic-variational-identity data-result-number="T4.1"}
 
 {::nomarkdown}
 <span class="rl-anchor" id="proof-2"></span>
 {:/nomarkdown}
 
-\begin{proof}
+\begin{proof}\label{proof-proposition-entropic-variational-identity}
 Let \(Z=\sum_i p_i e^{\eta C_i}\) and \(q_i^*=p_i e^{\eta C_i}/Z\). For every \(q\),
 \[
 \mathrm{KL}(q\|q^*)=\mathrm{KL}(q\|p)-\eta\mathbb E_qC+\log Z,
@@ -116,7 +118,6 @@ hence
 \]
 Nonnegativity of KL proves the supremum for \(\eta>0\) and the infimum for \(\eta<0\), both attained at \(q^*\). Using a supremum for both signs would reverse the second conclusion.
 \end{proof}
-{: #proof-proposition-entropic-variational-identity data-proof-status="proof"}
 
 For bounded cost, the log moment-generating function is three times continuously differentiable near zero, with derivatives obtained from a finite sum (or dominated differentiation for a bounded random variable). Taylor's theorem gives
 \[
@@ -145,7 +146,7 @@ The convex objective has subgradients between
 
 The same tail average can be calculated by changing the weights on the outcomes. You may increase each outcome’s probability by a factor of at most \(1/(1-\alpha)\), while keeping the total probability at one. The largest mean cost under such weights is exactly \(\operatorname{CVaR}_\alpha(C)\). The cap forces even the worst outcomes to share weight with others when their original probability is too small to fill the tail.
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 For any random weight \(Z\) with \(0\le Z\le1/(1-\alpha)\) and \(\mathbb EZ=1\),
 \[
 \mathbb E[ZC]=v+\mathbb E[Z(C-v)]
@@ -158,7 +159,6 @@ Choose a minimizing quantile \(v_*\). Set \(Z=1/(1-\alpha)\) on \(C>v_*\), \(Z=0
 \]
 This proof includes atoms at the quantile, where “average above the quantile” without a partial-atom convention is ambiguous.
 \end{proof}
-{: #proof-3 data-proof-status="proof"}
 
 {::nomarkdown}
 <span class="rl-anchor" id="rectangular-robust-control"></span>
@@ -176,114 +176,67 @@ For cost minimization with an adversarial transition row in a nonempty compact s
 For all probability vectors \(p\),
 \(|p^\top(V-W)|\le\|V-W\|_\infty\); taking maxima and then minima preserves this bound. Thus \(T_{\mathrm{rob}}\) is a \(\gamma\)-contraction. Its sequential game interpretation assumes *rectangularity*: nature can choose each admissible row independently at each visited state-action pair. A single unknown model with coupled row restrictions is a different uncertainty model and need not obey this Bellman recursion.
 
-\begin{example}[[Worked example T4.2 (randomization and tail cost).](#example-randomization-and-tail-cost){: .note-permalink}]
+\begin{workedexample}[randomization and tail cost]\label{example-randomization-and-tail-cost}
 One state has actions \(a,b\) with rewards \(0,1\) and costs \(0,2\). Under normalized budget \(b_1=1\), choosing \(b\) with probability \(q\) requires \(2q\le1\), so the optimal constrained policy uses \(q=1/2\). Neither deterministic policy attains this feasible reward. Separately, a cost that is \(10\) with probability \(0.1\) and \(0\) otherwise has mean \(1\), but
 \(\operatorname{CVaR}_{0.9}=10\) and
 \(\mathcal R_\eta=\eta^{-1}\log(0.9+0.1e^{10\eta})\).
 An expectation budget and a tail-risk budget constrain different behavior.
-\end{example}
-{: #example-randomization-and-tail-cost data-result-number="T4.2"}
+\end{workedexample}
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-T4-1}
+<span class="rl-anchor" id="exercise-40-1"></span><span class="rl-anchor" id="exercise-25-1"></span> Compute the entropic-risk derivative at \(\eta=0\) for the worked cost distribution.
 
-<li id="exercise-T4-1" markdown="1">
-
-<span class="rl-anchor" id="exercise-40-1"></span>
-
-<span class="rl-anchor" id="exercise-25-1"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T4-1">Exercise T4.1.</a></strong> Compute the entropic-risk derivative at \(\eta=0\) for the worked cost distribution.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Compute the cost variance and use the local expansion of entropic risk.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Its second moment is \(10\), mean is \(1\), and variance is \(9\). The Taylor coefficient is \(\operatorname{Var}(C)/2=4.5\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-T4-2}
+<span class="rl-anchor" id="exercise-40-2"></span><span class="rl-anchor" id="exercise-25-2"></span> Find a multiplier certifying the constrained one-state optimum.
 
-</li>
-
-<li id="exercise-T4-2" markdown="1">
-
-<span class="rl-anchor" id="exercise-40-2"></span>
-
-<span class="rl-anchor" id="exercise-25-2"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T4-2">Exercise T4.2.</a></strong> Find a multiplier certifying the constrained one-state optimum.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Write the two actionwise Lagrangian values and find where their upper envelope is minimized.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The dual is \(g(\lambda)=\lambda+\max\{0,1-2\lambda\}\), \(\lambda\ge0\). It decreases to \(1/2\) on \([0,1/2]\) and increases afterward, so \(\lambda_*=1/2\), matching primal reward \(q=1/2\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-T4-3}
+<span class="rl-anchor" id="exercise-40-3"></span> Compute the worst-five-percent mean for route B.
 
-</li>
-
-<li id="exercise-T4-3" markdown="1">
-
-<span class="rl-anchor" id="exercise-40-3"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T4-3">Exercise T4.3.</a></strong> Compute the worst-five-percent mean for route B.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Fill the tail with the worst one percent, then four percent of zeros.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The mass-weighted tail loss is \(0.01(100)+0.04(0)=1\). Divide by \(0.05\) to obtain \(20\). Averaging only outcomes strictly above the quantile would mishandle the atom at zero.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-T4-4}
+<span class="rl-anchor" id="exercise-40-4"></span> A fast action costs three and pays six. A slow action costs zero and pays two. What mixture maximizes reward under a mean cost budget of one?
 
-</li>
-
-<li id="exercise-T4-4" markdown="1">
-
-<span class="rl-anchor" id="exercise-40-4"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T4-4">Exercise T4.4.</a></strong> A fast action costs three and pays six. A slow action costs zero and pays two. What mixture maximizes reward under a mean cost budget of one?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Let \(p\) be the probability of the fast action.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Cost \(3p\le1\) gives \(p\le1/3\). Reward \(2+4p\) increases with \(p\), so choose \(1/3\) and obtain \(10/3\). A pathwise budget would rule out the fast action altogether.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3><ul>
 <li><a href="https://www.sciencedirect.com/science/article/pii/S0378426602002716">Rockafellar–Uryasev, conditional value-at-risk for general loss distributions</a></li>
 </ul></section>
 {:/nomarkdown}

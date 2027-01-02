@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 最小二乘问题"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/matrix-factorizations/"
 note_next_url: "/notes/numerical-analysis/eigenvalue-problems/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Least squares is both a geometric projection problem and a basic numerical subro
 
 ### Linear least squares
 
-\begin{definition}
+\begin{definition}\label{definition-linear-least-squares}
 The linear least-squares problem seeks \(x\) minimizing \(\|Ax-b\|_2\). If \(A\) has full column rank, the solution is unique and satisfies the normal equations \(A^\top A x=A^\top b\).
 \end{definition}
 
 ### Orthogonal projection
 
-\begin{proposition}
+\begin{proposition}\label{proposition-orthogonal-projection}
 The residual \(r=b-A\widehat x\) of a least-squares solution is orthogonal to the column space of \(A\). Thus least squares computes the orthogonal projection of \(b\) onto \(\operatorname{col}(A)\).
 \end{proposition}
 
 ### Normal equations warning
 
-\begin{theorem}
+\begin{theorem}\label{theorem-normal-equations-warning}
 Solving least squares through \(A^\top A\) squares the condition number: \(\kappa(A^\top A)=\kappa(A)^2\). QR or SVD methods are therefore preferred when numerical accuracy matters.
 \end{theorem}
 
 ### Rank deficiency
 
-\begin{definition}
+\begin{definition}\label{definition-rank-deficiency}
 When \(A\) is rank deficient or nearly rank deficient, the minimum-norm least-squares solution is expressed by the pseudoinverse \(A^+b\). Truncated SVD gives a regularized version by discarding small singular directions.
 \end{definition}
 
 ### Weighted and generalized least squares
 
-\begin{remark}
+\begin{remark}\label{remark-weighted-and-generalized-least-squares}
 Weighted least squares changes the geometry of the residual norm. In statistical problems this geometry is often determined by the covariance of the noise, but the numerical question remains how to solve the resulting system stably.
 \end{remark}
 
@@ -56,7 +58,7 @@ A^\top(A\widehat x-b)=0.
 Thus \(A\widehat x\) is the orthogonal projection of \(b\) onto
 \(\operatorname{col}(A)\).
 
-\begin{theorem}
+\begin{theorem}\label{theorem-projection-and-normal-equations}
 If \(A=QR\) is reduced QR,
 \[
 \widehat x=R^{-1}Q^\top b,\qquad

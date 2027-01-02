@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 线性组合、张成与线性无关"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/vector-spaces-and-subspaces/"
 note_next_url: "/notes/linear-algebra/bases-and-dimension/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Linear algebra becomes powerful when finite lists of vectors are treated as syst
 
 ### Linear combinations and span
 
-\begin{definition}
+\begin{definition}\label{definition-linear-combinations-and-span}
 Given vectors \(v_1,\ldots,v_n\in V\), a linear combination is a vector
 \[
 a_1v_1+\cdots+a_nv_n,
@@ -21,13 +23,13 @@ a_1v_1+\cdots+a_nv_n,
 with coefficients \(a_i\in F\). The span of the list is the set of all such linear combinations. A list spans \(V\) if every vector in \(V\) is obtained this way.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-linear-combinations-and-span}
 In \(\mathbb R^3\), the vectors \(e_1,e_2\) span the plane \(\{(x,y,0):x,y\in\mathbb R\}\), not all of \(\mathbb R^3\). In \(F_2[x]\), the polynomials \(1,x,x^2\) span every polynomial of degree at most \(2\). In \(M_{2,2}(F)\), the four matrix units \(E_{11},E_{12},E_{21},E_{22}\) span the whole matrix space.
 \end{example}
 
 ### Relations among vectors
 
-\begin{definition}
+\begin{definition}\label{definition-relations-among-vectors}
 A linear relation among \(v_1,
 \ldots,v_n\) is an equation
 \[
@@ -36,7 +38,7 @@ a_1v_1+\cdots+a_nv_n=0.
 The relation is trivial if all \(a_i=0\). The list is linearly independent if the only relation is the trivial relation; otherwise it is linearly dependent.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-relations-among-vectors}
 A list \((v_1,\ldots,v_n)\) is linearly dependent if and only if one of its vectors lies in the span of the others. More precisely, if \(a_j\ne0\) in a nontrivial relation, then
 \[
 v_j=-a_j^{-1}\sum_{i\ne j}a_iv_i.
@@ -49,7 +51,7 @@ A nontrivial relation with \(a_j\ne0\) can be solved for \(v_j\), giving members
 
 ### Uniqueness of coordinates
 
-\begin{theorem}
+\begin{theorem}\label{theorem-uniqueness-of-coordinates}
 For a list \((v_1,\ldots,v_n)\), the following are equivalent: the list is linearly independent; every vector in its span has at most one expression as a linear combination of the list; the linear map \(F^n\to V\), \(a\mapsto\sum_i a_iv_i\), is injective.
 \end{theorem}
 
@@ -59,7 +61,7 @@ If two coefficient vectors give the same linear combination, subtracting the two
 
 ### The exchange step
 
-\begin{lemma}
+\begin{lemma}\label{lemma-the-exchange-step}
 Suppose \((u_1,\ldots,u_m)\) is linearly independent and lies in \(\operatorname{span}(v_1,
 \ldots,v_n)\). Then \(m\le n\). More generally, one may replace some of the \(v_i\)'s by the \(u_j\)'s while preserving the span.
 \end{lemma}
@@ -70,11 +72,11 @@ Write \(u_1\) as a linear combination of the spanning list. At least one coeffic
 
 ### Computing span and independence
 
-\begin{calculation}
+\begin{calculation}\label{calculation-computing-span-and-independence}
 For vectors in \(F^m\), place the vectors as columns of a matrix \(A\). The span is the column space \(\operatorname{im}A\). The list is independent exactly when \(Ax=0\) has only the zero solution, i.e. exactly when every column is a pivot column after row reduction.
 \end{calculation}
 
-\begin{counterexample}
+\begin{counterexample}\label{counterexample-computing-span-and-independence}
 Three nonzero vectors in \(\mathbb R^3\) need not span \(\mathbb R^3\). For instance \((1,0,0),(0,1,0),(1,1,0)\) are all contained in the plane \(z=0\) and are linearly dependent. Counting vectors is not enough; one must test relations.
 \end{counterexample}
 

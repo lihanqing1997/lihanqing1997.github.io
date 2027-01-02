@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 分类中的间隔"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/covering-numbers-and-entropy/"
 note_next_url: "/notes/statistical-learning/surrogate-losses-and-calibration/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ Margin theory explains why classification can generalize well even when the clas
 
 For linear classifiers, the same separating rule can be rescaled, so the meaningful quantity is normalized margin.
 
-\begin{definition}
+\begin{definition}\label{definition-functional-and-geometric-margins}
 For labels \(Y\in\{-1,1\}\) and score \(f\), the functional margin is \(Yf(X)\). For a linear score \(f_w(x)=\langle w,x\rangle+b\), the geometric margin of \((x,y)\) is
 \[
 \frac{y(\langle w,x\rangle+b)}{\|w\|_2}.
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-functional-and-geometric-margins}
 The sign of the margin determines correctness; its magnitude measures confidence. Large-margin methods control the norm of the scoring function while forcing margins to be positive.
 \end{remark}
 
@@ -30,11 +32,11 @@ The sign of the margin determines correctness; its magnitude measures confidence
 
 Margin losses upper bound zero-one error and are easier to optimize.
 
-\begin{definition}
+\begin{definition}\label{definition-margin-losses}
 A margin loss has the form \(\phi(yf(x))\), where \(\phi:\mathbb R\to[0,\infty)\). Common choices include the hinge loss \((1-u)_+\), logistic loss \(\log(1+e^{-u})\), and exponential loss \(e^{-u}\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-margin-losses}
 If \(\phi(u)\ge \mathbf 1\{u\le0\}\), then
 \[
 P(Yf(X)\le0)\le P\phi(Yf(X)).
@@ -49,7 +51,7 @@ The pointwise inequality \(\mathbf 1\{Yf(X)\le0\}\le \phi(Yf(X))\) holds for eve
 
 Generalization can be controlled by the complexity of the real-valued score class and the inverse margin.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-margin-bounds}
 Let \(\mathcal F\) be a class of scores bounded by \(B\). With probability at least \(1-\delta\), for every \(f\in\mathcal F\) and every \(\gamma>0\),
 \[
 P(Yf(X)\le0)
@@ -68,14 +70,14 @@ Upper bound the zero-one loss by the ramp loss that equals \(1\) on \((-\infty,0
 
 Margins in the distribution can improve rates beyond the slow \(n^{-1/2}\) scale.
 
-\begin{definition}
+\begin{definition}\label{definition-low-noise-fast-rates}
 A low-noise or margin condition controls the mass near the decision boundary, for example
 \[
 P_X(|\eta(X)-1/2|\le t)\le Ct^\alpha.
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-low-noise-fast-rates}
 When little mass lies near the boundary, disagreement with the Bayes classifier has excess risk comparable to a stronger distance. This curvature is what enables fast-rate classification bounds.
 \end{remark}
 
@@ -85,7 +87,7 @@ The word margin is used for two mathematically different objects. The *geometric
 
 ### Distance to a separating hyperplane
 
-\begin{proposition}
+\begin{proposition}\label{proposition-distance-to-a-separating-hyperplane}
 For the affine hyperplane
 \(H=\{z:w^\top z+b=0\}\) with \(w\ne0\), the signed Euclidean distance from \(x\) to \(H\) is
 \[
@@ -101,7 +103,7 @@ The closest point must lie on the normal line \(x-tw\). Solving
 
 ### Scale-sensitive margin classes
 
-\begin{definition}
+\begin{definition}\label{definition-scale-sensitive-margin-classes}
 A real-valued class \(\mathcal F\)
 \(\gamma\)-shatters \(x_1,\ldots,x_m\) if there are thresholds \(r_i\) such that for every \(s\in\{-1,1\}^m\), some \(f\in\mathcal F\) satisfies
 \[
@@ -111,7 +113,7 @@ The largest such \(m\) is the fat-shattering dimension
 \(\operatorname{fat}_\gamma(\mathcal F)\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-scale-sensitive-margin-classes}
 Let
 \(\mathcal F=\{x\mapsto w^\top x:\|w\|_2\le B\}\) on
 \(\{x:\|x\|_2\le R\}\). Then
@@ -136,7 +138,7 @@ Hence \(m\le B^2R^2/\gamma^2\). Pseudo-dimension gives the ambient-dimensional b
 
 ### A norm-margin sample bound
 
-\begin{corollary}
+\begin{corollary}\label{corollary-a-norm-margin-sample-bound}
 If \(\|X\|_2\le R\), then with probability at least \(1-\delta\), every \(w\) with \(\|w\|_2\le B\) satisfies
 \[
 P(Yw^\top X\le0)
@@ -156,7 +158,7 @@ The bound is invariant under simultaneous rescaling of \(w\) and \(\gamma\), bec
 
 ### Tsybakov and Bernstein conditions
 
-\begin{theorem}
+\begin{theorem}\label{theorem-tsybakov-and-bernstein-conditions}
 Let
 \(g^*=\mathbf1\{\eta\ge1/2\}\), let
 \(d(g,g^*)=P_X(g\ne g^*)\), and suppose
@@ -190,7 +192,7 @@ Since \(Z_g^2=\mathbf1\{g\ne g^*\}\), the variance relation follows.
 
 ### Massart's bounded-noise regime
 
-\begin{corollary}
+\begin{corollary}\label{corollary-massart-s-bounded-noise-regime}
 If
 \(|2\eta(X)-1|\ge h>0\) almost surely, then
 \[
@@ -204,7 +206,7 @@ This linear Bernstein condition can yield excess-risk rates of order
 
 ### Margins under adversarial perturbation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-margins-under-adversarial-perturbation}
 Let
 \(f_w(x)=w^\top x+b\), and let perturbations satisfy
 \(\|\Delta\|\le\rho\) for a norm with dual \(\|\cdot\|_*\). Then

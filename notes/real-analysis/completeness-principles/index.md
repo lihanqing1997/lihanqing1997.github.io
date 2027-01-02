@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 实直线的完备性原理"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/cauchy-completion-of-rationals/"
 note_next_url: "/notes/real-analysis/sequences-and-subsequences/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ The real line has many equivalent completeness principles. Good analysis depends
 
 Monotone sequences are the simplest limiting processes controlled by order.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-monotone-convergence-on-the-line}
 If \((x_n)\) is increasing and bounded above in \(\mathbb R\), then \(x_n\to\sup_n x_n\). The decreasing bounded case follows by applying this to \(-x_n\).
 \end{theorem}
 
@@ -27,7 +29,7 @@ Let \(s=\sup\{x_n:n\ge1\}\). For every \(\varepsilon>0\), \(s-\varepsilon\) is n
 
 Interval completeness turns a sequence of shrinking constraints into a single point.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-nested-intervals}
 If closed intervals \([a_n,b_n]\) are nested and \(b_n-a_n\to0\), then \(\bigcap_n[a_n,b_n]\) consists of exactly one point.
 \end{theorem}
 
@@ -39,7 +41,7 @@ The left endpoints are increasing and bounded above by every \(b_m\), so \(a_n\t
 
 Bounded sequences on the line always have convergent subsequences.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-bolzano-weierstrass-compactness}
 Every bounded sequence in \(\mathbb R\) has a convergent subsequence.
 \end{theorem}
 
@@ -51,7 +53,7 @@ Put the sequence in a closed interval. Bisect the interval and choose a half con
 
 The Cauchy criterion lets one prove convergence without first knowing the limit.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cauchy-completeness}
 A real sequence converges if and only if it is Cauchy.
 \end{theorem}
 
@@ -63,7 +65,7 @@ Convergent sequences are Cauchy by the triangle inequality. Conversely, a Cauchy
 
 Compactness converts open-cover problems into finite arguments.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-heine-borel-on-the-real-line}
 A subset of \(\mathbb R\) is compact if and only if it is closed and bounded.
 \end{theorem}
 

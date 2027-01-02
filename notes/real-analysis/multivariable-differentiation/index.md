@@ -6,16 +6,18 @@ breadcrumb_child_label_zh: "23. 多变量微分与全导数"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/power-series-on-the-real-line/"
 note_next_url: "/notes/real-analysis/inverse-and-implicit-function-theorems/"
+note_kind: chapter
+note_chapter: 23
 ---
 {% capture lesson %}
 
 In several variables, differentiability means approximation by a linear map, not merely the existence of partial derivatives.
 
-### Fr?chet derivative
+### Fréchet derivative {#frchet-derivative}
 
 The derivative is the linear map that captures first-order behavior.
 
-\begin{definition}
+\begin{definition}\label{definition-frechet-derivative-frchet-derivative}
 A map \(f:U\subset\mathbb R^d\to\mathbb R^m\) is differentiable at \(x\) if there is a linear map \(Df(x)\) such that
 \[
 f(x+h)=f(x)+Df(x)h+r(h),
@@ -24,7 +26,7 @@ f(x+h)=f(x)+Df(x)h+r(h),
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-frechet-derivative-frchet-derivative}
 The derivative \(Df(x)\), when it exists, is unique; differentiability implies continuity at \(x\).
 \end{proposition}
 
@@ -42,19 +44,19 @@ as \(t\to0\), hence \((A-B)v=0\). Thus \(A=B\). Moreover,
 \]
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-frechet-derivative-frchet-derivative-2}
 If \(f\) is differentiable at \(x\), then all directional derivatives exist and equal \(Df(x)v\).
 \end{proposition}
 
 \begin{proof}
-Substitute \(h=tv\) into the Fr?chet expansion and divide by \(t\). The error \(o(|t|\|v\|)/t\) tends to zero as \(t\to0\).
+Substitute \(h=tv\) into the Fréchet expansion and divide by \(t\). The error \(o(|t|\|v\|)/t\) tends to zero as \(t\to0\).
 \end{proof}
 
 ### Partial derivatives are not enough
 
 Partial derivatives see only coordinate directions.
 
-\begin{remark}
+\begin{remark}\label{remark-partial-derivatives-are-not-enough}
 Existence of all partial derivatives at a point does not imply even continuity. For
 \[
 f(x,y)=
@@ -74,7 +76,7 @@ g(x,y)=
 the directional derivative at \(0\) in direction \(v=(a,b)\) is \(a^3/(a^2+b^2)\), which is not linear in \(v\) and therefore cannot be a Fréchet derivative.
 \end{remark}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-partial-derivatives-are-not-enough}
 If all first partial derivatives of \(f\) exist in a neighborhood of \(x\) and are continuous at \(x\), then \(f\) is differentiable at \(x\).
 \end{theorem}
 
@@ -107,7 +109,7 @@ Hence the difference from \(\sum_j\partial_jf(x)h_j\) is bounded by
 
 Linear approximations compose by matrix multiplication.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-chain-rule}
 If \(g\) is differentiable at \(x\) and \(f\) is differentiable at \(g(x)\), then \(f\circ g\) is differentiable at \(x\) and \(D(f\circ g)(x)=Df(g(x))Dg(x)\).
 \end{theorem}
 
@@ -119,7 +121,7 @@ Use \(g(x+h)=g(x)+Dg(x)h+r(h)\), where \(\|r(h)\|=o(\|h\|)\), and apply the expa
 
 Derivative bounds imply global Lipschitz bounds on convex domains.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-mean-value-inequality}
 If \(U\) is convex and \(\|Df(z)\|\le M\) for all \(z\in U\), then \(\|f(x)-f(y)\|\le M\|x-y\|\) for \(x,y\in U\).
 \end{proposition}
 
@@ -127,7 +129,7 @@ If \(U\) is convex and \(\|Df(z)\|\le M\) for all \(z\in U\), then \(\|f(x)-f(y)
 Define \(\gamma(t)=f(y+t(x-y))\). Then \(\gamma'(t)=Df(y+t(x-y))(x-y)\), so \(\|\gamma'(t)\|\le M\|x-y\|\). Integrating \(\gamma'\) from \(0\) to \(1\) gives the estimate.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-mean-value-inequality}
 There is generally no vector-valued identity
 \[
 f(x)-f(y)=Df(z)(x-y)
@@ -139,7 +141,7 @@ for one intermediate point \(z\). The scalar mean value theorem applies after pa
 
 Hessians encode local curvature.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-second-order-expansion}
 If \(f\in C^2\) near \(x\), then
 \[
 f(x+h)=f(x)+\nabla f(x)^\top h+\frac12 h^\top \nabla^2 f(x)h+o(\|h\|^2).
@@ -150,7 +152,7 @@ f(x+h)=f(x)+\nabla f(x)^\top h+\frac12 h^\top \nabla^2 f(x)h+o(\|h\|^2).
 Apply the one-dimensional Taylor theorem to \(\phi(t)=f(x+th)\) at \(t=0\). Then \(\phi'(0)=\nabla f(x)^\top h\) and \(\phi''(0)=h^\top\nabla^2 f(x)h\), while continuity of the Hessian gives the Peano remainder.
 \end{proof}
 
-\begin{theorem}[Theorem (symmetry of mixed partials).]
+\begin{theorem}[symmetry of mixed partials]\label{theorem-symmetry-of-mixed-partials}
 If \(\partial_i\partial_j f\) and \(\partial_j\partial_i f\) exist on a neighborhood of \(x\) and are continuous at \(x\), then
 \[
 \partial_i\partial_jf(x)=\partial_j\partial_if(x).
@@ -174,7 +176,7 @@ for a point \(\xi_{h,k}\) in the rectangle. Reversing the order gives
 As \(h,k\to0\), both intermediate points approach \(x\); continuity and division by \(hk\) yield equality.
 \end{proof}
 
-\begin{proposition}[Proposition (second-order optimality).]
+\begin{proposition}[second-order optimality]\label{proposition-second-order-optimality}
 If \(x\) is an interior local minimizer of a twice differentiable \(f:\mathbb R^d\to\mathbb R\), then
 \[
 \nabla f(x)=0,\qquad h^\top\nabla^2f(x)h\ge0\quad\text{for every }h.

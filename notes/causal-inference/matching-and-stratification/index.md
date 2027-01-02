@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 匹配与分层"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/propensity-scores/"
 note_next_url: "/notes/causal-inference/directed-acyclic-graphs/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Matching and stratification use the design stage to construct treated and contro
 
 ### Exact matching and subclassification
 
-\begin{definition}
+\begin{definition}\label{definition-exact-matching-and-subclassification}
 Exact matching compares treated and control units only within identical covariate strata. If \(S(X)\) indexes strata, a standardized stratified estimator is
 \[
 \widehat\tau=
@@ -22,7 +24,7 @@ Exact matching compares treated and control units only within identical covariat
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exact-matching-and-subclassification}
 If treatment is exchangeable within \(S\), consistency holds, and both treatment arms occur in every target stratum, then the population analogue
 \[
 \sum_sP(S=s)
@@ -38,7 +40,7 @@ Conditional exchangeability and consistency identify each stratum's potential-ou
 
 ### Nearest-neighbor matching
 
-\begin{definition}
+\begin{definition}\label{definition-nearest-neighbor-matching}
 Given a distance \(d\), one-to-one nearest-neighbor matching assigns to treated unit \(i\)
 \[
 j(i)\in\operatorname*{argmin}_{j:A_j=0}d(X_i,X_j).
@@ -54,7 +56,7 @@ Matching with replacement can reuse a close control and reduce bias, but creates
 
 ### The dimensionality of matching bias
 
-\begin{proposition}
+\begin{proposition}\label{proposition-the-dimensionality-of-matching-bias}
 Suppose \(X\in[0,1]^d\) has a density bounded away from zero and infinity. The distance from a point to its nearest neighbor among \(m\) independent controls is typically of order \(m^{-1/d}\). If \(m_0(x)=\mathbb E(Y(0)\mid X=x)\) is Lipschitz, nearest-neighbor matching bias is therefore of order \(m^{-1/d}\).
 \end{proposition}
 
@@ -68,7 +70,7 @@ This curse of dimensionality motivates matching on a scalar balancing score or l
 
 ### Calipers and common support
 
-\begin{definition}
+\begin{definition}\label{definition-calipers-and-common-support}
 A caliper \(\delta\) permits a match only if
 \(d(X_i,X_j)\le\delta\). Units without admissible matches are discarded.
 \end{definition}
@@ -77,7 +79,7 @@ A caliper bounds local extrapolation but changes the target population when unit
 
 ### Mahalanobis and propensity distances
 
-\begin{definition}
+\begin{definition}\label{definition-mahalanobis-and-propensity-distances}
 Mahalanobis distance is
 \[
 d_M(x,x')=
@@ -92,7 +94,7 @@ Mahalanobis matching balances the specified covariate geometry, while propensity
 
 ### Bias correction after matching
 
-\begin{proposition}
+\begin{proposition}\label{proposition-bias-correction-after-matching}
 For ATT matching, let
 \(\widehat m_0(x)\) estimate the control outcome regression. The bias-corrected contrast
 \[
@@ -117,7 +119,7 @@ Full matching partitions observations into matched sets containing at least one 
 
 ### Balance diagnostics
 
-\begin{definition}
+\begin{definition}\label{definition-balance-diagnostics}
 The standardized mean difference for covariate \(X_j\) is
 \[
 \operatorname{SMD}_j=
@@ -131,7 +133,7 @@ Balance assessment should include nonlinear terms and interactions that matter f
 
 ### Why ordinary bootstrap can fail for nearest-neighbor matching
 
-\begin{remark}
+\begin{remark}\label{remark-why-ordinary-bootstrap-can-fail-for-nearest-neighbor}
 Fixed-neighbor matching is a nonsmooth functional of the empirical distribution: tiny perturbations can change match identities discretely. The ordinary nonparametric bootstrap can therefore fail to reproduce its first-order law. Analytic variance formulas, subsampling, or smooth matching/weighting estimators may be preferable, depending on the precise design.
 \end{remark}
 

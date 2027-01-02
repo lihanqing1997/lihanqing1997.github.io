@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "34. 遍历定理"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/recurrence-transience-invariant-measures/"
 note_next_url: "/notes/probability-theory/renewal-random-walks/"
+note_kind: chapter
+note_chapter: 34
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Ergodic theorems are laws of large numbers for dependent observations generated 
 
 ### Measure-preserving dynamics and stationarity
 
-\begin{definition}
+\begin{definition}\label{definition-measure-preserving-dynamics-and-stationarity}
 A measurable map
 \(T:\Omega\to\Omega\) is measure preserving if
 \[
@@ -27,7 +29,7 @@ Its invariant sigma-field is
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-measure-preserving-dynamics-and-stationarity}
 If \(T\) is measure preserving and \(f\) is measurable, then
 \[
 X_n=f\circ T^n
@@ -46,7 +48,7 @@ Measure preservation removes the common \(T^h\), yielding the law at times \(0,\
 
 ### The mean ergodic theorem
 
-\begin{theorem}[Theorem (von Neumann).]
+\begin{theorem}[von Neumann]\label{theorem-von-neumann}
 Let
 \(T\) be measure preserving and define the isometry
 \(Uf=f\circ T\) on \(L^2(P)\). Then
@@ -84,7 +86,7 @@ Uniform boundedness \(\|A_n\|_{2\to2}\le1\) extends convergence to the closure. 
 
 ### Birkhoff's pointwise theorem
 
-\begin{lemma}[Lemma (maximal ergodic lemma).]
+\begin{lemma}[maximal ergodic lemma]\label{lemma-maximal-ergodic-lemma}
 For
 \(f\in L^1\), let
 \(S_nf=\sum_{k=0}^{n-1}f\circ T^k\). Then
@@ -97,7 +99,7 @@ For
 On the set where a partial sum first becomes positive, group the orbit into consecutive blocks ending at first positive partial sums. Measure preservation lets one shift and sum the contributions of all blocks without changing their integrals. Every completed block has positive sum; the uncompleted terminal block contributes a remainder whose negative part vanishes under truncation. This yields the displayed integral inequality.
 \end{proof}
 
-\begin{theorem}[Theorem (Birkhoff).]
+\begin{theorem}[Birkhoff]\label{theorem-birkhoff}
 If \(T\) is measure preserving and \(f\in L^1(P)\), then
 \[
 A_nf=\frac1n\sum_{k=0}^{n-1}f\circ T^k
@@ -129,11 +131,11 @@ so the averages are uniformly integrable. Almost-sure convergence therefore upgr
 
 ### Ergodicity and invariant information
 
-\begin{definition}
+\begin{definition}\label{definition-ergodicity-and-invariant-information}
 The transformation \(T\) is ergodic if every \(A\in\mathcal I\) has probability zero or one.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-ergodicity-and-invariant-information}
 The following are equivalent:
 
 1. \(T\) is ergodic;
@@ -155,7 +157,7 @@ This equals \(\mathbb Ef\,\mathbb Eg\) for all \(f,g\) exactly when the fixed sp
 
 ### Stationary Markov chains
 
-\begin{corollary}
+\begin{corollary}\label{corollary-stationary-markov-chains}
 Let \(X_n\) be a positive recurrent irreducible Markov chain with invariant probability \(\pi\). Then, for every \(f\in L^1(\pi)\),
 \[
 \frac1n\sum_{k=0}^{n-1}f(X_k)

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 互信息与条件互信息"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/relative-entropy-log-sum-inequality/"
 note_next_url: "/notes/information-theory/data-processing-sufficiency/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Mutual information measures dependence by comparing the joint law with the produ
 
 ### Mutual information
 
-\begin{definition}
+\begin{definition}\label{definition-mutual-information}
 For finite \(X,Y\),
 \[
 I(X;Y)=D(P_{XY}\|P_XP_Y)=H(X)+H(Y)-H(X,Y).
@@ -26,7 +28,7 @@ I(X;Y\mid Z)=H(X\mid Z)-H(X\mid Y,Z).
 
 ### Chain rules
 
-\begin{proposition}
+\begin{proposition}\label{proposition-chain-rules}
 For random variables \(X_1,\ldots,X_n,Y,Z\),
 \[
 I(X_1,\ldots,X_n;Y\mid Z)=\sum_{i=1}^n I(X_i;Y\mid Z,X_1,\ldots,X_{i-1}).
@@ -42,7 +44,7 @@ The identity \(I(X;Y)=D(P_{XY}\|P_XP_Y)\) makes nonnegativity immediate. Conditi
 
 ### Independence certificate
 
-\begin{remark}
+\begin{remark}\label{remark-independence-certificate}
 The equation \(I(X;Y\mid Z)=0\) is often more useful than the factorization itself: it turns conditional independence into an inequality statement stable under limiting and convexity arguments.
 \end{remark}
 
@@ -50,7 +52,7 @@ The equation \(I(X;Y\mid Z)=0\) is often more useful than the factorization itse
 
 ### Equivalent representations
 
-\begin{theorem}
+\begin{theorem}\label{theorem-equivalent-representations}
 For discrete \(X,Y\),
 \[
 \begin{aligned}
@@ -72,13 +74,13 @@ Expand
 and integrate. Rearranging with the entropy chain rule gives the other forms.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-equivalent-representations}
 \(I(X;Y)\ge0\), with equality exactly when \(X\) and \(Y\) are independent.
 \end{corollary}
 
 ### Information density
 
-\begin{definition}
+\begin{definition}\label{definition-information-density}
 The information density is
 \[
 \imath_{X;Y}(x;y)=
@@ -90,7 +92,7 @@ Mutual information is its expectation. Information density can be negative for p
 
 ### Conditional mutual information
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conditional-mutual-information}
 \[
 I(X;Y\mid Z)
 =\mathbb E_ZD(P_{XY\mid Z}\|
@@ -107,7 +109,7 @@ Apply the mutual-information identity conditionally at each \(Z=z\) and average.
 
 ### Chain rules
 
-\begin{theorem}
+\begin{theorem}\label{theorem-chain-rules}
 \[
 I(X;Y,Z)=I(X;Z)+I(X;Y\mid Z),
 \]
@@ -126,7 +128,7 @@ Write
 
 ### Mutual information as expected posterior change
 
-\begin{proposition}
+\begin{proposition}\label{proposition-mutual-information-as-expected-posterior-change}
 \[
 I(X;Y)=
 \mathbb E_YD(P_{X\mid Y}\|P_X)
@@ -143,7 +145,7 @@ Thus information is the expected KL movement from prior to posterior, or equival
 
 ### Entropy bounds
 
-\begin{proposition}
+\begin{proposition}\label{proposition-entropy-bounds}
 \[
 I(X;Y)\le\min\{H(X),H(Y)\}.
 \]
@@ -156,7 +158,7 @@ Equality \(I(X;Y)=H(X)\) holds exactly when \(X\) is a function of \(Y\) almost 
 
 ### Interaction information can have either sign
 
-\begin{definition}
+\begin{definition}\label{definition-interaction-information-can-have-either-sign}
 The three-variable interaction information is
 \[
 I(X;Y;Z)=I(X;Y)-I(X;Y\mid Z),
@@ -164,7 +166,7 @@ I(X;Y;Z)=I(X;Y)-I(X;Y\mid Z),
 a symmetric quantity that can be positive or negative.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-interaction-information-can-have-either-sign}
 Let \(X,Y\) be independent fair bits and
 \(Z=X\oplus Y\). Then \(I(X;Y)=0\), but given \(Z\), one bit determines the other, so
 \(I(X;Y\mid Z)=\log2\). Hence
@@ -173,7 +175,7 @@ Let \(X,Y\) be independent fair bits and
 
 ### Total correlation
 
-\begin{definition}
+\begin{definition}\label{definition-total-correlation}
 For
 \(X_1,\ldots,X_n\), total correlation is
 \[
@@ -187,7 +189,7 @@ It is nonnegative and vanishes exactly at mutual independence.
 
 ### Gaussian mutual information
 
-\begin{example}
+\begin{example}\label{example-gaussian-mutual-information}
 If \((X,Y)\) is jointly Gaussian with correlation \(\rho\), then
 \[
 I(X;Y)=-\frac12\log(1-\rho^2).

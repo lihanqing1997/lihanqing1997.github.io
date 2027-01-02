@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. Berry-Esseen 与收敛速度"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/central-limit-theorem/"
 note_next_url: "/notes/probability-theory/poisson-convergence-processes/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The central limit theorem gives a qualitative weak limit. Berry-Esseen theory as
 
 ### Distances between laws
 
-\begin{definition}
+\begin{definition}\label{definition-distances-between-laws}
 For probability laws \(P,Q\) on \(\mathbb R\), with distribution functions \(F_P,F_Q\), the Kolmogorov distance is
 \[
 d_K(P,Q)=\sup_{x\in\mathbb R}|F_P(x)-F_Q(x)|.
@@ -28,7 +30,7 @@ Kolmogorov distance tests discontinuous half-line indicators and is therefore mo
 
 ### Fourier smoothing
 
-\begin{lemma}[Lemma (Esseen smoothing inequality).]
+\begin{lemma}[Esseen smoothing inequality]\label{lemma-esseen-smoothing-inequality}
 Let \(F\) have characteristic function \(f\), and let \(G\) have bounded density \(G'\) and characteristic function \(g\). There is a universal constant \(C\) such that, for every \(T>0\),
 \[
 \sup_x|F(x)-G(x)|
@@ -45,7 +47,7 @@ Convolve \(F-G\) with a probability kernel whose Fourier transform is supported 
 
 ### The Berry-Esseen bound
 
-\begin{theorem}[Theorem (independent Berry-Esseen bound).]
+\begin{theorem}[independent Berry-Esseen bound]\label{theorem-independent-berry-esseen-bound}
 Let \(X_1,\ldots,X_n\) be independent, centered random variables with
 \[
 \sigma_k^2=\mathbb EX_k^2,\qquad
@@ -85,7 +87,7 @@ Insert this estimate into Esseen's smoothing inequality. The Fourier integral is
 \((\sum_k\rho_k)^{-1}\) makes the smoothing remainder of the same order. Rescaling restores the factor \(s_n^{-3}\).
 \end{proof}
 
-\begin{corollary}[Corollary (i.i.d. form).]
+\begin{corollary}[i.i.d. form]\label{corollary-i-i-d-form}
 If \(X_i\) are i.i.d. with
 \(\mathbb EX_i=0\),
 \(\mathbb EX_i^2=\sigma^2>0\), and
@@ -100,7 +102,7 @@ N(0,1)\right)
 
 ### Why the third absolute moment appears
 
-\begin{proposition}
+\begin{proposition}\label{proposition-why-the-third-absolute-moment-appears}
 If \(X\) is centered and
 \(\mathbb E|X|^3<\infty\), then
 \[
@@ -125,7 +127,7 @@ The quotient of the remainder by \(|u|^3\) is bounded near zero, while for all \
 
 ### Sharpness and lattice effects
 
-\begin{example}[Example (symmetric Bernoulli law).]
+\begin{example}[symmetric Bernoulli law]\label{example-symmetric-bernoulli-law}
 Let
 \(P(X_i=1)=P(X_i=-1)=1/2\). For even \(n\), the standardized sum has an atom at zero of size
 \[
@@ -142,7 +144,7 @@ For lattice laws, a continuity correction moves the Gaussian threshold by half a
 
 ### First Edgeworth correction
 
-\begin{theorem}[Theorem (first-order Edgeworth expansion).]
+\begin{theorem}[first-order Edgeworth expansion]\label{theorem-first-order-edgeworth-expansion}
 Suppose the standardized i.i.d. variables have
 \(\mathbb EX=0\), \(\mathbb EX^2=1\), third cumulant
 \(\kappa_3=\mathbb EX^3\), sufficiently many moments, and a nonlattice regularity condition such as Cramer's condition
@@ -167,7 +169,7 @@ n\log\varphi_X(t/\sqrt n)
 Exponentiation gives the Gaussian characteristic function plus a cubic correction. Fourier inversion converts multiplication by \((it)^3\) into the third derivative of \(\phi\); integration produces \((1-x^2)\phi(x)\). Cramer's condition controls the high-frequency part uniformly.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-first-edgeworth-correction}
 Berry-Esseen is a robust inequality with an explicit error order. An Edgeworth expansion is a signed asymptotic approximation and requires stronger smoothness or nonlattice assumptions. It can be more accurate, but it need not define a monotone distribution function at finite \(n\).
 \end{remark}
 

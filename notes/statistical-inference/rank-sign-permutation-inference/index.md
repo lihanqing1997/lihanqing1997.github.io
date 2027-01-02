@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 秩、符号与置换推断"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/robust-inference/"
 note_next_url: "/notes/statistical-inference/u-statistics-v-statistics/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Permutation tests obtain exactness from group invariance, sign tests from symmet
 
 ### Group invariance
 
-\begin{definition}
+\begin{definition}\label{definition-group-invariance}
 Let a finite group \(G\) act measurably on \(\mathcal X\). The null family is \(G\)-invariant if
 \[
 P(gX\in A)=P(X\in A)
@@ -27,7 +29,7 @@ p_G(x)=\frac1{|G|}
 \]
 \end{definition}
 
-\begin{theorem}[Exact permutation validity.]
+\begin{theorem}[Exact permutation validity]\label{theorem-exact-permutation-validity}
 Under \(G\)-invariance,
 \[
 \sup_{P\in\mathcal P_0}
@@ -48,7 +50,7 @@ by invariance. Apply this with \(f(x)=1_{\{p_G(x)\le\alpha\}}\). Within any orbi
 
 ### Two-sample randomization
 
-\begin{example}
+\begin{example}\label{example-two-sample-randomization}
 Under the sharp null that all \(N=n+m\) responses are exchangeable with respect to \(n\) treatment labels, \(G\) consists of the \(\binom Nn\) label assignments. For
 \[
 T=\bar Y_{\mathrm{tr}}-\bar Y_{\mathrm{co}},
@@ -60,7 +62,7 @@ Equality of means alone does not imply exchangeability. Under unequal variances,
 
 ### Monte Carlo permutation p-values
 
-\begin{proposition}[Valid sampled-permutation p-value.]
+\begin{proposition}[Valid sampled-permutation p-value]\label{proposition-valid-sampled-permutation-p-value}
 Draw \(B\) transformations \(g_1,\ldots,g_B\) uniformly and independently from \(G\), independently of the data, and include the observed arrangement as index \(0\). Then
 \[
 \hat p=\frac{1+\sum_{b=1}^B
@@ -75,7 +77,7 @@ Under the null, after an independent uniform random transformation of the entire
 
 ### The sign test
 
-\begin{theorem}[Exact median test.]
+\begin{theorem}[Exact median test]\label{theorem-exact-median-test}
 Let \(X_1,\ldots,X_n\) be independent from a continuous distribution with median \(\theta_0\), so
 \[
 P(X_i>\theta_0)=P(X_i\lt\theta_0)=\frac12.
@@ -102,7 +104,7 @@ W^+=\sum_{i=1}^nR_i1_{\{D_i>0\}}.
 \]
 Under a continuous distribution symmetric about zero, signs are independent fair coins conditional on the absolute values. Hence the conditional null distribution of \(W^+\) is the distribution of a weighted sum of independent Bernoulli\((1/2)\) variables.
 
-\begin{proposition}[Null moments.]
+\begin{proposition}[Null moments]\label{proposition-null-moments}
 With no ties,
 \[
 \mathbb E_0W^+=\frac{n(n+1)}4,\qquad
@@ -134,7 +136,7 @@ Then
 \]
 Under continuous \(F=G\), \(P(X<Y)=1/2\), and the pooled ranks are uniformly distributed over all label allocations. This gives the exact rank-sum test.
 
-\begin{proposition}[Null variance.]
+\begin{proposition}[Null variance]\label{proposition-null-variance}
 Under continuous \(F=G\),
 \[
 \operatorname{Var}(U)=\frac{mn(m+n+1)}{12}.

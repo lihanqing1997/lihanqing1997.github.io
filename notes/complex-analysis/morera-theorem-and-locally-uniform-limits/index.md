@@ -6,24 +6,26 @@ breadcrumb_child_label_zh: "7. 莫雷拉定理与局部一致极限"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/cauchy-estimates-and-analyticity/"
 note_next_url: "/notes/complex-analysis/maximum-principle/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
 ### Morera theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-morera-theorem}
 If \(f\) is continuous on a domain \(U\) and \(\int_{\partial T}f(z)\,\mathrm{d}z=0\) for every triangle \(T\subset U\), then \(f\) is holomorphic. The vanishing triangle integrals construct local primitives, whose derivatives recover \(f\).
 \end{theorem}
 
 ### Locally uniform convergence
 
-\begin{definition}
+\begin{definition}\label{definition-locally-uniform-convergence}
 A sequence \(f_n\) converges locally uniformly to \(f\) if convergence is uniform on every compact subset of the domain. This is the natural convergence for holomorphic functions because contour integrals live on compact curves.
 \end{definition}
 
 ### Weierstrass convergence theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-weierstrass-convergence-theorem}
 If \(f_n\) are holomorphic on \(U\) and \(f_n\to f\) locally uniformly, then \(f\) is holomorphic and \(f_n^{(k)}\to f^{(k)}\) locally uniformly for every \(k\). Cauchy's integral formula permits the limit to pass through the integral.
 \end{theorem}
 
@@ -35,13 +37,13 @@ Continuity follows from locally uniform convergence. For every triangle, \(\int 
 
 ### Normal convergence of series
 
-\begin{corollary}
+\begin{corollary}\label{corollary-normal-convergence-of-series}
 If \(\sum f_n\) converges uniformly on compact subsets and each \(f_n\) is holomorphic, then the sum is holomorphic and may be differentiated term by term locally uniformly.
 \end{corollary}
 
 ### Why uniformity is needed
 
-\begin{remark}
+\begin{remark}\label{remark-why-uniformity-is-needed}
 Pointwise limits of holomorphic functions need not be holomorphic. Local uniform control prevents singular behavior from forming invisibly on compact sets.
 \end{remark}
 
@@ -49,7 +51,7 @@ Pointwise limits of holomorphic functions need not be holomorphic. Local uniform
 
 ### Morera's converse
 
-\begin{theorem}[Theorem (Morera).]
+\begin{theorem}[Morera]\label{theorem-morera}
 Let \(f\) be
 continuous on a domain \(\Omega\). If
 \[
@@ -71,7 +73,7 @@ holomorphic.
 
 ### Weierstrass convergence theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-weierstrass-convergence-theorem-2}
 If holomorphic
 \(f_n\) converge locally uniformly on \(\Omega\) to \(f\), then \(f\) is
 holomorphic and, for every \(k\ge0\),
@@ -96,7 +98,7 @@ and the uniform bound tends to zero on \(K\).
 
 ### Normally convergent series
 
-\begin{corollary}
+\begin{corollary}\label{corollary-normally-convergent-series}
 If
 \(\sum_n f_n\) is a series of holomorphic functions and for every compact
 \(K\Subset\Omega\),
@@ -113,7 +115,7 @@ and parameter-dependent expansions.
 
 ### Holomorphic parameter integrals
 
-\begin{proposition}
+\begin{proposition}\label{proposition-holomorphic-parameter-integrals}
 Suppose
 \(f(z,t)\) is holomorphic in \(z\) for every \(t\), measurable in \(t\), and
 for each compact \(K\Subset\Omega\) is dominated by an integrable

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. M-估计量与 Z-估计量"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/asymptotic-tools/"
 note_next_url: "/notes/statistical-inference/empirical-likelihood-estimating-equations/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ M-estimation describes estimators obtained from empirical optimization; Z-estima
 
 ### Definitions and population targets
 
-\begin{definition}
+\begin{definition}\label{definition-definitions-and-population-targets}
 Given criteria \(m_\theta:\mathcal X\to\mathbb R\), an M-estimator satisfies
 \[
 P_nm_{\hat\theta_n}
@@ -30,7 +32,7 @@ The distinction between an empirical definition and a population target is essen
 
 ### Consistency of M-estimators
 
-\begin{theorem}[Consistency theorem.]
+\begin{theorem}[Consistency theorem]\label{theorem-consistency-theorem}
 Let \((\Theta,d)\) be a metric space. Suppose
 \[
 \sup_{\theta\in\Theta}|P_nm_\theta-Pm_\theta|\to_p0,
@@ -47,7 +49,7 @@ Every approximate M-estimator with optimization error \(o_p(1)\) then satisfies 
 This is the argmax theorem applied to \(M_n(\theta)=P_nm_\theta\) and \(M(\theta)=Pm_\theta\). For a fixed \(\varepsilon\), the population separation gives a positive gap. Uniform convergence and the vanishing optimization error preserve that gap with probability tending to one, excluding all approximate maximizers outside the \(\varepsilon\)-ball.
 \end{proof}
 
-\begin{proposition}[A compact-parametric uniform law.]
+\begin{proposition}[A compact-parametric uniform law]\label{proposition-a-compact-parametric-uniform-law}
 Suppose \(\Theta\) is compact, \(\theta\mapsto m_\theta(x)\) is continuous for almost every \(x\), and
 \[
 \sup_{\theta\in\Theta}|m_\theta(x)|\le M(x),
@@ -66,7 +68,7 @@ For each \(\delta>0\), compactness supplies a finite parameter net. Pointwise co
 
 ### Z-estimator linearization
 
-\begin{theorem}[Asymptotic linearity of a Z-estimator.]
+\begin{theorem}[Asymptotic linearity of a Z-estimator]\label{theorem-asymptotic-linearity-of-a-z-estimator}
 Suppose \(\hat\theta_n\to_p\theta_0\), \(P\psi_{\theta_0}=0\), and
 \[
 P\psi_\theta
@@ -104,7 +106,7 @@ o_p(n^{-1/2})
 Nonsingularity of \(A\) first implies \(\hat\theta_n-\theta_0=O_p(n^{-1/2})\); substituting that rate back and solving gives the stated expansion.
 \end{proof}
 
-\begin{corollary}[Corollary (sandwich limit).]
+\begin{corollary}[sandwich limit]\label{corollary-sandwich-limit}
 If
 \[
 B=P(\psi_{\theta_0}\psi_{\theta_0}^\top)\lt\infty,
@@ -121,7 +123,7 @@ The matrices have distinct meanings: \(A\) is sensitivity of the population equa
 
 ### Smooth M-estimator expansion
 
-\begin{theorem}[Quadratic M-estimator theorem.]
+\begin{theorem}[Quadratic M-estimator theorem]\label{theorem-quadratic-m-estimator-theorem}
 Suppose, uniformly for bounded \(h\),
 \[
 n\{P_nm_{\theta_0+h/\sqrt n}-P_nm_{\theta_0}\}
@@ -147,7 +149,7 @@ Positive definiteness makes the maximizer unique at \(V^{-1}Z_n\). Uniform contr
 
 ### Sample quantiles as nonsmooth M- and Z-estimators
 
-\begin{example}
+\begin{example}\label{example-sample-quantiles-as-nonsmooth-m-and-z-estimators}
 For \(p\in(0,1)\), define the check loss
 \[
 \rho_p(u)=u\{p-1_{\{u\lt0\}}\}.
@@ -174,7 +176,7 @@ The loss is not differentiable at zero, so a literal Hessian argument is invalid
 
 ### One-step estimators
 
-\begin{theorem}[One-step correction.]
+\begin{theorem}[One-step correction]\label{theorem-one-step-correction}
 Suppose a preliminary estimator \(\tilde\theta_n\) is \(n^{1/4}\)-consistent, \(\|\tilde\theta_n-\theta_0\|=o_p(n^{-1/4})\), and the estimating equation is twice smoothly expandable with derivative \(A\). If \(\hat A_n\to_pA\), define
 \[
 \theta_n^{(1)}

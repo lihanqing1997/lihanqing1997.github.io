@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "20. Méthodes variationnelles"
 breadcrumb_child_label_zh: "20. 变分方法"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/semigroup-methods/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ the functional recovers the equation.
 
 ### The direct method
 
-\begin{theorem}[Theorem (direct method).]
+\begin{theorem}[direct method]\label{theorem-direct-method}
 Let \(X\) be
 a reflexive Banach space and \(J:X\to(-\infty,\infty]\) be proper, coercive,
 and sequentially weakly lower semicontinuous. Then \(J\) attains its minimum.
@@ -31,14 +33,14 @@ J(u)\le\liminf_{j\to\infty}J(u_{k_j})=\inf_XJ,
 so \(u\) is a minimizer.
 \end{proof}
 
-\begin{example}[Example (Poisson equation).]
+\begin{example}[Poisson equation]\label{example-poisson-equation}
 On
 \(H_0^1(\Omega)\), define
 \[
 J(u)=\frac12\int_\Omega|\nabla u|^2\,\mathrm{d}x
 -\int_\Omega fu\,\mathrm{d}x.
 \]
-Poincar?'s inequality makes \(J\) coercive, convexity makes it weakly lower
+Poincaré's inequality makes \(J\) coercive, convexity makes it weakly lower
 semicontinuous, and the direct method gives a minimizer. For every
 \(v\in H_0^1(\Omega)\),
 \[
@@ -50,7 +52,7 @@ which is precisely the weak form of \(-\Delta u=f\).
 
 ### Euler-Lagrange equations
 
-\begin{proposition}
+\begin{proposition}\label{proposition-euler-lagrange-equations}
 If
 \[
 J(u)=\int_\Omega L(x,u,\nabla u)\,\mathrm{d}x
@@ -85,7 +87,7 @@ J(v)\ge J(u)\ \text{for all }v.
 
 ### Eigenvalues through constrained minimization
 
-\begin{theorem}[Theorem (first Dirichlet eigenvalue).]
+\begin{theorem}[first Dirichlet eigenvalue]\label{theorem-first-dirichlet-eigenvalue}
 For a bounded domain,
 \[
 \lambda_1=\min_{\substack{u\in H_0^1(\Omega)\\u\ne0}}
@@ -112,7 +114,7 @@ give strict positivity and simplicity.
 
 ### Critical points beyond minima
 
-\begin{theorem}[Theorem (mountain-pass principle).]
+\begin{theorem}[mountain-pass principle]\label{theorem-mountain-pass-principle}
 Let \(J\in C^1(X,\mathbb R)\) satisfy the Palais-Smale compactness condition.
 Suppose \(J(0)=0\), \(J\ge\alpha>0\) on \(\|u\|=r\), and
 \(J(e)<0\) for some \(\|e\|>r\). Then

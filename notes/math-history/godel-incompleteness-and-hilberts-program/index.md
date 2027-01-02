@@ -63,7 +63,7 @@ Hilbert posed the program of formal security; Gödel transformed logic through i
 
 ### Arithmetizing syntax
 
-G?del's decisive move was to make formulas and proofs into integers.
+Gödel's decisive move was to make formulas and proofs into integers.
 Assign prime-power codes to finite symbol strings; then relations such as
 “\(x\) codes a valid proof of the formula coded by \(y\)” become arithmetical.
 A sufficiently expressive theory can therefore talk about its own formal
@@ -99,7 +99,7 @@ cannot prove its own formal consistency statement
 \(\operatorname{Con}(T)\).
 \end{theorem}
 
-Inside \(T\), one proves that \(\operatorname{Con}(T)\) implies its G?del
+Inside \(T\), one proves that \(\operatorname{Con}(T)\) implies its Gödel
 sentence. If \(T\) proved \(\operatorname{Con}(T)\), it would prove \(G\),
 contradicting the first theorem when \(T\) is consistent.
 

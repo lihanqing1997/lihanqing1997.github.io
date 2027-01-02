@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "27. 经验风险与 M-估计目标"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/em-mm-algorithms/"
 note_next_url: "/notes/optimization/natural-gradient-information-geometric-optimization/"
+note_kind: chapter
+note_chapter: 27
 ---
 {% capture lesson %}
 
@@ -17,7 +19,7 @@ consistency.
 
 ### Population and empirical criteria
 
-\begin{definition}
+\begin{definition}\label{definition-population-and-empirical-criteria}
 For observations
 \(X_1,\ldots,X_n\) and losses \(\ell_\theta\), write
 \[
@@ -41,7 +43,7 @@ necessarily a parameter that generated the observations.
 
 ### Uniform convergence and consistency
 
-\begin{theorem}[Argmin consistency.]
+\begin{theorem}[Argmin consistency]\label{theorem-argmin-consistency}
 Suppose
 \(\Theta\) is compact, \(M\) has unique minimizer \(\theta_0\), and for
 every \(\delta>0\),
@@ -81,7 +83,7 @@ classes of losses.
 
 ### Local curvature converts criterion error to parameter error
 
-\begin{proposition}[Deterministic localization.]
+\begin{proposition}[Deterministic localization]\label{proposition-deterministic-localization}
 Suppose
 on a neighborhood of \(\theta_0\),
 \[
@@ -103,7 +105,7 @@ fluctuations translate into an estimation rate.
 
 ### Score expansion and asymptotic linearity
 
-\begin{theorem}[Smooth \(M\)-estimator expansion.]
+\begin{theorem}[Smooth \(M\)-estimator expansion]\label{theorem-smooth-m-estimator-expansion}
 Suppose \(\widehat\theta_n\to_P\theta_0\),
 \(\nabla M(\theta_0)=0\),
 \(V=\nabla^2M(\theta_0)\) is nonsingular, and a uniform local Hessian law

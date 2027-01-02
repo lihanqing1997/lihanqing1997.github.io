@@ -12,27 +12,26 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Compute barycenters on the line and separate their mixture-convex uniqueness proof from geodesic arguments.</p>
+**Learning goal.** Compute barycenters on the line and separate their mixture-convex uniqueness proof from geodesic arguments.
+{: .note-learning-goal}
 
 A Wasserstein barycenter is an average of distributions formed in transport geometry rather than by mixing their densities. It is the Fréchet mean of probability measures and links geodesics, multi-marginal transport, convexity, and statistical estimation.
 
 ### The Fréchet functional {#the-frechet-functional}
 
-\begin{definition}[[Definition 13.1 (The Fréchet functional).](#definition-the-frechet-functional){: .note-permalink aria-label="Link to definition 13.1"}]
+\begin{definition}[The Fréchet functional]\label{definition-the-frechet-functional}
 For \(\mu_i\in\mathcal P_2(\mathbb R^d)\), positive weights \(\lambda_i\), and \(\sum_i\lambda_i=1\), a barycenter minimizes
 \[
 \mathcal V(\nu)=\frac12\sum_i\lambda_iW_2^2(\nu,\mu_i).
 \]
 It averages locations through transport rather than averaging densities.
 \end{definition}
-{: #definition-the-frechet-functional data-result-number="13.1"}
 
-\begin{theorem}[[Theorem 13.2 (Existence and uniqueness).](#theorem-existence-and-uniqueness){: .note-permalink aria-label="Link to theorem 13.2"}]
+\begin{theorem}[Existence and uniqueness]\label{theorem-existence-and-uniqueness}
 A barycenter exists. If at least one input \(\mu_j\) is absolutely continuous, it is unique.
 \end{theorem}
-{: #theorem-existence-and-uniqueness data-result-number="13.2"}
 
-\begin{proof}[Existence.]
+\begin{proof}[Existence.]\label{proof-1}
 Recall \(\mathcal V(\nu)=\tfrac12\sum_i\lambda_iW_2^2(\nu,\mu_i)\), where \(\lambda_i>0\), \(\sum_i\lambda_i=1\). Choose a minimizing sequence with \(\mathcal V(\nu_n)\le C<\infty\). Then
 \[
 W_2^2(\nu_n,\mu_1)\le2C/\lambda_1,\qquad
@@ -64,22 +63,20 @@ For an absolutely continuous \(\mu_j\), write \(\pi_{j,k}=(\operatorname{id},T_k
 \]
 Evaluating the complement of \(\{S(x)\}\) gives \(T_0=T_1=S\) almost everywhere, hence \(\nu_0=\nu_1\). Thus distinct targets give strict inequality for the \(j\)-th term; since \(\lambda_j>0\), \(\mathcal V\) is strictly convex under mixtures. Two different minimizers would have a midpoint of smaller value, a contradiction.
 \end{proof}
-{: #proof-1 data-proof-status="qualified-proof"}
 
 Absolute continuity of the barycenter itself is a further regularity result, not a consequence of this uniqueness proof. The first-order equation below explicitly assumes it. Ordinary mixture convexity here is compatible with the failure of general geodesic convexity of squared Wasserstein distance.
 
 ### First-order optimality {#first-order-optimality}
 
-\begin{theorem}[[Theorem 13.3 (Barycenter equation).](#theorem-barycenter-equation){: .note-permalink aria-label="Link to theorem 13.3"}]
+\begin{theorem}[Barycenter equation]\label{theorem-barycenter-equation}
 Suppose the barycenter \(\bar\mu\) is absolutely continuous and let \(T_i\) be the Brenier map from \(\bar\mu\) to \(\mu_i\). Then
 \[
 \sum_{i=1}^N\lambda_iT_i(x)=x
 \qquad\text{for }\bar\mu\text{-almost every }x.
 \]
 \end{theorem}
-{: #theorem-barycenter-equation data-result-number="13.3"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The following argument uses only transport couplings and elementary differentiation, before the general continuity-equation calculus. Perturb \(\bar\mu\) by \(S_\varepsilon=\operatorname{id}+\varepsilon\xi\), with smooth compactly supported \(\xi\). Coupling \(S_\varepsilon(x)\) with \(T_i(x)\) gives
 \[
 W_2^2(S_{\varepsilon\#}\bar\mu,\mu_i)
@@ -105,11 +102,10 @@ for every \(\xi\). Let \(G(x)=\sum_i\lambda_i(x-T_i(x))\in L^2(\bar\mu)\). Smoot
 \]
 where convergence follows from Cauchy–Schwarz. Thus \(G=0\) almost everywhere.
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
 ### Multi-marginal formulation {#multi-marginal-formulation}
 
-\begin{theorem}[[Theorem 13.4 (Multi-marginal representation).](#theorem-multi-marginal-representation){: .note-permalink aria-label="Link to theorem 13.4"}]
+\begin{theorem}[Multi-marginal representation]\label{theorem-multi-marginal-representation}
 Let
 \[
 \bar x_\lambda=\sum_i\lambda_ix_i.
@@ -123,9 +119,8 @@ Then
 \]
 If \(\gamma^\star\) solves the right side, then \((\bar x_\lambda)_\#\gamma^\star\) is a barycenter.
 \end{theorem}
-{: #theorem-multi-marginal-representation data-result-number="13.4"}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Write \(B(x_1,\ldots,x_N)=\sum_i\lambda_ix_i\). Expanding around \(B\) and using \(\sum_i\lambda_i(x_i-B)=0\) gives
 \[
 \begin{aligned}
@@ -161,20 +156,18 @@ I=\int\sum_i\lambda_i|x_i-B|^2\,\mathrm{d}\gamma+\int|B-z|^2\,\mathrm{d}P
 \]
 Hence \(B=z\) almost surely and \(\gamma\) is optimal. Thus every barycenter has the asserted representation.
 \end{proof}
-{: #proof-3 data-proof-status="proof"}
 
 ### One-dimensional barycenters {#one-dimensional-barycenters}
 
-\begin{proposition}[[Proposition 13.5 (Quantile formula).](#proposition-quantile-formula){: .note-permalink aria-label="Link to proposition 13.5"}]
+\begin{proposition}[Quantile formula]\label{proposition-quantile-formula}
 On \(\mathbb R\), the unique \(W_2\)-barycenter satisfies
 \[
 F_{\bar\mu}^{-1}(u)=\sum_{i=1}^N\lambda_iF_{\mu_i}^{-1}(u)
 \quad\text{for almost every }u\in(0,1).
 \]
 \end{proposition}
-{: #proposition-quantile-formula data-result-number="13.5"}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Put \(Q_i=F_{\mu_i}^{-1}\), \(\bar Q=\sum_i\lambda_iQ_i\). For every real \(q\), expansion gives
 \[
 \sum_i\lambda_i|q-Q_i(u)|^2
@@ -186,11 +179,10 @@ The cross term is zero because \(\sum_i\lambda_i(\bar Q-Q_i)=0\). Since \(\bar Q
 \]
 Thus \(\bar\mu\) minimizes. Equality forces \(F_\nu^{-1}=\bar Q\) almost everywhere, hence \(\nu=\bar\mu\), proving uniqueness.
 \end{proof}
-{: #proof-4 data-proof-status="proof"}
 
 ### Gaussian barycenters {#gaussian-barycenters}
 
-\begin{theorem}[[Theorem 13.6 (Gaussian barycenter (external result)).](#theorem-gaussian-barycenter-external-result){: .note-permalink aria-label="Link to theorem 13.6"}]
+\begin{theorem}[Gaussian barycenter (external result)]\label{theorem-gaussian-barycenter-external-result}
 The barycenter of nondegenerate Gaussian laws \(N(m_i,\Sigma_i)\) is \(N(\bar m,\bar\Sigma)\), where
 \[
 \bar m=\sum_i\lambda_im_i
@@ -203,14 +195,14 @@ and \(\bar\Sigma\) is the unique positive-definite solution of
 (\bar\Sigma^{1/2}\Sigma_i\bar\Sigma^{1/2})^{1/2}.
 \]
 \end{theorem}
-{: #theorem-gaussian-barycenter-external-result data-result-number="13.6" data-result-status="external"}
+{: data-result-status="external"}
 
 The equation is the matrix form of \(\sum_i\lambda_iT_i(x)=x\). If the covariance matrices commute, it simplifies to
 \[
 \bar\Sigma^{1/2}=\sum_i\lambda_i\Sigma_i^{1/2}.
 \]
 
-\begin{proof}[Proof in the commuting case.]
+\begin{proof}[Proof in the commuting case.]\label{proof-5}
 Choose a common orthonormal basis diagonalizing all covariances, with diagonal entries \(s_{i\ell}^2>0\). For any joint law of the inputs, the variance identity gives
 \[
 \mathbb E\sum_i\lambda_i|X_i-\bar X|^2
@@ -237,16 +229,14 @@ These have the prescribed Gaussian marginals. Their joint law therefore minimize
 \]
 The representation theorem proves that this Gaussian law is a barycenter among all probability laws. Uniqueness follows from the absolutely continuous input. The noncommuting matrix theorem stated above is the cited external result.
 \end{proof}
-{: #proof-5 data-proof-status="qualified-proof"}
 
 ### Stability of barycenters {#stability-of-barycenters}
 
-\begin{theorem}[[Theorem 13.7 (Stability).](#theorem-stability){: .note-permalink aria-label="Link to theorem 13.7"}]
+\begin{theorem}[Stability]\label{theorem-stability}
 If \(\mu_{i,n}\to\mu_i\) in \(W_2\) with fixed positive weights, barycenters \(\bar\mu_n\) are relatively compact in \(W_2\), and every limit is a barycenter of the limiting inputs. A unique limiting barycenter gives convergence of the whole sequence.
 \end{theorem}
-{: #theorem-stability data-result-number="13.7"}
 
-\begin{proof}
+\begin{proof}\label{proof-6}
 Represent each barycenter as \(\bar\mu_n=\mathcal L(Z_n)\), \(Z_n=\sum_i\lambda_iX_{i,n}\), with \(X_{i,n}\sim\mu_{i,n}\) under an optimal input coupling. Put \(S_n=\sum_i\lambda_i|X_{i,n}|^2\); Jensen gives \(|Z_n|^2\le S_n\). Input \(W_2\)-convergence implies
 \[
 M:=\sup_n\mathbb ES_n<\infty,\qquad
@@ -274,7 +264,6 @@ Squaring convergent finite numbers and summing gives \(\mathcal V_n(\nu_n)\to\ma
 \]
 Every limit is a barycenter. If the limiting barycenter is unique and the full sequence failed to converge to it, a subsequence at distance at least \(\varepsilon>0\) would have a convergent further subsequence, contradicting this identification.
 \end{proof}
-{: #proof-6 data-proof-status="proof"}
 
 ### Population Fréchet means {#population-frechet-means}
 
@@ -288,49 +277,31 @@ The empirical barycenter replaces \(\mathsf Q\) by sampled distributions. Existe
 
 <p class="note-exercise-topic">averaging distributions</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-13-1}
+Find the equal-weight \(W_2\)-barycenter of \(\delta_{-1}\) and \(\delta_1\). Compare it with their mixture.
 
-<li id="exercise-13-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-13-1">Exercise 13.1.</a></strong> Find the equal-weight \(W_2\)-barycenter of \(\delta_{-1}\) and \(\delta_1\). Compare it with their mixture.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Minimize the average squared distance to the two atoms over a candidate location.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The barycenter is \(\delta_0\), since \(\tfrac12(x+1)^2+\tfrac12(x-1)^2=x^2+1\). The mixture keeps its mass at the endpoints.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-13-2}
+Find the equal-weight barycenter of \(N(0,1)\) and \(N(2,9)\) on the line.
 
-</li>
-
-<li id="exercise-13-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-13-2">Exercise 13.2.</a></strong> Find the equal-weight barycenter of \(N(0,1)\) and \(N(2,9)\) on the line.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Average the one-dimensional quantile functions, keeping the mean and standard deviation separate.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Means and standard deviations average: the answer is \(N(1,4)\). Averaging the variances would give the wrong answer.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

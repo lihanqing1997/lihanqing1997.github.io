@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 覆盖数与熵"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/rademacher-complexity/"
 note_next_url: "/notes/statistical-learning/margins-in-classification/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Covering numbers measure metric size. In learning theory they quantify how many 
 
 Entropy replaces an infinite class by finite nets at multiple scales.
 
-\begin{definition}
+\begin{definition}\label{definition-metric-entropy}
 For a metric space \((T,d)\), the covering number \(N(\varepsilon,T,d)\) is the smallest number of \(d\)-balls of radius \(\varepsilon\) needed to cover \(T\). The metric entropy is \(\log N(\varepsilon,T,d)\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-metric-entropy}
 The Euclidean ball \(B_2^p(R)\) satisfies
 \[
 N(\varepsilon,B_2^p(R),\|\cdot\|_2)\le \left(1+\frac{2R}{\varepsilon}\right)^p.
@@ -31,11 +33,11 @@ This is a volume comparison between a large ball and disjoint small balls center
 
 For function classes, brackets often give stronger integral bounds than ordinary covers.
 
-\begin{definition}
+\begin{definition}\label{definition-bracketing}
 For functions on \((\mathcal Z,P)\), an \(L^r(P)\)-bracket \([l,u]\) is the set of \(g\) satisfying \(l\le g\le u\) and \(\|u-l\|_{L^r(P)}\le\varepsilon\). The bracketing number \(N_{[]}(\varepsilon,\mathcal G,L^r(P))\) is the minimum number of such brackets covering \(\mathcal G\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-bracketing}
 Brackets control both approximation and order. This is why monotone and bounded-variation classes often have clean bracketing entropy bounds.
 \end{remark}
 
@@ -43,7 +45,7 @@ Brackets control both approximation and order. This is why monotone and bounded-
 
 Chaining converts entropy at all scales into an expected supremum bound.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-dudley-entropy-integral}
 For a sub-Gaussian process \((X_t:t\in T)\) with canonical metric \(d(s,t)^2=\mathbb E(X_s-X_t)^2\),
 \[
 \mathbb E\sup_{t\in T}(X_t-X_{t_0})
@@ -59,7 +61,7 @@ Choose nested \(2^{-k}\)-nets and write each \(X_t-X_{t_0}\) as a telescoping su
 
 Entropy bounds become learning bounds after applying them to the loss class.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-entropy-and-uniform-convergence}
 If \(\mathcal G\) is uniformly bounded and
 \[
 \int_0^1\sqrt{\log N(\varepsilon,\mathcal G,L^2(P_n))}\,\mathrm{d}\varepsilon
@@ -73,13 +75,13 @@ Conditional on the data, the Rademacher process indexed by \(\mathcal G\) is sub
 
 ### Packing numbers and maximal separated sets
 
-\begin{definition}
+\begin{definition}\label{definition-packing-numbers-and-maximal-separated-sets}
 The packing number
 \(M(\varepsilon,T,d)\) is the largest cardinality of an
 \(\varepsilon\)-separated subset of \(T\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-packing-numbers-and-maximal-separated-sets}
 For every metric space,
 \[
 M(2\varepsilon,T,d)\le N(\varepsilon,T,d)
@@ -93,7 +95,7 @@ An \(\varepsilon\)-ball contains at most one member of a \(2\varepsilon\)-separa
 
 ### Volumetric entropy in finite dimensions
 
-\begin{theorem}
+\begin{theorem}\label{theorem-volumetric-entropy-in-finite-dimensions}
 If \(B\) is the unit ball of any norm on \(\mathbb R^p\), then for \(0<\varepsilon\le1\),
 \[
 N(\varepsilon,B,\|\cdot\|)\le(1+2/\varepsilon)^p.
@@ -116,7 +118,7 @@ Rearranging gives \(M\le(1+2/\varepsilon)^p\), and maximality makes the centers 
 
 A one-scale union bound approximates each \(t\in T\) by one net point and pays both an approximation error and a maximal deviation over the net. Chaining repeats this at geometrically decreasing scales, so fine-scale increments pay only their correspondingly small diameter.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-chaining-rather-than-a-single-net}
 Let
 \[
 X_g=\frac1n\sum_{i=1}^n\varepsilon_i g(Z_i),
@@ -140,7 +142,7 @@ Choose minimal nets at scales \(2^{-k}\) down to \(\alpha\), and represent each 
 
 ### Polynomial and logarithmic entropy regimes
 
-\begin{proposition}
+\begin{proposition}\label{proposition-polynomial-and-logarithmic-entropy-regimes}
 Suppose
 \(\log N(\varepsilon,\mathcal G,L^2(P_n))\le
 C\varepsilon^{-q}\) for \(0<\varepsilon\le1\), and the envelope is bounded.
@@ -168,7 +170,7 @@ The integral is finite at zero when \(q<2\); logarithmic at \(q=2\); and of orde
 
 ### Entropy of smooth function classes
 
-\begin{theorem}
+\begin{theorem}\label{theorem-entropy-of-smooth-function-classes}
 Let
 \(\mathcal H^s(L)\) be a Hölder ball of smoothness \(s>0\) on
 \([0,1]^d\), uniformly bounded by \(L\). Then
@@ -186,7 +188,7 @@ For the upper bound, partition the domain into cubes of side length
 
 ### Bracketing laws of large numbers and central limits
 
-\begin{theorem}
+\begin{theorem}\label{theorem-bracketing-laws-of-large-numbers-and-central-limits}
 If an integrable envelope exists and
 \(N_{[]}(\varepsilon,\mathcal G,L^1(P))<\infty\) for every \(\varepsilon>0\), then \(\mathcal G\) is \(P\)-Glivenko-Cantelli. If a square-integrable envelope exists and
 \[
@@ -202,7 +204,7 @@ A finite \(L^1\)-bracketing cover reduces the uniform law to finitely many endpo
 
 ### Sudakov lower bound
 
-\begin{theorem}
+\begin{theorem}\label{theorem-sudakov-lower-bound}
 For a centered Gaussian process
 \((X_t)_{t\in T}\) with canonical metric \(d\),
 \[

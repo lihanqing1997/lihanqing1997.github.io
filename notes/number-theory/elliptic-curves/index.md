@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 椭圆曲线"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/diophantine-approximation/"
 note_next_url: "/notes/number-theory/modular-forms-and-l-functions/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ how that group behaves over \(\mathbb Q\), finite fields, and local fields.
 
 ### Weierstrass equations and nonsingularity
 
-\begin{definition}
+\begin{definition}\label{definition-weierstrass-equations-and-nonsingularity}
 Over a field of
 characteristic not \(2,3\), an elliptic curve has a Weierstrass model
 \[
@@ -31,7 +33,7 @@ point characterizes elliptic curves intrinsically.
 
 ### The chord-tangent group law
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-chord-tangent-group-law}
 The points \(E(K)\) form an
 abelian group. If \(P=(x_1,y_1)\), \(Q=(x_2,y_2)\), \(P\ne\pm Q\), then
 \[
@@ -54,7 +56,7 @@ E(K)\cong\operatorname{Pic}^0(E),\qquad
 P\mapsto[(P)-(O)].
 \]
 
-\begin{example}
+\begin{example}\label{example-the-chord-tangent-group-law}
 On
 \(E:y^2=x^3-2\), \(P=(3,5)\). The tangent slope is
 \(\lambda=27/10\), so
@@ -67,7 +69,7 @@ Rational input produces rational output, but denominators grow rapidly.
 
 ### Rational points
 
-\begin{theorem}[Theorem (Mordell-Weil).]
+\begin{theorem}[Mordell-Weil]\label{theorem-mordell-weil}
 \[
 E(\mathbb Q)\cong E(\mathbb Q)_{\mathrm{tors}}\oplus\mathbb Z^r
 \]
@@ -104,7 +106,7 @@ computable approximations that bound the Mordell-Weil rank.
 
 ### Modularity
 
-\begin{theorem}[Theorem (modularity).]
+\begin{theorem}[modularity]\label{theorem-modularity}
 Every elliptic
 curve over \(\mathbb Q\) is modular: its \(L\)-function agrees with the
 \(L\)-function of a weight-two newform of matching level.

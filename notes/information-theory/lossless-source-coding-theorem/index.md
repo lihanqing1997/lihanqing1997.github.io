@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 无损信源编码定理"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/prefix-codes-kraft-mcmillan/"
 note_next_url: "/notes/information-theory/redundancy-mismatched-coding/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -13,13 +15,13 @@ The source coding theorem gives entropy its first operational identity: entropy 
 
 ### Fixed-length compression
 
-\begin{definition}
+\begin{definition}\label{definition-fixed-length-compression}
 An \((n,M_n,\varepsilon_n)\) lossless source code maps \(X^n\) to one of \(M_n\) messages and decodes with error probability at most \(\varepsilon_n\). Its rate is \(R_n=n^{-1}\log M_n\).
 \end{definition}
 
 ### Source coding theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-source-coding-theorem}
 For an iid finite-alphabet source with entropy \(H(X)\), every rate \(R>H(X)\) is achievable with \(\varepsilon_n\to0\), and every rate \(R<H(X)\) has error probability bounded away from zero.
 \end{theorem}
 
@@ -39,7 +41,7 @@ Any code with \(M_n\le\exp(nR)\) can decode correctly on at most \(M_n\) strings
 
 ### Fixed-length almost-lossless coding
 
-\begin{definition}
+\begin{definition}\label{definition-fixed-length-almost-lossless-coding}
 An \((n,M_n)\) source code consists of encoder
 \(f_n:\mathcal X^n\to\{1,\ldots,M_n\}\) and decoder
 \(g_n\). Its error probability is
@@ -51,7 +53,7 @@ and its rate is \(n^{-1}\log M_n\).
 
 ### Achievability
 
-\begin{theorem}
+\begin{theorem}\label{theorem-achievability}
 For an iid finite-alphabet source,
 every rate \(R>H(X)\) is achievable with \(\epsilon_n\to0\).
 \end{theorem}
@@ -65,7 +67,7 @@ Choose
 
 ### Converse
 
-\begin{theorem}
+\begin{theorem}\label{theorem-converse}
 If \(R<H(X)\), every sequence of codes with
 \(\limsup n^{-1}\log M_n\le R\) has error probability bounded away from zero; in fact \(\epsilon_n\to1\) for the iid finite-alphabet source.
 \end{theorem}
@@ -83,7 +85,7 @@ Add the vanishing atypical probability.
 
 ### Entropy proof of the weak converse
 
-\begin{proposition}
+\begin{proposition}\label{proposition-entropy-proof-of-the-weak-converse}
 If \(\epsilon_n\to0\), then
 \[
 \liminf_{n\to\infty}\frac1n\log M_n\ge H(X).
@@ -102,7 +104,7 @@ Fano bounds the final term by
 
 ### Variable-length lossless coding
 
-\begin{theorem}
+\begin{theorem}\label{theorem-variable-length-lossless-coding}
 The minimum expected length \(L^*\) of a binary prefix code satisfies
 \[
 H(X)\le L^*<H(X)+1
@@ -117,7 +119,7 @@ Fixed-length coding permits a small error and compresses nearly all mass into a 
 
 ### Second-order source coding
 
-\begin{theorem}
+\begin{theorem}\label{theorem-second-order-source-coding}
 Let
 \(V=\operatorname{Var}\{-\log P(X)\}>0\). The minimum fixed-length code size with error at most \(\epsilon\in(0,1)\) obeys
 \[

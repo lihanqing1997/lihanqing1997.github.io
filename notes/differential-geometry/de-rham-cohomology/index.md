@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. de Rham 上同调"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/stokes-theorem/"
 note_next_url: "/notes/differential-geometry/lie-derivative-and-cartan-formula/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ retaining concrete representatives that can be integrated.
 
 ### The de Rham complex
 
-\begin{definition}
+\begin{definition}\label{definition-the-de-rham-complex}
 Since
 \(\mathrm{d}^2=0\), the sequence
 \[
@@ -34,7 +36,7 @@ The wedge product descends to cohomology because
 \(\mathrm{d}\) is a graded derivation, making
 \(H_{\mathrm{dR}}^\bullet(M)\) a graded-commutative algebra.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-the-de-rham-complex}
 If \(M\) is connected,
 \(H_{\mathrm{dR}}^0(M)\cong\mathbb R\).
 \end{proposition}
@@ -48,7 +50,7 @@ zero.
 
 ### Homotopy invariance
 
-\begin{theorem}
+\begin{theorem}\label{theorem-homotopy-invariance}
 Smoothly homotopic maps
 \(f_0,f_1:M\to N\) induce the same homomorphism on de Rham cohomology.
 Consequently homotopy-equivalent manifolds have isomorphic de Rham
@@ -69,7 +71,7 @@ cohomology classes agree.
 
 ### Computations
 
-\begin{example}[Example (circle).]
+\begin{example}[circle]\label{example-circle}
 Every one-form on
 \(S^1\) is closed. The map
 \[
@@ -80,7 +82,7 @@ consists of exact forms: lift \(\omega\) to a periodic form \(a(t)\,\mathrm{d}t\
 and integrate \(a\); zero period makes the primitive periodic.
 \end{example}
 
-\begin{theorem}[Theorem (Mayer-Vietoris).]
+\begin{theorem}[Mayer-Vietoris]\label{theorem-mayer-vietoris}
 If
 \(M=U\cup V\), there is a long exact sequence
 \[
@@ -102,7 +104,7 @@ H_{\mathrm{dR}}^k(S^n)\cong
 
 ### Integration and topology
 
-\begin{theorem}[Theorem (de Rham).]
+\begin{theorem}[de Rham]\label{theorem-de-rham}
 Integration over
 smooth singular cycles induces an isomorphism
 \[
@@ -112,7 +114,7 @@ H_{\mathrm{dR}}^k(M)\cong H^k_{\mathrm{sing}}(M;\mathbb R).
 
 Thus a differential invariant defined using charts and derivatives depends
 only on the underlying topology. For a compact oriented \(n\)-manifold,
-integration identifies \(H_{\mathrm{dR}}^n(M)\cong\mathbb R\), and Poincar?
+integration identifies \(H_{\mathrm{dR}}^n(M)\cong\mathbb R\), and Poincaré
 duality pairs \(H^k\) nondegenerately with \(H^{n-k}\) through
 \(([\alpha],[\beta])\mapsto\int_M\alpha\wedge\beta\).
 

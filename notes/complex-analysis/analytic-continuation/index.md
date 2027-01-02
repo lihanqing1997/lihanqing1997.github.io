@@ -6,42 +6,44 @@ breadcrumb_child_label_zh: "20. 解析延拓"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/riemann-mapping-theorem/"
 note_next_url: "/notes/complex-analysis/normal-families/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
 ### Continuation along overlaps
 
-\begin{definition}
+\begin{definition}\label{definition-continuation-along-overlaps}
 An analytic continuation extends a holomorphic function from one domain to a larger connected domain so that the extensions agree on overlaps. The identity theorem makes such continuations unique whenever the overlap is connected and nonempty.
 \end{definition}
 
 ### Continuation along chains
 
-\begin{proposition}
+\begin{proposition}\label{proposition-continuation-along-chains}
 A germ can be continued along a path by a chain of overlapping discs. At each step, the power series in the next disc is determined by agreement on the overlap.
 \end{proposition}
 
 ### Monodromy theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-monodromy-theorem}
 If analytic continuation of a germ along paths in a simply connected domain is always possible, then the continuation is single-valued. Homotopic paths give the same branch by uniqueness and deformation through overlapping chains.
 \end{theorem}
 
 ### Branch phenomena
 
-\begin{example}
+\begin{example}\label{example-branch-phenomena}
 The logarithm can be continued locally on \(\mathbb C\setminus\{0\}\), but continuation around a loop encircling zero changes the value by \(2\pi i\). A simply connected slit domain removes this ambiguity.
 \end{example}
 
 ### Natural boundaries
 
-\begin{remark}
+\begin{remark}\label{remark-natural-boundaries}
 Some power series cannot be continued past any point of their circle of convergence. Analytic continuation is powerful, but singularities may form a genuine barrier.
 \end{remark}
 
 ### Germs
 
-\begin{definition}
+\begin{definition}\label{definition-germs}
 A germ at \(a\) is an equivalence class of holomorphic functions agreeing on some neighborhood of \(a\). Analytic continuation is best understood as transporting germs along paths.
 \end{definition}
 
@@ -57,7 +59,7 @@ fixed.
 
 ### Monodromy
 
-\begin{theorem}[Theorem (monodromy).]
+\begin{theorem}[monodromy]\label{theorem-monodromy}
 Suppose a germ at
 \(z_0\in\Omega\) can be analytically continued along every path in a simply
 connected domain \(\Omega\), and continuation depends continuously on path
@@ -77,7 +79,7 @@ then patch by the identity theorem.
 
 ### Branches of logarithms and roots
 
-\begin{proposition}
+\begin{proposition}\label{proposition-branches-of-logarithms-and-roots}
 A nonvanishing holomorphic
 function \(f\) on a domain has a holomorphic logarithm if and only if
 \[

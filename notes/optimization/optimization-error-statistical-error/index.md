@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "30. 优化误差与统计误差"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/variational-inference-as-optimization/"
 note_next_url: "/notes/optimization/entropic-vi-mirror-descent/"
+note_kind: chapter
+note_chapter: 30
 ---
 {% capture lesson %}
 
@@ -29,7 +31,7 @@ with
 \le\inf_{f\in\mathcal F}\widehat R_n(f)+\varepsilon_{\mathrm{opt}}.
 \]
 
-\begin{theorem}[Basic excess-risk bound.]
+\begin{theorem}[Basic excess-risk bound]\label{theorem-basic-excess-risk-bound}
 \[
 R(\widehat f_n)-R(f^\circ)
 \le
@@ -62,7 +64,7 @@ optimization theorem controls \(\varepsilon_{\mathrm{opt}}\).
 
 ### Objective tolerance versus parameter tolerance
 
-\begin{proposition}[Curvature conversion.]
+\begin{proposition}[Curvature conversion]\label{proposition-curvature-conversion}
 Suppose the
 empirical criterion \(M_n\) is \(\mu\)-strongly convex with exact minimizer
 \(\widehat\theta_n\), and an algorithm returns \(\widetilde\theta_n\) with
@@ -86,7 +88,7 @@ connected to the estimating equation than machine precision is.
 
 ### Early stopping at the statistical scale
 
-\begin{example}
+\begin{example}\label{example-early-stopping-at-the-statistical-scale}
 Suppose an algorithm has
 deterministic optimization error
 \(M_n(\theta_k)-\inf M_n\le C\rho^k\), \(0<\rho<1\), while the statistical
@@ -104,7 +106,7 @@ error.
 
 ### Uniform stability of regularized ERM
 
-\begin{theorem}[Replace-one stability.]
+\begin{theorem}[Replace-one stability]\label{theorem-replace-one-stability}
 Let
 \[
 F_S(w)=\frac1n\sum_{i=1}^n\ell(w;Z_i)+\frac\lambda2\|w\|^2,

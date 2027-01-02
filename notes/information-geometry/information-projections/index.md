@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "26. 信息投影"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/dual-geodesics-pythagorean-theorem/"
 note_next_url: "/notes/information-geometry/exponential-families-dually-flat-manifolds/"
+note_kind: chapter
+note_chapter: 26
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ Information projections minimize a divergence over a model or constraint set. Th
 
 The names refer to the two KL directions and their relation with exponential and mixture geometry.
 
-\begin{definition}
+\begin{definition}\label{definition-i-and-m-projections}
 For a set \(\mathcal C\), an I-projection often means a minimizer of \(D(P\|Q)\) or \(D(Q\|P)\) depending on convention. To avoid ambiguity, this note always states the objective explicitly:
 \[
 \min_{Q\in\mathcal C}D(P\|Q),\qquad \min_{Q\in\mathcal C}D(Q\|P).
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-i-and-m-projections}
 The ambiguity of terminology is common. The geometry is unambiguous once the KL order and the affine structure of \(\mathcal C\) are specified.
 \end{remark}
 
@@ -30,7 +32,7 @@ The ambiguity of terminology is common. The geometry is unambiguous once the KL 
 
 Minimizing KL subject to moment constraints gives exponential tilting.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-moment-constraints-and-exponential-form}
 Minimizing \(D(Q\|P)\) subject to \(\mathbb E_Q T_j=c_j\) gives, when a solution exists,
 \[
 \frac{\mathrm{d}Q_\lambda}{\mathrm{d}P}
@@ -46,7 +48,7 @@ Use Lagrange multipliers for normalization and moment constraints. The first var
 
 Maximum likelihood can be read as a KL projection in expectation coordinates.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-projection-onto-exponential-families}
 For an exponential family, the likelihood equations set model expectation parameters equal to empirical sufficient-statistic averages.
 \end{proposition}
 
@@ -58,7 +60,7 @@ The log likelihood is \(\theta^i\bar T_i-\psi(\theta)\) up to constants. Differe
 
 Iterative proportional fitting alternates between dual affine constraint sets.
 
-\begin{remark}
+\begin{remark}\label{remark-alternating-projections}
 When constraint sets are mixture-flat or exponential-flat, alternating KL projections can be analyzed through repeated Pythagorean identities.
 \end{remark}
 
@@ -72,7 +74,7 @@ gives existence; strict convexity in the optimized argument gives uniqueness.
 On noncompact or infinite-dimensional sets, one instead needs coercivity,
 uniform integrability, or lower semicontinuity in an appropriate topology.
 
-\begin{theorem}[Theorem (linear-family I-projection).]
+\begin{theorem}[linear-family I-projection]\label{theorem-linear-family-i-projection}
 Let
 \[
 \mathcal C=\left\{Q:E_QT_j=c_j,\ 1\le j\le k\right\}
@@ -95,7 +97,7 @@ normalization and moment constraints. The first variation of
 \(\psi_P\), and strict convexity of KL in \(Q\) gives uniqueness.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-existence-and-uniqueness}
 For every \(Q\in\mathcal C\),
 \[
 D(Q\|P)=D(Q\|Q_\lambda)+D(Q_\lambda\|P).
@@ -123,7 +125,7 @@ finite MLE.
 
 ### Alternating projections
 
-\begin{theorem}[Theorem (finite-dimensional Bregman alternation).]
+\begin{theorem}[finite-dimensional Bregman alternation]\label{theorem-finite-dimensional-bregman-alternation}
 For closed affine sets with nonempty intersection,
 cyclic Bregman projections decrease the divergence to the intersection and,
 under standard Legendre and coercivity conditions, converge to its projection.

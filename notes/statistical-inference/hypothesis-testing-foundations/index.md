@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 假设检验基础"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/empirical-likelihood-estimating-equations/"
 note_next_url: "/notes/statistical-inference/likelihood-based-tests/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A test is a measurable decision rule between sets of probability laws. Its null 
 
 ### Tests, size, and power
 
-\begin{definition}
+\begin{definition}\label{definition-tests-size-and-power}
 Let \(\mathcal P_0\) and \(\mathcal P_1\) be disjoint sets of laws. A randomized test is an \(\mathcal A\)-measurable function
 \[
 \phi:\mathcal X\to[0,1].
@@ -28,7 +30,7 @@ and it has level \(\alpha\) if this supremum is at most \(\alpha\).
 
 For a simple null \(P_0\) and alternative \(P_1\), type I and type II error probabilities are \(P_0\phi\) and \(P_1(1-\phi)\). For composite hypotheses, a single type I number is replaced by the supremum over all null laws, while power remains a function over alternatives.
 
-\begin{definition}[Definition (consistency and unbiasedness).]
+\begin{definition}[consistency and unbiasedness]\label{definition-consistency-and-unbiasedness}
 A sequence \(\phi_n\) is pointwise consistent against \(\mathcal P_1\) if \(P^n\phi_n\to1\) for each fixed \(P\in\mathcal P_1\). A level-\(\alpha\) test is unbiased if
 \[
 \inf_{P\in\mathcal P_1}P\phi
@@ -42,7 +44,7 @@ Uniform consistency over \(\mathcal Q_n\subseteq\mathcal P_1\) requires
 
 ### Neyman-Pearson optimality
 
-\begin{theorem}[Neyman-Pearson lemma.]
+\begin{theorem}[Neyman-Pearson lemma]\label{theorem-neyman-pearson-lemma}
 Let \(P_0,P_1\) be dominated by \(\mu\), with densities \(p_0,p_1\). Choose \(c\ge0\) and \(\gamma\in[0,1]\) so that
 \[
 \phi^\star
@@ -64,7 +66,7 @@ P_1(\phi^\star-\phi)
 Hence \(\phi^\star\) has no smaller power. For the converse, if a most powerful test differs from the likelihood-ratio rule on a set where \(p_1-cp_0\ne0\), the first inequality is strict after exchanging rejection probability between lower- and higher-ratio regions while preserving size, contradicting optimality.
 \end{proof}
 
-\begin{example}[Example (normal mean).]
+\begin{example}[normal mean]\label{example-normal-mean}
 For one observation \(X\sim N(\mu,\sigma^2)\), testing \(\mu=\mu_0\) against \(\mu=\mu_1>\mu_0\) gives
 \[
 \log\frac{p_{\mu_1}(X)}{p_{\mu_0}(X)}
@@ -90,7 +92,7 @@ has exact level \(\alpha\). Without randomization, the attainable size is usuall
 
 ### Valid p-values
 
-\begin{definition}
+\begin{definition}\label{definition-valid-p-values}
 A measurable \(p:\mathcal X\to[0,1]\) is a valid \(p\)-value for \(\mathcal P_0\) if
 \[
 \sup_{P\in\mathcal P_0}P\{p(X)\le u\}\le u
@@ -99,7 +101,7 @@ A measurable \(p:\mathcal X\to[0,1]\) is a valid \(p\)-value for \(\mathcal P_0\
 It is exact under \(P\) if \(p(X)\sim U[0,1]\) under \(P\).
 \end{definition}
 
-\begin{proposition}[Equivalence of p-values and nested tests.]
+\begin{proposition}[Equivalence of p-values and nested tests]\label{proposition-equivalence-of-p-values-and-nested-tests}
 If \(p\) is valid, then
 \[
 \phi_\alpha=1_{\{p\le\alpha\}}
@@ -119,7 +121,7 @@ The forward direction is the defining inequality at \(u=\alpha\). For the conver
 \]
 \end{proof}
 
-\begin{proposition}[Tail-probability construction.]
+\begin{proposition}[Tail-probability construction]\label{proposition-tail-probability-construction}
 If large values of \(T\) are unfavorable to the null and \(F_P(t)=P(T\le t)\), then
 \[
 p(X)=\sup_{P\in\mathcal P_0}P\{T\ge T(X)\}

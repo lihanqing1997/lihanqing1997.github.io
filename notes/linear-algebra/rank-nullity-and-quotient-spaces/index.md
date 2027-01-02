@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 秩、零空间与商空间"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/linear-maps-and-matrices/"
 note_next_url: "/notes/linear-algebra/determinants-and-volume/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -13,13 +15,13 @@ Rank-nullity is the fundamental accounting identity for a linear map. Quotient s
 
 ### Rank and nullity
 
-\begin{definition}
+\begin{definition}\label{definition-rank-and-nullity}
 For a linear map \(T:V\to W\), the rank is \(\operatorname{rank}T=\dim\operatorname{im}T\), and the nullity is \(\operatorname{nullity}T=\dim\ker T\). For a matrix \(A\), these are the dimensions of its column space and null space.
 \end{definition}
 
 ### The rank-nullity theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-rank-nullity-theorem}
 If \(V\) is finite-dimensional and \(T:V\to W\) is linear, then
 \[
 \dim V=\dim\ker T+\dim\operatorname{im}T.
@@ -36,7 +38,7 @@ Choose a basis \((k_1,
 
 ### Quotient spaces
 
-\begin{definition}
+\begin{definition}\label{definition-quotient-spaces}
 If \(U\subset V\) is a subspace, the quotient space \(V/U\) is the set of cosets
 \[
 v+U=\{v+u:u\in U\},
@@ -44,7 +46,7 @@ v+U=\{v+u:u\in U\},
 with operations \((v+U)+(w+U)=(v+w)+U\) and \(a(v+U)=av+U\). The canonical projection is \(\pi:V\to V/U\), \(v\mapsto v+U\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-quotient-spaces}
 The quotient operations are well-defined, \(\pi\) is linear, \(\ker\pi=U\), and if \(V\) is finite-dimensional, then
 \[
 \dim(V/U)=\dim V-\dim U.
@@ -57,7 +59,7 @@ If \(v-v'\in U\) and \(w-w'\in U\), then \((v+w)-(v'+w')\in U\), so addition doe
 
 ### The first isomorphism theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-first-isomorphism-theorem}
 If \(T:V\to W\) is linear, then the map
 \[
 \overline T:V/\ker T\to\operatorname{im}T,
@@ -74,17 +76,17 @@ If \(v-v'\in\ker T\), then \(T(v)=T(v')\), so \(\overline T\) is well-defined. I
 
 ### Row reduction and four fundamental subspaces
 
-\begin{calculation}
+\begin{calculation}\label{calculation-row-reduction-and-four-fundamental-subspaces}
 For an \(m\times n\) matrix \(A\), row reduction finds pivot columns and free variables. Pivot columns give \(\operatorname{rank}A\), free variables give \(\dim\ker A=n-\operatorname{rank}A\), and the linear map \(x\mapsto Ax\) identifies \(F^n/\ker A\) with the column space of \(A\).
 \end{calculation}
 
-\begin{remark}
+\begin{remark}\label{remark-row-reduction-and-four-fundamental-subspaces}
 Quotients should be read as spaces where a chosen subspace has been declared invisible. Rank-nullity says: input dimension equals invisible dimension plus visible output dimension.
 \end{remark}
 
 ### A quotient example from a matrix
 
-\begin{example}
+\begin{example}\label{example-a-quotient-example-from-a-matrix}
 Let \(T:F^3\to F^2\) be
 \[
 T(x,y,z)=(x+y,\ y+z).
@@ -92,7 +94,7 @@ T(x,y,z)=(x+y,\ y+z).
 Solving \(x+y=0\) and \(y+z=0\) gives \(\ker T=\operatorname{span}\{(1,-1,1)\}\). The image has dimension \(2\), since \((1,0)\) and \((0,1)\) are obtained from \((1,0,0)\) and \((-1,1,0)\). Rank-nullity reads \(3=1+2\), and the quotient \(F^3/\ker T\) is two-dimensional.
 \end{example}
 
-\begin{calculation}
+\begin{calculation}\label{calculation-a-quotient-example-from-a-matrix}
 In the quotient, all vectors on the line \((x,y,z)+t(1,-1,1)\) represent the same class. The map
 \[
 \overline T:F^3/\ker T\to F^2,\qquad \overline T([v])=T(v),

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 深度学习理论接口"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/boosting/"
 note_next_url: "/notes/statistical-learning/distribution-shift-and-domain-adaptation/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ Deep learning theory is not a single theorem. It is a collection of interfaces b
 
 Depth can represent certain compositional functions more efficiently than shallow representations.
 
-\begin{definition}
+\begin{definition}\label{definition-approximation-by-depth}
 A depth-\(L\) neural network composes affine maps and nonlinear activations:
 \[
 f(x)=W_L\sigma(W_{L-1}\sigma(\cdots\sigma(W_1x+b_1)\cdots)+b_{L-1})+b_L.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-approximation-by-depth}
 For piecewise-linear activations such as ReLU, the realized function is piecewise affine on a polyhedral partition of input space.
 \end{proposition}
 
@@ -34,7 +36,7 @@ On any region where the sign pattern of all pre-activations is fixed, each ReLU 
 
 Parameter count alone is too crude; norm and margin information are more informative.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-norm-based-generalization}
 For a network class with controlled product of layer norms and Lipschitz activation, Rademacher complexity bounds scale with the norm product and the input radius, rather than only with the number of parameters.
 \end{proposition}
 
@@ -46,7 +48,7 @@ Apply the linear-class Rademacher bound to the first layer, then use contraction
 
 Nonconvexity does not by itself imply failure of gradient methods.
 
-\begin{remark}
+\begin{remark}\label{remark-optimization-landscape}
 Overparameterized networks can have many global minimizers and connected low-loss regions. Theory often studies simplified regimes such as neural tangent kernels, mean-field limits, matrix factorization analogues, or interpolation with stability.
 \end{remark}
 
@@ -54,17 +56,17 @@ Overparameterized networks can have many global minimizers and connected low-los
 
 Modern predictors can fit training data exactly while still having controlled test risk.
 
-\begin{definition}
+\begin{definition}\label{definition-interpolation-and-double-descent}
 Interpolation means \(P_n\ell_{\hat f}=0\) or nearly zero. Double descent describes test risk that decreases, peaks near an interpolation threshold, and then decreases again as overparameterization grows.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-interpolation-and-double-descent}
 The theoretical issue is to identify the implicit bias of the algorithm among interpolating solutions. Minimum-norm interpolation, margin maximization, and stability of gradient flow are three common mathematical descriptions.
 \end{remark}
 
 ### ReLU networks represent piecewise-linear splines
 
-\begin{proposition}
+\begin{proposition}\label{proposition-relu-networks-represent-piecewise-linear-splines}
 Every continuous piecewise-linear function \(f:\mathbb R\to\mathbb R\) with knots
 \(t_1<\cdots<t_m\) can be represented exactly as
 \[
@@ -80,7 +82,7 @@ This formula is a one-hidden-layer ReLU network. Approximation theorems in highe
 
 ### Positive homogeneity and rescaling symmetry
 
-\begin{proposition}
+\begin{proposition}\label{proposition-positive-homogeneity-and-rescaling-symmetry}
 Because
 \(\sigma(cu)=c\sigma(u)\) for ReLU and \(c\ge0\), the transformation
 \[
@@ -97,7 +99,7 @@ Multiplying the preactivation at layer \(\ell\) by \(c\) multiplies its ReLU out
 
 ### A spectral-complexity bound
 
-\begin{theorem}
+\begin{theorem}\label{theorem-a-spectral-complexity-bound}
 For depth-\(L\) ReLU networks on
 \(\|x\|_2\le R\), a representative margin bound has complexity
 \[
@@ -116,7 +118,7 @@ Cover each normalized layer in spectral/Frobenius geometry, propagate perturbati
 
 ### Gradient flow in homogeneous linear classification
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gradient-flow-in-homogeneous-linear-classification}
 For linearly separable data, gradient flow on logistic or exponential loss in an ordinary linear model satisfies
 \[
 \|\beta(t)\|_2\to\infty,\qquad
@@ -140,7 +142,7 @@ This theorem is exact for linear predictors. In multilayer homogeneous networks,
 
 ### Neural tangent linearization
 
-\begin{definition}
+\begin{definition}\label{definition-neural-tangent-linearization}
 For network
 \(f_\theta\), its empirical neural tangent kernel at initialization
 \(\theta_0\) is
@@ -156,7 +158,7 @@ f_\theta(x)\approx f_{\theta_0}(x)+
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-neural-tangent-linearization}
 Under squared loss, if the Jacobian remains fixed during gradient flow, the vector of training predictions \(f_t\) obeys
 \[
 \frac{\mathrm{d} f_t}{\mathrm{d}t}
@@ -184,7 +186,7 @@ the infinite-width limit can instead be formulated as gradient flow of a probabi
 
 ### Double descent in isotropic linear regression
 
-\begin{proposition}
+\begin{proposition}\label{proposition-double-descent-in-isotropic-linear-regression}
 In an isotropic Gaussian linear model with aspect ratio \(p/n\to\gamma\), the noise contribution to minimum-norm least-squares test risk has a singularity near \(\gamma=1\):
 \[
 \text{variance}\asymp

@@ -12,7 +12,8 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Compute an attention score \(s_{tj}\), its normalized weight \(a_{tj}\), and the head output \(o_t\). Predict how changing one score moves the output.</p>
+**Learning goal.** Compute an attention score \(s_{tj}\), its normalized weight \(a_{tj}\), and the head output \(o_t\). Predict how changing one score moves the output.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="attention" lab_label="Lab 2 · Attention" experiment="attention-mass" experiment_label="Move an attention weight" %}
@@ -26,7 +27,7 @@ Let \(a_{tj}\) be the *attention weight* that the querying position \(t\) assign
 
 Let \(X\in\mathbb R^{T\times d}\) contain one row per token. For learned matrices \(W_Q,W_K\in\mathbb R^{d\times d_k}\) and \(W_V\in\mathbb R^{d\times d_v}\), set \(Q=XW_Q,\ K=XW_K,\ V_m=XW_V\). Read their rows as columns. The *query* \(q_t\) at position \(t\) says what to look for. At candidate position \(j\), the *key* \(k_j\) supplies the features to match, and the *value* \(v_j\) supplies the features to transmit. <a href="#source-attn" aria-label="Source 1">[1]</a>
 
-\begin{definition}[[Definition 6.1 (Scaled dot-product attention at one position).](#scaled-attention){: .note-permalink}]
+\begin{definition}[Scaled dot-product attention at one position]\label{scaled-attention}
 Let \(I_t\) be the nonempty set of positions visible from \(t\). Compute the match score \(s_{tj}\), normalize it to an attention weight \(a_{tj}\), and form the weighted output \(o_t\):
 \[
 s_{tj}=\frac{q_t^\top k_j}{\sqrt{d_k}},\qquad
@@ -37,7 +38,6 @@ For each query, \(\sum_{j\in I_t}a_{tj}=1\): the weights form a probability dist
 
 If the coordinate products of a query and key were independent with mean zero and variance one, the unscaled sum would have variance \(d_k\). Division by \(\sqrt{d_k}\) gives unit variance in that reference calculation.
 \end{definition}
-{: #scaled-attention data-result-number="6.1"}
 
 ### One head on the two-token prefix {#decoder-prefix-mean}
 
@@ -53,7 +53,7 @@ With prefix \(BB\) both values equal \((0,1)\), so the last output becomes \((0,
 
 ### Three positions, every arithmetic step {#three-positions-every-arithmetic-step}
 
-\begin{example}[[Worked example 6.2 (Following a query through one head).](#three-position-head){: .note-permalink}]
+\begin{workedexample}[Following a query through one head]\label{three-position-head}
 Take \(I_3=\{1,2,3\}\), \(d_k=d_v=2\), and \(q_3=(\sqrt2,0)^\top\). Suppose the projected rows are
 \[
 K=\begin{pmatrix}\log 2&0\\\log 3&1\\0&-1\end{pmatrix},\qquad
@@ -66,8 +66,7 @@ o_3=\tfrac13\binom10+\tfrac12\binom02+\tfrac16\binom21
 =\binom{2/3}{7/6}.
 \]
 Position 2 receives weight \(a_{32}=1/2\). Its value is \(v_2=(0,2)^\top\), so its contribution is \(a_{32}v_2=(0,1)^\top\). Why does a position with half the weight contribute nothing to the first coordinate? **The attention weight \(a_{32}\) scales what the value vector \(v_2\) actually contains.**
-\end{example}
-{: #three-position-head data-result-number="6.2"}
+\end{workedexample}
 
 <form id="attention-calculator" aria-label="One-head calculation">
 <label for="attention-mass">Unnormalized weight of position 2, \(e^{s_{32}}\)</label>
@@ -138,19 +137,17 @@ Thus raising the score moves the output toward \(v_j\). At the worked values, th
 
 Let a scalar loss send a gradient \(g=\nabla_o\ell\) to the output \(o=\sum_j a_jv_j\) of one query. Treat \(q,k_j,v_j\) as separate inputs for this derivative and sum only over allowed keys. If an upstream weight contributes to several of these inputs, its gradient adds the corresponding paths.
 
-\begin{proposition}[[Proposition 6.3 (Gradient of one attention row).](#attention-backward){: .note-permalink}]
+\begin{proposition}[Gradient of one attention row]\label{attention-backward}
 For \(s_j=q^\top k_j/\sqrt{d_k}\) and \(a=\operatorname{softmax}(s)\), put \(b_j=a_j g^\top(v_j-o)\). Then
 \[
 \nabla_{v_j}\ell=a_j g,\qquad \nabla_{k_j}\ell=b_j q/\sqrt{d_k},\qquad
 \nabla_q\ell=\sum_j b_j k_j/\sqrt{d_k}.
 \]
 \end{proposition}
-{: #attention-backward data-result-number="6.3"}
 
-\begin{proof}
+\begin{proof}\label{proof-attention-backward}
 Holding the scores fixed, a change \(\mathrm dv_j\) contributes \(a_j\,\mathrm dv_j\) to \(o\). Holding the values fixed, the softmax derivative gives \(\partial o/\partial s_j=a_j(v_j-o)\), so the derivative of the loss with respect to \(s_j\) is \(b_j\). Finally \(\mathrm ds_j=(k_j^\top\mathrm dq+q^\top\mathrm dk_j)/\sqrt{d_k}\). Substitution in \(\mathrm d\ell=g^\top\mathrm do\) gives the three gradients.
 \end{proof}
-{: #proof-attention-backward data-proof-status="proof"}
 
 For scalar values \(0,2\), equal weights and loss \(\ell=(o-2)^2/2\), the current output is \(o=1\) and \(g=-1\). The two score derivatives are \(+1/2,-1/2\). A descent step on the scores raises the second relative to the first. If both values were identical, the score derivatives would vanish. The value gradients could still change what each key carries.
 
@@ -166,22 +163,15 @@ At \(s=\log 9\), one distractor leaves \(90\%\) of the mass on the useful key. N
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-double-position-two}
+Double the unnormalized weight of position 2 from 3 to 6. Compute the new output before moving the slider.
 
-<li id="exercise-double-position-two" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-double-position-two">Exercise 6.1.</a></strong> Double the unnormalized weight of position 2 from 3 to 6. Compute the new output before moving the slider.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 The other masses remain 2 and 1. Recompute their common denominator.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The masses are \((2,6,1)\) with sum 9. Multiply each value by its new weight before adding:
 
 \[
@@ -189,45 +179,29 @@ o'=\tfrac29(1,0)^\top+\tfrac69(0,2)^\top+\tfrac19(2,1)^\top=(4/9,13/9)^\top.
 \]
 
 A geometric check uses the old total mass 6. Adding three units at \(v_2\) gives \(o'=(6o+3v_2)/9=(2/3)o+(1/3)v_2\). The point must lie one third of the way from the old point toward \(v_2\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-constant-values}
+Suppose \(v_1=v_2=v_3=v\). Can this head transmit a different output by changing the query alone?
 
-</li>
-
-<li id="exercise-constant-values" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-constant-values">Exercise 6.2.</a></strong> Suppose \(v_1=v_2=v_3=v\). Can this head transmit a different output by changing the query alone?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Use the sum of the normalized weights.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Write the output as \(o=\sum_j a_jv\). Factor out the common vector and use \(\sum_j a_j=1\) to obtain \(o=v\). For two different queries with weights \(a\) and \(a'\), their output difference is \(\sum_j(a'_j-a_j)v=(1-1)v=0\). The derivative formula checks this locally: \(a_j(v_j-o)=0\) for every score. Distinct attention maps can therefore transmit exactly the same vector.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-key-perturbation}
+In example 6.2, increase the first coordinate of key 2 by \(\varepsilon\) and hold the query and all values fixed. Find \(\mathrm do_3/\mathrm d\varepsilon\) at zero. Would perturbing only the second key coordinate do the same?
 
-</li>
-
-<li id="exercise-key-perturbation" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-key-perturbation">Exercise 6.3.</a></strong> In example 6.2, increase the first coordinate of key 2 by \(\varepsilon\) and hold the query and all values fixed. Find \(\mathrm do_3/\mathrm d\varepsilon\) at zero. Would perturbing only the second key coordinate do the same?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 First find \(\mathrm ds_{32}/\mathrm d\varepsilon\). Then apply the chain rule to the head output \(o_3\) using \(\partial o_3/\partial s_{32}\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Here \(q_3=(\sqrt2,0)^\top\) and \(d_k=2\), so adding \((\varepsilon,0)^\top\) to \(k_2\) adds exactly \(\varepsilon\) to \(s_{32}\). At zero,
 
 \[
@@ -235,32 +209,21 @@ Here \(q_3=(\sqrt2,0)^\top\) and \(d_k=2\), so adding \((\varepsilon,0)^\top\) t
 \]
 
 A perturbation \((0,\varepsilon)^\top\) has zero dot product with this query. In that direction the score, all weights, and the output stay fixed for every \(\varepsilon\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-longer-prompt}
+A head must put at least \(90\%\) of its weight on a matching key. Each of 99 distractors has score zero. How large must the matching score be? What changes if every score, including the distractors’, is raised by 5?
 
-</li>
-
-<li id="exercise-longer-prompt" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-longer-prompt">Exercise 6.4.</a></strong> A head must put at least \(90\%\) of its weight on a matching key. Each of 99 distractors has score zero. How large must the matching score be? What changes if every score, including the distractors’, is raised by 5?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 A weight of 90% gives odds of 9 to 1 against all distractors combined.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The useful key needs \(e^s/99\ge9\), hence \(s\ge\log 891\simeq6.792\). Adding 5 to every score multiplies every mass by \(e^5\), which cancels on normalization. The required *gap* above the distractor score stays \(\log891\).
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">Which keys can compete at all depends on the task. A translator and a next-token decoder see different evidence. <a href="../causal-multi-head-attention/">Causal masking, multiple heads, and cross-attention →</a></p>
 

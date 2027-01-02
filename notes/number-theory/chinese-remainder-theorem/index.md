@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 中国剩余定理"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/congruences-and-modular-arithmetic/"
 note_next_url: "/notes/number-theory/quadratic-residues-and-reciprocity/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ product of coprime ideals into a product of simpler quotient rings.
 
 ### Two moduli
 
-\begin{theorem}
+\begin{theorem}\label{theorem-two-moduli}
 If \(\gcd(m,n)=1\), the map
 \[
 \Phi:\mathbb Z/mn\mathbb Z\to
@@ -38,7 +40,7 @@ so the kernel is zero.
 
 ### Several moduli and explicit idempotents
 
-\begin{corollary}
+\begin{corollary}\label{corollary-several-moduli-and-explicit-idempotents}
 For pairwise coprime
 \(n_1,\ldots,n_r\), every system
 \[
@@ -59,7 +61,7 @@ x\equiv\sum_{i=1}^ra_ie_i\pmod N.
 The elements \(e_i\) are orthogonal idempotents:
 \(e_i^2=e_i\), \(e_ie_j=0\), and \(\sum_ie_i=1\) modulo \(N\).
 
-\begin{example}
+\begin{example}\label{example-several-moduli-and-explicit-idempotents}
 Solve
 \[
 x\equiv2\pmod3,\quad x\equiv3\pmod5,\quad x\equiv2\pmod7.
@@ -73,7 +75,7 @@ Thus \(x\equiv2(70)+3(21)+2(15)=233\equiv23\pmod{105}\).
 
 ### Noncoprime moduli
 
-\begin{theorem}
+\begin{theorem}\label{theorem-noncoprime-moduli}
 The pair
 \[
 x\equiv a\pmod m,\qquad x\equiv b\pmod n

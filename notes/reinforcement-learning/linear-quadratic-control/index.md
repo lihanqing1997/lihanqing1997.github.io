@@ -8,15 +8,19 @@ note_prev_url: "/notes/reinforcement-learning/partially-observable-problems/"
 note_next_url: "/notes/reinforcement-learning/constrained-risk-sensitive-control/"
 note_template: unified-v1
 note_kind: topic
+note_chapter: T3
 ---
 {% capture lesson %}
+
+**Learning goal.** Derive the Riccati update for a quadratic value function and identify its feedback policy.
+{: .note-learning-goal}
 
 {::nomarkdown}
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
 {:/nomarkdown}
 
 {::nomarkdown}
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">Sources and further reading</a></nav>
 {:/nomarkdown}
 
 {::nomarkdown}
@@ -47,7 +51,7 @@ where \(0<\gamma<1\), \(Q\succ0\), \(R\succ0\), and all matrices are real with c
 
 ### T3.2  The Riccati map {#riccati}
 
-\begin{proposition}[[Proposition T3.1 (one Riccati step).](#proposition-one-riccati-step){: .note-permalink}]
+\begin{proposition}[one Riccati step]\label{proposition-one-riccati-step}
 If the continuation cost is \(x^\top Px\), \(P\succeq0\), then
 \[
 \begin{gathered}
@@ -59,13 +63,12 @@ K(P)=(R+\gamma B^\top PB)^{-1}\gamma B^\top PA,\\
 \]
 The unique minimizing control is \(u=-K(P)x\).
 \end{proposition}
-{: #proposition-one-riccati-step data-result-number="T3.1"}
 
 {::nomarkdown}
 <span class="rl-anchor" id="proof-1"></span>
 {:/nomarkdown}
 
-\begin{proof}
+\begin{proof}\label{proof-proposition-one-riccati-step}
 Set \(M=R+\gamma B^\top PB\succ0\), \(N=\gamma B^\top PA\). Expand the objective:
 \[
 x^\top(Q+\gamma A^\top PA)x+2u^\top Nx+u^\top Mu.
@@ -77,7 +80,6 @@ u^\top Mu+2u^\top Nx
 \]
 the nonnegative square is uniquely minimized at \(u=-M^{-1}Nx\). Substitution yields the formula, including both discount factors in the final \(\gamma^2\) term.
 \end{proof}
-{: #proof-proposition-one-riccati-step data-proof-status="proof"}
 
 {::nomarkdown}
 <span class="rl-anchor" id="existence-convergence-and-verification"></span>
@@ -87,16 +89,15 @@ the nonnegative square is uniquely minimized at \(u=-M^{-1}Nx\). Substitution yi
 
 Start with zero terminal cost and let the planning horizon grow. Adding a stage can only increase the optimal cost because all stage costs are nonnegative. Any one discount-stable controller supplies a finite upper bound for all those finite-horizon optima. The proof uses these lower and upper comparisons to obtain a limiting quadratic cost, then checks that the associated feedback actually attains it.
 
-\begin{theorem}[[Theorem T3.2 (infinite-horizon discounted LQR).](#theorem-infinite-horizon-discounted-lqr){: .note-permalink}]
+\begin{theorem}[infinite-horizon discounted LQR]\label{theorem-infinite-horizon-discounted-lqr}
 Under the assumptions above, \(P_0=0,\ P_{n+1}=\mathcal R(P_n)\) converges to a positive definite matrix \(P_*\) solving \(P_*=\mathcal R(P_*)\). The feedback \(K_*=K(P_*)\) is discount-stable and has optimal cost \(x^\top P_*x\) among all control sequences.
 \end{theorem}
-{: #theorem-infinite-horizon-discounted-lqr data-result-number="T3.2"}
 
 {::nomarkdown}
 <span class="rl-anchor" id="proof-2"></span>
 {:/nomarkdown}
 
-\begin{proof}
+\begin{proof}\label{proof-theorem-infinite-horizon-discounted-lqr}
 The square-completion result and backward induction show that \(x^\top P_nx\) is the optimal \(n\)-step cost with zero terminal cost. Nonnegative stage costs give \(P_n\preceq P_{n+1}\).
 Write \(F_0=A-BK_0\), \(C_0=Q+K_0^\top RK_0\). Discount stability implies
 \[
@@ -131,7 +132,6 @@ The terminal term is
 \(((\sqrt\gamma F_*)^nx_0)^\top P_*((\sqrt\gamma F_*)^nx_0)\to0\).
 Therefore the feedback cost equals \(x_0^\top P_*x_0\). Any other control sequence has \(n\)-step cost at least \(x_0^\top P_nx_0\); taking \(n\to\infty\), using monotonicity of its nonnegative partial costs and \(P_n\to P_*\), proves its total cost is no smaller. No unproved terminal-limit assumption is imposed on competing controls.
 \end{proof}
-{: #proof-theorem-infinite-horizon-discounted-lqr data-proof-status="proof"}
 
 {::nomarkdown}
 <span class="rl-anchor" id="policy-evaluation-and-the-policy-gradient"></span>
@@ -154,7 +154,7 @@ Let \(S_0=\mathbb E[x_0x_0^\top]\) be finite, and define the unnormalized discou
 
 To improve the controller, perturb \(K\) slightly and ask how \(J(K)\) responds. The derivative is \(\nabla_KJ=2E_K\Sigma_K\), where \(E_K=(R+\gamma B^\top P_KB)K-\gamma B^\top P_KA\) is zero when the gain already minimizes the one-step quadratic using its own continuation cost. The calculation also shows why a stationary, discount-stable gain is optimal when the initial second-moment matrix is positive definite.
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Discount-stable matrices form an open set. On it, the linear map
 \(\mathcal A_K(X)=X-\gamma F^\top XF\) is invertible by its norm-convergent series inverse, so \(P_K\) is differentiable in \(K\). Differentiate its finite Lyapunov equation, using \(\mathrm{d}F=-B\,\mathrm{d}K\):
 \[
@@ -183,7 +183,6 @@ For any competing control of finite cost, \(Q\succ0\) implies
 \(\sum_t\gamma^t\|x_t\|^2<\infty\), hence
 \(\gamma^n x_n^\top P_Kx_n\to0\). Summing the inequality and taking this limit proves that control's cost is at least \(x_0^\top P_Kx_0\). Infinite-cost controls cannot improve it. Thus a discount-stable stationary point is globally optimal under \(S_0\succ0\). This does not by itself prove that an arbitrary gradient step preserves stability.
 \end{proof}
-{: #proof-3 data-proof-status="proof"}
 
 With additive independent zero-mean noise \(\xi_t\) of covariance \(W\), the optimal feedback is unchanged for this fully observed quadratic problem. Substituting \(V(x)=x^\top P_*x+c\) gives
 \[
@@ -196,7 +195,7 @@ The constant solves \(c=\gamma c+\gamma\operatorname{tr}(P_*W)\), hence
 \(c=\gamma\operatorname{tr}(P_*W)/(1-\gamma)\).
 Partially observed linear-Gaussian control additionally uses a Kalman filter; its separation principle is an external control-theory result, not a consequence of square completion alone.
 
-\begin{example}[[Worked example T3.3 (a scalar discounted Riccati equation).](#example-a-scalar-discounted-riccati-equation){: .note-permalink}]
+\begin{workedexample}[a scalar discounted Riccati equation]\label{example-a-scalar-discounted-riccati-equation}
 Take \(A=B=Q=R=1\), \(\gamma=1/2\). The equation becomes
 \[
 P=1+\frac{P}{2}-\frac{P^2/4}{1+P/2}
@@ -209,111 +208,64 @@ K_*=\frac{P_*}{2+P_*}=\sqrt2-1,\qquad
 F_*=2-\sqrt2,\qquad \sqrt\gamma|F_*|<1.
 \]
 The first finite-horizon matrices are \(P_0=0,P_1=1,P_2=4/3,P_3=7/5\), increasing to \(\sqrt2\).
-\end{example}
-{: #example-a-scalar-discounted-riccati-equation data-result-number="T3.3"}
+\end{workedexample}
 
 For the scalar specialization \(x'=x+u\) with stage cost \(x^2+u^2\) and terminal cost \(p(x')^2\), minimizing \(x^2+u^2+\gamma p(x+u)^2\) gives \(u^*=-\gamma p x/(1+\gamma p)\).
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-T3-1}
+<span class="rl-anchor" id="exercise-39-1"></span><span class="rl-anchor" id="exercise-24-1"></span> Give a scalar system that is discount-stable but not stable without discounting.
 
-<li id="exercise-T3-1" markdown="1">
-
-<span class="rl-anchor" id="exercise-39-1"></span>
-
-<span class="rl-anchor" id="exercise-24-1"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T3-1">Exercise T3.1.</a></strong> Give a scalar system that is discount-stable but not stable without discounting.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Choose a scalar closed-loop factor larger than one whose discounted square is smaller than one.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Let \(F=1.1\), \(\gamma=1/2\). Then \(|F|>1\), but \(\sqrt\gamma|F|\approx0.778<1\); the discounted quadratic series converges although the unscaled state grows.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-T3-2}
+<span class="rl-anchor" id="exercise-39-2"></span><span class="rl-anchor" id="exercise-24-2"></span> In the worked example, with scalar noise variance \(W=1\), compute the additional optimal cost.
 
-</li>
-
-<li id="exercise-T3-2" markdown="1">
-
-<span class="rl-anchor" id="exercise-39-2"></span>
-
-<span class="rl-anchor" id="exercise-24-2"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T3-2">Exercise T3.2.</a></strong> In the worked example, with scalar noise variance \(W=1\), compute the additional optimal cost.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Insert the noise covariance and Riccati solution into the constant term of the value.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The constant is \(\gamma P_*W/(1-\gamma)=\sqrt2\). Thus \(V(x)=\sqrt2 x^2+\sqrt2\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-T3-3}
+<span class="rl-anchor" id="exercise-39-3"></span> Take \(\gamma=1/2\), \(p=2\) and \(x=4\). Compute the optimum and cost.
 
-</li>
-
-<li id="exercise-T3-3" markdown="1">
-
-<span class="rl-anchor" id="exercise-39-3"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T3-3">Exercise T3.3.</a></strong> Take \(\gamma=1/2\), \(p=2\) and \(x=4\). Compute the optimum and cost.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Substitute into the scalar gain.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The gain is \(1/2\) so \(u=-2\). The cost is \(16+4+(1/2)2(4-2)^2=24\). Taking no action would cost \(32\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-T3-4}
+<span class="rl-anchor" id="exercise-39-4"></span> For scalar closed-loop multiplier \(1.1\) and \(\gamma=0.8\), can the discounted quadratic cost be finite as the state grows?
 
-</li>
-
-<li id="exercise-T3-4" markdown="1">
-
-<span class="rl-anchor" id="exercise-39-4"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T3-4">Exercise T3.4.</a></strong> For scalar closed-loop multiplier \(1.1\) and \(\gamma=0.8\), can the discounted quadratic cost be finite as the state grows?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Check the geometric ratio for squared states.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The ratio is \(0.8(1.1)^2=0.968<1\). The discounted sum converges although the magnitude grows as \(1.1^t\). Discounted stability is weaker than convergence of the physical state to zero.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3><ul>
 <li><a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade and Sun, Reinforcement Learning: Theory and Algorithms (June 27, 2026), Ch. 14</a></li>
 <li><a href="https://proceedings.mlr.press/v80/fazel18a.html">Fazel–Ge–Kakade–Mesbahi, global convergence of LQR policy-gradient methods</a></li>
 </ul></section>

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "36. 勒贝格微分定理"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/distribution-functions-and-lebesgue-stieltjes-measures/"
 note_next_url: "/notes/real-analysis/differentiation-of-measures-and-density-theorems/"
+note_kind: chapter
+note_chapter: 36
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ The Lebesgue differentiation theorem says that an integrable function is recover
 
 Differentiation asks whether local averages converge back to the pointwise value.
 
-\begin{definition}
+\begin{definition}\label{definition-averages-over-balls}
 For \(f\in L^1_{\mathrm{loc}}(\mathbb R^d)\), define the ball average
 \[
 A_rf(x)=\frac{1}{m(B(x,r))}\int_{B(x,r)}f(y)\,\mathrm{d}y.
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-averages-over-balls}
 For \(f\in L^1_{\mathrm{loc}}(\mathbb R^d)\), \(A_rf(x)\to f(x)\) for Lebesgue-almost every \(x\) as \(r\downarrow0\).
 \end{theorem}
 
@@ -53,11 +55,11 @@ Continuous compactly supported functions are dense in \(L^1\), so the right side
 
 The maximal function controls the worst local average.
 
-\begin{definition}
+\begin{definition}\label{definition-hardy-littlewood-maximal-function}
 The centered maximal function is \(Mf(x)=\sup_{r>0}m(B(x,r))^{-1}\int_{B(x,r)}|f(y)|\,\mathrm{d}y\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-hardy-littlewood-maximal-function}
 There is a constant \(C_d\) such that for \(f\in L^1(\mathbb R^d)\),
 \[
 m(\{Mf>\lambda\})\le \frac{C_d}{\lambda}\|f\|_1.
@@ -79,7 +81,7 @@ m(E_R)
 Let \(R\to\infty\). Thus one may take \(C_d=5^d\); sharper constants are possible but irrelevant for differentiation.
 \end{proof}
 
-\begin{lemma}[Lemma (\(5r\)-covering).]
+\begin{lemma}[\(5r\)-covering]\label{lemma-5r-covering}
 From any family of balls in \(\mathbb R^d\) with uniformly bounded radii, one can select a finite or countable pairwise disjoint subfamily \(\{B_i\}\) such that every original ball is contained in some \(5B_i\).
 \end{lemma}
 
@@ -91,14 +93,14 @@ Select a ball whose radius is at least half the supremum of all current radii, d
 
 Almost every point is a point of local \(L^1\) continuity.
 
-\begin{definition}
+\begin{definition}\label{definition-lebesgue-points}
 A point \(x\) is a Lebesgue point of \(f\) if
 \[
 \frac{1}{m(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|\,\mathrm{d}y\to0.
 \]
 \end{definition}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-lebesgue-points}
 Almost every point is a Lebesgue point of every \(f\in L^1_{\mathrm{loc}}(\mathbb R^d)\).
 \end{corollary}
 
@@ -123,7 +125,7 @@ The last term vanishes, and the first two exceed a fixed threshold only on a set
 
 Sets have density one at almost all of their points.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-density-theorem}
 If \(E\subset\mathbb R^d\) is measurable, then for almost every \(x\in E\),
 \[
 \frac{m(E\cap B(x,r))}{m(B(x,r))}\to1.
@@ -138,7 +140,7 @@ Apply the Lebesgue differentiation theorem to \(f=\mathbf 1_E\). At almost every
 
 Differentiation turns measure derivatives into local mass ratios.
 
-\begin{remark}
+\begin{remark}\label{remark-recovering-radon-nikodym-densities}
 If \(\nu=f\,m\), then \(\nu(B(x,r))/m(B(x,r))\to f(x)\) at almost every \(x\). This is why Radon-Nikodym derivatives deserve to be called densities.
 \end{remark}
 

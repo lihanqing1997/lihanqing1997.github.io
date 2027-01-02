@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. 变化函数类"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/concentration-inequalities/"
 note_next_url: "/notes/empirical-processes/multiplier-empirical-processes/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A fixed Donsker class is sufficient for many asymptotic arguments, but modern es
 
 ### Triangular empirical processes
 
-\begin{definition}
+\begin{definition}\label{definition-triangular-empirical-processes}
 In row \(n\), let
 \(X_{n1},\ldots,X_{nn}\) be independent with common law \(P_n\), and let \(\mathcal F_n\) be a class of measurable functions. The row empirical process is
 \[
@@ -37,7 +39,7 @@ P_n\to P&\text{local alternatives or drifting data-generating laws}.
 
 ### A finite-dimensional triangular-array limit
 
-\begin{theorem}
+\begin{theorem}\label{theorem-a-finite-dimensional-triangular-array-limit}
 Let \(f_{n1},\ldots,f_{nk}\in L_2(P_n)\). Suppose
 \[
 P_n\{(f_{nj}-P_nf_{nj})(f_{n\ell}-P_nf_{n\ell})\}
@@ -70,7 +72,7 @@ Uniform convergence needs, in addition, a common index space or an embedding tha
 
 ### Shrinking classes inside a Donsker class
 
-\begin{theorem}
+\begin{theorem}\label{theorem-shrinking-classes-inside-a-donsker-class}
 Let \(\mathcal F\) be \(P\)-Donsker and let
 \(\mathcal F_n\subset\mathcal F\). If
 \[
@@ -99,7 +101,7 @@ Donsker convergence implies asymptotic \(\rho_P\)-equicontinuity. The first disp
 The second term is \(o_p(1)\); the first has variance \(\rho_P(f_n,0)^2\to0\), hence tends to zero by Chebyshev's inequality. \(\square\)
 \end{proof}
 
-\begin{example}[Example (local parametric increments).]
+\begin{example}[local parametric increments]\label{example-local-parametric-increments}
 Suppose
 \[
 |f_\theta-f_{\theta_0}|
@@ -117,7 +119,7 @@ If differentiability is stronger, one can rescale the class by \(r_n^{-1}\) and 
 
 ### Growing classes and sieve dimension
 
-\begin{proposition}
+\begin{proposition}\label{proposition-growing-classes-and-sieve-dimension}
 Suppose \(\mathcal F_n\) has envelope \(F_n\), \(P F_n^2<\infty\), and
 \[
 \sup_QN\!\left(
@@ -147,7 +149,7 @@ O_p\!\left(
 For a bounded \(k_n\)-dimensional linear sieve, \(v_n\asymp k_n\). Uniform consistency therefore requires roughly
 \(k_n/n\to0\), with logarithmic corrections depending on the parameter geometry. Asymptotic linearity usually requires a stronger condition because products of estimation errors and empirical fluctuations must also vanish.
 
-\begin{example}[Example (series regression).]
+\begin{example}[series regression]\label{example-series-regression}
 Let
 \(f_\theta(x)=\theta^\top b_{k_n}(x)\), \(\|\theta\|_2\leq B\), and
 \(\sup_x\|b_{k_n}(x)\|_2\leq\zeta_{k_n}\). Then
@@ -161,7 +163,7 @@ The stochastic term grows like
 
 ### Lindeberg control for changing envelopes
 
-\begin{lemma}
+\begin{lemma}\label{lemma-lindeberg-control-for-changing-envelopes}
 Let \(F_n\) envelope \(\mathcal F_n\). A necessary safeguard for Gaussian scaling is
 \[
 P_nF_n^2\,1\{F_n>\eta\sqrt n\}\longrightarrow0
@@ -182,7 +184,7 @@ Taking \(P_n\)-expectations gives an \(O(n^{-\delta/2})\) bound. \(\square\)
 
 ### Drifting laws and local alternatives
 
-\begin{proposition}
+\begin{proposition}\label{proposition-drifting-laws-and-local-alternatives}
 Suppose \(P_n\) is contiguous to \(P\) and admits the local expansion
 \[
 \frac{\mathrm{d}P_n}{\mathrm{d}P}

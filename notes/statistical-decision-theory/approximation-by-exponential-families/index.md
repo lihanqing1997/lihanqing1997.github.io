@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "25. 由指数族近似"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/sequential-experiments/"
 note_next_url: "/notes/statistical-decision-theory/independent-nonidentically-distributed-observations/"
+note_kind: chapter
+note_chapter: 25
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A Gaussian shift is an exponential experiment with a quadratic cumulant, but fin
 
 ### Exact exponential experiments
 
-\begin{definition}
+\begin{definition}\label{definition-exact-exponential-experiments}
 An exponential experiment dominated by \(P_0\) has likelihood ratios
 \[
 \frac{\mathrm{d}P_\theta}{\mathrm{d}P_0}(x)
@@ -28,7 +30,7 @@ A(\theta)
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-exact-exponential-experiments}
 The statistic \(T\) is sufficient, and the experiment is Blackwell equivalent to the family of distributions of \(T\).
 \end{proposition}
 
@@ -38,7 +40,7 @@ The likelihood factorizes into a function of \(T(x)\) times the base density. Ap
 
 ### Approximate likelihood factorization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-approximate-likelihood-factorization}
 Suppose an experiment
 \(\mathcal E=\{P_\theta\}\) and a statistic \(T\) admit approximating laws
 \(\widetilde P_\theta\) such that:
@@ -63,7 +65,7 @@ One can replace total-variation control by Hellinger or KL bounds and then conve
 
 ### Finite-rank likelihood approximation
 
-\begin{definition}
+\begin{definition}\label{definition-finite-rank-likelihood-approximation}
 A rank-\(k\) approximation has
 \[
 \log\frac{\mathrm{d}P_\theta}{\mathrm{d}P_0}
@@ -85,7 +87,7 @@ in a finite-dimensional subspace of \(L_2(P_0)\). If the approximation error is 
 
 ### Gaussian shifts as exponential families
 
-\begin{example}
+\begin{example}\label{example-gaussian-shifts-as-exponential-families}
 In the Gaussian shift with canonical observation
 \(\Delta\sim N(Ih,I)\),
 \[

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "28. 经验测度与 VC 类"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/lower-bounds/"
 note_next_url: "/notes/statistical-decision-theory/iid-experiments-and-dqm/"
+note_kind: chapter
+note_chapter: 28
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Empirical measures provide a constructive route from testing geometry to estimat
 
 ### Set-indexed probability distances
 
-\begin{definition}
+\begin{definition}\label{definition-set-indexed-probability-distances}
 For a class
 \(\mathcal C\) of measurable sets, define
 \[
@@ -32,7 +34,7 @@ If \(\mathcal C\) is the class of all measurable sets,
 
 ### VC uniform deviation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-vc-uniform-deviation}
 Let \(\mathcal C\) have VC dimension \(V<\infty\) and satisfy a standard measurability condition. Universal constants \(c,C>0\) exist such that
 \[
 P\left\{
@@ -56,7 +58,7 @@ Symmetrization bounds the expected supremum by a Rademacher process. Conditional
 
 ### Minimum-distance estimators
 
-\begin{definition}
+\begin{definition}\label{definition-minimum-distance-estimators}
 For a model
 \(\{P_\theta:\theta\in\Theta\}\), a minimum-distance estimator satisfies
 \[
@@ -67,7 +69,7 @@ d_{\mathcal C}(P_n,P_\theta)+\eta_n.
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (oracle inequality).]
+\begin{theorem}[oracle inequality]\label{theorem-oracle-inequality}
 Let
 \[
 \theta^\circ\in\arg\min_\theta
@@ -103,7 +105,7 @@ Under correct specification the approximation term vanishes. If the model is ide
 
 ### Yatracos classes
 
-\begin{definition}
+\begin{definition}\label{definition-yatracos-classes}
 For a dominated density model
 \(\{p_\theta\}\), the Yatracos class is
 \[
@@ -114,7 +116,7 @@ For a dominated density model
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-yatracos-classes}
 For model laws
 \(P_\theta,P_\eta\),
 \[
@@ -133,7 +135,7 @@ If the Yatracos class has finite VC dimension, the minimum-distance estimator ac
 
 ### Testing from set classes
 
-\begin{proposition}
+\begin{proposition}\label{proposition-testing-from-set-classes}
 Given two model laws \(P,Q\), a set
 \(A\) with \(P(A)-Q(A)\) near \(d_{\mathcal C}(P,Q)\) yields a test based on \(P_n(A)\). Hoeffding concentration gives exponentially small errors when
 \[

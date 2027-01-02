@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 子流形几何"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/curvature-tensors/"
 note_next_url: "/notes/differential-geometry/lie-groups-and-lie-algebras/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -28,7 +30,7 @@ For tangent fields \(X,Y\), decompose the ambient derivative:
 where \(\nabla_XY\) is tangential and
 \(\mathrm{II}(X,Y)\in NM\) is the second fundamental form.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-tangential-and-normal-decomposition}
 The tangential component
 is the Levi-Civita connection of the induced metric, and
 \(\mathrm{II}\) is a symmetric \(NM\)-valued bilinear form.
@@ -62,7 +64,7 @@ H=\frac1m\operatorname{tr}_g\mathrm{II}.
 \]
 The immersion is minimal exactly when \(H=0\).
 
-\begin{example}[Example (round sphere).]
+\begin{example}[round sphere]\label{example-round-sphere}
 For
 \(S^m(r)\subset\mathbb R^{m+1}\) with outward normal \(\nu=x/r\),
 \[
@@ -75,7 +77,7 @@ signs but not the intrinsic curvature.
 
 ### Gauss and Codazzi equations
 
-\begin{theorem}[Theorem (Gauss equation).]
+\begin{theorem}[Gauss equation]\label{theorem-gauss-equation}
 \[
 \begin{aligned}
 g(R(X,Y)Z,W)
@@ -114,7 +116,7 @@ forms.
 
 ### First variation of volume
 
-\begin{theorem}
+\begin{theorem}\label{theorem-first-variation-of-volume}
 For a compactly supported
 normal variation with field \(V\),
 \[

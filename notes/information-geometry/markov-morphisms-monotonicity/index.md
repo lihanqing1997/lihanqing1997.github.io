@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. 马尔可夫态射与单调性"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/reparametrization-invariance/"
 note_next_url: "/notes/information-geometry/cencov-theorem/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Markov morphisms formalize stochastic transformations of observations. Monotonic
 
 A Markov kernel maps probability laws on one space to probability laws on another.
 
-\begin{definition}
+\begin{definition}\label{definition-markov-kernels-as-maps}
 Given a Markov kernel \(K(\mathrm{d}y\mid x)\), the pushforward of \(P\) is
 \[
 (KP)(B)=\int K(B\mid x)P(\mathrm{d}x).
@@ -23,7 +25,7 @@ Given a Markov kernel \(K(\mathrm{d}y\mid x)\), the pushforward of \(P\) is
 This includes deterministic statistics as the special case \(K(B\mid x)=\mathbf 1\{T(x)\in B\}\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-markov-kernels-as-maps}
 Markov morphisms are the categorical maps of statistical experiments: they represent randomization, coarse-graining, and observation channels.
 \end{remark}
 
@@ -31,7 +33,7 @@ Markov morphisms are the categorical maps of statistical experiments: they repre
 
 KL divergence decreases under Markov kernels.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-data-processing-for-kl}
 For probability laws \(P,Q\) and a Markov kernel \(K\),
 \[
 D_{\mathrm{KL}}(KP\|KQ)\le D_{\mathrm{KL}}(P\|Q).
@@ -46,7 +48,7 @@ In the dominated finite case, write the likelihood ratio after applying \(K\) as
 
 A metric is information monotone if stochastic maps cannot increase squared lengths of tangent vectors.
 
-\begin{definition}
+\begin{definition}\label{definition-monotone-metrics}
 A Riemannian metric \(g\) on probability models is monotone if for every Markov kernel \(K\),
 \[
 g_{KP}(Ku,Ku)\le g_P(u,u)
@@ -54,7 +56,7 @@ g_{KP}(Ku,Ku)\le g_P(u,u)
 for tangent vectors \(u\) that can be pushed forward by \(K\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-monotone-metrics}
 The Fisher metric is monotone under Markov kernels.
 \end{proposition}
 
@@ -70,7 +72,7 @@ by Jensen or conditional-variance decomposition.
 
 Equality in monotonicity is tied to preservation of the relevant likelihood ratios.
 
-\begin{remark}
+\begin{remark}\label{remark-sufficiency-and-equality}
 For sufficient statistics, no information is lost and Fisher lengths along the model are preserved. This is the geometric form of the factorization principle.
 \end{remark}
 
@@ -87,7 +89,7 @@ the induced score is
 =E_\theta\{\dot\ell_\theta^X(X)\mid Y\}.
 \]
 
-\begin{theorem}[Theorem (infinitesimal data processing).]
+\begin{theorem}[infinitesimal data processing]\label{theorem-infinitesimal-data-processing}
 For every tangent direction \(v\),
 \[
 g_{PK}(K_*v,K_*v)\le g_P(v,v).
@@ -109,7 +111,7 @@ through \(Y\).
 
 ### Equality and sufficiency
 
-\begin{proposition}
+\begin{proposition}\label{proposition-equality-and-sufficiency}
 Equality in Fisher
 contraction for a direction \(v\) holds if and only if
 \(\ell_v(X)\) is measurable with respect to \(Y\). Equality for every
@@ -138,7 +140,7 @@ therefore preserves all information. A monotone metric contracts under every
 stochastic map and is preserved by congruent embeddings. These operations form
 the algebraic core of the Cencov characterization.
 
-\begin{example}[Example (binning).]
+\begin{example}[binning]\label{example-binning}
 For a multinomial
 model with cell score \(s_i\), merging cells in a block \(B\) replaces the
 score by

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "29. 假设检验中的信息"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/entropy-fisher-information/"
 note_next_url: "/notes/information-theory/information-estimation-statistical-experiments/"
+note_kind: chapter
+note_chapter: 29
 ---
 {% capture lesson %}
 
@@ -13,13 +15,13 @@ Hypothesis testing gives relative entropy another operational identity: it is th
 
 ### Binary testing errors
 
-\begin{definition}
+\begin{definition}\label{definition-binary-testing-errors}
 For testing \(P\) against \(Q\), a test \(\phi\in[0,1]\) has type-I error \(\alpha=P\phi\) and type-II error \(\beta=Q(1-\phi)\), depending on the convention for rejection. Only the pair of achievable errors matters.
 \end{definition}
 
 ### Chernoff-Stein lemma
 
-\begin{theorem}
+\begin{theorem}\label{theorem-chernoff-stein-lemma}
 For iid testing between \(P^n\) and \(Q^n\), if the type-I error is bounded above by a fixed \(\varepsilon\in(0,1)\), then the optimal type-II error exponent is
 \[
 \lim_{n\to\infty}-\frac1n\log\beta_n^\star=D(P\|Q),
@@ -29,7 +31,7 @@ with the convention determined by which hypothesis is protected.
 
 ### Chernoff information
 
-\begin{theorem}
+\begin{theorem}\label{theorem-chernoff-information}
 When the two error probabilities are balanced, the optimal Bayesian error exponent is the Chernoff information
 \[
 C(P,Q)=-\inf_{0\le s\le1}\log\sum_x P(x)^sQ(x)^{1-s}.
@@ -46,7 +48,7 @@ Neyman-Pearson tests threshold the likelihood ratio. Under iid sampling, normali
 
 ### Binary testing and likelihood ratios
 
-\begin{definition}
+\begin{definition}\label{definition-binary-testing-and-likelihood-ratios}
 A randomized test
 \(\varphi:\mathcal X\to[0,1]\) rejects \(P\) in favor of \(Q\). Type-I and type-II errors are
 \[
@@ -56,7 +58,7 @@ A randomized test
 under this rejection convention.
 \end{definition}
 
-\begin{theorem}[Neyman-Pearson lemma.]
+\begin{theorem}[Neyman-Pearson lemma]\label{theorem-neyman-pearson-lemma}
 Among tests with
 \(\alpha\le\alpha_0\), a threshold test of the likelihood ratio
 \(\mathrm{d}Q/\mathrm{d}P\), randomized at the threshold if needed, minimizes \(\beta\).
@@ -75,7 +77,7 @@ c(P\varphi-P\varphi^*)\le0\), so \(\varphi^*\) maximizes power and minimizes typ
 
 ### Hypothesis-testing divergence
 
-\begin{definition}
+\begin{definition}\label{definition-hypothesis-testing-divergence}
 \[
 \beta_{1-\epsilon}(P,Q)=
 \inf_{\varphi:P\varphi\ge1-\epsilon}Q\varphi,
@@ -90,7 +92,7 @@ This one-shot divergence directly controls finite-blocklength coding, privacy, a
 
 ### Chernoff-Stein lemma
 
-\begin{theorem}
+\begin{theorem}\label{theorem-chernoff-stein-lemma-2}
 For iid testing
 \(P^n\) against \(Q^n\), for every fixed \(0<\epsilon<1\),
 \[
@@ -116,7 +118,7 @@ Conversely, intersect any acceptance set of \(P\)-probability at least
 
 ### Chernoff information
 
-\begin{theorem}
+\begin{theorem}\label{theorem-chernoff-information-2}
 Under equal priors, the optimal Bayesian probability of error in testing \(P^n\) versus \(Q^n\) has exponent
 \[
 C(P,Q)=
@@ -137,7 +139,7 @@ If type-I error must decay exponentially at rate at least \(r\), the optimal typ
 
 ### Total variation and minimum error
 
-\begin{theorem}
+\begin{theorem}\label{theorem-total-variation-and-minimum-error}
 With equal priors,
 \[
 P_e^*=
@@ -156,7 +158,7 @@ Subtract from one.
 
 ### Bretagnolle-Huber bound
 
-\begin{proposition}
+\begin{proposition}\label{proposition-bretagnolle-huber-bound}
 \[
 1-\|P-Q\|_{\mathrm{TV}}
 \ge\frac12e^{-D(P\|Q)}.

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "28. 谱方法"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/finite-element-methods/"
 note_next_url: "/notes/numerical-analysis/inverse-problems-regularization/"
+note_kind: chapter
+note_chapter: 28
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Spectral methods use global basis functions such as Fourier or Chebyshev modes. 
 
 ### Spectral approximation
 
-\begin{definition}
+\begin{definition}\label{definition-spectral-approximation}
 A spectral method approximates a function by a truncated expansion in global basis functions, typically Fourier modes for periodic domains or Chebyshev polynomials on intervals.
 \end{definition}
 
 ### Spectral convergence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-spectral-convergence}
 For analytic functions, coefficients in suitable spectral expansions decay exponentially. Truncation error can therefore decay faster than any algebraic power of the resolution parameter.
 \end{theorem}
 
 ### Pseudospectral collocation
 
-\begin{definition}
+\begin{definition}\label{definition-pseudospectral-collocation}
 A pseudospectral method represents the solution globally but enforces equations at collocation nodes. Fast transforms make many Fourier and Chebyshev implementations efficient.
 \end{definition}
 
 ### Aliasing
 
-\begin{proposition}
+\begin{proposition}\label{proposition-aliasing}
 Nonlinear products generate frequencies beyond the truncated basis. Without dealiasing, these unresolved modes fold back into lower modes and contaminate the computation.
 \end{proposition}
 
 ### Smoothness boundary
 
-\begin{remark}
+\begin{remark}\label{remark-smoothness-boundary}
 Spectral methods are excellent for smooth solutions on simple domains. Discontinuities, shocks, complex geometry, and local singularities often favor finite volume, finite difference, or finite element methods.
 \end{remark}
 
@@ -58,7 +60,7 @@ The FFT computes transforms in \(O(N\log N)\).
 
 ### Convergence from regularity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-convergence-from-regularity}
 If periodic
 \(u\in H^s\), then its Fourier projection satisfies
 \[

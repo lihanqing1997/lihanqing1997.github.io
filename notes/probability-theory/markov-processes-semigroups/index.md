@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "32. 马尔可夫过程与半群"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/markov-chains-transition-kernels/"
 note_next_url: "/notes/probability-theory/recurrence-transience-invariant-measures/"
+note_kind: chapter
+note_chapter: 32
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A time-homogeneous Markov process converts elapsed time into a semigroup of posi
 
 ### Transition functions and semigroups
 
-\begin{definition}
+\begin{definition}\label{definition-transition-functions-and-semigroups}
 A transition function is a family of kernels \(p_t(x,\mathrm{d} y)\), \(t\ge0\), satisfying
 \[
 p_0(x,\cdot)=\delta_x,\qquad
@@ -25,7 +27,7 @@ P_tf(x)=\int f(y)p_t(x,\mathrm{d} y)=\mathbb E_xf(X_t).
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (semigroup property).]
+\begin{theorem}[semigroup property]\label{theorem-semigroup-property}
 For a time-homogeneous Markov process,
 \[
 P_0=I,\qquad P_{t+s}=P_tP_s.
@@ -49,7 +51,7 @@ P_{t+s}f(x)
 The remaining properties follow because \(P_t\) integrates against a probability kernel.
 \end{proof}
 
-\begin{definition}[Definition (Feller semigroup).]
+\begin{definition}[Feller semigroup]\label{definition-feller-semigroup}
 On a locally compact state space \(S\), a Markov semigroup is Feller if
 \[
 P_t:C_0(S)\to C_0(S)
@@ -63,7 +65,7 @@ for every \(f\in C_0(S)\). It is then a strongly continuous contraction semigrou
 
 ### The infinitesimal generator
 
-\begin{definition}
+\begin{definition}\label{definition-the-infinitesimal-generator}
 The generator \(A\) of a strongly continuous semigroup is the generally unbounded operator
 \[
 Af=\lim_{t\downarrow0}\frac{P_tf-f}{t},
@@ -76,7 +78,7 @@ D(A)=\left\{f:\text{the limit exists in the Banach-space norm}\right\}.
 
 The domain is part of the operator. Writing a differential expression without specifying its domain does not fully specify a generator; boundary behavior can produce different Markov processes from the same formal differential operator.
 
-\begin{theorem}[Theorem (backward equation).]
+\begin{theorem}[backward equation]\label{theorem-backward-equation}
 If \(f\in D(A)\), then
 \(P_tf\in D(A)\) and
 \[
@@ -102,7 +104,7 @@ showing \(P_tf\in D(A)\) and
 
 ### Dynkin's formula and the martingale problem
 
-\begin{theorem}[Theorem (Dynkin martingale).]
+\begin{theorem}[Dynkin martingale]\label{theorem-dynkin-martingale}
 For suitable \(f\in D(A)\),
 \[
 M_t^f
@@ -130,13 +132,13 @@ Divide by \(h\), sum the conditional increments, and pass to the limit using
 which is the martingale identity.
 \end{proof}
 
-\begin{definition}
+\begin{definition}\label{definition-dynkin-s-formula-and-the-martingale-problem}
 A law solves the martingale problem for \((A,\mathcal D)\) if \(M_t^f\) is a martingale for every \(f\in\mathcal D\). Existence and uniqueness of this problem can define a Markov process even when no explicit transition density is available.
 \end{definition}
 
 ### Diffusion generators
 
-\begin{proposition}
+\begin{proposition}\label{proposition-diffusion-generators}
 For the diffusion
 \[
 \mathrm{d}X_t=b(X_t)\,\mathrm{d}t+\sigma(X_t)\,\mathrm{d}W_t
@@ -163,7 +165,7 @@ f(X_t)-f(X_0)
 The stochastic integral is a local martingale and, under boundedness or localization assumptions, a true martingale. Comparing with Dynkin's form identifies \(A\).
 \end{proof}
 
-\begin{example}[Example (Brownian motion).]
+\begin{example}[Brownian motion]\label{example-brownian-motion}
 For
 \(X_t=x+W_t\),
 \[
@@ -177,7 +179,7 @@ Hence \(u(t,x)=P_tf(x)\) solves the heat equation
 
 ### Continuous-time Markov chains
 
-\begin{proposition}
+\begin{proposition}\label{proposition-continuous-time-markov-chains}
 On a countable state space, a conservative rate matrix \(Q=(q_{ij})\) satisfies
 \(q_{ij}\ge0\) for \(i\ne j\) and
 \(q_{ii}=-\sum_{j\ne i}q_{ij}\). Formally,

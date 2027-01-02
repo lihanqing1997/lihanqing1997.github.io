@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 马尔可夫链蒙特卡罗"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/monte-carlo-integration-simulation-error/"
 note_next_url: "/notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Markov chain Monte Carlo replaces independent posterior draws by a Markov chain 
 
 The chain must preserve the posterior distribution.
 
-\begin{definition}
+\begin{definition}\label{definition-invariant-distributions}
 A Markov kernel \(K\) has invariant distribution \(\Pi\) if
 \[
 \int \Pi(\mathrm{d}\theta)K(\theta,A)=\Pi(A)
@@ -23,7 +25,7 @@ A Markov kernel \(K\) has invariant distribution \(\Pi\) if
 for all measurable \(A\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-invariant-distributions}
 If \(K\) satisfies detailed balance,
 \[
 \Pi(\mathrm{d}\theta)K(\theta,\mathrm{d}\vartheta)
@@ -40,7 +42,7 @@ Integrate both sides of detailed balance over \(\theta\) and over \(\vartheta\in
 
 Metropolis-Hastings builds a reversible kernel from a proposal and an accept-reject step.
 
-\begin{definition}
+\begin{definition}\label{definition-metropolis-hastings}
 Given proposal density \(q(\theta,\vartheta)\), accept the proposed \(\vartheta\) with probability
 \[
 \alpha(\theta,\vartheta)=1\wedge
@@ -57,7 +59,7 @@ For \(\theta\ne\vartheta\), the transition density is \(q(\theta,\vartheta)\alph
 
 After invariance, the question becomes whether time averages converge to posterior expectations.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-ergodic-averages}
 For a Harris ergodic Markov chain with invariant law \(\Pi\), and integrable \(g\),
 \[
 \frac1N\sum_{s=1}^N g(\theta_s)\to\int g\,\mathrm{d}\Pi
@@ -69,7 +71,7 @@ almost surely.
 Harris ergodicity gives convergence of the transition probabilities to \(\Pi\) and recurrence strong enough for the Markov-chain ergodic theorem. Applying that theorem to the integrable function \(g\) yields almost-sure convergence of time averages to the invariant expectation. In the stationary case this is the pointwise ergodic theorem; the general Harris case follows by regeneration or small-set approximation.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-ergodic-averages}
 Autocorrelation changes Monte Carlo variance but not the invariant target. Poor mixing is an efficiency problem unless the chain has not reached the relevant region in practical time.
 \end{remark}
 
@@ -77,13 +79,13 @@ Autocorrelation changes Monte Carlo variance but not the invariant target. Poor 
 
 MCMC diagnostics should be interpreted as diagnostics of computation, not diagnostics of the statistical model.
 
-\begin{remark}
+\begin{remark}\label{remark-trace-plots-and-autocorrelation}
 Multiple chains, rank plots, effective sample size, and autocorrelation estimates all try to detect whether the simulated averages are reliable approximations to posterior integrals.
 \end{remark}
 
 ### Detailed balance and invariance
 
-\begin{definition}
+\begin{definition}\label{definition-detailed-balance-and-invariance}
 A Markov kernel \(K\) is reversible with respect to \(\pi\) if
 \[
 \pi(\mathrm{d}x)K(x,\mathrm{d}y)
@@ -92,7 +94,7 @@ A Markov kernel \(K\) is reversible with respect to \(\pi\) if
 as measures on the product space.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-detailed-balance-and-invariance}
 Detailed balance implies invariance:
 \[
 \int\pi(\mathrm{d}x)K(x,A)=\pi(A).
@@ -111,7 +113,7 @@ Integrate the detailed-balance identity over
 
 ### Metropolis-Hastings kernel
 
-\begin{theorem}
+\begin{theorem}\label{theorem-metropolis-hastings-kernel}
 Let \(q(y\mid x)\) be a proposal and define
 \[
 \alpha(x,y)
@@ -134,7 +136,7 @@ which is symmetric in \(x,y\). The rejection mass lies on the diagonal and is au
 
 ### Ergodicity and laws of large numbers
 
-\begin{theorem}[Theorem (Harris ergodic theorem).]
+\begin{theorem}[Harris ergodic theorem]\label{theorem-harris-ergodic-theorem}
 If a Markov chain is positive Harris recurrent and aperiodic with invariant probability \(\pi\), then for every
 \(g\in L^1(\pi)\),
 \[
@@ -153,7 +155,7 @@ Invariance alone is insufficient: a kernel that never moves preserves every dist
 
 ### Markov-chain central limit theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-markov-chain-central-limit-theorem}
 Under geometric ergodicity and a suitable moment condition,
 \[
 \sqrt N(\bar g_N-\pi g)
@@ -181,7 +183,7 @@ Then the partial sum decomposes into a martingale
 plus telescoping boundary terms. Geometric ergodicity controls the solution and makes the boundary negligible. The martingale CLT gives the limit, and expanding its variance yields the autocovariance sum.
 \end{proof}
 
-\begin{definition}
+\begin{definition}\label{definition-markov-chain-central-limit-theorem}
 The integrated autocorrelation time and effective sample size are
 \[
 \tau_g
@@ -194,7 +196,7 @@ where \(\rho_k=\gamma_k/\gamma_0\). They depend on \(g\): one chain has no singl
 
 ### Batch-means variance estimation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-batch-means-variance-estimation}
 Divide \(N=ab\) draws into \(a\) consecutive batches of length \(b\), with batch means
 \(\bar g_j\). Under a Markov-chain CLT and standard growth conditions
 \(a,b\to\infty\),
@@ -211,7 +213,7 @@ The Monte Carlo standard error is
 
 ### Gibbs sampling and blocking
 
-\begin{example}[Example (correlated Gaussian target).]
+\begin{example}[correlated Gaussian target]\label{example-correlated-gaussian-target}
 Let
 \[
 (\theta_1,\theta_2)\sim

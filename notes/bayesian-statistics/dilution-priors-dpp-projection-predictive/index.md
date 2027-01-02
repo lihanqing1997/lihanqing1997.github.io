@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "42. 稀释先验、DPP 先验与投影预测推断"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/bayesian-model-averaging/"
 note_next_url: "/notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/"
+note_kind: chapter
+note_chapter: 42
 ---
 {% capture lesson %}
 
@@ -13,11 +15,11 @@ note_next_url: "/notes/bayesian-statistics/posterior-compression-density-ratio-d
 
 When predictors are strongly correlated, many models represent nearly the same predictive information. Ordinary independent model priors can overcount a scientific idea just because it has many redundant encodings.
 
-\begin{definition}
+\begin{definition}\label{definition-redundancy-problem}
 A dilution prior assigns smaller total prior mass to clusters of similar models. A determinantal point process prior favors diverse subsets through probabilities proportional to \(\det(K_S)\), where \(K_S\) is a similarity kernel submatrix.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-redundancy-problem}
 If two predictors are nearly identical, a DPP prior with similarity kernel \(K\) assigns small prior mass to including both because \(\det(K_{\{j,k\}})=K_{jj}K_{kk}-K_{jk}^2\) is small when \(K_{jk}^2\approx K_{jj}K_{kk}\).
 \end{proposition}
 
@@ -27,20 +29,20 @@ For a two-by-two kernel submatrix, compute the determinant. Near collinearity ma
 
 ### Projection predictive inference
 
-\begin{definition}
+\begin{definition}\label{definition-projection-predictive-inference}
 Projection predictive inference chooses a smaller model by minimizing predictive discrepancy from a reference posterior, for example
 \[
 \min_{\theta_S}D\{p(\tilde y\mid x,\theta_{\mathrm{ref}})\|p_S(\tilde y\mid x_S,\theta_S)\}.
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-projection-predictive-inference}
 Projection targets predictive preservation, not exact recovery of the true support. This is essential when redundant predictors make exact support scientifically unstable.
 \end{remark}
 
 ### Volume interpretation of DPP priors
 
-\begin{proposition}
+\begin{proposition}\label{proposition-volume-interpretation-of-dpp-priors}
 If columns indexed by \(S\) are represented by feature vectors \(v_j\), then \(\det(V_S^\top V_S)\) is the squared volume of the parallelepiped spanned by those vectors. A DPP prior therefore penalizes nearly collinear sets.
 \end{proposition}
 
@@ -50,13 +52,13 @@ The Gram determinant formula states that the squared \(s\)-dimensional volume of
 
 ### Projection predictive target
 
-\begin{remark}
+\begin{remark}\label{remark-projection-predictive-target}
 Projection predictive inference answers a different question from selection consistency: find a small model that preserves the reference posterior predictive distribution. This is often the scientifically stable question under collinearity.
 \end{remark}
 
 ### Equivalence classes of redundant models
 
-\begin{definition}
+\begin{definition}\label{definition-equivalence-classes-of-redundant-models}
 Let \(d(M,M')\) measure predictive or column-space distance between models. A dilution prior seeks approximately
 \[
 \sum_{M'\in B(M,\varepsilon)}
@@ -69,7 +71,7 @@ Uniform model priors are uniform over syntactic subsets, not predictive directio
 
 ### Determinantal point-process model prior
 
-\begin{definition}
+\begin{definition}\label{definition-determinantal-point-process-model-prior}
 Let \(L\succeq0\) be a \(p\times p\) similarity-quality matrix. An \(L\)-ensemble determinantal point process assigns
 \[
 \Pi(S)=\frac{\det(L_S)}{\det(I+L)},
@@ -77,7 +79,7 @@ Let \(L\succeq0\) be a \(p\times p\) similarity-quality matrix. An \(L\)-ensembl
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (normalization).]
+\begin{theorem}[normalization]\label{theorem-normalization}
 \[
 \sum_{S\subseteq[p]}\det(L_S)
 =\det(I+L).
@@ -95,7 +97,7 @@ The sum of all principal minors of size \(k\) is the \(k\)-th elementary symmetr
 \]
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-determinantal-point-process-model-prior}
 If
 \[
 L_{ij}=q_iq_jv_i^\top v_j
@@ -120,7 +122,7 @@ A separate prior on \(k\) controls model-size complexity. Without it, determinan
 
 ### Projection predictive objective
 
-\begin{definition}
+\begin{definition}\label{definition-projection-predictive-objective}
 Let a reference posterior draw \(\theta^\star\) define predictive density
 \[
 p^\star(\widetilde y\mid x,\theta^\star).
@@ -137,7 +139,7 @@ p^\star(\cdot\mid x,\theta^\star)
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (Gaussian linear projection).]
+\begin{theorem}[Gaussian linear projection]\label{theorem-gaussian-linear-projection}
 Suppose the reference predictive mean is
 \[
 \mu^\star=X\beta^\star
@@ -168,7 +170,7 @@ For GLMs, projection minimizes expected negative log likelihood under reference 
 
 ### Forward projection search
 
-\begin{definition}
+\begin{definition}\label{definition-forward-projection-search}
 At each step, add the variable that minimizes cross-validated predictive loss after projection. Stop when the submodel's utility is within a prespecified tolerance of the reference model.
 \end{definition}
 
@@ -176,7 +178,7 @@ The tolerance has a direct predictive interpretation; it is not a posterior prob
 
 ### Reference-model uncertainty
 
-\begin{proposition}
+\begin{proposition}\label{proposition-reference-model-uncertainty}
 Projecting each reference posterior draw and retaining the collection
 \[
 \{\theta_S^\perp(\theta^{\star(s)})\}_{s=1}^N

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 概率单纯形"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/cencov-theorem/"
 note_next_url: "/notes/information-geometry/examples-fisher-geometry/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ The probability simplex is the simplest full statistical manifold. Many informat
 
 The natural manifold is the strictly positive simplex, where support does not change.
 
-\begin{definition}
+\begin{definition}\label{definition-interior-simplex}
 The \(n\)-category probability simplex is
 \[
 \Delta_n^\circ=\{p\in\mathbb R^n:p_i>0,\ \sum_i p_i=1\}.
@@ -23,7 +25,7 @@ The \(n\)-category probability simplex is
 Its tangent space at \(p\) is \(T_p\Delta_n^\circ=\{u\in\mathbb R^n:\sum_i u_i=0\}\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-interior-simplex}
 The Fisher metric on the simplex is
 \[
 g_p(u,v)=\sum_i\frac{u_iv_i}{p_i}.
@@ -38,7 +40,7 @@ For coordinate perturbation \(u\), the score component is \(u_i/p_i\) on categor
 
 The square-root map turns the simplex into a piece of a sphere.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-square-root-sphere}
 The map \(p\mapsto 2\sqrt p\) is an isometric embedding from \((\Delta_n^\circ,g)\) into the sphere of radius \(2\).
 \end{theorem}
 
@@ -50,11 +52,11 @@ The differential sends \(u\) to \(u_i/\sqrt{p_i}\). The Euclidean inner product 
 
 The simplex carries two natural affine coordinate systems.
 
-\begin{definition}
+\begin{definition}\label{definition-mixture-and-exponential-coordinates}
 Mixture coordinates use probabilities \(p_i\) subject to \(\sum p_i=1\). Exponential coordinates use log odds, for example \(\theta_i=\log(p_i/p_n)\) for \(i<n\). These coordinates are dual in the dually flat geometry of the simplex.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-mixture-and-exponential-coordinates}
 Mixture geodesics are straight lines in probabilities. Exponential geodesics are straight lines in log probabilities, followed by normalization.
 \end{remark}
 
@@ -62,7 +64,7 @@ Mixture geodesics are straight lines in probabilities. Exponential geodesics are
 
 The Fisher metric blows up near the boundary in probability coordinates.
 
-\begin{remark}
+\begin{remark}\label{remark-boundary-behavior}
 As \(p_i\downarrow0\), the term \(u_i^2/p_i\) becomes large. This reflects the statistical singularity of changing a nearly impossible category by a fixed absolute amount.
 \end{remark}
 
@@ -92,7 +94,7 @@ Three systems expose three kinds of straightness:
 2. Exponential coordinates \(\theta_i=\log(p_i/p_m)\) have affine segments \(p_i(t)\propto p_i^{1-t}q_i^t\).
 3. Square-root coordinates \(s_i=2\sqrt{p_i}\) place the simplex on a sphere; great-circle arcs are Levi-Civita geodesics.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-mixture-exponential-and-square-root-coordinates}
 In mixture coordinates
 \(\eta_i=p_i\), \(i<m\), the Fisher matrix and inverse are
 \[

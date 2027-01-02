@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 分位数与顺序统计量"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/u-statistics-v-statistics/"
 note_next_url: "/notes/statistical-inference/goodness-of-fit-chi-square/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Order statistics provide exact finite-sample distribution theory, while quantile
 
 ### Quantile conventions
 
-\begin{definition}
+\begin{definition}\label{definition-quantile-conventions}
 For a distribution function \(F\) and \(p\in(0,1)\), the left-continuous generalized inverse is
 \[
 q_p=F^{-1}(p)=\inf\{x:F(x)\ge p\}.
@@ -29,7 +31,7 @@ If \(F\) is strictly increasing and continuous at \(q_p\), then \(F(q_p)=p\) and
 
 ### Exact law of an order statistic
 
-\begin{theorem}[Distribution of \(X_{k:n}\).]
+\begin{theorem}[Distribution of \(X_{k:n}\)]\label{theorem-distribution-of-x-k-n}
 Let \(X_1,\ldots,X_n\) be i.i.d. with continuous distribution function \(F\), and let
 \[
 X_{1:n}\le\cdots\le X_{n:n}.
@@ -54,7 +56,7 @@ u^{k-1}(1-u)^{n-k},
 the beta density.
 \end{proof}
 
-\begin{corollary}[Corollary (density).]
+\begin{corollary}[density]\label{corollary-density}
 If \(F\) has density \(f\), then
 \[
 f_{k:n}(x)
@@ -65,7 +67,7 @@ F(x)^{k-1}\{1-F(x)\}^{n-k}f(x).
 
 ### Joint law and spacings
 
-\begin{proposition}[Joint density of two order statistics.]
+\begin{proposition}[Joint density of two order statistics]\label{proposition-joint-density-of-two-order-statistics}
 For \(i\lt j\) and \(x\lt y\),
 \[
 \begin{aligned}
@@ -94,7 +96,7 @@ have a \(\operatorname{Dirichlet}(1,\ldots,1)\) law. Equivalently, they are norm
 
 ### Consistency of sample quantiles
 
-\begin{theorem}[Quantile consistency.]
+\begin{theorem}[Quantile consistency]\label{theorem-quantile-consistency}
 If \(q_p\) is the unique \(p\)-quantile and \(F\) is strictly below \(p\) to its left and strictly above \(p\) to its right, then
 \[
 \hat q_p\to q_p\quad\text{almost surely}.
@@ -117,7 +119,7 @@ which forces \(q_p-\varepsilon\lt\hat q_p\le q_p+\varepsilon\).
 
 ### Bahadur representation and quantile CLT
 
-\begin{theorem}[Bahadur representation.]
+\begin{theorem}[Bahadur representation]\label{theorem-bahadur-representation}
 Suppose \(F\) is differentiable near \(q_p\), \(f\) is continuous there, and \(f(q_p)>0\). Then
 \[
 \hat q_p-q_p
@@ -139,7 +141,7 @@ Stochastic equicontinuity of the empirical process over intervals of length \(O_
 Since \(F_n(\hat q_p)=p+O(n^{-1})\) under the generalized-inverse convention, rearrangement yields the representation.
 \end{proof}
 
-\begin{corollary}[Quantile central limit theorem.]
+\begin{corollary}[Quantile central limit theorem]\label{corollary-quantile-central-limit-theorem}
 Under the same assumptions,
 \[
 \sqrt n(\hat q_p-q_p)
@@ -159,7 +161,7 @@ Substitute into the Bahadur representation and apply Slutsky.
 
 ### Joint quantile limits
 
-\begin{theorem}[Joint quantile central limit theorem.]
+\begin{theorem}[Joint quantile central limit theorem]\label{theorem-joint-quantile-central-limit-theorem}
 For \(0\lt p_1\lt\cdots\lt p_k\lt1\), assume \(f(q_{p_j})>0\) and continuity at each quantile. Then
 \[
 \sqrt n\bigl(\hat q_{p_j}-q_{p_j}\bigr)_{j=1}^k

@@ -12,7 +12,8 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Transform a vector of logits into a sampling distribution and show why greedy decoding can miss the most probable sequence.</p>
+**Learning goal.** Transform a vector of logits into a sampling distribution and show why greedy decoding can miss the most probable sequence.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="cache" lab_label="Lab 5 · Caching" %}
@@ -32,10 +33,9 @@ Let \(p(v)\) be the probabilities just before truncation. Order the candidates s
 
 The retained mass is \(Z_q=\sum_{u\in N_q}p(u)\). The sampler draws token \(v\) with probability \(p(v)/Z_q\) if \(v\in N_q\), and zero otherwise. A token can disappear from the sampling distribution even though its model probability is positive.
 
-\begin{example}[[Worked example 17.1 (Temperature followed by a cutoff).](#nucleus-sampling){: .note-permalink}]
+\begin{workedexample}[Temperature followed by a cutoff]\label{nucleus-sampling}
 Start with masses \((4,2,1)\), equivalently logits \((\log4,\log2,0)\). Temperature 1 gives probabilities \((4,2,1)/7\). At temperature \(1/2\), the new masses are \((16,4,1)\), so the first token has probability \(16/21\). For nucleus threshold \(0.9\), the smallest descending prefix with cumulative probability at least \(0.9\) contains the first two tokens. Renormalizing gives \((0.8,0.2,0)\). A top-\(k\) rule instead fixes the number of retained tokens. State the order of temperature and truncation when reporting a decoding procedure. <a href="#source-nucleus" aria-label="Source 1">[1]</a>
-\end{example}
-{: #nucleus-sampling data-result-number="17.1"}
+\end{workedexample}
 
 ### A local maximum can lead to a weaker continuation {#a-local-maximum-can-lead-to-a-weaker-continuation}
 
@@ -63,103 +63,67 @@ Let \(T_E\) be the first position at which the end token \(E\) is drawn, with \(
 
 At a fixed prefix let \(p\) be the target next-token distribution and \(q\) the cheaper draft distribution on the same vocabulary. Draw \(v\sim q\). Accept it with probability \(\min(1,p_v/q_v)\) for \(q_v>0\). A proposed \(v\) is accepted with joint probability \(\min(p_v,q_v)\). The missing target mass at \(v\) is \((p_v-q_v)_+=\max(p_v-q_v,0)\).
 
-\begin{proposition}[[Proposition 17.2 (One-token speculative correction).](#exact-draft-law){: .note-permalink}]
+\begin{proposition}[One-token speculative correction]\label{exact-draft-law}
 On a rejection, draw a replacement in proportion to \((p_v-q_v)_+\). The returned token then has law \(p\). The rejection probability equals the total variation distance \(\frac12\sum_v|p_v-q_v|\).
 \end{proposition}
-{: #exact-draft-law data-result-number="17.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-speculative-correction}
 Put \(r=1-\sum_v\min(p_v,q_v)\). Both distributions sum to one, so \(r=\sum_v(p_v-q_v)_+=\frac12\sum_v|p_v-q_v|\). If \(r>0\), the output mass is \(\min(p_v,q_v)+r(p_v-q_v)_+/r=p_v\). If \(r=0\), every token is accepted and the distributions coincide.
 \end{proof}
-{: #proof-speculative-correction data-proof-status="proof"}
 
 For \(p=(0.2,0.5,0.3)\) and \(q=(0.6,0.3,0.1)\), the accepted masses are \((0.2,0.3,0.1)\). Rejection occurs with probability \(0.4\). The correction splits equally between the last two tokens. Several draft tokens can be verified in a parallel target-model pass, discarding later proposals after the first rejection. Whether this saves time depends on acceptance, hardware, and the draft cost. <a href="#source-speculative">Leviathan et al., Algorithm 1</a>
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-temperature-from-odds}
+A binary model has baseline odds \(9:1\). Which temperature produces odds \(3:1\)? What happens if you then impose top-1 sampling?
 
-<li id="exercise-temperature-from-odds" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-temperature-from-odds">Exercise 17.1.</a></strong> A binary model has baseline odds \(9:1\). Which temperature produces odds \(3:1\)? What happens if you then impose top-1 sampling?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Solve \(9^{1/\tau}=3\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 For two positive masses the log odds divide by \(\tau\). To reduce odds 9 to 3, solve \(\log9/\tau=\log3\), giving \(\tau=2\). The resulting probabilities are \(3/(1+3)=3/4\) and \(1/4\). A top-1 rule retains only the first token and divides its old mass by the retained mass \(3/4\), yielding \((1,0)\). The first transformation changes the ratio of two positive probabilities. The second removes a candidate from the sampling support.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-order-truncation}
+Start from probabilities \((0.6,0.3,0.1)\). Compare nucleus threshold \(0.75\) followed by temperature \(1/2\) with temperature \(1/2\) followed by the same nucleus threshold.
 
-</li>
-
-<li id="exercise-order-truncation" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-order-truncation">Exercise 17.2.</a></strong> Start from probabilities \((0.6,0.3,0.1)\). Compare nucleus threshold \(0.75\) followed by temperature \(1/2\) with temperature \(1/2\) followed by the same nucleus threshold.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Temperature \(1/2\) squares the masses. Check the cumulative probability of the first token after squaring and normalizing.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Nucleus first retains the first two tokens since \(0.6<0.75\le0.9\). Their odds are \(2:1\), which become \(4:1\) after temperature, giving \((0.8,0.2,0)\). Temperature first instead gives masses \((0.36,0.09,0.01)\) with sum \(0.46\). The first probability is \(36/46\simeq0.783\), already above threshold. The nucleus is then a singleton and the sampling law is \((1,0,0)\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-end-marker}
+After each generated word a toy model emits an end marker with probability \(1/4\), independently of earlier stop decisions. Starting just after the first word, how likely is it to continue for at least three more words? What happens to that event if a controller caps the whole response at three words?
 
-</li>
-
-<li id="exercise-end-marker" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-end-marker">Exercise 17.3.</a></strong> After each generated word a toy model emits an end marker with probability \(1/4\), independently of earlier stop decisions. Starting just after the first word, how likely is it to continue for at least three more words? What happens to that event if a controller caps the whole response at three words?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Let \(W\) be the total word count including the first word. The event is \(W\ge4\). How many consecutive decisions to continue are needed?
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Each continuation has conditional probability \(3/4\), so the likelihood of at least three more words is \((3/4)^3=27/64\). This event requires four total words including the initial word. A three-word cap makes its probability zero for the served output. Observed length frequencies therefore reflect both model stopping probabilities and the serving rule.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-draft-support}
+Suppose \(p=(0.4,0.4,0.2)\) and \(q=(0.5,0.5,0)\). Can the corrected sampler return the third token? Explain exactly how often it does so. What would redrawing from \(q\) on a rejection do?
 
-</li>
-
-<li id="exercise-draft-support" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-draft-support">Exercise 17.4.</a></strong> Suppose \(p=(0.4,0.4,0.2)\) and \(q=(0.5,0.5,0)\). Can the corrected sampler return the third token? Explain exactly how often it does so. What would redrawing from \(q\) on a rejection do?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Account for the accepted mass and the residual mass at each of the three tokens.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Each proposed token is accepted with probability \(0.4/0.5=0.8\), contributing \(0.4\) to each of the first two classes. All residual mass is on class 3, so every rejection returns class 3. Its probability is \(0.2\), exactly the target value. Drawing from \(q\) again can never return that class and therefore cannot implement \(p\).
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">A fast sampler still needs target-model scores. How can the server compute them without rebuilding every old row? <a href="../serving-and-cache/">Prefill, KV caching, and efficient attention →</a></p>
 

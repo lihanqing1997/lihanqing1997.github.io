@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "26. EM 与 MM 算法"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/monotone-operators-variational-inequalities/"
 note_next_url: "/notes/optimization/empirical-risk-m-estimation-objectives/"
+note_kind: chapter
+note_chapter: 26
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ constructing the surrogate automatically.
 
 ### Tangent majorants and monotonic descent
 
-\begin{definition}
+\begin{definition}\label{definition-tangent-majorants-and-monotonic-descent}
 A function
 \(Q(\theta\mid\vartheta)\) majorizes \(f(\theta)\) at \(\vartheta\) if
 \[
@@ -28,7 +30,7 @@ An MM step chooses \(\theta^+\) satisfying
 \(Q(\theta^+\mid\vartheta)\le Q(\vartheta\mid\vartheta)\).
 \end{definition}
 
-\begin{proposition}[MM descent.]
+\begin{proposition}[MM descent]\label{proposition-mm-descent}
 Every such step
 satisfies \(f(\theta^+)\le f(\vartheta)\). If equality can hold only when
 \(\vartheta\) is stationary, every nonstationary iteration strictly
@@ -83,7 +85,7 @@ bound. It is tight exactly when \(q=p_\theta(\cdot\mid x)\) almost everywhere.
 
 ### Expectation-maximization as coordinate ascent
 
-\begin{definition}
+\begin{definition}\label{definition-expectation-maximization-as-coordinate-ascent}
 Starting from
 \(\theta_k\), EM performs
 
@@ -98,7 +100,7 @@ q_k(z)&=p_{\theta_k}(z\mid x),\\
 \]
 \end{definition}
 
-\begin{theorem}[Likelihood monotonicity.]
+\begin{theorem}[Likelihood monotonicity]\label{theorem-likelihood-monotonicity}
 Every
 exact EM iteration satisfies
 \[
@@ -123,7 +125,7 @@ KL divergence is nonnegative.
 
 ### Score identity at an EM fixed point
 
-\begin{proposition}[Fisher identity.]
+\begin{proposition}[Fisher identity]\label{proposition-fisher-identity}
 Under
 differentiation-under-the-integral regularity,
 \[
@@ -150,7 +152,7 @@ conditional expectation zero.
 
 ### A Gaussian-mixture E-step
 
-\begin{example}
+\begin{example}\label{example-a-gaussian-mixture-e-step}
 In a \(K\)-component
 Gaussian mixture,
 \[

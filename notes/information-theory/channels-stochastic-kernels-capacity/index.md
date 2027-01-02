@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. 作为随机核的信道与容量"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/kolmogorov-complexity-algorithmic-information/"
 note_next_url: "/notes/information-theory/channel-coding-achievability/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A channel is a Markov kernel. Its capacity is a variational quantity: the larges
 
 ### Discrete memoryless channel
 
-\begin{definition}
+\begin{definition}\label{definition-discrete-memoryless-channel}
 A discrete memoryless channel is a stochastic matrix \(W(y\mid x)\). For input law \(P_X\), it induces \(P_XW\) on outputs and mutual information
 \[
 I(P_X,W)=\sum_{x,y}P_X(x)W(y\mid x)\log\frac{W(y\mid x)}{(P_XW)(y)}.
@@ -22,7 +24,7 @@ I(P_X,W)=\sum_{x,y}P_X(x)W(y\mid x)\log\frac{W(y\mid x)}{(P_XW)(y)}.
 
 ### Capacity
 
-\begin{definition}
+\begin{definition}\label{definition-capacity}
 The channel capacity is
 \[
 C=\max_{P_X} I(P_X,W).
@@ -32,7 +34,7 @@ The maximum exists for finite alphabets because the simplex is compact and \(I(P
 
 ### Concavity in the input law
 
-\begin{proposition}
+\begin{proposition}\label{proposition-concavity-in-the-input-law}
 For fixed \(W\), the map \(P_X\mapsto I(P_X,W)\) is concave. For fixed \(P_X\), mutual information is convex in the channel law.
 \end{proposition}
 
@@ -46,7 +48,7 @@ Write \(I(X;Y)=H(Y)-H(Y\mid X)\). As \(P_X\) varies, \(H(Y)\) is concave in \(P_
 
 ### Discrete memoryless channels
 
-\begin{definition}
+\begin{definition}\label{definition-discrete-memoryless-channels}
 A channel is a stochastic kernel
 \(W(y\mid x)\) from input alphabet \(\mathcal X\) to output alphabet
 \(\mathcal Y\). A discrete memoryless channel acts on blocks by
@@ -55,7 +57,7 @@ W^n(y^n\mid x^n)=\prod_{i=1}^nW(y_i\mid x_i).
 \]
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition-discrete-memoryless-channels-2}
 Its capacity is
 \[
 C=\max_{P_X}I(X;Y),
@@ -65,7 +67,7 @@ where \(P_{XY}=P_XW\).
 
 ### Concavity in the input law
 
-\begin{theorem}
+\begin{theorem}\label{theorem-concavity-in-the-input-law}
 For fixed channel \(W\),
 \(I(P_X,W)\) is concave in \(P_X\).
 \end{theorem}
@@ -79,7 +81,7 @@ The first term is entropy of a linear image of \(P_X\), hence concave; the secon
 
 ### Binary symmetric channel
 
-\begin{theorem}
+\begin{theorem}\label{theorem-binary-symmetric-channel}
 The binary symmetric channel
 \(Y=X\oplus Z\), \(Z\sim\operatorname{Bernoulli}(\varepsilon)\), has capacity
 \[
@@ -98,7 +100,7 @@ Uniform \(X\) makes \(Y\) uniform and attains equality.
 
 ### Binary erasure channel
 
-\begin{theorem}
+\begin{theorem}\label{theorem-binary-erasure-channel}
 A binary erasure channel with erasure probability \(\delta\) has capacity
 \[
 C=(1-\delta)\log2.
@@ -116,7 +118,7 @@ The erasure indicator is determined by \(Y\), so this equals \(I(X;Y)\). Maximiz
 
 ### Weakly symmetric channels
 
-\begin{theorem}
+\begin{theorem}\label{theorem-weakly-symmetric-channels}
 If every row of the channel matrix is a permutation of every other row and all column sums agree, then uniform input achieves capacity
 \[
 C=\log|\mathcal Y|-H(W(\cdot\mid x)),
@@ -130,7 +132,7 @@ Conditional output entropy is the common row entropy for every input law. Unifor
 
 ### Information-radius characterization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-information-radius-characterization}
 \[
 C=\min_{Q_Y}\max_xD\{W(\cdot\mid x)\|Q_Y\}.
 \]
@@ -147,7 +149,7 @@ Therefore \(I(X;Y)\le\max_xD(W_x\|Q_Y)\). Minimize in \(Q_Y\). Convex minimax gi
 
 ### KKT conditions for capacity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-kkt-conditions-for-capacity}
 An input law \(P_X^*\) with induced output \(P_Y^*\) is capacity-achieving if and only if
 \[
 D(W_x\|P_Y^*)\le C
@@ -164,7 +166,7 @@ The directional derivative of
 
 ### Cost-constrained capacity
 
-\begin{definition}
+\begin{definition}\label{definition-cost-constrained-capacity}
 With input cost \(c(x)\) and budget \(\Gamma\),
 \[
 C(\Gamma)=

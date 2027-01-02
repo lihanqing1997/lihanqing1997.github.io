@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "20. Suites exactes et comptes de dimension"
 breadcrumb_child_label_zh: "20. 正合列与维数计数"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/exterior-algebra-and-orientation/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -12,7 +14,7 @@ Exact sequences compress kernel-image bookkeeping into diagrams. They are a lang
 
 ### Exactness
 
-\begin{definition}
+\begin{definition}\label{definition-exactness}
 A sequence of vector spaces and linear maps
 \[
 \cdots\to V_{i-1}\xrightarrow{T_{i-1}}V_i\xrightarrow{T_i}V_{i+1}\to\cdots
@@ -20,7 +22,7 @@ A sequence of vector spaces and linear maps
 is exact at \(V_i\) if \(\operatorname{im}T_{i-1}=\ker T_i\). It is exact if it is exact at every displayed middle term.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-exactness}
 For any linear map \(T:V\to W\), the sequence
 \[
 0\to\ker T\to V\xrightarrow{T}\operatorname{im}T\to0
@@ -30,7 +32,7 @@ is exact. This is the rank-nullity theorem written as a diagram.
 
 ### Short exact sequences
 
-\begin{definition}
+\begin{definition}\label{definition-short-exact-sequences}
 A short exact sequence is an exact sequence
 \[
 0\to U\xrightarrow{i}V\xrightarrow{p}W\to0.
@@ -38,7 +40,7 @@ A short exact sequence is an exact sequence
 This means \(i\) is injective, \(p\) is surjective, and \(\operatorname{im}i=\ker p\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-short-exact-sequences}
 If
 \[
 0\to U\to V\to W\to0
@@ -57,7 +59,7 @@ Identify \(U\) with its image in \(V\). The quotient map \(V\to W\) has kernel \
 
 ### Splitting
 
-\begin{theorem}
+\begin{theorem}\label{theorem-splitting}
 Every short exact sequence of vector spaces splits: if
 \[
 0\to U\xrightarrow{i}V\xrightarrow{p}W\to0
@@ -74,7 +76,7 @@ Choose a basis \((w_j)\) of \(W\). Since \(p\) is surjective, choose \(v_j\in V\
 
 ### Commutative diagrams
 
-\begin{proposition}
+\begin{proposition}\label{proposition-commutative-diagrams}
 A diagram commutes when all paths with the same start and end give the same linear map. For example, saying
 \[
 \begin{array}{ccc}
@@ -92,7 +94,7 @@ commutes means \(aT=T'b\), where \(b:V\to V'\) and \(a:W\to W'\) are the vertica
 
 ### Dimension from long exact chains
 
-\begin{proposition}
+\begin{proposition}\label{proposition-dimension-from-long-exact-chains}
 If
 \[
 0\to V_0\to V_1\to\cdots\to V_n\to0
@@ -103,7 +105,7 @@ is exact and all spaces are finite-dimensional, then the alternating sum of dime
 \]
 \end{proposition}
 
-\begin{remark}
+\begin{remark}\label{remark-dimension-from-long-exact-chains}
 Exact sequences are not extra abstraction for its own sake. They prevent mistakes by forcing every lost dimension to appear as a kernel and every visible dimension to appear as an image.
 \end{remark}
 

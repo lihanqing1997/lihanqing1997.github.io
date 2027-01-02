@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 加速梯度方法"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/gradient-descent/"
 note_next_url: "/notes/optimization/coordinate-descent-block-methods/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ together, producing a \(1/k^2\) rate.
 
 ### Nesterov's convex iteration
 
-\begin{definition}
+\begin{definition}\label{definition-nesterov-s-convex-iteration}
 Set \(x_0=y_0\) and
 \(t_0=1\). For \(k\ge0\), define
 \[
@@ -31,7 +33,7 @@ The recurrence implies \(t_{k+1}^2-t_{k+1}=t_k^2\) and
 \(t_k\ge(k+2)/2\).
 \end{definition}
 
-\begin{lemma}[One-step model inequality.]
+\begin{lemma}[One-step model inequality]\label{lemma-one-step-model-inequality}
 If \(f\)
 is convex and \(L\)-smooth and
 \(p_L(y)=y-L^{-1}\nabla f(y)\), then for every \(x\),
@@ -51,7 +53,7 @@ smooth quadratic upper model of \(f(p_L(y))\), then substituting
 
 ### The accelerated potential
 
-\begin{theorem}[Accelerated \(1/k^2\) rate.]
+\begin{theorem}[Accelerated \(1/k^2\) rate]\label{theorem-accelerated-1-k-2-rate}
 If
 \(f\) is convex and \(L\)-smooth and \(x^\star\) is a minimizer, then the
 preceding iteration satisfies
@@ -93,7 +95,7 @@ not preserve this cancellation.
 
 ### Acceleration with strong convexity
 
-\begin{theorem}[Square-root condition-number rate.]
+\begin{theorem}[Square-root condition-number rate]\label{theorem-square-root-condition-number-rate}
 Suppose \(f\) is \(\mu\)-strongly convex and \(L\)-smooth. With
 \[
 \beta=\frac{\sqrt L-\sqrt\mu}{\sqrt L+\sqrt\mu},\qquad
@@ -136,7 +138,7 @@ first-order black-box methods for smooth strongly convex functions.
 
 ### Oscillation, restart, and noise
 
-\begin{example}[Quadratic modes.]
+\begin{example}[Quadratic modes]\label{example-quadratic-modes}
 On
 \(f(x)=\frac12x^\top Qx\), every eigencomponent follows a second-order
 scalar recurrence. Tuning momentum to the spectral interval

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 内积与正交性"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/jordan-form-and-minimal-polynomials/"
 note_next_url: "/notes/linear-algebra/orthogonal-projections-and-least-squares/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ An inner product adds metric geometry to vector spaces: lengths, angles, orthogo
 
 ### Inner products and norms
 
-\begin{definition}
+\begin{definition}\label{definition-inner-products-and-norms}
 An inner product on a real vector space is a map \(\langle\cdot,
 \cdot\rangle:V\times V\to\mathbb R\) that is bilinear, symmetric, and positive definite. On a complex vector space we use the convention that it is linear in the first variable, conjugate-linear in the second, Hermitian symmetric, and positive definite. The associated norm is
 \[
@@ -21,13 +23,13 @@ An inner product on a real vector space is a map \(\langle\cdot,
 \]
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-inner-products-and-norms}
 With this convention, the standard inner product on \(F^n\) is \(\langle x,y\rangle=y^*x\). On \(C[a,b]\), one uses \(\langle f,g\rangle=\int_a^b f(t)\overline{g(t)}\,\mathrm{d}t\). On \(M_{m,n}(F)\), the Frobenius inner product is \(\langle A,B\rangle=\operatorname{tr}(B^*A)\).
 \end{example}
 
 ### Cauchy-Schwarz and triangle inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cauchy-schwarz-and-triangle-inequality}
 For any vectors \(u,v\),
 \[
 |\langle u,v\rangle|\le \|u\|\|v\|.
@@ -46,7 +48,7 @@ which is Cauchy-Schwarz. The triangle inequality follows by expanding \(\|u+v\|^
 
 ### Orthogonal complements
 
-\begin{definition}
+\begin{definition}\label{definition-orthogonal-complements}
 For \(S\subset V\), the orthogonal complement is
 \[
 S^\perp=\{v\in V:\langle v,s\rangle=0\text{ for all }s\in S\}.
@@ -54,7 +56,7 @@ S^\perp=\{v\in V:\langle v,s\rangle=0\text{ for all }s\in S\}.
 It is always a subspace, even when \(S\) is not.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-orthogonal-complements}
 If \(U\) is a finite-dimensional subspace of an inner product space \(V\), then
 \[
 V=U\oplus U^\perp
@@ -64,7 +66,7 @@ whenever \(V\) is finite-dimensional. More generally, every \(v\in V\) has a uni
 
 ### Gram-Schmidt orthogonalization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gram-schmidt-orthogonalization}
 Every linearly independent list \((v_1,
 \ldots,v_n)\) in an inner product space can be converted into an orthonormal list \((q_1,
 \ldots,q_n)\) with the same nested spans:
@@ -75,7 +77,7 @@ Every linearly independent list \((v_1,
 \]
 \end{theorem}
 
-\begin{calculation}
+\begin{calculation}\label{calculation-gram-schmidt-orthogonalization}
 With the linear-in-the-first convention, the projection of \(v_k\) onto the unit vector \(q_j\) is
 \[
 \operatorname{proj}_{q_j}(v_k)=\langle v_k,q_j\rangle q_j.
@@ -106,11 +108,11 @@ This gives an orthonormal list \((q_1,q_2)\) with the same nested spans as \((v_
 
 ### Orthogonal matrices and unitary matrices
 
-\begin{proposition}
+\begin{proposition}\label{proposition-orthogonal-matrices-and-unitary-matrices}
 A square real matrix \(Q\) is orthogonal, or a complex matrix is unitary, if \(Q^*Q=I\). Its columns form an orthonormal basis, \(Q^{-1}=Q^*\), and \(\|Qx\|=\|x\|\) for every \(x\).
 \end{proposition}
 
-\begin{remark}
+\begin{remark}\label{remark-orthogonal-matrices-and-unitary-matrices}
 Orthogonality is the algebraic form of no interference. When subspaces are orthogonal, dimensions add cleanly, projections are stable, and computations avoid the amplification that appears in nearly dependent coordinate systems.
 \end{remark}
 
@@ -118,7 +120,7 @@ Orthogonality is the algebraic form of no interference. When subspaces are ortho
 
 ### Gram-Schmidt as triangular factorization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gram-schmidt-as-triangular-factorization}
 For linearly independent
 \(v_1,\ldots,v_n\), define recursively
 \[
@@ -158,7 +160,7 @@ projection.
 
 ### Bessel and Parseval identities
 
-\begin{proposition}
+\begin{proposition}\label{proposition-bessel-and-parseval-identities}
 For an orthonormal family
 \((e_j)_{j=1}^m\),
 \[

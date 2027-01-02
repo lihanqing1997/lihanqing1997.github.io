@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 狄利克雷级数与欧拉乘积"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/euler-phi-function-and-primitive-roots/"
 note_next_url: "/notes/number-theory/prime-number-theorem/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ behavior near singularities controls average order and prime distribution.
 
 ### Dirichlet series
 
-\begin{definition}
+\begin{definition}\label{definition-dirichlet-series}
 The Dirichlet series of
 an arithmetic function \(a(n)\) is
 \[
@@ -26,7 +28,7 @@ Absolute convergence in one half-plane implies uniform convergence on every
 smaller closed half-plane and hence holomorphy there.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-dirichlet-series}
 If the relevant series
 converge absolutely, then
 \[
@@ -46,7 +48,7 @@ rearrangement:
 
 ### Euler products
 
-\begin{theorem}
+\begin{theorem}\label{theorem-euler-products}
 If \(a\) is multiplicative
 and its Dirichlet series converges absolutely, then
 \[
@@ -96,7 +98,7 @@ Differentiating termwise gives
 
 ### Partial summation
 
-\begin{proposition}[Proposition (Abel summation).]
+\begin{proposition}[Abel summation]\label{proposition-abel-summation}
 If
 \(A(x)=\sum_{n\le x}a_n\) and \(f\in C^1\), then
 \[
@@ -110,7 +112,7 @@ of \(A(x)\) with analytic continuation or convergence of its Dirichlet
 series. Tauberian theorems provide converses under positivity or boundary
 regularity assumptions.
 
-\begin{example}
+\begin{example}\label{example-partial-summation}
 Since
 \(\sigma_k=\operatorname{id}^k*1\),
 \[

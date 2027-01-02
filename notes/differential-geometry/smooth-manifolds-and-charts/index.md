@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Variétés lisses et cartes"
 breadcrumb_child_label_zh: "1. 光滑流形与坐标卡"
 note_back_url: "/notes/differential-geometry/"
 note_next_url: "/notes/differential-geometry/tangent-spaces-and-differentials/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ coordinates.
 
 ### Topological and smooth manifolds
 
-\begin{definition}
+\begin{definition}\label{definition-topological-and-smooth-manifolds}
 An \(n\)-dimensional
 topological manifold is a Hausdorff, second-countable space \(M\) for which
 every \(p\in M\) has a neighborhood \(U\) homeomorphic to an open subset of
@@ -27,7 +29,7 @@ Hausdorffness guarantees uniqueness of limits. Second countability rules
 out pathological disjoint unions and implies paracompactness, hence the
 existence of partitions of unity.
 
-\begin{definition}
+\begin{definition}\label{definition-topological-and-smooth-manifolds-2}
 Charts
 \((U,\varphi)\) and \((V,\psi)\) are smoothly compatible if
 \[
@@ -37,7 +39,7 @@ is a \(C^\infty\)-diffeomorphism. A smooth atlas is a covering by pairwise
 compatible charts. A smooth structure is a maximal smooth atlas.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-topological-and-smooth-manifolds}
 Every smooth atlas is
 contained in a unique maximal smooth atlas.
 \end{proposition}
@@ -53,7 +55,7 @@ these compatible charts.
 
 ### Smooth maps and diffeomorphisms
 
-\begin{definition}
+\begin{definition}\label{definition-smooth-maps-and-diffeomorphisms}
 A map \(F:M\to N\) is
 smooth at \(p\) if, in charts \(\varphi\) about \(p\) and \(\psi\) about
 \(F(p)\),
@@ -72,7 +74,7 @@ with smooth transition maps. The chain rule therefore preserves smoothness.
 
 ### Basic constructions
 
-\begin{example}[Example (sphere).]
+\begin{example}[sphere]\label{example-sphere}
 Stereographic
 projection from the north and south poles gives two charts on \(S^n\). Their
 transition on \(\mathbb R^n\setminus\{0\}\) is
@@ -90,7 +92,7 @@ system exists.
 
 ### Partitions of unity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-partitions-of-unity}
 If \((U_\alpha)\) is an open
 cover of a smooth manifold \(M\), there are smooth functions
 \(\rho_\alpha:M\to[0,1]\), locally finitely many nonzero, such that

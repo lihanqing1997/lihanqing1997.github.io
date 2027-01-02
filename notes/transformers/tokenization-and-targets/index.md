@@ -12,7 +12,8 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Turn a string into token IDs and construct each target \(y_t=x_{t+1}\), its visible prefix, and its loss mask.</p>
+**Learning goal.** Turn a string into token IDs and construct each target \(y_t=x_{t+1}\), its visible prefix, and its loss mask.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="pack" lab_label="Lab 1 · Packed targets" experiment="mask-explorer" experiment_label="Inspect the mask" %}
@@ -28,21 +29,19 @@ Why split a word at all? A finite vocabulary can reuse <code>low</code> in *lowe
 
 Token count can change while the text is preserved. If \(\operatorname{enc}(s)\) is the list of IDs for a string \(s\), a lossless tokenizer satisfies \(\operatorname{dec}(\operatorname{enc}(s))=s\), including spaces.
 
-\begin{definition}[[Definition 2.1 (A byte-pair merge).](#merge-rule){: .note-permalink}]
+\begin{definition}[A byte-pair merge]\label{merge-rule}
 Start with elementary symbols. A learned ordered merge rule replaces adjacent occurrences of a particular pair \((a,b)\) with the symbol \(ab\). In basic byte-pair encoding (BPE), count each adjacent pair in the current segmentation. The next merge takes a pair with highest count \(n(a,b)\). At prediction time the learned rules and their ranks are fixed. Byte-level implementations start from bytes, often with additional pretokenization conventions. <a href="#source-bpe" aria-label="Source 1">[1]</a>
 \end{definition}
-{: #merge-rule data-result-number="2.1"}
 
 Here is one way a merge rule can be learned. In a toy training corpus the word <code>low</code> occurs three times and <code>lot</code> twice. Count adjacent pairs inside each word, starting from single letters. The counts are \(n(l,o)=3+2=5\), \(n(o,w)=3\), and \(n(o,t)=2\). Merging the most common pair saves one token on each of five occurrences. After forming <code>lo</code>, the new candidate pairs are \((lo,w)\) with count 3 and \((lo,t)\) with count 2. The example below follows an already chosen list of rules, which is what happens when a trained tokenizer reads new text.
 
-\begin{example}[[Worked example 2.2 (One word at two resolutions).](#toy-merges){: .note-permalink}]
+\begin{workedexample}[One word at two resolutions]\label{toy-merges}
 Use characters as initial symbols and the ordered rules \((l,o)\mapsto lo\), \((lo,w)\mapsto low\), \((e,r)\mapsto er\). Then
 \[
 [l,o,w,e,r]\longrightarrow[lo,w,e,r]\longrightarrow[low,e,r]\longrightarrow[low,er].
 \]
 If \(\mathrm{id}(low)=7\), \(\mathrm{id}(er)=9\), the network receives the integers \([7,9]\). Their numerical magnitudes carry no linguistic meaning. Renaming all IDs by a permutation and permuting the corresponding embedding and output rows preserves the model.
-\end{example}
-{: #toy-merges data-result-number="2.2"}
+\end{workedexample}
 
 ### How does a document supply its own training answers? {#the-shift-that-creates-supervision}
 
@@ -126,22 +125,15 @@ In <a href="../learning-features/#decoder-readout-gradient">the two-token decode
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-perplexity-units}
+Two tokenizers encode the same eight-byte string in two and four tokens. Suppose each model assigns its encoded string probability \(1/16\) along its canonical tokenization, using the same boundary convention. Compute per-token perplexity and bits per byte.
 
-<li id="exercise-perplexity-units" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-perplexity-units">Exercise 2.1.</a></strong> Two tokenizers encode the same eight-byte string in two and four tokens. Suppose each model assigns its encoded string probability \(1/16\) along its canonical tokenization, using the same boundary convention. Compute per-token perplexity and bits per byte.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Perplexity is \(\exp(-\log p/T)\). Bits per byte divides the base-two negative log probability by the byte length.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Both models assign \(p=1/16\), so total surprisal is \(S=-\log_2 p=4\) bits in each case. The token counts differ, \(T_A=2\) and \(T_B=4\). Thus
 \[
 \mathrm{PPL}_A=2^{S/T_A}=2^{4/2}=4,\qquad
@@ -150,72 +142,45 @@ Both models assign \(p=1/16\), so total surprisal is \(S=-\log_2 p=4\) bits in e
 The exponents are the mean surprisals, respectively 2 and 1 bits per token.
 
 One possible allocation of conditional probabilities illustrates the result: \((1/4)^2=(1/2)^4=1/16\). The exercise fixes only the products, so the individual probabilities need not in fact be equal. The common byte denominator gives \(4/8=0.5\) bits per byte. A per-token comparison alone would suggest an advantage even though the two encoded sequences received identical likelihoods.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-padding-by-hand}
+Use \(A\) for <code>low</code>, \(D\) for <code>er</code>, \(B\) for the start and \(E\) for the end. In a batch containing \(\,(B,A,D,E)\,\) and \(\,(B,A,E)\,\), suppose every scored target has probability \(1/2\), except \(D\) after \((B,A)\), which has probability \(1/4\). Compute mean loss in bits. Why can the same prefix be scored against two different targets?
 
-</li>
-
-<li id="exercise-padding-by-hand" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-padding-by-hand">Exercise 2.2.</a></strong> Use \(A\) for <code>low</code>, \(D\) for <code>er</code>, \(B\) for the start and \(E\) for the end. In a batch containing \(\,(B,A,D,E)\,\) and \(\,(B,A,E)\,\), suppose every scored target has probability \(1/2\), except \(D\) after \((B,A)\), which has probability \(1/4\). Compute mean loss in bits. Why can the same prefix be scored against two different targets?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Count the three targets in the first document and the two in the second. Score the observed target at each position.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The first row contributes \(1+2+1=4\) bits, the second \(1+1=2\) bits. The denominator is the number of scored targets, \(3+2=5\), hence the mean is \(6/5=1.2\) bits. Both documents share \((B,A)\), so they receive the same predicted distribution at that position. One observes \(D\) and the other observes \(E\). A distribution can assign \(1/4\) to \(D\) and \(1/2\) to \(E\) simultaneously. The empty padding slot contributes to neither sum.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-packed-boundary}
+A training program packs \((B,A,E,\ B,D,E)\) and grades every adjacent pair under an ordinary causal mask. Which target would you remove, and which prediction would still be wrong as an independent-document experiment even after that removal?
 
-</li>
-
-<li id="exercise-packed-boundary" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-packed-boundary">Exercise 2.3.</a></strong> A training program packs \((B,A,E,\ B,D,E)\) and grades every adjacent pair under an ordinary causal mask. Which target would you remove, and which prediction would still be wrong as an independent-document experiment even after that removal?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Inspect the last token of the first document and the first input of the second separately.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Shifting all six entries produces five targets \((A,E,B,D,E)\). Remove the third target, the second document's supplied start symbol. Four targets remain, matching two predictions per document when encoded separately. But at the second \(B\) the ordinary mask still permits access to the first three positions, so the network can calculate \(p(D\mid B,A,E,B)\) where the intended quantity is \(p(D\mid B)\). Block cross-document attention throughout the network and use the same within-document position convention as when processing each document alone. The two interventions control different arguments of the loss.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-boundary-leak}
+A training set always packs an \(A\)-document immediately before a \(C\)-document. A model assigns \(P(C\mid B)=1/2\) in isolation and \(P(C\mid A,E,B)=0.9\) across the boundary. You drop the \(E\to B\) loss and leave triangular attention alone. By how much can the loss on \(C\) improve spuriously?
 
-</li>
-
-<li id="exercise-boundary-leak" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-boundary-leak">Exercise 2.4.</a></strong> A training set always packs an \(A\)-document immediately before a \(C\)-document. A model assigns \(P(C\mid B)=1/2\) in isolation and \(P(C\mid A,E,B)=0.9\) across the boundary. You drop the \(E\to B\) loss and leave triangular attention alone. By how much can the loss on \(C\) improve spuriously?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Compare the two conditionals at the second start token. Both protocols still score that token’s prediction.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The target is \(C\) in each case. Seeing the earlier document lowers the loss on \(C\) from \(-\log(1/2)\) to \(-\log(0.9)\). The apparent gain is \(\log(0.9/0.5)=\log(1.8)\), about \(0.588\) nats. Dropping the boundary target removes the cost of predicting \(B\). It does nothing to the information available at \(B\) when predicting \(C\). Blocking earlier-document keys restores the isolated conditional for this example.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">With the inputs and targets aligned, we can follow one prediction error back to a weight. <a href="../learning-features/">Learned features and backpropagation →</a></p>
 

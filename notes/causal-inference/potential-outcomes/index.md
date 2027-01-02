@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Résultats potentiels"
 breadcrumb_child_label_zh: "1. 潜在结果"
 note_back_url: "/notes/causal-inference/"
 note_next_url: "/notes/causal-inference/consistency-exchangeability-and-positivity/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -12,7 +14,7 @@ Causal inference begins by defining outcomes under interventions before asking w
 
 ### Units, treatments, and counterfactual outcomes
 
-\begin{definition}
+\begin{definition}\label{definition-units-treatments-and-counterfactual-outcomes}
 For a binary treatment
 \(A\in\{0,1\}\), the potential outcome \(Y(a)\) is the outcome that would be observed for the same unit under intervention \(A=a\). The individual treatment effect is
 \[
@@ -25,7 +27,7 @@ Potential outcomes are random variables on a superpopulation probability space. 
 
 ### Consistency and the observation equation
 
-\begin{definition}
+\begin{definition}\label{definition-consistency-and-the-observation-equation}
 Consistency asserts
 \[
 A=a\quad\Longrightarrow\quad Y=Y(a).
@@ -36,13 +38,13 @@ Y=AY(1)+(1-A)Y(0).
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-consistency-and-the-observation-equation}
 Consistency contains two substantive requirements: the intervention \(a\) must be sufficiently well defined, and one unit's treatment must not alter another unit's outcome. The latter is often separated as the no-interference part of SUTVA. Versions, spillovers, and network effects require potential outcomes indexed by a richer exposure vector.
 \end{remark}
 
 ### Causal estimands
 
-\begin{definition}
+\begin{definition}\label{definition-causal-estimands}
 Important contrasts include
 \[
 \begin{aligned}
@@ -59,7 +61,7 @@ The probability of benefit is
 
 The marginal laws of \(Y(1)\) and \(Y(0)\) identify the ATE and marginal quantile effect. They do not identify the distribution of the individual effect, because that depends on the unobserved coupling between \(Y(1)\) and \(Y(0)\).
 
-\begin{proposition}
+\begin{proposition}\label{proposition-causal-estimands}
 Knowing both marginal distributions
 \(F_1,F_0\) does not generally identify
 \(P\{Y(1)>Y(0)\}\) or
@@ -74,7 +76,7 @@ Let both marginals be
 
 ### The fundamental missing-data structure
 
-\begin{proposition}
+\begin{proposition}\label{proposition-the-fundamental-missing-data-structure}
 Consistency alone does not identify
 \(\mathbb EY(1)\) from the observed law of \((A,Y)\).
 \end{proposition}
@@ -87,7 +89,7 @@ The observed law identifies
 
 ### Randomization identifies marginal means
 
-\begin{theorem}
+\begin{theorem}\label{theorem-randomization-identifies-marginal-means}
 If
 \(A\perp\!\!\!\perp\{Y(0),Y(1)\}\), consistency holds, and
 \(0<P(A=1)<1\), then
@@ -109,7 +111,7 @@ Independence gives
 
 ### Finite-population randomization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-finite-population-randomization}
 For \(N\) fixed units, assign exactly
 \(n_1\) to treatment uniformly among all such assignments and let
 \(n_0=N-n_1\). The difference in sample means
@@ -139,7 +141,7 @@ The unobservable \(S_\tau^2\) prevents exact variance estimation without assumpt
 
 ### Multiple treatments and dose-response curves
 
-\begin{definition}
+\begin{definition}\label{definition-multiple-treatments-and-dose-response-curves}
 For treatment
 \(A\in\mathcal A\), define the dose-response function
 \[
@@ -150,7 +152,7 @@ For continuous \(A\), point interventions can be statistically delicate because 
 
 ### Interference and exposure mappings
 
-\begin{definition}
+\begin{definition}\label{definition-interference-and-exposure-mappings}
 With \(N\) interacting units, the unrestricted outcome is \(Y_i(\mathbf a)\), indexed by the full assignment vector. An exposure mapping \(g_i(\mathbf a)\) posits
 \[
 Y_i(\mathbf a)=Y_i\{a_i,g_i(\mathbf a)\}.

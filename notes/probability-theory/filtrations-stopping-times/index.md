@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "22. 滤过、适应过程与停时"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/stable-infinitely-divisible-laws/"
 note_next_url: "/notes/probability-theory/discrete-time-martingales/"
+note_kind: chapter
+note_chapter: 22
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A filtration specifies what is known at each time. Adaptedness prevents a proces
 
 ### Information flows
 
-\begin{definition}
+\begin{definition}\label{definition-information-flows}
 On
 \((\Omega,\mathcal F,P)\), a filtration indexed by
 \(T=\mathbb N_0\) or \(\mathbb R_+\) is a family
@@ -26,7 +28,7 @@ A stochastic process \(X=(X_t)\) is adapted if \(X_t\) is
 \(\mathcal F_t\)-measurable for each \(t\).
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition-information-flows-2}
 The natural filtration of a process \(X\) is
 \[
 \mathcal F_t^X=\sigma(X_s:0\le s\le t).
@@ -39,14 +41,14 @@ It is the smallest filtration to which \(X\) is adapted. A filtration in continu
 
 Completion places every subset of a null event in \(\mathcal F_0\). Right continuity rules out information appearing immediately after \(t\) but at no strictly positive delay. Both conditions remove avoidable technical pathologies in continuous-time stopping arguments.
 
-\begin{definition}[Definition (discrete predictability).]
+\begin{definition}[discrete predictability]\label{definition-discrete-predictability}
 A sequence \(H_n\), \(n\ge1\), is predictable if \(H_n\) is
 \(\mathcal F_{n-1}\)-measurable. Thus the coefficient multiplying the increment from \(n-1\) to \(n\) must be chosen before that increment is observed.
 \end{definition}
 
 ### Stopping times
 
-\begin{definition}
+\begin{definition}\label{definition-stopping-times}
 A map
 \(\tau:\Omega\to T\cup\{\infty\}\) is a stopping time if
 \[
@@ -56,7 +58,7 @@ A map
 A random time need not be a stopping time. For example, the last time a random walk visits zero before a fixed horizon generally depends on future observations.
 \end{definition}
 
-\begin{proposition}[Proposition (discrete criteria).]
+\begin{proposition}[discrete criteria]\label{proposition-discrete-criteria}
 For
 \(T=\mathbb N_0\), the following are equivalent:
 \[
@@ -77,7 +79,7 @@ Conversely,
 \(\mathcal F_k\subseteq\mathcal F_n\).
 \end{proof}
 
-\begin{proposition}[Proposition (closure operations).]
+\begin{proposition}[closure operations]\label{proposition-closure-operations}
 If
 \(\sigma,\tau\) are stopping times, then
 \(\sigma\wedge\tau\) and \(\sigma\vee\tau\) are stopping times. If
@@ -105,7 +107,7 @@ prove the first claim, and a countable union handles \(\inf_n\tau_n\). If
 
 ### Hitting and entrance times
 
-\begin{theorem}
+\begin{theorem}\label{theorem-hitting-and-entrance-times}
 Let \(X\) be an adapted continuous process with values in a metric space, and let \(F\) be closed. Then
 \[
 \tau_F=\inf\{t\ge0:X_t\in F\}
@@ -133,7 +135,7 @@ where right continuity ensures that an entrance before \(t\) is detected at a ne
 \(\{\tau_G\le t\}=\bigcap_m\{\tau_G<t+1/m\}\in\mathcal F_t\).
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-hitting-and-entrance-times}
 For an adapted random walk
 \(S_n\), the first passage time
 \[
@@ -146,7 +148,7 @@ By contrast, \(\sup\{k\le n:S_k=0\}\) is usually not a stopping time: deciding t
 
 ### Information at a stopping time
 
-\begin{definition}
+\begin{definition}\label{definition-information-at-a-stopping-time}
 For a stopping time \(\tau\), define
 \[
 \mathcal F_\tau
@@ -158,7 +160,7 @@ A\cap\{\tau\le t\}\in\mathcal F_t
 This is the sigma-field of events decidable by time \(\tau\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-information-at-a-stopping-time}
 The class
 \(\mathcal F_\tau\) is a sigma-field. If \(\sigma\le\tau\), then
 \(\mathcal F_\sigma\subseteq\mathcal F_\tau\). In discrete time, an adapted process \(X_n\) satisfies
@@ -184,7 +186,7 @@ Finally, for a Borel set \(B\),
 \]
 \end{proof}
 
-\begin{proposition}[Proposition (stopped process).]
+\begin{proposition}[stopped process]\label{proposition-stopped-process}
 If \(X\) is adapted and \(\tau\) is a stopping time, then
 \[
 X_n^\tau:=X_{n\wedge\tau}

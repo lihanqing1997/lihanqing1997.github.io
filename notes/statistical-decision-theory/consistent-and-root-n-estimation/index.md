@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "30. 一致估计与根 n 估计"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/iid-experiments-and-dqm/"
 note_next_url: "/notes/statistical-decision-theory/maximum-likelihood-and-pathologies/"
+note_kind: chapter
+note_chapter: 30
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Consistency identifies the correct local experiment. Root-\(n\) estimation then 
 
 ### Pointwise and uniform consistency
 
-\begin{definition}
+\begin{definition}\label{definition-pointwise-and-uniform-consistency}
 An estimator
 \(\tilde\theta_n\) is pointwise consistent if
 \[
@@ -30,7 +32,7 @@ Globalization and uniform confidence statements require the second form. Pointwi
 
 ### Consistency from uniformly consistent tests
 
-\begin{theorem}
+\begin{theorem}\label{theorem-consistency-from-uniformly-consistent-tests}
 Suppose for every
 \(\varepsilon>0\) there is a finite cover of
 \(\{\theta:d(\theta,\theta_0)\geq\varepsilon\}\) by sets
@@ -48,7 +50,7 @@ This testing construction underlies minimum-distance estimators and posterior co
 
 ### Root-\(n\) consistency and regularity
 
-\begin{definition}
+\begin{definition}\label{definition-root-n-consistency-and-regularity}
 An estimator is root-\(n\) consistent at \(\theta_0\) if
 \[
 \sqrt n(\hat\theta_n-\theta_0)=O_{P_{\theta_0}}(1).
@@ -61,7 +63,7 @@ Root-\(n\) consistency at one point does not imply regularity. Hodges' estimator
 
 ### One-step correction
 
-\begin{theorem}
+\begin{theorem}\label{theorem-one-step-correction}
 In an i.i.d. DQM model, let
 \(\tilde\theta_n\) satisfy
 \[
@@ -123,7 +125,7 @@ With sample splitting and stronger smoothness, related conditions can be weakene
 
 ### Asymptotic linearity
 
-\begin{definition}
+\begin{definition}\label{definition-asymptotic-linearity}
 An estimator is asymptotically linear if
 \[
 \hat\theta_n-\theta_0
@@ -135,7 +137,7 @@ where \(P_{\theta_0}\varphi_{\theta_0}=0\) and
 \(P_{\theta_0}\|\varphi_{\theta_0}\|^2<\infty\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-asymptotic-linearity}
 In a regular parametric model, any regular asymptotically linear estimator satisfies
 \[
 P_{\theta_0}

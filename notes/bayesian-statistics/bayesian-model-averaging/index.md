@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "41. 贝叶斯模型平均"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/entropic-variational-inference/"
 note_next_url: "/notes/bayesian-statistics/dilution-priors-dpp-projection-predictive/"
+note_kind: chapter
+note_chapter: 41
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ note_next_url: "/notes/bayesian-statistics/dilution-priors-dpp-projection-predic
 
 Bayesian model averaging treats the model itself as an unknown quantity. Predictions and summaries should average over posterior model uncertainty rather than condition on a single selected model.
 
-\begin{definition}
+\begin{definition}\label{definition-model-index}
 Let \(M\in\mathcal M\) be a model index with prior \(\pi(M)\), parameter prior \(\pi_M(\theta_M)\), and marginal likelihood
 \[
 m_M(x)=\int p_M(x\mid\theta_M)\pi_M(\theta_M)\,\mathrm{d}\theta_M.
@@ -24,7 +26,7 @@ Then
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-model-index}
 For a future observation \(Y\), the BMA predictive distribution is
 \[
 p(y\mid x)=\sum_{M\in\mathcal M}\Pi(M\mid x)\int p_M(y\mid x,\theta_M)\Pi_M(\mathrm{d}\theta_M\mid x).
@@ -37,13 +39,13 @@ Apply the law of total probability with respect to the posterior distribution of
 
 ### Occam factor
 
-\begin{remark}
+\begin{remark}\label{remark-occam-factor}
 The marginal likelihood averages likelihood over prior volume. A complex model is rewarded only when enough of its prior mass predicts the observed data well, producing the Bayesian Occam effect.
 \end{remark}
 
 ### Bayes factors and posterior odds
 
-\begin{proposition}
+\begin{proposition}\label{proposition-bayes-factors-and-posterior-odds}
 For two models \(M_1,M_0\),
 \[
 {\Pi(M_1\mid x)\over\Pi(M_0\mid x)}
@@ -58,13 +60,13 @@ Divide the two posterior model probabilities. The common normalizing denominator
 
 ### Prediction versus selection
 
-\begin{remark}
+\begin{remark}\label{remark-prediction-versus-selection}
 BMA can have excellent predictive behavior even when posterior mass does not concentrate on a single model. This distinction matters when predictors are redundant or when several models approximate the truth equally well.
 \end{remark}
 
 ### Posterior predictive mixture
 
-\begin{theorem}
+\begin{theorem}\label{theorem-posterior-predictive-mixture}
 For models
 \(M_1,\ldots,M_K\),
 \[
@@ -87,7 +89,7 @@ p(\widetilde y\mid y)
 
 ### Predictive variance decomposition
 
-\begin{proposition}
+\begin{proposition}\label{proposition-predictive-variance-decomposition}
 Let
 \[
 \mu_k=E(\widetilde Y\mid y,M_k),
@@ -113,7 +115,7 @@ Apply total expectation and total variance conditional on the model index. The s
 
 ### Posterior inclusion probabilities
 
-\begin{definition}
+\begin{definition}\label{definition-posterior-inclusion-probabilities}
 In variable selection,
 \[
 \operatorname{PIP}_j
@@ -123,7 +125,7 @@ In variable selection,
 Under additive utility for inclusion decisions, thresholding PIPs can be Bayes optimal, with threshold determined by false-inclusion and false-exclusion costs.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-posterior-inclusion-probabilities}
 If loss is
 \[
 L(S_0,\widehat S)
@@ -146,7 +148,7 @@ Posterior expected loss separates over coordinates. Inclusion costs
 
 ### Median probability model
 
-\begin{theorem}[Theorem (orthogonal prediction setting).]
+\begin{theorem}[orthogonal prediction setting]\label{theorem-orthogonal-prediction-setting}
 In Gaussian linear regression with orthogonal design, common shrinkage structure, and squared-error prediction for future responses with matching design covariance, the model containing all variables with
 \[
 \operatorname{PIP}_j\ge1/2
@@ -162,7 +164,7 @@ The theorem is not universal. Correlated predictors create joint predictive effe
 
 ### Redundant predictors and dilution
 
-\begin{example}
+\begin{example}\label{example-redundant-predictors-and-dilution}
 Suppose \(m\) nearly duplicate predictors produce \(m\) models with almost identical likelihood and prior mass, while one distinct predictor produces one comparable model. A uniform prior over models assigns the redundant predictive direction roughly \(m\) times as much total prior mass. Posterior odds can therefore reflect representation multiplicity rather than distinct predictive evidence.
 \end{example}
 
@@ -170,7 +172,7 @@ Dilution priors allocate mass to neighborhoods of model space or use determinant
 
 ### Model-selection consistency
 
-\begin{theorem}[Theorem (finite model list).]
+\begin{theorem}[finite model list]\label{theorem-finite-model-list}
 If one model \(M_{k_0}\) contains the true distribution, every other model is at positive KL distance or is a regular overfitted extension penalized by dimension, and all model priors are positive, then
 \[
 P(M_{k_0}\mid Y^{(n)})\to1

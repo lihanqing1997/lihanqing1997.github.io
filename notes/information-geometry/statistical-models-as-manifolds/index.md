@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Modèles statistiques comme variétés"
 breadcrumb_child_label_zh: "1. 作为流形的统计模型"
 note_back_url: "/notes/information-geometry/"
 note_next_url: "/notes/information-geometry/tangent-spaces-score-representation/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -14,7 +16,7 @@ Information geometry begins by treating a statistical model as a smooth space of
 
 A statistical manifold is a model with enough smoothness to differentiate probability laws and compare nearby distributions.
 
-\begin{definition}
+\begin{definition}\label{definition-regular-statistical-models}
 Let \((\mathcal X,\mathcal A,\mu)\) be a measured space. A \(d\)-dimensional regular statistical model is a family
 \[
 \mathcal P=\{p_\theta:\theta\in\Theta\subset\mathbb R^d\}
@@ -22,7 +24,7 @@ Let \((\mathcal X,\mathcal A,\mu)\) be a measured space. A \(d\)-dimensional reg
 of positive densities such that \(\Theta\) is open, \(\theta\mapsto p_\theta(x)\) is smooth, and differentiation under \(\int p_\theta\,\mathrm{d}\mu=1\) is justified.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-regular-statistical-models}
 The positivity assumption avoids boundary singularities and lets every model point have the same support. Many important models with boundaries need separate treatment.
 \end{remark}
 
@@ -30,7 +32,7 @@ The positivity assumption avoids boundary singularities and lets every model poi
 
 The parameter is a chart only when different parameter values give different distributions.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-charts-and-identifiability}
 If \(\theta\mapsto p_\theta\) is injective and has full-rank differential, then \(\Theta\) is a coordinate chart for the image \(\mathcal P\). If \(\phi=\phi(\theta)\) is a smooth reparametrization, the same distribution is described by \(p_{\theta(\phi)}\).
 \end{proposition}
 
@@ -42,7 +44,7 @@ Injectivity identifies each point of \(\mathcal P\) with one parameter value. Fu
 
 Tangent vectors are infinitesimal changes of distributions, not merely arrows in parameter space.
 
-\begin{definition}
+\begin{definition}\label{definition-curves-and-tangent-vectors}
 A smooth curve \(t\mapsto p_{\theta(t)}\) through \(p_\theta\) has tangent represented by
 \[
 \dot p_0=\dot\theta^i\partial_i p_\theta,
@@ -52,7 +54,7 @@ A smooth curve \(t\mapsto p_{\theta(t)}\) through \(p_\theta\) has tangent repre
 The second representation is the score representation of the tangent vector.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-curves-and-tangent-vectors}
 Every tangent score \(u=\dot\theta^i\partial_i\ell_\theta\) satisfies \(\mathbb E_\theta u=0\).
 \end{proposition}
 
@@ -69,7 +71,7 @@ Differentiate the normalization identity along the curve:
 
 A construction is geometric only if it transforms tensorially under changes of chart.
 
-\begin{remark}
+\begin{remark}\label{remark-intrinsic-viewpoint}
 This principle is why information geometry emphasizes the Fisher metric, affine connections, duality, and divergences rather than formulas tied to one convenient parametrization.
 \end{remark}
 
@@ -83,7 +85,7 @@ Let \((\mathcal X,\mathcal A,\mu)\) be a measure space and let
 writing a parameter \(\theta\): the map \(\theta\mapsto P_\theta\) must be locally
 injective and sufficiently regular in a topology on probability measures.
 
-\begin{definition}[Definition (regular local model).]
+\begin{definition}[regular local model]\label{definition-regular-local-model}
 A
 \(d\)-dimensional parametrization at \(\theta_0\in\operatorname{int}\Theta\) is
 *quadratic-mean differentiable* if there is
@@ -99,7 +101,7 @@ It is regular when the coordinates are locally identifiable and
 is nonsingular.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-dominated-models-and-regular-parametrizations}
 Quadratic-mean
 differentiability forces \(P_{\theta_0}\dot\ell_{\theta_0}=0\), and the score is
 unique as an element of \(L_2(P_{\theta_0})^d\).
@@ -129,7 +131,7 @@ Two parametrized curves represent the same tangent vector precisely when their
 scores agree \(P\)-almost surely.  This quotient is essential: velocities of
 density coordinates are not intrinsic, whereas scores are.
 
-\begin{example}[Example (a smooth submodel).]
+\begin{example}[a smooth submodel]\label{example-a-smooth-submodel}
 If \(P\) has
 density \(p\) and \(g\in L_\infty(P)\) satisfies \(Pg=0\), then
 \[
@@ -152,7 +154,7 @@ gives the Fisher metric.  Thus a regular statistical model is an immersed
 submanifold of a Hilbert sphere; it is embedded only when its topology agrees
 with the subspace topology and the parametrization has no self-identifications.
 
-\begin{example}[Counterexample (mixture singularity).]
+\begin{example}[Counterexample (mixture singularity)]\label{example-counterexample-mixture-singularity}
 For
 \[
 p_{\alpha,\mu_1,\mu_2}

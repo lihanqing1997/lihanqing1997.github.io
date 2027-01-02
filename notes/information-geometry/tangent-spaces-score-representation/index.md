@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 切空间与分数表示"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/statistical-models-as-manifolds/"
 note_next_url: "/notes/information-geometry/fisher-information-metric/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ The score representation embeds tangent vectors into the Hilbert space of square
 
 The coordinate scores form the basic tangent frame.
 
-\begin{definition}
+\begin{definition}\label{definition-score-vectors}
 For a regular model, the coordinate score functions are
 \[
 s_i(x;\theta)=\partial_i\ell_\theta(x)=\partial_i\log p_\theta(x).
@@ -23,7 +25,7 @@ s_i(x;\theta)=\partial_i\ell_\theta(x)=\partial_i\log p_\theta(x).
 A tangent vector \(u=u^i\partial_i\) is represented by the random variable \(u^is_i\in L_0^2(P_\theta)\), where \(L_0^2(P_\theta)=\{h:\mathbb E_\theta h=0,\ \mathbb E_\theta h^2<\infty\}\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-score-vectors}
 The map \(u^i\partial_i\mapsto u^is_i\) is linear. It is injective exactly when the Fisher information matrix is positive definite.
 \end{proposition}
 
@@ -35,7 +37,7 @@ Linearity is immediate. The squared \(L^2(P_\theta)\)-norm of the image is \(u^i
 
 Scores describe derivatives of expectations by covariance identities.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-differentiating-expectations}
 For a smooth statistic \(h_\theta(x)\),
 \[
 \partial_i\mathbb E_\theta h_\theta
@@ -56,11 +58,11 @@ Since \(\partial_i p_\theta=s_ip_\theta\), the identity follows.
 
 The tangent-space formalism naturally separates identifiable directions from redundant ones.
 
-\begin{definition}
+\begin{definition}\label{definition-centering-and-nuisance-directions}
 A direction \(u\) is null at \(p_\theta\) if \(u^is_i=0\) in \(L^2(P_\theta)\). Null directions do not change the distribution to first order and should be quotiented out of the tangent space.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-centering-and-nuisance-directions}
 In semiparametric statistics, the same idea becomes projection onto tangent spaces and orthogonal complements, producing efficient scores and information bounds.
 \end{remark}
 
@@ -68,7 +70,7 @@ In semiparametric statistics, the same idea becomes projection onto tangent spac
 
 Scores transform covariantly, so tangent coordinates and score functions remain consistent under reparametrization.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-coordinate-transformations}
 If \(\phi=\phi(\theta)\), then
 \[
 \partial_{\phi^a}\ell=\frac{\partial\theta^i}{\partial\phi^a}\partial_{\theta^i}\ell.
@@ -95,7 +97,7 @@ tangent space \(\mathcal T_P\) is the closed linear span of that set in
 \(L_2^0(P)\).  Closure is part of the definition because efficient scores are
 orthogonal projections and therefore require a Hilbert space.
 
-\begin{proposition}[Proposition (chain rule for expectations).]
+\begin{proposition}[chain rule for expectations]\label{proposition-chain-rule-for-expectations}
 If \(t\mapsto P_t\) has score \(g\) at \(0\), and \(f_t\to f_0\) in
 \(L_2(P)\) with \((f_t-f_0)/t\to\dot f_0\) in \(L_1(P)\), then
 \[
@@ -148,7 +150,7 @@ I_{\lambda\psi}&I_{\lambda\lambda}
 The nuisance tangent space is
 \(\mathcal T_\lambda=\{a^\top\ell_\lambda:a\in\mathbb R^q\}\).
 
-\begin{theorem}[Theorem (efficient score).]
+\begin{theorem}[efficient score]\label{theorem-efficient-score}
 If
 \(I_{\lambda\lambda}\) is nonsingular, the orthogonal residual
 \[

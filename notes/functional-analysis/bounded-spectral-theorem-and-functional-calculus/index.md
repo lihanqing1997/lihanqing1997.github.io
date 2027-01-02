@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "20. 有界谱定理与函数演算"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/spectral-theory-for-compact-self-adjoint-operators/"
 note_next_url: "/notes/functional-analysis/unbounded-operators/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ The bounded spectral theorem replaces diagonalization by integration against spe
 
 Functional calculus lets one apply scalar functions to operators. The guiding principle is that an operator with real spectral behavior should support the same continuous operations as its spectrum.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-continuous-functional-calculus}
 Let \(T=T^*\in\mathcal L(H)\) and let \(K=\sigma(T)\subset\mathbb R\). There is a unique isometric unital \(*\)-homomorphism \(\Phi:C(K)\to\mathcal L(H)\) such that \(\Phi(p)=p(T)\) for every polynomial \(p\). We write \(\Phi(f)=f(T)\).
 \end{theorem}
 
@@ -29,7 +31,7 @@ The algebraic properties pass to the limit from polynomials. The \(*\)-property 
 
 Positive linear functionals on \(C(\sigma(T))\) become measures by Riesz representation. This is the bridge from algebraic calculus to spectral integration.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-spectral-measures-from-riesz-representation}
 For each \(x,y\in H\), there is a unique complex regular Borel measure \(\mu_{x,y}\) on \(\sigma(T)\) such that \(\langle f(T)x,y\rangle=\int_{\sigma(T)} f(\lambda)\,\mathrm{d}\mu_{x,y}(\lambda)\) for all \(f\in C(\sigma(T))\).
 \end{theorem}
 
@@ -41,7 +43,7 @@ For fixed \(x\), the map \(f\mapsto\langle f(T)x,x\rangle\) is a positive bounde
 
 A spectral measure is projection-valued rather than scalar-valued because it must remember how different spectral regions act on the Hilbert space.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-projection-valued-measure}
 There exists a unique projection-valued measure \(E\) on \(\sigma(T)\) such that \(T=\int\lambda\,\mathrm{d}E(\lambda)\) and \(f(T)=\int f(\lambda)\,\mathrm{d}E(\lambda)\) for bounded Borel \(f\).
 \end{theorem}
 
@@ -53,7 +55,7 @@ First define \(E(B)\) weakly by \(\langle E(B)x,y\rangle=\mu_{x,y}(B)\). Countab
 
 Spectral projections decompose the space according to where the spectrum lies. They replace eigenspace projections when eigenvectors are not available.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-spectral-projections}
 If \(B\subset\sigma(T)\) is Borel, then \(E(B)H\) is the spectral subspace on which \(T\) has spectrum contained in \(\overline B\), and \(E(B)\) commutes with every bounded operator commuting with \(T\).
 \end{corollary}
 
@@ -65,7 +67,7 @@ The restriction formula follows from \(T E(B)=\int_B\lambda\,\mathrm{d}E(\lambda
 
 In the compact self-adjoint case, the abstract calculus reduces to familiar diagonal formulas. This example should be kept as the mental model for the general theorem.
 
-\begin{example}
+\begin{example}\label{example-compact-case-as-diagonal-calculus}
 For compact self-adjoint \(T\), the spectral measure is atomic away from \(0\): \(E(\{\lambda_j\})\) is projection onto the eigenspace of \(\lambda_j\). The continuous functional calculus reduces to \(f(T)x=f(0)P_{\ker T}x+\sum_j f(\lambda_j)\langle x,e_j\rangle e_j\).
 \end{example}
 

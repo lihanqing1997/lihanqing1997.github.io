@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Problèmes de Cauchy"
 breadcrumb_child_label_zh: "1. 初值问题"
 note_back_url: "/notes/differential-equations/"
 note_next_url: "/notes/differential-equations/picard-iteration-and-contraction/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -18,7 +20,7 @@ questions. The hypotheses needed for each should not be conflated.
 
 ### Classical solutions and the integral equation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-classical-solutions-and-the-integral-equation}
 If \(f\) is continuous, a
 \(C^1\) curve \(x\) solves the initial-value problem on \(I\) if and only if
 \[
@@ -40,7 +42,7 @@ available.
 
 ### Peano existence
 
-\begin{theorem}[Theorem (Peano).]
+\begin{theorem}[Peano]\label{theorem-peano}
 Suppose \(f\) is
 continuous on the rectangle
 \[
@@ -66,7 +68,7 @@ a solution.
 
 ### Picard--Lindelöf uniqueness
 
-\begin{theorem}
+\begin{theorem}\label{theorem-picard-lindelof-uniqueness}
 If \(f\) is continuous and
 locally Lipschitz in \(x\), uniformly for \(t\) on compact subrectangles, then
 there is a unique local solution through every \((t_0,x_0)\).
@@ -78,7 +80,7 @@ the next page.
 
 ### Continuous dependence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-continuous-dependence}
 Suppose \(f,g\) are
 \(L\)-Lipschitz in state on a common region, and \(x,y\) solve
 \[
@@ -108,7 +110,7 @@ Apply the inhomogeneous Gronwall inequality.
 
 ### Existence without uniqueness
 
-\begin{example}
+\begin{example}\label{example-existence-without-uniqueness}
 The scalar problem
 \[
 \dot x=2\sqrt{|x|},\qquad x(0)=0

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 同余与模算术"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/primes-and-unique-factorization/"
 note_next_url: "/notes/number-theory/chinese-remainder-theorem/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Diophantine constraints visible through local residue information.
 
 ### Residue classes
 
-\begin{definition}
+\begin{definition}\label{definition-residue-classes}
 For \(n\ge1\),
 \[
 a\equiv b\pmod n
@@ -26,7 +28,7 @@ The equivalence classes form the ring
 \(\mathbb Z\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-residue-classes}
 The class of \(a\) is a
 unit modulo \(n\) if and only if \(\gcd(a,n)=1\). In that case the extended
 Euclidean algorithm computes its inverse.
@@ -40,7 +42,7 @@ solvable exactly when \(\gcd(a,n)=1\).
 
 ### Linear congruences
 
-\begin{theorem}
+\begin{theorem}\label{theorem-linear-congruences}
 Let \(d=\gcd(a,n)\). The
 congruence
 \[
@@ -58,7 +60,7 @@ class modulo \(n/d\). It lifts to the \(d\) classes
 \(x_0+k(n/d)\), \(0\le k<d\), modulo \(n\).
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-linear-congruences}
 \(18x\equiv30\pmod{42}\) has \(d=6\). Division gives
 \(3x\equiv5\pmod7\), hence \(x\equiv4\pmod7\). The six solutions modulo
 \(42\) are \(4,11,18,25,32,39\).
@@ -66,7 +68,7 @@ class modulo \(n/d\). It lifts to the \(d\) classes
 
 ### Fermat and Euler
 
-\begin{theorem}[Theorem (Euler).]
+\begin{theorem}[Euler]\label{theorem-euler}
 If
 \(\gcd(a,n)=1\), then
 \[
@@ -89,7 +91,7 @@ The product is a unit and can be cancelled.
 
 ### Polynomial congruences
 
-\begin{proposition}
+\begin{proposition}\label{proposition-polynomial-congruences}
 A nonzero polynomial of
 degree \(d\) over a field has at most \(d\) roots. In particular, a polynomial
 modulo a prime has at most its degree many roots unless all coefficients

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "25. 可选停止与可选抽样"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/doob-inequalities-martingale-convergence/"
 note_next_url: "/notes/probability-theory/uniform-integrability-martingale-convergence/"
+note_kind: chapter
+note_chapter: 25
 ---
 {% capture lesson %}
 
@@ -13,14 +15,14 @@ Optional sampling compares a martingale at random observation times. Stopping pr
 
 ### Stopped processes
 
-\begin{definition}
+\begin{definition}\label{definition-stopped-processes}
 For a process \(X_n\) and a stopping time \(\tau\), the stopped process is
 \[
 X_n^\tau=X_{n\wedge\tau}.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-stopped-processes}
 If \(M_n\) is a martingale and \(\tau\) is a stopping time, then
 \(M_n^\tau\) is a martingale.
 \end{proposition}
@@ -44,7 +46,7 @@ Integrability follows because
 
 ### Bounded optional sampling
 
-\begin{theorem}[Theorem (optional sampling).]
+\begin{theorem}[optional sampling]\label{theorem-optional-sampling}
 Let
 \(M\) be a martingale and let \(\sigma\le\tau\) be bounded stopping times. Then
 \[
@@ -78,7 +80,7 @@ Summation gives
 
 ### Unbounded stopping times
 
-\begin{theorem}[Theorem (uniformly integrable stopping).]
+\begin{theorem}[uniformly integrable stopping]\label{theorem-uniformly-integrable-stopping}
 Let \(M\) be a martingale and let \(\tau<\infty\) almost surely. If
 \[
 \{M_{n\wedge\tau}:n\ge0\}
@@ -100,7 +102,7 @@ Since \(\tau<\infty\),
 \(\sigma\wedge n\le\tau\wedge n\), and pass to the limit in \(L^1\).
 \end{proof}
 
-\begin{proposition}[Proposition (bounded increments and integrable time).]
+\begin{proposition}[bounded increments and integrable time]\label{proposition-bounded-increments-and-integrable-time}
 Suppose
 \(|M_n-M_{n-1}|\le C\) almost surely and
 \(\mathbb E\tau<\infty\). Then
@@ -120,7 +122,7 @@ The right side is integrable and independent of \(n\), so the stopped family is 
 
 ### Gambler's ruin
 
-\begin{example}
+\begin{example}\label{example-gambler-s-ruin}
 Let
 \(S_n=i+\sum_{k=1}^n\xi_k\), where
 \(P(\xi_k=\pm1)=1/2\), and stop at
@@ -139,7 +141,7 @@ P_i(S_\tau=N)=\frac{i}{N}.
 \]
 \end{example}
 
-\begin{proposition}[Proposition (expected ruin time).]
+\begin{proposition}[expected ruin time]\label{proposition-expected-ruin-time}
 In the same model,
 \[
 \mathbb E_i\tau=i(N-i).
@@ -165,7 +167,7 @@ The stopped positions are bounded by \(N\), and
 
 ### Why hypotheses cannot be dropped
 
-\begin{example}[Example (failure at an unbounded time).]
+\begin{example}[failure at an unbounded time]\label{example-failure-at-an-unbounded-time}
 Let \(S_n\) be a simple symmetric random walk starting at zero and
 \[
 \tau=\inf\{n\ge0:S_n=1\}.

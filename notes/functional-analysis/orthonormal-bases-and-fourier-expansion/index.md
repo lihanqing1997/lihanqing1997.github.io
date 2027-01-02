@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 正交规范基与傅里叶展开"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/hilbert-spaces-and-orthogonal-projection/"
 note_next_url: "/notes/functional-analysis/riesz-representation-theorem/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Orthonormal bases turn Hilbert-space geometry into coordinates. The point is not
 
 Orthonormal systems give mutually independent directions in Hilbert space. Bessel's inequality is the first sign that coefficients are square-summable.
 
-\begin{definition}
+\begin{definition}\label{definition-orthonormal-systems}
 A family \((e_i)_{i\in I}\) in a Hilbert space \(H\) is orthonormal if \(\langle e_i,e_j\rangle=\delta_{ij}\). It is complete if the only vector orthogonal to every \(e_i\) is \(0\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-orthonormal-systems}
 Bessel inequality: for every finite \(F\subset I\), \(\sum_{i\in F}|\langle x,e_i\rangle|^2\le\|x\|^2\).
 \end{theorem}
 
@@ -31,7 +33,7 @@ Let \(s_F=\sum_{i\in F}\langle x,e_i\rangle e_i\). Orthogonality gives \(\|s_F\|
 
 Parseval's identity is the exact coordinate formula for the norm. It holds precisely when the orthonormal system is complete.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-parseval-identity}
 For an orthonormal family \((e_i)\), the following are equivalent: it is complete; \(\overline{\operatorname{span}}\{e_i\}=H\); for every \(x\in H\), \(x=\sum_i\langle x,e_i\rangle e_i\) in norm; for every \(x\), \(\|x\|^2=\sum_i|\langle x,e_i\rangle|^2\).
 \end{theorem}
 
@@ -45,7 +47,7 @@ If Parseval holds and \(x\) is orthogonal to every \(e_i\), then \(\|x\|^2=0\), 
 
 Every Hilbert space has an orthonormal basis in the Hilbert sense. The proof is a maximality argument plus the projection theorem.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-existence-of-orthonormal-bases}
 Every Hilbert space has a maximal orthonormal basis. If \(H\) is separable, it has a countable orthonormal basis.
 \end{theorem}
 
@@ -59,7 +61,7 @@ If \(H\) is separable, a disjoint-ball argument shows every orthonormal family i
 
 Fourier coefficients are coordinates against an orthonormal system. They turn convergence questions into statements about \(\ell^2\) sequences.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-fourier-coefficients}
 Let \((e_n)\) be an orthonormal basis. The coefficient map \(U:H\to\ell^2\), \(Ux=(\langle x,e_n\rangle)\), is a surjective linear isometry.
 \end{proposition}
 
@@ -71,7 +73,7 @@ Parseval gives \(\|Ux\|_{\ell^2}=\|x\|\). For \(a=(a_n)\in\ell^2\), the partial 
 
 The trigonometric system is the model example linking Hilbert-space expansion with classical Fourier analysis.
 
-\begin{example}
+\begin{example}\label{example-classical-trigonometric-basis}
 In \(L^2[-\pi,\pi]\), the functions \(e_n(t)=(2\pi)^{-1/2}e^{int}\), \(n\in\mathbb Z\), form an orthonormal basis. Completeness is a theorem of Fourier analysis: trigonometric polynomials are dense in \(L^2\). Parseval becomes \(\|f\|_2^2=\sum_{n\in\mathbb Z}|\hat f(n)|^2\).
 \end{example}
 

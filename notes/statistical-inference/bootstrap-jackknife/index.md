@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "20. 自助法与刀切法"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/goodness-of-fit-chi-square/"
 note_next_url: "/notes/statistical-inference/higher-order-asymptotics/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Resampling replaces an unknown sampling law by a data-dependent law and recomput
 
 ### Nonparametric bootstrap law
 
-\begin{definition}
+\begin{definition}\label{definition-nonparametric-bootstrap-law}
 Given \(X_1,\ldots,X_n\), let
 \[
 P_n=\frac1n\sum_{i=1}^n\delta_{X_i}.
@@ -25,7 +27,7 @@ P_n^\star=\frac1n\sum_{i=1}^n\delta_{X_i^\star}.
 Conditional probability and expectation are denoted \(P^\star(\cdot)=P(\cdot\mid X_1,\ldots,X_n)\) and \(\mathbb E^\star\).
 \end{definition}
 
-\begin{definition}[Definition (bootstrap consistency).]
+\begin{definition}[bootstrap consistency]\label{definition-bootstrap-consistency}
 For a statistic \(T_n\) centered at \(\theta(P)\) with scale \(r_n\), the bootstrap is consistent if, for a metric \(d\) that metrizes weak convergence,
 \[
 d\!\left(
@@ -37,7 +39,7 @@ d\!\left(
 
 ### Bootstrap central limit theorem for the mean
 
-\begin{theorem}
+\begin{theorem}\label{theorem-bootstrap-central-limit-theorem-for-the-mean}
 If \(PX^2\lt\infty\) and \(\sigma^2=\operatorname{Var}_P(X)>0\), then
 \[
 \sup_t\left|
@@ -61,7 +63,7 @@ Since \(S_n^2\to_p\sigma^2\), truncation plus \(PX^2\lt\infty\) proves this cond
 
 ### Functional bootstrap delta method
 
-\begin{theorem}[Bootstrap delta theorem.]
+\begin{theorem}[Bootstrap delta theorem]\label{theorem-bootstrap-delta-theorem}
 Suppose
 \[
 \sqrt n(P_n-P)\rightsquigarrow\mathbb G_P
@@ -123,7 +125,7 @@ In a parametric bootstrap, draw \(X_i^\star\sim P_{\hat\theta}\) and refit the p
 
 ### Jackknife pseudovalues
 
-\begin{definition}
+\begin{definition}\label{definition-jackknife-pseudovalues}
 Let \(\hat\theta=T_n(X_1,\ldots,X_n)\) and \(\hat\theta_{(-i)}\) be the estimate after deleting observation \(i\). Put
 \[
 \bar\theta_{(-\cdot)}=\frac1n\sum_{i=1}^n\hat\theta_{(-i)},
@@ -133,7 +135,7 @@ J_i=n\hat\theta-(n-1)\hat\theta_{(-i)}.
 The \(J_i\) are jackknife pseudovalues.
 \end{definition}
 
-\begin{proposition}[Jackknife bias and variance estimates.]
+\begin{proposition}[Jackknife bias and variance estimates]\label{proposition-jackknife-bias-and-variance-estimates}
 Define
 \[
 \widehat{\operatorname{bias}}_{\mathrm{jack}}
@@ -148,7 +150,7 @@ and
 \]
 \end{proposition}
 
-\begin{theorem}[Jackknife consistency for asymptotically linear estimators.]
+\begin{theorem}[Jackknife consistency for asymptotically linear estimators]\label{theorem-jackknife-consistency-for-asymptotically-linear-estimators}
 If
 \[
 \hat\theta-\theta
@@ -178,7 +180,7 @@ Substitution into \(J_i=n\hat\theta-(n-1)\hat\theta_{(-i)}\) cancels every \(\ph
 
 ### When the ordinary bootstrap fails
 
-\begin{example}[Example (sample maximum).]
+\begin{example}[sample maximum]\label{example-sample-maximum}
 If \(X_i\sim U[0,1]\), then
 \[
 n(1-X_{n:n})\rightsquigarrow\operatorname{Exp}(1).

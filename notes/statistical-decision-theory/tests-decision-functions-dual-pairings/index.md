@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 作为决策函数与对偶配对的检验"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/decision-problems-rules-risks/"
 note_next_url: "/notes/statistical-decision-theory/risk-sets-convex-geometry/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A binary test is a bounded measurable decision function. Probability measures ac
 
 ### Randomized tests and power functions
 
-\begin{definition}
+\begin{definition}\label{definition-randomized-tests-and-power-functions}
 A randomized test is a measurable
 \[
 \varphi:\mathcal X\to[0,1].
@@ -32,7 +34,7 @@ Indicator tests \(1_C\) are nonrandomized. Intermediate values are needed to hit
 
 ### The \(L^1\)–\(L^\infty\) pairing
 
-\begin{definition}
+\begin{definition}\label{definition-the-l-1-l-infty-pairing}
 In a dominated experiment
 \(P_\theta\ll\mu\), write \(p_\theta=\mathrm{d}P_\theta/\mathrm{d}\mu\in L^1(\mu)\). A test represents an element of the order interval
 \[
@@ -52,7 +54,7 @@ Size constraints and power objectives are affine in \(\varphi\). A simple-versus
 
 ### The Neyman–Pearson lemma
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-neymanpearson-lemma}
 Let \(P_0,P_1\) have densities \(p_0,p_1\) with respect to \(\mu=P_0+P_1\). Choose \(c\geq0\) and \(\gamma\in[0,1]\) so that
 \[
 \varphi^*
@@ -82,7 +84,7 @@ P_1(\varphi-\varphi^*)
 
 The function \(p_1-cp_0\) is a separating normal: the test takes the extreme value \(1\) where the normal is positive and \(0\) where it is negative. Boundary randomization enforces the affine size constraint.
 
-\begin{corollary}[Corollary (Bayes test).]
+\begin{corollary}[Bayes test]\label{corollary-bayes-test}
 Under prior probabilities \(\pi_0,\pi_1\) and losses \(c_{10}\) for false rejection and \(c_{01}\) for false acceptance, reject precisely when
 \[
 \frac{p_1(x)}{p_0(x)}
@@ -94,7 +96,7 @@ with arbitrary optimal randomization on equality.
 
 ### Total variation as optimal distinguishability
 
-\begin{theorem}
+\begin{theorem}\label{theorem-total-variation-as-optimal-distinguishability}
 For probability measures \(P,Q\),
 \[
 \|P-Q\|_{\mathrm{TV}}
@@ -123,7 +125,7 @@ and equality is attained by the indicator of a positive Hahn set, equivalently \
 Apply the same argument to \(-\nu\). \(\square\)
 \end{proof}
 
-\begin{corollary}[Corollary (minimum testing error).]
+\begin{corollary}[minimum testing error]\label{corollary-minimum-testing-error}
 Under equal prior probabilities and \(0\)-\(1\) loss, the smallest average error in testing \(P\) against \(Q\) is
 \[
 \frac12\{1-\|P-Q\|_{\mathrm{TV}}\}.
@@ -140,7 +142,7 @@ Neyman–Pearson applied to \(P_{\Pi_0}\) and \(P_{\Pi_1}\) gives a Bayes test. 
 
 ### Adjoints of Markov kernels
 
-\begin{proposition}
+\begin{proposition}\label{proposition-adjoints-of-markov-kernels}
 A Markov kernel
 \(K:\mathcal X\rightsquigarrow\mathcal Y\) acts on measures by
 \(P\mapsto PK\) and on bounded decision functions by
@@ -165,7 +167,7 @@ The identity is Tonelli's theorem:
 Positivity and preservation of constants follow because \(K(x,\cdot)\) is a probability measure. \(\square\)
 \end{proof}
 
-\begin{corollary}[Corollary (data processing for total variation).]
+\begin{corollary}[data processing for total variation]\label{corollary-data-processing-for-total-variation}
 \[
 \|PK-QK\|_{\mathrm{TV}}
 \leq\|P-Q\|_{\mathrm{TV}}.

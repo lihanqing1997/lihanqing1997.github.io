@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "21. 稳定律与无限可分律"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/poisson-convergence-processes/"
 note_next_url: "/notes/probability-theory/filtrations-stopping-times/"
+note_kind: chapter
+note_chapter: 21
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Infinitely divisible laws are precisely the possible weak limits of sums from in
 
 ### Convolution roots and examples
 
-\begin{definition}
+\begin{definition}\label{definition-convolution-roots-and-examples}
 A probability law \(\mu\) on \(\mathbb R^d\) is *infinitely divisible* if, for every \(n\ge1\), there is a law \(\mu_n\) such that
 \[
 \mu=\mu_n^{*n}.
@@ -21,7 +23,7 @@ A probability law \(\mu\) on \(\mathbb R^d\) is *infinitely divisible* if, for e
 Equivalently, a random vector \(X\sim\mu\) can, for every \(n\), be represented in distribution as a sum of \(n\) i.i.d. random vectors.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-convolution-roots-and-examples}
 Gaussian laws are infinitely divisible because
 \[
 N_d(m,\Sigma)
@@ -34,7 +36,7 @@ N_d(m/n,\Sigma/n).
 Poisson laws are infinitely divisible by additivity of independent Poisson variables.
 \end{example}
 
-\begin{proposition}[Proposition (compound Poisson law).]
+\begin{proposition}[compound Poisson law]\label{proposition-compound-poisson-law}
 Let
 \(N\sim\operatorname{Poisson}(\lambda)\), let \(Y_j\) be i.i.d. with law \(Q\), independent of \(N\), and put
 \(X=\sum_{j=1}^NY_j\). Then
@@ -62,7 +64,7 @@ Dividing \(\lambda\) by \(n\) produces an \(n\)th convolution root.
 
 ### The Levy-Khintchine representation
 
-\begin{definition}
+\begin{definition}\label{definition-the-levy-khintchine-representation}
 A measure \(\nu\) on
 \(\mathbb R^d\setminus\{0\}\) is a Levy measure if
 \[
@@ -71,7 +73,7 @@ A measure \(\nu\) on
 It may have infinite mass near zero, but only enough small-jump mass for the truncated second moment to remain finite.
 \end{definition}
 
-\begin{theorem}[Theorem (Levy-Khintchine).]
+\begin{theorem}[Levy-Khintchine]\label{theorem-levy-khintchine}
 A law on
 \(\mathbb R^d\) is infinitely divisible if and only if its characteristic function is
 \[
@@ -99,7 +101,7 @@ The three terms have distinct probabilistic meanings: \(b\) is deterministic dri
 
 ### Limits of infinitesimal arrays
 
-\begin{theorem}
+\begin{theorem}\label{theorem-limits-of-infinitesimal-arrays}
 Every weak limit of row sums of an infinitesimal row-wise independent triangular array is infinitely divisible. Conversely, every infinitely divisible law arises as such a limit.
 \end{theorem}
 
@@ -110,7 +112,7 @@ Partition each row into \(m\) consecutive blocks whose maximal contribution vani
 
 ### Stable laws
 
-\begin{definition}
+\begin{definition}\label{definition-stable-laws}
 A nondegenerate law is stable if, for independent copies \(X_1,X_2\) and every \(a,b>0\), there exist \(c>0\) and \(d\in\mathbb R\) such that
 \[
 aX_1+bX_2\stackrel d=cX+d.
@@ -118,7 +120,7 @@ aX_1+bX_2\stackrel d=cX+d.
 It is strictly stable if \(d\) can always be chosen as zero.
 \end{definition}
 
-\begin{theorem}[Theorem (one-dimensional parameterization).]
+\begin{theorem}[one-dimensional parameterization]\label{theorem-one-dimensional-parameterization}
 A nondegenerate stable law has an index \(\alpha\in(0,2]\), scale \(\sigma>0\), skewness \(\beta\in[-1,1]\), and location \(\mu\in\mathbb R\). In a standard parameterization, for \(\alpha\ne1\),
 \[
 \varphi(t)
@@ -152,14 +154,14 @@ for the log characteristic exponent. Continuity and associativity force
 \(r^{-1-\alpha}\), with separate masses in the positive and negative directions. Evaluating the compensated integral gives the displayed formulas. At \(\alpha=2\), the jump term collapses to a Gaussian quadratic exponent.
 \end{proof}
 
-\begin{example}[Examples.]
+\begin{example}[Examples]\label{example-examples}
 The Gaussian law is stable with
 \(\alpha=2\). The standard Cauchy law has \(\alpha=1\), \(\beta=0\), and characteristic function \(e^{-|t|}\). A one-sided Levy distribution has \(\alpha=1/2\) and maximal positive skewness. Except in a few cases, stable densities have no elementary closed form even though their characteristic functions are explicit.
 \end{example}
 
 ### Domains of attraction and regular variation
 
-\begin{theorem}[Theorem (generalized central limit theorem).]
+\begin{theorem}[generalized central limit theorem]\label{theorem-generalized-central-limit-theorem}
 If there exist constants \(a_n>0\), \(b_n\in\mathbb R\) such that
 \[
 \frac{X_1+\cdots+X_n-b_n}{a_n}\Rightarrow Z
@@ -171,7 +173,7 @@ for i.i.d. \(X_i\) and a nondegenerate \(Z\), then \(Z\) is stable. Conversely, 
 Split a sum of \(mn\) observations into \(m\) independent blocks of size \(n\). Any weak limit of the normalized full sum must agree, after the induced scaling and centering, with a sum of \(m\) independent copies of the block limit. This is the stability identity. Conversely, sums of i.i.d. stable variables reproduce the same law under their defining normalization.
 \end{proof}
 
-\begin{proposition}[Proposition (heavy-tail domain of attraction).]
+\begin{proposition}[heavy-tail domain of attraction]\label{proposition-heavy-tail-domain-of-attraction}
 Suppose, for some \(\alpha\in(0,2)\) and slowly varying \(L\),
 \[
 P(X>x)\sim c_+x^{-\alpha}L(x),\qquad
@@ -186,7 +188,7 @@ for an \(\alpha\)-stable law whose skewness is determined by
 \(c_+\) and \(c_-\).
 \end{proposition}
 
-\begin{remark}
+\begin{remark}\label{remark-domains-of-attraction-and-regular-variation}
 For a non-Gaussian
 \(\alpha\)-stable variable,
 \[
@@ -197,7 +199,7 @@ Thus variance is infinite whenever \(\alpha<2\), and the mean is absent when \(\
 
 ### Levy processes
 
-\begin{theorem}
+\begin{theorem}\label{theorem-levy-processes}
 A stochastic process
 \((L_t)_{t\ge0}\) with stationary independent increments, \(L_0=0\), and stochastic continuity satisfies
 \[

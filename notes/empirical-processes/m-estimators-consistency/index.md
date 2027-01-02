@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "25. M-估计量与一致性"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/z-estimators/"
 note_next_url: "/notes/empirical-processes/rates-of-m-estimators/"
+note_kind: chapter
+note_chapter: 25
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ An \(M\)-estimator is defined by optimization rather than an equation. Uniform l
 
 ### Exact and approximate maximizers
 
-\begin{definition}
+\begin{definition}\label{definition-exact-and-approximate-maximizers}
 Let
 \[
 M_n(\theta)=P_nm_\theta,
@@ -31,7 +33,7 @@ The definition accommodates numerical error, nonattainment of the supremum, and 
 
 ### The argmax consistency theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-argmax-consistency-theorem}
 Let \((\Theta,d)\) be a semimetric space. Suppose:
 
 1. \[     \sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|     \xrightarrow{p}0;     \]
@@ -62,7 +64,7 @@ If the optimization error is smaller than \(\Delta_\varepsilon/3\), an approxima
 
 ### Obtaining the uniform law
 
-\begin{proposition}[Proposition (compact Lipschitz criterion).]
+\begin{proposition}[compact Lipschitz criterion]\label{proposition-compact-lipschitz-criterion}
 Suppose \(\Theta\subset\mathbb R^d\) is compact,
 \[
 |m_\theta(x)-m_\eta(x)|
@@ -97,7 +99,7 @@ For nonparametric criteria, one instead verifies that
 
 ### Noncompact parameter spaces
 
-\begin{proposition}
+\begin{proposition}\label{proposition-noncompact-parameter-spaces}
 Global compactness can be replaced by:
 
 1. for every \(\eta>0\), a compact \(K_\eta\subset\Theta\) such that     \(P(\hat\theta_n\in K_\eta)\geq1-\eta+o(1)\);
@@ -117,7 +119,7 @@ together with a uniform stochastic bound on outer shells.
 
 ### Maximum likelihood under correct specification
 
-\begin{example}
+\begin{example}\label{example-maximum-likelihood-under-correct-specification}
 Let \(p_\theta\) be densities and
 \(m_\theta(x)=\log p_\theta(x)\). Under \(P=P_{\theta_0}\),
 \[
@@ -131,7 +133,7 @@ Equality holds only when \(P_\theta=P_{\theta_0}\). Thus model identifiability s
 
 ### Misspecified criteria and pseudo-truth
 
-\begin{example}
+\begin{example}\label{example-misspecified-criteria-and-pseudo-truth}
 If \(P\) is outside the likelihood model, the same estimator converges, under suitable conditions, to
 \[
 \theta^\dagger
@@ -143,7 +145,7 @@ Consistency is then relative to a pseudo-true projection, not to a claim that th
 
 ### Least squares
 
-\begin{example}
+\begin{example}\label{example-least-squares}
 For regression functions \(g_\theta\), minimizing
 \(P_n(Y-g_\theta(X))^2\) targets
 \[
@@ -159,7 +161,7 @@ The population criterion gap is exactly squared \(L_2(P_X)\)-distance, so identi
 
 ### Set identification
 
-\begin{proposition}
+\begin{proposition}\label{proposition-set-identification}
 If the population maximizer set
 \[
 \Theta_0=\arg\max_{\theta\in\Theta}M(\theta)

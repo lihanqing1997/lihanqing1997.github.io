@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 高维 Cox 回归"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/semiparametric-efficiency-cox/"
 note_next_url: "/notes/survival-analysis/bayesian-cox-bvm/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ When \(p\) is comparable to or larger than the number of observed events, the pa
 
 ### Penalized partial likelihood
 
-\begin{definition}
+\begin{definition}\label{definition-penalized-partial-likelihood}
 Let
 \[
 \mathcal L_n(\beta)=-\frac1n\ell_p(\beta).
@@ -27,7 +29,7 @@ The Cox lasso is
 An elastic-net version adds \(\gamma\|\beta\|_2^2/2\); group penalties replace \(\|\beta\|_1\) when variables enter in structured blocks.
 \end{definition}
 
-\begin{proposition}[Proposition (KKT conditions).]
+\begin{proposition}[KKT conditions]\label{proposition-kkt-conditions}
 A vector \(\widehat\beta\) solves the Cox lasso if and only if
 \[
 \nabla\mathcal L_n(\widehat\beta)+\lambda\widehat z=0,
@@ -51,7 +53,7 @@ The objective is convex. Fermat's rule gives
 
 ### Score concentration
 
-\begin{theorem}
+\begin{theorem}\label{theorem-score-concentration}
 Suppose covariates are uniformly bounded by \(K\), the true Cox model holds, and risk-set denominators stay uniformly positive. Then for constants \(c_1,c_2>0\),
 \[
 P\left(
@@ -75,7 +77,7 @@ Its jumps are bounded by \(2K/n\), and its predictable variation is \(O(K^2/n)\)
 
 ### Restricted curvature
 
-\begin{definition}
+\begin{definition}\label{definition-restricted-curvature}
 Let
 \(S=\operatorname{supp}(\beta_0)\), \(|S|=s\), and
 \[
@@ -94,7 +96,7 @@ The Hessian is an event-weighted risk-set covariance. Compatibility therefore me
 
 ### Oracle inequalities
 
-\begin{theorem}
+\begin{theorem}\label{theorem-oracle-inequalities}
 On the event
 \[
 \|\nabla\mathcal L_n(\beta_0)\|_\infty\le\lambda/2,
@@ -134,7 +136,7 @@ so \(\delta\in\mathcal C(S,3)\). Apply compatibility and
 \(\|\delta_S\|_1\le\sqrt s\|\delta_S\|_2\), then solve the resulting quadratic inequality. The restricted eigenvalue version directly controls \(\|\delta\|_2\).
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-oracle-inequalities}
 If
 \(\lambda\asymp\sqrt{\log p/n}\) and
 \(s\log p/n\to0\), then the prediction curvature tends to zero and
@@ -156,7 +158,7 @@ These conditions can fail in highly correlated scientific designs even when pred
 
 ### Debiased Cox inference
 
-\begin{definition}
+\begin{definition}\label{definition-debiased-cox-inference}
 Let
 \[
 \widehat\Sigma=\nabla^2\mathcal L_n(\widehat\beta)
@@ -175,7 +177,7 @@ The debiased coordinate estimator is
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-debiased-cox-inference}
 Suppose the target row of the inverse information is sparse, lasso and inverse-information estimation errors satisfy the required product-rate conditions, and typically
 \[
 s\frac{\log p}{\sqrt n}\to0.

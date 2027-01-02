@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "22. 高斯极值性与高斯信道"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/continuous-alphabets-differential-entropy/"
 note_next_url: "/notes/information-theory/rate-distortion-function/"
+note_kind: chapter
+note_chapter: 22
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Gaussian distributions are extremal for entropy under covariance constraints. Th
 
 ### Maximum entropy at fixed covariance
 
-\begin{theorem}
+\begin{theorem}\label{theorem-maximum-entropy-at-fixed-covariance}
 If \(X\in\mathbb R^d\) has covariance matrix \(\Sigma\), then
 \[
 h(X)\le \frac12\log\big((2\pi e)^d\det\Sigma\big),
@@ -23,7 +25,7 @@ with equality if and only if \(X\) is Gaussian with covariance \(\Sigma\).
 
 ### AWGN capacity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-awgn-capacity}
 For the additive channel \(Y=X+Z\), where \(Z\sim N(0,N)\) is independent noise and \(\mathbb E X^2\le P\), the capacity per use is
 \[
 C=\frac12\log\left(1+\frac PN\right).
@@ -42,7 +44,7 @@ Equality is attained by Gaussian \(X\sim N(0,P)\), independent of \(Z\).
 
 ### Role of Gaussianity
 
-\begin{remark}
+\begin{remark}\label{remark-role-of-gaussianity}
 The theorem is not saying Gaussian noise is easiest; it says that once the noise is Gaussian and the input power is fixed, Gaussian input maximizes output entropy and therefore mutual information.
 \end{remark}
 
@@ -50,7 +52,7 @@ The theorem is not saying Gaussian noise is easiest; it says that once the noise
 
 ### Gaussian maximum-entropy theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gaussian-maximum-entropy-theorem}
 Among all distributions on
 \(\mathbb R^d\) with mean \(\mu\) and covariance \(\Sigma\succ0\),
 \[
@@ -71,7 +73,7 @@ The Gaussian log density is a constant plus a quadratic form, whose expectation 
 
 ### Scalar AWGN capacity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-scalar-awgn-capacity}
 For
 \[
 Y=X+Z,\qquad Z\sim N(0,N),
@@ -95,7 +97,7 @@ Since \(\operatorname{Var}(Y)\le P+N\), Gaussian extremality gives
 
 ### Parallel Gaussian channels and water filling
 
-\begin{theorem}
+\begin{theorem}\label{theorem-parallel-gaussian-channels-and-water-filling}
 For independent subchannels
 \(Y_i=X_i+Z_i\), \(Z_i\sim N(0,N_i)\), with
 \(\sum_iP_i\le P\), capacity is
@@ -120,7 +122,7 @@ so \(P_i=\nu-N_i\) with \(\nu=1/(2\lambda)\). Complementary slackness sets negat
 
 ### Vector Gaussian channel
 
-\begin{theorem}
+\begin{theorem}\label{theorem-vector-gaussian-channel}
 For
 \(Y=HX+Z\), \(Z\sim N(0,\Sigma_Z)\), and covariance constraint
 \(\operatorname{tr}\Sigma_X\le P\),
@@ -140,7 +142,7 @@ Gaussian maximum entropy makes a Gaussian input optimal for every covariance. Wh
 
 ### Gaussian rate-distortion preview
 
-\begin{proposition}
+\begin{proposition}\label{proposition-gaussian-rate-distortion-preview}
 For
 \(X\sim N(0,\sigma^2)\) and squared-error distortion,
 \[
@@ -157,7 +159,7 @@ The optimal test channel is Gaussian and can be represented backward as
 
 ### Worst additive noise lemma
 
-\begin{theorem}
+\begin{theorem}\label{theorem-worst-additive-noise-lemma}
 Under covariance constraints, Gaussian noise minimizes mutual information \(I(X;X+Z)\) for Gaussian \(X\) among independent noises with the same covariance.
 \end{theorem}
 

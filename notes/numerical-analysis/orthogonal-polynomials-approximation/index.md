@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. 正交多项式与逼近"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/polynomial-interpolation/"
 note_next_url: "/notes/numerical-analysis/splines-piecewise-approximation/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Approximation theory asks for the best finite representation of a function under
 
 ### Best approximation
 
-\begin{definition}
+\begin{definition}\label{definition-best-approximation}
 For a normed space \(X\) and finite-dimensional subspace \(V_n\), a best approximation to \(f\) is an element \(v_n\in V_n\) minimizing \(\|f-v\|\) over \(v\in V_n\). The answer depends strongly on the norm.
 \end{definition}
 
 ### Projection theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-projection-theorem}
 In a Hilbert space, the best approximation from a closed subspace \(V\) is the orthogonal projection \(P_Vf\), characterized by \(\langle f-P_Vf,v\rangle=0\) for every \(v\in V\). This is the prototype of Galerkin methods.
 \end{theorem}
 
 ### Orthogonal polynomial expansion
 
-\begin{proposition}
+\begin{proposition}\label{proposition-orthogonal-polynomial-expansion}
 If \(\{p_k\}\) is orthogonal for weight \(w\) on \([a,b]\), then the least-squares polynomial approximation is obtained by truncating the series of coefficients \(\langle f,p_k\rangle_w/\langle p_k,p_k\rangle_w\).
 \end{proposition}
 
 ### Chebyshev approximation
 
-\begin{remark}
+\begin{remark}\label{remark-chebyshev-approximation}
 Chebyshev polynomials organize near-minimax approximation on an interval. Their equioscillation behavior explains why they appear in interpolation nodes, spectral methods, and stable polynomial evaluation.
 \end{remark}
 
 ### Approximation versus computation
 
-\begin{remark}
+\begin{remark}\label{remark-approximation-versus-computation}
 A good approximation space is not enough; the basis must also be numerically usable. Orthogonal or nearly orthogonal bases usually behave better than monomial bases because coefficient perturbations are less amplified.
 \end{remark}
 
@@ -52,7 +54,7 @@ Let \(w(x)>0\) on \([a,b]\) and
 Gram--Schmidt produces orthogonal polynomials
 \(\phi_0,\phi_1,\ldots\), with \(\deg\phi_n=n\).
 
-\begin{theorem}[Theorem (best \(L_2\) approximation).]
+\begin{theorem}[best \(L_2\) approximation]\label{theorem-best-l-2-approximation}
 The polynomial
 \[
 P_nf=\sum_{k=0}^n
@@ -79,7 +81,7 @@ This proves minimality, uniqueness, and the coefficient identity.
 
 ### Three-term recurrence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-three-term-recurrence}
 Monic orthogonal polynomials
 satisfy
 \[

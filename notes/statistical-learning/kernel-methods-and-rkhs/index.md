@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 核方法与 RKHS"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/regularization/"
 note_next_url: "/notes/statistical-learning/support-vector-machines/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Kernel methods turn nonlinear prediction into linear prediction in a Hilbert spa
 
 A positive definite kernel defines a Hilbert space of functions in which evaluation is continuous.
 
-\begin{definition}
+\begin{definition}\label{definition-reproducing-kernels}
 A symmetric function \(K:\mathcal X\times\mathcal X\to\mathbb R\) is positive definite if
 \[
 \sum_{i,j=1}^m a_ia_jK(x_i,x_j)\ge0
@@ -26,7 +28,7 @@ f(x)=\langle f,K_x\rangle_{\mathcal H_K},\qquad K_x(\cdot)=K(x,\cdot).
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-reproducing-kernels}
 For every \(x\), \(|f(x)|\le \|f\|_{\mathcal H_K}\sqrt{K(x,x)}\).
 \end{proposition}
 
@@ -42,7 +44,7 @@ The norm of \(K_x\) is \(\sqrt{\langle K_x,K_x\rangle}=\sqrt{K(x,x)}\).
 
 Regularized empirical problems in an RKHS reduce to finite-dimensional coefficient problems.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-representer-theorem}
 Let \(J(f)=\Phi(\|f\|_{\mathcal H_K})\) with \(\Phi\) strictly increasing. Any minimizer of
 \[
 \sum_{i=1}^n \ell(f(x_i),y_i)+\lambda J(f)
@@ -58,7 +60,7 @@ Decompose \(f=f_S+f_\perp\), where \(f_S\) lies in the data span and \(f_\perp\)
 
 For squared loss, the representer theorem gives an explicit linear system.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-kernel-ridge-regression}
 Kernel ridge regression solves
 \[
 \min_{f\in\mathcal H_K}\frac1n\sum_{i=1}^n(y_i-f(x_i))^2+\lambda\|f\|_{\mathcal H_K}^2.
@@ -82,20 +84,20 @@ and using symmetry of \(K_n\) gives \(K_n(K_n+n\lambda I)\alpha=K_ny\). The disp
 
 Kernel rates depend on the spectrum of the kernel operator, not only on ambient dimension.
 
-\begin{definition}
+\begin{definition}\label{definition-effective-dimension}
 For kernel integral operator \(T\) and regularization \(\lambda>0\), the effective dimension is
 \[
 \mathcal N(\lambda)=\operatorname{tr}\{T(T+\lambda I)^{-1}\}.
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-effective-dimension}
 Fast eigenvalue decay means the RKHS behaves like a low-dimensional space at the resolution \(\lambda\). This quantity appears in variance terms for kernel ridge regression.
 \end{remark}
 
 ### Moore-Aronszajn construction
 
-\begin{theorem}
+\begin{theorem}\label{theorem-moore-aronszajn-construction}
 Every positive-definite kernel
 \(K\) is the reproducing kernel of a unique Hilbert space of functions on
 \(\mathcal X\).
@@ -117,7 +119,7 @@ Positive definiteness makes this a positive semidefinite form; quotient by its n
 
 ### Feature maps and kernel operations
 
-\begin{proposition}
+\begin{proposition}\label{proposition-feature-maps-and-kernel-operations}
 A function \(K\) is positive definite if and only if there is a Hilbert space \(\mathcal H\) and feature map
 \(\Phi:\mathcal X\to\mathcal H\) such that
 \(K(x,x')=\langle\Phi(x),\Phi(x')\rangle_{\mathcal H}\).
@@ -128,7 +130,7 @@ If a feature map exists, every Gram quadratic form is the squared norm of \(\sum
 \(\langle K_x,K_{x'}\rangle=K(x,x')\).
 \end{proof}
 
-\begin{example}[Examples.]
+\begin{example}[Examples]\label{example-examples}
 The linear kernel \(K(x,x')=x^\top x'\) recovers linear prediction.
 The degree-\(m\) polynomial kernel \((c+x^\top x')^m\) corresponds to all monomials up to degree \(m\) with explicit weights.
 The Gaussian kernel
@@ -138,7 +140,7 @@ has an infinite-dimensional feature space and is universal on compact subsets of
 
 ### Mercer expansion
 
-\begin{theorem}
+\begin{theorem}\label{theorem-mercer-expansion}
 Let \(\mathcal X\) be compact,
 \(K\) continuous, and \(P_X\) have full support. The integral operator
 \[
@@ -169,7 +171,7 @@ The spectral theorem applies to the compact positive operator \(T\). The kernel 
 
 ### Population kernel ridge regression
 
-\begin{proposition}
+\begin{proposition}\label{proposition-population-kernel-ridge-regression}
 Let
 \(m(x)=\mathbb E(Y\mid X=x)=\sum_jm_j\varphi_j(x)\). The population minimizer of
 \[
@@ -193,7 +195,7 @@ In the Mercer basis, the objective is the sum over \(j\) of
 
 ### Effective dimension and a variance bound
 
-\begin{theorem}
+\begin{theorem}\label{theorem-effective-dimension-and-a-variance-bound}
 Under bounded-noise and regularity assumptions, kernel ridge regression has the schematic risk bound
 \[
 \mathbb E\|\widehat f_\lambda-m\|_{L^2(P_X)}^2
@@ -218,7 +220,7 @@ terms with \(j\lesssim\lambda^{-1/(2s)}\) are of constant order. Beyond that ind
 
 ### Universality and characteristic kernels
 
-\begin{definition}
+\begin{definition}\label{definition-universality-and-characteristic-kernels}
 On a compact Hausdorff space, a continuous kernel is universal if \(\mathcal H_K\) is dense in
 \(C(\mathcal X)\) under the sup norm. A bounded kernel is characteristic if the mean embedding
 \[
@@ -227,7 +229,7 @@ On a compact Hausdorff space, a continuous kernel is universal if \(\mathcal H_K
 is injective in \(P\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-universality-and-characteristic-kernels}
 The maximum mean discrepancy
 \[
 \operatorname{MMD}_K(P,Q)

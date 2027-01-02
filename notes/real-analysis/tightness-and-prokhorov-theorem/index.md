@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "49. 紧性与普罗霍罗夫定理"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/weak-convergence-of-measures/"
 note_next_url: "/notes/real-analysis/parameter-dependent-integrals/"
+note_kind: chapter
+note_chapter: 49
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Tightness prevents mass from escaping to infinity. Prokhorov's theorem identifie
 
 Tightness says most mass lies in one compact set, uniformly over the family.
 
-\begin{definition}
+\begin{definition}\label{definition-tight-families}
 A family \(\mathcal P\) of probability measures on a metric space \(S\) is tight if for every \(\varepsilon>0\) there is compact \(K\subset S\) such that \(P(K)\ge1-\varepsilon\) for all \(P\in\mathcal P\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-tight-families}
 On \(\mathbb R^d\), a family is tight if and only if \(\lim_{M\to\infty}\sup_{P\in\mathcal P}P(\|x\|>M)=0\).
 \end{proposition}
 
@@ -31,7 +33,7 @@ Closed balls are compact in \(\mathbb R^d\), so the tail condition gives tightne
 
 Tightness is designed to produce weakly convergent subsequences.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-relative-compactness}
 Every tight sequence of probability measures on \(\mathbb R^d\) has a weakly convergent subsequence.
 \end{theorem}
 
@@ -49,7 +51,7 @@ for compact \(K\) carrying uniformly at least \(1-\varepsilon\), continuous comp
 
 Polish spaces admit the same compactness criterion.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-prokhorov-theorem}
 On a Polish space, a family of probability measures is relatively compact for weak convergence if and only if it is tight.
 \end{theorem}
 
@@ -69,7 +71,7 @@ Q(L_m)\ge1-\sum_{j\le m}\varepsilon_j,
 so continuity from above gives \(Q(K)\ge1-\varepsilon\) uniformly over \(Q\in\mathcal C\). Thus \(\mathcal P\) is tight.
 \end{proof}
 
-\begin{definition}[Definition (Prokhorov metric).]
+\begin{definition}[Prokhorov metric]\label{definition-prokhorov-metric}
 For probability measures on a separable metric space,
 \[
 d_{\mathrm P}(P,Q)
@@ -88,7 +90,7 @@ where \(A^\varepsilon=\{x:d(x,A)<\varepsilon\}\). On Polish spaces, \(d_{\mathrm
 
 Moment bounds imply tightness in Euclidean spaces.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-moment-criteria}
 If \(\sup_{P\in\mathcal P}\int \|x\|^p\,\mathrm{d}P(x)\lt \infty\) for some \(p>0\), then \(\mathcal P\) is tight on \(\mathbb R^d\).
 \end{proposition}
 
@@ -100,7 +102,7 @@ Markov's inequality gives \(P(\|x\|>M)\le M^{-p}\int\|x\|^p\,\mathrm{d}P\). Taki
 
 Compactness produces candidates; a determining class identifies the only possible candidate.
 
-\begin{remark}
+\begin{remark}\label{remark-tightness-and-uniqueness-of-subsequential-limits}
 If \((P_n)\) is tight and every weakly convergent subsequence has the same limit \(P\), then \(P_n\Rightarrow P\). Otherwise some bounded-continuous test would stay separated from its \(P\)-integral along a subsequence; Prokhorov would give that subsequence a further weak limit, contradicting uniqueness.
 \end{remark}
 

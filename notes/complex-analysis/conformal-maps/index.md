@@ -6,42 +6,44 @@ breadcrumb_child_label_zh: "15. 共形映射"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/evaluation-of-integrals-by-residues/"
 note_next_url: "/notes/complex-analysis/mobius-transformations/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
 ### Angle preservation
 
-\begin{definition}
+\begin{definition}\label{definition-angle-preservation}
 A holomorphic map \(f\) is conformal at \(a\) if \(f'(a)\ne0\). Its derivative is multiplication by the complex number \(f'(a)\), so infinitesimal lengths are scaled by \(|f'(a)|\) and angles are rotated by \(\arg f'(a)\).
 \end{definition}
 
 ### Local inverse theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-local-inverse-theorem}
 If \(f\) is holomorphic near \(a\) and \(f'(a)\ne0\), then \(f\) is biholomorphic between neighborhoods of \(a\) and \(f(a)\). The inverse is holomorphic and satisfies \((f^{-1})'(f(a))=1/f'(a)\).
 \end{theorem}
 
 ### Critical points
 
-\begin{remark}
+\begin{remark}\label{remark-critical-points}
 If \(f'(a)=0\) and \(f(z)-f(a)=(z-a)^m g(z)\), \(m\ge2\), then locally the map multiplies angles by \(m\). Critical points are precisely where conformality fails.
 \end{remark}
 
 ### Biholomorphic equivalence
 
-\begin{definition}
+\begin{definition}\label{definition-biholomorphic-equivalence}
 Two domains are conformally equivalent if there is a bijective holomorphic map between them whose inverse is holomorphic. Such maps preserve analytic structure but not necessarily Euclidean size or shape.
 \end{definition}
 
 ### Mapping boundaries
 
-\begin{example}
+\begin{example}\label{example-mapping-boundaries}
 The exponential map sends horizontal strips to annuli or punctured planes depending on the strip width. The map \(z\mapsto z^2\) sends a half-plane angle to a full-plane angle, illustrating angle multiplication at a critical point.
 \end{example}
 
 ### Geometry from analysis
 
-\begin{remark}
+\begin{remark}\label{remark-geometry-from-analysis}
 Conformal mapping theory is where complex differentiability becomes geometry: analytic formulas classify and transform planar shapes.
 \end{remark}
 
@@ -54,7 +56,7 @@ local diffeomorphism. A *conformal equivalence* between domains is a
 biholomorphic map. Local conformality does not imply global injectivity:
 \(e^z\) has no critical points but is \(2\pi i\)-periodic.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-local-conformality-and-global-injectivity}
 If \(f:\Omega\to\Omega'\)
 is holomorphic and injective, then \(f'(z)\ne0\) throughout \(\Omega\), and its
 inverse is holomorphic with

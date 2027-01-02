@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 度量空间、紧性与全有界性"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/series-and-absolute-convergence/"
 note_next_url: "/notes/real-analysis/complete-metric-spaces-and-baire-category/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Metric spaces isolate the part of real analysis depending only on distance. Comp
 
 Open sets, closed sets, and convergence are all described by balls.
 
-\begin{definition}
+\begin{definition}\label{definition-metric-topology}
 A metric on \(X\) is a function \(d:X\times X\to[0,\infty)\) that separates points, is symmetric, and satisfies the triangle inequality. The open ball \(B(x,r)\) is \(\{y:d(x,y)\lt r\}\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-metric-topology}
 A set \(F\subset X\) is closed if and only if every convergent sequence in \(F\) has its limit in \(F\).
 \end{proposition}
 
@@ -27,7 +29,7 @@ A set \(F\subset X\) is closed if and only if every convergent sequence in \(F\)
 If \(F\) is closed and \(x_n\in F\), \(x_n\to x\notin F\), then the open complement contains a ball around \(x\), eventually excluding \(x_n\), contradiction. Conversely, if \(F\) is not closed, some \(x\in\overline F\setminus F\). Choose \(x_n\in F\cap B(x,1/n)\); then \(x_n\to x\notin F\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-metric-topology-2}
 A map \(f:(X,d_X)\to(Y,d_Y)\) is continuous at \(x\) if and only if \(x_n\to x\) implies \(f(x_n)\to f(x)\).
 \end{proposition}
 
@@ -39,11 +41,11 @@ The \(\varepsilon\)-\(\delta\) definition immediately gives the sequential impli
 
 In metric spaces, compactness can be tested by sequences.
 
-\begin{definition}
+\begin{definition}\label{definition-sequential-compactness}
 A metric space is sequentially compact if every sequence has a convergent subsequence whose limit lies in the space.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-sequential-compactness}
 In metric spaces, compactness by open covers is equivalent to sequential compactness.
 \end{theorem}
 
@@ -59,11 +61,11 @@ Now let \(\mathcal U\) be an open cover. We claim it has a Lebesgue number: some
 
 Compactness is exactly completeness plus finite approximability at every scale.
 
-\begin{definition}
+\begin{definition}\label{definition-total-boundedness-and-completeness}
 A metric space is totally bounded if for every \(\varepsilon>0\) it can be covered by finitely many balls of radius \(\varepsilon\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-total-boundedness-and-completeness}
 A metric space is compact if and only if it is complete and totally bounded.
 \end{theorem}
 
@@ -75,7 +77,7 @@ Compact spaces are totally bounded by applying a finite subcover to all \(\varep
 {% include_relative _figure1.html %}
 {:/nomarkdown}
 
-\begin{example}[Example (bounded is weaker than totally bounded).]
+\begin{example}[bounded is weaker than totally bounded]\label{example-bounded-is-weaker-than-totally-bounded}
 Let \(X\) be an infinite set with the discrete metric \(d(x,y)=1\) for \(x\ne y\). Its diameter is \(1\), so it is bounded. But every ball of radius \(1/2\) is a singleton, and no finite collection covers \(X\). Thus \(X\) is complete and bounded but not compact.
 \end{example}
 
@@ -83,7 +85,7 @@ Let \(X\) be an infinite set with the discrete metric \(d(x,y)=1\) for \(x\ne y\
 
 Compactness survives continuous maps and produces extrema.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-continuous-images}
 If \(f:X\to Y\) is continuous and \(K\subset X\) is compact, then \(f(K)\) is compact. If \(Y=\mathbb R\), then \(f\) attains its maximum and minimum on \(K\).
 \end{proposition}
 
@@ -91,7 +93,7 @@ If \(f:X\to Y\) is continuous and \(K\subset X\) is compact, then \(f(K)\) is co
 An open cover of \(f(K)\) pulls back to an open cover of \(K\), which has a finite subcover; pushing forward gives a finite subcover of \(f(K)\). A compact subset of \(\mathbb R\) is closed and bounded, so its supremum and infimum belong to it.
 \end{proof}
 
-\begin{theorem}[Theorem (Heine-Cantor).]
+\begin{theorem}[Heine-Cantor]\label{theorem-heine-cantor}
 A continuous map from a compact metric space into a metric space is uniformly continuous.
 \end{theorem}
 
@@ -103,7 +105,7 @@ If uniform continuity failed, there would be \(\varepsilon_0>0\) and pairs \(x_n
 
 Euclidean compactness has a simple closed-and-bounded form.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-heine-borel-in-euclidean-space}
 A subset of \(\mathbb R^d\) is compact if and only if it is closed and bounded.
 \end{theorem}
 

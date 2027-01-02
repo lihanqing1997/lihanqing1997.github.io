@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "27. 乘积实验中的检验、估计与下界"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/independent-nonidentically-distributed-observations/"
 note_next_url: "/notes/statistical-decision-theory/empirical-measures-and-vc-classes/"
+note_kind: chapter
+note_chapter: 27
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A minimax lower bound is proved by replacing estimation with a testing problem t
 
 ### Le Cam's two-point method
 
-\begin{theorem}
+\begin{theorem}\label{theorem-le-cam-s-two-point-method}
 Let \(d\) be a semimetric and suppose
 \[
 d(\theta_0,\theta_1)\geq2s.
@@ -50,7 +52,7 @@ Hellinger or KL inequalities make the testing affinity calculable:
 
 ### Fano's inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fano-s-inequality}
 Let \(J\) be uniform on
 \(\{1,\ldots,M\}\), and let \(X\mid J=j\sim P_j\). For every classifier \(\hat J(X)\),
 \[
@@ -77,7 +79,7 @@ Since \(I(J;X)=H(J)-H(J\mid X)\) and \(H(J)=\log M\), rearrange. For the second 
 \(I(J;X)=M^{-1}\sum_jD_{\mathrm{KL}}(P_j\|\bar P)\). \(\square\)
 \end{proof}
 
-\begin{corollary}[Corollary (packing lower bound).]
+\begin{corollary}[packing lower bound]\label{corollary-packing-lower-bound}
 Suppose
 \(d(\theta_j,\theta_k)\geq2s\) for \(j\ne k\), and
 \[
@@ -98,7 +100,7 @@ s^r\left(
 
 ### Assouad's hypercube
 
-\begin{theorem}[Theorem (Assouad).]
+\begin{theorem}[Assouad]\label{theorem-assouad}
 Let parameters be indexed by
 \(\omega\in\{0,1\}^m\). Suppose changing coordinate \(j\) changes the target by at least \(s_j\) in an additive loss, and let \(P_\omega\) be the corresponding laws. Then
 \[
@@ -121,7 +123,7 @@ Assouad reduces estimation to \(m\) binary decisions and is especially effective
 
 ### Product divergence calculations
 
-\begin{proposition}
+\begin{proposition}\label{proposition-product-divergence-calculations}
 \[
 D_{\mathrm{KL}}\!\left(
 \bigotimes_iP_i\,\middle\|\,\bigotimes_iQ_i
@@ -140,7 +142,7 @@ These identities make local perturbations tractable. Choose separation large eno
 
 ### A nonparametric rate calculation
 
-\begin{example}[Example (smooth regression heuristic).]
+\begin{example}[smooth regression heuristic]\label{example-smooth-regression-heuristic}
 Place \(m\asymp h^{-d}\) disjoint bumps of width \(h\) and height \(h^s\) in an \(s\)-smooth function class. Neighboring hypercube vertices differ in squared \(L_2\)-loss by order
 \(h^{2s+d}\), while \(n\) observations give KL divergence of order
 \(nh^{2s+d}\) per changed bump. Choose

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 热方程"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/maximum-principles/"
 note_next_url: "/notes/differential-equations/wave-equation/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ Fourier, energy, and semigroup representations.
 
 ### The heat kernel on Euclidean space
 
-\begin{definition}
+\begin{definition}\label{definition-the-heat-kernel-on-euclidean-space}
 For \(t>0\), the heat
 kernel on \(\mathbb R^n\) is
 \[
@@ -27,7 +29,7 @@ It satisfies \(\Gamma_t\ge0\), \(\int_{\mathbb R^n}\Gamma_t\,\mathrm{d}x=1\),
 and \(\Gamma_t*\Gamma_s=\Gamma_{t+s}\).
 \end{definition}
 
-\begin{theorem}[Theorem (Cauchy problem).]
+\begin{theorem}[Cauchy problem]\label{theorem-cauchy-problem}
 If
 \(u_0\in L^p(\mathbb R^n)\), \(1\le p\le\infty\), then
 \[
@@ -73,7 +75,7 @@ High frequencies are suppressed faster than low frequencies. This is the
 spectral origin of smoothing and the reason the backward heat equation is
 unstable.
 
-\begin{proposition}[Proposition (energy identity).]
+\begin{proposition}[energy identity]\label{proposition-energy-identity}
 A
 sufficiently regular solution of \(u_t-\Delta u=0\) on a bounded domain
 \(\Omega\), with \(u=0\) on \(\partial\Omega\), satisfies
@@ -109,7 +111,7 @@ on domains: if \(u_0\le v_0\) and the lateral boundary data are ordered, then
 
 ### Bounded domains and forcing
 
-\begin{theorem}[Theorem (spectral solution).]
+\begin{theorem}[spectral solution]\label{theorem-spectral-solution}
 Let
 \((\lambda_k,\phi_k)\) be the Dirichlet eigenpairs of \(-\Delta\) on a smooth
 bounded domain, orthonormal in \(L^2(\Omega)\). For
@@ -124,7 +126,7 @@ u(t)=e^{t\Delta}u_0+\int_0^t e^{(t-s)\Delta}f(s)\,\mathrm{d}s.
 \]
 \end{theorem}
 
-\begin{example}[Example (loss of information backward in time).]
+\begin{example}[loss of information backward in time]\label{example-loss-of-information-backward-in-time}
 On \((0,\pi)\), initial data
 \(u_0^{(k)}(x)=k^{-1}\sin(kx)\) tend to zero in \(L^2\), while at a fixed
 terminal time \(T\), recovering them from

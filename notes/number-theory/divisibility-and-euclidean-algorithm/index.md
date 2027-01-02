@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Divisibilité et algorithme d’Euclide"
 breadcrumb_child_label_zh: "1. 整除与欧几里得算法"
 note_back_url: "/notes/number-theory/"
 note_next_url: "/notes/number-theory/primes-and-unique-factorization/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ language of algebraic number theory.
 
 ### Divisibility and greatest common divisors
 
-\begin{definition}
+\begin{definition}\label{definition-divisibility-and-greatest-common-divisors}
 For \(a,b\in\mathbb Z\),
 \(a\mid b\) if \(b=ac\) for some \(c\in\mathbb Z\). A greatest common divisor
 of \(a,b\), not both zero, is the unique positive integer \(d\) satisfying
@@ -25,7 +27,7 @@ c\mid a,\ c\mid b\Longrightarrow c\mid d.
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (division algorithm).]
+\begin{theorem}[division algorithm]\label{theorem-division-algorithm}
 For
 \(a\in\mathbb Z\) and \(b>0\), there are unique integers \(q,r\) such that
 \[
@@ -54,7 +56,7 @@ r_{k-1}&=q_kr_k,\qquad r_k>0.
 \]
 Because remainders strictly decrease, the process terminates.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-euclidean-algorithm}
 The last nonzero remainder
 is \(\gcd(a,b)\). Moreover there exist \(x,y\in\mathbb Z\) such that
 \[
@@ -73,7 +75,7 @@ the first claim. Substituting the remainder equations backward expresses
 identity.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-the-euclidean-algorithm}
 \[
 252=1\cdot198+54,\quad
 198=3\cdot54+36,\quad
@@ -87,7 +89,7 @@ Thus \(\gcd(252,198)=18\), and back-substitution gives
 
 ### Linear Diophantine equations
 
-\begin{theorem}
+\begin{theorem}\label{theorem-linear-diophantine-equations}
 The equation
 \[
 ax+by=c

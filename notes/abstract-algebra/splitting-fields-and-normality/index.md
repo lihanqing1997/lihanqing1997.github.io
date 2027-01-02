@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 分裂域与正规性"
 note_back_url: "/notes/abstract-algebra/"
 note_prev_url: "/notes/abstract-algebra/field-extensions/"
 note_next_url: "/notes/abstract-algebra/separable-extensions/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -13,11 +15,11 @@ Splitting fields are the smallest fields where a polynomial breaks into linear f
 
 ### Splitting fields
 
-\begin{definition}
+\begin{definition}\label{definition-splitting-fields}
 Let \(f\in K[x]\). A splitting field of \(f\) over \(K\) is an extension \(L/K\) such that \(f\) factors into linear factors over \(L\), and \(L\) is generated over \(K\) by the roots of \(f\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-splitting-fields}
 Every nonconstant polynomial has a splitting field, unique up to \(K\)-isomorphism.
 \end{theorem}
 
@@ -27,17 +29,17 @@ Existence follows by adjoining one root of an irreducible factor and inducting o
 
 ### Normal extensions
 
-\begin{definition}
+\begin{definition}\label{definition-normal-extensions}
 An algebraic extension \(L/K\) is normal if every irreducible polynomial in \(K[x]\) that has one root in \(L\) splits completely over \(L\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-normal-extensions}
 A finite extension \(L/K\) is normal iff \(L\) is the splitting field over \(K\) of some polynomial in \(K[x]\).
 \end{theorem}
 
 ### Embedding criterion
 
-\begin{proposition}
+\begin{proposition}\label{proposition-embedding-criterion}
 Let \(L/K\) be finite inside an algebraic closure \(\overline K\). Then \(L/K\) is normal iff every \(K\)-embedding \(L\hookrightarrow\overline K\) has image \(L\).
 \end{proposition}
 
@@ -47,27 +49,27 @@ A \(K\)-embedding sends a root of an irreducible polynomial to another root of t
 
 ### Quadratic and cubic examples
 
-\begin{example}
+\begin{example}\label{example-quadratic-and-cubic-examples}
 Every quadratic extension in characteristic not \(2\) is normal: if \(L=K(\sqrt a)\), then the minimal polynomial \(x^2-a\) has roots \(\pm\sqrt a\), both in \(L\).
 \end{example}
 
-\begin{counterexample}
+\begin{counterexample}\label{counterexample-quadratic-and-cubic-examples}
 \(\mathbb Q(\sqrt[3]{2})/\mathbb Q\) is not normal. The polynomial \(x^3-2\) has one root \(\sqrt[3]{2}\) in the field, but the other roots \(\zeta_3\sqrt[3]{2}\) and \(\zeta_3^2\sqrt[3]{2}\) are not real and hence not in \(\mathbb Q(\sqrt[3]{2})\).
 \end{counterexample}
 
 ### Normal closure
 
-\begin{definition}
+\begin{definition}\label{definition-normal-closure}
 The normal closure of a finite extension \(E/K\) inside \(\overline K\) is the smallest normal extension of \(K\) containing \(E\). It is obtained by adjoining all conjugates of generators of \(E\).
 \end{definition}
 
-\begin{calculation}
+\begin{calculation}\label{calculation-normal-closure}
 The normal closure of \(\mathbb Q(\sqrt[3]{2})\) is \(\mathbb Q(\sqrt[3]{2},\zeta_3)\), the splitting field of \(x^3-2\). This extension has degree \(6\) over \(\mathbb Q\).
 \end{calculation}
 
 ### Normality is not separability
 
-\begin{remark}
+\begin{remark}\label{remark-normality-is-not-separability}
 Normality says all conjugates are present. Separability says the conjugates are distinct. Galois extensions require both conditions for finite extensions.
 \end{remark}
 

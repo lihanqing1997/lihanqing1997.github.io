@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. 拟牛顿与割线方法"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/newtons-method/"
 note_next_url: "/notes/optimization/gauss-newton-fisher-scoring-irwls/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -36,7 +38,7 @@ freedom, so an update principle is needed.
 
 ### The BFGS rank-two update
 
-\begin{definition}
+\begin{definition}\label{definition-the-bfgs-rank-two-update}
 Given a symmetric
 positive-definite \(B_k\) and \(s_k^\top y_k>0\), BFGS sets
 \[
@@ -53,7 +55,7 @@ H_{k+1}
 \]
 \end{definition}
 
-\begin{proposition}[Secant and positive-definite preservation.]
+\begin{proposition}[Secant and positive-definite preservation]\label{proposition-secant-and-positive-definite-preservation}
 The BFGS matrix is symmetric,
 \(B_{k+1}s_k=y_k\), and \(B_{k+1}\succ0\) whenever
 \(B_k\succ0\) and \(s_k^\top y_k>0\).
@@ -93,7 +95,7 @@ which is a descent direction whenever \(H_k\succ0\). One then chooses
 \(\alpha_k>0\) by line search and sets \(x_{k+1}=x_k+\alpha_kp_k\).
 The update incorporates the curvature observed over this accepted step.
 
-\begin{theorem}[Local superlinear convergence.]
+\begin{theorem}[Local superlinear convergence]\label{theorem-local-superlinear-convergence}
 Suppose \(f\) is twice continuously differentiable, strongly convex near
 \(x^\star\), and its Hessian is Lipschitz there. Under a line search that
 eventually accepts unit steps and the Dennis-More condition

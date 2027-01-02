@@ -12,6 +12,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Explain how imitation errors compound under distribution shift and compare demonstrations with pairwise preferences.
+{: .note-learning-goal}
+
 {::nomarkdown}
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
 {:/nomarkdown}
@@ -21,7 +24,7 @@ note_chapter: 19
 {:/nomarkdown}
 
 {::nomarkdown}
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="/notes/reinforcement-learning/labs/#lab-6">Lab 6</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="/notes/reinforcement-learning/labs/#lab-6">Lab 6</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">Sources and further reading</a></nav>
 {:/nomarkdown}
 
 {::nomarkdown}
@@ -64,15 +67,13 @@ At \(H=100\) and \(\varepsilon=0.01\), the first step can contribute at most \(0
 
 Dataset aggregation (DAgger) alternates between rolling out a learner, querying the expert on visited states, and refitting on the accumulated state–expert-action pairs. The expert label can differ from the executed action.
 
-\begin{proposition}[[Proposition 19.1 (A learner-distribution bound).](#imitation-bound){: .note-permalink}]
+\begin{proposition}[A learner-distribution bound]\label{imitation-bound}
 Write \(J_c\) for expected total cost. Suppose the expert cost-to-go disadvantage \(Q_{c,h}^E(s,a)-V_{c,h}^E(s)\) is bounded above by \(u\) for every action. For deterministic expert \(E\) and a learner with average disagreement \(\bar e\) under its own state distributions, \[J_c(\pi)-J_c(E)\le uH\bar e.\]
 \end{proposition}
-{: #imitation-bound data-result-number="19.1"}
 
-\begin{proof}
+\begin{proof}\label{proof-imitation-bound}
 Insert \(V_{c,h+1}^E(S_{h+1})-V_{c,h}^E(S_h)\) into each stage cost along learner trajectories. The added terms telescope to \(-J_c(E)\) in expectation. Conditional on state and action the modified cost has mean \(Q_{c,h}^E-V_{c,h}^E\), zero on expert actions and at most \(u\) elsewhere. Sum the bounds.
 \end{proof}
-{: data-proof-status="proof" #proof-imitation-bound}
 
 If an error can increase all remaining costs, \(u\) can grow with \(H\). A linear-in-\(H\) conclusion requires a recovery assumption keeping \(u\) bounded. A no-regret supervised guarantee on the sequence of learner distributions naturally controls a uniform mixture of iterates.
 
@@ -100,172 +101,106 @@ For a pair ordered winner first the loss is \(\log(1+e^{-\Delta})\) with derivat
 
 For example, scores \((2,1)\) and \((102,101)\) predict exactly the same judgments for this prompt because both have gap \(1\). If someone hands you the number \(102\) for a single answer, the comparison data alone do not tell you how good that answer is on an absolute scale. They tell you how often it should beat another answer whose score you also know.
 
-\begin{proposition}[[Proposition 19.2 (Identifiability of item scores).](#comparison-graph){: .note-permalink}]
+\begin{proposition}[Identifiability of item scores]\label{comparison-graph}
 For one prompt, form a graph with responses as vertices and compared pairs as edges. Under the unit-scale Bradley–Terry model, population comparison probabilities in \((0,1)\) identify scores up to one additive constant per connected component, assuming the probabilities admit such scores.
 \end{proposition}
-{: #comparison-graph data-result-number="19.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-comparison-graph}
 The log odds on edge \((i,j)\) equal \(r_i-r_j\). Any two solutions have equal differences and hence their difference is constant along every path. Conversely each component shift leaves all observed log odds unchanged.
 \end{proof}
-{: data-proof-status="proof" #proof-comparison-graph}
 
 This population statement does not imply existence of a finite maximum likelihood estimate. If a single pair always has the same winner, its likelihood increases as its gap tends to infinity.
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-19-1}
+<span class="rl-anchor" id="exercise-32-1"></span> The expert chooses left three times and right once at a state. Find the unconstrained cloning optimum.
 
-<li id="exercise-19-1" markdown="1">
-
-<span class="rl-anchor" id="exercise-32-1"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-1">Exercise 19.1.</a></strong> The expert chooses left three times and right once at a state. Find the unconstrained cloning optimum.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Minimize the Bernoulli negative log likelihood.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Let \(p\) be the probability of choosing left. The four labels have likelihood \(p^3(1-p)\), so the negative log likelihood is \(-3\log p-\log(1-p)\). Setting its derivative \(-3/p+1/(1-p)\) to zero gives \(3(1-p)=p\), hence \(p=3/4\). The positive second derivative confirms the minimum.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-19-2}
+<span class="rl-anchor" id="exercise-32-2"></span> For \(H=10\) and \(\varepsilon=0.02\) compute the coupling bound.
 
-</li>
-
-<li id="exercise-19-2" markdown="1">
-
-<span class="rl-anchor" id="exercise-32-2"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-2">Exercise 19.2.</a></strong> For \(H=10\) and \(\varepsilon=0.02\) compute the coupling bound.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Sum the ten probabilities.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The sum is \(0.02(10)(11)/2=1.1\) cost units. The final disagreement probability alone is bounded by \(0.2\), a different quantity.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-19-3}
+<span class="rl-anchor" id="exercise-32-3"></span> A dataset records only states and learner actions after the learner leaves the lane. Is appending it a DAgger update?
 
-</li>
-
-<li id="exercise-19-3" markdown="1">
-
-<span class="rl-anchor" id="exercise-32-3"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-3">Exercise 19.3.</a></strong> A dataset records only states and learner actions after the learner leaves the lane. Is appending it a DAgger update?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Identify who provided the labels.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The learner would train on its own recovery attempts, including mistakes. DAgger needs the expert’s proposed action at each queried state. The label can be obtained after the rollout if the state contains enough context.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-19-4}
+For scores \(2\) and \(1\), compute the first response’s win probability and loss if it wins.
 
-</li>
-
-<li id="exercise-19-4" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-4">Exercise 19.4.</a></strong> For scores \(2\) and \(1\), compute the first response’s win probability and loss if it wins.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Only the gap matters.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The gap is one. The probability is \(1/(1+e^{-1})\approx0.731\) and the loss is \(\log(1+e^{-1})\approx0.313\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-19-5}
+Eight of ten independent comparisons favor the first response. Find the unrestricted gap MLE.
 
-</li>
-
-<li id="exercise-19-5" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-5">Exercise 19.5.</a></strong> Eight of ten independent comparisons favor the first response. Find the unrestricted gap MLE.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 The fitted Bernoulli probability matches the sample proportion.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The fitted probability is \(0.8\). Applying the logit gives \(\log(8/2)=\log4\). With ten wins the likelihood increases toward an infinite gap, motivating regularization.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-19-6}
+Two sets of responses are compared only within their own set. Which shifts remain invisible?
 
-</li>
-
-<li id="exercise-19-6" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-6">Exercise 19.6.</a></strong> Two sets of responses are compared only within their own set. Which shifts remain invisible?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 View responses as vertices and comparisons as edges.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Each connected component has its own additive constant. Every observed edge difference stays fixed if its endpoints shift together. Comparing a response across components adds information about their relative offset.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-19-7}
+For two equally weighted routes with features \(0,1\), find the likelihood gradient at \(w=0\) when \(70\%\) of experts take route one.
 
-</li>
-
-<li id="exercise-19-7" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-7">Exercise 19.7.</a></strong> For two equally weighted routes with features \(0,1\), find the likelihood gradient at \(w=0\) when \(70\%\) of experts take route one.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Subtract the model feature mean from the empirical one.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 At zero both paths have probability one half. The gradient is \(0.7-0.5=0.2\), so increasing \(w\) raises the likelihood. At the optimum \(\sigma(w)=0.7\).
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3><ul>
 <li><a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade and Sun, Reinforcement Learning: Theory and Algorithms (June 27, 2026), Ch. 13</a></li>
 <li><a href="https://arxiv.org/abs/1011.0686">DAgger</a></li>
 <li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Reinforcement Learning: An Introduction, second edition</a></li>

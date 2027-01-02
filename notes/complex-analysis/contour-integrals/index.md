@@ -6,42 +6,44 @@ breadcrumb_child_label_zh: "3. 围道积分"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/power-series-and-analytic-functions/"
 note_next_url: "/notes/complex-analysis/cauchy-theorem/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
 ### Paths and contour integrals
 
-\begin{definition}
+\begin{definition}\label{definition-paths-and-contour-integrals}
 A path is a piecewise \(C^1\) map \(\gamma:[a,b]\to U\). For a continuous function \(f\), define \[ \int_\gamma f(z)\,\mathrm{d}z=\int_a^b f(\gamma(t))\gamma'(t)\,\mathrm{d}t. \] Reparametrization preserving orientation does not change the integral.
 \end{definition}
 
 ### Length estimate
 
-\begin{proposition}
+\begin{proposition}\label{proposition-length-estimate}
 If \(M=\sup_{z\in\gamma}|f(z)|\) and \(L(\gamma)\) is the path length, then \(|\int_\gamma f\,\mathrm{d}z|\le M L(\gamma)\). This estimate is the basic analytic control behind limiting arguments with contours.
 \end{proposition}
 
 ### Primitives
 
-\begin{theorem}
+\begin{theorem}\label{theorem-primitives}
 If \(f=F'\) on \(U\), then \(\int_\gamma f\,\mathrm{d}z=F(\gamma(b))-F(\gamma(a))\). Hence every closed contour integral of a function with a primitive is zero.
 \end{theorem}
 
 ### Path independence
 
-\begin{corollary}
+\begin{corollary}\label{corollary-path-independence}
 On a connected open set, a continuous function has a primitive if and only if its integral over every closed path is zero. One constructs the primitive by fixing a base point and integrating along paths.
 \end{corollary}
 
 ### Integral of reciprocal powers
 
-\begin{calculation}
+\begin{calculation}\label{calculation-integral-of-reciprocal-powers}
 On the circle \(\gamma(t)=a+re^{it}\), \(0\le t\le2\pi\), one has \(\int_\gamma (z-a)^n\,\mathrm{d}z=0\) for \(n\ne-1\), while \(\int_\gamma (z-a)^{-1}\,\mathrm{d}z=2\pi i\). This single exceptional exponent is the source of residues.
 \end{calculation}
 
 ### Orientation
 
-\begin{remark}
+\begin{remark}\label{remark-orientation}
 Reversing a contour changes the sign of the integral. Positively oriented boundary curves keep the region on the left as they are traversed.
 \end{remark}
 
@@ -58,7 +60,7 @@ The definition extends to rectifiable paths using line integration against the
 complex measure induced by \(\gamma\). It is invariant under orientation-
 preserving piecewise \(C^1\) reparametrization and changes sign under reversal.
 
-\begin{proposition}[Proposition (ML estimate).]
+\begin{proposition}[ML estimate]\label{proposition-ml-estimate}
 If
 \(|f|\le M\) on the image of \(\gamma\), then
 \[
@@ -80,7 +82,7 @@ the real integral:
 
 ### Primitives and path independence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-primitives-and-path-independence}
 For continuous
 \(f:\Omega\to\mathbb C\), the following are equivalent on a connected open
 set:
@@ -105,7 +107,7 @@ line segment and use continuity:
 
 ### The index of a closed curve
 
-\begin{definition}
+\begin{definition}\label{definition-the-index-of-a-closed-curve}
 If \(a\notin\gamma\), the
 winding number is
 \[
@@ -114,7 +116,7 @@ winding number is
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-the-index-of-a-closed-curve}
 \(\operatorname{Ind}(\gamma,a)\in\mathbb Z\), is locally constant on
 \(\mathbb C\setminus\gamma\), and is zero on the unbounded component.
 \end{proposition}

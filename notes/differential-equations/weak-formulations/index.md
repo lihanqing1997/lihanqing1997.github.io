@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 弱形式"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/sobolev-spaces-and-traces/"
 note_next_url: "/notes/differential-equations/elliptic-equations/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -26,7 +28,7 @@ multiply by \(v\in C_c^\infty(\Omega)\) and integrate by parts:
 =\int_\Omega fv\,\mathrm{d}x.
 \]
 
-\begin{definition}
+\begin{definition}\label{definition-poisson-equation}
 A weak solution is
 \(u\in H_0^1(\Omega)\) satisfying
 \[
@@ -41,7 +43,7 @@ F(v)=\int_\Omega fv.
 
 ### Lax--Milgram well-posedness
 
-\begin{theorem}[Theorem (Lax--Milgram).]
+\begin{theorem}[Lax--Milgram]\label{theorem-lax-milgram}
 Let \(V\) be a
 Hilbert space, \(a:V\times V\to\mathbb R\) bounded and coercive:
 \[
@@ -92,7 +94,7 @@ uniqueness modulo constants.
 
 ### Energy minimization
 
-\begin{proposition}
+\begin{proposition}\label{proposition-energy-minimization}
 If \(a\) is symmetric and
 coercive, the weak solution uniquely minimizes
 \[

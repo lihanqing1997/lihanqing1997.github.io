@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 费雪度量与局部可区分性"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/fisher-information-metric/"
 note_next_url: "/notes/information-geometry/fisher-rao-length-distance/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ The Fisher metric is the second-order part of several statistical divergences. I
 
 Nearby models are separated quadratically by Fisher information.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-second-order-kl-expansion}
 For a regular model,
 \[
 D_{\mathrm{KL}}(p_\theta\|p_{\theta+\mathrm{d}\theta})
@@ -35,7 +37,7 @@ Taking \(\mathbb E_\theta(\ell_\theta-\ell_{\theta+\mathrm{d}\theta})\), the fir
 
 Different divergences share the same local metric up to scale.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-hellinger-and-chi-square-geometry}
 The squared Hellinger distance satisfies
 \[
 H^2(p_\theta,p_{\theta+\mathrm{d}\theta})
@@ -52,7 +54,7 @@ Differentiate \(\sqrt{p_\theta}\): \(\partial_i\sqrt p=\frac12s_i\sqrt p\). The 
 
 The same metric controls local estimation lower bounds.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cramer-rao-interpretation}
 For an unbiased estimator \(T\) of a scalar parameter \(\psi(\theta)\),
 \[
 \operatorname{Var}_\theta(T)\ge \partial_i\psi\,g^{ij}\,\partial_j\psi.
@@ -67,7 +69,7 @@ Differentiate \(\mathbb E_\theta T=\psi(\theta)\) to obtain \(\partial_i\psi=\op
 
 The Fisher metric is the quadratic geometry behind LAN and Gaussian local approximations.
 
-\begin{remark}
+\begin{remark}\label{remark-local-experiments}
 For \(n\) i.i.d. observations, Fisher information scales by \(n\), so local alternatives of size \(n^{-1/2}\) have finite statistical separation. This is why Fisher geometry appears throughout asymptotic statistics.
 \end{remark}
 
@@ -75,7 +77,7 @@ For \(n\) i.i.d. observations, Fisher information scales by \(n\), so local alte
 
 ### Second-order separation of nearby laws
 
-\begin{theorem}[Theorem (local divergence expansion).]
+\begin{theorem}[local divergence expansion]\label{theorem-local-divergence-expansion}
 For a quadratic-mean differentiable model at \(\theta\),
 \[
 D_{\mathrm{KL}}(P_\theta\|P_{\theta+h})
@@ -114,7 +116,7 @@ of information losses, even though their global geometries differ.
 
 ### Local asymptotic normality
 
-\begin{theorem}[Theorem (LAN consequence).]
+\begin{theorem}[LAN consequence]\label{theorem-lan-consequence}
 For iid data
 from a regular model and fixed \(h\),
 \[
@@ -135,7 +137,7 @@ The local experiment is therefore Gaussian shift:
 estimation precision, and contiguity.  This is the operational content of the
 Fisher line element.
 
-\begin{example}[Example (local testing power).]
+\begin{example}[local testing power]\label{example-local-testing-power}
 For a
 scalar regular model, the score test of \(H_0:\theta=\theta_0\) rejects when
 \(\Delta_n/\sqrt{I_{\theta_0}}>z_{1-\alpha}\).  Under
@@ -149,7 +151,7 @@ distinguishability.
 
 ### Information bounds as metric duality
 
-\begin{theorem}[Theorem (Cramér--Rao).]
+\begin{theorem}[Cramér--Rao]\label{theorem-cramer-rao}
 If \(T\) is
 unbiased for a differentiable scalar functional \(\psi(\theta)\), then
 \[

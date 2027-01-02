@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "39. 一致可积性与维塔利收敛"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/modes-of-convergence/"
 note_next_url: "/notes/real-analysis/lp-spaces/"
+note_kind: chapter
+note_chapter: 39
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Uniform integrability is the condition that prevents mass from escaping into rar
 
 Uniform integrability controls tails uniformly over a family.
 
-\begin{definition}
+\begin{definition}\label{definition-uniform-integrability}
 On a finite measure space, a family \(\mathcal F\subset L^1(\mu)\) is uniformly integrable if
 \[
 \sup_{f\in\mathcal F}\int_{\{|f|>M\}}|f|\,\mathrm{d}\mu\to0
@@ -23,7 +25,7 @@ On a finite measure space, a family \(\mathcal F\subset L^1(\mu)\) is uniformly 
 as \(M\to\infty\).
 \end{definition}
 
-\begin{proposition}[Proposition (equivalent finite-measure criterion).]
+\begin{proposition}[equivalent finite-measure criterion]\label{proposition-equivalent-finite-measure-criterion}
 On \(\mu(X)<\infty\), \(\mathcal F\) is uniformly integrable if and only if
 \[
 \sup_{f\in\mathcal F}\|f\|_1<\infty
@@ -54,7 +56,7 @@ so first choose \(M\) for the tail and then \(\delta\) for the bounded part. Con
 Choose \(M\) so large that this is below the uniform absolute-continuity threshold; then \(\sup_f\int_{A_f}|f|<\varepsilon\).
 \end{proof}
 
-\begin{remark}[Remark (infinite spaces require spatial control).]
+\begin{remark}[infinite spaces require spatial control]\label{remark-infinite-spaces-require-spatial-control}
 On an infinite measure space, value-tail control alone does not prevent mass from spreading. For
 \[
 f_n=\frac1n\mathbf1_{[0,n]}\quad\text{on }\mathbb R,
@@ -62,7 +64,7 @@ f_n=\frac1n\mathbf1_{[0,n]}\quad\text{on }\mathbb R,
 \(f_n\to0\) uniformly and the value tails vanish, but \(\|f_n\|_1=1\). A global Vitali theorem there requires, in addition, uniform tightness of the integrals outside finite-measure sets.
 \end{remark}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-uniform-integrability}
 If \(|f|\le g\in L^1\) for all \(f\in\mathcal F\), then \(\mathcal F\) is uniformly integrable.
 \end{proposition}
 
@@ -74,7 +76,7 @@ The tail integral is bounded by \(\int_{\{g>M\}}g\,\mathrm{d}\mu\), which tends 
 
 Convex superlinear bounds characterize uniform integrability.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-de-la-vallee-poussin-criterion}
 A family \(\mathcal F\subset L^1\) is uniformly integrable if and only if there is an increasing convex \(\Phi\) with \(\Phi(t)/t\to\infty\) and \(\sup_{f\in\mathcal F}\int\Phi(|f|)\,\mathrm{d}\mu\lt \infty\).
 \end{theorem}
 
@@ -106,7 +108,7 @@ Writing \(\Phi(t)\) by summation over its slope increments and using the layer-c
 
 Uniform integrability plus convergence in measure is exactly \(L^1\) convergence.
 
-\begin{theorem}[Theorem (Vitali).]
+\begin{theorem}[Vitali]\label{theorem-vitali}
 On a finite measure space, if \(f_n\to f\) in measure and \(\{f_n\}\) is uniformly integrable, then \(f\in L^1\) and \(\|f_n-f\|_1\to0\). Conversely, \(L^1\) convergence implies uniform integrability of \(\{f_n\}\cup\{f\}\).
 \end{theorem}
 
@@ -136,7 +138,7 @@ For the converse, let \(f_n\to f\) in \(L^1\). Given \(\varepsilon\), choose \(N
 
 Uniform integrability is also a compactness condition.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-weak-compactness-in-l-1}
 On a finite measure space, a bounded subset of \(L^1\) is relatively weakly compact if and only if it is uniformly integrable.
 \end{theorem}
 
@@ -148,7 +150,7 @@ This is the Dunford-Pettis theorem. One direction follows because weak compactne
 
 Uniform integrability is the missing condition that prevents rare large observations from surviving a probabilistic limit.
 
-\begin{remark}
+\begin{remark}\label{remark-convergence-of-expectations}
 On a probability space, if \(X_n\to X\) in probability and \(\{X_n\}\) is uniformly integrable, then
 \[
 \mathbb E|X_n-X|\to0,

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 守恒律"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/wave-equation/"
 note_next_url: "/notes/differential-equations/semigroup-methods/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ so weak solutions and an additional entropy principle are essential.
 
 ### Weak formulation and jump condition
 
-\begin{definition}
+\begin{definition}\label{definition-weak-formulation-and-jump-condition}
 A bounded function \(u\)
 is a weak solution of
 \[
@@ -29,7 +31,7 @@ if for every \(\varphi\in C_c^\infty(\mathbb R\times[0,\infty))\),
 \]
 \end{definition}
 
-\begin{proposition}[Proposition (Rankine-Hugoniot).]
+\begin{proposition}[Rankine-Hugoniot]\label{proposition-rankine-hugoniot}
 If a
 piecewise smooth weak solution jumps from \(u_-\) to \(u_+\) across
 \(x=s(t)\), then
@@ -69,7 +71,7 @@ finite time: characteristics cross and a shock forms.
 
 ### Entropy solutions
 
-\begin{definition}[Definition (Kruzhkov).]
+\begin{definition}[Kruzhkov]\label{definition-kruzhkov}
 A weak
 solution is an entropy solution if, for every \(k\in\mathbb R\),
 \[
@@ -90,7 +92,7 @@ f'(u_+)\le
 \]
 This is the Lax condition.
 
-\begin{theorem}[Theorem (Kruzhkov contraction).]
+\begin{theorem}[Kruzhkov contraction]\label{theorem-kruzhkov-contraction}
 For
 \(u_0,v_0\in L^1\cap L^\infty\), scalar entropy solutions satisfy
 \[
@@ -115,7 +117,7 @@ Integration in \(x\) removes the flux term and yields the contraction.
 
 ### The Riemann problem
 
-\begin{example}
+\begin{example}\label{example-the-riemann-problem}
 For a strictly convex flux
 and data \(u_0=u_L\) on \(x<0\), \(u_0=u_R\) on \(x>0\): if \(u_L>u_R\), the
 entropy solution is a shock moving with

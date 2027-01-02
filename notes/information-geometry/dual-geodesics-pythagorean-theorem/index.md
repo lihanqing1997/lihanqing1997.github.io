@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "25. 对偶测地线与毕达哥拉斯定理"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/canonical-divergence/"
 note_next_url: "/notes/information-geometry/information-projections/"
+note_kind: chapter
+note_chapter: 25
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ The generalized Pythagorean theorem is the geometric heart of information projec
 
 In a dually flat manifold, primal and dual geodesics are straight in different coordinate systems.
 
-\begin{definition}
+\begin{definition}\label{definition-dual-geodesics}
 A \(\nabla\)-geodesic is affine in \(\theta\)-coordinates. A \(\nabla^*\)-geodesic is affine in \(\eta\)-coordinates. These two notions of straightness are dual through \(g\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-dual-geodesics}
 For exponential families, exponential geodesics are straight in natural parameters; mixture geodesics are straight in expectation or probability coordinates.
 \end{remark}
 
@@ -27,7 +29,7 @@ For exponential families, exponential geodesics are straight in natural paramete
 
 The Pythagorean theorem follows from a Bregman three-point identity.
 
-\begin{lemma}
+\begin{lemma}\label{lemma-three-point-identity}
 For the canonical divergence,
 \[
 D(p,r)-D(p,q)-D(q,r)
@@ -43,7 +45,7 @@ Write each divergence in Bregman form and cancel the potential terms. The remain
 
 Orthogonality of primal and dual geodesics makes the three-point term vanish.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-generalized-pythagorean-theorem}
 If the \(\nabla\)-geodesic from \(q\) to \(p\) and the \(\nabla^*\)-geodesic from \(q\) to \(r\) meet \(g\)-orthogonally at \(q\), then
 \[
 D(p,r)=D(p,q)+D(q,r).
@@ -58,7 +60,7 @@ The tangent of the primal geodesic is represented by \(\theta(p)-\theta(q)\); th
 
 Information projection is a Pythagorean footpoint in dual geometry.
 
-\begin{remark}
+\begin{remark}\label{remark-projection-interpretation}
 Many maximum-likelihood, maximum-entropy, and variational projection statements are concrete versions of this theorem.
 \end{remark}
 
@@ -77,7 +79,7 @@ coincide. Their tangent pairing is especially simple because
 
 ### The exact three-point relation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-exact-three-point-relation}
 For any \(p,q,r\),
 \[
 \mathcal D(p,r)
@@ -94,7 +96,7 @@ divergences as
 leaving the displayed cross pairing.
 \end{proof}
 
-\begin{corollary}[Corollary (Pythagorean theorem).]
+\begin{corollary}[Pythagorean theorem]\label{corollary-pythagorean-theorem}
 If the
 primal geodesic \(q\to p\) is orthogonal at \(q\) to the dual geodesic
 \(q\to r\), then
@@ -109,7 +111,7 @@ vectors because one is represented in \(\theta\)-coordinates and the other in
 
 ### Affine submanifolds and projection
 
-\begin{theorem}
+\begin{theorem}\label{theorem-affine-submanifolds-and-projection}
 Let \(\mathcal C\) be closed
 and primal affine, and let \(q\) minimize \(\mathcal D(p,\cdot)\) over
 \(\mathcal C\) in the orientation matching the dual normal. Then the dual

@@ -95,7 +95,7 @@ ordinary proofs under different disguises.
 
 ### Independence changes the meaning of adoption
 
-G?del proved that choice is consistent with ZF if ZF is consistent by
+Gödel proved that choice is consistent with ZF if ZF is consistent by
 constructing the inner model \(L\). Cohen later proved that its negation is
 also relatively consistent through forcing. Choice is therefore not a theorem
 waiting for a cleverer proof from ZF. Using ZFC is a declared mathematical

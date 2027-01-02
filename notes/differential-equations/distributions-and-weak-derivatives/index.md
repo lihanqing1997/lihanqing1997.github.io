@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 分布与弱导数"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/bifurcations/"
 note_next_url: "/notes/differential-equations/sobolev-spaces-and-traces/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ language for weak PDE solutions, fundamental solutions, and singular sources.
 
 ### Test functions and distributions
 
-\begin{definition}
+\begin{definition}\label{definition-test-functions-and-distributions}
 Let
 \(\Omega\subset\mathbb R^d\) be open.
 \(\mathcal D(\Omega)=C_c^\infty(\Omega)\) carries the topology in which
@@ -38,7 +40,7 @@ ordinary locally integrable function.
 
 ### Distributional derivatives
 
-\begin{definition}
+\begin{definition}\label{definition-distributional-derivatives}
 For a multi-index
 \(\alpha\),
 \[
@@ -50,7 +52,7 @@ This definition is forced by integration by parts and has no boundary term
 because \(\varphi\) is compactly supported.
 \end{definition}
 
-\begin{example}[Example (jump derivative).]
+\begin{example}[jump derivative]\label{example-jump-derivative}
 For the
 Heaviside function \(H=\mathbf1_{(0,\infty)}\),
 \[
@@ -64,7 +66,7 @@ Thus \(H'=\delta_0\) in distributions.
 
 ### Convergence and differentiation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-convergence-and-differentiation}
 If \(T_n\to T\) in
 \(\mathcal D'(\Omega)\), meaning
 \(\langle T_n,\varphi\rangle\to\langle T,\varphi\rangle\) for every test
@@ -107,7 +109,7 @@ Moreover \(T*\rho_\varepsilon\to T\) in distributions. For
 
 ### Fundamental solutions
 
-\begin{definition}
+\begin{definition}\label{definition-fundamental-solutions}
 A fundamental solution of a
 constant-coefficient operator \(L\) is a distribution \(E\) satisfying
 \[

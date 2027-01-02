@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. Sanov 定理与信息投影"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/method-of-types/"
 note_next_url: "/notes/information-theory/information-spectrum/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Sanov theorem turns relative entropy into the rate function for empirical measur
 
 ### Empirical-measure deviations
 
-\begin{theorem}
+\begin{theorem}\label{theorem-empirical-measure-deviations}
 Let \(X_1,\ldots,X_n\sim P\) iid on a finite alphabet and let \(\widehat P_n\) be the empirical law. For a set \(\Gamma\) of probability measures,
 \[
 P(\widehat P_n\in\Gamma)\approx \exp\{-n\inf_{Q\in\Gamma}D(Q\|P)\},
@@ -23,7 +25,7 @@ with the usual interior and closure qualifications for exact lower and upper bou
 
 ### Information projection
 
-\begin{definition}
+\begin{definition}\label{definition-information-projection}
 An information projection of \(P\) onto a constraint set \(\Gamma\) is a minimizer
 \[
 Q^\star\in\operatorname*{argmin}_{Q\in\Gamma}D(Q\|P).
@@ -39,7 +41,7 @@ Group sequences by type. The number of possible types is polynomial in \(n\), wh
 
 ### Conditional limit principle
 
-\begin{remark}
+\begin{remark}\label{remark-conditional-limit-principle}
 Conditioned on the rare event \(\widehat P_n\in\Gamma\), empirical laws concentrate near the information projection when it is unique. This is the finite-alphabet form of maximum entropy under constraints.
 \end{remark}
 
@@ -47,7 +49,7 @@ Conditioned on the rare event \(\widehat P_n\in\Gamma\), empirical laws concentr
 
 ### Sanov's theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-sanov-s-theorem}
 Let \(X_i\) be iid with law \(P\) on a finite alphabet and let \(\widehat P_n\) be the empirical law. For a set \(\Gamma\) of probability measures,
 \[
 -\inf_{Q\in\Gamma^\circ}D(Q\|P)
@@ -75,7 +77,7 @@ Continuity of KL on the relevant support completes the limit.
 
 ### Cramér's theorem by contraction
 
-\begin{corollary}
+\begin{corollary}\label{corollary-cramer-s-theorem-by-contraction}
 For a real function \(f\) on the alphabet,
 \[
 P\left(\frac1n\sum_if(X_i)\in B\right)
@@ -93,7 +95,7 @@ The sample mean is the continuous map
 
 ### Information projection
 
-\begin{definition}
+\begin{definition}\label{definition-information-projection-2}
 The information projection of \(P\) onto a set \(\mathcal C\) is
 \[
 Q^*\in\arg\min_{Q\in\mathcal C}D(Q\|P).
@@ -104,7 +106,7 @@ Conditioned on the rare event \(\widehat P_n\in\mathcal C\), empirical distribut
 
 ### Exponential-family form under moment constraints
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exponential-family-form-under-moment-constraints}
 Minimize \(D(Q\|P)\) subject to
 \(Qf_j=c_j\), \(j=1,\ldots,k\), and \(Q1=1\). At an interior optimum,
 \[
@@ -128,7 +130,7 @@ Stationarity in \(q(x)\) gives
 
 ### Pythagorean inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-pythagorean-inequality}
 If \(\mathcal C\) is convex and
 \(Q^*\) is the I-projection of \(P\) onto \(\mathcal C\), then for every
 \(Q\in\mathcal C\),
@@ -160,7 +162,7 @@ Thus maximizing entropy under constraints is equivalent to projecting the unifor
 
 ### Rare-event conditional law
 
-\begin{proposition}
+\begin{proposition}\label{proposition-rare-event-conditional-law}
 Suppose \(\mathcal C\) has unique I-projection \(Q^*\). For fixed \(k\), conditioned on
 \(\widehat P_n\in\mathcal C\),
 \[

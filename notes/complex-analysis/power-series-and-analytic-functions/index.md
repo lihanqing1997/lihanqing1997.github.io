@@ -6,42 +6,44 @@ breadcrumb_child_label_zh: "2. 幂级数与解析函数"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/complex-differentiability/"
 note_next_url: "/notes/complex-analysis/contour-integrals/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
 ### Radius of convergence
 
-\begin{definition}
+\begin{definition}\label{definition-radius-of-convergence}
 A complex power series centered at \(a\) has the form \(\sum_{n=0}^\infty c_n(z-a)^n\). Its radius is \(R=(\limsup |c_n|^{1/n})^{-1}\), with the usual conventions. It converges absolutely for \(|z-a|<R\) and diverges for \(|z-a|>R\).
 \end{definition}
 
 ### Uniform convergence on compact subdiscs
 
-\begin{proposition}
+\begin{proposition}\label{proposition-uniform-convergence-on-compact-subdiscs}
 For every \(0<r<R\), the series converges uniformly and absolutely on \(\overline{D(a,r)}\). This follows from the Weierstrass test after choosing \(\rho\) with \(r<\rho<R\) and comparing \(|c_n|r^n\) with a geometric tail.
 \end{proposition}
 
 ### Termwise differentiation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-termwise-differentiation}
 Inside the disc of convergence, a power series defines a holomorphic function and may be differentiated term by term: \[ \frac{\mathrm{d}}{\mathrm{d}z}\sum_{n=0}^\infty c_n(z-a)^n=\sum_{n=1}^\infty n c_n(z-a)^{n-1}. \] The differentiated series has the same radius of convergence.
 \end{theorem}
 
 ### Identity of coefficients
 
-\begin{proposition}
+\begin{proposition}\label{proposition-identity-of-coefficients}
 If two power series agree on a set with an accumulation point inside the common disc of convergence, then all their coefficients agree. In particular, if \(f(z)=\sum c_n(z-a)^n\), then \(c_n=f^{(n)}(a)/n!\).
 \end{proposition}
 
 ### Analytic continuation warning
 
-\begin{remark}
+\begin{remark}\label{remark-analytic-continuation-warning}
 A power series gives a local representation. The same holomorphic function may require different power series around different centers, and singularities determine how far each local expansion can reach.
 \end{remark}
 
 ### Geometric series model
 
-\begin{example}
+\begin{example}\label{example-geometric-series-model}
 The function \((1-z)^{-1}\) equals \(\sum_{n\ge0}z^n\) on \(|z|<1\). Around \(a\ne1\), it has a different expansion whose radius is exactly \(|1-a|\), the distance to the nearest singularity.
 \end{example}
 
@@ -49,7 +51,7 @@ The function \((1-z)^{-1}\) equals \(\sum_{n\ge0}z^n\) on \(|z|<1\). Around \(a\
 
 ### Cauchy--Hadamard radius
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cauchy-hadamard-radius}
 For
 \(\sum_{n\ge0}a_n(z-z_0)^n\), let
 \[
@@ -71,7 +73,7 @@ to point.
 
 ### Uniform convergence and differentiation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-uniform-convergence-and-differentiation}
 Inside its radius of
 convergence, a power series converges uniformly on every closed subdisc and may
 be differentiated term by term:
@@ -108,7 +110,7 @@ so analytic functions form a local algebra.
 
 ### Uniqueness of coefficients
 
-\begin{proposition}
+\begin{proposition}\label{proposition-uniqueness-of-coefficients}
 If a power series represents
 \(f\) near \(z_0\), then
 \[

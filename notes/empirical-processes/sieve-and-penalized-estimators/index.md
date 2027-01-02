@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "27. 筛估计与惩罚估计量"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/rates-of-m-estimators/"
 note_next_url: "/notes/empirical-processes/semiparametric-and-random-empirical-processes/"
+note_kind: chapter
+note_chapter: 27
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Infinite-dimensional estimation requires a mechanism that prevents the empirical
 
 ### Sieve estimators
 
-\begin{definition}
+\begin{definition}\label{definition-sieve-estimators}
 A sieve is a sequence
 \(\Theta_n\subset\Theta\), usually finite dimensional, whose union is dense in the target space. A sieve \(M\)-estimator satisfies
 \[
@@ -27,7 +29,7 @@ Let
 be a population sieve projection.
 \end{definition}
 
-\begin{proposition}[Proposition (basic sieve decomposition).]
+\begin{proposition}[basic sieve decomposition]\label{proposition-basic-sieve-decomposition}
 For any metric \(d\),
 \[
 d(\hat\theta_n,\theta_0)
@@ -42,7 +44,7 @@ The decomposition is elementary but organizes the proof: first approximate the t
 
 ### Series least squares
 
-\begin{theorem}[Theorem (rate calculation).]
+\begin{theorem}[rate calculation]\label{theorem-rate-calculation}
 Suppose
 \(g_0\) is \(s\)-smooth on \([0,1]^d\), and a \(k\)-dimensional basis admits an approximation \(g_k^\circ\) satisfying
 \[
@@ -70,7 +72,7 @@ Orthogonality of least squares gives a basic inequality comparing \(\hat g_k\) w
 
 ### Penalized empirical risk
 
-\begin{definition}
+\begin{definition}\label{definition-penalized-empirical-risk}
 Given a nonnegative complexity functional \(J\), a penalized estimator minimizes
 \[
 P_n\ell_\theta+\lambda_nJ(\theta)
@@ -86,7 +88,7 @@ often have finite entropy. The basic inequality shows that \(\hat\theta_n\) lies
 
 ### The penalized least-squares basic inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-penalized-least-squares-basic-inequality}
 In the regression model
 \(Y=f_0(X)+\varepsilon\), \(E(\varepsilon\mid X)=0\), let
 \[
@@ -119,7 +121,7 @@ All stochastic analysis is now concentrated in the multiplier-type term
 
 ### An abstract oracle inequality
 
-\begin{proposition}
+\begin{proposition}\label{proposition-an-abstract-oracle-inequality}
 Suppose an event of probability at least \(1-\eta\) satisfies, for every \(g\) in the relevant difference class,
 \[
 2|P_n(\varepsilon g)|
@@ -142,7 +144,7 @@ A useful oracle inequality makes the last penalty deterministic or bounds it by 
 
 ### Sparsity penalties
 
-\begin{example}[Example (lasso basic inequality).]
+\begin{example}[lasso basic inequality]\label{example-lasso-basic-inequality}
 In fixed-design linear regression \(Y=X\beta_0+\varepsilon\),
 \[
 \hat\beta
@@ -162,7 +164,7 @@ On \(\|X^\top\varepsilon/n\|_\infty\leq\lambda/2\), duality bounds the stochasti
 
 ### Quadratic penalties and effective dimension
 
-\begin{example}[Example (spectral regularization).]
+\begin{example}[spectral regularization]\label{example-spectral-regularization}
 For a Hilbert-space penalty
 \(J(f)=\|f\|_{\mathcal H}^2\), diagonalize the empirical or population covariance operator with eigenvalues \(\mu_j\). The regularized effective dimension
 \[

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 最大似然估计"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/point-estimation-principles/"
 note_next_url: "/notes/statistical-inference/asymptotic-tools/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Maximum likelihood turns the sample log-likelihood into a random optimization pr
 
 ### Exact and approximate maximizers
 
-\begin{definition}
+\begin{definition}\label{definition-exact-and-approximate-maximizers}
 An exact maximum-likelihood estimator satisfies
 \[
 \ell_n(\hat\theta_n)=\sup_{\theta\in\Theta}\ell_n(\theta).
@@ -27,7 +29,7 @@ while root-\(n\) distribution theory commonly requires an optimization error \(o
 
 An exact maximizer need not exist on a noncompact or open parameter space. A measurable approximate maximizer is therefore the natural asymptotic object. In mixture models the likelihood may even be unbounded, so constraints or penalties are part of the model specification rather than mere numerical conveniences.
 
-\begin{proposition}[Invariance of the MLE.]
+\begin{proposition}[Invariance of the MLE]\label{proposition-invariance-of-the-mle}
 If \(\hat\theta\) maximizes \(L(\theta;x)\) and \(\psi=g(\theta)\), then the profile MLE
 \[
 \hat\psi\in\arg\max_{\psi}\sup_{\theta:g(\theta)=\psi}L(\theta;x)
@@ -41,7 +43,7 @@ The fiber containing \(\hat\theta\) has profile likelihood at least \(L(\hat\the
 
 ### Consistency by separation of the population criterion
 
-\begin{theorem}[Argmax consistency theorem.]
+\begin{theorem}[Argmax consistency theorem]\label{theorem-argmax-consistency-theorem}
 Let \(M_n:\Theta\to\mathbb R\) be random criteria and \(M:\Theta\to\mathbb R\). Suppose, for every \(\varepsilon>0\),
 \[
 \sup_{\theta\in\Theta}|M_n(\theta)-M(\theta)|\to_p0,
@@ -78,7 +80,7 @@ Hence \(\hat\theta_n\) lies inside the ball. The event has probability tending t
 
 For i.i.d. likelihood, take \(M_n(\theta)=P_n\log p_\theta\) and \(M(\theta)=P_0\log p_\theta\). Under correct specification, the Kullback-Leibler identity makes \(\theta_0\) the unique maximizer when the model is identifiable. A uniform law of large numbers supplies the first condition; compactness plus continuity is a convenient sufficient route, not an indispensable assumption.
 
-\begin{example}[Example (Bernoulli likelihood).]
+\begin{example}[Bernoulli likelihood]\label{example-bernoulli-likelihood}
 If \(S_n=\sum_iX_i\), then
 \[
 \ell_n(p)=S_n\log p+(n-S_n)\log(1-p).
@@ -92,7 +94,7 @@ At \(S_n=0\) or \(n\), the maximizer lies on the boundary. The law of large numb
 
 ### Root-\(n\) expansion
 
-\begin{theorem}[Asymptotic normality of a regular MLE.]
+\begin{theorem}[Asymptotic normality of a regular MLE]\label{theorem-asymptotic-normality-of-a-regular-mle}
 Let \(\theta_0\) be an interior point. Assume \(\hat\theta_n\to_p\theta_0\), \(S_n(\hat\theta_n)=o_p(\sqrt n)\), and, uniformly for \(\theta\) in a shrinking neighborhood of \(\theta_0\),
 \[
 -\frac1n\nabla_\theta^2\ell_n(\theta)\to_p I(\theta_0),
@@ -122,7 +124,7 @@ S_n(\hat\theta_n)
 Divide by \(\sqrt n\), move the Hessian term to the other side, and use consistency plus the uniform Hessian convergence. The inverse converges to \(I(\theta_0)^{-1}\); the approximate score equation and Slutsky's theorem yield the expansion and limit.
 \end{proof}
 
-\begin{corollary}[Corollary (estimated covariance).]
+\begin{corollary}[estimated covariance]\label{corollary-estimated-covariance}
 If
 \[
 \hat I_n=-n^{-1}\nabla^2\ell_n(\hat\theta_n)\to_pI(\theta_0),
@@ -162,7 +164,7 @@ I_{\psi\cdot\lambda}
 \]
 This is smaller than \(I_{\psi\psi}\): estimating nuisance parameters consumes information.
 
-\begin{proposition}[Profile-score identity.]
+\begin{proposition}[Profile-score identity]\label{proposition-profile-score-identity}
 At points where \(\hat\lambda_\psi\) is differentiable and solves \(\partial_\lambda\ell_n(\psi,\hat\lambda_\psi)=0\),
 \[
 \frac{\mathrm{d}}{\mathrm{d}\psi}\ell_n^{\mathrm{prof}}(\psi)

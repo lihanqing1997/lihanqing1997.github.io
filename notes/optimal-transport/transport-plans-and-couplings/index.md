@@ -11,7 +11,8 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Construct pushforwards and finite couplings; distinguish moving an atom from splitting it. Use compactness and disintegration to prepare the existence and map theorems that follow.</p>
+**Learning goal.** Construct pushforwards and finite couplings; distinguish moving an atom from splitting it. Use compactness and disintegration to prepare the existence and map theorems that follow.
+{: .note-learning-goal}
 
 Optimal transport compares two distributions by placing them on a common probability space. Before a cost is minimized, one must understand the three operations that make this possible: moving a measure through a map, joining two measures by a coupling, and composing couplings through a common marginal.
 
@@ -19,7 +20,7 @@ Optimal transport compares two distributions by placing them on a common probabi
 
 Unless explicitly specialized, \(X\) and \(Y\) are Polish spaces (their topology admits a complete separable metric) with their Borel \(\sigma\)-fields. This assumption is broad enough for Euclidean spaces, separable Banach spaces, manifolds, path spaces, and countable discrete spaces, while still providing tightness and regular conditional probabilities.
 
-\begin{definition}[[Definition 1.1 (Probability measures on Polish spaces).](#definition-probability-measures-on-polish-spaces){: .note-permalink aria-label="Link to definition 1.1"}]
+\begin{definition}[Probability measures on Polish spaces]\label{definition-probability-measures-on-polish-spaces}
 Write \(\mathcal P(X)\) for the Borel probability measures on \(X\). If \(d_X\) is a complete compatible metric and \(p\ge1\), define
 
 \[
@@ -28,13 +29,12 @@ Write \(\mathcal P(X)\) for the Borel probability measures on \(X\). If \(d_X\) 
 
 The definition does not depend on the base point \(x_0\), because \(d_X(x,x_1)^p\le 2^{p-1}\{d_X(x,x_0)^p+d_X(x_0,x_1)^p\}\).
 \end{definition}
-{: #definition-probability-measures-on-polish-spaces data-result-number="1.1"}
 
 Weak convergence \(\mu_n\Rightarrow\mu\) means \(\int f\,\mathrm{d}\mu_n\to\int f\,\mathrm{d}\mu\) for every bounded continuous \(f\). Moment conditions will later strengthen weak convergence into Wasserstein convergence.
 
 ### Pushforward measures {#pushforward-measures}
 
-\begin{definition}[[Definition 1.2 (Pushforward measures).](#definition-pushforward-measures){: .note-permalink aria-label="Link to definition 1.2"}]
+\begin{definition}[Pushforward measures]\label{definition-pushforward-measures}
 If \(T:X\to Y\) is Borel measurable and \(\mu\in\mathcal P(X)\), the pushforward \(T_\#\mu\in\mathcal P(Y)\) is
 
 \[
@@ -43,18 +43,16 @@ If \(T:X\to Y\) is Borel measurable and \(\mu\in\mathcal P(X)\), the pushforward
 
 Equivalently, \(T_\#\mu\) is the law of \(T(U)\) whenever \(U\sim\mu\).
 \end{definition}
-{: #definition-pushforward-measures data-result-number="1.2"}
 
-\begin{proposition}[[Proposition 1.3 (Change-of-variables identity).](#proposition-change-of-variables-identity){: .note-permalink aria-label="Link to proposition 1.3"}]
+\begin{proposition}[Change-of-variables identity]\label{proposition-change-of-variables-identity}
 For every nonnegative Borel function \(g:Y\to[0,\infty]\), and for every \(T_\#\mu\)-integrable \(g\),
 
 \[
 \int_Y g(y)\,\mathrm{d}(T_\#\mu)(y)=\int_X g(T(x))\,\mathrm{d}\mu(x).
 \]
 \end{proposition}
-{: #proposition-change-of-variables-identity data-result-number="1.3"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Put \(\nu=T_\#\mu\). We extend the defining identity from sets to functions in four steps.
 
 **1. Indicators.** For \(B\in\mathcal B(Y)\), \(\mathbf1_B(T(x))=\mathbf1_{T^{-1}(B)}(x)\). Therefore
@@ -117,16 +115,14 @@ Thus both sides of the desired identity are defined. With \(g^+=\max(g,0)\), \(g
 \end{aligned}
 \]
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
-\begin{example}[[Example 1.4 (Pushforward measures).](#example-pushforward-measures){: .note-permalink aria-label="Link to example 1.4"}]
+\begin{example}[Pushforward measures]\label{example-pushforward-measures}
 If \(X=Y=\mathbb R^d\), \(T(x)=Ax+b\), and \(U\sim N(m,\Sigma)\), then \(T_\#N(m,\Sigma)=N(Am+b,A\Sigma A^\top)\). If \(\mu\) has density \(f\) and \(T\) is a \(C^1\)-diffeomorphism, then \(T_\#\mu\) has density \(g(y)=f(T^{-1}y)|\det DT(T^{-1}y)|^{-1}\). The Monge--Ampère equation will arise by applying this formula to \(T=\nabla\varphi\).
 \end{example}
-{: #example-pushforward-measures data-result-number="1.4"}
 
 ### Couplings and transport plans {#couplings-and-transport-plans}
 
-\begin{definition}[[Definition 1.5 (Couplings and transport plans).](#definition-couplings-and-transport-plans){: .note-permalink aria-label="Link to definition 1.5"}]
+\begin{definition}[Couplings and transport plans]\label{definition-couplings-and-transport-plans}
 A coupling of \(\mu\in\mathcal P(X)\) and \(\nu\in\mathcal P(Y)\) is a probability measure \(\pi\in\mathcal P(X\times Y)\) whose marginals are \(\mu\) and \(\nu\):
 
 \[
@@ -137,16 +133,14 @@ A coupling of \(\mu\in\mathcal P(X)\) and \(\nu\in\mathcal P(Y)\) is a probabili
 
 The set of all such measures is denoted \(\Pi(\mu,\nu)\). In optimal transport, a coupling is also called a transport plan.
 \end{definition}
-{: #definition-couplings-and-transport-plans data-result-number="1.5"}
 
 The set \(\Pi(\mu,\nu)\) is never empty because it contains the independent coupling \(\mu\otimes\nu\). A coupling records dependence while leaving the two marginal laws fixed. Thus choosing a transport plan is exactly choosing which source points are paired with which target points.
 
-\begin{proposition}[[Proposition 1.6 (Couplings and transport plans).](#proposition-couplings-and-transport-plans){: .note-permalink aria-label="Link to proposition 1.6"}]
+\begin{proposition}[Couplings and transport plans]\label{proposition-couplings-and-transport-plans}
 If \(X,Y\) are Polish, then \(\Pi(\mu,\nu)\) is convex and tight. It is also closed under weak convergence; consequently it is weakly compact.
 \end{proposition}
-{: #proposition-couplings-and-transport-plans data-result-number="1.6"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For \(\pi_0,\pi_1\in\Pi(\mu,\nu)\) and \(t\in[0,1]\), put \(\pi_t=(1-t)\pi_0+t\pi_1\). For Borel \(A\subset X\), \(B\subset Y\),
 \[
 \pi_t(A\times Y)=(1-t)\mu(A)+t\mu(A)=\mu(A),\qquad
@@ -173,13 +167,12 @@ If \(\pi_n\Rightarrow\pi\), then for every \(f\in C_b(X)\), \(f\circ\operatornam
 \]
 Bounded continuous functions determine Borel probabilities on Polish spaces, so \((\operatorname{pr}_X)_\#\pi=\mu\). The identical computation with \(g\in C_b(Y)\) gives the second marginal \(\nu\). Thus the family is weakly closed. Prokhorov's theorem makes a tight family relatively weakly compact; closedness makes \(\Pi(\mu,\nu)\) weakly compact.
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
 ### Maps, kernels, and disintegration {#maps-kernels-and-disintegration}
 
 A map sends all mass located at \(x\) to one point. A general plan may split that mass among several destinations. Disintegration makes this distinction exact.
 
-\begin{proposition}[[Proposition 1.7 (Disintegration theorem (probability input)).](#proposition-disintegration-theorem-probability-input){: .note-permalink aria-label="Link to proposition 1.7"}]
+\begin{proposition}[Disintegration theorem (probability input)]\label{proposition-disintegration-theorem-probability-input}
 For every \(\pi\in\Pi(\mu,\nu)\), there exists a \(\mu\)-almost surely unique measurable probability kernel \(x\mapsto\pi_x\in\mathcal P(Y)\) such that
 
 \[
@@ -190,11 +183,11 @@ For every \(\pi\in\Pi(\mu,\nu)\), there exists a \(\mu\)-almost surely unique me
 
 Moreover, \(\pi\) is induced by a measurable map \(T:X\to Y\), meaning \(\pi=(\operatorname{id},T)_\#\mu\), if and only if \(\pi_x=\delta_{T(x)}\) for \(\mu\)-almost every \(x\).
 \end{proposition}
-{: #proposition-disintegration-theorem-probability-input data-result-number="1.7" data-result-status="external"}
+{: data-result-status="external"}
 
 The kernel \(\pi_x\) is the conditional law of the destination given the source \(x\). Deterministic plans are therefore precisely the couplings whose conditional laws are Dirac masses.
 
-\begin{proof}[Verification of the map criterion.]
+\begin{proof}[Verification of the map criterion.]\label{proof-3}
 Suppose \(\pi=(\operatorname{id},T)_\#\mu\). For Borel \(A\subset X,B\subset Y\),
 \[
 \begin{aligned}
@@ -220,23 +213,20 @@ This map is measurable. For every Borel rectangle,
 \]
 The two probability measures agree on the rectangle \(\pi\)-system, which generates \(\mathcal B(X\times Y)\); the uniqueness theorem for measures gives equality everywhere. Disintegration and the standard-Borel inverse theorem are the probability inputs used here.
 \end{proof}
-{: #proof-3 data-proof-status="qualified-proof"}
 
-\begin{example}[[Example 1.8 (Maps, kernels, and disintegration).](#example-maps-kernels-and-disintegration){: .note-permalink aria-label="Link to example 1.8"}]
+\begin{example}[Maps, kernels, and disintegration]\label{example-maps-kernels-and-disintegration}
 Let \(\mu=\delta_0\) and \(\nu=\tfrac12(\delta_{-1}+\delta_1)\). There is one coupling, \(\pi=\delta_0\otimes\nu\), and its conditional law at \(0\) is \(\nu\). No map \(T\) can satisfy \(T_\#\mu=\nu\), because the image of a Dirac mass under a map is another Dirac mass. This is the simplest reason the Kantorovich relaxation is needed.
 \end{example}
-{: #example-maps-kernels-and-disintegration data-result-number="1.8"}
 
 ### The gluing lemma {#the-gluing-lemma}
 
 The triangle inequality for Wasserstein distance and the composition of stochastic transports both rely on the following construction.
 
-\begin{lemma}[[Lemma 1.9 (Gluing lemma).](#lemma-gluing-lemma){: .note-permalink aria-label="Link to lemma 1.9"}]
+\begin{lemma}[Gluing lemma]\label{lemma-gluing-lemma}
 Let \(\pi_{12}\in\Pi(\mu_1,\mu_2)\) and \(\pi_{23}\in\Pi(\mu_2,\mu_3)\) on Polish spaces \(X_1,X_2,X_3\). There exists \(\gamma\in\mathcal P(X_1\times X_2\times X_3)\) whose \((1,2)\)-marginal is \(\pi_{12}\) and whose \((2,3)\)-marginal is \(\pi_{23}\).
 \end{lemma}
-{: #lemma-gluing-lemma data-result-number="1.9"}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Disintegration over the common marginal provides probability kernels \(K_{21},K_{23}\) with
 \[
 \pi_{12}(\mathrm{d}x_1,\mathrm{d}x_2)=\mu_2(\mathrm{d}x_2)K_{21}(x_2,\mathrm{d}x_1),\qquad
@@ -266,11 +256,10 @@ For Borel \(A_i\subset X_i\), the marginal identities are
 \]
 Agreement on rectangles determines both marginals. The construction makes \(x_1,x_3\) conditionally independent given \(x_2\).
 \end{proof}
-{: #proof-4 data-proof-status="proof"}
 
 ### A finite coupling polytope {#a-finite-coupling-polytope}
 
-\begin{example}[[Example 1.10 (A finite coupling polytope).](#example-a-finite-coupling-polytope){: .note-permalink aria-label="Link to example 1.10"}]
+\begin{example}[A finite coupling polytope]\label{example-a-finite-coupling-polytope}
 If \(X=\{x_1,x_2\}\), \(Y=\{y_1,y_2\}\), \(\mu=(a,1-a)\), and \(\nu=(b,1-b)\), every coupling has matrix
 
 \[
@@ -286,55 +275,36 @@ b-t & 1-a-b+t
 
 The interval of admissible \(t\)'s is the two-by-two transport polytope. A linear transport cost selects one of its endpoints unless the cost is parallel to the interval. This finite picture already contains convexity, nonuniqueness, and the distinction between marginals and dependence.
 \end{example}
-{: #example-a-finite-coupling-polytope data-result-number="1.10"}
 
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">couplings and mass splitting</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-1-1}
+For \(a=b=1/2\), write all two-by-two couplings. Which are graph plans?
 
-<li id="exercise-1-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-1-1">Exercise 1.1.</a></strong> For \(a=b=1/2\), write all two-by-two couplings. Which are graph plans?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Use the one-parameter coupling matrix and inspect when each conditional distribution is a point mass.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The parameter is \(0\le t\le1/2\). At the two endpoints the conditional destinations are deterministic; every interior value splits both atoms.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-1-2}
+Let \(X\) be uniform on \([0,1]\) and \(T(x)=x^2\). Find the density of \(T(X)\).
 
-</li>
-
-<li id="exercise-1-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-1-2">Exercise 1.2.</a></strong> Let \(X\) be uniform on \([0,1]\) and \(T(x)=x^2\). Find the density of \(T(X)\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Compute the distribution function of the transformed variable, then differentiate on its support.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 For \(0<y<1\), the distribution function is \(\sqrt y\), so the density is \(1/(2\sqrt y)\). Its integral is one; a pushforward need not preserve a uniform density.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

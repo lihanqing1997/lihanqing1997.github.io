@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 对称化与拉德马赫过程"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/covering-and-bracketing-numbers/"
 note_next_url: "/notes/empirical-processes/vc-classes/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The centered empirical process contains the unknown mean \(Pf\). Symmetrization 
 
 ### Ghost samples and random signs
 
-\begin{definition}
+\begin{definition}\label{definition-ghost-samples-and-random-signs}
 Let \(X_1',\ldots,X_n'\) be an independent copy of the sample, and let \(\varepsilon_1,\ldots,\varepsilon_n\) be independent Rademacher variables,
 \[
 P(\varepsilon_i=1)=P(\varepsilon_i=-1)=\tfrac12,
@@ -25,7 +27,7 @@ independent of both samples. The conditional Rademacher process is
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (symmetrization).]
+\begin{theorem}[symmetrization]\label{theorem-symmetrization}
 For every class \(\mathcal F\) for which the outer expectations are defined,
 \[
 E^*\|\mathbb G_n\|_{\mathcal F}
@@ -66,7 +68,7 @@ Convexity, \(\Phi((a+b)/2)\leq\{\Phi(a)+\Phi(b)\}/2\), and identical distributio
 
 ### Conditional sub-Gaussian increments
 
-\begin{proposition}
+\begin{proposition}\label{proposition-conditional-sub-gaussian-increments}
 Conditional on \(X_1,\ldots,X_n\), for every \(f,g\in\mathcal F\) and \(\lambda\in\mathbb R\),
 \[
 E_\varepsilon
@@ -94,7 +96,7 @@ E_\varepsilon e^{\lambda n^{-1/2}\sum_i\varepsilon_i(f-g)(X_i)}
 
 ### Finite classes
 
-\begin{lemma}[Lemma (finite-class maximal inequality).]
+\begin{lemma}[finite-class maximal inequality]\label{lemma-finite-class-maximal-inequality}
 Let \(Z_1,\ldots,Z_N\) be centered random variables satisfying
 \(E e^{\lambda Z_j}\leq e^{\lambda^2\sigma^2/2}\) for all \(\lambda\in\mathbb R\). Then
 \[
@@ -119,7 +121,7 @@ E\max_j|Z_j|
 Optimize at \(\lambda=\sqrt{2\log(2N)}/\sigma\). \(\square\)
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-finite-classes}
 If \(\mathcal F=\{f_1,\ldots,f_N\}\), then conditionally on the sample,
 \[
 E_\varepsilon\|\mathbb G_n^\varepsilon\|_{\mathcal F}
@@ -138,7 +140,7 @@ The \(\sqrt{\log N}\) term is the atom from which chaining is built: at each res
 
 ### Contraction
 
-\begin{theorem}[Theorem (Rademacher contraction).]
+\begin{theorem}[Rademacher contraction]\label{theorem-rademacher-contraction}
 Let \(\phi_i:\mathbb R\to\mathbb R\) satisfy \(\phi_i(0)=0\) and
 \[
 |\phi_i(s)-\phi_i(t)|\leq L|s-t|.
@@ -157,7 +159,7 @@ The factor \(2\) disappears in several one-sided formulations. The theorem says 
 
 ### Rademacher complexity and generalization
 
-\begin{definition}
+\begin{definition}\label{definition-rademacher-complexity-and-generalization}
 The conditional and expected Rademacher complexities are
 \[
 \widehat{\mathfrak R}_n(\mathcal F)
@@ -169,7 +171,7 @@ The conditional and expected Rademacher complexities are
 \]
 \end{definition}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-rademacher-complexity-and-generalization}
 If \(\mathcal F\) is symmetric, meaning \(f\in\mathcal F\) implies \(-f\in\mathcal F\), then
 \[
 E\sup_{f\in\mathcal F}|(P_n-P)f|
@@ -177,7 +179,7 @@ E\sup_{f\in\mathcal F}|(P_n-P)f|
 \]
 \end{corollary}
 
-\begin{example}[Example (linear predictors).]
+\begin{example}[linear predictors]\label{example-linear-predictors}
 Suppose \(\|x\|_2\leq R\) and
 \[
 \mathcal F=\{x\mapsto w^\top x:\|w\|_2\leq B\}.

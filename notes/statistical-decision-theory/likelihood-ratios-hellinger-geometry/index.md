@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 似然比与海林格几何"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/deficiency-and-distance/"
 note_next_url: "/notes/statistical-decision-theory/contiguity/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Likelihood ratios encode an experiment relative to a base measure. Hellinger geo
 
 ### Likelihood-ratio coordinates
 
-\begin{definition}
+\begin{definition}\label{definition-likelihood-ratio-coordinates}
 If \(Q\ll P\), the likelihood ratio is
 \[
 L=\frac{\mathrm{d}Q}{\mathrm{d}P}.
@@ -27,7 +29,7 @@ L_\theta
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-likelihood-ratio-coordinates}
 For a finite parameter set
 \(\{\theta_0,\theta_1,\ldots,\theta_k\}\), the law under \(P_{\theta_0}\) of
 \[
@@ -48,7 +50,7 @@ The vector is sufficient by factorization. Hence the original experiment is equi
 
 ### Hellinger affinity and distance
 
-\begin{definition}
+\begin{definition}\label{definition-hellinger-affinity-and-distance}
 For probability measures \(P,Q\), dominated by \(\mu\) with densities \(p,q\), define the Hellinger affinity and distance by
 \[
 \rho(P,Q)=\int\sqrt{pq}\,\mathrm{d}\mu,
@@ -64,7 +66,7 @@ H^2(P,Q)
 The definition is independent of the dominating measure. Since
 \(\|\sqrt p\|_2=\|\sqrt q\|_2=1\), \(H(P,Q)\) is the chordal distance between two unit vectors in \(L_2(\mu)\).
 
-\begin{proposition}
+\begin{proposition}\label{proposition-hellinger-affinity-and-distance}
 \[
 \frac12H^2(P,Q)
 \leq\|P-Q\|_{\mathrm{TV}}
@@ -95,7 +97,7 @@ H(P,Q)
 
 ### Testing affinity
 
-\begin{proposition}
+\begin{proposition}\label{proposition-testing-affinity}
 For every test \(0\leq\varphi\leq1\),
 \[
 P\varphi+Q(1-\varphi)
@@ -109,7 +111,7 @@ The first lower bound is exact after minimizing over tests. Hellinger distance i
 
 ### Product geometry
 
-\begin{theorem}
+\begin{theorem}\label{theorem-product-geometry}
 For product measures,
 \[
 \rho\!\left(\bigotimes_{i=1}^nP_i,
@@ -159,7 +161,7 @@ Thus Hellinger closeness is an \(L_2(P)\) statement about the square-root likeli
 
 ### Kullback–Leibler and Hellinger comparison
 
-\begin{proposition}
+\begin{proposition}\label{proposition-kullbackleibler-and-hellinger-comparison}
 If \(P\ll Q\), then
 \[
 H^2(P,Q)\leq D_{\mathrm{KL}}(P\|Q).

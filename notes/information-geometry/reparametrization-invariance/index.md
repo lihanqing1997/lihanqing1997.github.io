@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 重参数化不变性"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/fisher-rao-length-distance/"
 note_next_url: "/notes/information-geometry/markov-morphisms-monotonicity/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Information geometry insists that statistical constructions should not depend on
 
 A parameter transformation changes components but not the underlying distribution.
 
-\begin{definition}
+\begin{definition}\label{definition-coordinate-changes}
 A reparametrization is a diffeomorphism \(\phi=\phi(\theta)\). Scalars, vectors, covectors, and tensors transform by the usual rules:
 \[
 v^a=\frac{\partial\phi^a}{\partial\theta^i}v^i,\qquad
@@ -23,7 +25,7 @@ v^a=\frac{\partial\phi^a}{\partial\theta^i}v^i,\qquad
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-coordinate-changes}
 A scalar statistical objective such as KL divergence between two fixed distributions is invariant. Its coordinate gradient is not a vector until a metric is used to raise an index.
 \end{remark}
 
@@ -31,7 +33,7 @@ A scalar statistical objective such as KL divergence between two fixed distribut
 
 The Fisher information matrix has the pullback transformation law of a Riemannian metric.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-fisher-metric-as-a-tensor}
 Under \(\theta=\theta(\phi)\),
 \[
 g^{(\phi)}_{ab}
@@ -47,7 +49,7 @@ The score transforms by the chain rule. Taking score inner products gives exactl
 
 Euclidean gradients depend on the coordinate scale.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-ordinary-gradient-is-not-invariant}
 The coordinate gradient \(\partial_i L\) is a covector, not an invariant search direction. The natural gradient \(g^{ij}\partial_jL\) transforms as a vector.
 \end{proposition}
 
@@ -59,7 +61,7 @@ The differential \(\mathrm{d}L\) has components \(\partial_iL\), which transform
 
 Natural gradient and mirror-descent formulations are attempts to make optimization respect the statistical geometry.
 
-\begin{remark}
+\begin{remark}\label{remark-invariant-algorithms}
 Invariance does not automatically guarantee good numerical behavior, but it prevents the algorithm from changing merely because the same model was written in different coordinates.
 \end{remark}
 
@@ -82,7 +84,7 @@ g_{ab}^{(\eta)}
 \]
 the covariant transformation law for a \((0,2)\)-tensor.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-tensorial-transformation-laws}
 The line element
 \(g_{ij}\mathrm{d}\theta^i\mathrm{d}\theta^j\), curve length, Fisher--Rao
 distance, and Riemannian volume are invariant under smooth
@@ -116,7 +118,7 @@ the index with \(g^{-1}\) repairs the mismatch:
 (\operatorname{grad}_gL)^i=g^{ij}\partial_jL.
 \]
 
-\begin{example}[Example (Bernoulli coordinates).]
+\begin{example}[Bernoulli coordinates]\label{example-bernoulli-coordinates}
 In
 probability coordinate \(p\), \(g_{pp}=1/\{p(1-p)\}\), so
 \[

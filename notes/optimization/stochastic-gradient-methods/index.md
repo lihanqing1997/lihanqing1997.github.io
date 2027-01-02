@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 随机梯度方法"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/coordinate-descent-block-methods/"
 note_next_url: "/notes/optimization/mirror-descent-bregman-geometry/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ variance injected at every iteration.
 
 ### Stochastic first-order oracle
 
-\begin{definition}
+\begin{definition}\label{definition-stochastic-first-order-oracle}
 Let
 \(\mathcal F_k\) contain the iterates and randomness observed through time
 \(k\). A stochastic gradient \(G_k\) at \(x_k\) is conditionally unbiased
@@ -39,7 +41,7 @@ independent.
 
 ### The basic squared-distance recursion
 
-\begin{lemma}[Robbins-Monro recursion.]
+\begin{lemma}[Robbins-Monro recursion]\label{lemma-robbins-monro-recursion}
 Suppose
 \(f\) is \(\mu\)-strongly convex with minimizer \(x^\star\), the oracle is
 unbiased, and
@@ -66,7 +68,7 @@ Take conditional expectation. Strong convexity and
 
 ### Decreasing steps and almost-sure convergence
 
-\begin{theorem}[Robbins-Monro convergence.]
+\begin{theorem}[Robbins-Monro convergence]\label{theorem-robbins-monro-convergence}
 Under
 the preceding conditions, if
 \[
@@ -96,7 +98,7 @@ deterministic expectation recursion yields the stated \(1/k\) bound.
 
 ### Constant steps reach a noise floor
 
-\begin{proposition}[Stationary error scale.]
+\begin{proposition}[Stationary error scale]\label{proposition-stationary-error-scale}
 With a
 constant step \(0<\eta<1/(2\mu)\), the same recursion gives
 \[

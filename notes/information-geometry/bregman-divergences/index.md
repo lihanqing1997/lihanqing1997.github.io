@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "21. 布雷格曼散度"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/f-divergences-information-monotonicity/"
 note_next_url: "/notes/information-geometry/dually-flat-manifolds/"
+note_kind: chapter
+note_chapter: 21
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ Bregman divergences arise from convex potentials. They are the divergence side o
 
 A Bregman divergence measures the gap between a convex function and its tangent plane.
 
-\begin{definition}
+\begin{definition}\label{definition-convex-potential}
 For a differentiable strictly convex function \(\varphi\) on a convex domain,
 \[
 D_\varphi(x,y)=\varphi(x)-\varphi(y)-\langle\nabla\varphi(y),x-y\rangle.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-convex-potential}
 \(D_\varphi(x,y)\ge0\), with equality iff \(x=y\) when \(\varphi\) is strictly convex.
 \end{proposition}
 
@@ -34,7 +36,7 @@ Convexity gives \(\varphi(x)\ge\varphi(y)+\langle\nabla\varphi(y),x-y\rangle\). 
 
 The Hessian of the potential is the metric in primal affine coordinates.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-metric-and-dual-coordinates}
 The local quadratic expansion is
 \[
 D_\varphi(x,x+\mathrm{d}x)
@@ -50,7 +52,7 @@ Taylor expand \(\varphi(x+\mathrm{d}x)\) and \(\nabla\varphi(x+\mathrm{d}x)\) in
 
 Bregman projections satisfy an exact additive identity when the residual is dual-orthogonal.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-generalized-pythagorean-theorem}
 If \(y\) is the Bregman projection of \(x\) onto a convex affine set \(C\), then for \(z\in C\),
 \[
 D_\varphi(z,x)=D_\varphi(z,y)+D_\varphi(y,x)
@@ -71,7 +73,7 @@ For projection onto an affine set, the first-order condition makes this inner pr
 
 KL on exponential families is a Bregman divergence of the log-partition function.
 
-\begin{remark}
+\begin{remark}\label{remark-examples}
 Squared Euclidean distance comes from \(\varphi(x)=\|x\|^2/2\). KL divergence between members of the same exponential family comes from the cumulant potential.
 \end{remark}
 
@@ -88,7 +90,7 @@ B_\psi(x,y)
 Convexity gives nonnegativity; strict convexity gives equality only at
 \(x=y\). It is convex in its first argument but generally not its second.
 
-\begin{proposition}[Proposition (duality).]
+\begin{proposition}[duality]\label{proposition-duality}
 If \(\psi\) is
 Legendre type and \(x^*=\nabla\psi(x)\), then
 \[
@@ -104,7 +106,7 @@ Substitute these identities into the right side and simplify.
 
 ### The three-point identity
 
-\begin{lemma}
+\begin{lemma}\label{lemma-the-three-point-identity}
 For \(x,y,z\in\Omega\),
 \[
 B_\psi(x,z)
@@ -118,7 +120,7 @@ Expand the three divergences.
 The potential values cancel, leaving exactly the displayed pairing.
 \end{proof}
 
-\begin{theorem}[Theorem (Bregman projection).]
+\begin{theorem}[Bregman projection]\label{theorem-bregman-projection}
 Let
 \(\mathcal C\subset\Omega\) be closed and convex, and suppose
 \(y=\arg\min_{z\in\mathcal C}B_\psi(z,x)\) exists. Then

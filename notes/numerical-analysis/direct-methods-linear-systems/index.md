@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 线性方程组的直接方法"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/adaptive-integration/"
 note_next_url: "/notes/numerical-analysis/matrix-factorizations/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Direct methods solve finite-dimensional linear systems by finite algebraic trans
 
 ### Gaussian elimination
 
-\begin{definition}
+\begin{definition}\label{definition-gaussian-elimination}
 Gaussian elimination factors a matrix into triangular factors by eliminating subdiagonal entries. In exact arithmetic, solving \(Ax=b\) reduces to forward and backward substitution.
 \end{definition}
 
 ### LU factorization
 
-\begin{proposition}
+\begin{proposition}\label{proposition-lu-factorization}
 If the leading pivots are nonzero, \(A=LU\) with \(L\) unit lower triangular and \(U\) upper triangular. With row pivoting, one obtains \(PA=LU\), which greatly improves numerical reliability.
 \end{proposition}
 
 ### Backward stability with pivoting
 
-\begin{theorem}
+\begin{theorem}\label{theorem-backward-stability-with-pivoting}
 Gaussian elimination with partial pivoting computes the exact solution of \((A+\Delta A)\widehat x=b\), where \(\|\Delta A\|\) is small relative to \(\|A\|\) up to a growth factor. In most practical problems this gives stable solutions.
 \end{theorem}
 
 ### Pivot growth
 
-\begin{remark}
+\begin{remark}\label{remark-pivot-growth}
 Partial pivoting can have large worst-case growth, although such cases are rare. Complete pivoting, rook pivoting, scaling, or structure-aware methods may be used when the matrix is especially delicate.
 \end{remark}
 
 ### Sparse systems
 
-\begin{remark}
+\begin{remark}\label{remark-sparse-systems}
 For sparse matrices, the symbolic pattern of elimination matters as much as arithmetic. Fill-in control, ordering, and exploiting symmetry are numerical-analysis questions, not merely programming details.
 \end{remark}
 
@@ -61,7 +63,7 @@ roundoff. Partial pivoting chooses the largest available magnitude in the
 current column, ensuring \(|l_{ij}|\le1\). It is backward stable in practice,
 though its worst-case growth factor can be \(2^{n-1}\).
 
-\begin{theorem}[Theorem (backward error, schematic).]
+\begin{theorem}[backward error, schematic]\label{theorem-backward-error-schematic}
 Floating-point Gaussian elimination with partial pivoting computes factors
 \(\widehat L,\widehat U\) satisfying
 \[

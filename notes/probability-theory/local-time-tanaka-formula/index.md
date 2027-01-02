@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "54. 局部时与田中公式"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/stochastic-differential-equations/"
 note_next_url: "/notes/probability-theory/white-noise-stochastic-heat-equation/"
+note_kind: chapter
+note_chapter: 54
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Local time resolves an apparent paradox: Brownian motion spends zero Lebesgue ti
 
 ### Occupation measures
 
-\begin{definition}
+\begin{definition}\label{definition-occupation-measures}
 The occupation measure of Brownian motion up to time \(t\) is
 \[
 \mu_t(A)=\int_0^t1_{\{B_s\in A\}}\,\mathrm{d} s.
@@ -31,7 +33,7 @@ or equivalently
 for every nonnegative measurable \(f\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-occupation-measures}
 Brownian motion has a version of local time jointly continuous in
 \((t,a)\). For every \(a\),
 \[
@@ -51,7 +53,7 @@ Define the approximate densities in the display. Their first and second moments 
 
 ### Occupation density for semimartingales
 
-\begin{theorem}
+\begin{theorem}\label{theorem-occupation-density-for-semimartingales}
 If \(X\) is a continuous semimartingale, there is local time \(L_t^a(X)\) such that
 \[
 \int_0^tf(X_s)\,\mathrm{d}[X]_s
@@ -65,7 +67,7 @@ Local time is therefore density with respect to the clock that measures martinga
 
 ### Tanaka's formula
 
-\begin{theorem}[Theorem (Tanaka).]
+\begin{theorem}[Tanaka]\label{theorem-tanaka}
 For a continuous semimartingale \(X\), with
 \(\operatorname{sgn}(0)=0\),
 \[
@@ -109,7 +111,7 @@ by continuity in \(y\). This proves the absolute-value formula; use
 
 ### Support and increase of local time
 
-\begin{proposition}
+\begin{proposition}\label{proposition-support-and-increase-of-local-time}
 For fixed \(a\),
 \(t\mapsto L_t^a(X)\) is continuous and increasing, and
 \[
@@ -127,7 +129,7 @@ The approximation by
 
 ### Reflection and Levy's identity
 
-\begin{theorem}[Theorem (Levy identity).]
+\begin{theorem}[Levy identity]\label{theorem-levy-identity}
 For standard Brownian motion and
 \(S_t=\sup_{s\le t}B_s\),
 \[
@@ -148,7 +150,7 @@ The stochastic integral has bracket \(t\), hence is Brownian by Levy's character
 \(S_t-B_t\) with regulator \(S_t\), giving equality in law.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-reflection-and-levy-s-identity}
 \[
 L_t^0\stackrel d=S_t\stackrel d=|B_t|.
 \]

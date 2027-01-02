@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "20. 泊松收敛与泊松过程"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/berry-esseen-rates/"
 note_next_url: "/notes/probability-theory/stable-infinitely-divisible-laws/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Poisson laws are the universal limits of many independent rare events. Passing f
 
 ### The Poisson law
 
-\begin{definition}
+\begin{definition}\label{definition-the-poisson-law}
 A random variable \(N\) has the Poisson law with parameter \(\lambda\ge0\) if
 \[
 P(N=k)=e^{-\lambda}\frac{\lambda^k}{k!},
@@ -27,7 +29,7 @@ Its probability generating function, characteristic function, mean, and variance
 \]
 \end{definition}
 
-\begin{proposition}[Proposition (additivity).]
+\begin{proposition}[additivity]\label{proposition-additivity}
 If
 \(N_1\sim\operatorname{Poisson}(\lambda_1)\) and
 \(N_2\sim\operatorname{Poisson}(\lambda_2)\) are independent, then
@@ -45,7 +47,7 @@ Multiply their generating functions:
 
 ### The law of small numbers
 
-\begin{theorem}[Theorem (Poisson convergence).]
+\begin{theorem}[Poisson convergence]\label{theorem-poisson-convergence}
 Let
 \(X_{n,k}\) be row-wise independent Bernoulli variables with
 \(P(X_{n,k}=1)=p_{n,k}\). If
@@ -83,7 +85,7 @@ The generating functions converge to that of
 \(\mathbb N_0\).
 \end{proof}
 
-\begin{theorem}[Theorem (Le Cam inequality).]
+\begin{theorem}[Le Cam inequality]\label{theorem-le-cam-inequality}
 If
 \(W=\sum_{k=1}^nX_k\) is a sum of independent
 Bernoulli\((p_k)\) variables and
@@ -110,7 +112,7 @@ d_{\mathrm{TV}}(\mathcal L(W),\mathcal L(Z))
 
 ### Poisson processes and waiting times
 
-\begin{definition}
+\begin{definition}\label{definition-poisson-processes-and-waiting-times}
 A homogeneous Poisson process with rate \(\lambda>0\) is a right-continuous counting process
 \((N_t)_{t\ge0}\) such that \(N_0=0\), its increments over disjoint intervals are independent, and
 \[
@@ -119,7 +121,7 @@ N_t-N_s\sim\operatorname{Poisson}(\lambda(t-s)),
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (arrival-time construction).]
+\begin{theorem}[arrival-time construction]\label{theorem-arrival-time-construction}
 Let
 \(E_1,E_2,\ldots\) be i.i.d. exponential\((\lambda)\), put
 \(T_n=\sum_{k=1}^nE_k\), and define
@@ -146,7 +148,7 @@ P(T_1>t)=P(N_t=0)=e^{-\lambda t},
 and the independent-increment property restarts the process after each arrival, producing independent exponential gaps.
 \end{proof}
 
-\begin{proposition}[Proposition (compensation).]
+\begin{proposition}[compensation]\label{proposition-compensation}
 For a rate-\(\lambda\) Poisson process with natural filtration,
 \[
 M_t=N_t-\lambda t
@@ -166,7 +168,7 @@ hence \(\mathbb E[M_t\mid\mathcal F_s]=M_s\). The variance identity follows from
 
 ### Poisson random measures
 
-\begin{definition}
+\begin{definition}\label{definition-poisson-random-measures}
 Let \((E,\mathcal E)\) carry a sigma-finite measure \(\nu\). A Poisson random measure \(N\) with intensity \(\nu\) is an integer-valued random measure such that:
 \[
 N(A)\sim\operatorname{Poisson}(\nu(A))
@@ -176,7 +178,7 @@ and \(N(A_1),\ldots,N(A_m)\) are independent for pairwise disjoint
 \(A_1,\ldots,A_m\).
 \end{definition}
 
-\begin{theorem}[Theorem (Laplace functional).]
+\begin{theorem}[Laplace functional]\label{theorem-laplace-functional}
 For every measurable \(f:E\to[0,\infty)\),
 \[
 \mathbb E\exp\!\left\{-\int_E f(x)N(\mathrm{d} x)\right\}
@@ -199,7 +201,7 @@ First take
 which is the displayed formula. Approximate a general nonnegative \(f\) increasingly by simple functions and use monotone convergence on both sides.
 \end{proof}
 
-\begin{proposition}[Proposition (thinning and superposition).]
+\begin{proposition}[thinning and superposition]\label{proposition-thinning-and-superposition}
 Independently retain each point of a Poisson random measure of intensity \(\nu\) with location-dependent probability \(q(x)\). The retained and deleted processes are independent Poisson random measures with intensities \(q\nu\) and \((1-q)\nu\). The sum of independent Poisson random measures with intensities \(\nu_1,\nu_2\) is Poisson with intensity \(\nu_1+\nu_2\).
 \end{proposition}
 
@@ -209,7 +211,7 @@ Conditional on \(N(A)=m\), independent marking splits the count binomially. Eval
 
 ### Rare exceedances as a point process
 
-\begin{example}
+\begin{example}\label{example-rare-exceedances-as-a-point-process}
 Let \(X_1,X_2,\ldots\) be i.i.d. and choose levels \(u_n\) such that
 \(nP(X_1>u_n)\to\tau\). Then
 \[

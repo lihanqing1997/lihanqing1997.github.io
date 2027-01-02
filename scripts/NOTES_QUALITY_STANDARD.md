@@ -1,34 +1,48 @@
 # Shared standard for all notes
 
-`unified-v1` is the default for all new and revised notes. Optimal transport and
-reinforcement learning implement it in full. Older notes share the site's
-appearance and navigation; migrate their content structure when revising them.
-Shared CSS alone does not make an older note fully conformant.
+Apply this standard to every technical subject, including older pages without
+template markers. A reader with the stated prerequisites should be able to
+follow the argument and solve a new problem without guessing an essential
+step. Use Optimal Transport for proof depth, Transformers for worked
+explanations and Reinforcement Learning for supplementary material.
 
-This is an authoring checklist, not prose to repeat on the website. Keep chapter
-length and mathematical scope appropriate to the subject. There are no quotas
-for theorems, examples, figures, or exercises.
+**Math History is the only subject exception.** Keep a clear narrative.
+Explain the historical problem, the development and why it mattered.
+Attribute historical claims and distinguish modern notation from historical
+terminology. Keep the navigation, accuracy and readability checks. Formal
+goals, numbered results, exercises and a research chapter are optional here.
+
+## What counts as enough detail
+
+- Open with a question or obstruction. State what the reader will be able
+  to calculate, derive, prove or distinguish.
+- Define the objects, notation and assumptions before the argument that uses
+  them. Point to the precise prerequisite result for a nontrivial dependency.
+- Give intermediate steps and explain where each important assumption enters.
+  Demonstrate a calculation or construction and interpret the result. Show
+  what changes if an assumption fails. An illustration in prose can do this.
+- Test transfer to a new case with independent exercises, hints and solutions.
+  Include a route to further study with verifiable citations.
+- Check short chapters for missing reasoning and long ones for repetition.
+  Merge overlapping expansions while preserving stronger hypotheses,
+  examples, qualifications, links and sources. Chapter length and counts
+  of statements or exercises are diagnostic only.
 
 ## Shared implementation
 
-- `_includes/note-study-style.html` owns the common appearance. Do not copy it
-  into topic-specific styles or create topic-specific versions of its classes.
-- Use the `note-index` layout for landing pages and `note-detail` for chapters.
-- Start from `scripts/templates/note-index.html`, `note-chapter.html`, or
-  `note-research.html`. Replace every `TODO` before publication. The templates
-  are excluded from the built website.
-- Set `note_template: unified-v1` on migrated pages. Detail pages also specify
-  `note_kind: chapter` or `research` and their integer `note_chapter`.
-- Set `format: unified-v1` in `_data/note_registry.yml` once the whole topic
-  conforms. The quality audit checks every linked chapter of that topic, and
-  individual marked pages during incremental migrations.
+Use the shared note-index and note-detail layouts, shared styles, and
+[editing guide](EDITING-NOTES.md). Start with [the chapter template](templates/note-chapter.md)
+or [the research template](templates/note-research.md) and replace all TODOs.
+The contents template remains HTML. Use note_kind and note_chapter metadata
+and maintain the topic registry. The audit discovers chapter files regardless
+of registry format markers. A template marker does not certify review.
 
 ## Landing and reading order
 
 The landing page contains the title/breadcrumb, a compact illustration when
-useful, and sequential numbered contents grouped into meaningful parts. Do not
-add an opening explanation or a competing reading route. Put necessary
-orientation and prerequisites in the first chapter.
+useful, and sequential numbered contents grouped into meaningful parts. Keep a single primary reading order.
+Compact shortcuts to labs, appendices and projects may accompany the contents.
+Put full orientation and prerequisites in the first chapter.
 
 Contents order is reading order. Establish dependencies before using them.
 Keep identical order and numbering in English, French, and Chinese, and a
@@ -59,15 +73,15 @@ Do not impose a fixed number of sections or results on every chapter.
 
 - Number definitions, theorems, propositions, lemmas, corollaries, examples,
   counterexamples, and remarks in one chapter-local sequence, for example
-  `Theorem 4.2 (Contraction of the Bellman operator).` Store
-  `data-result-number="4.2"` on the block and link its title to a semantic ID.
-  Keep IDs stable when inserting results; update numbers and cross-references.
+  `Theorem 4.2 (Contraction of the Bellman operator).` Use the
+  LaTeX label command to preserve a semantic ID. The renderer generates the
+  number and permalink. Keep IDs when inserting results and check references.
 - Use **Worked example** for a computation carried to its conclusion and
   **Example** for a shorter illustration. Both share numbering and styling.
 - A block labeled **Proof** must contain the proof. Preserve qualifications such
   as **Proof under the stated assumptions**, **Derivation**, or **Proof outline**.
-  Record `data-proof-status="proof"`, `"qualified-proof"`, or `"derivation"`.
-  Name and cite any imported theorem; a conditional derivation must not be
+  Retain sketch and outline labels. The generated proof status records
+  the author's description, not an independent verdict. Name and cite any imported theorem; a conditional derivation must not be
   presented as an unconditional proof. Use `note-external-input` for a separate
   paragraph explaining an imported input when helpful.
 - Show constructed objects and intermediate equalities and inequalities, with
@@ -92,7 +106,24 @@ Do not impose a fixed number of sections or results on every chapter.
   contents, and navigation. Prose should explain motivation, geometry, a proof
   step, or a limitation rather than restating labels.
 
-## Research outlook variant
+## Page roles within the standard
+
+Advanced topics and appendices follow the chapter requirements. When using a
+separate sequence, label topics T1, T2 and so on, and appendices A, B and so
+on. Keep navigation reciprocal across sequence boundaries.
+
+A lab must give a concrete objective, runnable code, input and dependency
+information, expected outcomes, independent checks, and an explanation of
+failure modes or variability. Link the theory chapter. A lab can sit outside
+the linear sequence.
+
+## Research outlook
+
+Every technical subject should end with a research outlook or guided reading
+chapter. A guided reading chapter may organize its map around selected papers,
+with specific questions, projects, checks and sources. It must still identify
+what is proved, assumed, empirical or open.
+
 
 Use the same labeled learning goal, then **Research map**, **Research
 directions**, **Self-study projects**, and **Sources and further reading**, in
@@ -125,18 +156,22 @@ question and solution, citation, and navigation target. Reordering sources and
 research sections is allowed when their content is retained. New wrappers,
 numbers, anchors, or hints must not silently change a mathematical claim.
 
-Before publication:
+### Checks after every revision
 
-1. Review changed mathematics against the registry's source anchors. For a
-   format-only change, verify preservation instead of rewriting the proofs.
-2. Read the sequence for dependencies, introduced symbols, and navigation.
-3. Run `node scripts/audit-note-quality.mjs` (includes shared-template checks),
-   `node scripts/audit-language-policy.mjs`, and
-   `node scripts/check-source-structure.mjs`.
-4. Build Jekyll, then run `node scripts/check-built-links.mjs PATH_TO_BUILD`.
-5. Inspect landing, chapter, exercise, and research pages on desktop and mobile.
-   Check mathematics, overflow, independent hints and solutions, statement links,
-   localized navigation, and the final sources section.
-6. After deployment, compare the published pages with the reviewed build.
+1. Build with `bundle exec jekyll build`. Run `node scripts/audit-note-quality.mjs`
+   against that build. Use SITE_DIR for a different output directory. The
+   inventory must include every chapter, reading page, lab and appendix.
+   Run the language, source structure and built link checks in the editing guide.
+2. Resolve structural failures. Review the page-level editorial list.
+   `node scripts/audit-note-quality.mjs --strict` also returns a failing status
+   for open editorial findings. An automated pass cannot certify a proof,
+   the adequacy of an example or the accuracy of a citation.
+3. Reproduce a derivation, solve an exercise independently, and check the
+   cited source and scope of imported results. Inspect repeated sections,
+   proof outlines, cross-references and whether the learning goal is met.
+4. Inspect desktop and mobile rendering, formulas, navigation, statement links,
+   figures, hints and solutions. Compare deployed pages with the reviewed build.
 
-Structural checks support, but do not replace, mathematical review.
+The [review queue](NOTES_REVIEW.md) groups open work by subject. Regenerate it
+after building with `node scripts/note-review.mjs`. Use the JSON audit for
+the detailed checklist on any individual page.

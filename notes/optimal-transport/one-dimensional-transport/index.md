@@ -12,7 +12,8 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Compute transport by quantiles and explain how order replaces a multidimensional optimization.</p>
+**Learning goal.** Compute transport by quantiles and explain how order replaces a multidimensional optimization.
+{: .note-learning-goal}
 
 On the real line, order determines optimality. Pairing equal quantile levels produces a coupling with no crossings, and every crossing can be uncrossed without increasing a convex distance cost. This yields explicit formulas unavailable in higher dimensions.
 
@@ -24,7 +25,7 @@ The preceding chapters established its metric and convergence properties; here o
 
 ### Distribution and quantile functions {#distribution-and-quantile-functions}
 
-\begin{definition}[[Definition 6.1 (Distribution and quantile functions).](#definition-distribution-and-quantile-functions){: .note-permalink aria-label="Link to definition 6.1"}]
+\begin{definition}[Distribution and quantile functions]\label{definition-distribution-and-quantile-functions}
 For \(\mu\in\mathcal P(\mathbb R)\), define
 \[
 F_\mu(x)=\mu((-\infty,x]),\qquad
@@ -32,14 +33,12 @@ F_\mu^{-1}(u)=\inf\{x:F_\mu(x)\ge u\},\quad 0<u<1.
 \]
 The generalized inverse \(F_\mu^{-1}\) is nondecreasing and left-continuous.
 \end{definition}
-{: #definition-distribution-and-quantile-functions data-result-number="6.1"}
 
-\begin{proposition}[[Proposition 6.2 (Quantile representation).](#proposition-quantile-representation){: .note-permalink aria-label="Link to proposition 6.2"}]
+\begin{proposition}[Quantile representation]\label{proposition-quantile-representation}
 If \(U\sim\operatorname{Unif}(0,1)\), then \(F_\mu^{-1}(U)\sim\mu\).
 \end{proposition}
-{: #proposition-quantile-representation data-result-number="6.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Put \(F=F_\mu\), \(Q=F_\mu^{-1}\). For \(u\in(0,1)\), the set \(A_u=\{t:F(t)\ge u\}\) is nonempty and bounded below, since \(F(-\infty)=0\), \(F(+\infty)=1\). If \(u\le F(x)\), then \(x\in A_u\), hence \(Q(u)\le x\). Conversely, if \(Q(u)\le x\), for every \(k\) some \(t_k\in A_u\) satisfies \(t_k<Q(u)+1/k\le x+1/k\). Therefore
 \[
 F(x+1/k)\ge F(t_k)\ge u,\qquad F(x)=\lim_{k\to\infty}F(x+1/k)\ge u,
@@ -54,11 +53,10 @@ This also proves measurability of \(Q\). For \(U\sim\lambda_{(0,1)}\),
 \]
 The half-lines determine a Borel probability on \(\mathbb R\), so \(Q_\#\lambda=\mu\).
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 ### The quantile coupling {#the-quantile-coupling}
 
-\begin{definition}[[Definition 6.3 (The quantile coupling).](#definition-the-quantile-coupling){: .note-permalink aria-label="Link to definition 6.3"}]
+\begin{definition}[The quantile coupling]\label{definition-the-quantile-coupling}
 The monotone or comonotone coupling of \(\mu,\nu\) is
 \[
 \pi^\uparrow=(F_\mu^{-1},F_\nu^{-1})_\#\lambda_{(0,1)}.
@@ -69,22 +67,20 @@ T(x)=F_\nu^{-1}(F_\mu(x)),
 \qquad T_\#\mu=\nu.
 \]
 \end{definition}
-{: #definition-the-quantile-coupling data-result-number="6.3"}
 
 When \(\mu\) has atoms, the formula \(F_\nu^{-1}\circ F_\mu\) may fail to split them and need not push \(\mu\) to \(\nu\). The quantile coupling remains valid because the auxiliary uniform variable supplies the required randomization inside jumps.
 
 ### The uncrossing inequality {#the-uncrossing-inequality}
 
-\begin{lemma}[[Lemma 6.4 (Monge inequality).](#lemma-monge-inequality){: .note-permalink aria-label="Link to lemma 6.4"}]
+\begin{lemma}[Monge inequality]\label{lemma-monge-inequality}
 Let \(h:\mathbb R\to\mathbb R\) be convex. If \(x_1\le x_2\) and \(y_1\le y_2\), then
 \[
 h(x_1-y_1)+h(x_2-y_2)
 \le h(x_1-y_2)+h(x_2-y_1).
 \]
 \end{lemma}
-{: #lemma-monge-inequality data-result-number="6.4"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Define
 \[
 a=x_1-y_2,\quad b=x_1-y_1,\quad c=x_2-y_2,\quad d=x_2-y_1.
@@ -107,18 +103,16 @@ Substituting \(a,b,c,d\) gives the desired inequality. If \(x_1<x_2\), \(y_1<y_2
 \]
 For strictly convex \(h\), both convexity inequalities are strict.
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
 The right-hand side pairs the smaller source with the larger target and the larger source with the smaller target. The lemma says that removing such a crossing cannot increase any convex displacement cost.
 
 ### Optimality of monotone rearrangement {#optimality-of-monotone-rearrangement}
 
-\begin{theorem}[[Theorem 6.5 (Monotone rearrangement theorem).](#theorem-monotone-rearrangement-theorem){: .note-permalink aria-label="Link to theorem 6.5"}]
+\begin{theorem}[Monotone rearrangement theorem]\label{theorem-monotone-rearrangement-theorem}
 Let \(1\le p<\infty\) and \(\mu,\nu\in\mathcal P_p(\mathbb R)\). For \(c(x,y)=|x-y|^p\), the quantile coupling minimizes the cost. For \(p>1\) it is the unique optimal coupling. If in addition \(\mu\) has no atoms, it is induced by \(T=F_\nu^{-1}\circ F_\mu\).
 \end{theorem}
-{: #theorem-monotone-rearrangement-theorem data-result-number="6.5"}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Write \(Q_\eta=F_\eta^{-1}\).
 
 **1. Finite laws.** Sort equal-weight atoms as \(x_1\le\cdots\le x_N\), \(y_1\le\cdots\le y_N\). By Birkhoff, a minimizing coupling can be chosen as a permutation. If adjacent positions satisfy \(\sigma(i)>\sigma(i+1)\), interchange these two values to obtain \(\sigma'\). The Monge inequality gives
@@ -208,13 +202,12 @@ Y=Q_\nu(U)=Q_\nu(F_\mu(X))=T(X)\quad\text{a.s.}
 \]
 Thus \(\pi^\uparrow=(\operatorname{id},T)_\#\mu\). Define \(T\) arbitrarily where \(F_\mu(x)\notin(0,1)\); that set has \(\mu\)-measure zero.
 \end{proof}
-{: #proof-3 data-proof-status="proof"}
 
 The same ordering principle extends to other convex displacement costs with suitable integrability. We use the power-cost version so every displayed value is finite. For \(p=1\), uniqueness can fail: if all source points lie to the left of all target points, every coupling has the same linear cost.
 
 ### Explicit Wasserstein formulas {#explicit-wasserstein-formulas}
 
-\begin{corollary}[[Corollary 6.6 (Explicit Wasserstein formulas).](#corollary-explicit-wasserstein-formulas){: .note-permalink aria-label="Link to corollary 6.6"}]
+\begin{corollary}[Explicit Wasserstein formulas]\label{corollary-explicit-wasserstein-formulas}
 For \(1\le p<\infty\) and \(\mu,\nu\in\mathcal P_p(\mathbb R)\),
 \[
 W_p^p(\mu,\nu)
@@ -227,9 +220,8 @@ W_\infty(\mu,\nu)
 |F_\mu^{-1}(u)-F_\nu^{-1}(u)|.
 \]
 \end{corollary}
-{: #corollary-explicit-wasserstein-formulas data-result-number="6.6"}
 
-\begin{proof}[Proof of the \(W_\infty\) formula.]
+\begin{proof}[Proof of the \(W_\infty\) formula.]\label{proof-4}
 By definition \(W_\infty=\inf_{\pi\in\Pi(\mu,\nu)}\|x-y\|_{L^\infty(\pi)}\). Put \(h=|Q_\mu-Q_\nu|\), which is bounded under compact support. For every coupling and finite \(p\),
 \[
 \|h\|_{L^p(0,1)}=W_p(\mu,\nu)
@@ -241,9 +233,8 @@ If \(M=\|h\|_\infty\), then \(\|h\|_p\le M\). For every \(0\le a<M\), \(\delta_a
 \]
 Letting \(a\uparrow M\) proves \(\|h\|_p\to M\). Thus \(M\le\|x-y\|_{L^\infty(\pi)}\) for every \(\pi\), and \(M\le W_\infty\). Conversely the quantile coupling satisfies \(\|x-y\|_{L^\infty(\pi^\uparrow)}=M\), so \(W_\infty\le M\).
 \end{proof}
-{: #proof-4 data-proof-status="qualified-proof"}
 
-\begin{example}[[Example 6.7 (Gaussian laws).](#example-gaussian-laws){: .note-permalink aria-label="Link to example 6.7"}]
+\begin{example}[Gaussian laws]\label{example-gaussian-laws}
 If \(\mu=N(m_0,\sigma_0^2)\) and \(\nu=N(m_1,\sigma_1^2)\) with \(\sigma_0,\sigma_1>0\), then
 \[
 T(x)=m_1+\frac{\sigma_1}{\sigma_0}(x-m_0),
@@ -256,9 +247,8 @@ Indeed, with \(Z\sim N(0,1)\), the quantile coupling is \(X=m_0+\sigma_0Z\), \(Y
 \]
 and \(\mathbb EZ=0\), \(\mathbb EZ^2=1\) give the formula.
 \end{example}
-{: #example-gaussian-laws data-result-number="6.7"}
 
-\begin{example}[[Example 6.8 (Empirical measures).](#example-empirical-measures){: .note-permalink aria-label="Link to example 6.8"}]
+\begin{example}[Empirical measures]\label{example-empirical-measures}
 If
 \[
 \mu_n=\frac1n\sum_{i=1}^n\delta_{x_i},\qquad
@@ -270,11 +260,10 @@ W_p^p(\mu_n,\nu_n)=\frac1n\sum_{i=1}^n|x_{(i)}-y_{(i)}|^p.
 \]
 Thus one-dimensional empirical transport reduces to sorting.
 \end{example}
-{: #example-empirical-measures data-result-number="6.8"}
 
 ### A running example: uniform dilation {#a-running-example-uniform-dilation}
 
-\begin{example}[[Example 6.9 (From a map to an optimality certificate).](#example-from-a-map-to-an-optimality-certificate){: .note-permalink aria-label="Link to example 6.9"}]
+\begin{example}[From a map to an optimality certificate]\label{example-from-a-map-to-an-optimality-certificate}
 Take \(\mu=\operatorname{Unif}[0,1]\) and \(\nu=\operatorname{Unif}[0,2]\). Equal quantiles give \(T(x)=2x\). For cost \(c(x,y)=|x-y|^2/2\), its cost is \(1/6\). The potentials
 \[
 \varphi(x)=-x^2/2,\qquad\psi(y)=y^2/4
@@ -285,7 +274,6 @@ c(x,y)-\varphi(x)-\psi(y)=(x-y/2)^2\ge0.
 \]
 Equality holds on \(y=2x\), and their integrals sum to \(-1/6+1/3=1/6\). Thus the same example has a quantile solution, a convex-gradient map, and a matching primal–dual certificate. Later its interpolation is uniform on \([0,1+t]\), with velocity \(v_t(z)=z/(1+t)\).
 \end{example}
-{: #example-from-a-map-to-an-optimality-certificate data-result-number="6.9"}
 
 ### Geodesics on the line {#geodesics-on-the-line}
 
@@ -299,49 +287,31 @@ Consequently \(\mathcal P_2(\mathbb R)\) embeds isometrically as the closed conv
 
 <p class="note-exercise-topic">quantiles, atoms, and sorting</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-6-1}
+Find \(T\) and \(W_2^2\) from \(\operatorname{Unif}[0,1]\) to \(\operatorname{Unif}[0,2]\).
 
-<li id="exercise-6-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-1">Exercise 6.1.</a></strong> Find \(T\) and \(W_2^2\) from \(\operatorname{Unif}[0,1]\) to \(\operatorname{Unif}[0,2]\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Write the two quantile functions and integrate their squared difference.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The quantiles are \(u\) and \(2u\). Thus \(T(x)=2x\) and \(W_2^2=\int_0^1u^2\,\mathrm{d}u=1/3\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-6-2}
+For source \((\delta_0+\delta_1)/2\) and target \((\delta_2+\delta_3)/2\), compare the two matchings for \(p=1\) and \(p=2\).
 
-</li>
-
-<li id="exercise-6-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-6-2">Exercise 6.2.</a></strong> For source \((\delta_0+\delta_1)/2\) and target \((\delta_2+\delta_3)/2\), compare the two matchings for \(p=1\) and \(p=2\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 List the two pairs of distances for each matching before raising them to the relevant power.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 For \(p=1\), both costs are two. For \(p=2\), sorting costs four, while the crossing matching costs five. Strict convexity distinguishes the latter case.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

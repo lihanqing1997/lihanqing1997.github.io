@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "23. 率失真函数"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/gaussian-extremality-gaussian-channels/"
 note_next_url: "/notes/information-theory/rate-distortion-theorem/"
+note_kind: chapter
+note_chapter: 23
 ---
 {% capture lesson %}
 
@@ -13,13 +15,13 @@ Rate-distortion theory asks how many bits are needed when exact reconstruction i
 
 ### Distortion measure
 
-\begin{definition}
+\begin{definition}\label{definition-distortion-measure}
 Let \(d:\mathcal X\times\widehat{\mathcal X}\to[0,\infty)\) be a distortion measure. A reproduction \(\widehat X\) is admissible at level \(D\) if \(\mathbb E d(X,\widehat X)\le D\).
 \end{definition}
 
 ### Rate-distortion function
 
-\begin{definition}
+\begin{definition}\label{definition-rate-distortion-function}
 The rate-distortion function of \(X\) is
 \[
 R(D)=\inf_{P_{\widehat X\mid X}:\,\mathbb E d(X,\widehat X)\le D}I(X;\widehat X).
@@ -28,7 +30,7 @@ R(D)=\inf_{P_{\widehat X\mid X}:\,\mathbb E d(X,\widehat X)\le D}I(X;\widehat X)
 
 ### Convexity and monotonicity
 
-\begin{proposition}
+\begin{proposition}\label{proposition-convexity-and-monotonicity}
 The function \(D\mapsto R(D)\) is nonincreasing and convex on its effective domain. It is zero once \(D\) is at least the distortion achievable by a reproduction independent of \(X\).
 \end{proposition}
 
@@ -42,7 +44,7 @@ Nonincreasingness is immediate from enlarging the feasible set. Convexity follow
 
 ### Operational distortion and test channels
 
-\begin{definition}
+\begin{definition}\label{definition-operational-distortion-and-test-channels}
 Given source law \(P_X\) and distortion
 \(d(x,\widehat x)\), the rate-distortion function is
 \[
@@ -57,7 +59,7 @@ The optimizing conditional law is called a test channel. It is an information-th
 
 ### Basic properties
 
-\begin{theorem}
+\begin{theorem}\label{theorem-basic-properties}
 \(R(D)\) is nonincreasing and convex in \(D\). It is zero for
 \[
 D\ge D_{\max}=
@@ -76,7 +78,7 @@ Enlarging the feasible set makes \(R\) nonincreasing. For test channels \(W_1,W_
 
 ### Binary symmetric source under Hamming distortion
 
-\begin{theorem}
+\begin{theorem}\label{theorem-binary-symmetric-source-under-hamming-distortion}
 If
 \(X\sim\operatorname{Bernoulli}(1/2)\) and
 \(d(x,\widehat x)=\mathbf1(x\ne\widehat x)\), then
@@ -100,7 +102,7 @@ Achieve it with \(\widehat X=X\oplus Z\),
 
 ### Gaussian source under squared error
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gaussian-source-under-squared-error}
 If
 \(X\sim N(0,\sigma^2)\), then
 \[
@@ -126,7 +128,7 @@ For achievability, let \(X=\widehat X+Z\) with independent
 
 ### Shannon lower bound
 
-\begin{theorem}
+\begin{theorem}\label{theorem-shannon-lower-bound}
 For \(X\in\mathbb R^d\) under squared error,
 \[
 R(D)\ge
@@ -144,7 +146,7 @@ Among errors with trace covariance at most \(D\), isotropic Gaussian error maxim
 
 ### Inverse distortion-rate function
 
-\begin{definition}
+\begin{definition}\label{definition-inverse-distortion-rate-function}
 \[
 D(R)=
 \inf_{P_{\widehat X\mid X}:I(X;\widehat X)\le R}

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "24. 稀疏优化与坐标近端方法"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/splitting-methods-admm/"
 note_next_url: "/notes/optimization/monotone-operators-variational-inequalities/"
+note_kind: chapter
+note_chapter: 24
 ---
 {% capture lesson %}
 
@@ -26,7 +28,7 @@ The Fermat rule is
 0\in\nabla\ell(\widehat\beta)+\lambda\partial\|\widehat\beta\|_1.
 \]
 
-\begin{theorem}[Coordinatewise KKT conditions.]
+\begin{theorem}[Coordinatewise KKT conditions]\label{theorem-coordinatewise-kkt-conditions}
 A
 vector \(\widehat\beta\) is optimal if and only if
 \[
@@ -54,7 +56,7 @@ exact zeros.
 
 ### Soft thresholding from a scalar subproblem
 
-\begin{proposition}[Thresholding formula.]
+\begin{proposition}[Thresholding formula]\label{proposition-thresholding-formula}
 For
 \(a>0\), the unique minimizer of
 \[
@@ -81,7 +83,7 @@ therefore use the same local operation in different update geometries.
 
 ### Structured sparsity through proximal maps
 
-\begin{example}[Group lasso.]
+\begin{example}[Group lasso]\label{example-group-lasso}
 For a block
 \(v\in\mathbb R^m\),
 \[
@@ -92,7 +94,7 @@ Thus an entire group is set to zero when its Euclidean norm is below the
 threshold.
 \end{example}
 
-\begin{example}[Nuclear norm.]
+\begin{example}[Nuclear norm]\label{example-nuclear-norm}
 If
 \(Y=U\operatorname{diag}(\sigma_i)V^\top\), then
 \[

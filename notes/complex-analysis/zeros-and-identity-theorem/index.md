@@ -6,42 +6,44 @@ breadcrumb_child_label_zh: "9. 零点与恒等定理"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/maximum-principle/"
 note_next_url: "/notes/complex-analysis/isolated-singularities/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
 ### Order of a zero
 
-\begin{definition}
+\begin{definition}\label{definition-order-of-a-zero}
 If \(f\) is holomorphic near \(a\) and not identically zero, then \(a\) is a zero of order \(m\) when \(f(z)=(z-a)^m g(z)\) with \(g\) holomorphic and \(g(a)\ne0\). The order is the first nonzero Taylor coefficient.
 \end{definition}
 
 ### Isolated zeros
 
-\begin{theorem}
+\begin{theorem}\label{theorem-isolated-zeros}
 Zeros of a nonzero holomorphic function are isolated. If zeros accumulated inside the domain, the Taylor expansion at the accumulation point would have all coefficients zero, forcing the function to vanish nearby.
 \end{theorem}
 
 ### Identity theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-identity-theorem}
 If two holomorphic functions on a connected domain agree on a set with an accumulation point in the domain, then they agree everywhere. Apply isolated zeros to their difference.
 \end{theorem}
 
 ### Analytic continuation uniqueness
 
-\begin{corollary}
+\begin{corollary}\label{corollary-analytic-continuation-uniqueness}
 A holomorphic continuation, if it exists along a connected overlap, is unique. Local agreement propagates across overlapping discs by the identity theorem.
 \end{corollary}
 
 ### Multiplicity and products
 
-\begin{proposition}
+\begin{proposition}\label{proposition-multiplicity-and-products}
 Orders add under multiplication: \(\operatorname{ord}_a(fg)=\operatorname{ord}_a f+\operatorname{ord}_a g\), with poles treated later as negative orders. This arithmetic of orders underlies the argument principle.
 \end{proposition}
 
 ### Real-variable contrast
 
-\begin{remark}
+\begin{remark}\label{remark-real-variable-contrast}
 A smooth real function can vanish on an interval and then become nonzero. A holomorphic function cannot do this unless it is globally zero on the connected component.
 \end{remark}
 
@@ -49,7 +51,7 @@ A smooth real function can vanish on an interval and then become nonzero. A holo
 
 ### Local factorization and multiplicity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-local-factorization-and-multiplicity}
 If \(f\) is holomorphic near
 \(a\), not identically zero, and
 \[
@@ -75,7 +77,7 @@ The bracket is holomorphic and nonzero at \(a\).
 
 ### Identity theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-identity-theorem-2}
 If holomorphic functions
 \(f,g\) on a domain agree on a set with an accumulation point in the domain,
 then \(f\equiv g\).
@@ -107,7 +109,7 @@ raise the result.
 
 ### Hurwitz stability of zeros
 
-\begin{theorem}[Theorem (Hurwitz).]
+\begin{theorem}[Hurwitz]\label{theorem-hurwitz}
 If nonvanishing
 holomorphic \(f_n\) converge locally uniformly to \(f\) on a domain, then either
 \(f\) is nonvanishing or \(f\equiv0\).

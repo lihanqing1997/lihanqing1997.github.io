@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "30. 切尔诺夫信息与测地检验"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/natural-gradient/"
 note_next_url: "/notes/information-geometry/thermodynamic-quantum-information-geometry/"
+note_kind: chapter
+note_chapter: 30
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Chernoff information links hypothesis testing error exponents with exponential g
 
 The Chernoff exponent is obtained by optimizing a log-normalizer along an exponential path.
 
-\begin{definition}
+\begin{definition}\label{definition-chernoff-coefficient}
 For densities \(p,q\),
 \[
 C(P,Q)=-\min_{0\le t\le1}\log\int p^{1-t}q^t\,\mathrm{d}\mu.
@@ -23,7 +25,7 @@ C(P,Q)=-\min_{0\le t\le1}\log\int p^{1-t}q^t\,\mathrm{d}\mu.
 The density proportional to \(p^{1-t}q^t\) lies on the exponential geodesic joining \(p\) and \(q\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-chernoff-coefficient}
 At \(t=1/2\), the same expression gives the Bhattacharyya coefficient. Chernoff information optimizes over the point on the exponential geodesic.
 \end{remark}
 
@@ -31,7 +33,7 @@ At \(t=1/2\), the same expression gives the Bhattacharyya coefficient. Chernoff 
 
 Chernoff information is the best symmetric exponential error rate for testing two simple hypotheses.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-testing-exponent}
 For testing \(P^n\) versus \(Q^n\) with equal priors, the optimal Bayes error probability satisfies
 \[
 -\lim_{n\to\infty}\frac1n\log P_e^{(n)}=C(P,Q).
@@ -46,7 +48,7 @@ The likelihood-ratio test is optimal by Neyman-Pearson. Upper bounds follow from
 
 The optimizing point balances the two KL divergences back to the endpoints.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-chernoff-point}
 If \(t^*\in(0,1)\) is the optimizer and \(r_{t^*}\propto p^{1-t^*}q^{t^*}\), then
 \[
 D(R_{t^*}\|P)=D(R_{t^*}\|Q)
@@ -62,7 +64,7 @@ Let \(\psi(t)=\log\int p^{1-t}q^t\,\mathrm{d}\mu\). The derivative is \(\psi'(t)
 
 The Chernoff point is where the exponential geodesic meets a decision boundary of equal divergence.
 
-\begin{remark}
+\begin{remark}\label{remark-geometric-interpretation}
 This picture is especially clean in exponential families, where the Chernoff path is a straight line in natural parameters and the optimizing point balances normal directions to likelihood-ratio level sets.
 \end{remark}
 
@@ -81,7 +83,7 @@ r_s(x)=\exp\{(1-s)\log p(x)+s\log q(x)-\psi(s)\}.
 \]
 Hölder's inequality gives \(Z(s)\le1\); \(\psi\) is convex.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-exponential-interpolation-between-two-laws}
 \[
 \psi'(s)=E_{R_s}\log\frac qp,\qquad
 \psi''(s)=\operatorname{Var}_{R_s}\!\left(\log\frac qp\right)\ge0.
@@ -98,7 +100,7 @@ is its variance. Strict positivity of the variance gives strict convexity.
 
 ### The Chernoff point is equidistant in KL
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-chernoff-point-is-equidistant-in-kl}
 If \(s^*\in(0,1)\) minimizes
 \(\psi\), then
 \[
@@ -122,7 +124,7 @@ At the minimizer \(\psi'(s^*)=0\), both equal \(-\psi(s^*)\).
 
 ### Operational testing exponent
 
-\begin{theorem}[Theorem (Chernoff).]
+\begin{theorem}[Chernoff]\label{theorem-chernoff}
 For testing
 \(P^n\) versus \(Q^n\) with fixed positive prior probabilities, the minimum
 Bayes error \(P_{e,n}^*\) satisfies

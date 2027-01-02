@@ -11,7 +11,8 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Derive a next-token law \(p_\theta(x_{t+1}\mid x_{1:t})\) from multinomial regression and use it to score a whole sequence.</p>
+**Learning goal.** Derive a next-token law \(p_\theta(x_{t+1}\mid x_{1:t})\) from multinomial regression and use it to score a whole sequence.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="pack" lab_label="Lab 1 · Packed targets" %}
@@ -27,7 +28,7 @@ Change Canada to France. Both prefixes end in \(x_5=\text{is}\), so a predictor 
 
 Assume a finite vocabulary \(\mathcal V\) of size \(V\). If you know [matrix multiplication](/notes/linear-algebra/) and [conditional probability](/notes/probability-theory/), you can begin here. In the next equation, the *hidden state* \(h_t=f_\theta(x_{1:t})\) is a vector of covariates computed from the prefix. The *readout* maps \(h_t\) to one score \(z_v\) for each possible response \(v\in\mathcal V\). The parameters that construct the covariates can themselves be learned from text.
 
-\begin{definition}[[Definition 1.1 (Next-token distribution).](#conditional-readout){: .note-permalink}]
+\begin{definition}[Next-token distribution]\label{conditional-readout}
 Let \(h_t=f_\theta(x_{1:t})\in\mathbb R^d\) summarize the prefix. Give each candidate \(v\) a weight vector \(w_v\in\mathbb R^d\) and intercept \(b_v\). Its *logit* \(z_v\in\mathbb R\) is the score before normalization. Normalizing the exponentiated logits gives a categorical distribution:
 \[
 z_v=w_v^\top h_t+b_v,\qquad
@@ -35,7 +36,6 @@ p_\theta(v\mid x_{1:t})=\frac{\exp z_v}{\sum_{u\in\mathcal V}\exp z_u}.
 \]
 The parameter symbol \(\theta\) includes the readout and the parameters that construct \(h_t\). A prediction uses their current values.
 \end{definition}
-{: #conditional-readout data-result-number="1.1"}
 
 For a statistical interpretation, fix the prefix, abbreviate \(p_v=p_\theta(v\mid x_{1:t})\), and choose a reference class \(u\). Write the multinomial log odds as \(\log(p_v/p_u)=\eta_v\) with \(\eta_u=0\). Exponentiating gives \(p_v=p_u e^{\eta_v}\). Since the probabilities sum to one, \(p_u=(\sum_v e^{\eta_v})^{-1}\). This is exactly the softmax formula with \(\eta_v=z_v-z_u\). The sum in its denominator runs over candidate next tokens for *one fixed prefix*. When the prefix changes, its feature vector and every candidate's score can change together.
 
@@ -48,14 +48,13 @@ For tokens \(v,u\), the denominator cancels:
 \]
 Let \(h_C,h_F\) denote the hidden vectors computed from the Canada and France prefixes above. Subtracting the two log odds removes the intercepts. The change is \((w_v-w_u)^\top(h_C-h_F)\). Thus a change in the hidden vector matters for this comparison only through its projection onto one direction.
 
-\begin{example}[[Worked example 1.2 (A two-dimensional readout).](#two-capitals){: .note-permalink}]
+\begin{workedexample}[A two-dimensional readout]\label{two-capitals}
 Use the vocabulary (Ottawa, Paris, other) and zero intercepts. Let \(w_O=(1,0)^\top,w_P=(0,1)^\top,w_A=0\). Suppose \(h_C=(\log 4,0)^\top\) and \(h_F=(0,\log 4)^\top\). For Canada the three dot products are \((\log 4,0,0)\). Exponentiate each to get \((4,1,1)\), then divide by their sum, 6. Changing the country exchanges the first two scores, giving
 \[
 p(\cdot\mid C)=\tfrac16(4,1,1),\qquad p(\cdot\mid F)=\tfrac16(1,4,1).
 \]
 The Ottawa-to-Paris odds change from \(4\) to \(1/4\). We supplied the two hidden vectors by hand. The next eight lessons construct a model that can learn such vectors from examples.
-\end{example}
-{: #two-capitals data-result-number="1.2"}
+\end{workedexample}
 
 ### Turning a conditional model into a sequence model {#turning-a-conditional-model-into-a-sequence-model}
 
@@ -96,22 +95,15 @@ The last equality uses the fact that \(W\) is determined by \(X\). This *conditi
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-odds-and-loss}
+In the toy readout, move from \(h_C\) to \(h_C+(0,\log 2)^\top\). What happens to the probability of Ottawa and to its loss if Ottawa is the observed token?
 
-<li id="exercise-odds-and-loss" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-odds-and-loss">Exercise 1.1.</a></strong> In the toy readout, move from \(h_C\) to \(h_C+(0,\log 2)^\top\). What happens to the probability of Ottawa and to its loss if Ottawa is the observed token?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Compute the masses \(e^{z_v}\) for all three classes. Ottawa's numerator \(e^{z_O}\) stays fixed. Which term changes in \(\sum_v e^{z_v}\)?
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Only the Paris coordinate of the hidden vector changes. The three new scores are \((\log 4,\log 2,0)\), so the positive masses are \((4,2,1)\). Their sum rises from 6 to 7 while Ottawa's mass stays 4. Its conditional probability falls from \(4/6\) to \(4/7\).
 
 For an observed Ottawa the change in loss is
@@ -121,25 +113,17 @@ For an observed Ottawa the change in loss is
 \]
 
 Had Paris been observed, the direction would differ. Its probability rises from \(1/6\) to \(2/7\). The observed category determines which component the likelihood scores.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-reading-a-prefix}
+A two-token prefix \((A,B)\) has probability \(0.12\). The model gives \(P(A)=0.4\). Recover \(P(B\mid A)\). If this prefix is followed by an end marker with conditional probability \(0.5\), what is the probability of the terminated document?
 
-</li>
-
-<li id="exercise-reading-a-prefix" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-reading-a-prefix">Exercise 1.2.</a></strong> A two-token prefix \((A,B)\) has probability \(0.12\). The model gives \(P(A)=0.4\). Recover \(P(B\mid A)\). If this prefix is followed by an end marker with conditional probability \(0.5\), what is the probability of the terminated document?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Write the chain rule twice, including the end marker only in the second product.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Let \(q=P(B\mid A)\). The two-token event has probability \(0.4q=0.12\), hence \(q=0.3\). Requiring the document to stop imposes one more condition:
 
 \[
@@ -147,52 +131,33 @@ P(A,B,E)=P(A)P(B\mid A)P(E\mid A,B)=0.4(0.3)(0.5)=0.06.
 \]
 
 The remaining \(0.06\) of prefix probability belongs to continuations that begin with the same two tokens and continue past them.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-sharing-a-feature}
+Two prefixes have different last words but produce the same \(h\). Can a fixed linear softmax readout give them different next-token distributions? Does observing the same probability vector imply their hidden vectors are equal?
 
-</li>
-
-<li id="exercise-sharing-a-feature" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-sharing-a-feature">Exercise 1.3.</a></strong> Two prefixes have different last words but produce the same \(h\). Can a fixed linear softmax readout give them different next-token distributions? Does observing the same probability vector imply their hidden vectors are equal?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Check the forward implication in the softmax equation. For the converse, try a two-dimensional vector and weights that read only its first coordinate.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 For every candidate \(v\), equal hidden vectors give the same \(w_v^\top h+b_v\), so every normalized probability is identical. To examine the converse, take two classes with \(w_A=(1,0)^\top\), \(w_B=(0,0)^\top\) and zero biases. Both \((1,0)^\top\) and \((1,7)^\top\) give logits \((1,0)\) and hence \(p_A=e/(e+1)\). The second coordinate is invisible to this readout. More generally, the odds see only projections onto differences \(w_v-w_u\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-unequal-countries}
+Three quarters of the prefixes now mention Canada. The continuation probabilities stay \(4/5\) and \(1/5\). What should the predictor that sees only “is” do, and how much is the missing country worth now?
 
-</li>
-
-<li id="exercise-unequal-countries" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-unequal-countries">Exercise 1.4.</a></strong> Three quarters of the prefixes now mention Canada. The continuation probabilities stay \(4/5\) and \(1/5\). What should the predictor that sees only “is” do, and how much is the missing country worth now?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Pool next-token counts before taking logarithms. Condition on the country for the second loss.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The pooled Ottawa probability is \((3/4)(4/5)+(1/4)(1/5)=13/20\). Its optimal loss is \(H(13/20)\simeq0.6474\). Reading the country still gives loss \(H(4/5)\simeq0.5004\), since the binary entropies of \(4/5\) and \(1/5\) agree. The gain falls to about \(0.1470\) nats. The country is easier to guess from its overall frequency, so observing it adds less information.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">One sentence supplies several such predictions. Which input belongs to each response? <a href="../tokenization-and-targets/">Tokenization and shifted targets →</a></p>
 

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 自反空间"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/banach-alaoglu-theorem/"
 note_next_url: "/notes/functional-analysis/hilbert-spaces-and-orthogonal-projection/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Reflexivity means that passing to the double dual loses no points. It is the con
 
 Every Banach space maps into its double dual by evaluation. Reflexivity asks whether this canonical embedding is onto.
 
-\begin{definition}
+\begin{definition}\label{definition-canonical-embedding}
 A Banach space \(X\) is reflexive if the canonical isometry \(J_X:X\to X^{**}\), \(J_Xx(f)=f(x)\), is onto. Equivalently, every continuous linear functional on \(X^*\) is evaluation at a unique point of \(X\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-canonical-embedding}
 Finite-dimensional normed spaces are reflexive.
 \end{proposition}
 
@@ -31,7 +33,7 @@ If \(\dim X=n\), then \(\dim X^*=n\) and \(\dim X^{**}=n\). The canonical map \(
 
 Goldstine's theorem says that the original space is always weak-star dense in the double dual unit ball. Reflexivity strengthens density into equality.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-goldstine-theorem}
 The image \(J_X(B_X)\) is weak-star dense in \(B_{X^{**}}\).
 \end{theorem}
 
@@ -43,7 +45,7 @@ It suffices to meet a basic weak-star neighborhood of \(F\in B_{X^{**}}\), deter
 
 Weak compactness of the unit ball is the geometric signature of reflexivity. This is the infinite-dimensional replacement for compactness of bounded closed sets.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-weak-compactness-criterion}
 A Banach space \(X\) is reflexive iff its closed unit ball is compact in the weak topology.
 \end{theorem}
 
@@ -57,7 +59,7 @@ Conversely, suppose \(B_X\) is weakly compact. The map \(J_X:(B_X,\sigma(X,X^*))
 
 Closed subspaces preserve the ambient analytic structure. They are the subspaces for which limits, quotients, and orthogonal or weak arguments behave correctly.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-closed-subspaces}
 Every closed subspace \(M\) of a reflexive Banach space \(X\) is reflexive.
 \end{proposition}
 
@@ -69,7 +71,7 @@ The closed unit ball \(B_M\) is weakly closed in \(X\), because closed convex se
 
 Reflexivity also passes to quotients. The annihilator relations make the quotient double dual visible inside the original double dual.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-quotients}
 If \(X\) is reflexive and \(M\subset X\) is closed, then \(X/M\) is reflexive.
 \end{proposition}
 
@@ -81,7 +83,7 @@ The quotient map \(q:X\to X/M\) is weak-to-weak continuous because every functio
 
 Uniform convexity is a quantitative curvature condition. It forces reflexivity by ruling out flat behavior in bounded sequences.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-uniform-convexity}
 Every uniformly convex Banach space is reflexive.
 \end{theorem}
 
@@ -93,7 +95,7 @@ This is the Milman-Pettis theorem. Let \((C_i)\) be a decreasing family of nonem
 
 Nonreflexive examples show what can go wrong: bounded sets may fail to be weakly compact, and the double dual contains genuinely new elements.
 
-\begin{example}
+\begin{example}\label{example-nonreflexive-spaces}
 The spaces \(\ell^1\), \(c_0\), and \(L^1[0,1]\) are not reflexive. For instance, \(c_0^*=\ell^1\) and \((c_0)^{**}\cong\ell^\infty\), so the canonical embedding misses bounded sequences that do not converge to \(0\). In \(\ell^1\), weak compactness of the unit ball would force a weakly convergent subnet of the unit vectors, but mass can escape to infinity.
 \end{example}
 

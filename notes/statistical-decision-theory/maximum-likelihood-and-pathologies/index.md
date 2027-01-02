@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "31. 最大似然及其病态现象"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/consistent-and-root-n-estimation/"
 note_next_url: "/notes/statistical-decision-theory/random-sample-sizes-and-stopping-rules/"
+note_kind: chapter
+note_chapter: 31
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Maximum likelihood is efficient when consistency, local quadratic curvature, and
 
 ### Approximate maximizers
 
-\begin{definition}
+\begin{definition}\label{definition-approximate-maximizers}
 An approximate MLE satisfies
 \[
 \ell_n(\hat\theta_n)
@@ -24,7 +26,7 @@ For root-\(n\) asymptotics, an \(o_p(1)\) log-likelihood error is enough because
 
 ### The regular MLE theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-regular-mle-theorem}
 Suppose:
 
 1. \(\hat\theta_n\to_p\theta_0\);
@@ -51,7 +53,7 @@ whose unique maximizer is \(I_{\theta_0}^{-1}\Delta_n\). The argmax theorem give
 
 ### Neyman–Scott incidental parameters
 
-\begin{example}
+\begin{example}\label{example-neymanscott-incidental-parameters}
 Observe, for
 \(i=1,\ldots,n\),
 \[
@@ -83,7 +85,7 @@ The unbiased within-pair estimator divides the residual sum by \(n\), not \(2n\)
 
 ### Unbounded mixture likelihoods
 
-\begin{example}[Example (Gaussian mixture).]
+\begin{example}[Gaussian mixture]\label{example-gaussian-mixture}
 In a finite Gaussian mixture with unknown component variances, place one component mean at an observed point and let its variance tend to zero. Its density at that point diverges like \(\sigma^{-1}\), while the remaining component fits the other observations. The likelihood is unbounded and an ordinary MLE does not exist.
 \end{example}
 
@@ -91,7 +93,7 @@ Constraints, penalties, or priors preventing variance collapse are structural mo
 
 ### Separation in logistic regression
 
-\begin{example}
+\begin{example}\label{example-separation-in-logistic-regression}
 If a vector \(b\) satisfies
 \[
 x_i^\top b>0\quad\text{for all }Y_i=1,
@@ -103,7 +105,7 @@ then along \(\beta=tb\), \(t\to\infty\), every fitted probability tends to the o
 
 ### Boundary parameters
 
-\begin{example}
+\begin{example}\label{example-boundary-parameters}
 Suppose an unconstrained estimator satisfies
 \[
 \sqrt n(\tilde\theta_n-\theta_0)\rightsquigarrow N(0,\sigma^2),
@@ -122,7 +124,7 @@ with an atom of mass \(1/2\) at zero. Likelihood-ratio statistics have chi-bar-s
 
 ### Support-dependent models
 
-\begin{example}[Example (uniform endpoint).]
+\begin{example}[uniform endpoint]\label{example-uniform-endpoint}
 For
 \(X_i\sim U[0,\theta]\), the MLE is \(X_{(n)}\). It converges at rate \(n\):
 \[
@@ -134,7 +136,7 @@ The model is not DQM because the support changes with \(\theta\), so root-\(n\) 
 
 ### Misspecified likelihood
 
-\begin{theorem}
+\begin{theorem}\label{theorem-misspecified-likelihood}
 Under regular misspecification, the MLE converges to the KL projection \(\theta^\dagger\) and
 \[
 \sqrt n(\hat\theta_n-\theta^\dagger)

@@ -12,13 +12,14 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Turn an entropy bound into a transport bound and concentration for Lipschitz observables.</p>
+**Learning goal.** Turn an entropy bound into a transport bound and concentration for Lipschitz observables.
+{: .note-learning-goal}
 
 Transport inequalities convert information divergence into geometric distance. Through Kantorovich duality they become exponential bounds for Lipschitz observables, and through gradient flows they connect entropy, Fisher information, curvature, and concentration.
 
 ### Relative entropy and transport inequalities {#relative-entropy-and-transport-inequalities}
 
-\begin{definition}[[Definition 19.1 (Relative entropy and transport inequalities).](#definition-relative-entropy-and-transport-inequalities){: .note-permalink aria-label="Link to definition 19.1"}]
+\begin{definition}[Relative entropy and transport inequalities]\label{definition-relative-entropy-and-transport-inequalities}
 For \(\nu,\mu\in\mathcal P(X)\),
 \[
 \operatorname{KL}(\nu\,\|\,\mu)
@@ -38,7 +39,6 @@ for every \(\nu\), and satisfies \(T_2(C)\) if
 W_2^2(\nu,\mu)\le2C\,\operatorname{KL}(\nu\,\|\,\mu).
 \]
 \end{definition}
-{: #definition-relative-entropy-and-transport-inequalities data-result-number="19.1"}
 
 Since \(W_1\le W_2\), \(T_2(C)\) implies \(T_1(C)\). Pinsker's inequality,
 \[
@@ -48,7 +48,7 @@ is an analogous comparison in total variation, but it does not encode the geomet
 
 ### Entropy variational formula {#entropy-variational-formula}
 
-\begin{theorem}[[Theorem 19.2 (Donsker--Varadhan formula).](#theorem-donsker-varadhan-formula){: .note-permalink aria-label="Link to theorem 19.2"}]
+\begin{theorem}[Donsker--Varadhan formula]\label{theorem-donsker-varadhan-formula}
 For \(\nu\ll\mu\),
 \[
 \operatorname{KL}(\nu\,\|\,\mu)
@@ -56,9 +56,8 @@ For \(\nu\ll\mu\),
 \]
 where the supremum may be taken over bounded measurable \(f\).
 \end{theorem}
-{: #theorem-donsker-varadhan-formula data-result-number="19.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Write \(h=\mathrm{d}\nu/\mathrm{d}\mu\). For bounded measurable \(f\), the probability \(\mu_f=e^f\mu/\mu(e^f)\) satisfies
 \[
 0\le\operatorname{KL}(\nu\|\mu_f)
@@ -80,11 +79,10 @@ The first integral uses monotone convergence, the second dominated convergence; 
 \]
 This is the reverse bound, including when the entropy is infinite.
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 ### \(T_1\) and sub-Gaussian observables {#t-1-and-sub-gaussian-observables}
 
-\begin{theorem}[[Theorem 19.3 (Bobkov--Götze characterization).](#theorem-bobkov-gotze-characterization){: .note-permalink aria-label="Link to theorem 19.3"}]
+\begin{theorem}[Bobkov--Götze characterization]\label{theorem-bobkov-gotze-characterization}
 For \(C>0\) and \(\mu\in\mathcal P_1(X)\), the measure \(\mu\) satisfies \(T_1(C)\) if and only if every \(1\)-Lipschitz \(f\) satisfies
 \[
 \log\int e^{\lambda(f-\mu f)}\,\mathrm{d}\mu
@@ -92,9 +90,8 @@ For \(C>0\) and \(\mu\in\mathcal P_1(X)\), the measure \(\mu\) satisfies \(T_1(C
 \qquad\text{for every }\lambda\in\mathbb R.
 \]
 \end{theorem}
-{: #theorem-bobkov-gotze-characterization data-result-number="19.3"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For bounded measurable \(g\), the same tilted-law calculation gives the Gibbs formula
 \[
 \log\mu(e^g)=\sup_\nu\{\nu g-\operatorname{KL}(\nu\|\mu)\};
@@ -133,9 +130,8 @@ For \(0<H<\infty\), choose \(\lambda=\sqrt{2H/C}\); for \(H=0\), let \(\lambda\d
 \]
 Monotone convergence as \(R\uparrow\infty\) proves \(\nu d(x,x_0)<\infty\). Dominated convergence now permits truncation of any Lipschitz \(f\), and Kantorovich–Rubinstein applies. Infinite entropy makes the assertion vacuous.
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
-\begin{corollary}[[Corollary 19.4 (Concentration).](#corollary-concentration){: .note-permalink aria-label="Link to corollary 19.4"}]
+\begin{corollary}[Concentration]\label{corollary-concentration}
 Under \(T_1(C)\), every \(1\)-Lipschitz \(f\) satisfies
 \[
 \mu(f-\mu f\ge r)\le e^{-r^2/(2C)}.
@@ -147,19 +143,17 @@ For \(r\ge0\) and \(\lambda>0\), Markov's inequality and the exponential-moment 
 \]
 For \(r>0\), choose \(\lambda=r/C\), obtaining \(\exp(-r^2/(2C))\). For \(r=0\), the bound is simply \(\mu(f-\mu f\ge0)\le1\).
 \end{corollary}
-{: #corollary-concentration data-result-number="19.4"}
 
 ### Talagrand's Gaussian \(T_2\) inequality {#talagrand-s-gaussian-t-2-inequality}
 
-\begin{theorem}[[Theorem 19.5 (Gaussian transport inequality).](#theorem-gaussian-transport-inequality){: .note-permalink aria-label="Link to theorem 19.5"}]
+\begin{theorem}[Gaussian transport inequality]\label{theorem-gaussian-transport-inequality}
 For the standard Gaussian measure \(\gamma=N(0,I_d)\) and every \(\nu\in\mathcal P_2(\mathbb R^d)\),
 \[
 W_2^2(\nu,\gamma)\le2\operatorname{KL}(\nu\,\|\,\gamma).
 \]
 \end{theorem}
-{: #theorem-gaussian-transport-inequality data-result-number="19.5"}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 We give a complete proof for \(\nu=T_\#\gamma\), where \(T=\operatorname{id}+\nabla\chi\), \(\chi\in C_c^\infty(\mathbb R^d)\), and \(I+D^2\chi\) is positive definite everywhere. Then \(T\) is a global smooth diffeomorphism (it is strongly monotone and equals the identity outside a compact set), is a convex gradient, and is optimal. Its image density \(f\) relative to \(\gamma\) is positive and smooth. All nonzero integrands below are supported in a compact set, which justifies the integrations by parts. A proof for all finite-entropy laws, using the already stated displacement-convexity theorem, follows after this calculation. The Jacobian identity gives
 \[
 f(T(x))e^{-|T(x)|^2/2}\det DT(x)=e^{-|x|^2/2},
@@ -206,9 +200,8 @@ The last two terms cancel. Since \(T\) is optimal,
 =\frac12W_2^2(\nu,\gamma).
 \]
 \end{proof}
-{: #proof-3 data-proof-status="proof"}
 
-\begin{proof}[Proof for all \(\nu\in\mathcal P_2\), using displacement convexity.]
+\begin{proof}[Proof for all \(\nu\in\mathcal P_2\), using displacement convexity.]\label{proof-4}
 If \(H(\nu)=\operatorname{KL}(\nu\|\gamma)=+\infty\), the assertion is immediate. Otherwise \(\nu\) has a density and its entropy is well defined, since \(\nu\in\mathcal P_2\). Write
 \[
 H(\eta)=\operatorname{Ent}(\eta)+\tfrac12\int|x|^2\,\mathrm{d}\eta+\tfrac d2\log(2\pi).
@@ -224,11 +217,10 @@ H(\nu)\ge\frac{H(\nu_t)}t+\frac{1-t}{2}W_2^2(\gamma,\nu)
 \]
 The distance is finite because both laws lie in \(\mathcal P_2\). Taking \(t\downarrow0\) yields \(H(\nu)\ge W_2^2(\gamma,\nu)/2\). The external input is precisely the general McCann theorem already stated; the smooth proof above separately explains the cancellation behind it.
 \end{proof}
-{: #proof-4 data-proof-status="qualified-proof"}
 
 ### Logarithmic Sobolev inequality and \(T_2\) {#logarithmic-sobolev-inequality-and-t-2}
 
-\begin{theorem}[[Theorem 19.6 (Otto–Villani implication (external theorem on Euclidean space)).](#theorem-ottovillani-implication-external-theorem-on-euclidean-space){: .note-permalink aria-label="Link to theorem 19.6"}]
+\begin{theorem}[Otto–Villani implication (external theorem on Euclidean space)]\label{theorem-ottovillani-implication-external-theorem-on-euclidean-space}
 For a probability law \(\mu=Z^{-1}e^{-V}\mathrm{d}x\in\mathcal P_2(\mathbb R^d)\) with smooth positive density, if \(\mu\) satisfies the logarithmic Sobolev inequality
 \[
 \operatorname{KL}(\nu\,\|\,\mu)
@@ -240,9 +232,9 @@ I(\nu\,\|\,\mu)=\int\left|\nabla\log\frac{\mathrm{d}\nu}{\mathrm{d}\mu}\right|^2
 \]
 then \(\mu\) satisfies \(T_2(C)\).
 \end{theorem}
-{: #theorem-ottovillani-implication-external-theorem-on-euclidean-space data-result-number="19.6" data-result-status="external"}
+{: data-result-status="external"}
 
-\begin{proof}[Proof of the flow criterion.]
+\begin{proof}[Proof of the flow criterion.]\label{proof-5}
 The precise input needed from entropy-flow theory is a curve \(\nu_t\), continuous at \(t=0\), with \(E(t)=\operatorname{KL}(\nu_t\|\mu)\) locally absolutely continuous on \((0,\infty)\), continuous at zero with \(E(0)<\infty\),
 \[
 -E'(t)=I(t),\qquad |\dot\nu_t|\le\sqrt{I(t)},\qquad E(t)\le CI(t)/2.
@@ -273,11 +265,10 @@ W_2(\nu_s,\nu_t)\le\int_s^t|\dot\nu_r|\,\mathrm{d}r\le\sqrt{2CE(s)}\to0\quad(s\t
 \]
 Completeness yields a \(W_2\)-limit \(\eta\). But Pinsker gives \(\|\nu_t-\mu\|_{\mathrm{TV}}\le\sqrt{E(t)/2}\to0\). Both imply weak convergence, whose limit is unique, so \(\eta=\mu\). Consequently \(W_2(\nu_0,\mu)\le\sqrt{2CE(0)}\). Constructing the entropy flow and extending this argument to every finite-entropy initial law are the external ingredients in the general Otto–Villani theorem. The displayed length argument does not assume \(W_2\)-convergence to equilibrium in advance.
 \end{proof}
-{: #proof-5 data-proof-status="qualified-proof"}
 
 ### The HWI inequality {#the-hwi-inequality}
 
-\begin{theorem}[[Theorem 19.7 (HWI inequality (general external theorem)).](#theorem-hwi-inequality-general-external-theorem){: .note-permalink aria-label="Link to theorem 19.7"}]
+\begin{theorem}[HWI inequality (general external theorem)]\label{theorem-hwi-inequality-general-external-theorem}
 Let \(\mu=Z^{-1}e^{-V}\mathrm{d}x\in\mathcal P_2(\mathbb R^d)\), with \(V\in C^2\), \(0<Z<\infty\), and \(D^2V\ge\kappa I\). For \(\nu\in\mathcal P_2(\mathbb R^d)\) with finite relative entropy and finite Fisher information (defined using the weak gradient),
 \[
 \operatorname{KL}(\nu\,\|\,\mu)
@@ -285,9 +276,9 @@ Let \(\mu=Z^{-1}e^{-V}\mathrm{d}x\in\mathcal P_2(\mathbb R^d)\), with \(V\in C^2
 -\frac{\kappa}{2}W_2^2(\nu,\mu).
 \]
 \end{theorem}
-{: #theorem-hwi-inequality-general-external-theorem data-result-number="19.7" data-result-status="external"}
+{: data-result-status="external"}
 
-\begin{proof}[Derivation when the first variation is justified.]
+\begin{proof}[Derivation when the first variation is justified.]\label{proof-6}
 Put \(H(\eta)=\operatorname{KL}(\eta\|\mu)\), \(D=W_2(\nu,\mu)\), and let \(T\) be the optimal map from \(\nu\) to \(\mu\). Assume \(\nu\) has a positive smooth density, finite Fisher information, and the geodesic \(\nu_t=((1-t)\operatorname{id}+tT)_\#\nu\) admits the differentiation and integration by parts
 \[
 \left.\frac{\mathrm{d}}{\mathrm{d}t}H(\nu_t)\right|_{t=0+}
@@ -315,13 +306,12 @@ Here the Cauchy–Schwarz bound is
 \]
 Both factors are finite by hypothesis. The general HWI theorem replaces (1) by the entropy subgradient inequality; see the transport-inequality reference below.
 \end{proof}
-{: #proof-6 data-proof-status="derivation"}
 
 ### Tensorization {#tensorization}
 
 If each \(\mu_i\) satisfies \(T_2(C_i)\) on \(X_i\), then the product measure satisfies \(T_2(\max_iC_i)\) for the squared product metric. The proof disintegrates a competitor coordinate by coordinate, applies the one-coordinate inequalities conditionally, and uses the chain rule for relative entropy. This dimension-free tensorization is a central reason transport inequalities yield concentration for high-dimensional product measures.
 
-\begin{proof}[Proof for two factors, then induction.]
+\begin{proof}[Proof for two factors, then induction.]\label{proof-7}
 Disintegrate a finite-entropy competitor as \(\nu(\mathrm{d}x_1,\mathrm{d}x_2)=\nu_1(\mathrm{d}x_1)\nu_{x_1}(\mathrm{d}x_2)\). Couple \(X_1\sim\nu_1\) to \(Y_1\sim\mu_1\) optimally. Given \(X_1=x_1\), couple \(X_2\sim\nu_{x_1}\) to \(Y_2\sim\mu_2\) optimally, independently of \(Y_1\). A measurable choice of conditional optimal plans exists on Polish spaces; equivalently use measurable nearly optimal plans and let their error decrease to zero. If \(\pi_1(\mathrm{d}x_1,\mathrm{d}y_1)\) is the first coupling and \(Q_{x_1}(\mathrm{d}x_2,\mathrm{d}y_2)\) the conditional coupling, the joint law is \(\Lambda=\pi_1Q_{x_1}\). Its \(X\)-marginal is \(\nu_1\nu_{x_1}=\nu\). For Borel \(A_1,A_2\),
 \[
 \Lambda(Y_1\in A_1,Y_2\in A_2)
@@ -346,55 +336,36 @@ H(\nu\mid\mu_1\otimes\mu_2)
 \]
 Each negative density-log-density part is bounded in integral by \(1/e\); truncation and monotone convergence of positive parts justify the identity also in the extended-value sense. If the entropy is infinite the bound is immediate. Repeating the two-factor argument proves the finite-product statement.
 \end{proof}
-{: #proof-7 data-proof-status="qualified-proof"}
 
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">constants and sharpness</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-19-1}
+Check Gaussian \(T_2\) for \(\nu=N(a,I)\) against \(\gamma=N(0,I)\).
 
-<li id="exercise-19-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-1">Exercise 19.1.</a></strong> Check Gaussian \(T_2\) for \(\nu=N(a,I)\) against \(\gamma=N(0,I)\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Compute both the translation transport cost and the relative entropy of the shifted Gaussian.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 \(W_2^2=|a|^2\) and \(\operatorname{KL}(\nu\|\gamma)=|a|^2/2\). Equality shows the displayed constant is sharp.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-19-2}
+Given \(\log\mathbb E e^{\lambda(f-\mathbb Ef)}\le C\lambda^2/2\), derive the upper-tail bound.
 
-</li>
-
-<li id="exercise-19-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-19-2">Exercise 19.2.</a></strong> Given \(\log\mathbb E e^{\lambda(f-\mathbb Ef)}\le C\lambda^2/2\), derive the upper-tail bound.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Apply exponential Markov inequality, then minimize the resulting quadratic expression in the positive parameter.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Markov gives \(\exp(-\lambda r+C\lambda^2/2)\). Choosing \(\lambda=r/C\) gives \(\exp(-r^2/(2C))\).
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 条件期望"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/conditional-probability-regular-conditional-distributions/"
 note_next_url: "/notes/probability-theory/modes-of-convergence/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Conditional expectation is the central operator for probability with partial inf
 
 The defining property is equality of integrals over observed events.
 
-\begin{definition}
+\begin{definition}\label{definition-defining-identity}
 For \(X\in L^1(\Omega,\mathcal F,P)\) and \(\mathcal G\subseteq\mathcal F\), \(\mathbb E[X\mid\mathcal G]\) is a \(\mathcal G\)-measurable integrable random variable \(Y\) such that
 \[
 \int_GY\,\mathrm{d}P=\int_GX\,\mathrm{d}P,\qquad G\in\mathcal G.
@@ -26,7 +28,7 @@ For \(X\in L^1(\Omega,\mathcal F,P)\) and \(\mathcal G\subseteq\mathcal F\), \(\
 
 The operator is characterized by the defining identity.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-existence-uniqueness-and-tower-property}
 Conditional expectation exists and is unique almost surely. It is linear, positive, contractive on \(L^p\) for \(1\le p\le\infty\), and if \(\mathcal H\subseteq\mathcal G\), then
 \[
 \mathbb E[\mathbb E[X\mid\mathcal G]\mid\mathcal H]=\mathbb E[X\mid\mathcal H].
@@ -52,7 +54,7 @@ Linearity and positivity follow from the defining integrals and uniqueness. Cond
 so integration proves \(L^p\)-contractivity. If \(\mathcal H\subset\mathcal G\), the iterated conditional expectation is \(\mathcal H\)-measurable and has the same integrals as \(X\) on every \(H\in\mathcal H\), proving the tower property.
 \end{proof}
 
-\begin{theorem}[Theorem (conditional Jensen).]
+\begin{theorem}[conditional Jensen]\label{theorem-conditional-jensen}
 If \(\phi\) is convex and the variables involved are integrable, then
 \[
 \phi(\mathbb E[X\mid\mathcal G])
@@ -79,7 +81,7 @@ Take the supremum over \(k\).
 
 Measurable factors known under \(\mathcal G\) can be pulled out of conditioning.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-pull-out-and-projection-properties}
 If \(Z\) is bounded and \(\mathcal G\)-measurable, then
 \[
 \mathbb E[ZX\mid\mathcal G]=Z\mathbb E[X\mid\mathcal G].
@@ -91,7 +93,7 @@ If \(X\in L^2\), then \(\mathbb E[X\mid\mathcal G]\) is the orthogonal projectio
 For indicators \(Z=1_G\), the pull-out identity follows from the defining integral identity on sets in \(\mathcal G\). Simple approximation and bounded convergence give bounded \(Z\). In \(L^2\), for every \(Y\in L^2(\mathcal G)\), the pull-out identity gives \(\mathbb E[(X-\mathbb E[X\mid\mathcal G])Y]=0\), which is exactly orthogonality to the closed subspace \(L^2(\mathcal G)\).
 \end{proof}
 
-\begin{proposition}[Proposition (independence and conditioning).]
+\begin{proposition}[independence and conditioning]\label{proposition-independence-and-conditioning}
 If \(X\in L^1\) is independent of \(\mathcal G\), then
 \[
 \mathbb E[X\mid\mathcal G]=\mathbb EX
@@ -118,7 +120,7 @@ first for bounded \(X\) and then by truncation. Thus the constant \(\mathbb EX\)
 for bounded measurable \(g\) using the product law and Fubini.
 \end{proof}
 
-\begin{corollary}[Corollary (variance decomposition).]
+\begin{corollary}[variance decomposition]\label{corollary-variance-decomposition}
 For \(X\in L^2\),
 \[
 \operatorname{Var}(X)
@@ -137,7 +139,7 @@ X-\mathbb EX
 The two terms are orthogonal in \(L^2\), because the second is \(\mathcal G\)-measurable. Pythagoras gives the formula.
 \end{proof}
 
-\begin{remark}[Remark (Doob-Dynkin lemma).]
+\begin{remark}[Doob-Dynkin lemma]\label{remark-doob-dynkin-lemma}
 Conditioning on \(Y\) means conditioning on \(\sigma(Y)\). If \(Y\) takes values in a standard Borel space, every \(\sigma(Y)\)-measurable random variable \(Z\) has a representation \(Z=g(Y)\) for some measurable \(g\), unique \(P_Y\)-almost everywhere.
 \end{remark}
 

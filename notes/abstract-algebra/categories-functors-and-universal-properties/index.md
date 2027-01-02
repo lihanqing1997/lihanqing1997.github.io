@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 范畴、函子与泛性质"
 note_back_url: "/notes/abstract-algebra/"
 note_prev_url: "/notes/abstract-algebra/characters-and-orthogonality/"
 note_next_url: "/notes/abstract-algebra/noetherian-and-artinian-conditions/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -13,21 +15,21 @@ Category language records patterns common to groups, rings, modules, fields, and
 
 ### Categories
 
-\begin{definition}
+\begin{definition}\label{definition-categories}
 A category \(\mathcal C\) consists of objects, morphism sets \(\operatorname{Hom}_{\mathcal C}(A,B)\), identity morphisms, and associative composition. Examples include \(\mathbf{Set}\), \(\mathbf{Grp}\), \(\mathbf{Ring}\), and \(R\)-\(\mathbf{Mod}\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-categories}
 In \(\mathbf{Grp}\), objects are groups and morphisms are group homomorphisms. In \(R\)-\(\mathbf{Mod}\), objects are \(R\)-modules and morphisms are \(R\)-linear maps.
 \end{example}
 
 ### Isomorphisms and uniqueness
 
-\begin{definition}
+\begin{definition}\label{definition-isomorphisms-and-uniqueness}
 A morphism \(f:A\to B\) is an isomorphism if there exists \(g:B\to A\) with \(gf=\operatorname{id}_A\) and \(fg=\operatorname{id}_B\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-isomorphisms-and-uniqueness}
 An object satisfying a universal property is unique up to unique isomorphism, whenever the universal property specifies a representing object for a given mapping problem.
 \end{proposition}
 
@@ -37,41 +39,41 @@ Suppose \(A\) and \(B\) both satisfy the same universal property. Applying the p
 
 ### Functors
 
-\begin{definition}
+\begin{definition}\label{definition-functors}
 A covariant functor \(F:\mathcal C\to\mathcal D\) assigns objects to objects and morphisms to morphisms, preserving identities and composition. A contravariant functor reverses arrows.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-functors}
 The forgetful functor \(\mathbf{Grp}\to\mathbf{Set}\) sends a group to its underlying set. The dual-space construction \(V\mapsto V^*\) is contravariant on finite-dimensional vector spaces.
 \end{example}
 
 ### Products and coproducts
 
-\begin{definition}
+\begin{definition}\label{definition-products-and-coproducts}
 A product of \(A\) and \(B\) is an object \(A\times B\) with projections to \(A\) and \(B\) such that every pair of maps \(X\to A\), \(X\to B\) factors uniquely through \(X\to A\times B\). Coproducts reverse the arrows.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-products-and-coproducts}
 The product in groups is the direct product. The coproduct in abelian groups is the direct sum, but the coproduct in groups is the free product.
 \end{example}
 
 ### Free objects
 
-\begin{definition}
+\begin{definition}\label{definition-free-objects}
 A free object on a set \(S\) is an object \(F(S)\) equipped with a map \(S\to U(F(S))\) such that every set map \(S\to U(A)\) uniquely extends to a morphism \(F(S)\to A\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-free-objects}
 The free group on \(S\) consists of reduced words in letters from \(S\) and their formal inverses. The free \(R\)-module on \(S\) is the direct sum \(\bigoplus_{s\in S}R\).
 \end{example}
 
 ### Universal quotients and tensor products
 
-\begin{proposition}
+\begin{proposition}\label{proposition-universal-quotients-and-tensor-products}
 Quotient groups, quotient rings, and quotient modules are universal among maps killing a specified normal subgroup, ideal, or submodule. Tensor products are universal among bilinear maps.
 \end{proposition}
 
-\begin{remark}
+\begin{remark}\label{remark-universal-quotients-and-tensor-products}
 Universal properties make constructions portable. Once an object is characterized by its mapping property, any two concrete models are canonically isomorphic.
 \end{remark}
 
@@ -83,7 +85,7 @@ Universal properties make constructions portable. Once an object is characterize
 
 ### Representable functors and Yoneda
 
-\begin{theorem}[Yoneda lemma.]
+\begin{theorem}[Yoneda lemma]\label{theorem-yoneda-lemma}
 For a locally small
 category \(\mathcal C\), an object \(A\), and a functor
 \(F:\mathcal C\to\mathbf{Set}\), there is a natural bijection
@@ -119,7 +121,7 @@ internal presentation.
 
 ### Adjunctions organize universal constructions
 
-\begin{definition}
+\begin{definition}\label{definition-adjunctions-organize-universal-constructions}
 Functors
 \(F:\mathcal C\rightleftarrows\mathcal D:G\) are adjoint,
 \(F\dashv G\), if there are natural bijections

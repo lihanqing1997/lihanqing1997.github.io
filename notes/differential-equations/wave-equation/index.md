@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. 波方程"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/heat-equation/"
 note_next_url: "/notes/differential-equations/conservation-laws/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ flow and provides the model for hyperbolic equations.
 
 ### D'Alembert's formula
 
-\begin{theorem}
+\begin{theorem}\label{theorem-d-alembert-s-formula}
 The solution of
 \[
 u_{tt}-c^2u_{xx}=0,\qquad u(x,0)=f(x),\quad u_t(x,0)=g(x),
@@ -47,7 +49,7 @@ The value at \((x,t)\) depends only on data in
 
 ### Energy conservation and uniqueness
 
-\begin{theorem}[Theorem (energy identity).]
+\begin{theorem}[energy identity]\label{theorem-energy-identity}
 For a
 smooth solution on \(\mathbb R^n\) that decays sufficiently rapidly,
 \[
@@ -71,7 +73,7 @@ energy proves uniqueness.
 
 ### Finite propagation in several dimensions
 
-\begin{proposition}[Proposition (domain of dependence).]
+\begin{proposition}[domain of dependence]\label{proposition-domain-of-dependence}
 If the initial displacement and velocity vanish in the ball
 \(B(x_0,cT)\), then \(u(x_0,T)=0\).
 \end{proposition}

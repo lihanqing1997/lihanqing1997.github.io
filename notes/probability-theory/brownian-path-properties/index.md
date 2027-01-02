@@ -6,24 +6,26 @@ breadcrumb_child_label_zh: "38. 布朗路径性质"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/brownian-motion-construction/"
 note_next_url: "/notes/probability-theory/reflection-principle-hitting-times/"
+note_kind: chapter
+note_chapter: 38
 ---
 {% capture lesson %}
 
 Brownian paths are continuous but live exactly at the boundary where ordinary first-order calculus fails. Their oscillations have order \(\sqrt h\), refined by a logarithmic factor; total variation is infinite; deterministic-partition quadratic variation is time. These facts explain both the correction term in Ito's formula and the geometry of diffusion paths.
 
-### H?lder continuity below one half
+### Hölder continuity below one half {#hlder-continuity-below-one-half}
 
-\begin{definition}
-A function \(f\) is H?lder continuous of order \(\alpha\in(0,1]\) on \([0,T]\) if
+\begin{definition}\label{definition-holder-continuity-below-one-half-hlder-continuity-below}
+A function \(f\) is Hölder continuous of order \(\alpha\in(0,1]\) on \([0,T]\) if
 \[
 |f(t)-f(s)|\le C|t-s|^\alpha
 \]
-for all \(s,t\), for some finite \(C\). Local H?lder continuity means this holds on every compact time interval.
+for all \(s,t\), for some finite \(C\). Local Hölder continuity means this holds on every compact time interval.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-holder-continuity-below-one-half-hlder-continuity-below}
 For every
-\(\alpha<1/2\), Brownian paths are locally H?lder continuous of order
+\(\alpha<1/2\), Brownian paths are locally Hölder continuous of order
 \(\alpha\) almost surely.
 \end{theorem}
 
@@ -34,7 +36,7 @@ For \(p>2\),
 =C_p|t-s|^{p/2}
 =C_p|t-s|^{1+(p/2-1)}.
 \]
-Kolmogorov-Chentsov gives H?lder continuity of every order
+Kolmogorov-Chentsov gives Hölder continuity of every order
 \[
 \gamma<\frac{p/2-1}{p}=\frac12-\frac1p.
 \]
@@ -43,7 +45,7 @@ Given \(\alpha<1/2\), choose \(p>(1/2-\alpha)^{-1}\). Intersecting the resulting
 
 ### Sharp modulus of continuity
 
-\begin{theorem}[Theorem (Levy modulus).]
+\begin{theorem}[Levy modulus]\label{theorem-levy-modulus}
 On every fixed interval \([0,T]\),
 \[
 \limsup_{h\downarrow0}
@@ -61,18 +63,18 @@ For the upper bound, cover \([0,T]\) by dyadic intervals of length \(2^{-n}\). R
 \(\sqrt{2\log(1/h)}\). A second Borel-Cantelli argument completes the proof.
 \end{proof}
 
-\begin{corollary}
-Brownian paths are almost surely not H?lder continuous of order \(1/2\) on any interval.
+\begin{corollary}\label{corollary-sharp-modulus-of-continuity}
+Brownian paths are almost surely not Hölder continuous of order \(1/2\) on any interval.
 \end{corollary}
 
 \begin{proof}
 The ratio of the modulus to
-\(\sqrt h\) grows like \(\sqrt{2\log(1/h)}\to\infty\), contradicting any finite \(1/2\)-H?lder constant.
+\(\sqrt h\) grows like \(\sqrt{2\log(1/h)}\to\infty\), contradicting any finite \(1/2\)-Hölder constant.
 \end{proof}
 
 ### Law of the iterated logarithm
 
-\begin{theorem}
+\begin{theorem}\label{theorem-law-of-the-iterated-logarithm}
 Almost surely,
 \[
 \limsup_{t\to\infty}
@@ -95,7 +97,7 @@ On a geometric time sequence \(t_n=c^n\), Gaussian tails and Borel-Cantelli prov
 
 ### Nowhere differentiability
 
-\begin{theorem}
+\begin{theorem}\label{theorem-nowhere-differentiability}
 With probability one, a Brownian path has no finite derivative at any \(t\ge0\).
 \end{theorem}
 
@@ -107,7 +109,7 @@ If a continuous function is differentiable at some \(t\) with derivative bounded
 
 ### Quadratic variation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-quadratic-variation}
 Let
 \(\pi_n=\{0=t_{n,0}<\cdots<t_{n,k_n}=T\}\) be deterministic partitions with mesh
 \(|\pi_n|\to0\). Then
@@ -140,7 +142,7 @@ P(|Q_n(T)-T|>\varepsilon)
 and summability plus Borel-Cantelli gives the almost-sure assertion.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-quadratic-variation}
 Brownian paths have infinite total variation on every nontrivial interval almost surely.
 \end{corollary}
 
@@ -157,13 +159,13 @@ Brownian quadratic variation along dyadic partitions converges instead to \(T>0\
 
 ### \(p\)-variation threshold
 
-\begin{proposition}
+\begin{proposition}\label{proposition-p-variation-threshold}
 Almost surely, Brownian paths have finite \(p\)-variation on compact intervals for every \(p>2\), and infinite \(p\)-variation for \(1\le p\le2\).
 \end{proposition}
 
 \begin{proof}[Proof outline.]
 For \(p>2\), choose
-\(\alpha\in(1/p,1/2)\). H?lder continuity gives
+\(\alpha\in(1/p,1/2)\). Hölder continuity gives
 \[
 \sum_j|B_{t_j}-B_{t_{j-1}}|^p
 \le C^p\sum_j|t_j-t_{j-1}|^{\alpha p}

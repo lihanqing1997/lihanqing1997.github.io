@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 里斯表示定理"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/orthonormal-bases-and-fourier-expansion/"
 note_next_url: "/notes/functional-analysis/adjoint-operators-and-spectrum/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ The Riesz representation theorem identifies Hilbert-space duality with the space
 
 Riesz representation is the point where Hilbert spaces differ sharply from general Banach spaces: every continuous functional is an inner product with a vector.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-hilbert-space-duality}
 For every \(f\in H^*\), there is a unique \(y\in H\) such that \(f(x)=\langle x,y\rangle\) for all \(x\in H\), and \(\|f\|=\|y\|\).
 \end{theorem}
 
@@ -29,7 +31,7 @@ Uniqueness follows because if \(\langle x,y_1-y_2\rangle=0\) for all \(x\), choo
 
 The Riesz map is conjugate-linear or linear depending on convention, but its content is invariant: it identifies geometry with duality.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-riesz-map}
 The map \(R:H\to H^*\), \(Ry(x)=\langle x,y\rangle\), is a conjugate-linear surjective isometry under the convention that the inner product is linear in the first variable.
 \end{proposition}
 
@@ -41,7 +43,7 @@ Conjugate linearity in \(y\) follows from conjugate-linearity of the second slot
 
 Hilbert adjoints are Banach adjoints transported through the Riesz map. This is why adjoints in Hilbert space have such concrete formulas.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-adjoints-via-riesz}
 If \(T\in\mathcal L(H,K)\) between Hilbert spaces, there is a unique \(T^*\in\mathcal L(K,H)\) such that \(\langle Tx,y\rangle_K=\langle x,T^*y\rangle_H\) for all \(x\in H,y\in K\). Moreover \(\|T^*\|=\|T\|\).
 \end{proposition}
 
@@ -53,7 +55,7 @@ For fixed \(y\in K\), the map \(x\mapsto\langle Tx,y\rangle\) is a bounded linea
 
 Lax-Milgram is Riesz representation for coercive bilinear forms. It turns weak variational problems into existence and uniqueness statements.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lax-milgram-theorem}
 Let \(a:H\times H\to\mathbb F\) be a bounded sesquilinear form, linear in the first variable, and coercive: \(\operatorname{Re}a(x,x)\ge c\|x\|^2\) for some \(c>0\). For every \(f\in H^*\), there is a unique \(u\in H\) such that \(a(u,v)=f(v)\) for all \(v\in H\).
 \end{theorem}
 
@@ -67,7 +69,7 @@ If \(w\perp\operatorname{Ran}A\), then \(0=\langle Au,w\rangle=a(u,w)\) for all 
 
 The space \(L^2\) is the canonical infinite-dimensional Hilbert example. Its duality formula is the integral version of the inner product representation.
 
-\begin{example}
+\begin{example}\label{example-dual-of-l2}
 For \(H=L^2(\Omega,\mu)\), Riesz says every continuous linear functional has the form \(f(g)=\int g\overline h\,\mathrm{d}\mu\) for a unique \(h\in L^2\). This is the Hilbert-space special case of \(L^p\)-duality.
 \end{example}
 

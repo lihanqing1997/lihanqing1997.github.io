@@ -12,13 +12,14 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Test convexity along transport geodesics and understand the role of the Jacobian in entropy convexity.</p>
+**Learning goal.** Test convexity along transport geodesics and understand the role of the Jacobian in entropy convexity.
+{: .note-learning-goal}
 
 Convexity depends on the interpolation used. Entropy is convex under ordinary mixtures, while interaction energies need not be; neither fact alone determines behavior along transport geodesics. The geometry relevant to transport follows displacement geodesics, and convexity along those curves controls uniqueness, contraction, inequalities, and evolution equations.
 
 ### Geodesic \(\lambda\)-convexity {#geodesic-lambda-convexity}
 
-\begin{definition}[[Definition 16.1 (Geodesic \(\lambda\)-convexity).](#definition-geodesic-lambda-convexity){: .note-permalink aria-label="Link to definition 16.1"}]
+\begin{definition}[Geodesic \(\lambda\)-convexity]\label{definition-geodesic-lambda-convexity}
 A functional \(\mathcal F:\mathcal P_2(\mathbb R^d)\to(-\infty,\infty]\) is displacement \(\lambda\)-convex if for every pair \(\mu_0,\mu_1\) in its effective domain there exists a constant-speed geodesic \(\mu_t\) such that
 \[
 \mathcal F(\mu_t)
@@ -27,22 +28,20 @@ A functional \(\mathcal F:\mathcal P_2(\mathbb R^d)\to(-\infty,\infty]\) is disp
 \]
 When the inequality holds along every geodesic, one says strongly displacement convex.
 \end{definition}
-{: #definition-geodesic-lambda-convexity data-result-number="16.1"}
 
 Positive \(\lambda\) is strong convexity, \(\lambda=0\) is ordinary geodesic convexity, and negative \(\lambda\) allows controlled concavity. The correction term is the metric analogue of strong convexity in a Hilbert space.
 
 ### Potential energy {#potential-energy}
 
-\begin{proposition}[[Proposition 16.2 (Potential energy).](#proposition-potential-energy){: .note-permalink aria-label="Link to proposition 16.2"}]
+\begin{proposition}[Potential energy]\label{proposition-potential-energy}
 Let
 \[
 \mathcal V(\mu)=\int_{\mathbb R^d}V(x)\,\mathrm{d}\mu(x).
 \]
 If \(D^2V\ge\lambda I\), then \(\mathcal V\) is displacement \(\lambda\)-convex.
 \end{proposition}
-{: #proposition-potential-energy data-result-number="16.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The Hessian bound means \(x\mapsto V(x)-\lambda|x|^2/2\) is convex. Its convexity inequality and the identity
 \[
 |(1-t)x+ty|^2=(1-t)|x|^2+t|y|^2-t(1-t)|x-y|^2
@@ -63,20 +62,18 @@ Let \(\pi\) be an optimal coupling and \(F_t(x,y)=(1-t)x+ty\). Since \(\mu_t=F_{
 \]
 The Hessian bound supplies a quadratic-affine lower bound for \(V\), so its negative part is integrable for \(\mathcal P_2\) laws. The inequality is therefore meaningful also with infinite positive energy; for finite endpoint energies all terms above are finite.
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 ### Interaction energy {#interaction-energy}
 
-\begin{proposition}[[Proposition 16.3 (Interaction energy).](#proposition-interaction-energy){: .note-permalink aria-label="Link to proposition 16.3"}]
+\begin{proposition}[Interaction energy]\label{proposition-interaction-energy}
 Let \(W:\mathbb R^d\to\mathbb R\) be even and convex, and define
 \[
 \mathcal W(\mu)=\frac12\iint W(x-y)\,\mathrm{d}\mu(x)\,\mathrm{d}\mu(y).
 \]
 Then \(\mathcal W\) is displacement convex. If \(D^2W\ge\lambda I\), the corresponding convexity estimate holds modulo translations; the center-of-mass direction remains flat.
 \end{proposition}
-{: #proposition-interaction-energy data-result-number="16.3"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Use two independent copies \((x,y)\), \((x',y')\) of an optimal coupling. Along interpolation,
 \[
 x_t-x_t'=(1-t)(x-x')+t(y-y').
@@ -108,11 +105,10 @@ and consequently
 where \(m_i=\int x\,\mathrm{d}\mu_i\). Hence the correction is
 \(-\lambda t(1-t)[W_2^2-|m_1-m_0|^2]/2\). In particular the energy is displacement \(\lambda\)-convex on a fixed-mean class; common translations have zero correction.
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
 ### Internal energy and McCann's condition {#internal-energy-and-mccann-s-condition}
 
-\begin{definition}[[Definition 16.4 (Internal energy and McCann's condition).](#definition-internal-energy-and-mccann-s-condition){: .note-permalink aria-label="Link to definition 16.4"}]
+\begin{definition}[Internal energy and McCann's condition]\label{definition-internal-energy-and-mccann-s-condition}
 For \(\mu=\rho\,\mathrm{d}x\), define
 \[
 \mathcal U(\mu)=\int_{\mathbb R^d}U(\rho(x))\,\mathrm{d}x,
@@ -123,14 +119,13 @@ s\longmapsto s^dU(s^{-d})
 \]
 is convex and nonincreasing on \((0,\infty)\).
 \end{definition}
-{: #definition-internal-energy-and-mccann-s-condition data-result-number="16.4"}
 
-\begin{theorem}[[Theorem 16.5 (McCann displacement-convexity theorem (external result)).](#theorem-mccann-displacement-convexity-theorem-external-result){: .note-permalink aria-label="Link to theorem 16.5"}]
+\begin{theorem}[McCann displacement-convexity theorem (external result)]\label{theorem-mccann-displacement-convexity-theorem-external-result}
 Under the preceding assumptions, if \(U\) satisfies McCann's condition, then \(\mathcal U\) is displacement convex on \(\mathcal P_2(\mathbb R^d)\).
 \end{theorem}
-{: #theorem-mccann-displacement-convexity-theorem-external-result data-result-number="16.5" data-result-status="external"}
+{: data-result-status="external"}
 
-\begin{proof}[Proof in a precise smooth setting.]
+\begin{proof}[Proof in a precise smooth setting.]\label{proof-3}
 We prove the conclusion when the endpoints have densities on bounded domains and their Brenier map \(T\) is a \(C^1\) diffeomorphism with \(DT\) positive definite and eigenvalues bounded above and away from zero; assume the densities are bounded above and away from zero on their domains. These conditions make every following integral finite. The general theorem stated above is the nonsmooth result in the cited source.
 
 Set \(T_t=(1-t)\operatorname{id}+tT\) and \(J_t=\det((1-t)I+tDT)\). Strong monotonicity makes \(T_t\) injective, and its positive Jacobian makes it a diffeomorphism onto its image. The change-of-variables formula and pushforward identity imply
@@ -180,11 +175,10 @@ With \(\Omega_0\) the source domain, substitute \(r=\rho_0(x)\) and integrate:
 \(\mathcal U(\mu_t)\le(1-t)\mathcal U(\mu_0)+t\mathcal U(\mu_1)\)
 in the stated setting. No smooth-to-rough limit is asserted by this calculation: the general version uses almost-everywhere Jacobians and energy approximation as part of McCann's theorem.
 \end{proof}
-{: #proof-3 data-proof-status="qualified-proof"}
 
 ### Entropy and porous-medium energies {#entropy-and-porous-medium-energies}
 
-\begin{example}[[Example 16.6 (Boltzmann entropy).](#example-boltzmann-entropy){: .note-permalink aria-label="Link to example 16.6"}]
+\begin{example}[Boltzmann entropy]\label{example-boltzmann-entropy}
 For \(U(r)=r\log r\),
 \[
 s^dU(s^{-d})=-d\log s,
@@ -195,16 +189,14 @@ which is convex and decreasing. Hence
 \]
 is displacement convex.
 \end{example}
-{: #example-boltzmann-entropy data-result-number="16.6"}
 
-\begin{example}[[Example 16.7 (Power energies).](#example-power-energies){: .note-permalink aria-label="Link to example 16.7"}]
+\begin{example}[Power energies]\label{example-power-energies}
 For \(m>0\), \(m\ne1\), and \(U(r)=r^m/(m-1)\), McCann's condition holds when
 \[
 m\ge1-\frac1d.
 \]
 The superlinear theorem above directly covers \(m>1\). For \(0<m<1\), the scalar condition still gives the displayed threshold, but the lower-semicontinuous extension assigns the singular part the recession coefficient \(U\,\!\prime(\infty)=0\), rather than \(+\infty\). On all of \(\mathcal P_2(\mathbb R^d)\), further control of the negative part is needed, for example \(m>d/(d+2)\). The fast-diffusion extension is not an automatic consequence of the superlinear statement.
 \end{example}
-{: #example-power-energies data-result-number="16.7"}
 
 ### Free energies {#free-energies}
 
@@ -219,16 +211,15 @@ combines internal, confining, and interaction energies. The previous results all
 
 ### Consequences of strict convexity {#consequences-of-strict-convexity}
 
-\begin{proposition}[[Proposition 16.8 (Uniqueness of minimizers).](#proposition-uniqueness-of-minimizers){: .note-permalink aria-label="Link to proposition 16.8"}]
+\begin{proposition}[Uniqueness of minimizers]\label{proposition-uniqueness-of-minimizers}
 If \(\mathcal F\) is displacement \(\lambda\)-convex with \(\lambda>0\), then it has at most one minimizer. If a minimizer \(\mu_\star\) exists, then
 \[
 \mathcal F(\mu)-\mathcal F(\mu_\star)
 \ge\frac{\lambda}{2}W_2^2(\mu,\mu_\star).
 \]
 \end{proposition}
-{: #proposition-uniqueness-of-minimizers data-result-number="16.8"}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 If \(\mathcal F(\mu)=+\infty\), the bound is immediate. Otherwise take a geodesic \(\mu_t\) from the finite-energy minimizer \(\mu_*\) to \(\mu\). Minimality and displacement convexity imply, for \(0<t<1\),
 \[
 \mathcal F(\mu_*)\le\mathcal F(\mu_t)
@@ -244,7 +235,6 @@ The distance is finite and independent of \(t\), so \(t\downarrow0\) gives the a
 \]
 Because \(\lambda>0\), this forces \(W_2(\mu_*,\mu)=0\), hence \(\mu=\mu_*\).
 \end{proof}
-{: #proof-4 data-proof-status="proof"}
 
 ### Generalized geodesics {#generalized-geodesics}
 
@@ -254,49 +244,31 @@ The squared Wasserstein distance is not convex along every ordinary geodesic in 
 
 <p class="note-exercise-topic">which interpolation is convex?</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-16-1}
+For \(V(x)=|x|^2/2\), show the displacement convexity inequality is an equality with \(\lambda=1\).
 
-<li id="exercise-16-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-16-1">Exercise 16.1.</a></strong> For \(V(x)=|x|^2/2\), show the displacement convexity inequality is an equality with \(\lambda=1\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Expand the squared norm of a linear interpolation and keep the cross term.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Expand \(|(1-t)x+ty|^2\), integrate under an optimal plan, and identify \(\int|x-y|^2\,\mathrm{d}\pi=W_2^2\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-16-2}
+Let \(\rho_a\) be uniform on an interval of length \(a>0\). Compute its entropy and test it along interpolation of lengths.
 
-</li>
-
-<li id="exercise-16-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-16-2">Exercise 16.2.</a></strong> Let \(\rho_a\) be uniform on an interval of length \(a>0\). Compute its entropy and test it along interpolation of lengths.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Write the constant density on the interval and integrate its logarithm.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 \(\operatorname{Ent}(\rho_a)=-\log a\). The one-dimensional transport geodesic interpolates lengths linearly, and \(-\log\) is convex.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

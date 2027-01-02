@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 通用信源编码与极小极大冗余"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/redundancy-mismatched-coding/"
 note_next_url: "/notes/information-theory/kolmogorov-complexity-algorithmic-information/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Universal coding asks for one code that performs well for many possible sources.
 
 ### Pointwise regret
 
-\begin{definition}
+\begin{definition}\label{definition-pointwise-regret}
 For a model class \(\mathcal P\) on \(\mathcal X^n\) and coding distribution \(Q_n\), the pointwise regret is
 \[
 \sup_{x^n}\left\{-\log Q_n(x^n)-\inf_{P\in\mathcal P}[-\log P(x^n)]\right\}.
@@ -22,7 +24,7 @@ For a model class \(\mathcal P\) on \(\mathcal X^n\) and coding distribution \(Q
 
 ### Normalized maximum likelihood
 
-\begin{proposition}
+\begin{proposition}\label{proposition-normalized-maximum-likelihood}
 If
 \[
 S_n=\sum_{x^n}\sup_{P\in\mathcal P}P(x^n)<\infty,
@@ -42,7 +44,7 @@ For any \(Q_n\), the worst-case regret is at least \(r\) only if \(Q_n(x^n)\ge e
 
 ### Asymptotic parametric scale
 
-\begin{remark}
+\begin{remark}\label{remark-asymptotic-parametric-scale}
 For regular \(d\)-dimensional parametric families, minimax redundancy often grows like \((d/2)\log n\) plus lower-order constants. The main lesson is not the constant but the statistical dimension penalty.
 \end{remark}
 
@@ -50,7 +52,7 @@ For regular \(d\)-dimensional parametric families, minimax redundancy often grow
 
 ### Universal codes
 
-\begin{definition}
+\begin{definition}\label{definition-universal-codes}
 A sequence of coding laws \(Q_n\) is universal for class \(\mathcal P\) if
 \[
 \frac1nD(P^n\|Q_n)\to0
@@ -60,14 +62,14 @@ for every \(P\in\mathcal P\), or uniformly if the supremum over \(P\) tends to z
 
 ### Bayesian mixtures
 
-\begin{definition}
+\begin{definition}\label{definition-bayesian-mixtures}
 Given prior \(\pi\) on \(\Theta\),
 \[
 Q_\pi(x^n)=\int P_\theta(x^n)\,\pi(\mathrm{d}\theta).
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-bayesian-mixtures}
 For any measurable neighborhood \(B\subseteq\Theta\),
 \[
 -\log Q_\pi(x^n)
@@ -83,7 +85,7 @@ For any measurable neighborhood \(B\subseteq\Theta\),
 
 ### Krichevsky-Trofimov code
 
-\begin{example}
+\begin{example}\label{example-krichevsky-trofimov-code}
 For binary iid data with
 \(k\) ones, use the Jeffreys mixture
 \[
@@ -102,7 +104,7 @@ Its worst-case regret is
 
 ### Normalized maximum likelihood
 
-\begin{definition}
+\begin{definition}\label{definition-normalized-maximum-likelihood}
 If the Shtarkov sum
 \[
 C_n=\sum_{x^n}\sup_{\theta}P_\theta(x^n)
@@ -114,7 +116,7 @@ Q_{\mathrm{NML}}(x^n)=
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-normalized-maximum-likelihood}
 NML uniquely minimizes worst-case pointwise regret, and
 \[
 \inf_Q\sup_{x^n}
@@ -131,7 +133,7 @@ NML makes the regret constant
 
 ### Minimax expected redundancy and channel capacity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-minimax-expected-redundancy-and-channel-capacity}
 Under finite or compact regular conditions,
 \[
 \inf_Q\sup_{\theta}D(P_\theta^n\|Q)
@@ -152,7 +154,7 @@ Minimizing the average over \(Q\) chooses the mixture
 
 ### Regular parametric asymptotics
 
-\begin{theorem}
+\begin{theorem}\label{theorem-regular-parametric-asymptotics}
 For a regular \(d\)-dimensional iid family on compact \(\Theta\),
 \[
 \log C_n=
@@ -174,7 +176,7 @@ For finite-memory binary sources with unknown context tree, context-tree weighti
 
 ### Lempel-Ziv universality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lempel-ziv-universality}
 For every stationary ergodic finite-alphabet source, Lempel-Ziv code length satisfies
 \[
 \frac1nL_{\mathrm{LZ}}(X^n)\to\overline H(X)

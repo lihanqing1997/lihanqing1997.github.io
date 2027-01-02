@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "33. 稀疏、结构化与变分贝叶斯程序"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/semiparametric-nonparametric-bvm/"
 note_next_url: "/notes/bayesian-statistics/sparse-priors-and-shrinkage/"
+note_kind: chapter
+note_chapter: 33
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ Modern Bayesian procedures often combine sparsity, structure, and variational ap
 
 Sparsity priors put most mass on low-dimensional structures inside a high-dimensional space.
 
-\begin{definition}
+\begin{definition}\label{definition-sparse-priors}
 A spike-and-slab prior for \(\theta\in\mathbb R^p\) has indicators \(z_j\sim\operatorname{Bernoulli}(q)\) and
 \[
 \theta_j\mid z_j\sim (1-z_j)\delta_0+z_j G.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-sparse-priors}
 The prior mass of a support \(S\) is \(q^{|S|}(1-q)^{p-|S|}\), before accounting for slab density on the nonzero coefficients.
 \end{proposition}
 
@@ -34,7 +36,7 @@ The indicators are independent Bernoulli variables, so the probability of exactl
 
 Rates depend on the true sparsity and the logarithmic cost of searching over supports.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-posterior-contraction-in-sparse-models}
 In many sparse normal means or regression problems, the benchmark squared-error rate is of order
 \[
 s_0\log(p/s_0)/n
@@ -50,7 +52,7 @@ The variance cost of estimating \(s_0\) coefficients is proportional to \(s_0/n\
 
 Mean-field approximations often factorize over inclusion indicators and coefficients.
 
-\begin{definition}
+\begin{definition}\label{definition-variational-sparse-bayes}
 A structured variational family may use
 \[
 q(z,\theta)=\prod_{j=1}^p q_j(z_j,\theta_j),
@@ -58,7 +60,7 @@ q(z,\theta)=\prod_{j=1}^p q_j(z_j,\theta_j),
 or richer block factorizations that preserve known dependence.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-variational-sparse-bayes}
 A too-factorized family can underestimate posterior dependence and uncertainty, but may still recover support or prediction risk under suitable beta-min and design conditions.
 \end{remark}
 
@@ -66,7 +68,7 @@ A too-factorized family can underestimate posterior dependence and uncertainty, 
 
 The ELBO is an optimization objective, while contraction is a statistical property. Both must be checked.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-computation-and-theory}
 If a variational distribution is close in KL to a posterior that contracts at rate \(\varepsilon_n\), then bounded posterior functionals are close up to the variational approximation error.
 \end{proposition}
 
@@ -76,7 +78,7 @@ Pinsker's inequality converts KL error into total variation error. Total variati
 
 ### Spike-and-slab variational families
 
-\begin{definition}
+\begin{definition}\label{definition-spike-and-slab-variational-families}
 A coordinatewise spike-and-slab variational distribution has
 \[
 q(\beta,z)
@@ -89,7 +91,7 @@ q(\beta,z)
 where \(\gamma_j\in[0,1]\) approximates posterior inclusion probability. Structured variants retain dependence within groups or through a sparse covariance graph.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-spike-and-slab-variational-families}
 The expected variational model size is
 \[
 E_q|S|=\sum_{j=1}^p\gamma_j,
@@ -111,7 +113,7 @@ Since
 
 ### Variational contraction from a comparison distribution
 
-\begin{theorem}[Theorem (oracle variational bound).]
+\begin{theorem}[oracle variational bound]\label{theorem-oracle-variational-bound}
 Let
 \(\widehat Q\) minimize
 \[
@@ -140,7 +142,7 @@ The theorem does not require \(\widehat Q\) to be close to the exact posterior i
 
 ### Sparse linear-regression rate
 
-\begin{theorem}[Theorem (schematic).]
+\begin{theorem}[schematic]\label{theorem-schematic}
 In
 \[
 Y=X\beta_0+\varepsilon,\qquad
@@ -174,7 +176,7 @@ matching the sparse model count. Gaussian likelihood KL is proportional to predi
 
 ### Selection and thresholding
 
-\begin{remark}
+\begin{remark}\label{remark-selection-and-thresholding}
 Rate-optimal prediction does not imply
 \[
 \gamma_j\to1\quad(j\in S_0),
@@ -216,7 +218,7 @@ in the scale used by the oracle inequality. Initialization sensitivity and multi
 
 ### Structured sparsity
 
-\begin{example}[Example (group spike-and-slab).]
+\begin{example}[group spike-and-slab]\label{example-group-spike-and-slab}
 Partition coefficients into groups \(G_1,\ldots,G_m\), introduce
 \[
 z_g\sim\operatorname{Bernoulli}(\gamma_g),

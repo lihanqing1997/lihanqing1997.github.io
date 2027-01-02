@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 最大值原理"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/elliptic-equations/"
 note_next_url: "/notes/differential-equations/heat-equation/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ positivity without an explicit solution formula.
 
 ### Weak elliptic maximum principle
 
-\begin{theorem}
+\begin{theorem}\label{theorem-weak-elliptic-maximum-principle}
 Let \(\Omega\) be bounded and
 connected. If
 \[
@@ -43,7 +45,7 @@ To make the contradiction strict, perturb
 
 ### Strong maximum principle
 
-\begin{theorem}
+\begin{theorem}\label{theorem-strong-maximum-principle}
 Under uniform ellipticity, if
 \(Lu\le0\) and \(u\) attains a nonnegative maximum in the interior, then \(u\)
 is constant.
@@ -55,7 +57,7 @@ maximum. Connectedness then forces constancy.
 
 ### Hopf boundary lemma
 
-\begin{theorem}
+\begin{theorem}\label{theorem-hopf-boundary-lemma}
 Suppose a nonconstant
 subsolution attains a strict maximum at a boundary point satisfying an interior
 ball condition. Then its outward normal derivative is strictly positive under
@@ -69,7 +71,7 @@ boundary uniqueness and moving-plane symmetry arguments.
 
 ### Comparison and uniqueness
 
-\begin{corollary}
+\begin{corollary}\label{corollary-comparison-and-uniqueness}
 If
 \[
 Lu\le Lv\quad\text{in }\Omega,\qquad

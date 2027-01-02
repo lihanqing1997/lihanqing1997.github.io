@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "55. Bruit blanc et équation de la chaleur stochasti
 breadcrumb_child_label_zh: "55. 白噪声与随机热方程"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/local-time-tanaka-formula/"
+note_kind: chapter
+note_chapter: 55
 ---
 {% capture lesson %}
 
@@ -12,7 +14,7 @@ Space-time white noise is too irregular to be evaluated pointwise: it is a Gauss
 
 ### White noise as an isonormal process
 
-\begin{definition}
+\begin{definition}\label{definition-white-noise-as-an-isonormal-process}
 Let
 \[
 H=L^2(\mathbb R_+\times\mathbb R^d).
@@ -32,7 +34,7 @@ such that \(W(\phi)\) is centered Gaussian and
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-white-noise-as-an-isonormal-process}
 If
 \(A_1,\ldots,A_n\) are pairwise disjoint measurable space-time sets of finite Lebesgue measure, then
 \[
@@ -55,7 +57,7 @@ The formal symbol \(\dot W(t,x)\) denotes the distributional derivative of this 
 
 ### Walsh stochastic integration
 
-\begin{theorem}[Theorem (Walsh isometry).]
+\begin{theorem}[Walsh isometry]\label{theorem-walsh-isometry}
 For predictable simple space-time processes \(H\), define the integral by summing coefficients times white-noise increments over predictable rectangles. The definition extends uniquely to predictable \(H\) satisfying
 \[
 \mathbb E\int_0^t\int_{\mathbb R^d}
@@ -79,7 +81,7 @@ For simple integrands, expand the square. Cross terms from disjoint future recta
 
 ### The linear stochastic convolution
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-linear-stochastic-convolution}
 For
 \[
 \partial_tu=\frac12\Delta u+\dot W,\qquad u(0,\cdot)=u_0,
@@ -113,13 +115,13 @@ Therefore the variance is
 finite near zero exactly when \(d<2\), hence for integer dimensions only when \(d=1\).
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-the-linear-stochastic-convolution}
 In \(d\ge2\), the equation can still have distribution-valued solutions. What fails is a pointwise random-field solution with finite second moment. This distinction is analogous to white noise itself being a distribution rather than a function.
 \end{remark}
 
 ### The semilinear stochastic heat equation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-semilinear-stochastic-heat-equation}
 In \(d=1\), consider
 \[
 \partial_tu=\frac12\Delta u+b(u)+\sigma(u)\dot W
@@ -151,8 +153,8 @@ The kernel is locally integrable. Iterated convolution or an exponentially weigh
 
 ### Spatial and temporal regularity
 
-\begin{proposition}
-For the one-dimensional additive equation with regular initial data, the stochastic convolution has a modification locally H?lder continuous in space of every order
+\begin{proposition}\label{proposition-spatial-and-temporal-regularity}
+For the one-dimensional additive equation with regular initial data, the stochastic convolution has a modification locally Hölder continuous in space of every order
 \(\alpha<1/2\) and in time of every order
 \(\gamma<1/4\).
 \end{proposition}
@@ -171,7 +173,7 @@ Gaussian higher moments are powers of the second moment. Kolmogorov-Chentsov the
 
 ### Spatially colored noise
 
-\begin{theorem}[Theorem (Dalang condition).]
+\begin{theorem}[Dalang condition]\label{theorem-dalang-condition}
 Suppose the noise is white in time and has spatial spectral measure \(\mu\). A function-valued stochastic heat convolution exists under the condition
 \[
 \int_{\mathbb R^d}

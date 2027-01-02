@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "45. 卷积与磨光核"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/approximation-by-smooth-and-simple-functions/"
 note_next_url: "/notes/real-analysis/fourier-series-and-orthogonality/"
+note_kind: chapter
+note_chapter: 45
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ Convolution averages a function against translated kernels. Mollifiers use this 
 
 Convolution combines translation and integration.
 
-\begin{definition}
+\begin{definition}\label{definition-convolution-definition}
 For suitable functions \(f,g\) on \(\mathbb R^d\), define
 \[
 (f*g)(x)=\int_{\mathbb R^d} f(x-y)g(y)\,\mathrm{d}y.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-convolution-definition}
 If \(f\in L^p\) and \(g\in L^1\), then \(f*g\) is defined almost everywhere and \(\|f*g\|_p\le\|f\|_p\|g\|_1\).
 \end{proposition}
 
@@ -30,7 +32,7 @@ If \(f\in L^p\) and \(g\in L^1\), then \(f*g\) is defined almost everywhere and 
 Minkowski's integral inequality gives \(\|f*g\|_p\le\int |g(y)|\|f(\cdot-y)\|_p\,\mathrm{d}y=\|f\|_p\|g\|_1\). The \(p=\infty\) case is direct from the essential supremum.
 \end{proof}
 
-\begin{proposition}[Proposition (algebraic identities).]
+\begin{proposition}[algebraic identities]\label{proposition-algebraic-identities}
 Whenever absolute integrability justifies the operations,
 \[
 f*g=g*f,\qquad
@@ -55,7 +57,7 @@ The translation identities are direct substitutions.
 
 Smooth kernels transfer smoothness to the convolution.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-smoothness-by-convolution}
 If \(g\in C_c^\infty(\mathbb R^d)\) and \(f\in L^1_{\mathrm{loc}}\), then \(f*g\in C^\infty\), and \(\partial^\alpha(f*g)=f*(\partial^\alpha g)\).
 \end{proposition}
 
@@ -76,11 +78,11 @@ and the mean value theorem bounds the quotient by \(\|\partial_i g\|_\infty\) on
 
 A mollifier concentrates mass near the origin while preserving total mass one.
 
-\begin{definition}
+\begin{definition}\label{definition-approximate-identities}
 A standard mollifier is \(\rho_\varepsilon(x)=\varepsilon^{-d}\rho(x/\varepsilon)\), where \(\rho\in C_c^\infty\), \(\rho\ge0\), and \(\int\rho=1\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-approximate-identities}
 If \(f\in L^p(\mathbb R^d)\), \(1\le p\lt \infty\), then \(\rho_\varepsilon*f\to f\) in \(L^p\). If \(f\) is bounded and uniformly continuous, convergence is uniform.
 \end{theorem}
 
@@ -88,7 +90,7 @@ If \(f\in L^p(\mathbb R^d)\), \(1\le p\lt \infty\), then \(\rho_\varepsilon*f\to
 Write \(\rho_\varepsilon*f-f=\int\rho_\varepsilon(y)(f(\cdot-y)-f)\,\mathrm{d}y\). For \(L^p\), use Minkowski and continuity of translations in \(L^p\). For uniform convergence, use the modulus of continuity and the fact that \(\rho_\varepsilon\) is supported near zero.
 \end{proof}
 
-\begin{theorem}[Theorem (pointwise recovery at Lebesgue points).]
+\begin{theorem}[pointwise recovery at Lebesgue points]\label{theorem-pointwise-recovery-at-lebesgue-points}
 If \(f\in L^1_{\mathrm{loc}}\) and \(\rho\) is bounded, compactly supported, and nonnegative with integral one, then
 \[
 (\rho_\varepsilon*f)(x)\longrightarrow f(x)
@@ -113,7 +115,7 @@ The last expression is a constant multiple of the mean oscillation of \(f\) over
 
 Convolution expands support by the support of the kernel.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-support-and-boundary-effects}
 \(\operatorname{supp}(f*g)\subset \operatorname{supp}f+\operatorname{supp}g\) whenever the convolution is defined and the supports are closed in the usual sense.
 \end{proposition}
 
@@ -125,7 +127,7 @@ Interpret support as essential support for \(L^p\) functions. If \(x\) lies outs
 
 Mollification regularizes without destroying distributional derivative identities.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-weak-derivatives-commute-with-mollification}
 If \(f\in L^1_{\mathrm{loc}}\) has weak derivative \(\partial^\alpha f\in L^1_{\mathrm{loc}}\), then on every region where the convolution is defined,
 \[
 \partial^\alpha(\rho_\varepsilon*f)

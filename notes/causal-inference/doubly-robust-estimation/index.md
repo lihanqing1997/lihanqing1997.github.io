@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 双重稳健估计"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/outcome-regression-and-g-formula/"
 note_next_url: "/notes/causal-inference/efficient-influence-functions/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Doubly robust estimators combine outcome regression and propensity weighting so 
 
 ### The augmented inverse-probability estimator
 
-\begin{definition}
+\begin{definition}\label{definition-the-augmented-inverse-probability-estimator}
 Let
 \(m_a(x)=\mathbb E(Y\mid A=a,X=x)\) and
 \(e(x)=P(A=1\mid X=x)\). Define
@@ -31,7 +33,7 @@ where \(\eta=(m_0,m_1,e)\). The AIPW estimator is
 
 ### Double robustness
 
-\begin{theorem}
+\begin{theorem}\label{theorem-double-robustness}
 Let
 \(\bar m_a,\bar e\) be probability limits of nuisance estimators, bounded away from positivity boundaries. Under causal identification,
 \[
@@ -57,7 +59,7 @@ Adding \(\bar m_1-\bar m_0\) equals \(m_1-m_0\) if
 
 ### Exact remainder identity
 
-\begin{proposition}
+\begin{proposition}\label{proposition-exact-remainder-identity}
 For generic nuisances
 \(\bar\eta\),
 \[
@@ -77,7 +79,7 @@ P\psi(O;\bar\eta)-\tau
 Use the conditional expectation calculation from the preceding proof and collect coefficients of each outcome-regression error. No asymptotic approximation is involved.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-exact-remainder-identity}
 Under strong overlap,
 \[
 |P\psi(\bar\eta)-\tau|
@@ -94,7 +96,7 @@ Bound inverse propensity factors by overlap constants and apply Cauchy-Schwarz t
 
 ### Neyman orthogonality
 
-\begin{definition}
+\begin{definition}\label{definition-neyman-orthogonality}
 A score
 \(\psi(O;\tau,\eta)\) is Neyman-orthogonal at \((\tau_0,\eta_0)\) if the pathwise derivative
 \[
@@ -104,7 +106,7 @@ P\psi(O;\tau_0,\eta_0+t h)\right|_{t=0}=0
 for every admissible nuisance direction \(h\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-neyman-orthogonality}
 The AIPW score is
 Neyman-orthogonal.
 \end{proposition}
@@ -116,7 +118,7 @@ The exact bias identity is a product of propensity and outcome-regression errors
 
 ### Cross-fitting
 
-\begin{definition}
+\begin{definition}\label{definition-cross-fitting}
 Partition observations into folds
 \(I_1,\ldots,I_K\). Fit nuisances \(\widehat\eta^{(-k)}\) without fold \(k\), and set
 \[
@@ -130,7 +132,7 @@ Conditional on training folds, evaluation observations are independent of their 
 
 ### Asymptotic linearity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-asymptotic-linearity}
 Suppose overlap holds,
 nuisances are \(L^2(P)\)-consistent, their product error is
 \(o_P(n^{-1/2})\), and moment conditions hold. Then

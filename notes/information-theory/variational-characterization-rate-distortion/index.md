@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "25. 率失真的变分刻画"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/rate-distortion-theorem/"
 note_next_url: "/notes/information-theory/source-channel-separation/"
+note_kind: chapter
+note_chapter: 25
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The minimizer in the rate-distortion problem satisfies a Gibbs-type fixed point.
 
 ### Lagrange form
 
-\begin{proposition}
+\begin{proposition}\label{proposition-lagrange-form}
 For slope parameter \(s\le0\), minimizers of
 \[
 I(X;\widehat X)-s\,\mathbb E d(X,\widehat X)
@@ -23,7 +25,7 @@ trace supporting hyperplanes of the convex curve \(R(D)\).
 
 ### Gibbs form of the test channel
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gibbs-form-of-the-test-channel}
 At an interior optimum, the reproduction kernel has the form
 \[
 P_{\widehat X\mid X}(\hat x\mid x)=\frac{P_{\widehat X}(\hat x)\exp(s d(x,\hat x))}{\sum_{z}P_{\widehat X}(z)\exp(s d(x,z))},\qquad s\le0.
@@ -38,7 +40,7 @@ Differentiate the Lagrangian with respect to the conditional probabilities \(P_{
 
 ### Blahut-Arimoto fixed point
 
-\begin{remark}
+\begin{remark}\label{remark-blahut-arimoto-fixed-point}
 Alternating between the tilted conditional law and its induced reproduction marginal yields the Blahut-Arimoto iteration. The algorithm is secondary here; the important fact is the convex variational structure.
 \end{remark}
 
@@ -46,7 +48,7 @@ Alternating between the tilted conditional law and its induced reproduction marg
 
 ### Lagrangian form
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lagrangian-form}
 For \(\lambda\ge0\), define
 \[
 F(\lambda)=
@@ -67,7 +69,7 @@ at continuity points under standard convex duality conditions.
 
 ### Optimal test-channel equations
 
-\begin{theorem}
+\begin{theorem}\label{theorem-optimal-test-channel-equations}
 For finite alphabets and multiplier
 \(\lambda\ge0\), an optimal test channel satisfies
 \[
@@ -95,7 +97,7 @@ subject to each row summing to one. Rowwise Lagrange multipliers give the Gibbs 
 
 ### Blahut-Arimoto algorithm
 
-\begin{definition}
+\begin{definition}\label{definition-blahut-arimoto-algorithm}
 Initialize
 \(Q^{(0)}(\widehat x)>0\). Iterate
 \[
@@ -109,7 +111,7 @@ Q^{(t+1)}(\widehat x)
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-blahut-arimoto-algorithm}
 For finite alphabets and positive initialization, these alternating minimizations converge in objective value to
 \[
 \inf_W\{I(P,W)+\lambda P Wd\}.
@@ -128,7 +130,7 @@ For fixed \(Q\), the Gibbs update exactly minimizes \(J\) over \(W\). For fixed 
 
 ### Dual lower bound
 
-\begin{theorem}
+\begin{theorem}\label{theorem-dual-lower-bound}
 A dual representation is
 \[
 R(D)=
@@ -147,7 +149,7 @@ Feasible dual pairs certify lower bounds on \(R(D)\); primal test channels certi
 
 ### Slope and distortion
 
-\begin{proposition}
+\begin{proposition}\label{proposition-slope-and-distortion}
 At differentiability points,
 \[
 R'(D)=-\lambda^*,

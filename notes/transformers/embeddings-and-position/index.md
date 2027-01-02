@@ -12,7 +12,8 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Write an embedding lookup as a matrix product and show how the position difference \(s-t\) enters a rotary attention score.</p>
+**Learning goal.** Write an embedding lookup as a matrix product and show how the position difference \(s-t\) enters a rotary attention score.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="attention" lab_label="Lab 2 · Attention" %}
@@ -50,7 +51,7 @@ If a loss supplies a matrix of input gradients \(G_{tj}=\partial\ell/\partial X_
 
 A collection of embeddings alone records token identities. For a function that sums their rows, \(e_{\mathrm{dogs}}+e_{\mathrm{chase}}+e_{\mathrm{cats}}\) is identical for “dogs chase cats” and “cats chase dogs.” A classic Transformer supplies an absolute position vector \(p_t\), so its initial row becomes \(e_{x_t}^\top+p_t^\top\). Causal masking, introduced in chapter 7, also distinguishes accessible prefixes. A *position encoding* provides an explicit signal for where within them a token occurs. <a href="#source-attn" aria-label="Source 1">[1]</a>
 
-\begin{definition}[[Definition 5.1 (A two-dimensional rotary pair).](#rotary-positions){: .note-permalink}]
+\begin{definition}[A two-dimensional rotary pair]\label{rotary-positions}
 A query \(q_t\) specifies what a position seeks. A key \(k_s\) describes a candidate position. Their dot product measures compatibility. For one coordinate pair with angular frequency \(\omega\), let
 \[
 R_t=\begin{pmatrix}\cos(t\omega)&-\sin(t\omega)\\\sin(t\omega)&\cos(t\omega)\end{pmatrix}.
@@ -61,14 +62,12 @@ Rotate \(q_t\) and \(k_s\) before comparing them. The identities \(R_t^\top=R_{-
 \]
 **The relative offset enters the score even when the unrotated query and key stay fixed.** A full rotary encoding uses several coordinate pairs and frequencies. <a href="#source-rope" aria-label="Source 2">[2]</a>
 \end{definition}
-{: #rotary-positions data-result-number="5.1"}
 
 Why rotate both vectors? A common rotation \(R\) preserves their dot product: \((Rq)^\top(Rk)=q^\top k\) because \(R^\top R=I\). Giving positions \(t,s\) the respective angles \(t\omega,s\omega\) leaves the phase difference \((s-t)\omega\) in the comparison. For \(q=k=(1,0)^\top\) the rotated vectors are \((\cos t\omega,\sin t\omega)^\top\) and \((\cos s\omega,\sin s\omega)^\top\). The first coordinates contribute \(\cos(t\omega)\cos(s\omega)\) to the dot product. The second contribute \(\sin(t\omega)\sin(s\omega)\). The cosine subtraction identity reduces their sum to \(\cos((s-t)\omega)\). This special case explains the rotation-matrix identity and the cover figure. In the full multi-frequency encoding each coordinate pair contributes its own dot product to the score.
 
-\begin{example}[[Worked example 5.2 (Equal tokens at two offsets).](#quarter-turn){: .note-permalink}]
+\begin{workedexample}[Equal tokens at two offsets]\label{quarter-turn}
 Let \(q=k=(1,0)^\top\) and \(\omega=\pi/2\). The comparison is 1 for \(s=t\), 0 for \(s=t-1\), and \(-1\) for \(s=t-2\). Shifting both indices by 5 leaves all three values unchanged. This identity describes the positional part of a single dot product. Changing the text can also change \(q\) and \(k\).
-\end{example}
-{: #quarter-turn data-result-number="5.2"}
+\end{workedexample}
 
 <p id="rotary-cover">On the <a href="{{ '/assets/img/note-themes/transformers-rotary-positions.svg' | relative_url }}">cover drawing</a>, each dot marks an integer token position \(t=0,\ldots,12\). Follow the outer blue edge: its angle advances by \(\pi/4\) per token. The inner ochre edge advances by \(\pi/2\). Across a gap of four tokens the blue pair makes half a turn and the ochre pair makes one full turn. For \(q=k=(1,0)^\top\), their contributions to the dot product at that gap are therefore \(\cos\pi=-1\) and \(\cos 2\pi=1\). The two coordinate planes share an axis in the drawing so their phases can be compared.</p>
 
@@ -86,89 +85,55 @@ There is a limit to what one rotating pair distinguishes. With \(\omega=\pi/2\),
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-order-and-permutation}
+For a sequence permutation matrix \(P\), compare \(P(X+H)\) with \(PX+H\), where row \(t\) of \(H\) is its absolute position vector. When are they identical?
 
-<li id="exercise-order-and-permutation" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-order-and-permutation">Exercise 5.1.</a></strong> For a sequence permutation matrix \(P\), compare \(P(X+H)\) with \(PX+H\), where row \(t\) of \(H\) is its absolute position vector. When are they identical?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Expand \(P(X+H)\). The token rows \(PX\) occur on both sides. Which two position matrices remain to be compared?
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Distribute the permutation to obtain \(P(X+H)=PX+PH\). Subtract \(PX+H\). The difference is \(PH-H\), which vanishes precisely when the permutation leaves the position table invariant. For a swap of rows 1 and 2 with position vectors \(h_1,h_2\), the differences are \(h_2-h_1\) in the first row and \(h_1-h_2\) in the second. Equal vectors make that swap invisible. Distinct position vectors distinguish the two arrangements.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-repeated-lookup}
+For the prefix \(BB\), suppose the loss gradients at its two embedding inputs are \((2,-1)\) and \((-1,4)\). Compute the gradient on each row of \(E_*\) through this lookup, with a separate output matrix.
 
-</li>
-
-<li id="exercise-repeated-lookup" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-repeated-lookup">Exercise 5.2.</a></strong> For the prefix \(BB\), suppose the loss gradients at its two embedding inputs are \((2,-1)\) and \((-1,4)\). Compute the gradient on each row of \(E_*\) through this lookup, with a separate output matrix.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Write \(S_{BB}\) and multiply \(S_{BB}^\top G\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Column one of \(S_{BB}\) is zero, so the \(A\) row receives \((0,0)\). The two ones in column two select both gradient rows for \(B\), giving \((2,-1)+(-1,4)=(1,3)\). Equivalently, changing the first coordinate of \(e_B\) perturbs both first-coordinate inputs by the same amount, and their directional derivatives add.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-rotary-sign}
+Take \(q=(1,0)^\top\), \(k=(0,1)^\top\) and \(\omega=\pi/2\). Evaluate \((R_tq)^\top(R_sk)\) at \(t=2,s=1\) and after shifting both positions by three. What happens if only \(s\) changes to 2 in the original pair?
 
-</li>
-
-<li id="exercise-rotary-sign" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-rotary-sign">Exercise 5.3.</a></strong> Take \(q=(1,0)^\top\), \(k=(0,1)^\top\) and \(\omega=\pi/2\). Evaluate \((R_tq)^\top(R_sk)\) at \(t=2,s=1\) and after shifting both positions by three. What happens if only \(s\) changes to 2 in the original pair?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 For a phase difference \(\delta=(s-t)\omega\), compute the first coordinate of \(R(\delta)k\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Rotating \((0,1)^\top\) gives \((-\sin\delta,\cos\delta)^\top\). Dotting with \(q\) extracts \(-\sin\delta\). For \((2,1)\) the difference is \(-\pi/2\), giving 1. At \((5,4)\) it is still \(-\pi/2\), giving 1 again. At \((2,2)\) the difference is zero, giving 0. This choice of unequal vectors detects the sign convention in \(s-t\), which a cosine-only example would hide.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-position-intervention}
+At \(\omega=\pi/4\), take \(q=k=(1,0)^\top\). Compute the unscaled rotated dot product for \((t,j)=(5,3),(15,13),(5,1)\). Can this one scalar recover the two absolute positions?
 
-</li>
-
-<li id="exercise-position-intervention" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-position-intervention">Exercise 5.4.</a></strong> At \(\omega=\pi/4\), take \(q=k=(1,0)^\top\). Compute the unscaled rotated dot product for \((t,j)=(5,3),(15,13),(5,1)\). Can this one scalar recover the two absolute positions?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Replace each ordered pair by its signed difference before taking a cosine.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The three offsets are \(-2,-2,-4\). Their scores are \(\cos(-\pi/2)=0,\ 0,\ \cos(-\pi)=-1\). The first two scores agree because a common shift cancels. Different offsets can also share a cosine. Recovering an absolute position or even every signed offset from this scalar is impossible.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">Position and content now enter the score. Its scale and the number of competing tokens determine the resulting weight. <a href="../one-attention-head/">One attention head, worked by hand →</a></p>
 

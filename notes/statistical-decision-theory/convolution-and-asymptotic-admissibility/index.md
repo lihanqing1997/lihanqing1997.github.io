@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. 卷积定理与渐近可容许性"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/local-asymptotic-minimax-theory/"
 note_next_url: "/notes/statistical-decision-theory/shrinkage-and-invariance/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The convolution theorem refines the local minimax bound. A regular estimator's l
 
 ### Regular estimator sequences
 
-\begin{definition}
+\begin{definition}\label{definition-regular-estimator-sequences}
 In a LAN model with rate \(r_n\), an estimator \(T_n\) is regular at \(\theta_0\) if a probability law \(L\) exists such that, for every fixed \(h\),
 \[
 r_n\{T_n-(\theta_0+r_n^{-1}h)\}
@@ -31,7 +33,7 @@ under the local law indexed by \(h\).
 
 ### Hájek–Le Cam convolution theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-hajekle-cam-convolution-theorem}
 Suppose the model is LAN at \(\theta_0\) with nonsingular information \(I\), and \(T_n\) is regular with limit \(L\). Then a probability measure \(M\) exists such that
 \[
 L=N_p(0,I^{-1})*M.
@@ -62,7 +64,7 @@ The deep step is positivity of the quotient characteristic function. It arises f
 
 ### Covariance and convex-loss consequences
 
-\begin{corollary}
+\begin{corollary}\label{corollary-covariance-and-convex-loss-consequences}
 If \(L\) has finite second moments, then
 \[
 \operatorname{Cov}(L)
@@ -73,7 +75,7 @@ I^{-1}+\operatorname{Cov}(M)
 Equality holds exactly when \(M\) is degenerate, up to a possible fixed asymptotic bias.
 \end{corollary}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-covariance-and-convex-loss-consequences-2}
 If \(L\) is centered and
 \(\ell\) is convex, then
 \[
@@ -95,7 +97,7 @@ If \(EV=0\), take expectations. \(\square\)
 
 ### Efficient asymptotic linear estimators
 
-\begin{proposition}
+\begin{proposition}\label{proposition-efficient-asymptotic-linear-estimators}
 If
 \[
 r_n(T_n-\theta_0)
@@ -122,7 +124,7 @@ I^{-1}\Delta_n-h
 
 ### Superefficiency and failure of regularity
 
-\begin{example}[Example (Hodges estimator).]
+\begin{example}[Hodges estimator]\label{example-hodges-estimator}
 If
 \(\hat\theta_n\) is efficient for a scalar parameter, define
 \[
@@ -148,7 +150,7 @@ The convolution theorem does not prohibit pointwise superefficiency. It says tha
 
 ### Asymptotic admissibility
 
-\begin{definition}
+\begin{definition}\label{definition-asymptotic-admissibility}
 Informally, a sequence \(T_n\) is locally asymptotically admissible if no competing sequence has asymptotic local risk no larger at every \(h\) and strictly smaller at some \(h\), under the chosen mode of risk convergence.
 \end{definition}
 

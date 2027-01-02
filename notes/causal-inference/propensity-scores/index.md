@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 倾向得分"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/average-treatment-effects/"
 note_next_url: "/notes/causal-inference/matching-and-stratification/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The propensity score compresses a potentially high-dimensional treatment mechani
 
 ### Balancing scores
 
-\begin{definition}
+\begin{definition}\label{definition-balancing-scores}
 A function \(b(X)\) is a
 balancing score if
 \[
@@ -25,7 +27,7 @@ e(X)=P(A=1\mid X).
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-balancing-scores}
 The propensity score is a balancing score:
 \[
 A\perp\!\!\!\perp X\mid e(X).
@@ -45,7 +47,7 @@ Thus the conditional treatment law does not depend on \(X\) once \(e(X)\) is fix
 
 ### Coarsest balancing score
 
-\begin{proposition}
+\begin{proposition}\label{proposition-coarsest-balancing-score}
 If \(b(X)\) is any balancing score, then
 \(e(X)\) is measurable with respect to \(b(X)\):
 \[
@@ -60,7 +62,7 @@ Balancing gives
 
 ### Exchangeability given the score
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exchangeability-given-the-score}
 If
 \(\{Y(0),Y(1)\}\perp\!\!\!\perp A\mid X\), then
 \[
@@ -75,7 +77,7 @@ This is the balancing-score theorem. Integrate the conditional potential-outcome
 
 ### Propensity-score weighting creates a pseudo-population
 
-\begin{proposition}
+\begin{proposition}\label{proposition-propensity-score-weighting-creates-a-pseudo-population}
 Define the ATE weight
 \[
 W=\frac{A}{e(X)}+\frac{1-A}{1-e(X)}.
@@ -99,7 +101,7 @@ Normalize to obtain the treated weighted distribution. The control calculation i
 
 ### Targets encoded by different weights
 
-\begin{definition}
+\begin{definition}\label{definition-targets-encoded-by-different-weights}
 For a nonnegative target function
 \(h(X)\), balancing weights take
 \[
@@ -110,7 +112,7 @@ W_h(A,X)=h(X)
 They target the covariate density proportional to \(h(x)p_X(x)\).
 \end{definition}
 
-\begin{example}[Examples.]
+\begin{example}[Examples]\label{example-examples}
 \(h(x)=1\) targets the ATE population.
 \(h(x)=e(x)\) targets the treated population.
 \(h(x)=e(x)\{1-e(x)\}\) gives overlap weights:
@@ -121,7 +123,7 @@ treated units receive \(1-e(X)\), controls receive \(e(X)\), and the target emph
 
 Logistic regression estimates \(e(x)\) by modeling treatment assignment. Flexible machine learning can reduce model misspecification, but predictive accuracy alone is not the target. A propensity model should support covariate balance, overlap, and stable weights in the population relevant to the estimand.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-estimation-of-the-score}
 If a fitted score
 \(\widehat e(X)\) equals the true propensity score, then for every integrable function \(g(X)\),
 \[
@@ -142,7 +144,7 @@ Empirical imbalance after weighting estimates violations of these moment equatio
 
 ### Extreme weights and effective sample size
 
-\begin{definition}
+\begin{definition}\label{definition-extreme-weights-and-effective-sample-size}
 For nonnegative weights \(w_i\), the Kish effective sample size is
 \[
 n_{\mathrm{eff}}=
@@ -150,7 +152,7 @@ n_{\mathrm{eff}}=
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-extreme-weights-and-effective-sample-size}
 \(1\le n_{\mathrm{eff}}\le n\), with equality \(n_{\mathrm{eff}}=n\) exactly when all nonzero weights are equal.
 \end{proposition}
 
@@ -166,7 +168,7 @@ Restricting analysis to \(\{\alpha\le\widehat e(X)\le1-\alpha\}\) can stabilize 
 
 ### Propensity score versus prognostic score
 
-\begin{definition}
+\begin{definition}\label{definition-propensity-score-versus-prognostic-score}
 A prognostic score
 \(q(X)\) satisfies \(Y(0)\perp\!\!\!\perp X\mid q(X)\); for example,
 \(q(X)=\mathbb E\{Y(0)\mid X\}\) under suitable conditions. The propensity score balances treatment assignment; a prognostic score balances outcome risk. Combining both can improve precision and robustness, but they solve different reductions.

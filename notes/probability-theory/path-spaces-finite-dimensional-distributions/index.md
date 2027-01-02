@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "30. 路径空间与有限维分布"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/kolmogorov-extension/"
 note_next_url: "/notes/probability-theory/markov-chains-transition-kernels/"
+note_kind: chapter
+note_chapter: 30
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A stochastic process becomes a single random element once a path space and topol
 
 ### Continuous and cadlag path spaces
 
-\begin{definition}
+\begin{definition}\label{definition-continuous-and-cadlag-path-spaces}
 For a metric state space \(S\),
 \[
 C([0,T],S)
@@ -32,7 +34,7 @@ When \(S=\mathbb R^d\), \(C([0,T],S)\) is equipped with
 
 The uniform topology is appropriate for continuous limits such as Brownian motion. It is too rigid for jump processes: a small displacement of a jump time has uniform distance equal to the jump size. Skorokhod topologies permit small time changes.
 
-\begin{definition}[Definition (Skorokhod \(J_1\) metric).]
+\begin{definition}[Skorokhod \(J_1\) metric]\label{definition-skorokhod-j-1-metric}
 Let \(\Lambda\) be the strictly increasing continuous bijections of \([0,T]\) onto itself. One equivalent \(J_1\) metric is
 \[
 d_{J_1}(x,y)
@@ -50,7 +52,7 @@ with a logarithmic slope modification often used to obtain a complete metric. Co
 
 ### Coordinate sigma-fields
 
-\begin{theorem}
+\begin{theorem}\label{theorem-coordinate-sigma-fields}
 If \(S\) is Polish, then the Borel sigma-field of
 \(C([0,T],S)\) under the uniform topology is
 \[
@@ -69,13 +71,13 @@ Every coordinate map is continuous, so the coordinate sigma-field lies in the Bo
 by continuity. Therefore every open ball is coordinate measurable. Open sets are countable unions of balls because \(C([0,T],S)\) is separable, so all Borel sets are coordinate measurable.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-coordinate-sigma-fields}
 The analogous coordinate-generation statement holds for \(D([0,T],S)\) with the \(J_1\) topology. However, the evaluation map \(x\mapsto x(t)\) is continuous at \(x\) only when \(x\) is continuous at \(t\). This is why finite-dimensional convergence from \(J_1\) convergence is asserted at continuity times of the limit.
 \end{remark}
 
 ### Finite-dimensional and process convergence
 
-\begin{definition}
+\begin{definition}\label{definition-finite-dimensional-and-process-convergence}
 Processes \(X_n\) converge to \(X\) in finite-dimensional distributions if, for every
 \(t_1,\ldots,t_k\),
 \[
@@ -85,7 +87,7 @@ Processes \(X_n\) converge to \(X\) in finite-dimensional distributions if, for 
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-finite-dimensional-and-process-convergence}
 If
 \(X_n\Rightarrow X\) in \(C([0,T],S)\), then the finite-dimensional distributions converge at every time tuple. If
 \(X_n\Rightarrow X\) in \(D([0,T],S)\) under \(J_1\), the same holds whenever \(X\) is almost surely continuous at all selected times.
@@ -95,7 +97,7 @@ If
 Apply the continuous mapping theorem to the vector evaluation map. It is continuous everywhere on \(C\), and at a cadlag path in \(D\) precisely when that path is continuous at the selected times.
 \end{proof}
 
-\begin{example}[Example (finite-dimensional convergence without tightness).]
+\begin{example}[finite-dimensional convergence without tightness]\label{example-finite-dimensional-convergence-without-tightness}
 Let \(U_n\) be uniform on \([0,1]\), and let \(X_n\) be the continuous triangular bump of height one centered at \(U_n\) and supported on an interval of width \(2/n\). For any fixed
 \(t_1,\ldots,t_k\),
 \[
@@ -107,7 +109,7 @@ so all finite-dimensional distributions converge to those of the zero process. Y
 
 ### Tightness in continuous path space
 
-\begin{definition}
+\begin{definition}\label{definition-tightness-in-continuous-path-space}
 For \(x\in C([0,T],\mathbb R^d)\), define the modulus of continuity
 \[
 \omega_x(\delta)
@@ -116,7 +118,7 @@ For \(x\in C([0,T],\mathbb R^d)\), define the modulus of continuity
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (tightness criterion in \(C\)).]
+\begin{theorem}[tightness criterion in \(C\)]\label{theorem-tightness-criterion-in-c}
 A sequence of laws of continuous processes \(X_n\) is tight in
 \(C([0,T],\mathbb R^d)\) if:
 
@@ -138,11 +140,11 @@ uniformly in \(n\). The set
 K=\{x:\|x(0)\|\le R,\ \omega_x(\delta_m)\le1/m
 \text{ for every }m\}
 \]
-is uniformly bounded and equicontinuous, hence relatively compact by Arzel?-Ascoli; taking its closure makes it compact. The union bound gives
+is uniformly bounded and equicontinuous, hence relatively compact by Arzelà–Ascoli; taking its closure makes it compact. The union bound gives
 \(\inf_nP(X_n\in K)\ge1-\varepsilon\). Necessity follows because every compact subset of \(C\) is uniformly bounded and equicontinuous.
 \end{proof}
 
-\begin{corollary}[Corollary (moment criterion).]
+\begin{corollary}[moment criterion]\label{corollary-moment-criterion}
 If, uniformly in \(n\),
 \[
 \mathbb E\|X_n(t)-X_n(s)\|^\alpha

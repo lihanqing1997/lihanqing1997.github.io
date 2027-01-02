@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 工具变量"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/efficient-influence-functions/"
 note_next_url: "/notes/causal-inference/difference-in-differences/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Instrumental variables identify causal effects when treatment is confounded but 
 
 ### Core instrument conditions
 
-\begin{definition}
+\begin{definition}\label{definition-core-instrument-conditions}
 For instrument \(Z\), treatment \(A\), and outcome \(Y\), the classical conditions are:
 
 1. *relevance:* \(Z\) changes the distribution of \(A\);
@@ -25,7 +27,7 @@ Relevance is partly testable. Independence and exclusion are causal restrictions
 
 ### Linear structural identification
 
-\begin{theorem}
+\begin{theorem}\label{theorem-linear-structural-identification}
 Suppose
 \[
 Y=\beta A+U,\qquad \mathbb E(ZU)=0,
@@ -47,7 +49,7 @@ Exogeneity removes the final term; divide by the nonzero first-stage covariance.
 
 ### Two-stage least squares
 
-\begin{definition}
+\begin{definition}\label{definition-two-stage-least-squares}
 With instrument matrix \(Z\) and endogenous regressor matrix \(X\), let
 \(P_Z=Z(Z^\top Z)^{-1}Z^\top\). The 2SLS estimator is
 \[
@@ -56,7 +58,7 @@ With instrument matrix \(Z\) and endogenous regressor matrix \(X\), let
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-two-stage-least-squares}
 2SLS is the generalized method-of-moments estimator solving
 \[
 \frac1nZ^\top(Y-X\beta)\approx0
@@ -76,13 +78,13 @@ Differentiation gives
 
 ### Binary instrument and the Wald estimand
 
-\begin{definition}
+\begin{definition}\label{definition-binary-instrument-and-the-wald-estimand}
 Let
 \(A(z)\) be treatment under instrument \(z\), and \(Y(a)\) the outcome under treatment \(a\). Observed treatment and outcome satisfy
 \(A=A(Z)\) and, under exclusion, \(Y=Y\{A(Z)\}\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-binary-instrument-and-the-wald-estimand}
 Suppose \(Z\in\{0,1\}\) is independent of
 \(\{A(0),A(1),Y(0),Y(1)\}\), exclusion and consistency hold, and monotonicity
 \[
@@ -114,7 +116,7 @@ The pair \(\{A(0),A(1)\}\) defines never-takers, always-takers, compliers, and d
 
 ### Weak instruments
 
-\begin{proposition}
+\begin{proposition}\label{proposition-weak-instruments}
 In the just-identified scalar model, delta-method variance of the Wald ratio contains the inverse square of the first-stage effect. As
 \(\Delta_A=\mathbb E(A\mid Z=1)-\mathbb E(A\mid Z=0)\to0\),
 ordinary normal approximation becomes unstable.
@@ -144,7 +146,7 @@ or stratified Wald effects. Flexible nuisance estimates can be combined with ort
 
 ### Exclusion sensitivity
 
-\begin{example}[Sensitivity model.]
+\begin{example}[Sensitivity model]\label{example-sensitivity-model}
 If
 \(Y=\beta A+\delta Z+U\) with \(\mathbb E(ZU)=0\), the Wald estimand equals
 \[

@@ -12,7 +12,8 @@ note_chapter: 21
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Read an OpenAI results table, reconstruct two matched comparisons, and distinguish evidence about inference from evidence about training.</p>
+**Learning goal.** Read an OpenAI results table, reconstruct two matched comparisons, and distinguish evidence about inference from evidence about training.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="evaluate" lab_label="Lab 6 · Paired evaluation" %}
@@ -46,7 +47,7 @@ For a suite of \(n\) equally weighted problems, with \(r\) sampled answers \(\ha
 
 Using \(r\) samples to estimate this mean leaves the target a one-draw success probability. For consensus, first choose the modal answer \(\tilde y_i=\operatorname{mode}_j(\hat y_{ij})\) using the specified tie rule, *then* score it. The consensus score is \(\widehat S_{\mathrm{cons}}=n^{-1}\sum_i\mathbf 1\{\tilde y_i=y_i\}\). Appendix A calls the two AIME columns pass@1 and cons@64. Work out which comparisons keep that column fixed before reading example 21.1's interpretation. <a href="#source-o1">[1]</a>
 
-\begin{example}[[Worked example 21.1 (A two-by-two comparison).](#matched-o1){: .note-permalink}]
+\begin{workedexample}[A two-by-two comparison]\label{matched-o1}
 Label the rows \(m=0\) (o1-preview), \(m=1\) (o1), and the columns \(a=0\) (one sample), \(a=1\) (64-sample consensus). Express \(S_{m,a}\) as a percentage. Changing checkpoints within each column gives
 \[
 S_{1,0}-S_{0,0}=74.4-44.6=29.8,\qquad
@@ -57,8 +58,7 @@ Now change the procedure within each row. Its gain is \(\Delta_m=S_{m,1}-S_{m,0}
 \Delta_0=56.7-44.6=12.1,\qquad \Delta_1=83.3-74.4=8.9,\qquad \Delta_1-\Delta_0=-3.2.
 \]
 **For these reported settings the absolute consensus gain is smaller for o1.** To quantify uncertainty in this interaction we would need joint results on the same problems. To compare compute efficiency we would also need resource measurements such as generated token counts.
-\end{example}
-{: #matched-o1 data-result-number="21.1"}
+\end{workedexample}
 
 ### Why attribution requires another experiment {#why-attribution-requires-another-experiment}
 
@@ -86,22 +86,15 @@ For question-level differences \(D_i\in\{-1,0,1\}\), \(D_i^2\) is one exactly at
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-matched-model-claims}
+Someone subtracts \(44.6\) from \(83.3\) and calls the result “the gain from the improved model.” Decompose the difference in two ways using the table.
 
-<li id="exercise-matched-model-claims" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-matched-model-claims">Exercise 21.1.</a></strong> Someone subtracts \(44.6\) from \(83.3\) and calls the result “the gain from the improved model.” Decompose the difference in two ways using the table.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 The diagonal contrast is \(S_{1,1}-S_{0,0}\). Add and subtract the intermediate score \(S_{1,0}\), then try \(S_{0,1}\) instead. Which comparison is matched in each bracket?
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Moving from o1-preview/single to o1/consensus changes two factors. First hold the procedure at one sample, then change it on o1:
 
 \[
@@ -115,72 +108,45 @@ Alternatively first change the procedure on o1-preview:
 \]
 
 All values are percentage points. The model contrast differs by \(29.8-26.6=3.2\) points between procedures. A table with both columns lets us see this interaction. It still omits the per-response lengths and the paired problem-level outcomes needed for compute and sampling-uncertainty comparisons.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-consensus-oracle}
+The o1 narrative reports about 83% with consensus over 64 answers and about 93% with a learned scorer over 1,000. What comparison would isolate the selector effect on these problems? Give a paired estimator for that comparison.
 
-</li>
-
-<li id="exercise-consensus-oracle" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-consensus-oracle">Exercise 21.2.</a></strong> The o1 narrative reports about 83% with consensus over 64 answers and about 93% with a learned scorer over 1,000. What comparison would isolate the selector effect on these problems? Give a paired estimator for that comparison.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Specify one candidate set per problem; both selectors must receive exactly that set.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Fix the checkpoint, task sample, generation settings and candidate count \(k\). Generate \(k\) candidates for each problem once. Let \(C_{i,R}\) and \(C_{i,V}\) indicate whether the reranker's and the vote's selected candidate is correct. Estimate the selector contrast by \(n^{-1}\sum_i(C_{i,R}-C_{i,V})\). Count generation and selection costs separately if efficiency is part of the question. The reported ten-point gap changes both selector and candidate count, so it supplies neither within-count contrast. Repeating this design at two \(k\) values would also expose a selector-by-budget interaction.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-case-weighting}
+In the system-card example, calculate the contrast once giving each case equal weight and once pooling all generated responses. Explain why the signs differ.
 
-</li>
-
-<li id="exercise-case-weighting" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-case-weighting">Exercise 21.3.</a></strong> In the system-card example, calculate the contrast once giving each case equal weight and once pooling all generated responses. Explain why the signs differ.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Compliance contributes \(738\) cases or \(2\times738\) responses. Steerability contributes \(87\) cases or \(10\times87\) responses. Use the appropriate \(w\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Equal case weighting gives \(w=87/825\simeq0.1055\) and \(\Delta\simeq-2.4+14.4(0.1055)=-0.88\) points. Pooling responses gives \(w=870/(1476+870)\simeq0.3708\) and \(\Delta\simeq+2.94\) points. The ten draws per steerability case increase its weight under pooling. These are two reconstructions from rounded category scores. Neither procedure measures how often such cases occur in ordinary use without an external usage distribution.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-range-of-paired-se}
+For these hypothetical 100 independent questions, what are the smallest and largest possible estimated standard errors of the mean improvement over the target population?
 
-</li>
-
-<li id="exercise-range-of-paired-se" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-range-of-paired-se">Exercise 21.4.</a></strong> For these hypothetical 100 independent questions, what are the smallest and largest possible estimated standard errors of the mean improvement over the target population?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Let \(d\) be the fraction of disagreements. Express the sample variance of the paired differences using \(d\) and the known mean \(0.10\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The disagreement fraction ranges from \(10/100\) to \(70/100\). Since \(\sum_iD_i^2=100d\), the usual squared standard error is \((d-0.1^2)/99\). Its square root ranges from \(0.0302\) to \(0.0835\), or 3.02 to 8.35 percentage points. The sample mean is identical in both cases. For those 100 fixed observed verdict pairs, the descriptive ten-point gain itself is known.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">A numerical answer usually has an external key. An evaluator that judges two written responses introduces another source of variation. <a href="../reading-anthropic/">Reading Anthropic on feedback and agents →</a></p>
 

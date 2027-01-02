@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "22. 拟合优度统计量"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/two-sample-and-permutation-processes/"
 note_next_url: "/notes/empirical-processes/functional-delta-method/"
+note_kind: chapter
+note_chapter: 22
 ---
 {% capture lesson %}
 
@@ -20,7 +22,7 @@ Let \(H_0:F=F_0\), where \(F_0\) is continuous. The probability integral transfo
 \]
 where \(B\) is a standard Brownian bridge.
 
-\begin{definition}
+\begin{definition}\label{definition-a-fully-specified-continuous-null}
 The classical EDF statistics are
 \[
 D_n=\sqrt n\sup_x|F_n(x)-F_0(x)|,
@@ -39,7 +41,7 @@ A_n^2=n\int
 
 Kolmogorov–Smirnov uses the uniform metric. Cramér–von Mises uses unweighted \(L_2(F_0)\). Anderson–Darling magnifies tail discrepancies through the singular weight \(\{u(1-u)\}^{-1}\), so its convergence requires a weighted topology rather than the ordinary supremum-norm continuous-mapping theorem alone.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-a-fully-specified-continuous-null}
 Under a fully specified continuous null,
 \[
 D_n\rightsquigarrow\sup_{0\leq u\leq1}|B(u)|,
@@ -60,7 +62,7 @@ are continuous on \(C[0,1]\) under the supremum norm. Apply the continuous-mappi
 
 ### The two classical limit laws
 
-\begin{proposition}[Proposition (Kolmogorov distribution).]
+\begin{proposition}[Kolmogorov distribution]\label{proposition-kolmogorov-distribution}
 For \(x>0\),
 \[
 P\left\{\sup_{0\leq u\leq1}|B(u)|\leq x\right\}
@@ -71,7 +73,7 @@ P\left\{\sup_{0\leq u\leq1}|B(u)|\leq x\right\}
 
 The reflection principle applied repeatedly between the two barriers \(\pm x\) gives this alternating image sum. It is distribution-free because the continuous \(F_0\) disappears under the probability integral transform.
 
-\begin{proposition}[Proposition (Cramér–von Mises expansion).]
+\begin{proposition}[Cramér–von Mises expansion]\label{proposition-cramervon-mises-expansion}
 If \(Z_1,Z_2,\ldots\) are independent \(N(0,1)\), then
 \[
 \int_0^1B(u)^2\,\mathrm{d}u
@@ -102,7 +104,7 @@ Now let \(H_0:F=F_\theta\) for some \(\theta\in\Theta\subset\mathbb R^p\), and e
 and \(F_\theta(x)\) is differentiable with derivative
 \(\dot F_{\theta_0}(x)\in\mathbb R^p\).
 
-\begin{theorem}[Theorem (fitted empirical process).]
+\begin{theorem}[fitted empirical process]\label{theorem-fitted-empirical-process}
 Uniformly in \(x\),
 \[
 \sqrt n\{F_n(x)-F_{\hat\theta}(x)\}
@@ -142,7 +144,7 @@ The correction subtracts the component of the raw bridge explained by movement a
 
 ### Parametric bootstrap calibration
 
-\begin{proposition}
+\begin{proposition}\label{proposition-parametric-bootstrap-calibration}
 Under regularity and consistent estimation, the following parametric bootstrap reproduces the fitted-process limit:
 
 1. draw \(X_1^*,\ldots,X_n^*\) from \(F_{\hat\theta}\);
@@ -154,7 +156,7 @@ Re-estimation is essential. Comparing \(F_n^*\) only with the fixed \(F_{\hat\th
 
 ### Pearson chi-square as a finite empirical process
 
-\begin{theorem}
+\begin{theorem}\label{theorem-pearson-chi-square-as-a-finite-empirical-process}
 Let \(A_1,\ldots,A_k\) partition the sample space, with
 \(p_j=P_0(A_j)>0\). Under \(P=P_0\),
 \[
@@ -178,7 +180,7 @@ Estimating \(r\) regular parameters typically removes \(r\) further tangent dire
 
 ### Local alternatives
 
-\begin{proposition}
+\begin{proposition}\label{proposition-local-alternatives}
 If a sequence of alternatives satisfies
 \[
 \sqrt n\{F_n^{(0)}(x)-F_0(x)\}\to\Delta(x)

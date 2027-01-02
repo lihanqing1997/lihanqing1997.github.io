@@ -6,12 +6,14 @@ breadcrumb_child_label_zh: "13. 辐角原理与儒歇定理"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/residue-theorem/"
 note_next_url: "/notes/complex-analysis/evaluation-of-integrals-by-residues/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
 ### Argument principle
 
-\begin{theorem}
+\begin{theorem}\label{theorem-argument-principle}
 If \(f\) is meromorphic inside and on a contour \(\gamma\), with no zeros or poles on \(\gamma\), then \[ \frac{1}{2\pi i}\int_\gamma \frac{f'(z)}{f(z)}\,\mathrm{d}z=N-P, \] where zeros and poles inside are counted with multiplicity.
 \end{theorem}
 
@@ -23,7 +25,7 @@ Near a zero or pole of order \(m\), write \(f(z)=(z-a)^m g(z)\) with \(g(a)\ne0\
 
 ### Rouché theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-rouche-theorem}
 If \(f\) and \(g\) are holomorphic inside and on \(\gamma\) and \(|g|<|f|\) on \(\gamma\), then \(f\) and \(f+g\) have the same number of zeros inside \(\gamma\), counted with multiplicity.
 \end{theorem}
 
@@ -35,13 +37,13 @@ For \(0\le t\le1\), the functions \(f+tg\) do not vanish on \(\gamma\). Their wi
 
 ### Polynomial example
 
-\begin{example}
+\begin{example}\label{example-polynomial-example}
 On \(|z|=2\), the term \(z^5\) dominates \(3z^2+1\). Hence \(z^5+3z^2+1\) has five zeros in \(|z|<2\). On smaller contours, a different dominant term may control a local zero count.
 \end{example}
 
 ### Winding interpretation
 
-\begin{remark}
+\begin{remark}\label{remark-winding-interpretation}
 The argument principle says that zeros and poles measure how the image curve winds around the origin. Rouché's theorem is stability of that winding number under boundary-small perturbations.
 \end{remark}
 
@@ -49,7 +51,7 @@ The argument principle says that zeros and poles measure how the image curve win
 
 ### Logarithmic derivatives count divisors
 
-\begin{theorem}[Theorem (argument principle).]
+\begin{theorem}[argument principle]\label{theorem-argument-principle-2}
 Let
 \(f\) be meromorphic inside a cycle \(\Gamma\), with no zeros or poles on
 \(\Gamma\). Then
@@ -78,7 +80,7 @@ zeros inside force the image contour to wind around the origin.
 
 ### Rouché's theorem
 
-\begin{theorem}[Theorem (Rouché).]
+\begin{theorem}[Rouché]\label{theorem-rouche}
 If \(f,g\) are
 holomorphic inside and on a simple closed contour \(\Gamma\), and
 \[
@@ -102,7 +104,7 @@ depends continuously on \(t\), hence is constant. Its endpoint values count
 the zeros of \(f\) and \(f+g\).
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-rouche-s-theorem}
 On \(|z|=2\),
 \[
 |3z^4|=48>|2z^2-z+1|\le11.

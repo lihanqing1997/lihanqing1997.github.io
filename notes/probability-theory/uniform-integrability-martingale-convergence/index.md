@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "26. 一致可积与 L1/Lp 鞅收敛"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/optional-stopping-sampling/"
 note_next_url: "/notes/probability-theory/square-integrable-martingales-quadratic-variation/"
+note_kind: chapter
+note_chapter: 26
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Almost-sure martingale convergence does not preserve expectations by itself. Uni
 
 ### Uniform integrability criteria
 
-\begin{definition}
+\begin{definition}\label{definition-uniform-integrability-criteria}
 A family
 \(\mathcal X\subset L^1(P)\) is uniformly integrable if
 \[
@@ -24,7 +26,7 @@ Uniform integrability implies
 \(\sup_{X\in\mathcal X}\mathbb E|X|<\infty\), but the converse is false.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-uniform-integrability-criteria}
 Each of the following is sufficient for uniform integrability:
 \[
 \sup_{X\in\mathcal X}\mathbb E|X|^p<\infty
@@ -53,7 +55,7 @@ In the second,
 and the scalar supremum tends to zero. The second criterion is the de la Vallee Poussin criterion; its converse also holds.
 \end{proof}
 
-\begin{theorem}[Theorem (Vitali).]
+\begin{theorem}[Vitali]\label{theorem-vitali}
 If
 \(X_n\to X\) in probability, then
 \[
@@ -67,7 +69,7 @@ A proof, including the finite-measure qualifications and tail decomposition, app
 
 ### Terminal-value characterization
 
-\begin{theorem}[Theorem (uniformly integrable martingales).]
+\begin{theorem}[uniformly integrable martingales]\label{theorem-uniformly-integrable-martingales}
 For a martingale \(M_n\), the following are equivalent:
 
 {::nomarkdown}
@@ -116,7 +118,7 @@ A martingale satisfying these conditions is called *closed* by its terminal vari
 
 ### Levy's upward theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-levy-s-upward-theorem}
 Let
 \(\mathcal F_n\uparrow\mathcal F_\infty
 :=\sigma(\bigcup_n\mathcal F_n)\). For \(X\in L^1\),
@@ -141,7 +143,7 @@ Passing to the \(L^1\) limit gives
 \(Y=\mathbb E[X\mid\mathcal F_\infty]\).
 \end{proof}
 
-\begin{corollary}[Corollary (\(L^p\) closure).]
+\begin{corollary}[\(L^p\) closure]\label{corollary-l-p-closure}
 If
 \(X\in L^p\), \(1<p<\infty\), then
 \[
@@ -168,7 +170,7 @@ and refine the approximation using the \(L^p\)-density of
 
 ### An \(L^1\)-bounded martingale that is not closed
 
-\begin{example}
+\begin{example}\label{example-an-l-1-bounded-martingale-that-is-not}
 Let \(S_n\) be simple symmetric random walk, and
 \(\tau=\inf\{n:S_n=1\}\). Then
 \(M_n=S_{n\wedge\tau}\) is a martingale and

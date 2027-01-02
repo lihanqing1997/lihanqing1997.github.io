@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "33. 拉东-尼科迪姆导数"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/signed-measures-and-decompositions/"
 note_next_url: "/notes/real-analysis/lebesgue-decomposition-and-singularity/"
+note_kind: chapter
+note_chapter: 33
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ The Radon-Nikodym theorem is the measure-theoretic derivative theorem. It tells 
 
 One measure is absolutely continuous with respect to another if it ignores the same null sets.
 
-\begin{definition}
+\begin{definition}\label{definition-absolute-continuity-of-measures}
 For measures \(\nu,\mu\), write \(\nu\ll\mu\) if \(\mu(A)=0\Rightarrow \nu(A)=0\). A density of \(\nu\) with respect to \(\mu\) is a measurable \(f\ge0\) such that \(\nu(A)=\int_A f\,\mathrm{d}\mu\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-absolute-continuity-of-measures}
 If \(\nu(A)=\int_A f\,\mathrm{d}\mu\), then \(\nu\ll\mu\), and \(f\) is unique \(\mu\)-almost everywhere.
 \end{proposition}
 
@@ -31,7 +33,7 @@ If \(\mu(A)=0\), then \(\int_A f\,\mathrm{d}\mu=0\). If \(f,g\) give the same me
 
 Absolute continuity is also sufficient for the existence of a density under sigma-finiteness.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-radon-nikodym-theorem}
 If \(\nu\) and \(\mu\) are sigma-finite measures and \(\nu\ll\mu\), then there exists a measurable \(f\ge0\) such that \(\nu(A)=\int_A f\,\mathrm{d}\mu\) for all \(A\). Write \(f=\mathrm{d}\nu/\mathrm{d}\mu\).
 \end{theorem}
 
@@ -69,7 +71,7 @@ is finite \(\rho\)-almost everywhere and
 For sigma-finite \(\mu,\nu\), choose a disjoint measurable partition \(X=\bigsqcup_nE_n\) with \(\mu(E_n),\nu(E_n)<\infty\). Apply the finite result to the restrictions on each \(E_n\), obtaining \(f_n\). Then \(f=\sum_n f_n\mathbf1_{E_n}\) is measurable and gives the required density on every measurable set by countable additivity.
 \end{proof}
 
-\begin{corollary}[Corollary (signed version).]
+\begin{corollary}[signed version]\label{corollary-signed-version}
 If a sigma-finite signed measure \(\lambda\) satisfies \(\lambda\ll\mu\), then there is an integrable real \(f\) such that
 \[
 \lambda(A)=\int_Af\,\mathrm{d}\mu.
@@ -85,7 +87,7 @@ The Jordan parts \(\lambda^+,\lambda^-\) are both absolutely continuous with res
 
 Radon-Nikodym derivatives behave like ordinary derivatives.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-chain-rule-and-change-of-measure}
 If \(\lambda\ll\nu\ll\mu\), then
 \[
 \frac{\mathrm{d}\lambda}{\mathrm{d}\mu}
@@ -103,7 +105,7 @@ For every measurable \(A\),
 Uniqueness of Radon-Nikodym derivatives gives the identity.
 \end{proof}
 
-\begin{proposition}[Proposition (reciprocal derivative).]
+\begin{proposition}[reciprocal derivative]\label{proposition-reciprocal-derivative}
 If \(\nu\ll\mu\) and \(\mu\ll\nu\), then
 \[
 \frac{\mathrm{d}\mu}{\mathrm{d}\nu}
@@ -126,7 +128,7 @@ The product identity also rules out a zero density on a set of positive \(\mu\)-
 
 Densities are local ratios of masses in Euclidean spaces.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lebesgue-differentiation-viewpoint}
 If \(\nu\ll m\) on \(\mathbb R^d\) with density \(f\), then for \(m\)-almost every \(x\),
 \[
 f(x)=\lim_{r\downarrow0}\frac{\nu(B(x,r))}{m(B(x,r))}.
@@ -141,7 +143,7 @@ Since \(\nu(B(x,r))=\int_{B(x,r)}f\,\mathrm{d}m\), the ratio is the average of \
 
 A statistical density need not be a density with respect to Lebesgue measure; it is always relative to a dominating measure.
 
-\begin{remark}
+\begin{remark}\label{remark-likelihood-ratios-as-measure-derivatives}
 If \(P_\theta\ll P_{\theta_0}\), the likelihood ratio is
 \[
 L_{\theta,\theta_0}

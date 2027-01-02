@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Entropie et entropie conditionnelle"
 breadcrumb_child_label_zh: "1. 熵与条件熵"
 note_back_url: "/notes/information-theory/"
 note_next_url: "/notes/information-theory/relative-entropy-log-sum-inequality/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -12,7 +14,7 @@ Entropy is the basic numerical invariant of a discrete distribution. It measures
 
 ### Entropy
 
-\begin{definition}
+\begin{definition}\label{definition-entropy}
 For a finite random variable \(X\sim P\) on alphabet \(\mathcal X\), the entropy is
 \[
 H(X)=H(P)=-\sum_{x\in\mathcal X}P(x)\log P(x),
@@ -22,7 +24,7 @@ with the convention \(0\log0=0\). For a pair \((X,Y)\), define \(H(X,Y)\) from i
 
 ### Chain rule and conditioning
 
-\begin{proposition}
+\begin{proposition}\label{proposition-chain-rule-and-conditioning}
 For finite random variables,
 \[
 H(X_1,\ldots,X_n)=\sum_{i=1}^n H(X_i\mid X_1,\ldots,X_{i-1}).
@@ -39,7 +41,7 @@ The joint mass factors as \(p(x_1,\ldots,x_n)=\prod_i p(x_i\mid x_1,
 
 ### Interpretation as exponential volume
 
-\begin{remark}
+\begin{remark}\label{remark-interpretation-as-exponential-volume}
 Entropy should be read as an asymptotic volume exponent: for independent samples from \(P\), most probability lies on about \(\exp(nH(P))\) typical strings. That operational interpretation is made precise by the asymptotic equipartition property.
 \end{remark}
 
@@ -47,7 +49,7 @@ Entropy should be read as an asymptotic volume exponent: for independent samples
 
 ### Entropy as expected self-information
 
-\begin{definition}
+\begin{definition}\label{definition-entropy-as-expected-self-information}
 The self-information of an event with probability \(p>0\) is
 \[
 \imath(p)=-\log p.
@@ -55,7 +57,7 @@ The self-information of an event with probability \(p>0\) is
 Thus \(H(X)=\mathbb E\,\imath\{p_X(X)\}\). Changing the logarithm base rescales every information quantity; base \(2\) gives bits and base \(e\) gives nats.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-entropy-as-expected-self-information}
 If \(X\) takes at most \(m\) values, then
 \[
 0\le H(X)\le\log m.
@@ -75,7 +77,7 @@ Equality in KL occurs exactly at \(P_X=U\). Entropy zero forces every positive-m
 
 ### Concavity and mixing
 
-\begin{theorem}
+\begin{theorem}\label{theorem-concavity-and-mixing}
 Entropy is concave on the probability simplex:
 \[
 H\{\lambda P+(1-\lambda)Q\}
@@ -97,7 +99,7 @@ Mixing distributions increases uncertainty because forgetting the mixture label 
 
 ### Conditional entropy as an average
 
-\begin{proposition}
+\begin{proposition}\label{proposition-conditional-entropy-as-an-average}
 \[
 H(X\mid Y)=\sum_yp_Y(y)H(P_{X\mid Y=y})
 =-\sum_{x,y}p(x,y)\log p(x\mid y).
@@ -117,7 +119,7 @@ H(X,Y)=
 
 ### Deterministic maps and entropy
 
-\begin{proposition}
+\begin{proposition}\label{proposition-deterministic-maps-and-entropy}
 If \(Y=f(X)\), then
 \[
 H(Y)\le H(X),
@@ -135,7 +137,7 @@ Equality holds exactly when \(H(X\mid Y)=0\), which means each positive-probabil
 
 ### Subadditivity and independence
 
-\begin{corollary}
+\begin{corollary}\label{corollary-subadditivity-and-independence}
 \[
 H(X_1,\ldots,X_n)\le\sum_{i=1}^nH(X_i),
 \]
@@ -149,7 +151,7 @@ Apply the chain rule and
 
 ### Entropy of a Bernoulli variable
 
-\begin{example}
+\begin{example}\label{example-entropy-of-a-bernoulli-variable}
 If
 \(X\sim\operatorname{Bernoulli}(p)\),
 \[
@@ -165,7 +167,7 @@ in nats.
 
 ### Shearer's inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-shearer-s-inequality}
 Let
 \(X=(X_1,\ldots,X_n)\), and let \(\mathcal S\) be a multiset of coordinate subsets such that each coordinate occurs in at least \(k\) members. Then
 \[

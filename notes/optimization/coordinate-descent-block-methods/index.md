@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 坐标下降与分块方法"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/accelerated-gradient-methods/"
 note_next_url: "/notes/optimization/stochastic-gradient-methods/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ coordinate minimizer.
 
 ### Coordinate-wise smoothness
 
-\begin{definition}
+\begin{definition}\label{definition-coordinate-wise-smoothness}
 A differentiable
 function has coordinate Lipschitz constants \(L_i>0\) if
 \[
@@ -40,7 +42,7 @@ f(x^+)\le f(x)-\frac{(\partial_i f(x))^2}{2L_i}.
 
 ### Randomized coordinate descent
 
-\begin{theorem}[Expected convergence.]
+\begin{theorem}[Expected convergence]\label{theorem-expected-convergence}
 Let \(f\) be
 convex, differentiable, and coordinate-wise smooth. Put
 \(S=\sum_{i=1}^dL_i\), choose coordinate \(i\) with probability
@@ -100,7 +102,7 @@ stationarity.
 
 ### Soft thresholding in lasso regression
 
-\begin{example}
+\begin{example}\label{example-soft-thresholding-in-lasso-regression}
 For
 \[
 F(\beta)=\frac1{2n}\|y-X\beta\|^2+\lambda\|\beta\|_1,

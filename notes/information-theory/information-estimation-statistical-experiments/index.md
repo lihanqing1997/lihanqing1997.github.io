@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "30. Information, estimation et expériences statisti
 breadcrumb_child_label_zh: "30. 信息、估计与统计实验"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/information-hypothesis-testing/"
+note_kind: chapter
+note_chapter: 30
 ---
 {% capture lesson %}
 
@@ -12,7 +14,7 @@ The final synthesis page records how information quantities enter statistical im
 
 ### Fano lower bound for estimation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-fano-lower-bound-for-estimation}
 Let \(\theta_1,\ldots,\theta_N\) be \(2\delta\)-separated under a loss metric and let \(V\) be uniform on these indices. If data \(X\) are generated from \(P_{\theta_V}\), then every estimator has risk at least of order \(\delta\) whenever
 \[
 I(V;X)\ll \log N.
@@ -21,7 +23,7 @@ I(V;X)\ll \log N.
 
 ### Le Cam two-point principle
 
-\begin{proposition}
+\begin{proposition}\label{proposition-le-cam-two-point-principle}
 For two separated parameters, testing affinity, total variation, Hellinger distance, or KL divergence controls the minimum estimation error. A typical form is
 \[
 \inf_{\widehat\theta}\sup_{j=0,1}P_{\theta_j}\{d(\widehat\theta,\theta_j)\ge\delta\}\ge \frac12(1-\|P_{\theta_0}-P_{\theta_1}\|_{\mathrm{TV}}).
@@ -30,13 +32,13 @@ For two separated parameters, testing affinity, total variation, Hellinger dista
 
 ### Experiments and information loss
 
-\begin{definition}
+\begin{definition}\label{definition-experiments-and-information-loss}
 A Markov transition from one experiment to another is a randomized reduction of observations. Data processing says such a reduction cannot increase pairwise divergences or mutual information. Equality corresponds to statistical sufficiency; approximate equality leads toward deficiency distance.
 \end{definition}
 
 ### Connections to other notes
 
-\begin{remark}
+\begin{remark}\label{remark-connections-to-other-notes}
 This page is a map rather than a replacement: LAN, minimax risk, deficiency, posterior contraction, and empirical-process entropy are developed in their own notes. Information theory supplies reusable inequalities and operational interpretations that those notes call upon.
 \end{remark}
 
@@ -44,7 +46,7 @@ This page is a map rather than a replacement: LAN, minimax risk, deficiency, pos
 
 ### Experiments as channels from parameters to data
 
-\begin{definition}
+\begin{definition}\label{definition-experiments-as-channels-from-parameters-to-data}
 A statistical experiment
 \(\mathcal E=(\mathcal X,\{P_\theta:\theta\in\Theta\})\) is a channel
 \(\theta\mapsto X\). Under prior \(\pi\),
@@ -60,7 +62,7 @@ This is the expected information gained from the observation about the random pa
 
 ### Randomization of experiments loses information
 
-\begin{theorem}
+\begin{theorem}\label{theorem-randomization-of-experiments-loses-information}
 If experiment \(\mathcal F\) is obtained from
 \(\mathcal E\) by a parameter-free Markov kernel, then for every prior
 \[
@@ -76,7 +78,7 @@ The Markov chain
 
 ### Le Cam deficiency
 
-\begin{definition}
+\begin{definition}\label{definition-le-cam-deficiency}
 The deficiency of
 \(\mathcal E\) relative to \(\mathcal F\) is
 \[
@@ -93,7 +95,7 @@ where \(K\) ranges over Markov kernels from the sample space of
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-le-cam-deficiency}
 If losses are bounded by \(M\), then corresponding minimax and Bayes risks in two experiments differ by at most a constant multiple of
 \(M\Delta(\mathcal E,\mathcal F)\).
 \end{theorem}
@@ -104,7 +106,7 @@ Approximately simulate data from one experiment using a near-optimal randomizati
 
 ### Mutual information lower bounds for estimation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-mutual-information-lower-bounds-for-estimation}
 Let prior \(\pi\) on parameter space have rate-distortion function
 \[
 R_\pi(D)=
@@ -128,7 +130,7 @@ Fano is recovered by choosing a uniform finite prior and a zero-one or packing d
 
 ### Bayesian Cramér-Rao and van Trees
 
-\begin{theorem}
+\begin{theorem}\label{theorem-bayesian-cramer-rao-and-van-trees}
 In a regular scalar model with prior density \(\pi\) vanishing suitably at boundaries, every estimator satisfies
 \[
 \mathbb E(\widehat\theta-\theta)^2
@@ -155,7 +157,7 @@ Cauchy-Schwarz bounds one by the product of mean-squared error and the joint sco
 
 ### I-MMSE in a Gaussian experiment
 
-\begin{theorem}
+\begin{theorem}\label{theorem-i-mmse-in-a-gaussian-experiment}
 For
 \(Y_\gamma=\sqrt\gamma\,\Theta+Z\),
 \[
@@ -182,7 +184,7 @@ The limit experiment is a Gaussian shift. Le Cam convergence transfers local min
 
 ### Sufficiency and posterior compression
 
-\begin{proposition}
+\begin{proposition}\label{proposition-sufficiency-and-posterior-compression}
 For prior \(\pi\) and statistic \(T(X)\),
 \[
 I(\Theta;X)-I(\Theta;T)

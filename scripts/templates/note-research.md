@@ -9,23 +9,36 @@ note_template: unified-v1
 note_kind: research
 note_chapter: TODO_NUMBER
 ---
+{% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> TODO_RESEARCH_READING_CAPABILITY</p>
-<h3 id="research-map">Research map</h3>
-<p>TODO_SCOPE_AND_DATE_REFERENCES_WERE_ACTUALLY_CHECKED</p>
+**Learning goal.** TODO_STATE_A_TESTABLE_CAPABILITY
+{: .note-learning-goal}
+
+### Research map {#research-map}
+
+TODO_SCOPE_AND_VERIFICATION_DATE
+
 <div class="note-table-scroll"><table>
 <thead><tr><th>Direction</th><th>Connection to this note</th><th>Question to carry into the paper</th></tr></thead>
 <tbody><tr><td>TODO_DIRECTION</td><td>TODO_PREREQUISITES</td><td>TODO_QUESTION</td></tr></tbody>
 </table></div>
-<h3 id="research-directions">Research directions</h3>
-<h4 id="TODO_DIRECTION_ID">TODO_DESCRIPTIVE_DIRECTION</h4>
-<p>TODO_SPECIFIC_READING_LINKS_QUESTION_AND_KNOWN_VERSUS_OPEN_STATUS</p>
-<h3 id="self-study-projects">Self-study projects</h3>
+
+### Research directions {#research-directions}
+
+#### TODO_SPECIFIC_QUESTION
+
+TODO_QUESTION_PREREQUISITES_LITERATURE_AND_OPEN_STATUS
+
+### Self-study projects {#self-study-projects}
+
 <ol class="note-projects">
 <li><p><strong>TODO_PROJECT_NAME.</strong> TODO_BOUNDED_PROJECT</p>
 <details><summary>Suggested checks</summary><p>TODO_CHECKS_AND_LIMITATIONS</p></details></li>
 </ol>
-<section class="note-sources" aria-labelledby="sources-and-further-reading">
-<h3 id="sources-and-further-reading">Sources and further reading</h3>
-<ul><li>TODO_FOUNDATIONAL_REFERENCE_AND_READING_GUIDANCE</li></ul>
-</section>
+
+\begin{sources}
+- TODO_PRECISE_REFERENCE_AND_READING_GUIDANCE
+\end{sources}
+
+{% endcapture %}
+{% include note-markdown.html %}

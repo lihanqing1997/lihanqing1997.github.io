@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Problèmes numériques, algorithmes et erreur"
 breadcrumb_child_label_zh: "1. 数值问题、算法与误差"
 note_back_url: "/notes/numerical-analysis/"
 note_next_url: "/notes/numerical-analysis/floating-point-arithmetic/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -12,25 +14,25 @@ Numerical analysis begins by separating the mathematical problem, the algorithm 
 
 ### Numerical problem
 
-\begin{definition}
+\begin{definition}\label{definition-numerical-problem}
 A numerical problem is a map \(\Phi:X\to Y\) between normed spaces, together with a class of admissible data \(x\in X\). An algorithm replaces \(\Phi(x)\) by a computable object \(A(x)\), often after discretizing \(X\), \(Y\), or both.
 \end{definition}
 
 ### Forward error and residual
 
-\begin{definition}
+\begin{definition}\label{definition-forward-error-and-residual}
 The forward error is \(\|A(x)-\Phi(x)\|_Y\). If the target is characterized by an equation \(F(y,x)=0\), the residual is \(\|F(A(x),x)\|\). A small residual is meaningful only when the equation is well conditioned.
 \end{definition}
 
 ### Backward error
 
-\begin{definition}
+\begin{definition}\label{definition-backward-error}
 The backward error of an approximation \(\widehat y\) is the smallest perturbation of the data for which \(\widehat y\) is exact: \(\inf\{\|\Delta x\|: \Phi(x+\Delta x)=\widehat y\}\). Backward error is often the cleanest way to express algorithmic stability.
 \end{definition}
 
 ### Error decomposition
 
-\begin{proposition}
+\begin{proposition}\label{proposition-error-decomposition}
 In a finite computation the total error is usually decomposed as approximation error plus propagated rounding error. For a discretization parameter \(h\) and floating-point unit roundoff \(u\), one often obtains a bound of the form \(C_1h^p+C_2u h^{-q}\), which explains why simply making \(h\) smaller can eventually make the answer worse.
 \end{proposition}
 
@@ -50,7 +52,7 @@ produces \(\widehat y=A(x)\), which may differ from \(F(x)\) through
 discretization, iteration truncation, measurement error, and rounding. These
 sources should be separated before an error bound is interpreted.
 
-\begin{definition}
+\begin{definition}\label{definition-problems-data-and-algorithms}
 The absolute and relative
 forward errors are
 \[
@@ -72,7 +74,7 @@ prove because it follows the algebra performed by the algorithm.
 
 ### Well-posedness and conditioning
 
-\begin{definition}
+\begin{definition}\label{definition-well-posedness-and-conditioning}
 A problem is well posed at
 \(x\) if a solution exists, is locally unique, and depends continuously on the
 data. If \(F\) is Fréchet differentiable, its absolute local condition number is
@@ -86,7 +88,7 @@ and its normwise relative condition number is
 \]
 \end{definition}
 
-\begin{proposition}[Proposition (first-order error principle).]
+\begin{proposition}[first-order error principle]\label{proposition-first-order-error-principle}
 If \(\widehat y=F(x+\delta x)\), \(F\) is differentiable at \(x\), and
 \(\delta x\to0\), then
 \[

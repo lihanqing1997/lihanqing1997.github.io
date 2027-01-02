@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "23. 缺失数据与 EM 算法"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/monte-carlo-for-inference/"
 note_next_url: "/notes/statistical-inference/censored-truncated-data/"
+note_kind: chapter
+note_chapter: 23
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Missingness is a stochastic observation mechanism. The observed-data law combine
 
 ### Observed data and missingness patterns
 
-\begin{definition}
+\begin{definition}\label{definition-observed-data-and-missingness-patterns}
 Let \(Y=(Y_1,\ldots,Y_k)\) denote complete data and \(R=(R_1,\ldots,R_k)\in\{0,1\}^k\) the response pattern, where \(R_j=1\) means \(Y_j\) is observed. Write \(Y_{\mathrm{obs}}=Y_{\mathrm{obs}}(R)\) and \(Y_{\mathrm{mis}}=Y_{\mathrm{mis}}(R)\). A joint selection model factors as
 \[
 p_{\theta,\eta}(y,r)
@@ -32,7 +34,7 @@ p_{\theta,\eta}(y_{\mathrm{obs}},r)
 
 ### MCAR, MAR, and MNAR
 
-\begin{definition}
+\begin{definition}\label{definition-mcar-mar-and-mnar}
 For the realized pattern \(r\):
 \[
 \begin{aligned}
@@ -53,7 +55,7 @@ MCAR is strongest and often unrealistic. MAR permits response to depend on obser
 
 ### Likelihood ignorability
 
-\begin{theorem}[Ignorable-likelihood factorization.]
+\begin{theorem}[Ignorable-likelihood factorization]\label{theorem-ignorable-likelihood-factorization}
 Suppose the mechanism is MAR and the parameter space is a product \(\Theta\times H\), so \(\theta\) and \(\eta\) are distinct. Then
 \[
 p_{\theta,\eta}(y_{\mathrm{obs}},r)
@@ -72,7 +74,7 @@ Ignorability is likelihood-specific. Bayesian ignorability additionally requires
 
 ### EM construction
 
-\begin{definition}
+\begin{definition}\label{definition-em-construction}
 Let \(Y\) be latent complete data and \(X=Y_{\mathrm{obs}}\). With complete log-likelihood \(\ell_c(\theta;Y)\), the EM auxiliary function is
 \[
 Q(\theta\mid\theta^{(t)})
@@ -86,7 +88,7 @@ Q(\theta\mid\theta^{(t)}).
 \]
 \end{definition}
 
-\begin{theorem}[EM monotonicity.]
+\begin{theorem}[EM monotonicity]\label{theorem-em-monotonicity}
 Every exact EM update satisfies
 \[
 \ell_{\mathrm{obs}}(\theta^{(t+1)})
@@ -121,7 +123,7 @@ Subtract the same identity at \(\theta^{(t)}\):
 The KL term is nonnegative. Setting \(\theta=\theta^{(t+1)}\), the M-step makes the \(Q\)-difference nonnegative, proving monotonicity.
 \end{proof}
 
-\begin{corollary}[Generalized EM.]
+\begin{corollary}[Generalized EM]\label{corollary-generalized-em}
 It is enough to choose an update satisfying
 \[
 Q(\theta^{(t+1)}\mid\theta^{(t)})
@@ -132,7 +134,7 @@ Exact maximization is not required for monotonicity.
 
 ### Gaussian-mixture example
 
-\begin{example}
+\begin{example}\label{example-gaussian-mixture-example}
 For
 \[
 p_\theta(x)=\sum_{k=1}^K\pi_k
@@ -161,7 +163,7 @@ EM increases the likelihood but can converge to a local maximum or saddle point.
 
 ### Observed information
 
-\begin{theorem}[Louis identity.]
+\begin{theorem}[Louis identity]\label{theorem-louis-identity}
 Let \(S_c(\theta;Y)=\nabla_\theta\ell_c(\theta;Y)\) and \(J_c(\theta;Y)=-\nabla_\theta^2\ell_c(\theta;Y)\). Then
 \[
 J_{\mathrm{obs}}(\theta;X)

@@ -11,7 +11,8 @@ note_chapter: 29
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Connect the preceding results to research questions, assess a paper’s assumptions and scope, and choose a self-study project.</p>
+**Learning goal.** Connect the preceding results to research questions, assess a paper’s assumptions and scope, and choose a self-study project.
+{: .note-learning-goal}
 
 The earlier chapters establish a language for reading research: couplings, potentials, stability, and dynamics. This page offers a selective route into current work, rather than a claim to survey every frontier. The research links were checked on 28 October 2026. A recent paper is an entry point, not evidence that a whole research problem has been solved.
 

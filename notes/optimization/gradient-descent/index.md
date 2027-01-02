@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 梯度下降"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/saddle-points-minimax-formulations/"
 note_next_url: "/notes/optimization/accelerated-gradient-methods/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ quantity into objective or parameter error.
 
 ### The Euclidean steepest-descent direction
 
-\begin{proposition}[Steepest local decrease.]
+\begin{proposition}[Steepest local decrease]\label{proposition-steepest-local-decrease}
 If
 \(\nabla f(x)\ne0\), then
 \[
@@ -37,7 +39,7 @@ at the displayed unit vector. The quadratic model has gradient
 \(s=-\eta\nabla f(x)\).
 \end{proof}
 
-\begin{definition}
+\begin{definition}\label{definition-the-euclidean-steepest-descent-direction}
 Gradient descent with
 steps \(\eta_k>0\) is
 \[
@@ -47,7 +49,7 @@ x_{k+1}=x_k-\eta_k\nabla f(x_k).
 
 ### Descent and nonconvex stationarity
 
-\begin{theorem}[Descent estimate.]
+\begin{theorem}[Descent estimate]\label{theorem-descent-estimate}
 If \(f\) is
 \(L\)-smooth and \(0<\eta\le1/L\), then
 \[
@@ -84,7 +86,7 @@ under exceptional initialization, a saddle point.
 
 ### The \(1/k\) rate for smooth convex objectives
 
-\begin{lemma}[Three-point inequality.]
+\begin{lemma}[Three-point inequality]\label{lemma-three-point-inequality}
 If \(f\) is
 convex and \(L\)-smooth and
 \(x^+=x-L^{-1}\nabla f(x)\), then for every \(z\),
@@ -110,7 +112,7 @@ Subtract and use
 yields the claim.
 \end{proof}
 
-\begin{theorem}[Convex convergence rate.]
+\begin{theorem}[Convex convergence rate]\label{theorem-convex-convergence-rate}
 If
 \(x^\star\) minimizes a convex \(L\)-smooth function and gradient descent
 uses \(\eta=1/L\), then for \(k\ge1\),
@@ -134,7 +136,7 @@ distances telescope, leaving the displayed bound.
 
 ### Linear convergence under strong convexity
 
-\begin{theorem}[Strongly convex rate.]
+\begin{theorem}[Strongly convex rate]\label{theorem-strongly-convex-rate}
 If \(f\) is
 \(\mu\)-strongly convex and \(L\)-smooth, then the step \(1/L\) satisfies
 \[
@@ -147,7 +149,7 @@ f(x_k)-f^\star
 \begin{proof}
 Strong convexity with
 \(y=x^\star\), followed by minimizing the resulting quadratic in
-\(\|x-x^\star\|\), gives the Polyak-?ojasiewicz inequality
+\(\|x-x^\star\|\), gives the Polyak-Łojasiewicz inequality
 \[
 \|\nabla f(x)\|^2\ge2\mu(f(x)-f^\star).
 \]
@@ -160,7 +162,7 @@ f(x_{k+1})-f^\star
 Iterate the recursion.
 \end{proof}
 
-\begin{example}[Spectral behavior on a quadratic.]
+\begin{example}[Spectral behavior on a quadratic]\label{example-spectral-behavior-on-a-quadratic}
 For \(f(x)=\frac12x^\top Qx\), \(Q\succ0\), the error obeys
 \(e_{k+1}=(I-\eta Q)e_k\). In an eigenbasis,
 \(e_{k,i}=(1-\eta\lambda_i)^ke_{0,i}\). Thus convergence occurs exactly

@@ -6,42 +6,44 @@ breadcrumb_child_label_zh: "6. 柯西估计与解析性"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/cauchy-integral-formula/"
 note_next_url: "/notes/complex-analysis/morera-theorem-and-locally-uniform-limits/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
 ### Cauchy estimates
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cauchy-estimates}
 If \(|f|\le M\) on \(|\zeta-a|=R\), then \(|f^{(n)}(a)|\le n!M/R^n\). This follows directly from the derivative form of Cauchy's integral formula and the length estimate.
 \end{theorem}
 
 ### Taylor series radius
 
-\begin{corollary}
+\begin{corollary}\label{corollary-taylor-series-radius}
 If \(f\) is holomorphic on \(D(a,R)\), then its Taylor series at \(a\) converges to \(f\) on every smaller disc. Coefficients are controlled by Cauchy's estimates, and the integral formula identifies the sum.
 \end{corollary}
 
 ### Liouville from estimates
 
-\begin{example}
+\begin{example}\label{example-liouville-from-estimates}
 If \(f\) is entire and bounded by \(M\), then \(|f'(a)|\le M/R\) for every \(R>0\), hence \(f'(a)=0\). Since \(a\) is arbitrary, \(f\) is constant.
 \end{example}
 
 ### Derivative bounds
 
-\begin{proposition}
+\begin{proposition}\label{proposition-derivative-bounds}
 Bounds on a holomorphic function automatically give bounds on all derivatives in smaller discs. This is a major contrast with real differentiable functions, where a function can be small while its derivative is large.
 \end{proposition}
 
 ### Removable singularity criterion
 
-\begin{corollary}
+\begin{corollary}\label{corollary-removable-singularity-criterion}
 If \(f\) is holomorphic on a punctured disc and bounded near the puncture, then the singularity is removable. Cauchy's estimates force the negative Laurent coefficients to vanish.
 \end{corollary}
 
 ### Analytic rigidity
 
-\begin{remark}
+\begin{remark}\label{remark-analytic-rigidity}
 Cauchy estimates are the quantitative form of rigidity: holomorphic functions cannot oscillate arbitrarily fast without becoming large nearby.
 \end{remark}
 
@@ -49,7 +51,7 @@ Cauchy estimates are the quantitative form of rigidity: holomorphic functions ca
 
 ### Derivative estimates
 
-\begin{theorem}[Theorem (Cauchy estimates).]
+\begin{theorem}[Cauchy estimates]\label{theorem-cauchy-estimates-2}
 If \(f\) is
 holomorphic on a neighborhood of
 \(\overline{D(z_0,R)}\) and
@@ -70,7 +72,7 @@ Cauchy's formula and the ML estimate:
 
 ### Liouville and polynomial growth
 
-\begin{theorem}
+\begin{theorem}\label{theorem-liouville-and-polynomial-growth}
 If an entire function satisfies
 \[
 |f(z)|\le C(1+|z|^m)
@@ -93,7 +95,7 @@ Liouville's theorem.
 
 ### Quantitative Taylor remainders
 
-\begin{proposition}
+\begin{proposition}\label{proposition-quantitative-taylor-remainders}
 If
 \(|f|\le M_R\) on \(|\zeta-z_0|=R\), then for \(|z-z_0|=r<R\),
 \[
@@ -112,7 +114,7 @@ gives \(|a_n|\le M_R/R^n\). Sum the geometric tail
 
 ### Removable singularities from growth
 
-\begin{theorem}
+\begin{theorem}\label{theorem-removable-singularities-from-growth}
 If \(f\) is holomorphic on
 \(0<|z-a|<R\) and bounded near \(a\), then \(f\) extends holomorphically to
 \(a\).

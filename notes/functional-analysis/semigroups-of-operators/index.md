@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "25. Semi-groupes d’opérateurs"
 breadcrumb_child_label_zh: "25. 算子半群"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/sobolev-spaces/"
+note_kind: chapter
+note_chapter: 25
 ---
 {% capture lesson %}
 
@@ -14,11 +16,11 @@ Semigroups encode time evolution by operators. Their generators are often unboun
 
 A semigroup represents deterministic time evolution. Strong continuity says that each initial state moves continuously at time zero.
 
-\begin{definition}
+\begin{definition}\label{definition-strongly-continuous-semigroups}
 A family \((T(t))_{t\ge0}\subset\mathcal L(X)\) on a Banach space is a \(C_0\)-semigroup if \(T(0)=I\), \(T(t+s)=T(t)T(s)\), and \(\lim_{t\downarrow0}\|T(t)x-x\|=0\) for every \(x\in X\).
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition-strongly-continuous-semigroups-2}
 The generator \(A\) is \(Ax=\lim_{t\downarrow0}(T(t)x-x)/t\) on the domain \(D(A)\) of vectors for which this norm limit exists.
 \end{definition}
 
@@ -26,7 +28,7 @@ The generator \(A\) is \(Ax=\lim_{t\downarrow0}(T(t)x-x)/t\) on the domain \(D(A
 
 Bounded operators generate semigroups by the ordinary exponential series. This is the model case before unbounded generators enter.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exponential-semigroups}
 If \(A\in\mathcal L(X)\), then \(T(t)=e^{tA}=\sum_{n=0}^\infty t^nA^n/n!\) is a \(C_0\)-semigroup with generator \(A\).
 \end{theorem}
 
@@ -38,7 +40,7 @@ The series converges absolutely in \(\mathcal L(X)\) because \(\sum t^n\|A\|^n/n
 
 The generator is the infinitesimal derivative of the semigroup. It is usually unbounded, but closedness and dense domain keep it analytically meaningful.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-generators-are-closed-and-densely-defined}
 The generator \(A\) of a \(C_0\)-semigroup is closed and densely defined.
 \end{theorem}
 
@@ -52,7 +54,7 @@ Density follows from Yosida averages \(x_t=t^{-1}\int_0^tT(s)x\,\mathrm{d}s\). S
 
 The resolvent can be recovered from the semigroup by a Laplace transform. This connects long-time evolution with inverse-operator estimates.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-resolvent-as-laplace-transform}
 If \(\|T(t)\|\le Me^{\omega t}\), then for \(\lambda>\omega\), \((\lambda I-A)^{-1}x=\int_0^\infty e^{-\lambda t}T(t)x\,\mathrm{d}t\), and \(\|(\lambda I-A)^{-1}\|\le M/(\lambda-\omega)\).
 \end{theorem}
 
@@ -64,7 +66,7 @@ The Bochner integral converges because \(\int_0^\infty e^{-\lambda t}\|T(t)x\|\,
 
 Hille-Yosida characterizes which unbounded operators generate contraction semigroups. It is the semigroup analogue of an existence theorem for differential equations.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-hille-yosida-contraction-theorem}
 A densely defined closed operator \(A\) generates a contraction semigroup on \(X\) iff \((0,\infty)\subset\rho(A)\) and \(\|\lambda(\lambda I-A)^{-1}\|\le1\) for every \(\lambda>0\).
 \end{theorem}
 
@@ -78,7 +80,7 @@ For sufficiency, define the Yosida approximants \(A_\lambda=\lambda A(\lambda I-
 
 Variation of constants is the operator form of solving an inhomogeneous evolution equation by integrating the propagated forcing term.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-variation-of-constants}
 If \(A\) generates \(T(t)\) and \(u'(t)=Au(t)+f(t)\), \(u(0)=x\), then the mild solution is \(u(t)=T(t)x+\int_0^tT(t-s)f(s)\,\mathrm{d}s\).
 \end{proposition}
 
@@ -90,7 +92,7 @@ For smooth \(f\) and \(x\in D(A)\), differentiate the right side using the gener
 
 The heat equation is the basic example: the semigroup smooths and contracts, while its generator is a second-order differential operator.
 
-\begin{example}
+\begin{example}\label{example-heat-equation}
 On \(L^2(\mathbb R^d)\), the Laplacian with domain \(H^2(\mathbb R^d)\) generates the heat semigroup \(T(t)f=G_t*f\), where \(G_t\) is the Gaussian heat kernel. The Fourier transform gives \(\widehat{T(t)f}(\xi)=e^{-t|\xi|^2}\hat f(\xi)\), a contraction semigroup whose generator is multiplication by \(-|\xi|^2\), i.e. \(\Delta\).
 \end{example}
 

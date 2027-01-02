@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "29. Thèmes modernes d’inférence"
 breadcrumb_child_label_zh: "29. 现代推断主题"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/nonparametric-inference-interface/"
+note_kind: chapter
+note_chapter: 29
 ---
 {% capture lesson %}
 
@@ -12,7 +14,7 @@ Modern inference often follows adaptive modeling, high-dimensional regularizatio
 
 ### Familywise error and false discovery rate
 
-\begin{definition}
+\begin{definition}\label{definition-familywise-error-and-false-discovery-rate}
 For \(m\) hypotheses, let \(V\) be the number of rejected true nulls and \(R\) the total number rejected. The familywise error rate and false discovery rate are
 \[
 \operatorname{FWER}=P(V\ge1),
@@ -22,7 +24,7 @@ For \(m\) hypotheses, let \(V\) be the number of rejected true nulls and \(R\) t
 \]
 \end{definition}
 
-\begin{proposition}[Bonferroni control.]
+\begin{proposition}[Bonferroni control]\label{proposition-bonferroni-control}
 If every true-null p-value is valid, rejecting \(H_j\) when \(p_j\le\alpha/m\) gives
 \[
 \operatorname{FWER}\le\alpha
@@ -42,7 +44,7 @@ P(p_j\le\alpha/m)
 
 ### Benjamini-Hochberg procedure
 
-\begin{theorem}[FDR control under independence.]
+\begin{theorem}[FDR control under independence]\label{theorem-fdr-control-under-independence}
 Order the p-values
 \[
 p_{(1)}\le\cdots\le p_{(m)}
@@ -84,7 +86,7 @@ Positive dependence permits related proofs; arbitrary dependence requires more c
 
 If one subsample selects a model and an independent subsample performs classical inference conditional on the selected model, the second-stage pivot retains its nominal law for the random selected target. This avoids selection bias at the cost of information. Repeated splitting can stabilize results but creates another aggregation problem.
 
-\begin{proposition}[Conditional validity by independent splitting.]
+\begin{proposition}[Conditional validity by independent splitting]\label{proposition-conditional-validity-by-independent-splitting}
 Let \(\widehat M\) be measurable with respect to training data \(\mathcal D_1\), and let \(C_{\widehat M}(\mathcal D_2)\) have conditional coverage
 \[
 P\{\theta_{\widehat M}\in
@@ -118,7 +120,7 @@ Substitution of \(Y=X\beta_0+\varepsilon\) gives the exact decomposition
 \hat\Sigma=\frac{X^\top X}{n}.
 \]
 
-\begin{proposition}[Remainder bound.]
+\begin{proposition}[Remainder bound]\label{proposition-remainder-bound}
 \[
 \|(I-\hat\Theta\hat\Sigma)
 (\hat\beta-\beta_0)\|_\infty
@@ -159,7 +161,7 @@ provided nuisance-product remainders are \(o_p(n^{-1/2})\). Flexible prediction 
 
 ### Conformal prediction
 
-\begin{theorem}[Split-conformal coverage.]
+\begin{theorem}[Split-conformal coverage]\label{theorem-split-conformal-coverage}
 Fit a prediction rule on training data. On an independent calibration sample of size \(n\), compute exchangeable nonconformity scores \(R_1,\ldots,R_n\). Let
 \[
 \hat q=R_{(k)},\qquad

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 切空间与微分"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/smooth-manifolds-and-charts/"
 note_next_url: "/notes/differential-geometry/vector-fields-and-flows/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ calculations agree.
 
 ### Derivations and coordinate vectors
 
-\begin{definition}
+\begin{definition}\label{definition-derivations-and-coordinate-vectors}
 A tangent vector at
 \(p\in M\) is a derivation \(v:C^\infty_p(M)\to\mathbb R\): it is linear and
 satisfies
@@ -26,7 +28,7 @@ v(fg)=f(p)v(g)+g(p)v(f).
 The vector space of derivations is \(T_pM\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-derivations-and-coordinate-vectors}
 In a chart
 \((x^1,\ldots,x^n)\), every \(v\in T_pM\) has a unique representation
 \[
@@ -56,7 +58,7 @@ curve \(t\mapsto\varphi^{-1}(\varphi(p)+tv)\).
 
 ### The tangent bundle
 
-\begin{definition}
+\begin{definition}\label{definition-the-tangent-bundle}
 The tangent bundle
 \[
 TM=\coprod_{p\in M}T_pM
@@ -74,7 +76,7 @@ This linear transformation law is the prototype for vector bundles.
 
 ### Differentials and the chain rule
 
-\begin{definition}
+\begin{definition}\label{definition-differentials-and-the-chain-rule}
 For a smooth map
 \(F:M\to N\), its differential at \(p\) is
 \[
@@ -83,7 +85,7 @@ For a smooth map
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-differentials-and-the-chain-rule}
 If \(F:M\to N\) and
 \(G:N\to P\) are smooth, then
 \[

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 柯尔莫哥洛夫复杂度与算法信息"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/universal-source-coding-minimax-redundancy/"
 note_next_url: "/notes/information-theory/channels-stochastic-kernels-capacity/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Entropy describes average description length under a distribution. Kolmogorov co
 
 ### Prefix complexity
 
-\begin{definition}
+\begin{definition}\label{definition-prefix-complexity}
 Fix a universal prefix Turing machine \(U\). The prefix Kolmogorov complexity of a binary string \(x\) is
 \[
 K(x)=\min\{|p|:U(p)=x\}.
@@ -23,7 +25,7 @@ Changing the universal machine changes \(K\) by at most an additive constant.
 
 ### Incompressibility counting
 
-\begin{proposition}
+\begin{proposition}\label{proposition-incompressibility-counting}
 Among binary strings of length \(n\), at most \(2^{n-k}-1\) strings satisfy \(K(x)<n-k\). Hence most strings are incompressible up to any fixed deficit.
 \end{proposition}
 
@@ -35,7 +37,7 @@ There are fewer than \(2^{n-k}\) binary programs of length less than \(n-k\). Ea
 
 ### Relation to entropy
 
-\begin{remark}
+\begin{remark}\label{remark-relation-to-entropy}
 For computable sources, expected prefix complexity is bounded above by entropy plus a source-dependent constant. Entropy is therefore the distributional version of shortest description, while \(K(x)\) is an individual-sequence version.
 \end{remark}
 
@@ -43,7 +45,7 @@ For computable sources, expected prefix complexity is bounded above by entropy p
 
 ### Prefix Kolmogorov complexity
 
-\begin{definition}
+\begin{definition}\label{definition-prefix-kolmogorov-complexity}
 Fix a universal prefix Turing machine \(U\). The prefix complexity of a finite binary string \(x\) is
 \[
 K_U(x)=\min\{|p|:U(p)=x\}.
@@ -53,7 +55,7 @@ Prefix-free programs satisfy Kraft, so \(2^{-K_U(x)}\) behaves like a subprobabi
 
 ### Invariance theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-invariance-theorem}
 For every prefix machine \(M\), there is a constant \(c_M\) such that
 \[
 K_U(x)\le K_M(x)+c_M
@@ -67,7 +69,7 @@ Universality lets \(U\) simulate \(M\) from a fixed self-delimiting description 
 
 ### Incompressible strings
 
-\begin{theorem}
+\begin{theorem}\label{theorem-incompressible-strings}
 Among binary strings of length \(n\), at least
 \(2^n-2^{n-c}\) satisfy
 \[
@@ -82,7 +84,7 @@ There are fewer than
 
 ### Uncomputability
 
-\begin{theorem}
+\begin{theorem}\label{theorem-uncomputability}
 \(K(x)\) is not computable.
 \end{theorem}
 
@@ -93,7 +95,7 @@ If \(K\) were computable, a program given \(n\) could search lexicographically f
 
 ### Conditional complexity and algorithmic mutual information
 
-\begin{definition}
+\begin{definition}\label{definition-conditional-complexity-and-algorithmic-mutual-information}
 \(K(x\mid y)\) is the shortest program outputting \(x\) with \(y\) as auxiliary input. Algorithmic mutual information is
 \[
 I_K(x:y)=K(x)+K(y)-K(x,y),
@@ -101,7 +103,7 @@ I_K(x:y)=K(x)+K(y)-K(x,y),
 up to logarithmic or constant convention terms.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conditional-complexity-and-algorithmic-mutual-information}
 The symmetry-of-information identity is
 \[
 K(x,y)=K(x)+K(y\mid x,K(x))+O(1),
@@ -115,14 +117,14 @@ Enumerate pairs having bounded joint complexity and group them by the number sha
 
 ### Universal semimeasure and coding theorem
 
-\begin{definition}
+\begin{definition}\label{definition-universal-semimeasure-and-coding-theorem}
 The universal a priori semimeasure is
 \[
 m(x)=\sum_{p:U(p)=x}2^{-|p|}.
 \]
 \end{definition}
 
-\begin{theorem}[Coding theorem.]
+\begin{theorem}[Coding theorem]\label{theorem-coding-theorem}
 \[
 K(x)=-\log_2m(x)+O(1).
 \]
@@ -136,7 +138,7 @@ The shortest program contributes
 
 ### Expected complexity of random samples
 
-\begin{theorem}
+\begin{theorem}\label{theorem-expected-complexity-of-random-samples}
 If \(P\) is computable and
 \(X^n\sim P^n\), then
 \[
@@ -152,7 +154,7 @@ A program can encode \(n\) self-delimitingly and then use an effective Shannon c
 
 ### Martin-Löf randomness
 
-\begin{theorem}
+\begin{theorem}\label{theorem-martin-lof-randomness}
 An infinite binary sequence \(\omega\) is Martin-Löf random for the fair-coin law if and only if there is \(c\) such that
 \[
 K(\omega_1^n)\ge n-c

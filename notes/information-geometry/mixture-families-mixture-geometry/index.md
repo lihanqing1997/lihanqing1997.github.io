@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "28. 混合族与混合几何"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/exponential-families-dually-flat-manifolds/"
 note_next_url: "/notes/information-geometry/natural-gradient/"
+note_kind: chapter
+note_chapter: 28
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Mixture geometry uses probability distributions themselves as affine objects. A 
 
 A mixture family is linear in densities or probability masses.
 
-\begin{definition}
+\begin{definition}\label{definition-mixture-families}
 A finite-dimensional mixture family has densities
 \[
 p_\eta(x)=p_0(x)+\eta^aF_a(x)
@@ -23,7 +25,7 @@ p_\eta(x)=p_0(x)+\eta^aF_a(x)
 on the domain where this expression is positive and normalized. Equivalently, it may be the convex hull of fixed component distributions.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-mixture-families}
 Mixture coordinates are expectation-like coordinates because linear constraints on probabilities are affine in them.
 \end{remark}
 
@@ -31,7 +33,7 @@ Mixture coordinates are expectation-like coordinates because linear constraints 
 
 Straightness in mixture geometry means ordinary convex interpolation of distributions.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-mixture-geodesics}
 The curve \(p_t=(1-t)p_0+tp_1\) is a mixture geodesic wherever it remains in the positive model.
 \end{proposition}
 
@@ -43,7 +45,7 @@ In mixture-affine coordinates, \(p_t\) is a straight line: its second derivative
 
 Mixture-flat and exponential-flat submanifolds meet through KL Pythagorean identities.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-duality-with-exponential-families}
 In a dually flat model, if a mixture-flat submanifold and an exponential-flat submanifold meet orthogonally, then KL divergence decomposes by the generalized Pythagorean theorem.
 \end{theorem}
 
@@ -55,7 +57,7 @@ Mixture-flat and exponential-flat mean that the relevant connecting curves are g
 
 Mixture models in the ordinary statistical sense can be singular even though mixture geometry is affine.
 
-\begin{remark}
+\begin{remark}\label{remark-statistics-of-mixtures}
 Finite mixtures with unknown components often have label switching and nonidentifiability. The mixture connection is simple for convex combinations of fixed distributions, but mixture-model parameter spaces can be singular.
 \end{remark}
 
@@ -63,7 +65,7 @@ Finite mixtures with unknown components often have label switching and nonidenti
 
 ### Affine mixtures
 
-\begin{definition}
+\begin{definition}\label{definition-affine-mixtures}
 Given densities
 \(p_0,\ldots,p_k\), the mixture family is
 \[
@@ -105,7 +107,7 @@ locations or scales also vary, it is no longer a mixture-affine subspace.
 Moreover, zero weights, coincident components, and label permutations create
 singularities.
 
-\begin{example}[Example (vanishing component).]
+\begin{example}[vanishing component]\label{example-vanishing-component}
 In a
 two-normal mixture, at \(\alpha=0\) the parameter \(\mu_1\) has no effect on
 the law:

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. 贝叶斯 Cox 模型与 BvM 问题"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/high-dimensional-cox-regression/"
 note_next_url: "/notes/survival-analysis/dependent-censoring-causal-survival/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A Bayesian Cox analysis must place a prior on both regression coefficients and t
 
 ### Full semiparametric posterior
 
-\begin{definition}
+\begin{definition}\label{definition-full-semiparametric-posterior}
 Let
 \[
 \Pi=\Pi_\beta\otimes\Pi_{\Lambda}
@@ -36,7 +38,7 @@ If censoring parameters are variation-independent and the prior factors, censori
 
 ### Piecewise exponential conjugacy
 
-\begin{example}
+\begin{example}\label{example-piecewise-exponential-conjugacy}
 Partition time into intervals
 \(I_k=(a_{k-1},a_k]\), let
 \(\lambda_0(t)=\alpha_k\) on \(I_k\), and assign independent priors
@@ -70,7 +72,7 @@ This representation supports Gibbs or Metropolis-within-Gibbs computation and ma
 
 ### Process priors for cumulative hazards
 
-\begin{definition}
+\begin{definition}\label{definition-process-priors-for-cumulative-hazards}
 A gamma-process prior has independent increments satisfying
 \[
 \Lambda(B)\sim\operatorname{Gamma}\{\alpha(B),c\}
@@ -78,7 +80,7 @@ A gamma-process prior has independent increments satisfying
 for measurable time sets \(B\), where \(\alpha\) is a finite base measure on bounded intervals. More generally, a neutral-to-the-right prior makes multiplicative survival decrements over disjoint intervals independent.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-process-priors-for-cumulative-hazards}
 A gamma process is almost surely nondecreasing and purely atomic, while its expectation is
 \[
 E\{\Lambda(B)\}=\frac{\alpha(B)}{c}.
@@ -92,7 +94,7 @@ Independent gamma increments are nonnegative, so cumulative sums are nondecreasi
 
 ### Posterior consistency and contraction
 
-\begin{theorem}[Theorem (testing-and-prior-mass template).]
+\begin{theorem}[testing-and-prior-mass template]\label{theorem-testing-and-prior-mass-template}
 Let \(d\) be a metric on conditional event-time laws. Suppose for a sequence \(\varepsilon_n\downarrow0\):
 
 1. the prior assigns at least \(e^{-Cn\varepsilon_n^2}\) mass to a Kullback-Leibler neighborhood of \((\beta_0,\Lambda_0)\);
@@ -113,7 +115,7 @@ The entropy bound constructs exponentially powerful tests for annuli outside the
 
 ### Fixed-dimensional Bernstein-von Mises limit
 
-\begin{theorem}[Theorem (semiparametric BvM for \(\beta\), schematic).]
+\begin{theorem}[semiparametric BvM for \(\beta\), schematic]\label{theorem-semiparametric-bvm-for-beta-schematic}
 Suppose \(p\) is fixed, the true Cox model satisfies the regularity conditions of pages 6 and 10, the prior density for \(\beta\) is continuous and positive at \(\beta_0\), and the baseline prior contracts sufficiently fast while remaining stable under least-favorable local perturbations. Then
 \[
 \sup_B\left|
@@ -139,7 +141,7 @@ Expand the likelihood along the least-favorable direction that changes \(\beta\)
 Posterior contraction localizes \((\beta,\Lambda)\) to a set where the expansion is uniform. Prior stability permits the nuisance change of variables without a first-order prior distortion. Integrating the Gaussian kernel and controlling tails gives total-variation convergence centered at the efficient estimator.
 \end{proof}
 
-\begin{remark}[Why contraction alone is insufficient.]
+\begin{remark}[Why contraction alone is insufficient]\label{remark-why-contraction-alone-is-insufficient}
 A nuisance posterior can be consistent and still induce first-order bias in \(\beta\). BvM requires the nuisance contraction rate and likelihood remainder to satisfy a no-bias condition, often resembling
 \[
 \sqrt n\,\varepsilon_n^2\to0,
@@ -149,7 +151,7 @@ plus stability in a least-favorable direction. Credible-set validity is therefor
 
 ### Survival-function BvM
 
-\begin{proposition}
+\begin{proposition}\label{proposition-survival-function-bvm}
 If a joint BvM theorem holds for the efficient coordinates of
 \((\beta,\Lambda_0)\), then for fixed \(z\) and \(t\),
 \[
@@ -178,7 +180,7 @@ is differentiable, with derivative represented by the influence expression in br
 
 ### Sparse high-dimensional Bayes
 
-\begin{definition}
+\begin{definition}\label{definition-sparse-high-dimensional-bayes}
 A spike-and-slab prior may be written
 \[
 \pi(s)\,\frac{1}{\binom ps}
@@ -190,7 +192,7 @@ with a dimension prior satisfying approximately
 \(\pi(s)\lesssim e^{-c s\log p}\). Continuous shrinkage alternatives include global-local priors, but exact support statements then require thresholding or decision rules.
 \end{definition}
 
-\begin{theorem}[Theorem (sparse contraction template).]
+\begin{theorem}[sparse contraction template]\label{theorem-sparse-contraction-template}
 If \(\beta_0\) has support size \(s_0\), the risk-set information satisfies a sparse compatibility condition, the prior gives sufficient mass near \(\beta_0\), and
 \[
 s_0\log p=o(n),
@@ -203,7 +205,7 @@ then a well-calibrated sparse prior can contract at
 up to model-specific constants, jointly with baseline-hazard contraction.
 \end{theorem}
 
-\begin{remark}[BvM boundary.]
+\begin{remark}[BvM boundary]\label{remark-bvm-boundary}
 Full \(p\)-dimensional Gaussian BvM is impossible when \(p\gg n\). One may seek a BvM theorem for a fixed low-dimensional functional
 \(a^\top\beta\), requiring posterior sparsity, an approximately sparse inverse-information direction, and a bias condition often stronger than contraction, such as
 \[

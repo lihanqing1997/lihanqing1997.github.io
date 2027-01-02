@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 强大数定律"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/borel-cantelli-lemma/"
 note_next_url: "/notes/probability-theory/triangular-arrays-truncation/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The strong law of large numbers is a pathwise theorem: outside one null set, eve
 
 ### Kolmogorov's maximal inequality
 
-\begin{theorem}[Theorem (Kolmogorov maximal inequality).]
+\begin{theorem}[Kolmogorov maximal inequality]\label{theorem-kolmogorov-maximal-inequality}
 Let \(X_1,\ldots,X_n\) be independent, centered, square-integrable random variables, and write \(S_k=\sum_{j\le k}X_j\). Then for every \(\lambda>0\),
 \[
 P\!\left(\max_{1\le k\le n}|S_k|\ge\lambda\right)
@@ -44,7 +46,7 @@ which is the desired bound.
 
 ### Convergence of independent series
 
-\begin{proposition}[Proposition (Kolmogorov convergence criterion).]
+\begin{proposition}[Kolmogorov convergence criterion]\label{proposition-kolmogorov-convergence-criterion}
 If \(X_n\) are independent and centered with
 \[
 \sum_{n=1}^{\infty}\operatorname{Var}(X_n)<\infty,
@@ -75,7 +77,7 @@ P(|S_{n_j}-S|>2^{-j})\le
 so another application of Borel-Cantelli gives \(S_{n_j}\to S\) almost surely. Combining the subsequence convergence with the vanishing block oscillations proves \(S_n\to S\) almost surely.
 \end{proof}
 
-\begin{lemma}[Lemma (Kronecker).]
+\begin{lemma}[Kronecker]\label{lemma-kronecker}
 If \(b_n>0\), \(b_n\uparrow\infty\), and the numerical series \(\sum_nx_n/b_n\) converges, then
 \[
 \frac1{b_n}\sum_{k=1}^nx_k\longrightarrow0.
@@ -91,7 +93,7 @@ Put \(s_n=\sum_{k=1}^nx_k/b_k\), so \(s_n\to s\). Summation by parts yields
 Divide by \(b_n\), insert \(s_k=s+(s_k-s)\), and note that the terms involving \(s\) cancel. Given \(\varepsilon>0\), choose \(N\) such that \(|s_k-s|<\varepsilon\) for \(k\ge N\). The finitely many terms \(k<N\), divided by \(b_n\), tend to zero, while the remaining weighted sum is bounded by \(\varepsilon(b_n-b_N)/b_n\le\varepsilon\).
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-convergence-of-independent-series}
 If \(X_n\) are independent, centered, square-integrable, and
 \[
 \sum_{n=1}^{\infty}\frac{\operatorname{Var}(X_n)}{n^2}<\infty,
@@ -108,7 +110,7 @@ Apply the convergence criterion to \(X_n/n\), then apply Kronecker's lemma with 
 
 ### The i.i.d. strong law
 
-\begin{theorem}[Theorem (Kolmogorov strong law).]
+\begin{theorem}[Kolmogorov strong law]\label{theorem-kolmogorov-strong-law}
 If \(X_1,X_2,\ldots\) are i.i.d. and \(\mathbb E|X_1|<\infty\), then
 \[
 \frac1n\sum_{k=1}^nX_k\longrightarrow\mathbb EX_1
@@ -143,7 +145,7 @@ because \(\sum_{n\ge m}n^{-2}\le C/m\). The corollary therefore gives
 \frac1n\sum_{k=1}^n(Y_k-\mathbb EY_k)\to0
 \quad\text{almost surely}.
 \]
-Finally, dominated convergence gives \(\mathbb EY_n\to\mathbb EX_1\), and Ces?ro averaging gives
+Finally, dominated convergence gives \(\mathbb EY_n\to\mathbb EX_1\), and Cesàro averaging gives
 \[
 \frac1n\sum_{k=1}^n\mathbb EY_k\to\mathbb EX_1.
 \]
@@ -152,7 +154,7 @@ Combining the centered term, the deterministic bias, and the finitely many disca
 
 ### Sharpness of integrability
 
-\begin{proposition}[Proposition (converse).]
+\begin{proposition}[converse]\label{proposition-converse}
 If \(X_n\) are i.i.d. and \(S_n/n\) converges almost surely to a finite random variable, then \(\mathbb E|X_1|<\infty\). In that case the limit is the constant \(\mathbb EX_1\).
 \end{proposition}
 
@@ -170,7 +172,7 @@ Hence, for every \(\varepsilon>0\), the independent events
 The tail-sum criterion then yields \(\mathbb E|X_1|<\infty\). The strong law already proved identifies the limit as \(\mathbb EX_1\).
 \end{proof}
 
-\begin{example}[Example (Cauchy observations).]
+\begin{example}[Cauchy observations]\label{example-cauchy-observations}
 If \(X_i\) are standard Cauchy, stability gives \(S_n/n\stackrel d=X_1\) for every \(n\). Therefore the averages cannot converge in probability, and hence cannot converge almost surely, to a constant. This is not a minor technical failure: the first moment required by the strong law does not exist.
 \end{example}
 

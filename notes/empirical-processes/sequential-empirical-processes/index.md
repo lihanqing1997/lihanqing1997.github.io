@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "20. 序贯经验过程"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/bootstrap-empirical-processes/"
 note_next_url: "/notes/empirical-processes/two-sample-and-permutation-processes/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A sequential empirical process records every partial sample, not only the termin
 
 ### The Kiefer–Müller process
 
-\begin{definition}
+\begin{definition}\label{definition-the-kiefermuller-process}
 For \(0\leq t\leq1\) and \(f\in\mathcal F\), define
 \[
 \alpha_n(t,f)
@@ -31,7 +33,7 @@ A \(P\)-Kiefer–Müller process \(\mathbb K_P\) is centered Gaussian with covar
 For fixed \(f\), \(t\mapsto\mathbb K_P(t,f)\) is Brownian motion with variance parameter
 \(\operatorname{Var}_P f\). At \(t=1\), \(f\mapsto\mathbb K_P(1,f)\) is the \(P\)-Brownian bridge. The term “bridge” here refers to centering functions by \(P\), not tying the time coordinate to zero at \(t=1\).
 
-\begin{theorem}[Theorem (sequential Donsker theorem).]
+\begin{theorem}[sequential Donsker theorem]\label{theorem-sequential-donsker-theorem}
 If \(\mathcal F\) is a measurable \(P\)-Donsker class with square-integrable envelope, then
 \[
 \alpha_n\rightsquigarrow\mathbb K_P
@@ -49,7 +51,7 @@ under the product of Lebesgue measure on \([0,1]\) and \(P\). Half-line indicato
 
 ### Tying down the time coordinate
 
-\begin{definition}
+\begin{definition}\label{definition-tying-down-the-time-coordinate}
 The CUSUM or tied-down process is
 \[
 \mathbb U_n(t,f)
@@ -58,7 +60,7 @@ The CUSUM or tied-down process is
 \]
 \end{definition}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-tying-down-the-time-coordinate}
 Under the sequential Donsker theorem,
 \[
 \mathbb U_n\rightsquigarrow
@@ -78,7 +80,7 @@ The map
 \(\sup_t|\lfloor nt\rfloor/n-t|\leq1/n\). Apply the continuous-mapping theorem and calculate covariance bilinearly. \(\square\)
 \end{proof}
 
-\begin{example}[Example (mean change).]
+\begin{example}[mean change]\label{example-mean-change}
 For \(f(x)=x\), \(EX^2<\infty\), and variance \(\sigma^2\),
 \[
 \frac1{\sigma}\sup_{0\leq t\leq1}|\mathbb U_n(t,f)|
@@ -90,7 +92,7 @@ where \(B\) is a standard Brownian bridge. A large value indicates that an early
 
 ### Local change-point alternatives
 
-\begin{proposition}
+\begin{proposition}\label{proposition-local-change-point-alternatives}
 Suppose observations before \(\tau n\) have law \(P\), while those after \(\tau n\) have laws \(P_n\) satisfying
 \[
 \sqrt n(P_n-P)f\to\Delta(f).
@@ -116,7 +118,7 @@ The expected partial sum contains no drift before \(\tau\), and
 
 ### Sequential distribution functions
 
-\begin{example}
+\begin{example}\label{example-sequential-distribution-functions}
 With
 \(f_x=1_{(-\infty,x]}\), the process
 \[

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. 紧开拓扑"
 note_back_url: "/notes/general-topology/"
 note_prev_url: "/notes/general-topology/paracompactness-and-partitions-of-unity/"
 note_next_url: "/notes/general-topology/baire-spaces/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ The compact-open topology is the natural topology on spaces of continuous maps w
 
 A compact-open neighborhood prescribes where a map sends a compact set.
 
-\begin{definition}
+\begin{definition}\label{definition-subbasic-neighborhoods}
 For spaces \(X,Y\), the compact-open topology on \(C(X,Y)\) has subbasis
 \[
 [K,U]=\{f\in C(X,Y):f(K)\subseteq U\},
@@ -23,7 +25,7 @@ For spaces \(X,Y\), the compact-open topology on \(C(X,Y)\) has subbasis
 where \(K\subseteq X\) is compact and \(U\subseteq Y\) is open.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-subbasic-neighborhoods}
 If \(X\) is discrete, the compact-open topology on \(C(X,Y)=Y^X\) agrees with the product topology when compact subsets of \(X\) are finite.
 \end{proposition}
 
@@ -35,7 +37,7 @@ For a discrete space in which compact sets are finite, subbasic compact-open con
 
 For metric targets, compact-open convergence is uniform convergence on each compact subset under mild hypotheses.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-uniform-convergence-on-compact-sets}
 If \(Y\) is metric, a net \(f_\alpha\) in \(C(X,Y)\) converges to \(f\) in the compact-open topology precisely when for every compact \(K\subseteq X\) and every \(\varepsilon>0\), eventually \(\sup_{x\in K}d(f_\alpha(x),f(x))<\varepsilon\), provided \(X\) is locally compact Hausdorff.
 \end{proposition}
 
@@ -47,7 +49,7 @@ Compact-open convergence gives eventual membership in neighborhoods of the form 
 
 The compact-open topology is designed so that maps into function spaces correspond to maps on products.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exponential-law}
 If \(X\) is locally compact Hausdorff, then a map \(F:Z\to C(X,Y)\) is continuous for the compact-open topology if and only if the adjoint map \(\widetilde F:Z\times X\to Y\), \(\widetilde F(z,x)=F(z)(x)\), is continuous.
 \end{theorem}
 
@@ -59,7 +61,7 @@ If \(\widetilde F\) is continuous and \([K,U]\) is subbasic, then \(F^{-1}([K,U]
 
 Evaluation is not always continuous; local compactness of the source is the usual sufficient condition.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-evaluation-map}
 If \(X\) is locally compact Hausdorff, the evaluation map \(\operatorname{ev}:C(X,Y)\times X\to Y\), \((f,x)\mapsto f(x)\), is continuous.
 \end{corollary}
 
@@ -67,7 +69,7 @@ If \(X\) is locally compact Hausdorff, the evaluation map \(\operatorname{ev}:C(
 Apply the exponential law to the identity map \(C(X,Y)\to C(X,Y)\). Equivalently, if \(f(x)\in U\), choose a compact neighborhood \(K\) of \(x\) whose image under \(f\) lies in \(U\) after shrinking; then \([K,U]\times\operatorname{int}K\) is a neighborhood mapped into \(U\).
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-evaluation-map}
 This is one reason locally compact Hausdorff spaces are especially natural as domains in function-space topology.
 \end{remark}
 
@@ -75,7 +77,7 @@ This is one reason locally compact Hausdorff spaces are especially natural as do
 
 ### Exponential law and uniform convergence
 
-\begin{theorem}[Theorem (exponential law).]
+\begin{theorem}[exponential law]\label{theorem-exponential-law-2}
 If \(X\) is
 locally compact Hausdorff, then a map
 \[
@@ -98,7 +100,7 @@ are exactly what make evaluation and currying compatible. Local compactness
 provides a compact neighborhood on which continuity can be controlled
 uniformly.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-exponential-law-and-uniform-convergence}
 If \(X\) is compact and
 \(Y\) is metric, the compact-open topology on \(C(X,Y)\) is induced by
 \[

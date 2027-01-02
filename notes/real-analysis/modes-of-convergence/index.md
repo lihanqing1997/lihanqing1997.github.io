@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "38. 函数的收敛方式"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/differentiation-of-measures-and-density-theorems/"
 note_next_url: "/notes/real-analysis/uniform-integrability-and-vitali-theorem/"
+note_kind: chapter
+note_chapter: 38
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Different modes of convergence encode different kinds of control: pointwise, alm
 
 Almost-everywhere convergence is pointwise outside a null set; convergence in measure controls exceptional sets quantitatively.
 
-\begin{definition}
+\begin{definition}\label{definition-almost-everywhere-and-in-measure}
 \(f_n\to f\) almost everywhere if \(\mu(\{x:f_n(x)\not\to f(x)\})=0\). It converges in measure if \(\mu(|f_n-f|>\varepsilon)\to0\) for every \(\varepsilon>0\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-almost-everywhere-and-in-measure}
 On a finite measure space, almost-everywhere convergence implies convergence in measure.
 \end{theorem}
 
@@ -31,11 +33,11 @@ For fixed \(\varepsilon\), define \(A_n=\bigcup_{k\ge n}\{|f_k-f|>\varepsilon\}\
 
 Norm convergence controls average size of errors.
 
-\begin{definition}
+\begin{definition}\label{definition-lp-convergence}
 For \(1\le p\lt \infty\), \(f_n\to f\) in \(L^p\) if \(\int |f_n-f|^p\,\mathrm{d}\mu\to0\). For \(p=\infty\), use essential sup norm.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-lp-convergence}
 If \(f_n\to f\) in \(L^p\) for \(1\le p\lt \infty\), then \(f_n\to f\) in measure.
 \end{proposition}
 
@@ -47,7 +49,7 @@ Markov's inequality gives \(\mu(|f_n-f|>\varepsilon)\le\varepsilon^{-p}\int|f_n-
 
 Convergence in measure is almost-everywhere convergence after subselection.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-subsequence-principle}
 If \(f_n\to f\) in measure, then some subsequence converges to \(f\) almost everywhere.
 \end{theorem}
 
@@ -55,7 +57,7 @@ If \(f_n\to f\) in measure, then some subsequence converges to \(f\) almost ever
 Choose \(n_k\) with \(\mu(|f_{n_k}-f|>2^{-k})\lt 2^{-k}\). The sum of the exceptional measures is finite. By Borel-Cantelli, almost every point belongs to only finitely many exceptional sets, so \(f_{n_k}(x)\to f(x)\) almost everywhere.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-subsequence-principle}
 On a finite measure space, convergence in measure has an a.e.-subsequence characterization:
 \[
 f_n\to f\text{ in measure}
@@ -76,7 +78,7 @@ for every \(k\). No further subsequence can converge almost everywhere to \(f\),
 
 Uniform convergence is stronger than pointwise convergence and preserves continuity.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-uniform-convergence}
 If \(f_n\to f\) uniformly and each \(f_n\) is continuous on a metric space, then \(f\) is continuous.
 \end{proposition}
 
@@ -92,7 +94,7 @@ On a finite measure space, the valid unconditional arrows are
 {% include_relative _figure1.html %}
 {:/nomarkdown}
 
-\begin{example}[Counterexamples to the missing arrows.]
+\begin{example}[Counterexamples to the missing arrows]\label{example-counterexamples-to-the-missing-arrows}
 **A.e. does not imply \(L^1\):** \(f_n=n\mathbf1_{(0,1/n)}\to0\) a.e. on \((0,1)\), but \(\|f_n\|_1=1\).
 
 **In measure does not imply a.e.:** enumerate the dyadic intervals in \([0,1]\) level by level and let \(f_n\) be their indicators. Their lengths tend to zero, so \(f_n\to0\) in measure, but every point lies in one interval at each level, so the sequence does not converge pointwise anywhere away from dyadic endpoint conventions.

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 对偶联络"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/geodesics-parallel-transport/"
 note_next_url: "/notes/information-geometry/statistical-manifolds-cubic-tensor/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Dual connections are paired through the metric. They let information geometry ca
 
 The definition of duality says that differentiating an inner product can be split between two connections.
 
-\begin{definition}
+\begin{definition}\label{definition-metric-duality}
 Two affine connections \(\nabla\) and \(\nabla^*\) are dual with respect to \(g\) if
 \[
 Xg(Y,Z)=g(\nabla_XY,Z)+g(Y,\nabla_X^*Z)
@@ -23,7 +25,7 @@ Xg(Y,Z)=g(\nabla_XY,Z)+g(Y,\nabla_X^*Z)
 for all vector fields \(X,Y,Z\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-metric-duality}
 If \(\nabla\) is torsion-free, then the dual connection \(\nabla^*\), when it exists, is uniquely determined by \(g\) and \(\nabla\).
 \end{proposition}
 
@@ -35,7 +37,7 @@ For fixed \(X,Z\), the defining identity determines the covector \(Y\mapsto g(Y,
 
 The Levi-Civita connection is the midpoint of a dual pair.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-average-connection}
 If \(\nabla\) and \(\nabla^*\) are torsion-free and dual, then
 \[
 \nabla^{(0)}=\frac12(\nabla+\nabla^*)
@@ -51,11 +53,11 @@ The average connection is torsion-free. Adding the duality identity to the same 
 
 Dual flatness supplies primal and dual affine coordinate systems.
 
-\begin{definition}
+\begin{definition}\label{definition-dual-geodesic-coordinates}
 A pair \((\nabla,\nabla^*)\) is dually flat if both connections are flat and dual with respect to \(g\). Coordinates affine for \(\nabla\) and \(\nabla^*\) are called dual affine coordinates.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-dual-geodesic-coordinates}
 Exponential-family natural parameters and expectation parameters are the basic statistical example.
 \end{remark}
 
@@ -63,7 +65,7 @@ Exponential-family natural parameters and expectation parameters are the basic s
 
 Duality is the reason orthogonal projection identities involve one geodesic of each type.
 
-\begin{remark}
+\begin{remark}\label{remark-pythagorean-geometry}
 The generalized Pythagorean theorem uses a \(\nabla\)-geodesic and a \(\nabla^*\)-geodesic meeting orthogonally under \(g\).
 \end{remark}
 
@@ -71,7 +73,7 @@ The generalized Pythagorean theorem uses a \(\nabla\)-geodesic and a \(\nabla^*\
 
 ### Metric duality
 
-\begin{definition}
+\begin{definition}\label{definition-metric-duality-2}
 Connections \(\nabla\) and
 \(\nabla^*\) are dual with respect to \(g\) if
 \[
@@ -80,7 +82,7 @@ Xg(Y,Z)=g(\nabla_XY,Z)+g(Y,\nabla_X^*Z)
 for all vector fields \(X,Y,Z\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-metric-duality-2}
 Given \(g\) and
 \(\nabla\), there is a unique dual connection. In coordinates with lowered
 last index \(\Gamma_{ijk}=g_{k\ell}\Gamma^\ell{}_{ij}\),
@@ -102,7 +104,7 @@ Solving the same equation for \(\Gamma\) proves involution.
 
 ### The Levi--Civita midpoint
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-levi-civita-midpoint}
 If \(\nabla\) and
 \(\nabla^*\) are torsion free, then
 \[
@@ -126,7 +128,7 @@ Subtracting them and using both torsion-free conditions gives symmetry in
 
 ### Curvature duality
 
-\begin{proposition}
+\begin{proposition}\label{proposition-curvature-duality}
 Curvature tensors of dual
 connections satisfy
 \[

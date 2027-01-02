@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 有理数的柯西完备化"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/dedekind-cuts-and-real-line/"
 note_next_url: "/notes/real-analysis/completeness-principles/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Cauchy completion builds real numbers from rational approximating sequences. It 
 
 A sequence is Cauchy when its tail becomes internally indistinguishable, even before a limit is known.
 
-\begin{definition}
+\begin{definition}\label{definition-cauchy-sequences-and-null-sequences}
 A rational sequence \((q_n)\) is Cauchy if for every \(\varepsilon>0\) there is \(N\) such that \(|q_n-q_m|\lt \varepsilon\) for all \(m,n\ge N\). A null sequence satisfies \(q_n\to0\) in \(\mathbb Q\).
 \end{definition}
 
-\begin{lemma}
+\begin{lemma}\label{lemma-cauchy-sequences-and-null-sequences}
 Every Cauchy sequence of rationals is bounded.
 \end{lemma}
 
@@ -31,15 +33,15 @@ Choose \(N\) such that \(|q_n-q_N|\lt 1\) for \(n\ge N\). The tail is bounded by
 
 Two rational Cauchy sequences represent the same real number when their difference vanishes.
 
-\begin{definition}
+\begin{definition}\label{definition-equivalence-classes-of-approximations}
 Let \(\mathcal C\) be the set of rational Cauchy sequences and \(\mathcal N\) the set of rational null sequences. Define \((q_n)\sim(r_n)\) if \((q_n-r_n)\in\mathcal N\). The completion is \(\mathcal C/\mathcal N\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-equivalence-classes-of-approximations}
 Coordinatewise addition and multiplication are well-defined on \(\mathcal C/\mathcal N\).
 \end{proposition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-equivalence-classes-of-approximations-2}
 Every nonzero class
 has a multiplicative inverse, and constant rational sequences embed
 \(\mathbb Q\) as a dense subfield of \(\mathcal C/\mathcal N\).
@@ -76,11 +78,11 @@ Sums and products of Cauchy sequences are Cauchy; products use boundedness of Ca
 
 Positivity is defined by being eventually separated from zero.
 
-\begin{definition}
+\begin{definition}\label{definition-order-from-eventual-positivity}
 A class \([q_n]\) is positive if there exist \(\delta>0\) and \(N\) such that \(q_n>\delta\) for all \(n\ge N\). Define \([q_n]\le[r_n]\) if \([r_n-q_n]\) is positive or zero.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-order-from-eventual-positivity}
 This order is total and compatible with the field operations.
 \end{proposition}
 
@@ -101,7 +103,7 @@ smaller than half the positive separation from zero.
 
 The construction is designed so that Cauchy approximations converge.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-completeness-of-the-completed-field}
 The metric field \(\mathcal C/\mathcal N\) is complete.
 \end{theorem}
 
@@ -131,7 +133,7 @@ all sufficiently late \(x_k\) are within \(\varepsilon/2\) of a late
 
 The metric and order repairs give the same real line.
 
-\begin{remark}
+\begin{remark}\label{remark-equivalence-with-dedekind-reals}
 A Cauchy class maps to the cut of rationals eventually below its representatives. Conversely, a cut is represented by any rational sequence increasing through the cut and approaching its boundary. These maps are inverse order-preserving field isomorphisms.
 \end{remark}
 

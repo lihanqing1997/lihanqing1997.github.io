@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "26. 高斯过程先验与 RKHS 几何"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/"
 note_next_url: "/notes/bayesian-statistics/mixture-priors-density-estimation/"
+note_kind: chapter
+note_chapter: 26
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Gaussian process priors put Gaussian laws on function spaces. Their geometry is 
 
 A Gaussian process is determined by its mean and covariance kernel.
 
-\begin{definition}
+\begin{definition}\label{definition-gaussian-processes}
 A random function \(W\) on \(\mathcal X\) is a Gaussian process with mean \(m\) and covariance \(K\) if every finite vector \((W(x_1),\ldots,W(x_k))\) is multivariate normal with mean \(m(x_j)\) and covariance \(K(x_i,x_j)\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-gaussian-processes}
 A symmetric positive semidefinite kernel \(K\) defines consistent finite-dimensional Gaussian distributions.
 \end{proposition}
 
@@ -31,11 +33,11 @@ Positive semidefiniteness gives valid covariance matrices on every finite set. C
 
 The RKHS is not the typical sample-path space, but it controls shifts and support.
 
-\begin{definition}
+\begin{definition}\label{definition-rkhs-and-support}
 The reproducing-kernel Hilbert space \(\mathbb H\) associated with \(K\) is the Hilbert closure of finite linear combinations of \(K(x,\cdot)\), with inner product satisfying \(f(x)=\langle f,K(x,\cdot)\rangle_{\mathbb H}\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-rkhs-and-support}
 For many Gaussian measures on Banach spaces, the support is the closure of the RKHS in the Banach norm.
 \end{theorem}
 
@@ -47,7 +49,7 @@ The Cameron-Martin space gives directions along which Gaussian measure can be sh
 
 Posterior contraction for Gaussian priors is often expressed through approximation plus small-ball terms.
 
-\begin{definition}
+\begin{definition}\label{definition-concentration-function}
 For truth \(f_0\), the concentration function is
 \[
 \varphi_{f_0}(\varepsilon)
@@ -56,7 +58,7 @@ For truth \(f_0\), the concentration function is
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-concentration-function}
 The first term measures RKHS approximation cost; the second measures how much prior mass a small ball receives.
 \end{remark}
 
@@ -64,13 +66,13 @@ The first term measures RKHS approximation cost; the second measures how much pr
 
 Length-scale hyperparameters change both smoothness and concentration.
 
-\begin{remark}
+\begin{remark}\label{remark-kernel-scale-and-adaptation}
 Hierarchical Gaussian process priors place a prior on scale parameters so that the posterior can adapt to unknown regularity, but adaptation requires enough hyperprior mass near the scale that balances bias and variance.
 \end{remark}
 
 ### Gaussian measures and covariance operators
 
-\begin{definition}
+\begin{definition}\label{definition-gaussian-measures-and-covariance-operators}
 A process
 \(W=(W_t)_{t\in T}\) is Gaussian if every finite vector
 \((W_{t_1},\ldots,W_{t_k})\) is multivariate normal. It is determined by
@@ -84,7 +86,7 @@ where \(K\) is symmetric and positive semidefinite:
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (Karhunen-Loève representation).]
+\begin{theorem}[Karhunen-Loève representation]\label{theorem-karhunen-loeve-representation}
 Let \(K\) be a continuous covariance kernel on a compact domain with eigenpairs
 \((\lambda_j,\phi_j)\) in \(L^2\). Then
 \[
@@ -106,7 +108,7 @@ are centered jointly Gaussian with identity covariance and hence independent. Pa
 
 ### Reproducing kernel Hilbert space
 
-\begin{definition}
+\begin{definition}\label{definition-reproducing-kernel-hilbert-space}
 The RKHS \(\mathbb H_K\) is the completion of finite linear combinations of
 \[
 K_t(\cdot)=K(t,\cdot)
@@ -125,7 +127,7 @@ h(t)=\langle h,K_t\rangle_{\mathbb H}.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-reproducing-kernel-hilbert-space}
 In the Karhunen-Loève basis,
 \[
 \mathbb H_K
@@ -146,7 +148,7 @@ The covariance operator maps
 
 ### Cameron-Martin shift
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cameron-martin-shift}
 Let \(\mathcal L(W)\) be a centered Gaussian measure on a separable Banach space. The shifted law of \(W+h\) is equivalent to the law of \(W\) if \(h\in\mathbb H_K\), and mutually singular if \(h\notin\mathbb H_K\). For \(h\in\mathbb H_K\), the Radon-Nikodym derivative has the formal form
 \[
 \frac{\mathrm{d}\mathcal L(W+h)}
@@ -163,7 +165,7 @@ The RKHS therefore measures the exponential cost of translating the prior toward
 
 ### Support theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-support-theorem}
 The support of a centered Gaussian measure in a separable Banach space \(\mathbb B\) is the \(\mathbb B\)-closure of its RKHS:
 \[
 \operatorname{supp}\mathcal L(W)
@@ -177,7 +179,7 @@ Cameron-Martin equivalence implies that every neighborhood of an RKHS element ha
 
 ### Concentration function
 
-\begin{definition}
+\begin{definition}\label{definition-concentration-function-2}
 For truth \(f_0\in\mathbb B\),
 \[
 \varphi_{f_0}(\varepsilon)
@@ -189,7 +191,7 @@ For truth \(f_0\in\mathbb B\),
 The first term is approximation cost; the second is centered small-ball cost.
 \end{definition}
 
-\begin{theorem}[Theorem (GP contraction template).]
+\begin{theorem}[GP contraction template]\label{theorem-gp-contraction-template}
 In a regular Gaussian or regression experiment, if
 \[
 \varphi_{f_0}(\varepsilon_n)
@@ -200,7 +202,7 @@ and suitable sieve entropy and tail conditions hold, then the posterior contract
 
 ### Conjugate GP regression
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conjugate-gp-regression}
 Let
 \[
 f\sim\operatorname{GP}(m,K),\qquad

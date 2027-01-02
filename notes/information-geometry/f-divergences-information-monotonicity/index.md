@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "20. f-散度与信息单调性"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/forward-reverse-kl-projections/"
 note_next_url: "/notes/information-geometry/bregman-divergences/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ note_next_url: "/notes/information-geometry/bregman-divergences/"
 
 An \(f\)-divergence compares likelihood ratios through a convex function.
 
-\begin{definition}
+\begin{definition}\label{definition-convex-generators}
 For convex \(f\) with \(f(1)=0\),
 \[
 D_f(P\|Q)=\int f\left(\frac{\mathrm{d}P}{\mathrm{d}Q}\right)\,\mathrm{d}Q
@@ -23,7 +25,7 @@ D_f(P\|Q)=\int f\left(\frac{\mathrm{d}P}{\mathrm{d}Q}\right)\,\mathrm{d}Q
 when \(P\ll Q\), with standard extensions otherwise.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-convex-generators}
 KL divergence corresponds to \(f(u)=u\log u\). Squared Hellinger distance corresponds, up to convention, to \(f(u)=(\sqrt u-1)^2\).
 \end{example}
 
@@ -31,7 +33,7 @@ KL divergence corresponds to \(f(u)=u\log u\). Squared Hellinger distance corres
 
 Convexity gives monotonicity under Markov kernels.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-data-processing}
 For any Markov kernel \(K\),
 \[
 D_f(KP\|KQ)\le D_f(P\|Q).
@@ -46,7 +48,7 @@ The likelihood ratio after applying \(K\) is a conditional expectation of the or
 
 All smooth \(f\)-divergences share the Fisher metric locally.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-local-fisher-metric}
 For a regular model,
 \[
 D_f(p_\theta\|p_{\theta+\mathrm{d}\theta})
@@ -62,7 +64,7 @@ The likelihood ratio between nearby distributions is \(1+s_i\mathrm{d}\theta^i+O
 
 KL is not the only monotone divergence, but it has special additive and variational properties.
 
-\begin{remark}
+\begin{remark}\label{remark-why-kl-is-still-special}
 The chain rule, variational formulas, exponential-family projections, and likelihood asymptotics make KL especially central even though Fisher local geometry is shared by many divergences.
 \end{remark}
 
@@ -70,7 +72,7 @@ The chain rule, variational formulas, exponential-family projections, and likeli
 
 ### Definition and normalization
 
-\begin{definition}
+\begin{definition}\label{definition-definition-and-normalization}
 For convex
 \(f:(0,\infty)\to\mathbb R\) with \(f(1)=0\),
 \[
@@ -81,7 +83,7 @@ with the usual lower-semicontinuous extension on singular parts. Adding
 \(f'(1)=0\).
 \end{definition}
 
-\begin{theorem}[Theorem (data processing).]
+\begin{theorem}[data processing]\label{theorem-data-processing-2}
 For every
 Markov kernel \(K\),
 \[
@@ -111,7 +113,7 @@ for every pair is tied to Blackwell sufficiency.
 
 ### Universal local metric
 
-\begin{proposition}
+\begin{proposition}\label{proposition-universal-local-metric}
 If \(f\) is \(C^3\) near
 \(1\), \(f(1)=f'(1)=0\), then in a regular model
 \[

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 高斯平移实验"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/le-cam-lemmas/"
 note_next_url: "/notes/statistical-decision-theory/local-asymptotic-normality/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Gaussian shift experiments are the canonical local limits of smooth models. They
 
 ### Finite-dimensional shifts
 
-\begin{definition}
+\begin{definition}\label{definition-finite-dimensional-shifts}
 Let \(I\) be positive definite. The Gaussian shift experiment
 \[
 \mathcal G_I=\{N_p(h,I^{-1}):h\in\mathbb R^p\}
@@ -29,7 +31,7 @@ Equivalently, the canonical statistic
 has law \(N_p(Ih,I)\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-finite-dimensional-shifts}
 Relative to \(h=0\),
 \[
 \log\frac{\mathrm{d}P_h}{\mathrm{d}P_0}(Y)
@@ -65,7 +67,7 @@ The information norm
 \]
 is the signal-to-noise distance from \(P_0\) to \(P_h\). Directions with larger Fisher information are easier to distinguish at the same Euclidean displacement.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-whitening-and-information-ellipsoids}
 For \(P_h=N(h,I^{-1})\),
 \[
 D_{\mathrm{KL}}(P_h\|P_0)=\frac12h^\top Ih,
@@ -81,7 +83,7 @@ H^2(P_h,P_0)=2\{1-e^{-h^\top Ih/8}\}.
 
 ### Quadratic-loss estimation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-quadratic-loss-estimation}
 Under loss
 \[
 L(h,a)=(a-h)^\top W(a-h),
@@ -106,7 +108,7 @@ Minimaxity does not imply admissibility. Under ordinary squared loss and \(p\geq
 
 ### Gaussian testing
 
-\begin{example}[Example (one direction).]
+\begin{example}[one direction]\label{example-one-direction}
 For testing
 \(h=0\) against \(h=h_1\), Neyman–Pearson rejects for large
 \(h_1^\top IY\). Under the null,
@@ -121,7 +123,7 @@ while under \(h_1\) its mean is
 \]
 \end{example}
 
-\begin{example}[Example (two-sided composite test).]
+\begin{example}[two-sided composite test]\label{example-two-sided-composite-test}
 For
 \(H_0:h=0\) against unrestricted \(h\), the likelihood-ratio statistic is
 \[
@@ -133,7 +135,7 @@ It has \(\chi_p^2\) law under the null and noncentral
 
 ### Normal priors and shrinkage
 
-\begin{proposition}
+\begin{proposition}\label{proposition-normal-priors-and-shrinkage}
 Under prior
 \(h\sim N_p(m,V)\) and squared loss, the posterior is normal with covariance and mean
 \[
@@ -148,7 +150,7 @@ The posterior mean shrinks \(Y\) toward \(m\) according to prior precision relat
 
 ### Hilbert-space Gaussian shifts
 
-\begin{definition}
+\begin{definition}\label{definition-hilbert-space-gaussian-shifts}
 Let \(W\) be an isonormal Gaussian process on a Hilbert space \(\mathcal H\):
 \[
 E\{W(g)W(k)\}=\langle g,k\rangle_{\mathcal H}.

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 有界函数空间"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/weak-convergence-in-metric-spaces/"
 note_next_url: "/notes/empirical-processes/empirical-measures-and-processes/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The natural state space for a process indexed by an arbitrary set \(T\) is \(\el
 
 ### The Banach space \(\ell^\infty(T)\)
 
-\begin{definition}
+\begin{definition}\label{definition-the-banach-space-ell-infty-t}
 \[
 \ell^\infty(T)
 =\left\{z:T\to\mathbb R:
@@ -22,7 +24,7 @@ The natural state space for a process indexed by an arbitrary set \(T\) is \(\el
 It is equipped with the norm \(\|\cdot\|_T\).
 \end{definition}
 
-\begin{proposition}[Completeness.]
+\begin{proposition}[Completeness]\label{proposition-completeness}
 The normed space \(\ell^\infty(T)\) is complete.
 \end{proposition}
 
@@ -37,7 +39,7 @@ Letting \(m\to\infty\) gives \(\|z_n-z\|_T\le\varepsilon\). Also \(z\) is bounde
 
 ### Evaluation and supremum maps
 
-\begin{proposition}[Lipschitz functionals.]
+\begin{proposition}[Lipschitz functionals]\label{proposition-lipschitz-functionals}
 For every \(t\in T\), coordinate evaluation
 \[
 \pi_t(z)=z(t)
@@ -68,7 +70,7 @@ Thus process convergence in \(\ell^\infty(T)\) immediately yields convergence of
 
 ### Nonseparability
 
-\begin{proposition}[Nonseparability for uncountable \(T\).]
+\begin{proposition}[Nonseparability for uncountable \(T\)]\label{proposition-nonseparability-for-uncountable-t}
 If \(T\) is uncountable, then \(\ell^\infty(T)\) is nonseparable.
 \end{proposition}
 
@@ -84,7 +86,7 @@ Nonseparability explains why a coordinatewise measurable process need not be a B
 
 ### Uniformly continuous path spaces
 
-\begin{definition}
+\begin{definition}\label{definition-uniformly-continuous-path-spaces}
 For a semimetric \(\rho\) on \(T\), let
 \[
 UC(T,\rho)
@@ -95,7 +97,7 @@ UC(T,\rho)
 \]
 \end{definition}
 
-\begin{proposition}[Separability under total boundedness.]
+\begin{proposition}[Separability under total boundedness]\label{proposition-separability-under-total-boundedness}
 If \((T,\rho)\) is totally bounded, then \(UC(T,\rho)\), with the uniform norm, is separable.
 \end{proposition}
 
@@ -105,7 +107,7 @@ For each \(m\), choose a finite \(2^{-m}\)-net \(T_m\). Approximate a uniformly 
 
 ### Arzelà-Ascoli geometry
 
-\begin{theorem}[Arzelà-Ascoli criterion.]
+\begin{theorem}[Arzelà-Ascoli criterion]\label{theorem-arzela-ascoli-criterion}
 Suppose \((T,\rho)\) is totally bounded. A set \(K\subseteq UC(T,\rho)\) is relatively compact in the uniform norm if and only if it is uniformly bounded and uniformly equicontinuous:
 \[
 \sup_{z\in K}\|z\|_T\lt\infty
@@ -126,7 +128,7 @@ This theorem is the deterministic model of empirical-process tightness: control 
 
 ### Asymptotic tightness in \(\ell^\infty(T)\)
 
-\begin{theorem}[Equicontinuity criterion.]
+\begin{theorem}[Equicontinuity criterion]\label{theorem-equicontinuity-criterion}
 Suppose a semimetric \(\rho\) makes \(T\) totally bounded. If \(Z_n(t_0)=O_{P^\star}(1)\) for some \(t_0\in T\) and
 \[
 \lim_{\delta\downarrow0}\limsup_n

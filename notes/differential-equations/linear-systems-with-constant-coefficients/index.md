@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 常系数线性系统"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/flows-and-phase-portraits/"
 note_next_url: "/notes/differential-equations/stability-of-equilibria/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -18,7 +20,7 @@ growth, oscillation, resonance, and stability.
 
 ### The matrix exponential
 
-\begin{definition}
+\begin{definition}\label{definition-the-matrix-exponential}
 \[
 e^{tA}=\sum_{k=0}^{\infty}\frac{t^kA^k}{k!}.
 \]
@@ -26,7 +28,7 @@ The series converges absolutely in every matrix norm, uniformly for \(t\) on
 compact intervals.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-the-matrix-exponential}
 \[
 \frac{\mathrm{d}}{\mathrm{d}t}e^{tA}
 =Ae^{tA}=e^{tA}A,\qquad
@@ -48,7 +50,7 @@ The inverse identity is the product law at \(s=-t\).
 
 ### Variation of constants
 
-\begin{theorem}
+\begin{theorem}\label{theorem-variation-of-constants}
 \[
 x(t)
 =e^{(t-t_0)A}x_0
@@ -80,7 +82,7 @@ than one is unstable despite having zero real part.
 
 ### Exponential stability
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exponential-stability}
 The origin of
 \(\dot x=Ax\) is exponentially stable if and only if
 \[
@@ -103,7 +105,7 @@ apply the exponential bound to a complex eigenvector:
 
 ### Resonance
 
-\begin{example}
+\begin{example}\label{example-resonance}
 For
 \[
 \dot z=i\omega z+e^{i\omega t},

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "28. 熵与费雪信息"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/entropy-power-inequality/"
 note_next_url: "/notes/information-theory/information-hypothesis-testing/"
+note_kind: chapter
+note_chapter: 28
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Entropy and Fisher information meet along Gaussian smoothing. This link explains
 
 ### Fisher information of a density
 
-\begin{definition}
+\begin{definition}\label{definition-fisher-information-of-a-density}
 For a smooth density \(f\) on \(\mathbb R^d\), the Fisher information for translation is
 \[
 J(X)=\int \|\nabla\log f(x)\|^2 f(x)\,\mathrm{d}x.
@@ -22,7 +24,7 @@ J(X)=\int \|\nabla\log f(x)\|^2 f(x)\,\mathrm{d}x.
 
 ### de Bruijn identity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-de-bruijn-identity}
 Let \(Z\sim N(0,I_d)\) be independent of \(X\). Then, under regularity conditions,
 \[
 \frac{\mathrm{d}}{\mathrm{d}t}h(X+\sqrt t Z)=\frac12 J(X+\sqrt t Z).
@@ -31,7 +33,7 @@ Let \(Z\sim N(0,I_d)\) be independent of \(X\). Then, under regularity condition
 
 ### Stam inequality
 
-\begin{corollary}
+\begin{corollary}\label{corollary-stam-inequality}
 For independent random vectors,
 \[
 \frac1{J(X+Y)}\ge \frac1{J(X)}+\frac1{J(Y)}
@@ -41,7 +43,7 @@ in the scalar form, with suitable matrix versions in higher dimension. This is t
 
 ### Statistical meaning
 
-\begin{remark}
+\begin{remark}\label{remark-statistical-meaning}
 Fisher information controls local parametric sensitivity, while entropy controls global spread. Gaussian convolution reveals a differential relation between these two notions, giving a clean bridge to Cramér-Rao and asymptotic normality themes in the statistics notes.
 \end{remark}
 
@@ -49,7 +51,7 @@ Fisher information controls local parametric sensitivity, while entropy controls
 
 ### Scores and Fisher information for location
 
-\begin{definition}
+\begin{definition}\label{definition-scores-and-fisher-information-for-location}
 For a smooth density \(f\) on
 \(\mathbb R^d\), its score is
 \[
@@ -61,7 +63,7 @@ J(X)=\mathbb E\|\rho_X(X)\|_2^2.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-scores-and-fisher-information-for-location}
 Under boundary regularity,
 \[
 \mathbb E\rho_X(X)=0.
@@ -79,7 +81,7 @@ when boundary terms vanish.
 
 ### de Bruijn's identity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-de-bruijn-s-identity}
 Let
 \(Z\sim N_d(0,I)\) be independent and \(X_t=X+\sqrt t\,Z\). Then
 \[
@@ -106,7 +108,7 @@ Integration by parts gives
 
 ### Entropy increases under Gaussian smoothing
 
-\begin{corollary}
+\begin{corollary}\label{corollary-entropy-increases-under-gaussian-smoothing}
 \(t\mapsto h(X+\sqrt tZ)\) is nondecreasing, strictly unless the score vanishes in the relevant sense.
 \end{corollary}
 
@@ -114,7 +116,7 @@ Gaussian convolution destroys fine-scale structure and increases uncertainty. Fi
 
 ### Fisher-information inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fisher-information-inequality}
 For independent scalar variables,
 \[
 J(X+Y)\le
@@ -126,7 +128,7 @@ This is equivalent to Stam's reciprocal inequality. It says convolution decrease
 
 ### Cramér-Rao from score geometry
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cramer-rao-from-score-geometry}
 If \(X\) is centered with variance
 \(\sigma^2\), then
 \[
@@ -148,7 +150,7 @@ Equality requires \(\rho_X(X)=-X/\sigma^2\), whose differential equation gives t
 
 ### Relative Fisher information and Gaussian convergence
 
-\begin{definition}
+\begin{definition}\label{definition-relative-fisher-information-and-gaussian-convergence}
 Relative Fisher information of \(X\) to a smooth reference \(G\) is
 \[
 J(X\|G)=
@@ -162,7 +164,7 @@ For standard Gaussian \(G\), the relative score is
 
 ### I-MMSE identity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-i-mmse-identity}
 Let
 \(Y_\gamma=\sqrt\gamma X+Z\), \(Z\sim N(0,1)\) independent, and
 \(\mathbb EX^2<\infty\). Then
@@ -190,7 +192,7 @@ Substitution and variance decomposition reduce the derivative to half the poster
 
 ### Mutual information as integrated estimation error
 
-\begin{corollary}
+\begin{corollary}\label{corollary-mutual-information-as-integrated-estimation-error}
 \[
 I(X;\sqrt\gamma X+Z)
 =\frac12\int_0^\gamma

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 相邻性"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/likelihood-ratios-hellinger-geometry/"
 note_next_url: "/notes/statistical-decision-theory/weak-convergence-of-experiments/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Absolute continuity compares two fixed measures. Contiguity compares changing se
 
 ### One-sided and mutual contiguity
 
-\begin{definition}
+\begin{definition}\label{definition-one-sided-and-mutual-contiguity}
 A sequence \(Q_n\) is contiguous with respect to \(P_n\), written
 \[
 Q_n\triangleleft P_n,
@@ -27,7 +29,7 @@ Q_n(A_n)\to0.
 The sequences are mutually contiguous, \(Q_n\triangleleft\triangleright P_n\), if each is contiguous with respect to the other.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-one-sided-and-mutual-contiguity}
 If
 \(Q_n\triangleleft P_n\) and \(T_n=o_{P_n}(1)\), then
 \(T_n=o_{Q_n}(1)\). If \(T_n=O_{P_n}(1)\), contiguity alone also implies
@@ -42,7 +44,7 @@ For \(o_p\), apply the definition to
 
 ### Uniform integrability of likelihood ratios
 
-\begin{theorem}
+\begin{theorem}\label{theorem-uniform-integrability-of-likelihood-ratios}
 Suppose \(Q_n\ll P_n\) with
 \[
 L_n=\frac{\mathrm{d}Q_n}{\mathrm{d}P_n}.
@@ -82,7 +84,7 @@ Tightness of \(L_n\) under \(P_n\) is not enough. A small probability can carry 
 
 ### A moment criterion
 
-\begin{corollary}
+\begin{corollary}\label{corollary-a-moment-criterion}
 If for some \(\eta>0\),
 \[
 \sup_nE_{P_n}L_n^{1+\eta}<\infty,
@@ -97,7 +99,7 @@ On \(\{L_n>M\}\),
 
 ### Local Gaussian shifts
 
-\begin{example}
+\begin{example}\label{example-local-gaussian-shifts}
 Let
 \[
 P_n=N(0,1)^{\otimes n},
@@ -115,7 +117,7 @@ h\sqrt n\,\bar X_n-\frac12h^2
 The limit \(L=\exp(hZ-h^2/2)\) is positive and has mean one. Le Cam's first lemma therefore gives mutual contiguity.
 \end{example}
 
-\begin{example}[Counterexample (fixed separation).]
+\begin{example}[Counterexample (fixed separation)]\label{example-counterexample-fixed-separation}
 If instead
 \(Q_n=N(\mu,1)^{\otimes n}\) for fixed \(\mu\ne0\), the event
 \[

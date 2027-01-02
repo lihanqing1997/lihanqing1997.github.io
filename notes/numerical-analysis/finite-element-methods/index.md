@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "27. 有限元方法"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/finite-difference-methods-pdes/"
 note_next_url: "/notes/numerical-analysis/spectral-methods/"
+note_kind: chapter
+note_chapter: 27
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Finite element methods approximate weak formulations by piecewise polynomial spa
 
 ### Weak formulation
 
-\begin{definition}
+\begin{definition}\label{definition-weak-formulation}
 A weak formulation seeks \(u\in V\) such that \(a(u,v)=\ell(v)\) for every test function \(v\in V\). It replaces pointwise derivatives by integral identities and is often the right formulation for nonsmooth solutions.
 \end{definition}
 
 ### Galerkin method
 
-\begin{definition}
+\begin{definition}\label{definition-galerkin-method}
 Given a finite-dimensional subspace \(V_h\subset V\), the Galerkin approximation \(u_h\in V_h\) satisfies \(a(u_h,v_h)=\ell(v_h)\) for every \(v_h\in V_h\).
 \end{definition}
 
 ### Céa lemma
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cea-lemma}
 If \(a\) is continuous and coercive, then \(\|u-u_h\|_V\le (M/\alpha)\inf_{v_h\in V_h}\|u-v_h\|_V\). Thus finite element error is controlled by best approximation in the chosen space.
 \end{theorem}
 
 ### Element basis functions
 
-\begin{proposition}
+\begin{proposition}\label{proposition-element-basis-functions}
 Local basis functions lead to sparse stiffness matrices because most basis functions have disjoint support. Mesh geometry influences both approximation error and conditioning of the resulting linear system.
 \end{proposition}
 
 ### A posteriori error
 
-\begin{remark}
+\begin{remark}\label{remark-a-posteriori-error}
 Residual-based a posteriori estimates guide adaptive mesh refinement. They measure where the computed solution fails to satisfy the equation or interface conditions strongly enough.
 \end{remark}
 
@@ -58,7 +60,7 @@ F(v)=\int_\Omega fv\,\mathrm{d}x.
 \]
 The weak problem is \(A(u,v)=F(v)\) for all \(v\in V\).
 
-\begin{theorem}[Theorem (Lax--Milgram).]
+\begin{theorem}[Lax--Milgram]\label{theorem-lax-milgram}
 If \(A\) is
 bounded and coercive,
 \[
@@ -78,7 +80,7 @@ Choose a finite-dimensional \(V_h\subset V\) and solve
 A(u_h,v_h)=F(v_h)\quad(v_h\in V_h).
 \]
 
-\begin{theorem}[Theorem (Céa).]
+\begin{theorem}[Céa]\label{theorem-cea}
 \[
 \|u-u_h\|_V
 \le\frac M\alpha

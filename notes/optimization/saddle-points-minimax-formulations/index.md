@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 鞍点与极小极大表述"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/normal-cones-projected-optimality/"
 note_next_url: "/notes/optimization/gradient-descent/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ values because it supplies a pair of strategies that certify each other.
 
 ### Lower and upper values
 
-\begin{definition}
+\begin{definition}\label{definition-lower-and-upper-values}
 For
 \(L:X\times Y\to\overline{\mathbb R}\), define
 \[
@@ -30,7 +32,7 @@ L(x^\star,y)\le L(x^\star,y^\star)\le L(x,y^\star)
 \]
 \end{definition}
 
-\begin{proposition}[Weak minimax inequality.]
+\begin{proposition}[Weak minimax inequality]\label{proposition-weak-minimax-inequality}
 For every
 function \(L\),
 \[
@@ -60,7 +62,7 @@ produce a saddle pair when one of the infimum or supremum is not achieved.
 
 ### Convex-concave minimax
 
-\begin{theorem}[Sion's minimax theorem.]
+\begin{theorem}[Sion's minimax theorem]\label{theorem-sion-s-minimax-theorem}
 Let \(X\)
 be a compact convex subset of a linear topological space and \(Y\) a convex
 subset of another. Suppose \(L(\cdot,y)\) is lower semicontinuous and
@@ -88,7 +90,7 @@ value and combine with weak minimax.
 
 ### Lagrangian saddle points and strong duality
 
-\begin{theorem}[Saddle certificate for convex programs.]
+\begin{theorem}[Saddle certificate for convex programs]\label{theorem-saddle-certificate-for-convex-programs}
 For a convex program with Lagrangian
 \(\mathcal L(x,\lambda,\nu)\), a primal-dual feasible triple
 \((x^\star,\lambda^\star,\nu^\star)\) satisfies KKT if and only if
@@ -119,7 +121,7 @@ enforces feasibility and complementary slackness.
 
 ### A finite zero-sum game
 
-\begin{example}
+\begin{example}\label{example-a-finite-zero-sum-game}
 For a payoff matrix
 \(A\in\mathbb R^{m\times n}\), mixed strategies
 \(p\in\Delta_m,q\in\Delta_n\) give payoff \(p^\top Aq\). The function is

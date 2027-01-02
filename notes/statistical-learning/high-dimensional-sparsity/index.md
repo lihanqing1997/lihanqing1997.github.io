@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 高维稀疏性"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/support-vector-machines/"
 note_next_url: "/notes/statistical-learning/model-selection-and-aggregation/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ High-dimensional learning is possible when the target has low effective complexi
 
 The canonical example is linear regression with many covariates but few active coefficients.
 
-\begin{definition}
+\begin{definition}\label{definition-sparse-linear-model}
 In the linear model \(y=X\beta^*+\xi\), the vector \(\beta^*\in\mathbb R^p\) is \(s\)-sparse if \(|S|=s\) for \(S=\{j:\beta_j^*\ne0\}\). The Lasso estimator solves
 \[
 \hat\beta\in\operatorname*{argmin}_{\beta\in\mathbb R^p}
@@ -23,7 +25,7 @@ In the linear model \(y=X\beta^*+\xi\), the vector \(\beta^*\in\mathbb R^p\) is 
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-sparse-linear-model}
 The \(\ell^1\) norm is convex but has corners aligned with coordinate sparsity. That geometry is why it can select sparse solutions.
 \end{remark}
 
@@ -31,7 +33,7 @@ The \(\ell^1\) norm is convex but has corners aligned with coordinate sparsity. 
 
 Most Lasso theory begins with one deterministic inequality.
 
-\begin{lemma}
+\begin{lemma}\label{lemma-basic-inequality}
 Let \(\Delta=\hat\beta-\beta^*\). If \(\lambda\ge 2\|X^\top\xi/n\|_\infty\), then
 \[
 \frac1{2n}\|X\Delta\|_2^2+\frac{\lambda}{2}\|\Delta_{S^c}\|_1
@@ -56,7 +58,7 @@ Combining terms gives the displayed inequality.
 
 Prediction and estimation rates require curvature on sparse cones, not on all of \(\mathbb R^p\).
 
-\begin{definition}
+\begin{definition}\label{definition-restricted-eigenvalues}
 A restricted eigenvalue condition holds with constant \(\kappa>0\) if
 \[
 \frac{\|X\Delta\|_2}{\sqrt n}\ge \kappa\|\Delta_S\|_2
@@ -64,7 +66,7 @@ A restricted eigenvalue condition holds with constant \(\kappa>0\) if
 for all \(\Delta\) satisfying \(\|\Delta_{S^c}\|_1\le3\|\Delta_S\|_1\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-restricted-eigenvalues}
 Under the basic-inequality event and the restricted eigenvalue condition,
 \[
 \frac1n\|X(\hat\beta-\beta^*)\|_2^2\lesssim \frac{\lambda^2s}{\kappa^2},
@@ -81,7 +83,7 @@ The basic inequality implies the cone condition \(\|\Delta_{S^c}\|_1\le3\|\Delta
 
 The penalty level must dominate noise correlations with all covariates.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-choice-of-penalty}
 If columns of \(X\) have empirical norm at most \(1\) and \(\xi_i\) are sub-Gaussian with scale \(\sigma\), then
 \[
 \left\|X^\top\xi/n\right\|_\infty
@@ -95,7 +97,7 @@ For each coordinate, \(X_j^\top\xi/n\) is sub-Gaussian with scale at most \(\sig
 
 ### Compatibility and restricted curvature
 
-\begin{definition}
+\begin{definition}\label{definition-compatibility-and-restricted-curvature}
 For \(L\ge1\) and
 \(S\subset\{1,\ldots,p\}\), the compatibility constant is
 \[
@@ -109,7 +111,7 @@ It is weaker than a restricted eigenvalue condition because it controls
 \(\|\Delta_S\|_1\), not the full Euclidean norm.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-compatibility-and-restricted-curvature}
 On the event
 \(\lambda\ge2\|X^\top\xi/n\|_\infty\), if
 \(\phi(3,S)>0\), then
@@ -135,7 +137,7 @@ Apply \(2ab\le a^2+b^2\) to absorb half of the prediction term. The resulting bo
 
 ### Gaussian penalty calibration
 
-\begin{proposition}
+\begin{proposition}\label{proposition-gaussian-penalty-calibration}
 Suppose
 \(\xi\sim N(0,\sigma^2I_n)\) and
 \(\|X_j\|_2^2/n\le1\). Then for every \(\delta\in(0,1)\),
@@ -153,7 +155,7 @@ Each coordinate is centered normal with variance at most \(\sigma^2/n\). The Gau
 
 ### Slow and fast oracle inequalities
 
-\begin{theorem}
+\begin{theorem}\label{theorem-slow-and-fast-oracle-inequalities}
 Without a restricted-eigenvalue assumption, on the penalty event the Lasso satisfies for every comparator \(\beta\),
 \[
 \frac1n\|X\widehat\beta-X\beta^*\|_2^2
@@ -174,7 +176,7 @@ Compare the penalized objective at
 
 ### Prediction is easier than support recovery
 
-\begin{example}[Counterexample.]
+\begin{example}[Counterexample]\label{example-counterexample}
 If two columns are identical,
 \(X_1=X_2\), then the distributions induced by
 \((\beta_1,\beta_2)=(a,0)\) and \((0,a)\) are identical. Prediction of
@@ -183,7 +185,7 @@ If two columns are identical,
 
 ### Group sparsity
 
-\begin{definition}
+\begin{definition}\label{definition-group-sparsity}
 Given a partition
 \(\mathcal G\) of coordinates, the group Lasso solves
 \[
@@ -194,7 +196,7 @@ Its dual norm is
 \(\max_g\|u_g\|_2/w_g\), so the penalty event controls the maximum groupwise noise correlation.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-group-sparsity}
 If the true support consists of
 \(s_G\) groups and a group restricted-eigenvalue condition holds, then the prediction rate has order
 \[
@@ -208,7 +210,7 @@ The first term estimates coefficients within active groups; the second searches 
 
 ### Debiasing a Lasso coordinate
 
-\begin{definition}
+\begin{definition}\label{definition-debiasing-a-lasso-coordinate}
 Let
 \(\widehat\Sigma=X^\top X/n\), and let \(\widehat\Theta_j\) approximate the
 \(j\)th column of \(\widehat\Sigma^{-1}\), often by nodewise Lasso. The debiased estimator is
@@ -219,7 +221,7 @@ Let
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-debiasing-a-lasso-coordinate}
 Its exact decomposition is
 \[
 \widetilde\beta_j-\beta_j^*

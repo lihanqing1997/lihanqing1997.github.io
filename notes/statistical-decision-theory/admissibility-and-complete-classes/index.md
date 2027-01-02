@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 支配、可容许性与完全类"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/risk-bayes-and-minimax/"
 note_next_url: "/notes/statistical-decision-theory/sufficiency-and-reduction/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Admissibility excludes uniform improvement but does not select one procedure amo
 
 ### Domination and essential completeness
 
-\begin{definition}
+\begin{definition}\label{definition-domination-and-essential-completeness}
 A rule \(\delta_1\) dominates \(\delta_0\) if
 \[
 R(\theta,\delta_1)\leq R(\theta,\delta_0)
@@ -33,7 +35,7 @@ Every complete class contains all admissible rules up to risk equivalence. Essen
 
 ### Proper Bayes rules are admissible under full support
 
-\begin{theorem}
+\begin{theorem}\label{theorem-proper-bayes-rules-are-admissible-under-full-support}
 Let \(\Theta\) be a topological space, let \(\Pi\) assign positive mass to every nonempty open set, and suppose \(R(\theta,\delta)\) is continuous in \(\theta\) for every rule under comparison. Then every Bayes rule \(\delta_\Pi\) with finite Bayes risk is admissible.
 \end{theorem}
 
@@ -53,13 +55,13 @@ This contradicts Bayes optimality of \(\delta_\Pi\). \(\square\)
 
 Full support and continuity convert strict improvement at one parameter into positive prior-average improvement. Without either condition, a Bayes rule can be inadmissible at parameter values ignored by the prior.
 
-\begin{example}
+\begin{example}\label{example-proper-bayes-rules-are-admissible-under-full-support}
 If a prior is concentrated at one point \(\theta_0\), any rule minimizing risk at \(\theta_0\) is Bayes, regardless of its behavior elsewhere. Bayes optimality for a thin prior therefore carries no general admissibility guarantee.
 \end{example}
 
 ### Finite complete-class theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-finite-complete-class-theorem}
 Let \(\Theta\) be finite and assume the closed upper risk set
 \[
 \mathcal S
@@ -80,7 +82,7 @@ Normalize \(\pi\) to a prior. Thus \(r_0\) is Bayes. For an arbitrary rule, eith
 
 ### Generalized Bayes rules
 
-\begin{definition}
+\begin{definition}\label{definition-generalized-bayes-rules}
 Let \(\nu\) be a \(\sigma\)-finite, possibly improper measure on \(\Theta\). If the formal posterior expected loss
 \[
 a\mapsto
@@ -91,14 +93,14 @@ is well defined and minimized by \(\delta_\nu(x)\), then \(\delta_\nu\) is a gen
 
 An improper prior does not define a Bayes risk, so the proper-prior admissibility proof cannot be used. A generalized Bayes rule may be admissible or inadmissible. Admissibility must be established by approximation or a recurrence argument.
 
-\begin{example}[Example (location).]
+\begin{example}[location]\label{example-location}
 For
 \(X\sim N(\theta,\sigma^2)\), \(\theta\in\mathbb R\), squared loss, the Lebesgue prior gives the generalized Bayes estimator \(\delta(X)=X\). Diffuse normal priors approximate it and prove minimaxity. Its admissibility in one dimension requires an additional argument; diffuse-prior minimaxity alone does not prove admissibility.
 \end{example}
 
 ### Blyth's method
 
-\begin{theorem}[Theorem (Blyth criterion).]
+\begin{theorem}[Blyth criterion]\label{theorem-blyth-criterion}
 Let \(\delta_0\) have continuous finite risk. Suppose there are finite prior measures \(\nu_n\) and Bayes rules \(\delta_n\) such that for every nonempty open \(U\subset\Theta\),
 \[
 \liminf_n\nu_n(U)>0,

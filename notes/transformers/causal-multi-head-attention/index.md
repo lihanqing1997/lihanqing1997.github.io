@@ -12,7 +12,8 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Construct a causal attention matrix, combine multiple heads, and use a two-head intervention to measure redundancy.</p>
+**Learning goal.** Construct a causal attention matrix, combine multiple heads, and use a two-head intervention to measure redundancy.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="attention" lab_label="Lab 2 · Attention" %}
@@ -26,15 +27,14 @@ M_{tj}=\begin{cases}0,& j\le t,\\-\infty,& j>t.\end{cases}
 \]
 For a forbidden position, \(e^{s_{tj}+M_{tj}}=0\). The denominator therefore sums only over allowed positions. Every row has at least its diagonal available.
 
-\begin{example}[[Worked example 7.1 (Three prefix averages).](#triangular-mean){: .note-permalink}]
+\begin{workedexample}[Three prefix averages]\label{triangular-mean}
 For three positions with all unmasked scores zero, the attention matrix and scalar output for \(v=(2,8,5)^\top\) are
 \[
 A=\begin{pmatrix}1&0&0\\1/2&1/2&0\\1/3&1/3&1/3\end{pmatrix},\qquad
 Av=(2,5,5)^\top .
 \]
 If the last value changes from 5 to 50, the first two outputs stay fixed and the third becomes 20. This counterfactual is a direct test of an implementation’s causal mask.
-\end{example}
-{: #triangular-mean data-result-number="7.1"}
+\end{workedexample}
 
 ### Combining heads {#combining-heads}
 
@@ -42,7 +42,7 @@ For a fixed query \(t\), one head uses the same position weights \(a_{tj}\) in e
 
 Return to the prefix \(AB\) at \(t=2\). Give head 1 the uniform weights \(a^{(1)}_{2,:}=(1/2,1/2)\), and head 2 scores \((0,\log 3)\), so \(a^{(2)}_{2,:}=(1/4,3/4)\). Both heads use the same value rows \((1,0)\) and \((0,1)\). Their last-row outputs are \(o_1=(1/2,1/2)\) and \(o_2=(1/4,3/4)\), where the subscript now identifies the head. Concatenating \([o_1\mid o_2]\) gives four features. The output matrix \(W_O\) maps them back to the model width of two.
 
-\begin{definition}[[Definition 7.2 (Multi-head self-attention).](#head-output){: .note-permalink}]
+\begin{definition}[Multi-head self-attention]\label{head-output}
 Head \(r\) has its own \(Q_r,K_r,V_r\) projected from \(X\). For \(H\) heads of value width \(d_v\), write
 \[
 O_r=\operatorname{softmax}_{\mathrm{row}}(Q_rK_r^\top/\sqrt{d_k}+M)V_r,\qquad
@@ -50,7 +50,6 @@ Y=[O_1|\cdots|O_H]W_O .
 \]
 Here \(O_r\in\mathbb R^{T\times d_v}\) and \(W_O\in\mathbb R^{Hd_v\times d}\). Split \(W_O\) into row blocks \(W_{O,r}\). Then \(Y=\sum_{r=1}^H O_rW_{O,r}\). This identity shows where a head can be removed experimentally: set its summand to zero. <a href="#source-attn" aria-label="Source 1">[1]</a>
 \end{definition}
-{: #head-output data-result-number="7.2"}
 
 ### When removing either head looks harmless {#when-removing-either-head-looks-harmless}
 
@@ -82,22 +81,15 @@ For cross-attention, let \(H_y\) hold \(m\) target-prefix rows and \(H_x\) hold 
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-causal-induction}
+Suppose every block uses a causal mask, each feed-forward layer and normalization applies separately at each position, and the initial row depends only on its own token and position. Prove by induction that the final row at position \(t\) is a function of \(x_{1:t}\).
 
-<li id="exercise-causal-induction" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-causal-induction">Exercise 7.1.</a></strong> Suppose every block uses a causal mask, each feed-forward layer and normalization applies separately at each position, and the initial row depends only on its own token and position. Prove by induction that the final row at position \(t\) is a function of \(x_{1:t}\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Let \(D_\ell(t)\) be the input positions that can influence row \(t\) after \(\ell\) blocks. Start with \(D_0(t)\), then ask which earlier rows position \(t\) may read.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Fix weights and position labels. Let \(D_\ell(t)\) be the set of input positions whose tokens can influence row \(t\) at depth \(\ell\). The initial lookup gives \(D_0(t)\subseteq\{t\}\). Assume \(D_\ell(j)\subseteq\{1,\ldots,j\}\) for every \(j\). A query at \(t\) reads keys and values only from \(j\le t\). Its score normalization also sums only over those positions. Consequently
 
 \[
@@ -105,72 +97,45 @@ D_{\ell+1}(t)\subseteq\bigcup_{j\le t}D_\ell(j)\subseteq\bigcup_{j\le t}\{1,\ldo
 \]
 
 Adding the old row, normalizing its features, and transforming it positionwise leave this inclusion valid. Induction gives it for every block. If a normalization used statistics across future positions, that last step would fail.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-head-difference}
+For the two heads in this chapter, choose \(W_O\) so that the final two-dimensional row equals \(o_2-o_1\). Compute that row on \(AB\) and again on \(BB\) with both sets of weights held fixed.
 
-</li>
-
-<li id="exercise-head-difference" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-head-difference">Exercise 7.2.</a></strong> For the two heads in this chapter, choose \(W_O\) so that the final two-dimensional row equals \(o_2-o_1\). Compute that row on \(AB\) and again on \(BB\) with both sets of weights held fixed.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 The first two rows of \(W_O\) multiply head 1; the next two multiply head 2.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Stack \(-I_2\) above \(I_2\) to form a \(4\times2\) matrix. The projected row on \(AB\) is \((1/4,3/4)-(1/2,1/2)=(-1/4,1/4)\). On \(BB\) every value is \((0,1)\), so both weighted means are \((0,1)\) and their difference is zero. The output projection may subtract information. Its final entries need not be probabilities.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-head-constraint}
+In the two-head loss table, assign uniform probability to the acceptable subsets at threshold \(0.25\). Compute each head's inclusion probability and the probability of retaining neither. What would independent draws with the same marginals predict?
 
-</li>
-
-<li id="exercise-head-constraint" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-head-constraint">Exercise 7.3.</a></strong> In the two-head loss table, assign uniform probability to the acceptable subsets at threshold \(0.25\). Compute each head's inclusion probability and the probability of retaining neither. What would independent draws with the same marginals predict?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 List all four subsets and retain only those below the threshold.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The acceptable subsets are \(\{A\}\), \(\{B\}\) and \(\{A,B\}\). Each has probability \(1/3\) under the specified law. Hence \(P(A\text{ kept})=P(B\text{ kept})=2/3\), while \(P(\text{neither})=0\). Independence at those marginals would give \((1-2/3)^2=1/9\) to an unacceptable subset. The joint exclusion event exposes the constraint that either single-head inclusion probability misses. These frequencies depend on the chosen distribution over subsets.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-rectangular-attention}
+Take three real source tokens and two real target input positions. Count the permissible score entries for one head in encoder self-attention, target self-attention, and cross-attention. Which count changes if a fourth source token is appended?
 
-</li>
-
-<li id="exercise-rectangular-attention" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-rectangular-attention">Exercise 7.4.</a></strong> Take three real source tokens and two real target input positions. Count the permissible score entries for one head in encoder self-attention, target self-attention, and cross-attention. Which count changes if a fourth source token is appended?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Mark source–source, target–target and target–source pairs separately. Only one of the three grids is triangular.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The counts are \(3^2=9,\ 1+2=3,\ 2\cdot3=6\). With four source tokens they become \(16,3,8\). A target query can read the new source token at either target position. The target–target dependency still uses the same two-position triangle.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">After a head chooses its inputs, the block must decide how much of its update to add to the current representation. <a href="../a-decoder-block/">Residual connections, normalization, and feed-forward layers →</a></p>
 

@@ -8,15 +8,19 @@ note_prev_url: "/notes/reinforcement-learning/stochastic-approximation/"
 note_next_url: "/notes/reinforcement-learning/information-theoretic-lower-bounds/"
 note_template: unified-v1
 note_kind: appendix
+note_chapter: C
 ---
 {% capture lesson %}
+
+**Learning goal.** Derive the dual of a constrained optimization problem and relate entropy regularization to the log partition function.
+{: .note-learning-goal}
 
 {::nomarkdown}
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
 {:/nomarkdown}
 
 {::nomarkdown}
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">Sources and further reading</a></nav>
 {:/nomarkdown}
 
 {::nomarkdown}
@@ -27,15 +31,13 @@ note_kind: appendix
 
 For matrices and vectors of compatible dimensions, consider \[p^*=\sup_{x\ge0,\,Bx=b}c^\top x,\qquad d^*=\inf_{B^\top y\ge c}b^\top y.\] The equality multiplier \(y\) is unrestricted. The Lagrangian \(b^\top y+(c-B^\top y)^\top x\) has a finite supremum over \(x\ge0\) precisely when \(B^\top y\ge c\).
 
-\begin{proposition}[[Proposition C.1 (Duality gap).](#lp-gap){: .note-permalink}]
+\begin{proposition}[Duality gap]\label{lp-gap}
 For feasible \(x,y\), \(b^\top y-c^\top x=\sum_i x_i((B^\top y)_i-c_i)\ge0\). The gap vanishes exactly when every positive \(x_i\) has a tight dual inequality.
 \end{proposition}
-{: #lp-gap data-result-number="C.1"}
 
-\begin{proof}
+\begin{proof}\label{proof-lp-gap}
 Substitute \(b=Bx\) and use nonnegativity term by term. A zero gap certifies optimality of both vectors. In [Chapter 3](/notes/reinforcement-learning/occupancy-measures-and-duality/#duality), Bellman verification constructs such a pair explicitly.
 \end{proof}
-{: data-proof-status="proof" #proof-lp-gap}
 
 The finite-dimensional strong duality theorem states that a feasible linear program with finite optimum has an optimal dual solution with the same value. For discounted occupancy constraints, summing all flow equations yields unit total mass, so normalized nonnegative occupancies form a compact polytope.
 
@@ -47,15 +49,13 @@ Differentiating the finite sum gives \(\nabla\psi=p_z\), \(\nabla^2\psi=\eta(\op
 
 ### C.3  Mirror ascent {#mirror}
 
-\begin{lemma}[[Lemma C.2 (Three-point identity).](#three-point){: .note-permalink}]
+\begin{lemma}[Three-point identity]\label{three-point}
 Let \(q^+(a)\propto q(a)e^{\eta z_a}\). For any distribution \(p\), \[\eta\langle p-q^+,z\rangle=D(p\|q)-D(p\|q^+)-D(q^+\|q).\]
 \end{lemma}
-{: #three-point data-result-number="C.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-three-point}
 Subtract the divergences to obtain \(\langle p-q^+,\log(q^+/q)\rangle\). The normalizer is constant across actions and \(\sum_a(p_a-q_a^+)=0\).
 \end{proof}
-{: data-proof-status="proof" #proof-three-point}
 
 ### C.4  A local quadratic constraint {#quadratic}
 
@@ -63,52 +63,34 @@ For \(F\succ0\), \(g\ne0\) and \(d>0\), the maximizer of \(g^\top u\) subject to
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-C-1}
+When is the KL-regularized optimum unchanged from its reference?
 
-<li id="exercise-C-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-C-1">Exercise C.1.</a></strong> When is the KL-regularized optimum unchanged from its reference?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Compare action ratios.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 For full-support \(q\), \(p_z=q\) requires \(e^{\eta z_a}\) to be constant over actions. This is also sufficient.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-C-2}
+Why does a budget constraint on a maximization problem enter as \(-\lambda(c^\top x-b)\) with \(\lambda\ge0\)?
 
-</li>
-
-<li id="exercise-C-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-C-2">Exercise C.2.</a></strong> Why does a budget constraint on a maximization problem enter as \(-\lambda(c^\top x-b)\) with \(\lambda\ge0\)?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Evaluate this term at a feasible point.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Since \(c^\top x\le b\), the term is nonnegative there. Maximizing the Lagrangian over the relaxed domain thus supplies an upper bound. Taking the infimum over nonnegative multipliers tightens it.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3><ul>
 <li><a href="https://web.stanford.edu/~boyd/cvxbook/">Boyd and Vandenberghe, Convex Optimization, Chapters 3–5</a></li>
 </ul></section>
 {:/nomarkdown}

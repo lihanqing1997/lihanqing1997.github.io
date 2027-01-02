@@ -12,7 +12,8 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Derive the KL-regularized optimal response law and show how a pairwise preference can become a direct optimization loss.</p>
+**Learning goal.** Derive the KL-regularized optimal response law and show how a pairwise preference can become a direct optimization loss.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="preference" lab_label="Lab 4 · Preferences" %}
@@ -31,23 +32,21 @@ P(y_a\succ y_b\mid x)=\sigma(r(x,y_a)-r(x,y_b)),\qquad
 \]
 For the observed winner and loser, write \(r_w=r(x,y_w)\) and \(r_l=r(x,y_l)\). Their comparison contributes \(\log\sigma(r_w-r_l)\) to the log likelihood. **Adding any prompt-specific constant to every score preserves the comparison probabilities.** In reinforcement learning from human feedback (RLHF), one common procedure fits a reward model to these comparisons, then uses its predicted rewards to train a policy while limiting movement from a reference policy. <a href="#source-sft" aria-label="Source 1">[1]</a>
 
-\begin{definition}[[Definition 14.1 (Reward with a reference penalty).](#regularized-policy){: .note-permalink}]
+\begin{definition}[Reward with a reference penalty]\label{regularized-policy}
 Fix \(x\) and a finite response set. Abbreviate \(\pi_y=\pi(y\mid x)\), \(\rho_y=\rho(y\mid x)>0\), and \(r_y=r(x,y)\). For bounded rewards and penalty coefficient \(\beta>0\), maximize the objective
 \[
 J(\pi)=\sum_y\pi_y r_y-\beta\sum_y\pi_y\log(\pi_y/\rho_y).
 \]
 Increasing the reward of a response favors it. The second term attaches a cost to shifting probability mass away from the reference.
 \end{definition}
-{: #regularized-policy data-result-number="14.1"}
 
-\begin{proof}[Derivation.]
+\begin{proof}[Derivation.]\label{gibbs-policy}
 Let \(Z=\sum_y\rho_y e^{r_y/\beta}\), \(q_y=\rho_y e^{r_y/\beta}/Z\). Substituting \(\log q_y=\log\rho_y+r_y/\beta-\log Z\) gives
 \[
 J(\pi)=\beta\log Z-\beta D_{\mathrm{KL}}(\pi\Vert q).
 \]
 Nonnegativity of KL and equality only at \(\pi=q\) give the unique optimum. Consequently \(r_y=\beta\log(\pi_y^*/\rho_y)+\beta\log Z\).
 \end{proof}
-{: #gibbs-policy data-proof-status="derivation"}
 
 ### Eliminating the unknown additive constant {#eliminating-the-unknown-additive-constant}
 
@@ -59,10 +58,9 @@ Take the difference \(r_w-r_l\) using the optimal-policy expression above. Both 
 \]
 Each sequence log probability is the sum of its autoregressive token log probabilities. This objective trains directly on labeled pairs. Its derivation depends on the preference model and the chosen reference. <a href="#source-dpo" aria-label="Source 2">[2]</a>
 
-\begin{example}[[Worked example 14.2 (The same preference under two references).](#preference-odds){: .note-permalink}]
+\begin{workedexample}[The same preference under two references]\label{preference-odds}
 Take two answers, with \(\rho_w=\rho_l=0.5\), \(\pi_w=0.75,\pi_l=0.25,\beta=1\). The relative log odds are \(\log3\), predicting a preference probability \(3/4\) and loss \(-\log(3/4)\). If instead \(\rho=(0.75,0.25)=\pi\), both log ratios are zero and the implied probability is \(1/2\). **The contrast measures a change in odds relative to the chosen reference.**
-\end{example}
-{: #preference-odds data-result-number="14.2"}
+\end{workedexample}
 
 ### From one preference label to one policy update {#one-comparison-update}
 
@@ -90,22 +88,15 @@ The [RL chapter on feedback](/notes/reinforcement-learning/rlhf/) derives the po
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-reward-temperature}
+For equal reference probabilities and \(r_w-r_l=\log4\), find the optimal policy odds and the winning response probability for \(\beta=1\) and \(\beta=2\).
 
-<li id="exercise-reward-temperature" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-reward-temperature">Exercise 14.1.</a></strong> For equal reference probabilities and \(r_w-r_l=\log4\), find the optimal policy odds and the winning response probability for \(\beta=1\) and \(\beta=2\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Form the ratio of the two Gibbs probabilities so the partition function cancels.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 At the optimum the normalizer is common to both responses, so
 
 \[
@@ -113,72 +104,45 @@ At the optimum the normalizer is common to both responses, so
 \]
 
 For \(\beta=1\) the odds are 4 and \(\pi_w^*=4/(1+4)=0.8\). For \(\beta=2\) the odds are \(\sqrt4=2\), giving \(2/3\). The calculation of a probability from odds assumes these are the only two responses. As \(\beta\) increases without bound the optimal policy returns to the equal reference probabilities.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-reference-shift}
+A reference assigns probabilities \((0.8,0.2)\) to \((a,b)\), and \(a\) wins the observed comparison. At a current policy \((0.8,0.2)\) with \(\beta=2\), find the implied preference probability. Find the policy odds needed to move that probability to \(0.8\).
 
-</li>
-
-<li id="exercise-reference-shift" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-reference-shift">Exercise 14.2.</a></strong> A reference assigns probabilities \((0.8,0.2)\) to \((a,b)\), and \(a\) wins the observed comparison. At a current policy \((0.8,0.2)\) with \(\beta=2\), find the implied preference probability. Find the policy odds needed to move that probability to \(0.8\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 The logistic argument is \(\beta\) times the difference between policy and reference log odds.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Initially the log odds difference is \(\log4-\log4=0\), giving preference probability \(1/2\). A preference probability \(0.8\) has log odds \(\log4\). Thus \(2(\log O_\pi-\log4)=\log4\), or \(O_\pi=4\sqrt4=8\). This corresponds to \(\pi(a)=8/9\) on the two-answer space. The two answers to the exercise describe different events. \(P(a\succ b\mid x)=0.8\) describes a rater comparing the pair, while \(\pi(a\mid x)=8/9\) describes a draw from the policy.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-uncompared-response}
+Use three answers and a uniform reference. Two policies give \((a,b,c)\) probabilities \((0.6,0.2,0.2)\) and \((0.3,0.1,0.6)\). Compare their DPO losses for the preference \(a\succ b\) at \(\beta=1\) and their SFT losses for the demonstration \(a\).
 
-</li>
-
-<li id="exercise-uncompared-response" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-uncompared-response">Exercise 14.3.</a></strong> Use three answers and a uniform reference. Two policies give \((a,b,c)\) probabilities \((0.6,0.2,0.2)\) and \((0.3,0.1,0.6)\). Compare their DPO losses for the preference \(a\succ b\) at \(\beta=1\) and their SFT losses for the demonstration \(a\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 First form the two \(a:b\) odds. Then inspect the separate masses on \(a\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Both odds are 3, so both preference probabilities are \(\sigma(\log3)=3/4\) and both comparison losses are \(\log(4/3)\). The demonstration losses are \(-\log0.6\) and \(-\log0.3\), differing by \(\log2\). The third response gets much more mass in the second policy. Additional comparisons involving \(c\) or demonstrations can supply information missing from the single pair.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-reference-offset}
+The reference chooses \(a\) one quarter of the time. Three quarters of raters prefer it to \(b\). For \(\beta=1\) and then \(\beta=2\), find the fitted policy probability. Why can a majority of raters prefer \(a\) while the policy still selects it less than half the time?
 
-</li>
-
-<li id="exercise-reference-offset" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-reference-offset">Exercise 14.4.</a></strong> The reference chooses \(a\) one quarter of the time. Three quarters of raters prefer it to \(b\). For \(\beta=1\) and then \(\beta=2\), find the fitted policy probability. Why can a majority of raters prefer \(a\) while the policy still selects it less than half the time?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Multiply the reference odds by the preference odds raised to the power \(1/\beta\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Reference odds are \(1/3\) and preference odds are \(3\). At \(\beta=1\), the fitted odds are \(1\), hence probability \(1/2\). At \(\beta=2\) they are \(1/\sqrt3\), hence probability \(1/(1+\sqrt3)\simeq0.366\). The preference labels determine the increase over the reference log odds. The starting odds and the coefficient determine whether that increase crosses zero.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">A numerical reward provides another way to change a policy. Its training signal depends on which answers the current policy samples. <a href="../verifiable-rewards/">Policy gradients and verifiable rewards →</a></p>
 

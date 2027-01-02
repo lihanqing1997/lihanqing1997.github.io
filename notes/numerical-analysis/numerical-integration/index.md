@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 数值积分"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/numerical-differentiation/"
 note_next_url: "/notes/numerical-analysis/adaptive-integration/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Numerical integration replaces an integral by a weighted finite sum. The central
 
 ### Quadrature rule
 
-\begin{definition}
+\begin{definition}\label{definition-quadrature-rule}
 A quadrature rule approximates \(\int_a^b f(x)\,\mathrm{d}x\) by \(\sum_{j=1}^n w_j f(x_j)\). The nodes \(x_j\) and weights \(w_j\) determine the degree of exactness and stability of the rule.
 \end{definition}
 
 ### Newton-Cotes rules
 
-\begin{proposition}
+\begin{proposition}\label{proposition-newton-cotes-rules}
 Newton-Cotes rules integrate the polynomial interpolant through equally spaced nodes. The trapezoidal and Simpson rules are the most stable low-order examples; high-order closed Newton-Cotes rules may have undesirable weights.
 \end{proposition}
 
 ### Gaussian quadrature
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gaussian-quadrature}
 For a positive weight on an interval, the \(n\)-point Gaussian quadrature rule chooses nodes as zeros of an orthogonal polynomial and is exact for all polynomials of degree at most \(2n-1\).
 \end{theorem}
 
 ### Error representation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-error-representation}
 Quadrature error can be expressed through derivatives, Peano kernels, or orthogonal polynomial remainders. Each representation emphasizes a different cause of error: smoothness, endpoint behavior, or projection residual.
 \end{proposition}
 
 ### Oscillatory and singular integrals
 
-\begin{remark}
+\begin{remark}\label{remark-oscillatory-and-singular-integrals}
 No single quadrature rule is universally best. Oscillation, endpoint singularities, high dimension, and nonsmoothness each require specialized transformations or adaptive strategies.
 \end{remark}
 
@@ -55,7 +57,7 @@ w_i=\int_a^b\ell_i(x)\,\mathrm{d}x.
 The rule is exact on \(\mathcal P_n\). Symmetry can increase the degree of
 exactness by canceling odd moments.
 
-\begin{theorem}[Theorem (composite trapezoid error).]
+\begin{theorem}[composite trapezoid error]\label{theorem-composite-trapezoid-error}
 For \(f\in C^2[a,b]\) and a uniform mesh of width \(h=(b-a)/N\),
 \[
 \int_a^bf(x)\,\mathrm{d}x-T_N(f)
@@ -81,7 +83,7 @@ The integral of the quadratic factor is \(-h^3/6\), giving local error
 
 ### Gaussian quadrature
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gaussian-quadrature-2}
 Let \(x_1,\ldots,x_n\) be the
 zeros of the degree-\(n\) orthogonal polynomial for positive weight \(w\).
 There are positive weights \(\omega_i\) such that

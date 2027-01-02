@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 共轭族与指数族"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/posterior-and-decision/"
 note_next_url: "/notes/bayesian-statistics/prior-construction-jeffreys-weak-information/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Conjugacy is not merely a computational trick. It identifies families of priors 
 
 The natural exponential-family form makes the source of conjugacy transparent.
 
-\begin{definition}
+\begin{definition}\label{definition-conjugate-priors-in-exponential-families}
 Suppose
 \[
 p_\eta(x)=\exp\{\eta^\top T(x)-A(\eta)\}h(x).
@@ -27,7 +29,7 @@ A conjugate prior has density
 on the natural parameter space.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-conjugate-priors-in-exponential-families}
 After observing \(x_1,\ldots,x_n\), the posterior is in the same family with
 \[
 \alpha_n=\alpha+\sum_{i=1}^n T(x_i),\qquad \beta_n=\beta+n.
@@ -46,7 +48,7 @@ which is the same conjugate form with the updated hyperparameters.
 
 The simplest conjugate pairs should be remembered as algebraic templates.
 
-\begin{example}
+\begin{example}\label{example-beta-binomial-and-gamma-poisson-calculations}
 If \(X\mid p\sim\operatorname{Bin}(n,p)\) and \(p\sim\operatorname{Beta}(a,b)\), then
 \[
 p\mid X=x\sim\operatorname{Beta}(a+x,b+n-x).
@@ -61,7 +63,7 @@ If \(X_i\mid\lambda\sim\operatorname{Poisson}(\lambda)\) and \(\lambda\sim\opera
 
 Gaussian conjugacy shows the posterior mean as a precision-weighted average of prior information and data information.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-normal-normal-shrinkage}
 If \(X_i\mid\theta\sim N(\theta,\sigma^2)\) and \(\theta\sim N(m_0,\tau_0^2)\), then
 \[
 \theta\mid X^{(n)}\sim N(m_n,\tau_n^2),
@@ -84,13 +86,13 @@ The coefficient of \(\theta^2\) gives \(\tau_n^{-2}\), and the coefficient of \(
 
 Conjugacy gives exact formulas, but the same posterior is well-defined without conjugacy. Computation then approximates integrals rather than changing the target distribution.
 
-\begin{remark}
+\begin{remark}\label{remark-computation-beyond-conjugacy}
 Laplace approximation, Monte Carlo, Markov chain Monte Carlo, Hamiltonian Monte Carlo, and variational Bayes should all be read as different approximations to posterior expectations under the same Bayes formula.
 \end{remark}
 
 ### Conjugate exponential-family theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conjugate-exponential-family-theorem}
 Suppose
 \[
 p_\eta(x)=h(x)
@@ -127,7 +129,7 @@ The pair \((\xi,\nu)\) behaves like prior sufficient statistics and prior sample
 
 ### Gamma-Poisson prediction
 
-\begin{example}
+\begin{example}\label{example-gamma-poisson-prediction}
 Let
 \[
 X_i\mid\lambda\stackrel{\mathrm{iid}}{\sim}
@@ -161,7 +163,7 @@ E(\widetilde X\mid x)=\frac{a^\star}{b^\star},
 
 ### Normal model with unknown mean and variance
 
-\begin{theorem}
+\begin{theorem}\label{theorem-normal-model-with-unknown-mean-and-variance}
 Let
 \[
 X_i\mid\mu,\sigma^2\sim N(\mu,\sigma^2),
@@ -203,7 +205,7 @@ The resulting kernel is normal in \(\mu\mid\sigma^2\) and inverse-gamma in \(\si
 
 ### Conditional conjugacy and Gibbs sampling
 
-\begin{proposition}
+\begin{proposition}\label{proposition-conditional-conjugacy-and-gibbs-sampling}
 Suppose a joint posterior has full conditional distributions
 \[
 \pi(\theta_j\mid\theta_{-j},x).

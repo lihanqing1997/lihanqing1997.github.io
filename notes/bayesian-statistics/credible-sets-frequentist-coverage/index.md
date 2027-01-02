@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 可信集与频率覆盖"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/bernstein-von-mises-theorem/"
 note_next_url: "/notes/bayesian-statistics/laplace-bvm-and-misspecification/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ Credible sets are posterior probability statements; confidence sets are repeated
 
 The same random set can be evaluated under two probability measures.
 
-\begin{definition}
+\begin{definition}\label{definition-credibility-and-coverage}
 A set \(C_n(X)\) has posterior credibility \(1-\alpha\) if \(\Pi(C_n(X)\mid X)\ge1-\alpha\). It has frequentist coverage \(1-\alpha\) at \(\theta_0\) if
 \[
 P_{\theta_0}\{\theta_0\in C_n(X)\}\to1-\alpha.
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-credibility-and-coverage}
 Posterior probability conditions on the observed data. Coverage averages over repeated data generated at a fixed parameter.
 \end{remark}
 
@@ -30,7 +32,7 @@ Posterior probability conditions on the observed data. Coverage averages over re
 
 In regular parametric models, BvM supplies the bridge between the two notions.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-coverage-from-bvm}
 Under BvM, credible ellipsoids based on the efficient center and information matrix have asymptotic frequentist coverage equal to their posterior credibility.
 \end{theorem}
 
@@ -42,7 +44,7 @@ The local posterior radius converges to the Gaussian quantile, while the samplin
 
 Marginal intervals can have good first-order coverage even when joint sets require more care.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-marginal-credible-intervals}
 If a scalar functional \(\psi(\theta)\) is differentiable and BvM holds for \(\theta\), then the marginal posterior of \(\sqrt n(\psi(\theta)-\psi(\hat\theta_n))\) is asymptotically normal with variance \(\dot\psi^\top I^{-1}\dot\psi\).
 \end{proposition}
 
@@ -54,13 +56,13 @@ Apply the delta method to the local posterior variable and to the sampling distr
 
 In infinite-dimensional models, credible balls may undercover unless inflated or carefully centered.
 
-\begin{remark}
+\begin{remark}\label{remark-nonparametric-credible-sets}
 Posterior contraction alone does not guarantee coverage. Bias, polished-tail conditions, self-similarity assumptions, or hierarchical adaptation can determine whether credible sets have honest frequentist coverage.
 \end{remark}
 
 ### Credible ellipsoids under BvM
 
-\begin{theorem}
+\begin{theorem}\label{theorem-credible-ellipsoids-under-bvm}
 Under the regular BvM theorem, let
 \[
 C_n
@@ -102,7 +104,7 @@ Slutsky's theorem replaces \(I_{\theta_0}\) by \(I_{\widehat\theta_n}\).
 
 ### Equal-tail and highest-density intervals
 
-\begin{definition}
+\begin{definition}\label{definition-equal-tail-and-highest-density-intervals}
 A scalar equal-tail interval is
 \[
 [q_{\alpha/2},q_{1-\alpha/2}],
@@ -116,7 +118,7 @@ with threshold chosen to contain probability \(1-\alpha\).
 
 For a symmetric unimodal normal posterior they coincide. In a skewed or multimodal posterior, an HPD set can be asymmetric or disconnected, while an equal-tail interval is connected and transformation-equivariant under monotone maps. HPD sets are not generally invariant under reparameterization because density height changes by a Jacobian.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-equal-tail-and-highest-density-intervals}
 If \(\phi=g(\theta)\) is strictly increasing, the image of a \(\theta\)-equal-tail interval is the equal-tail interval for \(\phi\).
 \end{proposition}
 
@@ -130,7 +132,7 @@ under a strictly increasing map.
 
 ### One-sided credible bounds
 
-\begin{proposition}
+\begin{proposition}\label{proposition-one-sided-credible-bounds}
 If the posterior \(1-\alpha\) upper bound is
 \[
 U_n=\widehat\theta_n+
@@ -169,7 +171,7 @@ for first-order matching, and sometimes \(O(n^{-3/2})\) error under stronger mat
 
 ### Bias versus posterior radius
 
-\begin{proposition}
+\begin{proposition}\label{proposition-bias-versus-posterior-radius}
 Suppose a scalar posterior is approximately
 \[
 N(\theta_0+b_n,r_n^2)
@@ -190,7 +192,7 @@ This is the central nonparametric coverage problem: posterior spread can contrac
 
 ### Honesty and adaptation
 
-\begin{definition}
+\begin{definition}\label{definition-honesty-and-adaptation}
 A confidence set \(C_n\) is honest over a class \(\mathcal F\) if
 \[
 \liminf_n\inf_{f\in\mathcal F}

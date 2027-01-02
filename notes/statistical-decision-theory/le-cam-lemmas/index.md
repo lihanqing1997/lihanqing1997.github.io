@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 勒卡姆引理"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/weak-convergence-of-experiments/"
 note_next_url: "/notes/statistical-decision-theory/gaussian-shift-experiments/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Le Cam's lemmas are change-of-measure theorems for triangular arrays. The first 
 
 ### Le Cam's first lemma
 
-\begin{theorem}
+\begin{theorem}\label{theorem-le-cam-s-first-lemma}
 Let \(Q_n\ll P_n\) and
 \(L_n=\mathrm{d}Q_n/\mathrm{d}P_n\). Suppose
 \[
@@ -37,7 +39,7 @@ Applying the first assertion in the reverse direction yields
 \(P_n\triangleleft Q_n\). \(\square\)
 \end{proof}
 
-\begin{example}[Example (lost mass).]
+\begin{example}[lost mass]\label{example-lost-mass}
 Let
 \(P_n(A_n)=1/n\) and set \(L_n=n1_{A_n}\). Then \(E_{P_n}L_n=1\), but
 \(L_n\to0\) in \(P_n\)-probability, so \(EL=0\). The measure \(Q_n\) puts all mass on \(A_n\), and is not contiguous with respect to \(P_n\). This is exactly probability mass escaping through rare, enormous likelihood ratios.
@@ -45,7 +47,7 @@ Let
 
 ### Le Cam's third lemma
 
-\begin{theorem}
+\begin{theorem}\label{theorem-le-cam-s-third-lemma}
 Suppose \(Q_n\ll P_n\) and, under \(P_n\),
 \[
 (T_n,L_n)\rightsquigarrow(T,L),
@@ -79,7 +81,7 @@ The right side is a probability expectation because \(L\geq0\) and \(EL=1\). \(\
 
 ### Gaussian exponential tilting
 
-\begin{theorem}[Theorem (Gaussian form of the third lemma).]
+\begin{theorem}[Gaussian form of the third lemma]\label{theorem-gaussian-form-of-the-third-lemma}
 Suppose under \(P_n\),
 \[
 \begin{pmatrix}T_n\\ \log L_n\end{pmatrix}
@@ -113,7 +115,7 @@ This follows from the joint Gaussian moment-generating function evaluated at \((
 
 ### LAN alternatives
 
-\begin{corollary}
+\begin{corollary}\label{corollary-lan-alternatives}
 Suppose a model is LAN:
 \[
 \log\frac{\mathrm{d}P_{n,h}}{\mathrm{d}P_{n,0}}
@@ -139,7 +141,7 @@ It is positive and has mean one, so the first lemma gives mutual contiguity. The
 
 ### Local power
 
-\begin{example}
+\begin{example}\label{example-local-power}
 If a scalar statistic satisfies jointly
 \[
 (T_n,\Delta_n)\rightsquig N\!\left(

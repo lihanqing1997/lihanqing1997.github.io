@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 可微性与泰勒展开"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/equicontinuity-and-arzela-ascoli/"
 note_next_url: "/notes/real-analysis/mean-value-theorems/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Differentiability is linear approximation at small scales. Taylor's theorem refi
 
 In one dimension, the derivative is the coefficient of the first-order local model.
 
-\begin{definition}
+\begin{definition}\label{definition-derivative-as-best-linear-approximation}
 Let \(x\) be an interior point of an interval \(I\). A function \(f:I\to\mathbb R\) is differentiable at \(x\) if there is a number \(A\) such that
 \[
 f(x+h)=f(x)+Ah+r(h),\qquad \frac{r(h)}{|h|}\longrightarrow0.
@@ -26,7 +28,7 @@ f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-derivative-as-best-linear-approximation}
 If \(f\) is differentiable at \(x\), then \(f(x+h)=f(x)+f'(x)h+o(h)\) as \(h\to0\), and \(f\) is continuous at \(x\).
 \end{proposition}
 
@@ -38,7 +40,7 @@ The definition says \((f(x+h)-f(x))/h=f'(x)+r(h)\) with \(r(h)\to0\). Multiplyin
 
 Differentiability is stable under the usual algebraic operations.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-algebra-and-chain-rules}
 If \(f,g\) are differentiable at \(x\), then \(f+g\), \(fg\), and \(f/g\) where \(g(x)\ne0\), are differentiable at \(x\). If \(g\) is differentiable at \(x\) and \(f\) is differentiable at \(g(x)\), then \((f\circ g)'(x)=f'(g(x))g'(x)\).
 \end{theorem}
 
@@ -76,7 +78,7 @@ f(g(x+h))-f(g(x))
 
 Higher derivatives give polynomial approximations and quantitative errors.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-taylor-theorem-with-remainder}
 If \(f\in C^{n+1}\) on an interval containing \(a\) and \(x\), then
 \[
 f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}
@@ -101,7 +103,7 @@ G^{(n+1)}(\xi)=f^{(n+1)}(\xi)-(n+1)!C,
 the asserted formula follows.
 \end{proof}
 
-\begin{corollary}[Corollary (quantitative remainder).]
+\begin{corollary}[quantitative remainder]\label{corollary-quantitative-remainder}
 If \(|f^{(n+1)}(t)|\le M\) between \(a\) and \(x\), then
 \[
 \left|f(x)-\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k\right|
@@ -112,7 +114,7 @@ For example, taking \(f(x)=e^x\) at \(a=0\) proves convergence of its Taylor pol
 
 ### Integral remainder
 
-\begin{theorem}
+\begin{theorem}\label{theorem-integral-remainder}
 If \(f^{(n)}\) is absolutely continuous between \(a\) and \(x\), then
 \[
 f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k
@@ -134,7 +136,7 @@ Induction proves the formula. Unlike the Lagrange form, this remainder also work
 
 The Peano remainder is often cleaner for asymptotics.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-peano-form}
 If \(f\) has \(n\) derivatives near \(a\) and \(f^{(n)}\) is continuous at \(a\), then
 \[
 f(a+h)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}h^k+o(h^n).
@@ -154,7 +156,7 @@ Since \(\xi_h\to a\) and \(f^{(n)}\) is continuous at \(a\), the right side tend
 
 The first derivative gives the local linear response; the second derivative controls local curvature and identifiability.
 
-\begin{remark}
+\begin{remark}\label{remark-quadratic-expansions-in-statistical-asymptotics}
 If \(M_n'(\widehat\theta_n)=0\), expansion around \(\theta_0\) gives
 \[
 0=M_n'(\theta_0)+M_n''(\theta_0)(\widehat\theta_n-\theta_0)

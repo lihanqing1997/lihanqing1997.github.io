@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. Kaplan-Meier 与 Nelson-Aalen 估计量"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/survival-functions-hazards-censoring/"
 note_next_url: "/notes/survival-analysis/counting-processes-martingales/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The Kaplan-Meier estimator reconstructs survival by multiplying empirical condit
 
 ### Risk sets and observed failures
 
-\begin{definition}
+\begin{definition}\label{definition-risk-sets-and-observed-failures}
 For independently right-censored observations \((X_i,\Delta_i)\), define
 \[
 N_i(t)=1\{X_i\le t,\Delta_i=1\},\qquad
@@ -31,7 +33,7 @@ The convention \(Y_i(t)=1\{X_i\ge t\}\) makes a subject failing at \(t\) a membe
 
 ### The product-limit likelihood
 
-\begin{theorem}[Theorem (Kaplan-Meier NPMLE).]
+\begin{theorem}[Kaplan-Meier NPMLE]\label{theorem-kaplan-meier-npmle}
 Assign a conditional failure probability \(q_j=P(T=t_j\mid T\ge t_j)\) at each observed failure time. The nonparametric likelihood is
 \[
 L(q_1,\ldots,q_m)
@@ -54,7 +56,7 @@ A subject failing at \(t_j\) contributes \(q_j\) after surviving all earlier eve
 which is strictly concave and has maximizer \(q_j=d_j/r_j\) when \(0<d_j<r_j\), with boundary cases obtained continuously. Multiplication of the estimated conditional survival probabilities yields \(\widehat S\).
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-the-product-limit-likelihood}
 Suppose the ordered observations are
 \[
 (2,1),(3,0),(4,1),(5,1),(6,0).
@@ -74,7 +76,7 @@ The censored observation at time \(3\) reduces later risk sets but causes no sur
 
 ### Nelson-Aalen cumulative hazard
 
-\begin{definition}
+\begin{definition}\label{definition-nelson-aalen-cumulative-hazard}
 The Nelson-Aalen estimator is
 \[
 \widehat\Lambda(t)
@@ -88,7 +90,7 @@ Its product-integral transform
 equals \(\widehat S(t)\) exactly.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-nelson-aalen-cumulative-hazard}
 If
 \(\max_{t_j\le t}d_j/r_j\le c<1\), then
 \[
@@ -111,7 +113,7 @@ Apply this inequality to every hazard jump and sum.
 
 ### Martingale representation and consistency
 
-\begin{theorem}
+\begin{theorem}\label{theorem-martingale-representation-and-consistency}
 Assume independent censoring and a continuous event hazard \(\lambda\). Then
 \[
 M_i(t)=N_i(t)-\int_0^tY_i(u)\lambda(u)\,\mathrm{d}u
@@ -146,7 +148,7 @@ Lenglart's or Doob's inequality makes the martingale supremum \(o_P(1)\). The ev
 
 ### Gaussian limits and variance estimation
 
-\begin{theorem}[Theorem (Nelson-Aalen limit).]
+\begin{theorem}[Nelson-Aalen limit]\label{theorem-nelson-aalen-limit}
 Under the preceding assumptions and a martingale Lindeberg condition,
 \[
 \sqrt n\{\widehat\Lambda-\Lambda\}
@@ -173,7 +175,7 @@ n\int_0^t\frac{\lambda(u)}{Y(u)}\,\mathrm{d}u
 Its jumps are bounded by \(\sqrt n/Y(u)=O_P(n^{-1/2})\), so the martingale functional central limit theorem applies. Replacing the compensator \(Y\lambda\,\mathrm{d}u\) by \(\mathrm{d}N\) gives \(\widehat V_\Lambda\); their difference is a martingale integral of smaller order.
 \end{proof}
 
-\begin{theorem}[Theorem (Greenwood formula).]
+\begin{theorem}[Greenwood formula]\label{theorem-greenwood-formula}
 For the Kaplan-Meier estimator,
 \[
 \widehat{\operatorname{Var}}\{\widehat S(t)\}

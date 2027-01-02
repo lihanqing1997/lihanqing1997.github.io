@@ -6,18 +6,20 @@ breadcrumb_child_label_zh: "5. 柯西积分公式"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/cauchy-theorem/"
 note_next_url: "/notes/complex-analysis/cauchy-estimates-and-analyticity/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
 ### Integral representation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-integral-representation}
 If \(f\) is holomorphic on a neighborhood of \(\overline{D(a,r)}\), then for \(|z-a|<r\), \[ f(z)=\frac{1}{2\pi i}\int_{|\zeta-a|=r}\frac{f(\zeta)}{\zeta-z}\,\mathrm{d}\zeta. \] Values inside the circle are determined by boundary values.
 \end{theorem}
 
 ### Derivative formula
 
-\begin{corollary}
+\begin{corollary}\label{corollary-derivative-formula}
 Under the same hypotheses, \[ f^{(n)}(z)=\frac{n!}{2\pi i}\int_{|\zeta-a|=r}\frac{f(\zeta)}{(\zeta-z)^{n+1}}\,\mathrm{d}\zeta. \] Thus holomorphic functions are automatically infinitely complex differentiable.
 \end{corollary}
 
@@ -29,19 +31,19 @@ Subtract \(f(z)\) inside the numerator: \((f(\zeta)-f(z))/(\zeta-z)\) is holomor
 
 ### Mean value property
 
-\begin{corollary}
+\begin{corollary}\label{corollary-mean-value-property}
 For a circle centered at \(a\), Cauchy's formula implies \(f(a)=(2\pi)^{-1}\int_0^{2\pi}f(a+re^{it})\,\mathrm{d}t\). Holomorphic functions equal their circular averages.
 \end{corollary}
 
 ### Analyticity follows
 
-\begin{theorem}
+\begin{theorem}\label{theorem-analyticity-follows}
 Expanding \((\zeta-z)^{-1}\) as a geometric series inside the contour gives a convergent power series for \(f\). Hence every holomorphic function is analytic.
 \end{theorem}
 
 ### Boundary dependence
 
-\begin{remark}
+\begin{remark}\label{remark-boundary-dependence}
 The formula is local: the contour must lie in the domain. Singularities between the point and the contour change the representation by adding residue contributions.
 \end{remark}
 
@@ -49,7 +51,7 @@ The formula is local: the contour must lie in the domain. Singularities between 
 
 ### Interior values from boundary data
 
-\begin{theorem}[Theorem (Cauchy integral formula).]
+\begin{theorem}[Cauchy integral formula]\label{theorem-cauchy-integral-formula}
 Let
 \(\Gamma\) be a positively oriented cycle null-homologous in \(\Omega\), and
 let \(f\) be holomorphic on \(\Omega\). For
@@ -80,7 +82,7 @@ The removable value makes \(g\) holomorphic. Cauchy's theorem gives
 
 ### All derivatives at once
 
-\begin{theorem}
+\begin{theorem}\label{theorem-all-derivatives-at-once}
 If the circle
 \(|\zeta-z_0|=r\) and its interior lie in \(\Omega\), then for
 \(|z-z_0|<r\) and \(n\ge0\),
@@ -101,7 +103,7 @@ contour integral is justified by uniform convergence. Repeatedly differentiating
 
 ### Taylor expansion and analytic rigidity
 
-\begin{corollary}
+\begin{corollary}\label{corollary-taylor-expansion-and-analytic-rigidity}
 Every holomorphic function
 is analytic. For \(|z-z_0|<r\),
 \[

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. 基准风险与生存预测"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/large-sample-theory-cox/"
 note_next_url: "/notes/survival-analysis/time-dependent-covariates-risk-sets/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Partial likelihood estimates relative risk without specifying the baseline hazar
 
 ### Breslow estimator
 
-\begin{definition}
+\begin{definition}\label{definition-breslow-estimator}
 For
 \[
 S_n^{(0)}(\beta,t)=\sum_{i=1}^nY_i(t)e^{\beta^\top Z_i(t)},
@@ -28,7 +30,7 @@ The fitted estimator is
 \(\widehat\Lambda_0(t)=\widehat\Lambda_0(t;\widehat\beta)\).
 \end{definition}
 
-\begin{theorem}[Theorem (profile NPMLE).]
+\begin{theorem}[profile NPMLE]\label{theorem-profile-npmle}
 If the baseline cumulative hazard is allowed to jump only at observed event times and ties are handled by the Breslow convention, then for fixed \(\beta\) its maximizing jump at \(t_j\) is
 \[
 \Delta\widehat\Lambda_0(t_j;\beta)
@@ -45,7 +47,7 @@ This strictly concave function has derivative
 \(d_j/\alpha_j-S_n^{(0)}(\beta,t_j)\), whose zero gives the stated jump. Summing the jumps gives the estimator.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-breslow-estimator}
 With a binary covariate and fitted coefficient \(\widehat\beta=\log2\), suppose an event time has three unexposed and two exposed subjects at risk, with one observed failure. The weighted risk-set size is
 \[
 3e^0+2e^{\log2}=7,
@@ -55,7 +57,7 @@ so the baseline cumulative hazard jumps by \(1/7\). An unexposed subject's fitte
 
 ### Consistency and first-order expansion
 
-\begin{theorem}
+\begin{theorem}\label{theorem-consistency-and-first-order-expansion}
 Under the regularity conditions of the preceding page,
 \[
 \sup_{t\le\tau}
@@ -106,7 +108,7 @@ At \(\beta_0\), this derivative converges uniformly to \(-B(t)\). Replacing norm
 
 ### Joint Gaussian limit
 
-\begin{theorem}
+\begin{theorem}\label{theorem-joint-gaussian-limit}
 The pair
 \[
 \left(
@@ -129,7 +131,7 @@ converges jointly to a centered Gaussian element in
 Stack the martingale-integral representations of \(\widehat\beta\) and \(\widehat\Lambda_0\). Their predictable covariance functions converge uniformly, and their jumps vanish. The multivariate martingale FCLT gives joint Gaussian convergence. Substitution of the influence representation for \(\widehat\beta\) yields the displayed \(\phi_{\Lambda,t}\).
 \end{proof}
 
-\begin{proposition}[Proposition (plug-in covariance).]
+\begin{proposition}[plug-in covariance]\label{proposition-plug-in-covariance}
 A consistent covariance estimator is obtained from empirical influence values
 \[
 \widehat\phi_{\Lambda,t,i}
@@ -150,7 +152,7 @@ using
 
 ### Conditional survival prediction
 
-\begin{definition}
+\begin{definition}\label{definition-conditional-survival-prediction}
 For a fixed covariate vector \(z\),
 \[
 \widehat S(t\mid z)
@@ -167,7 +169,7 @@ For a predictable future path \(z(u)\),
 provided the full path is meaningful and available for prediction.
 \end{definition}
 
-\begin{theorem}[Theorem (delta-method influence function).]
+\begin{theorem}[delta-method influence function]\label{theorem-delta-method-influence-function}
 Let
 \[
 H_z(t)=e^{\beta_0^\top z}\Lambda_0(t),
@@ -203,7 +205,7 @@ Three quantities must not be conflated:
 - the absolute risk \(1-S(t\mid z)\), which depends on \(\Lambda_0\) and a time horizon;
 - the restricted mean survival time \[ \mu_z(\tau)=\int_0^\tau S(t\mid z)\,\mathrm{d}t, \] which summarizes survival on the time scale.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-prediction-targets-and-calibration}
 If
 \(\widehat S(\cdot\mid z)\) converges uniformly and is bounded by one, then
 \[

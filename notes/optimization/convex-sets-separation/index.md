@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 凸集与分离"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/optimization-problems-local-minima/"
 note_next_url: "/notes/optimization/convex-functions-subdifferentials/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ obtained from one elementary inequality in the Euclidean inner product.
 
 ### Convex combinations, hulls, and cones
 
-\begin{definition}
+\begin{definition}\label{definition-convex-combinations-hulls-and-cones}
 A set
 \(C\subset\mathbb R^d\) is convex if
 \[
@@ -34,7 +36,7 @@ positive-semidefinite matrices form convex sets. A sphere and the set
 \(\{x:x_1x_2\ge1\}\) do not. Intersections of arbitrary families of convex sets
 are convex, while unions generally are not.
 
-\begin{theorem}[Carath?odory's theorem.]
+\begin{theorem}[Carathéodory's theorem]\label{theorem-caratheodory-s-theorem}
 If
 \(x\in\operatorname{conv}A\subset\mathbb R^d\), then \(x\) is a convex
 combination of at most \(d+1\) points of \(A\).
@@ -55,7 +57,7 @@ coefficient has become zero. Repeating removes points until at most
 
 ### Nearest points in closed convex sets
 
-\begin{theorem}[Projection theorem.]
+\begin{theorem}[Projection theorem]\label{theorem-projection-theorem}
 Let
 \(C\subset\mathbb R^d\) be nonempty, closed, and convex. For every
 \(x\in\mathbb R^d\), there is a unique point \(p=P_Cx\in C\) satisfying
@@ -89,7 +91,7 @@ inequality implies
 proving that \(p\) is the projection.
 \end{proof}
 
-\begin{proposition}[Firm nonexpansiveness.]
+\begin{proposition}[Firm nonexpansiveness]\label{proposition-firm-nonexpansiveness}
 For all
 \(x,z\in\mathbb R^d\),
 \[
@@ -113,7 +115,7 @@ Cauchy-Schwarz gives the second.
 
 ### Separation obtained from projection
 
-\begin{theorem}[Strict separation of a point.]
+\begin{theorem}[Strict separation of a point]\label{theorem-strict-separation-of-a-point}
 If
 \(C\subset\mathbb R^d\) is nonempty, closed, and convex and \(x\notin C\),
 then there are \(a\ne0\) and \(b\in\mathbb R\) such that

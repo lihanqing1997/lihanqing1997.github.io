@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 子流形与浸入"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/tensor-fields/"
 note_next_url: "/notes/differential-geometry/differential-forms/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ which regular level sets, immersed images, and embeddings follow.
 
 ### Immersions, submersions, and embeddings
 
-\begin{definition}
+\begin{definition}\label{definition-immersions-submersions-and-embeddings}
 A smooth map
 \(F:M^m\to N^n\) is an immersion at \(p\) if
 \(\mathrm{d}F_p\) is injective, and a submersion if it is surjective. It is an
@@ -23,7 +25,7 @@ embedding if it is an immersion and a homeomorphism onto its image with the
 subspace topology.
 \end{definition}
 
-\begin{theorem}[Theorem (constant rank).]
+\begin{theorem}[constant rank]\label{theorem-constant-rank}
 If
 \(\operatorname{rank}\mathrm{d}F=r\) near \(p\), there are coordinates about
 \(p\) and \(F(p)\) in which
@@ -38,7 +40,7 @@ normal forms for immersions and submersions.
 
 ### Regular level sets
 
-\begin{theorem}[Theorem (regular value).]
+\begin{theorem}[regular value]\label{theorem-regular-value}
 If
 \(F:M^m\to N^n\) and \(q\in N\) is a regular value, meaning
 \(\mathrm{d}F_p\) is surjective for every \(p\in F^{-1}(q)\), then
@@ -56,7 +58,7 @@ then cut out by \(x^1=\cdots=x^n=\text{constant}\), so the remaining
 gives the tangent-space formula.
 \end{proof}
 
-\begin{example}[Example (sphere and orthogonal group).]
+\begin{example}[sphere and orthogonal group]\label{example-sphere-and-orthogonal-group}
 For \(F(x)=|x|^2\), every \(r^2>0\) is regular and
 \[
 T_xS_r^{n-1}=\{v:x\cdot v=0\}.
@@ -76,7 +78,7 @@ its image is not locally Euclidean there with the subspace topology. An
 injective immersion need not be an embedding if its inverse onto the image is
 not continuous. A proper injective immersion, however, is an embedding.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-immersed-versus-embedded-images}
 If \(F:M\to N\) is a
 proper injective immersion, then \(F\) is an embedding.
 \end{proposition}

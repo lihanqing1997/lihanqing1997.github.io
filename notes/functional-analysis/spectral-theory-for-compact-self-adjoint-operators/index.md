@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 紧自伴算子的谱理论"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/compact-operators/"
 note_next_url: "/notes/functional-analysis/bounded-spectral-theorem-and-functional-calculus/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Compact self-adjoint operators are the closest infinite-dimensional analogue of 
 
 For self-adjoint operators, the quadratic form \(\langle Tx,x\rangle\) contains spectral information. Maximizing it is the infinite-dimensional analogue of Rayleigh quotient arguments.
 
-\begin{lemma}
+\begin{lemma}\label{lemma-quadratic-form-of-a-self-adjoint-operator}
 If \(T=T^*\in\mathcal L(H)\), then \(\|T\|=\sup_{\|x\|=1}|\langle Tx,x\rangle|\).
 \end{lemma}
 
@@ -27,7 +29,7 @@ The inequality \(\sup|\langle Tx,x\rangle|\le\|T\|\) is Cauchy-Schwarz. For the 
 
 Compactness turns a maximizing sequence into a convergent subsequence. That compactness is what produces an eigenvector.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-existence-of-an-eigenvalue}
 If \(T\ne0\) is compact and self-adjoint on a Hilbert space \(H\), then either \(\|T\|\) or \(-\|T\|\) is an eigenvalue.
 \end{theorem}
 
@@ -41,7 +43,7 @@ Compute \(\|(T-\|T\|I)x_n\|^2=\|Tx_n\|^2-2\|T\|\langle Tx_n,x_n\rangle+\|T\|^2\)
 
 Self-adjointness makes eigenspaces for different eigenvalues orthogonal. This gives the decomposition its Hilbert-space geometry.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-orthogonal-eigenspaces}
 If \(T=T^*\) and \(Tx=\lambda x\), \(Ty=\mu y\) with \(\lambda\ne\mu\), then \(x\perp y\). Nonzero eigenspaces of a compact operator are finite-dimensional.
 \end{proposition}
 
@@ -53,7 +55,7 @@ If \(T=T^*\) and \(Tx=\lambda x\), \(Ty=\mu y\) with \(\lambda\ne\mu\), then \(x
 
 The spectral theorem for compact self-adjoint operators is the precise diagonalization result that survives from finite-dimensional symmetric matrices.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-compact-self-adjoint-spectral-theorem}
 Let \(T=T^*\) be compact on \(H\). There is an orthonormal set of eigenvectors \((e_j)\) for the nonzero eigenvalues \((\lambda_j)\) such that \(\lambda_j\to0\) if infinitely many occur, and \(H=\ker T\oplus\overline{\operatorname{span}}\{e_j\}\). Moreover \(Tx=\sum_j\lambda_j\langle x,e_j\rangle e_j\).
 \end{theorem}
 
@@ -67,7 +69,7 @@ If the process leaves a reducing subspace \(K\) on which \(T\) has no nonzero ei
 
 Positivity orders the spectrum and makes quadratic-form estimates especially transparent.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-positive-compact-operators}
 If \(T\) is compact, self-adjoint, and positive, then all nonzero eigenvalues are positive and \(T\) has a positive square root \(T^{1/2}\) given by \(T^{1/2}x=\sum_j\lambda_j^{1/2}\langle x,e_j\rangle e_j\).
 \end{corollary}
 
@@ -79,7 +81,7 @@ For an eigenvector \(e\), \(\lambda\|e\|^2=\langle Te,e\rangle\ge0\), so \(\lamb
 
 Kernel operators provide a concrete image: compact self-adjoint operators behave like infinite matrices with eigenfunction expansions.
 
-\begin{example}
+\begin{example}\label{example-mercer-type-intuition}
 Symmetric compact integral operators are infinite-dimensional analogues of symmetric matrices. The eigenfunction expansion diagonalizes the kernel in \(L^2\), and truncating the expansion gives finite-rank approximations.
 \end{example}
 

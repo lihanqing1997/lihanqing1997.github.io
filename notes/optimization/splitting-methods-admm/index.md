@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "23. 分裂方法与 ADMM"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/proximal-gradient-methods/"
 note_next_url: "/notes/optimization/sparse-optimization-coordinate-proximal-methods/"
+note_kind: chapter
+note_chapter: 23
 ---
 {% capture lesson %}
 
@@ -29,7 +31,7 @@ For penalty \(\rho>0\), the augmented Lagrangian is
 The quadratic term changes the algorithm but not the feasible primal
 solutions or KKT equations.
 
-\begin{definition}
+\begin{definition}\label{definition-the-augmented-lagrangian}
 With scaled dual
 variable \(u=y/\rho\), ADMM performs
 \[
@@ -52,7 +54,7 @@ condition induced by the second block.
 
 ### KKT residuals from the subproblems
 
-\begin{proposition}[Approximate stationarity.]
+\begin{proposition}[Approximate stationarity]\label{proposition-approximate-stationarity}
 Let
 \(y^{k+1}=\rho u^{k+1}\). The ADMM optimality equations imply
 \[
@@ -79,7 +81,7 @@ dual update to obtain the second inclusion and the stated \(s^{k+1}\).
 
 ### Convex convergence
 
-\begin{theorem}[ADMM convergence.]
+\begin{theorem}[ADMM convergence]\label{theorem-admm-convergence}
 Suppose \(f\)
 and \(g\) are proper, closed, and convex; each ADMM subproblem has a
 solution; and the unaugmented Lagrangian has a saddle point
@@ -115,7 +117,7 @@ conditions make the primal limit unique.
 
 ### Consensus splitting
 
-\begin{example}
+\begin{example}\label{example-consensus-splitting}
 To minimize
 \(\sum_{j=1}^Mf_j(x)+g(x)\), introduce local copies \(x_j\) and a consensus
 variable \(z\), with \(x_j=z\). The \(x_j\)-updates are independent:

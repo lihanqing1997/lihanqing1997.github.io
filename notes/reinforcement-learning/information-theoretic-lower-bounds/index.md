@@ -8,15 +8,19 @@ note_prev_url: "/notes/reinforcement-learning/convex-optimization-and-duality/"
 note_next_url: "/notes/reinforcement-learning/matrix-analysis-and-fixed-points/"
 note_template: unified-v1
 note_kind: appendix
+note_chapter: D
 ---
 {% capture lesson %}
+
+**Learning goal.** Reduce a learning problem to a binary test and track how observations accumulate information.
+{: .note-learning-goal}
 
 {::nomarkdown}
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
 {:/nomarkdown}
 
 {::nomarkdown}
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">Sources and further reading</a></nav>
 {:/nomarkdown}
 
 {::nomarkdown}
@@ -29,15 +33,13 @@ Let \(P\ll Q\) and \(D(P\|Q)=\mathbb E_P\log(\mathrm{d}P/\mathrm{d}Q)\). Write \
 
 ### D.2  Adaptive data collection {#adaptive}
 
-\begin{theorem}[[Theorem D.1 (Adaptive chain rule).](#change-measure){: .note-permalink}]
+\begin{theorem}[Adaptive chain rule]\label{change-measure}
 Use the same algorithm in two experiments with observation kernels \(P_x\) and \(Q_x\) at query \(x\). Assume a common initial law, a finite query set, \(P_x\ll Q_x\) and a fixed budget \(n\). If \(N_x\) counts queries of \(x\), the full transcript laws satisfy \[D(\mathbb P\|\mathbb Q)=\sum_x\mathbb E_{\mathbb P}N_x\, D(P_x\|Q_x).\]
 \end{theorem}
-{: #change-measure data-result-number="D.1"}
 
-\begin{proof}
+\begin{proof}\label{proof-change-measure}
 Factor each transcript density into alternating conditional query and observation factors. Conditional on a common observed history, the algorithm uses the same query kernel in both experiments. These factors cancel. Conditional on the current query \(x\) and history, the expected log likelihood increment under \(\mathbb P\) is \(D(P_x\|Q_x)\). Sum over times and regroup by query. A randomized terminal decision with the same conditional rule contributes zero.
 \end{proof}
-{: data-proof-status="proof" #proof-change-measure}
 
 ### D.3  A two-point lower bound {#construction}
 
@@ -47,61 +49,42 @@ Suppose the two estimands are separated by more than \(2\epsilon\) in a metric. 
 
 Let \(U\) be uniform on \(m\ge2\) hypotheses and \(X\mid U=i\sim P_i\). For any estimator \(\widehat U(X)\), Fano’s inequality gives \[\mathbb P(\widehat U\ne U)\ge1-\frac{I(U;X)+\log2}{\log m}.\]
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Let \(E\) be the error indicator. Then \(H(U\mid X)\le H(E\mid X)+H(U\mid E,X)\le\log2+\mathbb P(E=1)\log(m-1)\). Use \(H(U)=\log m\) and the mutual information identity. The notation \(I(U;X)\) denotes mutual information between the random index and the data.
 \end{proof}
-{: data-proof-status="proof" #proof-2}
 
 For \(\bar P=m^{-1}\sum_iP_i\), expanding the log ratios gives \(m^{-1}\sum_iD(P_i\|Q)=I(U;X)+D(\bar P\|Q)\). Thus any common comparison law gives an upper bound on the information.
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-D-1}
+If the two models differ only on an action with zero probability of being queried, how small can the maximum testing error be?
 
-<li id="exercise-D-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-D-1">Exercise D.1.</a></strong> If the two models differ only on an action with zero probability of being queried, how small can the maximum testing error be?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Use the equality for transcript laws.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Their KL divergence is zero, so their laws are identical. The two errors sum to one, and a fair coin achieves the minimax error \(1/2\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-D-2}
+How does the Bernoulli KL upper bound change when \(q\) decreases toward zero and \(p=2q\)?
 
-</li>
-
-<li id="exercise-D-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-D-2">Exercise D.2.</a></strong> How does the Bernoulli KL upper bound change when \(q\) decreases toward zero and \(p=2q\)?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Substitute before taking the limit.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 It becomes \(q/(1-q)\), of order \(q\). A bound proportional to \((p-q)^2\) with an absolute constant would have order \(q^2\) and fail near the boundary.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3><ul>
 <li><a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade and Sun, Reinforcement Learning: Theory and Algorithms (June 27, 2026), Ch. 5 and Appendix B (lower-bound examples)</a></li>
 <li><a href="https://doi.org/10.1002/047174882X">Cover and Thomas, Elements of Information Theory</a></li>
 </ul></section>

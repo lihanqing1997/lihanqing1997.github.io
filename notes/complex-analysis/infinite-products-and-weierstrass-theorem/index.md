@@ -6,24 +6,26 @@ breadcrumb_child_label_zh: "23. 无穷乘积与魏尔斯特拉斯定理"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/entire-functions-and-liouville-theorem/"
 note_next_url: "/notes/complex-analysis/mittag-leffler-theorem-and-meromorphic-functions/"
+note_kind: chapter
+note_chapter: 23
 ---
 {% capture lesson %}
 
 ### Infinite products
 
-\begin{definition}
+\begin{definition}\label{definition-infinite-products}
 An infinite product \(\prod_n(1+a_n)\) converges to a nonzero limit if the partial products converge and the limit is nonzero. Absolute convergence of \(\sum |a_n|\) is a basic sufficient condition.
 \end{definition}
 
 ### Canonical factors
 
-\begin{definition}
+\begin{definition}\label{definition-canonical-factors}
 Weierstrass factors \(E_p(w)=(1-w)\exp(w+w^2/2+\cdots+w^p/p)\) make products converge while preserving a prescribed zero at \(w=1\). The exponential correction controls behavior away from the zero.
 \end{definition}
 
 ### Weierstrass factorization theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-weierstrass-factorization-theorem}
 Given a discrete sequence \((a_n)\) in \(\mathbb C\) with no finite accumulation point and assigned positive multiplicities, there exists an entire function whose zeros are exactly those points with those multiplicities.
 \end{theorem}
 
@@ -35,13 +37,13 @@ Choose sufficiently high canonical factors so that the logarithms of the factors
 
 ### Sine product
 
-\begin{example}
+\begin{example}\label{example-sine-product}
 The classical product \(\sin\pi z=\pi z\prod_{n=1}^{\infty}(1-z^2/n^2)\) realizes the integer zeros of sine and illustrates how zero sets determine entire functions up to nonvanishing entire factors.
 \end{example}
 
 ### Nonuniqueness
 
-\begin{remark}
+\begin{remark}\label{remark-nonuniqueness}
 If two entire functions have the same zeros with the same multiplicities, their quotient is a nowhere-zero entire function, hence locally an exponential. Zero data alone does not determine the function uniquely.
 \end{remark}
 
@@ -49,7 +51,7 @@ If two entire functions have the same zeros with the same multiplicities, their 
 
 ### Convergence of holomorphic products
 
-\begin{theorem}
+\begin{theorem}\label{theorem-convergence-of-holomorphic-products}
 If holomorphic \(u_n\) satisfy
 \[
 \sum_n\sup_K|u_n|<\infty
@@ -88,7 +90,7 @@ repetition or powers.
 
 ### Weierstrass factorization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-weierstrass-factorization}
 If an entire function \(f\)
 has a zero of order \(m\) at \(0\) and nonzero zeros \(a_n\), repeated by
 multiplicity, then

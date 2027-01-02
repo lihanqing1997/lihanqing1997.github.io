@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "24. 典范散度"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/legendre-duality-potential-functions/"
 note_next_url: "/notes/information-geometry/dual-geodesics-pythagorean-theorem/"
+note_kind: chapter
+note_chapter: 24
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ The canonical divergence of a dually flat manifold is the Bregman divergence det
 
 The divergence pairs a point in primal coordinates with a point in dual coordinates.
 
-\begin{definition}
+\begin{definition}\label{definition-definition-in-dual-coordinates}
 For points \(p,q\) with primal coordinates \(\theta(p),\theta(q)\) and dual coordinates \(\eta(p),\eta(q)\),
 \[
 D(p,q)=\psi(\theta(p))+\psi^*(\eta(q))-\theta^i(p)\eta_i(q).
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-definition-in-dual-coordinates}
 The canonical divergence is nonnegative and vanishes exactly on the diagonal.
 \end{proposition}
 
@@ -34,7 +36,7 @@ By Fenchel's inequality, \(\psi(\theta)+\psi^*(\eta)\ge\theta^i\eta_i\). Equalit
 
 In primal coordinates, the canonical divergence is a Bregman divergence.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-bregman-form}
 The canonical divergence can be written as
 \[
 D(p,q)=\psi(\theta_p)-\psi(\theta_q)-(\theta_p^i-\theta_q^i)\partial_i\psi(\theta_q).
@@ -49,7 +51,7 @@ Use \(\psi^*(\eta_q)=\theta_q^i\eta_i(q)-\psi(\theta_q)\) and \(\eta_i(q)=\parti
 
 The canonical divergence regenerates the Hessian metric and the dual flat connections.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-metric-and-connections}
 The second mixed derivatives of \(D\) give \(g\), and the third derivatives give the flat dual connections associated with \(\theta\) and \(\eta\).
 \end{theorem}
 
@@ -61,7 +63,7 @@ In Bregman form, differentiating twice at the diagonal gives the Hessian \(\part
 
 The canonical divergence is generally asymmetric because the two affine coordinate systems play different roles.
 
-\begin{remark}
+\begin{remark}\label{remark-asymmetry}
 Symmetry occurs essentially in the quadratic Euclidean case. In statistical examples, asymmetry is a feature: it records the difference between exponential and mixture linearity.
 \end{remark}
 
@@ -79,7 +81,7 @@ On a dually flat manifold with paired coordinates
 Fenchel--Young immediately gives \(\mathcal D(p,q)\ge0\), with equality only at
 \(p=q\) under strict convexity.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-definition-from-a-dual-affine-structure}
 \[
 \mathcal D(p,q)
 =B_\psi(\theta(p),\theta(q))
@@ -101,7 +103,7 @@ This is \(B_\psi\). Legendre reciprocity gives the dual form.
 
 ### Recovery of metric and connections
 
-\begin{theorem}
+\begin{theorem}\label{theorem-recovery-of-metric-and-connections}
 Diagonal derivatives of
 \(\mathcal D\) recover the Hessian metric and the primal--dual flat
 connections:
@@ -119,7 +121,7 @@ missing.
 
 ### Symmetrization and energy
 
-\begin{proposition}
+\begin{proposition}\label{proposition-symmetrization-and-energy}
 The symmetrized canonical
 divergence satisfies
 \[

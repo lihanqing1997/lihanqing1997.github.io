@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "35. 稀疏 BvM 与高维后验正态性"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/sparse-priors-and-shrinkage/"
 note_next_url: "/notes/bayesian-statistics/sparse-bvm-literature-map/"
+note_kind: chapter
+note_chapter: 35
 ---
 {% capture lesson %}
 
@@ -13,14 +15,14 @@ note_next_url: "/notes/bayesian-statistics/sparse-bvm-literature-map/"
 
 Sparse BvM theory tries to recover the fixed-dimensional BvM theorem after the posterior has learned a low-dimensional active set. The target is usually an oracle Gaussian law on the true or selected coordinates.
 
-\begin{definition}
+\begin{definition}\label{definition-oracle-posterior-normality}
 Let \(S_0\) be the true support with \(|S_0|=s_0\). An oracle sparse BvM statement has the form
 \[
 \left\|\Pi\left(\sqrt n(\beta_{S_0}-\hat\beta_{S_0})\in\cdot,\ \beta_{S_0^c}=0\mid X^{(n)}\right)-N(0,I_{S_0}^{-1})\otimes\delta_0\right\|_{\mathrm{TV}}\to0.
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-oracle-posterior-normality}
 A typical sparse BvM proof requires: posterior concentration on models of size \(O(s_0)\), negligible posterior mass on wrong supports or negligible effect of wrong supports on the target functional, a uniform LAN expansion over sparse neighborhoods, and prior flatness on local \(n^{-1/2}\)-balls inside the active coordinates.
 \end{theorem}
 
@@ -30,13 +32,13 @@ Decompose the posterior by support. On the oracle support, change variables \(h=
 
 ### Dimension growth
 
-\begin{remark}
+\begin{remark}\label{remark-dimension-growth}
 The phrase sparse BvM hides the most delicate point: \(s_0\) may grow. Gaussian approximation, determinant terms, and local prior flatness must remain uniform over dimensions increasing with \(n\).
 \end{remark}
 
 ### Uniform LAN on sparse sets
 
-\begin{definition}
+\begin{definition}\label{definition-uniform-lan-on-sparse-sets}
 Sparse LAN means that uniformly over supports \(|S|\le Cs_0\) and bounded \(h\in\mathbb R^S\),
 \[
 \ell_n(\beta_0+h/\sqrt n)-\ell_n(\beta_0)
@@ -45,7 +47,7 @@ Sparse LAN means that uniformly over supports \(|S|\le Cs_0\) and bounded \(h\in
 with \(\sup |r_n(S,h)|\to0\) in probability on the posterior local set.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-uniform-lan-on-sparse-sets}
 The main rate restrictions in sparse BvM usually come from controlling the LAN remainder, model-counting terms, and posterior leakage to large or wrong supports.
 \end{proposition}
 
@@ -55,7 +57,7 @@ The Gaussian change of variables is local and supportwise. Summing over many sup
 
 ### Oracle posterior normality
 
-\begin{theorem}[Theorem (oracle sparse BvM).]
+\begin{theorem}[oracle sparse BvM]\label{theorem-oracle-sparse-bvm}
 Suppose:
 
 1. the posterior selects the true support: \[ \Pi(S=S_0\mid X^{(n)})\to1; \]
@@ -87,7 +89,7 @@ in total variation. This term vanishes.
 
 ### Uniform sparse LAN remainder
 
-\begin{proposition}
+\begin{proposition}\label{proposition-uniform-sparse-lan-remainder}
 Suppose third derivatives of the log likelihood satisfy, on every \(s\)-sparse direction,
 \[
 \left|
@@ -124,7 +126,7 @@ Sharper self-concordance, design structure, or norm-specific arguments can weake
 
 ### Mixture over plausible supports
 
-\begin{theorem}[Theorem (mixture BvM form).]
+\begin{theorem}[mixture BvM form]\label{theorem-mixture-bvm-form}
 If exact support recovery fails but posterior mass concentrates on a collection
 \(\mathcal S_n\) of small supports and a uniform BvM theorem holds on each, then the posterior can be approximated by
 \[
@@ -142,7 +144,7 @@ This mixture can remain non-Gaussian for coordinates whose inclusion probabiliti
 
 ### Low-dimensional functional BvM without selection
 
-\begin{theorem}[Theorem (functional template).]
+\begin{theorem}[functional template]\label{theorem-functional-template}
 Let
 \[
 \psi(\beta)=a^\top\beta
@@ -178,7 +180,7 @@ has variance \(a^\top I^{-1}a\). Sparse contraction and product-rate conditions 
 
 ### Prior flatness on sparse neighborhoods
 
-\begin{definition}
+\begin{definition}\label{definition-prior-flatness-on-sparse-neighborhoods}
 A local slab-flatness requirement is
 \[
 \sup_{\substack{S\in\mathcal S_n\\

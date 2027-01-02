@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 二次剩余与互反律"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/chinese-remainder-theorem/"
 note_next_url: "/notes/number-theory/arithmetic-functions-and-convolution/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ is related by a remarkably simple sign.
 
 ### Legendre symbol and Euler's criterion
 
-\begin{definition}
+\begin{definition}\label{definition-legendre-symbol-and-euler-s-criterion}
 For an odd prime \(p\),
 \[
 \left(\frac ap\right)=
@@ -27,7 +29,7 @@ For an odd prime \(p\),
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (Euler's criterion).]
+\begin{theorem}[Euler's criterion]\label{theorem-euler-s-criterion}
 \[
 \left(\frac ap\right)\equiv a^{(p-1)/2}\pmod p.
 \]
@@ -46,7 +48,7 @@ which gives the symbol. Multiplicativity follows immediately.
 
 ### Gauss's lemma
 
-\begin{lemma}[Gauss's lemma.]
+\begin{lemma}[Gauss's lemma]\label{lemma-gauss-s-lemma}
 Let \(p\nmid a\), and
 let \(m\) be the number of least absolute residues of
 \[
@@ -70,7 +72,7 @@ Cancel the nonzero factorial and apply Euler's criterion.
 
 ### Quadratic reciprocity
 
-\begin{theorem}[Theorem (quadratic reciprocity).]
+\begin{theorem}[quadratic reciprocity]\label{theorem-quadratic-reciprocity}
 For
 distinct odd primes \(p,q\),
 \[
@@ -101,7 +103,7 @@ proving reciprocity. The supplementary laws follow directly from Gauss's
 lemma by counting negative residues.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-quadratic-reciprocity}
 To decide whether \(29\) is
 a square modulo \(53\), reciprocity gives
 \[

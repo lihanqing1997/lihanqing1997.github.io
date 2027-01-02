@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 预条件"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/krylov-subspace-methods/"
 note_next_url: "/notes/numerical-analysis/fixed-point-iteration-bisection/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Preconditioning changes the geometry of a linear system so that an iterative met
 
 ### Preconditioned system
 
-\begin{definition}
+\begin{definition}\label{definition-preconditioned-system}
 A preconditioner \(M\) approximates \(A\) but is easier to invert. One may solve \(M^{-1}Ax=M^{-1}b\), \(AM^{-1}y=b\), or a symmetrically preconditioned equivalent system.
 \end{definition}
 
 ### Spectral clustering
 
-\begin{proposition}
+\begin{proposition}\label{proposition-spectral-clustering}
 For Krylov methods, a good preconditioner clusters eigenvalues or reduces the effective condition number of the preconditioned operator. The preconditioner should also be cheap enough that each iteration remains affordable.
 \end{proposition}
 
 ### Incomplete factorization
 
-\begin{definition}
+\begin{definition}\label{definition-incomplete-factorization}
 Incomplete LU or Cholesky factorization drops selected fill-in entries while approximating a direct factorization. The dropping rule balances memory, stability, and quality of approximation.
 \end{definition}
 
 ### Multigrid principle
 
-\begin{theorem}
+\begin{theorem}\label{theorem-multigrid-principle}
 For many elliptic discretizations, smoothers reduce high-frequency error while coarse-grid correction reduces low-frequency error. Combining these effects can yield convergence rates essentially independent of mesh size.
 \end{theorem}
 
 ### Problem dependence
 
-\begin{remark}
+\begin{remark}\label{remark-problem-dependence}
 There is no universal preconditioner. Effective preconditioning uses structure: ellipticity, graph geometry, block variables, low-rank components, or statistical covariance models.
 \end{remark}
 
@@ -60,7 +62,7 @@ operator easy for the chosen iteration while keeping applications of
 
 ### Spectral equivalence for conjugate gradients
 
-\begin{theorem}
+\begin{theorem}\label{theorem-spectral-equivalence-for-conjugate-gradients}
 Let \(A,M\) be symmetric
 positive definite and suppose
 \[

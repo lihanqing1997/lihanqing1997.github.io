@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 自适应积分"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/numerical-integration/"
 note_next_url: "/notes/numerical-analysis/direct-methods-linear-systems/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Adaptive integration spends computational effort where the integrand is difficul
 
 ### Local error estimate
 
-\begin{definition}
+\begin{definition}\label{definition-local-error-estimate}
 An adaptive quadrature method estimates the local error on an interval by comparing two rules, often a coarse rule and a refined or embedded higher-order rule. Intervals with large estimated error are subdivided.
 \end{definition}
 
 ### Adaptive Simpson principle
 
-\begin{proposition}
+\begin{proposition}\label{proposition-adaptive-simpson-principle}
 If \(S(a,b)\) denotes Simpson's rule and \(S(a,m)+S(m,b)\) its split version, then their difference estimates the leading error term. Recursion continues until the estimated contribution meets the tolerance.
 \end{proposition}
 
 ### Reliability caveat
 
-\begin{remark}
+\begin{remark}\label{remark-reliability-caveat}
 A posteriori estimates can miss narrow spikes, discontinuities, or cancellation patterns if the sampling never sees them. Adaptive methods are powerful but still depend on assumptions about the integrand.
 \end{remark}
 
 ### Termination and tolerance
 
-\begin{proposition}
+\begin{proposition}\label{proposition-termination-and-tolerance}
 Practical adaptive routines combine absolute and relative tolerances, recursion limits, and safeguards against roundoff stagnation. A returned tolerance is an algorithmic diagnostic, not a theorem unless the required regularity assumptions hold.
 \end{proposition}
 
 ### Higher-dimensional boundary
 
-\begin{remark}
+\begin{remark}\label{remark-higher-dimensional-boundary}
 Adaptive deterministic integration scales poorly with dimension. High-dimensional integration often shifts toward sparse grids, quasi-Monte Carlo, or probabilistic methods, which belong partly to numerical analysis and partly to statistics.
 \end{remark}
 
@@ -67,7 +69,7 @@ relative criteria are often combined:
 \]
 Pure relative tolerance is meaningless when the true integral is near zero.
 
-\begin{proposition}[Proposition (complexity under local smoothness).]
+\begin{proposition}[complexity under local smoothness]\label{proposition-complexity-under-local-smoothness}
 Suppose a local rule has
 \[
 |E_I|\le C|I|^{p+1}\sup_I|f^{(p)}|.

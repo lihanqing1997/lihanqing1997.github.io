@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 收敛方式"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/conditional-expectation/"
 note_next_url: "/notes/probability-theory/weak-convergence-tightness/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Probability has several convergence notions because random variables can converg
 
 The common modes compare random variables at different levels of strength.
 
-\begin{definition}
+\begin{definition}\label{definition-four-convergence-modes}
 For random variables \(X_n,X\), write \(X_n\to X\) a.s. if \(P(\lim_nX_n=X)=1\), in probability if \(P(|X_n-X|\gt\varepsilon)\to0\) for every \(\varepsilon\gt0\), in \(L^p\) if \(\mathbb E|X_n-X|^p\to0\), and in distribution if \(\mathbb E f(X_n)\to\mathbb E f(X)\) for every bounded continuous \(f\).
 \end{definition}
 
@@ -23,7 +25,7 @@ For random variables \(X_n,X\), write \(X_n\to X\) a.s. if \(P(\lim_nX_n=X)=1\),
 
 Almost-sure and \(L^p\) convergence imply convergence in probability; convergence in probability implies convergence in distribution.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-basic-implications}
 If \(X_n\to X\) a.s. or in \(L^p\), then \(X_n\to X\) in probability. If \(X_n\to X\) in probability, then \(X_n\Rightarrow X\).
 \end{theorem}
 
@@ -35,7 +37,7 @@ Almost-sure convergence gives \(1_{\{|X_n-X|\gt\varepsilon\}}\to0\) a.s.; domina
 
 Convergence in probability is exactly almost-sure convergence along subsequences after further extraction.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-subsequence-principle}
 \(X_n\to X\) in probability if and only if every subsequence has a further subsequence converging to \(X\) almost surely.
 \end{proposition}
 
@@ -43,7 +45,7 @@ Convergence in probability is exactly almost-sure convergence along subsequences
 If \(X_n\to X\) in probability, choose a subsubsequence \(n_k\) with \(P(|X_{n_k}-X|\gt2^{-k})\le2^{-k}\). Borel-Cantelli gives almost-sure convergence along \(n_k\). The converse follows because if convergence in probability failed, some subsequence would keep \(P(|X_n-X|\gt\varepsilon)\) bounded away from zero, preventing any almost-sure convergent further subsequence.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-subsequence-principle-2}
 If \(X_n\Rightarrow c\) for a constant \(c\), then \(X_n\to c\) in probability.
 \end{proposition}
 
@@ -58,7 +60,7 @@ has limiting probability \(\delta_c(F_\varepsilon)=0\). Portmanteau gives
 \]
 \end{proof}
 
-\begin{theorem}[Theorem (Slutsky).]
+\begin{theorem}[Slutsky]\label{theorem-slutsky}
 If \(X_n\Rightarrow X\) and \(Y_n\to c\) in probability, then
 \[
 X_n+Y_n\Rightarrow X+c,\qquad
@@ -79,7 +81,7 @@ It suffices to prove \((X_n,Y_n)\Rightarrow(X,c)\). For bounded Lipschitz \(f\),
 by convergence in probability and boundedness. The second term converges by \(X_n\Rightarrow X\). Apply the continuous mapping theorem to addition, multiplication, and division away from \(c=0\).
 \end{proof}
 
-\begin{example}[Counterexamples to reverse implications.]
+\begin{example}[Counterexamples to reverse implications]\label{example-counterexamples-to-reverse-implications}
 Let \(U\sim\operatorname{Unif}(0,1)\) and \(X_n=\mathbf1_{\{U\le1/n\}}\). Then \(X_n\to0\) almost surely but \(\|X_n\|_\infty=1\), so a.s. convergence need not be uniform. The spike \(Y_n=n\mathbf1_{\{U\le1/n\}}\) converges in probability to \(0\) but \(\mathbb E|Y_n|=1\), so convergence in probability need not imply \(L^1\). Independent identically distributed nondegenerate \(Z_n\) all have the same law and hence \(Z_n\Rightarrow Z_1\), but they do not converge in probability to \(Z_1\).
 \end{example}
 

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "23. 离散时间鞅与下鞅"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/filtrations-stopping-times/"
 note_next_url: "/notes/probability-theory/doob-inequalities-martingale-convergence/"
+note_kind: chapter
+note_chapter: 23
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A martingale is a process whose conditional drift vanishes relative to the avail
 
 ### Martingales, submartingales, and differences
 
-\begin{definition}
+\begin{definition}\label{definition-martingales-submartingales-and-differences}
 An adapted process
 \(M=(M_n,\mathcal F_n)_{n\ge0}\) is a martingale if
 \(M_n\in L^1\) and
@@ -26,7 +28,7 @@ Replacing equality by \(\ge\) defines a submartingale, and replacing it by \(\le
 \(\mathbb E[D_n\mid\mathcal F_{n-1}]=0\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-martingales-submartingales-and-differences}
 For an integrable adapted process \(M\), the following are equivalent:
 \[
 M\text{ is a martingale};
@@ -52,14 +54,14 @@ Conversely take \(m=n+1\). For the increment representation, set
 \(\mathbb E[D_k\mid\mathcal F_{k-1}]=0\). The reverse implication follows by conditioning the telescoping sum.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-martingales-submartingales-and-differences}
 A martingale has constant mean:
 \(\mathbb EM_n=\mathbb EM_0\). A submartingale has nondecreasing means, and a supermartingale has nonincreasing means.
 \end{corollary}
 
 ### Canonical constructions
 
-\begin{example}[Example (centered sums).]
+\begin{example}[centered sums]\label{example-centered-sums}
 If \(X_n\) are independent and integrable, then
 \[
 M_n=\sum_{k=1}^n(X_k-\mathbb EX_k)
@@ -69,7 +71,7 @@ is a martingale for
 \(\mathbb E[X_n\mid\mathcal F_{n-1}]=\mathbb EX_n\).
 \end{example}
 
-\begin{example}[Example (Doob martingale).]
+\begin{example}[Doob martingale]\label{example-doob-martingale}
 If
 \(Y\in L^1\), then
 \[
@@ -79,7 +81,7 @@ is a martingale by the tower property. It is the successive optimal
 \(L^1\)-compatible prediction of a fixed terminal quantity as information accumulates.
 \end{example}
 
-\begin{example}[Example (likelihood-ratio martingale).]
+\begin{example}[likelihood-ratio martingale]\label{example-likelihood-ratio-martingale}
 Suppose \(Q\ll P\) on
 \(\mathcal F_\infty\), with density \(L=\mathrm{d}Q/\mathrm{d}P\), and define
 \[
@@ -95,7 +97,7 @@ In dominated sequential models, \(L_n\) is the likelihood ratio based on the fir
 
 ### Convex functions of martingales
 
-\begin{theorem}
+\begin{theorem}\label{theorem-convex-functions-of-martingales}
 If \(M_n\) is a martingale and
 \(\phi:\mathbb R\to\mathbb R\) is convex with
 \(\phi(M_n)\in L^1\), then \(\phi(M_n)\) is a submartingale. In particular,
@@ -114,7 +116,7 @@ Conditional Jensen gives
 
 ### Predictable transforms
 
-\begin{theorem}[Theorem (martingale transform).]
+\begin{theorem}[martingale transform]\label{theorem-martingale-transform}
 Let
 \(M\) be a martingale and let \(H_k\) be predictable. If every
 \(H_k\Delta M_k\) is integrable, then
@@ -142,7 +144,7 @@ The timing is essential. Choosing \(H_k\) after seeing \(\Delta M_k\), for examp
 
 ### Doob decomposition
 
-\begin{theorem}[Theorem (discrete Doob decomposition).]
+\begin{theorem}[discrete Doob decomposition]\label{theorem-discrete-doob-decomposition}
 Every integrable submartingale \(X_n\) has a unique representation
 \[
 X_n=M_n+A_n,
@@ -172,7 +174,7 @@ For uniqueness, if \(X=M+A=M'+A'\), then
 \(\Delta B_n=0\) almost surely.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-doob-decomposition}
 For a square-integrable martingale \(M\), \(M_n^2\) is a submartingale. Its Doob compensator is
 \[
 A_n=\sum_{k=1}^n

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 中心极限定理"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/triangular-arrays-truncation/"
 note_next_url: "/notes/probability-theory/berry-esseen-rates/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Central limit theorems describe the second-order behavior left after a law of la
 
 ### Centering and fluctuation scale
 
-\begin{definition}
+\begin{definition}\label{definition-centering-and-fluctuation-scale}
 For i.i.d. variables with
 \(\mathbb EX_1=\mu\) and
 \(0<\operatorname{Var}(X_1)=\sigma^2<\infty\), define
@@ -24,7 +26,7 @@ Z_n=\frac{S_n-n\mu}{\sigma\sqrt n}
 The law of large numbers says \(\overline X_n-\mu=o_P(1)\); a central limit theorem identifies the nondegenerate limit of the magnified error \(\sqrt n(\overline X_n-\mu)\).
 \end{definition}
 
-\begin{lemma}[Lemma (second-order characteristic expansion).]
+\begin{lemma}[second-order characteristic expansion]\label{lemma-second-order-characteristic-expansion}
 If \(\mathbb EX=0\) and \(\mathbb EX^2=\sigma^2<\infty\), then, as \(t\to0\),
 \[
 \varphi_X(t)=\mathbb Ee^{itX}
@@ -48,7 +50,7 @@ Centering removes the linear term.
 
 ### The classical central limit theorem
 
-\begin{theorem}[Theorem (Lindeberg-Levy).]
+\begin{theorem}[Lindeberg-Levy]\label{theorem-lindeberg-levy}
 If \(X_1,X_2,\ldots\) are i.i.d. with mean \(\mu\) and variance
 \(0<\sigma^2<\infty\), then
 \[
@@ -76,7 +78,7 @@ Thus the characteristic functions converge pointwise to
 \(e^{-t^2/2}\), which is continuous at zero and is the characteristic function of \(N(0,1)\). Levy's continuity theorem completes the proof.
 \end{proof}
 
-\begin{example}[Example (de Moivre-Laplace).]
+\begin{example}[de Moivre-Laplace]\label{example-de-moivre-laplace}
 If
 \(B_n\sim\operatorname{Binomial}(n,p)\), then
 \[
@@ -93,7 +95,7 @@ A continuity correction improves finite-\(n\) approximation because the binomial
 
 ### Non-identical summands
 
-\begin{theorem}[Theorem (Lindeberg-Feller, normalized form).]
+\begin{theorem}[Lindeberg-Feller, normalized form]\label{theorem-lindeberg-feller-normalized-form}
 Let \(X_{n,k}\) be centered and row-wise independent, with
 \[
 \sum_{k=1}^{k_n}\operatorname{Var}(X_{n,k})\to1.
@@ -108,7 +110,7 @@ then \(\sum_kX_{n,k}\Rightarrow N(0,1)\).
 
 The detailed characteristic-function proof and the converse under Feller's condition are given on the preceding <a href="{{ '/notes/probability-theory/triangular-arrays-truncation/' | relative_url }}">triangular-array page</a>. The condition says that asymptotically none of the total variance is carried by jumps visible at the scale of the whole sum.
 
-\begin{corollary}[Corollary (Lyapunov CLT).]
+\begin{corollary}[Lyapunov CLT]\label{corollary-lyapunov-clt}
 Let \(X_1,X_2,\ldots\) be independent and centered, put
 \(s_n^2=\sum_{i=1}^n\mathbb EX_i^2\), and assume \(s_n\to\infty\). If for some \(\delta>0\),
 \[
@@ -120,7 +122,7 @@ then \(S_n/s_n\Rightarrow N(0,1)\).
 
 ### Multivariate Gaussian limits
 
-\begin{theorem}[Theorem (Cramer-Wold device).]
+\begin{theorem}[Cramer-Wold device]\label{theorem-cramer-wold-device}
 Random vectors \(Y_n,Y\in\mathbb R^d\) satisfy \(Y_n\Rightarrow Y\) if and only if
 \[
 t^\top Y_n\Rightarrow t^\top Y
@@ -138,7 +140,7 @@ The forward implication follows from the continuous mapping theorem. Conversely,
 for each \(t\). Multivariate Levy continuity gives \(Y_n\Rightarrow Y\).
 \end{proof}
 
-\begin{theorem}[Theorem (multivariate i.i.d. CLT).]
+\begin{theorem}[multivariate i.i.d. CLT]\label{theorem-multivariate-i-i-d-clt}
 If \(X_i\in\mathbb R^d\) are i.i.d., \(\mathbb E\|X_1\|^2<\infty\),
 \(\mathbb EX_1=\mu\), and
 \(\operatorname{Cov}(X_1)=\Sigma\), then
@@ -162,7 +164,7 @@ These are exactly the one-dimensional projections of
 
 ### Studentization and smooth transformations
 
-\begin{corollary}[Corollary (Studentized mean).]
+\begin{corollary}[Studentized mean]\label{corollary-studentized-mean}
 Under the scalar i.i.d. assumptions, let
 \[
 \widehat\sigma_n^2=\frac1n\sum_{i=1}^n(X_i-\overline X_n)^2.
@@ -184,7 +186,7 @@ The strong law applied to \(X_i\) and \(X_i^2\) gives
 almost surely. Hence \(\sigma/\widehat\sigma_n\to1\) in probability, and Slutsky's theorem combines this with the CLT.
 \end{proof}
 
-\begin{proposition}[Proposition (delta method).]
+\begin{proposition}[delta method]\label{proposition-delta-method}
 If
 \(\sqrt n(T_n-\theta)\Rightarrow Z\) in \(\mathbb R^d\) and
 \(g:\mathbb R^d\to\mathbb R^m\) is differentiable at \(\theta\), then
@@ -209,11 +211,11 @@ The delta method is developed further in <a href="{{ '/notes/statistical-inferen
 
 ### Boundaries of Gaussian approximation
 
-\begin{remark}
+\begin{remark}\label{remark-boundaries-of-gaussian-approximation}
 A CLT is a statement about fixed, standardized distributional regions. It does not automatically approximate probabilities far into a moving tail, nor does it provide a convergence rate. Berry-Esseen bounds address rates under a third moment, while moderate- and large-deviation theory governs tail regions.
 \end{remark}
 
-\begin{example}[Example (infinite variance).]
+\begin{example}[infinite variance]\label{example-infinite-variance}
 If \(X_i\) have regularly varying tails with index \(\alpha\in(0,2)\), the normalization \(\sqrt n\) is generally wrong. Under suitable balance conditions,
 \[
 \frac{S_n-b_n}{a_n}\Rightarrow Z_\alpha,

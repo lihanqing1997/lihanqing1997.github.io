@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "41. 布朗鞅"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/brownian-strong-markov-property/"
 note_next_url: "/notes/probability-theory/donsker-theorem-brownian-bridge/"
+note_kind: chapter
+note_chapter: 41
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Brownian martingales encode its driftless increments in algebraic forms adapted 
 
 ### Linear and quadratic martingales
 
-\begin{theorem}
+\begin{theorem}\label{theorem-linear-and-quadratic-martingales}
 With respect to the usual Brownian filtration,
 \[
 B_t,\qquad B_t^2-t
@@ -37,7 +39,7 @@ Also
 which gives the compensated-square identity.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-linear-and-quadratic-martingales}
 The processes
 \[
 B_t^3-3tB_t
@@ -63,7 +65,7 @@ The compensating time polynomials cancel the conditional drift.
 
 ### Exponential martingales
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exponential-martingales}
 For every
 \(\theta\in\mathbb R\),
 \[
@@ -87,7 +89,7 @@ The second factor is independent of \(\mathcal F_s\) and has expectation one by 
 \(\mathbb E[Z_t^\theta\mid\mathcal F_s]=Z_s^\theta\).
 \end{proof}
 
-\begin{corollary}[Corollary (maximal tail bound).]
+\begin{corollary}[maximal tail bound]\label{corollary-maximal-tail-bound}
 For \(a>0\), \(T>0\), and \(\theta>0\),
 \[
 P\!\left(\sup_{0\le t\le T}
@@ -108,7 +110,7 @@ Optimizing \(\theta\) turns this inequality into sub-Gaussian boundary bounds. T
 
 ### Heat polynomials
 
-\begin{theorem}
+\begin{theorem}\label{theorem-heat-polynomials}
 Define polynomials
 \(H_n(x,t)\) by the generating function
 \[
@@ -134,7 +136,7 @@ gives
 
 ### Space-time harmonic functions
 
-\begin{theorem}
+\begin{theorem}\label{theorem-space-time-harmonic-functions}
 Let
 \(u\in C^{1,2}([0,T]\times\mathbb R)\) satisfy the backward heat equation
 \[
@@ -158,7 +160,7 @@ Ito's formula gives
 The PDE cancels the finite-variation drift. The remaining stochastic integral is a local martingale and is a true martingale under the stated integrability control.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-space-time-harmonic-functions}
 If \(f\) is bounded measurable and
 \[
 u(t,x)=P_{T-t}f(x)=\mathbb E[f(x+B_{T-t})],
@@ -177,7 +179,7 @@ Independent increments give
 
 ### Harmonic functions in several dimensions
 
-\begin{proposition}
+\begin{proposition}\label{proposition-harmonic-functions-in-several-dimensions}
 If \(B_t\) is
 \(d\)-dimensional Brownian motion and \(h\in C^2(D)\) is harmonic,
 \(\Delta h=0\), then

@@ -8,15 +8,19 @@ note_prev_url: "/notes/reinforcement-learning/concentration-inequalities/"
 note_next_url: "/notes/reinforcement-learning/convex-optimization-and-duality/"
 note_template: unified-v1
 note_kind: appendix
+note_chapter: B
 ---
 {% capture lesson %}
+
+**Learning goal.** Check the drift, noise and step-size conditions in a stochastic approximation argument.
+{: .note-learning-goal}
 
 {::nomarkdown}
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
 {:/nomarkdown}
 
 {::nomarkdown}
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="/notes/reinforcement-learning/labs/#lab-2">Lab 2</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="/notes/reinforcement-learning/labs/#lab-2">Lab 2</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">Sources and further reading</a></nav>
 {:/nomarkdown}
 
 {::nomarkdown}
@@ -67,7 +71,7 @@ With square-integrable initialization and \(\sum a_k^2<\infty\), add \(C\sum_{j\
 
 ### B.3  Stochastic approximation of a contraction {#asynchronous}
 
-\begin{theorem}[[Theorem B.1 (bounded asynchronous stochastic contraction).](#theorem-bounded-asynchronous-stochastic-contraction){: .note-permalink}]
+\begin{theorem}[bounded asynchronous stochastic contraction]\label{theorem-bounded-asynchronous-stochastic-contraction}
 Let \(F:\mathbb R^d\to\mathbb R^d\) be a sup-norm \(\gamma\)-contraction with fixed point \(x^*\). At time \(n\), an \(\mathcal F_n\)-measurable coordinate \(i_n\) is updated:
 \[
 X_{n+1}(i)=X_n(i)+a_n(i)[F(X_n)(i)-X_n(i)+M_{n+1}(i)].
@@ -84,9 +88,8 @@ the noise satisfies
 \]
 and \(\sup_n\|X_n\|_\infty<\infty\) almost surely. Then \(X_n\to x^*\) almost surely.
 \end{theorem}
-{: #theorem-bounded-asynchronous-stochastic-contraction data-result-number="B.1"}
 
-\begin{proof}
+\begin{proof}\label{proof-theorem-bounded-asynchronous-stochastic-contraction}
 **1. Filter out the noise.** For each coordinate, define \(Z_0(i)=0\) and
 \[
 Z_{n+1}(i)=(1-a_n(i))Z_n(i)+a_n(i)M_{n+1}(i).
@@ -138,7 +141,6 @@ L\le\gamma(L+2\epsilon).
 \]
 Finally let \(\epsilon\downarrow0\). Since \(\gamma<1\), \(L=0\), so \(E_n\to0\). Together with \(Z_n\to0\), this proves \(X_n\to x^*\).
 \end{proof}
-{: #proof-theorem-bounded-asynchronous-stochastic-contraction data-proof-status="proof"}
 
 ### B.4  State and state–action updates {#applications}
 
@@ -146,100 +148,58 @@ In [TD prediction](/notes/reinforcement-learning/temporal-difference-learning/#c
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-B-1}
+<span class="rl-anchor" id="exercise-14-1"></span> At \(a=0.2\) how many observations have the same variance as the limiting constant-step estimate of an iid mean?
 
-<li id="exercise-B-1" markdown="1">
-
-<span class="rl-anchor" id="exercise-14-1"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-B-1">Exercise B.1.</a></strong> At \(a=0.2\) how many observations have the same variance as the limiting constant-step estimate of an iid mean?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Equate \(\sigma^2/n\) to the limiting variance.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Solving \(1/n=0.2/1.8\) gives \(n=9\). Equal variance does not imply identical weights or identical transient bias.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-B-2}
+<span class="rl-anchor" id="exercise-14-2"></span> A state is visited at global times \(2^j\), \(j\ge1\). Does the global step \(1/t\) suffice for the usual local step condition?
 
-</li>
-
-<li id="exercise-B-2" markdown="1">
-
-<span class="rl-anchor" id="exercise-14-2"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-B-2">Exercise B.2.</a></strong> A state is visited at global times \(2^j\), \(j\ge1\). Does the global step \(1/t\) suffice for the usual local step condition?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Sum only over actual visits.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The total is \(\sum_{j\ge1}2^{-j}=1\). Even infinite visits supply finite adjustment. Using \(1/j\) on visit \(j\) restores a divergent sum with square-summable squares.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-B-3}
+<span class="rl-anchor" id="exercise-14-3"></span> Why can a persistent conditional bias change the answer? Take \(h(x)=\mu-x\) and mean perturbation \(b\).
 
-</li>
-
-<li id="exercise-B-3" markdown="1">
-
-<span class="rl-anchor" id="exercise-14-3"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-B-3">Exercise B.3.</a></strong> Why can a persistent conditional bias change the answer? Take \(h(x)=\mu-x\) and mean perturbation \(b\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Solve for zero expected increment.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The actual drift is \(\mu+b-x\). Its unique stable zero is \(\mu+b\). Smaller steps suppress fluctuations but the displacement \(b\) remains.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-B-4}
+<span class="rl-anchor" id="exercise-14-4"></span> Let \(h(x)=x\) and start at one with no noise and steps \(1/k\) for \(k\ge1\). Does square summability rescue the iteration?
 
-</li>
-
-<li id="exercise-B-4" markdown="1">
-
-<span class="rl-anchor" id="exercise-14-4"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-B-4">Exercise B.4.</a></strong> Let \(h(x)=x\) and start at one with no noise and steps \(1/k\) for \(k\ge1\). Does square summability rescue the iteration?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Multiply the successive factors.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 After \(n\) updates \(x_n=\prod_{k=1}^n(1+1/k)=n+1\). The root is repelling. Step-size conditions alone cannot establish convergence.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3><ul>
 <li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Reinforcement Learning: An Introduction, second edition</a></li>
 <li><a href="/notes/probability-theory/doob-inequalities-martingale-convergence/">nonnegative supermartingale convergence theorem</a></li>
 </ul></section>

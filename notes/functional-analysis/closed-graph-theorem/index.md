@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. 闭图定理"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/open-mapping-and-inverse-theorems/"
 note_next_url: "/notes/functional-analysis/hahn-banach-theorem/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Closed graph arguments are useful when boundedness is hard to estimate directly.
 
 A graph remembers both an input and the corresponding output. Closedness says that if both coordinates converge, the limiting pair still satisfies the equation \(y=Tx\).
 
-\begin{definition}
+\begin{definition}\label{definition-closed-graphs}
 For normed spaces \(X,Y\), the graph of a linear map \(T:D(T)\subset X\to Y\) is \(G(T)=\{(x,Tx):x\in D(T)\}\subset X\times Y\). The operator is closed if \(G(T)\) is closed in \(X\times Y\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-closed-graphs}
 If \(D(T)\) is equipped with the graph norm \(\|x\|_T=\|x\|_X+\|Tx\|_Y\), then \(T\) is closed iff \(D(T)\) is complete whenever \(X,Y\) are Banach and \(D(T)\) is viewed with this graph norm.
 \end{proposition}
 
@@ -31,7 +33,7 @@ The map \(x\mapsto(x,Tx)\) is an isometry from \((D(T),\|\cdot\|_T)\) onto \(G(T
 
 The theorem converts a qualitative stability property into a quantitative operator bound. Completeness is needed on both coordinates so that the graph is itself a Banach space.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-closed-graph-theorem}
 Let \(X,Y\) be Banach spaces. If \(T:X\to Y\) is linear and its graph is closed in \(X\times Y\), then \(T\in\mathcal L(X,Y)\).
 \end{theorem}
 
@@ -43,7 +45,7 @@ Since \(G(T)\) is a closed subspace of the Banach space \(X\times Y\), it is Ban
 
 Because normed spaces are metric, closedness of the graph can be checked by sequences. This is often the most practical form in analysis.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-sequential-closedness}
 For operators between normed spaces, \(T\) is closed iff whenever \(x_n\in D(T)\), \(x_n\to x\) in \(X\), and \(Tx_n\to y\) in \(Y\), one has \(x\in D(T)\) and \(Tx=y\).
 \end{proposition}
 
@@ -55,11 +57,11 @@ This is exactly the sequential characterization of closed subsets in metric spac
 
 Unbounded operators may not have closed graphs initially. Closability asks whether the graph has a meaningful closed extension rather than losing uniqueness at the limit.
 
-\begin{definition}
+\begin{definition}\label{definition-closable-operators}
 A densely defined operator \(T:D(T)\subset X\to Y\) is closable if \(\overline{G(T)}\) is the graph of an operator. Its closure is denoted \(\overline T\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-closable-operators}
 A densely defined operator \(T\) is closable iff \(x_n\to0\) and \(Tx_n\to y\) imply \(y=0\).
 \end{proposition}
 
@@ -71,7 +73,7 @@ If \(\overline{G(T)}\) is a graph, it cannot contain both \((0,0)\) and \((0,y)\
 
 Differentiation is the canonical example where boundedness fails but closedness survives. The derivative is controlled by convergence of both functions and derivatives.
 
-\begin{example}
+\begin{example}\label{example-differentiation-as-a-closed-operator}
 On \(C[0,1]\) with the sup norm, define \(D:C^1[0,1]\to C[0,1]\) by \(Df=f'\). If \(f_n\to f\) uniformly and \(f_n'\to g\) uniformly, then \(f(t)-f(0)=\lim_n\int_0^t f_n'(s)\,\mathrm{d}s=\int_0^t g(s)\,\mathrm{d}s\). Thus \(f\in C^1\) and \(f'=g\), so \(D\) is closed. It is not bounded, because \(\|\sin(nt)\|_\infty\le1\) while \(\|n\cos(nt)\|_\infty=n\).
 \end{example}
 

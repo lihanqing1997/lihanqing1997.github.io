@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 经验测度与经验过程"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/bounded-function-spaces/"
 note_next_url: "/notes/empirical-processes/empirical-distribution-functions/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The empirical measure is a random probability measure, while the empirical proce
 
 ### Random signed functionals
 
-\begin{definition}
+\begin{definition}\label{definition-random-signed-functionals}
 For a measurable \(f\) with \(P|f|\lt\infty\),
 \[
 P_nf=\frac1n\sum_{i=1}^nf(X_i),\qquad
@@ -33,7 +35,7 @@ The empirical measure \(P_n\) is positive and has total mass one. The centered m
 
 ### Mean and covariance
 
-\begin{proposition}[Empirical-process covariance.]
+\begin{proposition}[Empirical-process covariance]\label{proposition-empirical-process-covariance}
 If \(f,g\in L^2(P)\), then
 \[
 \mathbb E(\mathbb G_nf)=0
@@ -57,7 +59,7 @@ Centering gives the zero mean. Independence makes cross-observation covariances 
 \]
 \end{proof}
 
-\begin{corollary}[Increment variance.]
+\begin{corollary}[Increment variance]\label{corollary-increment-variance}
 \[
 \mathbb E\{\mathbb G_n(f-g)\}^2
 =\rho_P(f,g)^2,
@@ -71,7 +73,7 @@ where
 
 ### Finite-dimensional central limit theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-finite-dimensional-central-limit-theorem}
 For \(f_1,\ldots,f_k\in L^2(P)\),
 \[
 (\mathbb G_nf_1,\ldots,\mathbb G_nf_k)
@@ -98,7 +100,7 @@ The scalar central limit theorem gives a centered normal limit with variance \(a
 
 ### Finite-class uniform laws
 
-\begin{proposition}[Finite-class law of large numbers.]
+\begin{proposition}[Finite-class law of large numbers]\label{proposition-finite-class-law-of-large-numbers}
 If \(\mathcal F=\{f_1,\ldots,f_N\}\) is finite and every \(f_j\in L^1(P)\), then
 \[
 \|P_n-P\|_{\mathcal F}\to0
@@ -112,7 +114,7 @@ The strong law gives \((P_n-P)f_j\to0\) almost surely for each \(j\). The inters
 
 ### Sub-Gaussian bound for a finite bounded class
 
-\begin{theorem}[Finite-class maximal inequality.]
+\begin{theorem}[Finite-class maximal inequality]\label{theorem-finite-class-maximal-inequality}
 Suppose \(\mathcal F\) has \(N\) elements and every centered coordinate satisfies
 \[
 \mathbb E\exp\{\lambda\mathbb G_nf\}
@@ -142,7 +144,7 @@ Apply the exponential maximum bound to the \(2N\) variables \(\{\mathbb G_nf,-\m
 Minimize at \(\lambda=\sqrt{2\log(2N)}/\sigma\).
 \end{proof}
 
-\begin{corollary}[Bounded coordinates.]
+\begin{corollary}[Bounded coordinates]\label{corollary-bounded-coordinates}
 If every \(f\in\mathcal F\) takes values in an interval of length \(b\), Hoeffding's lemma gives the preceding condition with \(\sigma=b/2\), and hence
 \[
 \mathbb E\|\mathbb G_n\|_{\mathcal F}
@@ -152,7 +154,7 @@ If every \(f\in\mathcal F\) takes values in an interval of length \(b\), Hoeffdi
 
 ### Envelopes and normalization
 
-\begin{definition}
+\begin{definition}\label{definition-envelopes-and-normalization}
 A measurable function \(F\ge0\) is an envelope for \(\mathcal F\) if
 \[
 |f(x)|\le F(x)

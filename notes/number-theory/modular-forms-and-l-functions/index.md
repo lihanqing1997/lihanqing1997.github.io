@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "20. Formes modulaires et fonctions L"
 breadcrumb_child_label_zh: "20. 模形式与 L 函数"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/elliptic-curves/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -22,7 +24,7 @@ The group \(\operatorname{SL}_2(\mathbb Z)\) acts on the upper half-plane
 \gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}.
 \]
 
-\begin{definition}
+\begin{definition}\label{definition-the-modular-action}
 A modular form of weight
 \(k\) for \(\operatorname{SL}_2(\mathbb Z)\) is a holomorphic
 \(f:\mathbb H\to\mathbb C\) satisfying
@@ -38,7 +40,7 @@ It is a cusp form if \(a_0=0\).
 
 ### Eisenstein series and the discriminant
 
-\begin{theorem}
+\begin{theorem}\label{theorem-eisenstein-series-and-the-discriminant}
 For even \(k\ge4\),
 \[
 G_k(z)=\sum_{(m,n)\ne(0,0)}(mz+n)^{-k}
@@ -71,7 +73,7 @@ has weight \(12\).
 
 ### Hecke operators and Euler products
 
-\begin{theorem}
+\begin{theorem}\label{theorem-hecke-operators-and-euler-products}
 If a normalized cusp form
 \(f=\sum_{n\ge1}a_nq^n\) of weight \(k\) is a simultaneous Hecke eigenform,
 then
@@ -91,7 +93,7 @@ multiplicativity of Fourier coefficients.
 
 ### Mellin transform and functional equation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-mellin-transform-and-functional-equation}
 For a cusp form \(f\) of
 weight \(k\),
 \[

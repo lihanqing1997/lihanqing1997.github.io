@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 博雷尔-坎泰利引理与零一律"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/weak-law-of-large-numbers/"
 note_next_url: "/notes/probability-theory/strong-law-of-large-numbers/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The Borel-Cantelli lemmas turn estimates for individual events into pathwise sta
 
 ### Limsup and liminf events
 
-\begin{definition}
+\begin{definition}\label{definition-limsup-and-liminf-events}
 For events \(A_1,A_2,\ldots\),
 \[
 \limsup_{n\to\infty}A_n
@@ -37,7 +39,7 @@ If \(N=\sum_{n\ge1}1_{A_n}\) is the total number of occurrences, then \(\{N=\inf
 
 ### The two Borel-Cantelli lemmas
 
-\begin{theorem}[Theorem (first Borel-Cantelli lemma).]
+\begin{theorem}[first Borel-Cantelli lemma]\label{theorem-first-borel-cantelli-lemma}
 For arbitrary events \(A_n\), if
 \[
 \sum_{n=1}^{\infty}P(A_n)<\infty,
@@ -56,7 +58,7 @@ The tail of a convergent nonnegative series tends to zero. Letting \(m\to\infty\
 \(\mathbb EN=\sum_nP(A_n)<\infty\), and a nonnegative random variable with finite expectation is finite almost surely.
 \end{proof}
 
-\begin{theorem}[Theorem (second Borel-Cantelli lemma).]
+\begin{theorem}[second Borel-Cantelli lemma]\label{theorem-second-borel-cantelli-lemma}
 If \(A_1,A_2,\ldots\) are independent and
 \[
 \sum_{n=1}^{\infty}P(A_n)=\infty,
@@ -78,7 +80,7 @@ P\!\left(\bigcap_{n\ge m}A_n^c\right)=0.
 Taking the countable union over \(m\) shows that the event on which only finitely many \(A_n\) occur has probability zero.
 \end{proof}
 
-\begin{example}[Example (why dependence matters).]
+\begin{example}[why dependence matters]\label{example-why-dependence-matters}
 Let \(A_n=A\) for every \(n\), where \(P(A)=1/2\). Then \(\sum_nP(A_n)=\infty\), but
 \[
 P(A_n\ \mathrm{i.o.})=P(A)=\frac12.
@@ -88,7 +90,7 @@ Divergence of the probability sum alone gives no converse to the first lemma.
 
 ### Threshold tests for independent observations
 
-\begin{proposition}
+\begin{proposition}\label{proposition-threshold-tests-for-independent-observations}
 Let \(X_n\) be independent and let \(u_n\) be deterministic. Then
 \[
 P(X_n>u_n\ \mathrm{i.o.})=
@@ -103,7 +105,7 @@ P(X_n>u_n\ \mathrm{i.o.})=
 Apply the two lemmas to \(A_n=\{X_n>u_n\}\). The events inherit independence from the random variables.
 \end{proof}
 
-\begin{example}[Example (exponential upper envelope).]
+\begin{example}[exponential upper envelope]\label{example-exponential-upper-envelope}
 If \(X_n\) are i.i.d. exponential with mean one, then
 \(P(X_n>c\log n)=n^{-c}\). Hence
 \[
@@ -118,7 +120,7 @@ In particular, \(\limsup_n X_n/\log n=1\) almost surely: use rational \(c>1\) fo
 
 ### Kolmogorov's zero-one law
 
-\begin{definition}
+\begin{definition}\label{definition-kolmogorov-s-zero-one-law}
 For random variables \(X_1,X_2,\ldots\), the tail sigma-field is
 \[
 \mathcal T=\bigcap_{m=1}^{\infty}\sigma(X_m,X_{m+1},\ldots).
@@ -126,7 +128,7 @@ For random variables \(X_1,X_2,\ldots\), the tail sigma-field is
 A tail event is unchanged by modifying any finite initial segment of the sequence.
 \end{definition}
 
-\begin{theorem}[Theorem (Kolmogorov zero-one law).]
+\begin{theorem}[Kolmogorov zero-one law]\label{theorem-kolmogorov-zero-one-law}
 If \(X_1,X_2,\ldots\) are independent, then every \(T\in\mathcal T\) satisfies \(P(T)\in\{0,1\}\).
 \end{theorem}
 
@@ -148,7 +150,7 @@ Convergence of \(\sum_nX_n\), convergence of \(S_n/a_n\), and events of the form
 
 ### Hewitt-Savage symmetry
 
-\begin{theorem}[Theorem (Hewitt-Savage zero-one law).]
+\begin{theorem}[Hewitt-Savage zero-one law]\label{theorem-hewitt-savage-zero-one-law}
 Let \(X_n\) be i.i.d. If an event \(A\in\sigma(X_1,X_2,\ldots)\) is invariant under every finite permutation of the coordinates, then \(P(A)\in\{0,1\}\).
 \end{theorem}
 
@@ -156,7 +158,7 @@ Let \(X_n\) be i.i.d. If an event \(A\in\sigma(X_1,X_2,\ldots)\) is invariant un
 Approximate \(A\) in probability by an event \(B\in\sigma(X_1,\ldots,X_m)\). Move the first \(m\) coordinates to a disjoint block by a finite permutation. Invariance of \(A\) makes the moved copy approximate the same event \(A\), while the original and moved copies of \(B\) are independent because the observations are i.i.d. Passing the approximation error to zero shows \(P(A)=P(A)^2\).
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-hewitt-savage-symmetry}
 Hewitt-Savage is stronger than Kolmogorov for i.i.d. sequences: permutation-invariant events need not visibly belong to the tail sigma-field. It is useful for statements about unordered samples, empirical distributions, and limsup functionals.
 \end{remark}
 

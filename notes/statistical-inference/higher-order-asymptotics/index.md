@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "21. 高阶渐近理论"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/bootstrap-jackknife/"
 note_next_url: "/notes/statistical-inference/monte-carlo-for-inference/"
+note_kind: chapter
+note_chapter: 21
 ---
 {% capture lesson %}
 
@@ -34,7 +36,7 @@ Cumulants add over independent sums and satisfy \(\kappa_r(aX)=a^r\kappa_r(X)\).
 
 ### First Edgeworth correction
 
-\begin{theorem}[One-term Edgeworth expansion.]
+\begin{theorem}[One-term Edgeworth expansion]\label{theorem-one-term-edgeworth-expansion}
 Suppose \(\mathbb E|X|^{3+\delta}\lt\infty\) for some \(\delta>0\) and a Cramer nonlattice condition holds:
 \[
 \limsup_{|t|\to\infty}|\mathbb Ee^{itX}|\lt1.
@@ -70,7 +72,7 @@ For lattice variables, an additional oscillating continuity-correction term appe
 
 ### Cornish-Fisher quantiles
 
-\begin{proposition}[First corrected quantile.]
+\begin{proposition}[First corrected quantile]\label{proposition-first-corrected-quantile}
 If \(z_\alpha=\Phi^{-1}(\alpha)\), then the \(\alpha\)-quantile of \(Z_n\) is
 \[
 q_{\alpha,n}
@@ -109,7 +111,7 @@ under suitable conditions and convention for \(S_n\). Studentization does not me
 
 ### Coverage error
 
-\begin{definition}
+\begin{definition}\label{definition-coverage-error}
 A confidence procedure has coverage error \(O(n^{-a})\) if
 \[
 \sup_{\theta\in\Theta_0}
@@ -124,7 +126,7 @@ A first-order normal interval commonly has one-sided error \(O(n^{-1/2})\). Symm
 
 ### Bartlett correction
 
-\begin{proposition}[Correction principle.]
+\begin{proposition}[Correction principle]\label{proposition-correction-principle}
 Suppose a likelihood-ratio statistic \(W_n\) for \(q\) restrictions satisfies
 \[
 \mathbb E_0W_n=q+\frac b n+O(n^{-2}),

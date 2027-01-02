@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 离散化、一致性与收敛"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/perturbation-theory/"
 note_next_url: "/notes/numerical-analysis/polynomial-interpolation/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Discretization replaces an infinite or continuous object by a finite one. The ma
 
 ### Discretization
 
-\begin{definition}
+\begin{definition}\label{definition-discretization}
 A discretization is a family of finite problems \(\Phi_h(x_h)=y_h\), indexed by a resolution parameter \(h\downarrow0\), together with restriction and reconstruction maps between the continuous and discrete spaces.
 \end{definition}
 
 ### Consistency
 
-\begin{definition}
+\begin{definition}\label{definition-consistency}
 A discretization is consistent if the exact continuous solution, when inserted into the discrete equations, leaves a residual that tends to zero as \(h\downarrow0\). The rate of this residual is the local truncation order.
 \end{definition}
 
 ### Stability
 
-\begin{definition}
+\begin{definition}\label{definition-stability}
 A discretization is stable if perturbations in the discrete data or residual produce uniformly controlled perturbations in the discrete solution. Stability is a bound on the inverse discrete operator, not a formal Taylor expansion.
 \end{definition}
 
 ### Lax equivalence principle
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lax-equivalence-principle}
 For a well-posed linear initial-value problem and a consistent finite-difference discretization, stability is equivalent to convergence. In short: consistency tells us we approximated the right equation, stability tells us the approximation error is not amplified, and convergence is the consequence.
 \end{theorem}
 
 ### Meaning of order
 
-\begin{remark}
+\begin{remark}\label{remark-meaning-of-order}
 An order statement such as \(O(h^p)\) describes asymptotic behavior under fixed regularity assumptions. It is not a promise that the visible error decreases at rate \(p\) before the mesh is fine enough or after roundoff dominates.
 \end{remark}
 
@@ -57,7 +59,7 @@ Consistency means \(\tau_h(u)\to0\) for sufficiently regular exact solutions.
 
 ### Stability converts consistency into convergence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-stability-converts-consistency-into-convergence}
 Suppose \(L_h\) is invertible
 and uniformly stable:
 \[
@@ -86,7 +88,7 @@ must be stated: a scheme can be stable in one norm and unstable in another.
 
 ### Lax equivalence for linear evolution schemes
 
-\begin{theorem}[Theorem (Lax--Richtmyer, schematic).]
+\begin{theorem}[Lax--Richtmyer, schematic]\label{theorem-lax-richtmyer-schematic}
 For a well-posed linear initial-value problem and a consistent linear finite-
 difference approximation, stability is equivalent to convergence.
 \end{theorem}

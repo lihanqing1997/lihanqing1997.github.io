@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "21. 贝叶斯检验与模型选择渐近"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/laplace-bvm-and-misspecification/"
 note_next_url: "/notes/bayesian-statistics/function-space-priors-random-series/"
+note_kind: chapter
+note_chapter: 21
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Bayesian testing compares posterior probabilities of hypotheses or models. Asymp
 
 Testing is model comparison when the hypotheses are assigned prior probability.
 
-\begin{definition}
+\begin{definition}\label{definition-posterior-odds}
 For hypotheses \(H_0,H_1\), posterior odds are
 \[
 \frac{\Pi(H_1\mid X)}{\Pi(H_0\mid X)}
@@ -33,7 +35,7 @@ Apply Bayes formula to the binary model index. The likelihood of each hypothesis
 
 A Bayesian test is consistent when posterior mass moves to the true hypothesis.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-testing-consistency}
 If under \(H_0\), \(m_1(X)/m_0(X)\to0\) in probability, then \(\Pi(H_1\mid X)\to0\) for fixed positive prior odds.
 \end{proposition}
 
@@ -45,7 +47,7 @@ Posterior odds equal prior odds times the Bayes factor. Fixed prior odds cannot 
 
 Bayesian model selection naturally penalizes dimension through integration.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-occam-penalties}
 In regular nested models, Laplace approximation gives a marginal likelihood penalty of order \(n^{-d/2}\) for \(d\) free local dimensions.
 \end{proposition}
 
@@ -57,13 +59,13 @@ The local posterior volume around the maximum likelihood estimator has radius \(
 
 Testing a point null requires assigning it positive prior mass as a model, not merely using a continuous prior over the full parameter.
 
-\begin{remark}
+\begin{remark}\label{remark-point-nulls-and-continuous-priors}
 If a continuous prior assigns zero mass to \(\theta=\theta_0\), then the posterior probability of the point null remains zero. Bayesian point-null testing therefore uses a mixture prior with an atom at the null and a continuous alternative component.
 \end{remark}
 
 ### Posterior odds and exponential separation
 
-\begin{theorem}[Theorem (simple hypotheses).]
+\begin{theorem}[simple hypotheses]\label{theorem-simple-hypotheses}
 Let
 \(H_0:P=P_0\) and \(H_1:P=P_1\), both with positive prior mass. Under \(P_0\),
 \[
@@ -92,7 +94,7 @@ E_0\log(p_1/p_0)
 
 ### Composite testing with tests and prior mass
 
-\begin{theorem}
+\begin{theorem}\label{theorem-composite-testing-with-tests-and-prior-mass}
 Suppose the truth lies in model \(M_0\), the prior gives \(M_0\) positive probability and KL mass near truth, and there are exponentially consistent tests separating \(P_0\) from all distributions in \(M_1\). Then
 \[
 \Pi(M_1\mid X^{(n)})
@@ -106,7 +108,7 @@ Bound the integrated likelihood over \(M_1\) by splitting according to the test.
 
 ### Nested regular models and dimension penalty
 
-\begin{theorem}
+\begin{theorem}\label{theorem-nested-regular-models-and-dimension-penalty}
 Let
 \(M_0\subset M_1\) be regular nested models of dimensions \(d_0<d_1\), with fixed proper priors positive near truth.
 
@@ -121,7 +123,7 @@ Under the null, maximized log-likelihood improvement is \(O_P(1)\), while Laplac
 
 ### Spike-and-slab point-null posterior
 
-\begin{example}
+\begin{example}\label{example-spike-and-slab-point-null-posterior}
 Let
 \[
 \theta\sim w_0\delta_0+(1-w_0)N(0,\tau^2),
@@ -144,7 +146,7 @@ and mean \(v_nn\bar X\). Model uncertainty and within-model parameter uncertaint
 
 ### Multiplicity correction through model priors
 
-\begin{proposition}
+\begin{proposition}\label{proposition-multiplicity-correction-through-model-priors}
 In variable selection with \(p\) predictors, assign model size \(s\) prior \(\pi(s)\) and choose a subset uniformly conditional on \(s\). Then each model \(S\) of size \(s\) has prior
 \[
 \Pi(S)=\frac{\pi(s)}{\binom ps}.
@@ -168,7 +170,7 @@ for sparse \(s\).
 
 ### Selection consistency and beta-min
 
-\begin{theorem}[Theorem (sparse selection template).]
+\begin{theorem}[sparse selection template]\label{theorem-sparse-selection-template}
 In a sparse regular regression model, posterior model-selection consistency
 \[
 \Pi(S=S_0\mid X^{(n)})\to1
@@ -194,7 +196,7 @@ A posterior can contract at an optimal predictive rate while spreading mass over
 
 ### Nonlocal priors
 
-\begin{definition}
+\begin{definition}\label{definition-nonlocal-priors}
 A nonlocal slab prior vanishes when an alternative parameter approaches the null, for example
 \[
 \pi(\theta\mid H_1)

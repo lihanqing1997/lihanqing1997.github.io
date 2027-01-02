@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 连续性与同胚"
 note_back_url: "/notes/general-topology/"
 note_prev_url: "/notes/general-topology/bases-and-subbases/"
 note_next_url: "/notes/general-topology/subspaces-and-quotient-spaces/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Continuity is the structure-preserving notion for topological spaces. A homeomor
 
 Continuity can be read from open sets, closed sets, closures, or neighborhoods.
 
-\begin{definition}
+\begin{definition}\label{definition-equivalent-forms-of-continuity}
 A map \(f:X\to Y\) is continuous if \(f^{-1}(V)\) is open in \(X\) for every open set \(V\subseteq Y\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-equivalent-forms-of-continuity}
 For \(f:X\to Y\), the following are equivalent: \(f\) is continuous; inverse images of closed sets are closed; \(f(\overline A)\subseteq\overline{f(A)}\) for every \(A\subseteq X\); and for every \(x\in X\), every neighborhood of \(f(x)\) pulls back to a neighborhood of \(x\).
 \end{proposition}
 
@@ -31,7 +33,7 @@ The closed-set version follows by complementing inverse images. If \(f\) is cont
 
 Continuous maps compose, which is why topological spaces form a category.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-composition-and-categorical-behavior}
 If \(f:X\to Y\) and \(g:Y\to Z\) are continuous, then \(g\circ f:X\to Z\) is continuous. The identity map on every topological space is continuous.
 \end{proposition}
 
@@ -39,7 +41,7 @@ If \(f:X\to Y\) and \(g:Y\to Z\) are continuous, then \(g\circ f:X\to Z\) is con
 For an open set \(W\subseteq Z\), \((g\circ f)^{-1}(W)=f^{-1}(g^{-1}(W))\). Since \(g^{-1}(W)\) is open in \(Y\) and \(f\) is continuous, this inverse image is open in \(X\). The identity case is immediate because inverse images under the identity do nothing.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-composition-and-categorical-behavior}
 This observation is modest but decisive: topological constructions are designed by universal properties involving continuous maps.
 \end{remark}
 
@@ -47,11 +49,11 @@ This observation is modest but decisive: topological constructions are designed 
 
 Homeomorphic spaces may look different externally, but their open-set structures are identical.
 
-\begin{definition}
+\begin{definition}\label{definition-homeomorphisms-and-invariants}
 A homeomorphism \(f:X\to Y\) is a bijection such that both \(f\) and \(f^{-1}\) are continuous. Spaces \(X\) and \(Y\) are homeomorphic if such a map exists.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-homeomorphisms-and-invariants}
 A bijection \(f:X\to Y\) is a homeomorphism if and only if \(U\subseteq X\) is open exactly when \(f(U)\subseteq Y\) is open.
 \end{proposition}
 
@@ -59,7 +61,7 @@ A bijection \(f:X\to Y\) is a homeomorphism if and only if \(U\subseteq X\) is o
 If \(f\) is a homeomorphism, open sets in \(X\) have open images because \(f(U)=(f^{-1})^{-1}(U)\), and open sets in \(Y\) have open inverse images by continuity of \(f\). Conversely, if the open-set equivalence holds, then inverse images under \(f\) and under \(f^{-1}\) preserve open sets, so both maps are continuous.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-homeomorphisms-and-invariants}
 The interval \((0,1)\) is homeomorphic to \(\mathbb R\) via \(x\mapsto \tan(\pi(x-\frac12))\). Boundedness and length are not topological properties; openness, connectedness, and compactness behavior are.
 \end{example}
 
@@ -67,11 +69,11 @@ The interval \((0,1)\) is homeomorphic to \(\mathbb R\) via \(x\mapsto \tan(\pi(
 
 A continuous bijection need not be a homeomorphism unless one controls images of open or closed sets.
 
-\begin{definition}
+\begin{definition}\label{definition-open-and-closed-maps}
 A map \(f:X\to Y\) is open if it sends open subsets of \(X\) to open subsets of \(Y\), and closed if it sends closed subsets to closed subsets.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-open-and-closed-maps}
 A continuous bijection that is open or closed is a homeomorphism.
 \end{proposition}
 
@@ -79,7 +81,7 @@ A continuous bijection that is open or closed is a homeomorphism.
 Let \(f:X\to Y\) be a continuous bijection. To show \(f^{-1}\) is continuous, it is enough to show inverse images of open sets under \(f^{-1}\) are open; these inverse images are exactly sets of the form \(f(U)\) with \(U\) open in \(X\). Thus an open bijection is a homeomorphism. If \(f\) is closed, apply the same argument to closed sets.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-open-and-closed-maps}
 The compact-Hausdorff theorem is a major instance: a continuous bijection from a compact space to a Hausdorff space is closed, hence a homeomorphism.
 \end{remark}
 

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "24. Z-估计量"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/functional-delta-method/"
 note_next_url: "/notes/empirical-processes/m-estimators-consistency/"
+note_kind: chapter
+note_chapter: 24
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A \(Z\)-estimator is defined by making an empirical map approximately zero. The 
 
 ### Approximate roots
 
-\begin{definition}
+\begin{definition}\label{definition-approximate-roots}
 Let
 \(\psi_\theta:\mathcal X\to\mathbb R^p\),
 \[
@@ -35,7 +37,7 @@ or, for root-\(n\) linearization,
 
 ### Consistency of roots
 
-\begin{theorem}
+\begin{theorem}\label{theorem-consistency-of-roots}
 Suppose:
 
 1. \(\sup_{\theta\in\Theta}\|\Psi_n(\theta)-\Psi(\theta)\|\to_p0\);
@@ -61,7 +63,7 @@ The separation condition allows multiple finite-sample roots but requires the po
 
 ### Root-\(n\) linearization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-root-n-linearization}
 Let \(\hat\theta_n\to_p\theta_0\) and \(\Psi_n(\hat\theta_n)=o_p(n^{-1/2})\). Assume:
 
 1. for a nonsingular matrix \(A\),     \[     \Psi(\theta)-\Psi(\theta_0)     =A(\theta-\theta_0)+o(\|\theta-\theta_0\|);     \]
@@ -106,7 +108,7 @@ The ratio formulation above is useful because it can establish root-\(n\) tightn
 
 ### Generalized method of moments
 
-\begin{example}
+\begin{example}\label{example-generalized-method-of-moments}
 Let \(g(X,\theta)\in\mathbb R^q\), \(q\geq p\), and suppose
 \(Pg(X,\theta_0)=0\). The GMM estimator minimizes
 \[
@@ -130,7 +132,7 @@ With \(\Omega=\operatorname{Var}(g_{\theta_0})\), the choice \(W=\Omega^{-1}\) g
 
 ### Nonsmooth estimating equations
 
-\begin{example}[Example (quantile).]
+\begin{example}[quantile]\label{example-quantile}
 A sample \(p\)-quantile approximately solves
 \[
 P_n\{1(X\leq\theta)-p\}=0.
@@ -153,7 +155,7 @@ Thus differentiability of individual criterion functions is unnecessary; differe
 
 ### Banach-space roots
 
-\begin{theorem}[Theorem (implicit functional delta method).]
+\begin{theorem}[implicit functional delta method]\label{theorem-implicit-functional-delta-method}
 Let
 \(\Psi:\mathbb D\times\Theta\to\mathbb E\) satisfy
 \(\Psi(P,\theta_0)=0\). If \(\Psi\) is Hadamard differentiable in both arguments and the derivative

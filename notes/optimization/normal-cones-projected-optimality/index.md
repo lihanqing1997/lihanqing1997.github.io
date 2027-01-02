@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 法锥与投影最优性"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/kkt-conditions/"
 note_next_url: "/notes/optimization/saddle-points-minimax-formulations/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ balance without selecting a particular inequality representation of the set.
 
 ### Normals as polars of feasible motion
 
-\begin{definition}
+\begin{definition}\label{definition-normals-as-polars-of-feasible-motion}
 For a nonempty closed
 convex set \(C\subset\mathbb R^d\) and \(x\in C\), the normal cone is
 \[
@@ -25,7 +27,7 @@ N_C(x)=
 Set \(N_C(x)=\varnothing\) when \(x\notin C\).
 \end{definition}
 
-\begin{proposition}[Normal-tangent polarity.]
+\begin{proposition}[Normal-tangent polarity]\label{proposition-normal-tangent-polarity}
 For
 \(x\in C\),
 \[
@@ -46,7 +48,7 @@ the defining normal inequality. Finally,
 \(y\in C\) imposes a nontrivial condition, and that condition is normality.
 \end{proof}
 
-\begin{example}[Half-spaces and orthants.]
+\begin{example}[Half-spaces and orthants]\label{example-half-spaces-and-orthants}
 For
 \(C=\{x:a^\top x\le b\}\),
 \[
@@ -63,7 +65,7 @@ relations are complementary slackness in geometric form.
 
 ### Constrained Fermat rule
 
-\begin{theorem}[Variational inequality.]
+\begin{theorem}[Variational inequality]\label{theorem-variational-inequality}
 Let \(C\)
 be nonempty, closed, and convex, and let \(f\) be differentiable and convex.
 For \(x^\star\in C\), the following are equivalent:
@@ -93,7 +95,7 @@ so (ii) implies global optimality. Finally, (ii) says precisely that
 
 ### Projection as a fixed-point equation
 
-\begin{proposition}[Projected optimality.]
+\begin{proposition}[Projected optimality]\label{proposition-projected-optimality}
 Under the
 preceding assumptions, \(x^\star\) is optimal if and only if, for one
 equivalently every \(\eta>0\),

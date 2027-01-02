@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 正规算子的谱定理"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/orthogonal-projections-and-least-squares/"
 note_next_url: "/notes/linear-algebra/singular-value-decomposition/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The spectral theorem is the strongest bridge between algebra and orthogonal geom
 
 ### Adjoints and normality
 
-\begin{definition}
+\begin{definition}\label{definition-adjoints-and-normality}
 On a finite-dimensional inner product space, the adjoint \(T^*\) is defined by
 \[
 \langle Tv,w\rangle=\langle v,T^*w\rangle.
@@ -21,13 +23,13 @@ On a finite-dimensional inner product space, the adjoint \(T^*\) is defined by
 An operator is self-adjoint if \(T=T^*\), unitary if \(T^*T=I\), and normal if \(T^*T=TT^*\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-adjoints-and-normality}
 Real symmetric matrices, complex Hermitian matrices, unitary matrices, and skew-Hermitian matrices are normal. The matrix \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\) is not normal; its failure to be normal is tied to its failure to have an orthonormal eigenbasis.
 \end{example}
 
 ### The complex spectral theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-complex-spectral-theorem}
 If \(V\) is a finite-dimensional complex inner product space, then \(T\) is normal if and only if \(V\) has an orthonormal basis of eigenvectors of \(T\). Equivalently, a matrix \(A\) is normal if and only if
 \[
 A=U\Lambda U^*
@@ -43,7 +45,7 @@ Since \(\mathbb C\) is algebraically closed, \(T\) has an eigenvector. If \(Tv=\
 
 ### Self-adjoint operators
 
-\begin{corollary}
+\begin{corollary}\label{corollary-self-adjoint-operators}
 If \(T=T^*\), then all eigenvalues of \(T\) are real and eigenspaces belonging to distinct eigenvalues are orthogonal. Thus a real symmetric matrix has an orthonormal basis of real eigenvectors.
 \end{corollary}
 
@@ -53,7 +55,7 @@ If \(Tv=\lambda v\), then \(\lambda\langle v,v\rangle=\langle Tv,v\rangle=\langl
 
 ### Quadratic forms and extrema
 
-\begin{proposition}
+\begin{proposition}\label{proposition-quadratic-forms-and-extrema}
 If \(A=A^*\) has eigenvalues \(\lambda_1\le\cdots\le\lambda_n\), then for \(\|x\|=1\),
 \[
 \lambda_1\le x^*Ax\le \lambda_n.
@@ -72,7 +74,7 @@ This is a weighted average of the eigenvalues.
 
 ### Functional calculus
 
-\begin{proposition}
+\begin{proposition}\label{proposition-functional-calculus}
 If \(A=U\Lambda U^*\) is normal and \(f\) is a polynomial or a function defined on the spectrum, then
 \[
 f(A)=Uf(\Lambda)U^*,
@@ -80,7 +82,7 @@ f(A)=Uf(\Lambda)U^*,
 where \(f(\Lambda)\) is diagonal with entries \(f(\lambda_i)\). This defines square roots, exponentials, and spectral projections for normal matrices.
 \end{proposition}
 
-\begin{remark}
+\begin{remark}\label{remark-functional-calculus}
 Spectral theorems are diagonalization theorems plus orthogonality. Ordinary diagonalization changes coordinates; unitary diagonalization changes coordinates without distorting lengths or angles.
 \end{remark}
 
@@ -88,7 +90,7 @@ Spectral theorems are diagonalization theorems plus orthogonality. Ordinary diag
 
 ### Inductive proof of unitary diagonalization
 
-\begin{theorem}[Spectral theorem.]
+\begin{theorem}[Spectral theorem]\label{theorem-spectral-theorem}
 A complex operator
 \(T\) is normal, \(T^*T=TT^*\), if and only if there is an orthonormal basis
 of eigenvectors.

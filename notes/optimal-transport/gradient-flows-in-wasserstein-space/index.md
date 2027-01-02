@@ -12,7 +12,8 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Derive a JKO step, its energy estimate, and the distinction between an EVI theorem and a formal PDE.</p>
+**Learning goal.** Derive a JKO step, its energy estimate, and the distinction between an EVI theorem and a formal PDE.
+{: .note-learning-goal}
 
 A gradient flow moves in the direction of steepest energy decrease. In Wasserstein space, the motion is a continuity equation whose velocity is the negative gradient of the first variation. The Jordan--Kinderlehrer--Otto scheme constructs this flow through repeated variational minimization.
 
@@ -27,7 +28,7 @@ The optimality condition \(\nabla F(x_{k+1})+(x_{k+1}-x_k)/\tau=0\) is the backw
 
 ### The JKO minimizing movement {#the-jko-minimizing-movement}
 
-\begin{definition}[[Definition 17.1 (The JKO minimizing movement).](#definition-the-jko-minimizing-movement){: .note-permalink aria-label="Link to definition 17.1"}]
+\begin{definition}[The JKO minimizing movement]\label{definition-the-jko-minimizing-movement}
 Starting from \(\mu_\tau^0\in\mathcal P_2\) with finite energy, set
 \[
 \mu_\tau^{k+1}\in\operatorname*{arg\,min}_{\mu\in\mathcal P_2}
@@ -35,14 +36,12 @@ Starting from \(\mu_\tau^0\in\mathcal P_2\) with finite energy, set
 \]
 Write \(\bar\mu_\tau(0)=\mu_\tau^0\) and \(\bar\mu_\tau(t)=\mu_\tau^k\) on \(((k-1)\tau,k\tau]\). The step trades energy reduction against transport effort.
 \end{definition}
-{: #definition-the-jko-minimizing-movement data-result-number="17.1"}
 
-\begin{theorem}[[Theorem 17.2 (One-step existence: a sufficient weak-topology criterion).](#theorem-one-step-existence-a-sufficient-weak-topology-criterion){: .note-permalink aria-label="Link to theorem 17.2"}]
+\begin{theorem}[One-step existence: a sufficient weak-topology criterion]\label{theorem-one-step-existence-a-sufficient-weak-topology-criterion}
 Suppose \(\mathcal F\) is proper, bounded below, and sequentially lower semicontinuous under weak convergence of probability measures in \(\mathcal P_2(\mathbb R^d)\). If the old iterate has finite energy, every step has a minimizer.
 \end{theorem}
-{: #theorem-one-step-existence-a-sufficient-weak-topology-criterion data-result-number="17.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Write \(\eta\) for the old iterate and \(b=\inf\mathcal F> -\infty\). For a minimizing sequence \(\mu_j\), discard finitely many terms so
 \[
 \mathcal F(\mu_j)+\frac{W_2^2(\mu_j,\eta)}{2\tau}\le\mathcal F(\eta)+1.
@@ -61,13 +60,12 @@ In particular \(\mu_j(|x|>R)\le M/R^2\). Markov and Prokhorov yield a weakly con
 \]
 Thus \(\mu\) attains the infimum. Weak convergence, rather than unproved \(W_2\)-compactness, is what this argument uses.
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 This is a sufficient criterion, not the most general JKO theorem. Entropy on all of \(\mathbb R^d\) is not bounded below; it needs a separate lower-bound argument or a confining potential. Another valid route assumes compact penalized sublevels in \(W_2\) and \(W_2\)-lower semicontinuity. A mere second-moment bound cannot replace that compactness assumption.
 
 ### Discrete energy estimates {#discrete-energy-estimates}
 
-\begin{proposition}[[Proposition 17.3 (Energy dissipation).](#proposition-energy-dissipation){: .note-permalink aria-label="Link to proposition 17.3"}]
+\begin{proposition}[Energy dissipation]\label{proposition-energy-dissipation}
 Each JKO step satisfies
 \[
 \mathcal F(\mu_\tau^{k+1})
@@ -80,9 +78,8 @@ Hence, for \(N\tau\le T\),
 \le2\{\mathcal F(\mu_\tau^0)-\inf\mathcal F\}.
 \]
 \end{proposition}
-{: #proposition-energy-dissipation data-result-number="17.3"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The old iterate is an admissible competitor, so minimality and \(W_2(\mu_\tau^k,\mu_\tau^k)=0\) give
 \[
 \mathcal F(\mu_\tau^{k+1})+\frac{W_2^2(\mu_\tau^{k+1},\mu_\tau^k)}{2\tau}
@@ -99,9 +96,8 @@ Rearrange and sum from \(k=0\) to \(N-1\):
 \]
 Multiplying by two proves the dissipation estimate.
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
-\begin{corollary}[[Corollary 17.4 (Temporal modulus).](#corollary-temporal-modulus){: .note-permalink aria-label="Link to corollary 17.4"}]
+\begin{corollary}[Temporal modulus]\label{corollary-temporal-modulus}
 For grid times \(s=m\tau<n\tau=t\),
 \[
 W_2(\mu_\tau^m,\mu_\tau^n)
@@ -116,11 +112,10 @@ More precisely, writing \(C^2=2(\mathcal F(\mu_\tau^0)-\inf\mathcal F)\),
 \]
 For arbitrary times of the piecewise constant interpolation, rounding to grid times changes \(t-s\) by at most \(\tau\), yielding the stated relaxed bound.
 \end{corollary}
-{: #corollary-temporal-modulus data-result-number="17.4"}
 
 ### Euler equation of one step {#euler-equation-of-one-step}
 
-\begin{proposition}[[Proposition 17.5 (First-order condition (smooth setting)).](#proposition-first-order-condition-smooth-setting){: .note-permalink aria-label="Link to proposition 17.5"}]
+\begin{proposition}[First-order condition (smooth setting)]\label{proposition-first-order-condition-smooth-setting}
 Assume the energy has the directional expansion
 \[
 \mathcal F((\operatorname{id}+h\xi)_\#\mu)=\mathcal F(\mu)+h\int\nabla(\delta\mathcal F/\delta\rho)\cdot\xi\,\mathrm{d}\mu+o(|h|)
@@ -133,9 +128,8 @@ for every \(\xi\in C_c^\infty(\mathbb R^d;\mathbb R^d)\), with the displayed gra
 \quad\text{for }\mu_\tau^{k+1}\text{-almost every }x.
 \]
 \end{proposition}
-{: #proposition-first-order-condition-smooth-setting data-result-number="17.5"}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Write \(\mu=\mu_\tau^{k+1}\), \(\eta=\mu_\tau^k\), and \(\mu_h=(\operatorname{id}+h\xi)_\#\mu\). The coupling \((x+h\xi(x),T(x))_\#\mu\) gives the exact upper bound
 \[
 \frac12W_2^2(\mu_h,\eta)-\frac12W_2^2(\mu,\eta)
@@ -156,11 +150,10 @@ G=\nabla(\delta\mathcal F/\delta\rho)+(\operatorname{id}-T)/\tau
 \]
 satisfies \(\int G\cdot\xi\,\mathrm{d}\mu=0\) for all smooth compactly supported vector fields. Each component of the locally finite signed measure \(G\mu\) annihilates all test functions, hence is zero. Therefore \(G=0\) \(\mu\)-almost everywhere, which is the asserted identity. This proof uses an upper bound for transport cost and both signs of the perturbation; an upper bound alone does not establish differentiability of that cost.
 \end{proof}
-{: #proof-3 data-proof-status="proof"}
 
 ### Metric slope and energy dissipation {#metric-slope-and-energy-dissipation}
 
-\begin{definition}[[Definition 17.6 (Metric slope and energy dissipation).](#definition-metric-slope-and-energy-dissipation){: .note-permalink aria-label="Link to definition 17.6"}]
+\begin{definition}[Metric slope and energy dissipation]\label{definition-metric-slope-and-energy-dissipation}
 The descending metric slope is
 \[
 |\partial\mathcal F|(\mu)
@@ -175,7 +168,6 @@ A curve of maximal slope satisfies the energy-dissipation inequality
 \le\mathcal F(\mu_0).
 \]
 \end{definition}
-{: #definition-metric-slope-and-energy-dissipation data-result-number="17.6"}
 
 For sufficiently regular displacement-convex functionals, the inequality is an equality, and the minimal velocity satisfies
 \[
@@ -191,30 +183,28 @@ v_t=-\nabla\!\left(\frac{\delta\mathcal F}{\delta\rho_t}\right),
 
 The discrete action estimate gives temporal control but not spatial \(W_2\)-compactness. To obtain a curve of maximal slope one also needs a topology with compact sublevels, lower semicontinuity of the slope, and a chain-rule property (a strong upper gradient). General minimizing-movement theory makes these hypotheses precise; see <a href="https://doi.org/10.1007/978-3-7643-8722-8">Ambrosio–Gigli–Savaré, Chapters 2–4 and 11</a>. Ordinary geodesic convexity in a general metric space should not be silently substituted for all of them.
 
-\begin{theorem}[[Theorem 17.7 (A concrete evolution theorem (external result)).](#theorem-a-concrete-evolution-theorem-external-result){: .note-permalink aria-label="Link to theorem 17.7"}]
+\begin{theorem}[A concrete evolution theorem (external result)]\label{theorem-a-concrete-evolution-theorem-external-result}
 Let \(V\in C^2(\mathbb R^d)\) satisfy \(\lambda I\le D^2V\le L I\), with \(0<\lambda\le L<\infty\), and define
 \[
 \mathcal F(\rho\,\mathrm{d}x)=\int\rho\log\rho\,\mathrm{d}x+\int V\rho\,\mathrm{d}x,
 \]
 extended by \(+\infty\) off densities. For \(\mu_0\in\mathcal P_2\) of finite energy, JKO interpolants converge locally uniformly in \(W_2\) as \(\tau\downarrow0\) to the unique \(EVI_\lambda\) flow. Its densities solve \(\partial_t\rho=\Delta\rho+\nabla\cdot(\rho\nabla V)\) weakly.
 \end{theorem}
-{: #theorem-a-concrete-evolution-theorem-external-result data-result-number="17.7" data-result-status="external"}
+{: data-result-status="external"}
 
-\begin{remark}[[Remark 17.8 (used and hypotheses).](#remark-used-and-hypotheses){: .note-permalink aria-label="Link to remark 17.8"}]
+\begin{remark}[used and hypotheses]\label{remark-used-and-hypotheses}
 This is the JKO/EVI convergence theorem for entropy plus a uniformly convex potential, from <a href="https://doi.org/10.1007/978-3-7643-8722-8">Ambrosio–Gigli–Savaré, Chapter 11</a>. The Hessian bounds give quadratic confinement, a globally Lipschitz drift, and \(\lambda\)-convexity along generalized geodesics. Writing \(\mathcal F=\operatorname{KL}(\cdot\|Z^{-1}e^{-V}\mathrm{d}x)-\log Z\) gives properness and the needed lower bound. Finite initial energy and second moment are included in the statement. The theorem supplies convergence and identification of the weak PDE; the discrete action estimate by itself supplies neither. The following solvable case proves a continuous-time limit directly.
 \end{remark}
-{: #remark-used-and-hypotheses data-result-number="17.8"}
 
-\begin{proposition}[[Proposition 17.9 (A complete JKO limit for Gaussian heat flow).](#proposition-a-complete-jko-limit-for-gaussian-heat-flow){: .note-permalink aria-label="Link to proposition 17.9"}]
+\begin{proposition}[A complete JKO limit for Gaussian heat flow]\label{proposition-a-complete-jko-limit-for-gaussian-heat-flow}
 For entropy alone, starting from \(N(0,s_0^2I_d)\), \(s_0>0\), each step is \(N(0,s_k^2I_d)\), where
 \[
 s_{k+1}=\frac{s_k+\sqrt{s_k^2+4\tau}}2.
 \]
 The interpolants converge uniformly in \(W_2\) on every bounded time interval to \(N(0,(s_0^2+2t)I_d)\), the heat flow.
 \end{proposition}
-{: #proposition-a-complete-jko-limit-for-gaussian-heat-flow data-result-number="17.9"}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 For any competitor of mean \(m\) and \(d\sigma^2=\int|x-m|^2\,\mathrm{d}\mu\), write \(g(x)=(2\pi\sigma^2)^{-d/2}\exp(-|x-m|^2/(2\sigma^2))\). For a density \(\rho\),
 \[
 \begin{aligned}
@@ -261,11 +251,10 @@ If \(t\in((k-1)\tau,k\tau]\subset[0,T+\tau]\), then
 The Gaussian distance is \(\sqrt d\,|s_k-\sqrt{s_0^2+2t}|\), at most \(\sqrt d/(2s_0)\) times this bound. It tends uniformly to zero. Finally, the density with variance \(a(t)=s_0^2+2t\) satisfies
 \(\partial_t\rho=(-d/a+|x|^2/a^2)\rho=\Delta\rho\), by direct differentiation.
 \end{proof}
-{: #proof-4 data-proof-status="proof"}
 
 ### Evolution variational inequalities {#evolution-variational-inequalities}
 
-\begin{definition}[[Definition 17.10 (Evolution variational inequalities).](#definition-evolution-variational-inequalities){: .note-permalink aria-label="Link to definition 17.10"}]
+\begin{definition}[Evolution variational inequalities]\label{definition-evolution-variational-inequalities}
 An \(EVI_\lambda\) gradient flow satisfies, for every comparison measure \(\nu\),
 \[
 \frac12\frac{\mathrm{d}}{\mathrm{d}t}W_2^2(\mu_t,\nu)
@@ -274,18 +263,16 @@ An \(EVI_\lambda\) gradient flow satisfies, for every comparison measure \(\nu\)
 \]
 for almost every \(t>0\).
 \end{definition}
-{: #definition-evolution-variational-inequalities data-result-number="17.10"}
 
-\begin{theorem}[[Theorem 17.11 (Contraction and uniqueness).](#theorem-contraction-and-uniqueness){: .note-permalink aria-label="Link to theorem 17.11"}]
+\begin{theorem}[Contraction and uniqueness]\label{theorem-contraction-and-uniqueness}
 If two curves \(\mu_t,\nu_t\) solve the same \(EVI_\lambda\) flow, then
 \[
 W_2(\mu_t,\nu_t)\le e^{-\lambda t}W_2(\mu_0,\nu_0).
 \]
 In particular, the flow is unique and depends continuously on its initial law.
 \end{theorem}
-{: #theorem-contraction-and-uniqueness data-result-number="17.11"}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Work on \([a,b]\subset(0,\infty)\), where the EVI curves are locally absolutely continuous and their energies locally integrable. Set \(D(t,s)=\tfrac12W_2^2(\mu_t,\nu_s)\). For a fixed comparison time, each EVI holds almost everywhere in the other time. Fubini and the two EVI inequalities give, for almost every \((t,s)\),
 \[
 \partial_tD(t,s)+\lambda D(t,s)\le\mathcal F(\nu_s)-\mathcal F(\mu_t),\qquad
@@ -312,55 +299,36 @@ D(b+q,b-q)\le e^{-2\lambda(b-a)}D(a+q,a-q)
 \]
 whenever the points remain in the time domain. Choose admissible \(q_j\to0\); continuity of the curves gives the same inequality on the diagonal. Let \(a\downarrow0\), use continuity at the initial laws, and take square roots. This justifies using moving comparisons without assuming their exceptional time sets agree on the diagonal.
 \end{proof}
-{: #proof-5 data-proof-status="proof"}
 
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">implicit steps and contraction</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-17-1}
+For \(\mathcal F(\mu)=\tfrac12\int|x|^2\,\mathrm{d}\mu\), compute one JKO step from an arbitrary \(\mu_k\in\mathcal P_2\).
 
-<li id="exercise-17-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-17-1">Exercise 17.1.</a></strong> For \(\mathcal F(\mu)=\tfrac12\int|x|^2\,\mathrm{d}\mu\), compute one JKO step from an arbitrary \(\mu_k\in\mathcal P_2\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Complete the square in the joint cost of an old particle position and a proposed new position.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Minimize \(|x|^2/2+|x-y|^2/(2\tau)\) for each old point \(y\). The minimizer is \(x=y/(1+\tau)\), so \(\mu_{k+1}=(\operatorname{id}/(1+\tau))_\#\mu_k\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-17-2}
+For this energy, compare the discrete contraction factor after \(k\) steps with the continuous flow.
 
-</li>
-
-<li id="exercise-17-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-17-2">Exercise 17.2.</a></strong> For this energy, compare the discrete contraction factor after \(k\) steps with the continuous flow.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Iterate the single-step scaling factor and compare its logarithm with the continuous-time exponent.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The factor is \((1+\tau)^{-k}\), tending to \(e^{-t}\) when \(k\tau\to t\). This agrees with the \(EVI_1\) contraction rate.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

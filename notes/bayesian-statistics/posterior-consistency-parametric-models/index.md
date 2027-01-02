@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 参数模型中的后验一致性"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/variational-bayes-kl-projections/"
 note_next_url: "/notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Posterior consistency means that the posterior eventually concentrates near the 
 
 A topology on the parameter or model space determines what it means to learn the truth.
 
-\begin{definition}
+\begin{definition}\label{definition-consistency-neighborhoods}
 For data \(X^{(n)}\sim P_{\theta_0}^{(n)}\), the posterior is consistent at \(\theta_0\) if for every neighborhood \(U\) of \(\theta_0\),
 \[
 \Pi(U^c\mid X^{(n)})\to0
@@ -23,7 +25,7 @@ For data \(X^{(n)}\sim P_{\theta_0}^{(n)}\), the posterior is consistent at \(\t
 in \(P_{\theta_0}^{(n)}\)-probability or almost surely.
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition-consistency-neighborhoods-2}
 A prior has Kullback-Leibler support at \(\theta_0\) if every set \(\{\theta:K(P_{\theta_0},P_\theta)<\varepsilon\}\) has positive prior mass.
 \end{definition}
 
@@ -31,7 +33,7 @@ A prior has Kullback-Leibler support at \(\theta_0\) if every set \(\{\theta:K(P
 
 Away from the truth, likelihood ratios should decay exponentially.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-likelihood-separation}
 In an iid dominated model, if \(K(P_{\theta_0},P_\theta)>0\), then
 \[
 \frac1n\log\frac{p_\theta^{(n)}(X^{(n)})}{p_{\theta_0}^{(n)}(X^{(n)})}
@@ -48,7 +50,7 @@ The left side is the empirical average of \(\log\{p_\theta(X_i)/p_{\theta_0}(X_i
 
 Compactness can turn pointwise likelihood separation into uniform separation.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-finite-cover-consistency-argument}
 If every closed set away from \(\theta_0\) can be covered by finitely many likelihood-separated neighborhoods, and the prior puts positive mass in every KL neighborhood of \(\theta_0\), then the posterior is consistent at \(\theta_0\).
 \end{theorem}
 
@@ -60,13 +62,13 @@ The posterior numerator over the bad set is bounded by a finite sum of exponenti
 
 If two parameters generate the same distribution, consistency can only hold for equivalence classes.
 
-\begin{remark}
+\begin{remark}\label{remark-nonidentifiability}
 Bayesian consistency is a statement about the sampling distributions supported by the prior. If the map \(\theta\mapsto P_\theta\) is not injective, the posterior may concentrate on the set of observationally equivalent parameters rather than on a single point.
 \end{remark}
 
 ### Kullback-Leibler neighborhoods
 
-\begin{definition}
+\begin{definition}\label{definition-kullback-leibler-neighborhoods}
 For iid data from \(P_{\theta_0}\), a Kullback-Leibler neighborhood is
 \[
 B_{\mathrm{KL}}(\theta_0,\varepsilon)
@@ -90,7 +92,7 @@ The KL condition keeps the likelihood from being exponentially too small near tr
 
 ### A compact-parametric consistency theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-a-compact-parametric-consistency-theorem}
 Let \(\Theta\) be compact, let
 \(\theta\mapsto p_\theta(x)\) be suitably continuous, and suppose:
 
@@ -123,7 +125,7 @@ The test contribution \(\phi_n\) vanishes under truth. A positive-prior KL neigh
 
 ### Tests from likelihood separation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-tests-from-likelihood-separation}
 In a dominated finite-dimensional model with compact \(\Theta\), if Hellinger distance satisfies
 \[
 \inf_{\theta\in U^c}
@@ -143,7 +145,7 @@ Continuity and compactness cover \(U^c\) by finitely many Hellinger balls whose 
 
 ### Bernoulli consistency directly
 
-\begin{example}
+\begin{example}\label{example-bernoulli-consistency-directly}
 Let
 \[
 X_i\sim\operatorname{Bernoulli}(p_0),
@@ -169,7 +171,7 @@ and its variance is \(O(n^{-1})\). Chebyshev's inequality therefore gives
 
 ### Consistency of distributions versus parameters
 
-\begin{proposition}
+\begin{proposition}\label{proposition-consistency-of-distributions-versus-parameters}
 If the model is nonidentifiable, define
 \[
 [\theta_0]=\{\theta:P_\theta=P_{\theta_0}\}.
@@ -183,13 +185,13 @@ Likelihoods are identical throughout the equivalence class, so posterior density
 
 ### Doob and model-wide consistency
 
-\begin{remark}
+\begin{remark}\label{remark-doob-and-model-wide-consistency}
 Doob's theorem gives posterior consistency for \(\Pi\)-almost every parameter under broad identifiability assumptions. Its exceptional set can contain scientifically important fixed truths and depends on the prior. A frequentist consistency theorem instead fixes every \(\theta_0\) in a specified class and verifies prior mass plus testing conditions there. The two statements should not be conflated.
 \end{remark}
 
 ### Prior support failure
 
-\begin{proposition}
+\begin{proposition}\label{proposition-prior-support-failure}
 If an open neighborhood \(U\) of \(\theta_0\) has prior probability zero, then
 \[
 \Pi(U\mid X_{1:n})=0

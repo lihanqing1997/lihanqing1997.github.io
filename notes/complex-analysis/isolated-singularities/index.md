@@ -6,42 +6,44 @@ breadcrumb_child_label_zh: "10. 孤立奇点"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/zeros-and-identity-theorem/"
 note_next_url: "/notes/complex-analysis/laurent-series/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
 ### Three types
 
-\begin{definition}
+\begin{definition}\label{definition-three-types}
 Let \(f\) be holomorphic on \(0<|z-a|<r\). The point \(a\) is removable if \(f\) extends holomorphically to \(a\), a pole if \(|f(z)|\to\infty\), and essential otherwise.
 \end{definition}
 
 ### Removable singularities
 
-\begin{theorem}
+\begin{theorem}\label{theorem-removable-singularities}
 A singularity is removable if and only if \(f\) is bounded near it. Equivalently, \((z-a)f(z)\to0\). The extension value is the limit forced by Cauchy's formula.
 \end{theorem}
 
 ### Poles and principal parts
 
-\begin{proposition}
+\begin{proposition}\label{proposition-poles-and-principal-parts}
 The point \(a\) is a pole of order \(m\) if and only if \(f(z)=(z-a)^{-m}g(z)\) with \(g\) holomorphic and \(g(a)\ne0\). The finite sum of negative powers in the Laurent expansion is the principal part.
 \end{proposition}
 
 ### Casorati-Weierstrass theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-casorati-weierstrass-theorem}
 Near an essential singularity, the image of every punctured neighborhood is dense in \(\mathbb C\). Essential singularities are therefore maximally unstable compared with removable singularities and poles.
 \end{theorem}
 
 ### Classification by reciprocal
 
-\begin{example}
+\begin{example}\label{example-classification-by-reciprocal}
 The singularity of \(1/f\) at a zero of order \(m\) of \(f\) is a pole of order \(m\). The function \(e^{1/z}\) has an essential singularity at \(0\), with infinitely many negative Laurent coefficients.
 \end{example}
 
 ### Local algebra
 
-\begin{remark}
+\begin{remark}\label{remark-local-algebra}
 The classification is algebraic once Laurent series exist: removable means no negative powers, pole means finitely many negative powers, essential means infinitely many negative powers.
 \end{remark}
 
@@ -49,7 +51,7 @@ The classification is algebraic once Laurent series exist: removable means no ne
 
 ### The trichotomy
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-trichotomy}
 Let \(f\) be holomorphic on
 \(0<|z-a|<R\). Exactly one of the following holds:
 
@@ -68,7 +70,7 @@ singularity. The density conclusion is Casorati--Weierstrass, proved below.
 
 ### Reciprocal characterization of poles
 
-\begin{proposition}
+\begin{proposition}\label{proposition-reciprocal-characterization-of-poles}
 \(f\) has a pole of order
 \(m\) at \(a\) if and only if \(1/f\) extends holomorphically with a zero of
 order \(m\) at \(a\).
@@ -82,7 +84,7 @@ A pole has
 
 ### Casorati--Weierstrass
 
-\begin{theorem}
+\begin{theorem}\label{theorem-casorati-weierstrass}
 If \(a\) is an essential
 singularity of \(f\), then \(f(0<|z-a|<r)\) is dense in \(\mathbb C\) for every
 \(r>0\).

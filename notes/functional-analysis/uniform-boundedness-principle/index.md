@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 一致有界原理"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/baire-category-theorem/"
 note_next_url: "/notes/functional-analysis/open-mapping-and-inverse-theorems/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Uniform boundedness explains why pointwise control of a whole family of operator
 
 Pointwise boundedness controls each vector separately. The theorem asks whether completeness upgrades this to uniform control over the unit ball.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-pointwise-bounded-families}
 Let \(X\) be Banach, \(Y\) normed, and \(\mathcal T\subset\mathcal L(X,Y)\). If \(\sup_{T\in\mathcal T}\|Tx\|<\infty\) for every \(x\in X\), then \(\sup_{T\in\mathcal T}\|T\|<\infty\).
 \end{theorem}
 
@@ -29,7 +31,7 @@ Baire gives some \(E_N\) with nonempty interior. Thus there exist \(x_0\) and \(
 
 The convergence version is often the form used in analysis: pointwise limits of uniformly bounded operators remain bounded and linear.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-banach-steinhaus-convergence-theorem}
 Let \(X\) be Banach and \(Y\) Banach. If \(T_n\in\mathcal L(X,Y)\), \(T_nx\) converges in \(Y\) for every \(x\in X\), then the pointwise limit \(Tx=\lim_nT_nx\) belongs to \(\mathcal L(X,Y)\) and \(\sup_n\|T_n\|<\infty\).
 \end{corollary}
 
@@ -41,7 +43,7 @@ Pointwise convergence implies pointwise boundedness. Uniform boundedness gives \
 
 Weakly convergent sequences are bounded because every functional sees a bounded scalar sequence, and uniform boundedness transfers this to the norm.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-weak-convergence-is-bounded}
 If \(x_n\to x\) weakly in a Banach space \(X\), then \(\sup_n\|x_n\|<\infty\).
 \end{proposition}
 
@@ -53,7 +55,7 @@ View each \(x_n\) as a bounded linear functional \(Jx_n\) on \(X^*\), where \(Jx
 
 The condensation principle is the contrapositive intuition. If operator norms blow up, some vector must witness unbounded behavior.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-condensation-of-singularities}
 If \((T_n)\subset\mathcal L(X,Y)\) with \(X\) Banach satisfies \(\sup_n\|T_n\|=\infty\), then there exists \(x\in X\) such that \(\sup_n\|T_nx\|=\infty\).
 \end{theorem}
 
@@ -65,7 +67,7 @@ This is the contrapositive of uniform boundedness. If every orbit \(\{T_nx:n\ge1
 
 Fourier analysis supplies natural families of linear operators whose norms reveal convergence behavior. Uniform boundedness turns these norms into pointwise divergence examples.
 
-\begin{example}
+\begin{example}\label{example-a-fourier-analysis-consequence}
 Let \(S_N:C(\mathbb T)\to C(\mathbb T)\) be the \(N\)-th Fourier partial-sum operator. Its norm is the \(L^1\)-norm of the Dirichlet kernel up to normalization, which grows like \(\log N\). By condensation of singularities, there exists a continuous function whose Fourier partial sums are not uniformly bounded in sup norm, hence do not converge uniformly.
 \end{example}
 
@@ -73,7 +75,7 @@ Let \(S_N:C(\mathbb T)\to C(\mathbb T)\) be the \(N\)-th Fourier partial-sum ope
 
 Without completeness, the category argument can fail. This example marks exactly where the Banach hypothesis enters.
 
-\begin{remark}
+\begin{remark}\label{remark-completeness-is-essential}
 The theorem fails on incomplete spaces. Completeness is used only through Baire category, but that use is decisive: it turns a countable cover by closed control sets into a genuine ball of uniform control.
 \end{remark}
 

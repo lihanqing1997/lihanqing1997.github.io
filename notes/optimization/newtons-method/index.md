@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 牛顿方法"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/mirror-descent-bregman-geometry/"
 note_next_url: "/notes/optimization/quasi-newton-secant-methods/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ removes the leading linear error and leaves a quadratic remainder.
 
 ### The local quadratic model
 
-\begin{definition}
+\begin{definition}\label{definition-the-local-quadratic-model}
 At \(x\), let
 \(g=\nabla f(x)\) and \(H=\nabla^2f(x)\). The quadratic model is
 \[
@@ -32,7 +34,7 @@ of the model may be a saddle and need not be a descent direction.
 
 ### The quadratic error equation
 
-\begin{theorem}[Local quadratic convergence.]
+\begin{theorem}[Local quadratic convergence]\label{theorem-local-quadratic-convergence}
 Let
 \(f\in C^2\) near \(x^\star\), with
 \(\nabla f(x^\star)=0\). Suppose
@@ -72,7 +74,7 @@ Shrink the neighborhood so that the update remains inside it; induction
 proves convergence and the quadratic bound.
 \end{proof}
 
-\begin{example}[Quadratic objectives terminate in one step.]
+\begin{example}[Quadratic objectives terminate in one step]\label{example-quadratic-objectives-terminate-in-one-step}
 For
 \(f(x)=\frac12x^\top Qx-b^\top x\), \(Q\) nonsingular,
 \[
@@ -83,7 +85,7 @@ Newton is exact because the Taylor model is the objective itself.
 
 ### Affine invariance
 
-\begin{proposition}[Affine covariance of the step.]
+\begin{proposition}[Affine covariance of the step]\label{proposition-affine-covariance-of-the-step}
 Let
 \(x=Az+b\) with \(A\) invertible and
 \(\widetilde f(z)=f(Az+b)\). If \(p_z\) is the Newton direction for
@@ -122,7 +124,7 @@ Newton steps are safe.
 
 ### Why globalization is necessary
 
-\begin{counterexample}
+\begin{counterexample}\label{counterexample-why-globalization-is-necessary}
 For
 \(f(x)=x^4/4-x^2/2\), the Newton update is
 \[

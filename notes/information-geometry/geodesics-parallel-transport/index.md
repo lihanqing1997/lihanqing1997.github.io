@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 测地线与平行移动"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/affine-connections-covariant-derivatives/"
 note_next_url: "/notes/information-geometry/dual-connections/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Geodesics and parallel transport are the dynamical objects determined by a conne
 
 A geodesic has zero covariant acceleration.
 
-\begin{definition}
+\begin{definition}\label{definition-geodesic-equation}
 A curve \(\theta(t)\) is a \(\nabla\)-geodesic if
 \[
 \nabla_{\dot\theta}\dot\theta=0.
@@ -26,7 +28,7 @@ In coordinates,
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-geodesic-equation}
 For a flat connection with affine coordinates, geodesics are straight lines in those coordinates.
 \end{proposition}
 
@@ -38,7 +40,7 @@ In affine coordinates for a flat connection, \(\Gamma^k_{ij}=0\). The geodesic e
 
 Parallel transport carries tangent vectors along a curve while keeping covariant derivative zero.
 
-\begin{definition}
+\begin{definition}\label{definition-parallel-transport}
 A vector field \(V(t)\) along \(\theta(t)\) is parallel if
 \[
 \nabla_{\dot\theta}V=0.
@@ -46,7 +48,7 @@ A vector field \(V(t)\) along \(\theta(t)\) is parallel if
 In coordinates, \(\dot V^k+\Gamma^k_{ij}\dot\theta^iV^j=0\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-parallel-transport}
 For the Levi-Civita connection, parallel transport preserves inner products. For general statistical connections, this preservation may hold only in dual pairing with the conjugate connection.
 \end{remark}
 
@@ -54,7 +56,7 @@ For the Levi-Civita connection, parallel transport preserves inner products. For
 
 For the metric connection, geodesics are locally length minimizing.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-levi-civita-geodesics}
 The Levi-Civita connection is the unique torsion-free connection satisfying \(\nabla g=0\). Its geodesics solve the Euler-Lagrange equations of the energy functional
 \[
 E(\theta)=\frac12\int g_{ij}\dot\theta^i\dot\theta^j\,\mathrm{d}t.
@@ -69,7 +71,7 @@ Metric compatibility and torsion-freeness determine the Christoffel symbols by t
 
 Mixture and exponential geodesics can be straight without minimizing Fisher-Rao length.
 
-\begin{remark}
+\begin{remark}\label{remark-statistical-straightness}
 This is why information geometry distinguishes affine geodesics from Riemannian distance geodesics. The former encode statistical linearity; the latter encode Fisher length.
 \end{remark}
 
@@ -77,7 +79,7 @@ This is why information geometry distinguishes affine geodesics from Riemannian 
 
 ### Autoparallels and the geodesic equation
 
-\begin{definition}
+\begin{definition}\label{definition-autoparallels-and-the-geodesic-equation}
 A curve \(\gamma(t)\) is an
 affinely parametrized \(\nabla\)-geodesic when
 \(\nabla_{\dot\gamma}\dot\gamma=0\). In coordinates,
@@ -91,7 +93,7 @@ For the Levi--Civita connection, the same curves are locally stationary points
 of energy and locally minimize length when restricted before their first
 conjugate point.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-autoparallels-and-the-geodesic-equation}
 Along a Levi--Civita
 geodesic, speed \(g(\dot\gamma,\dot\gamma)\) is constant.
 \end{proposition}
@@ -127,7 +129,7 @@ Levi--Civita connection, sufficiently small \(v\) provide normal coordinates,
 in which \(\Gamma^k{}_{ij}(p)=0\) and radial geodesics are straight rays. Metric
 first derivatives vanish at \(p\), but curvature remains in second-order terms.
 
-\begin{example}[Example (three notions of straightness).]
+\begin{example}[three notions of straightness]\label{example-three-notions-of-straightness}
 On a categorical simplex, mixture segments are geodesics of the mixture
 connection, normalized geometric interpolations
 \(p_i(t)\propto p_i(0)^{1-t}p_i(1)^t\) are geodesics of the exponential

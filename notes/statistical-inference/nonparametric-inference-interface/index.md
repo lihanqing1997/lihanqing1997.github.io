@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "28. 非参数推断接口"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/semiparametric-inference-interface/"
 note_next_url: "/notes/statistical-inference/modern-inference-topics/"
+note_kind: chapter
+note_chapter: 28
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Nonparametric inference estimates a distribution, regression function, density, 
 
 ### Empirical distribution and regular functionals
 
-\begin{definition}
+\begin{definition}\label{definition-empirical-distribution-and-regular-functionals}
 The empirical measure and empirical distribution function are
 \[
 P_n=\frac1n\sum_{i=1}^n\delta_{X_i},
@@ -23,7 +25,7 @@ F_n(x)=P_n1_{(-\infty,x]}.
 For a functional \(T:\mathcal P\to\mathbb R^k\), \(T(P_n)\) is the empirical plug-in estimator.
 \end{definition}
 
-\begin{theorem}[Functional delta principle.]
+\begin{theorem}[Functional delta principle]\label{theorem-functional-delta-principle}
 If
 \[
 \sqrt n(P_n-P)\rightsquigarrow\mathbb G_P
@@ -48,7 +50,7 @@ Means, smooth moments, distribution values, and interior quantiles are regular f
 
 ### Kernel density estimation
 
-\begin{definition}
+\begin{definition}\label{definition-kernel-density-estimation}
 For a kernel \(K\) with \(\int K=1\) and bandwidth \(h>0\),
 \[
 \hat f_h(x)
@@ -57,7 +59,7 @@ K\!\left(\frac{x-X_i}{h}\right).
 \]
 \end{definition}
 
-\begin{proposition}[Pointwise bias and variance.]
+\begin{proposition}[Pointwise bias and variance]\label{proposition-pointwise-bias-and-variance}
 Suppose \(K\) is symmetric,
 \[
 \mu_2(K)=\int u^2K(u)\,\mathrm{d}u<\infty,
@@ -96,7 +98,7 @@ h^{-1}\int K(u)^2f(x-hu)\,\mathrm{d}u
 while the squared mean is \(O(1)\), negligible relative to \(h^{-1}\).
 \end{proof}
 
-\begin{corollary}[Bandwidth rate.]
+\begin{corollary}[Bandwidth rate]\label{corollary-bandwidth-rate}
 The leading pointwise mean squared error is
 \[
 \frac{h^4\mu_2(K)^2}{4}f''(x)^2
@@ -135,7 +137,7 @@ J\asymp n^{1/(2s+1)},
 
 ### Minimax rates
 
-\begin{definition}
+\begin{definition}\label{definition-minimax-rates}
 For a function class \(\mathcal F\), loss \(d^2\), and experiment \(P_f^{(n)}\), the minimax risk is
 \[
 R_n^\star(\mathcal F)
@@ -144,7 +146,7 @@ R_n^\star(\mathcal F)
 \]
 \end{definition}
 
-\begin{theorem}[Canonical smoothness rate.]
+\begin{theorem}[Canonical smoothness rate]\label{theorem-canonical-smoothness-rate}
 For estimating an \(s\)-smooth function on \([0,1]^d\) under squared \(L^2\) loss in standard Gaussian regression or white noise,
 \[
 R_n^\star\asymp n^{-2s/(2s+d)}.

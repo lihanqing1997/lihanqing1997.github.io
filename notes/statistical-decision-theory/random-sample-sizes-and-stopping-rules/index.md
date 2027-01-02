@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "32. 随机样本量与停止规则"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/maximum-likelihood-and-pathologies/"
 note_next_url: "/notes/statistical-decision-theory/synthesis-experiments-to-procedures/"
+note_kind: chapter
+note_chapter: 32
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A random sample size is observed together with the data and may carry informatio
 
 ### The random-horizon experiment
 
-\begin{definition}
+\begin{definition}\label{definition-the-random-horizon-experiment}
 For an integer-valued \(N_n\), the observed data are
 \[
 (N_n,X_1,\ldots,X_{N_n}).
@@ -24,7 +26,7 @@ If \(N_n\) is a stopping time, this is the stopped \(\sigma\)-field
 
 ### Anscombe's random-index theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-anscombe-s-random-index-theorem}
 Let \(S_k=\sum_{i=1}^kY_i\), where \(Y_i\) are i.i.d., centered, with variance \(\sigma^2\). If
 \[
 \frac{N_n}{n}\to_p\tau>0
@@ -54,7 +56,7 @@ in \(D[0,\infty)\). Jointly,
 
 ### Random-size LAN
 
-\begin{theorem}
+\begin{theorem}\label{theorem-random-size-lan}
 Suppose an i.i.d. model is DQM at \(\theta_0\) with information \(I\), and
 \(N_n/n\to_p\tau>0\) under \(\theta_0\). Under conditions allowing the stopped score and likelihood remainder to obey Anscombe-type convergence,
 \[
@@ -78,7 +80,7 @@ If one instead normalizes by \(\sqrt{N_n}\), the information returns to \(I\), p
 
 ### Random information fractions
 
-\begin{proposition}
+\begin{proposition}\label{proposition-random-information-fractions}
 If
 \[
 N_n/n\rightsquigarrow T>0
@@ -102,7 +104,7 @@ and a conditional Lindeberg condition. Optional stopping must preserve likelihoo
 
 ### Informative sample sizes
 
-\begin{example}
+\begin{example}\label{example-informative-sample-sizes}
 Suppose sampling stops early when observations are large. Then \(N_n\) itself is associated with the parameter, and conditioning on \(N_n\) can discard information or alter the sampling law. Treating the realized size as if it had been fixed in advance may give correct likelihood ratios under a stopping-rule principle but incorrect unconditional frequentist calibration.
 \end{example}
 

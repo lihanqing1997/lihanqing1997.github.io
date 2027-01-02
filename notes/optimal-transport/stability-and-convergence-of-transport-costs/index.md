@@ -12,22 +12,22 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Use the direct method and recognize the separate lower-bound and recovery steps in stability.</p>
+**Learning goal.** Use the direct method and recognize the separate lower-bound and recovery steps in stability.
+{: .note-learning-goal}
 
 The Kantorovich relaxation is useful because minimizers survive limiting operations. The proof is a clean instance of the direct method: compactness of feasible plans supplies a limit, closed marginal constraints preserve feasibility, and lower semicontinuity keeps the limiting cost below the liminf of the minimizing costs.
 
 ### Lower semicontinuity of integral costs {#lower-semicontinuity-of-integral-costs}
 
-\begin{lemma}[[Lemma 5.1 (Portmanteau lemma for costs).](#lemma-portmanteau-lemma-for-costs){: .note-permalink aria-label="Link to lemma 5.1"}]
+\begin{lemma}[Portmanteau lemma for costs]\label{lemma-portmanteau-lemma-for-costs}
 Let \(Z\) be Polish, \(\eta_n\Rightarrow\eta\), and let \(f:Z\to(-\infty,\infty]\) be lower semicontinuous and bounded below. Then
 \[
 \int_Z f\,\mathrm{d}\eta
 \le\liminf_{n\to\infty}\int_Z f\,\mathrm{d}\eta_n.
 \]
 \end{lemma}
-{: #lemma-portmanteau-lemma-for-costs data-result-number="5.1"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Subtract a finite lower bound so that \(f\ge0\). Define
 \[
 f_k(z)=\min\left\{k,\inf_w\bigl(f(w)+k\,d(z,w)\bigr)\right\}.
@@ -54,16 +54,14 @@ Taking the supremum in \(k\), monotone convergence yields
 \]
 Adding back the lower bound proves the original claim.
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 ### Existence by the direct method {#existence-by-the-direct-method}
 
-\begin{theorem}[[Theorem 5.2 (Existence theorem).](#theorem-existence-theorem){: .note-permalink aria-label="Link to theorem 5.2"}]
+\begin{theorem}[Existence theorem]\label{theorem-existence-theorem}
 Let \(X,Y\) be Polish, \(\mu\in\mathcal P(X)\), \(\nu\in\mathcal P(Y)\), and \(c:X\times Y\to(-\infty,\infty]\) be lower semicontinuous and bounded below. If at least one \(\pi_0\in\Pi(\mu,\nu)\) has finite cost, then the Kantorovich problem admits an optimal plan.
 \end{theorem}
-{: #theorem-existence-theorem data-result-number="5.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Let \(m\) be a finite lower bound for \(c\). The finite-cost feasible plan ensures
 \[
 m\le K:=K_c(\mu,\nu)\le\int c\,\mathrm{d}\pi_0<\infty.
@@ -80,21 +78,19 @@ K\le\int c\,\mathrm{d}\pi
 \]
 Thus \(\int c\,\mathrm{d}\pi=K\), so \(\pi\) is an optimal plan.
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
 Nothing in this argument implies uniqueness or determinism. Those are geometric properties of the cost and the marginals, not consequences of compactness.
 
 ### Stability when the marginals vary {#stability-when-the-marginals-vary}
 
-\begin{theorem}[[Theorem 5.3 (Stability theorem).](#theorem-stability-theorem){: .note-permalink aria-label="Link to theorem 5.3"}]
+\begin{theorem}[Stability theorem]\label{theorem-stability-theorem}
 Suppose \(\mu_n\Rightarrow\mu\), \(\nu_n\Rightarrow\nu\), and \(\pi_n\in\Pi(\mu_n,\nu_n)\). Then \((\pi_n)\) is tight. Every weak limit point \(\pi\) belongs to \(\Pi(\mu,\nu)\). If \(\pi_{n_k}\Rightarrow\pi\) and \(c\) is lower semicontinuous and bounded below, then
 \[
 \int c\,\mathrm{d}\pi\le\liminf_{k\to\infty}\int c\,\mathrm{d}\pi_{n_k}.
 \]
 \end{theorem}
-{: #theorem-stability-theorem data-result-number="5.3"}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Weakly convergent probability sequences on Polish spaces are uniformly tight. Given \(\varepsilon>0\), choose compact \(K_X,K_Y\) with
 \[
 \sup_n\mu_n(K_X^c)\le\varepsilon/2,\qquad
@@ -119,22 +115,20 @@ Hence the first marginal is \(\mu\); testing \(g(y)\), \(g\in C_b(Y)\), identifi
 \]
 It follows from Portmanteau because \(c\) is lower semicontinuous and bounded below.
 \end{proof}
-{: #proof-3 data-proof-status="proof"}
 
 ### Convergence of optimal values {#convergence-of-optimal-values}
 
 The preceding theorem gives the lower-bound half. To identify the limit as optimal, one also needs recovery plans whose costs approach that of a prescribed limiting plan.
 
-\begin{theorem}[[Theorem 5.4 (Continuity for bounded continuous costs).](#theorem-continuity-for-bounded-continuous-costs){: .note-permalink aria-label="Link to theorem 5.4"}]
+\begin{theorem}[Continuity for bounded continuous costs]\label{theorem-continuity-for-bounded-continuous-costs}
 If \(c\in C_b(X\times Y)\), \(\mu_n\Rightarrow\mu\), and \(\nu_n\Rightarrow\nu\), then
 \[
 K_c(\mu_n,\nu_n)\longrightarrow K_c(\mu,\nu).
 \]
 Moreover, every weak limit of optimal plans for \((\mu_n,\nu_n)\) is optimal for \((\mu,\nu)\).
 \end{theorem}
-{: #theorem-continuity-for-bounded-continuous-costs data-result-number="5.4"}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Write \(K_n=K_c(\mu_n,\nu_n)\), \(K=K_c(\mu,\nu)\). All these values are finite and attained by the existence theorem.
 
 **Lower bound.** Choose \(n_k\) with \(K_{n_k}\to\liminf_nK_n\), and optimizers \(\pi_{n_k}\). Stability gives a further subsequence converging to \(\bar\pi\in\Pi(\mu,\nu)\). Since \(c\in C_b\),
@@ -188,20 +182,18 @@ Combined with the lower bound, \(K_n\to K\). Finally, if optimizers \(\pi_{n_k}\
 \]
 which proves optimality of every limit.
 \end{proof}
-{: #proof-4 data-proof-status="proof"}
 
 ### Unbounded costs and moment control {#unbounded-costs-and-moment-control}
 
-\begin{proposition}[[Proposition 5.5 (Unbounded costs and moment control).](#proposition-unbounded-costs-and-moment-control){: .note-permalink aria-label="Link to proposition 5.5"}]
+\begin{proposition}[Unbounded costs and moment control]\label{proposition-unbounded-costs-and-moment-control}
 Let \(X=Y=\mathbb R^d\), \(p\ge1\), and suppose \(\mu_n\to\mu\), \(\nu_n\to\nu\) in \(W_p\). If \(c\) is continuous and
 \[
 |c(x,y)|\le C(1+|x|^p+|y|^p),
 \]
 then \(K_c(\mu_n,\nu_n)\to K_c(\mu,\nu)\), and limit points of optimal plans are optimal.
 \end{proposition}
-{: #proposition-unbounded-costs-and-moment-control data-result-number="5.5"}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Include \(\mu,\nu\) in the marginal families and write \(\mathcal G\) for all couplings of the corresponding pairs. Put \(A=|x|^p\), \(B=|y|^p\). The topology theorem gives
 \[
 \tau(M):=\sup_n\left[\int_{\{A>M\}}A\,\mathrm{d}\mu_n+\int_{\{B>M\}}B\,\mathrm{d}\nu_n\right]\longrightarrow0,
@@ -238,71 +230,50 @@ If \(\pi_{n_k}\Rightarrow\pi\), stability identifies its marginals, and
 \]
 The same ordered limits prove convergence of costs. For fixed marginals this also shows the cost functional is continuous on the compact coupling set, so a minimizer exists despite the signed unbounded cost. For optimal \(\pi_{n_k}\), the limit cost equals \(\lim_kK_c(\mu_{n_k},\nu_{n_k})=K_c(\mu,\nu)\), proving optimality.
 \end{proof}
-{: #proof-5 data-proof-status="proof"}
 
 ### Failure without the hypotheses {#failure-without-the-hypotheses}
 
-\begin{example}[[Example 5.6 (Moment escape).](#example-moment-escape){: .note-permalink aria-label="Link to example 5.6"}]
+\begin{example}[Moment escape]\label{example-moment-escape}
 Let \(\mu_n=(1-n^{-1})\delta_0+n^{-1}\delta_n\) and \(\mu=\delta_0\). Then \(\mu_n\Rightarrow\mu\), but
 \[
 W_1(\mu_n,\mu)=\int|x|\,\mathrm{d}\mu_n(x)=1.
 \]
 Weak convergence alone does not control an unbounded transport cost: a vanishing amount of mass may travel an unbounded distance.
 \end{example}
-{: #example-moment-escape data-result-number="5.6"}
 
-\begin{example}[[Example 5.7 (Loss of lower semicontinuity).](#example-loss-of-lower-semicontinuity){: .note-permalink aria-label="Link to example 5.7"}]
+\begin{example}[Loss of lower semicontinuity]\label{example-loss-of-lower-semicontinuity}
 On \(\mathbb R^2\), define \(c(0,0)=1\) and \(c(x,y)=0\) elsewhere. For \(\pi_n=\delta_{(1/n,0)}\Rightarrow\delta_{(0,0)}=\pi\), the costs satisfy \(\int c\,\mathrm{d}\pi_n=0\) but \(\int c\,\mathrm{d}\pi=1\). A discontinuous upward jump can destroy existence by allowing minimizing sequences to approach a more expensive limit.
 \end{example}
-{: #example-loss-of-lower-semicontinuity data-result-number="5.7"}
 
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">existence and recovery plans</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-5-1}
+Which part of the existence proof fails if the cost has an upward jump at the limiting point?
 
-<li id="exercise-5-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-5-1">Exercise 5.1.</a></strong> Which part of the existence proof fails if the cost has an upward jump at the limiting point?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Locate the inequality that compares the cost at a weak limit with the lower limit of the costs.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Portmanteau no longer gives the required lower bound on the limiting cost. The feasible plans may still be compact.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-5-2}
+If \(\mu_n\to\mu\) and \(\nu_n\to\nu\) in \(W_p\), bound \(|W_p(\mu_n,\nu_n)-W_p(\mu,\nu)|\).
 
-</li>
-
-<li id="exercise-5-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-5-2">Exercise 5.2.</a></strong> If \(\mu_n\to\mu\) and \(\nu_n\to\nu\) in \(W_p\), bound \(|W_p(\mu_n,\nu_n)-W_p(\mu,\nu)|\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Apply the triangle inequality in both directions, with the limiting measures as intermediate points.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Apply the triangle inequality in both directions. The bound is \(W_p(\mu_n,\mu)+W_p(\nu_n,\nu)\).
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

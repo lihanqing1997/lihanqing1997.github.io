@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 变分贝叶斯与 KL 投影"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/laplace-variational-posterior-approximations/"
 note_next_url: "/notes/bayesian-statistics/posterior-consistency-parametric-models/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ Variational Bayes is best read as projection of the posterior onto a tractable f
 
 The optimization objective is an exact decomposition of the marginal likelihood.
 
-\begin{definition}
+\begin{definition}\label{definition-evidence-lower-bound}
 For a density \(q\) on \(\Theta\), the evidence lower bound is
 \[
 \mathcal L(q)=\int q(\theta)\log\frac{p_\theta(X)\pi(\theta)}{q(\theta)}\,\mathrm{d}\theta.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-evidence-lower-bound}
 The identity
 \[
 \log m(X)=\mathcal L(q)+\mathrm{KL}(q\,\|\,\Pi(\cdot\mid X))
@@ -42,7 +44,7 @@ Use \(\pi(\theta\mid X)=p_\theta(X)\pi(\theta)/m(X)\). Then
 
 Mean-field VB turns the variational problem into a sequence of conditional expectation calculations.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-mean-field-coordinate-updates}
 If \(q(\theta)=\prod_{j=1}^k q_j(\theta_j)\), then the coordinate optimizer satisfies
 \[
 \log q_j^*(\theta_j)=\mathbb E_{-j}\log\{p_\theta(X)\pi(\theta)\}+\mathrm{constant}.
@@ -57,11 +59,11 @@ Hold all other factors fixed and keep only terms depending on \(q_j\). The objec
 
 The direction of KL controls whether the approximation is mode-seeking or mass-covering.
 
-\begin{definition}
+\begin{definition}\label{definition-reverse-and-forward-kl}
 Reverse KL is \(\mathrm{KL}(q\|\pi)=\int q\log(q/\pi)\). Forward KL is \(\mathrm{KL}(\pi\|q)=\int \pi\log(\pi/q)\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-reverse-and-forward-kl}
 Reverse KL heavily penalizes putting mass where the posterior density is small, so it can underestimate uncertainty in multimodal or skewed problems. Forward KL penalizes missing posterior mass but is often harder to optimize.
 \end{remark}
 
@@ -69,7 +71,7 @@ Reverse KL heavily penalizes putting mass where the posterior density is small, 
 
 A good ELBO value does not automatically imply accurate credible sets.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-variational-uncertainty}
 If the variational family excludes posterior dependence, then marginal variances can be systematically underestimated even when posterior means are accurate.
 \end{proposition}
 
@@ -79,7 +81,7 @@ Dependence contributes covariance terms to uncertainty in linear functionals. A 
 
 ### ELBO decomposition
 
-\begin{theorem}
+\begin{theorem}\label{theorem-elbo-decomposition}
 Let
 \[
 \pi(\theta\mid x)
@@ -110,7 +112,7 @@ Rearrange. Nonnegativity of KL gives
 
 ### Mean-field coordinate updates
 
-\begin{theorem}
+\begin{theorem}\label{theorem-mean-field-coordinate-updates-2}
 For a product family
 \[
 q(\theta)=\prod_{j=1}^mq_j(\theta_j),
@@ -136,13 +138,13 @@ E_{q_{-j}}\log p-\log q_j-1+\lambda=0.
 Exponentiation and normalization yield the update.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-mean-field-coordinate-updates}
 Exact coordinate updates never decrease the ELBO, and every limit point satisfying regularity is coordinatewise stationary. They need not reach the global optimum because the product-family ELBO is generally nonconcave jointly in all factors.
 \end{proposition}
 
 ### A Gaussian mean-field calculation
 
-\begin{example}
+\begin{example}\label{example-a-gaussian-mean-field-calculation}
 Let the target be
 \[
 \pi(\theta)=N_2(0,\Sigma),\qquad
@@ -175,7 +177,7 @@ The mean-field coordinate update for \(\theta_1\) has precision
 
 ### Reverse and forward KL geometry
 
-\begin{example}[Example (separated mixture).]
+\begin{example}[separated mixture]\label{example-separated-mixture}
 Let
 \[
 \pi=\frac12N(-a,1)+\frac12N(a,1)
@@ -190,7 +192,7 @@ with large \(a\), and approximate by one Gaussian.
 
 ### Stochastic gradients and reparameterization
 
-\begin{theorem}[Theorem (pathwise gradient).]
+\begin{theorem}[pathwise gradient]\label{theorem-pathwise-gradient}
 Suppose
 \[
 \theta=T_\lambda(\varepsilon),
@@ -221,7 +223,7 @@ For a location-scale Gaussian,
 
 ### Variational uncertainty under regular asymptotics
 
-\begin{proposition}
+\begin{proposition}\label{proposition-variational-uncertainty-under-regular-asymptotics}
 Suppose the exact local posterior is approximately
 \[
 N_d(\widehat\theta,(nI)^{-1}).

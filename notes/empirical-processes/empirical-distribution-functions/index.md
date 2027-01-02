@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 经验分布函数"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/empirical-measures-and-processes/"
 note_next_url: "/notes/empirical-processes/empirical-measures-and-gc/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The one-dimensional empirical distribution function is the complete prototype of
 
 ### Distribution functions and their empirical versions
 
-\begin{definition}
+\begin{definition}\label{definition-distribution-functions-and-their-empirical-versions}
 For real i.i.d. observations with distribution function \(F\),
 \[
 F_n(t)=\frac1n\sum_{i=1}^n1_{\{X_i\le t\}},
@@ -26,7 +28,7 @@ Thus \(\alpha_n=\mathbb G_n\) on the indicator class
 \]
 \end{definition}
 
-\begin{proposition}[Finite-sample moments.]
+\begin{proposition}[Finite-sample moments]\label{proposition-finite-sample-moments}
 For \(s,t\in\mathbb R\),
 \[
 \mathbb E\alpha_n(t)=0,
@@ -51,7 +53,7 @@ P(f_sf_t)-Pf_sPf_t
 
 ### Glivenko-Cantelli theorem for the EDF
 
-\begin{theorem}[Glivenko-Cantelli theorem.]
+\begin{theorem}[Glivenko-Cantelli theorem]\label{theorem-glivenko-cantelli-theorem}
 For every distribution function \(F\),
 \[
 \|F_n-F\|_\infty
@@ -85,7 +87,7 @@ For fixed \(m\), the finitely many empirical probabilities converge almost surel
 
 ### Distribution-free exponential bound
 
-\begin{theorem}[Dvoretzky-Kiefer-Wolfowitz inequality.]
+\begin{theorem}[Dvoretzky-Kiefer-Wolfowitz inequality]\label{theorem-dvoretzky-kiefer-wolfowitz-inequality}
 For every \(n\), every distribution function \(F\), and every \(\varepsilon>0\),
 \[
 P\{\|F_n-F\|_\infty>\varepsilon\}
@@ -102,7 +104,7 @@ clipped to \([0,1]\), with simultaneous coverage at least \(1-\alpha\). Its proo
 
 ### Brownian bridge
 
-\begin{definition}
+\begin{definition}\label{definition-brownian-bridge}
 If \(W\) is standard Brownian motion on \([0,1]\), then
 \[
 B(u)=W(u)-uW(1)
@@ -110,7 +112,7 @@ B(u)=W(u)-uW(1)
 is a standard Brownian bridge.
 \end{definition}
 
-\begin{proposition}[Bridge covariance and pinning.]
+\begin{proposition}[Bridge covariance and pinning]\label{proposition-bridge-covariance-and-pinning}
 \[
 B(0)=B(1)=0
 \]
@@ -134,7 +136,7 @@ The endpoint identities are immediate. Using \(\operatorname{Cov}\{W(u),W(v)\}=u
 
 ### Donsker theorem for the EDF
 
-\begin{theorem}[Classical Donsker theorem.]
+\begin{theorem}[Classical Donsker theorem]\label{theorem-classical-donsker-theorem}
 In \(\ell^\infty(\mathbb R)\),
 \[
 \alpha_n\rightsquigarrow B_F,
@@ -157,7 +159,7 @@ is small on short intervals. This proves asymptotic equicontinuity and hence pro
 
 ### Probability integral transform
 
-\begin{proposition}[Continuous case.]
+\begin{proposition}[Continuous case]\label{proposition-continuous-case}
 If \(F\) is continuous and \(X\sim F\), then \(U=F(X)\sim U[0,1]\). Moreover,
 \[
 \sup_t|\alpha_n(t)|
@@ -184,7 +186,7 @@ restores uniformity.
 
 ### Kolmogorov-Smirnov and Cramer-von Mises limits
 
-\begin{corollary}
+\begin{corollary}\label{corollary-kolmogorov-smirnov-and-cramer-von-mises-limits}
 Under a fully specified continuous \(F\),
 \[
 \sqrt n\sup_t|F_n(t)-F(t)|

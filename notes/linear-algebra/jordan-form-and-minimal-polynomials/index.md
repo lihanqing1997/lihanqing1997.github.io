@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 若尔当标准型与极小多项式"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/diagonalization-and-triangularization/"
 note_next_url: "/notes/linear-algebra/inner-products-and-orthogonality/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -13,18 +15,18 @@ Jordan form describes exactly how diagonalization can fail over an algebraically
 
 ### Minimal polynomial
 
-\begin{definition}
+\begin{definition}\label{definition-minimal-polynomial}
 The minimal polynomial \(m_T(t)\) of an operator \(T\) is the monic polynomial of least degree such that \(m_T(T)=0\). It divides every polynomial \(p\) with \(p(T)=0\), and it divides the characteristic polynomial.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-minimal-polynomial}
 The operator \(T\) is diagonalizable over \(F\) if and only if its minimal polynomial is a product of distinct linear factors over \(F\). The largest exponent of \((t-
 \lambda)\) in \(m_T\) measures the largest Jordan block size for \(\lambda\).
 \end{proposition}
 
 ### Generalized eigenspaces
 
-\begin{definition}
+\begin{definition}\label{definition-generalized-eigenspaces}
 For an eigenvalue \(\lambda\), the generalized eigenspace is
 \[
 G_\lambda=\ker(T-
@@ -34,7 +36,7 @@ for \(N\) large enough, for example \(N=\dim V\). Vectors in \(G_\lambda\) event
 \lambda I\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-generalized-eigenspaces}
 If the characteristic polynomial of \(T\) splits as \(\prod_\lambda(t-
 \lambda)^{a_\lambda}\), then
 \[
@@ -50,7 +52,7 @@ The powers \((t-
 
 ### Jordan chains
 
-\begin{definition}
+\begin{definition}\label{definition-jordan-chains}
 A Jordan chain of length \(r\) for \(\lambda\) is a list \(v_1,
 \ldots,v_r\) satisfying
 \[
@@ -62,7 +64,7 @@ A Jordan chain of length \(r\) for \(\lambda\) is a list \(v_1,
 In this basis, the restriction of \(T\) has a Jordan block with \(\lambda\) on the diagonal and ones on the superdiagonal.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-jordan-chains}
 Over an algebraically closed field, every linear operator has a basis formed by Jordan chains. In that basis, the matrix is block diagonal with Jordan blocks
 \[
 J_r(\lambda)=
@@ -78,7 +80,7 @@ J_r(\lambda)=
 
 ### Reading a Jordan form
 
-\begin{calculation}
+\begin{calculation}\label{calculation-reading-a-jordan-form}
 The number of Jordan blocks for \(\lambda\) is \(\dim\ker(T-
 \lambda I)\). The number of blocks of size at least \(k\) is
 \[
@@ -91,7 +93,7 @@ These dimensions determine the block sizes.
 
 ### Powers and functions of Jordan blocks
 
-\begin{proposition}
+\begin{proposition}\label{proposition-powers-and-functions-of-jordan-blocks}
 If \(J=\lambda I+N\) with \(N^r=0\), then
 \[
 J^m=\sum_{k=0}^{r-1}\binom{m}{k}\lambda^{m-k}N^k.
@@ -99,13 +101,13 @@ J^m=\sum_{k=0}^{r-1}\binom{m}{k}\lambda^{m-k}N^k.
 This formula explains polynomial factors in powers of non-diagonalizable matrices.
 \end{proposition}
 
-\begin{remark}
+\begin{remark}\label{remark-powers-and-functions-of-jordan-blocks}
 Jordan form is fragile numerically: small perturbations can split repeated eigenvalues. Conceptually, however, it is the cleanest finite-dimensional classification of one operator over an algebraically closed field.
 \end{remark}
 
 ### A single Jordan block
 
-\begin{example}
+\begin{example}\label{example-a-single-jordan-block}
 For
 \[
 J=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix},
@@ -114,7 +116,7 @@ J=\begin{pmatrix}\lambda&1\\0&\lambda\end{pmatrix},
 one has \(N^2=0\) but \(N\neq0\). Hence \((J-\lambda I)^2=0\) while \(J-\lambda I\neq0\), so the minimal polynomial is \((t-\lambda)^2\). The extra superdiagonal entry is exactly the data that prevents diagonalization.
 \end{example}
 
-\begin{calculation}
+\begin{calculation}\label{calculation-a-single-jordan-block}
 The powers are
 \[
 J^k=(\lambda I+N)^k=\lambda^k I+k\lambda^{k-1}N
@@ -126,7 +128,7 @@ when \(\lambda\neq0\), because all terms containing \(N^2\) vanish. This formula
 
 ### Construction of Jordan chains
 
-\begin{theorem}[Theorem (nilpotent Jordan decomposition).]
+\begin{theorem}[nilpotent Jordan decomposition]\label{theorem-nilpotent-jordan-decomposition}
 If \(N^m=0\) on a finite-dimensional space, there is a basis consisting of
 chains
 \[

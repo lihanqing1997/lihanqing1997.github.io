@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 序列、子序列与渐近记号"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/completeness-principles/"
 note_next_url: "/notes/real-analysis/series-and-absolute-convergence/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Sequential language is the working grammar of real analysis. Limits, subsequence
 
 Convergence means all sufficiently late terms lie in every prescribed neighborhood of the limit.
 
-\begin{definition}
+\begin{definition}\label{definition-epsilon-definition-of-convergence}
 A sequence \(x_n\) converges to \(x\), written \(x_n\to x\), if for every \(\varepsilon>0\) there is \(N\) such that \(n\ge N\Rightarrow |x_n-x|\lt \varepsilon\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-epsilon-definition-of-convergence}
 Limits are unique and every convergent sequence is bounded.
 \end{proposition}
 
@@ -27,7 +29,7 @@ Limits are unique and every convergent sequence is bounded.
 If \(x_n\to x\) and \(x_n\to y\), then \(|x-y|\le |x-x_n|+|x_n-y|\), and the right side can be made arbitrarily small, so \(x=y\). Boundedness follows by bounding the tail in a unit neighborhood of the limit and taking the maximum of finitely many initial absolute values.
 \end{proof}
 
-\begin{proposition}[Proposition (algebra and order of limits).]
+\begin{proposition}[algebra and order of limits]\label{proposition-algebra-and-order-of-limits}
 If \(x_n\to x\), \(y_n\to y\), and \(c\in\mathbb R\), then
 \[
 x_n+y_n\to x+y,\qquad cx_n\to cx,\qquad x_ny_n\to xy.
@@ -50,7 +52,7 @@ When \(y\ne0\), eventually \(|y_n|\ge |y|/2\), and hence
 The quotient rule now follows from the product rule. Finally, if \(x>y\), choose \(\varepsilon=(x-y)/3\). Eventually \(x_n>x-\varepsilon>y+\varepsilon>y_n\), contradicting the eventual inequality.
 \end{proof}
 
-\begin{theorem}[Theorem (monotone convergence).]
+\begin{theorem}[monotone convergence]\label{theorem-monotone-convergence}
 An increasing real sequence converges if and only if it is bounded above; in that case
 \[
 \lim_{n\to\infty}x_n=\sup_{n\ge1}x_n.
@@ -66,11 +68,11 @@ A convergent sequence is bounded. Conversely, let \(x_n\) be increasing and boun
 
 Subsequences reveal the possible limiting behaviors hidden inside a sequence.
 
-\begin{definition}
+\begin{definition}\label{definition-subsequences-and-cluster-points}
 A subsequence has the form \(x_{n_k}\) with \(n_1\lt n_2\lt \cdots\). A point \(x\) is a cluster point if some subsequence converges to \(x\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-subsequences-and-cluster-points}
 A sequence \(x_n\) converges to \(x\) if and only if every subsequence has a further subsequence converging to \(x\).
 \end{theorem}
 
@@ -82,13 +84,13 @@ If \(x_n\to x\), every subsequence also converges to \(x\). Conversely, if \(x_n
 
 Limsup and liminf record the eventual upper and lower envelopes.
 
-\begin{definition}
+\begin{definition}\label{definition-limsup-and-liminf}
 For a real sequence, \(\limsup x_n=\inf_N\sup_{n\ge N}x_n\) and \(\liminf x_n=\sup_N\inf_{n\ge N}x_n\), with extended real values allowed.
 \end{definition}
 
 Writing \(s_N=\sup_{n\ge N}x_n\) and \(i_N=\inf_{n\ge N}x_n\) makes the construction transparent: \(s_N\) decreases and \(i_N\) increases. Thus their limits exist in the extended line and equal the displayed infimum and supremum.
 
-\begin{theorem}[Theorem (subsequential characterization).]
+\begin{theorem}[subsequential characterization]\label{theorem-subsequential-characterization}
 If \((x_n)\) is bounded, then \(\limsup x_n\) is its largest subsequential limit and \(\liminf x_n\) is its smallest subsequential limit. In particular, both are attained as limits of subsequences.
 \end{theorem}
 
@@ -100,7 +102,7 @@ s-\frac1k<x_{n_k}<s+\frac1k,
 so \(x_{n_k}\to s\). If \(x_{m_k}\to\ell\), then for every fixed \(N\), eventually \(m_k\ge N\), hence \(x_{m_k}\le s_N\). Passing to the limit gives \(\ell\le s_N\), and then \(\ell\le s\). The liminf statement follows by applying this argument to \(-x_n\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-limsup-and-liminf}
 A bounded sequence converges if and only if \(\limsup x_n=\liminf x_n\), and the common value is the limit.
 \end{proposition}
 
@@ -112,7 +114,7 @@ If \(x_n\to x\), then every tail eventually lies in \((x-\varepsilon,x+\varepsil
 
 Completeness allows convergence to be checked internally.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cauchy-criterion}
 A real sequence converges if and only if for every \(\varepsilon>0\) there is \(N\) such that \(m,n\ge N\Rightarrow |x_m-x_n|\lt \varepsilon\).
 \end{theorem}
 
@@ -124,7 +126,7 @@ The forward implication follows from the triangle inequality. For the reverse im
 
 Asymptotic notation packages comparison estimates without naming constants at every line.
 
-\begin{definition}
+\begin{definition}\label{definition-asymptotic-notation}
 For an eventually nonzero comparison sequence \(b_n\), write
 \[
 \begin{aligned}
@@ -136,7 +138,7 @@ a_n&\sim b_n &&\Longleftrightarrow && a_n/b_n\to1.
 \]
 \end{definition}
 
-\begin{proposition}[Proposition (calculus of orders).]
+\begin{proposition}[calculus of orders]\label{proposition-calculus-of-orders}
 If \(a_n=O(b_n)\) and \(c_n=O(d_n)\), then \(a_nc_n=O(b_nd_n)\) and \(a_n+c_n=O(|b_n|+|d_n|)\). If \(a_n=o(b_n)\) and \(c_n=O(d_n)\), then \(a_nc_n=o(b_nd_n)\). Also, \(a_n\sim b_n\) implies \(a_n=b_n+o(b_n)\).
 \end{proposition}
 
@@ -149,7 +151,7 @@ Each assertion follows after dividing by the proposed comparison scale. For exam
 which is bounded in the \(O\)-\(O\) case and converges to zero in the \(o\)-\(O\) case.
 \end{proof}
 
-\begin{remark}[Remark (uniformity in a parameter).]
+\begin{remark}[uniformity in a parameter]\label{remark-uniformity-in-a-parameter}
 A statement such as \(r_n(\theta)=O(a_n)\) is ambiguous until the dependence of the constant is specified. Uniformly for \(\theta\in\Theta\) means
 \[
 \sup_{\theta\in\Theta}\frac{|r_n(\theta)|}{|a_n|}\le C

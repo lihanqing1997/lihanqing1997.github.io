@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. Cox 比例风险模型"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/counting-processes-martingales/"
 note_next_url: "/notes/survival-analysis/partial-likelihood-score-information/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The Cox model is semiparametric: regression effects are finite-dimensional, whil
 
 ### Conditional proportional hazards
 
-\begin{definition}
+\begin{definition}\label{definition-conditional-proportional-hazards}
 For covariate vector \(Z\in\mathbb R^p\), the Cox proportional hazards model is
 \[
 \lambda(t\mid Z)=\lambda_0(t)e^{\beta^\top Z},
@@ -28,7 +30,7 @@ The cumulative baseline hazard is
 \(\Lambda_0(t)=\int_0^t\lambda_0(u)\,\mathrm{d}u\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-conditional-proportional-hazards}
 With fixed \(Z=z\),
 \[
 \Lambda(t\mid z)=e^{\beta^\top z}\Lambda_0(t),
@@ -53,11 +55,11 @@ Integrate the conditional hazard:
 Exponentiating its negative gives the survival relation. Cancellation of \(\lambda_0(t)\) gives the hazard ratio.
 \end{proof}
 
-\begin{remark}[Interpretation.]
+\begin{remark}[Interpretation]\label{remark-interpretation}
 A coefficient \(\beta_j\) is a conditional log hazard ratio holding the other modeled covariates fixed. It is not a ratio of event probabilities, a ratio of mean survival times, or generally a marginal causal effect. Hazard ratios are noncollapsible: integrating over a prognostic covariate can change the hazard ratio even without confounding.
 \end{remark}
 
-\begin{example}[Example (binary exposure).]
+\begin{example}[binary exposure]\label{example-binary-exposure}
 If \(Z\in\{0,1\}\), then
 \[
 \lambda(t\mid Z=1)=e^\beta\lambda(t\mid Z=0),\qquad
@@ -69,7 +71,7 @@ When \(\beta=\log2\), the instantaneous hazard doubles at every time, but the di
 
 ### Full likelihood and the nuisance baseline
 
-\begin{proposition}
+\begin{proposition}\label{proposition-full-likelihood-and-the-nuisance-baseline}
 Under independent right censoring, the event-law likelihood for time-independent covariates is
 \[
 L(\beta,\Lambda_0)
@@ -97,7 +99,7 @@ The baseline hazard is not estimable at ordinary pointwise density rates without
 
 ### Identifiability and coding
 
-\begin{proposition}
+\begin{proposition}\label{proposition-identifiability-and-coding}
 An intercept in \(\beta^\top Z\) is not identifiable separately from \(\lambda_0\). If \(Z=(1,W^\top)^\top\), then for every \(c\),
 \[
 \lambda_0(t)e^{\beta_0+\beta_W^\top W}
@@ -116,7 +118,7 @@ Software therefore omits an intercept from the Cox linear predictor. Identifiabi
 
 The baseline hazard absorbs arbitrary evolution in the chosen analysis time. Age, time since treatment, and calendar time define different risk sets and different conditional questions. Changing time scale is not a harmless relabeling when entry and covariates depend on that scale.
 
-\begin{proposition}[Proposition (monotone time transformation).]
+\begin{proposition}[monotone time transformation]\label{proposition-monotone-time-transformation}
 Let \(u=g(t)\) be strictly increasing and continuously differentiable. If \(T^\star=g(T)\), then
 \[
 \lambda^\star(u\mid Z)
@@ -133,7 +135,7 @@ The transformed survival function is
 
 ### Stratification and time-varying effects
 
-\begin{definition}[Definition (stratified Cox model).]
+\begin{definition}[stratified Cox model]\label{definition-stratified-cox-model}
 For stratum \(K=k\),
 \[
 \lambda(t\mid Z,K=k)=\lambda_{0k}(t)e^{\beta^\top Z}.
@@ -141,7 +143,7 @@ For stratum \(K=k\),
 Each stratum has its own baseline hazard, while \(\beta\) is shared. Risk-set comparisons occur only within strata.
 \end{definition}
 
-\begin{definition}[Definition (nonproportional effect).]
+\begin{definition}[nonproportional effect]\label{definition-nonproportional-effect}
 A time-varying coefficient model has
 \[
 \lambda(t\mid Z)=\lambda_0(t)\exp\{\beta(t)^\top Z\}.
@@ -150,13 +152,13 @@ A finite-dimensional version uses
 \(\beta(t)=\sum_{k=1}^K\theta_kb_k(t)\). This is distinct from a time-dependent covariate \(Z(t)\): the former changes the effect of a covariate, while the latter changes the covariate history itself.
 \end{definition}
 
-\begin{remark}[Model boundary.]
+\begin{remark}[Model boundary]\label{remark-model-boundary}
 Stratification controls a categorical variable without estimating its hazard ratio. Interaction with time estimates nonproportional effects. Neither device repairs omitted confounding or informative censoring. Those are assumptions about the observation and causal structures, not about baseline flexibility.
 \end{remark}
 
 ### Connection with piecewise exponential models
 
-\begin{proposition}
+\begin{proposition}\label{proposition-connection-with-piecewise-exponential-models}
 Partition time into intervals \(I_k\) and assume
 \(\lambda_0(t)=\alpha_k\) on \(I_k\). Conditional on total exposure
 \[

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "23. 概率测度上的先验"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/function-space-priors-random-series/"
 note_next_url: "/notes/bayesian-statistics/dirichlet-processes-polya-urns/"
+note_kind: chapter
+note_chapter: 23
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ A prior on probability measures treats the sampling distribution itself as unkno
 
 The parameter is now a probability measure \(P\), not a finite-dimensional vector.
 
-\begin{definition}
+\begin{definition}\label{definition-random-probability-measures}
 A random probability measure is a measurable map \(P:\Omega\to\mathcal P(\mathcal X)\). A prior on \(\mathcal P(\mathcal X)\) induces a law for iid observations \(X_i\mid P\sim P\).
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition-random-probability-measures-2}
 Weak neighborhoods of \(P_0\) are determined by finitely many bounded continuous test functions:
 \[
 \left|\int f_j\,\mathrm{d}P-\int f_j\,\mathrm{d}P_0\right|<\varepsilon,\quad j=1,\ldots,k.
@@ -30,7 +32,7 @@ Weak neighborhoods of \(P_0\) are determined by finitely many bounded continuous
 
 A prior is useful only if it gives positive mass near plausible sampling laws.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-weak-support}
 If every weak neighborhood of \(P_0\) has positive prior probability, then \(P_0\) belongs to the weak support of the prior.
 \end{proposition}
 
@@ -42,7 +44,7 @@ This is the definition of support for a probability measure on a topological spa
 
 Bayes formula applies in the space of probability measures just as in parametric models.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-posterior-on-measures}
 For iid observations and prior \(\Pi\) on \(\mathcal P(\mathcal X)\), the posterior is
 \[
 \Pi(B\mid X_1,\ldots,X_n)
@@ -60,13 +62,13 @@ This is ordinary Bayes formula with parameter \(P\). The likelihood is the produ
 
 Some priors, such as the Dirichlet process, generate discrete probability measures almost surely even when the base measure is continuous.
 
-\begin{remark}
+\begin{remark}\label{remark-discrete-and-continuous-random-measures}
 Discreteness of the random measure does not prevent it from being useful for mixture modeling, because mixtures can smooth the induced sampling density.
 \end{remark}
 
 ### Topologies on probability measures
 
-\begin{definition}
+\begin{definition}\label{definition-topologies-on-probability-measures}
 On a Polish space \(\mathcal X\), weak convergence
 \[
 P_n\Rightarrow P
@@ -89,7 +91,7 @@ Weak support is appropriate for distributional functionals continuous under weak
 
 ### Random probability measures as measurable maps
 
-\begin{definition}
+\begin{definition}\label{definition-random-probability-measures-as-measurable-maps}
 A random probability measure is a measurable map
 \[
 P:\Omega\to\mathcal P(\mathcal X),
@@ -97,7 +99,7 @@ P:\Omega\to\mathcal P(\mathcal X),
 where \(\mathcal P(\mathcal X)\) carries its Borel \(\sigma\)-field under weak topology. Equivalently, \(P(A)\) is measurable for every set in a countable convergence-determining class.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-random-probability-measures-as-measurable-maps}
 The law of a random probability measure is determined by the joint laws of
 \[
 \{P(A_1),\ldots,P(A_k)\}
@@ -111,7 +113,7 @@ Evaluation maps on a countable generating algebra generate the Borel \(\sigma\)-
 
 ### Completely random measures and normalization
 
-\begin{definition}
+\begin{definition}\label{definition-completely-random-measures-and-normalization}
 A completely random measure \(\mu\) has independent masses on disjoint measurable sets. If
 \[
 0<\mu(\mathcal X)<\infty
@@ -124,7 +126,7 @@ P=\frac{\mu}{\mu(\mathcal X)}
 is a normalized random measure with dependent increments.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-completely-random-measures-and-normalization}
 A gamma process with base measure
 \(\alpha\) satisfies
 \[
@@ -139,7 +141,7 @@ The total mass \(\mu(\mathcal X)\) cancels from relative cell masses but control
 
 ### Moments of random measures
 
-\begin{definition}
+\begin{definition}\label{definition-moments-of-random-measures}
 The mean measure of a random probability measure \(P\) is
 \[
 \bar P(A)=E\{P(A)\}.
@@ -152,7 +154,7 @@ For bounded \(f,g\), covariance is described by
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-moments-of-random-measures}
 If \(X_1,X_2\mid P\stackrel{\mathrm{iid}}{\sim}P\), then
 \[
 \operatorname{Cov}\{f(X_1),g(X_2)\}
@@ -176,7 +178,7 @@ Randomness of \(P\) therefore induces positive or negative dependence among obse
 
 ### Weak support criterion
 
-\begin{proposition}
+\begin{proposition}\label{proposition-weak-support-criterion}
 Suppose a prior on \(\mathcal P(\mathcal X)\) can assign positive probability to arbitrary finite probability vectors over every finite measurable partition whose boundaries have \(P_0\)-mass zero. Then \(P_0\) belongs to its weak support.
 \end{proposition}
 
@@ -205,7 +207,7 @@ can be smooth. The random measure clusters latent parameters; the kernel determi
 
 ### Identifiability of random mixing laws
 
-\begin{remark}
+\begin{remark}\label{remark-identifiability-of-random-mixing-laws}
 Posterior learning of \(P\) depends on identifiability of the mixture map
 \[
 P\mapsto f_P.

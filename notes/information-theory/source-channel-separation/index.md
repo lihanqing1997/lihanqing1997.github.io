@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "26. 信源-信道分离"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/variational-characterization-rate-distortion/"
 note_next_url: "/notes/information-theory/entropy-power-inequality/"
+note_kind: chapter
+note_chapter: 26
 ---
 {% capture lesson %}
 
@@ -13,13 +15,13 @@ Separation theorems say that source representation and channel transmission can 
 
 ### Lossless separation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lossless-separation}
 For an iid source with entropy \(H(X)\) and a discrete memoryless channel of capacity \(C\), reliable transmission is possible if \(H(X)<C\) and impossible if \(H(X)>C\).
 \end{theorem}
 
 ### Lossy separation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lossy-separation}
 For distortion level \(D\), lossy communication is possible when \(R(D)<C\) and impossible when \(R(D)>C\), under the standard memoryless source and channel assumptions.
 \end{theorem}
 
@@ -31,7 +33,7 @@ The direct part concatenates a source code of rate below channel capacity with a
 
 ### Scope of the theorem
 
-\begin{remark}
+\begin{remark}\label{remark-scope-of-the-theorem}
 Separation is a theorem with assumptions, not a universal design law. Dependence, delay constraints, multi-terminal settings, or semantic constraints can break the clean source/channel split.
 \end{remark}
 
@@ -43,7 +45,7 @@ A separated system first compresses the source to a bitstream near its rate-dist
 
 ### Separation theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-separation-theorem}
 Let a memoryless source produce \(k\) symbols and a DMC be used \(n\) times. Put
 \(\rho=k/n\) source symbols per channel use. Distortion \(D\) is achievable if
 \[
@@ -84,7 +86,7 @@ Divide by \(n\) to obtain \(\rho R(D)\le C\).
 
 ### Lossless separation
 
-\begin{corollary}
+\begin{corollary}\label{corollary-lossless-separation}
 For lossless transmission,
 \(R(0)=H(S)\), so reliable communication is possible exactly when
 \[
@@ -125,7 +127,7 @@ At finite blocklength, source dispersion and channel dispersion combine through 
 
 ### Uncoded Gaussian transmission
 
-\begin{example}
+\begin{example}\label{example-uncoded-gaussian-transmission}
 With one channel use per sample, send
 \(X_c=\sqrt{P/\sigma_S^2}\,S\) over AWGN and estimate linearly. The resulting distortion is
 \[

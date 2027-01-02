@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. Cox 诊断与模型评估"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/time-dependent-covariates-risk-sets/"
 note_next_url: "/notes/survival-analysis/accelerated-failure-time-transformation-models/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A fitted Cox model makes several distinct claims: proportional relative hazards,
 
 ### Martingale and Cox-Snell residuals
 
-\begin{definition}
+\begin{definition}\label{definition-martingale-and-cox-snell-residuals}
 For subject \(i\), the fitted cumulative hazard and martingale residual are
 \[
 \widehat H_i(t)
@@ -32,7 +34,7 @@ The Cox-Snell residual is
 \]
 \end{definition}
 
-\begin{proposition}[Proposition (exponential transform).]
+\begin{proposition}[exponential transform]\label{proposition-exponential-transform}
 If \(T\) has continuous conditional cumulative hazard \(H(t\mid Z)\), then
 \[
 R=H(T\mid Z)\mid Z\sim\operatorname{Exp}(1).
@@ -54,7 +56,7 @@ With censoring, \(R_i\) is itself right-censored, so a Nelson-Aalen plot of cumu
 
 ### Deviance residuals and functional form
 
-\begin{definition}
+\begin{definition}\label{definition-deviance-residuals-and-functional-form}
 The martingale residual lies in
 \((-\infty,1]\) and is strongly skewed. The deviance residual is
 \[
@@ -67,7 +69,7 @@ D_i=\operatorname{sign}(\widehat M_i)
 with \(0\log0=0\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-deviance-residuals-and-functional-form}
 The quantity inside the square root is twice the difference between the saturated one-observation counting-process log-likelihood and the fitted log-likelihood contribution.
 \end{proposition}
 
@@ -86,7 +88,7 @@ Plotting \(\widehat M_i\) or \(D_i\) against an omitted continuous covariate \(X
 
 ### Schoenfeld residuals
 
-\begin{definition}
+\begin{definition}\label{definition-schoenfeld-residuals}
 If subject \(i_k\) fails at \(t_k\), the Schoenfeld residual is
 \[
 r_k=Z_{i_k}(t_k)-\bar Z_n(\widehat\beta,t_k).
@@ -102,7 +104,7 @@ r_k^\star=I_n(\widehat\beta)^{-1}r_k
 or a time-local covariance-scaled version.
 \end{definition}
 
-\begin{proposition}[Proposition (time-varying local alternative).]
+\begin{proposition}[time-varying local alternative]\label{proposition-time-varying-local-alternative}
 Suppose
 \[
 \beta(t)=\beta_0+\theta g(t)
@@ -124,7 +126,7 @@ Regressing scaled Schoenfeld residuals on a chosen function of time is therefore
 
 ### Cumulative score processes
 
-\begin{definition}
+\begin{definition}\label{definition-cumulative-score-processes}
 For a predictable diagnostic covariate \(h_i(t)\), define
 \[
 \mathbb U_n(t)
@@ -134,7 +136,7 @@ For a predictable diagnostic covariate \(h_i(t)\), define
 where \(\bar h_n\) is the fitted risk-set weighted mean. Under the fitted model, \(\mathbb U_n\) is approximately a mean-zero Gaussian process after accounting for parameter estimation.
 \end{definition}
 
-\begin{theorem}[Theorem (multiplier calibration).]
+\begin{theorem}[multiplier calibration]\label{theorem-multiplier-calibration}
 Let
 \(\widehat\phi_i(t)\) be estimated subject-level influence processes for
 \(\mathbb U_n(t)\), including the effect of estimating \(\beta\) and
@@ -160,7 +162,7 @@ Supremum statistics such as
 
 ### Influence and leverage
 
-\begin{definition}
+\begin{definition}\label{definition-influence-and-leverage}
 A one-step approximation to the change in \(\widehat\beta\) after deleting subject \(i\) is
 \[
 \operatorname{DFBETA}_i
@@ -189,7 +191,7 @@ Large influence may arise from an unusual covariate, a rare risk-set comparison,
 
 ### Calibration and discrimination
 
-\begin{definition}
+\begin{definition}\label{definition-calibration-and-discrimination}
 At horizon \(t\), the inverse-censoring-weighted Brier score for prediction \(\widehat S(t\mid Z_i)\) is
 \[
 \widehat{\operatorname{BS}}(t)
@@ -207,7 +209,7 @@ At horizon \(t\), the inverse-censoring-weighted Brier score for prediction \(\w
 where \(G(t\mid Z)=P(C\ge t\mid Z)\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-calibration-and-discrimination}
 If censoring is conditionally independent given \(Z\) and \(G\) is correctly estimated, the weighted Brier score is unbiased, up to estimation error, for
 \[
 E\left[

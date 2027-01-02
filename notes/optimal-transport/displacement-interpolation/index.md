@@ -12,20 +12,20 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Construct a geodesic from a coupling and distinguish displacement from mixing densities.</p>
+**Learning goal.** Construct a geodesic from a coupling and distinguish displacement from mixing densities.
+{: .note-learning-goal}
 
 Linear interpolation of measures creates and destroys mass at fixed locations. Wasserstein interpolation instead follows particles along shortest paths. This produces the intrinsic geodesics of the probability-measure space.
 
 ### Constant-speed geodesics {#constant-speed-geodesics}
 
-\begin{definition}[[Definition 12.1 (Constant-speed geodesics).](#definition-constant-speed-geodesics){: .note-permalink aria-label="Link to definition 12.1"}]
+\begin{definition}[Constant-speed geodesics]\label{definition-constant-speed-geodesics}
 A curve \(t\mapsto\mu_t\) in a metric space is a constant-speed geodesic from \(\mu_0\) to \(\mu_1\) if
 \[
 W_p(\mu_s,\mu_t)=|t-s|W_p(\mu_0,\mu_1)
 \]
 for all \(s,t\in[0,1]\).
 \end{definition}
-{: #definition-constant-speed-geodesics data-result-number="12.1"}
 
 Assume first that \(X=\mathbb R^d\). If \(\pi\in\Pi(\mu_0,\mu_1)\), define
 \[
@@ -33,16 +33,15 @@ e_t(x,y)=(1-t)x+ty,\qquad \mu_t=(e_t)_\#\pi.
 \]
 Each pair \((x,y)\) is moved along the Euclidean segment joining its endpoints.
 
-\begin{theorem}[[Theorem 12.2 (Displacement interpolation theorem).](#theorem-displacement-interpolation-theorem){: .note-permalink aria-label="Link to theorem 12.2"}]
+\begin{theorem}[Displacement interpolation theorem]\label{theorem-displacement-interpolation-theorem}
 If \(\pi\) is \(p\)-optimal between \(\mu_0,\mu_1\), then
 \[
 \mu_t=((1-t)\operatorname{pr}_1+t\operatorname{pr}_2)_\#\pi
 \]
 is a constant-speed \(W_p\)-geodesic.
 \end{theorem}
-{: #theorem-displacement-interpolation-theorem data-result-number="12.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Put \(F_t(x,y)=(1-t)x+ty\), \(D=W_p(\mu_0,\mu_1)\). The law \(\gamma_{s,t}=(F_s,F_t)_\#\pi\) has marginals \(\mu_s,\mu_t\), and
 \[
 \begin{aligned}
@@ -62,11 +61,10 @@ W_p(\mu_s,\mu_t)
 \]
 Combining bounds yields \(W_p(\mu_s,\mu_t)=|t-s|D\); symmetry handles \(s>t\).
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 ### Interpolation induced by a map {#interpolation-induced-by-a-map}
 
-\begin{corollary}[[Corollary 12.3 (Interpolation induced by a map).](#corollary-interpolation-induced-by-a-map){: .note-permalink aria-label="Link to corollary 12.3"}]
+\begin{corollary}[Interpolation induced by a map]\label{corollary-interpolation-induced-by-a-map}
 If the optimal plan is induced by \(T\), then
 \[
 \mu_t=T_{t\#}\mu_0,\qquad
@@ -74,34 +72,30 @@ T_t=(1-t)\operatorname{id}+tT.
 \]
 For quadratic transport with \(\mu_0\) absolutely continuous, Brenier's theorem makes this the unique geodesic whenever the optimal plan is unique.
 \end{corollary}
-{: #corollary-interpolation-induced-by-a-map data-result-number="12.3"}
 
-\begin{example}[[Example 12.4 (Translation).](#example-translation){: .note-permalink aria-label="Link to example 12.4"}]
+\begin{example}[Translation]\label{example-translation}
 If \(T(x)=x+a\), then \(\mu_t=(x\mapsto x+ta)_\#\mu_0\). The entire distribution moves rigidly at constant speed.
 \end{example}
-{: #example-translation data-result-number="12.4"}
 
 ### Geodesic base spaces and dynamical plans {#geodesic-base-spaces-and-dynamical-plans}
 
-\begin{definition}[[Definition 12.5 (Geodesic base spaces and dynamical plans).](#definition-geodesic-base-spaces-and-dynamical-plans){: .note-permalink aria-label="Link to definition 12.5"}]
+\begin{definition}[Geodesic base spaces and dynamical plans]\label{definition-geodesic-base-spaces-and-dynamical-plans}
 Let \(\operatorname{Geo}(X)\) be the set of constant-speed minimizing geodesics \(\gamma:[0,1]\to X\), and let \(e_t(\gamma)=\gamma_t\). A probability measure \(\boldsymbol\pi\) on \(\operatorname{Geo}(X)\) is a dynamical optimal plan if
 \[
 (e_0,e_1)_\#\boldsymbol\pi
 \]
 is an optimal coupling of its endpoint marginals.
 \end{definition}
-{: #definition-geodesic-base-spaces-and-dynamical-plans data-result-number="12.5"}
 
-\begin{theorem}[[Theorem 12.6 (Geodesic-space theorem).](#theorem-geodesic-space-theorem){: .note-permalink aria-label="Link to theorem 12.6"}]
+\begin{theorem}[Geodesic-space theorem]\label{theorem-geodesic-space-theorem}
 If \(X\) is a complete separable geodesic space, then \((\mathcal P_p(X),W_p)\) is geodesic. Every dynamical optimal plan generates a geodesic by
 \[
 \mu_t=(e_t)_\#\boldsymbol\pi.
 \]
 For \(1<p<\infty\), every \(W_p\)-geodesic admits such a representation. This converse is not asserted for \(p=1\): mixture curves can also be \(W_1\)-geodesics.
 \end{theorem}
-{: #theorem-geodesic-space-theorem data-result-number="12.6"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 The measurable-selection theorem for Polish spaces supplies a universally measurable choice of a minimizing geodesic for each endpoint pair: \(\operatorname{Geo}(X)\) is a closed subset of \(C([0,1];X)\), and its continuous endpoint map is onto \(X\times X\). Universal measurability suffices after completing the endpoint coupling. If \(S(x,y)\) denotes this choice and \(\pi\) is an optimal endpoint coupling, define \(\boldsymbol\pi=S_\#\pi\). Then
 \[
 (e_0,e_1)_\#\boldsymbol\pi=\pi,\qquad
@@ -149,7 +143,6 @@ The countable compact product is compact. Prokhorov therefore gives a subsequenc
 \]
 where the last step uses \(W_p\)-continuity of the given curve. This identifies every time marginal.
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
 ### Displacement versus mixture interpolation {#displacement-versus-mixture-interpolation}
 
@@ -159,7 +152,7 @@ The ordinary convex mixture
 \]
 leaves part of the mass at the source and creates the remainder at the target. By contrast, displacement interpolation locates the mass between its endpoints.
 
-\begin{example}[[Example 12.7 (Two Dirac masses).](#example-two-dirac-masses){: .note-permalink aria-label="Link to example 12.7"}]
+\begin{example}[Two Dirac masses]\label{example-two-dirac-masses}
 For \(\mu_0=\delta_0\), \(\mu_1=\delta_1\),
 \[
 \bar\mu_t=(1-t)\delta_0+t\delta_1,
@@ -168,7 +161,6 @@ For \(\mu_0=\delta_0\), \(\mu_1=\delta_1\),
 \]
 Only the second curve describes one particle moving continuously from \(0\) to \(1\).
 \end{example}
-{: #example-two-dirac-masses data-result-number="12.7"}
 
 {::nomarkdown}
 {% include_relative _figure1.html %}
@@ -176,7 +168,7 @@ Only the second curve describes one particle moving continuously from \(0\) to \
 
 ### Gaussian geodesics {#gaussian-geodesics}
 
-\begin{proposition}[[Proposition 12.8 (Gaussian geodesics).](#proposition-gaussian-geodesics){: .note-permalink aria-label="Link to proposition 12.8"}]
+\begin{proposition}[Gaussian geodesics]\label{proposition-gaussian-geodesics}
 For nondegenerate Gaussian measures, let \(T(x)=m_1+A(x-m_0)\) be the Brenier map from <a href="{{ '/notes/optimal-transport/brenier-theorem/' | relative_url }}">Quadratic transport and Brenier's theorem</a>. Then the \(W_2\)-geodesic is Gaussian:
 \[
 \mu_t=N(m_t,\Sigma_t),
@@ -187,9 +179,8 @@ m_t=(1-t)m_0+tm_1,\qquad
 \Sigma_t=((1-t)I+tA)\Sigma_0((1-t)I+tA)^\top.
 \]
 \end{proposition}
-{: #proposition-gaussian-geodesics data-result-number="12.8"}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Let \(X=m_0+Z\), where \(\mathbb EZ=0\), \(\mathbb EZZ^\top=\Sigma_0\), and set \(B_t=(1-t)I+tA\). Then
 \[
 T_t(X)=(1-t)(m_0+Z)+t(m_1+AZ)
@@ -204,7 +195,6 @@ This affine image is Gaussian, and its mean and covariance are
 \]
 The displacement interpolation theorem identifies this family as the \(W_2\)-geodesic.
 \end{proof}
-{: #proof-3 data-proof-status="proof"}
 
 ### Uniqueness and branching {#uniqueness-and-branching}
 
@@ -218,49 +208,31 @@ Although Euclidean particles travel along straight lines, \(\mathcal P_2(\mathbb
 
 <p class="note-exercise-topic">moving mass versus mixing it</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-12-1}
+For endpoints \(\delta_0,\delta_1\), compute the distance along the mixture curve for \(W_1\) and \(W_2\).
 
-<li id="exercise-12-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-12-1">Exercise 12.1.</a></strong> For endpoints \(\delta_0,\delta_1\), compute the distance along the mixture curve for \(W_1\) and \(W_2\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Between two times, only the change in mixture weight needs to move between the endpoints.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Between times \(s,t\), mass \(|t-s|\) crosses distance one. Thus \(W_1=|t-s|\), but \(W_2=\sqrt{|t-s|}\). The mixture is a \(W_1\)-geodesic, not a constant-speed \(W_2\)-geodesic.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-12-2}
+Find the midpoint between \(N(0,1)\) and \(N(0,9)\) in \(W_2\).
 
-</li>
-
-<li id="exercise-12-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-12-2">Exercise 12.2.</a></strong> Find the midpoint between \(N(0,1)\) and \(N(0,9)\) in \(W_2\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Interpolate the quantiles, or equivalently the standard deviations, rather than the variances.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Interpolate standard deviations, not variances: the midpoint is \(N(0,4)\). An equal density mixture is not Gaussian.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

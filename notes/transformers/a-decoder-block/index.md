@@ -12,7 +12,8 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Trace the two residual updates in a decoder block, identify which operations mix positions, and compute a normalized residual update.</p>
+**Learning goal.** Trace the two residual updates in a decoder block, identify which operations mix positions, and compute a normalized residual update.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="attention" lab_label="Lab 2 · Attention" %}
@@ -27,14 +28,13 @@ Y=B+\operatorname{FF}(\operatorname{Norm}_2(B)).
 \]
 The intermediate state \(B\) adds the attention update to \(X\). The block output \(Y\) adds the feed-forward update to \(B\). Each such *residual connection* adds two arrays of the same shape, \(T\times d\). “Pre-normalized” means each branch receives a normalized row before computing its update. Two different normalization modules can learn different scales. The original Transformer placed normalization after the residual sums. These equations specify the convention for this lesson. <a href="#source-attn" aria-label="Source 1">[1]</a>
 
-\begin{definition}[[Definition 8.1 (RMS normalization).](#row-normalization){: .note-permalink}]
+\begin{definition}[RMS normalization]\label{row-normalization}
 For a row written as a column \(x\in\mathbb R^d\), scale coordinates \(g\in\mathbb R^d\), and \(\epsilon>0\),
 \[
 \operatorname{RMSNorm}(x)=g\odot x\big/\sqrt{\epsilon+d^{-1}\sum_{j=1}^d x_j^2}.
 \]
 For comparison, layer normalization centers the same row by \(\bar x=d^{-1}\sum_j x_j\) and divides each \(x_j-\bar x\) by \(\sqrt{\epsilon+d^{-1}\sum_k(x_k-\bar x)^2}\). Both operate over features at that position. For unit \(g\), ignoring \(\epsilon\), positive rescaling \(x\mapsto cx\) leaves the normalized row fixed. In a residual block the original \(x\) still travels on the skip connection. <a href="#source-rms" aria-label="Source 2">[2]</a>
 \end{definition}
-{: #row-normalization data-result-number="8.1"}
 
 ### Where the last token survives the averaging {#decoder-skip}
 
@@ -64,10 +64,9 @@ W_1\in\mathbb R^{d\times m},\quad W_2\in\mathbb R^{m\times d}.
 \]
 A gated alternative uses \([\operatorname{SiLU}(bW_g)\odot(bW_u)]W_d\), where \(\operatorname{SiLU}(z)=z/(1+e^{-z})\). The two \(m\)-vectors are multiplied coordinatewise, so an input can control both a feature’s magnitude and how much passes through. <a href="#source-glu" aria-label="Source 3">[3]</a>
 
-\begin{example}[[Worked example 8.2 (One complete row after attention).](#numerical-residual){: .note-permalink}]
+\begin{workedexample}[One complete row after attention]\label{numerical-residual}
 Let the input be \(x=(1,0)\) and the attention branch return \((0,1)\). Thus \(b=(1,1)\). For hand arithmetic take \(\epsilon=0,g=(1,1)\) on this nonzero row and zero biases. Then \(\operatorname{RMSNorm}(b)=(1,1)\). Choose \(W_1=(1,1)^\top,\ W_2=(1,-1)\) and a ReLU. The hidden scalar is 2, the feed-forward update is \((2,-2)\), and the block returns \((3,-1)\). The second coordinate can decrease even though the intermediate activation was positive.
-\end{example}
-{: #numerical-residual data-result-number="8.2"}
+\end{workedexample}
 
 ### Which branch sees the size of a vector? {#normalization-and-the-skip}
 
@@ -93,89 +92,55 @@ Take \(x=(1,3)\) and \(x'=(3,5)\), with \(\epsilon=0\) for these nonconstant row
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-feed-forward-count}
+For a bias-free block with \(d=8,m=24\), count the parameters in the two-matrix feed-forward network and in the three-matrix gated alternative. What dimension is the same in both outputs?
 
-<li id="exercise-feed-forward-count" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-feed-forward-count">Exercise 8.1.</a></strong> For a bias-free block with \(d=8,m=24\), count the parameters in the two-matrix feed-forward network and in the three-matrix gated alternative. What dimension is the same in both outputs?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Count entries in each projection matrix.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 In the plain network \(W_1\) has shape \(8\times24\) and \(W_2\) has shape \(24\times8\). Each contains 192 weights, for a total of \(2dm=384\). In the gated network \(W_g\) and \(W_u\) each map 8 features to 24. Their coordinatewise product still has width 24, and \(W_d\) maps it back to 8. The total is \(3dm=576\). Both outputs have the width \(d=8\) needed for residual addition.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-residual-symmetry}
+In the running decoder on \(AB\) and \(BA\), temporarily remove the skip connection. Use the same readout columns \((\log2,0)^\top,(0,\log2)^\top\). What happens to both next-token distributions?
 
-</li>
-
-<li id="exercise-residual-symmetry" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-residual-symmetry">Exercise 8.2.</a></strong> In the running decoder on \(AB\) and \(BA\), temporarily remove the skip connection. Use the same readout columns \((\log2,0)^\top,(0,\log2)^\top\). What happens to both next-token distributions?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Calculate the last-row average first. Check the two logits before normalizing.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The average of \((1,0)\) and \((0,1)\) is \((1/2,1/2)\) for either order. Both logits are \((\log2)/2\), and each class receives mass \(\sqrt2\). Dividing by \(2\sqrt2\) gives probabilities \((1/2,1/2)\) for both prefixes. Restoring the skip introduces the current token, causing opposite preferences on \(AB\) and \(BA\). This calculation relies on a single uniformly weighted head and the stated choices of parameters.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-residual-derivative}
+In one dimension set \(y=x+ax\) and \(\ell=y^2/2\). Compute \(\partial\ell/\partial x\). What happens for \(a=0\), \(a=-1\) and \(a=-2\)?
 
-</li>
-
-<li id="exercise-residual-derivative" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-residual-derivative">Exercise 8.3.</a></strong> In one dimension set \(y=x+ax\) and \(\ell=y^2/2\). Compute \(\partial\ell/\partial x\). What happens for \(a=0\), \(a=-1\) and \(a=-2\)?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Compute the two factors \(\partial\ell/\partial y\) and \(\partial y/\partial x\) separately.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Since \(y=(1+a)x\), the upstream derivative is \(y\) and the local derivative is \(1+a\). Thus \(\partial_x\ell=y(1+a)=(1+a)^2x\). At \(a=0\) the gradient is \(x\). At \(a=-1\) cancellation makes the output and gradient both zero. At \(a=-2\) the output reverses sign but its derivative also reverses sign, giving gradient \(x\) again. An identity path permits signal flow, yet it cannot guarantee a positive lower bound for the total derivative.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-constant-direction}
+Let \(f(x)=x+F(\mathrm{LN}(x))\) for one row, and let \(F\) be differentiable. Find \(f(x+c\mathbf1)-f(x)\), then the directional derivative along \(\mathbf1\). Does the identity require \(\epsilon=0\)?
 
-</li>
-
-<li id="exercise-constant-direction" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-constant-direction">Exercise 8.4.</a></strong> Let \(f(x)=x+F(\mathrm{LN}(x))\) for one row, and let \(F\) be differentiable. Find \(f(x+c\mathbf1)-f(x)\), then the directional derivative along \(\mathbf1\). Does the identity require \(\epsilon=0\)?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Center the shifted row and check its variance. Then subtract the two residual outputs.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The mean rises by \(c\), so the centered row and its variance agree exactly. With the same gain, offset and \(\epsilon>0\), the normalized inputs coincide. Hence \(f(x+c\mathbf1)-f(x)=c\mathbf1\), and differentiation at \(c=0\) gives \(Df(x)\mathbf1=\mathbf1\). The argument also works with \(\epsilon=0\) at nonconstant rows. It identifies one direction that passes through this particular residual sublayer exactly.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">The next chapter joins lookup, attention, the residual stream, and the readout in one prediction you can change. <a href="../from-prompt-to-probabilities/">From a prompt to its next-token probabilities →</a></p>
 

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 信息谱"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/sanov-theorem-information-projections/"
 note_next_url: "/notes/information-theory/prefix-codes-kraft-mcmillan/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Information spectrum methods keep the random information density instead of repl
 
 ### Information density
 
-\begin{definition}
+\begin{definition}\label{definition-information-density}
 For a pair \((X,Y)\) with joint law \(P_{XY}\), the information density is
 \[
 i(X;Y)=\log\frac{P_{Y\mid X}(Y\mid X)}{P_Y(Y)}.
@@ -23,7 +25,7 @@ For a sequence of pairs, the normalized information density is \(n^{-1}i(X^n;Y^n
 
 ### Spectral limits
 
-\begin{definition}
+\begin{definition}\label{definition-spectral-limits}
 The spectral inf-mutual information rate is the largest \(a\) such that
 \[
 P\left\{\frac1n i(X^n;Y^n)<a\right\}\to0.
@@ -33,7 +35,7 @@ The spectral sup version reverses the inequality. Similar definitions apply to e
 
 ### Memoryless specialization
 
-\begin{proposition}
+\begin{proposition}\label{proposition-memoryless-specialization}
 For iid pairs \((X_i,Y_i)\), both spectral mutual information rates equal \(I(X;Y)\). For iid sources, both spectral entropy rates equal \(H(X)\).
 \end{proposition}
 
@@ -47,7 +49,7 @@ In the iid case the normalized information density is an empirical average of in
 
 ### Normalized information density
 
-\begin{definition}
+\begin{definition}\label{definition-normalized-information-density}
 For arbitrary source laws
 \(P_{X^n}\), define
 \[
@@ -65,7 +67,7 @@ p\text{-}\liminf_{n\to\infty}
 \]
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition-normalized-information-density-2}
 For random variables \(Z_n\),
 \[
 p\text{-}\limsup Z_n=
@@ -82,7 +84,7 @@ For iid or stationary ergodic sources, the two rates coincide with Shannon entro
 
 ### General fixed-length source coding
 
-\begin{theorem}
+\begin{theorem}\label{theorem-general-fixed-length-source-coding}
 For an arbitrary source sequence
 \(\mathbf X=\{X^n\}\), the smallest asymptotically achievable fixed-length coding rate with vanishing error is
 \[
@@ -108,7 +110,7 @@ because strings outside the low-information set each have probability below \(e^
 
 ### Spectral mutual-information rates
 
-\begin{definition}
+\begin{definition}\label{definition-spectral-mutual-information-rates}
 For input-output pairs,
 \[
 \imath_{X^n;Y^n}=
@@ -124,7 +126,7 @@ p\text{-}\liminf\frac1n\imath_{X^n;Y^n}.
 
 ### Verdú-Han channel formula
 
-\begin{theorem}
+\begin{theorem}\label{theorem-verdu-han-channel-formula}
 For a general channel sequence
 \(W^n\), capacity under vanishing average error is
 \[
@@ -139,7 +141,7 @@ Random coding with threshold decoding succeeds when code rate lies below the pro
 
 ### A nonergodic mixture source
 
-\begin{example}
+\begin{example}\label{example-a-nonergodic-mixture-source}
 First draw
 \(J\in\{1,2\}\), then generate the entire sequence iid from \(P_J\). Conditional AEP gives
 \[
@@ -155,7 +157,7 @@ No single typical-set exponent carries nearly all probability for both component
 
 ### Second-order information spectrum
 
-\begin{definition}
+\begin{definition}\label{definition-second-order-information-spectrum}
 At first-order rate \(R\), second-order analysis studies quantiles of
 \[
 \frac{\imath_{X^n}(X^n)-nR}{\sqrt n}

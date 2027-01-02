@@ -6,12 +6,14 @@ breadcrumb_child_label_zh: "21. 相容性、不可表示条件与支持恢复"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/pac-bayes-bounds/"
 note_next_url: "/notes/statistical-learning/nonconvex-sparse-penalties/"
+note_kind: chapter
+note_chapter: 21
 ---
 {% capture lesson %}
 
 ### Compatibility condition
 
-\begin{definition}
+\begin{definition}\label{definition-compatibility-condition}
 For a design matrix \(X\) and support \(S\), the compatibility constant \(\phi_0(S)\) is the largest number such that
 \[
 {\|X\Delta\|_2^2\over n}\ge {\phi_0(S)^2\|\Delta_S\|_1^2\over |S|}
@@ -19,7 +21,7 @@ For a design matrix \(X\) and support \(S\), the compatibility constant \(\phi_0
 for all \(\Delta\) in the cone \(\|\Delta_{S^c}\|_1\le3\|\Delta_S\|_1\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-compatibility-condition}
 The compatibility condition is weaker than a restricted eigenvalue lower bound in \(\ell_2\), but it is exactly matched to \(\ell_1\)-oracle inequalities for the Lasso.
 \end{proposition}
 
@@ -29,7 +31,7 @@ On the cone, \(\|\Delta_S\|_1\le\sqrt{|S|}\|\Delta_S\|_2\). A restricted eigenva
 
 ### Irrepresentability
 
-\begin{definition}
+\begin{definition}\label{definition-irrepresentability}
 For Gram matrix \(\Sigma=X^\top X/n\), the irrepresentable condition for signed support recovery is
 \[
 \|\Sigma_{S^cS}\Sigma_{SS}^{-1}\operatorname{sign}(\beta_S^*)\|_\infty\le1-\eta
@@ -37,7 +39,7 @@ For Gram matrix \(\Sigma=X^\top X/n\), the irrepresentable condition for signed 
 for some \(\eta>0\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-irrepresentability}
 In the noiseless KKT geometry of Lasso, exact signed support recovery requires the inactive gradients to be strictly inside the subgradient cube. This is encoded by the irrepresentable condition plus a beta-min lower bound.
 \end{theorem}
 
@@ -47,7 +49,7 @@ Assume the active solution is known. The KKT equations solve the active coordina
 
 ### Basic inequality for the Lasso
 
-\begin{theorem}
+\begin{theorem}\label{theorem-basic-inequality-for-the-lasso}
 In \(y=X\beta^*+\varepsilon\), if \(\lambda\ge2\|X^\top\varepsilon/n\|_\infty\), then the Lasso error \(\Delta=\hat\beta-\beta^*\) satisfies \(\|\Delta_{S^c}\|_1\le3\|\Delta_S\|_1\) and
 \[
 {1\over n}\|X\Delta\|_2^2+\lambda\|\Delta\|_1\lesssim \lambda\|\Delta_S\|_1.
@@ -60,7 +62,7 @@ Compare the penalized objective at \(\hat\beta\) and \(\beta^*\). The stochastic
 
 ### A hierarchy of design conditions
 
-\begin{proposition}
+\begin{proposition}\label{proposition-a-hierarchy-of-design-conditions}
 For a fixed support \(S\), the following implications hold, with appropriate constants:
 \[
 \text{uniform sparse eigenvalue}
@@ -79,7 +81,7 @@ For incomparability, correlated inactive variables can violate irrepresentabilit
 
 ### Primal-dual witness construction
 
-\begin{theorem}
+\begin{theorem}\label{theorem-primal-dual-witness-construction}
 Let
 \(Y=X_S\beta_S^*+\varepsilon\), and suppose \(\Sigma_{SS}\) is invertible.
 Construct
@@ -122,7 +124,7 @@ The displayed active solution solves the \(S\)-coordinates. Substitution into th
 
 ### How irrepresentability leaves room for noise
 
-\begin{corollary}
+\begin{corollary}\label{corollary-how-irrepresentability-leaves-room-for-noise}
 If
 \[
 \|\Sigma_{S^cS}\Sigma_{SS}^{-1}z_S\|_\infty\le1-\eta
@@ -137,7 +139,7 @@ Apply the triangle inequality to the deterministic leakage and projected-noise t
 
 ### The beta-min threshold
 
-\begin{proposition}
+\begin{proposition}\label{proposition-the-beta-min-threshold}
 Active sign recovery follows if
 \[
 \min_{j\in S}|\beta_j^*|
@@ -161,7 +163,7 @@ The active-coordinate perturbation is the vector added to \(\beta_S^*\) in the p
 
 ### Necessity for sign consistency
 
-\begin{theorem}
+\begin{theorem}\label{theorem-necessity-for-sign-consistency}
 In a fixed-design asymptotic regime, if Lasso achieves signed support recovery with probability tending to one and the normalized noise vanishes relative to \(\lambda\), then the weak irrepresentable condition
 \[
 \|\Sigma_{S^cS}\Sigma_{SS}^{-1}
@@ -176,7 +178,7 @@ On the sign-recovery event, solve the active KKT equation for the active estimat
 
 ### Mutual incoherence as a transparent sufficient condition
 
-\begin{proposition}
+\begin{proposition}\label{proposition-mutual-incoherence-as-a-transparent-sufficient-condition}
 Suppose columns are normalized and
 \[
 \mu=\max_{j\ne k}|\Sigma_{jk}|.

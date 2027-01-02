@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 凸函数与次微分"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/convex-sets-separation/"
 note_next_url: "/notes/optimization/smoothness-strong-convexity-condition-numbers/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ gradient without sacrificing global first-order optimality.
 
 ### Epigraphs and extended-real convexity
 
-\begin{definition}
+\begin{definition}\label{definition-epigraphs-and-extended-real-convexity}
 A function
 \(f:\mathbb R^d\to(-\infty,+\infty]\) is proper if
 \(\operatorname{dom}f\ne\varnothing\) and it never equals \(-\infty\). It
@@ -29,7 +31,7 @@ Its epigraph is
 \(\operatorname{epi}f=\{(x,r):r\ge f(x)\}\).
 \end{definition}
 
-\begin{proposition}[Epigraph characterization.]
+\begin{proposition}[Epigraph characterization]\label{proposition-epigraph-characterization}
 A
 function \(f\) is convex if and only if \(\operatorname{epi}f\) is a convex
 subset of \(\mathbb R^{d+1}\). It is lower semicontinuous if and only if
@@ -57,7 +59,7 @@ and convex. Constraints can therefore enter the same calculus as penalties.
 
 ### Supporting affine functions
 
-\begin{definition}
+\begin{definition}\label{definition-supporting-affine-functions}
 For a proper convex
 function and \(x\in\operatorname{dom}f\), a vector \(g\in\mathbb R^d\) is a
 subgradient at \(x\) if
@@ -73,7 +75,7 @@ Thus \(g\) is the slope of an affine function supporting the epigraph at
 then \(\partial f(x)=\{\nabla f(x)\}\). The converse need not hold at boundary
 points of the domain.
 
-\begin{example}[Absolute value.]
+\begin{example}[Absolute value]\label{example-absolute-value}
 For
 \(f(t)=|t|\),
 \[
@@ -88,7 +90,7 @@ Indeed, \(g\in\partial f(0)\) precisely when \(|y|\ge gy\) for every
 \(y\), which is equivalent to \(|g|\le1\).
 \end{example}
 
-\begin{example}[Norm and maximum.]
+\begin{example}[Norm and maximum]\label{example-norm-and-maximum}
 For the Euclidean
 norm,
 \[
@@ -109,7 +111,7 @@ Only the active functions contribute.
 
 ### Global optimality from a local inequality
 
-\begin{theorem}[Fermat rule for convex functions.]
+\begin{theorem}[Fermat rule for convex functions]\label{theorem-fermat-rule-for-convex-functions}
 Let \(f\) be proper and convex. A point \(x^\star\in\operatorname{dom}f\)
 minimizes \(f\) if and only if
 \[
@@ -136,7 +138,7 @@ This is the common ancestor of projected optimality and the KKT equations.
 
 ### Sum and affine-composition rules
 
-\begin{theorem}[Subdifferential calculus.]
+\begin{theorem}[Subdifferential calculus]\label{theorem-subdifferential-calculus}
 Let
 \(f,g\) be proper convex functions and suppose
 \(\operatorname{ri}(\operatorname{dom}f)\cap

@@ -12,7 +12,8 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Compute a complete toy next-token prediction and train a small causal decoder on new key–value assignments in your browser.</p>
+**Learning goal.** Compute a complete toy next-token prediction and train a small causal decoder on new key–value assignments in your browser.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="attention" lab_label="Lab 2 · Attention" experiment="decoder-trace" experiment_label="Step through the decoder" %}
@@ -27,15 +28,14 @@ z=U^\top h_T+b,\quad p=\operatorname{softmax}(z).
 \]
 Here \(h_T\) is the final column vector at position \(T\), optionally after a final normalization, and \(U\in\mathbb R^{d\times V}\). During training, row \(t\) can score its own observed next token \(x_{t+1}\). During generation, draw \(x_{T+1}\sim p_\theta(\cdot\mid x_{1:T})\) and use the extended prefix \(x_{1:T+1}\) for the following prediction. An encoder–decoder model for translation instead lets its decoder attend to a separate encoded source. An encoder-only masked model such as BERT trains with a different visibility pattern. <a href="#source-attn" aria-label="Source 1">[1]</a> <a href="#source-bert" aria-label="Source 2">[2]</a>
 
-\begin{example}[[Worked example 9.1 (From two input IDs to a probability).](#two-token-decoder){: .note-permalink}]
+\begin{workedexample}[From two input IDs to a probability]\label{two-token-decoder}
 Let the two-token vocabulary be \((A,B)\), with embedding rows \(e_A=(1,0), e_B=(0,1)\). Take one unnormalized residual block with one head, \(W_Q=W_K=0,\ W_V=W_O=I\), a zero feed-forward branch, and no positional or final normalization. On the prefix \((A,B)\) the last row receives the mean \((1/2,1/2)\). Adding its residual gives \(h_2=(1/2,3/2)^\top\). For readout columns \(w_A=(\log 2,0)^\top,\ w_B=(0,\log 2)^\top\),
 \[
 e^{z_A}=2^{1/2},\quad e^{z_B}=2^{3/2},\quad
 p(A\mid A,B)=1/3,\qquad p(B\mid A,B)=2/3.
 \]
 With prefix \((B,B)\), the last input token is unchanged but \(h_2=(0,2)^\top\) and \(p(B\mid B,B)=4/5\). The output head is the same regression in both calculations.
-\end{example}
-{: #two-token-decoder data-result-number="9.1"}
+\end{workedexample}
 
 ### Check a prediction and update one shared bias {#trace-decoder}
 
@@ -122,89 +122,55 @@ The vocabulary-wide softmax denominators cancel within each prompt. The fixed re
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-loss-of-the-toy-model}
+For the hand-built two-token decoder, the training target after \((A,B)\) is \(B\). Compute the loss and both logit derivatives. Which direction does gradient descent move each logit if they can be adjusted independently?
 
-<li id="exercise-loss-of-the-toy-model" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-loss-of-the-toy-model">Exercise 9.1.</a></strong> For the hand-built two-token decoder, the training target after \((A,B)\) is \(B\). Compute the loss and both logit derivatives. Which direction does gradient descent move each logit if they can be adjusted independently?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Use \(\nabla_z\ell=p-u_B\) from chapter 3.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The residual gives logit odds \(p_B/p_A=2\), hence \(p_A=1/3,p_B=2/3\). For target \(B\) the loss is \(\log(3/2)\). In coordinates the derivative is \((p_A-0,p_B-1)=(1/3,-1/3)\). A descent step on independent logits lowers \(z_A\) and raises \(z_B\), so it increases the winning log odds \(z_B-z_A\). In the calculator only \(c_B\) is trainable. With step size \(0.3\) it increases by \(0.1\), and the new odds are \(2e^{0.1}:1\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-capacity-of-the-decoder}
+Extend the same uniformly weighted head to three input tokens. Compute \(p(B)\) for \(ABB\) and \(BAB\) with zero bias. Could this decoder answer “what was the first token?” correctly on both prefixes from its last state?
 
-</li>
-
-<li id="exercise-capacity-of-the-decoder" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-capacity-of-the-decoder">Exercise 9.2.</a></strong> Extend the same uniformly weighted head to three input tokens. Compute \(p(B)\) for \(ABB\) and \(BAB\) with zero bias. Could this decoder answer “what was the first token?” correctly on both prefixes from its last state?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 If the token embeddings are \(e_{x_1},e_{x_2},e_{x_3}\), write the last state as \(h=e_{x_3}+(e_{x_1}+e_{x_2}+e_{x_3})/3\). Which terms change when \(ABB\) becomes \(BAB\)?
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Both strings contain one \(A\) and two \(B\)s and end in \(B\). Thus \(o=(1/3,2/3)\) and \(h=(1/3,5/3)\) in both cases. Their \(B:A\) odds are \(2^{5/3-1/3}=2^{4/3}\) and \(p(B)=2^{4/3}/(1+2^{4/3})\). Since the last states coincide, every deterministic readout of those states gives the same answer. Their first tokens differ. A feature sensitive to within-prefix order would be needed to solve both.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-readout-lab}
+In the dictionary lab, suppose on a held-out query the assigned color is green. Two checkpoints give green probabilities \(0.45\) and \(0.55\) and both rank it first. Compute the loss improvement. Describe a change to the prompt that tests binding use with training held fixed.
 
-</li>
-
-<li id="exercise-readout-lab" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-readout-lab">Exercise 9.3.</a></strong> In the dictionary lab, suppose on a held-out query the assigned color is green. Two checkpoints give green probabilities \(0.45\) and \(0.55\) and both rank it first. Compute the loss improvement. Describe a change to the prompt that tests binding use with training held fixed.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Score the observed color using the full vocabulary distribution. Then hold the queried name fixed and change only its stored value.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Let \(\ell_{\mathrm{old}}\) and \(\ell_{\mathrm{new}}\) be the two losses on the observed green token. Subtracting their negative log probabilities gives \(\ell_{\mathrm{old}}-\ell_{\mathrm{new}}=\log(0.55/0.45)\), about \(0.201\) nats. Both predictions count as one correct under top-1 accuracy. With the same weights and query *wug?*, change the binding from *wug=green* to *wug=gold* while leaving the other bindings fixed. A successful conditional lookup shifts probability toward gold and picks the newly assigned value. Check this across multiple held-out assignments before summarizing generalization.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-permuting-bindings}
+The browser decoder has one layer, no position encoding, and a final query that can see every binding. Permute the three binding tokens while leaving the query last. Prove that its answer probabilities stay the same at fixed weights, even before training. Would exchanging the colors assigned to two keys be the same test?
 
-</li>
-
-<li id="exercise-permuting-bindings" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-permuting-bindings">Exercise 9.4.</a></strong> The browser decoder has one layer, no position encoding, and a final query that can see every binding. Permute the three binding tokens while leaving the query last. Prove that its answer probabilities stay the same at fixed weights, even before training. Would exchanging the colors assigned to two keys be the same test?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Follow one fixed query through the sum of weighted values. A permutation moves each key together with its own value.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Permuting binding rows permutes their score masses and value vectors together. Their denominator is a sum, and their weighted numerator is a sum of the same terms in a different order. The query’s own term and residual stay fixed. The downstream feed-forward map and readout therefore see the same input, up to floating-point order. Exchanging assigned colors changes binding token identities. The multiset of key–color pairs can then change, and a learned lookup rule should follow that change.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">The dictionary lab defines which prompts count as held out. At corpus scale that choice determines what validation loss measures. <a href="../pretraining-data/">Data mixtures, duplication, and leakage →</a></p>
 

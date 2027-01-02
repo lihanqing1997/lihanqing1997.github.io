@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "22. 推断中的蒙特卡罗"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/higher-order-asymptotics/"
 note_next_url: "/notes/statistical-inference/missing-data-em/"
+note_kind: chapter
+note_chapter: 22
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Monte Carlo computation introduces a second source of randomness beyond the data
 
 ### Independent Monte Carlo averages
 
-\begin{theorem}[Monte Carlo central limit theorem.]
+\begin{theorem}[Monte Carlo central limit theorem]\label{theorem-monte-carlo-central-limit-theorem}
 If \(Y_1,\ldots,Y_B\) are i.i.d. with mean \(m\) and variance \(0\lt\tau^2\lt\infty\), then
 \[
 \sqrt B(\bar Y_B-m)\rightsquigarrow N(0,\tau^2),
@@ -35,7 +37,7 @@ To halve Monte Carlo standard error while leaving the algorithm unchanged requir
 
 ### Estimated rejection probabilities and coverage
 
-\begin{proposition}[Binomial simulation error.]
+\begin{proposition}[Binomial simulation error]\label{proposition-binomial-simulation-error}
 If \(Y_b=1_{\{\text{procedure rejects in replicate }b\}}\), then
 \[
 B\hat p\sim\operatorname{Binomial}(B,p),
@@ -49,7 +51,7 @@ The plug-in standard error is
 \]
 \end{proposition}
 
-\begin{example}
+\begin{example}\label{example-estimated-rejection-probabilities-and-coverage}
 To estimate a nominal size near \(0.05\) with Monte Carlo standard error at most \(0.001\), one needs approximately
 \[
 B\ge\frac{0.05(0.95)}{0.001^2}=47{,}500
@@ -61,7 +63,7 @@ For very small probabilities, normal intervals can be poor or degenerate. Exact 
 
 ### Comparing two procedures
 
-\begin{proposition}[Common-random-number comparison.]
+\begin{proposition}[Common-random-number comparison]\label{proposition-common-random-number-comparison}
 Suppose procedures \(A\) and \(B\) are evaluated on the same simulated datasets, producing losses \(L_b^A,L_b^B\). Estimate the risk difference by
 \[
 \bar D_B=\frac1B\sum_{b=1}^B(L_b^A-L_b^B).
@@ -82,7 +84,7 @@ Apply the variance identity to \(D=L^A-L^B\), then divide by \(B\) for an averag
 
 ### Control variates
 
-\begin{theorem}[Optimal linear control variate.]
+\begin{theorem}[Optimal linear control variate]\label{theorem-optimal-linear-control-variate}
 Suppose \(\mathbb EY=m\), \(\mathbb EC=\mu_C\) is known, and \(0\lt\operatorname{Var}(C)\lt\infty\). For
 \[
 Y^{(a)}=Y-a(C-\mu_C),
@@ -124,7 +126,7 @@ It is unbiased, with variance
 \right].
 \]
 
-\begin{proposition}[Zero-variance ideal.]
+\begin{proposition}[Zero-variance ideal]\label{proposition-zero-variance-ideal}
 If \(h\ge0\) and \(m>0\), the formal choice
 \[
 q^\star(x)=\frac{h(x)p(x)}m

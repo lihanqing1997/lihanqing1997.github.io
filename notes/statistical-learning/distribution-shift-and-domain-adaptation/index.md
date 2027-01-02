@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 分布偏移与领域适应"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/deep-learning-theory-interfaces/"
 note_next_url: "/notes/statistical-learning/pac-bayes-bounds/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Distribution shift separates training performance from deployment performance. T
 
 The same predictor can have different risks under different feature-response laws.
 
-\begin{definition}
+\begin{definition}\label{definition-source-and-target-risks}
 Let \(P\) be the source law and \(Q\) the target law. The source and target risks are
 \[
 R_P(f)=P\ell_f,\qquad R_Q(f)=Q\ell_f.
@@ -23,7 +25,7 @@ R_P(f)=P\ell_f,\qquad R_Q(f)=Q\ell_f.
 Domain adaptation asks for small \(R_Q(f)\) using mostly or only data from \(P\), plus structural information linking \(P\) and \(Q\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-source-and-target-risks}
 Without assumptions connecting \(P\) and \(Q\), source data alone cannot guarantee target performance.
 \end{remark}
 
@@ -31,11 +33,11 @@ Without assumptions connecting \(P\) and \(Q\), source data alone cannot guarant
 
 Under covariate shift, the conditional law of labels is stable and only the feature distribution changes.
 
-\begin{definition}
+\begin{definition}\label{definition-covariate-shift}
 Covariate shift assumes \(P(Y\mid X)=Q(Y\mid X)\) but \(P_X\ne Q_X\). If \(Q_X\ll P_X\), let \(w(x)=\mathrm{d}Q_X/\mathrm{d}P_X\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-covariate-shift}
 Under covariate shift,
 \[
 R_Q(f)=\mathbb E_P\left[w(X)\ell(f(X),Y)\right].
@@ -50,7 +52,7 @@ Disintegrate both laws into conditional label laws and feature marginals. The co
 
 Target risk can be bounded by source risk plus a discrepancy between distributions.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-divergence-based-comparison}
 For bounded losses \(0\le\ell_f\le M\),
 \[
 |R_Q(f)-R_P(f)|\le M\|Q-P\|_{\mathrm{TV}}.
@@ -65,13 +67,13 @@ The signed measure \(Q-P\) applied to \(\ell_f\) has absolute value at most \(\|
 
 A representation can make domains closer, but invariance must preserve predictive information.
 
-\begin{remark}
+\begin{remark}\label{remark-representation-and-invariant-prediction}
 If a map \(\Phi(X)\) removes all domain information but also removes label information, adaptation fails. Useful invariant representations balance small domain discrepancy with small conditional or approximation error in the representation.
 \end{remark}
 
 ### A taxonomy of shifts
 
-\begin{definition}
+\begin{definition}\label{definition-a-taxonomy-of-shifts}
 - *Covariate shift:* \(P(Y\mid X)=Q(Y\mid X)\), while \(P_X\ne Q_X\).
 - *Label shift:* \(P(X\mid Y)=Q(X\mid Y)\), while \(P_Y\ne Q_Y\).
 - *Concept shift:* \(P(Y\mid X)\ne Q(Y\mid X)\).
@@ -82,7 +84,7 @@ These assumptions are not interchangeable. Covariate weighting is generally inva
 
 ### Importance-weight variance and overlap
 
-\begin{proposition}
+\begin{proposition}\label{proposition-importance-weight-variance-and-overlap}
 Under covariate shift, for a fixed \(f\),
 \[
 \widehat R_w(f)=\frac1n\sum_{i=1}^nw(X_i)\ell_f(X_i,Y_i)
@@ -105,13 +107,13 @@ Unbiasedness is the change-of-measure identity. Independence gives the variance 
 \(\operatorname{Var}(w\ell)\le\mathbb E(w\ell)^2\le M^2\mathbb Ew^2\).
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-importance-weight-variance-and-overlap}
 Absolute continuity is not enough for stable adaptation. The second moment of the density ratio controls effective sample size; poor overlap can make unbiased weighting statistically useless.
 \end{remark}
 
 ### Self-normalized and clipped weights
 
-\begin{definition}
+\begin{definition}\label{definition-self-normalized-and-clipped-weights}
 Self-normalized risk and clipped weighting are
 \[
 \widehat R_{\mathrm{SN}}(f)=
@@ -130,7 +132,7 @@ The threshold should therefore be chosen by an explicit bias-variance criterion 
 
 ### Label-shift identification
 
-\begin{theorem}
+\begin{theorem}\label{theorem-label-shift-identification}
 Let \(Y\in\{1,\ldots,K\}\), and let
 \(g(X)\in\{1,\ldots,K\}\) be a fixed classifier. Under label shift define the source confusion matrix
 \[
@@ -154,7 +156,7 @@ Invertibility gives the solution. Near-singularity makes estimation unstable eve
 
 ### The \(\mathcal H\Delta\mathcal H\) adaptation bound
 
-\begin{definition}
+\begin{definition}\label{definition-the-mathcal-h-delta-mathcal-h-adaptation-bound}
 For a binary hypothesis class
 \(\mathcal H\), define
 \[
@@ -164,7 +166,7 @@ d_{\mathcal H\Delta\mathcal H}(P_X,Q_X)
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-mathcal-h-delta-mathcal-h-adaptation-bound}
 For every \(h\in\mathcal H\),
 \[
 R_Q(h)\le R_P(h)+
@@ -192,7 +194,7 @@ The term \(\lambda_{\mathcal H}\) is unavoidable: matching feature marginals can
 
 ### Distributionally robust risk
 
-\begin{definition}
+\begin{definition}\label{definition-distributionally-robust-risk}
 Given a nominal empirical law
 \(\widehat P_n\) and discrepancy \(D\), distributionally robust learning solves
 \[
@@ -200,7 +202,7 @@ Given a nominal empirical law
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-distributionally-robust-risk}
 For a KL ball and bounded loss, convex duality gives
 \[
 \sup_{Q:\operatorname{KL}(Q\|\widehat P_n)\le\rho}Q\ell
@@ -220,7 +222,7 @@ Introduce multiplier
 
 ### Impossibility without transport assumptions
 
-\begin{theorem}
+\begin{theorem}\label{theorem-impossibility-without-transport-assumptions}
 Suppose only labeled source data and unlabeled target features are observed. Without a restriction linking
 \(P(Y\mid X)\) and \(Q(Y\mid X)\), no learner can uniformly guarantee target classification error below \(1/2\).
 \end{theorem}

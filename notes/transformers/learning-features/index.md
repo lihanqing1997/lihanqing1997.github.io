@@ -12,7 +12,8 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Trace one categorical loss \(\ell\) backward to the gradient \(\nabla_{e_i}\ell\) of a token embedding \(e_i\), then follow a numerical update.</p>
+**Learning goal.** Trace one categorical loss \(\ell\) backward to the gradient \(\nabla_{e_i}\ell\) of a token embedding \(e_i\), then follow a numerical update.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="attention" lab_label="Lab 2 · Attention" %}
@@ -24,7 +25,7 @@ How can an error at the output change a token's stored *embedding* \(e_i\)? Star
 
 Let \(e_i\in\mathbb R^d\) be the column vector looked up for token \(i\). A simple network constructs \(a=We_i+b\), \(h=\phi(a)\), and \(z=Uh+c\), where \(W\in\mathbb R^{m\times d}\) and \(U\in\mathbb R^{V\times m}\). Here \(V\) is the number of vocabulary classes, \(d\) the embedding width, and \(m\) the number of hidden features. The preactivation \(a\) is the affine score vector. The *activation function* \(\phi\) acts on each coordinate to give a feature \(h_k=\phi(a_k)\). One choice for \(\phi\) is the rectified linear unit (ReLU). For \(\operatorname{ReLU}(a)=\max(a,0)\), use derivative zero at zero as a computational convention. Without a nonlinearity, the two linear maps compose to a single affine map. <a href="#source-book" aria-label="Source 1">[1]</a>
 
-\begin{definition}[[Definition 3.1 (Categorical negative log likelihood).](#token-loss){: .note-permalink}]
+\begin{definition}[Categorical negative log likelihood]\label{token-loss}
 For observed class \(y\), let \(p=\operatorname{softmax}(z)\) and let \(u_y\) be its *one-hot target vector*: entry \(y\) is one and all other entries are zero. Then
 \[
 \ell=-\log p_y=\log\sum_v e^{z_v}-z_y,\qquad
@@ -32,7 +33,6 @@ For observed class \(y\), let \(p=\operatorname{softmax}(z)\) and let \(u_y\) be
 \]
 Evaluation can subtract \(\max_j z_j\) from all logits before exponentiating, because the common factor cancels.
 \end{definition}
-{: #token-loss data-result-number="3.1"}
 
 ### Backpropagation for one weight {#readout-coordinate}
 
@@ -68,14 +68,13 @@ Continue through the coordinatewise activation and the input layer:
 \]
 With an untied lookup table, unused rows receive no gradient through this input lookup. If one row appears several times in a sequence, those contributions add. With input/output weight tying there is also a gradient through the readout.
 
-\begin{example}[[Worked example 3.2 (From prediction error to an embedding update).](#one-backward-pass){: .note-permalink}]
+\begin{workedexample}[From prediction error to an embedding update]\label{one-backward-pass}
 Take one scalar embedding \(e_i=1\), \(W=1\), \(b=c=0\), and output weights \(U=(\log 3,0)^\top\). Thus \(h=1\), \(p=(3/4,1/4)^\top\). If the observed class is the second, \(\delta_z=(3/4,-3/4)^\top\). Hence
 \[
 \partial_{e_i}\ell=(3/4)\log 3,\qquad e_i^{\mathrm{new}}=1-\eta(3/4)\log 3 .
 \]
 Holding the other parameters fixed and taking a small positive step decreases the first logit. Probability moves toward the observed second class. In a full update, \(U,W,b,c\) would also move.
-\end{example}
-{: #one-backward-pass data-result-number="3.2"}
+\end{workedexample}
 
 ### The two-token decoder, viewed from its output {#decoder-readout-gradient}
 
@@ -100,22 +99,15 @@ For \(h=(1,1)^\top,\ y=1,\ p(h)=1/2\) and \(\eta=0.2\), the update is \((0.1,0.1
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-softmax-shift}
+Show that a common increase in all logits gives zero directional derivative of the loss. Use it to check the gradient above.
 
-<li id="exercise-softmax-shift" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-softmax-shift">Exercise 3.1.</a></strong> Show that a common increase in all logits gives zero directional derivative of the loss. Use it to check the gradient above.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 The common-shift direction is the all-ones vector \(\mathbf 1\). What is \(\mathbf 1^\top\delta_z\) when \(\delta_z=p-u_y\)?
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Put \(z(s)=z+s\mathbf1\). By the chain rule along this line,
 
 \[
@@ -123,25 +115,17 @@ Put \(z(s)=z+s\mathbf1\). By the chain rule along this line,
 \]
 
 There is also a finite-change check. Every mass in softmax gets multiplied by \(e^s\), so the factor cancels in \(p_y(s)\). Thus the loss is constant along the whole line. If a computed vector of logit derivatives has a nonzero sum, it fails this check even before a numerical gradient test.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-entry-gradient}
+At the decoder readout above, let all four entries of \(U\) vary. Find the \(2\times2\) gradient and predict the effect of perturbing \(U_{B,2}\) alone by a small positive \(\varepsilon\).
 
-</li>
-
-<li id="exercise-entry-gradient" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-entry-gradient">Exercise 3.2.</a></strong> At the decoder readout above, let all four entries of \(U\) vary. Find the \(2\times2\) gradient and predict the effect of perturbing \(U_{B,2}\) alone by a small positive \(\varepsilon\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Write one column for each feature. The target is \(B\), so the error vector has signs \((+,-)\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The error is \((1/3,-1/3)^\top\) and the feature row is \((1/2,3/2)\). Their outer product is
 
 \[
@@ -149,52 +133,33 @@ The error is \((1/3,-1/3)^\top\) and the feature row is \((1/2,3/2)\). Their out
 \]
 
 A perturbation of \(U_{B,2}\) increases \(z_B\) by \((3/2)\varepsilon\) while leaving \(z_A\) fixed. The loss changes by \(-\varepsilon/2+O(\varepsilon^2)\). The negative sign agrees with increasing the odds of the observed class.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-inactive-path}
+In the scalar network of example 3.2 change the hidden bias from 0 to \(-2\), so \(a=-1\). For target class 2, which of \(e_i,W,U,c\) receive a nonzero data gradient on this example?
 
-</li>
-
-<li id="exercise-inactive-path" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-inactive-path">Exercise 3.3.</a></strong> In the scalar network of example 3.2 change the hidden bias from 0 to \(-2\), so \(a=-1\). For target class 2, which of \(e_i,W,U,c\) receive a nonzero data gradient on this example?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Work from \(h=\max(a,0)\) toward the logits first, then carry the error backward.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The hidden activation is zero. With both output biases initially zero, the logits are \((0,0)\) and \(\delta_z=(1/2,-1/2)^\top\). The output bias gradient equals this vector. The output weight gradient is \(\delta_z h^\top=0\). Although \(U^\top\delta_z\) may be nonzero, \(\phi'(-1)=0\) sets \(\delta_a=0\). Both \(W\) and \(e_i\) therefore have zero data gradient. An optimizer with weight decay could still move a parameter that has zero data gradient.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-unobserved-prefix}
+Two evaluation prefixes have features \(u=h\) and \(v=-h\), with \(\|h\|=1\). Start at \(w=0\), observe \(y=1\) at \(h\), and take a step of size \(0.4\). Find both new probabilities. Does seeing a positive label make the model more confident everywhere?
 
-</li>
-
-<li id="exercise-unobserved-prefix" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-unobserved-prefix">Exercise 3.4.</a></strong> Two evaluation prefixes have features \(u=h\) and \(v=-h\), with \(\|h\|=1\). Start at \(w=0\), observe \(y=1\) at \(h\), and take a step of size \(0.4\). Find both new probabilities. Does seeing a positive label make the model more confident everywhere?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 First compute the change in the weight vector, then take the two inner products.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The starting probability is \(1/2\), so the new weight is \(0.4(1-1/2)h=0.2h\). The logits are \(0.2\) and \(-0.2\). The corresponding probabilities are about \(0.550\) and \(0.450\). The same update transfers in opposite directions because the two prefixes point in opposite feature directions.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">Real batches combine many of these gradients. Their weights and the order of operations matter. <a href="../optimization/">Minibatches, AdamW, and validation loss →</a></p>
 

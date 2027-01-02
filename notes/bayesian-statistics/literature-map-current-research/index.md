@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "44. Carte bibliographique pour les recherches actuel
 breadcrumb_child_label_zh: "44. 当前研究的文献图谱"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/posterior-compression-density-ratio-diagnostics/"
+note_kind: chapter
+note_chapter: 44
 ---
 {% capture lesson %}
 
@@ -12,37 +14,37 @@ note_prev_url: "/notes/bayesian-statistics/posterior-compression-density-ratio-d
 
 For seminar preparation, author names should be attached to mathematical roles rather than memorized as a flat list.
 
-\begin{remark}
+\begin{remark}\label{remark-sparse-bayesian-inference}
 Castillo and Nickl are central for BvM and uncertainty in high-dimensional and nonparametric Bayes. Ghosal, Ghosh, and van der Vaart anchor posterior contraction theory. Spokoiny is a key reference for finite-sample likelihood expansions. Rousseau, Alquier, Petrone, Grünwald, and Chopin connect Bayesian asymptotics, PAC-Bayes, misspecification, computation, and model averaging themes.
 \end{remark}
 
 ### Variational inference and high-dimensional statistics
 
-\begin{remark}
+\begin{remark}\label{remark-variational-inference-and-high-dimensional-statistics}
 Blei, Jordan, and Broderick are central names for variational inference and scalable Bayes. van de Geer and Wainwright are central for high-dimensional statistics, oracle inequalities, restricted eigenvalues, and sparse estimation. Hastie connects statistical learning, regularization, and applied sparse modeling.
 \end{remark}
 
-\begin{definition}
+\begin{definition}\label{definition-variational-inference-and-high-dimensional-statistics}
 A useful literature map records: problem, model, prior or estimator, main theorem, assumptions, and limitation. This format turns references into answers to questions such as what is new, what fails, and what comparison is fair.
 \end{definition}
 
 ### How to classify a paper quickly
 
-\begin{definition}
+\begin{definition}\label{definition-how-to-classify-a-paper-quickly}
 A useful map records four coordinates: model class, prior or approximation family, target of inference, and metric of validity.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-how-to-classify-a-paper-quickly}
 Most modern Bayesian theory papers can be read as proving one of three implications: prior thickness plus tests imply contraction; contraction plus local quadratic expansion implies Gaussian approximation; or variational/projection error plus posterior control implies approximate decision validity.
 \end{proposition}
 
-\begin{remark}
+\begin{remark}\label{remark-how-to-classify-a-paper-quickly}
 For personal research notes, record which implication a paper proves before recording the technical lemmas. That prevents a literature map from becoming an unstructured bibliography.
 \end{remark}
 
 ### Coordinates of a theorem
 
-\begin{definition}
+\begin{definition}\label{definition-coordinates-of-a-theorem}
 A complete theorem record has the tuple
 \[
 \mathfrak T=
@@ -65,7 +67,7 @@ Two papers are directly comparable only after these coordinates are aligned. A f
 
 ### Five recurring proof engines
 
-\begin{proposition}
+\begin{proposition}\label{proposition-five-recurring-proof-engines}
 Most results in this note are assembled from five engines:
 
 1. *disintegration and convexity:* posterior formulas and Bayes actions;
@@ -79,7 +81,7 @@ A paper's novelty often lies not in inventing a sixth engine, but in making one 
 
 ### Claim hierarchy
 
-\begin{definition}
+\begin{definition}\label{definition-claim-hierarchy}
 Claims should be ordered by logical strength:
 \[
 \text{posterior propriety}
@@ -128,7 +130,7 @@ This ledger prevents a technical condition from being copied into a new project 
 
 ### Counterexample field
 
-\begin{proposition}
+\begin{proposition}\label{proposition-counterexample-field}
 Every theorem record should include one nearest failure regime. Examples are:
 
 - truth outside prior support for consistency;

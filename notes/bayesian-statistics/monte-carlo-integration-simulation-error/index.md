@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 蒙特卡罗积分与模拟误差"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/"
 note_next_url: "/notes/bayesian-statistics/markov-chain-monte-carlo/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Monte Carlo methods approximate posterior expectations by random averages. The t
 
 Most Bayesian summaries are expectations under the posterior.
 
-\begin{definition}
+\begin{definition}\label{definition-posterior-expectations-as-integrals}
 For a posterior \(\Pi(\mathrm{d}\theta\mid X)\) and integrable function \(g\), the target is
 \[
 I=\int g(\theta)\Pi(\mathrm{d}\theta\mid X).
@@ -23,7 +25,7 @@ I=\int g(\theta)\Pi(\mathrm{d}\theta\mid X).
 Given draws \(\theta_1,\ldots,\theta_N\), the Monte Carlo estimator is \(\hat I_N=N^{-1}\sum_{s=1}^N g(\theta_s)\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-posterior-expectations-as-integrals}
 If \(\theta_s\) are iid from the posterior and \(\mathbb E|g(\theta)|<\infty\), then \(\hat I_N\to I\) almost surely.
 \end{theorem}
 
@@ -35,7 +37,7 @@ This is the strong law of large numbers applied to the iid sequence \(g(\theta_s
 
 Error bars require second moments, not just consistency.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-monte-carlo-central-limit-theorem}
 If \(\operatorname{Var}\{g(\theta)\}<\infty\), then
 \[
 \sqrt N(\hat I_N-I)\Rightarrow N(0,\operatorname{Var}\{g(\theta)\}).
@@ -50,7 +52,7 @@ Apply the classical central limit theorem to \(g(\theta_s)\). A consistent estim
 
 Importance sampling changes the simulation law but corrects the integral with weights.
 
-\begin{definition}
+\begin{definition}\label{definition-importance-sampling}
 If \(q\) dominates the posterior density \(\pi\), then
 \[
 I=\frac{\int g(\theta)w(\theta)q(\theta)\,\mathrm{d}\theta}{\int w(\theta)q(\theta)\,\mathrm{d}\theta},
@@ -58,7 +60,7 @@ I=\frac{\int g(\theta)w(\theta)q(\theta)\,\mathrm{d}\theta}{\int w(\theta)q(\the
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-importance-sampling}
 Importance sampling fails when the weight distribution has heavy tails. A proposal must cover the posterior tails at least as well as the target.
 \end{remark}
 
@@ -66,7 +68,7 @@ Importance sampling fails when the weight distribution has heavy tails. A propos
 
 Effective sample size is a diagnostic for weight or dependence degeneracy, not a new theorem about the posterior.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-effective-sample-size}
 For normalized importance weights \(\bar w_s=w_s/\sum_r w_r\), the common diagnostic
 \[
 N_{\mathrm{eff}}=\frac{1}{\sum_s\bar w_s^2}
@@ -80,7 +82,7 @@ The expression is the reciprocal of the squared \(\ell^2\)-norm of the normalize
 
 ### Independent Monte Carlo error
 
-\begin{theorem}
+\begin{theorem}\label{theorem-independent-monte-carlo-error}
 Let
 \(\theta_1,\ldots,\theta_N\stackrel{\mathrm{iid}}{\sim}\Pi(\cdot\mid x)\) and
 \[
@@ -107,7 +109,7 @@ and
 Linearity gives unbiasedness. Independence eliminates cross-covariances, giving the variance. The iid central limit theorem gives the Gaussian limit.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-independent-monte-carlo-error}
 With sample variance
 \[
 s_g^2=\frac1{N-1}\sum_s\{g(\theta_s)-\widehat\mu_N\}^2,
@@ -121,7 +123,7 @@ This measures numerical integration uncertainty conditional on the observed data
 
 ### Estimating tail probabilities and quantiles
 
-\begin{proposition}
+\begin{proposition}\label{proposition-estimating-tail-probabilities-and-quantiles}
 For posterior event \(A\), the Monte Carlo estimator
 \[
 \widehat p_N=\frac1N\sum_s1\{\theta_s\in A\}
@@ -146,7 +148,7 @@ Tail accuracy can therefore require far more draws than posterior means. A state
 
 ### Importance sampling identities
 
-\begin{theorem}
+\begin{theorem}\label{theorem-importance-sampling-identities}
 Let the posterior density be
 \[
 \pi(\theta\mid x)=\frac{\widetilde\pi(\theta)}{Z},
@@ -179,7 +181,7 @@ The strong law gives
 Their ratio converges to \(E_\pi g\).
 \end{proof}
 
-\begin{theorem}[Theorem (self-normalized IS CLT).]
+\begin{theorem}[self-normalized IS CLT]\label{theorem-self-normalized-is-clt}
 If
 \[
 E_q\left[
@@ -217,7 +219,7 @@ E_qw^2=\infty,
 \]
 the ordinary importance-sampling CLT can fail. A proposal must have tails at least as heavy as the target in every important direction.
 
-\begin{example}
+\begin{example}\label{example-weight-tail-diagnostics}
 Target \(N(0,1)\) with proposal \(N(0,\sigma^2)\). The second weight moment is finite only when
 \[
 \sigma^2>\frac12.
@@ -236,7 +238,7 @@ which is integrable exactly when
 
 ### Bridge sampling for normalizing constants
 
-\begin{proposition}[Proposition (bridge identity).]
+\begin{proposition}[bridge identity]\label{proposition-bridge-identity}
 Let
 \(\widetilde\pi_1,\widetilde\pi_0\) have normalizing constants \(Z_1,Z_0\), and let \(h>0\). Then
 \[

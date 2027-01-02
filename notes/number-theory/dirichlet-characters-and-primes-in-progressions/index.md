@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 狄利克雷特征与等差数列中的素数"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/prime-number-theorem/"
 note_next_url: "/notes/number-theory/number-fields-and-algebraic-integers/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ primes in a prescribed arithmetic progression.
 
 ### Characters and orthogonality
 
-\begin{definition}
+\begin{definition}\label{definition-characters-and-orthogonality}
 A Dirichlet character
 modulo \(q\) is a group homomorphism
 \[
@@ -26,7 +28,7 @@ extended periodically to \(\mathbb Z\) by \(\chi(n)=0\) when
 \(\gcd(n,q)>1\). The principal character \(\chi_0\) equals \(1\) on units.
 \end{definition}
 
-\begin{theorem}[Orthogonality relations.]
+\begin{theorem}[Orthogonality relations]\label{theorem-orthogonality-relations}
 For
 \(a,b\in(\mathbb Z/q\mathbb Z)^\times\),
 \[
@@ -53,7 +55,7 @@ forcing the sum to vanish. Apply this to
 
 ### Dirichlet \(L\)-functions
 
-\begin{definition}
+\begin{definition}\label{definition-dirichlet-l-functions}
 For
 \(\operatorname{Re}s>1\),
 \[
@@ -70,7 +72,7 @@ L(s,\chi_0)=\zeta(s)\prod_{p\mid q}(1-p^{-s})
 \]
 and has a simple pole at \(s=1\).
 
-\begin{theorem}[Theorem (nonvanishing at one).]
+\begin{theorem}[nonvanishing at one]\label{theorem-nonvanishing-at-one}
 For
 every nonprincipal character \(\chi\),
 \[
@@ -86,7 +88,7 @@ This nonvanishing is the decisive analytic input.
 
 ### Primes in arithmetic progressions
 
-\begin{theorem}[Theorem (Dirichlet).]
+\begin{theorem}[Dirichlet]\label{theorem-dirichlet}
 If
 \(\gcd(a,q)=1\), there are infinitely many primes
 \[
@@ -118,7 +120,7 @@ argument yields \(\psi(x;q,a)\sim x/\varphi(q)\), and partial summation gives
 the stated prime asymptotic.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-primes-in-arithmetic-progressions}
 Modulo \(4\), the nontrivial
 character is \(\chi_4(n)=0\) for even \(n\), \(1\) for \(n\equiv1\), and
 \(-1\) for \(n\equiv3\). Its value

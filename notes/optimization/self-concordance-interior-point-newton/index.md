@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "20. 自协调与内点牛顿方法"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/line-search-trust-regions/"
 note_next_url: "/notes/optimization/proximal-maps-moreau-envelopes/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -17,7 +19,7 @@ changing scale.
 
 ### Self-concordance in the local Hessian norm
 
-\begin{definition}
+\begin{definition}\label{definition-self-concordance-in-the-local-hessian-norm}
 A \(C^3\) convex
 function \(F\) on an open convex domain is self-concordant if
 \[
@@ -32,7 +34,7 @@ When \(H_x=\nabla^2F(x)\succ0\), define
 \]
 \end{definition}
 
-\begin{theorem}[Hessian variation.]
+\begin{theorem}[Hessian variation]\label{theorem-hessian-variation}
 If \(F\) is
 self-concordant and \(\|h\|_x<1\), then
 \[
@@ -58,7 +60,7 @@ Integrating the differential inequality for
 
 ### Newton decrement and damped steps
 
-\begin{definition}
+\begin{definition}\label{definition-newton-decrement-and-damped-steps}
 The Newton direction
 and decrement are
 \[
@@ -68,7 +70,7 @@ p_N(x)=-H_x^{-1}\nabla F(x),\qquad
 \]
 \end{definition}
 
-\begin{theorem}[Self-concordant Newton estimates.]
+\begin{theorem}[Self-concordant Newton estimates]\label{theorem-self-concordant-newton-estimates}
 Let \(F\) be closed, strictly convex, and self-concordant, with minimizer
 \(x^\star\). If \(\lambda(x)<1\), then
 \[
@@ -130,7 +132,7 @@ stationarity, with
 \]
 Thus the aggregate complementarity gap is \(m/t\).
 
-\begin{proposition}[Barrier suboptimality.]
+\begin{proposition}[Barrier suboptimality]\label{proposition-barrier-suboptimality}
 For a convex
 problem satisfying Slater's condition, a central point satisfies
 \[

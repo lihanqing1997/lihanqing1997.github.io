@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 数值微分"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/splines-piecewise-approximation/"
 note_next_url: "/notes/numerical-analysis/numerical-integration/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Numerical differentiation is delicate because differentiation amplifies high-fre
 
 ### Finite differences
 
-\begin{definition}
+\begin{definition}\label{definition-finite-differences}
 The forward difference \((f(x+h)-f(x))/h\), backward difference \((f(x)-f(x-h))/h\), and centered difference \((f(x+h)-f(x-h))/(2h)\) approximate \(\mathrm{d}f/\mathrm{d}x\).
 \end{definition}
 
 ### Truncation error
 
-\begin{proposition}
+\begin{proposition}\label{proposition-truncation-error}
 If \(f\) is smooth, Taylor expansion gives first-order error for one-sided differences and second-order error for centered differences. Higher-order formulas are obtained by forcing more Taylor coefficients to cancel.
 \end{proposition}
 
 ### Roundoff barrier
 
-\begin{theorem}
+\begin{theorem}\label{theorem-roundoff-barrier}
 For finite precision data, the differentiation error has the typical form \(C_1h^p+C_2u/h\). The optimal step size balances truncation error against cancellation and is not obtained by taking \(h\) as small as possible.
 \end{theorem}
 
 ### Ill-posedness
 
-\begin{remark}
+\begin{remark}\label{remark-ill-posedness}
 Differentiation is not a continuous operation from uniform noisy data to uniform derivative estimates. Reliable numerical differentiation therefore needs smoothness assumptions, regularization, or model-based structure.
 \end{remark}
 
 ### Complex-step derivative
 
-\begin{proposition}
+\begin{proposition}\label{proposition-complex-step-derivative}
 For analytic real-valued functions extendable to complex inputs, \(\operatorname{Im} f(x+ih)/h\) approximates \(f'(x)\) without subtractive cancellation. This is a useful computational trick when complex arithmetic is available.
 \end{proposition}
 
@@ -57,7 +59,7 @@ and the centered formula
 \]
 Symmetry cancels even powers and raises the order.
 
-\begin{theorem}[Theorem (general weights).]
+\begin{theorem}[general weights]\label{theorem-general-weights}
 A formula
 \[
 D_hf(x)=\frac1h\sum_{j=0}^m w_j f(x+c_jh)

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 稳健推断"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/misspecification-robust-covariance/"
 note_next_url: "/notes/statistical-inference/rank-sign-permutation-inference/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Robust statistics studies stability under departures from an ideal law. Three no
 
 ### Contamination neighborhoods
 
-\begin{definition}[Definition (gross-error neighborhood).]
+\begin{definition}[gross-error neighborhood]\label{definition-gross-error-neighborhood}
 Around an ideal distribution \(P\), the \(\varepsilon\)-contamination neighborhood is
 \[
 \mathcal U_\varepsilon(P)
@@ -27,7 +29,7 @@ Heavy-tail robustness and contamination robustness are related but not identical
 
 ### Influence functions
 
-\begin{definition}
+\begin{definition}\label{definition-influence-functions}
 For a functional \(T\), the influence function at \(P\) is
 \[
 \operatorname{IF}(x;T,P)
@@ -38,7 +40,7 @@ T\{(1-\varepsilon)P+\varepsilon\delta_x\}
 when the directional derivative exists.
 \end{definition}
 
-\begin{proposition}[Centering.]
+\begin{proposition}[Centering]\label{proposition-centering}
 If \(T\) is differentiable along signed perturbations of total mass zero and its derivative is represented by \(\operatorname{IF}(\cdot;T,P)\), then
 \[
 P\operatorname{IF}(\cdot;T,P)=0.
@@ -53,7 +55,7 @@ Integrating the point-mass direction \(\delta_x-P\) over \(x\sim P\) gives the z
 \]
 \end{proof}
 
-\begin{theorem}[Asymptotic law of a smooth plug-in functional.]
+\begin{theorem}[Asymptotic law of a smooth plug-in functional]\label{theorem-asymptotic-law-of-a-smooth-plug-in-functional}
 If
 \[
 T(P_n)-T(P)
@@ -79,7 +81,7 @@ Apply the central limit theorem and Slutsky's theorem.
 
 ### Mean and median
 
-\begin{example}[Example (mean).]
+\begin{example}[mean]\label{example-mean}
 For \(T(P)=Px\),
 \[
 T\{(1-\varepsilon)P+\varepsilon\delta_x\}
@@ -92,7 +94,7 @@ so
 It is unbounded, and one distant observation can move the empirical mean arbitrarily far.
 \end{example}
 
-\begin{proposition}[Influence function of a quantile.]
+\begin{proposition}[Influence function of a quantile]\label{proposition-influence-function-of-a-quantile}
 Let \(q_p=F^{-1}(p)\), and suppose \(F\) has a continuous positive density \(f(q_p)\). Then
 \[
 \operatorname{IF}(x;q_p,F)
@@ -117,7 +119,7 @@ Solving for \(a\) gives the formula.
 
 ### M-functionals
 
-\begin{definition}
+\begin{definition}\label{definition-m-functionals}
 A location M-functional \(T(P)\) solves
 \[
 P\psi(X-T(P))=0,
@@ -129,7 +131,7 @@ where \(\psi=\rho'\) is typically odd and nondecreasing. The empirical estimator
 or solves \(\sum_i\psi(X_i-\theta)=0\).
 \end{definition}
 
-\begin{theorem}[Influence function of a location M-functional.]
+\begin{theorem}[Influence function of a location M-functional]\label{theorem-influence-function-of-a-location-m-functional}
 Suppose \(P\psi(X-\theta_0)=0\) and
 \[
 A=P\psi'(X-\theta_0)>0.
@@ -153,7 +155,7 @@ to first order gives
 because \(P\psi(X-\theta_0)=0\). Hence \(a=\psi(x-\theta_0)/A\).
 \end{proof}
 
-\begin{example}[Example (Huber score).]
+\begin{example}[Huber score]\label{example-huber-score}
 For \(c>0\),
 \[
 \psi_c(u)=
@@ -166,7 +168,7 @@ c,&u>c.
 Its bounded influence limits the effect of extreme residuals. As \(c\to\infty\), it approaches the mean score \(u\); as \(c\downarrow0\) after scaling, it approaches the median sign score.
 \end{example}
 
-\begin{corollary}[Asymptotic variance.]
+\begin{corollary}[Asymptotic variance]\label{corollary-asymptotic-variance}
 Under the preceding conditions,
 \[
 \sqrt n(\hat\theta-\theta_0)
@@ -180,7 +182,7 @@ N\!\left(
 
 ### Gross-error sensitivity and rejection
 
-\begin{definition}
+\begin{definition}\label{definition-gross-error-sensitivity-and-rejection}
 The gross-error sensitivity is
 \[
 \gamma^\star(T,P)
@@ -193,7 +195,7 @@ Redescending objectives are nonconvex and can have multiple local minima. Bounde
 
 ### Finite-sample breakdown
 
-\begin{definition}
+\begin{definition}\label{definition-finite-sample-breakdown}
 For data \(x=(x_1,\ldots,x_n)\), the replacement breakdown fraction of an estimator \(T_n\) is
 \[
 \varepsilon_n^\star(T_n;x)
@@ -205,7 +207,7 @@ m:\sup_{x':\,d_H(x,x')\le m}
 where \(d_H\) counts replaced coordinates.
 \end{definition}
 
-\begin{proposition}[Mean and median breakdown.]
+\begin{proposition}[Mean and median breakdown]\label{proposition-mean-and-median-breakdown}
 The sample mean has replacement breakdown \(1/n\). The sample median has breakdown
 \[
 \frac{\lfloor(n+1)/2\rfloor}{n},

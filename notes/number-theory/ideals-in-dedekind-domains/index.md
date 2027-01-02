@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 戴德金整环中的理想"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/number-fields-and-algebraic-integers/"
 note_next_url: "/notes/number-theory/class-group-and-failure-of-unique-factorization/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ collection of divisibility conditions it imposes.
 
 ### Fractional ideals
 
-\begin{definition}
+\begin{definition}\label{definition-fractional-ideals}
 For a domain \(R\) with
 fraction field \(K\), a fractional ideal is a nonzero \(R\)-submodule
 \(I\subset K\) for which \(aI\subset R\) for some nonzero \(a\in R\).
@@ -25,13 +27,13 @@ IJ=\left\{\sum_{\ell} x_{\ell}y_{\ell}:x_{\ell}\in I,\ y_{\ell}\in J\right\}.
 \]
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition-fractional-ideals-2}
 A Dedekind domain is a
 Noetherian, integrally closed domain of Krull dimension one; equivalently,
 every nonzero prime ideal is maximal.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fractional-ideals}
 The ring of integers
 \(\mathcal O_K\) of every number field is a Dedekind domain.
 \end{theorem}
@@ -43,7 +45,7 @@ and dimension one from the norm: every nonzero quotient
 
 ### Invertibility and unique factorization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-invertibility-and-unique-factorization}
 Every nonzero fractional
 ideal in a Dedekind domain is invertible, and every nonzero integral ideal has
 a unique factorization
@@ -70,7 +72,7 @@ this proves existence and uniqueness of the global factorization.
 
 ### Ideal norm and prime decomposition
 
-\begin{definition}
+\begin{definition}\label{definition-ideal-norm-and-prime-decomposition}
 For a nonzero integral
 ideal \(\mathfrak a\subset\mathcal O_K\),
 \[
@@ -78,7 +80,7 @@ N\mathfrak a=|\mathcal O_K/\mathfrak a|.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-ideal-norm-and-prime-decomposition}
 \[
 N(\mathfrak a\mathfrak b)=N\mathfrak a\,N\mathfrak b.
 \]
@@ -97,7 +99,7 @@ then
 The integers \(e_i,f_i\) are the ramification indices and residue degrees.
 They separate how \(p\) branches from how its residue field grows.
 
-\begin{example}[Example (Gaussian integers).]
+\begin{example}[Gaussian integers]\label{example-gaussian-integers}
 In
 \(\mathbb Z[i]\):
 \[

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "26. 偏微分方程的有限差分方法"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/boundary-value-problems/"
 note_next_url: "/notes/numerical-analysis/finite-element-methods/"
+note_kind: chapter
+note_chapter: 26
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Finite difference methods approximate partial derivatives on grids. Their analys
 
 ### Finite difference operator
 
-\begin{definition}
+\begin{definition}\label{definition-finite-difference-operator}
 A finite difference operator replaces derivatives by differences of nearby grid values. For example, the centered second difference \((u_{i-1}-2u_i+u_{i+1})/h^2\) approximates \(\partial^2 u/\partial x^2\).
 \end{definition}
 
 ### Elliptic model problem
 
-\begin{proposition}
+\begin{proposition}\label{proposition-elliptic-model-problem}
 The standard finite difference discretization of the Dirichlet Poisson problem produces a sparse linear system whose matrix is a discrete Laplacian. Maximum principles and energy estimates give stability.
 \end{proposition}
 
 ### Heat equation stability
 
-\begin{theorem}
+\begin{theorem}\label{theorem-heat-equation-stability}
 For the explicit heat scheme, stability requires a parabolic step restriction of the form \(\Delta t\le C h^2\). Implicit schemes relax this restriction but require linear solves.
 \end{theorem}
 
 ### Hyperbolic CFL condition
 
-\begin{theorem}
+\begin{theorem}\label{theorem-hyperbolic-cfl-condition}
 For wave or transport equations, the time step must respect a Courant-Friedrichs-Lewy condition: numerical information must propagate at least as fast as physical information. Otherwise convergence fails even if the formal truncation error is small.
 \end{theorem}
 
 ### Discrete conservation
 
-\begin{remark}
+\begin{remark}\label{remark-discrete-conservation}
 For conservation laws, the discretization should respect flux balance and entropy conditions. Smooth Taylor analysis alone does not capture shocks or weak solutions.
 \end{remark}
 
@@ -54,7 +56,7 @@ Taylor expansion gives second-order consistency for \(u\in C^4\). The matrix is
 symmetric positive definite under Dirichlet conditions and an M-matrix, giving
 a discrete maximum principle.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-elliptic-finite-differences}
 On a rectangle with smooth
 solution and Dirichlet data,
 \[

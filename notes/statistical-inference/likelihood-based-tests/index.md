@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 基于似然的检验"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/hypothesis-testing-foundations/"
 note_next_url: "/notes/statistical-inference/confidence-sets-pivots/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -19,7 +21,7 @@ H_0:r(\theta)=0,\qquad r:\Theta\to\mathbb R^q,
 \]
 where \(R(\theta)=Dr(\theta)\) has row rank \(q\) at the true point \(\theta_0\). Let \(\hat\theta\) be the unrestricted MLE and \(\tilde\theta\) the constrained MLE.
 
-\begin{definition}
+\begin{definition}\label{definition-a-smooth-composite-null}
 With \(I(\theta)\) denoting information per observation, define
 \[
 \begin{aligned}
@@ -36,7 +38,7 @@ The last expression is the score or Lagrange-multiplier statistic; because the c
 
 ### Quadratic projection geometry
 
-\begin{theorem}[Wilks, Wald, and score equivalence.]
+\begin{theorem}[Wilks, Wald, and score equivalence]\label{theorem-wilks-wald-and-score-equivalence}
 Suppose the model is regular and quadratic-mean differentiable, \(\theta_0\) is an interior null point, \(I_0=I(\theta_0)\) is positive definite, and the MLEs have their regular expansions. Then under \(P_{\theta_0}^{(n)}\),
 \[
 LR_n=W_n=LM_n+o_p(1)
@@ -77,7 +79,7 @@ This is the squared Euclidean norm of a \(q\)-dimensional standard Gaussian proj
 
 The likelihood-ratio test fits both models and compares their optimized criteria. The Wald test fits only the unrestricted model and measures the estimated restriction from the null in an estimated covariance metric. The score test fits only the null model and asks whether the likelihood slope points strongly out of the null tangent space.
 
-\begin{proposition}[Reparametrization behavior.]
+\begin{proposition}[Reparametrization behavior]\label{proposition-reparametrization-behavior}
 The likelihood-ratio statistic is invariant under every one-to-one reparametrization. The score statistic is invariant under smooth one-to-one changes when its information metric is transformed correctly. A finite-sample Wald statistic generally depends on the chosen representation \(r(\theta)=0\), although equivalent representations agree to first order.
 \end{proposition}
 
@@ -85,7 +87,7 @@ The likelihood-ratio statistic is invariant under every one-to-one reparametriza
 A one-to-one change of coordinates leaves the suprema defining \(LR_n\) unchanged. Score and information transform covariantly and contravariantly, so their quadratic pairing is preserved. For Wald, nonlinear transformations alter the finite displacement between \(\hat\theta\) and the null even when their tangent maps agree at \(\theta_0\); Taylor expansion shows that this difference is only higher order locally.
 \end{proof}
 
-\begin{example}[Example (normal mean with known variance).]
+\begin{example}[normal mean with known variance]\label{example-normal-mean-with-known-variance}
 If \(X_i\sim N(\mu,\sigma^2)\) and \(H_0:\mu=\mu_0\), then
 \[
 2\{\ell_n(\bar X)-\ell_n(\mu_0)\}
@@ -96,7 +98,7 @@ The Wald and score statistics are exactly the same quantity, not only asymptotic
 
 ### Local alternatives and noncentrality
 
-\begin{theorem}[Local power.]
+\begin{theorem}[Local power]\label{theorem-local-power}
 Under \(\theta_n=\theta_0+h/\sqrt n\),
 \[
 LR_n,\ W_n,\ LM_n

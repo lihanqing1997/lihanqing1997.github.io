@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 风险集合与凸几何"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/tests-decision-functions-dual-pairings/"
 note_next_url: "/notes/statistical-decision-theory/risk-bayes-and-minimax/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ For finitely many parameter values, every procedure becomes a point in Euclidean
 
 ### The attainable and upper risk sets
 
-\begin{definition}
+\begin{definition}\label{definition-the-attainable-and-upper-risk-sets}
 For
 \(\Theta=\{\theta_1,\ldots,\theta_m\}\), the risk vector of \(\delta\) is
 \[
@@ -29,7 +31,7 @@ The attainable risk set and its upper closure are
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-the-attainable-and-upper-risk-sets}
 If randomized rules are allowed, \(\mathcal R\) and \(\mathcal S\) are convex. A rule is admissible exactly when its risk vector is a minimal element of \(\mathcal S\) under coordinatewise order.
 \end{proposition}
 
@@ -39,7 +41,7 @@ Mixtures of rules produce convex combinations of risk vectors. Adding the convex
 
 ### Priors as supporting normals
 
-\begin{proposition}
+\begin{proposition}\label{proposition-priors-as-supporting-normals}
 A prior
 \(\pi=(\pi_1,\ldots,\pi_m)^\top\in\Delta_{m-1}\) defines the Bayes risk
 \[
@@ -59,7 +61,7 @@ Every prior has nonnegative coordinates because increasing any risk cannot impro
 
 ### Supporting admissible points
 
-\begin{theorem}[Theorem (finite complete-class geometry).]
+\begin{theorem}[finite complete-class geometry]\label{theorem-finite-complete-class-geometry}
 Assume the upper risk set \(\mathcal S\subset\mathbb R^m\) is closed and convex. If \(r_0\in\mathcal R\) is admissible, then there exists a nonzero vector
 \(\pi\in\mathbb R_+^m\) such that
 \[
@@ -94,7 +96,7 @@ Let \(\mathbf1=(1,\ldots,1)^\top\). The minimax value is the smallest \(c\) such
 \]
 intersects \(\mathcal R\), or equivalently the first point at which the diagonal \(c\mathbf1\) enters the upper risk set. A constant-risk rule lies directly on this diagonal. If a supporting prior touches \(\mathcal S\) at the same point, it supplies the matching Bayes lower bound.
 
-\begin{proposition}[Proposition (equalizer certificate).]
+\begin{proposition}[equalizer certificate]\label{proposition-equalizer-certificate}
 Suppose \(\delta^*\) is Bayes for a prior \(\pi^*\) and
 \[
 R(\theta_j,\delta^*)=c

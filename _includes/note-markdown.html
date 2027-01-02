@@ -2,10 +2,28 @@
 Expand statement environments before Kramdown. Leave TeX environments
 such as aligned and cases alone. Optional labels occupy the opening line.
 {%- endcomment -%}
-{%- assign kinds = 'theorem,lemma,proposition,corollary,definition,proof,example,remark,exercise,solution,counterexample,calculation' | split: ',' -%}
+{%- assign kinds = 'theorem,lemma,proposition,corollary,definition,proof,example,workedexample,remark,exercise,counterexample,calculation' | split: ',' -%}
 {%- capture lf %}
 {% endcapture -%}
+{%- capture sources %}<section class="note-sources" aria-labelledby="sources-and-further-reading" markdown="1">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+
+{% endcapture -%}
+{%- assign lesson = lesson | replace: '\begin{sources}', sources | replace: '\end{sources}', '</section>' -%}
+{%- assign exnum = 0 -%}
+{%- assign proofnum = 0 -%}
+{%- capture hint %}<details class="note-hint" markdown="1">
+<summary>Hint</summary>
+
+{% endcapture -%}
+{%- capture answer %}<details markdown="1">
+<summary>Solution</summary>
+
+{% endcapture -%}
+{%- assign lesson = lesson | replace: '\begin{exercises}', '<ol class="note-exercises" markdown="1">' | replace: '\end{exercises}', '</ol>' | replace: '\begin{hint}', hint | replace: '\end{hint}', '</details>' | replace: '\begin{solution}', answer | replace: '\end{solution}', '</details>' | replace: '\end{exercise}', '</li>' -%}
 {%- assign chunks = lesson | split: '\begin{' -%}
+{%- assign result = 0 -%}
+{%- assign chapter = page.note_chapter -%}
 {%- capture expanded -%}
   {%- for chunk in chunks -%}
     {%- assign kind = chunk | split: '}' | first -%}
@@ -14,16 +32,67 @@ such as aligned and cases alone. Optional labels occupy the opening line.
     {%- elsif kinds contains kind -%}
       {%- assign prefix = kind | append: '}' -%}
       {%- assign rest = chunk | remove_first: prefix -%}
-      {%- assign first_char = rest | slice: 0 -%}
-      {%- assign label = kind | capitalize | append: '.' -%}
-      {%- if first_char == '[' -%}
-        {%- assign line = rest | split: lf | first | strip -%}
-        {%- assign n = line.size | minus: 2 -%}
-        {%- assign label = line | slice: 1, n -%}
+      {%- assign line = rest | split: lf | first | strip -%}
+      {%- assign id = '' -%}
+      {%- assign title = '' -%}
+      {%- if line contains '\label{' -%}
+        {%- assign id = line | split: '\label{' | last | split: '}' | first | strip -%}
         {%- assign rest = rest | remove_first: line -%}
+        {%- assign line = line | split: '\label{' | first | strip -%}
       {%- endif -%}
-<div class="math-statement {{ kind }}" markdown="1">
+      {%- assign first_char = line | slice: 0 -%}
+      {%- if first_char == '[' -%}
+        {%- assign n = line.size | minus: 2 -%}
+        {%- assign title = line | slice: 1, n -%}
+        {%- if id == '' -%}{%- assign rest = rest | remove_first: line -%}{%- endif -%}
+      {%- endif -%}
+      {%- assign css = kind -%}
+      {%- assign name = kind | capitalize -%}
+      {%- if kind == 'workedexample' -%}
+        {%- assign css = 'example' -%}{%- assign name = 'Worked example' -%}
+      {%- endif -%}
+      {%- assign number = '' -%}
+      {%- assign status = '' -%}
+      {%- if chapter and kind == 'proof' -%}
+        {%- assign proofnum = proofnum | plus: 1 -%}
+        {%- if id == '' -%}{%- assign id = 'proof-' | append: proofnum -%}{%- endif -%}
+        {%- assign lower = title | downcase -%}
+        {%- assign status = 'qualified-proof' -%}
+        {%- if title == '' -%}{%- assign status = 'proof' -%}
+        {%- elsif lower contains 'derivation' -%}{%- assign status = 'derivation' -%}
+        {%- elsif lower contains 'outline' or lower contains 'sketch' -%}{%- assign status = 'outline' -%}
+        {%- endif -%}
+        {%- assign label = title | default: 'Proof.' -%}
+      {%- elsif kind == 'exercise' -%}
+        {%- capture sources %}<section class="note-sources" aria-labelledby="sources-and-further-reading" markdown="1">
+<h3 id="sources-and-further-reading">Sources and further reading</h3>
+
+{% endcapture -%}
+{%- assign lesson = lesson | replace: '\begin{sources}', sources | replace: '\end{sources}', '</section>' -%}
+{%- assign exnum = exnum | plus: 1 -%}
+        {%- if id == '' -%}{%- assign id = 'exercise-' | append: chapter | append: '-' | append: exnum -%}{%- endif -%}
+      {%- elsif chapter -%}
+        {%- assign result = result | plus: 1 -%}
+        {%- assign number = chapter | append: '.' | append: result -%}
+        {%- if id == '' -%}
+          {%- assign slug = title | slugify -%}
+          {%- if slug == '' -%}{%- assign slug = result -%}{%- endif -%}
+          {%- assign id = kind | append: '-' | append: slug -%}
+        {%- endif -%}
+        {%- capture label -%}[{{ name }} {{ number }}{% if title != '' %} ({{ title }}){% endif %}.](#{{ id }}){: .note-permalink}{%- endcapture -%}
+      {%- elsif title != '' -%}
+        {%- assign label = title -%}
+      {%- else -%}
+        {%- assign label = name | append: '.' -%}
+      {%- endif -%}
+{%- if kind == 'exercise' -%}
+<li id="{{ id | escape }}" markdown="1">
+
+<strong class="note-exercise-label"><a class="note-permalink" href="#{{ id | escape }}">Exercise {{ chapter }}.{{ exnum }}.</a></strong> {{ rest | lstrip }}
+      {%- else -%}
+<div class="math-statement {{ css }}"{% if status != '' %} data-proof-status="{{ status }}"{% endif %}{% if id != '' %} id="{{ id | escape }}"{% endif %}{% if number != '' %} data-result-number="{{ number }}"{% endif %} markdown="1">
 <span class="statement-title">{{ label }}</span> {% assign clean = rest | lstrip %}{% assign start = clean | slice: 0, 2 %}{% if start == '- ' or start == '1.' or start == '<o' or start == '<u' or start == '{:' %}{{ lf }}{{ lf }}{% endif %}{{ clean }}
+      {%- endif -%}
     {%- else -%}
       {{ '\begin{' }}{{ chunk }}
     {%- endif -%}

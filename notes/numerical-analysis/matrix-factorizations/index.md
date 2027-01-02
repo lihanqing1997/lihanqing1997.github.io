@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 矩阵分解"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/direct-methods-linear-systems/"
 note_next_url: "/notes/numerical-analysis/least-squares-problems/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Matrix factorizations expose geometry: triangular factors encode elimination, or
 
 ### QR factorization
 
-\begin{definition}
+\begin{definition}\label{definition-qr-factorization}
 A QR factorization writes \(A=QR\), where \(Q\) has orthonormal columns and \(R\) is upper triangular. Householder reflections and Givens rotations compute QR while preserving Euclidean norms.
 \end{definition}
 
 ### Cholesky factorization
 
-\begin{proposition}
+\begin{proposition}\label{proposition-cholesky-factorization}
 If \(A\) is symmetric positive definite, then \(A=LL^\top\) with \(L\) lower triangular and positive diagonal. Cholesky is efficient and stable for positive definite systems, but it is not a remedy for indefiniteness.
 \end{proposition}
 
 ### Singular value decomposition
 
-\begin{theorem}
+\begin{theorem}\label{theorem-singular-value-decomposition}
 Every real matrix has an SVD \(A=U\Sigma V^\top\), with orthogonal \(U,V\) and nonnegative singular values on the diagonal of \(\Sigma\). Singular values determine operator norm, rank, numerical rank, and least-squares sensitivity.
 \end{theorem}
 
 ### Rank-revealing factorizations
 
-\begin{definition}
+\begin{definition}\label{definition-rank-revealing-factorizations}
 A rank-revealing factorization separates numerically large directions from small ones. The goal is not exact algebraic rank, which is unstable under perturbation, but a scale-dependent effective rank.
 \end{definition}
 
 ### Orthogonality as stability
 
-\begin{remark}
+\begin{remark}\label{remark-orthogonality-as-stability}
 Algorithms built from orthogonal transformations are favored because they do not magnify Euclidean errors. This is why QR and SVD are preferred over normal equations in ill-conditioned least-squares problems.
 \end{remark}
 
@@ -55,7 +57,7 @@ H=I-2vv^\top/(v^\top v)
 \]
 zero a column tail while preserving Euclidean norms.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-qr-factorization}
 If \(A\) has full column
 rank, the reduced QR factorization with positive diagonal entries of \(R\) is
 unique.
@@ -79,7 +81,7 @@ reorthogonalized.
 
 ### Singular value decomposition
 
-\begin{theorem}[Theorem (SVD).]
+\begin{theorem}[SVD]\label{theorem-svd}
 Every
 \(A\in\mathbb R^{m\times n}\) has
 \[
@@ -98,7 +100,7 @@ It is more expensive than QR but is the reliable choice near rank deficiency.
 
 ### Optimal low-rank approximation
 
-\begin{theorem}[Theorem (Eckart--Young--Mirsky).]
+\begin{theorem}[Eckart--Young--Mirsky]\label{theorem-eckart-young-mirsky}
 Let
 \[
 A_k=\sum_{j=1}^k\sigma_ju_jv_j^\top.

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 正则化"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/surrogate-losses-and-calibration/"
 note_next_url: "/notes/statistical-learning/kernel-methods-and-rkhs/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Regularization restricts the effective size of the predictor chosen by empirical
 
 A penalty expresses a preference among predictors with similar empirical fit.
 
-\begin{definition}
+\begin{definition}\label{definition-penalized-empirical-risk}
 Given a penalty \(J(f)\ge0\), a penalized ERM solves
 \[
 \hat f_\lambda\in\operatorname*{argmin}_{f\in\mathcal F}
@@ -23,7 +25,7 @@ Given a penalty \(J(f)\ge0\), a penalized ERM solves
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-penalized-empirical-risk}
 For every \(f\in\mathcal F\),
 \[
 P_n\ell_{\hat f_\lambda}+\lambda J(\hat f_\lambda)
@@ -40,7 +42,7 @@ The first inequality is the definition of the minimizer. Subtract \(P\ell_{\hat 
 
 Penalized and constrained formulations are two faces of the same variational problem.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-constraint-and-penalty-equivalence}
 If \(\hat f_\lambda\) minimizes \(P_n\ell_f+\lambda J(f)\), then it also minimizes \(P_n\ell_f\) over the constraint set \(\{f:J(f)\le J(\hat f_\lambda)\}\).
 \end{proposition}
 
@@ -57,7 +59,7 @@ contradicting penalized optimality.
 
 Strongly convex regularization can make the algorithm stable, and stability implies generalization.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-strong-convexity-and-stability}
 If the objective is \(\lambda\)-strongly convex and each loss is \(L\)-Lipschitz in the predictor norm, then changing one observation changes the regularized solution by \(O(L/(\lambda n))\) under standard boundedness assumptions.
 \end{theorem}
 
@@ -69,13 +71,13 @@ Let \(\hat f\) and \(\hat f^{(i)}\) be solutions trained on samples differing in
 
 Some algorithms regularize without an explicit penalty.
 
-\begin{remark}
+\begin{remark}\label{remark-implicit-regularization}
 Gradient descent, early stopping, minimum-norm interpolation, and boosting can all select low-complexity predictors from a large class. The statistical question is then to identify the complexity measure actually controlled by the algorithm.
 \end{remark}
 
 ### Lagrange multipliers and the regularization path
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lagrange-multipliers-and-the-regularization-path}
 Let \(L\) and \(J\) be proper closed convex functions on a finite-dimensional space. Suppose the constrained problem
 \[
 \min_f L(f)\quad\text{subject to }J(f)\le t
@@ -96,13 +98,13 @@ The first condition is necessary and sufficient for \(f_t\) to minimize
 \(L+\lambda J\). The converse was proved above directly from penalized optimality.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-lagrange-multipliers-and-the-regularization-path}
 The correspondence between \(t\) and \(\lambda\) need not be one-to-one. Flat portions, nonunique minimizers, and inactive constraints can map many tuning values to the same solution.
 \end{remark}
 
 ### Proximal geometry
 
-\begin{definition}
+\begin{definition}\label{definition-proximal-geometry}
 For a proper closed convex
 \(J\), the proximal operator is
 \[
@@ -112,7 +114,7 @@ For a proper closed convex
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-proximal-geometry}
 For \(J(u)=\|u\|_1\),
 \[
 \{\operatorname{prox}_{\tau\|\cdot\|_1}(v)\}_j
@@ -132,7 +134,7 @@ These formulas reveal two distinct regularization geometries: ridge continuously
 
 ### Ridge as spectral filtering
 
-\begin{proposition}
+\begin{proposition}\label{proposition-ridge-as-spectral-filtering}
 For least squares with
 \(X=U\operatorname{diag}(s_j)V^\top\),
 \[
@@ -153,7 +155,7 @@ Substitute the singular-value decomposition into the ridge estimator and multipl
 
 ### Strongly convex regularized ERM is uniformly stable
 
-\begin{theorem}
+\begin{theorem}\label{theorem-strongly-convex-regularized-erm-is-uniformly-stable}
 Let
 \[
 F_S(w)=\frac1n\sum_{i=1}^n\ell(w,z_i)+\frac\lambda2\|w\|_2^2,
@@ -181,7 +183,7 @@ Add them. All shared losses cancel; the two differing losses are bounded by
 
 ### Early stopping in linear inverse problems
 
-\begin{proposition}
+\begin{proposition}\label{proposition-early-stopping-in-linear-inverse-problems}
 Gradient descent on
 \(\tfrac1{2n}\|Y-X\beta\|_2^2\), initialized at zero with step size
 \(0<\eta<2n/\|X\|_{\mathrm{op}}^2\), has singular-coordinate filter
@@ -204,7 +206,7 @@ Ridge uses filter \(s_j/(s_j^2+n\lambda)\); early stopping uses
 
 ### Parameter choice and honest validation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-parameter-choice-and-honest-validation}
 Let
 \(\Lambda\) be a finite set of tuning parameters and suppose
 \(0\le\ell\le1\). Fit \(\widehat f_\lambda\) on a training sample, independently evaluate all candidates on a validation sample of size \(m\), and select

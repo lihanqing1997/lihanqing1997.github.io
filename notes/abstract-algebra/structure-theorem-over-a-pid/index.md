@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. PID 上的结构定理"
 note_back_url: "/notes/abstract-algebra/"
 note_prev_url: "/notes/abstract-algebra/modules-and-exact-sequences/"
 note_next_url: "/notes/abstract-algebra/field-extensions/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The structure theorem over a PID is the algebraic reason finitely generated abel
 
 ### Finitely generated modules over a PID
 
-\begin{theorem}
+\begin{theorem}\label{theorem-finitely-generated-modules-over-a-pid}
 If \(R\) is a PID and \(M\) is a finitely generated \(R\)-module, then
 \[
 M\cong R^r\oplus R/(d_1)\oplus\cdots\oplus R/(d_t),
@@ -21,13 +23,13 @@ M\cong R^r\oplus R/(d_1)\oplus\cdots\oplus R/(d_t),
 where \(d_i\ne0\), \(d_i\) is not a unit, and \(d_1\mid d_2\mid\cdots\mid d_t\). The integer \(r\) and the ideals \((d_i)\) are uniquely determined.
 \end{theorem}
 
-\begin{definition}
+\begin{definition}\label{definition-finitely-generated-modules-over-a-pid}
 The elements \(d_1,\ldots,d_t\) are invariant factors. The summand \(R^r\) is the free part, and the quotient summands form the torsion part.
 \end{definition}
 
 ### Smith normal form
 
-\begin{theorem}
+\begin{theorem}\label{theorem-smith-normal-form}
 If \(A\) is a matrix over a PID, then elementary row and column operations transform \(A\) into a diagonal matrix
 \[
 \operatorname{diag}(d_1,\ldots,d_t,0,
@@ -41,13 +43,13 @@ This is the Smith normal form.
 The Smith form algorithm repeatedly chooses a nonzero entry of minimal divisibility, uses row and column operations to make it divide all entries in its row and column, clears those entries, and then continues on the remaining submatrix. The PID hypothesis is what makes the gcd and divisibility steps possible. The diagonal form gives generators with relations \(d_ie_i=0\).
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-smith-normal-form}
 Smith normal form classifies cokernels of maps \(R^m\to R^n\). The structure theorem follows by presenting a finitely generated module as generators modulo relations.
 \end{remark}
 
 ### Finitely generated abelian groups
 
-\begin{corollary}
+\begin{corollary}\label{corollary-finitely-generated-abelian-groups}
 Every finitely generated abelian group is isomorphic to
 \[
 \mathbb Z^r\oplus\mathbb Z/d_1\mathbb Z\oplus\cdots\oplus\mathbb Z/d_t\mathbb Z,
@@ -55,7 +57,7 @@ Every finitely generated abelian group is isomorphic to
 \]
 \end{corollary}
 
-\begin{example}
+\begin{example}\label{example-finitely-generated-abelian-groups}
 The abelian group \(\mathbb Z/12\mathbb Z\oplus\mathbb Z/18\mathbb Z\) can also be expressed through primary components:
 \[
 \mathbb Z/4\mathbb Z\oplus\mathbb Z/3\mathbb Z\oplus
@@ -66,27 +68,27 @@ Combining coprime factors recovers invariant factors.
 
 ### Elementary divisors
 
-\begin{theorem}
+\begin{theorem}\label{theorem-elementary-divisors}
 The torsion part can also be decomposed as a direct sum of \(R/(p_i^{a_i})\), where the \(p_i\) are prime elements. These cyclic prime-power summands are the elementary divisors.
 \end{theorem}
 
-\begin{remark}
+\begin{remark}\label{remark-elementary-divisors}
 Invariant factors emphasize divisibility chains. Elementary divisors emphasize prime-power primary decomposition. The two forms carry the same information.
 \end{remark}
 
 ### Linear operators as modules over F[x]
 
-\begin{definition}
+\begin{definition}\label{definition-linear-operators-as-modules-over-f-x}
 If \(T:V\to V\) is a linear operator over \(F\), then \(V\) becomes an \(F[x]\)-module by \(f(x)\cdot v=f(T)v\). The structure theorem over \(F[x]\) classifies \(T\) up to change of basis.
 \end{definition}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-linear-operators-as-modules-over-f-x}
 Rational canonical form and Jordan form are module decompositions in disguise. The invariant factors correspond to companion blocks; over an algebraically closed field, elementary divisors correspond to Jordan blocks.
 \end{corollary}
 
 ### A concrete Smith calculation
 
-\begin{calculation}
+\begin{calculation}\label{calculation-a-concrete-smith-calculation}
 For
 \[
 A=\begin{pmatrix}2&0\\0&6\end{pmatrix}
@@ -98,7 +100,7 @@ over \(\mathbb Z\), the cokernel is \(\mathbb Z/2\mathbb Z\oplus\mathbb Z/6\math
 
 ### Smith normal form
 
-\begin{theorem}
+\begin{theorem}\label{theorem-smith-normal-form-2}
 For a matrix \(A\) over a
 PID \(R\), there are invertible matrices \(P,Q\) such that
 \[
@@ -131,7 +133,7 @@ For \(R=\mathbb Z\), this classifies finitely generated abelian groups; for
 \(R=F[t]\), applying it to the module where \(t\) acts as \(T\) yields
 rational canonical form and, after splitting, Jordan form.
 
-\begin{example}
+\begin{example}\label{example-classification-of-finitely-generated-modules}
 If a presentation matrix has
 Smith form \(\operatorname{diag}(2,12,0)\), then
 \[

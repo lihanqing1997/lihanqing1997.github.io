@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 层级模型与可交换性"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/prior-construction-jeffreys-weak-information/"
 note_next_url: "/notes/bayesian-statistics/bayesian-regression-and-glms/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Hierarchical Bayes introduces latent structure and shared hyperparameters. Excha
 
 A hierarchical model separates unit-level variation from population-level variation.
 
-\begin{definition}
+\begin{definition}\label{definition-conditional-independence-and-partial-pooling}
 A basic two-level model has
 \[
 Y_i\mid\theta_i\sim P_{\theta_i},\qquad
@@ -25,7 +27,7 @@ Y_i\mid\theta_i\sim P_{\theta_i},\qquad
 Conditional on \(\eta\), the unit parameters are independent; marginally, they are dependent.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-conditional-independence-and-partial-pooling}
 The posterior distribution of \(\theta_i\) uses information from both \(Y_i\) and the other observations through the hyperparameter \(\eta\).
 \end{proposition}
 
@@ -41,7 +43,7 @@ Integrating out \(\eta\) couples the conditional posterior of each \(\theta_i\) 
 
 The normal hierarchical model gives the clearest formula for partial pooling.
 
-\begin{example}
+\begin{example}\label{example-normal-means-shrinkage}
 If \(Y_i\mid\theta_i\sim N(\theta_i,\sigma^2)\) and \(\theta_i\mid\mu,\tau^2\sim N(\mu,\tau^2)\), then for fixed \((\mu,\tau^2)\),
 \[
 \mathbb E(\theta_i\mid Y_i,\mu,\tau^2)
@@ -54,7 +56,7 @@ The posterior mean shrinks \(Y_i\) toward the population mean \(\mu\).
 
 Exchangeability turns symmetry into a mixture representation.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exchangeability-and-de-finetti-representation}
 For an infinite exchangeable sequence \(Y_1,Y_2,\ldots\) taking values in a standard Borel space, there exists a random probability measure \(P\) such that, conditionally on \(P\), the \(Y_i\) are iid with common law \(P\).
 \end{theorem}
 
@@ -66,13 +68,13 @@ A full proof is a measure-theoretic theorem. The key idea is that empirical meas
 
 Hyperpriors must be chosen with the same care as ordinary priors.
 
-\begin{remark}
+\begin{remark}\label{remark-hyperpriors-and-identifiability}
 Weak data information about variance components can make posterior behavior sensitive to hyperprior tails near zero or infinity. In hierarchical models, prior predictive checking is especially important because hyperparameters control the scale of entire groups.
 \end{remark}
 
 ### Normal-normal partial pooling
 
-\begin{theorem}
+\begin{theorem}\label{theorem-normal-normal-partial-pooling}
 Suppose
 \[
 Y_j\mid\theta_j\sim N(\theta_j,\sigma_j^2),
@@ -106,7 +108,7 @@ gives posterior precision
 
 Groups with noisy observations have larger \(B_j\) and shrink more toward \(\mu\). When \(\tau\to0\), complete pooling results; when \(\tau\to\infty\), the estimates approach no pooling.
 
-\begin{example}
+\begin{example}\label{example-normal-normal-partial-pooling}
 If \(\sigma_j=4\), \(\tau=2\), \(\mu=10\), and \(Y_j=20\), then
 \[
 B_j=\frac{16}{20}=0.8,\qquad
@@ -117,7 +119,7 @@ The extreme observation is heavily shrunk because its sampling variance is four 
 
 ### Exchangeability and de Finetti mixtures
 
-\begin{theorem}[Theorem (de Finetti for Bernoulli sequences).]
+\begin{theorem}[de Finetti for Bernoulli sequences]\label{theorem-de-finetti-for-bernoulli-sequences}
 An infinite Bernoulli sequence \((X_i)\) is exchangeable if and only if there is a probability measure \(\Pi\) on \([0,1]\) such that
 \[
 P(X_1=x_1,\ldots,X_n=x_n)
@@ -132,7 +134,7 @@ for every \(n\).
 The reverse direction follows because a mixture of iid laws is invariant under permutations. For the forward direction, exchangeability makes the empirical proportions \(S_n/n\) a reverse-martingale sequence relative to the tail of symmetric \(\sigma\)-fields, so they converge almost surely to a random \(P\). Conditional mixed moments of \(P\) reproduce all finite exchangeable probabilities, yielding conditional iid Bernoulli sampling given \(P\).
 \end{proof}
 
-\begin{remark}[Finite exchangeability.]
+\begin{remark}[Finite exchangeability]\label{remark-finite-exchangeability}
 A finitely exchangeable vector need not extend to an infinite exchangeable sequence and need not be an exact iid mixture. The hierarchical representation is therefore a substantive extendibility assumption, not merely a synonym for permutation symmetry in one finite dataset.
 \end{remark}
 
@@ -145,7 +147,7 @@ Y_j\mid\mu,\tau
 \]
 shows that \(\tau\) is learned from between-group dispersion after removing sampling variance. With very few groups, this separation is weak and the prior on \(\tau\) materially affects shrinkage.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-learning-the-population-distribution}
 If all \(\sigma_j=\sigma\) and \(\mu\) is known, the marginal log-likelihood for \(v=\tau^2\) is
 \[
 \ell(v)
@@ -173,7 +175,7 @@ Set this to zero and enforce \(v\ge0\).
 
 ### Centered and noncentered parameterizations
 
-\begin{definition}
+\begin{definition}\label{definition-centered-and-noncentered-parameterizations}
 The centered form samples
 \[
 \theta_j\sim N(\mu,\tau^2).
@@ -189,7 +191,7 @@ They define the same probability law but different posterior geometry. When grou
 
 ### Posterior prediction for a new group
 
-\begin{proposition}
+\begin{proposition}\label{proposition-posterior-prediction-for-a-new-group}
 A new latent effect has posterior predictive law
 \[
 p(\theta_{\mathrm{new}}\mid y)

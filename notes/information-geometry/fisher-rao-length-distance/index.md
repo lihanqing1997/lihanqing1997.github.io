@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 费雪-拉奥长度与距离"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/fisher-metric-local-distinguishability/"
 note_next_url: "/notes/information-geometry/reparametrization-invariance/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ The Fisher-Rao length is the Riemannian length induced by Fisher information. It
 
 A smooth curve of distributions has length obtained by integrating Fisher speed.
 
-\begin{definition}
+\begin{definition}\label{definition-length-of-statistical-curves}
 For a smooth curve \(t\mapsto\theta(t)\),
 \[
 L(\theta)=\int_0^1\sqrt{g_{ij}(\theta(t))\dot\theta^i(t)\dot\theta^j(t)}\,\mathrm{d}t.
@@ -23,7 +25,7 @@ L(\theta)=\int_0^1\sqrt{g_{ij}(\theta(t))\dot\theta^i(t)\dot\theta^j(t)}\,\mathr
 The Fisher-Rao distance is the infimum of this length over smooth curves joining two model points.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-length-of-statistical-curves}
 The length is invariant under smooth reparametrization of the statistical model.
 \end{proposition}
 
@@ -35,7 +37,7 @@ Under coordinate change, tangent components and the Fisher tensor transform by i
 
 For the full positive simplex, Fisher geometry becomes spherical geometry after taking square roots.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-square-root-embedding}
 On the probability simplex, the map \(p\mapsto 2\sqrt p\) embeds the simplex into the positive orthant of the sphere of radius \(2\), and the Fisher metric is the pullback of the Euclidean metric.
 \end{theorem}
 
@@ -47,7 +49,7 @@ For a tangent vector \(u\) with \(\sum_i u_i=0\), the differential is \(u_i/\sqr
 
 The spherical embedding gives an explicit Fisher-Rao distance.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-distance-on-the-simplex}
 For strictly positive probability vectors \(p,q\),
 \[
 d_{\mathrm{FR}}(p,q)=2\arccos\left(\sum_i\sqrt{p_iq_i}\right).
@@ -62,7 +64,7 @@ The Euclidean sphere of radius \(2\) has geodesic distance \(2\arccos(\langle x,
 
 Fisher-Rao distance is intrinsic but harder to compute than divergences.
 
-\begin{remark}
+\begin{remark}\label{remark-distance-versus-divergence}
 KL divergence is directed and not a metric; Fisher-Rao distance is symmetric and geodesic. Locally they agree to second order through the Fisher tensor, but globally they encode different geometry.
 \end{remark}
 
@@ -86,7 +88,7 @@ curves joining two laws in the model.
 
 ### The simplex as a spherical orthant
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-simplex-as-a-spherical-orthant}
 On the interior of the
 probability simplex
 \(\Delta_{m-1}^{\circ}\), the map
@@ -114,7 +116,7 @@ radius vectors.  Their normalized inner product is
 \(\sum_i\sqrt{p_iq_i}\), proving the formula.
 \end{proof}
 
-\begin{example}[Example (explicit geodesic).]
+\begin{example}[explicit geodesic]\label{example-explicit-geodesic}
 Put
 \(\alpha=\arccos\sum_i\sqrt{p_iq_i}\).  For \(0<\alpha<\pi\), the constant-speed
 Fisher geodesic is obtained by squaring the coordinates of

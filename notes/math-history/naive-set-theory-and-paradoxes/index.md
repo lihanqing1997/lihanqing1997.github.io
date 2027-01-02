@@ -90,7 +90,7 @@ an ordinal.
 The repairs did not all interpret the error identically. Russell's type
 theory prohibited an expression from applying to itself by stratifying
 logical levels. Zermelo's axioms permitted subsets to be separated only from
-an already existing set. Later von Neumann-Bernays-G?del theory distinguished
+an already existing set. Later von Neumann-Bernays-Gödel theory distinguished
 sets from proper classes, allowing talk about all sets without treating that
 totality as a member-bearing set.
 

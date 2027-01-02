@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "22. 近端梯度方法"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/proximal-maps-moreau-envelopes/"
 note_next_url: "/notes/optimization/splitting-methods-admm/"
+note_kind: chapter
+note_chapter: 22
 ---
 {% capture lesson %}
 
@@ -28,7 +30,7 @@ Q_L(z;x)
 \]
 Smoothness gives \(F(z)\le Q_L(z;x)\).
 
-\begin{definition}
+\begin{definition}\label{definition-the-proximal-quadratic-model}
 The proximal-gradient
 update is
 \[
@@ -40,7 +42,7 @@ The gradient mapping is
 \(G_L(x)=L(x-x^+)\).
 \end{definition}
 
-\begin{proposition}[Composite stationarity.]
+\begin{proposition}[Composite stationarity]\label{proposition-composite-stationarity}
 \(G_L(x)=0\) if and only if
 \(0\in\nabla f(x)+\partial g(x)\), equivalently \(x\) minimizes \(F\).
 \end{proposition}
@@ -57,7 +59,7 @@ rule makes \(x\) the unique minimizer of the strongly convex model, so
 
 ### Descent and the \(1/k\) rate
 
-\begin{lemma}[Composite three-point inequality.]
+\begin{lemma}[Composite three-point inequality]\label{lemma-composite-three-point-inequality}
 For every \(z\in\operatorname{dom}g\),
 \[
 F(x^+)-F(z)
@@ -76,7 +78,7 @@ Use \(F(x^+)\le Q_L(x^+;x)\), and use convexity of \(f\) to replace
 the remaining squared norms yields the result.
 \end{proof}
 
-\begin{theorem}[Proximal-gradient convergence.]
+\begin{theorem}[Proximal-gradient convergence]\label{theorem-proximal-gradient-convergence}
 If
 \(x^\star\) minimizes \(F\), then
 \[
@@ -98,7 +100,7 @@ recursion for distance and objective error.
 
 ### FISTA acceleration
 
-\begin{theorem}[Accelerated composite rate.]
+\begin{theorem}[Accelerated composite rate]\label{theorem-accelerated-composite-rate}
 Set
 \(x_0=y_0\), \(t_0=1\), and
 \[
@@ -128,7 +130,7 @@ Since \(t_k\ge(k+1)/2\), the displayed bound follows.
 
 ### Lasso as a proximal-gradient problem
 
-\begin{example}
+\begin{example}\label{example-lasso-as-a-proximal-gradient-problem}
 For
 \[
 F(\beta)=\frac1{2n}\|y-X\beta\|^2+\lambda\|\beta\|_1,

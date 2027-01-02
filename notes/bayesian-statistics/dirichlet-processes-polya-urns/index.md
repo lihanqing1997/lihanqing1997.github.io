@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "24. 狄利克雷过程与波利亚瓮"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/priors-on-probability-measures/"
 note_next_url: "/notes/bayesian-statistics/polya-trees-histograms-tail-free-priors/"
+note_kind: chapter
+note_chapter: 24
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ The Dirichlet process is the basic conjugate prior on probability measures. Its 
 
 A Dirichlet process is characterized by its masses on finite partitions.
 
-\begin{definition}
+\begin{definition}\label{definition-finite-dimensional-definition}
 A random probability measure \(P\) has distribution \(\operatorname{DP}(\alpha G_0)\) if for every finite measurable partition \(A_1,\ldots,A_k\),
 \[
 (P(A_1),\ldots,P(A_k))\sim\operatorname{Dirichlet}(\alpha G_0(A_1),\ldots,\alpha G_0(A_k)).
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-finite-dimensional-definition}
 \(\mathbb E P(A)=G_0(A)\) and \(\operatorname{Var}(P(A))=G_0(A)(1-G_0(A))/(\alpha+1)\).
 \end{proposition}
 
@@ -34,7 +36,7 @@ Use the mean and variance formulas for a beta random variable, since \(P(A)\sim\
 
 Observations update the base measure by adding point masses.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conjugacy}
 If \(P\sim\operatorname{DP}(\alpha G_0)\) and \(X_1,\ldots,X_n\mid P\stackrel{\mathrm{iid}}{\sim}P\), then
 \[
 P\mid X_{1:n}\sim\operatorname{DP}\left(\alpha G_0+\sum_{i=1}^n\delta_{X_i}\right).
@@ -49,7 +51,7 @@ For any finite partition, the likelihood contributes multinomial counts to the c
 
 The predictive law is a mixture of the base distribution and the empirical distribution.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-polya-urn-prediction}
 The posterior predictive distribution is
 \[
 X_{n+1}\mid X_{1:n}\sim
@@ -65,13 +67,13 @@ The predictive probability of \(A\) is \(\mathbb E\{P(A)\mid X_{1:n}\}\). Apply 
 
 Repeated values occur with positive probability because the predictive distribution puts mass on previous observations.
 
-\begin{remark}
+\begin{remark}\label{remark-clustering-interpretation}
 This clustering property is the basis of Chinese restaurant process representations and Dirichlet process mixture models.
 \end{remark}
 
 ### Finite-dimensional construction
 
-\begin{definition}
+\begin{definition}\label{definition-finite-dimensional-construction}
 A random probability measure
 \[
 P\sim\operatorname{DP}(\alpha G_0)
@@ -86,7 +88,7 @@ if, for every measurable partition
 Here \(G_0\) is the mean distribution and \(\alpha>0\) is the concentration parameter.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-finite-dimensional-construction}
 For measurable \(A,B\),
 \[
 E\{P(A)\}=G_0(A),
@@ -113,7 +115,7 @@ and apply the standard Dirichlet moment formulas. Add the appropriate cells.
 
 ### Conjugate posterior process
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conjugate-posterior-process}
 If
 \[
 P\sim\operatorname{DP}(\alpha G_0),
@@ -134,7 +136,7 @@ P\mid X_{1:n}
 For any finite partition, observed cell counts have a multinomial likelihood. Dirichlet-multinomial conjugacy adds each count to the corresponding Dirichlet parameter. Since this holds consistently for every partition, the posterior random measure is the stated Dirichlet process.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-conjugate-posterior-process}
 The posterior mean is
 \[
 E(P\mid X_{1:n})
@@ -146,7 +148,7 @@ Thus \(\alpha\) acts as a prior precision relative to the empirical measure.
 
 ### Blackwell-MacQueen prediction
 
-\begin{theorem}
+\begin{theorem}\label{theorem-blackwell-macqueen-prediction}
 Integrating out \(P\),
 \[
 X_{n+1}\mid X_{1:n}
@@ -176,7 +178,7 @@ Existing clusters attract proportionally to size, while a new cluster is drawn f
 
 ### Expected number of clusters
 
-\begin{proposition}
+\begin{proposition}\label{proposition-expected-number-of-clusters}
 If \(G_0\) is nonatomic and \(K_n\) is the number of distinct values among \(X_1,\ldots,X_n\), then
 \[
 E(K_n)
@@ -195,7 +197,7 @@ Since \(K_n=\sum_iI_i\), linearity gives the sum. Comparison with the harmonic s
 
 ### Stick-breaking representation
 
-\begin{theorem}[Theorem (Sethuraman).]
+\begin{theorem}[Sethuraman]\label{theorem-sethuraman}
 Let
 \[
 V_h\stackrel{\mathrm{iid}}{\sim}
@@ -226,7 +228,7 @@ the remaining stick
 
 ### Dirichlet process mixtures
 
-\begin{definition}
+\begin{definition}\label{definition-dirichlet-process-mixtures}
 A DP mixture is
 \[
 Y_i\mid\theta_i\sim K(\cdot\mid\theta_i),
@@ -241,7 +243,7 @@ f_P(y)=\sum_hw_hK(y\mid\theta_h).
 \]
 \end{definition}
 
-\begin{remark}[Clusters are not automatically components of truth.]
+\begin{remark}[Clusters are not automatically components of truth]\label{remark-clusters-are-not-automatically-components-of-truth}
 A DP mixture can estimate a smooth density consistently while the posterior number of occupied clusters fails to consistently estimate a finite true number of mixture components. Clustering is a prior-induced latent representation; interpreting each occupied cluster as a scientifically real subpopulation requires additional model and identifiability arguments.
 \end{remark}
 

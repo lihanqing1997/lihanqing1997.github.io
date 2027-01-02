@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 光滑函数类的熵"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/vc-classes/"
 note_next_url: "/notes/empirical-processes/chaining-and-gaussian-comparison/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ VC dimension measures combinatorial regularity. Smoothness, compactness, and sha
 
 ### Parametric Lipschitz families
 
-\begin{proposition}
+\begin{proposition}\label{proposition-parametric-lipschitz-families}
 Let \(\Theta\subset\mathbb R^q\) have diameter at most \(D\), and suppose
 \[
 |f_\theta(x)-f_\eta(x)|
@@ -46,7 +48,7 @@ This is qualitatively smaller than the polynomial entropy of an infinite-dimensi
 
 ### Hölder balls
 
-\begin{definition}
+\begin{definition}\label{definition-holder-balls}
 Write \(s=m+\alpha\), where \(m\in\mathbb N_0\) and \(0<\alpha\leq1\). The Hölder norm on \([0,1]^d\) is
 \[
 \|f\|_{C^s}
@@ -60,7 +62,7 @@ Write \(s=m+\alpha\), where \(m\in\mathbb N_0\) and \(0<\alpha\leq1\). The Höld
 Let \(C_M^s([0,1]^d)=\{f:\|f\|_{C^s}\leq M\}\).
 \end{definition}
 
-\begin{theorem}[Theorem (Kolmogorov–Tikhomirov entropy).]
+\begin{theorem}[Kolmogorov–Tikhomirov entropy]\label{theorem-kolmogorovtikhomirov-entropy}
 For fixed \(d,s,M\), constants \(0<c<C<\infty\) exist such that, for sufficiently small \(\varepsilon\),
 \[
 c\varepsilon^{-d/s}
@@ -76,7 +78,7 @@ Partition the cube into cells of side length
 \(h\asymp\varepsilon^{1/s}\). On each cell, Taylor's theorem approximates \(f\) by its degree-\(m\) jet at one grid point with error \(O(h^s)=O(\varepsilon)\). Quantize the finitely many derivative values in increments matched to their Taylor coefficients. Hölder compatibility means that, after fixing one cell, only a bounded number of quantized choices is possible across each neighboring face. The logarithm of the total number of compatible codes is therefore proportional to the number of cells, \(h^{-d}\asymp\varepsilon^{-d/s}\), rather than that number times \(\log(1/\varepsilon)\). For the lower bound, place disjoint \(s\)-smooth bumps of height \(\varepsilon\) on a grid of spacing \(h\), and use binary choices of their signs. The resulting \(2^{c h^{-d}}\) functions remain pairwise separated in sup norm. \(\square\)
 \end{proof}
 
-\begin{corollary}[Corollary (Donsker threshold).]
+\begin{corollary}[Donsker threshold]\label{corollary-donsker-threshold}
 Since \(L_2(P)\)-distance is bounded by sup-norm distance,
 \[
 \int_0^1
@@ -92,7 +94,7 @@ The threshold is not merely decorative. Below it, the class contains too many sm
 
 ### Sobolev balls and compact embeddings
 
-\begin{theorem}
+\begin{theorem}\label{theorem-sobolev-balls-and-compact-embeddings}
 On a bounded regular domain \(\Omega\subset\mathbb R^d\), the unit ball of \(W^{s,2}(\Omega)\) satisfies
 \[
 \log N(\varepsilon,B_{W^{s,2}},L_2(\Omega))
@@ -105,7 +107,7 @@ One way to see the rate is spectral. Expanding in eigenfunctions of an elliptic 
 
 ### Shape-constrained classes
 
-\begin{theorem}[Theorem (monotone functions).]
+\begin{theorem}[monotone functions]\label{theorem-monotone-functions}
 For the class \(\mathcal M\) of nondecreasing functions \([0,1]\to[0,1]\),
 \[
 \log N_{[]}(\varepsilon,\mathcal M,L_2(P))
@@ -122,7 +124,7 @@ with boundary behavior requiring care when no Lipschitz bound is imposed.
 
 ### Sequence ellipsoids
 
-\begin{example}
+\begin{example}\label{example-sequence-ellipsoids}
 In \(\ell^2\), let
 \[
 \mathcal E(a)=

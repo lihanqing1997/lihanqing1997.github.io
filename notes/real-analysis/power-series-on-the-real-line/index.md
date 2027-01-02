@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "22. 实直线上的幂级数"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/fundamental-theorem-of-calculus-and-change-of-variables/"
 note_next_url: "/notes/real-analysis/multivariable-differentiation/"
+note_kind: chapter
+note_chapter: 22
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Power series are functions defined by infinite algebraic data. Inside their radi
 
 The convergence set of a power series is controlled by one number.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-radius-of-convergence}
 For \(\sum_{n=0}^\infty a_n(x-c)^n\), there is \(R\in[0,\infty]\) such that the series converges absolutely for \(|x-c|\lt R\) and diverges for \(|x-c|>R\). Moreover \(1/R=\limsup |a_n|^{1/n}\).
 \end{theorem}
 
@@ -23,7 +25,7 @@ For \(\sum_{n=0}^\infty a_n(x-c)^n\), there is \(R\in[0,\infty]\) such that the 
 Apply the root test to terms \(a_n(x-c)^n\). The limsup of the \(n\)-th roots is \(|x-c|\limsup |a_n|^{1/n}\). It is below \(1\) inside the radius and above \(1\) outside.
 \end{proof}
 
-\begin{remark}[Remark (the boundary is separate data).]
+\begin{remark}[the boundary is separate data]\label{remark-the-boundary-is-separate-data}
 The radius theorem says nothing at \(|x-c|=R\). For \(c=0\) and \(R=1\), the series \(\sum x^n\) diverges at both endpoints, \(\sum x^n/n\) converges at \(-1\) but diverges at \(1\), and \(\sum x^n/n^2\) converges at both. Endpoint behavior must therefore be checked directly.
 \end{remark}
 
@@ -31,7 +33,7 @@ The radius theorem says nothing at \(|x-c|=R\). For \(c=0\) and \(R=1\), the ser
 
 Inside the radius, convergence is locally uniform.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-uniform-convergence-on-compact-subintervals}
 If \(0\lt r\lt R\), then \(\sum a_n(x-c)^n\) converges uniformly and absolutely on \(|x-c|\le r\).
 \end{proposition}
 
@@ -48,7 +50,7 @@ The geometric majorant is summable, so the Weierstrass test gives uniform absolu
 
 The derivative series has the same radius of convergence.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-termwise-differentiation}
 Inside \(|x-c|\lt R\), the sum \(f(x)=\sum a_n(x-c)^n\) is differentiable and
 \[
 f'(x)=\sum_{n=1}^\infty n a_n(x-c)^{n-1}.
@@ -72,7 +74,7 @@ f^{(k)}(x)=\sum_{n=k}^{\infty}\frac{n!}{(n-k)!}a_n(x-c)^{n-k}.
 
 Power series can be integrated coefficient by coefficient.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-termwise-integration}
 For \(|x-c|\lt R\),
 \[
 \int_c^x\sum_{n=0}^\infty a_n(t-c)^n\,\mathrm{d}t
@@ -88,7 +90,7 @@ On the interval between \(c\) and \(x\), choose a compact subinterval strictly i
 
 Coefficients are uniquely determined by the local function.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-taylor-coefficients-and-the-identity-principle}
 If \(f(x)=\sum_{n=0}^{\infty}a_n(x-c)^n\) on \(|x-c|<R\), then
 \[
 a_n=\frac{f^{(n)}(c)}{n!}.
@@ -96,7 +98,7 @@ a_n=\frac{f^{(n)}(c)}{n!}.
 Consequently, two power series with the same sum on a neighborhood of their common center have identical coefficients.
 \end{corollary}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-taylor-coefficients-and-the-identity-principle}
 If a power series centered at \(c\) vanishes on a nonempty open interval inside its radius, then every coefficient is zero.
 \end{theorem}
 
@@ -113,7 +115,7 @@ f(x+h)
 Thus \(f\) vanishes near \(x\), so \(x\in Z\). The interval \(I\) is connected; therefore \(Z=I\). In particular all \(f^{(n)}(c)\) vanish, and \(a_n=f^{(n)}(c)/n!=0\).
 \end{proof}
 
-\begin{example}[Example (smooth need not mean analytic).]
+\begin{example}[smooth need not mean analytic]\label{example-smooth-need-not-mean-analytic}
 Define
 \[
 g(x)=

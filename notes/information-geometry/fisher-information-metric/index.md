@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 费雪信息度量"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/tangent-spaces-score-representation/"
 note_next_url: "/notes/information-geometry/fisher-metric-local-distinguishability/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ The Fisher information metric is the intrinsic Riemannian metric of a regular st
 
 The Fisher metric is the \(L^2(P_\theta)\) inner product of tangent scores.
 
-\begin{definition}
+\begin{definition}\label{definition-metric-tensor}
 The Fisher information metric is
 \[
 g_{ij}(\theta)=\mathbb E_\theta[s_i s_j]
@@ -24,7 +26,7 @@ g_{ij}(\theta)=\mathbb E_\theta[s_i s_j]
 For tangent vectors \(u,v\), \(g_\theta(u,v)=\mathbb E_\theta[(u^is_i)(v^js_j)]\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-metric-tensor}
 The metric is symmetric and positive semidefinite. It is positive definite iff no nonzero tangent direction has zero score in \(L^2(P_\theta)\).
 \end{proposition}
 
@@ -40,7 +42,7 @@ It is zero exactly when \(u^is_i=0\) almost surely.
 
 Under regularity, information is both score variance and expected log-likelihood curvature.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-expected-hessian-identity}
 If differentiation under the integral is valid, then
 \[
 g_{ij}(\theta)=-\mathbb E_\theta[\partial_i\partial_j\ell_\theta].
@@ -59,7 +61,7 @@ Since \(\partial_js_i=\partial_j\partial_i\ell_\theta\), rearranging gives the f
 
 The Fisher matrix changes by the usual pullback rule, so the metric is coordinate-free.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-tensor-transformation-law}
 Under a reparametrization \(\theta=\theta(\phi)\),
 \[
 g^{(\phi)}_{ab}
@@ -76,7 +78,7 @@ The score transformation is \(s_a=(\partial\theta^i/\partial\phi^a)s_i\). Taking
 
 Degenerate Fisher information signals directions invisible to first order.
 
-\begin{remark}
+\begin{remark}\label{remark-information-and-local-identifiability}
 A singular Fisher metric may arise from overparametrization, mixture singularities, boundary points, or nonregular models. Classical information geometry usually starts away from these singularities.
 \end{remark}
 
@@ -84,7 +86,7 @@ A singular Fisher metric may arise from overparametrization, mixture singulariti
 
 ### Intrinsic definition and regularity
 
-\begin{definition}
+\begin{definition}\label{definition-intrinsic-definition-and-regularity}
 For tangent vectors
 \(u,v\in T_\theta\mathcal M\), represented by scores
 \(\ell_u,\ell_v\in L_2^0(P_\theta)\), the Fisher metric is
@@ -104,7 +106,7 @@ This is a Riemannian metric only when the score map is injective.  If
 \(g_\theta(u,u)=0\) for nonzero \(u\), the parametrization is locally
 unidentifiable and \(g\) is merely positive semidefinite.
 
-\begin{proposition}[Proposition (expected Hessian identity).]
+\begin{proposition}[expected Hessian identity]\label{proposition-expected-hessian-identity-2}
 If differentiation may pass twice under the integral and the support does not
 depend on \(\theta\), then
 \[
@@ -131,7 +133,7 @@ with the score:
 
 ### Pullbacks, products, and information loss
 
-\begin{proposition}
+\begin{proposition}\label{proposition-pullbacks-products-and-information-loss}
 Fisher information has the
 following structural properties.
 

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 稳定性与泛化"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/model-selection-and-aggregation/"
 note_next_url: "/notes/statistical-learning/boosting/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ Stability theory studies how much an algorithm changes when one training point i
 
 Uniform stability is an algorithmic condition, not a property of the function class alone.
 
-\begin{definition}
+\begin{definition}\label{definition-uniform-stability}
 An algorithm \(A\) has uniform stability \(\beta_n\) with respect to loss \(\ell\) if for any two samples \(S,S'\) differing in one observation,
 \[
 \sup_z |\ell(A(S),z)-\ell(A(S'),z)|\le\beta_n.
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-uniform-stability}
 This definition is deliberately worst-case. Weaker notions such as hypothesis stability or on-average stability can give sharper but more delicate results.
 \end{remark}
 
@@ -30,7 +32,7 @@ This definition is deliberately worst-case. Weaker notions such as hypothesis st
 
 Uniform stability directly controls the expected difference between population and empirical risk.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-expected-generalization-gap}
 If \(A\) has uniform stability \(\beta_n\), then
 \[
 \left|\mathbb E\{R(A(S))-R_n(A(S))\}\right|\le\beta_n.
@@ -49,7 +51,7 @@ Compare this with \(n^{-1}\sum_i\mathbb E\,\ell(A(S),Z_i)\). Each term differs b
 
 Stability also gives concentration when the loss is bounded.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-high-probability-stability}
 If \(0\le\ell\le M\) and \(A\) has stability \(\beta_n\), then the generalization gap concentrates at a scale controlled by \(\beta_n\) and \(M/\sqrt n\).
 \end{proposition}
 
@@ -61,7 +63,7 @@ Changing one data point changes the generalization gap by at most a constant mul
 
 Strong convexity is a common route from optimization geometry to stability.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-regularized-erm}
 For \(L\)-Lipschitz losses and \(\lambda\)-strongly convex regularization, regularized ERM has stability of order \(L^2/(\lambda n)\).
 \end{theorem}
 
@@ -75,7 +77,7 @@ Two conventions coexist. Replace-one stability compares samples of equal size th
 
 ### A high-probability bound with explicit constants
 
-\begin{theorem}
+\begin{theorem}\label{theorem-a-high-probability-bound-with-explicit-constants}
 Suppose
 \(0\le\ell\le M\) and \(A\) has replace-one uniform stability \(\beta\). Then, with probability at least \(1-\delta\),
 \[
@@ -104,7 +106,7 @@ This classical bound is informative when \(\beta=O(1/n)\), but its
 
 ### Average stability and excess risk
 
-\begin{definition}
+\begin{definition}\label{definition-average-stability-and-excess-risk}
 The expected leave-one-out stability is
 \[
 \operatorname{stab}(A)=
@@ -114,7 +116,7 @@ The expected leave-one-out stability is
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-average-stability-and-excess-risk}
 For ERM under a convex smooth loss, expected average stability often equals the expected optimism
 \[
 \mathbb E\{R(A(S))-R_n(A(S))\}
@@ -128,7 +130,7 @@ Replace a fresh test point in the population risk by a uniformly selected traini
 
 ### Stability of stochastic gradient methods
 
-\begin{theorem}
+\begin{theorem}\label{theorem-stability-of-stochastic-gradient-methods}
 Suppose each
 \(\ell(\cdot,z)\) is convex, \(L\)-Lipschitz, and \(\gamma\)-smooth. Couple two runs of stochastic gradient descent on neighboring datasets with the same sampled indices:
 \[
@@ -154,7 +156,7 @@ The bound grows with training time. Early stopping is therefore simultaneously a
 
 ### Strong convexity removes time dependence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-strong-convexity-removes-time-dependence}
 If the population of per-example objectives is additionally \(\mu\)-strongly convex, contractive recursions yield SGD stability of order
 \[
 \frac{L^2}{\mu n}
@@ -169,14 +171,14 @@ Strong convexity turns the nonexpansive factor into \(1-\mu\eta_t\). The neighbo
 
 ### Stability does not imply good approximation
 
-\begin{example}[Counterexample.]
+\begin{example}[Counterexample]\label{example-counterexample}
 The algorithm that always returns the zero predictor has stability \(0\), yet it may have arbitrarily poor risk. Stability controls the generalization gap
 \(R(\widehat f)-R_n(\widehat f)\); it does not control empirical optimization error or approximation error. A complete excess-risk result must combine all three.
 \end{example}
 
 ### Differential privacy as randomized stability
 
-\begin{proposition}
+\begin{proposition}\label{proposition-differential-privacy-as-randomized-stability}
 An
 \(\varepsilon\)-differentially private algorithm satisfies, for neighboring samples \(S,S'\),
 \[

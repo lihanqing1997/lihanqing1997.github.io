@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 统计流形与三阶张量"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/dual-connections/"
 note_next_url: "/notes/information-geometry/alpha-connections/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ A statistical manifold is not only Riemannian. It carries a cubic tensor that me
 
 The cubic tensor is the third-order score moment in a parametric model.
 
-\begin{definition}
+\begin{definition}\label{definition-amari-chentsov-tensor}
 The Amari-Chentsov tensor is
 \[
 C_{ijk}(\theta)=\mathbb E_\theta[s_is_js_k].
@@ -23,7 +25,7 @@ C_{ijk}(\theta)=\mathbb E_\theta[s_is_js_k].
 It is symmetric in all indices under regularity conditions.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-amari-chentsov-tensor}
 Under reparametrization, \(C_{ijk}\) transforms as a covariant 3-tensor.
 \end{proposition}
 
@@ -35,7 +37,7 @@ Each score component transforms by the chain rule with one Jacobian factor. Mult
 
 The cubic tensor records how far the exponential and mixture connections are from Levi-Civita.
 
-\begin{definition}
+\begin{definition}\label{definition-difference-of-dual-connections}
 For a statistical manifold, the \(\alpha\)-connections satisfy
 \[
 \Gamma^{(\alpha)}_{ijk}
@@ -44,7 +46,7 @@ For a statistical manifold, the \(\alpha\)-connections satisfy
 where \(\Gamma_{ijk}=g_{k\ell}\Gamma^\ell_{ij}\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-difference-of-dual-connections}
 Here \(\alpha=0\) is Levi-Civita, \(\alpha=1\) is the exponential connection, and \(\alpha=-1\) is the mixture connection, up to convention.
 \end{remark}
 
@@ -52,7 +54,7 @@ Here \(\alpha=0\) is Levi-Civita, \(\alpha=1\) is the exponential connection, an
 
 Because the cubic tensor is symmetric, the \(\alpha\)-connections remain torsion-free.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-symmetry-and-torsion}
 If \(\nabla^{(0)}\) is torsion-free and \(C_{ijk}\) is symmetric in \(i,j\), then every \(\nabla^{(\alpha)}\) is torsion-free.
 \end{proposition}
 
@@ -64,7 +66,7 @@ Torsion in coordinates is the antisymmetric part of \(\Gamma^k_{ij}\) in \(i,j\)
 
 The cubic tensor captures third-order asymmetry of the model around a distribution.
 
-\begin{remark}
+\begin{remark}\label{remark-skewness-of-the-model}
 For normal location families the cubic tensor vanishes in the location direction; for exponential families it encodes third cumulants of sufficient statistics.
 \end{remark}
 
@@ -72,7 +74,7 @@ For normal location families the cubic tensor vanishes in the location direction
 
 ### The Amari--Chentsov tensor
 
-\begin{definition}
+\begin{definition}\label{definition-the-amari-chentsov-tensor}
 For tangent vectors
 \(u,v,w\) with score representatives \(\ell_u,\ell_v,\ell_w\), define
 \[
@@ -112,7 +114,7 @@ odd-order part. Thus \(C\) is not itself a scalar skewness coefficient, but it
 is the intrinsic tensor governing the difference between dual third-order
 geometries.
 
-\begin{example}[Example (Bernoulli).]
+\begin{example}[Bernoulli]\label{example-bernoulli}
 With parameter
 \(p\), the score is \((X-p)/\{p(1-p)\}\), so
 \[
@@ -123,7 +125,7 @@ It vanishes at \(p=1/2\), where the binary model is locally symmetric, and
 changes sign across that point.
 \end{example}
 
-\begin{example}[Example (normal location).]
+\begin{example}[normal location]\label{example-normal-location}
 In the
 fixed-variance normal location family, the score is centered Gaussian and all
 third moments vanish. Hence \(C=0\), the exponential and mixture connections

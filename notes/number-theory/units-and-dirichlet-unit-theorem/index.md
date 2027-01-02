@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 单位与狄利克雷单位定理"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/class-group-and-failure-of-unique-factorization/"
 note_next_url: "/notes/number-theory/valuations-and-p-adic-numbers/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ rank is determined solely by the real and complex embeddings.
 
 ### Norm criterion
 
-\begin{proposition}
+\begin{proposition}\label{proposition-norm-criterion}
 For
 \(u\in\mathcal O_K\),
 \[
@@ -54,7 +56,7 @@ Thus units map into the hyperplane
 H=\{x:\sum_ix_i=0\}.
 \]
 
-\begin{theorem}[Theorem (Dirichlet unit theorem).]
+\begin{theorem}[Dirichlet unit theorem]\label{theorem-dirichlet-unit-theorem}
 \[
 \mathcal O_K^\times\cong
 \mu(K)\times\mathbb Z^{r_1+r_2-1},
@@ -76,7 +78,7 @@ full-rank subgroup is a lattice, yielding the decomposition.
 
 ### Real quadratic fields and Pell equations
 
-\begin{example}
+\begin{example}\label{example-real-quadratic-fields-and-pell-equations}
 In
 \(\mathbb Q(\sqrt d)\), \(d>0\) squarefree, the unit rank is one. A
 fundamental unit \(\varepsilon>1\) generates all units up to sign:

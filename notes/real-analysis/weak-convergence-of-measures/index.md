@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "48. 测度的弱收敛"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/fourier-transform-on-euclidean-space/"
 note_next_url: "/notes/real-analysis/tightness-and-prokhorov-theorem/"
+note_kind: chapter
+note_chapter: 48
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Weak convergence of measures is convergence seen through bounded continuous test
 
 Weak convergence tests measures by continuous observables.
 
-\begin{definition}
+\begin{definition}\label{definition-bounded-continuous-test-functions}
 Probability measures \(\mu_n\) on a metric space \(S\) converge weakly to \(\mu\), written \(\mu_n\Rightarrow\mu\), if \(\int f\,\mathrm{d}\mu_n\to\int f\,\mathrm{d}\mu\) for every bounded continuous \(f:S\to\mathbb R\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-bounded-continuous-test-functions}
 Bounded continuous functions determine probability measures on metric spaces. Indeed, regularity approximates closed-set indicators from above by
 \[
 f_k(x)=\max\{1-kd(x,F),0\},
@@ -31,7 +33,7 @@ so equality of all bounded-continuous integrals forces equality on closed sets a
 
 Weak convergence has many equivalent formulations.
 
-\begin{theorem}[Theorem (portmanteau).]
+\begin{theorem}[portmanteau]\label{theorem-portmanteau}
 For probability measures on a metric space, the following are equivalent:
 \[
 \begin{array}{ll}
@@ -72,7 +74,7 @@ To derive (v) from (iii), first take \(0\le f\le M\) lower semicontinuous. Its s
 Shift a bounded \(f\) by a constant. Finally, (v) applied to both \(f\) and \(-f\) for bounded continuous \(f\) gives (i).
 \end{proof}
 
-\begin{theorem}[Theorem (bounded-Lipschitz determination).]
+\begin{theorem}[bounded-Lipschitz determination]\label{theorem-bounded-lipschitz-determination}
 On a separable metric space,
 \[
 \mu_n\Rightarrow\mu
@@ -90,7 +92,7 @@ One direction is immediate because bounded Lipschitz functions are bounded conti
 
 Weak convergence is preserved by continuous transformations.
 
-\begin{theorem}[Theorem (continuous mapping).]
+\begin{theorem}[continuous mapping]\label{theorem-continuous-mapping}
 If \(\mu_n\Rightarrow\mu\) on \(S\) and \(T:S\to E\) is measurable with discontinuity set \(D_T\) satisfying \(\mu(D_T)=0\), then
 \[
 \mu_n\circ T^{-1}\Rightarrow\mu\circ T^{-1}.
@@ -117,7 +119,7 @@ because \(\mu(D_T)=0\). Another application of portmanteau proves weak convergen
 
 Distribution functions provide a one-dimensional criterion.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-convergence-on-the-real-line}
 Probability measures \(\mu_n\) on \(\mathbb R\) converge weakly to \(\mu\) if and only if \(F_n(x)\to F(x)\) at every continuity point of \(F\).
 \end{theorem}
 
@@ -127,7 +129,7 @@ The forward direction follows from portmanteau applied to \((-\infty,x]\) and \(
 
 ### Weak convergence does not control unbounded moments
 
-\begin{example}
+\begin{example}\label{example-weak-convergence-does-not-control-unbounded-moments}
 Let
 \[
 \mu_n=\left(1-\frac1n\right)\delta_0+\frac1n\delta_n.
@@ -144,7 +146,7 @@ so \(\mu_n\Rightarrow\delta_0\). Nevertheless,
 for every \(n\), while the limiting mean is \(0\); second moments even diverge. Convergence of moments requires uniform integrability of the corresponding powers.
 \end{example}
 
-\begin{remark}
+\begin{remark}\label{remark-weak-convergence-does-not-control-unbounded-moments}
 Central limit theorems, bootstrap consistency, empirical-process convergence, and posterior weak convergence all use this topology or its function-space analogues. The recurring proof pattern is tightness plus identification of every subsequential limit.
 \end{remark}
 

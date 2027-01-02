@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 示性类"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/principal-bundles-and-connections/"
 note_next_url: "/notes/differential-geometry/symplectic-manifolds/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -25,7 +27,7 @@ pulling back universal cohomology classes.
 
 ### Chern-Weil construction
 
-\begin{theorem}[Theorem (Chern-Weil).]
+\begin{theorem}[Chern-Weil]\label{theorem-chern-weil}
 Let \(P\to M\)
 be a principal \(G\)-bundle, \(\Omega\) the curvature of a connection, and
 \(P_k:\mathfrak g^k\to\mathbb R\) an \(\operatorname{Ad}\)-invariant
@@ -72,7 +74,7 @@ class:
 e(E)=\operatorname{Pf}\!\left(\frac{F}{2\pi}\right).
 \]
 
-\begin{example}[Example (line bundles).]
+\begin{example}[line bundles]\label{example-line-bundles}
 A complex line
 bundle has only \(c_1\). It is topologically trivial only if its first Chern
 class vanishes under suitable hypotheses. For the Hopf bundle over \(S^2\),
@@ -84,7 +86,7 @@ so no global nowhere-zero section can exist.
 
 ### Euler class and zeros of vector fields
 
-\begin{theorem}[Theorem (Poincar?-Hopf).]
+\begin{theorem}[Poincaré-Hopf]\label{theorem-poincare-hopf}
 If \(M\) is
 a compact oriented manifold and \(X\) has isolated zeros, then
 \[
@@ -101,7 +103,7 @@ nowhere-zero field.
 
 ### Gauss-Bonnet
 
-\begin{theorem}[Theorem (Gauss-Bonnet for surfaces).]
+\begin{theorem}[Gauss-Bonnet for surfaces]\label{theorem-gauss-bonnet-for-surfaces}
 For a compact oriented Riemannian surface,
 \[
 \frac1{2\pi}\int_MK\,\mathrm{d}A=\chi(M).

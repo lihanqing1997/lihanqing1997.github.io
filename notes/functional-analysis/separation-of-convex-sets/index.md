@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 凸集分离"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/hahn-banach-theorem/"
 note_next_url: "/notes/functional-analysis/dual-spaces-and-annihilators/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Separation theorems translate convex geometry into linear inequalities. They exp
 
 Minkowski functionals turn convex neighborhoods into sublinear functions. This converts geometric separation into Hahn-Banach domination.
 
-\begin{definition}
+\begin{definition}\label{definition-minkowski-functionals}
 Let \(C\) be a convex absorbing subset of a real vector space \(X\) with \(0\in C\). Its Minkowski functional is \(p_C(x)=\inf\{t>0:x\in tC\}\).
 \end{definition}
 
-\begin{lemma}
+\begin{lemma}\label{lemma-minkowski-functionals}
 If \(C\) is convex and absorbing, then \(p_C\) is sublinear. If \(C\) is open in a normed space and \(0\in C\), then \(C=\{x:p_C(x)<1\}\).
 \end{lemma}
 
@@ -33,7 +35,7 @@ If \(p_C(x)<1\), then \(x\in tC\) for some \(t<1\), and since \(0\in C\), convex
 
 Separating a point from an open convex set is the basic hyperplane theorem. It says that convex nonmembership can be certified by one continuous linear functional.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-separation-of-a-point-from-an-open-convex}
 Let \(C\) be a nonempty open convex subset of a real normed space \(X\), and let \(x_0\notin C\). Then there exist \(f\in X^*\setminus\{0\}\) and \(\alpha\in\mathbb R\) such that \(f(x)<\alpha\le f(x_0)\) for every \(x\in C\).
 \end{theorem}
 
@@ -47,7 +49,7 @@ Hahn-Banach gives \(f\le p\) on \(X\) and \(f(x_0)=1\). If \(x\in C\), then \(p(
 
 Closed convex sets are determined by their continuous linear inequalities. This is why weak and norm closures agree for convex sets.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-closed-convex-sets-are-weakly-closed}
 If \(C\subset X\) is convex and norm closed, then \(C\) is weakly closed.
 \end{corollary}
 
@@ -59,7 +61,7 @@ Let \(x_0\notin C\). Since \(C\) is closed, there is an open convex neighborhood
 
 A supporting functional touches a convex set at a boundary point without cutting through it. This is the analytic form of a tangent hyperplane.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-supporting-functionals}
 Let \(C\subset X\) be open, convex, and nonempty. If \(x_0\in\partial C\), then there exists \(f\in X^*\setminus\{0\}\) such that \(f(x)\le f(x_0)\) for all \(x\in C\).
 \end{proposition}
 
@@ -71,7 +73,7 @@ Since \(C\) is open and \(x_0\in\partial C\), one has \(x_0\notin C\). Apply the
 
 Positive distance allows strict separation because the separating functional can be normalized with a margin.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-strict-separation-with-positive-distance}
 If \(C\subset X\) is closed convex and \(\operatorname{dist}(x_0,C)>0\), then there are \(f\in X^*\), \(\|f\|=1\), and \(\alpha\in\mathbb R\) such that \(f(c)\le\alpha< f(x_0)\) for all \(c\in C\).
 \end{proposition}
 
@@ -83,7 +85,7 @@ Let \(r=\operatorname{dist}(x_0,C)\) and set \(U=C+B(0,r/2)\). Then \(U\) is ope
 
 Dual certificates are separation theorems written in optimization language. They prove impossibility or optimality by exhibiting a functional inequality.
 
-\begin{example}
+\begin{example}\label{example-convex-dual-certificates}
 In optimization, separation says that infeasibility of \(x_0\in C\) can be certified by a continuous linear functional. This is the geometric origin of Lagrange multipliers, Fenchel duality, supporting hyperplanes, and many minimax theorems.
 \end{example}
 

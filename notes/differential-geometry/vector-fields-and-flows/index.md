@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 向量场与流"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/tangent-spaces-and-differentials/"
 note_next_url: "/notes/differential-geometry/tensor-fields/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ equations into geometric transformations of the manifold.
 
 ### Vector fields and derivations
 
-\begin{definition}
+\begin{definition}\label{definition-vector-fields-and-derivations}
 A smooth vector field is
 a smooth section \(X:M\to TM\), \(\pi\circ X=\operatorname{id}_M\). It acts
 on functions by
@@ -25,7 +27,7 @@ Xf(p)=X_p(f).
 In coordinates, \(X=\sum_iX^i\partial_i\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-vector-fields-and-derivations}
 Every derivation
 \(D:C^\infty(M)\to C^\infty(M)\) is induced by a unique smooth vector field.
 \end{theorem}
@@ -42,7 +44,7 @@ pointwise.
 
 ### Integral curves and maximal flows
 
-\begin{definition}
+\begin{definition}\label{definition-integral-curves-and-maximal-flows}
 An integral curve of
 \(X\) through \(p\) is a curve \(\gamma\) satisfying
 \[
@@ -52,7 +54,7 @@ The maximal flow is the map \(\Phi:\mathcal D\subset\mathbb R\times M\to M\)
 with \(\Phi_t(p)=\gamma_p(t)\).
 \end{definition}
 
-\begin{theorem}[Theorem (flow theorem).]
+\begin{theorem}[flow theorem]\label{theorem-flow-theorem}
 Every smooth
 vector field has a unique maximal flow. Its domain is open,
 \(\Phi_0=\operatorname{id}\), and whenever both sides are defined,
@@ -76,7 +78,7 @@ escape all compact subsets in finite time.
 
 ### Lie brackets
 
-\begin{definition}
+\begin{definition}\label{definition-lie-brackets}
 The Lie bracket is the
 vector field
 \[
@@ -88,7 +90,7 @@ In coordinates,
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-lie-brackets}
 The local flows of
 \(X\) and \(Y\) commute if and only if \([X,Y]=0\).
 \end{proposition}
@@ -98,7 +100,7 @@ Infinitesimally, the commutator loop
 \(t^2[X,Y]+o(t^2)\). Thus the bracket measures the failure of the two
 directions to integrate independently.
 
-\begin{example}
+\begin{example}\label{example-lie-brackets}
 On \(\mathbb R^2\), let
 \(X=\partial_x\) and \(Y=x\partial_y\). Then
 \([X,Y]=\partial_y\). Moving in \(x\), then in the \(x\)-dependent

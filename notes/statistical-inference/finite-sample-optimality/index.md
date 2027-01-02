@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 有限样本最优性"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/confidence-sets-pivots/"
 note_next_url: "/notes/statistical-inference/linear-and-generalized-linear-models/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Finite-sample optimality compares procedures without taking \(n\to\infty\). Stro
 
 ### Minimum-variance unbiased estimation
 
-\begin{definition}
+\begin{definition}\label{definition-minimum-variance-unbiased-estimation}
 An estimator \(U\) is unbiased for \(g(\theta)\) if \(\mathbb E_\theta U=g(\theta)\) for every \(\theta\). It is uniformly minimum-variance unbiased if, for every unbiased \(V\) with finite variance,
 \[
 \operatorname{Var}_\theta(U)
@@ -22,7 +24,7 @@ An estimator \(U\) is unbiased for \(g(\theta)\) if \(\mathbb E_\theta U=g(\thet
 \]
 \end{definition}
 
-\begin{theorem}[Lehmann-Scheffe theorem.]
+\begin{theorem}[Lehmann-Scheffe theorem]\label{theorem-lehmann-scheffe-theorem}
 If \(T\) is complete and sufficient and \(U\) is unbiased, then
 \[
 U^\star=\mathbb E(U\mid T)
@@ -39,7 +41,7 @@ Sufficiency makes \(U^\star\) a parameter-free function of \(T\), and iterated e
 Apply the same conditioning to every competing unbiased estimator. If \(V_1(T)\) and \(V_2(T)\) are both unbiased for the same target, then \(\mathbb E_\theta(V_1-V_2)=0\) for all \(\theta\); completeness forces equality almost surely. Thus every Rao-Blackwellized competitor equals \(U^\star\).
 \end{proof}
 
-\begin{example}[Example (Poisson functional).]
+\begin{example}[Poisson functional]\label{example-poisson-functional}
 If \(X_1,\ldots,X_n\) are i.i.d. \(\operatorname{Poisson}(\lambda)\), then \(T=\sum_iX_i\sim\operatorname{Poisson}(n\lambda)\) is complete sufficient. Since
 \[
 \mathbb E\{T(T-1)\}=n^2\lambda^2,
@@ -49,7 +51,7 @@ the estimator \(T(T-1)/n^2\) is the unique UMVU estimator of \(\lambda^2\).
 
 ### Cramer-Rao inequality and equality
 
-\begin{theorem}[Multivariate information inequality.]
+\begin{theorem}[Multivariate information inequality]\label{theorem-multivariate-information-inequality}
 Let \(U\in\mathbb R^k\) be unbiased for \(g(\theta)\), and suppose the regular score \(s_\theta\in\mathbb R^d\) has nonsingular information \(I(\theta)\). Then
 \[
 \operatorname{Cov}_\theta(U)
@@ -73,7 +75,7 @@ Expanding the positive semidefinite matrix \(\mathbb E(RR^\top)\) and using \(\m
 \]
 \end{proof}
 
-\begin{corollary}[Equality condition.]
+\begin{corollary}[Equality condition]\label{corollary-equality-condition}
 Equality holds exactly when
 \[
 U-g(\theta)=Dg(\theta)I(\theta)^{-1}s_\theta(X)
@@ -84,7 +86,7 @@ Thus exact attainment requires the estimation error to be a linear function of t
 
 ### Monotone likelihood ratios
 
-\begin{definition}
+\begin{definition}\label{definition-monotone-likelihood-ratios}
 A family \(\{P_\theta:\theta\in\mathbb R\}\) has monotone likelihood ratio in \(T\) if, whenever \(\theta_1>\theta_0\),
 \[
 \frac{p_{\theta_1}(x)}{p_{\theta_0}(x)}
@@ -92,7 +94,7 @@ A family \(\{P_\theta:\theta\in\mathbb R\}\) has monotone likelihood ratio in \(
 is a nondecreasing function of \(T(x)\).
 \end{definition}
 
-\begin{theorem}[Karlin-Rubin theorem.]
+\begin{theorem}[Karlin-Rubin theorem]\label{theorem-karlin-rubin-theorem}
 In a monotone-likelihood-ratio family, a test
 \[
 \phi^\star=1_{\{T>c\}}+\gamma1_{\{T=c\}},
@@ -115,7 +117,7 @@ For every fixed \(\theta_1>\theta_0\), monotone likelihood ratio makes the Neyma
 Hence the test is level \(\alpha\) for the composite null and simultaneously most powerful at every alternative.
 \end{proof}
 
-\begin{example}[Example (binomial one-sided test).]
+\begin{example}[binomial one-sided test]\label{example-binomial-one-sided-test}
 For \(X\sim\operatorname{Binomial}(n,p)\),
 \[
 \frac{P_{p_1}(X=x)}{P_{p_0}(X=x)}
@@ -129,7 +131,7 @@ which increases in \(x\) when \(p_1>p_0\). Therefore upper-tail tests are UMP fo
 
 For testing \(\theta=\theta_0\) against \(\theta\ne\theta_0\), the most powerful test against \(\theta_1>\theta_0\) rejects in the upper tail, while the most powerful test against \(\theta_1<\theta_0\) rejects in the lower tail. No single level-\(\alpha\) allocation can usually be most powerful in both directions. Imposing unbiasedness leads to the weaker UMPU criterion.
 
-\begin{definition}
+\begin{definition}\label{definition-why-two-sided-ump-tests-usually-fail}
 A level-\(\alpha\) test of \(H_0:\theta\in\Theta_0\) is unbiased if
 \[
 \mathbb E_\theta\phi\ge\alpha
@@ -142,7 +144,7 @@ In regular one-parameter exponential families, conditioning on a complete suffic
 
 ### Conditioning away nuisance parameters
 
-\begin{proposition}[Conditional exactness.]
+\begin{proposition}[Conditional exactness]\label{proposition-conditional-exactness}
 Suppose \(S\) is sufficient for a nuisance parameter under the null and the conditional distribution of \(T\mid S\) depends only on the target null value. A conditional test satisfying
 \[
 \mathbb E_{\theta,\eta}(\phi\mid S)=\alpha

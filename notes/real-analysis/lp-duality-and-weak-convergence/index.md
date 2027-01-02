@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "42. L^p 对偶与弱收敛"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/inequalities-in-lp-spaces/"
 note_next_url: "/notes/real-analysis/egorov-lusin-and-approximation-theorems/"
+note_kind: chapter
+note_chapter: 42
 ---
 {% capture lesson %}
 
@@ -13,14 +15,14 @@ Duality identifies continuous linear functionals on \(L^p\) spaces. Weak converg
 
 ### Continuous functionals from \(L^q\)
 
-H?lder gives the basic dual pairing.
+Hölder gives the basic dual pairing.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-continuous-functionals-from-l-q}
 If \(1\le p\lt \infty\), \(1/p+1/q=1\), and \(g\in L^q\), then \(T_g(f)=\int fg\,\mathrm{d}\mu\) defines a bounded linear functional on \(L^p\) with \(\|T_g\|\le\|g\|_q\).
 \end{proposition}
 
 \begin{proof}
-Linearity is immediate. H?lder gives \(|T_g(f)|\le\|f\|_p\|g\|_q\), so \(\|T_g\|\le\|g\|_q\). For \(1<p<\infty\), truncate
+Linearity is immediate. Hölder gives \(|T_g(f)|\le\|f\|_p\|g\|_q\), so \(\|T_g\|\le\|g\|_q\). For \(1<p<\infty\), truncate
 \[
 f=\operatorname{sgn}(\overline g)|g|^{q-1}
 \]
@@ -31,7 +33,7 @@ to finite-measure, bounded level sets and normalize it in \(L^p\); the resulting
 
 For sigma-finite measure spaces, every functional arises from an \(L^q\) function.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-duality-for-1-lt-p-lt-infty}
 If \(1\lt p\lt \infty\) and the measure space is sigma-finite, then \((L^p)^*=L^q\), isometrically under the pairing \(\int fg\,\mathrm{d}\mu\).
 \end{theorem}
 
@@ -59,7 +61,7 @@ Then
 Therefore \((\int_{E_n}|g|^q)^{1/q}\le\|T\|\), and monotone convergence gives \(\|g\|_q\le\|T\|\). The reverse inequality was proved above. For sigma-finite \(X\), apply the finite argument on an increasing exhaustion and use uniqueness to paste the local densities.
 \end{proof}
 
-\begin{theorem}[Theorem (endpoint \(p=1\)).]
+\begin{theorem}[endpoint \(p=1\)]\label{theorem-endpoint-p-1}
 On a sigma-finite measure space,
 \[
 (L^1)^*=L^\infty
@@ -71,19 +73,19 @@ isometrically. In contrast, the dual of \(L^\infty\) is generally strictly large
 
 Weak convergence is convergence under all continuous linear tests.
 
-\begin{definition}
+\begin{definition}\label{definition-weak-convergence-in-l-p}
 \(f_n\rightharpoonup f\) weakly in \(L^p\) if \(\int f_ng\,\mathrm{d}\mu\to\int fg\,\mathrm{d}\mu\) for every \(g\in L^q\), where \(q\) is conjugate to \(p\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-weak-convergence-in-l-p}
 Strong \(L^p\) convergence implies weak \(L^p\) convergence.
 \end{proposition}
 
 \begin{proof}
-If \(\|f_n-f\|_p\to0\), then for each \(g\in L^q\), H?lder gives \(|\int(f_n-f)g|\le\|f_n-f\|_p\|g\|_q\to0\).
+If \(\|f_n-f\|_p\to0\), then for each \(g\in L^q\), Hölder gives \(|\int(f_n-f)g|\le\|f_n-f\|_p\|g\|_q\to0\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-weak-convergence-in-l-p-2}
 Every weakly convergent sequence is norm bounded.
 \end{proposition}
 
@@ -94,7 +96,7 @@ For each \(g\in L^q\), the scalar sequence \(\int f_ng\) converges and is theref
 \]
 \end{proof}
 
-\begin{example}[Example (weak without strong convergence).]
+\begin{example}[weak without strong convergence]\label{example-weak-without-strong-convergence}
 In \(L^2(0,2\pi)\), the orthonormal sequence
 \[
 e_n(x)=(2\pi)^{-1/2}e^{inx}
@@ -106,7 +108,7 @@ converges weakly to \(0\), because the Fourier coefficients \(\langle g,e_n\rang
 
 Reflexivity gives weak compactness of bounded sets.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-reflexivity}
 For \(1\lt p\lt \infty\), \(L^p\) is reflexive.
 \end{theorem}
 
@@ -118,15 +120,15 @@ The dual of \(L^p\) is \(L^q\), and the dual of \(L^q\) is \(L^p\). Under these 
 
 Norms behave well under weak limits.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-weak-lower-semicontinuity}
 If \(f_n\rightharpoonup f\) in \(L^p\), then \(\|f\|_p\le\liminf_n\|f_n\|_p\).
 \end{proposition}
 
 \begin{proof}
-For \(f\ne0\), choose \(g\in L^q\) with \(\|g\|_q=1\) and \(\int fg\) arbitrarily close to \(\|f\|_p\). Weak convergence gives \(\int f_ng\to\int fg\), while H?lder gives \(|\int f_ng|\le\|f_n\|_p\). Take the liminf and then optimize over \(g\).
+For \(f\ne0\), choose \(g\in L^q\) with \(\|g\|_q=1\) and \(\int fg\) arbitrarily close to \(\|f\|_p\). Weak convergence gives \(\int f_ng\to\int fg\), while Hölder gives \(|\int f_ng|\le\|f_n\|_p\). Take the liminf and then optimize over \(g\).
 \end{proof}
 
-\begin{corollary}[Corollary (Radon-Riesz property).]
+\begin{corollary}[Radon-Riesz property]\label{corollary-radon-riesz-property}
 For \(1<p<\infty\), if \(f_n\rightharpoonup f\) in \(L^p\) and \(\|f_n\|_p\to\|f\|_p\), then \(f_n\to f\) strongly in \(L^p\).
 \end{corollary}
 

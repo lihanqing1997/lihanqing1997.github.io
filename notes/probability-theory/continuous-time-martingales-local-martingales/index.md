@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "45. 连续时间鞅与局部鞅"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/brownian-motion-pdes/"
 note_next_url: "/notes/probability-theory/quadratic-variation-covariation/"
+note_kind: chapter
+note_chapter: 45
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Continuous-time martingale theory adds two issues absent from a finite discrete 
 
 ### Martingales and regular versions
 
-\begin{definition}
+\begin{definition}\label{definition-martingales-and-regular-versions}
 An adapted process
 \(M=(M_t)_{t\ge0}\) is a martingale if \(M_t\in L^1\) and
 \[
@@ -23,7 +25,7 @@ An adapted process
 Conditional inequalities define submartingales and supermartingales.
 \end{definition}
 
-\begin{theorem}[Theorem (Doob regularization).]
+\begin{theorem}[Doob regularization]\label{theorem-doob-regularization}
 Under the usual conditions on the filtration, every martingale whose mean function
 \(t\mapsto\mathbb EM_t\) is right-continuous has a cadlag modification. In particular, martingales are normally identified with their cadlag versions.
 \end{theorem}
@@ -34,7 +36,7 @@ Restrict the process to dyadic rational times. The discrete upcrossing inequalit
 
 ### Localization
 
-\begin{definition}
+\begin{definition}\label{definition-localization}
 An adapted cadlag process \(M\) is a local martingale if there are stopping times
 \(\tau_n\uparrow\infty\) almost surely such that
 \[
@@ -43,7 +45,7 @@ M_t^{\tau_n}:=M_{t\wedge\tau_n}
 is a martingale for every \(n\). The sequence \((\tau_n)\) is a localizing sequence.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-localization}
 If \(M\) is a continuous local martingale, then
 \[
 \tau_n=\inf\{t\ge0:|M_t|\ge n\}\wedge n
@@ -62,7 +64,7 @@ A local martingale identity may be used safely after first inserting
 
 ### Nonnegative local martingales
 
-\begin{theorem}
+\begin{theorem}\label{theorem-nonnegative-local-martingales}
 Every nonnegative local martingale is a supermartingale. Hence
 \[
 \mathbb EM_t\le\mathbb EM_s
@@ -84,7 +86,7 @@ Optional sampling for the stopped martingale gives the last conditional expectat
 \(\mathbb E[M_t\mid\mathcal F_s]\le M_s\).
 \end{proof}
 
-\begin{definition}
+\begin{definition}\label{definition-nonnegative-local-martingales}
 A local martingale that is not a martingale is a strict local martingale. For a nonnegative local martingale, strictness is visible through loss of mean:
 \[
 \mathbb EM_t<\mathbb EM_0
@@ -92,7 +94,7 @@ A local martingale that is not a martingale is a strict local martingale. For a 
 at some time.
 \end{definition}
 
-\begin{example}[Example (inverse Bessel process).]
+\begin{example}[inverse Bessel process]\label{example-inverse-bessel-process}
 Let \(R_t\) be a three-dimensional Bessel process started from \(r>0\). Ito's formula shows that
 \[
 M_t=\frac1{R_t}
@@ -104,7 +106,7 @@ is a positive local martingale. Three-dimensional transience implies
 
 ### Class \(D\) and closed martingales
 
-\begin{definition}
+\begin{definition}\label{definition-class-d-and-closed-martingales}
 An adapted process \(X\) is of class \(D\) on \([0,T]\) if
 \[
 \{X_\tau:\tau\le T\text{ is a stopping time}\}
@@ -112,7 +114,7 @@ An adapted process \(X\) is of class \(D\) on \([0,T]\) if
 is uniformly integrable.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-class-d-and-closed-martingales}
 A cadlag local martingale of class \(D\) on \([0,T]\) is a uniformly integrable martingale there. Moreover, the following are equivalent for a cadlag martingale:
 
 1. \(M\) is of class \(D\);
@@ -129,7 +131,7 @@ Both stopped variables belong to the class-\(D\) family, so uniform integrabilit
 \(M_t=\mathbb E[M_T\mid\mathcal F_t]\). Conversely, conditional expectations of one \(L^1\) variable over arbitrary stopping-time sigma-fields are uniformly integrable, so the representation implies class \(D\).
 \end{proof}
 
-\begin{proposition}[Proposition (useful sufficient conditions).]
+\begin{proposition}[useful sufficient conditions]\label{proposition-useful-sufficient-conditions}
 A local martingale \(M\) is a true martingale on \([0,T]\) if either:
 
 - \(\sup_{t\le T}\mathbb E|M_t|^p<\infty\) for some \(p>1\); or

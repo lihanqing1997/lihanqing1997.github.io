@@ -12,12 +12,15 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a deep Q-learning target and explain how replay, target networks and double estimation change the update.
+{: .note-learning-goal}
+
 {::nomarkdown}
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
 {:/nomarkdown}
 
 {::nomarkdown}
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="/notes/reinforcement-learning/labs/#lab-4">Lab 4</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="/notes/reinforcement-learning/labs/#lab-4">Lab 4</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">Sources and further reading</a></nav>
 {:/nomarkdown}
 
 {::nomarkdown}
@@ -102,15 +105,13 @@ Z(s,a)\overset{d}{=}R+\gamma Z(S',A'),\qquad A'\sim\pi(\cdot\mid S').
 
 Draw the continuation from its conditional law after the transition. Taking expectations recovers the familiar Bellman equation. In categorical control choose the next action by mean return, shift and discount each support atom, then project the mass back onto a fixed grid.
 
-\begin{proposition}[[Proposition 18.1 (Wasserstein contraction).](#distributional-contraction){: .note-permalink}]
+\begin{proposition}[Wasserstein contraction]\label{distributional-contraction}
 For \(1\le p<\infty\), the distributional policy operator is a \(\gamma\)-contraction in \(\max_{s,a} W_p(Z(s,a),U(s,a))\) on collections of laws with finite \(p\)th moments. Here \(W_p^p\) is the infimum of \(\mathbb E|X-Y|^p\) over couplings.
 \end{proposition}
-{: #distributional-contraction data-result-number="18.1"}
 
-\begin{proof}
+\begin{proof}\label{proof-distributional-contraction}
 Couple both backups with the same \((R,S',A')\). Conditional on the successor pair, take an optimal coupling of its two continuation laws. The immediate rewards cancel and the remaining difference is scaled by \(\gamma\). Taking the \(p\)th moment and then the worst initial pair gives the claim. Changing the greedy action between backups invalidates the common-action step.
 \end{proof}
-{: data-proof-status="proof" #proof-distributional-contraction}
 
 For categorical prediction, distribute an atom between adjacent grid points in proportion to the distances to the opposite endpoints. Clip out-of-range atoms to the nearest endpoint.
 
@@ -150,260 +151,154 @@ For one normalized action, take \(u=m_\theta(s)+\sigma_\theta(s)\epsilon\), \(\e
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-18-1}
+<span class="rl-anchor" id="exercise-17-1"></span> A minibatch has \(32\) rows and four actions. What shape should the prediction and target arrays have after selecting actions?
 
-<li id="exercise-18-1" markdown="1">
-
-<span class="rl-anchor" id="exercise-17-1"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-1">Exercise 18.1.</a></strong> A minibatch has \(32\) rows and four actions. What shape should the prediction and target arrays have after selecting actions?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 There is only one observed reward per row.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The raw network output has shape \((32,4)\). Gathering one column per row gives \((32,)\). Use the same shape for targets. Combining \((32,1)\) with \((32,)\) can silently broadcast to \((32,32)\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-18-2}
+<span class="rl-anchor" id="exercise-17-2"></span> At a time cutoff \(R=2\), \(\gamma=0.9\) and the maximum continuation is \(5\). Compare the two possible masks.
 
-</li>
-
-<li id="exercise-18-2" markdown="1">
-
-<span class="rl-anchor" id="exercise-17-2"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-2">Exercise 18.2.</a></strong> At a time cutoff \(R=2\), \(\gamma=0.9\) and the maximum continuation is \(5\). Compare the two possible masks.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Determine whether the task itself ended.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 For truncation alone the target is \(2+0.9(5)=6.5\). For true termination it is \(2\). Treating the cutoff as terminal loses \(4.5\) on this sample.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-18-3}
+<span class="rl-anchor" id="exercise-17-3"></span> For a linear selected output \(w^\top x\), let \(x=(1,-2)^\top\), \(Y=4\), \(Q=1\) and step \(0.1\). Find the one-row weight change.
 
-</li>
-
-<li id="exercise-18-3" markdown="1">
-
-<span class="rl-anchor" id="exercise-17-3"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-3">Exercise 18.3.</a></strong> For a linear selected output \(w^\top x\), let \(x=(1,-2)^\top\), \(Y=4\), \(Q=1\) and step \(0.1\). Find the one-row weight change.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Use the negative gradient of the half-squared loss.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The change is \(0.1(4-1)x=(0.3,-0.6)^\top\). The prediction rises by \(x^\top\Delta w=1.5\), so the new prediction is \(2.5\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-18-4}
+<span class="rl-anchor" id="exercise-17-4"></span> Why can a low replay loss coexist with a poor greedy policy?
 
-</li>
-
-<li id="exercise-18-4" markdown="1">
-
-<span class="rl-anchor" id="exercise-17-4"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-4">Exercise 18.4.</a></strong> Why can a low replay loss coexist with a poor greedy policy?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Construct an action absent from the buffer.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 A terminal action paying one is fitted exactly. An unseen action paying zero is assigned value ten. The replay loss is zero and the greedy policy always picks the unseen action. Target copying cannot supply missing observations.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-18-5}
+When do the two DQN targets agree despite different output vectors?
 
-</li>
-
-<li id="exercise-18-5" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-5">Exercise 18.5.</a></strong> When do the two DQN targets agree despite different output vectors?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Compare the selected indices.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Agreement holds if the online maximizer also maximizes the target network, including ties, or if the continuation is masked. The two networks need not agree on the numerical scale.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-18-6}
+For \(v=4\) and \(u=(1,2,6)\) find \(Q\).
 
-</li>
-
-<li id="exercise-18-6" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-6">Exercise 18.6.</a></strong> For \(v=4\) and \(u=(1,2,6)\) find \(Q\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Subtract the mean before adding the scalar.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The raw action mean is three, so \(Q=(2,3,7)\). Its mean is four and its maximum is seven. The centering leaves action rankings unchanged.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-18-7}
+Two samples have probabilities \(0.8,0.2\) and scalar gradients \(1,5\). Compare full correction with no correction.
 
-</li>
-
-<li id="exercise-18-7" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-7">Exercise 18.7.</a></strong> Two samples have probabilities \(0.8,0.2\) and scalar gradients \(1,5\). Compare full correction with no correction.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Compute the mean under the actual draw probabilities.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The raw mean is \(1.8\). With weights \(1/1.6\) and \(1/0.4\), the expected update is \(0.5+2.5=3\), the uniform average. The rare sample can now make a large individual contribution.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-18-8}
+Project equal masses at \(1\) and \(3\) onto \((0,2,4)\). Compare the first two moments.
 
-</li>
-
-<li id="exercise-18-8" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-8">Exercise 18.8.</a></strong> Project equal masses at \(1\) and \(3\) onto \((0,2,4)\). Compare the first two moments.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Split each mass across its neighbors.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The result is \((1/4,1/2,1/4)\). The mean stays two. The second moment changes from \((1+9)/2=5\) to \(0+2+4=6\). Preserving the mean does not preserve the distribution.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-18-9}
+Let \(Q(a)=-(a-1)^2\) and \(\mu_\theta=\tanh\theta\). Compute the actor derivative at zero.
 
-</li>
-
-<li id="exercise-18-9" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-9">Exercise 18.9.</a></strong> Let \(Q(a)=-(a-1)^2\) and \(\mu_\theta=\tanh\theta\). Compute the actor derivative at zero.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Differentiate the critic and the action separately.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 At \(\theta=0\) the action is zero, \(Q'(0)=2\) and the derivative of \(\tanh\) is one. The product is two, so ascent increases the action.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-18-10}
+Two unbiased critics independently return \(3\) or \(5\) with equal probability. Find the expected minimum.
 
-</li>
-
-<li id="exercise-18-10" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-10">Exercise 18.10.</a></strong> Two unbiased critics independently return \(3\) or \(5\) with equal probability. Find the expected minimum.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Both must be high for the minimum to be high.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The minimum is \(5\) with probability \(1/4\) and \(3\) otherwise. Its mean is \(3.5\), below the common mean \(4\) by half a unit.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-18-11}
+At normalized action \(0.8\), how large is the log-Jacobian correction to the Gaussian log density?
 
-</li>
-
-<li id="exercise-18-11" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-11">Exercise 18.11.</a></strong> At normalized action \(0.8\), how large is the log-Jacobian correction to the Gaussian log density?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Evaluate \(-\log(1-a^2)\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 It is \(-\log(0.36)\approx1.022\) nats. Omitting it changes both the reported entropy and its parameter derivative.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-18-12}
+Hold the online scalar weight at \(10\) with initial target zero and \(\kappa=0.1\). Find the target after two steps and after \(k\) steps.
 
-</li>
-
-<li id="exercise-18-12" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-18-12">Exercise 18.12.</a></strong> Hold the online scalar weight at \(10\) with initial target zero and \(\kappa=0.1\). Find the target after two steps and after \(k\) steps.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 The remaining distance shrinks geometrically.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The first two targets are \(1\) and \(1.9\). The difference from ten is multiplied by \(0.9\) each step, giving \(10(1-0.9^k)\). The lag damps rapid changes but also delays new information.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3><ul>
 <li><a href="https://proceedings.mlr.press/v70/bellemare17a.html">Bellemare, Dabney and Munos, A Distributional Perspective on Reinforcement Learning</a></li>
 <li><a href="https://arxiv.org/abs/1312.5602">DQN</a></li>
 <li><a href="https://www.nature.com/articles/nature14236">Mnih et al., Human-level control through deep reinforcement learning</a></li>

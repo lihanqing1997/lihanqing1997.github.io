@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 半连续性与变分论证"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/continuity-and-uniform-continuity/"
 note_next_url: "/notes/real-analysis/sequences-of-functions/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Semicontinuity is the right continuity notion for optimization and variational a
 
 Lower semicontinuity prevents sudden downward jumps; upper semicontinuity prevents sudden upward jumps.
 
-\begin{definition}
+\begin{definition}\label{definition-lower-and-upper-semicontinuity}
 On a topological space \(X\), an extended-real function \(f:X\to[-\infty,\infty]\) is lower semicontinuous if every sublevel set
 \[
 \{x\in X:f(x)\le a\},\qquad a\in\mathbb R,
@@ -23,7 +25,7 @@ On a topological space \(X\), an extended-real function \(f:X\to[-\infty,\infty]
 is closed. It is upper semicontinuous if \(-f\) is lower semicontinuous.
 \end{definition}
 
-\begin{proposition}[Proposition (equivalent descriptions).]
+\begin{proposition}[equivalent descriptions]\label{proposition-equivalent-descriptions}
 If \(X\) is metric, the following are equivalent:
 \[
 \begin{array}{ll}
@@ -41,7 +43,7 @@ Conditions (i) and (ii) are complementary formulations. If sublevel sets are clo
 If \(f\) is lower semicontinuous and \((x_n,t_n)\to(x,t)\) with \(f(x_n)\le t_n\), then \(f(x)\le\liminf f(x_n)\le t\), so the epigraph is closed. Conversely, if the epigraph is closed and \(x_n\to x\), pass to a subsequence along which \(f(x_n)\) converges to \(\liminf f(x_n)\); when this value is finite, the epigraph limit gives (iii), while the infinite cases are immediate.
 \end{proof}
 
-\begin{example}[Example (indicator functions encode constraints).]
+\begin{example}[indicator functions encode constraints]\label{example-indicator-functions-encode-constraints}
 For \(C\subset X\), define
 \[
 \iota_C(x)=
@@ -57,7 +59,7 @@ Then \(\iota_C\) is lower semicontinuous exactly when \(C\) is closed. Minimizin
 
 Compactness turns semicontinuity into existence of optimizers.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-extreme-value-principle}
 If \(K\) is nonempty and compact and \(f:K\to(-\infty,\infty]\) is lower semicontinuous, then \(f\) is bounded below and attains its minimum, provided it is not identically \(+\infty\).
 \end{theorem}
 
@@ -73,7 +75,7 @@ contrary to the codomain. Thus \(m=\inf_Kf\in\mathbb R\). Choose \(x_n\) with \(
 
 Monotonicity plus compactness can upgrade pointwise convergence to uniform convergence.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-dini-type-monotone-convergence}
 If \(K\) is compact, \(f_n\) are continuous, \(f_n\downarrow0\) pointwise, then \(f_n\to0\) uniformly.
 \end{theorem}
 
@@ -85,7 +87,7 @@ For \(\varepsilon>0\), the sets \(U_n=\{x:f_n(x)\lt \varepsilon\}\) are open and
 
 The direct method separates existence into compactness of candidates and lower semicontinuity of the objective.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-convergence-of-minimizing-sequences}
 If \(K\) is compact and \(f\) is lower semicontinuous, every minimizing sequence has a subsequence converging to a minimizer.
 \end{proposition}
 
@@ -97,7 +99,7 @@ Any minimizing sequence lies in compact \(K\), so it has a convergent subsequenc
 
 On a noncompact domain, compact sublevel sets localize every sufficiently good candidate.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-inf-compact-objectives-on-noncompact-spaces}
 Let \(X\) be a topological space and \(f:X\to(-\infty,\infty]\) be lower semicontinuous and not identically \(+\infty\). If every finite sublevel set \(\{f\le a\}\) is compact, then \(f\) attains its minimum.
 \end{theorem}
 
@@ -105,7 +107,7 @@ Let \(X\) be a topological space and \(f:X\to(-\infty,\infty]\) be lower semicon
 Choose \(x_0\) with \(f(x_0)<\infty\) and a minimizing sequence \((x_n)\). Eventually \(f(x_n)\le f(x_0)+1\), so its tail lies in the compact sublevel set \(K=\{f\le f(x_0)+1\}\). A convergent subnet, or a subsequence in metric spaces, has limit \(x\in K\). Lower semicontinuity gives \(f(x)\le\liminf f(x_n)=\inf_Xf\), hence equality.
 \end{proof}
 
-\begin{example}[Example (coercivity in Euclidean space).]
+\begin{example}[coercivity in Euclidean space]\label{example-coercivity-in-euclidean-space}
 If \(f:\mathbb R^d\to(-\infty,\infty]\) is lower semicontinuous and \(f(x)\to\infty\) as \(\|x\|\to\infty\), then every finite sublevel set is closed and bounded, hence compact by Heine-Borel. The theorem gives a global minimizer. This is the existence step underlying many \(M\)-estimators and penalized objectives.
 \end{example}
 

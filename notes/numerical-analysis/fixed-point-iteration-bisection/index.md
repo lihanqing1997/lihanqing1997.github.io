@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 不动点迭代与二分法"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/preconditioning/"
 note_next_url: "/notes/numerical-analysis/newtons-method-equations/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Nonlinear equation solving begins with two basic paradigms: topological bracketi
 
 ### Root-finding problem
 
-\begin{definition}
+\begin{definition}\label{definition-root-finding-problem}
 Given \(F:X\to Y\), the nonlinear equation problem is to find \(x\) such that \(F(x)=0\). In one dimension this can sometimes be solved by bracketing; in higher dimensions one usually needs local linearization or fixed-point structure.
 \end{definition}
 
 ### Bisection theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-bisection-theorem}
 If \(f\) is continuous on \([a,b]\) and \(f(a)f(b)\le0\), bisection produces intervals of length \((b-a)2^{-k}\) containing a root. It is slow but globally reliable under only continuity and a sign change.
 \end{theorem}
 
 ### Fixed-point iteration
 
-\begin{definition}
+\begin{definition}\label{definition-fixed-point-iteration}
 A fixed-point method rewrites \(F(x)=0\) as \(x=G(x)\) and iterates \(x_{k+1}=G(x_k)\). The same equation can lead to stable or unstable iterations depending on the chosen \(G\).
 \end{definition}
 
 ### Contraction mapping theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-contraction-mapping-theorem}
 If \(G\) maps a complete metric space into itself and \(d(Gx,Gy)\le qd(x,y)\) with \(q\lt1\), then \(G\) has a unique fixed point and the iteration converges linearly to it.
 \end{theorem}
 
 ### Aitken acceleration
 
-\begin{remark}
+\begin{remark}\label{remark-aitken-acceleration}
 When a scalar fixed-point iteration converges linearly, sequence acceleration can estimate and remove the leading geometric error. Acceleration is useful only when the underlying iteration is already in its asymptotic regime.
 \end{remark}
 
@@ -45,7 +47,7 @@ When a scalar fixed-point iteration converges linearly, sequence acceleration ca
 
 ### Bisection as a certified method
 
-\begin{theorem}
+\begin{theorem}\label{theorem-bisection-as-a-certified-method}
 If \(f\) is continuous on
 \([a_0,b_0]\) and \(f(a_0)f(b_0)\le0\), bisection produces nested intervals
 containing a root with
@@ -72,7 +74,7 @@ even-multiplicity root may not bracket.
 
 ### Contraction iteration
 
-\begin{theorem}
+\begin{theorem}\label{theorem-contraction-iteration}
 If \(g:[a,b]\to[a,b]\) and
 \[
 |g(x)-g(y)|\le q|x-y|,

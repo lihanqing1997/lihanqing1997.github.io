@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "29. 柯尔莫哥洛夫扩张定理"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/martingale-clt/"
 note_next_url: "/notes/probability-theory/path-spaces-finite-dimensional-distributions/"
+note_kind: chapter
+note_chapter: 29
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A stochastic process is an infinite collection of jointly distributed random var
 
 ### Projective families of distributions
 
-\begin{definition}
+\begin{definition}\label{definition-projective-families-of-distributions}
 Let \(T\) be an arbitrary index set and \((S,\mathcal S)\) a measurable state space. For each finite ordered tuple
 \(\mathbf t=(t_1,\ldots,t_n)\) of distinct indices, let
 \(\mu_{\mathbf t}\) be a probability measure on
@@ -25,7 +27,7 @@ Let \(T\) be an arbitrary index set and \((S,\mathcal S)\) a measurable state sp
 
 These conditions are necessary for any process: reordering a vector does not change its joint law except by the same reordering, and forgetting coordinates must recover the lower-dimensional distribution.
 
-\begin{definition}
+\begin{definition}\label{definition-projective-families-of-distributions-2}
 On
 \(\Omega=S^T\), define coordinate maps
 \(X_t(\omega)=\omega(t)\). The product sigma-field is
@@ -41,7 +43,7 @@ A cylinder set is an event of the form
 
 ### The extension theorem
 
-\begin{theorem}[Theorem (Daniell-Kolmogorov).]
+\begin{theorem}[Daniell-Kolmogorov]\label{theorem-daniell-kolmogorov}
 Let
 \(S\) be a standard Borel space. Every consistent family
 \(\{\mu_{\mathbf t}\}\) is the family of finite-dimensional distributions of a probability measure \(P\) on
@@ -58,20 +60,20 @@ Consistency makes the definition independent of redundant coordinates and establ
 
 The only substantial point is countable additivity. Any countable collection of cylinders involves at most a countable set
 \(T_0=\{s_1,s_2,\ldots\}\subset T\). On \(S^{T_0}\), finite-dimensional tightness and standard-Borel regularity yield a probability measure with the prescribed marginals: first extend along
-\(S,S^2,\ldots\), then use continuity from above on compact approximations. Consequently the cylinder premeasure is countably additive whenever a countable union remains a cylinder. Carath?odory's theorem extends it to
+\(S,S^2,\ldots\), then use continuity from above on compact approximations. Consequently the cylinder premeasure is countably additive whenever a countable union remains a cylinder. Carathéodory's theorem extends it to
 \(\mathcal S^T\).
 
 If two extensions agree on all cylinders, the pi-lambda theorem makes them agree on
 \(\sigma\)-generated product events, proving uniqueness.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-the-extension-theorem}
 When \(T\) is uncountable, the product sigma-field can be strictly smaller than the Borel sigma-field of some chosen topology on all functions \(S^T\). The theorem asserts uniqueness on the coordinate-generated sigma-field. A regular path space such as \(C[0,1]\) introduces additional topological structure.
 \end{remark}
 
 ### Gaussian process construction
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gaussian-process-construction}
 Let \(m:T\to\mathbb R\) and let
 \(K:T\times T\to\mathbb R\) be symmetric and positive semidefinite:
 \[
@@ -96,7 +98,7 @@ K_{\mathbf t}=(K(t_i,t_j))_{ij}.
 Positive semidefiniteness makes each covariance matrix valid. Gaussian marginals and coordinate permutations remain Gaussian with the corresponding subvector and submatrix, so the family is consistent. Apply Kolmogorov extension.
 \end{proof}
 
-\begin{example}[Example (Brownian finite-dimensional laws).]
+\begin{example}[Brownian finite-dimensional laws]\label{example-brownian-finite-dimensional-laws}
 Taking
 \[
 m(t)=0,\qquad K(s,t)=s\wedge t,\qquad s,t\ge0,
@@ -112,7 +114,7 @@ The extension theorem constructs a coordinate process with the desired Gaussian 
 
 ### Versions and modifications
 
-\begin{definition}
+\begin{definition}\label{definition-versions-and-modifications}
 Processes \(X\) and \(Y\) are modifications if
 \(P(X_t=Y_t)=1\) for each fixed \(t\). They are indistinguishable if
 \[
@@ -121,7 +123,7 @@ P(X_t=Y_t\text{ for every }t)=1.
 Indistinguishability implies modification, but the converse can fail for an uncountable time set.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-versions-and-modifications}
 On \([0,1]\), let \(U\) be uniform and set
 \(X_t=1_{\{U=t\}}\), \(Y_t=0\). For each fixed \(t\),
 \(P(X_t=Y_t)=1\), so \(X\) and \(Y\) are modifications. Yet every sample path of \(X\) equals one at \(t=U\), so
@@ -130,14 +132,14 @@ On \([0,1]\), let \(U\) be uniform and set
 
 ### Kolmogorov-Chentsov regularity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-kolmogorov-chentsov-regularity}
 Let \(X_t\), \(t\in[0,T]^d\), take values in \(\mathbb R^m\). If for some
 \(\alpha,\beta,C>0\),
 \[
 \mathbb E\|X_t-X_s\|^\alpha
 \le C\|t-s\|^{d+\beta},
 \]
-then \(X\) has a modification whose paths are locally H?lder continuous of every order
+then \(X\) has a modification whose paths are locally Hölder continuous of every order
 \(\gamma<\beta/\alpha\).
 \end{theorem}
 
@@ -146,7 +148,7 @@ On dyadic grids of mesh \(2^{-n}\), Markov's inequality and the moment bound sho
 \(2^{-n\gamma}\) is at most
 \(C2^{nd}2^{-n(d+\beta)}2^{n\alpha\gamma}
 =C2^{-n(\beta-\alpha\gamma)}\).
-This is summable when \(\gamma<\beta/\alpha\). Borel-Cantelli bounds all sufficiently fine neighboring increments. Chaining along dyadic paths gives a uniform H?lder estimate on the dense dyadic set, whose continuous extension defines the desired modification. Equality with the original process at each fixed time follows from convergence in probability along dyadic approximations.
+This is summable when \(\gamma<\beta/\alpha\). Borel-Cantelli bounds all sufficiently fine neighboring increments. Chaining along dyadic paths gives a uniform Hölder estimate on the dense dyadic set, whose continuous extension defines the desired modification. Equality with the original process at each fixed time follows from convergence in probability along dyadic approximations.
 \end{proof}
 
 Thus process construction has two layers: finite-dimensional consistency produces a law on raw coordinates; moment or tightness estimates select a regular version on a useful path space.

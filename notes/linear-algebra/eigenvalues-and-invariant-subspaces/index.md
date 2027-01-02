@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. 特征值与不变子空间"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/determinants-and-volume/"
 note_next_url: "/notes/linear-algebra/diagonalization-and-triangularization/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -13,24 +15,24 @@ Eigenvectors are directions preserved by a linear operator. Invariant subspaces 
 
 ### Invariant subspaces
 
-\begin{definition}
+\begin{definition}\label{definition-invariant-subspaces}
 Let \(T:V\to V\) be linear. A subspace \(U\subset V\) is \(T\)-invariant if \(T(U)\subset U\). If \(U\) is invariant, the restriction \(T|_U:U\to U\) is a linear operator, so one can study part of \(T\) inside \(U\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-invariant-subspaces}
 For any polynomial \(p\), the kernel \(\ker p(T)\) and image \(\operatorname{im}p(T)\) are \(T\)-invariant because \(T\) commutes with \(p(T)\). Eigenspaces, generalized eigenspaces, and kernels of powers \((T-\lambda I)^k\) are all invariant.
 \end{example}
 
 ### Eigenvalues and eigenspaces
 
-\begin{definition}
+\begin{definition}\label{definition-eigenvalues-and-eigenspaces}
 A scalar \(\lambda\in F\) is an eigenvalue of \(T\) if there exists \(v\ne0\) such that \(Tv=\lambda v\). Such a vector is an eigenvector. The eigenspace is
 \[
 E_\lambda=\ker(T-\lambda I).
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-eigenvalues-and-eigenspaces}
 Eigenvectors belonging to distinct eigenvalues are linearly independent.
 \end{proposition}
 
@@ -44,7 +46,7 @@ Suppose \(v_1,
 
 ### Characteristic polynomial and multiplicity
 
-\begin{definition}
+\begin{definition}\label{definition-characteristic-polynomial-and-multiplicity}
 For a matrix \(A\in M_n(F)\), the characteristic polynomial is
 \[
 \chi_A(t)=\det(tI-A).
@@ -52,7 +54,7 @@ For a matrix \(A\in M_n(F)\), the characteristic polynomial is
 The algebraic multiplicity of \(\lambda\) is its multiplicity as a root of \(\chi_A\). The geometric multiplicity is \(\dim E_\lambda\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-characteristic-polynomial-and-multiplicity}
 A scalar \(\lambda\) is an eigenvalue of \(A\) if and only if \(\chi_A(\lambda)=0\). For each eigenvalue,
 \[
 1\le \dim E_\lambda\le \text{algebraic multiplicity of }\lambda.
@@ -66,7 +68,7 @@ The equation \(Av=\lambda v\) with \(v\ne0\) is equivalent to \((\lambda I-A)v=0
 
 ### Real and complex fields
 
-\begin{counterexample}
+\begin{counterexample}\label{counterexample-real-and-complex-fields}
 The real rotation matrix
 \[
 R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
@@ -76,7 +78,7 @@ has characteristic polynomial \(t^2+1\), so it has no real eigenvalue. Over \(\m
 
 ### Trace and determinant through eigenvalues
 
-\begin{proposition}
+\begin{proposition}\label{proposition-trace-and-determinant-through-eigenvalues}
 If the characteristic polynomial of \(A\) splits with eigenvalues \(\lambda_1,
 \ldots,\lambda_n\) counted with algebraic multiplicity, then
 \[
@@ -93,11 +95,11 @@ Over a splitting field, triangularize \(A\). The diagonal entries of the triangu
 
 ### Invariant subspaces from polynomials
 
-\begin{proposition}
+\begin{proposition}\label{proposition-invariant-subspaces-from-polynomials}
 If \(p(T)q(T)=0\) and \(p,q\) are coprime, then \(V=\ker p(T)\oplus\ker q(T)\). This is the algebraic mechanism behind decomposing a space into spectral pieces when the characteristic polynomial factors.
 \end{proposition}
 
-\begin{remark}
+\begin{remark}\label{remark-invariant-subspaces-from-polynomials}
 Eigenvalues are not merely roots of a polynomial. They signal a decomposition problem: can the whole space be assembled from invariant one-dimensional or generalized invariant pieces?
 \end{remark}
 

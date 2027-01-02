@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "21. 连续字母表与微分熵"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/strong-converses-error-exponents/"
 note_next_url: "/notes/information-theory/gaussian-extremality-gaussian-channels/"
+note_kind: chapter
+note_chapter: 21
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Differential entropy is useful but delicate: unlike discrete entropy, it is not 
 
 ### Differential entropy
 
-\begin{definition}
+\begin{definition}\label{definition-differential-entropy}
 If \(X\) has density \(f\) on \(\mathbb R^d\), its differential entropy is
 \[
 h(X)=-\int f(x)\log f(x)\,\mathrm{d}x,
@@ -23,7 +25,7 @@ when the integral is well-defined.
 
 ### Change of variables
 
-\begin{proposition}
+\begin{proposition}\label{proposition-change-of-variables}
 If \(Y=g(X)\) for a smooth bijection \(g\), then
 \[
 h(Y)=h(X)+\mathbb E\log |\det Dg(X)|.
@@ -33,7 +35,7 @@ Thus differential entropy depends on the coordinate scale.
 
 ### Invariant information
 
-\begin{theorem}
+\begin{theorem}\label{theorem-invariant-information}
 Relative entropy and mutual information are invariant under one-to-one measurable transformations. In particular, \(I(X;Y)\) is the robust continuous-alphabet analogue of dependence information.
 \end{theorem}
 
@@ -47,7 +49,7 @@ Under a smooth bijection, densities acquire reciprocal Jacobian factors. In rati
 
 ### Differential entropy
 
-\begin{definition}
+\begin{definition}\label{definition-differential-entropy-2}
 If \(X\) has density \(f\) on
 \(\mathbb R^d\) and \(f\log f\) is integrable,
 \[
@@ -59,7 +61,7 @@ Unlike discrete entropy, differential entropy can be negative and depends on coo
 
 ### Change of variables
 
-\begin{theorem}
+\begin{theorem}\label{theorem-change-of-variables}
 If
 \(Y=g(X)\) for a differentiable bijection with nonsingular Jacobian, then
 \[
@@ -74,7 +76,7 @@ The transformed density is
 \(-\mathbb E\log f_Y(Y)\).
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-change-of-variables}
 For invertible matrix \(A\) and vector \(b\),
 \[
 h(AX+b)=h(X)+\log|\det A|.
@@ -84,7 +86,7 @@ In one dimension, \(h(aX+b)=h(X)+\log|a|\).
 
 ### Negative entropy
 
-\begin{example}
+\begin{example}\label{example-negative-entropy}
 If
 \(X\sim\operatorname{Unif}[0,a]\), then
 \[
@@ -95,7 +97,7 @@ This is negative when \(a<1\), showing why differential entropy is not an absolu
 
 ### Quantization limit
 
-\begin{theorem}
+\begin{theorem}\label{theorem-quantization-limit}
 Let \(X_\Delta\) be uniform scalar quantization of a sufficiently regular density with bin width \(\Delta\). Then
 \[
 H(X_\Delta)+\log\Delta\to h(X)
@@ -115,7 +117,7 @@ and the first sum converges to the entropy integral.
 
 ### Relative entropy is coordinate invariant
 
-\begin{proposition}
+\begin{proposition}\label{proposition-relative-entropy-is-coordinate-invariant}
 For a measurable bijection \(g\),
 \[
 D(P_X\|Q_X)=D(P_{g(X)}\|Q_{g(X)}).
@@ -128,7 +130,7 @@ Both transformed densities acquire the same inverse-Jacobian factor, which cance
 
 ### Mutual information for continuous variables
 
-\begin{theorem}
+\begin{theorem}\label{theorem-mutual-information-for-continuous-variables}
 \[
 I(X;Y)=D(P_{XY}\|P_XP_Y)
 =h(X)+h(Y)-h(X,Y)
@@ -142,7 +144,7 @@ If \(Y=X\) for a non-atomic continuous variable, then
 
 ### Conditional differential entropy
 
-\begin{definition}
+\begin{definition}\label{definition-conditional-differential-entropy}
 \[
 h(X\mid Y)=
 -\int p(x,y)\log p(x\mid y)\,
@@ -156,7 +158,7 @@ I(X;Y)=h(X)-h(X\mid Y)\ge0.
 
 ### Gaussian entropy
 
-\begin{proposition}
+\begin{proposition}\label{proposition-gaussian-entropy}
 If
 \(X\sim N_d(\mu,\Sigma)\) with \(\Sigma\) positive definite,
 \[
@@ -175,7 +177,7 @@ The quadratic expectation is \(d\).
 
 ### Entropy under support constraints
 
-\begin{theorem}
+\begin{theorem}\label{theorem-entropy-under-support-constraints}
 Among densities supported on a measurable set \(A\) of finite volume, the uniform density maximizes differential entropy, with maximum \(\log\operatorname{vol}(A)\).
 \end{theorem}
 

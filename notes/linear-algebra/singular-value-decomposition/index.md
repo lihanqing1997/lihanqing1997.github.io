@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 奇异值分解"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/spectral-theorem-for-normal-operators/"
 note_next_url: "/notes/linear-algebra/bilinear-and-quadratic-forms/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The singular value decomposition works for every matrix, square or rectangular, 
 
 ### Singular values and singular vectors
 
-\begin{definition}
+\begin{definition}\label{definition-singular-values-and-singular-vectors}
 For \(A:F^n\to F^m\), the singular values of \(A\) are the nonnegative square roots of the eigenvalues of \(A^*A\). A right singular vector \(v_i\) and left singular vector \(u_i\) satisfy
 \[
 Av_i=\sigma_i u_i,
@@ -23,7 +25,7 @@ Av_i=\sigma_i u_i,
 
 ### The singular value decomposition
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-singular-value-decomposition}
 Every \(m\times n\) matrix \(A\) over \(\mathbb R\) or \(\mathbb C\) has a decomposition
 \[
 A=U\Sigma V^*,
@@ -37,7 +39,7 @@ Apply the spectral theorem to \(A^*A\), obtaining an orthonormal eigenbasis \(v_
 
 ### Geometric meaning
 
-\begin{proposition}
+\begin{proposition}\label{proposition-geometric-meaning}
 The map \(A\) sends the unit sphere in \(F^n\) to an ellipsoid in \(F^m\) whose semiaxis lengths are the singular values \(\sigma_i\), in the directions \(u_i\). The largest singular value is
 \[
 \|A\|_2=\max_{\|x\|=1}\|Ax\|=\sigma_1.
@@ -46,7 +48,7 @@ The map \(A\) sends the unit sphere in \(F^n\) to an ellipsoid in \(F^m\) whose 
 
 ### A rectangular SVD by inspection
 
-\begin{example}
+\begin{example}\label{example-a-rectangular-svd-by-inspection}
 Let
 \[
 A=\begin{pmatrix}3&0\\0&1\\0&0\end{pmatrix}:F^2\to F^3.
@@ -54,7 +56,7 @@ A=\begin{pmatrix}3&0\\0&1\\0&0\end{pmatrix}:F^2\to F^3.
 The standard bases already give an SVD: the singular values are \(3\) and \(1\), the right singular vectors are \(e_1,e_2\), and the left singular vectors are \(e_1,e_2\) in \(F^3\), with \(e_3\) completing the left orthonormal basis. The map stretches one orthogonal direction by \(3\), another by \(1\), and embeds the result in a plane.
 \end{example}
 
-\begin{calculation}
+\begin{calculation}\label{calculation-a-rectangular-svd-by-inspection}
 Here
 \[
 A^*A=\begin{pmatrix}9&0\\0&1\end{pmatrix},
@@ -68,14 +70,14 @@ so the singular values are the square roots of the eigenvalues of \(A^*A\). This
 
 ### Rank, kernel, and range
 
-\begin{corollary}
+\begin{corollary}\label{corollary-rank-kernel-and-range}
 The rank of \(A\) is the number of positive singular values. The kernel is spanned by right singular vectors with \(
 \sigma_i=0\), and the range is spanned by left singular vectors with \(\sigma_i\gt0\).
 \end{corollary}
 
 ### Pseudoinverse
 
-\begin{definition}
+\begin{definition}\label{definition-pseudoinverse}
 If \(A=U\Sigma V^*\), the Moore-Penrose pseudoinverse is
 \[
 A^+=V\Sigma^+U^*,
@@ -85,7 +87,7 @@ where \(\Sigma^+\) replaces each positive \(\sigma_i\) by \(1/\sigma_i\) and tra
 
 ### Best low-rank approximation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-best-low-rank-approximation}
 If \(A=\sum_i\sigma_i u_iv_i^*\) is an SVD with \(\sigma_1\ge\cdots\), then
 \[
 A_k=\sum_{i=1}^k\sigma_i u_iv_i^*
@@ -93,7 +95,7 @@ A_k=\sum_{i=1}^k\sigma_i u_iv_i^*
 is a best rank-\(k\) approximation to \(A\) in spectral norm and Frobenius norm. Moreover, \(\|A-A_k\|_2=\sigma_{k+1}\) and \(\|A-A_k\|_F^2=\sum_{i>k}\sigma_i^2\).
 \end{theorem}
 
-\begin{remark}
+\begin{remark}\label{remark-best-low-rank-approximation}
 The SVD is the most reliable coordinate system for a linear map because it uses orthonormal bases on both sides. It reveals rank, conditioning, least squares behavior, and low-dimensional structure at once.
 \end{remark}
 
@@ -101,7 +103,7 @@ The SVD is the most reliable coordinate system for a linear map because it uses 
 
 ### Existence and geometry of the SVD
 
-\begin{theorem}
+\begin{theorem}\label{theorem-existence-and-geometry-of-the-svd}
 Every
 \(A\in\mathbb C^{m\times n}\) has a factorization
 \[
@@ -143,7 +145,7 @@ unique least-squares solution of minimum norm.
 
 ### Optimal low-rank approximation
 
-\begin{theorem}[Theorem (Eckart-Young-Mirsky).]
+\begin{theorem}[Eckart-Young-Mirsky]\label{theorem-eckart-young-mirsky}
 If
 \[
 A_k=\sum_{i=1}^k\sigma_iu_iv_i^*,

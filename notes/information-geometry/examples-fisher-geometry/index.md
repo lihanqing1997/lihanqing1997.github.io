@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 费雪几何的例子"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/probability-simplex/"
 note_next_url: "/notes/information-geometry/affine-connections-covariant-derivatives/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Concrete models show how Fisher geometry encodes scale, curvature, and parameter
 
 The one-dimensional Bernoulli model has an explicit Fisher line element.
 
-\begin{example}
+\begin{example}\label{example-bernoulli-family}
 For \(P_\theta(Y=1)=\theta\), \(0<\theta<1\),
 \[
 g(\theta)=\frac{1}{\theta(1-\theta)}.
@@ -30,7 +32,7 @@ The score is \(Y/\theta-(1-Y)/(1-\theta)\). Its variance under Bernoulli\((\thet
 
 The normal family is a basic curved surface with orthogonal location and scale directions.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-normal-location-scale-family}
 For \(N(\mu,\sigma^2)\),
 \[
 g_{\mu\mu}=\frac{1}{\sigma^2},\qquad
@@ -47,11 +49,11 @@ The scores are \(s_\mu=(X-\mu)/\sigma^2\) and \(s_\sigma=-1/\sigma+(X-\mu)^2/\si
 
 The categorical family is the probability simplex with Fisher metric.
 
-\begin{example}
+\begin{example}\label{example-categorical-family}
 For \(p=(p_1,\ldots,p_n)\), tangent vectors satisfy \(\sum_i u_i=0\) and the Fisher metric is \(g_p(u,u)=\sum_i u_i^2/p_i\).
 \end{example}
 
-\begin{remark}
+\begin{remark}\label{remark-categorical-family}
 This example is the local form behind multinomial asymptotics and chi-square approximations.
 \end{remark}
 
@@ -59,7 +61,7 @@ This example is the local form behind multinomial asymptotics and chi-square app
 
 The Poisson mean has information inverse to the mean.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-poisson-family}
 For \(X\sim\operatorname{Poisson}(\lambda)\),
 \[
 g(\lambda)=\frac1\lambda.
@@ -83,7 +85,7 @@ Every one-dimensional metric is locally flattened by
 \(s(\theta)=\int^\theta\sqrt{I(t)}\,\mathrm{d}t\), but boundary distances still
 encode statistical behavior.
 
-\begin{example}[Example (Poisson).]
+\begin{example}[Poisson]\label{example-poisson}
 For
 \(X\sim\operatorname{Poisson}(\lambda)\),
 \(I(\lambda)=1/\lambda\). The coordinate \(s=2\sqrt\lambda\) yields
@@ -93,7 +95,7 @@ d_{\mathrm{FR}}(\lambda_1,\lambda_2)
 \]
 \end{example}
 
-\begin{example}[Example (exponential rate).]
+\begin{example}[exponential rate]\label{example-exponential-rate}
 For density
 \(p_\lambda(x)=\lambda e^{-\lambda x}\mathbf1_{x\ge0}\),
 \(I(\lambda)=1/\lambda^2\). Thus \(s=\log\lambda\) and
@@ -119,7 +121,7 @@ through larger variances.
 
 ### Multivariate Gaussian covariance geometry
 
-\begin{proposition}
+\begin{proposition}\label{proposition-multivariate-gaussian-covariance-geometry}
 On zero-mean Gaussian laws
 \(N(0,\Sigma)\), \(\Sigma\in\mathbb S_{++}^d\),
 \[

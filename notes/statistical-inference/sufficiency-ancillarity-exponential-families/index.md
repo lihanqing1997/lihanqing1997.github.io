@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 充分性、辅助性与指数族"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/likelihood-score-information/"
 note_next_url: "/notes/statistical-inference/point-estimation-principles/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Sufficiency asks whether a statistic preserves the entire experiment; ancillarit
 
 ### Sufficiency and factorization
 
-\begin{definition}[Definition (sufficiency).]
+\begin{definition}[sufficiency]\label{definition-sufficiency}
 A statistic \(T:\mathcal X\to\mathcal T\) is sufficient for \(\{P_\theta\}\) if there is a Markov kernel \(K(t,\mathrm{d}x)\), independent of \(\theta\), that is a version of the conditional law
 \[
 P_\theta(X\in\mathrm{d}x\mid T)=K(T,\mathrm{d}x)
@@ -21,7 +23,7 @@ P_\theta(X\in\mathrm{d}x\mid T)=K(T,\mathrm{d}x)
 for every \(\theta\). Equivalently, the original experiment can be reconstructed from the reduced experiment \(\{P_\theta\circ T^{-1}\}\) by a parameter-free randomization.
 \end{definition}
 
-\begin{theorem}[Neyman-Fisher factorization theorem.]
+\begin{theorem}[Neyman-Fisher factorization theorem]\label{theorem-neyman-fisher-factorization-theorem}
 Suppose the model is dominated by a \(\sigma\)-finite measure \(\mu\) and regular conditional distributions exist. Then \(T\) is sufficient if and only if versions of the densities can be written
 \[
 p_\theta(x)=g_\theta(T(x))h(x),
@@ -41,7 +43,7 @@ P_\theta(\mathrm{d}x)=K(T(x),\mathrm{d}x)\,P_{\theta,T}(\mathrm{d}T(x)).
 Choose a dominating mixture \(Q\) of the model and let \(Q_T\) be its \(T\)-marginal. The Radon-Nikodym derivative \(\mathrm{d}P_{\theta,T}/\mathrm{d}Q_T\) depends on \(x\) only through \(T(x)\), while \(\mathrm{d}Q/\mathrm{d}\mu\) is parameter-free. Their product supplies \(g_\theta(T(x))h(x)\).
 \end{proof}
 
-\begin{example}[Example (normal reduction).]
+\begin{example}[normal reduction]\label{example-normal-reduction}
 If \(X_1,\ldots,X_n\) are i.i.d. \(N(\mu,\sigma^2)\), then
 \[
 \prod_{i=1}^n p_{\mu,\sigma}(x_i)
@@ -53,11 +55,11 @@ Therefore \((\bar X,\sum_i(X_i-\bar X)^2)\) is sufficient for \((\mu,\sigma^2)\)
 
 ### Minimal sufficiency
 
-\begin{definition}
+\begin{definition}\label{definition-minimal-sufficiency}
 A sufficient statistic \(T\) is minimal sufficient if, for every sufficient statistic \(S\), there is a measurable \(f\) such that \(T=f(S)\) almost surely under every \(P_\theta\).
 \end{definition}
 
-\begin{theorem}[Likelihood-ratio criterion.]
+\begin{theorem}[Likelihood-ratio criterion]\label{theorem-likelihood-ratio-criterion}
 In a dominated model, suppose a statistic \(T\) satisfies
 \[
 T(x)=T(y)
@@ -79,7 +81,7 @@ so factorization proves sufficiency. If \(S\) is sufficient, its factorization m
 
 ### Rao-Blackwellization and completeness
 
-\begin{theorem}[Rao-Blackwell theorem.]
+\begin{theorem}[Rao-Blackwell theorem]\label{theorem-rao-blackwell-theorem}
 Let \(T\) be sufficient and let \(U\) estimate \(g(\theta)\). For every convex loss \(L(\theta,a)\),
 \[
 U^\star=\mathbb E_\theta[U\mid T]
@@ -107,7 +109,7 @@ Taking expectations proves the risk inequality. For squared loss, the conditiona
 gives the sharper statement.
 \end{proof}
 
-\begin{definition}[Definition (completeness).]
+\begin{definition}[completeness]\label{definition-completeness}
 A statistic \(T\) is complete for \(\{P_\theta\}\) if
 \[
 \mathbb E_\theta a(T)=0\ \text{for every }\theta
@@ -117,7 +119,7 @@ a(T)=0\quad P_\theta\text{-a.s. for every }\theta
 for every integrable measurable \(a\).
 \end{definition}
 
-\begin{theorem}[Lehmann-Scheffe theorem.]
+\begin{theorem}[Lehmann-Scheffe theorem]\label{theorem-lehmann-scheffe-theorem}
 If \(T\) is complete and sufficient and \(U=u(T)\) is unbiased for \(g(\theta)\), then \(U\) is the unique unbiased estimator of \(g(\theta)\) that is a function of \(T\), and it has minimum variance among all unbiased estimators.
 \end{theorem}
 
@@ -131,7 +133,7 @@ Completeness forces \(V^\star=U\) almost surely. Thus \(\operatorname{Var}_\thet
 
 ### Exponential families
 
-\begin{definition}
+\begin{definition}\label{definition-exponential-families}
 A \(k\)-parameter natural exponential family has densities
 \[
 p_\eta(x)=\exp\{\eta^\top T(x)-A(\eta)\}h(x),
@@ -144,7 +146,7 @@ for \(\eta\) in the natural parameter space
 \]
 \end{definition}
 
-\begin{proposition}[Cumulant identities.]
+\begin{proposition}[Cumulant identities]\label{proposition-cumulant-identities}
 At every interior point where differentiation is justified,
 \[
 \nabla A(\eta)=\mathbb E_\eta T,\qquad
@@ -165,7 +167,7 @@ Differentiating once more yields
 \(\partial_{jk}^2A=\mathbb E_\eta(T_jT_k)-\mathbb E_\eta T_j\,\mathbb E_\eta T_k\).
 \end{proof}
 
-\begin{theorem}[Completeness of a full exponential family.]
+\begin{theorem}[Completeness of a full exponential family]\label{theorem-completeness-of-a-full-exponential-family}
 If the natural parameter space contains a nonempty open set in \(\mathbb R^k\), then the natural statistic \(T\) is complete, subject to the common-support representation above.
 \end{theorem}
 
@@ -182,11 +184,11 @@ A curved exponential family restricts \(\eta\) to a lower-dimensional surface. T
 
 ### Ancillarity and Basu independence
 
-\begin{definition}
+\begin{definition}\label{definition-ancillarity-and-basu-independence}
 A statistic \(A(X)\) is ancillary if its distribution is the same under every \(P_\theta\). It carries no marginal information about \(\theta\), although conditioning on it can change the precision or relevance of another statistic.
 \end{definition}
 
-\begin{theorem}[Basu theorem.]
+\begin{theorem}[Basu theorem]\label{theorem-basu-theorem}
 Every complete sufficient statistic \(T\) is independent of every ancillary statistic \(A\).
 \end{theorem}
 
@@ -202,7 +204,7 @@ Since \(A\) is ancillary, \(P_\theta(A\in B)=c_B\) is constant in \(\theta\). Th
 for every \(\theta\). Completeness implies \(q_B(T)=c_B\) almost surely, which is exactly \(P_\theta(A\in B\mid T)=P_\theta(A\in B)\). A monotone-class argument extends from generating sets \(B\) to the full sigma-field.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-ancillarity-and-basu-independence}
 For a normal sample with unknown \(\mu\) and known \(\sigma^2\), \(\bar X\) is complete sufficient for \(\mu\), while the centered residual direction
 \[
 \frac{(X_1-\bar X,\ldots,X_n-\bar X)}
@@ -213,7 +215,7 @@ is ancillary. Basu's theorem yields their independence without a direct Gaussian
 
 ### Likelihood and conditionality
 
-\begin{definition}[Likelihood principle.]
+\begin{definition}[Likelihood principle]\label{definition-likelihood-principle}
 If observations \(x_1,x_2\) from possibly different experiments produce proportional likelihoods,
 \[
 L_1(\theta;x_1)=c(x_1,x_2)L_2(\theta;x_2)

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 复发事件模型"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/competing-risks-multistate-models/"
 note_next_url: "/notes/survival-analysis/frailty-random-effects/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -17,7 +19,7 @@ rather than one terminal time. The primary target may be an event intensity, a m
 
 ### Counting-process targets
 
-\begin{definition}
+\begin{definition}\label{definition-counting-process-targets}
 Let
 \[
 N_i(t)=\sum_{k\ge1}1\{T_{ik}\le t\}
@@ -34,7 +36,7 @@ The marginal mean function is
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-counting-process-targets}
 If observation is complete and
 \(E\int_0^t\lambda_i(u)\,\mathrm{d}u<\infty\), then
 \[
@@ -52,7 +54,7 @@ Taking expectations and using \(EM_i(t)=0\) yields the identity.
 
 ### Mean cumulative function
 
-\begin{definition}
+\begin{definition}\label{definition-mean-cumulative-function}
 Under independent observation censoring, the Nelson-type mean cumulative function estimator is
 \[
 \widehat\mu(t)
@@ -63,7 +65,7 @@ N=\sum_iN_i,\quad Y=\sum_iY_i.
 Unlike a survival cumulative hazard, \(\widehat\mu(t)\) may exceed one.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-mean-cumulative-function}
 If subjects are independent, censoring is noninformative, and the limiting observation probability \(y(t)\) is bounded away from zero, then
 \[
 \widehat\mu(t)-\mu(t)
@@ -83,7 +85,7 @@ Write aggregate event increments as conditional mean plus subject martingales. E
 
 ### Andersen-Gill intensity model
 
-\begin{definition}
+\begin{definition}\label{definition-andersen-gill-intensity-model}
 The Andersen-Gill model is
 \[
 \lambda_i(t\mid\mathcal F_{t-})
@@ -92,7 +94,7 @@ The Andersen-Gill model is
 After each event the subject may return immediately to the risk set. The Cox partial likelihood uses every recurrent event and calendar or total time as its clock.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-andersen-gill-intensity-model}
 If the conditional intensity model is correct, the partial-likelihood score is a martingale and
 \[
 \sqrt n(\widehat\beta-\beta_0)
@@ -117,7 +119,7 @@ The ordinary independent-subject CLT gives covariance \(A^{-1}BA^{-\top}\). Esti
 
 ### Event-number-specific risk sets
 
-\begin{definition}[Definition (PWP models).]
+\begin{definition}[PWP models]\label{definition-pwp-models}
 For the \(k\)-th event, define
 \[
 Y_{ik}(t)
@@ -134,13 +136,13 @@ The gap-time version resets the clock after event \(k-1\).
 
 Only subjects who have experienced event \(k-1\) enter the \(k\)-th event risk set. This conditions on event history and estimates an event-order-specific effect. By contrast, a Wei-Lin-Weissfeld marginal model treats each event number as a separate process whose risk set may include everyone from baseline; robust covariance accounts for dependence across event types. The two approaches target different populations.
 
-\begin{example}
+\begin{example}\label{example-event-number-specific-risk-sets}
 In recurrent hospital admission, an intervention may strongly delay the first readmission but have little effect after several admissions. A common Andersen-Gill coefficient averages across event orders. A stratified PWP model can estimate \(\beta_1,\beta_2,\ldots\), but later-event risk sets are selected survivors with prior events and may be small.
 \end{example}
 
 ### Gap-time models
 
-\begin{definition}
+\begin{definition}\label{definition-gap-time-models}
 The \(k\)-th gap time is
 \[
 G_{ik}=T_{ik}-T_{i,k-1},\qquad T_{i0}=0.
@@ -148,14 +150,14 @@ G_{ik}=T_{ik}-T_{i,k-1},\qquad T_{i0}=0.
 A renewal model assumes the \(G_{ik}\)'s are identically distributed and conditionally independent given covariates or frailty. A semi-Markov model allows the next-event hazard to depend on elapsed time since the preceding event.
 \end{definition}
 
-\begin{remark}[Censoring of gaps.]
+\begin{remark}[Censoring of gaps]\label{remark-censoring-of-gaps}
 If follow-up ends at calendar time \(C_i\), later gap times are censored by
 \(C_i-T_{i,k-1}\), a quantity depending on prior event history. Treating observed gaps as an ordinary independent survival sample induces selection. Calendar-time counting-process methods or explicit renewal likelihoods handle this dependence more transparently.
 \end{remark}
 
 ### Terminal events
 
-\begin{definition}
+\begin{definition}\label{definition-terminal-events}
 Let \(D_i\) be a terminal time, such as death, after which recurrence is impossible. The observed count is
 \[
 N_i(t\wedge D_i).
@@ -163,7 +165,7 @@ N_i(t\wedge D_i).
 Death is not independent censoring for recurrence: it is part of the outcome process.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-terminal-events}
 The marginal mean count
 \[
 \mu(t)=E\{N(t\wedge D)\}

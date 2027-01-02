@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 信息的变分公式"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/fano-inequality-inverse-bounds/"
 note_next_url: "/notes/information-theory/asymptotic-equipartition-property/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Information quantities are convex dual objects. Variational formulas turn entrop
 
 ### Donsker-Varadhan formula
 
-\begin{theorem}
+\begin{theorem}\label{theorem-donsker-varadhan-formula}
 For probability measures \(P\ll Q\) on a finite space,
 \[
 D(P\|Q)=\sup_f\left\{\mathbb E_P f-\log \mathbb E_Q e^f\right\},
@@ -23,7 +25,7 @@ where the supremum ranges over all real functions \(f\). The optimizer is \(f=\l
 
 ### Entropy duality
 
-\begin{corollary}
+\begin{corollary}\label{corollary-entropy-duality}
 The preceding identity is equivalent to
 \[
 \log \mathbb E_Q e^f=\sup_P\{\mathbb E_P f-D(P\|Q)\}.
@@ -43,7 +45,7 @@ Equality holds when \(Q_f=P\).
 
 ### Information projection
 
-\begin{remark}
+\begin{remark}\label{remark-information-projection}
 Minimizing \(D(P\|Q)\) over a convex constraint set gives an information projection. This is the geometric core behind maximum entropy distributions and Sanov conditional limit theorems.
 \end{remark}
 
@@ -51,7 +53,7 @@ Minimizing \(D(P\|Q)\) over a convex constraint set gives an information project
 
 ### Gibbs variational principle
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gibbs-variational-principle}
 For a reference probability \(Q\) and measurable \(f\) with \(Qe^f<\infty\),
 \[
 \log Qe^f=
@@ -74,7 +76,7 @@ Rearrangement gives the upper bound; \(P=P_f\) attains equality.
 
 ### Dual formula for KL divergence
 
-\begin{corollary}
+\begin{corollary}\label{corollary-dual-formula-for-kl-divergence}
 \[
 D(P\|Q)=
 \sup_f\{Pf-\log Qe^f\},
@@ -90,7 +92,7 @@ The Gibbs principle gives
 
 ### Mutual information as a variational divergence
 
-\begin{proposition}
+\begin{proposition}\label{proposition-mutual-information-as-a-variational-divergence}
 \[
 I(X;Y)=
 \inf_{Q_Y}\mathbb E_XD(P_{Y\mid X}\|Q_Y),
@@ -109,7 +111,7 @@ by adding and subtracting \(\log p_Y(Y)\). Minimize the nonnegative second term.
 
 ### Donsker-Varadhan neural lower bounds
 
-\begin{corollary}
+\begin{corollary}\label{corollary-donsker-varadhan-neural-lower-bounds}
 For every critic \(f(x,y)\),
 \[
 I(X;Y)\ge
@@ -122,7 +124,7 @@ Optimizing a restricted critic class gives a lower bound, not generally the exac
 
 ### Fenchel representation of \(f\)-divergences
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fenchel-representation-of-f-divergences}
 Let
 \(D_f(P\|Q)=Q f(\mathrm{d}P/\mathrm{d}Q)\) for convex \(f\) with \(f(1)=0\). If \(f^*\) is the convex conjugate, then
 \[
@@ -141,7 +143,7 @@ Fenchel-Young gives
 
 ### Log-partition derivatives
 
-\begin{proposition}
+\begin{proposition}\label{proposition-log-partition-derivatives}
 Let
 \[
 A(\lambda)=\log Qe^{\lambda f},
@@ -164,7 +166,7 @@ This convexity is the basis of Chernoff bounds, exponential families, thermodyna
 
 ### Entropic risk and robust expectations
 
-\begin{theorem}
+\begin{theorem}\label{theorem-entropic-risk-and-robust-expectations}
 For \(\eta>0\),
 \[
 \frac1\eta\log Qe^{\eta f}
@@ -178,7 +180,7 @@ The left side is an entropic risk measure; the right side is a distributionally 
 
 ### Variational characterization of channel capacity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-variational-characterization-of-channel-capacity}
 For channel \(W(\mathrm{d}y\mid x)\),
 \[
 C=\sup_{P_X}I(X;Y)

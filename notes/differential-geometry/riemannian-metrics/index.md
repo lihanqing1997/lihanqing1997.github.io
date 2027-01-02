@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 黎曼度量"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/lie-derivative-and-cartan-formula/"
 note_next_url: "/notes/differential-geometry/levi-civita-connection/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ angles, volumes, gradients, and distances all arise from this single tensor.
 
 ### Metrics and their existence
 
-\begin{definition}
+\begin{definition}\label{definition-metrics-and-their-existence}
 A Riemannian metric on
 \(M\) is a smooth symmetric \((0,2)\)-tensor \(g\) such that
 \(g_p(v,v)>0\) for every \(v\ne0\). In coordinates,
@@ -25,7 +27,7 @@ g=g_{ij}\,\mathrm{d}x^i\otimes\mathrm{d}x^j,
 where \((g_{ij})\) is positive definite.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-metrics-and-their-existence}
 Every smooth manifold admits
 a Riemannian metric.
 \end{theorem}
@@ -43,7 +45,7 @@ The sum is locally finite and smooth. At each point at least one
 
 ### Length, energy, and distance
 
-\begin{definition}
+\begin{definition}\label{definition-length-energy-and-distance}
 For a piecewise smooth
 curve \(\gamma:[a,b]\to M\),
 \[
@@ -56,7 +58,7 @@ d_g(p,q)=\inf_{\gamma(a)=p,\gamma(b)=q}L(\gamma).
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-length-energy-and-distance}
 On a connected
 Riemannian manifold, \(d_g\) is a metric and induces the original manifold
 topology.
@@ -117,7 +119,7 @@ They satisfy Green's identity
 +\int_{\partial M}h\,\partial_\nu f\,\mathrm{d}A_g.
 \]
 
-\begin{example}[Example (conformal change).]
+\begin{example}[conformal change]\label{example-conformal-change}
 If
 \(\widetilde g=e^{2u}g\) on an \(n\)-manifold, then
 \[

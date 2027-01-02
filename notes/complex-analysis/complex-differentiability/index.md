@@ -5,18 +5,20 @@ breadcrumb_child_label_fr: "1. Différentiabilité complexe"
 breadcrumb_child_label_zh: "1. 复可微性"
 note_back_url: "/notes/complex-analysis/"
 note_next_url: "/notes/complex-analysis/power-series-and-analytic-functions/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
 ### Complex derivative
 
-\begin{definition}
+\begin{definition}\label{definition-complex-derivative}
 Let \(U\subset\mathbb C\) be open. A function \(f:U\to\mathbb C\) is complex differentiable at \(z_0\in U\) if \[ f'(z_0)=\lim_{h\to0}\frac{f(z_0+h)-f(z_0)}{h} \] exists with \(h\in\mathbb C\). The key point is that the limit must be independent of every complex direction.
 \end{definition}
 
 ### Cauchy-Riemann equations
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cauchy-riemann-equations}
 Write \(f=u+iv\) with \(u,v\) real-valued. If \(f\) is complex differentiable and \(u,v\) are real differentiable at \((x,y)\), then \(u_x=v_y\) and \(u_y=-v_x\). Conversely, if the partial derivatives are continuous near the point and satisfy these equations, then \(f\) is holomorphic there.
 \end{theorem}
 
@@ -28,19 +30,19 @@ The derivative of \(f\) as a real map has matrix \(\begin{pmatrix}u_x&u_y\\ v_x&
 
 ### Holomorphic functions
 
-\begin{definition}
+\begin{definition}\label{definition-holomorphic-functions}
 A function is holomorphic on \(U\) if it is complex differentiable at every point of \(U\). It is analytic if it has a convergent power-series expansion near every point. Cauchy's theory will prove that these two notions coincide.
 \end{definition}
 
 ### Basic examples
 
-\begin{example}
+\begin{example}\label{example-basic-examples}
 Polynomials, rational functions away from poles, \(e^z\), \(\sin z\), and \(\cos z\) are holomorphic. The conjugation map \(z\mapsto\overline z\) is real differentiable but not complex differentiable at any point, since the real and imaginary directional quotients disagree.
 \end{example}
 
 ### Local rigidity
 
-\begin{remark}
+\begin{remark}\label{remark-local-rigidity}
 One complex derivative imposes two real first-order equations. This overdetermined nature is why holomorphic functions are much more rigid than general smooth functions of two real variables.
 \end{remark}
 
@@ -61,7 +63,7 @@ f_z=\frac12(f_x-if_y),\qquad
 f_{\bar z}=\frac12(f_x+if_y).
 \]
 
-\begin{theorem}
+\begin{theorem}\label{theorem-real-differentiability-and-wirtinger-derivatives}
 A real-differentiable function
 \(f\) is complex differentiable at \(z_0\) if and only if
 \[
@@ -94,7 +96,7 @@ unless real differentiability is known. A standard sufficient hypothesis is
 that \(u,v\) have first partial derivatives in a neighborhood, continuous at
 the point, and satisfy Cauchy--Riemann there.
 
-\begin{example}[Counterexample.]
+\begin{example}[Counterexample]\label{example-counterexample}
 Define
 \[
 f(z)=
@@ -110,7 +112,7 @@ quotient is \(0\). The complex derivative does not exist.
 
 ### Conformality and the Jacobian
 
-\begin{proposition}
+\begin{proposition}\label{proposition-conformality-and-the-jacobian}
 If \(f\) is holomorphic
 near \(z_0\) and \(f'(z_0)\ne0\), its real differential is multiplication by
 \(f'(z_0)\); it scales lengths by \(|f'(z_0)|\) and rotates oriented angles by

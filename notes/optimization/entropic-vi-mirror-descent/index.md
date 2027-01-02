@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "31. VI entropique et descente miroir"
 breadcrumb_child_label_zh: "31. 熵正则 VI 与镜像下降"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/optimization-error-statistical-error/"
+note_kind: chapter
+note_chapter: 31
 ---
 {% capture lesson %}
 
@@ -14,7 +16,7 @@ inference it produces Gibbs tilts and KL-proximal updates of densities.
 
 ### The Gibbs variational principle
 
-\begin{theorem}[Log-partition duality.]
+\begin{theorem}[Log-partition duality]\label{theorem-log-partition-duality}
 Let \(\mu\)
 be a probability measure and let \(h\) satisfy
 \(0<\int e^h\,\mathrm{d}\mu<\infty\). Then
@@ -49,7 +51,7 @@ mean-field variational inference.
 
 ### A KL-proximal step over densities
 
-\begin{theorem}[Functional mirror update.]
+\begin{theorem}[Functional mirror update]\label{theorem-functional-mirror-update}
 Let
 \(q_k\) be a probability density and let \(g\) be an integrable functional
 gradient. The solution of
@@ -103,7 +105,7 @@ parametric family and uses the Fisher metric on its parameters.
 
 ### Entropic regularization and zero-temperature limits
 
-\begin{proposition}[Soft minimum.]
+\begin{proposition}[Soft minimum]\label{proposition-soft-minimum}
 For real numbers
 \(a_1,\ldots,a_m\) and \(\tau>0\),
 \[

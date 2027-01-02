@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "28. 自然梯度与信息几何优化"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/empirical-risk-m-estimation-objectives/"
 note_next_url: "/notes/optimization/variational-inference-as-optimization/"
+note_kind: chapter
+note_chapter: 28
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ distinguishability rather than arbitrary parameter units.
 
 ### Raising the differential with a metric
 
-\begin{definition}
+\begin{definition}\label{definition-raising-the-differential-with-a-metric}
 Let \(G(\theta)\) be a
 positive-definite Riemannian metric matrix. The Riemannian gradient
 \(\operatorname{grad}_G L(\theta)\) is defined by
@@ -39,7 +41,7 @@ that turns the differential into a tangent direction.
 
 ### Reparametrization covariance
 
-\begin{theorem}[Coordinate invariance.]
+\begin{theorem}[Coordinate invariance]\label{theorem-coordinate-invariance}
 Let
 \(\theta=\phi(\eta)\) be a smooth invertible reparametrization with
 Jacobian \(J=D\phi(\eta)\). If
@@ -83,7 +85,7 @@ quadratic form is the local distinguishability cost of changing the model.
 
 ### The KL trust-region calculation
 
-\begin{theorem}[Natural steepest-ascent direction.]
+\begin{theorem}[Natural steepest-ascent direction]\label{theorem-natural-steepest-ascent-direction}
 The solution of the local problem
 \[
 \max_\delta\ \nabla L(\theta)^\top\delta
@@ -119,7 +121,7 @@ identifiable tangent space.
 
 ### Exponential-family dual coordinates
 
-\begin{example}
+\begin{example}\label{example-exponential-family-dual-coordinates}
 In an exponential family
 \(p_\theta(x)=\exp\{\theta^\top T(x)-A(\theta)\}h(x)\),
 \[

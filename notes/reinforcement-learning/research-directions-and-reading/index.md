@@ -7,15 +7,19 @@ note_back_url: "/notes/reinforcement-learning/"
 note_prev_url: "/notes/reinforcement-learning/matrix-analysis-and-fixed-points/"
 note_template: unified-v1
 note_kind: reading
+note_chapter: R
 ---
 {% capture lesson %}
+
+**Learning goal.** Evaluate a research claim by identifying its estimand, evaluation procedure and possible sources of proxy reward failure.
+{: .note-learning-goal}
 
 {::nomarkdown}
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
 {:/nomarkdown}
 
 {::nomarkdown}
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">Sources and further reading</a></nav>
 {:/nomarkdown}
 
 {::nomarkdown}
@@ -104,104 +108,58 @@ For example, let \(D_i\) be the new tutor’s score minus the old tutor’s on p
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-R-1}
+<span class="rl-anchor" id="exercise-43-1"></span><span class="rl-anchor" id="exercise-28-1"></span> Use the tutor example to calculate the two changes. Can rescaling the proxy by a positive constant fix the ordering?
 
-<li id="exercise-R-1" markdown="1">
-
-<span class="rl-anchor" id="exercise-43-1"></span>
-
-<span class="rl-anchor" id="exercise-28-1"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-R-1">Exercise R.1.</a></strong> Use the tutor example to calculate the two changes. Can rescaling the proxy by a positive constant fix the ordering?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Subtract the first score from the second.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The proxy gains \(0.15\) and correctness loses \(0.13\). A positive rescaling preserves every ranking and cannot reverse this discrepancy.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-R-2}
+<span class="rl-anchor" id="exercise-43-2"></span><span class="rl-anchor" id="exercise-28-2"></span> Ten prompts have twenty responses each. Why might a standard error based on \(200\) independent responses be too small?
 
-</li>
-
-<li id="exercise-R-2" markdown="1">
-
-<span class="rl-anchor" id="exercise-43-2"></span>
-
-<span class="rl-anchor" id="exercise-28-2"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-R-2">Exercise R.2.</a></strong> Ten prompts have twenty responses each. Why might a standard error based on \(200\) independent responses be too small?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Consider perfect correlation within a prompt.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 If all responses to each prompt agree, there are ten independent values. Treating duplicates as independent can shrink the standard error by roughly \(\sqrt{20}\). Aggregate or resample at the prompt level.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-R-3}
+<span class="rl-anchor" id="exercise-43-3"></span> A verifier agrees with humans on \(99\%\) of old outputs. Construct a policy that fails after optimization.
 
-</li>
-
-<li id="exercise-R-3" markdown="1">
-
-<span class="rl-anchor" id="exercise-43-3"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-R-3">Exercise R.3.</a></strong> A verifier agrees with humans on \(99\%\) of old outputs. Construct a policy that fails after optimization.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Concentrate the new distribution on the disagreement set.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Suppose the remaining one percent are wrong answers the verifier always accepts. A policy that generates only those answers obtains perfect verifier reward and zero correctness. Historical average agreement did not control the shifted distribution.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-R-4}
+<span class="rl-anchor" id="exercise-43-4"></span> Two systems have the same average score. What information could change a deployment decision?
 
-</li>
-
-<li id="exercise-R-4" markdown="1">
-
-<span class="rl-anchor" id="exercise-43-4"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-R-4">Exercise R.4.</a></strong> Two systems have the same average score. What information could change a deployment decision?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Consider who bears the errors and how much each attempt costs.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 One system may fail systematically on an underrepresented group or require ten times as many attempts. Compare conditional outcomes and costs at the same budget, and specify acceptable risks before choosing. The mean alone does not identify these quantities.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3><ul>
 <li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, Reinforcement Learning: An Introduction, second edition</a></li>
 <li><a href="https://tor-lattimore.com/downloads/book/book.pdf">Lattimore–Szepesvári, Bandit Algorithms</a></li>
 <li><a href="https://arxiv.org/abs/2209.13085">Skalse et al., Defining and characterizing reward hacking</a></li>

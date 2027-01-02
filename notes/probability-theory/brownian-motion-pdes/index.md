@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "44. 布朗运动与偏微分方程"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/multidimensional-brownian-motion/"
 note_next_url: "/notes/probability-theory/continuous-time-martingales-local-martingales/"
+note_kind: chapter
+note_chapter: 44
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Brownian transition probabilities form the heat semigroup, and Brownian stopping
 
 ### The heat kernel
 
-\begin{definition}
+\begin{definition}\label{definition-the-heat-kernel}
 For bounded measurable \(f\),
 \[
 P_tf(x)=\mathbb E_xf(B_t)
@@ -27,7 +29,7 @@ p_t(x,y)
 \]
 \end{definition}
 
-\begin{proposition}[Proposition (Gaussian semigroup).]
+\begin{proposition}[Gaussian semigroup]\label{proposition-gaussian-semigroup}
 \[
 p_{t+s}(x,z)
 =
@@ -42,7 +44,7 @@ The sum of independent
 \(N_d(0,(t+s)I_d)\). Convolution of their densities gives the kernel identity, and Fubini gives the operator identity.
 \end{proof}
 
-\begin{theorem}[Theorem (heat equation).]
+\begin{theorem}[heat equation]\label{theorem-heat-equation}
 If \(f\) is bounded and continuous, then for \(t>0\),
 \[
 u(t,x)=P_tf(x)
@@ -66,7 +68,7 @@ For \(t\ge\varepsilon>0\), every derivative is dominated by an integrable polyno
 
 ### The Brownian generator
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-brownian-generator}
 For
 \(f\in C_b^2(\mathbb R^d)\) with uniformly continuous second derivatives,
 \[
@@ -96,7 +98,7 @@ Split the remainder on \(\{\|h\|\le\delta\}\) and its Gaussian tail to show
 
 ### Harmonic measure and the Dirichlet problem
 
-\begin{definition}
+\begin{definition}\label{definition-harmonic-measure-and-the-dirichlet-problem}
 For an open domain
 \(D\subset\mathbb R^d\), let
 \[
@@ -109,7 +111,7 @@ The exit distribution
 on \(\partial D\) is harmonic measure.
 \end{definition}
 
-\begin{theorem}[Theorem (probabilistic Dirichlet representation).]
+\begin{theorem}[probabilistic Dirichlet representation]\label{theorem-probabilistic-dirichlet-representation}
 Let \(D\) be bounded and regular for Brownian motion, and let \(g\in C(\partial D)\). Then
 \[
 u(x)=\mathbb E_xg(B_{\tau_D})
@@ -133,7 +135,7 @@ Taking \(U\) to be a ball proves the mean-value property, hence harmonicity. Bou
 \(v(x)=\mathbb E_xg(B_{\tau_D})=u(x)\).
 \end{proof}
 
-\begin{corollary}[Corollary (mean-value property).]
+\begin{corollary}[mean-value property]\label{corollary-mean-value-property}
 If \(h\) is harmonic on a neighborhood of the closed ball
 \(\overline B(x,r)\), then
 \[
@@ -152,7 +154,7 @@ Optional stopping gives the first equality. Rotational invariance of Brownian mo
 
 ### The Poisson problem and occupation time
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-poisson-problem-and-occupation-time}
 Suppose \(D\) is a bounded regular domain and \(f\) is bounded continuous. Then
 \[
 u(x)=\mathbb E_x\int_0^{\tau_D}f(B_s)\,\mathrm{d} s
@@ -178,7 +180,7 @@ Let \(t\to\infty\); the boundary term tends to zero and dominated convergence gi
 
 ### Feynman-Kac formula
 
-\begin{theorem}
+\begin{theorem}\label{theorem-feynman-kac-formula}
 Let \(V\) be bounded below and sufficiently regular, and let \(f\) be bounded. Define
 \[
 u(t,x)

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. 定向与流形上的积分"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/differential-forms/"
 note_next_url: "/notes/differential-geometry/stokes-theorem/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ then reduce the global integral to ordinary multivariable integration.
 
 ### Orientation
 
-\begin{definition}
+\begin{definition}\label{definition-orientation}
 An orientation of an
 \(n\)-manifold is a smooth choice of one of the two orientation classes of
 ordered bases of \(T_pM\). Equivalently, it is an atlas whose transition maps
 have positive Jacobian determinant.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-orientation}
 A smooth \(n\)-manifold
 is orientable if and only if it admits a nowhere-vanishing \(n\)-form.
 \end{proposition}
@@ -35,13 +37,13 @@ Because transition determinants are positive, the local forms have
 compatible sign, and their weighted sum never vanishes.
 \end{proof}
 
-The M?bius strip is nonorientable: transporting a transverse frame once
+The Möbius strip is nonorientable: transporting a transverse frame once
 around its central circle reverses orientation. Every connected orientable
 manifold has exactly two orientations.
 
 ### Integration of top forms
 
-\begin{definition}
+\begin{definition}\label{definition-integration-of-top-forms}
 If \(\omega\) is a
 compactly supported \(n\)-form contained in a positively oriented chart
 \((U,x)\), with
@@ -53,7 +55,7 @@ For general compact support, choose an oriented partition of unity and sum
 the chart integrals.
 \end{definition}
 
-\begin{proposition}[Proposition (change of variables).]
+\begin{proposition}[change of variables]\label{proposition-change-of-variables}
 If
 \(F:M\to N\) is an orientation-preserving diffeomorphism and \(\omega\) is a
 compactly supported top form, then

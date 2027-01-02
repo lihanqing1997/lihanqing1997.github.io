@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. 由散度三阶导数得到联络"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/divergences-local-geometry/"
 note_next_url: "/notes/information-geometry/kl-divergence-canonical-example/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Divergence third derivatives explain why information geometry naturally has two 
 
 The diagonal \(p=q\) is where a contrast function becomes local geometry.
 
-\begin{definition}
+\begin{definition}\label{definition-diagonal-derivative-calculus}
 For coordinates \(\theta\) on the first argument and \(\theta'\) on the second, diagonal evaluation means setting \(\theta'=\theta\) after differentiating. Unprimed indices differentiate the first argument; primed indices differentiate the second.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-diagonal-derivative-calculus}
 Differentiating before restricting to the diagonal is essential. Restricting first would make \(D(p,p)=0\) identically and lose all geometry.
 \end{remark}
 
@@ -27,7 +29,7 @@ Differentiating before restricting to the diagonal is essential. Restricting fir
 
 The third derivatives of a divergence define two sets of Christoffel symbols.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-connection-coefficients}
 Let \(D\) generate metric \(g_{ij}=-\partial_i\partial_{j'}D|_{\mathrm{diag}}\). Define
 \[
 \Gamma_{ijk}=-\partial_i\partial_j\partial_{k'}D|_{\mathrm{diag}},
@@ -45,7 +47,7 @@ Symmetry of second derivatives in the unprimed pair gives \(\Gamma_{ijk}=\Gamma_
 
 For KL divergence, the induced pair is the exponential and mixture connections.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-kl-divergence-case}
 On a regular positive model, \(D_{\mathrm{KL}}(p_\theta\|p_{\theta'})\) induces the Fisher metric and the standard dual pair of exponential and mixture connections.
 \end{theorem}
 
@@ -57,7 +59,7 @@ The second mixed derivative of KL gives the Fisher metric by the usual score-Hes
 
 The divergence fixes both local metric and preferred affine structure.
 
-\begin{remark}
+\begin{remark}\label{remark-choice-of-divergence}
 A Riemannian metric alone does not determine the exponential and mixture connections. A divergence contains third-order information, and this third-order information is exactly what specifies the dual affine structure.
 \end{remark}
 
@@ -75,7 +77,7 @@ g_{ij}=-\partial_i\partial_{j'}\mathcal D|,
 \]
 Indices on connection coefficients are lowered with \(g\).
 
-\begin{theorem}
+\begin{theorem}\label{theorem-eguchi-s-derivative-construction}
 If \(g\) is positive definite,
 the formulas define torsion-free affine connections dual with respect to
 \(g\).
@@ -107,7 +109,7 @@ defines genuine connections, not three-tensors.
 
 ### Bregman calculation
 
-\begin{example}
+\begin{example}\label{example-bregman-calculation}
 For a strictly convex
 \(\psi\),
 \[
@@ -125,7 +127,7 @@ dually flat geometry.
 
 ### Gauge freedom
 
-\begin{proposition}
+\begin{proposition}\label{proposition-gauge-freedom}
 Replacing
 \(\mathcal D(p,q)\) by
 \[

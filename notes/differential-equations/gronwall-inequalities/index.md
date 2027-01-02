@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 格朗沃尔不等式"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/maximal-solutions-and-blow-up/"
 note_next_url: "/notes/differential-equations/flows-and-phase-portraits/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ dependence, global existence, and numerical convergence.
 
 ### Integral Gronwall inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-integral-gronwall-inequality}
 Let \(u\ge0\) be continuous on
 \([t_0,T]\), let \(a\ge0\), and let \(b\ge0\) be integrable. If
 \[
@@ -44,7 +46,7 @@ follows by replacing \(a\) with \(\varepsilon\) and letting
 
 ### Inhomogeneous form
 
-\begin{theorem}
+\begin{theorem}\label{theorem-inhomogeneous-form}
 If
 \[
 u(t)\le a(t)+\int_{t_0}^tb(s)u(s)\,\mathrm{d}s,
@@ -78,7 +80,7 @@ rate.
 
 ### Discrete Gronwall
 
-\begin{theorem}
+\begin{theorem}\label{theorem-discrete-gronwall}
 If
 \[
 u_n\le a+\sum_{j=0}^{n-1}h_jb_ju_j,

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 条件概率与正则条件分布"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/pushforward-measures-densities/"
 note_next_url: "/notes/probability-theory/conditional-expectation/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Conditional probability is probability after observing information. Regular cond
 
 Conditional probabilities are conditional expectations of indicators.
 
-\begin{definition}
+\begin{definition}\label{definition-conditioning-on-a-sigma-field}
 For an event \(A\in\mathcal F\) and a sub-\(\sigma\)-field \(\mathcal G\), define
 \[
 P(A\mid\mathcal G)=\mathbb E[1_A\mid\mathcal G].
@@ -27,7 +29,7 @@ It is a \(\mathcal G\)-measurable random variable, unique almost surely.
 
 A regular conditional distribution chooses versions consistently over all target sets.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-regular-conditional-laws}
 If \(X\) takes values in a standard Borel space \(S\), then there exists a probability kernel \(K(\omega,B)\) such that \(K(\cdot,B)\) is \(\mathcal G\)-measurable, \(K(\omega,\cdot)\) is a probability measure, and \(K(\cdot,B)=P(X\in B\mid\mathcal G)\) a.s. for every \(B\in\mathcal B(S)\).
 \end{theorem}
 
@@ -43,11 +45,11 @@ F_\omega(t)=\inf_{q>t,\ q\in\mathbb Q}F_q(\omega),
 and let \(K(\omega,\cdot)\) be its Lebesgue-Stieltjes measure. Measurability holds first on rational half-lines and extends to all Borel sets by a monotone-class argument. Transport the kernel back through the measurable isomorphism.
 \end{proof}
 
-\begin{definition}
+\begin{definition}\label{definition-regular-conditional-laws}
 A probability kernel from \((T,\mathcal T)\) to \((S,\mathcal S)\) is a map \(K:T\times\mathcal S\to[0,1]\) such that \(K(t,\cdot)\) is a probability measure for every \(t\), and \(K(\cdot,B)\) is \(\mathcal T\)-measurable for every \(B\).
 \end{definition}
 
-\begin{theorem}[Theorem (conditioning on a random variable).]
+\begin{theorem}[conditioning on a random variable]\label{theorem-conditioning-on-a-random-variable}
 If \(Y\) is standard Borel valued, then there is a kernel \(K(y,\mathrm{d}x)\), unique \(P_Y\)-almost everywhere, such that
 \[
 P(X\in A,Y\in B)
@@ -64,7 +66,7 @@ Apply the regular-conditional theorem with \(\mathcal G=\sigma(Y)\). By the Doob
 
 Regular conditionals turn conditional expectations into integrals against kernels.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-disintegration-formula}
 If \(K\) is a regular conditional law of \(X\) given \(\mathcal G\), then for nonnegative or integrable \(g\),
 \[
 \mathbb E[g(X)\mid\mathcal G](\omega)=\int_S g(x)\,K(\omega,\mathrm{d}x)
@@ -76,7 +78,7 @@ for a suitable version.
 For indicators \(g=1_B\), this is the defining property of \(K\). Linearity gives simple functions, monotone convergence gives nonnegative measurable functions, and positive-negative decomposition gives integrable functions.
 \end{proof}
 
-\begin{example}[Example (Gaussian conditioning).]
+\begin{example}[Gaussian conditioning]\label{example-gaussian-conditioning}
 If
 \[
 \begin{pmatrix}X\\Y\end{pmatrix}
@@ -98,7 +100,7 @@ X\mid(Y=y)\sim N\!\left(
 Completing the square in the joint Gaussian density proves the formula. The conditional covariance is the Schur complement and does not depend on the observed value.
 \end{example}
 
-\begin{remark}
+\begin{remark}\label{remark-disintegration-formula}
 For a single event \(A\), \(P(A\mid\mathcal G)\) always exists as a Radon-Nikodym derivative. A regular conditional law asks for uncountably many eventwise versions to fit together into one countably additive measure for almost every conditioning value. That simultaneous choice can fail on arbitrary measurable spaces; the standard Borel hypothesis is the structural remedy.
 \end{remark}
 

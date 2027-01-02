@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 类型方法"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/entropy-rates-stochastic-processes/"
 note_next_url: "/notes/information-theory/sanov-theorem-information-projections/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The method of types replaces sums over sequences by sums over empirical distribu
 
 ### Types and type classes
 
-\begin{definition}
+\begin{definition}\label{definition-types-and-type-classes}
 For \(x^n\in\mathcal X^n\), its type \(\widehat P_{x^n}\) is the empirical distribution
 \[
 \widehat P_{x^n}(a)=\frac1n\sum_{i=1}^n\mathbf 1\{x_i=a\}.
@@ -23,7 +25,7 @@ The type class \(T_Q\) is the set of strings having type \(Q\).
 
 ### Counting theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-counting-theorem}
 For a type \(Q\) on alphabet \(\mathcal X\),
 \[
 \frac{\exp(nH(Q))}{(n+1)^{|\mathcal X|}}\le |T_Q|\le \exp(nH(Q)).
@@ -39,7 +41,7 @@ The size of \(T_Q\) is \(n!/\prod_a(nQ(a))!\). Stirling bounds give the exponent
 
 ### Why types matter
 
-\begin{remark}
+\begin{remark}\label{remark-why-types-matter}
 Type bounds explain why KL divergence appears in statistics: the number of strings with empirical law \(Q\) is about \(e^{nH(Q)}\), while each has probability about \(e^{-n(H(Q)+D(Q\|P))}\). The entropy terms cancel, leaving \(e^{-nD(Q\|P)}\).
 \end{remark}
 
@@ -47,7 +49,7 @@ Type bounds explain why KL divergence appears in statistics: the number of strin
 
 ### Types and type classes
 
-\begin{definition}
+\begin{definition}\label{definition-types-and-type-classes-2}
 The type of
 \(x^n\in\mathcal X^n\) is its empirical distribution
 \[
@@ -58,7 +60,7 @@ The type class \(T_Q\) contains all sequences of type \(Q\).
 
 ### Number of types
 
-\begin{proposition}
+\begin{proposition}\label{proposition-number-of-types}
 If
 \(|\mathcal X|=m\), then the number of \(n\)-types is at most
 \[
@@ -73,7 +75,7 @@ Each count
 
 ### Size of a type class
 
-\begin{theorem}
+\begin{theorem}\label{theorem-size-of-a-type-class}
 For every \(n\)-type \(Q\),
 \[
 \frac{1}{(n+1)^m}e^{nH(Q)}
@@ -91,7 +93,7 @@ Since \(Q^n(T_Q)\le1\), the upper bound follows. The type classes partition \(\m
 
 ### Probability of a type
 
-\begin{theorem}
+\begin{theorem}\label{theorem-probability-of-a-type}
 If \(X^n\sim P^n\), then
 \[
 \frac1{(n+1)^m}e^{-nD(Q\|P)}
@@ -111,13 +113,13 @@ Multiply by the type-class cardinality bounds.
 
 ### Conditional types
 
-\begin{definition}
+\begin{definition}\label{definition-conditional-types}
 Given an input sequence
 \(x^n\) of type \(P_X\), a conditional type \(V(y\mid x)\) records output frequencies within positions carrying each \(x\). The joint type is
 \(P_X(x)V(y\mid x)\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conditional-types}
 The conditional type class satisfies
 \[
 (n+1)^{-|\mathcal X||\mathcal Y|}
@@ -140,7 +142,7 @@ Partition positions by input symbol and apply ordinary type-class bounds within 
 
 ### Binary example
 
-\begin{example}
+\begin{example}\label{example-binary-example}
 For
 \(X_i\sim\operatorname{Bernoulli}(p)\), the event
 \(\overline X_n=q\) is a type class and
@@ -160,7 +162,7 @@ The notation \(a_n\doteq e^{-nI}\) discards factors with
 
 ### Typicality from types
 
-\begin{proposition}
+\begin{proposition}\label{proposition-typicality-from-types}
 For every closed set of distributions \(F\) not containing \(P\),
 \[
 P\{\widehat P_n\in F\}

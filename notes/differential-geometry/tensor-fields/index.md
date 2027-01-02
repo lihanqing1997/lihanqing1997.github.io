@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 张量场"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/vector-fields-and-flows/"
 note_next_url: "/notes/differential-geometry/submanifolds-and-immersions/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ the linear operators used throughout geometry and physics.
 
 ### Tensor spaces
 
-\begin{definition}
+\begin{definition}\label{definition-tensor-spaces}
 A tensor of type
 \((r,s)\) at \(p\) is an element
 \[
@@ -45,7 +47,7 @@ lower index and lowers both counts by one. For a \((1,1)\)-tensor \(A\),
 contraction is the coordinate-independent trace
 \(\operatorname{tr}A=A^i_i\).
 
-\begin{proposition}
+\begin{proposition}\label{proposition-tensor-operations}
 Contraction is
 well-defined independently of a basis.
 \end{proposition}
@@ -70,7 +72,7 @@ diffeomorphism or additional compatibility is available. This asymmetry
 explains why differential forms behave especially well under arbitrary
 smooth maps.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-pullback-and-pushforward}
 Pullback is functorial:
 \[
 (G\circ F)^*=F^*\circ G^*,\qquad \operatorname{id}^*=\operatorname{id}.
@@ -98,7 +100,7 @@ Differential \(k\)-forms are alternating covariant \(k\)-tensors.
 
 ### Why ordinary derivatives of components are not tensors
 
-\begin{example}
+\begin{example}\label{example-why-ordinary-derivatives-of-components-are-not-tensors}
 If
 \(X=X^i\partial_i\), then under a coordinate change the derivatives
 \(\partial_jX^i\) acquire second derivatives of the transition map. They do

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 加速失效时间模型与变换模型"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/model-diagnostics-and-alternatives/"
 note_next_url: "/notes/survival-analysis/interval-censoring-and-truncation/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Proportional hazards is one way to compare event-time distributions, not the def
 
 ### Accelerated failure-time structure
 
-\begin{definition}
+\begin{definition}\label{definition-accelerated-failure-time-structure}
 An accelerated failure-time (AFT) model is
 \[
 \log T=\beta^\top Z+\varepsilon,
@@ -26,7 +28,7 @@ T=e^{\beta^\top Z}T_0,
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-accelerated-failure-time-structure}
 If \(S_0\), \(f_0\), and \(\lambda_0\) are the survival, density, and hazard of \(T_0\), then
 \[
 S(t\mid z)=S_0(te^{-\beta^\top z}),
@@ -50,7 +52,7 @@ P(T>t\mid z)=P(T_0>te^{-\beta^\top z}).
 Differentiate to obtain the density, then divide density by survival for the hazard.
 \end{proof}
 
-\begin{example}[Example (acceleration factor).]
+\begin{example}[acceleration factor]\label{example-acceleration-factor}
 For a binary treatment \(A\),
 \[
 \frac{Q_{T\mid A=1}(q)}
@@ -62,7 +64,7 @@ for every quantile \(q\in(0,1)\). If \(e^\beta=1.4\), every conditional survival
 
 ### Parametric censored likelihood
 
-\begin{theorem}
+\begin{theorem}\label{theorem-parametric-censored-likelihood}
 Let
 \[
 e_i(\beta)=\log X_i-\beta^\top Z_i.
@@ -93,7 +95,7 @@ Normal, logistic, and extreme-value errors yield lognormal, log-logistic, and We
 
 ### Weibull duality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-weibull-duality}
 The Weibull family is both AFT and proportional hazards. If
 \[
 S_0(t)=e^{-t^\alpha},
@@ -124,7 +126,7 @@ Outside the Weibull family, an AFT model does not generally have proportional ha
 
 ### Rank-based semiparametric estimation
 
-\begin{definition}
+\begin{definition}\label{definition-rank-based-semiparametric-estimation}
 Let residuals
 \[
 e_i(\beta)=\log X_i-\beta^\top Z_i.
@@ -139,7 +141,7 @@ U_G(\beta)
 It is the subgradient of a convex rank-loss function, up to sign.
 \end{definition}
 
-\begin{proposition}[Proposition (unbiasedness at the AFT parameter).]
+\begin{proposition}[unbiasedness at the AFT parameter]\label{proposition-unbiasedness-at-the-aft-parameter}
 Under independent censoring after the required conditioning and the AFT model,
 \[
 E\{U_G(\beta_0)\}=0.
@@ -158,7 +160,7 @@ Solving \(U_G(\beta)=0\) gives a root-\(n\) estimator under regularity. Its nons
 
 ### Buckley-James imputation
 
-\begin{definition}
+\begin{definition}\label{definition-buckley-james-imputation}
 Let
 \[
 Y_i=\log X_i,\qquad e_i(\beta)=Y_i-\beta^\top Z_i.
@@ -178,7 +180,7 @@ This is a self-consistency algorithm: impute conditional residual means under th
 
 ### General transformation models
 
-\begin{definition}
+\begin{definition}\label{definition-general-transformation-models}
 A semiparametric transformation model has
 \[
 G\{S(t\mid Z)\}=H(t)+\beta^\top Z,
@@ -186,12 +188,12 @@ G\{S(t\mid Z)\}=H(t)+\beta^\top Z,
 where \(G:(0,1)\to\mathbb R\) is known and monotone, while \(H\) is an unknown monotone baseline transformation.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-general-transformation-models}
 - With \(G(s)=\log\{-\log s\}\), \[ \log\{-\log S(t\mid Z)\} =\log\Lambda_0(t)+\beta^\top Z, \] which is proportional hazards.
 - With \(G(s)=\log\{(1-s)/s\}\), \[ \operatorname{logit}F(t\mid Z)=H(t)+\beta^\top Z, \] which is proportional odds.
 \end{example}
 
-\begin{proposition}[Proposition (proportional odds).]
+\begin{proposition}[proportional odds]\label{proposition-proportional-odds}
 In the proportional-odds model,
 \[
 \frac{F(t\mid z_1)/S(t\mid z_1)}

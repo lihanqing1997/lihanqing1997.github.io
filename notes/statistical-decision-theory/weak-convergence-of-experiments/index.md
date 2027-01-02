@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 实验的弱收敛"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/contiguity/"
 note_next_url: "/notes/statistical-decision-theory/le-cam-lemmas/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -24,7 +26,7 @@ L_n=(L_{n,1},\ldots,L_{n,k}),
 L_{n,j}=\frac{\mathrm{d}P_{n,j}}{\mathrm{d}P_{n,0}}.
 \]
 
-\begin{definition}
+\begin{definition}\label{definition-canonical-finite-experiments}
 The finite experiments
 \(\mathcal E_n\) converge weakly to
 \(\mathcal E=\{P_0,\ldots,P_k\}\) if, under \(P_{n,0}\),
@@ -40,7 +42,7 @@ L_n\rightsquigarrow L
 under \(P_0\).
 \end{definition}
 
-\begin{theorem}[Theorem (canonical representation).]
+\begin{theorem}[canonical representation]\label{theorem-canonical-representation}
 Suppose
 \[
 L_n\rightsquigarrow L=(L_1,\ldots,L_k)
@@ -63,7 +65,7 @@ The condition \(EL_j=1\) prevents probability mass from disappearing in the limi
 
 ### Recovering laws under other parameters
 
-\begin{proposition}
+\begin{proposition}\label{proposition-recovering-laws-under-other-parameters}
 If
 \((T_n,L_n)\rightsquigarrow(T,L)\) under \(P_{n,0}\) and
 \(L_{n,j}\) is uniformly integrable, then under \(P_{n,j}\),
@@ -81,7 +83,7 @@ This is Le Cam's third lemma. It shows that the base law and likelihood-ratio co
 
 ### General parameter sets
 
-\begin{definition}
+\begin{definition}\label{definition-general-parameter-sets}
 Experiments
 \(\mathcal E_n=\{P_{n,\theta}:\theta\in\Theta\}\) converge weakly to
 \(\mathcal E=\{P_\theta:\theta\in\Theta\}\) if, for every finite
@@ -94,7 +96,7 @@ This projective definition does not require one dominating measure for the entir
 
 ### Finite decision values
 
-\begin{theorem}
+\begin{theorem}\label{theorem-finite-decision-values}
 Suppose a finite experiment
 \(\mathcal E_n\) converges weakly to \(\mathcal E\), and let the action space be finite with bounded loss. Then the optimal Bayes risks converge:
 \[
@@ -111,7 +113,7 @@ In canonical likelihood-ratio coordinates, a randomized rule is a measurable map
 
 ### Weak convergence versus Le Cam distance
 
-\begin{proposition}
+\begin{proposition}\label{proposition-weak-convergence-versus-le-cam-distance}
 If
 \[
 \Delta(\mathcal E_n,\mathcal E)\to0,
@@ -123,7 +125,7 @@ Le Cam distance transfers all bounded-loss decision problems uniformly over the 
 
 ### Gaussian likelihood-ratio limits
 
-\begin{example}
+\begin{example}\label{example-gaussian-likelihood-ratio-limits}
 If for each finite
 \(h_1,\ldots,h_k\),
 \[

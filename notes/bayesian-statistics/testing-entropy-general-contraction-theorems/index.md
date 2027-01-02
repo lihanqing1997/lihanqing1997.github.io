@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "29. 检验、熵与一般收缩定理"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/consistency-and-contraction/"
 note_next_url: "/notes/bayesian-statistics/contraction-rates-density-regression-white-noise/"
+note_kind: chapter
+note_chapter: 29
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ General contraction theorems turn posterior rate proofs into three verifications
 
 The posterior denominator is controlled by prior mass in KL-type neighborhoods.
 
-\begin{definition}
+\begin{definition}\label{definition-prior-mass-condition}
 A KL-variance neighborhood is
 \[
 B_n(P_0,\varepsilon)=\{P:K(P_0,P)\le\varepsilon^2,\; V(P_0,P)\le\varepsilon^2\},
@@ -23,7 +25,7 @@ B_n(P_0,\varepsilon)=\{P:K(P_0,P)\le\varepsilon^2,\; V(P_0,P)\le\varepsilon^2\},
 where \(V(P_0,P)=P_0[\log(p_0/p)-K(P_0,P)]^2\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-prior-mass-condition}
 If \(\Pi(B_n(P_0,\varepsilon_n))\ge \exp(-C n\varepsilon_n^2)\), then the posterior denominator is not smaller than \(\exp(-(C+c)n\varepsilon_n^2)\) with high \(P_0\)-probability.
 \end{proposition}
 
@@ -35,11 +37,11 @@ Integrate the likelihood ratio over the KL-variance ball. The mean and variance 
 
 A sieve restricts attention to a high-prior-mass subset of manageable complexity.
 
-\begin{definition}
+\begin{definition}\label{definition-entropy-of-sieves}
 The covering number \(N(\varepsilon,\mathcal F,d)\) is the smallest number of \(d\)-balls of radius \(\varepsilon\) needed to cover \(\mathcal F\). Its logarithm is metric entropy.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-entropy-of-sieves}
 If \(\log N(\varepsilon_n,\mathcal F_n,d)\lesssim n\varepsilon_n^2\), then tests can often be union-bounded over an \(\varepsilon_n\)-net of \(\mathcal F_n\).
 \end{proposition}
 
@@ -51,7 +53,7 @@ A test for one separated ball has exponentially small type-II error. Applying th
 
 The theorem combines the denominator, sieve, and testing bounds.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-general-contraction-theorem}
 If the prior mass, sieve entropy, sieve complement mass, and testing conditions all hold at \(\varepsilon_n\), then the posterior contracts at rate \(\varepsilon_n\) up to a sufficiently large constant.
 \end{theorem}
 
@@ -63,13 +65,13 @@ Decompose the posterior outside the target ball into the part inside the sieve a
 
 The metric must match both testing and the scientific target.
 
-\begin{remark}
+\begin{remark}\label{remark-choice-of-metric}
 Hellinger distance is natural for density testing; \(L^2\) is natural in Gaussian white noise; weaker metrics may yield faster rates but less inferential content.
 \end{remark}
 
 ### Covering and packing numbers
 
-\begin{definition}
+\begin{definition}\label{definition-covering-and-packing-numbers}
 The covering number
 \[
 N(\varepsilon,\mathcal F,d)
@@ -92,7 +94,7 @@ Any \(\varepsilon\)-cover can contain at most one point of a \(2\varepsilon\)-pa
 
 ### Uniform tests from entropy
 
-\begin{lemma}
+\begin{lemma}\label{lemma-uniform-tests-from-entropy}
 Suppose for each fixed \(P_1\) with
 \(d(P_1,P_0)\ge\varepsilon\), there is a test whose two errors are at most
 \(e^{-cn\varepsilon^2}\) uniformly over a ball
@@ -119,7 +121,7 @@ Every alternative belongs to one ball, so its type-II error is bounded by that l
 
 ### General posterior contraction theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-general-posterior-contraction-theorem}
 Let \(X^{(n)}\sim P_0^{(n)}\), and let \(d_n\) be a testing metric. Suppose
 \(\varepsilon_n\downarrow0\) and
 \(n\varepsilon_n^2\to\infty\). Assume there are sieves \(\mathcal P_n\) and constants \(C_1,C_2,C_3>0\) such that:
@@ -167,7 +169,7 @@ in inverse problems, it is often the norm after the forward operator. Contractio
 
 ### Prior-dependent and target rates
 
-\begin{theorem}[Theorem (two-rate version).]
+\begin{theorem}[two-rate version]\label{theorem-two-rate-version}
 Suppose KL prior mass is available at rate \(\bar\varepsilon_n\), while sieve entropy is controlled at rate \(\varepsilon_n\), with
 \[
 \varepsilon_n\ge\bar\varepsilon_n,\qquad
@@ -181,7 +183,7 @@ This separates approximation/prior concentration from global complexity. The slo
 
 ### Metric strengthening by interpolation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-metric-strengthening-by-interpolation}
 Suppose posterior mass lies in a Hölder ball
 \(\|f\|_{C^\beta}\le R_n\), and contraction holds in \(L^2\) at rate
 \(\varepsilon_n\). An interpolation inequality of the form
@@ -204,7 +206,7 @@ Apply the interpolation inequality on the high-posterior-probability sieve and s
 
 ### Why entropy cannot be omitted
 
-\begin{remark}
+\begin{remark}\label{remark-why-entropy-cannot-be-omitted}
 Large local prior mass alone can coexist with enormous mass spread over exponentially many alternatives. Tests must defeat the whole alternative, and entropy quantifies how many local tests are needed. Conversely, a tiny model with excellent entropy can contract slowly if the prior puts exponentially little mass near truth. Rate proofs need both local concentration and global complexity.
 \end{remark}
 

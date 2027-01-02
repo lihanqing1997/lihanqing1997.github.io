@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 局部渐近极小极大理论"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/local-asymptotic-normality/"
 note_next_url: "/notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ LAN identifies a Gaussian limit experiment. Local asymptotic minimax theory conv
 
 ### Local loss and neighborhood risk
 
-\begin{definition}
+\begin{definition}\label{definition-local-loss-and-neighborhood-risk}
 Let the LAN rate be \(r_n\), and let \(T_n\) estimate \(\theta\). For a loss
 \(\ell:\mathbb R^p\to[0,\infty)\), the local risk at \(h\) is
 \[
@@ -30,7 +32,7 @@ The centering uses the true local parameter. A fixed estimator bias of order \(r
 
 ### The Gaussian benchmark
 
-\begin{theorem}[Theorem (Gaussian location minimaxity).]
+\begin{theorem}[Gaussian location minimaxity]\label{theorem-gaussian-location-minimaxity}
 Observe
 \(Y=h+Z\), \(Z\sim N_p(0,I^{-1})\), \(h\in\mathbb R^p\). Let \(\ell\) be bowl-shaped: its sublevel sets are convex and symmetric about zero. Then
 \[
@@ -52,7 +54,7 @@ The identity estimator has constant risk \(E\ell(Z)\), giving the upper bound. F
 
 ### The local asymptotic minimax theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-local-asymptotic-minimax-theorem}
 Suppose the experiments are LAN at \(\theta_0\) with nonsingular information \(I\), and let \(\ell\) be bounded, continuous, and bowl-shaped. Then
 \[
 \lim_{c\to\infty}\liminf_{n\to\infty}
@@ -84,7 +86,7 @@ Take the infimum over \(T_n\). Then increase the finite support and choose prior
 
 ### A covariance lower bound
 
-\begin{corollary}
+\begin{corollary}\label{corollary-a-covariance-lower-bound}
 Under quadratic loss, no estimator sequence can have uniformly smaller local asymptotic mean squared error than
 \[
 \operatorname{tr}(I^{-1})
@@ -96,7 +98,7 @@ This is stronger than a pointwise Cramér–Rao inequality. It applies to biased
 
 ### Attaining the bound
 
-\begin{theorem}
+\begin{theorem}\label{theorem-attaining-the-bound}
 Suppose an estimator satisfies uniformly for bounded \(h\),
 \[
 r_n\{T_n-(\theta_0+r_n^{-1}h)\}

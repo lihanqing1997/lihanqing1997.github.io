@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. VC 维"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/bias-variance-and-approximation/"
 note_next_url: "/notes/statistical-learning/rademacher-complexity/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ VC dimension is the fundamental combinatorial measure for binary classification 
 
 A class is complex if it can realize all dichotomies on large finite sets.
 
-\begin{definition}
+\begin{definition}\label{definition-shattering-and-growth}
 For a class \(\mathcal C\) of subsets of \(\mathcal X\), the growth function is
 \[
 \Pi_{\mathcal C}(n)=\max_{x_1,\ldots,x_n}\left|\{(1_C(x_1),\ldots,1_C(x_n)):C\in\mathcal C\}\right|.
@@ -23,7 +25,7 @@ For a class \(\mathcal C\) of subsets of \(\mathcal X\), the growth function is
 The VC dimension is the largest \(d\) such that some \(d\)-point set is shattered, meaning \(\Pi_{\mathcal C}(d)=2^d\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-shattering-and-growth}
 Intervals on \(\mathbb R\) have VC dimension \(2\). Two points can be shattered; three ordered points cannot realize the labeling \(1,0,1\).
 \end{example}
 
@@ -31,7 +33,7 @@ Intervals on \(\mathbb R\) have VC dimension \(2\). Two points can be shattered;
 
 Finite VC dimension forces polynomial growth of the number of labelings.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-sauer-shelah-lemma}
 If \(\operatorname{VC}(\mathcal C)=d<\infty\), then for \(n\ge d\),
 \[
 \Pi_{\mathcal C}(n)\le \sum_{j=0}^d {n\choose j}\le \left(\frac{en}{d}\right)^d.
@@ -46,7 +48,7 @@ The Sauer-Shelah induction counts traces on \(n\) points by separating sets acco
 
 VC classes satisfy uniform convergence for binary losses.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-vc-inequality}
 For a VC class \(\mathcal C\) of dimension \(d\), there is a universal constant \(K\) such that with probability at least \(1-\delta\),
 \[
 \sup_{C\in\mathcal C}|P_nC-PC|
@@ -63,7 +65,7 @@ Symmetrization reduces the expected supremum to random signs on the sample. Cond
 
 VC dimension is stable under many geometric transformations but sensitive to algebraic richness.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-examples-and-invariances}
 Halfspaces in \(\mathbb R^p\) have VC dimension \(p+1\).
 \end{proposition}
 
@@ -73,7 +75,7 @@ Any \(p+1\) affinely independent points can be shattered by separating selected 
 
 ### The combinatorial dimension of common classes
 
-\begin{proposition}
+\begin{proposition}\label{proposition-the-combinatorial-dimension-of-common-classes}
 The following VC dimensions hold:
 \[
 \begin{array}{c|c}
@@ -109,7 +111,7 @@ With boundary values \(m(n,0)=1\) and \(m(n,d)=2^n\) for \(d\ge n\), induction a
 
 ### Symmetrized VC deviation bound
 
-\begin{theorem}
+\begin{theorem}\label{theorem-symmetrized-vc-deviation-bound}
 For every class \(\mathcal C\) and \(\varepsilon>0\) with \(n\varepsilon^2\ge2\),
 \[
 P\!\left(\sup_{C\in\mathcal C}|P_nC-PC|>\varepsilon\right)
@@ -123,7 +125,7 @@ Introduce an independent ghost sample \(P_n'\). A binomial concentration argumen
 \(|P_nC-P_n'C|>\varepsilon/2\). Thus the target probability is at most twice the symmetrized probability. Conditional on the pooled \(2n\) observations, \(\mathcal C\) induces at most \(\Pi_{\mathcal C}(2n)\) binary vectors. Randomly swapping each observation pair converts the difference into a Rademacher sum. Hoeffding's inequality and a union bound over the induced vectors produce the display.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-symmetrized-vc-deviation-bound}
 If \(\operatorname{VC}(\mathcal C)=d<\infty\), then
 \[
 \sup_{C\in\mathcal C}|P_nC-PC|\longrightarrow0
@@ -137,7 +139,7 @@ Sauer-Shelah makes the preceding tail bound at a fixed \(\varepsilon\) at most a
 
 ### Fundamental theorem for binary classification
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fundamental-theorem-for-binary-classification}
 For a binary concept class \(\mathcal C\), the following are equivalent:
 
 1. \(\mathcal C\) is PAC learnable in the realizable setting;
@@ -160,7 +162,7 @@ Finite VC dimension and the growth bound give uniform convergence, which implies
 
 ### Pseudo-dimension and real-valued classes
 
-\begin{definition}
+\begin{definition}\label{definition-pseudo-dimension-and-real-valued-classes}
 A real-valued class \(\mathcal F\) pseudo-shatters \(x_1,\ldots,x_d\) if there are thresholds \(r_1,\ldots,r_d\) such that every binary vector \(b\in\{0,1\}^d\) is realized as
 \[
 \mathbf1\{f(x_i)>r_i\}=b_i,\qquad i=1,\ldots,d,
@@ -172,7 +174,7 @@ Pseudo-dimension controls bounded regression losses in much the same way that VC
 
 ### Closure operations
 
-\begin{proposition}
+\begin{proposition}\label{proposition-closure-operations}
 If classes
 \(\mathcal C_1,\ldots,\mathcal C_k\) have VC dimensions at most \(d\), then the class of intersections
 \[

@@ -12,13 +12,14 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Solve a small transport problem and certify its optimality with dual variables.</p>
+**Learning goal.** Solve a small transport problem and certify its optimality with dual variables.
+{: .note-learning-goal}
 
 For finitely supported measures, optimal transport is a linear program. This is not merely a numerical approximation: the finite model displays the primal polytope, dual potentials, complementary slackness, integrality, and nonuniqueness in completely explicit form.
 
 ### The transport polytope {#the-transport-polytope}
 
-\begin{definition}[[Definition 3.1 (The transport polytope).](#definition-the-transport-polytope){: .note-permalink aria-label="Link to definition 3.1"}]
+\begin{definition}[The transport polytope]\label{definition-the-transport-polytope}
 Let
 \[
 \mu=\sum_{i=1}^m a_i\delta_{x_i},
@@ -37,14 +38,12 @@ U(a,b)=\{P\ge0:P\mathbf1_n=a,\ P^\top\mathbf1_m=b\}
 \]
 is the transport polytope.
 \end{definition}
-{: #definition-the-transport-polytope data-result-number="3.1"}
 
-\begin{proposition}[[Proposition 3.2 (The transport polytope).](#proposition-the-transport-polytope){: .note-permalink aria-label="Link to proposition 3.2"}]
+\begin{proposition}[The transport polytope]\label{proposition-the-transport-polytope}
 If all \(a_i,b_j>0\), the affine hull of \(U(a,b)\) has dimension \((m-1)(n-1)\). The polytope is nonempty, compact, and convex.
 \end{proposition}
-{: #proposition-the-transport-polytope data-result-number="3.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 The product matrix \(P^0=(a_ib_j)\) satisfies
 \[
 \sum_jp^0_{ij}=a_i\sum_jb_j=a_i,\qquad
@@ -73,11 +72,10 @@ Thus \(\dim\ker L^\top=1\), \(\operatorname{rank}L=m+n-1\), and
 \]
 Since \(\delta=\min_{ij}a_ib_j>0\), every \(H\in\ker L\) with \(\|H\|_\infty<\delta\) satisfies \(P^0+H>0\) and is feasible. Hence the polytope contains a relative open neighborhood in this affine space and has that entire space as its affine hull.
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 ### Primal and dual linear programs {#primal-and-dual-linear-programs}
 
-\begin{theorem}[[Theorem 3.3 (Finite Kantorovich duality).](#theorem-finite-kantorovich-duality){: .note-permalink aria-label="Link to theorem 3.3"}]
+\begin{theorem}[Finite Kantorovich duality]\label{theorem-finite-kantorovich-duality}
 For the cost matrix \(C=(c_{ij})\),
 \[
 \min_{P\in U(a,b)}\sum_{i,j}c_{ij}p_{ij}
@@ -86,9 +84,8 @@ For the cost matrix \(C=(c_{ij})\),
 \left\{\sum_i a_iu_i+\sum_jb_jv_j\right\}.
 \]
 \end{theorem}
-{: #theorem-finite-kantorovich-duality data-result-number="3.3"}
 
-\begin{proof}[Proof using finite-dimensional linear-programming duality.]
+\begin{proof}[Proof using finite-dimensional linear-programming duality.]\label{proof-2}
 With row multipliers \(u\in\mathbb R^m\) and column multipliers \(v\in\mathbb R^n\),
 \[
 \begin{aligned}
@@ -113,29 +110,26 @@ p_{ij}(c_{ij}-u_i-v_j)=0\quad(\forall i,j).
 \]
 Together with equality of optimal values, this proves the complementary-slackness corollary as well.
 \end{proof}
-{: #proof-2 data-proof-status="qualified-proof"}
 
-\begin{corollary}[[Corollary 3.4 (Complementary slackness).](#corollary-complementary-slackness){: .note-permalink aria-label="Link to corollary 3.4"}]
+\begin{corollary}[Complementary slackness]\label{corollary-complementary-slackness}
 A feasible \(P\) and feasible \((u,v)\) are optimal if and only if
 \[
 p_{ij}>0\quad\Longrightarrow\quad u_i+v_j=c_{ij}.
 \]
 Thus positive transport occurs only along tight dual edges.
 \end{corollary}
-{: #corollary-complementary-slackness data-result-number="3.4"}
 
 ### Assignment and the Birkhoff polytope {#assignment-and-the-birkhoff-polytope}
 
-\begin{theorem}[[Theorem 3.5 (Birkhoff--von Neumann theorem).](#theorem-birkhoff-von-neumann-theorem){: .note-permalink aria-label="Link to theorem 3.5"}]
+\begin{theorem}[Birkhoff--von Neumann theorem]\label{theorem-birkhoff-von-neumann-theorem}
 Every \(n\times n\) doubly stochastic matrix is a convex combination of permutation matrices. Consequently, the extreme points of
 \[
 \mathcal B_n=\{P\ge0:P\mathbf1=\mathbf1,\ P^\top\mathbf1=\mathbf1\}
 \]
 are exactly the permutation matrices.
 \end{theorem}
-{: #theorem-birkhoff-von-neumann-theorem data-result-number="3.5"}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Join row \(i\) to column \(j\) when \(p_{ij}>0\). For row set \(S\) with neighbor set \(N(S)\),
 \[
 |S|=\sum_{i\in S}\sum_jp_{ij}
@@ -167,23 +161,20 @@ Hence \(A=B=P_\sigma\): permutations are extreme. Conversely the convex decompos
 \]
 which proves the assignment corollary after dividing by \(n\) for probability masses.
 \end{proof}
-{: #proof-3 data-proof-status="proof"}
 
-\begin{corollary}[[Corollary 3.6 (Assignment corollary).](#corollary-assignment-corollary){: .note-permalink aria-label="Link to corollary 3.6"}]
+\begin{corollary}[Assignment corollary]\label{corollary-assignment-corollary}
 For equal-weight measures with \(m=n\), a linear transport cost has an optimal permutation plan. The Kantorovich relaxation therefore has the same value as the discrete assignment problem, though the relaxed optimizer may be nonunique.
 \end{corollary}
-{: #corollary-assignment-corollary data-result-number="3.6"}
 
 ### Network structure and integrality {#network-structure-and-integrality}
 
 The constraint matrix is the incidence matrix of a bipartite graph and is totally unimodular. Hence if the supplies and demands are integers, every vertex of the transport polytope is integral. This is why a min-cost flow algorithm returns an integral shipment without adding integer constraints. In the equal-unit case, integrality reduces the vertices to assignments.
 
-\begin{proposition}[[Proposition 3.7 (Sparse vertices).](#proposition-sparse-vertices){: .note-permalink aria-label="Link to proposition 3.7"}]
+\begin{proposition}[Sparse vertices]\label{proposition-sparse-vertices}
 Every nondegenerate vertex of \(U(a,b)\) has exactly \(m+n-1\) positive entries; every vertex has at most \(m+n-1\) positive entries.
 \end{proposition}
-{: #proposition-sparse-vertices data-result-number="3.7"}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Suppose the positive support contains a simple cycle with edges \((i_r,j_r)\), \((i_{r+1},j_r)\), \(1\le r\le k\), where \(i_{k+1}=i_1\). Define \(H\) by
 \[
 h_{i_rj_r}=1,\qquad h_{i_{r+1}j_r}=-1,
@@ -201,11 +192,10 @@ So a vertex cannot have a cycle. Its support is a forest on \(m+n\) vertices; wi
 \]
 A nondegenerate basic feasible solution has as many positive variables as the constraint rank, namely \(m+n-1\). Its forest therefore has \(k=1\), so it is a spanning tree.
 \end{proof}
-{: #proof-4 data-proof-status="proof"}
 
 ### A complete two-by-three example {#a-complete-two-by-three-example}
 
-\begin{example}[[Example 3.8 (A complete two-by-three example).](#example-a-complete-two-by-three-example){: .note-permalink aria-label="Link to example 3.8"}]
+\begin{example}[A complete two-by-three example]\label{example-a-complete-two-by-three-example}
 Take
 \[
 a=(1/2,1/2),\qquad b=(1/4,1/2,1/4),\qquad
@@ -225,7 +215,6 @@ u=(0,0),\qquad v=(0,1,0)
 \]
 satisfy \(u_i+v_j\le c_{ij}\) and have dual value \(b\cdot v=1/2\). Primal and dual values agree, proving optimality. Every positive entry of \(P^\star\) lies on a tight edge, which displays complementary slackness directly.
 \end{example}
-{: #example-a-complete-two-by-three-example data-result-number="3.8"}
 
 ### From discrete to continuous transport {#from-discrete-to-continuous-transport}
 
@@ -235,49 +224,31 @@ Approximating \(\mu,\nu\) by empirical or quantized measures turns continuous tr
 
 <p class="note-exercise-topic">primal and dual certificates</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-3-1}
+In the two-by-three example, replace \(c_{13}=3\) by zero. Does the displayed plan remain optimal?
 
-<li id="exercise-3-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-3-1">Exercise 3.1.</a></strong> In the two-by-three example, replace \(c_{13}=3\) by zero. Does the displayed plan remain optimal?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Recheck the dual inequality at the modified entry; an old certificate may cease to be feasible.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Yes. The displayed dual variables remain feasible, and both primal and dual values remain \(1/2\). Changing a cost on an unused edge need not change the optimizer, but feasibility must be rechecked.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-3-2}
+For \(a=b=(1/2,1/2)\) and \(C=\begin{pmatrix}0&1\\1&0\end{pmatrix}\), find the optimal plan and a dual certificate.
 
-</li>
-
-<li id="exercise-3-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-3-2">Exercise 3.2.</a></strong> For \(a=b=(1/2,1/2)\) and \(C=\begin{pmatrix}0&1\\1&0\end{pmatrix}\), find the optimal plan and a dual certificate.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Match the identical locations, then seek potentials whose sum never exceeds an entry of the cost matrix.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The diagonal plan \(P=I/2\) has cost zero; zero dual variables give the same value. Positive off-diagonal mass costs more, so the plan is unique.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

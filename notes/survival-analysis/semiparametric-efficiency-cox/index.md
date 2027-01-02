@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. Cox 模型中的半参数效率"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/frailty-random-effects/"
 note_next_url: "/notes/survival-analysis/high-dimensional-cox-regression/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The Cox model contains a finite-dimensional target \(\beta\) and an infinite-dim
 
 ### Observed-data model and tangent directions
 
-\begin{definition}
+\begin{definition}\label{definition-observed-data-model-and-tangent-directions}
 For one subject, write
 \[
 \lambda_{\beta,\Lambda}(t\mid\mathcal F_{t-})
@@ -33,7 +35,7 @@ where \(a\in\mathbb R^p\) and \(h\in L^2(\nu)\) for the event-information measur
 \]
 \end{definition}
 
-\begin{proposition}[Proposition (pathwise scores).]
+\begin{proposition}[pathwise scores]\label{proposition-pathwise-scores}
 Along these paths, the regression and baseline-hazard scores are
 \[
 \dot\ell_\beta[a]
@@ -70,7 +72,7 @@ For the multiplicative baseline path, the derivative is
 
 ### Nuisance tangent space
 
-\begin{definition}
+\begin{definition}\label{definition-nuisance-tangent-space}
 The baseline-hazard tangent space is the closure in \(L_0^2(P)\) of
 \[
 \mathcal T_\Lambda
@@ -82,7 +84,7 @@ h\in L^2(\nu)
 Additional tangent spaces arise from the covariate and censoring laws. Under noninformative censoring and unrestricted covariate distribution, their scores are orthogonal to event martingale integrals after conditioning on predictable history.
 \end{definition}
 
-\begin{lemma}[Lemma (martingale inner product).]
+\begin{lemma}[martingale inner product]\label{lemma-martingale-inner-product}
 For predictable square-integrable \(f,g\),
 \[
 E\left[
@@ -106,7 +108,7 @@ This is the martingale isometry, because
 
 ### Projection onto the nuisance complement
 
-\begin{theorem}[Theorem (efficient score).]
+\begin{theorem}[efficient score]\label{theorem-efficient-score}
 Let
 \[
 e(t)=
@@ -147,13 +149,13 @@ Y(t)e^{\beta_0^\top Z(t)}
 Subtracting the projection from the raw score gives the efficient score. Its covariance follows from the martingale isometry.
 \end{proof}
 
-\begin{remark}[Geometry.]
+\begin{remark}[Geometry]\label{remark-geometry}
 Risk-set centering is exactly an orthogonal projection. Partial likelihood did not discover an accidental algebraic simplification: its score is the component of the full regression score orthogonal to the baseline-hazard tangent space.
 \end{remark}
 
 ### Efficient influence function and lower bound
 
-\begin{theorem}
+\begin{theorem}\label{theorem-efficient-influence-function-and-lower-bound}
 If \(\widetilde I\) is nonsingular, the efficient influence function for \(\beta\) is
 \[
 \widetilde\phi_\beta
@@ -192,7 +194,7 @@ The efficient score lies in the nuisance orthogonal complement and has covarianc
 
 ### Efficiency of partial likelihood
 
-\begin{corollary}
+\begin{corollary}\label{corollary-efficiency-of-partial-likelihood}
 The Cox partial-likelihood estimator is semiparametrically efficient for \(\beta\) under the correctly specified proportional-hazards model and noninformative censoring.
 \end{corollary}
 
@@ -232,7 +234,7 @@ The baseline influence component must itself be orthogonalized against the regre
 
 ### When efficiency calculations change
 
-\begin{remark}
+\begin{remark}\label{remark-when-efficiency-calculations-change}
 The tangent space changes under:
 
 - dependent censoring modeled through inverse-probability weights;

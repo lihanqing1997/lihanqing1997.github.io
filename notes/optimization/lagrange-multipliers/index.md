@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 拉格朗日乘子"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/existence-coercivity-error-bounds/"
 note_next_url: "/notes/optimization/fenchel-conjugates-duality/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -25,7 +27,7 @@ where \(h=(h_1,\ldots,h_m):\mathbb R^d\to\mathbb R^m\) and \(m\le d\).
 Assume \(f\) and \(h\) are continuously differentiable near a feasible point
 \(x^\star\).
 
-\begin{theorem}[Tangent space of a regular level set.]
+\begin{theorem}[Tangent space of a regular level set]\label{theorem-tangent-space-of-a-regular-level-set}
 If the Jacobian \(Dh(x^\star)\) has row rank \(m\), then
 \(M=\{x:h(x)=0\}\) is locally a \(C^1\) manifold of dimension \(d-m\), and
 \[
@@ -46,7 +48,7 @@ curve in \(M\) with any prescribed velocity in the kernel.
 
 ### The multiplier equation
 
-\begin{definition}
+\begin{definition}\label{definition-the-multiplier-equation}
 The Lagrangian is
 \[
 \mathcal L(x,\lambda)=f(x)+\lambda^\top h(x),
@@ -54,7 +56,7 @@ The Lagrangian is
 \]
 \end{definition}
 
-\begin{theorem}[Lagrange multiplier theorem.]
+\begin{theorem}[Lagrange multiplier theorem]\label{theorem-lagrange-multiplier-theorem}
 If
 \(x^\star\) is a local constrained minimizer and
 \(\operatorname{rank}Dh(x^\star)=m\), then there is a unique
@@ -87,7 +89,7 @@ point is a global minimizer, but \(h'(0)=0\) and the equation
 
 ### Curvature along the constraint surface
 
-\begin{theorem}[Second-order necessary condition.]
+\begin{theorem}[Second-order necessary condition]\label{theorem-second-order-necessary-condition}
 Suppose \(f,h_1,\ldots,h_m\) are \(C^2\), the rank condition holds, and
 \((x^\star,\lambda^\star)\) satisfies the multiplier equation at a local
 constrained minimum. Then
@@ -118,7 +120,7 @@ directions.
 
 ### Rayleigh quotients as a constrained eigenvalue problem
 
-\begin{example}
+\begin{example}\label{example-rayleigh-quotients-as-a-constrained-eigenvalue-problem}
 Let \(A=A^\top\). To
 minimize \(x^\top Ax\) subject to \(x^\top x=1\), use
 \[

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 乘积空间、独立性与富比尼-托内利"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/distributions-random-variables/"
 note_next_url: "/notes/probability-theory/expected-value/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Independence is factorization of joint probabilities. Measure theory makes it po
 
 The cleanest definition is made at the level of information.
 
-\begin{definition}
+\begin{definition}\label{definition-independence-of-sigma-fields}
 \(\sigma\)-fields \(\mathcal G_i\subseteq\mathcal F\) are independent if for every finite set of indices and every \(G_i\in\mathcal G_i\),
 \[
 P\left(\bigcap_iG_i\right)=\prod_iP(G_i).
@@ -23,7 +25,7 @@ P\left(\bigcap_iG_i\right)=\prod_iP(G_i).
 Random variables are independent when their generated \(\sigma\)-fields are independent.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-independence-of-sigma-fields}
 If \(X_1,\ldots,X_n\) are independent and \(f_i\) are measurable, then \(f_1(X_1),\ldots,f_n(X_n)\) are independent. If the product is integrable, then
 \[
 \mathbb E\prod_{i=1}^nf_i(X_i)
@@ -43,7 +45,7 @@ the event-factorization definition immediately preserves independence. For nonne
 
 Independence does not need to be checked on every measurable set.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-checking-on-generators}
 If \(\mathcal C_i\) are pi-systems with \(\sigma(\mathcal C_i)=\mathcal G_i\), and the factorization identity holds for all finite choices \(C_i\in\mathcal C_i\), then \(\mathcal G_i\) are independent.
 \end{theorem}
 
@@ -55,7 +57,7 @@ For two classes, fix \(C_1\) and collect all \(G_2\) for which \(P(C_1\cap G_2)=
 
 Independence turns joint laws into product measures and makes iterated integration valid.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-products-and-fubini-tonelli}
 If \(X\) and \(Y\) are independent with laws \(\mu\) and \(\nu\), then the joint law of \((X,Y)\) is \(\mu\otimes\nu\). Consequently, for nonnegative or integrable \(g\),
 \[
 \mathbb E[g(X,Y)]=\int\!\!\int g(x,y)\,\mu(\mathrm{d}x)\nu(\mathrm{d}y).
@@ -68,7 +70,7 @@ The rectangle identity follows from independence:
 Rectangles generate the product \(\sigma\)-field, so uniqueness of product measures gives the joint law. The integral identity is Tonelli's theorem for nonnegative \(g\) and Fubini's theorem for integrable \(g\).
 \end{proof}
 
-\begin{example}[Example (pairwise but not mutual independence).]
+\begin{example}[pairwise but not mutual independence]\label{example-pairwise-but-not-mutual-independence}
 Let \(U,V\) be independent fair bits and define addition modulo \(2\) by
 \[
 X=U,\qquad Y=V,\qquad Z=U\oplus V.
@@ -85,7 +87,7 @@ P(X=0,Y=0,Z=0)=\frac14\ne\frac18
 Pairwise factorization does not imply mutual factorization.
 \end{example}
 
-\begin{proposition}[Proposition (independence from a joint density).]
+\begin{proposition}[independence from a joint density]\label{proposition-independence-from-a-joint-density}
 If \((X,Y)\) has joint density \(p_{X,Y}\) and marginal densities \(p_X,p_Y\), then
 \[
 X\perp Y

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "24. 率失真定理"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/rate-distortion-function/"
 note_next_url: "/notes/information-theory/variational-characterization-rate-distortion/"
+note_kind: chapter
+note_chapter: 24
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The rate-distortion theorem gives the operational meaning of (R(D)): it is the s
 
 ### Lossy block code
 
-\begin{definition}
+\begin{definition}\label{definition-lossy-block-code}
 An \((n,M,D)\) lossy code maps \(X^n\) to one of \(M\) codewords in \(\widehat{\mathcal X}^n\) such that
 \[
 \frac1n\mathbb E\sum_{i=1}^n d(X_i,\widehat X_i)\le D.
@@ -22,7 +24,7 @@ An \((n,M,D)\) lossy code maps \(X^n\) to one of \(M\) codewords in \(\widehat{\
 
 ### Rate-distortion theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-rate-distortion-theorem}
 For an iid source, rates \(R>R(D)\) are achievable at distortion \(D\), and rates \(R<R(D)\) are not achievable.
 \end{theorem}
 
@@ -42,7 +44,7 @@ For any code, let \(J\) be the message. Then \(\log M\ge I(X^n;J)\ge I(X^n;\wide
 
 ### Lossy block codes
 
-\begin{definition}
+\begin{definition}\label{definition-lossy-block-codes}
 An \((n,M,D)\) lossy source code has encoder
 \(f_n(X^n)\in\{1,\ldots,M\}\), decoder reconstruction
 \(\widehat X^n\), and average per-letter distortion
@@ -54,7 +56,7 @@ d_n(X^n,\widehat X^n)=
 
 ### Achievability by random covering
 
-\begin{theorem}
+\begin{theorem}\label{theorem-achievability-by-random-covering}
 For an iid finite-alphabet source, every
 \(R>R(D)\) is achievable with excess-distortion probability
 \[
@@ -77,7 +79,7 @@ Joint typicality makes empirical distortion close to its expectation. Average ov
 
 ### Converse by single-letterization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-converse-by-single-letterization}
 Every code with expected distortion at most \(D\) satisfies
 \[
 \frac1n\log M\ge R(D).
@@ -109,7 +111,7 @@ If rate is below \(R(D)\), excess-distortion probability tends to one under regu
 
 ### Type-covering lemma
 
-\begin{theorem}
+\begin{theorem}\label{theorem-type-covering-lemma}
 For a source type \(Q_X\), there exists a codebook covering every sequence in \(T_{Q_X}\) within distortion \(D\) with size
 \[
 \exp\{nR(Q_X,D)+O(\log n)\},
@@ -129,7 +131,7 @@ Draw reconstruction sequences from a suitable type. A fixed source sequence is c
 
 ### d-tilted information
 
-\begin{definition}
+\begin{definition}\label{definition-d-tilted-information}
 If \(\lambda^*=-R'(D)>0\) and
 \(P_{\widehat X}^*\) is optimal, the d-tilted information is
 \[
@@ -142,7 +144,7 @@ It satisfies \(\mathbb E\jmath_X(X,D)=R(D)\).
 
 ### Second-order rate-distortion
 
-\begin{theorem}
+\begin{theorem}\label{theorem-second-order-rate-distortion}
 Under regularity, the minimum code size with excess-distortion probability at most \(\epsilon\) obeys
 \[
 \log M_n^*(D,\epsilon)

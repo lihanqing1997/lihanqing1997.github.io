@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 皮卡迭代与压缩映射"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/initial-value-problems/"
 note_next_url: "/notes/differential-equations/maximal-solutions-and-blow-up/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -29,7 +31,7 @@ Let \(h\le\min(a,b/M)\) and define
 (Tx)(t)=x_0+\int_{t_0}^tf(s,x(s))\,\mathrm{d}s.
 \]
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-picard-operator}
 If \(Lh<1\), \(T\) is a
 contraction on
 \[
@@ -56,7 +58,7 @@ convergence.
 
 ### Factorial error bounds
 
-\begin{proposition}
+\begin{proposition}\label{proposition-factorial-error-bounds}
 Starting with
 \(x^{(0)}(t)=x_0\),
 \[
@@ -111,7 +113,7 @@ the operator maps the chosen complete set into itself.
 
 ### Picard series for linear systems
 
-\begin{example}
+\begin{example}\label{example-picard-series-for-linear-systems}
 For
 \(\dot x=Ax\), \(x(0)=x_0\), Picard iteration yields
 \[

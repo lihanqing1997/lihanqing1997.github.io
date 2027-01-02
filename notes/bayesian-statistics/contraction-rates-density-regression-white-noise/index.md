@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "30. 密度、回归与白噪声模型中的收缩速
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/testing-entropy-general-contraction-theorems/"
 note_next_url: "/notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/"
+note_kind: chapter
+note_chapter: 30
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ Contraction rates become concrete in density estimation, nonparametric regressio
 
 The Gaussian sequence model makes the bias-variance calculation explicit.
 
-\begin{definition}
+\begin{definition}\label{definition-white-noise-sequence-model}
 In the sequence form of white noise,
 \[
 Y_j=\theta_j+n^{-1/2}Z_j,\qquad Z_j\stackrel{\mathrm{iid}}{\sim}N(0,1).
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-white-noise-sequence-model}
 If \(\theta_0\) has Sobolev smoothness \(\beta\), the minimax \(L^2\)-rate is \(n^{-\beta/(2\beta+1)}\).
 \end{proposition}
 
@@ -34,7 +36,7 @@ Estimate the first \(J\) coefficients and ignore the rest. Variance is \(J/n\); 
 
 For densities, Hellinger testing often drives the rate theorem.
 
-\begin{remark}
+\begin{remark}\label{remark-density-estimation}
 Mixture priors and log-density priors require separate approximation estimates, entropy bounds, and prior small-ball estimates. Smoothness of the true density determines the approximation term.
 \end{remark}
 
@@ -42,7 +44,7 @@ Mixture priors and log-density priors require separate approximation estimates, 
 
 Nonparametric regression rates resemble white-noise rates when the design is regular and errors are Gaussian.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-regression}
 For fixed regular design and Gaussian errors, posterior contraction in empirical \(L^2\) norm follows from the same testing and entropy structure as Gaussian sequence models.
 \end{proposition}
 
@@ -54,13 +56,13 @@ The likelihood ratio is Gaussian with squared empirical norm as its natural dist
 
 Adaptation requires the prior to put enough mass near each smoothness class without knowing the smoothness in advance.
 
-\begin{remark}
+\begin{remark}\label{remark-adaptive-rates}
 Hierarchical priors on truncation, bandwidth, or scale can adapt if their hyperprior mass matches the optimal bias-variance balance over a range of regularities.
 \end{remark}
 
 ### Gaussian white-noise sequence model
 
-\begin{definition}
+\begin{definition}\label{definition-gaussian-white-noise-sequence-model}
 The white-noise experiment
 \[
 \mathrm{d}Y(t)=f_0(t)\,\mathrm{d}t
@@ -74,7 +76,7 @@ Y_j=\theta_{0j}+n^{-1/2}\varepsilon_j,
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (minimax Sobolev rate).]
+\begin{theorem}[minimax Sobolev rate]\label{theorem-minimax-sobolev-rate}
 Over
 \[
 \Theta_\beta(R)
@@ -104,7 +106,7 @@ gives the rate. A matching Assouad or Fano construction on the first \(J\) coord
 
 ### Conjugate Gaussian prior rate
 
-\begin{proposition}
+\begin{proposition}\label{proposition-conjugate-gaussian-prior-rate}
 Assign
 \[
 \theta_j\sim N(0,j^{-1-2\alpha}).
@@ -134,7 +136,7 @@ The posterior formula follows from Gaussian conjugacy. Below \(J_n\), likelihood
 
 ### Fixed-design nonparametric regression
 
-\begin{definition}
+\begin{definition}\label{definition-fixed-design-nonparametric-regression}
 \[
 Y_i=f_0(x_i)+\varepsilon_i,
 \qquad
@@ -148,7 +150,7 @@ The empirical prediction norm is
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-fixed-design-nonparametric-regression}
 For Gaussian regression, the average KL divergence and variance between \(f_0\) and \(f\) are proportional to
 \[
 \|f-f_0\|_n^2.
@@ -170,7 +172,7 @@ Converting empirical prediction to \(L^2(P_X)\) or supremum norm requires design
 
 ### Density estimation rate calculation
 
-\begin{theorem}[Theorem (histogram heuristic made explicit).]
+\begin{theorem}[histogram heuristic made explicit]\label{theorem-histogram-heuristic-made-explicit}
 For a \(\beta\)-Hölder density on \([0,1]\), a regular histogram with \(J\) bins has approximation error
 \[
 \|f_{0,J}-f_0\|_1\lesssim J^{-\beta}
@@ -213,7 +215,7 @@ P_X(|\eta_0(X)-1/2|\le t).
 
 ### Inverse problems
 
-\begin{definition}
+\begin{definition}\label{definition-inverse-problems}
 In a linear inverse problem,
 \[
 Y_j=\kappa_j\theta_{0j}+n^{-1/2}\varepsilon_j,
@@ -223,7 +225,7 @@ Y_j=\kappa_j\theta_{0j}+n^{-1/2}\varepsilon_j,
 The forward observation attenuates high-frequency coefficients.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-inverse-problems}
 A truncated estimator has risk
 \[
 \frac1n\sum_{j\le J}\kappa_j^{-2}

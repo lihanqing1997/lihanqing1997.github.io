@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 黎曼-斯蒂尔杰斯积分"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/riemann-integration/"
 note_next_url: "/notes/real-analysis/absolute-continuity-and-bounded-variation/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Riemann-Stieltjes integration replaces interval length by increments of an integ
 
 The integrator decides how much weight each subinterval receives.
 
-\begin{definition}
+\begin{definition}\label{definition-stieltjes-sums}
 For a tagged partition
 \[
 P:a=x_0<\cdots<x_n=b,\qquad t_i\in[x_{i-1},x_i],
@@ -27,7 +29,7 @@ S(f,\alpha;P,t)=\sum_{i=1}^n f(t_i)\bigl(\alpha(x_i)-\alpha(x_{i-1})\bigr).
 We say \(\int_a^b f\,\mathrm{d}\alpha=I\) if for every \(\varepsilon>0\) there is \(\delta>0\) such that \(\|P\|<\delta\) implies \(|S(f,\alpha;P,t)-I|<\varepsilon\) for every choice of tags.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-stieltjes-sums}
 When \(\alpha(x)=x\), this is the Riemann integral. When \(\alpha\) has jumps, the integral includes weighted point masses.
 \end{remark}
 
@@ -35,7 +37,7 @@ When \(\alpha(x)=x\), this is the Riemann integral. When \(\alpha\) has jumps, t
 
 Increasing integrators are distribution functions of finite measures on intervals.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-monotone-integrators-and-induced-measures}
 If \(\alpha\) is increasing and right-continuous, there is a unique finite Borel measure \(\mu_\alpha\) on \([a,b]\) such that \(\mu_\alpha((s,t])=\alpha(t)-\alpha(s)\).
 \end{theorem}
 
@@ -45,14 +47,14 @@ After fixing the harmless normalization \(\alpha(a)=0\), define
 \mu_0((s,t])=\alpha(t)-\alpha(s),\qquad
 \mu_0(\{a\})=0,
 \]
-and extend additively to the algebra of finite disjoint unions of such intervals. Right-continuity gives continuity from above, which is the key step in proving countable additivity of \(\mu_0\) on this algebra. The Carath?odory extension theorem produces a finite Borel measure \(\mu_\alpha\). Two finite measures agreeing on the generating \(\pi\)-system of half-open intervals agree on all Borel sets by the \(\pi\)-\(\lambda\) theorem.
+and extend additively to the algebra of finite disjoint unions of such intervals. Right-continuity gives continuity from above, which is the key step in proving countable additivity of \(\mu_0\) on this algebra. The Carathéodory extension theorem produces a finite Borel measure \(\mu_\alpha\). Two finite measures agreeing on the generating \(\pi\)-system of half-open intervals agree on all Borel sets by the \(\pi\)-\(\lambda\) theorem.
 \end{proof}
 
 ### Existence for continuous integrands
 
 Continuous functions integrate against bounded-variation integrators.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-existence-for-continuous-integrands}
 If \(f\) is continuous and \(\alpha\) has bounded variation on \([a,b]\), then \(\int f\,\mathrm{d}\alpha\) exists.
 \end{proposition}
 
@@ -73,7 +75,7 @@ is a difference of increasing functions. Define the integral by subtracting the 
 
 Stieltjes integration has a symmetric product rule.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-integration-by-parts}
 If \(f\) and \(g\) have bounded variation and share no common discontinuity, then
 \[
 \int_a^b f\,\mathrm{d}g+\int_a^b g\,\mathrm{d}f=f(b)g(b)-f(a)g(a).
@@ -89,7 +91,7 @@ f(x_i)g(x_i)-f(x_{i-1})g(x_{i-1})
 Summing telescopes. As the mesh tends to zero, the first sum converges to \(\int f\,\mathrm{d}g\) and the second to \(\int g\,\mathrm{d}f\); replacing right by left endpoint values creates only products of simultaneous jumps. The assumption of no common discontinuity makes their total limit zero, yielding the formula.
 \end{proof}
 
-\begin{remark}[Remark (common jumps).]
+\begin{remark}[common jumps]\label{remark-common-jumps}
 With a fixed càdlàg convention, the general formula contains a correction:
 \[
 \int_{(a,b]} f_-\,\mathrm{d}g+\int_{(a,b]}g\,\mathrm{d}f
@@ -102,7 +104,7 @@ The simple symmetric identity therefore requires either continuity of one integr
 
 Stieltjes integration is the natural notation for expectations of functions of a real random variable.
 
-\begin{example}
+\begin{example}\label{example-distribution-functions}
 If \(F\) is a distribution function and \(X\sim F\), then
 \[
 \mathbb E\varphi(X)=\int_{\mathbb R}\varphi\,\mathrm{d}F

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 斯托克斯定理"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/orientation-and-integration-on-manifolds/"
 note_next_url: "/notes/differential-geometry/de-rham-cohomology/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -14,7 +16,7 @@ calculus, Green's theorem, the divergence theorem, and the classical curl
 theorem. Its power is that the same exterior derivative governs all
 dimensions.
 
-\begin{theorem}[Theorem (Stokes).]
+\begin{theorem}[Stokes]\label{theorem-stokes}
 Let \(M\) be an
 oriented smooth \(n\)-manifold with boundary and let
 \(\omega\in\Omega_c^{n-1}(M)\). Then
@@ -53,7 +55,7 @@ partition pieces proves the theorem.
 
 ### Classical integral theorems
 
-\begin{example}[Example (fundamental theorem).]
+\begin{example}[fundamental theorem]\label{example-fundamental-theorem}
 For
 \(M=[a,b]\) and a function \(f\),
 \[
@@ -61,7 +63,7 @@ For
 \]
 \end{example}
 
-\begin{example}[Example (divergence theorem).]
+\begin{example}[divergence theorem]\label{example-divergence-theorem}
 On an
 oriented Riemannian manifold, let \(X\) be a vector field and set
 \(\omega=\iota_X\operatorname{vol}_g\). Since
@@ -77,7 +79,7 @@ Stokes gives
 
 ### Consequences
 
-\begin{corollary}
+\begin{corollary}\label{corollary-consequences}
 If \(M\) is compact and
 has no boundary, then \(\int_M\mathrm{d}\omega=0\). In particular, an exact
 top form cannot have nonzero integral.

@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Vue d'ensemble et feuille de route"
 breadcrumb_child_label_zh: "1. 总览与路线图"
 note_back_url: "/notes/empirical-processes/"
 note_next_url: "/notes/empirical-processes/outer-probability-and-measurability/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -12,7 +14,7 @@ Empirical-process theory replaces one test function in the law of large numbers 
 
 ### Empirical measures and indexed fluctuations
 
-\begin{definition}
+\begin{definition}\label{definition-empirical-measures-and-indexed-fluctuations}
 Let \(X_1,\ldots,X_n\) be i.i.d. with law \(P\) on \((\mathcal X,\mathcal A)\). The empirical measure is
 \[
 P_n=\frac1n\sum_{i=1}^n\delta_{X_i},
@@ -32,7 +34,7 @@ For a fixed \(f\in L^2(P)\), \(\mathbb G_nf\) is governed by the ordinary centra
 
 ### Glivenko-Cantelli and Donsker classes
 
-\begin{definition}
+\begin{definition}\label{definition-glivenko-cantelli-and-donsker-classes}
 A class \(\mathcal F\) is \(P\)-Glivenko-Cantelli if
 \[
 \|P_n-P\|_{\mathcal F}\to0
@@ -53,7 +55,7 @@ Donsker implies coordinatewise finite variances and, because \(n^{-1/2}\|\mathbb
 
 ### The canonical semimetric
 
-\begin{definition}
+\begin{definition}\label{definition-the-canonical-semimetric}
 The intrinsic semimetric of the \(P\)-Brownian bridge is
 \[
 \rho_P(f,g)
@@ -89,7 +91,7 @@ Functions at zero \(\rho_P\)-distance define the same Gaussian coordinate. Tight
 
 ### Indicator, loss, and score classes
 
-\begin{example}[Example (empirical distribution function).]
+\begin{example}[empirical distribution function]\label{example-empirical-distribution-function}
 For
 \[
 \mathcal F=\{1_{(-\infty,t]}:t\in\mathbb R\},
@@ -102,7 +104,7 @@ Pf=F(t),\qquad
 Glivenko-Cantelli becomes uniform convergence of \(F_n\), and Donsker convergence becomes the Brownian-bridge limit.
 \end{example}
 
-\begin{example}[Example (M-estimation).]
+\begin{example}[M-estimation]\label{example-m-estimation}
 If
 \[
 \hat\theta_n\in\arg\max_{\theta\in\Theta}P_nm_\theta,
@@ -119,7 +121,7 @@ Rates depend on the local oscillation
 balanced against curvature of \(P(m_\theta-m_{\theta_0})\).
 \end{example}
 
-\begin{example}[Example (estimated nuisance functions).]
+\begin{example}[estimated nuisance functions]\label{example-estimated-nuisance-functions}
 A semiparametric expansion contains
 \[
 \mathbb G_n(\phi_{\hat\eta}-\phi_{\eta_0}).
@@ -129,7 +131,7 @@ If \(\hat\eta\) lies in a Donsker class and converges in \(L^2(P)\), asymptotic 
 
 ### A deterministic-stochastic decomposition
 
-\begin{proposition}[Reference-function decomposition.]
+\begin{proposition}[Reference-function decomposition]\label{proposition-reference-function-decomposition}
 For any functions \(f,f_0\),
 \[
 P_nf-Pf_0

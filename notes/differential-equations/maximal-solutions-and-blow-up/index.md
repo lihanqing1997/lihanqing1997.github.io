@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 极大解与爆破"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/picard-iteration-and-contraction/"
 note_next_url: "/notes/differential-equations/gronwall-inequalities/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ largest interval on which this continuation is possible.
 
 ### Gluing and maximal intervals
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gluing-and-maximal-intervals}
 Let \(f\) be locally Lipschitz
 in \(x\) on an open set \(D\subset\mathbb R\times\mathbb R^d\). Through every
 \((t_0,x_0)\in D\) there is a unique maximal solution
@@ -34,7 +36,7 @@ proper extension would belong to the union, contradicting maximality.
 
 ### Continuation criterion
 
-\begin{theorem}
+\begin{theorem}\label{theorem-continuation-criterion}
 If \(\beta<\infty\) is the
 right endpoint of a maximal solution, then its graph leaves every compact
 subset of \(D\) as \(t\uparrow\beta\). In particular, if
@@ -55,7 +57,7 @@ existence from \((\beta,x_\beta)\) would extend the solution, a contradiction.
 
 ### Linear-growth global existence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-linear-growth-global-existence}
 If
 \[
 \|f(t,x)\|\le a(t)+b(t)\|x\|
@@ -79,7 +81,7 @@ criterion rules out finite-time blow-up.
 
 ### Finite-time blow-up
 
-\begin{example}
+\begin{example}\label{example-finite-time-blow-up}
 For
 \[
 \dot x=x^p,\qquad x(0)=x_0>0,\quad p>1,

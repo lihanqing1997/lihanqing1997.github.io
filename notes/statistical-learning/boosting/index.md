@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. Boosting"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/stability-and-generalization/"
 note_next_url: "/notes/statistical-learning/deep-learning-theory-interfaces/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Boosting builds a strong predictor by adding weak learners sequentially. Its mat
 
 Boosting searches in the linear span of a weak learner class.
 
-\begin{definition}
+\begin{definition}\label{definition-additive-models}
 Given weak learners \(\mathcal H\), an additive predictor has the form
 \[
 F_T(x)=\sum_{t=1}^T\alpha_t h_t(x),\qquad h_t\in\mathcal H.
@@ -23,7 +25,7 @@ F_T(x)=\sum_{t=1}^T\alpha_t h_t(x),\qquad h_t\in\mathcal H.
 For classification \(Y\in\{-1,1\}\), prediction is \(\operatorname{sign}F_T(x)\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-additive-models}
 The number of boosting rounds, shrinkage, and weak learner complexity all act as regularization parameters.
 \end{remark}
 
@@ -31,7 +33,7 @@ The number of boosting rounds, shrinkage, and weak learner complexity all act as
 
 AdaBoost can be derived as greedy minimization of empirical exponential loss.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-adaboost-and-exponential-loss}
 At round \(t\), AdaBoost chooses a weak learner using weights proportional to \(\exp(-Y_iF_{t-1}(X_i))\). If its weighted error is \(e_t<1/2\), the optimal step for exponential loss along that learner is
 \[
 \alpha_t=\frac12\log\frac{1-e_t}{e_t}.
@@ -51,7 +53,7 @@ With normalized weights, this equals \(e^{-\alpha}(1-e_t)+e^\alpha e_t\). Differ
 
 Weak learning gives multiplicative decay of exponential loss.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-training-error-decay}
 If each weak learner has weighted error \(e_t=1/2-\gamma_t\), then AdaBoost's empirical zero-one error is bounded by
 \[
 \prod_{t=1}^T 2\sqrt{e_t(1-e_t)}
@@ -67,13 +69,13 @@ Zero-one loss is bounded by exponential loss. At each step, the normalized expon
 
 Boosting often continues to improve margins after training error reaches zero.
 
-\begin{remark}
+\begin{remark}\label{remark-margins-and-overfitting}
 The empirical margin distribution can explain why more rounds need not immediately overfit. Generalization, however, still depends on weak learner complexity, shrinkage, sample size, and noise.
 \end{remark}
 
 ### The weight recursion
 
-\begin{proposition}
+\begin{proposition}\label{proposition-the-weight-recursion}
 Let
 \[
 D_t(i)=\frac{\exp\{-y_iF_{t-1}(x_i)\}}
@@ -99,7 +101,7 @@ Misclassified observations are multiplied by \(e^{\alpha_t}\), while correctly c
 
 ### Weak learnability and separability
 
-\begin{definition}
+\begin{definition}\label{definition-weak-learnability-and-separability}
 A weak learner class
 \(\mathcal H\) has edge \(\gamma>0\) on a sample if, for every distribution
 \(D\) on the observations, there exists \(h\in\mathcal H\) with
@@ -108,7 +110,7 @@ A weak learner class
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-weak-learnability-and-separability}
 If every AdaBoost round obtains edge at least \(\gamma\), then
 \[
 P_n\{YF_T(X)\le0\}\le e^{-2T\gamma^2}.
@@ -123,7 +125,7 @@ This is the training-error product bound with every \(\gamma_t\ge\gamma\):
 
 ### Functional gradient descent
 
-\begin{proposition}
+\begin{proposition}\label{proposition-functional-gradient-descent}
 For an additive model \(F\) and differentiable loss
 \[
 \mathcal L(F)=\frac1n\sum_{i=1}^n\ell(Y_i,F(X_i)),
@@ -150,7 +152,7 @@ For a direction \(h\),
 Maximizing correlation with \(r\) therefore chooses the steepest available descent direction in the span of weak learners.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-functional-gradient-descent}
 For squared loss,
 \(r_i=Y_i-F(X_i)\), so each tree or weak learner fits current residuals.
 For logistic deviance with \(Y\in\{0,1\}\) and probability
@@ -164,7 +166,7 @@ When \(\mathcal H=\{\pm h_1,\ldots,\pm h_M\}\), an additive model is
 
 ### Maximum margin as an implicit limit
 
-\begin{theorem}
+\begin{theorem}\label{theorem-maximum-margin-as-an-implicit-limit}
 On separable data, minimizing exponential loss over the linear span of weak learners drives coefficient norm to infinity, but under suitable nondegeneracy the normalized direction converges toward the solution of
 \[
 \max_{\|\beta\|_1\le1}\min_i
@@ -183,7 +185,7 @@ Thus directions with larger minimum normalized margin eventually have exponentia
 
 ### Margin-distribution generalization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-margin-distribution-generalization}
 Suppose
 \(h(x)\in[-1,1]\) for \(h\in\mathcal H\), and let
 \(F\) lie in the \(\ell^1\)-convex hull of \(\mathcal H\).
@@ -203,7 +205,7 @@ Approximate a convex combination by an average of finitely many independently sa
 
 ### Noise sensitivity and robust alternatives
 
-\begin{remark}
+\begin{remark}\label{remark-noise-sensitivity-and-robust-alternatives}
 Exponential loss assigns unbounded weight to large negative margins, so a persistently mislabeled point can dominate late rounds. Logistic loss grows only linearly in the negative tail, and truncated or robust boosting losses limit this leverage. Shrinkage, tree-depth control, subsampling, and early stopping are therefore not merely computational conveniences; they alter statistical robustness.
 \end{remark}
 

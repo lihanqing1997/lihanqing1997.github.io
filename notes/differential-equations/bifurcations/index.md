@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 分岔"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/invariant-manifolds/"
 note_next_url: "/notes/differential-equations/distributions-and-weak-derivatives/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ equilibrium bifurcation: hyperbolic equilibria persist smoothly.
 
 ### Persistence of hyperbolic equilibria
 
-\begin{theorem}
+\begin{theorem}\label{theorem-persistence-of-hyperbolic-equilibria}
 If
 \(f(x_0,\mu_0)=0\) and \(D_xf(x_0,\mu_0)\) is invertible, then near
 \(\mu_0\) there is a unique smooth equilibrium branch
@@ -37,7 +39,7 @@ The normal form
 has no equilibria for \(\mu<0\), one nonhyperbolic equilibrium at \(\mu=0\),
 and two equilibria \(\pm\sqrt\mu\) for \(\mu>0\), one stable and one unstable.
 
-\begin{theorem}[Theorem (scalar saddle-node conditions).]
+\begin{theorem}[scalar saddle-node conditions]\label{theorem-scalar-saddle-node-conditions}
 If
 \[
 f(0,0)=0,\quad f_x(0,0)=0,\quad
@@ -67,7 +69,7 @@ saddle-node behavior; it is not generic among arbitrary one-parameter systems.
 
 ### Hopf bifurcation
 
-\begin{theorem}[Theorem (Hopf, schematic).]
+\begin{theorem}[Hopf, schematic]\label{theorem-hopf-schematic}
 Suppose an
 equilibrium has a simple conjugate pair
 \[

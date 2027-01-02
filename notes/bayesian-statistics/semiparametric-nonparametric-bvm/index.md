@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "32. 半参数与非参数伯恩斯坦-冯·米塞斯
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/adaptive-bayes-empirical-bayes-hierarchical-bayes/"
 note_next_url: "/notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/"
+note_kind: chapter
+note_chapter: 32
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Semiparametric and nonparametric BvM theorems ask when some low-dimensional func
 
 The target is often a functional \(\psi(P)\), not the whole distribution.
 
-\begin{definition}
+\begin{definition}\label{definition-functionals-and-influence-functions}
 A functional \(\psi\) is pathwise differentiable at \(P_0\) if there is an influence function \(\tilde\psi\in L_0^2(P_0)\) such that along regular paths,
 \[
 \frac{\mathrm{d}}{\mathrm{d}t}\psi(P_t)\bigg|_{t=0}
@@ -24,7 +26,7 @@ A functional \(\psi\) is pathwise differentiable at \(P_0\) if there is an influ
 where \(s\) is the score of the path.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-functionals-and-influence-functions}
 The efficient variance bound is \(P_0\tilde\psi^2\).
 \end{remark}
 
@@ -32,7 +34,7 @@ The efficient variance bound is \(P_0\tilde\psi^2\).
 
 A functional BvM says the posterior of the functional is asymptotically normal and efficient.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-semiparametric-bvm}
 Under posterior contraction of the nuisance parameter, sufficient regularity of \(\psi\), and a no-bias condition, the posterior of
 \[
 \sqrt n(\psi(P)-\hat\psi)
@@ -48,7 +50,7 @@ Expand \(\psi(P)-\psi(P_0)\) into its linear influence-function term plus a rema
 
 The full posterior on an infinite-dimensional parameter usually cannot be Gaussian in strong norms.
 
-\begin{remark}
+\begin{remark}\label{remark-nonparametric-failure-modes}
 Different functionals can have different regularity. Smooth linear functionals may satisfy BvM while the full density or regression function does not.
 \end{remark}
 
@@ -56,7 +58,7 @@ Different functionals can have different regularity. Smooth linear functionals m
 
 When semiparametric BvM holds, Bayesian credible intervals can be efficient confidence intervals.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-credible-intervals-for-functionals}
 Posterior quantile intervals for a regular functional have asymptotic frequentist coverage \(1-\alpha\) and length determined by the efficient variance.
 \end{corollary}
 
@@ -66,7 +68,7 @@ The posterior quantiles converge to Gaussian quantiles with variance \(P_0\tilde
 
 ### Pathwise differentiable functionals
 
-\begin{definition}
+\begin{definition}\label{definition-pathwise-differentiable-functionals}
 Let
 \(\psi(P)\in\mathbb R\). It is pathwise differentiable at \(P_0\) relative to tangent space \(\mathcal T\subset L_0^2(P_0)\) if there exists
 \(\widetilde\psi\in\overline{\mathcal T}\) such that for every regular path
@@ -87,7 +89,7 @@ The minimum-norm representer \(\widetilde\psi\) is the efficient influence funct
 
 ### Least-favorable local perturbation
 
-\begin{theorem}[Theorem (semiparametric BvM template).]
+\begin{theorem}[semiparametric BvM template]\label{theorem-semiparametric-bvm-template}
 Suppose a posterior concentrates around nuisance parameter \(\eta_0\), and the likelihood admits a uniform expansion along a least-favorable path:
 \[
 \ell_n(\eta_{t/\sqrt n})
@@ -132,7 +134,7 @@ after centering, while prior stability makes the transformed prior ratio tend to
 
 ### No-bias condition
 
-\begin{proposition}
+\begin{proposition}\label{proposition-no-bias-condition}
 Suppose a plug-in functional has expansion
 \[
 \psi(\eta)-\psi(\eta_0)
@@ -163,7 +165,7 @@ This sufficient condition is not always necessary; exact conjugacy, orthogonalit
 
 ### Linear functionals in white noise
 
-\begin{example}
+\begin{example}\label{example-linear-functionals-in-white-noise}
 In
 \[
 Y_j=\theta_j+n^{-1/2}\varepsilon_j,
@@ -199,7 +201,7 @@ A BvM theorem requires this bias to be
 
 ### Regular and irregular functionals
 
-\begin{proposition}
+\begin{proposition}\label{proposition-regular-and-irregular-functionals}
 In white noise, a linear functional with coefficients
 \((a_j)\notin\ell^2\) has no finite-variance influence function in the observation tangent space and is not root-\(n\) regular.
 \end{proposition}

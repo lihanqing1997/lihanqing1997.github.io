@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "27. 作为双平坦流形的指数族"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/information-projections/"
 note_next_url: "/notes/information-geometry/mixture-families-mixture-geometry/"
+note_kind: chapter
+note_chapter: 27
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Regular exponential families are the central dually flat statistical manifolds. 
 
 The log-partition function is the convex potential.
 
-\begin{definition}
+\begin{definition}\label{definition-natural-form}
 A regular exponential family has densities
 \[
 p_\theta(x)=\exp\{\theta^iT_i(x)-\psi(\theta)+c(x)\}.
@@ -23,7 +25,7 @@ p_\theta(x)=\exp\{\theta^iT_i(x)-\psi(\theta)+c(x)\}.
 The natural parameter is \(\theta\), and \(\psi(\theta)=\log\int e^{\theta^iT_i(x)+c(x)}\,\mathrm{d}\mu(x)\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-natural-form}
 The expectation parameter is
 \[
 \eta_i=\mathbb E_\theta T_i=\partial_i\psi(\theta).
@@ -38,7 +40,7 @@ Differentiate the normalizing identity \(1=\int e^{\theta^iT_i-\psi(\theta)+c}\,
 
 The cumulant potential generates the Fisher metric.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fisher-metric-as-hessian}
 For a regular exponential family,
 \[
 g_{ij}=\partial_i\partial_j\psi(\theta)=\operatorname{Cov}_\theta(T_i,T_j).
@@ -53,7 +55,7 @@ The score is \(s_i=T_i-\partial_i\psi\). Its covariance is \(\operatorname{Cov}(
 
 KL between two members is the Bregman divergence of \(\psi\).
 
-\begin{proposition}
+\begin{proposition}\label{proposition-kl-as-bregman-divergence}
 For \(p_{\theta_1},p_{\theta_2}\),
 \[
 D(p_{\theta_1}\|p_{\theta_2})
@@ -69,7 +71,7 @@ Take the expectation under \(p_{\theta_1}\) of \(\log p_{\theta_1}-\log p_{\thet
 
 Natural parameters are exponential-affine; expectation parameters are mixture-affine.
 
-\begin{remark}
+\begin{remark}\label{remark-flatness}
 This dual flatness is why exponential families are the canonical playground for information projections and maximum entropy.
 \end{remark}
 
@@ -89,7 +91,7 @@ The family is *minimal* when no nonzero \(a\) makes
 positive definiteness of \(\nabla^2\psi\) and to local identifiability of
 natural parameters.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-regularity-and-minimality}
 On a minimal regular
 exponential family,
 \[
@@ -112,7 +114,7 @@ system with vanishing dual coefficients.
 
 ### KL as the canonical divergence
 
-\begin{proposition}
+\begin{proposition}\label{proposition-kl-as-the-canonical-divergence}
 \[
 D(P_\theta\|P_\xi)
 =\psi(\xi)-\psi(\theta)-(\xi-\theta)^\top\eta(\theta)
@@ -137,7 +139,7 @@ sufficient statistic is projected into the mean-parameter geometry. Its
 observed negative Hessian is \(n\nabla^2\psi(\widehat\theta)\), and asymptotic
 covariance is \(g(\theta_0)^{-1}/n\).
 
-\begin{proposition}[Proposition (boundary criterion).]
+\begin{proposition}[boundary criterion]\label{proposition-boundary-criterion}
 A
 finite MLE exists exactly when \(\bar T\) lies in the interior of the convex
 support of \(T\), under the usual full-family regularity. If \(\bar T\) lies on

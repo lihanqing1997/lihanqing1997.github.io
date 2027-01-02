@@ -6,42 +6,44 @@ breadcrumb_child_label_zh: "14. 用留数计算积分"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/argument-principle-and-rouche-theorem/"
 note_next_url: "/notes/complex-analysis/conformal-maps/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
 ### Contour strategy
 
-\begin{definition}
+\begin{definition}\label{definition-contour-strategy}
 Residue computations choose a meromorphic extension, a contour, and a limiting argument. The desired real integral appears as one part of the contour integral, while the remaining parts either vanish or are explicitly controlled.
 \end{definition}
 
 ### Rational integrals on the real line
 
-\begin{proposition}
+\begin{proposition}\label{proposition-rational-integrals-on-the-real-line}
 If \(R(z)\) is rational, has no real poles, and decays like \(|z|^{-2}\) or faster, then \(\int_{-\infty}^{\infty}R(x)\,\mathrm{d}x=2\pi i\) times the sum of residues of \(R\) in the upper half-plane.
 \end{proposition}
 
 ### Jordan lemma type estimates
 
-\begin{lemma}
+\begin{lemma}\label{lemma-jordan-lemma-type-estimates}
 For oscillatory integrals involving \(e^{iaz}\) with \(a>0\), upper-half-plane semicircles are controlled because \(|e^{iaz}|=e^{-a\operatorname{Im}z}\). This decay can overcome rational factors on large arcs.
 \end{lemma}
 
 ### Trigonometric integrals
 
-\begin{proposition}
+\begin{proposition}\label{proposition-trigonometric-integrals}
 Integrals over \([0,2\pi]\) of rational functions of \(\sin t\) and \(\cos t\) can be converted by \(z=e^{it}\), \(\mathrm{d}t=\mathrm{d}z/(iz)\), \(\cos t=(z+z^{-1})/2\), and \(\sin t=(z-z^{-1})/(2i)\).
 \end{proposition}
 
 ### Principal value integrals
 
-\begin{remark}
+\begin{remark}\label{remark-principal-value-integrals}
 When poles lie on the contour, one must specify indentation or Cauchy principal value. Small semicircles around real poles contribute half-residue terms depending on orientation.
 \end{remark}
 
 ### Basic real-line integral
 
-\begin{example}
+\begin{example}\label{example-basic-real-line-integral}
 For \(\int_{-\infty}^{\infty}(x^2+1)^{-1}\,\mathrm{d}x\), the upper-half-plane pole at \(i\) has residue \((2i)^{-1}\), giving \(2\pi i(2i)^{-1}=\pi\).
 \end{example}
 
@@ -59,7 +61,7 @@ upper semicircle and letting its radius tend to infinity gives
 The decay condition is what removes the arc; drawing a semicircle without
 checking it is not a proof.
 
-\begin{example}
+\begin{example}\label{example-real-line-integrals-and-semicircular-contours}
 For \(a>0\),
 \[
 \int_{-\infty}^{\infty}\frac{\mathrm{d}x}{x^2+a^2}
@@ -70,7 +72,7 @@ For \(a>0\),
 
 ### Fourier-type integrals and Jordan's lemma
 
-\begin{lemma}[Lemma (Jordan, one form).]
+\begin{lemma}[Jordan, one form]\label{lemma-jordan-one-form}
 If a rational
 \(R(z)=O(1/|z|)\) in the upper half-plane and has no real poles, then for
 \(t>0\),

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 后验预测检查与模型批判"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/robust-models-missing-data-data-collection/"
 note_next_url: "/notes/bayesian-statistics/model-comparison-cross-validation-bayes-factors/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Posterior predictive checks ask whether data replicated from the fitted model re
 
 A posterior predictive check compares the observed data with data generated after conditioning on the observed data.
 
-\begin{definition}
+\begin{definition}\label{definition-replicated-data}
 Let \(Y^{\mathrm{rep}}\) be drawn from
 \[
 p(y^{\mathrm{rep}}\mid y)=\int p_\theta(y^{\mathrm{rep}})\Pi(\mathrm{d}\theta\mid y).
@@ -26,7 +28,7 @@ p_{\mathrm{ppc}}=\mathbb P\{T(Y^{\mathrm{rep}},\theta)\ge T(Y,\theta)\mid Y\}.
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-replicated-data}
 The discrepancy may depend on \(\theta\), but then both replicated and observed discrepancies must be computed under the same posterior draw of \(\theta\).
 \end{remark}
 
@@ -34,7 +36,7 @@ The discrepancy may depend on \(\theta\), but then both replicated and observed 
 
 Posterior predictive \(p\)-values are usually conservative because the data are used both to fit and to check.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-double-use-of-data}
 Posterior predictive \(p\)-values are not generally uniform under the model.
 \end{proposition}
 
@@ -46,7 +48,7 @@ Uniformity would require the reference distribution of the statistic to be fixed
 
 The most useful checks are often graphical: residual patterns, tail behavior, group discrepancies, and dependence not captured by the likelihood.
 
-\begin{example}
+\begin{example}\label{example-graphical-checks-and-residual-structure}
 In a regression model, one may compare residual maxima, residual autocorrelation, or groupwise variance between \(Y\) and \(Y^{\mathrm{rep}}\). A systematic mismatch points to a missing component of the likelihood, not merely to a bad parameter estimate.
 \end{example}
 
@@ -54,13 +56,13 @@ In a regression model, one may compare residual maxima, residual autocorrelation
 
 A model can pass one check and fail another. That is a feature, because different checks target different scientific failures.
 
-\begin{remark}
+\begin{remark}\label{remark-checks-are-conditional-on-the-question}
 Posterior predictive checking should be read alongside prior predictive checking: the first asks whether the fitted model can reproduce the observed data; the second asks whether the model was plausible before seeing the data.
 \end{remark}
 
 ### Posterior predictive \(p\)-values
 
-\begin{definition}
+\begin{definition}\label{definition-posterior-predictive-p-values}
 For discrepancy
 \(T(y,\theta)\), the posterior predictive \(p\)-value is
 \[
@@ -75,7 +77,7 @@ Y^{\mathrm{rep}}\sim P_\theta.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-posterior-predictive-p-values}
 Posterior predictive \(p\)-values are generally not uniform under the model and tend to be conservative because the observed data are used both to construct the posterior and to evaluate the discrepancy.
 \end{proposition}
 
@@ -85,7 +87,7 @@ Conditional on a fixed \(\theta\), the tail probability comparing iid \(Y^{\math
 
 ### Ancillary and conditional checks
 
-\begin{proposition}
+\begin{proposition}\label{proposition-ancillary-and-conditional-checks}
 If a statistic \(A(Y)\) is ancillary for \(\theta\), so its law does not depend on \(\theta\), then its posterior predictive distribution equals its sampling distribution:
 \[
 P\{A(Y^{\mathrm{rep}})\in B\mid y\}
@@ -115,7 +117,7 @@ Plot replicated distributions, not only a scalar \(p\)-value. The direction and 
 
 ### Simulation-based calibration
 
-\begin{theorem}[Theorem (rank uniformity).]
+\begin{theorem}[rank uniformity]\label{theorem-rank-uniformity}
 Draw
 \[
 \theta^{(s)}\sim\pi,\qquad
@@ -145,7 +147,7 @@ Simulation-based calibration checks an inference algorithm against a model: U-sh
 
 ### Leave-one-out probability integral transforms
 
-\begin{definition}
+\begin{definition}\label{definition-leave-one-out-probability-integral-transforms}
 For continuous observations, define
 \[
 u_i=F_{-i}(y_i),

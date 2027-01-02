@@ -12,7 +12,8 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Trace a request through retrieval, model generation, and tool execution, and decompose a system’s error into measurable conditional rates.</p>
+**Learning goal.** Trace a request through retrieval, model generation, and tool execution, and decompose a system’s error into measurable conditional rates.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="evaluate" lab_label="Lab 6 · Paired evaluation" %}
@@ -30,14 +31,13 @@ p(y\mid x)\approx\sum_{d\in \mathcal D_k(x)}\tilde p_\eta(d\mid x)\,p_\theta(y\m
 \]
 Here \(\mathcal D_k(x)\) is the set of \(k\) retrieved passages and \(\tilde p_\eta(d\mid x)\) is the retrieval weight for passage \(d\), normalized so the weights sum to one on this set. Another common system concatenates the returned passages and calls \(p_\theta(y\mid x,d_1,\ldots,d_k)\) once. These are different conditioning mechanisms. **Updating the external corpus can change an answer even when the model weights \(\theta\) stay fixed.** <a href="#source-rag" aria-label="Source 1">[1]</a>
 
-\begin{example}[[Worked example 19.1 (Finding evidence and using it).](#retrieval-decomposition){: .note-permalink}]
+\begin{workedexample}[Finding evidence and using it]\label{retrieval-decomposition}
 Let \(H\) be the event that the retrieved context contains the needed evidence and \(C\) a correct answer. Suppose \(P(H)=0.7\), \(P(C\mid H)=0.9\), and \(P(C\mid H^c)=0.2\). Conditioning on whether retrieval succeeds gives
 \[
 P(C)=P(H)P(C\mid H)+P(H^c)P(C\mid H^c)=0.7(0.9)+0.3(0.2)=0.69 .
 \]
 Raising retrieval success to 0.8 with both conditional rates fixed would yield 0.76. This is a conditional projection. A different retriever might change the quality of the retrieved contexts within \(H\), so its achieved improvement needs measurement.
-\end{example}
-{: #retrieval-decomposition data-result-number="19.1"}
+\end{workedexample}
 
 ### One missing document as a latent variable {#retrieval-as-a-random-variable}
 
@@ -72,91 +72,57 @@ For a worked example, let routine and specialist questions be equally common. Di
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-conditional-tool-success}
+Suppose correct tool selection, correct arguments given that selection, and a faithful final answer given both occur at rates \(0.9,0.8,0.95\). What is the probability all three succeed? Would that number alone determine overall answer accuracy?
 
-<li id="exercise-conditional-tool-success" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-conditional-tool-success">Exercise 19.1.</a></strong> Suppose correct tool selection, correct arguments given that selection, and a faithful final answer given both occur at rates \(0.9,0.8,0.95\). What is the probability all three succeed? Would that number alone determine overall answer accuracy?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Apply the conditional chain rule. Consider whether an answer could be correct by coincidence on another path.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Let \(S\) denote correct tool selection, \(A\) correct arguments and \(F\) faithful transcription on the fully correct path. The three reported numbers are \(P(S)\), \(P(A\mid S)\) and \(P(F\mid S,A)\). Multiplying the conditional factors gives \(P(S,A,F)=0.9(0.8)(0.95)=0.684\). This is an application of the chain rule.
 
 Write \(G=S\cap A\cap F\) for the fully correct tool path and \(C\) for a correct final answer. If \(P(C\mid G)=1\) and \(q=P(C\mid G^c)\), then \(P(C)=0.684+0.316q\). Without \(q\) the compatible accuracy ranges from \(0.684\) to 1. For example, a model might solve the problem mentally following a failed tool call.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-retriever-reversal}
+A new retriever raises \(P(H)\) from \(0.7\) to \(0.8\) but lowers \(P(C\mid H)\) from \(0.9\) to \(0.8\) by returning more distracting text along with the evidence. Keep \(P(C\mid H^c)=0.2\). Compare overall accuracy to example 19.1.
 
-</li>
-
-<li id="exercise-retriever-reversal" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-retriever-reversal">Exercise 19.2.</a></strong> A new retriever raises \(P(H)\) from \(0.7\) to \(0.8\) but lowers \(P(C\mid H)\) from \(0.9\) to \(0.8\) by returning more distracting text along with the evidence. Keep \(P(C\mid H^c)=0.2\). Compare overall accuracy to example 19.1.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Write the law of total probability for the old and new retrievers separately.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The original accuracy is \(0.7(0.9)+0.3(0.2)=0.69\). With the new retriever it is \(0.8(0.8)+0.2(0.2)=0.68\). Evidence availability increased, but success conditional on having evidence fell. With the new hit rate fixed at 0.8, breaking even would require \(0.8q+0.2(0.2)=0.69\), or \(q=0.8125\). Measuring only retrieval recall would miss the loss on the downstream task.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-loop-cost}
+A calculator call succeeds independently with probability \(0.8\). Permit one retry after failure and stop after the first success. Compute the probability of obtaining a result and the expected number of calls. What if a formatting error forces a retry to repeat the same failure?
 
-</li>
-
-<li id="exercise-loop-cost" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-loop-cost">Exercise 19.3.</a></strong> A calculator call succeeds independently with probability \(0.8\). Permit one retry after failure and stop after the first success. Compute the probability of obtaining a result and the expected number of calls. What if a formatting error forces a retry to repeat the same failure?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 A second call is made only after the first fails. Check separately where independence enters.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 A first-call failure has probability \(0.2\), so the expected call count is \(1+0.2=1.2\). Under independent failures the chance of no result is \(0.2^2=0.04\), giving success probability \(0.96\). With perfectly repeated failures the expected count is still 1.2 but success stays at \(0.8\). A retry rule changes cost even when it supplies no new chance of success.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-tool-selection}
+In the system above, deployed logs show \(65\%\) accuracy among questions sent to retrieval and \(90\%\) among questions answered directly. Does subtracting the observed rates estimate the effect of retrieval on specialist questions? Compute that effect and the overall change relative to answering every question directly.
 
-</li>
-
-<li id="exercise-tool-selection" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-tool-selection">Exercise 19.4.</a></strong> In the system above, deployed logs show \(65\%\) accuracy among questions sent to retrieval and \(90\%\) among questions answered directly. Does subtracting the observed rates estimate the effect of retrieval on specialist questions? Compute that effect and the overall change relative to answering every question directly.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 List the type of question in each logged group, then compare potential procedures within one type.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 All retrieved questions are specialist and all direct questions are routine. The observed difference \(0.65-0.90=-0.25\) mixes two procedure choices with two difficulty levels. On specialist questions the gain is \(0.65-0.30=0.35\). The deployment accuracy rises from \(0.60\) to \((0.90+0.65)/2=0.775\), a gain of \(0.175\). Its increase in utility is smaller by \(0.5(0.08)=0.04\).
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">A tool policy changes which questions enter each group. The evaluation chapter specifies the unit before comparing systems. <a href="../benchmark-estimands/">Benchmark estimands and paired uncertainty →</a></p>
 

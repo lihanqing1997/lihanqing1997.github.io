@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 结果回归与 g-公式"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/inverse-probability-weighting/"
 note_next_url: "/notes/causal-inference/doubly-robust-estimation/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Outcome regression identifies causal means by modeling conditional outcome distr
 
 ### Point-treatment standardization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-point-treatment-standardization}
 Under consistency, conditional mean exchangeability, and positivity,
 \[
 \mu_a=\mathbb EY(a)=
@@ -29,7 +31,7 @@ Iterated expectation gives
 Exchangeability, positivity, and consistency replace the conditional counterfactual mean with \(m_a(x)\).
 \end{proof}
 
-\begin{definition}
+\begin{definition}\label{definition-point-treatment-standardization}
 The plug-in g-computation estimator is
 \[
 \widehat\mu_a=
@@ -41,7 +43,7 @@ The plug-in g-computation estimator is
 
 ### Regression coefficients versus standardized effects
 
-\begin{example}
+\begin{example}\label{example-regression-coefficients-versus-standardized-effects}
 If
 \[
 m(a,x)=\beta_0+\beta_Aa+\beta_X^\top x+
@@ -77,7 +79,7 @@ This is Monte Carlo evaluation of a factorized identifying functional, not an as
 
 ### The longitudinal g-formula
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-longitudinal-g-formula}
 Let
 \(\overline L_K=(L_0,\ldots,L_K)\) be covariate history,
 \(\overline A_K=(A_0,\ldots,A_K)\), and \(Y\) the final outcome. Under consistency, sequential exchangeability
@@ -102,14 +104,14 @@ Repeatedly condition on covariate history. At each time, sequential exchangeabil
 
 ### Why ordinary time-dependent regression can be biased
 
-\begin{example}[Treatment-confounder feedback.]
+\begin{example}[Treatment-confounder feedback]\label{example-treatment-confounder-feedback}
 Suppose
 \(A_0\to L_1\), \(L_1\to A_1\), and \(L_1\to Y\). Adjusting for \(L_1\) in a regression of \(Y\) on \(A_0,A_1\) blocks part of the \(A_0\) effect, while omitting \(L_1\) confounds the \(A_1\) effect. The longitudinal g-formula or marginal structural models handle this feedback by defining a joint intervention and using the full temporal factorization.
 \end{example}
 
 ### Dynamic treatment regimes
 
-\begin{definition}
+\begin{definition}\label{definition-dynamic-treatment-regimes}
 A dynamic regime
 \(d=(d_0,\ldots,d_K)\) sets
 \[

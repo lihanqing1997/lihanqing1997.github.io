@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "39. 反射原理与击中时刻"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/brownian-path-properties/"
 note_next_url: "/notes/probability-theory/brownian-strong-markov-property/"
+note_kind: chapter
+note_chapter: 39
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Reflection at the first crossing of a level is a measure-preserving transformati
 
 ### First passage and running maximum
 
-\begin{definition}
+\begin{definition}\label{definition-first-passage-and-running-maximum}
 For \(a\in\mathbb R\), define
 \[
 T_a=\inf\{t\ge0:B_t=a\},
@@ -29,7 +31,7 @@ Continuity and adaptedness make \(T_a\) a stopping time, and for
 
 ### The reflection principle
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-reflection-principle}
 Let \(a>0\). For every Borel set \(A\subset(-\infty,a]\),
 \[
 P(T_a\le t,\ B_t\in A)
@@ -59,7 +61,7 @@ By the strong Markov property at \(T_a\), the post-\(T_a\) process
 \(\widetilde B_t=2a-B_t\in2a-A\). Since any path ending above \(a\) has crossed \(a\), the reflected endpoint event needs no additional crossing condition.
 \end{proof}
 
-\begin{corollary}[Corollary (maximum law).]
+\begin{corollary}[maximum law]\label{corollary-maximum-law}
 For
 \(a>0\),
 \[
@@ -83,7 +85,7 @@ Reflection maps the second event to \(\{B_t>a\}\), up to the null endpoint event
 
 ### Joint law of endpoint and maximum
 
-\begin{proposition}
+\begin{proposition}\label{proposition-joint-law-of-endpoint-and-maximum}
 For \(x<m\),
 \[
 P(M_t<m,\ B_t\in\mathrm{d} x)
@@ -111,7 +113,7 @@ Subtract from the unconditional endpoint density to obtain the first formula. Di
 
 ### First-passage distribution
 
-\begin{theorem}
+\begin{theorem}\label{theorem-first-passage-distribution}
 For \(a>0\),
 \[
 P(T_a\le t)
@@ -149,7 +151,7 @@ Optional stopping at \(T_a\wedge n\), followed by localization and dominated con
 Put \(\lambda=\theta^2/2\).
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-first-passage-distribution}
 \(P(T_a<\infty)=1\), but
 \(\mathbb ET_a=\infty\).
 \end{corollary}
@@ -167,7 +169,7 @@ Therefore
 
 ### Exit from an interval
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exit-from-an-interval}
 Let \(a,b>0\) and
 \[
 \tau=\inf\{t\ge0:B_t\notin(-b,a)\}.

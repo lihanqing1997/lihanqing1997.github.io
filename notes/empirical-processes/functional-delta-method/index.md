@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "23. 泛函 Delta 方法"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/goodness-of-fit-statistics/"
 note_next_url: "/notes/empirical-processes/z-estimators/"
+note_kind: chapter
+note_chapter: 23
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The functional delta method transports weak convergence through maps between inf
 
 ### Hadamard differentiability
 
-\begin{definition}
+\begin{definition}\label{definition-hadamard-differentiability}
 Let \(\mathbb D,\mathbb E\) be normed spaces, \(\phi:\mathbb D_\phi\subset\mathbb D\to\mathbb E\), and \(\theta\in\mathbb D_\phi\). The map \(\phi\) is *Hadamard differentiable at \(\theta\), tangentially to \(\mathbb D_0\subset\mathbb D\)*, if a continuous linear map
 \[
 \phi'_\theta:\mathbb D_0\to\mathbb E
@@ -32,7 +34,7 @@ Gâteaux differentiability tests only fixed \(h\). Hadamard differentiability pe
 
 ### The functional delta theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-functional-delta-theorem}
 Suppose
 \[
 r_n(T_n-\theta)\rightsquigarrow T
@@ -62,7 +64,7 @@ on the admissible directions. Hadamard differentiability says that
 \(g_n(h)-\phi'_\theta(h)\), whose limit is zero, gives the asymptotic linear remainder. \(\square\)
 \end{proof}
 
-\begin{proposition}[Proposition (chain rule).]
+\begin{proposition}[chain rule]\label{proposition-chain-rule}
 If \(\phi:\mathbb D\to\mathbb E\) is Hadamard differentiable at \(\theta\) tangentially to \(\mathbb D_0\), and \(\psi:\mathbb E\to\mathbb F\) is Hadamard differentiable at \(\phi(\theta)\) tangentially to \(\phi'_\theta(\mathbb D_0)\), then
 \[
 (\psi\circ\phi)'_\theta
@@ -73,7 +75,7 @@ If \(\phi:\mathbb D\to\mathbb E\) is Hadamard differentiable at \(\theta\) tange
 
 ### Elementary statistical functionals
 
-\begin{example}[Example (ratio).]
+\begin{example}[ratio]\label{example-ratio}
 For
 \(\phi(a,b)=a/b\), \(b\ne0\),
 \[
@@ -87,7 +89,7 @@ If \(a=Pg\) and \(b=Ph\), the plug-in estimator \(P_ng/P_nh\) therefore has infl
 \]
 \end{example}
 
-\begin{example}[Example (integral functional).]
+\begin{example}[integral functional]\label{example-integral-functional}
 Let
 \[
 \phi(F)=\int\varphi(x)\,\mathrm{d}F(x).
@@ -101,7 +103,7 @@ The delta method reduces to the ordinary central limit theorem for the sample av
 
 ### The inverse and quantile maps
 
-\begin{theorem}[Theorem (quantile derivative).]
+\begin{theorem}[quantile derivative]\label{theorem-quantile-derivative}
 Let \(F\) be continuously differentiable on a neighborhood of
 \[
 q_p=F^{-1}(p)=\inf\{x:F(x)\geq p\},
@@ -128,7 +130,7 @@ The equation first yields \(q_n-q_p=O(t_n)\); divide by \(t_n\), use
 \(h_n(q_n)\to h(q_p)\), and solve for the limit. \(\square\)
 \end{proof}
 
-\begin{corollary}[Corollary (sample quantile).]
+\begin{corollary}[sample quantile]\label{corollary-sample-quantile}
 If \(F\) is continuous and \(f(q_p)>0\), then
 \[
 \sqrt n(\hat q_p-q_p)
@@ -144,7 +146,7 @@ For a compact interval \(p\in[a,b]\subset(0,1)\), if \(f\) is continuous and bou
 
 ### Distributional transformations
 
-\begin{example}[Example (composition).]
+\begin{example}[composition]\label{example-composition}
 Let
 \(\Phi(F,G)=F\circ G^{-1}\). Under smoothness and positive density of \(G\), the chain rule combines evaluation, inversion, and composition:
 \[
@@ -159,12 +161,12 @@ Such derivatives underlie Q–Q processes, ROC curves, and distributional treatm
 
 ### Directional derivatives and nonregular maps
 
-\begin{definition}
+\begin{definition}\label{definition-directional-derivatives-and-nonregular-maps}
 A map is Hadamard directionally differentiable if the same sequential limit exists, but
 \(\phi'_\theta\) need only be continuous and positively homogeneous, not linear.
 \end{definition}
 
-\begin{example}[Example (maximum).]
+\begin{example}[maximum]\label{example-maximum}
 For
 \(\phi(x)=\max_{1\leq j\leq k}x_j\), let
 \(I(x)=\{j:x_j=\phi(x)\}\). Then

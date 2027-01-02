@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. 拉德马赫复杂度"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/vc-dimension/"
 note_next_url: "/notes/statistical-learning/covering-numbers-and-entropy/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Rademacher complexity measures the ability of a real-valued class to correlate w
 
 The empirical complexity is computed on the realized design points and then averaged over random signs.
 
-\begin{definition}
+\begin{definition}\label{definition-empirical-complexity}
 For functions \(\mathcal G\) on \(\mathcal Z\), the empirical Rademacher complexity is
 \[
 \widehat{\mathfrak R}_n(\mathcal G)
@@ -24,7 +26,7 @@ For functions \(\mathcal G\) on \(\mathcal Z\), the empirical Rademacher complex
 where \(\varepsilon_i\) are independent signs with \(P(\varepsilon_i=1)=P(\varepsilon_i=-1)=1/2\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-empirical-complexity}
 If a class can fit random signs well, it can also fit noise in the sample. This is why \(\widehat{\mathfrak R}_n\) appears naturally in generalization bounds.
 \end{remark}
 
@@ -32,7 +34,7 @@ If a class can fit random signs well, it can also fit noise in the sample. This 
 
 Symmetrization is the main bridge from unknown expectations to observable random fluctuations.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-symmetrization}
 For any class \(\mathcal G\) with integrable envelope,
 \[
 \mathbb E\sup_{g\in\mathcal G}|(P_n-P)g|
@@ -53,7 +55,7 @@ Conditioning on both samples, the distribution of \(\sum_i(g(Z_i')-g(Z_i))\) is 
 
 Lipschitz transformations of a class do not increase Rademacher complexity beyond the Lipschitz factor.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-contraction}
 If \(\phi_i:\mathbb R\to\mathbb R\) are \(L\)-Lipschitz and \(\phi_i(0)=0\), then
 \[
 \mathbb E_\varepsilon\sup_{g\in\mathcal G}\frac1n\sum_i\varepsilon_i\phi_i(g(Z_i))
@@ -70,7 +72,7 @@ This is the Ledoux-Talagrand contraction inequality. The proof replaces coordina
 
 For linear prediction, complexity is controlled by the dual norm of the design.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-linear-classes}
 Let \(\mathcal G=\{z\mapsto\langle w,z\rangle:\|w\|\le B\}\) for a norm with dual \(\|\cdot\|_*\). Then
 \[
 \widehat{\mathfrak R}_n(\mathcal G)
@@ -89,7 +91,7 @@ Divide by \(n\) and take the conditional expectation over the signs.
 
 ### A data-dependent generalization theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-a-data-dependent-generalization-theorem}
 Suppose \(0\le g\le1\) for every \(g\in\mathcal G\). With probability at least \(1-\delta\), simultaneously for all \(g\in\mathcal G\),
 \[
 Pg\le P_ng+2\widehat{\mathfrak R}_n(\mathcal G)
@@ -116,7 +118,7 @@ Combine the events by a union bound and absorb constants.
 
 ### Massart's finite-class lemma
 
-\begin{lemma}
+\begin{lemma}\label{lemma-massart-s-finite-class-lemma}
 Let
 \(A\subset\mathbb R^n\) be finite and \(r=\max_{a\in A}\|a\|_2\). Then
 \[
@@ -139,7 +141,7 @@ Taking logarithms gives
 Optimize at \(\lambda=\sqrt{2\log|A|}/r\).
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-massart-s-finite-class-lemma}
 If
 \(|g(Z_i)|\le B\) for every \(g\in\mathcal G\), and the sample realizes only
 \(M\) distinct evaluation vectors \((g(Z_1),\ldots,g(Z_n))\), then
@@ -151,7 +153,7 @@ If
 
 ### Euclidean and sparse linear prediction
 
-\begin{example}
+\begin{example}\label{example-euclidean-and-sparse-linear-prediction}
 If
 \(\|w\|_2\le B\) and \(\|Z_i\|_2\le R\), then
 \[
@@ -178,7 +180,7 @@ For the \(\ell^1\) class, the dual norm is \(\ell^\infty\). Apply the sub-Gaussi
 
 ### Loss contraction and risk bounds
 
-\begin{corollary}
+\begin{corollary}\label{corollary-loss-contraction-and-risk-bounds}
 Suppose
 \(u\mapsto\ell(u,y)\) is \(L\)-Lipschitz for every \(y\), and let
 \(\ell\circ\mathcal F=\{(x,y)\mapsto\ell(f(x),y):f\in\mathcal F\}\).
@@ -198,7 +200,7 @@ Constants disappear after multiplication by centered Rademacher signs in expecta
 
 ### Local Rademacher complexity
 
-\begin{definition}
+\begin{definition}\label{definition-local-rademacher-complexity}
 For an excess-loss class
 \(\mathcal G\) and \(r>0\), define
 \[
@@ -211,7 +213,7 @@ A sub-root function \(\psi\) is nonnegative, nondecreasing, and has
 \(r_*\) satisfying \(\psi(r_*)=r_*\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-local-rademacher-complexity}
 Assume \(0\le g\le1\),
 \(Pg^2\le B\,Pg\), and \(\mathfrak R_n(r)\le\psi(r)\) for a sub-root
 \(\psi\). Then an ERM satisfies

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "43. 多维布朗运动"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/donsker-theorem-brownian-bridge/"
 note_next_url: "/notes/probability-theory/brownian-motion-pdes/"
+note_kind: chapter
+note_chapter: 43
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Multidimensional Brownian motion is simultaneously a vector of independent one-d
 
 ### Definition and covariance structure
 
-\begin{definition}
+\begin{definition}\label{definition-definition-and-covariance-structure}
 A standard
 \(d\)-dimensional Brownian motion \(B_t\) satisfies
 \(B_0=0\), has continuous paths and independent increments, and
@@ -28,7 +30,7 @@ Equivalently, its coordinates are independent standard one-dimensional Brownian 
 Independent coordinate Brownian motions clearly produce the stated vector increment law. Conversely, every increment vector has diagonal covariance and is jointly Gaussian, so its coordinates are independent. Applying this to all finite collections of disjoint time increments gives independent coordinate processes.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-definition-and-covariance-structure}
 \[
 \mathbb E[B_sB_t^\top]=(s\wedge t)I_d.
 \]
@@ -42,7 +44,7 @@ For every \(u\in\mathbb R^d\),
 
 ### Orthogonal and linear transformations
 
-\begin{theorem}
+\begin{theorem}\label{theorem-orthogonal-and-linear-transformations}
 If \(Q\) is orthogonal, then
 \(QB\) is standard \(d\)-dimensional Brownian motion. If
 \(A\in\mathbb R^{m\times d}\), then \(X_t=AB_t+\mu t\) has Gaussian independent increments with
@@ -64,7 +66,7 @@ For orthogonal \(Q\), this is \((t-s)I_d\), so the law is unchanged.
 
 ### Radial martingales and Bessel processes
 
-\begin{proposition}
+\begin{proposition}\label{proposition-radial-martingales-and-bessel-processes}
 \[
 \|B_t\|^2-dt
 \]
@@ -94,7 +96,7 @@ The stochastic term
 
 ### Harmonic functions and hitting probabilities
 
-\begin{theorem}
+\begin{theorem}\label{theorem-harmonic-functions-and-hitting-probabilities}
 Let \(d\ge3\),
 \(0<r<\|x\|<R\), and let
 \(\tau_r,\tau_R\) be the first hitting times of the spheres of radii \(r,R\). Then
@@ -122,7 +124,7 @@ The radial function
 where \(p=P_x(\tau_r<\tau_R)\). Solve for \(p\), then let \(R\to\infty\).
 \end{proof}
 
-\begin{theorem}[Theorem (dimension dichotomy).]
+\begin{theorem}[dimension dichotomy]\label{theorem-dimension-dichotomy}
 Brownian motion is recurrent in dimensions \(d=1,2\) and transient in dimensions
 \(d\ge3\). More precisely, for \(d\ge3\) every bounded ball is eventually left forever almost surely.
 \end{theorem}
@@ -140,7 +142,7 @@ as \(R\to\infty\), proving repeated returns to every disk. The one-dimensional c
 
 ### Exit from a ball
 
-\begin{proposition}
+\begin{proposition}\label{proposition-exit-from-a-ball}
 If
 \(\tau_R=\inf\{t:\|B_t\|=R\}\) and \(\|x\|<R\), then
 \[

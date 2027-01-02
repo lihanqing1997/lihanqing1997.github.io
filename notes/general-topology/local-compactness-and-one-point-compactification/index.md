@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 局部紧性与一点紧化"
 note_back_url: "/notes/general-topology/"
 note_prev_url: "/notes/general-topology/connectedness-and-path-connectedness/"
 note_next_url: "/notes/general-topology/countability-axioms/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Local compactness says compact neighborhoods exist around points. It is the cond
 
 There are several equivalent formulations in Hausdorff spaces.
 
-\begin{definition}
+\begin{definition}\label{definition-local-compactness}
 A space \(X\) is locally compact at \(x\) if \(x\) has a neighborhood whose closure is compact, or equivalently in Hausdorff spaces, if \(x\) has a compact neighborhood. The space is locally compact if this holds at every point.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-local-compactness}
 If \(X\) is locally compact Hausdorff and \(U\) is an open neighborhood of \(x\), then there is an open set \(V\) such that \(x\in V\subseteq\overline V\subseteq U\) and \(\overline V\) is compact.
 \end{proposition}
 
@@ -31,11 +33,11 @@ Choose a compact neighborhood \(K\) of \(x\) and an open \(W\) with \(x\in W\sub
 
 The one-point compactification declares complements of compact sets to be neighborhoods of infinity.
 
-\begin{definition}
+\begin{definition}\label{definition-the-point-at-infinity}
 For a noncompact locally compact Hausdorff space \(X\), set \(X^\ast=X\cup\{\infty\}\). The open sets are the open subsets of \(X\), together with sets of the form \(X^\ast\setminus K\), where \(K\subseteq X\) is compact and closed.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-point-at-infinity}
 With this topology, \(X^\ast\) is compact Hausdorff and \(X\) is a dense open subspace of \(X^\ast\).
 \end{theorem}
 
@@ -47,7 +49,7 @@ An open cover of \(X^\ast\) contains a neighborhood \(X^\ast\setminus K\) of \(\
 
 The construction is not arbitrary: it characterizes locally compact Hausdorff spaces among compact spaces with one point removed.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-characterization}
 If \(Y\) is compact Hausdorff and \(p\in Y\), then \(Y\setminus\{p\}\) is locally compact Hausdorff.
 \end{proposition}
 
@@ -55,7 +57,7 @@ If \(Y\) is compact Hausdorff and \(p\in Y\), then \(Y\setminus\{p\}\) is locall
 Hausdorffness is inherited by subspaces. If \(x\ne p\), choose disjoint open neighborhoods of \(x\) and \(p\); by regularity of compact Hausdorff spaces, choose \(V\) with \(x\in V\) and \(\overline V\) compact contained in \(Y\setminus\{p\}\). Thus \(V\cap(Y\setminus\{p\})\) has compact closure in the subspace.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-characterization}
 A noncompact Hausdorff space admits a Hausdorff one-point compactification exactly when it is locally compact.
 \end{corollary}
 
@@ -67,11 +69,11 @@ The forward direction follows from the proposition applied to the compactificati
 
 Local compactness turns compactness at infinity into a useful mapping condition.
 
-\begin{definition}
+\begin{definition}\label{definition-proper-maps}
 A continuous map \(f:X\to Y\) between locally compact Hausdorff spaces is proper if \(f^{-1}(K)\) is compact for every compact \(K\subseteq Y\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-proper-maps}
 A continuous map \(f:X\to Y\) is proper if and only if it extends continuously to \(f^\ast:X^\ast\to Y^\ast\) with \(f^\ast(\infty)=\infty\).
 \end{proposition}
 
@@ -83,7 +85,7 @@ Continuity at points of \(X\) is unchanged. Continuity at \(\infty\) says that f
 
 ### Uniqueness and failure of Hausdorffness
 
-\begin{theorem}
+\begin{theorem}\label{theorem-uniqueness-and-failure-of-hausdorffness}
 A noncompact Hausdorff space
 \(X\) has a Hausdorff one-point compactification if and only if it is locally
 compact. When it exists, it is unique up to a homeomorphism fixing \(X\).
@@ -104,7 +106,7 @@ by neighborhoods whose closures are disjoint; the closure of the
 compactifications have the same topology.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-uniqueness-and-failure-of-hausdorffness}
 \[
 (\mathbb R^n)^+\cong S^n
 \]

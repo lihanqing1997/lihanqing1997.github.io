@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 乘积拓扑"
 note_back_url: "/notes/general-topology/"
 note_prev_url: "/notes/general-topology/subspaces-and-quotient-spaces/"
 note_next_url: "/notes/general-topology/separation-axioms/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ The product topology is the topology of coordinatewise observation. It is delibe
 
 Basic product-open sets restrict only finitely many coordinates.
 
-\begin{definition}
+\begin{definition}\label{definition-finite-and-infinite-products}
 For spaces \(\{X_i:i\in I\}\), the product topology on \(\prod_{i\in I}X_i\) has subbasis \(\pi_i^{-1}(U)\), where \(U\subseteq X_i\) is open and \(\pi_i\) is the coordinate projection. A basis consists of sets \(\prod_i U_i\) where each \(U_i\) is open and \(U_i=X_i\) for all but finitely many \(i\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-finite-and-infinite-products}
 Each projection \(\pi_i:\prod_jX_j\to X_i\) is continuous, and the product topology is the coarsest topology with this property.
 \end{proposition}
 
@@ -31,7 +33,7 @@ The subbasic sets are exactly inverse images of open sets under projections, so 
 
 Maps into products are continuous precisely when their coordinate maps are continuous.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-universal-property}
 For a map \(f:Y\to\prod_{i\in I}X_i\), \(f\) is continuous if and only if every coordinate map \(\pi_i\circ f:Y\to X_i\) is continuous.
 \end{theorem}
 
@@ -39,7 +41,7 @@ For a map \(f:Y\to\prod_{i\in I}X_i\), \(f\) is continuous if and only if every 
 If \(f\) is continuous, then each coordinate map is a composite of continuous maps. Conversely, it is enough to check inverse images of subbasic sets: \(f^{-1}(\pi_i^{-1}(U))=(\pi_i\circ f)^{-1}(U)\), which is open by continuity of the coordinate map.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-universal-property}
 This theorem is often the cleanest way to prove continuity of curves, functions, or random elements with values in a product space.
 \end{remark}
 
@@ -47,11 +49,11 @@ This theorem is often the cleanest way to prove continuity of curves, functions,
 
 The box topology allows infinitely many coordinate restrictions and is usually too fine for analysis.
 
-\begin{definition}
+\begin{definition}\label{definition-box-topology-comparison}
 The box topology on \(\prod_iX_i\) has basis all boxes \(\prod_iU_i\) with each \(U_i\subseteq X_i\) open, with no finite-support restriction.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-box-topology-comparison}
 For infinite products, the box topology is finer than the product topology, and the inclusion can be strict.
 \end{proposition}
 
@@ -63,7 +65,7 @@ Every product-basic set is a box-basic set, so the box topology is finer. In \(\
 
 Many separation axioms are stable under products because they can be tested coordinatewise.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-products-and-separation}
 A product \(\prod_iX_i\) is Hausdorff if and only if every factor \(X_i\) is Hausdorff.
 \end{proposition}
 
@@ -71,7 +73,7 @@ A product \(\prod_iX_i\) is Hausdorff if and only if every factor \(X_i\) is Hau
 If the product is Hausdorff, each factor embeds into the product after choosing basepoints in the other coordinates, so each factor is Hausdorff. Conversely, if two product points differ, they differ in some coordinate \(i\). Separate those two coordinates by disjoint open sets in \(X_i\), and pull them back by \(\pi_i\) to disjoint open neighborhoods in the product.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-products-and-separation}
 Products of \(T_1\) spaces are \(T_1\), and products of regular spaces are regular.
 \end{corollary}
 
@@ -83,7 +85,7 @@ The \(T_1\) case follows by the same coordinate argument. Regularity follows by 
 
 ### Product versus box topology
 
-\begin{counterexample}
+\begin{counterexample}\label{counterexample-product-versus-box-topology}
 On
 \(\mathbb R^{\mathbb N}\), the product topology has basic neighborhoods
 \(\prod_nU_n\) with \(U_n=\mathbb R\) for all but finitely many \(n\). The box

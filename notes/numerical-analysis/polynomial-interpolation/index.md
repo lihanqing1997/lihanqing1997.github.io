@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 多项式插值"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/discretization-consistency-convergence/"
 note_next_url: "/notes/numerical-analysis/orthogonal-polynomials-approximation/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Polynomial interpolation is the simplest finite representation of a function, bu
 
 ### Interpolation polynomial
 
-\begin{definition}
+\begin{definition}\label{definition-interpolation-polynomial}
 Given distinct nodes \(x_0,\ldots,x_n\) and values \(f(x_j)\), the interpolation polynomial \(p_n\) is the unique polynomial of degree at most \(n\) satisfying \(p_n(x_j)=f(x_j)\) for all \(j\).
 \end{definition}
 
 ### Lagrange formula
 
-\begin{proposition}
+\begin{proposition}\label{proposition-lagrange-formula}
 The interpolant is \(p_n(x)=\sum_{j=0}^n f(x_j)\ell_j(x)\), where \(\ell_j(x)=\prod_{m\ne j}(x-x_m)/(x_j-x_m)\). This formula proves existence and uniqueness, but is not always the best computational form.
 \end{proposition}
 
 ### Error formula
 
-\begin{theorem}
+\begin{theorem}\label{theorem-error-formula}
 If \(f\in C^{n+1}[a,b]\), then for each \(x\) there is \(\xi_x\in(a,b)\) such that \(f(x)-p_n(x)=f^{(n+1)}(\xi_x)\prod_{j=0}^n(x-x_j)/(n+1)!\). The node geometry is therefore as important as smoothness.
 \end{theorem}
 
 ### Runge phenomenon
 
-\begin{remark}
+\begin{remark}\label{remark-runge-phenomenon}
 High-degree interpolation at equally spaced nodes can diverge near the endpoints even for smooth functions. Chebyshev nodes reduce the growth of the interpolation operator and are usually the right baseline for global polynomial interpolation.
 \end{remark}
 
 ### Divided differences
 
-\begin{definition}
+\begin{definition}\label{definition-divided-differences}
 Divided differences build the Newton form of the interpolating polynomial incrementally. They are useful for adding nodes, estimating derivatives, and understanding interpolation as repeated slope extraction.
 \end{definition}
 
@@ -45,7 +47,7 @@ Divided differences build the Newton form of the interpolating polynomial increm
 
 ### Unisolvence and divided differences
 
-\begin{theorem}
+\begin{theorem}\label{theorem-unisolvence-and-divided-differences}
 For distinct nodes
 \(x_0,\ldots,x_n\) and data \(y_0,\ldots,y_n\), there is a unique polynomial
 \(p_n\) of degree at most \(n\) satisfying \(p_n(x_i)=y_i\).
@@ -72,7 +74,7 @@ leading to Hermite interpolation.
 
 ### Interpolation remainder
 
-\begin{theorem}
+\begin{theorem}\label{theorem-interpolation-remainder}
 If
 \(f\in C^{n+1}[a,b]\), then for every \(x\in[a,b]\),
 \[

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 不变流形"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/lyapunov-functions/"
 note_next_url: "/notes/differential-equations/bifurcations/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -23,7 +25,7 @@ Then
 where generalized eigenspaces in \(E^s\) have negative real parts and those in
 \(E^u\) positive real parts.
 
-\begin{theorem}[Theorem (stable manifold).]
+\begin{theorem}[stable manifold]\label{theorem-stable-manifold}
 If
 \(f\in C^k\), \(k\ge1\), there are local \(C^k\) manifolds
 \(W_{\mathrm{loc}}^s,W_{\mathrm{loc}}^u\) through zero such that
@@ -70,7 +72,7 @@ stable graph.
 
 ### Center manifolds
 
-\begin{theorem}[Theorem (center manifold, local form).]
+\begin{theorem}[center manifold, local form]\label{theorem-center-manifold-local-form}
 If the spectrum splits into stable, center, and unstable parts, a local center
 manifold \(W^c\) exists tangent to \(E^c\). Nearby bounded full trajectories lie
 in it. Stability and bifurcation near the equilibrium reduce to the dynamics on

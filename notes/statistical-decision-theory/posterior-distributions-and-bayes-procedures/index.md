@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "23. 后验分布与贝叶斯程序"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/tests-and-confidence-sets-gaussian/"
 note_next_url: "/notes/statistical-decision-theory/sequential-experiments/"
+note_kind: chapter
+note_chapter: 23
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A posterior distribution is an input to a decision rule, not itself a decision. 
 
 ### Posterior Bayes actions
 
-\begin{theorem}
+\begin{theorem}\label{theorem-posterior-bayes-actions}
 Under prior \(\Pi\), let
 \(\Pi(\mathrm{d}\theta\mid X=x)\) be a posterior. If a measurable action
 \(a^*(x)\) minimizes
@@ -51,7 +53,7 @@ N_p(I^{-1}\Delta_n,I^{-1}).
 
 ### Bernstein–von Mises theorem
 
-\begin{theorem}[Theorem (regular parametric form).]
+\begin{theorem}[regular parametric form]\label{theorem-regular-parametric-form}
 Suppose:
 
 1. the i.i.d. model is LAN at an interior \(\theta_0\) with nonsingular \(I_{\theta_0}\);
@@ -94,7 +96,7 @@ Completing the square identifies the Gaussian center
 
 ### Bayes estimators and efficient risk
 
-\begin{corollary}
+\begin{corollary}\label{corollary-bayes-estimators-and-efficient-risk}
 Under squared loss and suitable posterior moment convergence, the posterior mean satisfies
 \[
 \sqrt n(\hat\theta_{\mathrm{Bayes}}-\theta_0)
@@ -109,7 +111,7 @@ Total-variation convergence alone controls bounded posterior functionals. Poster
 
 ### Credible ellipsoids and frequentist coverage
 
-\begin{corollary}
+\begin{corollary}\label{corollary-credible-ellipsoids-and-frequentist-coverage}
 A posterior ellipsoid
 \[
 C_n=
@@ -129,7 +131,7 @@ The first claim uses the centered posterior Gaussian approximation; the second u
 
 ### Posterior decisions under general loss
 
-\begin{proposition}
+\begin{proposition}\label{proposition-posterior-decisions-under-general-loss}
 Let the local loss converge:
 \[
 L_n(\theta,a)

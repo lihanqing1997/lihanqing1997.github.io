@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 陈佐夫定理"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/markov-morphisms-monotonicity/"
 note_next_url: "/notes/information-geometry/probability-simplex/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Cencov's theorem explains why the Fisher metric is canonical: under invariance a
 
 The theorem is a uniqueness result, not merely another formula for Fisher information.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-statement-on-finite-simplices}
 On finite positive probability simplices, any smooth Riemannian metric that is invariant under congruent Markov embeddings is a constant multiple of the Fisher metric
 \[
 g_p(u,v)=c\sum_i\frac{u_iv_i}{p_i}.
@@ -26,7 +28,7 @@ g_p(u,v)=c\sum_i\frac{u_iv_i}{p_i}.
 The full theorem is proved by reducing the metric to its behavior under finite category refinements. Permutation invariance first removes preferred labels. Congruent embeddings then compare a point \(p\) with a refinement in which one mass \(p_i\) is split into \(ap_i\) and \((1-a)p_i\), while tangent vectors split in the same proportions. These comparisons force the metric to be diagonal in the coordinate tangent directions and force each diagonal coefficient to solve the splitting functional equation \(a(x)=c/x\). Summing over coordinates gives the displayed Fisher form, with a single constant \(c\) because permutations identify all coordinates.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-statement-on-finite-simplices}
 Different formulations use invariance under sufficient statistics, congruent embeddings, or monotonicity under Markov morphisms. The conclusion is the same canonical Fisher tensor up to scale.
 \end{remark}
 
@@ -34,7 +36,7 @@ Different formulations use invariance under sufficient statistics, congruent emb
 
 Permutation symmetry and splitting maps force the metric coefficients to have Fisher form.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-idea-of-the-proof}
 Permutation invariance makes the metric diagonal with coefficients depending only on the probability coordinate, and invariance under splitting a category forces that coefficient to be proportional to \(1/p_i\).
 \end{proposition}
 
@@ -46,7 +48,7 @@ Permutations exchange categories, so cross terms and diagonal terms must obey st
 
 The theorem gives a structural reason that Fisher geometry appears in statistics, not only an algebraic accident.
 
-\begin{remark}
+\begin{remark}\label{remark-why-uniqueness-matters}
 Cencov's theorem is the information-geometric analogue of a representation theorem: if a metric respects stochastic transformations of experiments, it must be Fisher.
 \end{remark}
 
@@ -54,7 +56,7 @@ Cencov's theorem is the information-geometric analogue of a representation theor
 
 Infinite-dimensional, quantum, and noncommutative settings have related but more delicate uniqueness statements.
 
-\begin{remark}
+\begin{remark}\label{remark-beyond-the-classical-theorem}
 In quantum information geometry, monotone metrics form a family indexed by operator-monotone functions, so the classical uniqueness of Fisher becomes a richer classification problem.
 \end{remark}
 
@@ -69,7 +71,7 @@ the induced maps are \(p\mapsto pK\) and \(u\mapsto uK\). A Markov map is
 *congruent* when it has a stochastic left inverse on the image; it
 amounts to splitting each outcome into parameter-independent sub-outcomes.
 
-\begin{theorem}[Theorem (Cencov).]
+\begin{theorem}[Cencov]\label{theorem-cencov}
 Suppose that for every
 \(n\ge2\), \(g^{(n)}\) is a continuous Riemannian metric on
 \(\Delta_{n-1}^{\circ}\), and every congruent Markov embedding is an isometry.
@@ -82,7 +84,7 @@ Thus the Fisher metric is unique up to one common positive scale.
 
 ### The rational-point reduction
 
-\begin{lemma}
+\begin{lemma}\label{lemma-the-rational-point-reduction}
 At the uniform distribution
 \(\bar p_n=(1/n,\ldots,1/n)\), permutation invariance forces
 \[
@@ -99,7 +101,7 @@ commutes with every permutation matrix. Such matrices have the form
 tangent hyperplane, leaving the stated Euclidean multiple.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}\label{lemma-the-rational-point-reduction-2}
 Congruently splitting every cell
 of \(\bar p_n\) into \(m\) equal subcells yields
 \(a_{nm}=ma_n\). Hence \(a_n=cn\) for a common \(c>0\).

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 不变性、等变性与收缩"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/convolution-and-asymptotic-admissibility/"
 note_next_url: "/notes/statistical-decision-theory/poisson-and-infinitely-divisible-experiments/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Symmetry identifies procedures whose behavior is stable under reexpression of th
 
 ### Invariant decision problems
 
-\begin{definition}
+\begin{definition}\label{definition-invariant-decision-problems}
 Let a group \(G\) act measurably on the observation space, parameter space, and action space. A decision problem is invariant if
 \[
 P_{g\theta}(gA)=P_\theta(A)
@@ -28,7 +30,7 @@ for every \(g\in G\). A nonrandomized rule is equivariant if
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-invariant-decision-problems}
 In an invariant problem, an equivariant rule satisfies
 \[
 R(g\theta,\delta)=R(\theta,\delta).
@@ -52,7 +54,7 @@ R(g\theta,\delta)
 
 ### Location equivariance
 
-\begin{example}
+\begin{example}\label{example-location-equivariance}
 For
 \(X=\theta+\varepsilon\) on \(\mathbb R^p\), translations act by
 \(g_cx=x+c\), \(g_c\theta=\theta+c\), and \(g_ca=a+c\). Under loss
@@ -66,7 +68,7 @@ when there is only one vector observation. Its risk is
 
 ### Invariant minimax reduction
 
-\begin{theorem}[Theorem (Hunt–Stein principle, informal general form).]
+\begin{theorem}[Hunt–Stein principle, informal general form]\label{theorem-huntstein-principle-informal-general-form}
 For an invariant testing or estimation problem under an amenable group, averaging a rule over increasingly invariant probability measures on the group produces an invariant rule whose maximum risk is no larger in the limit. Consequently, minimax search may be restricted to invariant rules under suitable compactness and lower-semicontinuity conditions.
 \end{theorem}
 
@@ -79,7 +81,7 @@ Convexity of randomized rules and invariance of loss control risk. Noncompact gr
 
 ### Stein's identity
 
-\begin{lemma}
+\begin{lemma}\label{lemma-stein-s-identity}
 If
 \(X\sim N_p(\theta,\sigma^2I_p)\) and \(g:\mathbb R^p\to\mathbb R^p\) is weakly differentiable with suitable integrability, then
 \[
@@ -99,7 +101,7 @@ E_\theta\{(X_j-\theta_j)g_j(X)\}
 Sum over \(j\). Boundary terms vanish under the integrability assumptions. \(\square\)
 \end{proof}
 
-\begin{corollary}[Corollary (Stein unbiased risk identity).]
+\begin{corollary}[Stein unbiased risk identity]\label{corollary-stein-unbiased-risk-identity}
 For
 \(\delta_g(X)=X+g(X)\),
 \[
@@ -115,7 +117,7 @@ E_\theta\left[
 
 ### The James–Stein estimator
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-jamesstein-estimator}
 Let
 \(X\sim N_p(\theta,\sigma^2I_p)\), \(p\geq3\), under squared-error loss. For
 \[

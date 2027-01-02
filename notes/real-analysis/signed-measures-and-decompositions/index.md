@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "32. 符号测度与复测度"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/product-measures-and-fubini-theorem/"
 note_next_url: "/notes/real-analysis/radon-nikodym-derivatives/"
+note_kind: chapter
+note_chapter: 32
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Signed and complex measures allow cancellation, but their structure is still con
 
 A signed measure is countably additive but may take negative values.
 
-\begin{definition}
+\begin{definition}\label{definition-signed-measures}
 A finite signed measure \(\nu\) on \((X,\mathcal A)\) is a countably additive map \(\nu:\mathcal A\to\mathbb R\) with \(\nu(\varnothing)=0\). More generally, an extended signed measure may take values in \([-\infty,\infty]\), but it is not allowed to take both \(+\infty\) and \(-\infty\); this prevents undefined expressions under additivity.
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition-signed-measures-2}
 A set \(P\) is positive for \(\nu\) if every measurable subset of \(P\) has nonnegative \(\nu\)-measure; negative sets are defined analogously.
 \end{definition}
 
@@ -27,7 +29,7 @@ A set \(P\) is positive for \(\nu\) if every measurable subset of \(P\) has nonn
 
 Every signed measure splits the space into positive and negative regions.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-hahn-decomposition}
 There exist disjoint measurable sets \(P,N\) with \(P\cup N=X\), where \(P\) is positive and \(N\) is negative for \(\nu\). The decomposition is unique modulo \(\nu\)-null sets.
 \end{theorem}
 
@@ -61,7 +63,7 @@ contradicting the definition of \(\alpha\). Hence \(N\) is negative. For uniquen
 
 A signed measure is the difference of two mutually singular positive measures.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-jordan-decomposition}
 There are unique mutually singular positive measures \(\nu^+\) and \(\nu^-\) such that \(\nu=\nu^+-\nu^-\).
 \end{theorem}
 
@@ -78,7 +80,7 @@ These are positive measures, are concentrated on disjoint sets, and satisfy \(\n
 
 Total variation measures the size of a signed measure without cancellation.
 
-\begin{definition}
+\begin{definition}\label{definition-total-variation}
 The total variation measure is \(|\nu|=\nu^++\nu^-\). Equivalently,
 \[
 |\nu|(A)=\sup\sum_i|\nu(A_i)|,
@@ -90,7 +92,7 @@ where the supremum is over finite measurable partitions of \(A\).
 The Jordan formula gives \(\sum_i|\nu(A_i)|\le\sum_i(\nu^+(A_i)+\nu^-(A_i))=|\nu|(A)\). Taking the partition by \(A\cap P\) and \(A\cap N\) attains equality.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-total-variation}
 For every bounded measurable \(f\),
 \[
 \left|\int f\,\mathrm{d}\nu\right|
@@ -117,7 +119,7 @@ Taking the supremum over partitions gives \(|\nu|(A)\le\lambda(A)\).
 
 Complex measures reduce to signed measures through real and imaginary parts.
 
-\begin{remark}
+\begin{remark}\label{remark-complex-measures}
 A complex measure is a countably additive \(\nu:\mathcal A\to\mathbb C\). Countable additivity forces its total variation to be finite on \(X\). Unlike the signed case, two pieces do not suffice to attain the variation; nevertheless
 \[
 |\nu|(A)=\sup_{\{A_i\}}\sum_i|\nu(A_i)|

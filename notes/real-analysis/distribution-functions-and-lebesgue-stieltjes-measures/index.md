@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "35. 分布函数与勒贝格-斯蒂尔杰斯测度"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/lebesgue-decomposition-and-singularity/"
 note_next_url: "/notes/real-analysis/lebesgue-differentiation-theorem/"
+note_kind: chapter
+note_chapter: 35
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Distribution functions are monotone right-continuous encodings of measures on th
 
 A distribution function records mass accumulated from the left.
 
-\begin{definition}
+\begin{definition}\label{definition-distribution-functions}
 A distribution function is an increasing right-continuous function \(F:\mathbb R\to\mathbb R\) with finite limits at \(\pm\infty\). For probability laws, these limits are \(0\) and \(1\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-distribution-functions}
 If \(\mu\) is a finite Borel measure on \(\mathbb R\), then \(F(x)=\mu((-\infty,x])\) is increasing and right-continuous.
 \end{proposition}
 
@@ -31,7 +33,7 @@ Monotonicity is immediate from inclusion. If \(x_n\downarrow x\), then \((-\inft
 
 Right-continuity is the convention that fixes endpoint masses.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-measure-generated-by-a-distribution-function}
 For every distribution function \(F\), there is a unique finite Borel measure \(\mu_F\) such that \(\mu_F((a,b])=F(b)-F(a)\).
 \end{theorem}
 
@@ -40,10 +42,10 @@ On bounded half-open intervals define
 \[
 \mu_0((a,b])=F(b)-F(a),
 \]
-and set \(\mu_0((-\infty,b])=F(b)-F(-\infty)\). Extend by finite additivity to the algebra of finite disjoint unions. If \(I_n\downarrow\varnothing\) are algebra sets, monotonicity of \(F\), right-continuity at finite endpoints, and its limits at infinity imply \(\mu_0(I_n)\downarrow0\). This continuity at the empty set is equivalent to countable additivity for a finite premeasure. Carath?odory extension gives \(\mu_F\) on \(\mathcal B(\mathbb R)\). Half-lines form a generating \(\pi\)-system and the measure is finite, so uniqueness follows from the \(\pi\)-\(\lambda\) theorem.
+and set \(\mu_0((-\infty,b])=F(b)-F(-\infty)\). Extend by finite additivity to the algebra of finite disjoint unions. If \(I_n\downarrow\varnothing\) are algebra sets, monotonicity of \(F\), right-continuity at finite endpoints, and its limits at infinity imply \(\mu_0(I_n)\downarrow0\). This continuity at the empty set is equivalent to countable additivity for a finite premeasure. Carathéodory extension gives \(\mu_F\) on \(\mathcal B(\mathbb R)\). Half-lines form a generating \(\pi\)-system and the measure is finite, so uniqueness follows from the \(\pi\)-\(\lambda\) theorem.
 \end{proof}
 
-\begin{proposition}[Proposition (bijection).]
+\begin{proposition}[bijection]\label{proposition-bijection}
 The assignments
 \[
 \mu\longmapsto F_\mu(x)=\mu((-\infty,x]),
@@ -65,7 +67,7 @@ so uniqueness of the Stieltjes extension yields \(\mu_{F_\mu}=\mu\). Starting fr
 
 Point masses are exactly jumps of the distribution function.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-atoms-and-jumps}
 \(\mu_F(\{x\})=F(x)-F(x-)\), where \(F(x-)=\lim_{y\uparrow x}F(y)\).
 \end{proposition}
 
@@ -77,11 +79,11 @@ The singleton \(\{x\}\) is the decreasing intersection of intervals \((x-1/n,x]\
 
 Stieltjes notation is integration with respect to \(\mu_F\).
 
-\begin{definition}
+\begin{definition}\label{definition-integration-against-f}
 For measurable \(g\), write \(\int g\,\mathrm{d}F\) for \(\int g\,\mathrm{d}\mu_F\), whenever the latter integral is defined.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-integration-against-f}
 In probability, if \(X\) has distribution function \(F\), then
 \[
 \mathbb E g(X)=\int_{\mathbb R}g\,\mathrm{d}F.
@@ -93,7 +95,7 @@ If \(F\) has density \(p\), this is \(\int gp\,\mathrm{d}x\); if \(F\) is purely
 
 Continuity points are the right places to test convergence.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-weak-convergence-via-distribution-functions}
 For probability measures on \(\mathbb R\), \(\mu_n\Rightarrow\mu\) if and only if \(F_n(x)\to F(x)\) at every continuity point of \(F\).
 \end{theorem}
 

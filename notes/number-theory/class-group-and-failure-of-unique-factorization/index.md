@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 类群与唯一分解失败"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/ideals-in-dedekind-domains/"
 note_next_url: "/notes/number-theory/units-and-dirichlet-unit-theorem/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ prime ideals occur, while ideal factorization remains unique.
 
 ### Ideal classes
 
-\begin{definition}
+\begin{definition}\label{definition-ideal-classes}
 Let \(I_K\) be the group
 of nonzero fractional ideals of \(\mathcal O_K\), and let
 \[
@@ -28,7 +30,7 @@ be the subgroup of principal fractional ideals. The ideal class group is
 and its order \(h_K\) is the class number.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-ideal-classes}
 The following are
 equivalent:
 \[
@@ -48,7 +50,7 @@ then every ideal, being a product of prime ideals, is principal.
 
 ### A concrete failure
 
-\begin{example}
+\begin{example}\label{example-a-concrete-failure}
 In
 \(R=\mathbb Z[\sqrt{-5}]\),
 \[
@@ -72,7 +74,7 @@ Both element factorizations induce the same multiset of prime ideals.
 
 ### Finiteness of the class group
 
-\begin{theorem}[Theorem (Minkowski).]
+\begin{theorem}[Minkowski]\label{theorem-minkowski}
 Every ideal class
 of a degree-\(n\) number field with \(r_2\) complex pairs contains an integral
 ideal \(\mathfrak a\) satisfying

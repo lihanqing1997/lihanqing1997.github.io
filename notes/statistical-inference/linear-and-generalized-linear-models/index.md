@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 线性模型与广义线性模型"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/finite-sample-optimality/"
 note_next_url: "/notes/statistical-inference/misspecification-robust-covariance/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The Gaussian linear model is the finite-dimensional projection prototype for reg
 
 ### Linear projection and least squares
 
-\begin{definition}
+\begin{definition}\label{definition-linear-projection-and-least-squares}
 For a fixed \(n\times p\) design matrix \(X\) of rank \(p\), the linear model is
 \[
 Y=X\beta+\varepsilon,\qquad
@@ -27,7 +29,7 @@ The ordinary least-squares estimator minimizes
 over \(b\in\mathbb R^p\).
 \end{definition}
 
-\begin{theorem}[Normal equations and orthogonal projection.]
+\begin{theorem}[Normal equations and orthogonal projection]\label{theorem-normal-equations-and-orthogonal-projection}
 The unique minimizer is
 \[
 \hat\beta=(X^\top X)^{-1}X^\top Y.
@@ -52,7 +54,7 @@ Differentiating the least-squares criterion gives
 Rank \(p\) makes \(X^\top X\) invertible and yields \(\hat\beta\). Direct calculation gives \(H^\top=H\) and \(H^2=H\), so \(H\) is an orthogonal projection. Since \(X^\top(I-H)=0\), residuals are orthogonal to the fitted subspace, and Pythagoras gives the norm decomposition.
 \end{proof}
 
-\begin{proposition}[Conditional moments.]
+\begin{proposition}[Conditional moments]\label{proposition-conditional-moments}
 \[
 \mathbb E(\hat\beta\mid X)=\beta,\qquad
 \operatorname{Cov}(\hat\beta\mid X)
@@ -71,7 +73,7 @@ gives both statements by conditional expectation and covariance.
 
 ### Gauss-Markov optimality
 
-\begin{theorem}[Gauss-Markov theorem.]
+\begin{theorem}[Gauss-Markov theorem]\label{theorem-gauss-markov-theorem}
 Among all linear unbiased estimators \(AY\) of \(\beta\), OLS has minimum covariance:
 \[
 \operatorname{Cov}(AY\mid X)
@@ -96,7 +98,7 @@ Multiplication by \(\sigma^2\) gives the covariance decomposition.
 
 ### Exact Gaussian inference
 
-\begin{theorem}[Normal linear model distributions.]
+\begin{theorem}[Normal linear model distributions]\label{theorem-normal-linear-model-distributions}
 If
 \[
 \varepsilon\mid X\sim N(0,\sigma^2I_n),
@@ -122,7 +124,7 @@ Both \(\hat\beta-\beta\) and \(e\) are linear transformations of a Gaussian vect
 so they are independent. The residual projector \(I-H\) is symmetric idempotent of rank \(n-p\); diagonalizing it orthogonally shows that \(\varepsilon^\top(I-H)\varepsilon/\sigma^2\) is the sum of \(n-p\) independent squared standard normals.
 \end{proof}
 
-\begin{corollary}[Student inference for a contrast.]
+\begin{corollary}[Student inference for a contrast]\label{corollary-student-inference-for-a-contrast}
 Let
 \[
 \hat\sigma^2=\frac{\operatorname{RSS}}{n-p}.
@@ -152,7 +154,7 @@ If \(\Sigma\) is unknown, feasible GLS must account for its estimation; misspeci
 
 ### Exponential-family responses
 
-\begin{definition}
+\begin{definition}\label{definition-exponential-family-responses}
 A one-parameter exponential-dispersion family has density
 \[
 p(y;\vartheta,\phi)
@@ -178,7 +180,7 @@ Normalization implies
 giving the mean. Differentiating this score identity once more gives the variance relation.
 \end{proof}
 
-\begin{definition}[Definition (GLM).]
+\begin{definition}[GLM]\label{definition-glm}
 A generalized linear model specifies independent responses with
 \[
 \mathbb E(Y_i\mid x_i)=\mu_i,\qquad
@@ -194,7 +196,7 @@ The link is canonical when \(\eta_i=\vartheta_i\).
 
 ### Score and information
 
-\begin{theorem}[GLM score and Fisher information.]
+\begin{theorem}[GLM score and Fisher information]\label{theorem-glm-score-and-fisher-information}
 Let
 \[
 d_i=\frac{\mathrm{d}\mu_i}{\mathrm{d}\eta_i},
@@ -237,7 +239,7 @@ Summing gives the score. Its covariance uses
 
 ### Fisher scoring and IRLS
 
-\begin{theorem}[Iteratively reweighted least squares.]
+\begin{theorem}[Iteratively reweighted least squares]\label{theorem-iteratively-reweighted-least-squares}
 At a current value \(\beta^{(k)}\), define
 \[
 z_i^{(k)}
@@ -270,7 +272,7 @@ Substitute and rearrange to obtain the weighted least-squares update.
 
 ### Canonical examples
 
-\begin{example}[Examples.]
+\begin{example}[Examples]\label{example-examples}
 - Gaussian identity: \(b(\eta)=\eta^2/2\), \(\mu=\eta\), and constant weights.
 - Bernoulli logistic: \(b(\eta)=\log(1+e^\eta)\), \(\mu=e^\eta/(1+e^\eta)\), and \(w=\mu(1-\mu)\).
 - Poisson log-linear: \(b(\eta)=e^\eta\), \(\mu=e^\eta\), and \(w=\mu\).
@@ -280,7 +282,7 @@ Probit regression uses \(g(\mu)=\Phi^{-1}(\mu)\) and is noncanonical.
 
 ### Fixed-dimensional asymptotic normality
 
-\begin{theorem}[GLM MLE limit.]
+\begin{theorem}[GLM MLE limit]\label{theorem-glm-mle-limit}
 Suppose \(p\) is fixed, the true means remain in a regular interior region,
 \[
 \frac1nX^\top W(\beta_0)X\to I_0

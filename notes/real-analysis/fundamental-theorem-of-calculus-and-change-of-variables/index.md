@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "21. 微积分基本定理与变量代换"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/absolute-continuity-and-bounded-variation/"
 note_next_url: "/notes/real-analysis/power-series-on-the-real-line/"
+note_kind: chapter
+note_chapter: 21
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ The fundamental theorem identifies differentiation and integration as inverse op
 
 Integrating an \(L^1\) function produces an absolutely continuous primitive.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-integral-functions-are-absolutely-continuous}
 If \(g\in L^1([a,b])\) and \(F(x)=\int_a^x g(t)\,\mathrm{d}t\), then \(F\) is absolutely continuous and \(F'=g\) almost everywhere.
 \end{theorem}
 
@@ -37,7 +39,7 @@ as \(h\to0\), with the oriented interpretation for \(h<0\). Almost every point i
 
 Absolute continuity is the exact condition needed for the derivative to reconstruct the function.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-recovering-the-function-from-its-derivative}
 If \(F\) is absolutely continuous on \([a,b]\), then \(F'\in L^1\) and
 \[
 F(x)-F(a)=\int_a^x F'(t)\,\mathrm{d}t.
@@ -56,7 +58,7 @@ F(x)-F(a)=\nu((a,x])=\int_a^xh(t)\,\mathrm{d}t.
 The first part of the theorem gives \(F'=h\) almost everywhere, proving both integrability of \(F'\) and the reconstruction formula.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-recovering-the-function-from-its-derivative}
 An absolutely continuous \(F\) is constant if and only if \(F'=0\) almost everywhere. If \(F'\ge0\) almost everywhere, then \(F\) is increasing.
 \end{corollary}
 
@@ -72,7 +74,7 @@ The two conclusions follow from vanishing or nonnegativity of the integrand.
 
 Change of variables transforms integrals by the local stretching factor.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-classical-substitution}
 If \(\phi:[\alpha,\beta]\to[a,b]\) is \(C^1\) and \(f\) is continuous, then
 \[
 \int_{\phi(\alpha)}^{\phi(\beta)} f(u)\,\mathrm{d}u=\int_\alpha^\beta f(\phi(t))\phi'(t)\,\mathrm{d}t
@@ -88,7 +90,7 @@ Let \(F(x)=\int_{\phi(\alpha)}^x f(u)\,\mathrm{d}u\). Then \(F'=f\), and by the 
 
 For a monotone map, the derivative accounts for local stretching even when the inverse is not differentiable.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-monotone-absolutely-continuous-substitutions}
 If \(\phi:[a,b]\to\mathbb R\) is increasing and absolutely continuous, then for every nonnegative measurable \(f\),
 \[
 \int_a^b f(\phi(x))\phi'(x)\,\mathrm{d}x
@@ -108,7 +110,7 @@ Linearity proves the formula for nonnegative simple functions. Choose simple \(f
 
 ### Multiplicity in the nonmonotone area formula
 
-\begin{theorem}[Theorem (one-dimensional area formula).]
+\begin{theorem}[one-dimensional area formula]\label{theorem-one-dimensional-area-formula}
 If \(\phi\) is Lipschitz on \([a,b]\) and \(g\ge0\) is measurable, then
 \[
 \int_a^b g(x)|\phi'(x)|\,\mathrm{d}x
@@ -130,7 +132,7 @@ Decompose the interval, up to a null set, into countably many measurable pieces 
 
 Without absolute continuity, derivatives may miss singular variation.
 
-\begin{remark}
+\begin{remark}\label{remark-where-formulas-fail}
 The Cantor function has derivative zero almost everywhere but is not constant. Thus the formula \(F(b)-F(a)=\int_a^bF'\) requires absolute continuity, not merely differentiability almost everywhere.
 \end{remark}
 

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 偏差、方差与逼近"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/concentration-inequalities/"
 note_next_url: "/notes/statistical-learning/vc-dimension/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Bias-variance analysis is a useful finite-dimensional identity, but in learning 
 
 For regression estimators, the mean squared error splits into noise, squared bias, and variance.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-squared-error-decomposition}
 Let \(Y=m(X)+\varepsilon\), \(\mathbb E(\varepsilon\mid X)=0\), and let \(\hat m(x)\) be a random estimator trained on data independent of a fresh \((X,Y)\). Then
 \[
 \mathbb E\{Y-\hat m(X)\}^2
@@ -38,7 +40,7 @@ The three components have zero cross terms after taking expectation: the noise h
 
 In function-class learning, approximation error is deterministic and estimation error is stochastic.
 
-\begin{definition}
+\begin{definition}\label{definition-approximation-and-estimation}
 For a class \(\mathcal F_k\) indexed by complexity \(k\), define
 \[
 A(k)=\inf_{f\in\mathcal F_k}R(f)-R(f^*),
@@ -48,7 +50,7 @@ E_n(k)=R(\hat f_{k,n})-\inf_{f\in\mathcal F_k}R(f).
 The risk is controlled by \(A(k)+E_n(k)\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-approximation-and-estimation}
 If \(A(k)\lesssim k^{-2s/d}\) and \(E_n(k)\lesssim k/n\), then the optimized rate is
 \[
 \inf_k\{A(k)+E_n(k)\}\lesssim n^{-2s/(2s+d)}.
@@ -63,7 +65,7 @@ Balance \(k^{-2s/d}\) with \(k/n\). The equality \(k^{-2s/d}\asymp k/n\) gives \
 
 A smoothing parameter controls bias by restricting roughness and variance by averaging observations.
 
-\begin{example}
+\begin{example}\label{example-smoothing-parameters}
 For a kernel smoother with bandwidth \(h\) in \(d\) dimensions, a typical heuristic risk is
 \[
 h^{2s}+\frac{1}{nh^d}.
@@ -71,7 +73,7 @@ h^{2s}+\frac{1}{nh^d}.
 The first term is squared bias for \(s\)-smooth functions; the second is variance from an effective sample size \(nh^d\).
 \end{example}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-smoothing-parameters}
 Optimizing \(h^{2s}+1/(nh^d)\) yields \(h\asymp n^{-1/(2s+d)}\) and risk \(n^{-2s/(2s+d)}\).
 \end{proposition}
 
@@ -83,7 +85,7 @@ Set \(h^{2s}\asymp 1/(nh^d)\), hence \(h^{2s+d}\asymp n^{-1}\). The claimed band
 
 Modern learning often has interpolation, implicit regularization, and nonconvex optimization. Bias-variance language remains useful only when tied back to risk.
 
-\begin{remark}
+\begin{remark}\label{remark-beyond-the-classical-identity}
 A method can have zero training error and still generalize when the algorithmic bias selects a low-complexity interpolating solution. In such settings, norm, margin, stability, or compression may be more informative than the classical parameter-count variance.
 \end{remark}
 
@@ -92,7 +94,7 @@ A method can have zero training error and still generalize when the algorithmic 
 The regression decomposition is an instance of Hilbert-space projection. Let
 \(\mathcal H=L^2(P_X)\) and let \(\mathcal V\subset\mathcal H\) be a closed linear subspace.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-orthogonal-projection-in-regression}
 The best approximation
 \(m_{\mathcal V}=\operatorname{proj}_{\mathcal V}m\) satisfies
 \[
@@ -116,7 +118,7 @@ The projection residual
 
 ### Exact risk of ordinary least squares
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exact-risk-of-ordinary-least-squares}
 In the fixed-design model
 \(Y=X\beta+\varepsilon\), with \(X\in\mathbb R^{n\times p}\) of full column rank,
 \(\mathbb E\varepsilon=0\), and
@@ -143,7 +145,7 @@ For prediction, \(X(\widehat\beta-\beta)=H\varepsilon\), where
 
 ### Ridge shrinkage in the singular basis
 
-\begin{proposition}
+\begin{proposition}\label{proposition-ridge-shrinkage-in-the-singular-basis}
 Let
 \(X=U\operatorname{diag}(s_1,\ldots,s_r)V^\top\) be a singular-value decomposition. The ridge estimator
 \(\widehat\beta_\lambda=(X^\top X+\lambda I)^{-1}X^\top Y\) has, in the \(V\)-basis,
@@ -169,7 +171,7 @@ Small-singular-value directions are precisely where least squares has high varia
 
 ### Nonparametric series estimators
 
-\begin{example}
+\begin{example}\label{example-nonparametric-series-estimators}
 In Gaussian white noise,
 \[
 Y_j=\theta_j+\frac{\sigma}{\sqrt n}\xi_j,\qquad \xi_j\stackrel{\mathrm{iid}}{\sim}N(0,1),
@@ -188,13 +190,13 @@ On the Sobolev ellipsoid
 
 ### Model selection adds search variance
 
-\begin{remark}
+\begin{remark}\label{remark-model-selection-adds-search-variance}
 A bias-variance calculation conditional on a selected model omits the randomness of selection. If one searches over \(M\) candidate models, the effective stochastic price generally contains \(\log M\), not merely the dimension of the winner. Oracle inequalities account for this search cost; a post-selection calculation that treats the selected model as fixed does not.
 \end{remark}
 
 ### Interpolation and the minimum-norm solution
 
-\begin{proposition}
+\begin{proposition}\label{proposition-interpolation-and-the-minimum-norm-solution}
 If \(p>n\) and \(X\) has full row rank, the minimum-Euclidean-norm interpolator is
 \[
 \widehat\beta_{\min}=X^\top(XX^\top)^{-1}Y.

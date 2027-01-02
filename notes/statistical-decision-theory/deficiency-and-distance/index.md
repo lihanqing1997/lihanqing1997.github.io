@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 实验之间的亏损度与距离"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/blackwell-comparison-and-transitions/"
 note_next_url: "/notes/statistical-decision-theory/likelihood-ratios-hellinger-geometry/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Deficiency relaxes exact Blackwell simulation by allowing a uniform total-variat
 
 ### Directional deficiency
 
-\begin{definition}
+\begin{definition}\label{definition-directional-deficiency}
 For experiments
 \[
 \mathcal E=(\mathcal X,\{P_\theta:\theta\in\Theta\}),
@@ -46,7 +48,7 @@ Exact Blackwell dominance \(\mathcal E\succeq_B\mathcal F\) is the case
 
 ### Risk transfer
 
-\begin{theorem}
+\begin{theorem}\label{theorem-risk-transfer}
 If
 \(\delta(\mathcal E,\mathcal F)\leq\varepsilon\), then for every decision rule \(\rho\) in \(\mathcal F\) and every loss \(0\leq L\leq C\), a rule \(\delta\) in \(\mathcal E\) exists such that
 \[
@@ -76,7 +78,7 @@ Then
 Let \(\eta\downarrow0\). \(\square\)
 \end{proof}
 
-\begin{theorem}[Theorem (randomization criterion).]
+\begin{theorem}[randomization criterion]\label{theorem-randomization-criterion}
 For finite parameter sets and standard decision spaces,
 \[
 \delta(\mathcal E,\mathcal F)\leq\varepsilon
@@ -94,7 +96,7 @@ The forward implication is the risk-transfer theorem. The converse uses separati
 
 ### Triangle inequality
 
-\begin{proposition}
+\begin{proposition}\label{proposition-triangle-inequality}
 For experiments on the same parameter set,
 \[
 \delta(\mathcal E,\mathcal G)
@@ -124,7 +126,7 @@ Take suprema and infima. Symmetrizing proves the triangle inequality for \(\Delt
 
 ### Product experiments
 
-\begin{proposition}
+\begin{proposition}\label{proposition-product-experiments}
 If
 \(\mathcal E_i,\mathcal F_i\) share parameter \(\theta\), then
 \[
@@ -147,7 +149,7 @@ The bound is useful for assembling asymptotic equivalences block by block, thoug
 
 ### Restricted parameter sets
 
-\begin{proposition}
+\begin{proposition}\label{proposition-restricted-parameter-sets}
 If
 \(\Theta_0\subset\Theta\), then
 \[
@@ -183,7 +185,7 @@ Couplings give another route:
 
 ### Asymptotic equivalence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-asymptotic-equivalence}
 If
 \[
 \Delta(\mathcal E_n,\mathcal F_n)\to0,

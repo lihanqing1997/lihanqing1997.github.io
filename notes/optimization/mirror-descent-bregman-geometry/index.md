@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 镜像下降与布雷格曼几何"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/stochastic-gradient-methods/"
 note_next_url: "/notes/optimization/newtons-method/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ by a strongly convex potential.
 
 ### Bregman divergence and its three-point identity
 
-\begin{definition}
+\begin{definition}\label{definition-bregman-divergence-and-its-three-point-identity}
 Let \(C\) be convex and
 let \(\psi\) be differentiable on \(\operatorname{int}C\). Its Bregman
 divergence is
@@ -33,7 +35,7 @@ A Bregman divergence is nonnegative but generally asymmetric and does not
 satisfy the triangle inequality. Its orientation matters in both the algorithm
 and the proof.
 
-\begin{lemma}[Three-point identity.]
+\begin{lemma}[Three-point identity]\label{lemma-three-point-identity}
 For points
 where the gradients exist,
 \[
@@ -55,7 +57,7 @@ which simplifies to the left side.
 
 ### The mirror step in primal and dual coordinates
 
-\begin{definition}
+\begin{definition}\label{definition-the-mirror-step-in-primal-and-dual-coordinates}
 Given a subgradient
 \(g_k\in\partial f_k(x_k)\), mirror descent sets
 \[
@@ -65,7 +67,7 @@ x_{k+1}
 \]
 \end{definition}
 
-\begin{proposition}[Mirror optimality equation.]
+\begin{proposition}[Mirror optimality equation]\label{proposition-mirror-optimality-equation}
 The
 update satisfies
 \[
@@ -95,7 +97,7 @@ takes an ordinary additive step there and maps back through
 
 ### The one-step inequality and regret
 
-\begin{lemma}[Mirror descent inequality.]
+\begin{lemma}[Mirror descent inequality]\label{lemma-mirror-descent-inequality}
 If
 \(\psi\) is \(1\)-strongly convex with respect to \(\|\cdot\|\), then for
 every \(x\in C\),
@@ -125,7 +127,7 @@ Young's inequality give
 \]
 \end{proof}
 
-\begin{theorem}[Online regret bound.]
+\begin{theorem}[Online regret bound]\label{theorem-online-regret-bound}
 Suppose the
 convex losses \(f_k\) have subgradients satisfying
 \(\|g_k\|_*\le G\), and suppose
@@ -153,7 +155,7 @@ gives \(\eta=\sqrt2R/(G\sqrt n)\) and the slightly smaller constant
 
 ### Entropy geometry on the probability simplex
 
-\begin{example}[Exponentiated-gradient update.]
+\begin{example}[Exponentiated-gradient update]\label{example-exponentiated-gradient-update}
 On
 \(\Delta_d=\{x_i\ge0,\sum_i x_i=1\}\), take
 \(\psi(x)=\sum_i x_i\log x_i\). Then

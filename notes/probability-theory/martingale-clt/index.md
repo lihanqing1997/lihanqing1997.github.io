@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "28. 鞅中心极限定理及应用"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/square-integrable-martingales-quadratic-variation/"
 note_next_url: "/notes/probability-theory/kolmogorov-extension/"
+note_kind: chapter
+note_chapter: 28
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Martingale central limit theorems replace independence by conditional centering.
 
 ### Martingale-difference arrays
 
-\begin{definition}
+\begin{definition}\label{definition-martingale-difference-arrays}
 A martingale-difference array is a collection
 \[
 (X_{n,k},\mathcal F_{n,k}),
@@ -36,7 +38,7 @@ V_n=\sum_{k=1}^{k_n}
 
 ### Conditional Lindeberg theorem
 
-\begin{theorem}[Theorem (martingale CLT).]
+\begin{theorem}[martingale CLT]\label{theorem-martingale-clt}
 Suppose
 \(X_{n,k}\in L^2\) form a martingale-difference array. If
 \[
@@ -93,7 +95,7 @@ The estimates can be localized on events where \(V_n\) and
 \(L_n(\varepsilon)\) are controlled; a subsequence argument converts their convergence in probability into the required expectation convergence. Levy's continuity theorem gives the result.
 \end{proof}
 
-\begin{corollary}[Corollary (conditional Lyapunov condition).]
+\begin{corollary}[conditional Lyapunov condition]\label{corollary-conditional-lyapunov-condition}
 If for some \(\delta>0\),
 \[
 \sum_{k=1}^{k_n}
@@ -117,7 +119,7 @@ Take conditional expectations and sum.
 
 ### Self-normalization
 
-\begin{proposition}
+\begin{proposition}\label{proposition-self-normalization}
 If \(V_n>0\) with probability tending to one, \(V_n\to\sigma^2>0\), and the martingale CLT assumptions hold, then
 \[
 \frac{S_n}{\sqrt{V_n}}\Rightarrow N(0,1).
@@ -132,7 +134,7 @@ The CLT gives
 
 ### Random variance and stable convergence
 
-\begin{definition}
+\begin{definition}\label{definition-random-variance-and-stable-convergence}
 Relative to a background sigma-field \(\mathcal G\), \(Y_n\) converges \(\mathcal G\)-stably to \(Y\) if
 \[
 \mathbb E[Zf(Y_n)]\to\mathbb E[Zf(Y)]
@@ -140,7 +142,7 @@ Relative to a background sigma-field \(\mathcal G\), \(Y_n\) converges \(\mathca
 for every bounded \(\mathcal G\)-measurable \(Z\) and every bounded continuous \(f\). Stable convergence is stronger than weak convergence and preserves joint limits with background variables.
 \end{definition}
 
-\begin{theorem}[Theorem (mixed normal limit).]
+\begin{theorem}[mixed normal limit]\label{theorem-mixed-normal-limit}
 Suppose the conditional Lindeberg condition holds and
 \(V_n\to V\) in probability for a nonnegative
 \(\mathcal G\)-measurable random variable \(V\). Under the corresponding conditional characteristic-function condition relative to \(\mathcal G\),
@@ -167,7 +169,7 @@ which identifies stable convergence to a Gaussian variable conditionally on \(\m
 
 ### Predictable regression scores
 
-\begin{example}
+\begin{example}\label{example-predictable-regression-scores}
 Let
 \[
 Y_k=x_k^\top\beta+\varepsilon_k,
@@ -187,7 +189,7 @@ V_n=\sum_{k=1}^n
 If \(V_n\to1\) and no individual score contribution is asymptotically visible, the martingale CLT gives \(S_n\Rightarrow N(0,1)\). This is the basic mechanism behind asymptotic normality with adaptive regressors and dependent but conditionally centered errors.
 \end{example}
 
-\begin{example}[Example (likelihood scores).]
+\begin{example}[likelihood scores]\label{example-likelihood-scores}
 In a sequential model with conditional densities
 \(p_\theta(Y_k\mid\mathcal F_{k-1})\), regularity gives
 \[

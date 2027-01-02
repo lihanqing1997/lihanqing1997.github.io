@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 拟合优度与卡方检验"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/quantiles-order-statistics/"
 note_next_url: "/notes/statistical-inference/bootstrap-jackknife/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Goodness-of-fit tests compare an entire observed distribution with a null model.
 
 Let \(N=(N_1,\ldots,N_k)^\top\sim\operatorname{Multinomial}(n,p)\), where every \(p_j>0\) and \(\sum_jp_j=1\). Put \(\hat p=N/n\) and \(D_p=\operatorname{diag}(p_1,\ldots,p_k)\).
 
-\begin{theorem}[Multinomial central limit theorem.]
+\begin{theorem}[Multinomial central limit theorem]\label{theorem-multinomial-central-limit-theorem}
 \[
 \sqrt n(\hat p-p)
 \rightsquigarrow
@@ -37,7 +39,7 @@ Apply the multivariate central limit theorem. Since \(\mathbf1^\top(\hat p-p)=0\
 
 ### Pearson statistic for a simple null
 
-\begin{definition}
+\begin{definition}\label{definition-pearson-statistic-for-a-simple-null}
 For \(H_0:p=p^0\), Pearson's statistic is
 \[
 X^2
@@ -46,7 +48,7 @@ X^2
 \]
 \end{definition}
 
-\begin{theorem}[Pearson theorem.]
+\begin{theorem}[Pearson theorem]\label{theorem-pearson-theorem}
 Under \(H_0\),
 \[
 X^2\rightsquigarrow\chi_{k-1}^2.
@@ -72,7 +74,7 @@ X^2=\|Z_n\|^2\rightsquigarrow\|\Pi Z\|^2
 
 ### Estimated cell probabilities
 
-\begin{theorem}[Composite Pearson theorem.]
+\begin{theorem}[Composite Pearson theorem]\label{theorem-composite-pearson-theorem}
 Let \(p(\theta)\) be a smooth \(d\)-dimensional multinomial model with full-rank tangent matrix \(\dot p(\theta_0)\), and let \(\hat\theta\) be asymptotically efficient under the multinomial model. Then
 \[
 X^2(\hat\theta)
@@ -94,7 +96,7 @@ which lies in \(\sqrt p^\perp\) because \(\mathbf1^\top\dot p=0\). The residual 
 
 ### Likelihood-ratio deviance
 
-\begin{proposition}[Pearson-deviance equivalence.]
+\begin{proposition}[Pearson-deviance equivalence]\label{proposition-pearson-deviance-equivalence}
 The multinomial likelihood-ratio statistic
 \[
 G^2=2\sum_{j:N_j>0}
@@ -138,7 +140,7 @@ where \(B\) is a Brownian bridge with covariance
 =\min(s,t)-st.
 \]
 
-\begin{definition}
+\begin{definition}\label{definition-empirical-distribution-function-tests}
 The principal statistics are
 \[
 \begin{aligned}
@@ -153,7 +155,7 @@ A_n^2&=n\int
 These are the Kolmogorov-Smirnov, Cramer-von Mises, and Anderson-Darling statistics.
 \end{definition}
 
-\begin{theorem}[Null limits.]
+\begin{theorem}[Null limits]\label{theorem-null-limits}
 Under a continuous fully specified \(F_0\),
 \[
 \sqrt nD_n\rightsquigarrow\sup_{0\le t\le1}|B(t)|,
@@ -182,7 +184,7 @@ equals the Brownian bridge minus its projection onto the model's score-induced t
 
 ### Consistency against fixed alternatives
 
-\begin{proposition}[Consistency of Kolmogorov-Smirnov.]
+\begin{proposition}[Consistency of Kolmogorov-Smirnov]\label{proposition-consistency-of-kolmogorov-smirnov}
 If \(F\ne F_0\), then
 \[
 D_n\to\|F-F_0\|_\infty>0

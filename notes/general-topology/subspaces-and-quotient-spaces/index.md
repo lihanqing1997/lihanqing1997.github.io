@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 子空间与商空间"
 note_back_url: "/notes/general-topology/"
 note_prev_url: "/notes/general-topology/continuity-and-homeomorphisms/"
 note_next_url: "/notes/general-topology/product-topology/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Subspaces and quotient spaces are the two basic ways to form new topological spa
 
 A subspace inherits exactly the open information visible from the ambient space.
 
-\begin{definition}
+\begin{definition}\label{definition-subspace-topology}
 If \(A\subseteq X\), the subspace topology on \(A\) is \(\mathcal T_A=\{A\cap U:U\text{ open in }X\}\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-subspace-topology}
 A map \(f:Y\to A\) is continuous into the subspace \(A\) if and only if the composite \(Y\to A\hookrightarrow X\) is continuous.
 \end{proposition}
 
@@ -27,7 +29,7 @@ A map \(f:Y\to A\) is continuous into the subspace \(A\) if and only if the comp
 If \(f:Y\to A\) is continuous, composing with the inclusion is continuous. Conversely, if the composite \(i\circ f:Y\to X\) is continuous and \(A\cap U\) is open in \(A\), then \(f^{-1}(A\cap U)=(i\circ f)^{-1}(U)\), open in \(Y\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-subspace-topology-2}
 For \(B\subseteq A\subseteq X\), the closure of \(B\) in \(A\) is \(A\cap\overline B^X\).
 \end{proposition}
 
@@ -39,11 +41,11 @@ The set \(A\cap\overline B^X\) is closed in \(A\) and contains \(B\). If \(C\) i
 
 A quotient topology is the finest topology on the set of identified points that makes the projection continuous.
 
-\begin{definition}
+\begin{definition}\label{definition-quotient-topology}
 Let \(q:X\to Y\) be a surjective map. The quotient topology on \(Y\) is defined by declaring \(V\subseteq Y\) open if and only if \(q^{-1}(V)\) is open in \(X\). A map with this topology is a quotient map.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-quotient-topology}
 The quotient topology is a topology, and \(q:X\to Y\) is continuous by construction.
 \end{proposition}
 
@@ -55,7 +57,7 @@ The empty set and \(Y\) pull back to \(\varnothing\) and \(X\). Inverse images p
 
 The quotient topology is best understood by how maps out of the quotient are tested.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-universal-property-of-quotients}
 Let \(q:X\to Y\) be a quotient map and \(Z\) a topological space. A map \(g:Y\to Z\) is continuous if and only if \(g\circ q:X\to Z\) is continuous.
 \end{theorem}
 
@@ -63,7 +65,7 @@ Let \(q:X\to Y\) be a quotient map and \(Z\) a topological space. A map \(g:Y\to
 If \(g\) is continuous, then \(g\circ q\) is continuous. Conversely, suppose \(g\circ q\) is continuous. For an open set \(W\subseteq Z\), \((g\circ q)^{-1}(W)=q^{-1}(g^{-1}(W))\) is open in \(X\). By the definition of quotient topology, \(g^{-1}(W)\) is open in \(Y\), so \(g\) is continuous.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-universal-property-of-quotients}
 To define a continuous map on a quotient \(X/{\sim}\), it is enough to define a continuous map on \(X\) that is constant on equivalence classes.
 \end{corollary}
 
@@ -75,11 +77,11 @@ Such a map factors uniquely through the quotient set. The universal property the
 
 A quotient can destroy separation properties if equivalence classes are not well behaved.
 
-\begin{definition}
+\begin{definition}\label{definition-saturated-sets-and-common-pitfalls}
 A subset \(A\subseteq X\) is saturated with respect to \(q:X\to Y\) if \(A=q^{-1}(q(A))\), equivalently if it is a union of fibers of \(q\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-saturated-sets-and-common-pitfalls}
 For a quotient map \(q:X\to Y\), open subsets of \(Y\) correspond exactly to open saturated subsets of \(X\).
 \end{proposition}
 
@@ -87,7 +89,7 @@ For a quotient map \(q:X\to Y\), open subsets of \(Y\) correspond exactly to ope
 If \(V\subseteq Y\) is open, then \(q^{-1}(V)\) is open and saturated. Conversely, if \(A\subseteq X\) is open and saturated, then \(A=q^{-1}(q(A))\); by the quotient definition, \(q(A)\) is open in \(Y\).
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-saturated-sets-and-common-pitfalls}
 Identifying the endpoints of \([0,1]\) gives a circle. Identifying a nonclosed dense subset to a point may produce a quotient that is not Hausdorff.
 \end{example}
 
@@ -95,7 +97,7 @@ Identifying the endpoints of \([0,1]\) gives a circle. Identifying a nonclosed d
 
 ### Quotients can destroy separation
 
-\begin{counterexample}
+\begin{counterexample}\label{counterexample-quotients-can-destroy-separation}
 Let
 \(\mathbb Q\subset\mathbb R\) be collapsed to one point. In the quotient
 \(\mathbb R/\mathbb Q\), every neighborhood of the collapsed point has dense
@@ -104,7 +106,7 @@ The quotient is not Hausdorff. Thus a quotient of a Hausdorff space need not
 be Hausdorff.
 \end{counterexample}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-quotients-can-destroy-separation}
 If \(X\) is compact
 Hausdorff and an equivalence relation
 \[

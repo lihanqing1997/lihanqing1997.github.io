@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 素数与唯一分解"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/divisibility-and-euclidean-algorithm/"
 note_next_url: "/notes/number-theory/congruences-and-modular-arithmetic/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -15,13 +17,13 @@ must divide one factor.
 
 ### Irreducibles and primes
 
-\begin{definition}
+\begin{definition}\label{definition-irreducibles-and-primes}
 An integer \(p>1\) is
 prime if its only positive divisors are \(1,p\). An integer \(n>1\) is
 composite otherwise.
 \end{definition}
 
-\begin{lemma}[Euclid's lemma.]
+\begin{lemma}[Euclid's lemma]\label{lemma-euclid-s-lemma}
 If \(p\) is prime and
 \(p\mid ab\), then \(p\mid a\) or \(p\mid b\).
 \end{lemma}
@@ -35,7 +37,7 @@ If \(p\nmid a\), then
 
 ### Fundamental theorem of arithmetic
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fundamental-theorem-of-arithmetic}
 Every integer \(n>1\) can be
 written
 \[
@@ -65,7 +67,7 @@ v_p(\gcd(m,n))=\min(v_p(m),v_p(n)).
 
 ### Infinitude and distribution of primes
 
-\begin{theorem}[Theorem (Euclid).]
+\begin{theorem}[Euclid]\label{theorem-euclid}
 There are infinitely
 many primes.
 \end{theorem}
@@ -80,7 +82,7 @@ would have a prime divisor \(q\). No \(p_i\) divides \(N\), since it leaves
 remainder \(1\), contradicting completeness of the list.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-infinitude-and-distribution-of-primes}
 Every composite
 \(n\) has a prime divisor at most \(\sqrt n\).
 \end{proposition}
@@ -103,7 +105,7 @@ An integer is a square exactly when every \(v_p(n)\) is even. These simple
 consequences illustrate the central principle: multiplicative questions
 become additive or coordinatewise after prime factorization.
 
-\begin{example}
+\begin{example}\label{example-perfect-powers-and-divisor-counts}
 \(360=2^3\cdot3^2\cdot5\), so
 \[
 \tau(360)=4\cdot3\cdot2=24,\qquad

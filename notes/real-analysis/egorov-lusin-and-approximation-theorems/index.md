@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "43. 叶戈罗夫、卢津与可测逼近"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/lp-duality-and-weak-convergence/"
 note_next_url: "/notes/real-analysis/approximation-by-smooth-and-simple-functions/"
+note_kind: chapter
+note_chapter: 43
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Egorov and Lusin convert measurable behavior into nearly uniform or nearly conti
 
 On finite measure spaces, almost-everywhere convergence is almost uniform convergence.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-egorov-theorem}
 If \(\mu(X)\lt \infty\) and \(f_n\to f\) almost everywhere, then for every \(\varepsilon>0\) there is \(E\subset X\) with \(\mu(E)\lt \varepsilon\) such that \(f_n\to f\) uniformly on \(X\setminus E\).
 \end{theorem}
 
@@ -27,7 +29,7 @@ For \(k,m\), let \(A_{k,m}=\bigcup_{n\ge m}\{|f_n-f|>1/k\}\). For each \(k\), \(
 
 Measurable functions are continuous outside small exceptional sets on Radon spaces.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lusin-theorem}
 If \(f\) is finite-valued and measurable on a finite-measure Borel subset of \(\mathbb R^d\), then for every \(\varepsilon>0\) there is a compact \(K\) with \(\mu(X\setminus K)\lt \varepsilon\) such that \(f|_K\) is continuous.
 \end{theorem}
 
@@ -41,11 +43,11 @@ For fixed \(n\), the retained level-set pieces are finitely many disjoint compac
 
 Almost uniform convergence sits between almost-everywhere and uniform convergence.
 
-\begin{definition}
+\begin{definition}\label{definition-almost-uniform-convergence}
 \(f_n\to f\) almost uniformly if for every \(\varepsilon>0\) there is \(E\) with \(\mu(E)\lt \varepsilon\) such that convergence is uniform on \(X\setminus E\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-almost-uniform-convergence}
 Almost uniform convergence implies almost-everywhere convergence.
 \end{proposition}
 
@@ -62,7 +64,7 @@ If \(x\notin\limsup_jE_j\), then \(x\notin E_j\) for all sufficiently large \(j\
 
 Simple functions are dense in measure and in \(L^p\).
 
-\begin{theorem}
+\begin{theorem}\label{theorem-measurable-approximation-by-simple-functions}
 If \(f\) is measurable and finite almost everywhere, then there are simple functions \(s_n\) with \(s_n\to f\) almost everywhere. If \(f\in L^p\), one can choose \(s_n\to f\) in \(L^p\).
 \end{theorem}
 
@@ -74,7 +76,7 @@ Use dyadic quantization of truncated functions. Pointwise convergence follows as
 
 Each approximation theorem identifies the topology in which a tractable class is dense.
 
-\begin{remark}
+\begin{remark}\label{remark-extension-from-indicators-to-measurable-functions}
 The extension route must match the statement: indicators \(\to\) nonnegative simple functions uses linearity; simple \(\uparrow\) measurable uses monotone convergence; truncation plus domination reaches \(L^1\); \(L^p\)-density reaches bounded operators on \(L^p\). Naming that route prevents an approximation argument from silently changing its topology.
 \end{remark}
 

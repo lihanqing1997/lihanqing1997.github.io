@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 贝尔空间"
 note_back_url: "/notes/general-topology/"
 note_prev_url: "/notes/general-topology/compact-open-topology/"
 note_next_url: "/notes/general-topology/stone-cech-compactification/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -15,15 +17,15 @@ Baire category turns topology into a largeness principle: in complete or locally
 
 Category distinguishes topologically small sets from large residual sets.
 
-\begin{definition}
+\begin{definition}\label{definition-nowhere-dense-and-meagre-sets}
 A subset \(A\subseteq X\) is nowhere dense if \((\overline A)^\circ=\varnothing\). It is meagre, or of first category, if it is a countable union of nowhere dense sets. A residual set is the complement of a meagre set.
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition-nowhere-dense-and-meagre-sets-2}
 A Baire space is a space in which every countable intersection of dense open sets is dense.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-nowhere-dense-and-meagre-sets}
 A space is Baire if and only if no nonempty open set is meagre in itself.
 \end{proposition}
 
@@ -35,7 +37,7 @@ If \(\bigcap_nU_n\) is not dense for dense open \(U_n\), then some nonempty open
 
 Completeness prevents dense open requirements from collapsing under countable intersection.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-complete-metric-theorem}
 Every complete metric space is a Baire space.
 \end{theorem}
 
@@ -47,7 +49,7 @@ Let \(U_n\) be dense open sets and let \(O\) be a nonempty open set. Choose a cl
 
 Local compactness is the nonmetric route to Baire category.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-locally-compact-hausdorff-theorem}
 Every locally compact Hausdorff space is a Baire space.
 \end{theorem}
 
@@ -59,7 +61,7 @@ Given dense open \(U_n\) and nonempty open \(O\), choose a nonempty open \(V_1\)
 
 Baire arguments often prove existence by showing the bad set is meagre.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-consequences-in-analysis}
 A complete metric space cannot be written as a countable union of closed sets with empty interior.
 \end{corollary}
 
@@ -67,11 +69,11 @@ A complete metric space cannot be written as a countable union of closed sets wi
 Closed sets with empty interior are nowhere dense. A complete metric space is Baire, so the whole space, if nonempty, is not meagre in itself.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-consequences-in-analysis}
 The uniform boundedness principle and open mapping theorem in functional analysis are Baire category theorems disguised as linear analysis.
 \end{example}
 
-\begin{remark}
+\begin{remark}\label{remark-consequences-in-analysis}
 Topological largeness by category differs from measure-theoretic largeness: a set can be dense \(G_\delta\) and have measure zero.
 \end{remark}
 

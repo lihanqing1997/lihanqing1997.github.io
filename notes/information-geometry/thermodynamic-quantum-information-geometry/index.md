@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "31. Géométrie de l'information thermodynamique et 
 breadcrumb_child_label_zh: "31. 热力学与量子信息几何"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/chernoff-information-geodesic-testing/"
+note_kind: chapter
+note_chapter: 31
 ---
 {% capture lesson %}
 
@@ -14,7 +16,7 @@ Information geometry extends beyond classical statistical models. Thermodynamic 
 
 Equilibrium thermodynamics has a Hessian geometry built from convex potentials.
 
-\begin{definition}
+\begin{definition}\label{definition-thermodynamic-potentials}
 For an exponential-family form of equilibrium states, the log-partition function \(\psi(\theta)\) generates expectation coordinates and a Hessian metric
 \[
 g_{ij}=\partial_i\partial_j\psi.
@@ -22,7 +24,7 @@ g_{ij}=\partial_i\partial_j\psi.
 This metric is the covariance matrix of the sufficient statistics or observables.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-thermodynamic-potentials}
 Thermodynamic susceptibilities are entries of the Fisher/Hessian metric.
 \end{proposition}
 
@@ -34,11 +36,11 @@ Differentiating expectation parameters \(\eta_i=\partial_i\psi\) with respect to
 
 Quantum information geometry replaces probability distributions by density matrices.
 
-\begin{definition}
+\begin{definition}\label{definition-quantum-states}
 A finite-dimensional quantum state is a positive semidefinite matrix \(\rho\) with \(\operatorname{tr}\rho=1\). A quantum channel is a completely positive trace-preserving linear map \(\Phi\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-quantum-states}
 Noncommutativity makes tangent directions and likelihood ratios more subtle than in the classical simplex.
 \end{remark}
 
@@ -46,7 +48,7 @@ Noncommutativity makes tangent directions and likelihood ratios more subtle than
 
 Unlike the classical case, monotone quantum metrics are not unique.
 
-\begin{remark}[Classification.]
+\begin{remark}[Classification]\label{remark-classification}
 Petz's theorem classifies monotone Riemannian metrics on quantum state spaces by operator-monotone functions. The key mechanism is that monotonicity under every quantum channel forces the metric to be represented by an operator mean acting on left and right multiplication by \(\rho\). The symmetric logarithmic derivative metric and the Bogoliubov-Kubo-Mori metric are important examples.
 \end{remark}
 
@@ -54,7 +56,7 @@ Petz's theorem classifies monotone Riemannian metrics on quantum state spaces by
 
 When all density matrices commute, quantum geometry reduces to classical information geometry.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-classical-limit}
 On a commuting family of density matrices, every monotone quantum metric restricts to a constant multiple of the classical Fisher metric.
 \end{proposition}
 
@@ -83,7 +85,7 @@ expectations, and the Legendre transform exchanges thermodynamic potentials.
 Response coefficients such as heat capacity and susceptibility are metric
 components.
 
-\begin{example}[Example (canonical ensemble).]
+\begin{example}[canonical ensemble]\label{example-canonical-ensemble}
 With
 \(p_\beta(x)=e^{-\beta E(x)}/Z(\beta)\),
 \[

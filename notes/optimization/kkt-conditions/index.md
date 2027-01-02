@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. KKT 条件"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/fenchel-conjugates-duality/"
 note_next_url: "/notes/optimization/normal-cones-projected-optimality/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -31,7 +33,7 @@ Its Lagrangian is
 \qquad \lambda\in\mathbb R_+^m,\quad\nu\in\mathbb R^r.
 \]
 
-\begin{definition}
+\begin{definition}\label{definition-primal-and-dual-variables}
 A feasible point
 \(x^\star\) and multipliers \((\lambda^\star,\nu^\star)\) satisfy the KKT
 conditions if
@@ -57,7 +59,7 @@ the solution.
 
 ### Necessity under linear independence
 
-\begin{theorem}[KKT necessity under LICQ.]
+\begin{theorem}[KKT necessity under LICQ]\label{theorem-kkt-necessity-under-licq}
 Suppose
 \(f,g_i,h_j\) are continuously differentiable and \(x^\star\) is a local
 minimizer. Let
@@ -92,7 +94,7 @@ subject to \(x^2\le0\) has the unique feasible solution \(0\), but
 
 ### Slater's condition and convex strong duality
 
-\begin{theorem}[Convex KKT theorem.]
+\begin{theorem}[Convex KKT theorem]\label{theorem-convex-kkt-theorem}
 Assume \(f\)
 and \(g_i\) are proper convex functions, the equality constraints are
 affine, and there is a point \(\bar x\) in the relative interior of the
@@ -123,7 +125,7 @@ and complementary slackness.
 
 ### A quadratic program with an active boundary
 
-\begin{example}
+\begin{example}\label{example-a-quadratic-program-with-an-active-boundary}
 Minimize
 \[
 f(x)=\frac12\|x-a\|^2

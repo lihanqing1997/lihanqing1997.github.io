@@ -5,12 +5,14 @@ breadcrumb_child_label_fr: "23. Vitesses minimax et inégalités oracle"
 breadcrumb_child_label_zh: "23. Minimax 速率与 oracle 不等式"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/nonconvex-sparse-penalties/"
+note_kind: chapter
+note_chapter: 23
 ---
 {% capture lesson %}
 
 ### Sparse minimax rate
 
-\begin{theorem}
+\begin{theorem}\label{theorem-sparse-minimax-rate}
 In Gaussian sparse linear regression with \(s\)-sparse \(\beta^*\), the prediction and estimation rates contain the complexity term \(s\log(p/s)\). A canonical squared-error rate is
 \[
 {\sigma^2s\log(p/s)\over n}
@@ -24,24 +26,24 @@ The upper bound comes from penalized estimators or Bayesian contraction: estimat
 
 ### Oracle inequalities
 
-\begin{definition}
+\begin{definition}\label{definition-oracle-inequalities}
 An oracle inequality compares an estimator with the best candidate in a class:
 \[
 R(\hat f)\le C\inf_{m\in\mathcal M}\{R(f_m)+\operatorname{pen}(m)\}+r_n.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-oracle-inequalities}
 For Lasso-type estimators, the oracle term balances approximation by a sparse vector and stochastic complexity of the chosen support.
 \end{proposition}
 
-\begin{remark}
+\begin{remark}\label{remark-oracle-inequalities}
 Minimax rates answer what no method can uniformly beat. Oracle inequalities answer whether an adaptive method behaves nearly as well as the best sparse approximation chosen with hindsight.
 \end{remark}
 
 ### Fano lower bound template
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fano-lower-bound-template}
 If one can construct an \(s\)-sparse packing \(\{\beta^1,\ldots,\beta^M\}\) with pairwise loss separation \(2\delta\) and average KL divergence at most \(\alpha\log M\) for \(\alpha\lt1\), then every estimator has worst-case risk at least a constant multiple of \(\delta\).
 \end{theorem}
 
@@ -51,7 +53,7 @@ Estimating \(\beta\) would identify the packing index up to small error. Fano's 
 
 ### Minimax decision criteria
 
-\begin{definition}
+\begin{definition}\label{definition-minimax-decision-criteria}
 For experiments
 \(\{P_\theta^{(n)}:\theta\in\Theta\}\), estimators
 \(\widehat\theta\), and loss \(L\), the minimax risk is
@@ -70,7 +72,7 @@ An upper bound exhibits an estimator. A lower bound quantifies over every measur
 
 ### Le Cam's two-point method
 
-\begin{theorem}
+\begin{theorem}\label{theorem-le-cam-s-two-point-method}
 If
 \(d(\theta_0,\theta_1)\ge2\delta\), then for every estimator
 \[
@@ -93,7 +95,7 @@ The radius-\(\delta\) balls about
 
 ### Assouad's hypercube lemma
 
-\begin{theorem}
+\begin{theorem}\label{theorem-assouad-s-hypercube-lemma}
 Let
 \(\theta_\omega\), \(\omega\in\{-1,1\}^m\), satisfy
 \[
@@ -116,7 +118,7 @@ Decode each bit of
 
 ### Fano's inequality in metric form
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fano-s-inequality-in-metric-form}
 Let
 \(\theta_1,\ldots,\theta_M\) be \(2\delta\)-separated under \(d\), and let
 \(\overline P=M^{-1}\sum_jP_{\theta_j}\). Then
@@ -136,7 +138,7 @@ Mutual information is the average KL divergence to \(\overline P\), and worst-ca
 
 ### Sparse Gaussian sequence lower bound
 
-\begin{theorem}
+\begin{theorem}\label{theorem-sparse-gaussian-sequence-lower-bound}
 In
 \[
 Y=\theta+\frac{\sigma}{\sqrt n}Z,\qquad Z\sim N_p(0,I_p),
@@ -161,7 +163,7 @@ For the upper bound, hard-threshold each \(Y_j\) at
 
 ### Sparse linear-regression minimax rate
 
-\begin{theorem}
+\begin{theorem}\label{theorem-sparse-linear-regression-minimax-rate}
 Suppose the fixed design satisfies
 \[
 \kappa_-^2\|\Delta\|_2^2
@@ -182,7 +184,7 @@ Penalized least squares or Lasso under restricted curvature gives the upper boun
 
 ### Exact and weak oracle inequalities
 
-\begin{definition}
+\begin{definition}\label{definition-exact-and-weak-oracle-inequalities}
 An exact oracle inequality has leading constant one:
 \[
 R(\widehat f)\le
@@ -195,7 +197,7 @@ The distinction matters under misspecification. Multiplying approximation error 
 
 ### An aggregation oracle inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-an-aggregation-oracle-inequality}
 For bounded exp-concave loss and finite candidates \(f_1,\ldots,f_M\), exponential aggregation with prior \(\pi\) satisfies
 \[
 \mathbb ER(\widehat f)
@@ -212,7 +214,7 @@ Exponential weights has regret
 
 ### Adaptation costs
 
-\begin{remark}
+\begin{remark}\label{remark-adaptation-costs}
 An adaptive procedure competes over many smoothness levels, sparsity values, or model dimensions. Sometimes the oracle penalty already pays the necessary search cost and adaptation is rate-free; sometimes a logarithmic loss is unavoidable; for honest confidence sets adaptation may be impossible without self-similarity or separation. Estimation, selection, and uncertainty are distinct decision problems.
 \end{remark}
 

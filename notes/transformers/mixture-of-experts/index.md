@@ -12,7 +12,8 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Follow one token through a sparse expert layer and distinguish the costs associated with active weights, total weights, and routing.</p>
+**Learning goal.** Follow one token through a sparse expert layer and distinguish the costs associated with active weights, total weights, and routing.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html %}
@@ -26,7 +27,7 @@ A *mixture-of-experts* (MoE) layer learns a routing score \(s_e\) for each exper
 
 Recall the rowwise feed-forward map in <a href="../a-decoder-block/">chapter 8</a>. Keep the attention sublayer and replace one feed-forward map by \(E\) alternatives \(f_1,\ldots,f_E:\mathbb R^d\to\mathbb R^d\). Each \(f_e\) is an *expert*, a trainable feed-forward network. Write the token vector \(x\in\mathbb R^d\) as a column. A *router* with weight matrix \(W_r\in\mathbb R^{E\times d}\) computes \(s=W_rx\). Entry \(s_e\) is the score for sending this token to expert \(e\). Different tokens in one sentence can use different experts. <a href="#source-moe" aria-label="Source 1">[1]</a>
 
-\begin{definition}[[Definition 12.1 (A top-\(k\) expert layer).](#top-k-routing){: .note-permalink}]
+\begin{definition}[A top-\(k\) expert layer]\label{top-k-routing}
 Let \(I(x)\) contain the indices with the \(k\) highest scores. Under normalization within the selected set, the *gate weight* \(g_e(x)\) multiplies expert \(e\)'s output. The resulting layer output is \(F(x)\):
 \[
 g_e(x)=\frac{e^{s_e}}{\sum_{j\in I(x)}e^{s_j}}\quad(e\in I(x)),\qquad
@@ -34,12 +35,10 @@ F(x)=\sum_{e\in I(x)}g_e(x)f_e(x).
 \]
 Actual architectures can use different scores, gate normalization, and always-active shared experts. This is an average of *hidden vectors*. The final vocabulary probabilities come after later layers and a separate softmax.
 \end{definition}
-{: #top-k-routing data-result-number="12.1"}
 
-\begin{example}[[Worked example 12.2 (Two of three experts).](#routing-arithmetic){: .note-permalink}]
+\begin{workedexample}[Two of three experts]\label{routing-arithmetic}
 Let the exponentiated router scores be \((4,2,1)\), \(k=2\), \(f_1(x)=(3,0)\), \(f_2(x)=(0,3)\). Here \(I(x)=\{1,2\}\) and \((g_1,g_2)=(4/6,2/6)\). The first expert contributes \((2/3)(3,0)=(2,0)\) and the second contributes \((1/3)(0,3)=(0,1)\). Adding the two vectors gives \(F(x)=(2,1)\). The third expert’s weights can be stored even though this token triggers no evaluation of \(f_3\). If every token selects the same two experts, the unused capacity contributes little and the busiest devices can dominate latency.
-\end{example}
-{: #routing-arithmetic data-result-number="12.2"}
+\end{workedexample}
 
 ### What does a selected router score learn? {#differentiate-selected-router}
 
@@ -69,22 +68,15 @@ If \(N\sim\mathrm{Binomial}(4,1/2)\) goes to expert 1, the loads are \(N\) and \
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-batch-expert-coverage}
+For four tokens independently choosing one of eight equiprobable experts, compute the expected number of distinct experts used.
 
-<li id="exercise-batch-expert-coverage" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-batch-expert-coverage">Exercise 12.1.</a></strong> For four tokens independently choosing one of eight equiprobable experts, compute the expected number of distinct experts used.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 For each expert, introduce an indicator for receiving at least one token.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 For expert \(e\) define \(I_e=1\) if at least one of the four tokens chooses it. Each token misses \(e\) with probability \(7/8\), and their choices are independent, so \(P(I_e=1)=1-(7/8)^4\). Sum indicators rather than enumerating ordered assignments:
 
 \[
@@ -92,72 +84,45 @@ For expert \(e\) define \(I_e=1\) if at least one of the four tokens chooses it.
 \]
 
 This is below 4 because some tokens collide. Linearity permits dependent indicators across experts. Independence *across tokens* was used to raise \(7/8\) to the fourth power.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-routing-boundary}
+A token has exponentiated scores \((4,2,1)\) with \(k=2\). Give the third expert output \((0,-3)\). Raise only its mass to 3, holding the expert outputs in example 12.2 fixed. Find the new output and explain why a local derivative at mass 1 misses this change.
 
-</li>
-
-<li id="exercise-routing-boundary" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-routing-boundary">Exercise 12.2.</a></strong> A token has exponentiated scores \((4,2,1)\) with \(k=2\). Give the third expert output \((0,-3)\). Raise only its mass to 3, holding the expert outputs in example 12.2 fixed. Find the new output and explain why a local derivative at mass 1 misses this change.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Find the selected indices again before renormalizing.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 At masses \((4,2,3)\) the selected indices are 1 and 3, with gates \(4/7\) and \(3/7\). Expert 1 contributes \((4/7)(3,0)=(12/7,0)\). Expert 3 contributes \((3/7)(0,-3)=(0,-9/7)\). Their sum is \((12/7,-9/7)\). Starting at mass 1, small changes to the third score do not affect either selected mass. Increasing it past 2 crosses a routing boundary and changes the function being evaluated.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-expert-hotspot}
+Two devices hold one expert each. In a 100-token batch each token chooses one expert. Each device can process ten tokens per time unit and both start together. Compare a 50/50 split with a 90/10 split, ignoring communication.
 
-</li>
-
-<li id="exercise-expert-hotspot" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-expert-hotspot">Exercise 12.3.</a></strong> Two devices hold one expert each. In a 100-token batch each token chooses one expert. Each device can process ten tokens per time unit and both start together. Compare a 50/50 split with a 90/10 split, ignoring communication.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Compute the finishing time of each device. The batch finishes when the slower device finishes.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Let \(n_1,n_2\) be the token counts on the two devices. Their finishing times are \(n_1/10\) and \(n_2/10\), so the batch time is \(t(n_1,n_2)=\max(n_1,n_2)/10\). The two splits give \(t(50,50)=5\) and \(t(90,10)=9\). Both evaluate \(n_1+n_2=100\) token–expert pairs. The \(9/5=1.8\) time ratio arises from the busiest device.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-correlated-routing}
+Keep the two experts and the marginal \(1/2\) assignment probabilities above. Now suppose all four tokens in each batch share the same topic and always choose the same expert. How do mean load and expected excess change?
 
-</li>
-
-<li id="exercise-correlated-routing" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-correlated-routing">Exercise 12.4.</a></strong> Keep the two experts and the marginal \(1/2\) assignment probabilities above. Now suppose all four tokens in each batch share the same topic and always choose the same expert. How do mean load and expected excess change?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Enumerate the two possible load vectors before averaging.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The load vectors are \((4,0)\) and \((0,4)\), equally likely. Each expert still averages two tokens, but every batch exceeds capacity by two. Expected excess rises from \(0.75\) to \(2\). Recording only long-run expert shares would hide this difference in batch-level routing dependence.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">Pretraining determines a base model. The next chapter asks which parts of a conversation should teach it how to answer. <a href="../instruction-tuning/">Instruction tuning, response masks, and LoRA →</a></p>
 

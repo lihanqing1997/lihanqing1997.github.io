@@ -12,7 +12,8 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Define the target of a benchmark score, calculate pass@\(k\) for \(k\) sampled answers, and estimate uncertainty in a paired comparison.</p>
+**Learning goal.** Define the target of a benchmark score, calculate pass@\(k\) for \(k\) sampled answers, and estimate uncertainty in a paired comparison.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="evaluate" lab_label="Lab 6 · Paired evaluation" %}
@@ -30,14 +31,13 @@ Let \(M\) denote the model, \(X\sim P\) a random task, and \(U\) the randomness 
 \]
 Tools, prompts, time limits and grading rules are part of \(a\). A fixed published suite also has a finite-suite mean. Repeated generations on its questions estimate decoding variation. Inferring variation across *new questions* needs an assumption about how the suite represents the target population.
 
-\begin{definition}[[Definition 20.1 (Estimating pass@\(k\) from sampled completions).](#pass-k){: .note-permalink}]
+\begin{definition}[Estimating pass@\(k\) from sampled completions]\label{pass-k}
 Fix a problem \(x\) and write \(p_x\) for the single-completion success probability. Generate \(n\ge k\) independent draws from this same law and count the successes \(c\). Among all size-\(k\) subsets, the fraction containing a success is
 \[
 \widehat{\mathrm{pass@}k}=1-\frac{\binom{n-c}{k}}{\binom nk},
 \]
 with a zero numerator if \(n-c<k\). Each subset of \(k\) independent draws has success probability \(1-(1-p_x)^k\). Taking expectations over subsets proves unbiasedness for that per-problem quantity. Average the estimates over problems. For \(n=5,c=2,k=2\), the estimate is \(1-3/10=0.7\). <a href="#source-pass" aria-label="Source 1">[1]</a>
 \end{definition}
-{: #pass-k data-result-number="20.1"}
 
 ### Count subsets before averaging over problems {#five-completions}
 
@@ -49,15 +49,14 @@ For i.i.d. sampled completions each distinct pair has probability \(1-(1-p_x)^2\
 
 On question \(i\), let \(C_{Ai},C_{Bi}\) be the correctness indicators for systems A and B. The paired difference \(D_i=C_{Ai}-C_{Bi}\) is \(+1\) for an A-only success, \(-1\) for a B-only success, and zero for agreement. Average within-question differences to get \(\bar D=n^{-1}\sum_i D_i\). If questions are independent draws from the target population, an estimated standard error is \(s_D/\sqrt n\), where \(s_D^2=\sum_i(D_i-\bar D)^2/(n-1)\). For correlated variants of a shared problem, resample problem families together. **If only aggregate scores are published, you generally cannot reconstruct \(s_D\) because you do not know the overlap of successes.**
 
-\begin{example}[[Worked example 20.2 (Two gains with the same headline).](#discordant-pairs){: .note-permalink}]
+\begin{workedexample}[Two gains with the same headline]\label{discordant-pairs}
 On 100 questions, suppose 12 are solved by A alone and 7 by B alone. The other 81 agree. Then
 \[
 \bar D=(12-7)/100=0.05,\qquad
 s_D^2=(19-100\cdot0.05^2)/99\simeq0.1894 .
 \]
 The standard error is approximately \(0.0435\), and an illustrative normal interval is \(0.05\pm0.085\). If 5 are solved by A alone and zero by B alone, the same five-point difference has a much smaller standard error, about \(0.0219\). For sparse discordance use an appropriate paired exact test or inspect the underlying item counts when making a claim.
-\end{example}
-{: #discordant-pairs data-result-number="20.2"}
+\end{workedexample}
 
 ### Four systems on the same question {#estimating-an-interaction}
 
@@ -81,22 +80,15 @@ The last two terms are minimized at \(r^*=\sqrt{Bc_0/(Ac_1)}\). The second deriv
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-unmatched-budgets}
+A report compares A with a verifier selecting from 16 attempts and B with one attempt. Express the observed difference as the sum of a matched one-attempt model contrast and an inference-procedure contrast. Identify the missing measurement.
 
-<li id="exercise-unmatched-budgets" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-unmatched-budgets">Exercise 20.1.</a></strong> A report compares A with a verifier selecting from 16 attempts and B with one attempt. Express the observed difference as the sum of a matched one-attempt model contrast and an inference-procedure contrast. Identify the missing measurement.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Add and subtract model A’s one-attempt score on the same tasks.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Let \(a_1\) return one sampled response and \(a_{16}\) select among sixteen using the specified verifier. Hold task weights and grading fixed. Add zero as \(-S(A,a_1)+S(A,a_1)\):
 
 \[
@@ -104,45 +96,29 @@ S(A,a_{16})-S(B,a_1)=[S(A,a_{16})-S(A,a_1)]+[S(A,a_1)-S(B,a_1)].
 \]
 
 The first bracket changes only the answer procedure on A; the second compares models at one attempt. The missing measurement is A with \(a_1\). The alternate decomposition through B at sixteen attempts requires \(S(B,a_{16})\). To estimate the interaction and ask whether the two models benefit equally, all four cells are needed.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-paired-uncertainty}
+Two models each solve 70 of the same 100 questions. In one dataset they agree everywhere. In another they both solve 50, and each solves 20 that the other misses. Calculate the paired mean difference and its usual estimated standard error in each dataset.
 
-</li>
-
-<li id="exercise-paired-uncertainty" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-paired-uncertainty">Exercise 20.2.</a></strong> Two models each solve 70 of the same 100 questions. In one dataset they agree everywhere. In another they both solve 50, and each solves 20 that the other misses. Calculate the paired mean difference and its usual estimated standard error in each dataset.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 For \(D=C_A-C_B\), agreements have \(D=0\) and disagreements have \(D=\pm1\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The marginal scores give \(\bar D=0\) in both cases. In the first dataset every observed difference is zero, giving estimated standard error zero. In the second \(\sum_iD_i^2=40\), so \(s_D^2=40/99\) and \(\mathrm{SE}(\bar D)=\sqrt{40/(99\cdot100)}\simeq0.0636\). Identical aggregate scores can hide substantial disagreement. A zero sample estimate in the first dataset alone does not prove equality on new questions.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-repeats-versus-tasks}
+A suite samples \(n\) independent questions and obtains \(r\) conditionally i.i.d. binary answers per question with success probability \(p_X\). Derive the variance of the grand mean when all questions use the same \(r\). Which part can more samples on the same questions reduce?
 
-</li>
-
-<li id="exercise-repeats-versus-tasks" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-repeats-versus-tasks">Exercise 20.3.</a></strong> A suite samples \(n\) independent questions and obtains \(r\) conditionally i.i.d. binary answers per question with success probability \(p_X\). Derive the variance of the grand mean when all questions use the same \(r\). Which part can more samples on the same questions reduce?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 For question \(i\), average its \(r\) draws to obtain \(\bar C_i\). In \(\operatorname{Var}(\bar C_i)\), which term measures variation of \(p_{X_i}\) across questions and which measures variation given \(X_i\)?
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 For the question-specific average \(\bar C_i\), its conditional mean is \(p_{X_i}\) and its conditional variance is \(p_{X_i}(1-p_{X_i})/r\). Thus
 
 \[
@@ -150,32 +126,21 @@ For the question-specific average \(\bar C_i\), its conditional mean is \(p_{X_i
 \]
 
 As \(r\) increases only the second term shrinks. More questions reduce both under this sampling model. If the target is the fixed published suite rather than a population of new questions, condition on those questions; the between-question sampling term then has a different interpretation.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-spending-the-budget}
+Half of the target problems have \(p=0.2\) and half \(p=0.8\). A new question costs nine draws to prepare. With a budget of 1,300 draw-equivalents, compare one, four, and eleven answers per question as designs for estimating population single-draw accuracy.
 
-</li>
-
-<li id="exercise-spending-the-budget" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-spending-the-budget">Exercise 20.4.</a></strong> Half of the target problems have \(p=0.2\) and half \(p=0.8\). A new question costs nine draws to prepare. With a budget of 1,300 draw-equivalents, compare one, four, and eleven answers per question as designs for estimating population single-draw accuracy.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Find the between-question variance and the average conditional variance. Count how many complete questions the budget buys at each repetition count.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The mean is \(0.5\), \(A=0.09\), and \(B=0.16\). Taking \(c_0=9,c_1=1\) gives \(r^*=\sqrt{0.16(9)/0.09}=4\). The budgets allow \(130,100,65\) questions. The respective variances are \(0.25/130\simeq0.001923\), \(0.13/100=0.001300\), and \((0.09+0.16/11)/65\simeq0.001608\). Four answers have the smallest variance here. The calculation assumes representative tasks and independent attempts conditional on a task.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">The company reports publish some quantities in this design and omit others. Start by reconstructing exactly what an aggregate score identifies. <a href="../reading-openai/">Reading OpenAI’s reasoning evaluations →</a></p>
 

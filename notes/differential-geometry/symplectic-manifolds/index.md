@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 辛流形"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/characteristic-classes/"
 note_next_url: "/notes/differential-geometry/holonomy-and-parallel-transport/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ rigidity.
 
 ### Symplectic forms and Darboux coordinates
 
-\begin{definition}
+\begin{definition}\label{definition-symplectic-forms-and-darboux-coordinates}
 A symplectic form is
 \(\omega\in\Omega^2(M)\) such that
 \[
@@ -33,7 +35,7 @@ Nondegeneracy forces even dimension and makes
 \]
 on \(\mathbb R^{2n}\) or a cotangent bundle.
 
-\begin{theorem}[Theorem (Darboux).]
+\begin{theorem}[Darboux]\label{theorem-darboux}
 Around every point
 of a symplectic manifold there are coordinates
 \((q^1,\ldots,q^n,p_1,\ldots,p_n)\) in which
@@ -49,7 +51,7 @@ theorem by solving \(\iota_{X_t}\omega_t=-\alpha_t\) so that the flow of
 
 ### Hamiltonian vector fields
 
-\begin{definition}
+\begin{definition}\label{definition-hamiltonian-vector-fields}
 For
 \(H\in C^\infty(M)\), nondegeneracy defines \(X_H\) by
 \[
@@ -62,7 +64,7 @@ In canonical coordinates,
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-hamiltonian-vector-fields}
 Hamiltonian flow preserves
 \(\omega\), the symplectic volume, and \(H\).
 \end{proposition}
@@ -82,7 +84,7 @@ X_HH=\mathrm{d}H(X_H)=-\omega(X_H,X_H)=0.
 
 ### Poisson brackets
 
-\begin{definition}
+\begin{definition}\label{definition-poisson-brackets}
 \[
 \{F,H\}=\omega(X_F,X_H)=X_HF.
 \]
@@ -100,13 +102,13 @@ Arnold-Liouville theory gives action-angle coordinates on invariant tori.
 
 ### Lagrangian submanifolds
 
-\begin{definition}
+\begin{definition}\label{definition-lagrangian-submanifolds}
 A submanifold
 \(L\subset M^{2n}\) is Lagrangian if \(\dim L=n\) and
 \(\omega|_L=0\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-lagrangian-submanifolds}
 In \(T^*Q\) with canonical
 one-form \(\theta=p_i\,\mathrm{d}q^i\) and
 \(\omega=-\mathrm{d}\theta\), the zero section is Lagrangian. The graph of a

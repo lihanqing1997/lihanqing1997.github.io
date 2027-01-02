@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "29. I.I.D. 实验与二次均值可微性"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/empirical-measures-and-vc-classes/"
 note_next_url: "/notes/statistical-decision-theory/consistent-and-root-n-estimation/"
+note_kind: chapter
+note_chapter: 29
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ For i.i.d. experiments, differentiability in quadratic mean is the intrinsic reg
 
 ### Square-root differentiability
 
-\begin{definition}
+\begin{definition}\label{definition-square-root-differentiability}
 A dominated model
 \(\{p_\theta:\theta\in\Theta\subset\mathbb R^p\}\) is differentiable in quadratic mean at \(\theta_0\) if there is
 \(\dot\ell_{\theta_0}\in L_2^p(P_{\theta_0})\) such that
@@ -29,7 +31,7 @@ A dominated model
 The derivative of the square-root density is one half the score times
 \(\sqrt p\). The factor one half makes the Fisher information four times the squared \(L_2\)-speed of the square-root path.
 
-\begin{proposition}[Proposition (local Hellinger metric).]
+\begin{proposition}[local Hellinger metric]\label{proposition-local-hellinger-metric}
 Under DQM,
 \[
 H^2(P_{\theta_0+h},P_{\theta_0})
@@ -60,7 +62,7 @@ The squared norm of the leading term is
 
 ### A practical sufficient condition
 
-\begin{theorem}
+\begin{theorem}\label{theorem-a-practical-sufficient-condition}
 Suppose \(p_\theta(x)\) is differentiable in \(\theta\) for \(\mu\)-almost every \(x\), and
 \[
 \partial_\theta\sqrt{p_\theta(x)}
@@ -79,7 +81,7 @@ This \(L_2\) continuity is stronger than necessary but often easy to verify by d
 
 ### Regular examples
 
-\begin{example}[Example (normal location).]
+\begin{example}[normal location]\label{example-normal-location}
 For
 \(N(\theta,\sigma^2)\),
 \[
@@ -90,7 +92,7 @@ I_\theta=\sigma^{-2}.
 DQM follows from smoothness of the normal square-root density in \(L_2\).
 \end{example}
 
-\begin{example}[Example (Bernoulli interior).]
+\begin{example}[Bernoulli interior]\label{example-bernoulli-interior}
 For
 \(X\sim\operatorname{Bernoulli}(\theta)\), \(0<\theta<1\),
 \[
@@ -105,7 +107,7 @@ At the boundary \(\theta=0\), the support changes and the root-\(n\) DQM geometr
 
 ### Location models with rough densities
 
-\begin{proposition}
+\begin{proposition}\label{proposition-location-models-with-rough-densities}
 For the location model
 \(p_\theta(x)=p(x-\theta)\), DQM holds if \(\sqrt p\) is weakly differentiable with derivative in \(L_2\). Then
 \[
@@ -121,7 +123,7 @@ Pointwise differentiability of \(p\) is not required. Conversely, support bounda
 
 ### One-dimensional paths and tangent scores
 
-\begin{definition}
+\begin{definition}\label{definition-one-dimensional-paths-and-tangent-scores}
 A differentiable path
 \(t\mapsto P_t\) through \(P=P_0\) has score \(g\in L_2^0(P)\) if
 \[
@@ -144,7 +146,7 @@ In semiparametric models, the tangent space may be infinite dimensional; efficie
 
 ### Stability under statistics
 
-\begin{proposition}
+\begin{proposition}\label{proposition-stability-under-statistics}
 If \(T(X)\) is observed instead of \(X\), the score in the reduced experiment is
 \[
 E_{\theta_0}(\dot\ell_{\theta_0}(X)\mid T).

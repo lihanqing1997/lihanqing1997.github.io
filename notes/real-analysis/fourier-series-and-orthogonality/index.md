@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "46. 傅里叶级数与正交性"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/convolution-and-mollifiers/"
 note_next_url: "/notes/real-analysis/fourier-transform-on-euclidean-space/"
+note_kind: chapter
+note_chapter: 46
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Fourier series expand periodic functions in an orthogonal trigonometric basis. T
 
 Complex exponentials form the natural orthonormal system on the circle.
 
-\begin{definition}
+\begin{definition}\label{definition-trigonometric-system}
 On \([-\pi,\pi]\), set \(e_n(x)=(2\pi)^{-1/2}e^{inx}\), \(n\in\mathbb Z\). The Fourier coefficient of \(f\in L^1\) is \(\widehat f(n)=(2\pi)^{-1/2}\int_{-\pi}^{\pi}f(x)e^{-inx}\,\mathrm{d}x\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-trigonometric-system}
 The functions \(e_n\) are orthonormal in \(L^2([-\pi,\pi])\).
 \end{proposition}
 
@@ -31,7 +33,7 @@ The functions \(e_n\) are orthonormal in \(L^2([-\pi,\pi])\).
 
 Orthogonal projection controls the size of coefficients.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-bessel-inequality}
 For \(f\in L^2([-\pi,\pi])\),
 \[
 \sum_{n\in\mathbb Z}|\widehat f(n)|^2\le\|f\|_2^2.
@@ -51,7 +53,7 @@ Take an increasing sequence of finite sets exhausting \(\mathbb Z\).
 
 Partial sums are convolutions with oscillatory kernels.
 
-\begin{definition}
+\begin{definition}\label{definition-dirichlet-kernels}
 The Dirichlet kernel and symmetric partial sum are
 \[
 D_N(x)=\sum_{n=-N}^Ne^{inx}
@@ -61,16 +63,16 @@ S_Nf(x)=\frac1{2\pi}\int_{-\pi}^{\pi}f(x-y)D_N(y)\,\mathrm{d}y.
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-dirichlet-kernels}
 The \(L^1\)-norm of \(D_N\) grows like \(\log N\), so pointwise convergence of Fourier partial sums is subtle and cannot be treated like a positive approximate identity.
 \end{remark}
 
-### Fej?r means
+### Fejér means {#fejr-means}
 
 Averaged partial sums have a positive kernel and converge better.
 
-\begin{theorem}
-If \(f\in C(\mathbb T)\), the Fej?r means \(\sigma_N f\) converge uniformly to \(f\). If \(f\in L^p\), \(1\le p\lt \infty\), then \(\sigma_Nf\to f\) in \(L^p\).
+\begin{theorem}\label{theorem-fejer-means-fejr-means}
+If \(f\in C(\mathbb T)\), the Fejér means \(\sigma_N f\) converge uniformly to \(f\). If \(f\in L^p\), \(1\le p\lt \infty\), then \(\sigma_Nf\to f\) in \(L^p\).
 \end{theorem}
 
 \begin{proof}
@@ -97,7 +99,7 @@ Uniform continuity controls \(|y|<\delta\), and concentration controls the compl
 
 ### Completeness and Parseval identity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-completeness-and-parseval-identity}
 The trigonometric system \(\{e_n:n\in\mathbb Z\}\) is a complete orthonormal basis of \(L^2([-\pi,\pi])\). Consequently,
 \[
 \|f\|_2^2=\sum_{n\in\mathbb Z}|\widehat f(n)|^2,
@@ -107,7 +109,7 @@ S_Nf\longrightarrow f\text{ in }L^2.
 \end{theorem}
 
 \begin{proof}
-If \(f\in L^2\) is orthogonal to every \(e_n\), then every Fourier coefficient vanishes. Since \(\mu(\mathbb T)<\infty\), \(f\in L^1\), and every Fej?r mean is identically zero. But Fej?r's theorem gives \(\sigma_Nf\to f\) in \(L^2\), so \(f=0\). Hence the orthogonal complement of the closed span of the trigonometric system is trivial, proving completeness.
+If \(f\in L^2\) is orthogonal to every \(e_n\), then every Fourier coefficient vanishes. Since \(\mu(\mathbb T)<\infty\), \(f\in L^1\), and every Fejér mean is identically zero. But Fejér's theorem gives \(\sigma_Nf\to f\) in \(L^2\), so \(f=0\). Hence the orthogonal complement of the closed span of the trigonometric system is trivial, proving completeness.
 
 The orthogonal projection \(S_Nf\) onto \(\operatorname{span}\{e_n:|n|\le N\}\) therefore converges in \(L^2\) to \(f\). Pythagoras gives
 \[
@@ -116,7 +118,7 @@ The orthogonal projection \(S_Nf\) onto \(\operatorname{span}\{e_n:|n|\le N\}\) 
 and passage to the limit yields Parseval.
 \end{proof}
 
-\begin{theorem}[Theorem (Dirichlet-Jordan pointwise criterion).]
+\begin{theorem}[Dirichlet-Jordan pointwise criterion]\label{theorem-dirichlet-jordan-pointwise-criterion}
 If a \(2\pi\)-periodic function has bounded variation near \(x\), then
 \[
 S_Nf(x)\longrightarrow\frac{f(x+)+f(x-)}2.
@@ -137,7 +139,7 @@ Bounded variation makes the amplitude integrable in the Riemann-Stieltjes sense 
 
 Fourier series are least-squares approximations in \(L^2\).
 
-\begin{remark}
+\begin{remark}\label{remark-least-squares-projection-onto-frequencies}
 The \(N\)-term Fourier partial sum is the orthogonal projection onto the span of frequencies \(|n|\le N\). This is the same Hilbert-space geometry behind regression projections and conditional expectation.
 \end{remark}
 

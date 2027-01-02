@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 度量空间中的弱收敛"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/outer-probability-and-measurability/"
 note_next_url: "/notes/empirical-processes/bounded-function-spaces/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Finite-dimensional distributions specify what a process does at finitely many in
 
 ### Weak convergence with outer expectations
 
-\begin{definition}
+\begin{definition}\label{definition-weak-convergence-with-outer-expectations}
 Let \(Z_n\) be arbitrary maps into a metric space \((S,d)\), and let \(Z\) be a Borel measurable, tight random element of \(S\). We write
 \[
 Z_n\rightsquigarrow Z
@@ -25,7 +27,7 @@ if
 for every bounded continuous \(h:S\to\mathbb R\). When every \(Z_n\) is Borel measurable, this is ordinary weak convergence of laws.
 \end{definition}
 
-\begin{theorem}[Portmanteau inequalities.]
+\begin{theorem}[Portmanteau inequalities]\label{theorem-portmanteau-inequalities}
 If \(Z_n\rightsquigarrow Z\), then for every closed \(F\subseteq S\) and open \(G\subseteq S\),
 \[
 \limsup_nP^\star(Z_n\in F)\le P(Z\in F),
@@ -56,7 +58,7 @@ Let \(\varepsilon\downarrow0\) and use dominated convergence. Apply the closed-s
 
 ### Tightness and asymptotic tightness
 
-\begin{definition}
+\begin{definition}\label{definition-tightness-and-asymptotic-tightness}
 A Borel random element \(Z\) is tight if, for every \(\varepsilon>0\), there is compact \(K\subseteq S\) with
 \[
 P(Z\in K)\ge1-\varepsilon.
@@ -70,7 +72,7 @@ where \(K^\delta=\{x:d(x,K)<\delta\}\).
 
 The enlargement \(K^\delta\) accommodates nonmeasurability and spaces in which exact compact containment is inconvenient. In separable metric spaces with measurable \(Z_n\), it reduces to the usual uniform-tightness criterion.
 
-\begin{theorem}[Prokhorov theorem.]
+\begin{theorem}[Prokhorov theorem]\label{theorem-prokhorov-theorem}
 On a complete separable metric space, a family of probability measures is relatively compact for weak convergence if and only if it is tight.
 \end{theorem}
 
@@ -78,7 +80,7 @@ This theorem supplies subsequential limits. Identifying all subsequential limits
 
 ### Finite-dimensional convergence
 
-\begin{definition}
+\begin{definition}\label{definition-finite-dimensional-convergence}
 Processes \(Z_n=\{Z_n(t):t\in T\}\) converge in finite-dimensional distributions to \(Z\) if, for every \(t_1,\ldots,t_k\in T\),
 \[
 (Z_n(t_1),\ldots,Z_n(t_k))
@@ -87,7 +89,7 @@ Processes \(Z_n=\{Z_n(t):t\in T\}\) converge in finite-dimensional distributions
 \]
 \end{definition}
 
-\begin{theorem}[Finite-dimensional convergence plus tightness.]
+\begin{theorem}[Finite-dimensional convergence plus tightness]\label{theorem-finite-dimensional-convergence-plus-tightness}
 Suppose \(Z_n\) are asymptotically tight in a function space \(S\), and every subsequential weak limit is determined uniquely by its finite-dimensional distributions. If the finite-dimensional distributions converge to those of a tight \(Z\in S\), then
 \[
 Z_n\rightsquigarrow Z.
@@ -98,7 +100,7 @@ Z_n\rightsquigarrow Z.
 Every subsequence has a further weakly convergent subsequence by asymptotic tightness and Prokhorov-type compactness. Coordinate evaluation is continuous at the relevant paths or can be handled by the finite-dimensional assumption, so the subsequential limit has the prescribed finite-dimensional distributions. Uniqueness makes its law equal to that of \(Z\). Since every subsequence has a further subsequence with the same limit, the original sequence converges.
 \end{proof}
 
-\begin{example}[Example (finite-dimensional convergence is insufficient).]
+\begin{example}[finite-dimensional convergence is insufficient]\label{example-finite-dimensional-convergence-is-insufficient}
 On \(C[0,1]\), let
 \[
 Z_n(t)=\max\{1-n|t-U_n|,0\},
@@ -112,7 +114,7 @@ always, so \(Z_n\) cannot converge to zero in \(C[0,1]\). The missing ingredient
 
 ### Continuous mapping
 
-\begin{theorem}[Extended continuous-mapping theorem.]
+\begin{theorem}[Extended continuous-mapping theorem]\label{theorem-extended-continuous-mapping-theorem}
 Suppose \(Z_n\rightsquigarrow Z\), maps \(g_n:S\to T\) and \(g:S\to T\) satisfy
 \[
 x_n\to x,\ x\in S_0
@@ -130,7 +132,7 @@ subject to asymptotic measurability.
 Tightness restricts \(Z_n\) to compact neighborhoods with arbitrarily high probability. On convergent sequences whose limits lie in \(S_0\), the assumed sequential continuity gives uniform approximation over these compact sets by contradiction. Composition with bounded continuous test functions and the weak convergence of \(Z_n\) then yields the result.
 \end{proof}
 
-\begin{corollary}[Supremum functional.]
+\begin{corollary}[Supremum functional]\label{corollary-supremum-functional}
 On \(\ell^\infty(T)\),
 \[
 \left|\sup_t|z(t)|-\sup_t|w(t)|\right|

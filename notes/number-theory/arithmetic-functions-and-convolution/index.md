@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 算术函数与卷积"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/quadratic-residues-and-reciprocity/"
 note_next_url: "/notes/number-theory/mobius-inversion/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ inversion, and Euler products become transparent.
 
 ### Multiplicative functions
 
-\begin{definition}
+\begin{definition}\label{definition-multiplicative-functions}
 An arithmetic function is
 \(f:\mathbb N\to\mathbb C\). It is multiplicative if
 \[
@@ -30,18 +32,18 @@ Examples include \(1(n)=1\), the identity
 \tau(n)=\sum_{d\mid n}1,\qquad
 \sigma_k(n)=\sum_{d\mid n}d^k,
 \]
-and the M?bius function \(\mu\).
+and the Möbius function \(\mu\).
 
 ### Dirichlet convolution
 
-\begin{definition}
+\begin{definition}\label{definition-dirichlet-convolution}
 \[
 (f*g)(n)=\sum_{d\mid n}f(d)g(n/d).
 \]
 The identity is \(\varepsilon(1)=1\), \(\varepsilon(n)=0\) for \(n>1\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-dirichlet-convolution}
 Dirichlet convolution is
 commutative and associative. If \(f(1)\ne0\), then \(f\) has a unique
 convolution inverse. The convolution of multiplicative functions is
@@ -75,7 +77,7 @@ Consequently,
 \frac{p^{k(\alpha+1)}-1}{p^k-1}.
 \]
 
-\begin{proposition}
+\begin{proposition}\label{proposition-prime-power-reduction}
 \[
 \varphi=\operatorname{id}*\mu,\qquad
 \operatorname{id}=\varphi*1.
@@ -96,7 +98,7 @@ first identity.
 
 ### Average order
 
-\begin{example}[Example (divisor summatory function).]
+\begin{example}[divisor summatory function]\label{example-divisor-summatory-function}
 Changing the order of summation gives
 \[
 \sum_{n\le x}\tau(n)

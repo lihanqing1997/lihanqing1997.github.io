@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "21. 似然的二次近似"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/global-asymptotic-normality/"
 note_next_url: "/notes/statistical-decision-theory/tests-and-confidence-sets-gaussian/"
+note_kind: chapter
+note_chapter: 21
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Quadratic likelihood approximation is the operational form of LAN. Completing th
 
 ### Local asymptotic quadraticity
 
-\begin{definition}
+\begin{definition}\label{definition-local-asymptotic-quadraticity}
 Around a center
 \(\tilde\theta_n\), with local coordinate
 \(u=r_n(\theta-\tilde\theta_n)\), a local asymptotic quadratic expansion is
@@ -29,7 +31,7 @@ where \(J_n\) is positive definite and
 for every fixed \(C\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-local-asymptotic-quadraticity}
 The quadratic part satisfies
 \[
 u^\top S_n-\frac12u^\top J_nu
@@ -60,7 +62,7 @@ Since \(J_n\hat u_n=S_n\), the final two terms cancel and the expression reduces
 
 ### One-step estimation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-one-step-estimation}
 Suppose the LAQ remainder is uniform on bounded sets, \(J_n\to_pJ\succ0\), and the exact local maximizer is tight. Then
 \[
 r_n(\hat\theta_n-\tilde\theta_n)
@@ -105,7 +107,7 @@ the Newton step. Replacing observed information by expected Fisher information g
 
 ### Likelihood-ratio gain
 
-\begin{corollary}
+\begin{corollary}\label{corollary-likelihood-ratio-gain}
 The increase from the local center to the unconstrained quadratic maximum is
 \[
 2\{\ell_n(\hat\theta_n)-\ell_n(\tilde\theta_n)\}
@@ -119,7 +121,7 @@ If \(S_n\rightsquigarrow N(0,J)\), this quadratic form converges to
 
 ### Constrained quadratic maximization
 
-\begin{proposition}
+\begin{proposition}\label{proposition-constrained-quadratic-maximization}
 Let the local null tangent space be a linear subspace \(T\subset\mathbb R^p\). The constrained maximizer is the \(J_n\)-orthogonal projection of
 \(\hat u_n=J_n^{-1}S_n\) onto \(T\):
 \[

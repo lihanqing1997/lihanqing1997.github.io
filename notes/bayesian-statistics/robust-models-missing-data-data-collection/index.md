@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 稳健模型、缺失数据与数据收集"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/bayesian-regression-and-glms/"
 note_next_url: "/notes/bayesian-statistics/posterior-predictive-checks-model-criticism/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Robust Bayesian modeling changes the likelihood or prior so that inference is le
 
 A common robust move is to replace Gaussian errors with heavier-tailed errors.
 
-\begin{definition}
+\begin{definition}\label{definition-heavy-tailed-observation-models}
 The Student \(t_\nu\) error model can be represented as
 \[
 Y_i\mid\theta,\lambda_i\sim N(\theta,\sigma^2/\lambda_i),\qquad
@@ -23,7 +25,7 @@ Y_i\mid\theta,\lambda_i\sim N(\theta,\sigma^2/\lambda_i),\qquad
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-heavy-tailed-observation-models}
 Integrating out \(\lambda_i\) gives the Student \(t_\nu\) density for \(Y_i-\theta\).
 \end{proposition}
 
@@ -35,14 +37,14 @@ The normal density contributes \(\lambda_i^{1/2}\exp\{-\lambda_i(y_i-\theta)^2/(
 
 Bayesian missing-data analysis models the unobserved data jointly with the observed data.
 
-\begin{definition}
+\begin{definition}\label{definition-missing-data-mechanisms}
 Let \(Y=(Y_{\mathrm{obs}},Y_{\mathrm{mis}})\) and let \(R\) be the missingness pattern. The mechanism is missing at random if
 \[
 P(R\mid Y_{\mathrm{obs}},Y_{\mathrm{mis}},\psi)=P(R\mid Y_{\mathrm{obs}},\psi).
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-missing-data-mechanisms}
 Under missing at random and parameter distinctness between \(\theta\) and \(\psi\), likelihood-based inference for \(\theta\) may ignore the missingness mechanism.
 \end{proposition}
 
@@ -54,7 +56,7 @@ The observed likelihood factors into a term involving \(\theta\) through \(\int 
 
 Robustness can be formalized by asking how posterior summaries change under local perturbations of the model.
 
-\begin{remark}
+\begin{remark}\label{remark-contamination-neighborhoods}
 Mixture contamination, scale mixtures, and bounded-influence likelihoods all reduce sensitivity to observations that would dominate a thin-tailed Gaussian likelihood.
 \end{remark}
 
@@ -62,7 +64,7 @@ Mixture contamination, scale mixtures, and bounded-influence likelihoods all red
 
 The sampling design can be included in the joint law rather than treated as an afterthought.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-data-collection-design}
 If the design is ignorable given observed covariates, then conditioning on the design variables can be sufficient for posterior inference about the response model.
 \end{proposition}
 
@@ -72,7 +74,7 @@ This is the same factorization logic as missing-data ignorability: once the desi
 
 ### Student models as scale mixtures
 
-\begin{theorem}
+\begin{theorem}\label{theorem-student-models-as-scale-mixtures}
 If
 \[
 Y\mid\mu,\sigma^2,\lambda
@@ -106,7 +108,7 @@ The latent precision \(\lambda_i\) becomes small for an outlying residual, reduc
 
 ### Contamination mixtures
 
-\begin{definition}
+\begin{definition}\label{definition-contamination-mixtures}
 A two-component contamination model is
 \[
 Y_i\mid z_i,\theta
@@ -118,7 +120,7 @@ z_i\sim\operatorname{Bernoulli}(\epsilon),
 where \(z_i=1\) marks the broad contamination component.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-contamination-mixtures}
 Conditional on parameters,
 \[
 P(z_i=1\mid y_i)
@@ -135,7 +137,7 @@ Posterior outlier probabilities depend on the specified alternative \(q_\psi\), 
 
 ### Observed-data factorization
 
-\begin{definition}
+\begin{definition}\label{definition-observed-data-factorization}
 Write complete data as
 \(Y=(Y_{\mathrm{obs}},Y_{\mathrm{mis}})\) and missingness pattern \(R\). A selection model factors
 \[
@@ -149,7 +151,7 @@ Missingness is:
 - MNAR when dependence on \(Y_{\mathrm{mis}}\) remains.
 \end{definition}
 
-\begin{theorem}[Theorem (Bayesian ignorability).]
+\begin{theorem}[Bayesian ignorability]\label{theorem-bayesian-ignorability}
 Suppose missingness is MAR, the parameters \(\theta\) and \(\psi\) are distinct, and the prior factors as
 \(\pi(\theta,\psi)=\pi(\theta)\pi(\psi)\). Then
 \[
@@ -176,7 +178,7 @@ The missingness factor does not depend on \(Y_{\mathrm{mis}}\) or \(\theta\), so
 
 ### Data augmentation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-data-augmentation}
 Alternating draws
 \[
 Y_{\mathrm{mis}}^{(s+1)}
@@ -201,7 +203,7 @@ The two updates are the full conditionals of the augmented posterior. Invariance
 
 ### Nonidentifiability under MNAR
 
-\begin{proposition}
+\begin{proposition}\label{proposition-nonidentifiability-under-mnar}
 Without restrictions, the observed law of \((Y_{\mathrm{obs}},R)\) does not identify both the full-data distribution and an MNAR selection mechanism.
 \end{proposition}
 

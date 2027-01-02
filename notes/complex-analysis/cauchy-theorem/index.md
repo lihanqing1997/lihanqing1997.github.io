@@ -6,24 +6,26 @@ breadcrumb_child_label_zh: "4. 柯西定理"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/contour-integrals/"
 note_next_url: "/notes/complex-analysis/cauchy-integral-formula/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
 ### Statement on simply connected domains
 
-\begin{theorem}
+\begin{theorem}\label{theorem-statement-on-simply-connected-domains}
 If \(U\) is simply connected and \(f\) is holomorphic on \(U\), then \(\int_\gamma f(z)\,\mathrm{d}z=0\) for every closed piecewise \(C^1\) contour \(\gamma\) in \(U\). Equivalently, holomorphic functions on simply connected domains have primitives.
 \end{theorem}
 
 ### Triangle version
 
-\begin{theorem}
+\begin{theorem}\label{theorem-triangle-version}
 If \(f\) is holomorphic on a domain containing a triangle and its interior, then the integral of \(f\) around the triangle is zero. The proof subdivides the triangle repeatedly and uses differentiability at the limiting point.
 \end{theorem}
 
 ### Homotopy form
 
-\begin{proposition}
+\begin{proposition}\label{proposition-homotopy-form}
 If two closed contours are homotopic in \(U\) and \(f\) is holomorphic on \(U\), then their integrals are equal. Cauchy's theorem is therefore a statement about topology as well as analysis.
 \end{proposition}
 
@@ -35,13 +37,13 @@ Goursat's proof avoids assuming continuity of \(f'\). Repeatedly divide a triang
 
 ### Holes and obstructions
 
-\begin{example}
+\begin{example}\label{example-holes-and-obstructions}
 The function \(1/z\) is holomorphic on \(\mathbb C\setminus\{0\}\), but \(\int_{|z|=1}z^{-1}\,\mathrm{d}z=2\pi i\). The puncture is a topological obstruction to a global primitive.
 \end{example}
 
 ### Why it matters
 
-\begin{remark}
+\begin{remark}\label{remark-why-it-matters}
 Cauchy's theorem is the engine behind Cauchy's integral formula, analyticity of holomorphic functions, residue calculus, and the deformation of contours.
 \end{remark}
 
@@ -49,7 +51,7 @@ Cauchy's theorem is the engine behind Cauchy's integral formula, analyticity of 
 
 ### Goursat's triangle theorem
 
-\begin{theorem}[Theorem (Goursat).]
+\begin{theorem}[Goursat]\label{theorem-goursat}
 If \(f\) is
 holomorphic on an open set containing a closed triangle \(\Delta\), then
 \[
@@ -85,7 +87,7 @@ Comparison with the lower bound forces the original integral to vanish.
 
 ### Simply connected domains
 
-\begin{theorem}[Theorem (Cauchy).]
+\begin{theorem}[Cauchy]\label{theorem-cauchy}
 If \(\Omega\) is
 simply connected and \(f\) is holomorphic on \(\Omega\), then every closed
 piecewise \(C^1\) contour \(\gamma\subset\Omega\) satisfies
@@ -112,7 +114,7 @@ then \(\int_\Gamma f\,\mathrm{d}z=0\) for every holomorphic \(f\) on \(\Omega\).
 This allows multiply connected domains as long as the cycle winds zero times
 around every hole.
 
-\begin{example}[Example (the puncture obstruction).]
+\begin{example}[the puncture obstruction]\label{example-the-puncture-obstruction}
 On
 \(\mathbb C\setminus\{0\}\), \(f(z)=1/z\) is holomorphic, but
 \[

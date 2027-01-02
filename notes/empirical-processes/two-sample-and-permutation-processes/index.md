@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "21. 两样本与置换过程"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/sequential-empirical-processes/"
 note_next_url: "/notes/empirical-processes/goodness-of-fit-statistics/"
+note_kind: chapter
+note_chapter: 21
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Two-sample problems compare independent empirical measures rather than centering
 
 ### The two-sample empirical process
 
-\begin{definition}
+\begin{definition}\label{definition-the-two-sample-empirical-process}
 Let
 \(X_1,\ldots,X_m\overset{\mathrm{iid}}{\sim}P\) and
 \(Y_1,\ldots,Y_n\overset{\mathrm{iid}}{\sim}Q\), independently. Write
@@ -30,7 +32,7 @@ and define
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-two-sample-empirical-process}
 Suppose
 \(m/(m+n)\to\lambda\in(0,1)\), and \(\mathcal F\) is both \(P\)- and \(Q\)-Donsker. Then
 \[
@@ -61,7 +63,7 @@ Algebra gives
 Joint convergence follows from independence and the product-space Donsker theorem. The displayed covariance follows by independence of the two limits. \(\square\)
 \end{proof}
 
-\begin{corollary}[Corollary (equality null).]
+\begin{corollary}[equality null]\label{corollary-equality-null}
 Under \(H_0:P=Q=R\),
 \[
 \mathbb T_{m,n}\rightsquigarrow\mathbb G_R,
@@ -74,7 +76,7 @@ because \((1-\lambda)+\lambda=1\). The balanced scaling therefore removes the li
 Pool the observations as \(Z_1,\ldots,Z_N\), \(N=m+n\). Let
 \((I_1^\pi,\ldots,I_N^\pi)\) be uniformly distributed over all binary vectors with exactly \(m\) ones, independently of the data. The permuted empirical measures assign observations with \(I_i^\pi=1\) to the first group and the rest to the second.
 
-\begin{definition}
+\begin{definition}\label{definition-permutation-labels}
 The permutation process is
 \[
 \mathbb T_{m,n}^{\pi}f
@@ -88,7 +90,7 @@ The permutation process is
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-permutation-labels}
 Conditional on the pooled data,
 \[
 E_\pi\mathbb T_{m,n}^{\pi}f=0
@@ -125,7 +127,7 @@ Substitute and collect the diagonal and off-diagonal sums. \(\square\)
 
 ### Conditional permutation convergence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conditional-permutation-convergence}
 Under \(H_0:P=Q=R\), if \(\mathcal F\) is \(R\)-Donsker and measurability is controlled, then conditionally on the pooled sample,
 \[
 \mathbb T_{m,n}^{\pi}\rightsquigarrow\mathbb G_R
@@ -138,7 +140,7 @@ Under the sharp equality null, the pooled observations are exchangeable, so the 
 
 ### Weak nulls and studentization
 
-\begin{example}[Example (equal means, unequal variances).]
+\begin{example}[equal means, unequal variances]\label{example-equal-means-unequal-variances}
 Suppose the null is only \(P X=QY\), while
 \(\sigma_P^2\ne\sigma_Q^2\). The sampling variance of
 \(\sqrt{mn/N}(\bar X-\bar Y)\) tends to
@@ -152,7 +154,7 @@ This distinction is fundamental: exchangeability justifies exact permutation inf
 
 ### Two-sample distributional statistics
 
-\begin{example}[Example (two-sample Kolmogorov–Smirnov).]
+\begin{example}[two-sample Kolmogorov–Smirnov]\label{example-two-sample-kolmogorovsmirnov}
 Under a continuous equality null,
 \[
 \sqrt{\frac{mn}{m+n}}\sup_x|F_m(x)-G_n(x)|

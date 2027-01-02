@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "34. 稀疏先验与收缩"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/sparse-structured-variational-bayesian-procedures/"
 note_next_url: "/notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior-normality/"
+note_kind: chapter
+note_chapter: 34
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ note_next_url: "/notes/bayesian-statistics/sparse-bvm-high-dimensional-posterior
 
 Sparse Bayesian inference encodes the belief that the signal has many exactly or effectively zero coordinates. The prior must both search over supports and estimate coefficients on a selected support.
 
-\begin{definition}
+\begin{definition}\label{definition-coordinate-sparsity}
 A spike-and-slab prior has indicators \(\gamma_j\in\{0,1\}\) and coefficients
 \[
 \beta_j\mid\gamma_j\sim (1-\gamma_j)\delta_0+\gamma_jG_j,\qquad \gamma_j\sim\operatorname{Bernoulli}(q).
@@ -21,7 +23,7 @@ A spike-and-slab prior has indicators \(\gamma_j\in\{0,1\}\) and coefficients
 The induced support is \(S_\gamma=\{j:\gamma_j=1\}\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-coordinate-sparsity}
 If the indicators are independent, the prior mass of a support \(S\) is \(q^{|S|}(1-q)^{p-|S|}\). Choosing \(q\asymp p^{-a}\) penalizes large models by approximately \(a|S|\log p\).
 \end{proposition}
 
@@ -31,21 +33,21 @@ The first identity is the Bernoulli product probability. Taking negative logarit
 
 ### Continuous shrinkage
 
-\begin{definition}
+\begin{definition}\label{definition-continuous-shrinkage}
 A global-local shrinkage prior has \(\beta_j\mid\lambda_j,\tau\sim N(0,\tau^2\lambda_j^2)\), where \(\tau\) is global shrinkage and \(\lambda_j\) is local shrinkage. The horseshoe prior takes \(\lambda_j\sim C^+(0,1)\) and often \(\tau\sim C^+(0,\tau_0)\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-continuous-shrinkage}
 Spike-and-slab priors are natural for support recovery. Horseshoe-type priors are natural for adaptive shrinkage and uncertainty quantification when exact zeros are less central.
 \end{remark}
 
 ### Model-size priors and beta-min separation
 
-\begin{definition}
+\begin{definition}\label{definition-model-size-priors-and-beta-min-separation}
 A complexity prior assigns \(\Pi(|S|=s)\propto e^{-a s\log(ep/s)}\). It matches the combinatorial size \({p\choose s}\) of the sparse model class.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-model-size-priors-and-beta-min-separation}
 Exact support recovery generally requires posterior concentration near the truth and a beta-min condition \(\min_{j\in S_0}|\beta_{0j}|\) larger than the estimation noise and shrinkage bias.
 \end{theorem}
 
@@ -55,7 +57,7 @@ If an active coefficient is below the local uncertainty scale, the likelihood ca
 
 ### Spike-and-slab prior
 
-\begin{definition}
+\begin{definition}\label{definition-spike-and-slab-prior}
 A model-selection prior is
 \[
 s\sim\pi_p,\qquad
@@ -72,7 +74,7 @@ A complexity prior often satisfies
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-spike-and-slab-prior}
 For a fixed support \(S\) of size \(s\),
 \[
 -\log\Pi(S)
@@ -93,7 +95,7 @@ s\log(p/s)\le\log\binom ps
 
 ### Normal means posterior odds
 
-\begin{example}
+\begin{example}\label{example-normal-means-posterior-odds}
 Observe
 \[
 Y_j\mid\beta_j\sim N(\beta_j,\sigma^2),
@@ -131,7 +133,7 @@ Under the spike,
 
 ### Global-local shrinkage
 
-\begin{definition}
+\begin{definition}\label{definition-global-local-shrinkage}
 A global-local prior has
 \[
 \beta_j\mid\lambda_j,\tau
@@ -147,7 +149,7 @@ For the horseshoe,
 \]
 \end{definition}
 
-\begin{proposition}[Proposition (shrinkage coefficient).]
+\begin{proposition}[shrinkage coefficient]\label{proposition-shrinkage-coefficient}
 In unit-variance normal means, conditional on \((\lambda_j,\tau)\),
 \[
 E(\beta_j\mid Y_j,\lambda_j,\tau)
@@ -173,7 +175,7 @@ The global scale \(\tau\) pushes most \(\kappa_j\) toward one, while heavy-taile
 
 ### Horseshoe singularity and tails
 
-\begin{proposition}
+\begin{proposition}\label{proposition-horseshoe-singularity-and-tails}
 After integrating a half-Cauchy local scale, the horseshoe marginal density has an infinite spike at zero and Cauchy-like polynomial tails. Consequently it strongly shrinks noise while exerting bounded relative shrinkage on very large signals.
 \end{proposition}
 
@@ -191,7 +193,7 @@ Near \(\beta=0\), contributions from small scales produce logarithmic divergence
 
 ### Posterior contraction in sparse normal means
 
-\begin{theorem}[Theorem (rate template).]
+\begin{theorem}[rate template]\label{theorem-rate-template}
 If
 \(\beta_0\) has at most \(s_0\) nonzero coordinates and a spike-and-slab or suitably scaled global-local prior assigns enough mass near sparse vectors while controlling effective model size, then
 \[
@@ -211,7 +213,7 @@ Sparse testing separates Euclidean shells at exponential rate in squared distanc
 
 ### Beta-min and uncertainty near zero
 
-\begin{proposition}
+\begin{proposition}\label{proposition-beta-min-and-uncertainty-near-zero}
 Uniform exact support recovery is impossible if nonzero signals may satisfy
 \[
 |\beta_{0j}|=o\left(

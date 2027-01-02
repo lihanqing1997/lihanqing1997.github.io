@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "27. 混合先验与密度估计"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/gaussian-process-priors-rkhs-geometry/"
 note_next_url: "/notes/bayesian-statistics/consistency-and-contraction/"
+note_kind: chapter
+note_chapter: 27
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ Mixture priors model densities by averaging kernels against an unknown mixing di
 
 A mixture density is a linear smoothing of a mixing distribution.
 
-\begin{definition}
+\begin{definition}\label{definition-kernel-mixtures}
 Given kernel \(k(x\mid z)\) and mixing distribution \(G\), the mixture density is
 \[
 p_G(x)=\int k(x\mid z)\,G(\mathrm{d}z).
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-kernel-mixtures}
 If \(G_n\Rightarrow G\) weakly and \(z\mapsto k(x\mid z)\) is bounded continuous for each \(x\), then \(p_{G_n}(x)\to p_G(x)\) pointwise.
 \end{proposition}
 
@@ -34,11 +36,11 @@ This is the definition of weak convergence applied to the bounded continuous tes
 
 A discrete random mixing measure can still induce a continuous random density.
 
-\begin{definition}
+\begin{definition}\label{definition-dirichlet-process-mixtures}
 A Dirichlet process mixture uses \(G\sim\operatorname{DP}(\alpha G_0)\) and density \(p_G\). Even though \(G\) is discrete almost surely, \(p_G\) is smooth when \(k\) is smooth.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-dirichlet-process-mixtures}
 The mixture map \(G\mapsto p_G\) regularizes the random measure. This is why Dirichlet process mixtures are useful for density estimation.
 \end{remark}
 
@@ -46,7 +48,7 @@ The mixture map \(G\mapsto p_G\) regularizes the random measure. This is why Dir
 
 Consistency requires prior mass near the true density in KL neighborhoods.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-kl-support-for-mixtures}
 If the kernel family can approximate \(p_0\) in KL divergence and the prior on \(G\) assigns positive mass to weak neighborhoods of approximating mixing laws, then the induced density prior has KL support at \(p_0\).
 \end{proposition}
 
@@ -58,13 +60,13 @@ Choose a mixing law \(G^*\) with \(K(p_0,p_{G^*})<\varepsilon\). Continuity of t
 
 Contraction rates depend on approximation by mixtures and on the complexity of the mixing distribution.
 
-\begin{remark}
+\begin{remark}\label{remark-rates-and-kernel-bandwidth}
 Location-scale normal mixtures can adapt to smooth densities, but the rate calculation must control tails, bandwidth, entropy of mixture classes, and prior mass near approximating mixtures.
 \end{remark}
 
 ### Kernel-mixture map
 
-\begin{definition}
+\begin{definition}\label{definition-kernel-mixture-map}
 For a kernel density
 \(K_\sigma(x-\mu)\) and mixing measure \(G\),
 \[
@@ -79,7 +81,7 @@ G(\mathrm{d}\mu,\mathrm{d}\sigma).
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-kernel-mixture-map}
 If \(K_\sigma\) is bounded and continuous, then weak convergence \(G_n\Rightarrow G\) implies pointwise convergence
 \[
 f_{G_n,\sigma}(x)\to f_{G,\sigma}(x)
@@ -94,7 +96,7 @@ For fixed \(x\), the map
 
 ### Approximation by Gaussian convolutions
 
-\begin{theorem}
+\begin{theorem}\label{theorem-approximation-by-gaussian-convolutions}
 If \(f_0\in L^1(\mathbb R)\) is a density and
 \(\varphi_\sigma\) is a centered Gaussian density of variance \(\sigma^2\), then
 \[
@@ -121,7 +123,7 @@ Translation continuity in \(L^1\), concentration of
 
 ### Finite mixture approximation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-finite-mixture-approximation}
 On a compact mixing region, a continuous Gaussian convolution can be approximated uniformly by a finite mixture with
 \[
 N\asymp\sigma^{-1}
@@ -135,7 +137,7 @@ Partition the mixing region into cells of diameter \(O(\sigma)\) and replace mix
 
 ### Kullback-Leibler support of mixture priors
 
-\begin{theorem}[Theorem (support template).]
+\begin{theorem}[support template]\label{theorem-support-template}
 Suppose:
 
 1. \(f_0\) can be approximated in KL divergence by some finite kernel mixture \(f_{G^\star,\sigma^\star}\);
@@ -176,14 +178,14 @@ up to model-specific logarithms. Adaptive scale priors must put enough mass near
 
 ### Density and mixing-distribution metrics
 
-\begin{remark}
+\begin{remark}\label{remark-density-and-mixing-distribution-metrics}
 Small Hellinger distance between
 \(f_G\) and \(f_{G_0}\) need not imply fast Wasserstein recovery of \(G\). Deconvolution through a smooth kernel is ill-posed, and finite-mixture singularities make component parameters converge at nonstandard rates when components merge. Every contraction theorem must name whether it concerns the density, mixing measure, number of components, or predictive distribution.
 \end{remark}
 
 ### Label symmetry
 
-\begin{proposition}
+\begin{proposition}\label{proposition-label-symmetry}
 In a finite \(K\)-component mixture with exchangeable component priors, the posterior is invariant under all \(K!\) label permutations.
 \end{proposition}
 

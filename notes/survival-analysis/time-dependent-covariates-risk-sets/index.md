@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 时变协变量与风险集依赖"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/baseline-hazard-survival-prediction/"
 note_next_url: "/notes/survival-analysis/model-diagnostics-and-alternatives/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A time-dependent Cox model compares covariate values just before each event amon
 
 ### Predictable covariate histories
 
-\begin{definition}
+\begin{definition}\label{definition-predictable-covariate-histories}
 A predictable-covariate Cox intensity is
 \[
 \lambda_i(t\mid\mathcal F_{t-})
@@ -28,7 +30,7 @@ U_n(\beta)
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-predictable-covariate-histories}
 At the true parameter,
 \[
 U_n(\beta_0)
@@ -52,7 +54,7 @@ If a value recorded after an event is carried backward to time \(t\), the integr
 
 ### Start-stop representation
 
-\begin{definition}
+\begin{definition}\label{definition-start-stop-representation}
 Divide subject \(i\)'s observed history into intervals
 \[
 (L_{ik},R_{ik}],\qquad k=1,\ldots,K_i,
@@ -66,7 +68,7 @@ Y_{ik}(t)=1\{L_{ik}<t\le R_{ik}\},
 The interval rows are pieces of one subject trajectory, not independent observations.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-start-stop-representation}
 The partial log-likelihood computed from start-stop rows equals the counting-process partial likelihood for the original piecewise-constant path, provided each subject contributes at most one active row at a time and risk sets use the open-left, closed-right convention.
 \end{proposition}
 
@@ -74,7 +76,7 @@ The partial log-likelihood computed from start-stop rows equals the counting-pro
 At any event time \(t\), exactly one row for each at-risk subject satisfies \(L_{ik}<t\le R_{ik}\), and its stored value equals \(Z_i(t-)\). Therefore the numerator and every term in the risk-set denominator coincide with those of the pathwise partial likelihood. Multiplication over event times gives equality.
 \end{proof}
 
-\begin{example}[Example (treatment initiation).]
+\begin{example}[treatment initiation]\label{example-treatment-initiation}
 A subject enters at time \(0\), starts treatment at time \(4\), and fails at time \(9\). The correct rows are
 \[
 (0,4],\ Z=0,\ \Delta=0;
@@ -86,7 +88,7 @@ Coding \(Z=1\) from baseline incorrectly assigns the guaranteed event-free perio
 
 ### External and internal covariates
 
-\begin{definition}
+\begin{definition}\label{definition-external-and-internal-covariates}
 An *external* covariate path is generated independently of the subject's event mechanism beyond modeled history, as with ambient temperature or a prescheduled intervention. An *internal* covariate is affected by the subject's evolving health or event history, as with current biomarker level or number of previous episodes.
 \end{definition}
 
@@ -100,7 +102,7 @@ need not be a marginal survival probability because the path itself is random an
 
 ### Risk-set sampling and nested case-control designs
 
-\begin{definition}
+\begin{definition}\label{definition-risk-set-sampling-and-nested-case-control-designs}
 In nested case-control sampling, when a case occurs at \(t\), a subset \(\widetilde{\mathcal R}(t)\) of controls is sampled from the full risk set. Let
 \(\pi_j(t)\) be subject \(j\)'s conditional inclusion probability. A weighted risk-set sum is
 \[
@@ -111,7 +113,7 @@ In nested case-control sampling, when a case occurs at \(t\), a subset \(\wideti
 \]
 \end{definition}
 
-\begin{proposition}[Proposition (Horvitz-Thompson identity).]
+\begin{proposition}[Horvitz-Thompson identity]\label{proposition-horvitz-thompson-identity}
 Conditional on the full risk set and its covariates,
 \[
 E\{\widetilde S^{(k)}(\beta,t)\mid\mathcal R(t)\}
@@ -137,7 +139,7 @@ Unweighted analysis of a sampled risk set generally changes the target. Variance
 
 ### Recurrent-event risk sets
 
-\begin{definition}[Definition (Andersen-Gill model).]
+\begin{definition}[Andersen-Gill model]\label{definition-andersen-gill-model}
 Let \(N_i(t)\) count all recurrent events for subject \(i\). The model
 \[
 \lambda_i(t\mid\mathcal F_{t-})
@@ -146,13 +148,13 @@ Let \(N_i(t)\) count all recurrent events for subject \(i\). The model
 uses a common baseline intensity and leaves a subject at risk after an event. Its partial likelihood has the ordinary Cox form with every jump of \(N_i\) included.
 \end{definition}
 
-\begin{remark}[Dependence.]
+\begin{remark}[Dependence]\label{remark-dependence}
 Repeated events within a subject are not independent. If the conditional intensity is correctly specified, martingale theory remains valid; a subject-cluster sandwich covariance is commonly used to protect against misspecified within-subject dependence. Event-number-stratified Prentice-Williams-Peterson models instead condition risk on having experienced the preceding event. These specifications answer different scientific questions.
 \end{remark}
 
 ### Time-dependent coefficients
 
-\begin{definition}
+\begin{definition}\label{definition-time-dependent-coefficients}
 Let
 \[
 \beta(t)=\sum_{k=1}^K\theta_kb_k(t).
@@ -167,7 +169,7 @@ is an ordinary Cox model in expanded predictable covariates
 \(Z_i(t)b_k(t)\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-time-dependent-coefficients}
 For a binary treatment \(A\), use
 \(\beta(t)=\theta_0+\theta_1\log(1+t)\). The hazard ratio is
 \[

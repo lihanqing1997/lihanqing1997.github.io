@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 陪集与商群"
 note_back_url: "/notes/abstract-algebra/"
 note_prev_url: "/notes/abstract-algebra/groups-subgroups-and-homomorphisms/"
 note_next_url: "/notes/abstract-algebra/isomorphism-theorems/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Cosets measure how a subgroup sits inside a group. Quotient groups exist only wh
 
 ### Left and right cosets
 
-\begin{definition}
+\begin{definition}\label{definition-left-and-right-cosets}
 For \(H\le G\) and \(g\in G\), the left and right cosets are
 \[
 gH=\{gh:h\in H\},\qquad Hg=\{hg:h\in H\}.
@@ -21,7 +23,7 @@ gH=\{gh:h\in H\},\qquad Hg=\{hg:h\in H\}.
 Cosets are subsets of \(G\), not usually subgroups.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-left-and-right-cosets}
 The left cosets of \(H\) partition \(G\). Moreover \(gH=kH\) iff \(k^{-1}g\in H\).
 \end{proposition}
 
@@ -31,7 +33,7 @@ Every element lies in its own coset. If \(gH\cap kH\ne\varnothing\), write \(gh_
 
 ### Lagrange theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lagrange-theorem}
 If \(G\) is finite and \(H\le G\), then \(|H|\) divides \(|G|\). The number of left cosets is the index \([G:H]=|G|/|H|\).
 \end{theorem}
 
@@ -39,27 +41,27 @@ If \(G\) is finite and \(H\le G\), then \(|H|\) divides \(|G|\). The number of l
 Each left coset has exactly \(|H|\) elements, since \(h\mapsto gh\) is a bijection \(H\to gH\). The cosets partition \(G\), so \(|G|=[G:H]|H|\).
 \end{proof}
 
-\begin{counterexample}
+\begin{counterexample}\label{counterexample-lagrange-theorem}
 The converse of Lagrange theorem is false. The alternating group \(A_4\) has order \(12\), but it has no subgroup of order \(6\). Such a subgroup would have index \(2\), hence be normal, forcing a quotient of order \(2\), which is incompatible with the normal subgroup structure of \(A_4\).
 \end{counterexample}
 
 ### Normal subgroups
 
-\begin{definition}
+\begin{definition}\label{definition-normal-subgroups}
 A subgroup \(N\le G\) is normal, written \(N\trianglelefteq G\), if \(gNg^{-1}=N\) for all \(g\in G\). Equivalently, left and right cosets agree: \(gN=Ng\) for all \(g\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-normal-subgroups}
 Every subgroup of an abelian group is normal. The subgroup \(A_n\trianglelefteq S_n\) is normal because it is the kernel of the sign homomorphism \(\operatorname{sgn}:S_n\to\{\pm1\}\).
 \end{example}
 
-\begin{counterexample}
+\begin{counterexample}\label{counterexample-normal-subgroups}
 In \(S_3\), the subgroup \(H=\{e,(12)\}\) is not normal. For instance \((123)(12)(123)^{-1}=(23)\notin H\).
 \end{counterexample}
 
 ### Constructing quotient groups
 
-\begin{theorem}
+\begin{theorem}\label{theorem-constructing-quotient-groups}
 If \(N\trianglelefteq G\), the set \(G/N\) of cosets becomes a group under
 \[
 (gN)(hN)=(gh)N.
@@ -73,7 +75,7 @@ The only delicate point is well-definedness. If \(g'=gn_1\) and \(h'=hn_2\), the
 
 ### A quotient calculation
 
-\begin{calculation}
+\begin{calculation}\label{calculation-a-quotient-calculation}
 In \(\mathbb Z\), the subgroup \(n\mathbb Z\) is normal and
 \[
 \mathbb Z/n\mathbb Z=\{0+n\mathbb Z,1+n\mathbb Z,\ldots,(n-1)+n\mathbb Z\}.

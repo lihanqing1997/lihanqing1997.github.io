@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 弱大数定律"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/characteristic-functions/"
 note_next_url: "/notes/probability-theory/borel-cantelli-lemma/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The weak law of large numbers identifies the deterministic first-order scale of 
 
 ### Sample averages and empirical frequencies
 
-\begin{definition}
+\begin{definition}\label{definition-sample-averages-and-empirical-frequencies}
 For random variables \(X_1,\ldots,X_n\), put
 \[
 S_n=\sum_{i=1}^nX_i,\qquad \overline X_n=\frac{S_n}{n}.
@@ -26,7 +28,7 @@ P(|S_n-na|>\varepsilon n)\longrightarrow0.
 
 Taking \(X_i=1_{\{Z_i\in A\}}\) turns an average into the empirical frequency \(P_n(A)=n^{-1}\sum_i1_{\{Z_i\in A\}}\). Thus even the scalar weak law already says that repeated relative frequencies estimate probabilities.
 
-\begin{example}[Example (Bernoulli frequencies).]
+\begin{example}[Bernoulli frequencies]\label{example-bernoulli-frequencies}
 If \(X_i\) are independent Bernoulli\((p)\) variables, then
 \[
 P(|\overline X_n-p|>\varepsilon)
@@ -37,7 +39,7 @@ The estimate gives both convergence and a finite-sample error bound. Hoeffding's
 
 ### The variance criterion
 
-\begin{proposition}
+\begin{proposition}\label{proposition-the-variance-criterion}
 Let \(X_1,X_2,\ldots\) have finite means, and set \(S_n=\sum_{i\le n}X_i\). If
 \[
 \frac{\mathbb ES_n}{n}\longrightarrow a,
@@ -57,7 +59,7 @@ P\!\left(|S_n-\mathbb ES_n|>\frac{\varepsilon n}{2}\right)
 \]
 \end{proof}
 
-\begin{theorem}[Theorem (Chebyshev weak law).]
+\begin{theorem}[Chebyshev weak law]\label{theorem-chebyshev-weak-law}
 If \(X_i\) are pairwise independent and identically distributed with
 \(\mathbb EX_1=\mu\) and \(\operatorname{Var}(X_1)=\sigma^2<\infty\), then
 \[
@@ -80,7 +82,7 @@ Independence cannot simply be omitted. If \(X_i=Y\) for every \(i\), where \(Y\)
 
 Finite variance is convenient but not necessary. The decisive estimate is obtained by cutting observations at the same order as the sum.
 
-\begin{lemma}
+\begin{lemma}\label{lemma-khinchin-s-integrable-weak-law}
 If \(\mathbb E|X|<\infty\), then
 \[
 tP(|X|>t)\longrightarrow0,
@@ -101,7 +103,7 @@ by dominated convergence. For the second assertion, the integrand
 converges pointwise to zero and is bounded by \(|X|\). Dominated convergence applies again.
 \end{proof}
 
-\begin{theorem}[Theorem (Khinchin weak law).]
+\begin{theorem}[Khinchin weak law]\label{theorem-khinchin-weak-law}
 If \(X_1,X_2,\ldots\) are i.i.d. and \(\mathbb E|X_1|<\infty\), then
 \[
 \frac1n\sum_{i=1}^nX_i\longrightarrow\mathbb EX_1
@@ -135,7 +137,7 @@ Moreover, \(\mathbb EY_{n,1}\to\mathbb EX_1\) by dominated convergence. Combinin
 
 ### What the weak law does and does not control
 
-\begin{remark}
+\begin{remark}\label{remark-what-the-weak-law-does-and-does-not}
 Convergence in probability controls each sufficiently late average separately:
 \[
 P(|\overline X_n-\mu|>\varepsilon)\to0.
@@ -143,7 +145,7 @@ P(|\overline X_n-\mu|>\varepsilon)\to0.
 It does not by itself control the random event that deviations occur infinitely often. That stronger, pathwise question requires summable error probabilities or maximal inequalities and leads to the <a href="{{ '/notes/probability-theory/strong-law-of-large-numbers/' | relative_url }}">strong law</a>.
 \end{remark}
 
-\begin{example}[Example (finite mean without finite variance).]
+\begin{example}[finite mean without finite variance]\label{example-finite-mean-without-finite-variance}
 Suppose \(P(X>x)=x^{-\alpha}\) for \(x\ge1\), with \(1<\alpha<2\). Then \(\mathbb EX<\infty\) but \(\mathbb EX^2=\infty\). The Chebyshev proof is unavailable, while Khinchin's truncation proof still gives \(\overline X_n\to\mathbb EX\) in probability. The fluctuations, however, are generally of order \(n^{1/\alpha}\), not \(\sqrt n\), and their limits belong to stable-law theory.
 \end{example}
 

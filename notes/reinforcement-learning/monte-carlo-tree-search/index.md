@@ -8,15 +8,19 @@ note_prev_url: "/notes/reinforcement-learning/rlhf/"
 note_next_url: "/notes/reinforcement-learning/partially-observable-problems/"
 note_template: unified-v1
 note_kind: topic
+note_chapter: T1
 ---
 {% capture lesson %}
+
+**Learning goal.** Trace a search backup and identify how error in a leaf estimate affects a root decision.
+{: .note-learning-goal}
 
 {::nomarkdown}
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
 {:/nomarkdown}
 
 {::nomarkdown}
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">Sources and further reading</a></nav>
 {:/nomarkdown}
 
 {::nomarkdown}
@@ -71,112 +75,68 @@ The value target comes from the game result. The policy target summarizes a sear
 
 The sampling policy changes after each simulation. Deeper search changes the continuation policy and frontier as well. Returns along an edge need not form an iid sample from a fixed policy. Compare algorithms at equal simulation budgets and report the evaluation rule separately from training-time exploration.
 
-\begin{proposition}[[Proposition T1.1 (Leaf error on a fixed path).](#search-bias){: .note-permalink}]
+\begin{proposition}[Leaf error on a fixed path]\label{search-bias}
 Replacing the true continuation by a prediction with absolute error at most \(\epsilon\) changes the path backup by at most \(\gamma^L\epsilon\). The same bound holds after exact maximization over a fixed set of equal-depth paths with shared immediate rewards between the two evaluations.
 \end{proposition}
-{: #search-bias data-result-number="T1.1"}
 
-\begin{proof}
+\begin{proof}\label{proof-search-bias}
 Subtract the two returns. For the second claim apply \(|\max_i x_i-\max_i y_i|\le\max_i|x_i-y_i|\). A search procedure that changes its explored set with the predictions introduces a separate selection effect.
 \end{proof}
-{: data-proof-status="proof" #proof-search-bias}
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-T1-1}
+<span class="rl-anchor" id="exercise-37-1"></span> At counts \((9,1)\) compute the search distribution at temperatures one and two.
 
-<li id="exercise-T1-1" markdown="1">
-
-<span class="rl-anchor" id="exercise-37-1"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T1-1">Exercise T1.1.</a></strong> At counts \((9,1)\) compute the search distribution at temperatures one and two.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Raise counts to the inverse temperature.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 At one, normalize \(9,1\) to \((0.9,0.1)\). At two, normalize \(3,1\) to \((0.75,0.25)\). Higher temperature flattens this distribution.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-T1-2}
+<span class="rl-anchor" id="exercise-37-2"></span> A two-edge path ends with value \(-1\) for the player to move. Which values enter the two edges?
 
-</li>
-
-<li id="exercise-T1-2" markdown="1">
-
-<span class="rl-anchor" id="exercise-37-2"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T1-2">Exercise T1.2.</a></strong> A two-edge path ends with value \(-1\) for the player to move. Which values enter the two edges?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Reverse the player perspective after each move.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The last parent receives \(+1\), and the root receives \(-1\). If a rule grants an extra turn, negate only on an actual change of perspective.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-T1-3}
+<span class="rl-anchor" id="exercise-37-3"></span> In a single-agent tree with rewards \(1,2\), leaf value \(4\) and discount \(0.5\), back up to the root.
 
-</li>
-
-<li id="exercise-T1-3" markdown="1">
-
-<span class="rl-anchor" id="exercise-37-3"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T1-3">Exercise T1.3.</a></strong> In a single-agent tree with rewards \(1,2\), leaf value \(4\) and discount \(0.5\), back up to the root.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Work from the leaf.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The second edge receives \(2+0.5(4)=4\). The root receives \(1+0.5(4)=3\). Negating either would incorrectly introduce an opponent.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-T1-4}
+<span class="rl-anchor" id="exercise-37-4"></span> Why is a policy prior of exactly zero risky for a legal move?
 
-</li>
-
-<li id="exercise-T1-4" markdown="1">
-
-<span class="rl-anchor" id="exercise-37-4"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-T1-4">Exercise T1.4.</a></strong> Why is a policy prior of exactly zero risky for a legal move?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Inspect the exploration term.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Its bonus stays zero regardless of the parent visit count. With initial mean zero and competitors above zero, it can remain unvisited. Positive smoothing on legal moves or explicit initial exploration prevents that particular exclusion.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3><ul>
 <li><a href="https://arxiv.org/abs/1712.01815">AlphaZero</a></li>
 <li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton and Barto, Reinforcement Learning: An Introduction, second edition</a></li>
 </ul></section>

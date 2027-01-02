@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 特征值问题"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/least-squares-problems/"
 note_next_url: "/notes/numerical-analysis/iterative-methods-linear-systems/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Eigenvalue algorithms approximate invariant directions and spectra. The symmetri
 
 ### Eigenvalue problem
 
-\begin{definition}
+\begin{definition}\label{definition-eigenvalue-problem}
 The eigenvalue problem asks for \((\lambda,v)\) with \(Av=\lambda v\) and \(v\ne0\). The numerical problem may seek one eigenpair, a few extreme eigenpairs, or a Schur form containing all eigenvalues.
 \end{definition}
 
 ### Power method
 
-\begin{proposition}
+\begin{proposition}\label{proposition-power-method}
 If \(A\) has a dominant eigenvalue separated in modulus from the rest and the starting vector has a component in its eigenvector direction, normalized powers \(A^k x\) converge to the dominant invariant direction.
 \end{proposition}
 
 ### QR algorithm
 
-\begin{theorem}
+\begin{theorem}\label{theorem-qr-algorithm}
 The QR algorithm repeatedly factors \(A_k=Q_kR_k\) and sets \(A_{k+1}=R_kQ_k\). With shifts and preliminary Hessenberg reduction, it is the standard stable method for dense eigenvalue computation.
 \end{theorem}
 
 ### Symmetric perturbation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-symmetric-perturbation}
 For symmetric matrices, eigenvalues are Lipschitz in operator norm: \(\max_j |\widehat\lambda_j-\lambda_j|\le \|E\|_2\) after suitable ordering. Eigenvectors require eigenvalue gaps for stability.
 \end{proposition}
 
 ### Pseudospectra
 
-\begin{remark}
+\begin{remark}\label{remark-pseudospectra}
 For non-normal matrices, eigenvalues can be much more sensitive than the norm of the perturbation suggests. Pseudospectra visualize where eigenvalues of nearby matrices may lie and are often more informative than the spectrum alone.
 \end{remark}
 
@@ -57,7 +59,7 @@ forming the inverse.
 
 ### Rayleigh quotients
 
-\begin{proposition}
+\begin{proposition}\label{proposition-rayleigh-quotients}
 For symmetric \(A\), the
 Rayleigh quotient
 \[
@@ -93,7 +95,7 @@ deflation and usually give cubic convergence near a simple eigenvalue.
 
 ### Symmetric perturbation
 
-\begin{theorem}[Theorem (Weyl).]
+\begin{theorem}[Weyl]\label{theorem-weyl}
 For symmetric
 \(A,E\), ordered eigenvalues satisfy
 \[

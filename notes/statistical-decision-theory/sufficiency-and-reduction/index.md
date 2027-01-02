@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. 充分性与实验归约"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/admissibility-and-complete-classes/"
 note_next_url: "/notes/statistical-decision-theory/blackwell-comparison-and-transitions/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A sufficient statistic is a lossless compression of an experiment. The ordinary 
 
 ### A statistic as deterministic post-processing
 
-\begin{definition}
+\begin{definition}\label{definition-a-statistic-as-deterministic-post-processing}
 A measurable statistic
 \(T:\mathcal X\to\mathcal Y\) induces the reduced experiment
 \[
@@ -31,7 +33,7 @@ maps \(\mathcal E\) to \(T\mathcal E\).
 
 Thus the full observation is always at least as informative as its statistic. Sufficiency asks whether a parameter-free kernel can reconstruct an observation with the correct law from the statistic.
 
-\begin{theorem}[Theorem (kernel characterization).]
+\begin{theorem}[kernel characterization]\label{theorem-kernel-characterization}
 Suppose the spaces are standard Borel. The statistic \(T\) is sufficient for \(\{P_\theta\}\) if and only if a Markov kernel
 \(K:\mathcal Y\rightsquigarrow\mathcal X\), independent of \(\theta\), exists such that
 \[
@@ -58,7 +60,7 @@ Conversely, such a reconstruction kernel supplies a parameter-free conditional s
 
 ### Equality of attainable risks
 
-\begin{corollary}
+\begin{corollary}\label{corollary-equality-of-attainable-risks}
 If \(T\) is sufficient, then for every action space and loss, every rule \(\delta\) based on \(X\) has a rule \(\rho\) based on \(T\) with
 \[
 R(\theta,\rho)=R(\theta,\delta)
@@ -77,7 +79,7 @@ Under \(Q_\theta\), the simulated \(X'\) has law \(Q_\theta K=P_\theta\), so all
 
 ### The Fisher–Neyman factorization theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-fisherneyman-factorization-theorem}
 Suppose
 \(P_\theta\ll\mu\) with densities \(p_\theta\). If
 \[
@@ -91,7 +93,7 @@ Define the measure
 \(\nu(\mathrm{d}x)=h(x)\mu(\mathrm{d}x)\). Conditional on \(T=t\), the factor \(g_\theta(t)\) is constant and cancels from normalized conditional probabilities. Hence the conditional law of \(X\) given \(T=t\) under \(P_\theta\) equals a version of the conditional law under \(\nu\), independent of \(\theta\). The kernel characterization applies. \(\square\)
 \end{proof}
 
-\begin{example}[Example (exponential family).]
+\begin{example}[exponential family]\label{example-exponential-family}
 For
 \[
 p_\eta(x_1,\ldots,x_n)
@@ -106,7 +108,7 @@ the sum \(\sum_iT(X_i)\) is sufficient. The original \(n\)-sample experiment and
 
 ### Rao–Blackwellization as decision reduction
 
-\begin{theorem}[Theorem (Rao–Blackwell).]
+\begin{theorem}[Rao–Blackwell]\label{theorem-raoblackwell}
 Let \(T\) be sufficient, let the action space be convex in a vector space, and suppose \(a\mapsto L(\theta,a)\) is convex. For any nonrandomized estimator \(\delta(X)\) with integrable action, define
 \[
 \delta_T(T)=E\{\delta(X)\mid T\}.
@@ -131,7 +133,7 @@ For strictly convex loss, equality requires the original estimator to be essenti
 
 ### Minimal sufficiency
 
-\begin{definition}
+\begin{definition}\label{definition-minimal-sufficiency}
 A sufficient statistic \(T\) is minimal sufficient if, for every sufficient statistic \(S\), there is a measurable map \(f\) such that
 \[
 T=f(S)
@@ -139,7 +141,7 @@ T=f(S)
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (likelihood-ratio criterion).]
+\begin{theorem}[likelihood-ratio criterion]\label{theorem-likelihood-ratio-criterion}
 In a dominated model, if a statistic \(T\) satisfies
 \[
 T(x)=T(y)

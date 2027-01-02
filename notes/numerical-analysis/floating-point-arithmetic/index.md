@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 浮点运算"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/numerical-problems-algorithms-error/"
 note_next_url: "/notes/numerical-analysis/conditioning-and-stability/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -13,25 +15,25 @@ Floating-point arithmetic is the model that explains why algebraically equivalen
 
 ### Floating-point system
 
-\begin{definition}
+\begin{definition}\label{definition-floating-point-system}
 A floating-point system stores numbers as \(\pm m\beta^e\), where the base \(\beta\), precision, and exponent range are finite. The rounding map \(\mathrm{fl}\) sends a real number to a nearby representable number.
 \end{definition}
 
 ### Standard rounding model
 
-\begin{lemma}
+\begin{lemma}\label{lemma-standard-rounding-model}
 For a normalized operation \(\circ\in\{+,-,\times,/\}\), the computed result is modeled as \(\mathrm{fl}(a\circ b)=(a\circ b)(1+\delta)\), with \(|\delta|\le u\), provided no overflow or underflow occurs. The constant \(u\) is the unit roundoff.
 \end{lemma}
 
 ### Catastrophic cancellation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-catastrophic-cancellation}
 Subtracting nearly equal numbers can turn small relative input errors into large relative output errors. If \(x\approx y\), then the relative condition of \(x-y\) with respect to perturbations in \(x,y\) is proportional to \((|x|+|y|)/|x-y|\).
 \end{proposition}
 
 ### Stable summation
 
-\begin{remark}
+\begin{remark}\label{remark-stable-summation}
 Summing in a fixed order may lose small terms when magnitudes vary. Pairwise summation and compensated summation reduce error growth; the point is not that rounding disappears, but that the rounding errors are prevented from accumulating in the worst possible order.
 \end{remark}
 
@@ -60,7 +62,7 @@ though cancellation can make that exact result small relative to the operands.
 
 ### Products of rounding factors
 
-\begin{lemma}
+\begin{lemma}\label{lemma-products-of-rounding-factors}
 If
 \(|\delta_i|\le u\), \(nu<1\), then
 \[
@@ -84,7 +86,7 @@ through inverse factors. Combining gives the standard \(\gamma_n\) envelope.
 
 ### Sequential summation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-sequential-summation}
 Naive left-to-right summation
 of \(x_1,\ldots,x_n\) produces
 \[
@@ -125,7 +127,7 @@ higher-order terms.
 
 ### Cancellation and stable reformulation
 
-\begin{example}
+\begin{example}\label{example-cancellation-and-stable-reformulation}
 For large positive \(x\),
 \[
 \sqrt{x^2+1}-x

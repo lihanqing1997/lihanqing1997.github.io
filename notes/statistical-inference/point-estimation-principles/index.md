@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 点估计原则"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/sufficiency-ancillarity-exponential-families/"
 note_next_url: "/notes/statistical-inference/maximum-likelihood-estimation/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A point estimator replaces an unknown functional of the data-generating law by a
 
 ### Loss, risk, bias, and dispersion
 
-\begin{definition}
+\begin{definition}\label{definition-loss-risk-bias-and-dispersion}
 Let \(\psi:\Theta\to\mathcal A\) be the target and \(\delta:\mathcal X\to\mathcal A\) an estimator. For a loss \(L:\Theta\times\mathcal A\to[0,\infty]\), its risk is
 \[
 R(\theta,\delta)=\mathbb E_\theta L(\theta,\delta(X)).
@@ -27,7 +29,7 @@ For a scalar target and squared-error loss,
 \]
 \end{definition}
 
-\begin{proposition}[Bias-variance decomposition.]
+\begin{proposition}[Bias-variance decomposition]\label{proposition-bias-variance-decomposition}
 If \(\delta\in L^2(P_\theta)\), then
 \[
 \operatorname{MSE}_\theta(\delta)
@@ -47,7 +49,7 @@ The cross term has expectation zero because \(\mathbb E_\theta(\delta-\mathbb E_
 
 Unbiasedness controls one summand but may increase the other. Shrinkage estimators deliberately introduce bias when the variance reduction is larger. Exact admissibility, Bayes risk, and minimaxity are developed in <a href="{{ '/notes/statistical-decision-theory/risk-bayes-and-minimax/' | relative_url }}">statistical decision theory</a>.
 
-\begin{example}[Example (a bias-variance tradeoff).]
+\begin{example}[a bias-variance tradeoff]\label{example-a-bias-variance-tradeoff}
 If \(X\sim N(\theta,\sigma^2)\) and \(\delta_a=aX\), then
 \[
 R(\theta,\delta_a)
@@ -58,7 +60,7 @@ For a fixed bounded parameter set \(|\theta|\le M\), choosing \(a=M^2/(M^2+\sigm
 
 ### Consistency and rates
 
-\begin{definition}
+\begin{definition}\label{definition-consistency-and-rates}
 An estimator \(T_n\) is weakly consistent for \(\psi(\theta)\) if
 \[
 T_n\longrightarrow\psi(\theta)\quad\text{in }P_\theta\text{-probability}
@@ -77,7 +79,7 @@ P_\theta\!\left(r_n\|T_n-\psi(\theta)\|>M\right)=0.
 
 Pointwise and uniform statements answer different questions. Pointwise consistency permits the sample size needed for accuracy to depend arbitrarily on \(\theta\); honest confidence procedures usually require uniform control over a stated class.
 
-\begin{proposition}[Mean-square consistency criterion.]
+\begin{proposition}[Mean-square consistency criterion]\label{proposition-mean-square-consistency-criterion}
 If
 \[
 \operatorname{Bias}_\theta(T_n)\to0
@@ -104,7 +106,7 @@ P_nh=\frac1n\sum_{i=1}^nh(X_i).
 \]
 When \(m^{-1}\) is continuous at \(m(\theta_0)\), the law of large numbers and continuous mapping theorem give consistency.
 
-\begin{theorem}[Asymptotic distribution of a just-identified moment estimator.]
+\begin{theorem}[Asymptotic distribution of a just-identified moment estimator]\label{theorem-asymptotic-distribution-of-a-just-identified-moment-estimator}
 Suppose \(D m(\theta_0)\) is nonsingular and \(\operatorname{Var}_{\theta_0}h(X)=\Sigma\lt\infty\). Then
 \[
 \sqrt n(\hat\theta_n-\theta_0)
@@ -127,7 +129,7 @@ Since \(m(\hat\theta_n)=P_nh\), differentiability of \(m^{-1}\) and the inverse-
 Slutsky's theorem completes the proof.
 \end{proof}
 
-\begin{example}[Example (Gamma moments).]
+\begin{example}[Gamma moments]\label{example-gamma-moments}
 For \(X\sim\operatorname{Gamma}(\alpha,\beta)\) in shape-rate parametrization,
 \[
 \mathbb EX=\frac{\alpha}{\beta},\qquad
@@ -143,7 +145,7 @@ Their joint asymptotic law follows by applying the delta method to the empirical
 
 ### Plug-in estimation and statistical functionals
 
-\begin{definition}
+\begin{definition}\label{definition-plug-in-estimation-and-statistical-functionals}
 Let \(T:\mathcal P\to\mathbb R^k\) be a functional of a probability law. The empirical plug-in estimator is \(T(P_n)\), where
 \[
 P_n=\frac1n\sum_{i=1}^n\delta_{X_i}.
@@ -158,7 +160,7 @@ T(P_n)-T(P)=P_n\phi_P+o_p(n^{-1/2}),
 \]
 then \(\phi_P\) is an influence function and the central limit theorem supplies uncertainty quantification.
 
-\begin{example}[Example (variance functional).]
+\begin{example}[variance functional]\label{example-variance-functional}
 For
 \[
 T(P)=P x^2-(Px)^2,
@@ -178,7 +180,7 @@ and the squared empirical-mean remainder is \(O_p(n^{-1})\) when \(PX^2\lt\infty
 
 ### Equivariance
 
-\begin{definition}
+\begin{definition}\label{definition-equivariance}
 Suppose a group \(G\) acts on the sample space and parameter space so that \(P_{g\theta}\) is the image of \(P_\theta\) under \(x\mapsto gx\). An estimator \(\delta\) is equivariant if
 \[
 \delta(gx)=g\delta(x).
@@ -189,7 +191,7 @@ For a location family, translation equivariance means \(\delta(x_1+a,\ldots,x_n+
 
 ### Asymptotic comparison
 
-\begin{definition}[Definition (asymptotic relative efficiency).]
+\begin{definition}[asymptotic relative efficiency]\label{definition-asymptotic-relative-efficiency}
 If
 \[
 \sqrt n(T_n-\theta)\rightsquigarrow N(0,V_T),

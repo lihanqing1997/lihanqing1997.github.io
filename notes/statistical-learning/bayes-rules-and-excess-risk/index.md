@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 贝叶斯规则与超额风险"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/supervised-learning-setup/"
 note_next_url: "/notes/statistical-learning/empirical-risk-minimization/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Bayes rules identify the irreducible part of prediction. Excess risk is the math
 
 The Bayes rule minimizes conditional risk pointwise. This converts a global optimization problem into a family of ordinary optimization problems indexed by \(x\).
 
-\begin{definition}
+\begin{definition}\label{definition-conditional-risk-and-bayes-rules}
 For a predictor \(a=f(x)\), the conditional risk is
 \[
 L(a,x)=\mathbb E\{\ell(a,Y)\mid X=x\}.
@@ -23,7 +25,7 @@ L(a,x)=\mathbb E\{\ell(a,Y)\mid X=x\}.
 A Bayes rule is any measurable \(f^*\) satisfying \(f^*(x)\in\operatorname*{argmin}_{a\in\mathcal A_0}L(a,x)\) for \(P_X\)-almost every \(x\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conditional-risk-and-bayes-rules}
 If a measurable pointwise minimizer \(f^*\) exists, then \(f^*\) minimizes \(R(f)\) over all measurable predictors.
 \end{theorem}
 
@@ -39,7 +41,7 @@ For almost every \(x\), \(L(f^*(x),x)\le L(f(x),x)\). Integrating over \(P_X\) g
 
 Under squared loss, the Bayes rule is the regression function and excess risk is an \(L^2(P_X)\) distance.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-regression-under-squared-loss}
 For \(\ell(a,y)=(a-y)^2\), the Bayes rule is \(m(x)=\mathbb E(Y\mid X=x)\), and
 \[
 R(f)-R(m)=\mathbb E\{f(X)-m(X)\}^2.
@@ -54,7 +56,7 @@ Y-f(X)=Y-m(X)+m(X)-f(X).
 After squaring and conditioning on \(X\), the cross term vanishes because \(\mathbb E\{Y-m(X)\mid X\}=0\). This yields the displayed identity.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-regression-under-squared-loss}
 This identity explains why nonparametric regression theory is often \(L^2(P_X)\) approximation theory plus stochastic control.
 \end{remark}
 
@@ -62,14 +64,14 @@ This identity explains why nonparametric regression theory is often \(L^2(P_X)\)
 
 In binary classification, only the sign relative to \(1/2\) matters.
 
-\begin{definition}
+\begin{definition}\label{definition-classification-under-zero-one-loss}
 Let \(Y\in\{0,1\}\) and \(\eta(x)=P(Y=1\mid X=x)\). For zero-one loss, the Bayes classifier is
 \[
 g^*(x)=\mathbf 1\{\eta(x)\ge1/2\}.
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-classification-under-zero-one-loss}
 For any classifier \(g\),
 \[
 R(g)-R(g^*)=\mathbb E\left[|2\eta(X)-1|\mathbf 1\{g(X)\ne g^*(X)\}\right].
@@ -84,14 +86,14 @@ Condition on \(X=x\). The conditional error of predicting \(1\) is \(1-\eta(x)\)
 
 Classification is easier when \(\eta(X)\) is usually far from \(1/2\).
 
-\begin{definition}
+\begin{definition}\label{definition-margin-and-noise}
 The Tsybakov margin condition with exponent \(\alpha>0\) is
 \[
 P_X(0<|\eta(X)-1/2|\le t)\le C t^\alpha,\qquad t>0.
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-margin-and-noise}
 The condition says there is little probability mass near the decision boundary. It is one source of fast rates because classification mistakes near the boundary are the only mistakes that can have small excess-risk cost.
 \end{remark}
 
@@ -99,7 +101,7 @@ The condition says there is little probability mass near the decision boundary. 
 
 Every loss determines both an optimal target and a geometry of regret. It is therefore incorrect to speak of “the” regression function without specifying the loss: squared, absolute, quantile, and logarithmic losses elicit different conditional functionals.
 
-\begin{definition}
+\begin{definition}\label{definition-conditional-risk-as-a-calibration-device}
 A loss \(\ell(a,y)\) *elicits* a functional \(T\) if
 \[
 T(Q)=\operatorname*{argmin}_{a}\int\ell(a,y)\,Q(\mathrm{d}y)
@@ -107,7 +109,7 @@ T(Q)=\operatorname*{argmin}_{a}\int\ell(a,y)\,Q(\mathrm{d}y)
 for every distribution \(Q\) in its domain. The conditional Bayes rule is then \(f^*(x)=T(P_{Y\mid X=x})\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-conditional-risk-as-a-calibration-device}
 For \(\tau\in(0,1)\), the pinball loss
 \[
 \rho_\tau(u)=u\{\tau-\mathbf 1(u<0)\}
@@ -122,14 +124,14 @@ so a minimum occurs where \(F_Y(a-)\le\tau\le F_Y(a)\). Thus conditional quantil
 
 ### Bregman losses and conditional means
 
-\begin{definition}
+\begin{definition}\label{definition-bregman-losses-and-conditional-means}
 If \(\phi\) is differentiable and strictly convex on a convex set, its Bregman divergence is
 \[
 D_\phi(y,a)=\phi(y)-\phi(a)-\langle\nabla\phi(a),y-a\rangle.
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-bregman-losses-and-conditional-means}
 Suppose the required expectations exist. Under loss \(D_\phi(Y,a)\), the conditional mean \(m(x)=\mathbb E(Y\mid X=x)\) is the unique Bayes action, and
 \[
 \mathbb E\{D_\phi(Y,a)\mid X=x\}
@@ -146,7 +148,7 @@ Expand both divergences. The terms involving \(\phi(Y)\) cancel, and
 
 ### Binary classification with asymmetric costs
 
-\begin{proposition}
+\begin{proposition}\label{proposition-binary-classification-with-asymmetric-costs}
 Suppose a false positive costs \(c_{10}>0\) and a false negative costs \(c_{01}>0\). The conditional risks of actions \(1\) and \(0\) are respectively
 \[
 c_{10}\{1-\eta(x)\},\qquad c_{01}\eta(x).
@@ -165,7 +167,7 @@ Choose action \(1\) precisely when
 
 ### Plug-in classifiers and regression error
 
-\begin{theorem}
+\begin{theorem}\label{theorem-plug-in-classifiers-and-regression-error}
 Let \(\widehat\eta:\mathcal X\to[0,1]\) and
 \(\widehat g=\mathbf1\{\widehat\eta\ge1/2\}\). Then
 \[
@@ -200,7 +202,7 @@ The first term is at most \(2Ct^{1+\alpha}\). Hölder and Markov bound the secon
 
 ### Multiclass Bayes decisions
 
-\begin{proposition}
+\begin{proposition}\label{proposition-multiclass-bayes-decisions}
 If \(Y\in\{1,\ldots,K\}\), let
 \(\eta_k(x)=P(Y=k\mid X=x)\). Under zero-one loss,
 \[
@@ -218,7 +220,7 @@ The conditional zero-one risk of predicting \(a\) is \(1-\eta_a(x)\); minimizing
 
 ### Strong convexity and quadratic regret
 
-\begin{proposition}
+\begin{proposition}\label{proposition-strong-convexity-and-quadratic-regret}
 Suppose \(a\mapsto L(a,x)\) is \(\lambda\)-strongly convex for almost every \(x\), with minimizer \(f^*(x)\). Then
 \[
 R(f)-R(f^*)\ge\frac{\lambda}{2}

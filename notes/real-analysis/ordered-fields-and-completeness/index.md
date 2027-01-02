@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 有序域与 Archimedes 序"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/natural-numbers-integers-and-rationals/"
 note_next_url: "/notes/real-analysis/dedekind-cuts-and-real-line/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Ordered-field algebra lets one manipulate inequalities; completeness lets one ta
 
 The order must interact with addition and multiplication strongly enough to justify algebraic inequality arguments.
 
-\begin{definition}
+\begin{definition}\label{definition-order-compatible-field-operations}
 An ordered field is a field \(F\) with a total order \(\le\) such that \(x\le y\Rightarrow x+z\le y+z\), and \(0\le x,0\le y\Rightarrow 0\le xy\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-order-compatible-field-operations}
 In an ordered field, \(x^2\ge0\), \(1>0\), multiplication by a positive element preserves inequalities, and taking reciprocals reverses inequalities among positive elements.
 \end{proposition}
 
@@ -31,11 +33,11 @@ Since either \(x\ge0\) or \(-x\ge0\), the product rule gives \(x^2\ge0\). If \(1
 
 Suprema are the formal language for saying that a bounded increasing approximation has an endpoint.
 
-\begin{definition}
+\begin{definition}\label{definition-least-upper-bounds}
 If \(A\subset F\), an upper bound is \(u\in F\) with \(a\le u\) for all \(a\in A\). A supremum \(\sup A\) is an upper bound \(s\) such that every upper bound \(u\) satisfies \(s\le u\).
 \end{definition}
 
-\begin{lemma}
+\begin{lemma}\label{lemma-least-upper-bounds}
 If \(s=\sup A\), then for every \(\varepsilon>0\) there is \(a\in A\) with \(s-\varepsilon\lt a\le s\).
 \end{lemma}
 
@@ -47,7 +49,7 @@ If no such \(a\) existed, then \(s-\varepsilon\) would still be an upper bound f
 
 Completeness rules out real infinitesimals and infinitely large real numbers.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-archimedean-order}
 Every complete ordered field is Archimedean: for every \(x\in F\), there exists \(n\in\mathbb N\) such that \(x\lt n\).
 \end{theorem}
 
@@ -59,7 +61,7 @@ If \(\mathbb N\) were bounded above, let \(s=\sup\mathbb N\). By the approximati
 
 Archimedean order makes rational grids arbitrarily fine.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-density-of-rational-numbers}
 If \(x\lt y\) in a complete ordered field containing \(\mathbb Q\), then there is \(q\in\mathbb Q\) with \(x\lt q\lt y\).
 \end{proposition}
 
@@ -71,7 +73,7 @@ Choose \(n\in\mathbb N\) so large that \(1/n\lt y-x\). By Archimedeanness choose
 
 Different areas of analysis prefer different formulations of the same no-gap principle.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-equivalent-faces-of-completeness}
 On an Archimedean ordered field, the least-upper-bound property, monotone convergence for bounded monotone sequences, Cauchy completeness, nested closed interval completeness, and Bolzano-Weierstrass are equivalent.
 \end{theorem}
 

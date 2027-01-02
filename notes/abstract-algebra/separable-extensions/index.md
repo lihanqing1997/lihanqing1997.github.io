@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 可分扩张"
 note_back_url: "/notes/abstract-algebra/"
 note_prev_url: "/notes/abstract-algebra/splitting-fields-and-normality/"
 note_next_url: "/notes/abstract-algebra/galois-groups-and-the-fundamental-theorem/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -13,17 +15,17 @@ Separability controls multiplicity of roots. It is invisible over characteristic
 
 ### Separable elements and extensions
 
-\begin{definition}
+\begin{definition}\label{definition-separable-elements-and-extensions}
 An algebraic element \(\alpha\) over \(K\) is separable if its minimal polynomial over \(K\) has no repeated root in an algebraic closure. An algebraic extension \(L/K\) is separable if every element of \(L\) is separable over \(K\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-separable-elements-and-extensions}
 Every algebraic extension of a field of characteristic \(0\) is separable. In characteristic zero, irreducible polynomials have nonzero derivative, so they cannot have repeated roots.
 \end{example}
 
 ### Derivative criterion
 
-\begin{theorem}
+\begin{theorem}\label{theorem-derivative-criterion}
 A polynomial \(f\in K[x]\) has a repeated root in an algebraic closure iff \(\gcd(f,f')\ne1\). An irreducible polynomial is inseparable iff \(f'=0\).
 \end{theorem}
 
@@ -33,41 +35,41 @@ A repeated root is a common root of \(f\) and \(f'\), so the gcd is nontrivial. 
 
 ### Perfect fields
 
-\begin{definition}
+\begin{definition}\label{definition-perfect-fields}
 A field \(K\) is perfect if every algebraic extension of \(K\) is separable.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-perfect-fields}
 Every field of characteristic \(0\) is perfect. A field of characteristic \(p>0\) is perfect iff the Frobenius map \(x\mapsto x^p\) is surjective.
 \end{theorem}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-perfect-fields}
 Every finite field is perfect.
 \end{corollary}
 
 ### Purely inseparable examples
 
-\begin{example}
+\begin{example}\label{example-purely-inseparable-examples}
 Let \(K=\mathbb F_p(t)\), and let \(L=K(u)\) with \(u^p=t\). Then \(u\) has minimal polynomial \(x^p-t\), whose derivative is \(0\). Thus \(L/K\) is inseparable.
 \end{example}
 
-\begin{remark}
+\begin{remark}\label{remark-purely-inseparable-examples}
 In a purely inseparable extension, elements acquire powers in the base field. This behavior has no analogue over \(\mathbb Q\), \(\mathbb R\), or finite fields.
 \end{remark}
 
 ### Separable degree
 
-\begin{definition}
+\begin{definition}\label{definition-separable-degree}
 For finite \(L/K\), the separable degree \([L:K]_s\) is the number of \(K\)-embeddings \(L\hookrightarrow\overline K\). The inseparable degree is \([L:K]_i=[L:K]/[L:K]_s\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-separable-degree}
 A finite extension \(L/K\) is separable iff \([L:K]_s=[L:K]\).
 \end{proposition}
 
 ### Separable plus normal equals Galois
 
-\begin{theorem}
+\begin{theorem}\label{theorem-separable-plus-normal-equals-galois}
 A finite extension \(L/K\) is Galois iff it is normal and separable. In that case \(|\operatorname{Gal}(L/K)|=[L:K]\).
 \end{theorem}
 
@@ -75,7 +77,7 @@ A finite extension \(L/K\) is Galois iff it is normal and separable. In that cas
 
 ### Embeddings and the primitive element theorem
 
-\begin{theorem}[Primitive element theorem.]
+\begin{theorem}[Primitive element theorem]\label{theorem-primitive-element-theorem}
 Every
 finite separable extension \(L/K\) is simple:
 \[
@@ -103,7 +105,7 @@ are pairwise distinct: equality for \(i\ne j\) excludes at most one value of
 
 ### Trace pairing
 
-\begin{theorem}
+\begin{theorem}\label{theorem-trace-pairing}
 A finite extension \(L/K\)
 is separable if and only if the bilinear trace pairing
 \[

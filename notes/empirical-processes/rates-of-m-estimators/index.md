@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "26. M-估计量的收敛速度"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/m-estimators-consistency/"
 note_next_url: "/notes/empirical-processes/sieve-and-penalized-estimators/"
+note_kind: chapter
+note_chapter: 26
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ After consistency has localized an \(M\)-estimator, its rate is determined by a 
 
 ### Curvature and the local modulus
 
-\begin{definition}
+\begin{definition}\label{definition-curvature-and-the-local-modulus}
 For
 \(M_n(\theta)=P_nm_\theta\), \(M(\theta)=Pm_\theta\), define the local difference class
 \[
@@ -29,7 +31,7 @@ E^*\|\mathbb G_n\|_{\mathcal M_\delta}.
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (rate theorem).]
+\begin{theorem}[rate theorem]\label{theorem-rate-theorem}
 Suppose:
 
 1. \(\hat\theta_n\to_p\theta_0\) and     \[     M_n(\hat\theta_n)     \geq M_n(\theta_0)-O_p(\delta_n^\alpha);     \]
@@ -79,7 +81,7 @@ is the memorable part, but it is only justified after curvature, localization, a
 
 ### The regular root-\(n\) regime
 
-\begin{example}
+\begin{example}\label{example-the-regular-root-n-regime}
 Suppose the criterion has quadratic curvature,
 \[
 M(\theta)-M(\theta_0)\leq-c\|\theta-\theta_0\|^2,
@@ -101,7 +103,7 @@ Once root-\(n\) localization is known, a second-order Taylor expansion of the po
 
 ### Cube-root asymptotics
 
-\begin{example}
+\begin{example}\label{example-cube-root-asymptotics}
 In many threshold or maximum-score criteria, changing \(\theta\) by distance \(\delta\) changes the indicator only on a set of probability \(O(\delta)\). Hence
 \[
 \|m_\theta-m_{\theta_0}\|_{P,2}
@@ -123,7 +125,7 @@ The slower rate is not caused by flatter deterministic curvature; it comes from 
 
 ### Argmax limits
 
-\begin{theorem}[Theorem (argmax continuous mapping).]
+\begin{theorem}[argmax continuous mapping]\label{theorem-argmax-continuous-mapping}
 Let
 \[
 Z_n(h)
@@ -141,7 +143,7 @@ r_n(\hat\theta_n-\theta_0)
 
 Tightness comes from the rate theorem. Local process convergence identifies the shape of the limit. Uniqueness prevents the argmax map from being discontinuous at the limiting sample path.
 
-\begin{example}[Example (Chernoff-type limit).]
+\begin{example}[Chernoff-type limit]\label{example-chernoff-type-limit}
 In one-dimensional cube-root problems the rescaled criterion often converges to
 \[
 Z(h)=\sigma W(h)-c h^2,
@@ -158,7 +160,7 @@ Brownian scaling shows this law equals
 
 ### Entropy-generated nonparametric rates
 
-\begin{proposition}
+\begin{proposition}\label{proposition-entropy-generated-nonparametric-rates}
 Suppose a local class has entropy
 \[
 \log N(\varepsilon,\mathcal M_\delta,L_2(P))

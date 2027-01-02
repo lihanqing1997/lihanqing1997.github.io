@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "37. 贝叶斯 GLM 与高维似然"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/sparse-bvm-literature-map/"
 note_next_url: "/notes/bayesian-statistics/advanced-variational-inference/"
+note_kind: chapter
+note_chapter: 37
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ note_next_url: "/notes/bayesian-statistics/advanced-variational-inference/"
 
 Bayesian GLMs combine prior regularization with likelihoods whose curvature depends on the link and variance function. In high dimension, the local likelihood geometry must be controlled on sparse cones.
 
-\begin{definition}
+\begin{definition}\label{definition-exponential-family-form}
 A one-parameter exponential-family GLM has density
 \[
 p_\beta(y_i\mid x_i)=\exp\left\{ {y_i\theta_i-b(\theta_i)\over a(\phi)}+c(y_i,\phi)\right\},
@@ -21,7 +23,7 @@ p_\beta(y_i\mid x_i)=\exp\left\{ {y_i\theta_i-b(\theta_i)\over a(\phi)}+c(y_i,\p
 with mean \(\mu_i=b'(\theta_i)\), variance \(a(\phi)b''(\theta_i)\), and link \(g(\mu_i)=x_i^\top\beta\). The canonical link is \(g=(b')^{-1}\), so \(\theta_i=x_i^\top\beta\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-exponential-family-form}
 For canonical links, the score and Hessian are
 \[
 \dot\ell_n(\beta)=\sum_i x_i\{y_i-b'(x_i^\top\beta)\}/a(\phi),\quad
@@ -35,7 +37,7 @@ Differentiate the log likelihood with respect to \(x_i^\top\beta\), then multipl
 
 ### High-dimensional curvature
 
-\begin{definition}
+\begin{definition}\label{definition-high-dimensional-curvature}
 A sparse GLM restricted curvature condition requires
 \[
 \Delta^\top\{-n^{-1}\ddot\ell_n(\beta)\}\Delta\ge\kappa\|\Delta_S\|_2^2
@@ -43,13 +45,13 @@ A sparse GLM restricted curvature condition requires
 for \(\Delta\) in a cone \(\|\Delta_{S^c}\|_1\le c\|\Delta_S\|_1\) and for \(\beta\) in a sparse local neighborhood.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-high-dimensional-curvature}
 Logistic regression can lose curvature under separation; Poisson regression can have exploding curvature if \(x_i^\top\beta\) is uncontrolled. Sparse BvM arguments must therefore combine design conditions with parameter localization.
 \end{remark}
 
 ### Logistic and Poisson local curvature
 
-\begin{proposition}
+\begin{proposition}\label{proposition-logistic-and-poisson-local-curvature}
 In logistic regression the weight is \(w_i(\beta)=p_i(\beta)\{1-p_i(\beta)\}\le1/4\). In Poisson regression the weight is \(w_i(\beta)=\exp(x_i^\top\beta)\). Hence logistic curvature can vanish under separation, while Poisson curvature can explode without localization.
 \end{proposition}
 
@@ -59,13 +61,13 @@ The Hessian of a canonical GLM is \(X^\top W X\), with \(W_{ii}=b''(x_i^\top\bet
 
 ### Posterior concentration before normality
 
-\begin{remark}
+\begin{remark}\label{remark-posterior-concentration-before-normality}
 A BvM theorem is a second-order statement. It normally requires a first-order contraction theorem first, because the posterior must lie in the region where sparse curvature and Taylor expansion are valid.
 \end{remark}
 
 ### Canonical GLM likelihood geometry
 
-\begin{definition}
+\begin{definition}\label{definition-canonical-glm-likelihood-geometry}
 For fixed design rows \(x_i^\top\),
 \[
 \ell_n(\beta)
@@ -85,7 +87,7 @@ W_{ii}(\beta)=b''(x_i^\top\beta).
 \]
 \end{definition}
 
-\begin{proposition}[Proposition (local quadratic bounds).]
+\begin{proposition}[local quadratic bounds]\label{proposition-local-quadratic-bounds}
 If on a neighborhood \(\mathcal B\),
 \[
 0<m\le b''(x_i^\top\beta)\le M<\infty
@@ -115,7 +117,7 @@ Bound the diagonal weights.
 
 ### Logistic curvature loss
 
-\begin{proposition}
+\begin{proposition}\label{proposition-logistic-curvature-loss}
 For logistic regression,
 \[
 b''(\eta)
@@ -135,7 +137,7 @@ Posterior contraction must first confine \(\beta\) to a region where enough fitt
 
 ### Poisson curvature and tails
 
-\begin{proposition}
+\begin{proposition}\label{proposition-poisson-curvature-and-tails}
 For Poisson regression,
 \[
 b''(\eta)=e^\eta.
@@ -149,7 +151,7 @@ and on the true intensity range.
 
 ### Sparse GLM contraction
 
-\begin{theorem}[Theorem (schematic).]
+\begin{theorem}[schematic]\label{theorem-schematic}
 Suppose \(\beta_0\) is \(s_0\)-sparse, the design satisfies a weighted restricted eigenvalue condition at truth, covariates are controlled, and a spike-and-slab prior has compatible complexity and slab mass. If
 \[
 s_0\log p=o(n),
@@ -177,7 +179,7 @@ at order \(\sqrt{n\log p}\). Local likelihood curvature converts prediction disp
 
 ### Self-concordant likelihood control
 
-\begin{proposition}
+\begin{proposition}\label{proposition-self-concordant-likelihood-control}
 For logistic loss along direction \(u\), the third derivative satisfies
 \[
 |\nabla^3\ell_n(\beta)[u,u,u]|

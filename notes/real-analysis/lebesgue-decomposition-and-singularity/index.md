@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "34. 勒贝格分解与奇异性"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/radon-nikodym-derivatives/"
 note_next_url: "/notes/real-analysis/distribution-functions-and-lebesgue-stieltjes-measures/"
+note_kind: chapter
+note_chapter: 34
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Lebesgue decomposition separates a measure into the part visible through a refer
 
 Singular measures occupy disjoint measurable supports.
 
-\begin{definition}
+\begin{definition}\label{definition-mutual-singularity}
 Measures \(\nu\) and \(\mu\) are mutually singular, written \(\nu\perp\mu\), if there is a measurable set \(N\) such that \(\mu(N)=0\) and \(\nu(X\setminus N)=0\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-mutual-singularity}
 A point mass \(\delta_x\) is singular with respect to Lebesgue measure, because it is concentrated on the Lebesgue-null set \(\{x\}\).
 \end{example}
 
@@ -27,7 +29,7 @@ A point mass \(\delta_x\) is singular with respect to Lebesgue measure, because 
 
 Every sigma-finite measure splits into absolutely continuous and singular parts.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lebesgue-decomposition-theorem}
 If \(\nu\) and \(\mu\) are sigma-finite, then there are unique measures \(\nu_a,\nu_s\) such that \(\nu=\nu_a+\nu_s\), \(\nu_a\ll\mu\), and \(\nu_s\perp\mu\).
 \end{theorem}
 
@@ -57,7 +59,7 @@ For uniqueness, suppose \(\nu=\alpha_a+\alpha_s=\beta_a+\beta_s\). Then
 The left signed measure is absolutely continuous with respect to \(\mu\), while the right is concentrated on the union of two \(\mu\)-null supports and is therefore singular. A signed measure that is both absolutely continuous and singular must vanish, so both parts agree.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-lebesgue-decomposition-theorem}
 The absolutely continuous part has the form
 \[
 \nu_a=\frac{\mathrm{d}\nu}{\mathrm{d}\mu}\,\mu,
@@ -69,7 +71,7 @@ where the notation denotes the Radon-Nikodym derivative of \(\nu_a\), not of the
 
 On the line, finite measures correspond to increasing functions.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-decomposition-of-distribution-functions}
 A distribution function decomposes into an absolutely continuous part, a pure jump part, and a singular continuous part.
 \end{proposition}
 
@@ -89,7 +91,7 @@ F=F_{\mathrm{ac}}+F_{\mathrm{jump}}+F_{\mathrm{sc}},
 up to the constant \(F(-\infty)\).
 \end{proof}
 
-\begin{example}[Example (a mixed law).]
+\begin{example}[a mixed law]\label{example-a-mixed-law}
 The probability measure
 \[
 \nu=\frac12\mathcal N(0,1)+\frac14\delta_0+\frac14\mu_C
@@ -101,7 +103,7 @@ has all three parts: Gaussian density \(\frac12\phi(x)\), a jump of size \(1/4\)
 
 Singularity need not mean discreteness.
 
-\begin{example}
+\begin{example}\label{example-cantor-singular-measure}
 The Cantor distribution is continuous and singular with respect to Lebesgue measure. It assigns full mass to the Cantor set, which has Lebesgue measure zero, but has no atoms.
 \end{example}
 
@@ -109,7 +111,7 @@ The Cantor distribution is continuous and singular with respect to Lebesgue meas
 
 Singular and absolutely continuous parts never overlap.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-detecting-singularity}
 If \(\nu\ll\mu\) and \(\nu\perp\mu\), then \(\nu=0\).
 \end{corollary}
 

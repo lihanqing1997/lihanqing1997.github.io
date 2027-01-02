@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. Cox 估计量的大样本理论"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/partial-likelihood-score-information/"
 note_next_url: "/notes/survival-analysis/baseline-hazard-survival-prediction/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The asymptotic theory of the Cox estimator combines three ingredients: uniform l
 
 ### Population risk-set moments
 
-\begin{definition}
+\begin{definition}\label{definition-population-risk-set-moments}
 For \(k=0,1,2\), define normalized empirical moments
 \[
 \mathbb S_n^{(k)}(\beta,t)
@@ -33,7 +35,7 @@ v(\beta,t)=\frac{s^{(2)}(\beta,t)}{s^{(0)}(\beta,t)}
 \]
 \end{definition}
 
-\begin{definition}[Regularity conditions.]
+\begin{definition}[Regularity conditions]\label{definition-regularity-conditions}
 Fix a compact parameter neighborhood \(B\) of the true \(\beta_0\) and a finite horizon \(\tau\). Assume:
 
 1. the subjects are independent and identically distributed event histories;
@@ -48,7 +50,7 @@ Bounded covariates are convenient rather than essential. Uniform convergence can
 
 ### Deterministic limit of partial likelihood
 
-\begin{proposition}
+\begin{proposition}\label{proposition-deterministic-limit-of-partial-likelihood}
 Up to a term independent of \(\beta\),
 \[
 \frac1n\{\ell_p(\beta)-\ell_p(\beta_0)\}
@@ -84,7 +86,7 @@ so the integrand in \(Q\) is nonpositive. Strictness follows if no nonzero direc
 
 ### Consistency
 
-\begin{theorem}
+\begin{theorem}\label{theorem-consistency}
 Under the regularity conditions, any maximizer \(\widehat\beta\) of \(\ell_p\) over a compact set containing \(\beta_0\) satisfies
 \[
 \widehat\beta\xrightarrow{P}\beta_0.
@@ -101,7 +103,7 @@ Uniform convergence transfers this separation to \(n^{-1}\ell_p\) with probabili
 
 ### Score central limit theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-score-central-limit-theorem}
 Under the correctly specified Cox model,
 \[
 n^{-1/2}U_n(\beta_0)\Rightarrow N_p(0,\Sigma).
@@ -126,7 +128,7 @@ which converges in probability to \(\Sigma\). Bounded covariates and positive ri
 
 ### Asymptotic linearity and normality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-asymptotic-linearity-and-normality}
 Under the regularity conditions,
 \[
 \sqrt n(\widehat\beta-\beta_0)
@@ -157,7 +159,7 @@ for an intermediate \(\widetilde\beta\). Consistency and uniform convergence imp
 \(n^{-1}I_n(\widetilde\beta)\xrightarrow{P}\Sigma\). Invert this matrix and combine with the score CLT. Replacing the empirical risk-set mean by its limit in the martingale sum costs \(o_P(1)\), yielding the influence representation.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-asymptotic-linearity-and-normality}
 The inverse observed information
 \[
 I_n(\widehat\beta)^{-1}
@@ -172,7 +174,7 @@ consistently estimates the covariance of \(\widehat\beta\). For any fixed \(a\),
 
 ### Local alternatives
 
-\begin{proposition}
+\begin{proposition}\label{proposition-local-alternatives}
 Under local alternatives
 \(\beta_n=\beta_0+h/\sqrt n\),
 \[
@@ -194,7 +196,7 @@ Le Cam's third lemma shifts the score mean from zero to \(\Sigma h\). The estima
 
 ### Misspecification and sandwich covariance
 
-\begin{theorem}[Theorem (pseudo-true Cox parameter).]
+\begin{theorem}[pseudo-true Cox parameter]\label{theorem-pseudo-true-cox-parameter}
 Suppose the true intensity need not be proportional hazards, but the empirical score converges uniformly to a deterministic map \(\Psi(\beta)\) with unique zero \(\beta^\star\). Under differentiability and nonsingularity of
 \[
 A=-\dot\Psi(\beta^\star),

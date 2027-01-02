@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 赋值与 p-adic 数"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/units-and-dirichlet-unit-theorem/"
 note_next_url: "/notes/number-theory/hensel-lemma/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ for this metric yields \(\mathbb Q_p\), where congruences at all powers of
 
 ### Valuations and ultrametrics
 
-\begin{definition}
+\begin{definition}\label{definition-valuations-and-ultrametrics}
 For \(x\in\mathbb Q^\times\),
 write \(x=p^ku/v\) with \(p\nmid uv\). Set
 \[
@@ -24,7 +26,7 @@ v_p(x)=k,\qquad |x|_p=p^{-v_p(x)},\qquad |0|_p=0.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-valuations-and-ultrametrics}
 \[
 |xy|_p=|x|_p|y|_p,\qquad
 |x+y|_p\le\max(|x|_p,|y|_p).
@@ -48,7 +50,7 @@ are nested.
 
 ### Completion and expansions
 
-\begin{definition}
+\begin{definition}\label{definition-completion-and-expansions}
 The field
 \(\mathbb Q_p\) is the completion of \(\mathbb Q\) under \(|\cdot|_p\).
 Its ring of integers and maximal ideal are
@@ -58,7 +60,7 @@ p\mathbb Z_p=\{x:|x|_p<1\}.
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-completion-and-expansions}
 Every
 \(x\in\mathbb Q_p^\times\) has a unique expansion
 \[
@@ -76,7 +78,7 @@ powers of \(p\). For example, in every \(\mathbb Q_p\),
 
 ### Compactness and inverse limits
 
-\begin{theorem}
+\begin{theorem}\label{theorem-compactness-and-inverse-limits}
 \[
 \mathbb Z_p\cong\varprojlim_n\mathbb Z/p^n\mathbb Z.
 \]
@@ -93,7 +95,7 @@ a closed subset of the compact product
 
 ### Series and local fields
 
-\begin{proposition}
+\begin{proposition}\label{proposition-series-and-local-fields}
 In a complete
 non-Archimedean field,
 \[

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 张量积与多线性映射"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/dual-spaces-and-adjoints/"
 note_next_url: "/notes/linear-algebra/exterior-algebra-and-orientation/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -13,14 +15,14 @@ Tensor products turn bilinear and multilinear constructions into ordinary linear
 
 ### The universal property
 
-\begin{definition}
+\begin{definition}\label{definition-the-universal-property}
 A tensor product of vector spaces \(V\) and \(W\) is a vector space \(V\otimes W\) together with a bilinear map \(\tau:V\times W\to V\otimes W\), \((v,w)\mapsto v\otimes w\), such that for every bilinear map \(B:V\times W\to X\), there is a unique linear map \(\widetilde B:V\otimes W\to X\) with
 \[
 B(v,w)=\widetilde B(v\otimes w).
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-universal-property}
 Tensor products exist and are unique up to unique isomorphism. If \((v_i)\) is a basis of \(V\) and \((w_j)\) is a basis of \(W\), then \((v_i\otimes w_j)_{i,j}\) is a basis of \(V\otimes W\). Hence
 \[
 \dim(V\otimes W)=\dim V\dim W.
@@ -33,17 +35,17 @@ Construct \(V\otimes W\) with basis symbols \(v_i\otimes w_j\). Define \(v\otime
 
 ### Pure tensors and tensor rank
 
-\begin{definition}
+\begin{definition}\label{definition-pure-tensors-and-tensor-rank}
 Elements of the form \(v\otimes w\) are pure tensors. General tensors are finite sums \(\sum_k v_k\otimes w_k\). The tensor rank is the smallest number of pure tensors needed in such a sum.
 \end{definition}
 
-\begin{counterexample}
+\begin{counterexample}\label{counterexample-pure-tensors-and-tensor-rank}
 Not every tensor is pure. Under the identification \(F^m\otimes F^n\cong M_{m,n}(F)\), pure tensors correspond to rank-one matrices \(vw^\top\). A matrix of rank \(2\) is not a pure tensor.
 \end{counterexample}
 
 ### Tensor products of maps
 
-\begin{proposition}
+\begin{proposition}\label{proposition-tensor-products-of-maps}
 If \(S:V\to V'\) and \(T:W\to W'\) are linear maps, there is a unique linear map
 \[
 S\otimes T:V\otimes W\to V'\otimes W'
@@ -53,7 +55,7 @@ satisfying \((S\otimes T)(v\otimes w)=S(v)\otimes T(w)\). In bases, its matrix i
 
 ### Bilinear forms and tensors
 
-\begin{proposition}
+\begin{proposition}\label{proposition-bilinear-forms-and-tensors}
 There are natural isomorphisms
 \[
 \operatorname{Bilin}(V\times W,F)\cong (V\otimes W)^*
@@ -64,7 +66,7 @@ in finite dimension. Thus a bilinear form is the same thing as a linear function
 
 ### Associativity and parentheses
 
-\begin{theorem}
+\begin{theorem}\label{theorem-associativity-and-parentheses}
 Tensor products are associative and distributive up to canonical isomorphism:
 \[
 (U\otimes V)\otimes W\cong U\otimes(V\otimes W),
@@ -73,13 +75,13 @@ Tensor products are associative and distributive up to canonical isomorphism:
 These identifications are determined by the universal property.
 \end{theorem}
 
-\begin{remark}
+\begin{remark}\label{remark-associativity-and-parentheses}
 The safest way to reason about tensor products is not by coordinates but by the universal property: to define a linear map out of \(V\otimes W\), define a bilinear map out of \(V\times W\).
 \end{remark}
 
 ### Pure tensors in coordinates
 
-\begin{example}
+\begin{example}\label{example-pure-tensors-in-coordinates}
 With standard bases of \(F^m\) and \(F^n\), the pure tensor \(x\otimes y\) may be represented by the rank-one matrix \(xy^\top\). A general tensor is a finite sum
 \[
 \sum_{r=1}^k x_r\otimes y_r,
@@ -87,7 +89,7 @@ With standard bases of \(F^m\) and \(F^n\), the pure tensor \(x\otimes y\) may b
 which corresponds to a sum of rank-one matrices. The tensor product is not the set of pure tensors only; sums of pure tensors are essential.
 \end{example}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-pure-tensors-in-coordinates}
 The bilinear map \((x,y)\mapsto xy^\top\) realizes \(F^m\otimes F^n\) as the vector space of \(m\times n\) matrices after bases have been chosen.
 \end{proposition}
 

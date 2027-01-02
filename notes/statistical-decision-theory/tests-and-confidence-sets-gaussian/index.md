@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "22. 由高斯近似得到的检验与置信集"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/quadratic-likelihood-approximation/"
 note_next_url: "/notes/statistical-decision-theory/posterior-distributions-and-bayes-procedures/"
+note_kind: chapter
+note_chapter: 22
 ---
 {% capture lesson %}
 
@@ -29,7 +31,7 @@ Its information-orthogonal complement contains the \(q\) directions tested by th
 
 ### The Wald statistic
 
-\begin{definition}
+\begin{definition}\label{definition-the-wald-statistic}
 If
 \[
 \sqrt n(\hat\theta_n-\theta_0)
@@ -46,7 +48,7 @@ g(\hat\theta_n),
 with consistent plug-in estimates used in practice.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-the-wald-statistic}
 Under \(H_0\),
 \[
 W_n\rightsquigarrow\chi_q^2.
@@ -68,7 +70,7 @@ Standardizing this Gaussian vector and taking its squared norm yields
 
 ### Score and likelihood-ratio statistics
 
-\begin{theorem}
+\begin{theorem}\label{theorem-score-and-likelihood-ratio-statistics}
 Let \(\hat\theta_{0,n}\) be the constrained MLE. Under uniform LAQ and regularity,
 \[
 LR_n
@@ -89,7 +91,7 @@ In local coordinates the unconstrained quadratic maximizer is
 
 ### Local alternatives and noncentrality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-local-alternatives-and-noncentrality}
 Under
 \[
 \theta_n=\theta_0+h/\sqrt n,
@@ -113,7 +115,7 @@ P\{\chi_q^2(\lambda)>\chi_{q,1-\alpha}^2\}.
 
 ### Confidence ellipsoids
 
-\begin{definition}
+\begin{definition}\label{definition-confidence-ellipsoids}
 An asymptotic
 \(1-\alpha\) confidence ellipsoid is
 \[
@@ -128,7 +130,7 @@ n(\hat\theta_n-\theta)^\top
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-confidence-ellipsoids}
 If the asymptotic normality and information consistency hold uniformly on compact parameter sets, then
 \[
 \inf_{\theta\in K}P_\theta(\theta\in C_n)\to1-\alpha.
@@ -139,7 +141,7 @@ Pointwise normality gives only pointwise coverage. Uniform coverage requires uni
 
 ### Test–confidence duality
 
-\begin{proposition}
+\begin{proposition}\label{proposition-testconfidence-duality}
 Let \(\varphi_{\theta,n}\) be a level-\(\alpha\) test of the point null \(H_0:\theta=\theta_0\). Then
 \[
 C_n(X)=\{\theta:\varphi_{\theta,n}(X)=0\}

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 渐近等连续性"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/donsker-and-gaussian-limits/"
 note_next_url: "/notes/empirical-processes/covering-and-bracketing-numbers/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Weak convergence in \(\ell^\infty(\mathcal F)\) requires more than convergence a
 
 ### Moduli of continuity
 
-\begin{definition}
+\begin{definition}\label{definition-moduli-of-continuity}
 For a stochastic process \(Z_n=\{Z_n(f):f\in\mathcal F\}\) and a semimetric \(\rho\), define
 \[
 \omega_\rho(Z_n,\delta)
@@ -35,7 +37,7 @@ d_P(f,g)=\|f-g\|_{P,2},
 \]
 The second is the exact standard deviation of \(\mathbb G_n(f-g)\), while \(\rho_P\leq d_P\). Thus equicontinuity in \(d_P\) implies equicontinuity in the topology generally used to describe the Gaussian limit.
 
-\begin{theorem}[Theorem (asymptotic tightness criterion).]
+\begin{theorem}[asymptotic tightness criterion]\label{theorem-asymptotic-tightness-criterion}
 Suppose \((\mathcal F,\rho)\) is totally bounded. If \(Z_n\) is asymptotically \(\rho\)-equicontinuous and, for every finite \(f_1,\ldots,f_k\), the vectors
 \[
 (Z_n(f_1),\ldots,Z_n(f_k))
@@ -55,7 +57,7 @@ The first term is tight because it is finite dimensional, and the second is unif
 
 ### Expectation and tail criteria
 
-\begin{lemma}
+\begin{lemma}\label{lemma-expectation-and-tail-criteria}
 A sufficient condition for asymptotic \(\rho\)-equicontinuity is
 \[
 \lim_{\delta\downarrow0}\limsup_{n\to\infty}
@@ -84,7 +86,7 @@ where \(J\) is an entropy integral. Its vanishing as \(\delta\downarrow0\) gives
 
 ### Random indices
 
-\begin{lemma}[Lemma (random-index replacement).]
+\begin{lemma}[random-index replacement]\label{lemma-random-index-replacement}
 Let \(Z_n\) be asymptotically \(\rho\)-equicontinuous, and let \(f_n,g_n\) be possibly random elements of \(\mathcal F\). If
 \[
 \rho(f_n,g_n)\xrightarrow{p}0,
@@ -107,7 +109,7 @@ P^*\{|Z_n(f_n)-Z_n(g_n)|>\eta\}
 The first term tends to zero for each \(\delta\). The iterated limit of the second tends to zero by equicontinuity. \(\square\)
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-random-indices}
 If \(\mathcal F=\{f_\theta:\theta\in\Theta\}\), \(\hat\theta_n\to_p\theta_0\), and
 \[
 \rho(f_\theta,f_{\theta_0})\longrightarrow0
@@ -135,7 +137,7 @@ and suppose \(\Psi(\theta_0)=0\). An exact or approximate \(Z\)-estimator satisf
 \Psi_n(\hat\theta_n)=o_p(n^{-1/2}).
 \]
 
-\begin{theorem}
+\begin{theorem}\label{theorem-linearization-of-z-estimators}
 Assume:
 
 1. \(\hat\theta_n\to_p\theta_0\);
@@ -177,7 +179,7 @@ This theorem is the empirical-process form of the \(Z\)-estimator expansion deve
 
 ### Estimated nuisance functions
 
-\begin{proposition}
+\begin{proposition}\label{proposition-estimated-nuisance-functions}
 Let \(f_{\eta}\in\mathcal F\), where \(\eta\) may be infinite dimensional. If
 \[
 d_P(f_{\hat\eta},f_{\eta_0})\to_p0
@@ -191,7 +193,7 @@ and \(\mathbb G_n\) is asymptotically \(d_P\)-equicontinuous on a fixed class co
 
 The fixed-class qualification matters. Consistency in \(L_2(P)\) alone does not control a function chosen to interpolate the same observations on which the empirical process is evaluated.
 
-\begin{example}[Counterexample (data-adaptive overfitting).]
+\begin{example}[Counterexample (data-adaptive overfitting)]\label{example-counterexample-data-adaptive-overfitting}
 Let \(P\) be atomless, \(f_0=0\), and define
 \[
 \hat f_n=1_{\{X_1,\ldots,X_n\}}.
@@ -205,7 +207,7 @@ Thus \(L_2(P)\)-closeness does not justify random-index replacement unless the r
 
 ### The empirical distribution process
 
-\begin{example}
+\begin{example}\label{example-the-empirical-distribution-process}
 For \(f_t=1_{(-\infty,t]}\),
 \[
 d_P(f_s,f_t)^2=P((s\wedge t,s\vee t])

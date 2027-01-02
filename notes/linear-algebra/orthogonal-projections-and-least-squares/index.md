@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 正交投影与最小二乘"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/inner-products-and-orthogonality/"
 note_next_url: "/notes/linear-algebra/spectral-theorem-for-normal-operators/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Orthogonal projection turns geometry into an optimization principle: the best ap
 
 ### The projection theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-projection-theorem}
 Let \(U\) be a finite-dimensional subspace of an inner product space \(V\). For every \(v\in V\), there is a unique decomposition
 \[
 v=u+r,
@@ -34,7 +36,7 @@ minimized uniquely at \(w=u\).
 
 ### Projection matrices
 
-\begin{proposition}
+\begin{proposition}\label{proposition-projection-matrices}
 If the columns of \(Q\in F^{m\times k}\) are orthonormal, then the orthogonal projection onto \(\operatorname{col}Q\) is
 \[
 P=QQ^*.
@@ -44,7 +46,7 @@ The matrix \(P\) satisfies \(P^2=P\) and \(P^*=P\). Conversely, any self-adjoint
 
 ### Least squares and normal equations
 
-\begin{theorem}
+\begin{theorem}\label{theorem-least-squares-and-normal-equations}
 For \(A\in F^{m\times n}\) and \(b\in F^m\), a vector \(\hat x\) minimizes \(\|Ax-b\|\) if and only if
 \[
 A^*(A\hat x-b)=0,
@@ -62,7 +64,7 @@ The set \(\{Ax:x\in F^n\}\) is the column space of \(A\). The closest point \(A\
 
 ### Full column rank formula
 
-\begin{corollary}
+\begin{corollary}\label{corollary-full-column-rank-formula}
 If \(A\) has full column rank, then \(A^*A\) is invertible and the least-squares solution is unique:
 \[
 \hat x=(A^*A)^{-1}A^*b.
@@ -72,14 +74,14 @@ The projection matrix onto \(\operatorname{col}A\) is \(P=A(A^*A)^{-1}A^*\).
 
 ### QR factorization
 
-\begin{proposition}
+\begin{proposition}\label{proposition-qr-factorization}
 If \(A\in F^{m\times n}\) has linearly independent columns, Gram-Schmidt gives \(A=QR\), where \(Q\) has orthonormal columns and \(R\) is upper triangular with nonzero diagonal entries. Then least squares reduces to
 \[
 R\hat x=Q^*b.
 \]
 \end{proposition}
 
-\begin{example}
+\begin{example}\label{example-qr-factorization}
 Fitting a line \(y=\alpha+
 \beta t\) to data points \((t_i,y_i)\) is the least-squares problem \(Ax\approx y\) with rows \((1,t_i)\). The residual vector is orthogonal to the columns \((1,
 \ldots,1)^\top\) and \((t_1,
@@ -94,7 +96,7 @@ Fitting a line \(y=\alpha+
 
 ### Projection theorem and normal equations
 
-\begin{theorem}[Projection theorem.]
+\begin{theorem}[Projection theorem]\label{theorem-projection-theorem}
 For every
 subspace \(S\) of a finite-dimensional inner-product space and every \(y\),
 there is a unique decomposition

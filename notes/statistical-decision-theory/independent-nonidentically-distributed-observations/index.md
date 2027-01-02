@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "26. 独立但非同分布观测"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/approximation-by-exponential-families/"
 note_next_url: "/notes/statistical-decision-theory/lower-bounds/"
+note_kind: chapter
+note_chapter: 26
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Independent product experiments are not necessarily identically distributed. Dif
 
 ### Triangular product experiments
 
-\begin{definition}
+\begin{definition}\label{definition-triangular-product-experiments}
 A triangular product experiment has
 \[
 P_{n,\theta}
@@ -35,7 +37,7 @@ Independence gives additive log likelihoods, additive KL divergences, and multip
 
 ### Infinitesimal arrays
 
-\begin{definition}
+\begin{definition}\label{definition-infinitesimal-arrays}
 For a fixed parameter pair
 \((\theta,\theta')\), the product array is Hellinger infinitesimal if
 \[
@@ -69,7 +71,7 @@ Let
 I_n=\sum_{i=1}^{m_n}I_{ni}.
 \]
 
-\begin{theorem}[Theorem (triangular LAN).]
+\begin{theorem}[triangular LAN]\label{theorem-triangular-lan}
 Assume \(I_n\) is nonsingular and choose local shifts
 \[
 t_n=I_n^{-1/2}h.
@@ -103,7 +105,7 @@ Expand each square-root likelihood ratio and then
 
 ### Heteroscedastic normal regression
 
-\begin{example}
+\begin{example}\label{example-heteroscedastic-normal-regression}
 Let
 \[
 Y_{ni}=x_{ni}^\top\beta+\varepsilon_{ni},

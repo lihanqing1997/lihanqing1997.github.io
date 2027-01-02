@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "22. 常微分方程初值问题"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/secant-quasi-newton-methods/"
 note_next_url: "/notes/numerical-analysis/stability-and-stiffness/"
+note_kind: chapter
+note_chapter: 22
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ ODE solvers approximate trajectories of differential equations while controlling
 
 ### Initial value problem
 
-\begin{definition}
+\begin{definition}\label{definition-initial-value-problem}
 An initial value problem has the form \(\mathrm{d}y/\mathrm{d}t=f(t,y)\), \(y(t_0)=y_0\). A one-step numerical method constructs approximations \(y_n\approx y(t_n)\) on a grid \(t_n\).
 \end{definition}
 
 ### Euler methods
 
-\begin{definition}
+\begin{definition}\label{definition-euler-methods}
 Forward Euler uses \(y_{n+1}=y_n+h f(t_n,y_n)\). Backward Euler uses \(y_{n+1}=y_n+h f(t_{n+1},y_{n+1})\). The first is explicit; the second requires solving an equation but is much more stable for stiff problems.
 \end{definition}
 
 ### Local and global error
 
-\begin{proposition}
+\begin{proposition}\label{proposition-local-and-global-error}
 The local truncation error measures the error made in one step starting from the exact solution. The global error accumulates these local errors through the stability behavior of the method.
 \end{proposition}
 
 ### Runge-Kutta methods
 
-\begin{theorem}
+\begin{theorem}\label{theorem-runge-kutta-methods}
 Runge-Kutta methods approximate the integral form \(y(t+h)=y(t)+\int_t^{t+h} f(s,y(s))\,\mathrm{d}s\) by several staged slope evaluations. Order conditions determine which Taylor terms are matched.
 \end{theorem}
 
 ### Adaptive step size
 
-\begin{remark}
+\begin{remark}\label{remark-adaptive-step-size}
 Embedded Runge-Kutta pairs estimate local error by comparing two orders. Step-size adaptation is essential because trajectory difficulty is usually nonuniform in time.
 \end{remark}
 
@@ -60,7 +62,7 @@ Order \(p\) means \(\tau_{n+1}=O(h^p)\), equivalently one-step defect
 
 ### Euler convergence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-euler-convergence}
 Suppose \(f\) is Lipschitz in
 \(y\) with constant \(L\), and the exact solution has bounded second derivative.
 Explicit Euler,

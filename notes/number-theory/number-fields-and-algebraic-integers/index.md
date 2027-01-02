@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 数域与代数整数"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/dirichlet-characters-and-primes-in-progressions/"
 note_next_url: "/notes/number-theory/ideals-in-dedekind-domains/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ traces, discriminants, ideals, and valuations.
 
 ### Number fields, trace, and norm
 
-\begin{definition}
+\begin{definition}\label{definition-number-fields-trace-and-norm}
 A number field is a finite
 extension \(K/\mathbb Q\). Multiplication by \(\alpha\in K\) is a
 \(\mathbb Q\)-linear map \(m_\alpha:K\to K\). Define
@@ -37,14 +39,14 @@ Thus \(N(\alpha\beta)=N(\alpha)N(\beta)\).
 
 ### Algebraic integers
 
-\begin{definition}
+\begin{definition}\label{definition-algebraic-integers}
 An element
 \(\alpha\in K\) is an algebraic integer if it satisfies a monic polynomial in
 \(\mathbb Z[x]\). The set of all such elements is the ring of integers
 \(\mathcal O_K\).
 \end{definition}
 
-\begin{theorem}[Theorem (integrality criterion).]
+\begin{theorem}[integrality criterion]\label{theorem-integrality-criterion}
 For
 \(\alpha\in K\), the following are equivalent:
 \(\alpha\) is integral over \(\mathbb Z\); the group
@@ -67,13 +69,13 @@ integral. Hence \(\mathcal O_K\) is indeed a ring.
 
 ### Integral bases and discriminants
 
-\begin{theorem}
+\begin{theorem}\label{theorem-integral-bases-and-discriminants}
 If \([K:\mathbb Q]=n\), then
 \(\mathcal O_K\) is a free abelian group of rank \(n\). A basis
 \((\omega_1,\ldots,\omega_n)\) is an integral basis.
 \end{theorem}
 
-\begin{definition}
+\begin{definition}\label{definition-integral-bases-and-discriminants}
 For a basis
 \(\alpha_1,\ldots,\alpha_n\),
 \[
@@ -89,7 +91,7 @@ A change of basis by \(A\) multiplies the discriminant by
 
 ### Quadratic fields
 
-\begin{theorem}
+\begin{theorem}\label{theorem-quadratic-fields}
 For squarefree \(d\),
 \[
 \mathcal O_{\mathbb Q(\sqrt d)}
@@ -102,7 +104,7 @@ For squarefree \(d\),
 The discriminant is \(d\) in the first case and \(4d\) in the second.
 \end{theorem}
 
-\begin{example}
+\begin{example}\label{example-quadratic-fields}
 In
 \(K=\mathbb Q(i)\), \(\mathcal O_K=\mathbb Z[i]\),
 \[

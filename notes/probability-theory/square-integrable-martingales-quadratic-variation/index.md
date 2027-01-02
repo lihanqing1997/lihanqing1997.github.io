@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "27. 平方可积鞅与二次变差"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/uniform-integrability-martingale-convergence/"
 note_next_url: "/notes/probability-theory/martingale-clt/"
+note_kind: chapter
+note_chapter: 27
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Square-integrable martingales carry a Hilbert-space geometry. Their increments a
 
 ### Orthogonal martingale increments
 
-\begin{proposition}
+\begin{proposition}\label{proposition-orthogonal-martingale-increments}
 Let \(M_n\in L^2\) be a martingale and
 \(\Delta M_k=M_k-M_{k-1}\). If \(j<k\), then
 \[
@@ -35,7 +37,7 @@ Take \(Y=\Delta M_j\), which is
 \(\mathcal F_j\subseteq\mathcal F_{k-1}\)-measurable.
 \end{proof}
 
-\begin{theorem}[Theorem (martingale Pythagoras identity).]
+\begin{theorem}[martingale Pythagoras identity]\label{theorem-martingale-pythagoras-identity}
 For \(m<n\),
 \[
 \mathbb E|M_n-M_m|^2
@@ -53,7 +55,7 @@ Expand
 \(M_n-M_m=\sum_{k=m+1}^n\Delta M_k\). All cross terms vanish by orthogonality.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-orthogonal-martingale-increments}
 A square-integrable martingale converges in \(L^2\) if and only if
 \[
 \sum_{k=1}^{\infty}\mathbb E(\Delta M_k)^2<\infty,
@@ -63,7 +65,7 @@ equivalently \(\sup_n\mathbb EM_n^2<\infty\).
 
 ### Optional and predictable quadratic variation
 
-\begin{definition}
+\begin{definition}\label{definition-optional-and-predictable-quadratic-variation}
 For \(M_0=0\), define
 \[
 [M]_n=\sum_{k=1}^n(\Delta M_k)^2,
@@ -75,7 +77,7 @@ For \(M_0=0\), define
 The first quantity is the realized, or optional, quadratic variation. The second is predictable quadratic variation, also called the bracket.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-optional-and-predictable-quadratic-variation}
 Both
 \[
 M_n^2-[M]_n
@@ -109,7 +111,7 @@ The distinction matters when conditional variances are random. The path records 
 
 ### Covariation and orthogonality
 
-\begin{definition}
+\begin{definition}\label{definition-covariation-and-orthogonality}
 For square-integrable martingales \(M,N\) starting at zero, define
 \[
 [M,N]_n=\sum_{k=1}^n\Delta M_k\Delta N_k,
@@ -126,7 +128,7 @@ Polarization gives
 and similarly for predictable brackets.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-covariation-and-orthogonality}
 The process
 \(M_nN_n-\langle M,N\rangle_n\) is a martingale. If
 \(\langle M,N\rangle_n=0\) for every \(n\), the martingales are strongly orthogonal.
@@ -145,7 +147,7 @@ The first two terms have conditional mean zero; the conditional mean of the last
 
 ### Isometry for martingale transforms
 
-\begin{theorem}
+\begin{theorem}\label{theorem-isometry-for-martingale-transforms}
 Let \(H_k\) be predictable and suppose
 \(\sum_{k\le n}\mathbb E[H_k^2(\Delta M_k)^2]<\infty\). Then
 \[
@@ -169,7 +171,7 @@ H_k^2\mathbb E((\Delta M_k)^2\mid\mathcal F_{k-1})\right].
 \]
 \end{proof}
 
-\begin{example}[Example (simple random walk).]
+\begin{example}[simple random walk]\label{example-simple-random-walk}
 For
 \(M_n=\sum_{k=1}^n\xi_k\) with independent symmetric
 \(\xi_k\in\{-1,1\}\),

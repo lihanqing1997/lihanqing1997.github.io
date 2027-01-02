@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. 紧性"
 note_back_url: "/notes/general-topology/"
 note_prev_url: "/notes/general-topology/separation-axioms/"
 note_next_url: "/notes/general-topology/connectedness-and-path-connectedness/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Compactness is the topological form of finite extraction. It lets infinitely man
 
 The definition is global, but it is used by pulling covers back, pushing them forward, and passing to closed subsets.
 
-\begin{definition}
+\begin{definition}\label{definition-open-covers-and-finite-extraction}
 A space \(X\) is compact if every open cover \(\{U_\alpha\}_{\alpha\in A}\) of \(X\) has a finite subcover. A subset \(K\subseteq X\) is compact if it is compact in the subspace topology.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-open-covers-and-finite-extraction}
 A closed subset of a compact space is compact.
 \end{proposition}
 
@@ -27,7 +29,7 @@ A closed subset of a compact space is compact.
 Let \(F\subseteq X\) be closed and let \(\{U_\alpha\}\) be an open cover of \(F\) in the subspace topology. Write \(U_\alpha=F\cap V_\alpha\) with \(V_\alpha\) open in \(X\). Then \(\{V_\alpha\}\cup\{X\setminus F\}\) covers \(X\). Compactness gives finitely many \(V_{\alpha_k}\) together with possibly \(X\setminus F\); intersecting with \(F\) gives a finite cover of \(F\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-open-covers-and-finite-extraction-2}
 The continuous image of a compact space is compact.
 \end{proposition}
 
@@ -39,7 +41,7 @@ If \(f:X\to Y\) is continuous and \(\{V_\alpha\}\) covers \(f(X)\), then \(\{f^{
 
 Closed-set language turns compactness into an intersection theorem.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-finite-intersection-property}
 A space \(X\) is compact if and only if every family of closed sets with the finite intersection property has nonempty total intersection.
 \end{theorem}
 
@@ -47,7 +49,7 @@ A space \(X\) is compact if and only if every family of closed sets with the fin
 A family \(\{F_\alpha\}\) has the finite intersection property exactly when no finite subfamily of the open complements \(X\setminus F_\alpha\) covers \(X\). If \(\bigcap_\alpha F_\alpha=\varnothing\), then the complements form an open cover. Compactness gives a finite subcover, equivalent to a finite subfamily of the \(F_\alpha\) having empty intersection. The converse is the same argument in reverse.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-finite-intersection-property}
 In a compact space, a decreasing sequence \(F_1\supseteq F_2\supseteq\cdots\) of nonempty closed sets has nonempty intersection.
 \end{corollary}
 
@@ -59,7 +61,7 @@ Every finite subfamily has intersection equal to the smallest-indexed set among 
 
 Hausdorff separation makes compact sets behave like closed and bounded sets in metric analysis.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-compact-subsets-in-hausdorff-spaces}
 If \(K\) is compact and \(Y\) is Hausdorff, then the graph of every continuous map \(f:K\to Y\) is closed in \(K\times Y\). In particular, compact subsets of Hausdorff spaces are closed.
 \end{theorem}
 
@@ -71,7 +73,7 @@ For the graph, if \((x,y)\) is not on the graph, then \(y\ne f(x)\). Choose disj
 
 In metric spaces, compactness admits sequential and total-bounded formulations, but these are not valid in arbitrary spaces.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-metric-compactness}
 For a metric space, compactness is equivalent to sequential compactness, and also to completeness plus total boundedness.
 \end{theorem}
 
@@ -79,7 +81,7 @@ For a metric space, compactness is equivalent to sequential compactness, and als
 Compactness gives sequential compactness by covering the space with finitely many balls of radius \(1\), then one ball of radius \(1/2\), and so on; a diagonal nested-ball argument extracts a Cauchy subsequence, whose cluster point exists by compactness. Sequential compactness implies total boundedness, otherwise one constructs a sequence with pairwise distances bounded below. It also implies completeness by applying sequential compactness to Cauchy sequences. Finally, complete and totally bounded spaces are compact because every sequence has a Cauchy subsequence with a limit, and sequential compactness in metric spaces implies the open-cover definition via the Lebesgue-number argument.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-metric-compactness}
 Outside metric spaces, sequences may miss compactness; nets and filters repair this defect.
 \end{remark}
 
@@ -87,7 +89,7 @@ Outside metric spaces, sequences may miss compactness; nets and filters repair t
 
 ### Compactness beyond sequences
 
-\begin{theorem}
+\begin{theorem}\label{theorem-compactness-beyond-sequences}
 For an arbitrary topological
 space \(X\), the following are equivalent:
 \(X\) is compact; every net has a convergent subnet; and every ultrafilter on
@@ -105,7 +107,7 @@ compactness gives a common point of the closures of their members, and
 maximality turns that cluster point into a limit.
 \end{proof}
 
-\begin{counterexample}
+\begin{counterexample}\label{counterexample-compactness-beyond-sequences}
 The ordinal interval
 \([0,\omega_1)\) is countably compact but not compact. Every sequence is
 bounded below some countable ordinal and has a convergent subsequence, yet the

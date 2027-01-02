@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 线性方程组的迭代方法"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/eigenvalue-problems/"
 note_next_url: "/notes/numerical-analysis/krylov-subspace-methods/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Iterative methods replace exact factorization by a sequence of approximate solut
 
 ### Stationary iteration
 
-\begin{definition}
+\begin{definition}\label{definition-stationary-iteration}
 A stationary linear iteration has the form \(x_{k+1}=Gx_k+c\). It converges for every initial point exactly when the spectral radius \(\rho(G)\lt1\).
 \end{definition}
 
 ### Jacobi and Gauss-Seidel
 
-\begin{proposition}
+\begin{proposition}\label{proposition-jacobi-and-gauss-seidel}
 Splitting \(A=D-L-U\) gives Jacobi and Gauss-Seidel iterations by solving with different easy parts of \(A\). Their convergence depends on matrix structure such as diagonal dominance or positive definiteness.
 \end{proposition}
 
 ### Residual correction
 
-\begin{definition}
+\begin{definition}\label{definition-residual-correction}
 Most iterative methods can be read as repeatedly correcting the residual \(r_k=b-Ax_k\). A good correction approximately solves \(Ae_k=r_k\) without solving the full system exactly.
 \end{definition}
 
 ### Conjugate gradient
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conjugate-gradient}
 For symmetric positive definite \(A\), conjugate gradient minimizes the \(A\)-norm of the error over \(x_0+\mathcal K_k(A,r_0)\). Its convergence depends on the distribution of eigenvalues, especially the effective condition number.
 \end{theorem}
 
 ### Stopping rules
 
-\begin{remark}
+\begin{remark}\label{remark-stopping-rules}
 A small residual is not the same as a small error unless conditioning is controlled. Practical stopping rules combine relative residuals, preconditioned residuals, iteration budgets, and the accuracy required by the outer problem.
 \end{remark}
 
@@ -54,7 +56,7 @@ has error
 e_{k+1}=Ge_k,\qquad G=M^{-1}N.
 \]
 
-\begin{theorem}
+\begin{theorem}\label{theorem-stationary-iterations}
 A stationary iteration
 converges for every initial vector if and only if
 \[
@@ -77,7 +79,7 @@ With \(A=D-L-U\), Jacobi uses \(M=D\), while Gauss--Seidel uses
 For symmetric positive definite \(A\), Gauss--Seidel converges; Jacobi needs
 additional spectral conditions.
 
-\begin{proposition}[Proposition (diagonal dominance).]
+\begin{proposition}[diagonal dominance]\label{proposition-diagonal-dominance}
 If
 \[
 |a_{ii}|>\sum_{j\ne i}|a_{ij}|

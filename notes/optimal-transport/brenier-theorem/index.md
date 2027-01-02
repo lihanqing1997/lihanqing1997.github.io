@@ -12,33 +12,32 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Explain how convex differentiability turns a plan into a unique map, and compute a Gaussian example.</p>
+**Learning goal.** Explain how convex differentiability turns a plan into a unique map, and compute a Gaussian example.
+{: .note-learning-goal}
 
 For squared Euclidean distance, cyclical monotonicity becomes ordinary convexity. This identifies the optimal map as a gradient and gives a multidimensional replacement for monotone rearrangement.
 
 ### Convex subgradients {#convex-subgradients}
 
-\begin{definition}[[Definition 9.1 (Convex subgradients).](#definition-convex-subgradients){: .note-permalink aria-label="Link to definition 9.1"}]
+\begin{definition}[Convex subgradients]\label{definition-convex-subgradients}
 For a proper lower-semicontinuous convex function \(u:\mathbb R^d\to(-\infty,\infty]\), its subdifferential at \(x\) is
 \[
 \partial u(x)=\{y:u(z)\ge u(x)+y\cdot(z-x)\ \text{for every }z\}.
 \]
 If \(u\) is differentiable at \(x\), then \(\partial u(x)=\{\nabla u(x)\}\).
 \end{definition}
-{: #definition-convex-subgradients data-result-number="9.1"}
 
-\begin{theorem}[[Theorem 9.2 (Rockafellar theorem).](#theorem-rockafellar-theorem){: .note-permalink aria-label="Link to theorem 9.2"}]
+\begin{theorem}[Rockafellar theorem]\label{theorem-rockafellar-theorem}
 A set \(\Gamma\subset\mathbb R^d\times\mathbb R^d\) is cyclically monotone for the pairing, meaning
 \[
 \sum_i x_i\cdot y_i\ge\sum_i x_i\cdot y_{\sigma(i)},
 \]
 if and only if it is contained in \(\partial u\) for some proper lower-semicontinuous convex \(u\).
 \end{theorem}
-{: #theorem-rockafellar-theorem data-result-number="9.2"}
 
 For \(c(x,y)=\tfrac12|x-y|^2\), expanding the squares shows that \(c\)-cyclical monotonicity is exactly cyclical monotonicity of the pairing. The quadratic terms cancel under permutations.
 
-\begin{proof}[Proof of Rockafellar's theorem.]
+\begin{proof}[Proof of Rockafellar's theorem.]\label{proof-1}
 If \(\Gamma=\varnothing\), take \(u=0\). Otherwise fix \((x_0,y_0)\in\Gamma\). For a finite chain \((x_i,y_i)\in\Gamma\), \(1\le i\le m\), define
 \[
 A_{\mathcal C}(x)=\sum_{i=0}^{m-1}\langle x_{i+1}-x_i,y_i\rangle+\langle x-x_m,y_m\rangle,
@@ -73,20 +72,18 @@ Sum in \(i\). The \(u\)-terms cancel under a permutation, giving
 \]
 which is the required cyclical monotonicity.
 \end{proof}
-{: #proof-1 data-proof-status="qualified-proof"}
 
 ### Brenier's theorem {#brenier-s-theorem}
 
-\begin{theorem}[[Theorem 9.3 (Brenier's theorem).](#theorem-brenier-s-theorem){: .note-permalink aria-label="Link to theorem 9.3"}]
+\begin{theorem}[Brenier's theorem]\label{theorem-brenier-s-theorem}
 Let \(\mu,\nu\in\mathcal P_2(\mathbb R^d)\), and suppose \(\mu\) is absolutely continuous with respect to Lebesgue measure. Then there exists a convex lower-semicontinuous \(u\) such that
 \[
 T=\nabla u,\qquad T_\#\mu=\nu.
 \]
 The plan \((\operatorname{id},T)_\#\mu\) is the unique optimal plan for the cost \(\tfrac12|x-y|^2\). Consequently \(T\) is the unique optimal map \(\mu\)-almost everywhere.
 \end{theorem}
-{: #theorem-brenier-s-theorem data-result-number="9.3"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 **Existence and convex structure.** The product plan has finite quadratic cost because \(\mu,\nu\in\mathcal P_2\); the existence theorem gives an optimizer \(\pi\). Its support \(\Gamma\) is cyclically monotone for quadratic cost. Cancelling the marginal square terms in the cyclic inequality gives
 \[
 \sum_i\left(\tfrac12|x_i|^2+\tfrac12|y_i|^2-x_i\cdot y_i\right)
@@ -121,16 +118,14 @@ The argument just proved makes this average a graph plan, say with kernel \(\del
 \]
 Evaluating the complement of \(\{S(x)\}\), both nonnegative summands must vanish. Thus \(T(x)=S(x)\) and \(\widetilde\pi_x=\delta_{S(x)}\) almost everywhere. Consequently \(\widetilde\pi=\pi\), and every optimal map equals \(T\) \(\mu\)-almost everywhere.
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
 ### Converse optimality {#converse-optimality}
 
-\begin{proposition}[[Proposition 9.4 (Converse optimality).](#proposition-converse-optimality){: .note-permalink aria-label="Link to proposition 9.4"}]
+\begin{proposition}[Converse optimality]\label{proposition-converse-optimality}
 Let \(\mu,\nu\in\mathcal P_2(\mathbb R^d)\). If \(u\) is convex, \(\nabla u\) exists \(\mu\)-almost everywhere, and \(T=\nabla u\) pushes \(\mu\) to \(\nu\), then \(T\) is optimal for quadratic cost.
 \end{proposition}
-{: #proposition-converse-optimality data-result-number="9.4"}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Choose \((x_0,y_0)\in\partial u\). The subgradient inequality and conjugate definition imply
 \[
 u(x)\ge u(x_0)+y_0\cdot(x-x_0),\qquad
@@ -170,7 +165,6 @@ Let \(A=\tfrac12\int|x|^2\,\mathrm{d}\mu+\tfrac12\int|y|^2\,\mathrm{d}\nu\). The
 \]
 which proves optimality.
 \end{proof}
-{: #proof-3 data-proof-status="proof"}
 
 ### Inverse transport and Legendre duality {#inverse-transport-and-legendre-duality}
 
@@ -186,7 +180,7 @@ Thus the forward and reverse maps are inverse almost everywhere with respect to 
 
 ### Gaussian transport {#gaussian-transport}
 
-\begin{proposition}[[Proposition 9.5 (Gaussian transport).](#proposition-gaussian-transport){: .note-permalink aria-label="Link to proposition 9.5"}]
+\begin{proposition}[Gaussian transport]\label{proposition-gaussian-transport}
 Let \(\mu=N(m_0,\Sigma_0)\), \(\nu=N(m_1,\Sigma_1)\), with positive-definite covariances. The Brenier map is
 \[
 T(x)=m_1+A(x-m_0),
@@ -205,9 +199,8 @@ W_2^2(\mu,\nu)
 \right).
 \]
 \end{proposition}
-{: #proposition-gaussian-transport data-result-number="9.5"}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Put \(B=(\Sigma_0^{1/2}\Sigma_1\Sigma_0^{1/2})^{1/2}\), \(A=\Sigma_0^{-1/2}B\Sigma_0^{-1/2}\). Symmetry is immediate from transposition, and for \(z\ne0\),
 \[
 z^\top Az=(\Sigma_0^{-1/2}z)^\top B(\Sigma_0^{-1/2}z)>0.
@@ -238,16 +231,14 @@ Cyclicity of trace yields
 \]
 Together with \(A\Sigma_0A=\Sigma_1\), this gives the stated formula without assuming the covariance matrices commute.
 \end{proof}
-{: #proof-4 data-proof-status="proof"}
 
 ### Polar factorization {#polar-factorization}
 
-\begin{theorem}[[Theorem 9.6 (Polar factorization with a nondegenerate image).](#theorem-polar-factorization-with-a-nondegenerate-image){: .note-permalink aria-label="Link to theorem 9.6"}]
+\begin{theorem}[Polar factorization with a nondegenerate image]\label{theorem-polar-factorization-with-a-nondegenerate-image}
 Let \(\mu\in\mathcal P_2(\mathbb R^d)\) be absolutely continuous, \(S\in L^2(\mu;\mathbb R^d)\), and suppose \(\nu=S_\#\mu\) is also absolutely continuous. If \(T=\nabla u\) is the Brenier map from \(\mu\) to \(\nu\), then there is a \(\mu\)-preserving map \(s\) such that \(S=T\circ s\) almost everywhere.
 \end{theorem}
-{: #theorem-polar-factorization-with-a-nondegenerate-image data-result-number="9.6"}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 The optimal plan \(\pi=(\operatorname{id},T)_\#\mu\) has reversed plan \(\pi^{\mathrm{rev}}=(T,\operatorname{id})_\#\mu\), optimal from \(\nu\) to \(\mu\) because the quadratic cost is symmetric. Since \(\nu\) is absolutely continuous, Brenier uniqueness in that direction makes it \((\operatorname{id},R)_\#\nu\). Reversing the subgradient relation identifies \(R=\nabla u^*\) almost everywhere. Equality of these joint laws gives
 \[
 R(T(x))=x\quad\mu\text{-a.e.},\qquad T(R(y))=y\quad\nu\text{-a.e.},\qquad R_\#\nu=\mu.
@@ -263,64 +254,44 @@ T(s(x))=T(R(S(x)))=S(x),
 \]
 proving the factorization almost everywhere.
 \end{proof}
-{: #proof-5 data-proof-status="proof"}
 
 This is the nonlinear analogue of matrix polar decomposition: a rearrangement preserving the source law is followed by a convex-gradient deformation. Absolute continuity of the image is a sufficient nondegeneracy assumption for this proof; it must not be silently omitted.
 
 ### Why absolute continuity matters {#why-absolute-continuity-matters}
 
-\begin{example}[[Example 9.7 (Why absolute continuity matters).](#example-why-absolute-continuity-matters){: .note-permalink aria-label="Link to example 9.7"}]
+\begin{example}[Why absolute continuity matters]\label{example-why-absolute-continuity-matters}
 If \(\mu=\delta_0\) and \(\nu=\tfrac12(\delta_{-1}+\delta_1)\), the optimal plan cannot be induced by a map. More subtly, a source supported on a lower-dimensional surface may meet a multivalued part of \(\partial u\) on a set of positive \(\mu\)-mass. Absolute continuity removes this ambiguity because convex functions are differentiable Lebesgue-almost everywhere.
 \end{example}
-{: #example-why-absolute-continuity-matters data-result-number="9.7"}
 
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">convex gradients and gaussian maps</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-9-1}
+For centered Gaussian laws with covariances \(I\) and \(\operatorname{diag}(4,9)\), compute \(T\) and \(W_2^2\).
 
-<li id="exercise-9-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-1">Exercise 9.1.</a></strong> For centered Gaussian laws with covariances \(I\) and \(\operatorname{diag}(4,9)\), compute \(T\) and \(W_2^2\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Use the Gaussian transport formula; diagonal covariance matrices reduce it to separate scalar calculations.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The map is \(T(x_1,x_2)=(2x_1,3x_2)\). The squared cost is \((2-1)^2+(3-1)^2=5\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-9-2}
+Why can averaging two optimal graph plans prove uniqueness, even though the average of two maps is not used?
 
-</li>
-
-<li id="exercise-9-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-9-2">Exercise 9.2.</a></strong> Why can averaging two optimal graph plans prove uniqueness, even though the average of two maps is not used?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Disintegrate the average of the two plans and apply the graph property at a fixed source point.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The average is a plan with conditional law \((\delta_{T_0(x)}+\delta_{T_1(x)})/2\). The graph property of every optimal plan forces these two atoms to coincide almost everywhere.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

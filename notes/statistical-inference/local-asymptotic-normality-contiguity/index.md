@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "25. 局部渐近正态性与相邻性"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/censored-truncated-data/"
 note_next_url: "/notes/statistical-inference/efficiency-theory/"
+note_kind: chapter
+note_chapter: 25
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Local asymptotic normality says that, within \(n^{-1/2}\) neighborhoods, a regul
 
 ### Local likelihood expansion
 
-\begin{definition}[Definition (LAN).]
+\begin{definition}[LAN]\label{definition-lan}
 A sequence of experiments
 \[
 \mathcal E_n=(\mathcal X_n,\mathcal A_n,
@@ -38,7 +40,7 @@ Uniform LAN strengthens the remainder to be uniform over \(h\) in compact sets. 
 
 ### Quadratic-mean differentiability implies LAN
 
-\begin{theorem}
+\begin{theorem}\label{theorem-quadratic-mean-differentiability-implies-lan}
 Let \(\{P_\theta:\theta\in\Theta\}\) be an i.i.d. model differentiable in quadratic mean at \(\theta_0\), with score \(\dot\ell_{\theta_0}\) and information
 \[
 I_{\theta_0}
@@ -79,7 +81,7 @@ Expand
 and sum over observations. Truncation controls the remainder, the linear terms produce \(h^\top\Delta_n\), and the quadratic terms converge to \(\frac12h^\top I_{\theta_0}h\). The multivariate central limit theorem gives the limit of \(\Delta_n\).
 \end{proof}
 
-\begin{example}[Example (normal location).]
+\begin{example}[normal location]\label{example-normal-location}
 If \(X_i\sim N(\theta,\sigma^2)\), then exactly
 \[
 \log\frac{\mathrm{d}P_{\theta_0+h/\sqrt n}^{(n)}}
@@ -93,7 +95,7 @@ Thus \(\Delta_n=\sigma^{-2}n^{-1/2}\sum_i(X_i-\theta_0)\) and \(I=\sigma^{-2}\),
 
 ### Contiguity
 
-\begin{definition}
+\begin{definition}\label{definition-contiguity}
 A sequence \(Q_n\) is contiguous with respect to \(P_n\), written \(Q_n\triangleleft P_n\), if
 \[
 P_n(A_n)\to0
@@ -105,7 +107,7 @@ for every sequence of measurable events \(A_n\). The sequences are mutually cont
 
 If \(Z_n=o_{P_n}(1)\) and \(Q_n\triangleleft P_n\), then \(Z_n=o_{Q_n}(1)\), because each event \(\{|Z_n|>\varepsilon\}\) is \(P_n\)-negligible. This transfer property is the practical reason contiguity accompanies local likelihood theory.
 
-\begin{theorem}[Le Cam's first lemma.]
+\begin{theorem}[Le Cam's first lemma]\label{theorem-le-cam-s-first-lemma}
 Let \(Q_n\ll P_n\) with likelihood ratio \(L_n=\mathrm{d}Q_n/\mathrm{d}P_n\). If
 \[
 L_n\rightsquigarrow L
@@ -134,7 +136,7 @@ P_n(A_n)
 The first term converges to \(P(L\le\eta)\), which tends to zero as \(\eta\downarrow0\) because \(L>0\) almost surely.
 \end{proof}
 
-\begin{corollary}[Local alternatives are contiguous.]
+\begin{corollary}[Local alternatives are contiguous]\label{corollary-local-alternatives-are-contiguous}
 Under LAN, for every fixed \(h\),
 \[
 P_{\theta_0+h/\sqrt n}^{(n)}
@@ -155,7 +157,7 @@ Its exponential is strictly positive and has expectation one by the Gaussian mom
 
 ### Le Cam's third lemma
 
-\begin{theorem}[Third lemma.]
+\begin{theorem}[Third lemma]\label{theorem-third-lemma}
 Suppose under \(P_n\),
 \[
 \left(T_n,\log\frac{\mathrm{d}Q_n}{\mathrm{d}P_n}\right)
@@ -181,7 +183,7 @@ f(T_n)\exp\!\left\{
 Truncate the exponential at a fixed level, apply joint weak convergence, and then remove the truncation using uniform integrability of likelihood ratios. The limit is \(\mathbb E\{f(T)e^V\}\).
 \end{proof}
 
-\begin{corollary}[Gaussian shift under LAN.]
+\begin{corollary}[Gaussian shift under LAN]\label{corollary-gaussian-shift-under-lan}
 If jointly under \(P_{\theta_0}^{(n)}\),
 \[
 \begin{pmatrix}T_n\\ \Delta_n\end{pmatrix}

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. 三角阵列与截断方法"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/strong-law-of-large-numbers/"
 note_next_url: "/notes/probability-theory/central-limit-theorem/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A triangular array lets the number and distribution of summands vary with the as
 
 ### Rows, infinitesimality, and normalization
 
-\begin{definition}
+\begin{definition}\label{definition-rows-infinitesimality-and-normalization}
 A triangular array is a collection
 \[
 \{X_{n,k}:1\le k\le k_n,\ n\ge1\}.
@@ -26,7 +28,7 @@ It is *row-wise independent* if \(X_{n,1},\ldots,X_{n,k_n}\) are independent for
 
 Infinitesimality says that no individual summand remains visible at the scale of the row sum. It does not determine the limit: aggregated small Gaussian fluctuations, rare jumps, or both may survive.
 
-\begin{proposition}[Proposition (Feller condition implies infinitesimality).]
+\begin{proposition}[Feller condition implies infinitesimality]\label{proposition-feller-condition-implies-infinitesimality}
 Suppose \(X_{n,k}\) are centered and square-integrable, and
 \[
 \max_{k\le k_n}\operatorname{Var}(X_{n,k})\longrightarrow0.
@@ -44,7 +46,7 @@ Chebyshev's inequality gives
 
 ### Lindeberg-Feller convergence
 
-\begin{definition}
+\begin{definition}\label{definition-lindeberg-feller-convergence}
 For a centered, row-wise independent array, put
 \[
 s_n^2=\sum_{k=1}^{k_n}\mathbb EX_{n,k}^2.
@@ -59,7 +61,7 @@ L_n(\varepsilon)
 for every \(\varepsilon>0\).
 \end{definition}
 
-\begin{theorem}[Theorem (Lindeberg-Feller).]
+\begin{theorem}[Lindeberg-Feller]\label{theorem-lindeberg-feller}
 Let \(X_{n,k}\) be centered and row-wise independent. If \(s_n^2\to\sigma^2\in(0,\infty)\) and the Lindeberg condition holds, then
 \[
 \sum_{k=1}^{k_n}X_{n,k}\Rightarrow N(0,\sigma^2).
@@ -114,7 +116,7 @@ Compare the row sum with a Gaussian row \(Z_{n,k}\sim N(0,\operatorname{Var}(X_{
 
 ### Lyapunov's moment condition
 
-\begin{corollary}[Corollary (Lyapunov).]
+\begin{corollary}[Lyapunov]\label{corollary-lyapunov}
 If, for some \(\delta>0\),
 \[
 \frac1{s_n^{2+\delta}}\sum_{k=1}^{k_n}
@@ -140,7 +142,7 @@ L_n(\varepsilon)
 
 ### Truncation and transfer of limits
 
-\begin{lemma}[Lemma (converging together).]
+\begin{lemma}[converging together]\label{lemma-converging-together}
 If \(T_n-U_n\to0\) in probability and \(U_n\Rightarrow U\), then \(T_n\Rightarrow U\).
 \end{lemma}
 
@@ -149,7 +151,7 @@ The pair
 \((U_n,T_n-U_n)\Rightarrow(U,0)\) by Slutsky's theorem, and addition is continuous.
 \end{proof}
 
-\begin{proposition}[Proposition (tail deletion).]
+\begin{proposition}[tail deletion]\label{proposition-tail-deletion}
 Let
 \[
 Y_{n,k}=X_{n,k}1_{\{|X_{n,k}|\le a_n\}}.
@@ -184,7 +186,7 @@ The converging-together lemma then transfers any weak limit proved for the trunc
 
 ### Infinitesimal arrays need not be Gaussian
 
-\begin{example}[Example (rare jumps).]
+\begin{example}[rare jumps]\label{example-rare-jumps}
 Let
 \(X_{n,1},\ldots,X_{n,n}\) be independent Bernoulli\((\lambda/n)\). The array is infinitesimal because
 \[

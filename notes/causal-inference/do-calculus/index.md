@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. do-演算"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/back-door-adjustment/"
 note_next_url: "/notes/causal-inference/front-door-adjustment/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Do-calculus is a sound and complete symbolic calculus for identifying interventi
 
 ### Graph surgery notation
 
-\begin{definition}
+\begin{definition}\label{definition-graph-surgery-notation}
 \(G_{\overline X}\) deletes arrows into \(X\);
 \(G_{\underline X}\) deletes arrows out of \(X\);
 and \(G_{\overline X,\underline Z}\) performs both operations.
@@ -26,7 +28,7 @@ when stating Rule 3.
 
 ### Rule 1: insertion and deletion of observations
 
-\begin{theorem}[Rule 1.]
+\begin{theorem}[Rule 1]\label{theorem-rule-1}
 If
 \[
 Y\perp_d Z\mid X,W
@@ -47,7 +49,7 @@ In the postintervention model represented by \(G_{\overline X}\), the global Mar
 
 ### Rule 2: action-observation exchange
 
-\begin{theorem}[Rule 2.]
+\begin{theorem}[Rule 2]\label{theorem-rule-2}
 If
 \[
 Y\perp_d Z\mid X,W
@@ -67,7 +69,7 @@ Removing outgoing arrows from \(Z\) neutralizes its downstream causal influence 
 
 ### Rule 3: insertion and deletion of actions
 
-\begin{theorem}[Rule 3.]
+\begin{theorem}[Rule 3]\label{theorem-rule-3}
 If
 \[
 Y\perp_d Z\mid X,W
@@ -87,7 +89,7 @@ The modified graph removes incoming arrows to those \(Z\)-nodes that are not anc
 
 ### Back-door adjustment from the rules
 
-\begin{proposition}
+\begin{proposition}\label{proposition-back-door-adjustment-from-the-rules}
 If \(Z\) satisfies the
 back-door criterion,
 \[
@@ -108,7 +110,7 @@ Rule 2 exchanges action \(x\) for observation \(x\) in the first factor because 
 
 ### Front-door identification as a derivation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-front-door-identification-as-a-derivation}
 Under the front-door graphical criterion for mediator \(M\),
 \[
 p(y\mid\operatorname{do}(x))
@@ -132,14 +134,14 @@ Sum over the interventional mediator distribution.
 
 In semi-Markovian models with latent confounding represented by bidirected edges, the ID algorithm recursively decomposes interventional queries into districts, applies ancestral restriction, and detects hedge structures. It returns an observed-data functional exactly when the query is identifiable.
 
-\begin{definition}
+\begin{definition}\label{definition-identification-and-the-id-algorithm}
 A hedge for
 \(P_x(y)\) is a pair of nested confounded forests satisfying specific root and intervention conditions. Its presence witnesses two causal models with the same observational law but different target intervention laws.
 \end{definition}
 
 ### Completeness
 
-\begin{theorem}
+\begin{theorem}\label{theorem-completeness}
 For causal effects in semi-Markovian graphical models, if a query is identifiable from the observational distribution, then it can be derived by do-calculus together with ordinary probability manipulations.
 \end{theorem}
 

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "24. 杜布不等式与鞅收敛"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/discrete-time-martingales/"
 note_next_url: "/notes/probability-theory/optional-stopping-sampling/"
+note_kind: chapter
+note_chapter: 24
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Maximal inequalities convert control at a terminal time into control of an entir
 
 ### Weak maximal inequality
 
-\begin{definition}
+\begin{definition}\label{definition-weak-maximal-inequality}
 For a process \(X\), write
 \[
 X_n^*=\max_{0\le k\le n}|X_k|.
@@ -22,7 +24,7 @@ For a one-sided submartingale inequality, write
 \(\overline X_n=\max_{0\le k\le n}X_k\).
 \end{definition}
 
-\begin{theorem}[Theorem (Doob weak maximal inequality).]
+\begin{theorem}[Doob weak maximal inequality]\label{theorem-doob-weak-maximal-inequality}
 If \(X_0,\ldots,X_n\) is a nonnegative submartingale, then, for every \(\lambda>0\),
 \[
 \lambda P(\overline X_n\ge\lambda)
@@ -49,7 +51,7 @@ The \(A_k\) are disjoint, \(A_k\in\mathcal F_k\), and their union is
 Sum over \(k\). Nonnegativity gives the final inequality.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-weak-maximal-inequality}
 If \(M\) is a martingale, then
 \[
 \lambda P(M_n^*\ge\lambda)
@@ -60,7 +62,7 @@ because \(|M_k|\) is a nonnegative submartingale.
 
 ### The \(L^p\) maximal inequality
 
-\begin{theorem}[Theorem (Doob \(L^p\) inequality).]
+\begin{theorem}[Doob \(L^p\) inequality]\label{theorem-doob-l-p-inequality}
 If
 \(p>1\), \(q=p/(p-1)\), and \(M_n\in L^p\), then
 \[
@@ -81,12 +83,12 @@ For
 &=\frac{p}{p-1}\mathbb E[X_nX^{p-1}].
 \end{aligned}
 \]
-H?lder's inequality bounds the last expression by
+Hölder's inequality bounds the last expression by
 \(q\|X_n\|_p\|X\|_p^{p-1}\). Divide by
 \(\|X\|_p^{p-1}\). Apply the result to \(|M_k|\).
 \end{proof}
 
-\begin{corollary}[Corollary (\(L^p\) martingale convergence).]
+\begin{corollary}[\(L^p\) martingale convergence]\label{corollary-l-p-martingale-convergence}
 If \(p>1\) and
 \(\sup_n\mathbb E|M_n|^p<\infty\), then there is
 \(M_\infty\in L^p\) such that
@@ -106,7 +108,7 @@ The submartingale convergence theorem below gives almost-sure convergence becaus
 
 ### Upcrossings
 
-\begin{definition}
+\begin{definition}\label{definition-upcrossings}
 For a real sequence
 \(x_0,\ldots,x_n\) and \(a<b\), the number
 \(U_n[a,b]\) of completed upcrossings is the largest \(r\) for which there are indices
@@ -116,7 +118,7 @@ s_1<t_1<s_2<t_2<\cdots<s_r<t_r\le n
 with \(x_{s_j}\le a\) and \(x_{t_j}\ge b\).
 \end{definition}
 
-\begin{theorem}[Theorem (Doob upcrossing inequality).]
+\begin{theorem}[Doob upcrossing inequality]\label{theorem-doob-upcrossing-inequality}
 If \(X_0,\ldots,X_n\) is a submartingale, then
 \[
 (b-a)\mathbb EU_n[a,b]
@@ -151,7 +153,7 @@ Taking expectations in the pathwise account therefore gives
 
 ### Almost-sure convergence
 
-\begin{theorem}[Theorem (submartingale convergence).]
+\begin{theorem}[submartingale convergence]\label{theorem-submartingale-convergence}
 If \(X_n\) is a submartingale and
 \[
 \sup_n\mathbb EX_n^+<\infty,
@@ -178,7 +180,7 @@ so \(\sup_n\mathbb E|X_n|<\infty\). For rational \(a<b\), the upcrossing inequal
 so the limit is finite almost surely.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-almost-sure-convergence}
 Almost-sure convergence plus bounded \(L^1\) norms does not imply \(L^1\) convergence. Uniform integrability is the missing condition and is treated after optional stopping.
 \end{remark}
 

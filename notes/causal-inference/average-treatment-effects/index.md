@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 平均处理效应"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/consistency-exchangeability-and-positivity/"
 note_next_url: "/notes/causal-inference/propensity-scores/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The average treatment effect is a population functional, but its meaning changes
 
 ### Population and subgroup effects
 
-\begin{definition}
+\begin{definition}\label{definition-population-and-subgroup-effects}
 For a target distribution of \(X\),
 \[
 \tau_{\mathrm{ATE}}=\mathbb E\{Y(1)-Y(0)\},
@@ -33,7 +35,7 @@ More generally, a weighted average treatment effect is
 for a nonnegative target weight \(h\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-population-and-subgroup-effects}
 \[
 \tau_{\mathrm{ATE}}=\mathbb E\{\tau(X)\}.
 \]
@@ -46,7 +48,7 @@ Apply iterated expectation to
 
 ### Observed-data identifying functionals
 
-\begin{theorem}
+\begin{theorem}\label{theorem-observed-data-identifying-functionals}
 Under consistency, conditional exchangeability given \(X\), and positivity, the following are equal:
 \[
 \begin{aligned}
@@ -70,7 +72,7 @@ The first equality is standardization. The inverse-weighted equality follows by 
 
 ### The ATT weighting identity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-att-weighting-identity}
 Under mean exchangeability for \(Y(0)\) and positivity,
 \[
 \tau_{\mathrm{ATT}}
@@ -98,7 +100,7 @@ Exchangeability identifies the final conditional mean with
 
 ### Risk ratios and odds ratios
 
-\begin{definition}
+\begin{definition}\label{definition-risk-ratios-and-odds-ratios}
 For binary outcomes,
 \[
 \operatorname{RD}=\mu_1-\mu_0,\qquad
@@ -111,7 +113,7 @@ where \(\mu_a=\mathbb EY(a)\).
 
 These are marginal causal effects. A conditional logistic-regression coefficient is generally not the marginal causal log-odds ratio, even without confounding, because odds ratios are noncollapsible.
 
-\begin{example}
+\begin{example}\label{example-risk-ratios-and-odds-ratios}
 Suppose treatment has no effect and
 \(P(Y=1\mid A,X)=\operatorname{expit}(\alpha+\gamma X)\), with
 \(A\perp X\). The conditional treatment odds ratio is one, and so is the marginal one. If a nonzero constant conditional log-odds effect is introduced, averaging over heterogeneous baseline risks generally yields a marginal odds ratio different from the conditional coefficient, despite randomization.
@@ -119,7 +121,7 @@ Suppose treatment has no effect and
 
 ### Treatment-effect heterogeneity
 
-\begin{proposition}
+\begin{proposition}\label{proposition-treatment-effect-heterogeneity}
 For any partition
 \(G\in\{1,\ldots,K\}\),
 \[
@@ -134,7 +136,7 @@ A zero ATE can conceal large effects of opposite signs. Subgroup discovery, howe
 
 ### Policy value is not the ATE
 
-\begin{definition}
+\begin{definition}\label{definition-policy-value-is-not-the-ate}
 A deterministic treatment rule
 \(d:\mathcal X\to\{0,1\}\) has value
 \[
@@ -156,7 +158,7 @@ The unconstrained optimal rule treats when \(\tau(X)>0\). Resource constraints, 
 
 ### Finite-sample estimators under randomization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-finite-sample-estimators-under-randomization}
 Under Bernoulli randomization with known probability \(p\), the Horvitz-Thompson estimator
 \[
 \widehat\tau_{\mathrm{HT}}=

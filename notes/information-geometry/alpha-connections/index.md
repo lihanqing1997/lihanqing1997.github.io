@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. Alpha 联络"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/statistical-manifolds-cubic-tensor/"
 note_next_url: "/notes/information-geometry/divergences-local-geometry/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ The \(\alpha\)-connections form the standard one-parameter family of affine conn
 
 The whole family is obtained by shifting Levi-Civita by the cubic tensor.
 
-\begin{definition}
+\begin{definition}\label{definition-definition-by-cubic-tensor}
 The \(\alpha\)-connection is defined by
 \[
 \Gamma^{(\alpha)}_{ijk}
@@ -24,7 +26,7 @@ The \(\alpha\)-connection is defined by
 The dual of \(\nabla^{(\alpha)}\) is \(\nabla^{(-\alpha)}\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-definition-by-cubic-tensor}
 The duality relation follows from the symmetry of \(C\):
 \[
 Xg(Y,Z)=g(\nabla_X^{(\alpha)}Y,Z)+g(Y,\nabla_X^{(-\alpha)}Z).
@@ -39,11 +41,11 @@ The Levi-Civita connection already satisfies metric compatibility. The two added
 
 The values \(\alpha=1\) and \(\alpha=-1\) are statistically special.
 
-\begin{definition}
+\begin{definition}\label{definition-exponential-and-mixture-endpoints}
 With the common convention, \(\nabla^{(1)}\) is the exponential connection and \(\nabla^{(-1)}\) is the mixture connection. Exponential families are flat for \(\nabla^{(1)}\); mixture families are flat for \(\nabla^{(-1)}\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-exponential-and-mixture-endpoints}
 Some authors reverse the signs. What matters is the dual pair and the identification of exponential versus mixture affine coordinates.
 \end{remark}
 
@@ -51,7 +53,7 @@ Some authors reverse the signs. What matters is the dual pair and the identifica
 
 Different \(\alpha\) values declare different curves of distributions to be straight.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-geodesics}
 On the positive simplex, \(\alpha=1\) geodesics are straight in log-probability coordinates up to normalization, while \(\alpha=-1\) geodesics are straight in probability coordinates.
 \end{proposition}
 
@@ -63,7 +65,7 @@ The simplex has mixture coordinates \(p_i\), in which mixture geodesics are ordi
 
 The Fisher-Rao geodesics arise at \(\alpha=0\), not at the exponential or mixture endpoints.
 
-\begin{remark}
+\begin{remark}\label{remark-levi-civita-midpoint}
 The \(\alpha=0\) geometry is metric and length-based. The \(\alpha=\pm1\) geometries are affine and projection-based. Both viewpoints are useful but answer different questions.
 \end{remark}
 
@@ -71,7 +73,7 @@ The \(\alpha=0\) geometry is metric and length-based. The \(\alpha=\pm1\) geomet
 
 ### Definition and coordinate formula
 
-\begin{definition}
+\begin{definition}\label{definition-definition-and-coordinate-formula}
 The alpha-connection has
 lowered coefficients
 \[
@@ -88,7 +90,7 @@ where \(\ell_\theta=\log p_\theta\). The conventions are
 Levi--Civita.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-definition-and-coordinate-formula}
 \[
 \Gamma^{(\alpha)}_{ijk}
 =\Gamma^{(0)}_{ijk}-\frac{\alpha}{2}C_{ijk},
@@ -108,7 +110,7 @@ for \(\alpha\) and \(0\); the only change is
 
 ### Exponential and mixture geodesics
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exponential-and-mixture-geodesics}
 In a full regular exponential
 family
 \[

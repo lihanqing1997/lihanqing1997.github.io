@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 扰动理论"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/conditioning-and-stability/"
 note_next_url: "/notes/numerical-analysis/discretization-consistency-convergence/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -13,25 +15,25 @@ Perturbation theory turns sensitivity into inequalities. It is the language behi
 
 ### First-order perturbation expansion
 
-\begin{lemma}
+\begin{lemma}\label{lemma-first-order-perturbation-expansion}
 If \(\Phi\) is differentiable at \(x\), then \(\Phi(x+\Delta x)-\Phi(x)=D\Phi(x)\Delta x+o(\|\Delta x\|)\). The derivative is therefore the first-order amplifier of data error.
 \end{lemma}
 
 ### Linear systems
 
-\begin{proposition}
+\begin{proposition}\label{proposition-linear-systems}
 For \(Ax=b\), perturbations satisfy approximately \(A\Delta x=\Delta b-\Delta A\,x\). Hence \(\|\Delta x\|/\|x\|\) is controlled by \(\kappa(A)(\|\Delta A\|/\|A\|+\|\Delta b\|/\|b\|)\), when the perturbations are small.
 \end{proposition}
 
 ### Simple eigenvalues
 
-\begin{theorem}
+\begin{theorem}\label{theorem-simple-eigenvalues}
 If \(A v=\lambda v\) and \(w^\ast A=\lambda w^\ast\) with \(w^\ast v\ne0\), then a perturbation \(E\) changes the eigenvalue by \(\Delta\lambda=(w^\ast E v)/(w^\ast v)+o(\|E\|)\). Non-normal matrices may therefore have very sensitive eigenvalues.
 \end{theorem}
 
 ### Least squares
 
-\begin{proposition}
+\begin{proposition}\label{proposition-least-squares}
 The sensitivity of a least-squares solution depends on both the condition of \(A\) and the size of the residual. Problems with nearly rank-deficient design matrices require orthogonal factorizations or regularization rather than the normal equations alone.
 \end{proposition}
 
@@ -45,7 +47,7 @@ Perturbation bounds are usually obtained by linearizing the defining equation, s
 
 ### Linear systems
 
-\begin{theorem}
+\begin{theorem}\label{theorem-linear-systems}
 Let
 \(Ax=b\), and suppose
 \((A+\Delta A)(x+\Delta x)=b+\Delta b\). If
@@ -77,7 +79,7 @@ and \(\|b\|\le\|A\|\|x\|\) yield the result.
 
 ### Simple eigenvalues
 
-\begin{theorem}[Theorem (first-order eigenvalue perturbation).]
+\begin{theorem}[first-order eigenvalue perturbation]\label{theorem-first-order-eigenvalue-perturbation}
 Let \(Ax=\lambda x\) and
 \(y^*A=\lambda y^*\), with \(y^*x\ne0\). For \(A(t)=A+tE\), a differentiable
 simple eigenvalue branch satisfies
@@ -102,7 +104,7 @@ eigenvalues despite moderate entries.
 
 ### Bauer--Fike and pseudospectra
 
-\begin{theorem}[Theorem (Bauer--Fike).]
+\begin{theorem}[Bauer--Fike]\label{theorem-bauer-fike}
 If
 \(A=V\Lambda V^{-1}\), then every eigenvalue \(\mu\) of \(A+E\) satisfies
 \[

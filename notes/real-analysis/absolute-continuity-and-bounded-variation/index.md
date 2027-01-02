@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "20. 有界变差与绝对连续性"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/riemann-stieltjes-integration/"
 note_next_url: "/notes/real-analysis/fundamental-theorem-of-calculus-and-change-of-variables/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Bounded variation controls total oscillation. Absolute continuity is stronger: i
 
 Variation measures the total amount a function moves.
 
-\begin{definition}
+\begin{definition}\label{definition-total-variation}
 The total variation of \(f:[a,b]\to\mathbb R\) is \(V_a^b(f)=\sup_P\sum_i |f(x_i)-f(x_{i-1})|\), where the supremum is over finite partitions.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-total-variation}
 \(f\) has bounded variation if and only if \(f=g-h\) for two increasing functions \(g,h\).
 \end{proposition}
 
@@ -27,7 +29,7 @@ The total variation of \(f:[a,b]\to\mathbb R\) is \(V_a^b(f)=\sup_P\sum_i |f(x_i
 If \(f\) has bounded variation, set \(g(x)=V_a^x(f)\) and \(h(x)=g(x)-f(x)\). Both are increasing because variation over a larger interval increases and dominates increments of \(f\). Conversely, the variation of \(g-h\) is at most the variation of \(g\) plus the variation of \(h\), finite on \([a,b]\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-total-variation-2}
 If \(f\in BV([a,b])\), then \(f\) is bounded, has one-sided limits at every interior point, and has at most countably many discontinuities. Moreover,
 \[
 |f(y)-f(x)|\le V_x^y(f),\qquad
@@ -43,11 +45,11 @@ The inequalities follow directly from the supremum over partitions. The Jordan d
 
 Absolute continuity is uniform smallness of image variation over collections of short intervals.
 
-\begin{definition}
+\begin{definition}\label{definition-absolute-continuity}
 \(f\) is absolutely continuous on \([a,b]\) if for every \(\varepsilon>0\) there is \(\delta>0\) such that disjoint intervals \((a_k,b_k)\) with \(\sum_k(b_k-a_k)\lt \delta\) satisfy \(\sum_k|f(b_k)-f(a_k)|\lt \varepsilon\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-absolute-continuity}
 Absolute continuity implies uniform continuity and bounded variation.
 \end{proposition}
 
@@ -63,7 +65,7 @@ families, each having total length below \(\delta\). Absolute continuity bounds 
 
 Absolutely continuous functions are exactly indefinite integrals of \(L^1\) functions.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fundamental-characterization}
 \(f\) is absolutely continuous on \([a,b]\) if and only if there is \(g\in L^1([a,b])\) such that \(f(x)=f(a)+\int_a^x g(t)\,\mathrm{d}t\). In that case \(f'=g\) almost everywhere.
 \end{theorem}
 
@@ -91,7 +93,7 @@ Differentiation of indefinite integrals identifies \(g=f'\) almost everywhere.
 
 Bounded variation allows movement on sets of Lebesgue measure zero.
 
-\begin{example}[Example (Cantor singular function).]
+\begin{example}[Cantor singular function]\label{example-cantor-singular-function}
 The Cantor function \(C:[0,1]\to[0,1]\) is continuous and increasing, maps the Cantor set onto \([0,1]\), and is constant on every complementary middle-third interval. Consequently \(C'=0\) almost everywhere, because the complement of the Cantor set has full measure. Yet \(C(1)-C(0)=1\), so
 \[
 C(1)-C(0)\ne\int_0^1C'(x)\,\mathrm{d}x.
@@ -103,7 +105,7 @@ It has bounded variation \(1\) but is not absolutely continuous.
 
 Bounded-variation functions are distribution functions of signed measures.
 
-\begin{theorem}[Theorem (Lebesgue decomposition of a \(BV\) function).]
+\begin{theorem}[Lebesgue decomposition of a \(BV\) function]\label{theorem-lebesgue-decomposition-of-a-bv-function}
 After choosing a right-continuous representative, every \(f\in BV([a,b])\) decomposes, up to an additive constant, as
 \[
 f=f_{\mathrm{ac}}+f_{\mathrm{jump}}+f_{\mathrm{sc}},

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 贝叶斯规则、极小极大规则与最不利�
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/risk-sets-convex-geometry/"
 note_next_url: "/notes/statistical-decision-theory/admissibility-and-complete-classes/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Bayes and minimax analysis are dual operations on the risk function. A prior ave
 
 ### Bayes and minimax values
 
-\begin{definition}
+\begin{definition}\label{definition-bayes-and-minimax-values}
 For a prior \(\Pi\),
 \[
 r(\Pi,\delta)
@@ -28,7 +30,7 @@ r^*=\inf_\delta\sup_{\theta\in\Theta}R(\theta,\delta).
 A least favorable prior maximizes \(r_\Pi\) over priors.
 \end{definition}
 
-\begin{proposition}[Proposition (weak duality).]
+\begin{proposition}[weak duality]\label{proposition-weak-duality}
 \[
 \sup_\Pi\inf_\delta r(\Pi,\delta)
 \leq
@@ -47,7 +49,7 @@ Taking the infimum over \(\delta\) on the left preserves the inequality, and the
 
 ### A finite minimax theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-a-finite-minimax-theorem}
 Suppose the parameter set and the set of nonrandomized rules are finite, and permit randomization over rules. Then
 \[
 \sup_{\pi\in\Delta(\Theta)}
@@ -77,7 +79,7 @@ On general spaces, equality requires conditions such as compactness of an approp
 
 ### Least favorable priors
 
-\begin{theorem}[Theorem (Bayes–minimax certificate).]
+\begin{theorem}[Bayes–minimax certificate]\label{theorem-bayesminimax-certificate}
 Suppose \(\delta^*\) is Bayes under \(\Pi^*\) and
 \[
 \sup_\theta R(\theta,\delta^*)
@@ -105,7 +107,7 @@ A constant-risk Bayes rule automatically satisfies the equality. More generally,
 
 ### Normal mean with bounded parameter space
 
-\begin{example}
+\begin{example}\label{example-normal-mean-with-bounded-parameter-space}
 Observe
 \(X\sim N(\theta,\sigma^2)\), \(\theta\in[-m,m]\), under squared-error loss. For the symmetric two-point prior
 \[
@@ -122,7 +124,7 @@ Its Bayes risk gives a computable lower bound on the minimax risk over \([-m,m]\
 
 ### Invariant location estimation
 
-\begin{example}[Example (Gaussian location).]
+\begin{example}[Gaussian location]\label{example-gaussian-location}
 Observe
 \(X\sim N(\theta,\sigma^2)\), \(\theta\in\mathbb R\), under squared loss. The equivariant estimator \(\delta(X)=X\) has constant risk
 \[
@@ -145,7 +147,7 @@ Hence weak duality yields \(r^*\geq\sigma^2\), while \(X\) gives
 
 ### Saddle points
 
-\begin{definition}
+\begin{definition}\label{definition-saddle-points}
 A pair \((\Pi^*,\delta^*)\) is a saddle point if
 \[
 r(\Pi,\delta^*)

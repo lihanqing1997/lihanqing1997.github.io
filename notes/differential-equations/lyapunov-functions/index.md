@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 李雅普诺夫函数"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/stability-of-equilibria/"
 note_next_url: "/notes/differential-equations/invariant-manifolds/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ a controlled sign.
 
 ### Direct stability theorem
 
-\begin{theorem}[Theorem (Lyapunov).]
+\begin{theorem}[Lyapunov]\label{theorem-lyapunov}
 Let \(x^*=0\), and
 suppose \(V\in C^1\) near zero satisfies
 \[
@@ -41,7 +43,7 @@ giving convergence.
 
 ### Exponential estimates
 
-\begin{proposition}
+\begin{proposition}\label{proposition-exponential-estimates}
 If locally
 \[
 c_1\|x\|^2\le V(x)\le c_2\|x\|^2,
@@ -64,7 +66,7 @@ roots.
 
 ### LaSalle invariance principle
 
-\begin{theorem}[Theorem (LaSalle).]
+\begin{theorem}[LaSalle]\label{theorem-lasalle}
 Let \(K\) be compact
 and positively invariant, and let \(\dot V\le0\) on \(K\). Every trajectory in
 \(K\) approaches the largest invariant subset of
@@ -83,7 +85,7 @@ subset.
 
 ### Quadratic functions for linear systems
 
-\begin{theorem}
+\begin{theorem}\label{theorem-quadratic-functions-for-linear-systems}
 A matrix \(A\) is Hurwitz if
 and only if for every \(Q\succ0\) there is a unique \(P\succ0\) satisfying
 \[

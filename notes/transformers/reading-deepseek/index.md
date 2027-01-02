@@ -12,7 +12,8 @@ note_chapter: 23
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Reconcile total and active parameter counts, interpret a reported training cost, and trace the distinct pipelines for R1-Zero, R1, and distilled students.</p>
+**Learning goal.** Reconcile total and active parameter counts, interpret a reported training cost, and trace the distinct pipelines for R1-Zero, R1, and distilled students.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="preference" lab_label="Lab 4 · Preferences" %}
@@ -24,7 +25,7 @@ Read the DeepSeek-V3 and R1 reports side by side. In V3, distinguish the stored 
 
 DeepSeek-V3 reports \(P_{\mathrm{total}}=671\) billion parameters and \(P_{\mathrm{active}}=37\) billion per token. Its sparse expert layers route tokens to subsets of the available expert weights. It also uses *multi-head latent attention* (MLA) to reduce the representation retained for previous tokens. **Expert routing controls which feed-forward parameters are applied. Attention caching controls which past-token states are stored for future queries.** These address different costs. <a href="#source-v3" aria-label="Source 1">[1]</a>
 
-\begin{example}[[Worked example 23.1 (Two denominators for resource claims).](#v3-resources){: .note-permalink}]
+\begin{workedexample}[Two denominators for resource claims]\label{v3-resources}
 The active share is \(P_{\mathrm{active}}/P_{\mathrm{total}}=37/671\simeq5.51\%\). In a hypothetical uncompressed two-byte-per-parameter representation, all weights occupy about \(671\times10^9\times2=1.342\) TB in decimal units, independent of which experts one token visits. This calculation omits caches and other allocations. The fraction \(5.51\%\) gives neither a measured latency ratio nor a proportional reduction in end-to-end cost.
 
 Table 1 reports time on H800 graphics processors. One *GPU-hour* is one processor running for one hour. The three stages use 2,664, 119, and 5 thousand GPU-hours for pretraining, context extension, and post-training respectively. Their total is
@@ -32,8 +33,7 @@ Table 1 reports time on H800 graphics processors. One *GPU-hour* is one processo
 H=(2664+119+5)\times1000=2{,}788{,}000\ \text{GPU-hours}.
 \]
 At the authors' assumed price \(c_{\mathrm{hour}}=2\) US dollars per GPU-hour, the implied cost is \(c_{\mathrm{hour}}H=5{,}576{,}000\) US dollars. Wall-clock hours would also depend on how many processors ran at once. These figures cover the official V3 training stages. The authors exclude earlier research and ablations, and this table gives no cost for the separate R1 pipeline. <a href="#source-v3">[1]</a>
-\end{example}
-{: #v3-resources data-result-number="23.1"}
+\end{workedexample}
 
 ### How a low-dimensional cache can serve many heads {#how-a-low-dimensional-cache-can-serve-many-heads}
 
@@ -93,22 +93,15 @@ Another collection design chooses a prompt first and retries until one solution 
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-accepted-cost}
+A teacher can generate 200 candidate solutions per hour and an exact verifier accepts each with probability \(0.25\). If acceptance falls to \(0.10\) on a harder prompt distribution, what happens to expected generation time per accepted solution?
 
-<li id="exercise-accepted-cost" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-accepted-cost">Exercise 23.1.</a></strong> A teacher can generate 200 candidate solutions per hour and an exact verifier accepts each with probability \(0.25\). If acceptance falls to \(0.10\) on a harder prompt distribution, what happens to expected generation time per accepted solution?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Start with candidates per accepted solution for independent trials.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 For i.i.d. candidate acceptance with probability \(p>0\), let \(N\) count candidates up to and including the first acceptance. Then \(P(N>k)=(1-p)^k\) and
 
 \[
@@ -118,72 +111,45 @@ For i.i.d. candidate acceptance with probability \(p>0\), let \(N\) count candid
 At 200 candidates per hour this gives \(4/200=0.02\) hours (1.2 minutes) at \(p=0.25\) and \(10/200=0.05\) hours (3 minutes) at \(p=0.10\). The ratio is \(2.5\) under fixed throughput.
 
 If instead one first chooses a prompt with acceptance \(p_X\) and keeps sampling that same prompt until it passes, the expected number is \(\mathbb E[1/p_X]\) for positive rates. A mean rate of \(0.10\) across heterogeneous prompts alone does not determine that time. The experiment must specify whether each retry keeps or redraws the prompt.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-v3-latent-cache}
+At 4,096 positions in a single sequence, compute the ideal two-byte KV payload for the main V3 decoder under the latent-cache convention above. Which measured claim would require timing on real hardware?
 
-</li>
-
-<li id="exercise-v3-latent-cache" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-v3-latent-cache">Exercise 23.2.</a></strong> At 4,096 positions in a single sequence, compute the ideal two-byte KV payload for the main V3 decoder under the latent-cache convention above. Which measured claim would require timing on real hardware?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Multiply the per-position bytes by the sequence length and divide by \(2^{20}\) for MiB.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Each position requires \(61(576)(2)=70{,}272\) bytes across the 61 main layers. At 4,096 positions this is \(287{,}834{,}112\) bytes, or \(274.5\) MiB. Doubling the number of such sequences doubles the payload. To claim a speedup from this compression one would need elapsed times under matched hardware, batch size, prompt length, output length and precision. Byte counts capture neither reconstruction cost nor the achieved memory bandwidth.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-filtered-teacher}
+A teacher is correct on 40% of attempts at one prompt. Its verifier accepts 90% of correct attempts and 10% of wrong ones. If accepted solutions become demonstration targets, what fraction of targets are wrong? What observation could estimate this fraction in practice?
 
-</li>
-
-<li id="exercise-filtered-teacher" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-filtered-teacher">Exercise 23.3.</a></strong> A teacher is correct on 40% of attempts at one prompt. Its verifier accepts 90% of correct attempts and 10% of wrong ones. If accepted solutions become demonstration targets, what fraction of targets are wrong? What observation could estimate this fraction in practice?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Let \(C\) mean a correct answer and \(A\) mean acceptance. Compute \(P(A\cap C^c)\) and \(P(A\cap C)\) before using \(P(C^c\mid A)\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Per candidate the accepted-correct mass is \(0.4(0.9)=0.36\) and the accepted-wrong mass is \(0.6(0.1)=0.06\). Write \(C\) for correctness and \(A\) for acceptance. The total accepted mass is \(P(A)=0.36+0.06=0.42\). The fraction wrong among accepted answers is \(P(C^c\mid A)=0.06/0.42=1/7\). Training on retained outputs therefore exposes the student to some incorrect demonstrations even with high verifier sensitivity. To estimate their fraction, independently grade a random sample of retained solutions with a trustworthy answer key or expert review.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-capped-teacher}
+Give each easy or hard prompt at most two attempts, stop on success, and retain at most one solution per prompt. For the equal mixture and rates above, compute the hard share among retained solutions and the mean number of calls per proposed prompt.
 
-</li>
-
-<li id="exercise-capped-teacher" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-capped-teacher">Exercise 23.4.</a></strong> Give each easy or hard prompt at most two attempts, stop on success, and retain at most one solution per prompt. For the equal mixture and rates above, compute the hard share among retained solutions and the mean number of calls per proposed prompt.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Compute the probability of at least one acceptance within each prompt type before applying Bayes’ rule.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The retention probabilities are \(1-0.1^2=0.99\) for easy prompts and \(1-0.9^2=0.19\) for hard ones. The hard share is \(0.19/(0.99+0.19)\simeq0.161\). The second call is made after a first failure, so mean calls are \([1+0.1+1+0.9]/2=1.5\). The cap increases hard-task representation relative to one attempt while still underrepresenting the original \(50\%\) share.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">Bring one real table and one alternative explanation to the final chapter. The projects turn them into a reproducible comparison. <a href="../research-and-reading/">Research directions and independent reading →</a></p>
 

@@ -12,12 +12,15 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Express a policy through its discounted state–action frequencies and recover a policy from a feasible flow.
+{: .note-learning-goal}
+
 {::nomarkdown}
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
 {:/nomarkdown}
 
 {::nomarkdown}
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">Sources and further reading</a></nav>
 {:/nomarkdown}
 
 {::nomarkdown}
@@ -28,7 +31,7 @@ note_chapter: 3
 
 Fix a finite discounted MDP and a start distribution \(\rho\). If \(T\) is independent of the trajectory with \(\mathbb P(T=t)=(1-\gamma)\gamma^t\), then the distribution of \((S_T,A_T)\) is the occupancy measure.
 
-\begin{definition}[[Definition 3.1 (Normalized discounted occupancy).](#definition-normalized-discounted-occupancy){: .note-permalink}]
+\begin{definition}[Normalized discounted occupancy]\label{definition-normalized-discounted-occupancy}
 For any policy, including a history-dependent one, define the normalized state-action occupancy and its state marginal by
 \[
 d_\rho^\pi(s,a)=(1-\gamma)\sum_{t\ge0}\gamma^t\mathbb P_\rho^\pi(S_t=s,A_t=a),
@@ -36,9 +39,8 @@ d_\rho^\pi(s,a)=(1-\gamma)\sum_{t\ge0}\gamma^t\mathbb P_\rho^\pi(S_t=s,A_t=a),
 \]
 All terms are nonnegative, so summing them in either order gives \(\sum_{s,a}d_\rho^\pi(s,a)=1\). This notation always reserves \(d_\rho^\pi\) for state-action mass and \(d_{\rho,S}^\pi\) for state mass.
 \end{definition}
-{: #definition-normalized-discounted-occupancy data-result-number="3.1"}
 
-\begin{proposition}[[Proposition 3.2 (occupancy identities).](#proposition-occupancy-identities){: .note-permalink}]
+\begin{proposition}[occupancy identities]\label{proposition-occupancy-identities}
 For every bounded \(f\),
 \[
 \mathbb E_\rho^\pi\sum_{t\ge0}\gamma^tf(S_t,A_t)
@@ -51,9 +53,8 @@ d_{\rho,S}^\pi(s')=(1-\gamma)\rho(s')
 \]
 For stationary \(\pi\), \(d_\rho^\pi(s,a)=d_{\rho,S}^\pi(s)\pi(a\mid s)\).
 \end{proposition}
-{: #proposition-occupancy-identities data-result-number="3.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-proposition-occupancy-identities}
 The series of absolute expected values is bounded by \(\|f\|_\infty/(1-\gamma)\). Therefore
 \[
 \begin{aligned}
@@ -75,16 +76,14 @@ d_{\rho,S}^\pi(s')-(1-\gamma)\rho(s')
 \]
 Under stationarity, substitute \(\mathbb P(S_t=s,A_t=a)=\mathbb P(S_t=s)\pi(a\mid s)\) into the defining sum to obtain the factorization.
 \end{proof}
-{: #proof-proposition-occupancy-identities data-proof-status="proof"}
 
 ### 3.2  Realizing a feasible flow {#realization}
 
-\begin{theorem}[[Theorem 3.3 (finite occupancy polytope).](#theorem-finite-occupancy-polytope){: .note-permalink}]
+\begin{theorem}[finite occupancy polytope]\label{theorem-finite-occupancy-polytope}
 An array \(d\ge0\) is the occupancy of a stationary randomized policy if and only if its state marginal \(d_S\) satisfies the flow equations above. A realizing policy is \(\pi(a\mid s)=d(s,a)/d_S(s)\) whenever \(d_S(s)>0\).
 \end{theorem}
-{: #theorem-finite-occupancy-polytope data-result-number="3.3"}
 
-\begin{proof}
+\begin{proof}\label{proof-theorem-finite-occupancy-polytope}
 Necessity was proved above. Conversely, summing the assumed flow equations gives
 \[
 \sum_{s,a}d(s,a)=(1-\gamma)+\gamma\sum_{s,a}d(s,a),
@@ -104,7 +103,6 @@ The actual occupancy marginal \(\tilde d_S\) for this policy satisfies the same 
 \]
 Because \(\gamma<1\), \(z=0\); hence \(d=d_\rho^\pi\). In particular, any history-dependent policy's occupancy can be realized by a stationary randomized one for the fixed initial law \(\rho\).
 \end{proof}
-{: #proof-theorem-finite-occupancy-polytope data-proof-status="proof"}
 
 For a stationary policy, treating state distributions as column vectors, \[d_{\rho,S}^\pi=(1-\gamma)(I-\gamma P_\pi^\top)^{-1}\rho.\] Thus every achievable occupancy has a stationary realization. The time-by-time construction in [Chapter 1](/notes/reinforcement-learning/markov-decision-processes/#returns) preserves more marginals and can require a different policy at each time.
 
@@ -112,7 +110,7 @@ For a stationary policy, treating state distributions as column vectors, \[d_{\r
 
 Let \(J_\rho^*=\langle\rho,V^*\rangle\), \(P_aW(s)=\sum_x P(x\mid s,a)W(x)\) and \(\langle d,r\rangle=\sum_{s,a}d(s,a)r(s,a)\). Write the flow equations as \(Bd=(1-\gamma)\rho\) where \((B^\top W)(s,a)=W(s)-\gamma P_aW(s)\). For \(d\ge0\) the Lagrangian is \[L(d,W)=\langle\rho,W\rangle+\frac{\langle d,r-B^\top W\rangle}{1-\gamma}.\] Its supremum over \(d\) is finite exactly when \(B^\top W\ge r\). See [Appendix C](/notes/reinforcement-learning/convex-optimization-and-duality/#duality) for the general form.
 
-\begin{theorem}[[Theorem 3.4 (occupancy–Bellman duality).](#theorem-occupancybellman-duality){: .note-permalink}]
+\begin{theorem}[occupancy–Bellman duality]\label{theorem-occupancybellman-duality}
 Let \(\mathcal D_\rho\) be the nonnegative arrays satisfying discounted flow. Then
 \[
 \max_{d\in\mathcal D_\rho}\frac{\langle d,r\rangle}{1-\gamma}
@@ -120,9 +118,8 @@ Let \(\mathcal D_\rho\) be the nonnegative arrays satisfying discounted flow. Th
 =J_\rho^*.
 \]
 \end{theorem}
-{: #theorem-occupancybellman-duality data-result-number="3.4"}
 
-\begin{proof}
+\begin{proof}\label{proof-theorem-occupancybellman-duality}
 For dual-feasible \(W\) and primal-feasible \(d\), use flow to calculate the exact gap:
 \[
 \begin{aligned}
@@ -137,9 +134,8 @@ d_\rho^{\pi^*}(s,a)[V^*(s)-r(s,a)-\gamma P_aV^*(s)]=0.
 \]
 Their gap is zero. This constructs optimizers and proves strong duality directly. For any optimal pair \((d,W)\), the same nonnegative gap sum gives complementary slackness at every positive-mass action.
 \end{proof}
-{: #proof-theorem-occupancybellman-duality data-proof-status="proof"}
 
-\begin{proposition}[[Proposition 3.5 (optimality on visited states).](#proposition-optimality-on-visited-states){: .note-permalink}]
+\begin{proposition}[optimality on visited states]\label{proposition-optimality-on-visited-states}
 Let
 \(g(s,a)=V^*(s)-r(s,a)-\gamma P_aV^*(s)\ge0\). For every policy,
 \[
@@ -147,9 +143,8 @@ J_\rho^*-J_\rho(\pi)=\frac{\langle d_\rho^\pi,g\rangle}{1-\gamma}.
 \]
 Consequently \(\pi\) is optimal for \(\rho\) exactly when \(d_\rho^\pi(s,a)>0\) implies \(g(s,a)=0\).
 \end{proposition}
-{: #proposition-optimality-on-visited-states data-result-number="3.5"}
 
-\begin{proof}
+\begin{proof}\label{proof-proposition-optimality-on-visited-states}
 Multiply the occupancy flow equation by \(V^*(s')\) and sum:
 \[
 \sum_{s,a}d_\rho^\pi(s,a)[V^*(s)-\gamma P_aV^*(s)]
@@ -162,20 +157,18 @@ Subtract \(\langle d_\rho^\pi,r\rangle=(1-\gamma)J_\rho(\pi)\) to obtain the gap
 \]
 Optimality for a single initial distribution places no restriction on actions at states that policy never visits.
 \end{proof}
-{: #proof-proposition-optimality-on-visited-states data-proof-status="proof"}
 
 ### 3.4  The performance difference lemma {#performance}
 
-\begin{theorem}[[Theorem 3.6 (performance difference).](#theorem-performance-difference){: .note-permalink}]
+\begin{theorem}[performance difference]\label{theorem-performance-difference}
 For stationary policies \(\pi,\pi'\),
 \[
 J_\rho(\pi')-J_\rho(\pi)
 =\frac1{1-\gamma}\sum_{s,a}d_\rho^{\pi'}(s,a)A^\pi(s,a).
 \]
 \end{theorem}
-{: #theorem-performance-difference data-result-number="3.6"}
 
-\begin{proof}
+\begin{proof}\label{proof-theorem-performance-difference}
 Under the trajectory law of \(\pi'\), the one-step identity gives
 \[
 \mathbb E A^\pi(S_t,A_t)
@@ -191,9 +184,8 @@ Multiply by \(\gamma^t\) and sum only to \(n-1\):
 \]
 Here \(|\gamma^n\mathbb E V^\pi(S_n)|\le\gamma^nR_{\max}/(1-\gamma)\to0\), and \(\mathbb E G^{(n)}\to J_\rho(\pi')\). Also \(|A^\pi|\le2R_{\max}/(1-\gamma)\), so the advantage series is absolutely integrable. Pass to the limit and use the occupancy identity to obtain the formula.
 \end{proof}
-{: #proof-theorem-performance-difference data-proof-status="proof"}
 
-\begin{example}[[Worked example 3.7 (advantage and repeated improvement).](#example-advantage-and-repeated-improvement){: .note-permalink}]
+\begin{workedexample}[advantage and repeated improvement]\label{example-advantage-and-repeated-improvement}
 In one state, let actions \(a,b\) have rewards \(0,1\), both returning to that state, and let \(\pi(b)=p\). Then
 \[
 V^\pi=\frac p{1-\gamma},\quad
@@ -206,127 +198,82 @@ Thus \(A^\pi(a)=-p\), \(A^\pi(b)=1-p\). For \(\pi'(b)=q\),
 \quad J(\pi')-J(\pi)=\frac{q-p}{1-\gamma}.
 \]
 The advantage measures one-step improvement; occupancy and the horizon factor accumulate its repeated effect.
-\end{example}
-{: #example-advantage-and-repeated-improvement data-result-number="3.7"}
+\end{workedexample}
 
-\begin{corollary}[[Corollary 3.8 (One-step suboptimality).](#policy-loss){: .note-permalink}]
+\begin{corollary}[One-step suboptimality]\label{policy-loss}
 For stationary \(\pi\), \[0\le J_\rho^*-J_\rho(\pi)\le \frac{\mathbb E_{s\sim d_{\rho,S}^{\pi^*}}[(TV^\pi)(s)-V^\pi(s)]}{1-\gamma}.\] If \(d_{\rho,S}^{\pi^*}\le C\nu\) pointwise, the expectation can be replaced by \(C\mathbb E_\nu[TV^\pi-V^\pi]\).
 \end{corollary}
-{: #policy-loss data-result-number="3.8"}
 
-\begin{proof}
+\begin{proof}\label{proof-policy-loss}
 Take \(\pi'=\pi^*\) and maximize \(A^\pi(s,a)\) separately at each state. This maximum is nonnegative since \(\sum_a\pi(a\mid s)A^\pi(s,a)=0\). The density bound now applies.
 \end{proof}
-{: data-proof-status="proof" #proof-policy-loss}
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-3-1}
+In the one-state example, take \(p=1/4,q=3/4,\gamma=1/2\). Compute both values and the performance difference.
 
-<li id="exercise-3-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-3-1">Exercise 3.1.</a></strong> In the one-state example, take \(p=1/4,q=3/4,\gamma=1/2\). Compute both values and the performance difference.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Evaluate the one-state geometric returns and check the occupancy advantage independently.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 \(V^\pi=1/2\), \(V^{\pi'}=3/2\), and the difference is \(1\). The occupancy advantage is \(q-p=1/2\), divided by \(1-\gamma=1/2\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-3-2}
+Show directly from the flow equations that \(\langle d,r\rangle/(1-\gamma)\) is a linear objective over a compact polytope.
 
-</li>
-
-<li id="exercise-3-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-3-2">Exercise 3.2.</a></strong> Show directly from the flow equations that \(\langle d,r\rangle/(1-\gamma)\) is a linear objective over a compact polytope.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Sum the flow equations to obtain total mass, then use closedness and finite-dimensional boundedness.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The constraints are finitely many linear equalities and inequalities. Summing flow shows \(\sum d=1\), so the feasible set is closed and bounded, hence compact. Nonemptiness follows from any stationary policy. The objective is linear, so its maximum is attained. Bellman duality is established in the optimality chapter.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-3-3}
+A chain starts at \(A\), moves to \(B\) and stays there. Compute its normalized discounted state weights.
 
-</li>
-
-<li id="exercise-3-3" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-3-3">Exercise 3.3.</a></strong> A chain starts at \(A\), moves to \(B\) and stays there. Compute its normalized discounted state weights.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Separate the first time from the geometric tail.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The weight at \(A\) is \(1-\gamma\). The rest is \((1-\gamma)\sum_{t\ge1}\gamma^t=\gamma\) at \(B\). The weights sum to one, although ordinary visit counts at \(B\) diverge.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-3-4}
+Why can a dual-optimal \(W\) differ from \(V^*\) at an unreachable state?
 
-</li>
-
-<li id="exercise-3-4" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-3-4">Exercise 3.4.</a></strong> Why can a dual-optimal \(W\) differ from \(V^*\) at an unreachable state?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Consider a state that no action can reach from the initial distribution.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The objective weights \(W\) only through \(\rho\). If a state is unreachable from \(\rho\) under every action and has a self-loop of reward zero, any nonnegative value at that state satisfies its Bellman inequality without changing the objective. The minimal feasible vector is \(V^*\), but the LP minimizer need not be unique.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-3-5}
+Can two policies have the same discounted occupancy and different time-zero actions?
 
-</li>
-
-<li id="exercise-3-5" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-3-5">Exercise 3.5.</a></strong> Can two policies have the same discounted occupancy and different time-zero actions?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Use a single state and \(\gamma=1/2\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Choose \(a\) at time zero and \(b\) thereafter, or reverse the two actions. The discounted mass at time zero is \(1/2\) and the remaining mass is \(1/2\). Each policy has occupancy \((1/2,1/2)\).
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3><ul>
 <li><a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade and Sun, Reinforcement Learning: Theory and Algorithms (June 27, 2026), Ch. 1, 9</a></li>
 <li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, Reinforcement Learning: An Introduction, second edition</a></li>
 </ul></section>

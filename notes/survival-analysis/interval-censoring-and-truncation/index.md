@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 区间删失与截断"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/accelerated-failure-time-transformation-models/"
 note_next_url: "/notes/survival-analysis/competing-risks-multistate-models/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Right censoring reveals that an event lies after one time. Interval censoring re
 
 ### Interval-censored likelihood
 
-\begin{definition}
+\begin{definition}\label{definition-interval-censored-likelihood}
 An interval-censored observation is
 \[
 O_i=(L_i,R_i],\qquad 0\le L_i<R_i\le\infty,
@@ -21,7 +23,7 @@ O_i=(L_i,R_i],\qquad 0\le L_i<R_i\le\infty,
 known to contain \(T_i\). Exact observation has \(L_i=R_i=T_i\) in a density formulation; right censoring has \(R_i=\infty\); left censoring has \(L_i=0\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-interval-censored-likelihood}
 Under noninformative inspection,
 \[
 L(F)=\prod_{i=1}^n
@@ -41,7 +43,7 @@ Independence across subjects gives the product. Noninformative inspection allows
 
 ### Turnbull nonparametric maximum likelihood estimator
 
-\begin{definition}
+\begin{definition}\label{definition-turnbull-nonparametric-maximum-likelihood-estimator}
 Form the maximal intersections
 \(I_1,\ldots,I_m\) of the observed intervals: disjoint intervals on which every observation indicator
 \(1\{I_j\subset(L_i,R_i]\}\) is constant. Put probability mass
@@ -57,7 +59,7 @@ a_{ij}=1\{I_j\subset(L_i,R_i]\}.
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (finite-support reduction).]
+\begin{theorem}[finite-support reduction]\label{theorem-finite-support-reduction}
 There exists a nonparametric maximum likelihood estimator supported on the maximal intersections. Hence the infinite-dimensional likelihood maximization reduces to concave maximization over the simplex \(\Delta_{m-1}\).
 \end{theorem}
 
@@ -72,7 +74,7 @@ enter the likelihood. Moving all mass within a region on which the vector
 
 ### Self-consistency and EM updates
 
-\begin{proposition}
+\begin{proposition}\label{proposition-self-consistency-and-em-updates}
 Given current masses \(p^{(r)}\), define
 \[
 w_{ij}^{(r)}
@@ -97,7 +99,7 @@ Maximizing over the simplex gives
 \(p_j=n^{-1}\sum_iw_{ij}^{(r)}\). Jensen's inequality yields the EM monotonicity property. At an interior fixed point, the Lagrange score for every \(p_j\) is equal.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-self-consistency-and-em-updates}
 Suppose observations are
 \((0,2],(1,3],(2,4]\). The maximal intersections are
 \((0,1],(1,2],(2,3],(3,4]\). The first observation permits the first two cells, the second permits the middle two, and the third permits the last two. The likelihood is
@@ -109,7 +111,7 @@ The data do not identify how mass is distributed inside each cell, only the cell
 
 ### Current-status data and cube-root asymptotics
 
-\begin{definition}
+\begin{definition}\label{definition-current-status-data-and-cube-root-asymptotics}
 In current-status sampling, observe one inspection time \(C\) and
 \[
 \Delta=1\{T\le C\}.
@@ -121,7 +123,7 @@ Conditional on \(C=c\),
 The NPMLE is isotonic regression of \(\Delta_i\) on ordered inspection times.
 \end{definition}
 
-\begin{theorem}[Theorem (local limit, schematic).]
+\begin{theorem}[local limit, schematic]\label{theorem-local-limit-schematic}
 If \(F_0\) and the inspection-time distribution have positive continuous densities \(f_0\) and \(g\) at an interior point \(t_0\), then
 \[
 n^{1/3}\{\widehat F(t_0)-F_0(t_0)\}
@@ -143,7 +145,7 @@ This non-Gaussian limit explains why ordinary Wald intervals fail. Likelihood-ra
 
 ### Left truncation and product-limit estimation
 
-\begin{definition}
+\begin{definition}\label{definition-left-truncation-and-product-limit-estimation}
 With entry \(A_i\), event time \(T_i\), and right censoring \(C_i\), subject \(i\) is observed only if \(A_i\le T_i\). Set
 \[
 X_i=T_i\wedge C_i,\qquad
@@ -153,7 +155,7 @@ N_i(t)=1\{X_i\le t,\Delta_i=1\}.
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (delayed-entry product limit).]
+\begin{theorem}[delayed-entry product limit]\label{theorem-delayed-entry-product-limit}
 Under independent truncation and censoring in the relevant filtration,
 \[
 \widehat\Lambda(t)
@@ -173,7 +175,7 @@ M_i(t)=N_i(t)-\int_0^tY_i(u)\,\mathrm{d}\Lambda(u)
 is a martingale. Dividing the aggregate increment by the delayed-entry risk set gives the Nelson-Aalen representation, and the product integral gives survival. Consistency follows from the same bracket argument as under ordinary right censoring.
 \end{proof}
 
-\begin{example}[Example (prevalent cohort).]
+\begin{example}[prevalent cohort]\label{example-prevalent-cohort}
 If disease onset precedes study recruitment, individuals with longer post-onset survival are more likely to be present at recruitment. Treating recruitment as time zero overrepresents long survivors. Using time since onset as the analysis scale and recruitment as delayed entry conditions risk sets on having survived to recruitment.
 \end{example}
 

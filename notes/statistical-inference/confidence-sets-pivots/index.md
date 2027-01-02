@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 置信集与枢轴量"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/likelihood-based-tests/"
 note_next_url: "/notes/statistical-inference/finite-sample-optimality/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A confidence set is a random subset of the parameter space whose sampling covera
 
 ### Coverage and honesty
 
-\begin{definition}
+\begin{definition}\label{definition-coverage-and-honesty}
 A confidence set \(C_n(X)\subseteq\Psi\) has finite-sample confidence level \(1-\alpha\) over \(\Theta_0\) if
 \[
 \inf_{\theta\in\Theta_0}
@@ -35,11 +37,11 @@ Pointwise validity can conceal poor coverage along sequences \(\theta_n\) approa
 
 ### Pivotal quantities
 
-\begin{definition}
+\begin{definition}\label{definition-pivotal-quantities}
 A pivot \(R(X,\theta)\) has a distribution under \(P_\theta\) that is independent of \(\theta\). An asymptotic pivot has a parameter-free limiting distribution, with whatever pointwise or uniform mode is explicitly proved.
 \end{definition}
 
-\begin{proposition}[Pivot inversion.]
+\begin{proposition}[Pivot inversion]\label{proposition-pivot-inversion}
 If
 \[
 P_\theta\{a\le R(X,\theta)\le b\}=1-\alpha
@@ -60,7 +62,7 @@ For each true \(\theta\),
 Taking \(P_\theta\)-probabilities gives the asserted coverage.
 \end{proof}
 
-\begin{example}[Example (normal mean, known variance).]
+\begin{example}[normal mean, known variance]\label{example-normal-mean-known-variance}
 If \(X_i\sim N(\mu,\sigma^2)\), then
 \[
 Z=\frac{\sqrt n(\bar X-\mu)}{\sigma}\sim N(0,1).
@@ -71,7 +73,7 @@ Inverting \(|Z|\le z_{1-\alpha/2}\) yields
 \]
 \end{example}
 
-\begin{example}[Example (Student pivot).]
+\begin{example}[Student pivot]\label{example-student-pivot}
 If \(\sigma^2\) is unknown and
 \[
 S^2=\frac1{n-1}\sum_{i=1}^n(X_i-\bar X)^2,
@@ -88,7 +90,7 @@ because \(\sqrt n(\bar X-\mu)/\sigma\sim N(0,1)\), \((n-1)S^2/\sigma^2\sim\chi_{
 
 ### Inverting tests
 
-\begin{theorem}[Test-confidence duality.]
+\begin{theorem}[Test-confidence duality]\label{theorem-test-confidence-duality}
 For every \(\psi_0\in\Psi\), let \(\phi_{\psi_0}\) be a level-\(\alpha\) test of
 \[
 H_0:\psi(\theta)=\psi_0.
@@ -139,7 +141,7 @@ A likelihood-ratio region is
 \]
 Unlike a Wald region, it is invariant to one-to-one reparametrization and naturally reflects asymmetric likelihood shape. A score region inverts null-fitted score tests and can avoid fitting the unrestricted model at every candidate value.
 
-\begin{example}[Example (positive parameter).]
+\begin{example}[positive parameter]\label{example-positive-parameter}
 A Wald interval for \(\sigma^2\) can include negative values. Applying the delta method to \(\log\sigma^2\) and transforming back enforces positivity, but gives a different finite-sample interval. A likelihood-ratio interval is invariant between the \(\sigma^2\) and \(\log\sigma^2\) coordinates.
 \end{example}
 

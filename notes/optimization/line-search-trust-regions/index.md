@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 线搜索与信赖域"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/gauss-newton-fisher-scoring-irwls/"
 note_next_url: "/notes/optimization/self-concordance-interior-point-newton/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ controls the set over which the model is optimized.
 
 ### Armijo backtracking
 
-\begin{definition}
+\begin{definition}\label{definition-armijo-backtracking}
 A direction \(p\) is a
 descent direction at \(x\) if
 \(\nabla f(x)^\top p<0\). For \(c_1\in(0,1)\), the Armijo condition is
@@ -28,7 +30,7 @@ Backtracking starts from \(\alpha_0>0\) and replaces
 \(\alpha\) by \(\rho\alpha\), \(0<\rho<1\), until the inequality holds.
 \end{definition}
 
-\begin{proposition}[Finite termination.]
+\begin{proposition}[Finite termination]\label{proposition-finite-termination}
 If \(f\) is
 differentiable at \(x\) and \(p\) is a descent direction, Armijo
 backtracking terminates after finitely many reductions.
@@ -63,7 +65,7 @@ s^\top y
 \]
 preserving positive definiteness.
 
-\begin{theorem}[Zoutendijk condition.]
+\begin{theorem}[Zoutendijk condition]\label{theorem-zoutendijk-condition}
 Suppose \(f\)
 is bounded below on the initial level set and has an \(L\)-Lipschitz
 gradient there. If \(p_k\) are descent directions and \(\alpha_k\) satisfy
@@ -103,7 +105,7 @@ zero.
 
 ### Quadratic models inside a trust region
 
-\begin{definition}
+\begin{definition}\label{definition-quadratic-models-inside-a-trust-region}
 A trust-region method
 approximately solves
 \[
@@ -120,7 +122,7 @@ A poor ratio rejects the step and shrinks \(\Delta_k\); a ratio near one
 permits acceptance and possible expansion.
 \end{definition}
 
-\begin{lemma}[Cauchy decrease.]
+\begin{lemma}[Cauchy decrease]\label{lemma-cauchy-decrease}
 Minimizing the
 model along \(-g_k\) within the trust region gives a step \(p_k^C\) with
 \[

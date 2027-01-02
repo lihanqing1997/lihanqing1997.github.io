@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "22. 非凸稀疏惩罚"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/compatibility-irrepresentability-support-recovery/"
 note_next_url: "/notes/statistical-learning/minimax-rates-oracle-inequalities/"
+note_kind: chapter
+note_chapter: 22
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ note_next_url: "/notes/statistical-learning/minimax-rates-oracle-inequalities/"
 
 SCAD and MCP are designed to reduce the large-coefficient bias of the Lasso while keeping sparsity-inducing behavior near zero.
 
-\begin{definition}
+\begin{definition}\label{definition-folded-concave-penalties}
 A separable penalized estimator minimizes
 \[
 {1\over 2n}\|y-X\beta\|_2^2+\sum_{j=1}^p p_\lambda(|\beta_j|).
@@ -21,7 +23,7 @@ A separable penalized estimator minimizes
 SCAD and MCP choose \(p_\lambda\) concave on \([0,\infty)\), with derivative near zero equal to \(\lambda\) and derivative eventually zero for large coefficients.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-folded-concave-penalties}
 For an orthogonal design, a folded-concave penalty yields thresholding rules that set small coordinates to zero but apply less shrinkage to large coordinates than soft-thresholding.
 \end{proposition}
 
@@ -31,21 +33,21 @@ Under orthogonality the objective separates coordinatewise. The derivative equat
 
 ### Oracle property
 
-\begin{theorem}
+\begin{theorem}\label{theorem-oracle-property}
 Under beta-min, local concavity, and suitable design conditions, folded-concave penalized estimators can have the oracle property: they recover the true support and estimate active coefficients as if the support were known.
 \end{theorem}
 
-\begin{remark}
+\begin{remark}\label{remark-oracle-property}
 The price is nonconvexity. Computation, initialization, and local minima become part of the statistical theorem rather than merely implementation details.
 \end{remark}
 
 ### SCAD and MCP derivatives
 
-\begin{definition}
+\begin{definition}\label{definition-scad-and-mcp-derivatives}
 SCAD and MCP are specified by decreasing derivatives. MCP has \(p'_\lambda(t)=(\lambda-t/a)_+\). SCAD has derivative \(\lambda\) for \(t\le\lambda\), \((a\lambda-t)/(a-1)\) for \(\lambda<t\le a\lambda\), and \(0\) after \(a\lambda\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-scad-and-mcp-derivatives}
 The derivative becoming zero for large coefficients is the source of reduced asymptotic bias compared with Lasso.
 \end{proposition}
 
@@ -55,7 +57,7 @@ The KKT equation on a nonzero coordinate is score plus \(p'_\lambda(|\beta_j|)\o
 
 ### Integrated SCAD and MCP penalties
 
-\begin{definition}
+\begin{definition}\label{definition-integrated-scad-and-mcp-penalties}
 For \(a>2\), SCAD is
 \[
 p_{\lambda,a}^{\mathrm{SCAD}}(t)=
@@ -80,7 +82,7 @@ Both penalties have slope \(\lambda\) at zero, creating thresholding, and zero s
 
 ### Coordinatewise MCP thresholding
 
-\begin{proposition}
+\begin{proposition}\label{proposition-coordinatewise-mcp-thresholding}
 For
 \[
 \min_\beta\frac12(z-\beta)^2+
@@ -108,7 +110,7 @@ On \(0<\beta<a\lambda\), stationarity gives
 
 ### Difference-of-convex decomposition
 
-\begin{proposition}
+\begin{proposition}\label{proposition-difference-of-convex-decomposition}
 Every folded-concave penalty with
 \(p_\lambda'(0+)=\lambda\) can be written
 \[
@@ -126,7 +128,7 @@ Define
 
 ### Local linear approximation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-local-linear-approximation}
 Concavity gives
 \[
 p_\lambda(|\beta_j|)
@@ -144,7 +146,7 @@ A tangent line upper-bounds a concave function and touches it at the current ite
 
 ### Restricted curvature versus penalty concavity
 
-\begin{definition}
+\begin{definition}\label{definition-restricted-curvature-versus-penalty-concavity}
 The maximum concavity is
 \[
 \mu_p=\sup_{t_1<t_2}
@@ -153,7 +155,7 @@ The maximum concavity is
 For MCP, \(\mu_p=1/a\); for SCAD, \(\mu_p=1/(a-1)\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-restricted-curvature-versus-penalty-concavity}
 If the empirical loss has restricted curvature
 \(\kappa>\mu_p\) on the relevant sparse cone, then the full objective retains restricted curvature \(\kappa-\mu_p\). Any stationary point in that region is locally unique and obeys oracle-style estimation bounds.
 \end{theorem}
@@ -168,7 +170,7 @@ Along an admissible direction
 
 ### The oracle estimator as a strict local minimum
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-oracle-estimator-as-a-strict-local-minimum}
 Let
 \(\widehat\beta^{\,O}\) minimize least squares on the true support \(S\) and be zero on \(S^c\). Suppose
 \[
@@ -192,7 +194,7 @@ A complete nonconvex theorem must identify which point an algorithm reaches. “
 - a path-following algorithm starts at a large \(\lambda\) and decreases it gradually;
 - every approximate stationary point in a controlled sparse region has the same statistical rate.
 
-\begin{remark}
+\begin{remark}\label{remark-statistical-and-computational-guarantees}
 Reduced bias is not free. Folded concavity trades global convexity for weaker shrinkage. Larger \(a\) approaches the Lasso and improves convexity; smaller \(a\) removes bias sooner but makes the objective more nonconvex.
 \end{remark}
 

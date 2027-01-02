@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 李群与李 代数"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/submanifold-geometry/"
 note_next_url: "/notes/differential-geometry/principal-bundles-and-connections/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ global geometry.
 
 ### Lie groups and invariant fields
 
-\begin{definition}
+\begin{definition}\label{definition-lie-groups-and-invariant-fields}
 A Lie group is a smooth
 manifold \(G\) whose multiplication and inversion are smooth. Its Lie algebra
 is
@@ -30,7 +32,7 @@ X_v(g)=\mathrm{d}(L_g)_ev.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-lie-groups-and-invariant-fields}
 Left-invariant vector
 fields are closed under Lie bracket, and evaluation at \(e\) identifies them
 with \(\mathfrak g\).
@@ -49,7 +51,7 @@ every tangent vector.
 
 ### Matrix Lie groups
 
-\begin{example}
+\begin{example}\label{example-matrix-lie-groups}
 \[
 \begin{aligned}
 \mathfrak{gl}(n,\mathbb R)&=M_n(\mathbb R),\\
@@ -70,7 +72,7 @@ If \(A(t)\in O(n)\), \(A(0)=I\), and \(A'(0)=X\), differentiating
 
 ### The exponential map
 
-\begin{definition}
+\begin{definition}\label{definition-the-exponential-map}
 For \(X\in\mathfrak g\),
 let \(\gamma_X\) be the one-parameter subgroup with
 \(\dot\gamma_X(0)=X\). Define
@@ -80,7 +82,7 @@ let \(\gamma_X\) be the one-parameter subgroup with
 For matrix groups this agrees with the matrix exponential.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-exponential-map}
 \(\exp((s+t)X)=\exp(sX)\exp(tX)\) and
 \(\mathrm{d}\exp_0=\operatorname{id}_{\mathfrak g}\). Thus \(\exp\) is a
 local diffeomorphism near \(0\).
@@ -110,7 +112,7 @@ These representations connect global group symmetry with linear algebra.
 
 ### Closed subgroups
 
-\begin{theorem}[Theorem (closed subgroup).]
+\begin{theorem}[closed subgroup]\label{theorem-closed-subgroup}
 Every
 closed subgroup \(H\) of a Lie group \(G\) is an embedded Lie subgroup.
 \end{theorem}

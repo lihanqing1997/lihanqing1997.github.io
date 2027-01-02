@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "38. 高级变分推断"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/"
 note_next_url: "/notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/"
+note_kind: chapter
+note_chapter: 38
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ note_next_url: "/notes/bayesian-statistics/importance-weighted-stein-flow-variat
 
 Variational inference is not a single algorithm. It is a family of projection problems whose statistical behavior depends on the variational family, the KL direction, and the optimization error.
 
-\begin{definition}
+\begin{definition}\label{definition-variational-objective}
 For a family \(\mathcal Q\), variational Bayes chooses
 \[
 \hat Q\in\arg\min_{Q\in\mathcal Q}D(Q\|\Pi(\cdot\mid X))
@@ -24,7 +26,7 @@ equivalently maximizing the ELBO
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-variational-objective}
 If \(\mathcal Q=\{\prod_{j=1}^m q_j(\theta_j)\}\), the coordinate ascent update satisfies
 \[
 \log q_j^*(\theta_j)=E_{-j}\log p(X,\theta)+\mathrm{constant}.
@@ -37,17 +39,17 @@ Hold all other factors fixed and maximize the ELBO over \(q_j\) under the constr
 
 ### Approximation and optimization gaps
 
-\begin{definition}
+\begin{definition}\label{definition-approximation-and-optimization-gaps}
 The variational error decomposes conceptually into an approximation gap \(\inf_{Q\in\mathcal Q}D(Q\|\Pi)\) and an optimization gap \(D(\hat Q\|\Pi)-\inf_{Q\in\mathcal Q}D(Q\|\Pi)\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-approximation-and-optimization-gaps}
 A small ELBO gap does not automatically imply correct posterior uncertainty. Reverse KL can choose one mode, shrink tails, and underestimate dependence.
 \end{remark}
 
 ### ELBO gap and posterior risk
 
-\begin{proposition}
+\begin{proposition}\label{proposition-elbo-gap-and-posterior-risk}
 If \(Q\) is a variational distribution and \(\Pi\) is the exact posterior, then
 \[
 \log m(X)-\mathcal L(Q)=\operatorname{KL}(Q\|\Pi).
@@ -61,13 +63,13 @@ Write \(\pi(\theta\mid X)=p_\theta(X)\pi(\theta)/m(X)\) and integrate \(\log q-\
 
 ### Mean-field bias
 
-\begin{remark}
+\begin{remark}\label{remark-mean-field-bias}
 Mean-field factorization can be accurate for posterior means and poor for uncertainty. For theoretical work, the object to bound is not only the ELBO gap but the loss relevant to the statistical question.
 \end{remark}
 
 ### Statistical variational objective
 
-\begin{definition}
+\begin{definition}\label{definition-statistical-variational-objective}
 For loss
 \(\ell_n(\theta;X)\) and prior \(\Pi\), a generalized variational posterior solves
 \[
@@ -83,7 +85,7 @@ For negative log likelihood and \(\eta=1\), this is equivalent to reverse-KL pro
 
 ### Donsker-Varadhan variational identity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-donsker-varadhan-variational-identity}
 For measurable \(f\) with
 \(\int e^f\,\mathrm{d}\Pi<\infty\),
 \[
@@ -115,7 +117,7 @@ Restricting the supremum to \(\mathcal Q\) creates the variational approximation
 
 ### Alpha divergences
 
-\begin{definition}
+\begin{definition}\label{definition-alpha-divergences}
 For \(0<\alpha<1\), one alpha divergence is
 \[
 D_\alpha(P\|Q)
@@ -148,7 +150,7 @@ Changing divergence changes which support mismatch is expensive. It also changes
 
 ### Amortized inference
 
-\begin{definition}
+\begin{definition}\label{definition-amortized-inference}
 An inference network
 \[
 q_\phi(z\mid x)
@@ -171,7 +173,7 @@ because the likelihood ignores latent variables.
 
 ### Importance-weighted objectives
 
-\begin{theorem}
+\begin{theorem}\label{theorem-importance-weighted-objectives}
 For iid
 \(z_1,\ldots,z_K\sim q(z\mid x)\), define weights
 \[
@@ -197,7 +199,7 @@ A tighter evidence bound need not make the finite-\(K\) inference network gradie
 
 ### Linear-response covariance
 
-\begin{definition}
+\begin{definition}\label{definition-linear-response-covariance}
 Perturb the target by
 \[
 \pi_t(\theta)
@@ -211,7 +213,7 @@ and let \(m(t)=E_{q_t}g(\theta)\) under the optimized variational approximation.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-linear-response-covariance}
 For the exact posterior,
 \[
 \left.
@@ -230,7 +232,7 @@ LRVB differentiates through the variational optimum and can restore some missing
 
 ### Variational BvM
 
-\begin{theorem}[Theorem (regular mean-field limit).]
+\begin{theorem}[regular mean-field limit]\label{theorem-regular-mean-field-limit}
 Suppose the exact local posterior for
 \[
 h=\sqrt n(\theta-\theta_0)

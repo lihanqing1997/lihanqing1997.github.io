@@ -12,13 +12,14 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Reduce a path-space entropy problem to its endpoints and distinguish diffusion drift from current velocity.</p>
+**Learning goal.** Reduce a path-space entropy problem to its endpoints and distinguish diffusion drift from current velocity.
+{: .note-learning-goal}
 
 A Schrödinger bridge asks for the most likely random evolution connecting two unlikely endpoint distributions under a reference diffusion. It is a path-space entropy projection whose endpoint reduction is entropic transport and whose zero-noise limit is classical optimal transport.
 
 ### The path-space problem {#the-path-space-problem}
 
-\begin{definition}[[Definition 20.1 (The path-space problem).](#definition-the-path-space-problem){: .note-permalink aria-label="Link to definition 20.1"}]
+\begin{definition}[The path-space problem]\label{definition-the-path-space-problem}
 Let \(R^\varepsilon\) be a reference Markov law on path space \(\Omega=C([0,1];\mathbb R^d)\), typically Brownian motion with generator \(\tfrac\varepsilon2\Delta\). For prescribed endpoints \(\mu_0,\mu_1\), the Schrödinger problem is
 \[
 \inf_{P\in\mathcal P(\Omega)}
@@ -29,13 +30,12 @@ P_0=\mu_0,\ P_1=\mu_1
 \]
 where \(P_t=(e_t)_\#P\).
 \end{definition}
-{: #definition-the-path-space-problem data-result-number="20.1"}
 
 The minimizer changes the reference dynamics as little as possible in relative entropy while enforcing both endpoint laws. It is not conditioned on two fixed points, but on two full marginal distributions.
 
 ### Reduction to a static entropy projection {#reduction-to-a-static-entropy-projection}
 
-\begin{theorem}[[Theorem 20.2 (Static reduction).](#theorem-static-reduction){: .note-permalink aria-label="Link to theorem 20.2"}]
+\begin{theorem}[Static reduction]\label{theorem-static-reduction}
 Let \(R^\varepsilon_{01}\) be the joint endpoint law of the reference process. Then
 \[
 \inf_{\substack{P:P_0=\mu_0\\P_1=\mu_1}}
@@ -51,9 +51,8 @@ P^\star(\mathrm{d}\omega)
 \,\pi^\star(\mathrm{d}x,\mathrm{d}y).
 \]
 \end{theorem}
-{: #theorem-static-reduction data-result-number="20.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Write \(R=R^\varepsilon\), \(Z=(X_0,X_1)\). First suppose \(P\ll R\), with density \(H\). Disintegrate \(R=R^zR_{01}(\mathrm{d}z)\) and define
 \[
 h(z)=\int H(\omega)\,\mathrm{d}R^z(\omega),\qquad
@@ -87,7 +86,6 @@ H(P_\pi\mid R)=\int\log h(Z)\,\mathrm{d}P_\pi
 \]
 Taking infima gives both inequalities and hence equality. If the static infimum is infinite, the dynamic lower bound is already infinite, so equality still holds. At finite optimal value, the nonnegative conditional term vanishes exactly when \(P^z=R^z\) for \(\pi\)-almost every \(z\), proving the asserted bridge representation.
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 ### Relation to entropic optimal transport {#relation-to-entropic-optimal-transport}
 
@@ -159,7 +157,7 @@ Mixing reference-relative factors with Lebesgue densities would give an incorrec
 
 ### Dynamic action with Fisher information {#dynamic-action-with-fisher-information}
 
-\begin{theorem}[[Theorem 20.3 (Entropic dynamic formulation (smooth finite-action setting)).](#theorem-entropic-dynamic-formulation-smooth-finite-action-setting){: .note-permalink aria-label="Link to theorem 20.3"}]
+\begin{theorem}[Entropic dynamic formulation (smooth finite-action setting)]\label{theorem-entropic-dynamic-formulation-smooth-finite-action-setting}
 Up to endpoint-dependent entropy constants, the Brownian Schrödinger problem is equivalent to minimizing
 \[
 \int_0^1\int
@@ -171,9 +169,8 @@ Up to endpoint-dependent entropy constants, the Brownian Schrödinger problem is
 \]
 subject to the continuity equation and endpoint constraints.
 \end{theorem}
-{: #theorem-entropic-dynamic-formulation-smooth-finite-action-setting data-result-number="20.3"}
 
-\begin{proof}[Proof using the drift-entropy identity.]
+\begin{proof}[Proof using the drift-entropy identity.]\label{proof-2}
 The stochastic input is the finite-energy Girsanov identity: for an admissible controlled law with forward drift \(b^+\), diffusion coefficient \(\sqrt\varepsilon I\), and initial law \(\mu_0\),
 \[
 \operatorname{KL}(P\|R^\varepsilon)
@@ -220,7 +217,6 @@ Hence integration of the entropy derivative gives the finite endpoint difference
 \]
 The first two terms depend only on endpoints. Conversely, an admissible smooth continuity-equation pair defines the forward drift by the same substitution, so minimization over corresponding admissible pairs gives the claimed smooth formulation. This calculation keeps all constants and the stochastic input explicit.
 \end{proof}
-{: #proof-2 data-proof-status="qualified-proof"}
 
 ### Hamilton--Jacobi--Bellman structure {#hamilton-jacobi-bellman-structure}
 
@@ -233,7 +229,7 @@ Here \(b_t\) solves the backward heat equation, fixing the sign of the Laplacian
 
 ### Zero-noise limit {#zero-noise-limit}
 
-\begin{theorem}[[Theorem 20.4 (A concrete small-noise limit).](#theorem-a-concrete-small-noise-limit){: .note-permalink aria-label="Link to theorem 20.4"}]
+\begin{theorem}[A concrete small-noise limit]\label{theorem-a-concrete-small-noise-limit}
 Suppose \(\mu_0,\mu_1\) have bounded densities supported in compact subsets of \(\mathbb R^d\), and take a strictly positive Gaussian initial reference density \(r_0\). Then
 \[
 \lim_{\varepsilon\downarrow0}
@@ -242,9 +238,8 @@ Suppose \(\mu_0,\mu_1\) have bounded densities supported in compact subsets of \
 \]
 The optimal endpoint couplings converge weakly to the unique quadratic optimal plan. Optimal path laws converge weakly to its straight-line dynamical plan.
 \end{theorem}
-{: #theorem-a-concrete-small-noise-limit data-result-number="20.4"}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 Bounded compactly supported densities have finite Lebesgue entropy: their positive entropy parts are bounded and their negative parts satisfy \(|r\log r|\le1/e\) on a finite-volume support. The Gaussian \(r_0\) has bounded logarithm on that support, so \(\operatorname{KL}(\mu_0\|r_0\,\mathrm{d}x)<\infty\). To verify the endpoint constants, write \(\mu_i=\rho_i\,\mathrm{d}x\), \(a=\mathrm{d}\pi/\mathrm{d}(\mu_0\otimes\mu_1)\), and \(c=|x-y|^2/2\). On a \(\pi\)-full set,
 \[
 \log\frac{\mathrm{d}\pi}{\mathrm{d}R^\varepsilon_{01}}(x,y)
@@ -291,7 +286,6 @@ The endpoint-to-path map satisfies
 \]
 so it is continuous from endpoint space into path space, so weak convergence of \(\pi_\varepsilon\) passes the second term to the straight-path law of \(\pi_*\). Bounded Lipschitz tests determine weak convergence on this Polish path space. This proves the full asserted path limit.
 \end{proof}
-{: #proof-3 data-proof-status="proof"}
 
 ### Gaussian bridges {#gaussian-bridges}
 
@@ -305,49 +299,31 @@ Classical transport chooses deterministic least-action motion whenever a map exi
 
 <p class="note-exercise-topic">bridges and deterministic limits</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-20-1}
+Why does the optimal path law retain the reference conditional bridge for each endpoint pair?
 
-<li id="exercise-20-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-20-1">Exercise 20.1.</a></strong> Why does the optimal path law retain the reference conditional bridge for each endpoint pair?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Use the entropy decomposition conditional on the endpoints and identify its nonnegative remainder.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The conditional relative-entropy term in the chain rule is nonnegative and is zero precisely when the conditional laws coincide.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-20-2}
+For \(\rho_t=a_tb_t\) with the two heat equations stated above, verify the continuity equation for \(v_t\).
 
-</li>
-
-<li id="exercise-20-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-20-2">Exercise 20.2.</a></strong> For \(\rho_t=a_tb_t\) with the two heat equations stated above, verify the continuity equation for \(v_t\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Differentiate the product of the two heat solutions and expand the divergence of their proposed flux.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Expand \(\partial_t(a_tb_t)\) and \(-\nabla\cdot[\varepsilon(a_t\nabla b_t-b_t\nabla a_t)/2]\). The mixed gradient terms cancel.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

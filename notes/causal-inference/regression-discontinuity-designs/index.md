@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. 断点回归设计"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/difference-in-differences/"
 note_next_url: "/notes/causal-inference/longitudinal-treatment-regimes/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Regression discontinuity identifies a local causal effect when treatment assignm
 
 ### Sharp regression discontinuity
 
-\begin{definition}
+\begin{definition}\label{definition-sharp-regression-discontinuity}
 Let running variable \(R\) have cutoff \(c\), with treatment
 \[
 A=\mathbf1(R\ge c).
@@ -27,7 +29,7 @@ The sharp RD estimand is
 
 ### Continuity identification
 
-\begin{theorem}
+\begin{theorem}\label{theorem-continuity-identification}
 If
 \[
 \mu_a(r)=\mathbb E\{Y(a)\mid R=r\}
@@ -53,7 +55,7 @@ The continuity assumption permits all smooth relationships between \(R\) and pot
 
 ### Fuzzy regression discontinuity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fuzzy-regression-discontinuity}
 Suppose treatment probability, rather than treatment itself, jumps at \(c\). Under continuity of potential outcomes and potential treatment decisions, exclusion, and monotonicity, the local complier effect is
 \[
 \tau_{\mathrm{FRD}}=
@@ -73,7 +75,7 @@ Treat threshold eligibility
 
 ### Local polynomial estimation
 
-\begin{definition}
+\begin{definition}\label{definition-local-polynomial-estimation}
 On each side of \(c\), local linear regression solves
 \[
 \min_{\alpha_\pm,\beta_\pm}
@@ -88,7 +90,7 @@ Local linear fitting is preferred to high-order global polynomials because it ta
 
 ### Bias and variance orders
 
-\begin{proposition}
+\begin{proposition}\label{proposition-bias-and-variance-orders}
 With twice differentiable conditional means, positive density at \(c\), and local linear fitting,
 \[
 \operatorname{Bias}(\widehat\tau)=O(h^2),
@@ -108,7 +110,7 @@ At an MSE-optimal bandwidth, \(h^2\) bias is of the same order as standard error
 
 ### Manipulation of the running variable
 
-\begin{remark}
+\begin{remark}\label{remark-manipulation-of-the-running-variable}
 If units can precisely manipulate \(R\) around \(c\), populations just below and above may not be comparable. A density discontinuity test can detect some sorting, but continuity of density is neither necessary nor sufficient for all identifying assumptions. Institutional knowledge and predetermined-covariate continuity remain essential.
 \end{remark}
 

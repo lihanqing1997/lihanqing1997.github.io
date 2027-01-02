@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 前门调整"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/do-calculus/"
 note_next_url: "/notes/causal-inference/inverse-probability-weighting/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Front-door adjustment identifies a treatment effect despite unmeasured treatment
 
 ### The front-door criterion
 
-\begin{definition}
+\begin{definition}\label{definition-the-front-door-criterion}
 A mediator \(M\) satisfies the
 front-door criterion relative to \(A,Y\) if:
 
@@ -26,7 +28,7 @@ The first condition excludes a direct effect not mediated by \(M\). The second i
 
 ### Front-door formula
 
-\begin{theorem}
+\begin{theorem}\label{theorem-front-door-formula}
 Under the front-door criterion,
 \[
 p(y\mid\operatorname{do}(a))
@@ -57,7 +59,7 @@ Substitute both identities.
 
 ### Linear structural calculation
 
-\begin{example}
+\begin{example}\label{example-linear-structural-calculation}
 Consider
 \[
 M=\alpha A+\varepsilon_M,\qquad
@@ -72,7 +74,7 @@ There is no direct \(A\to Y\) effect. Regressing \(M\) on \(A\) identifies
 
 ### Positivity requirements
 
-\begin{definition}
+\begin{definition}\label{definition-positivity-requirements}
 Front-door identification requires support for:
 \[
 p(m\mid a)\quad\text{over mediator values induced by each }a,
@@ -100,7 +102,7 @@ provided the corresponding conditional graphical criteria hold. Covariates can b
 
 ### Why mediator-outcome confounding matters
 
-\begin{example}[Counterexample.]
+\begin{example}[Counterexample]\label{example-counterexample}
 If an unmeasured
 \(V\) causes both \(M\) and \(Y\) independently of \(A\), then adjusting only for \(A\) does not identify the \(M\to Y\) relation. The inner integral
 \(\int p(y\mid m,a')p(a')\,\mathrm{d}a'\) retains mediator-outcome confounding and the front-door formula fails.
@@ -108,7 +110,7 @@ If an unmeasured
 
 ### Direct effects violate interception
 
-\begin{example}[Counterexample.]
+\begin{example}[Counterexample]\label{example-counterexample-2}
 If
 \(Y=\delta A+\beta M+U+\varepsilon_Y\) with \(\delta\ne0\), \(M\) no longer intercepts every directed path. The front-door formula identifies only the mediated component represented by its assumptions and misses \(\delta\). No observed statistical diagnostic can prove that the direct path is absent.
 \end{example}

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 同构定理"
 note_back_url: "/notes/abstract-algebra/"
 note_prev_url: "/notes/abstract-algebra/cosets-and-quotient-groups/"
 note_next_url: "/notes/abstract-algebra/group-actions-and-orbit-stabilizer/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The isomorphism theorems explain why kernels, images, quotients, and subobjects 
 
 ### The first isomorphism theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-first-isomorphism-theorem}
 If \(\varphi:G\to H\) is a group homomorphism, then
 \[
 G/\ker\varphi\cong \operatorname{im}\varphi,
@@ -25,13 +27,13 @@ G/\ker\varphi\cong \operatorname{im}\varphi,
 The proposed map is well-defined because \(g\ker\varphi=h\ker\varphi\) iff \(h^{-1}g\in\ker\varphi\), iff \(\varphi(g)=\varphi(h)\). It is a surjective homomorphism onto \(\operatorname{im}\varphi\), and its kernel is the identity coset.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-the-first-isomorphism-theorem}
 The sign map \(\operatorname{sgn}:S_n\to\{\pm1\}\) has kernel \(A_n\). Hence \(S_n/A_n\cong C_2\). This turns parity of permutations into a quotient group.
 \end{example}
 
 ### The correspondence theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-correspondence-theorem}
 Let \(N\trianglelefteq G\). Subgroups of \(G/N\) correspond bijectively to subgroups \(K\le G\) containing \(N\), by
 \[
 K\longmapsto K/N,
@@ -41,13 +43,13 @@ K\longmapsto K/N,
 Normal subgroups correspond to normal subgroups.
 \end{theorem}
 
-\begin{remark}
+\begin{remark}\label{remark-the-correspondence-theorem}
 This theorem says quotienting does not destroy subgroup information above the kernel; it repackages it inside \(G/N\).
 \end{remark}
 
 ### The second isomorphism theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-second-isomorphism-theorem}
 If \(A\le G\) and \(N\trianglelefteq G\), then \(AN\le G\), \(A\cap N\trianglelefteq A\), and
 \[
 A/(A\cap N)\cong AN/N.
@@ -60,7 +62,7 @@ Restrict the quotient map \(\pi:G\to G/N\) to \(A\). Its image is \(AN/N\), and 
 
 ### The third isomorphism theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-third-isomorphism-theorem}
 If \(N\trianglelefteq K\trianglelefteq G\), then \(K/N\trianglelefteq G/N\) and
 \[
 (G/N)/(K/N)\cong G/K.
@@ -73,11 +75,11 @@ Define \(G/N\to G/K\) by \(gN\mapsto gK\). This is well-defined because \(N\subs
 
 ### Exact sequences as compressed isomorphism data
 
-\begin{definition}
+\begin{definition}\label{definition-exact-sequences-as-compressed-isomorphism-data}
 A sequence \(1\to A\xrightarrow{i}B\xrightarrow{p}C\to1\) is exact if \(i\) is injective, \(p\) is surjective, and \(\operatorname{im}i=\ker p\). Then \(C\cong B/i(A)\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-exact-sequences-as-compressed-isomorphism-data}
 The sequence
 \[
 1\to A_n\to S_n\xrightarrow{\operatorname{sgn}} C_2\to1
@@ -87,7 +89,7 @@ is exact. It records \(S_n/A_n\cong C_2\) and packages the kernel-image relation
 
 ### A warning about canonical isomorphisms
 
-\begin{remark}
+\begin{remark}\label{remark-a-warning-about-canonical-isomorphisms}
 The isomorphism theorems usually produce canonical maps. This is stronger than merely saying two groups have the same size or abstract isomorphism type: the map is built from the original homomorphism or quotient map.
 \end{remark}
 

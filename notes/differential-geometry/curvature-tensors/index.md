@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 曲率张量"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/geodesics-and-exponential-map/"
 note_next_url: "/notes/differential-geometry/submanifold-geometry/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ control volume, geodesic deviation, and the geometry of the metric itself.
 
 ### Riemann curvature
 
-\begin{definition}
+\begin{definition}\label{definition-riemann-curvature}
 With the convention used
 here,
 \[
@@ -28,7 +30,7 @@ The \((0,4)\)-tensor is
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-riemann-curvature}
 \(R\) is
 \(C^\infty(M)\)-linear in all three arguments and hence is a tensor.
 \end{proposition}
@@ -50,7 +52,7 @@ R^\ell{}_{kij}
 
 ### Symmetries and Bianchi identities
 
-\begin{theorem}
+\begin{theorem}\label{theorem-symmetries-and-bianchi-identities}
 For the Levi-Civita
 connection,
 \[
@@ -72,7 +74,7 @@ The covariant derivative satisfies the second Bianchi identity
 
 ### Sectional, Ricci, and scalar curvature
 
-\begin{definition}
+\begin{definition}\label{definition-sectional-ricci-and-scalar-curvature}
 For a two-plane
 \(\sigma=\operatorname{span}(u,v)\),
 \[
@@ -92,7 +94,7 @@ Sectional curvature determines the full Riemann tensor. Ricci curvature is
 its trace and governs infinitesimal volume distortion; scalar curvature is a
 second trace.
 
-\begin{example}[Example (constant curvature).]
+\begin{example}[constant curvature]\label{example-constant-curvature}
 A
 manifold has constant sectional curvature \(\kappa\) exactly when
 \[
@@ -106,7 +108,7 @@ hyperbolic space realize \(\kappa=0,1,-1\) after scaling.
 
 ### Geodesic deviation
 
-\begin{theorem}[Theorem (Jacobi equation).]
+\begin{theorem}[Jacobi equation]\label{theorem-jacobi-equation}
 The
 variational field \(J\) of a variation through geodesics satisfies
 \[

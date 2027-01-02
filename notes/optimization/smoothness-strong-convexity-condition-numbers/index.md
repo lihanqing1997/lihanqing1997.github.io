@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 光滑性、强凸性与条件数"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/convex-functions-subdifferentials/"
 note_next_url: "/notes/optimization/existence-coercivity-error-bounds/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ appears in convergence rates.
 
 ### Lipschitz gradients and quadratic upper models
 
-\begin{definition}
+\begin{definition}\label{definition-lipschitz-gradients-and-quadratic-upper-models}
 A differentiable
 function \(f:C\to\mathbb R\) on a convex set is \(L\)-smooth if
 \[
@@ -25,7 +27,7 @@ function \(f:C\to\mathbb R\) on a convex set is \(L\)-smooth if
 \]
 \end{definition}
 
-\begin{lemma}[Descent lemma.]
+\begin{lemma}[Descent lemma]\label{lemma-descent-lemma}
 If \(f\) is
 \(L\)-smooth on a convex set containing the segment \([x,y]\), then
 \[
@@ -61,7 +63,7 @@ This one inequality supplies the basic descent estimate for gradient methods.
 
 ### Strong convexity and quadratic lower models
 
-\begin{definition}
+\begin{definition}\label{definition-strong-convexity-and-quadratic-lower-models}
 A proper convex
 function \(f\) is \(\mu\)-strongly convex, \(\mu>0\), if
 \(f-\frac\mu2\|\cdot\|^2\) is convex. Equivalently, for
@@ -72,7 +74,7 @@ f(y)\ge f(x)+\langle g,y-x\rangle
 \]
 \end{definition}
 
-\begin{proposition}[Consequences of strong convexity.]
+\begin{proposition}[Consequences of strong convexity]\label{proposition-consequences-of-strong-convexity}
 A proper lower-semicontinuous \(\mu\)-strongly convex function has at most
 one minimizer. If \(x^\star\) is its minimizer, then
 \[
@@ -97,7 +99,7 @@ monotonicity inequality.
 
 ### Hessian bounds and the quadratic model
 
-\begin{theorem}[Twice-differentiable characterization.]
+\begin{theorem}[Twice-differentiable characterization]\label{theorem-twice-differentiable-characterization}
 Let \(C\) be open and convex and \(f\in C^2(C)\). Then \(f\) is convex,
 \(\mu\)-strongly convex, or \(L\)-smooth precisely when, respectively,
 \[
@@ -122,7 +124,7 @@ at most \(L\); the converse follows by taking directional difference
 quotients.
 \end{proof}
 
-\begin{example}[Quadratic objectives.]
+\begin{example}[Quadratic objectives]\label{example-quadratic-objectives}
 For
 \(f(x)=\frac12x^\top Qx-b^\top x\) with symmetric \(Q\succ0\), the
 smoothness and strong-convexity constants are

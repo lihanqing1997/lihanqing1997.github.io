@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 熵与最大不等式"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/chaining-and-gaussian-comparison/"
 note_next_url: "/notes/empirical-processes/concentration-inequalities/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -25,7 +27,7 @@ J(\delta,\mathcal F,F)
 \,\mathrm{d}\varepsilon.
 \]
 
-\begin{theorem}
+\begin{theorem}\label{theorem-uniform-entropy-inequality}
 Suppose \(0\in\mathcal F\), the class is suitably measurable, \(PF^2<\infty\), and \(J(1,\mathcal F,F)<\infty\). Then
 \[
 E^*\|\mathbb G_n\|_{\mathcal F}
@@ -50,7 +52,7 @@ Jensen's inequality yields
 \(E\|F\|_{P_n,2}\leq(PF^2)^{1/2}\). Combine the three displays. \(\square\)
 \end{proof}
 
-\begin{corollary}[Corollary (VC-type class).]
+\begin{corollary}[VC-type class]\label{corollary-vc-type-class}
 If
 \[
 \sup_QN\!\left(
@@ -72,7 +74,7 @@ when \(A\) is regarded as a fixed constant.
 
 Suppose now that every \(f\in\mathcal F\) satisfies \(Pf^2\leq\delta^2\), while \(\|F\|_\infty\leq b\). A global bound pays \(\|F\|_{P,2}\), which may be much larger than \(\delta\). Bernstein rather than purely sub-Gaussian chaining captures the smaller variance.
 
-\begin{theorem}[Theorem (localized maximal inequality).]
+\begin{theorem}[localized maximal inequality]\label{theorem-localized-maximal-inequality}
 Under the VC-type covering bound
 \[
 \sup_QN(\varepsilon\|F\|_{Q,2},\mathcal F,L_2(Q))
@@ -107,7 +109,7 @@ J_{[]}(\delta,\mathcal F,L_2(P))
 \,\mathrm{d}\varepsilon.
 \]
 
-\begin{theorem}
+\begin{theorem}\label{theorem-bracketing-maximal-inequality}
 Suppose \(\mathcal F\) is measurable, \(Pf^2\leq\delta^2\) for every \(f\in\mathcal F\), and \(|f|\leq b\). A standard bracketing bound is
 \[
 E^*\|\mathbb G_n\|_{\mathcal F}
@@ -125,7 +127,7 @@ The first factor accumulates bracket increments. The correction appears because 
 
 ### Peeling
 
-\begin{lemma}[Lemma (peeling principle).]
+\begin{lemma}[peeling principle]\label{lemma-peeling-principle}
 Let \(r(f)\geq0\) be a size functional and define shells
 \[
 \mathcal F_j
@@ -149,7 +151,7 @@ Peeling turns a family of local bounds into one uniform statement. It is used in
 
 ### Balancing fluctuation and curvature
 
-\begin{proposition}[Proposition (rate template).]
+\begin{proposition}[rate template]\label{proposition-rate-template}
 Let \(\hat\theta_n\) nearly maximize \(M_n(\theta)\), and suppose for \(d(\theta,\theta_0)\leq r_0\),
 \[
 M(\theta)-M(\theta_0)\leq-c\,d(\theta,\theta_0)^\alpha,
@@ -174,7 +176,7 @@ On the shell \(2^{j-1}r_n<d(\theta,\theta_0)\leq2^jr_n\), deterministic loss is 
 \(2^{j\alpha}r_n^\alpha\) by the monotonicity assumption and the balancing equation. A maximal inequality followed by Markov or concentration makes the probability that fluctuation defeats curvature summable over sufficiently large shells. \(\square\)
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-balancing-fluctuation-and-curvature}
 If local entropy produces
 \(\phi(r)\asymp r^{1-\alpha_0/2}\) with entropy exponent \(0<\alpha_0<2\), and the criterion has quadratic curvature \(\alpha=2\), then
 \[

@@ -6,12 +6,14 @@ breadcrumb_child_label_zh: "17. 施瓦茨引理与圆盘自同构"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/mobius-transformations/"
 note_next_url: "/notes/complex-analysis/harmonic-functions/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
 ### Schwarz lemma
 
-\begin{theorem}
+\begin{theorem}\label{theorem-schwarz-lemma}
 If \(f:\mathbb D\to\mathbb D\) is holomorphic and \(f(0)=0\), then \(|f(z)|\le |z|\) and \(|f'(0)|\le1\). If equality occurs at a nonzero point or in the derivative, then \(f(z)=e^{i\theta}z\).
 \end{theorem}
 
@@ -23,25 +25,25 @@ Define \(g(z)=f(z)/z\) for \(z\ne0\), and set \(g(0)=f'(0)\). The removable sing
 
 ### Automorphisms of the disc
 
-\begin{theorem}
+\begin{theorem}\label{theorem-automorphisms-of-the-disc}
 Every biholomorphic automorphism of \(\mathbb D\) has the form \[ e^{i\theta}\frac{z-a}{1-\overline a z},\qquad |a|<1. \] Compose with the automorphism sending \(a\) to \(0\), then apply Schwarz's lemma.
 \end{theorem}
 
 ### Schwarz-Pick estimate
 
-\begin{theorem}
+\begin{theorem}\label{theorem-schwarz-pick-estimate}
 Holomorphic maps \(f:\mathbb D\to\mathbb D\) contract the pseudohyperbolic metric: \[ \left|\frac{f(z)-f(w)}{1-\overline{f(w)}f(z)}\right|\le \left|\frac{z-w}{1-\overline w z}\right|. \]
 \end{theorem}
 
 ### Fixed points
 
-\begin{corollary}
+\begin{corollary}\label{corollary-fixed-points}
 A non-identity automorphism of the disc has tightly constrained fixed points. Schwarz's lemma shows that an automorphism fixing \(0\) is a rotation.
 \end{corollary}
 
 ### Geometric meaning
 
-\begin{remark}
+\begin{remark}\label{remark-geometric-meaning}
 Schwarz-Pick turns holomorphic self-maps into contractions for the intrinsic geometry of the disc. This is the beginning of complex hyperbolic geometry.
 \end{remark}
 
@@ -49,7 +51,7 @@ Schwarz-Pick turns holomorphic self-maps into contractions for the intrinsic geo
 
 ### Schwarz lemma and equality
 
-\begin{theorem}[Theorem (Schwarz).]
+\begin{theorem}[Schwarz]\label{theorem-schwarz}
 If
 \(f:\mathbb D\to\mathbb D\) is holomorphic and \(f(0)=0\), then
 \[
@@ -82,7 +84,7 @@ Schwarz to the map and its inverse.
 
 ### Schwarz--Pick and the pseudohyperbolic metric
 
-\begin{theorem}[Theorem (Schwarz--Pick).]
+\begin{theorem}[Schwarz--Pick]\label{theorem-schwarz-pick}
 Every
 holomorphic \(f:\mathbb D\to\mathbb D\) satisfies
 \[

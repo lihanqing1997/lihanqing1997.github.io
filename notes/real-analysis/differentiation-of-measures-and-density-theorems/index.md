@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "37. 测度微分与密度定理"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/lebesgue-differentiation-theorem/"
 note_next_url: "/notes/real-analysis/modes-of-convergence/"
+note_kind: chapter
+note_chapter: 37
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ Differentiation of measures studies local ratios of measures on shrinking balls.
 
 Local densities compare a measure to a reference measure at small scales.
 
-\begin{definition}
+\begin{definition}\label{definition-measure-ratios}
 For Radon measures \(\nu,\mu\) on \(\mathbb R^d\), a derivative of \(\nu\) with respect to \(\mu\) at \(x\) is a limit, when it exists,
 \[
 \lim_{r\downarrow0}\frac{\nu(B(x,r))}{\mu(B(x,r))}.
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-measure-ratios}
 When \(\mu\) is Lebesgue measure and \(\nu=f\mu\), this derivative is \(f(x)\) at Lebesgue points of \(f\).
 \end{remark}
 
@@ -30,7 +32,7 @@ When \(\mu\) is Lebesgue measure and \(\nu=f\mu\), this derivative is \(f(x)\) a
 
 A fine cover offers arbitrarily small balls at every point; disjoint selection turns its local information into an almost-everywhere statement.
 
-\begin{lemma}[Theorem.]
+\begin{lemma}[Theorem]\label{lemma-theorem}
 Let \(E\subset\mathbb R^d\) have finite outer measure, and let \(\mathcal V\) be a family of closed balls such that for every \(x\in E\) and every \(\varepsilon>0\), some \(B\in\mathcal V\) is centered at \(x\) and has radius below \(\varepsilon\). Then \(\mathcal V\) contains a countable pairwise disjoint subfamily \(\{B_i\}\) such that
 \[
 m\!\left(E\setminus\bigcup_iB_i\right)=0.
@@ -45,7 +47,7 @@ Restrict first to balls in a bounded neighborhood of \(E\). Choose greedily a di
 
 Radon-Nikodym derivatives can be recovered from ball ratios.
 
-\begin{theorem}[Theorem (Besicovitch differentiation).]
+\begin{theorem}[Besicovitch differentiation]\label{theorem-besicovitch-differentiation}
 If \(\mu\) is a locally finite Borel measure on \(\mathbb R^d\) and \(f\in L^1_{\mathrm{loc}}(\mu)\), then
 \[
 \lim_{r\downarrow0}
@@ -75,7 +77,7 @@ locally. Approximate \(f\) in \(L^1(\mu)\) by continuous compactly supported fun
 
 A measurable set is locally almost all or almost nothing at almost every point.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-density-of-measurable-sets}
 For measurable \(E\subset\mathbb R^d\), almost every \(x\in E\) has density \(1\) and almost every \(x\notin E\) has density \(0\).
 \end{theorem}
 
@@ -87,7 +89,7 @@ Apply the differentiation theorem to \(\mathbf 1_E\). The averages over balls ar
 
 Differentiation recovers only the part visible to the reference measure.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-local-ratios-of-the-singular-part}
 Let \(\nu=f\mu+\nu_s\) be the Lebesgue decomposition of locally finite Borel measures on \(\mathbb R^d\). Then
 \[
 \lim_{r\downarrow0}\frac{\nu(B(x,r))}{\mu(B(x,r))}=f(x)

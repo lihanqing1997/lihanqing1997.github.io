@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "36. 高斯向量与高斯过程"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/renewal-random-walks/"
 note_next_url: "/notes/probability-theory/brownian-motion-construction/"
+note_kind: chapter
+note_chapter: 36
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Gaussian laws are the unique class in which linear structure and probabilistic s
 
 ### Gaussian vectors and affine representations
 
-\begin{definition}
+\begin{definition}\label{definition-gaussian-vectors-and-affine-representations}
 A random vector
 \(X\in\mathbb R^d\) is Gaussian if \(t^\top X\) has a one-dimensional Gaussian distribution for every \(t\in\mathbb R^d\). Degenerate Gaussian variables, including constants, are allowed. Write
 \[
@@ -22,7 +24,7 @@ m=\mathbb EX,\qquad
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gaussian-vectors-and-affine-representations}
 The following are equivalent:
 
 1. \(X\) is Gaussian with mean \(m\) and covariance \(\Sigma\);
@@ -44,7 +46,7 @@ Conversely, diagonalize the nonnegative matrix
 \(m+AZ\) has the displayed characteristic function. A Gaussian vector has the same scalar characteristic function in every direction by the one-dimensional Gaussian formula, so uniqueness of characteristic functions identifies its law.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-gaussian-vectors-and-affine-representations}
 If \(\Sigma\) is singular, \(X\) is supported on the affine subspace
 \(m+\operatorname{Ran}(\Sigma)\). A Lebesgue density on all of
 \(\mathbb R^d\) exists only when \(\Sigma\) is positive definite.
@@ -52,7 +54,7 @@ If \(\Sigma\) is singular, \(X\) is supported on the affine subspace
 
 ### Orthogonality and independence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-orthogonality-and-independence}
 If \((X,Y)\) is jointly Gaussian, then
 \[
 X\ \text{and}\ Y\text{ are independent}
@@ -79,7 +81,7 @@ The Gaussian characteristic function then factors:
 which characterizes independence.
 \end{proof}
 
-\begin{example}[Example (uncorrelated is not generally independent).]
+\begin{example}[uncorrelated is not generally independent]\label{example-uncorrelated-is-not-generally-independent}
 If \(Z\sim N(0,1)\), then
 \(\operatorname{Cov}(Z,Z^2-1)=\mathbb EZ^3=0\), but
 \(Z^2-1\) is determined by \(Z\). The theorem requires the pair itself to be jointly Gaussian; a nonlinear transform of a Gaussian variable usually is not Gaussian.
@@ -87,7 +89,7 @@ If \(Z\sim N(0,1)\), then
 
 ### Gaussian conditioning
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gaussian-conditioning}
 Suppose
 \[
 \begin{pmatrix}X\\Y\end{pmatrix}
@@ -130,7 +132,7 @@ The conditional mean is exactly the linear least-squares projection of \(X\) ont
 
 ### Gaussian concentration for linear functionals
 
-\begin{proposition}
+\begin{proposition}\label{proposition-gaussian-concentration-for-linear-functionals}
 If
 \(X\sim N_d(m,\Sigma)\), then for every \(t\in\mathbb R^d\) and \(u>0\),
 \[
@@ -154,7 +156,7 @@ Minimize at \(\lambda=u/v\), and apply the same bound to the negative tail.
 
 ### Gaussian processes and canonical geometry
 
-\begin{definition}
+\begin{definition}\label{definition-gaussian-processes-and-canonical-geometry}
 A process
 \(X=(X_t)_{t\in T}\) is Gaussian if every finite vector
 \((X_{t_1},\ldots,X_{t_n})\) is Gaussian. It is determined in finite-dimensional law by
@@ -164,7 +166,7 @@ K(s,t)=\operatorname{Cov}(X_s,X_t).
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gaussian-processes-and-canonical-geometry}
 A function \(K:T\times T\to\mathbb R\) is the covariance kernel of a centered Gaussian process if and only if it is symmetric and positive semidefinite:
 \[
 \sum_{i,j=1}^na_ia_jK(t_i,t_j)\ge0
@@ -182,7 +184,7 @@ For sufficiency, each finite matrix
 \((K(t_i,t_j))\) defines a possibly singular Gaussian law. Gaussian marginalization makes these laws consistent, so the extension theorem applies.
 \end{proof}
 
-\begin{definition}
+\begin{definition}\label{definition-gaussian-processes-and-canonical-geometry-2}
 The canonical pseudometric of a Gaussian process is
 \[
 d_X(s,t)
@@ -194,7 +196,7 @@ d_X(s,t)
 It measures probabilistic rather than externally imposed distance between indices.
 \end{definition}
 
-\begin{example}[Examples.]
+\begin{example}[Examples]\label{example-examples}
 - Brownian motion: \(K(s,t)=s\wedge t\), so     \(d_B(s,t)=|s-t|^{1/2}\).
 - Brownian bridge on \([0,1]\):     \(K(s,t)=s\wedge t-st\).
 - Stationary Ornstein-Uhlenbeck process:     \(K(s,t)=(\sigma^2/2\theta)e^{-\theta|t-s|}\).

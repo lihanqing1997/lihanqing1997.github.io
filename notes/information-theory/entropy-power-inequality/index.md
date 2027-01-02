@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "27. 熵功率不等式"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/source-channel-separation/"
 note_next_url: "/notes/information-theory/entropy-fisher-information/"
+note_kind: chapter
+note_chapter: 27
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The entropy power inequality is the continuous counterpart of a volume-growth st
 
 ### Entropy power
 
-\begin{definition}
+\begin{definition}\label{definition-entropy-power}
 For \(X\in\mathbb R^d\) with differential entropy \(h(X)\), define entropy power
 \[
 N(X)=\frac1{2\pi e}\exp\left(\frac{2}{d}h(X)\right).
@@ -23,7 +25,7 @@ For a Gaussian vector with covariance \(\sigma^2 I_d\), \(N(X)=\sigma^2\).
 
 ### Entropy power inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-entropy-power-inequality}
 If \(X\) and \(Y\) are independent \(\mathbb R^d\)-valued random vectors with densities, then
 \[
 N(X+Y)\ge N(X)+N(Y).
@@ -33,13 +35,13 @@ Equality holds in the scalar nondegenerate case when \(X\) and \(Y\) are Gaussia
 
 ### Brunn-Minkowski analogy
 
-\begin{remark}
+\begin{remark}\label{remark-brunn-minkowski-analogy}
 The inequality resembles \(|A+B|^{1/d}\ge |A|^{1/d}+|B|^{1/d}\) for sets after translating volume into entropy power. This is why EPI is often viewed as a probabilistic Brunn-Minkowski theorem.
 \end{remark}
 
 ### Consequences
 
-\begin{corollary}
+\begin{corollary}\label{corollary-consequences}
 EPI implies Gaussian extremality statements and gives a short route to capacity formulas for Gaussian noise channels. It also connects to Fisher information through de Bruijn's identity and Stam's inequality.
 \end{corollary}
 
@@ -47,7 +49,7 @@ EPI implies Gaussian extremality statements and gives a short route to capacity 
 
 ### Entropy power
 
-\begin{definition}
+\begin{definition}\label{definition-entropy-power-2}
 For an absolutely continuous
 \(X\in\mathbb R^d\), its entropy power is
 \[
@@ -59,7 +61,7 @@ If \(X\sim N(0,\sigma^2I_d)\), then \(N(X)=\sigma^2\).
 
 ### Entropy power inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-entropy-power-inequality-2}
 If \(X,Y\in\mathbb R^d\) are independent with densities and finite entropies under standard regularity, then
 \[
 N(X+Y)\ge N(X)+N(Y).
@@ -69,7 +71,7 @@ Equality holds for Gaussian \(X,Y\) with proportional covariance matrices.
 
 ### Equivalent normalized form
 
-\begin{proposition}
+\begin{proposition}\label{proposition-equivalent-normalized-form}
 For every
 \(0\le\lambda\le1\),
 \[
@@ -112,7 +114,7 @@ controls the derivative of the entropy-power deficit. At large \(t\), Gaussian n
 
 ### Stam's Fisher-information inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-stam-s-fisher-information-inequality}
 For independent scalar \(X,Y\),
 \[
 \frac1{J(X+Y)}
@@ -139,7 +141,7 @@ Conditional Jensen, independence, and zero score means give
 
 ### Gaussian maximum entropy from EPI
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gaussian-maximum-entropy-from-epi}
 If \(X_1,X_2,\ldots\) are iid copies of a scalar \(X\) with variance \(\sigma^2\), then
 \[
 h\left(\frac{X_1+\cdots+X_n}{\sqrt n}\right)
@@ -160,7 +162,7 @@ so entropy power does not decrease. Variance stays \(\sigma^2\), and Gaussian ma
 
 ### Vector covariance consequence
 
-\begin{proposition}
+\begin{proposition}\label{proposition-vector-covariance-consequence}
 Since
 \(N(X)\le\{\det\operatorname{Cov}(X)\}^{1/d}\) by Gaussian extremality, EPI links entropy growth under convolution to determinant inequalities for covariance. Equality throughout requires Gaussian summands with proportional covariance.
 \end{proposition}

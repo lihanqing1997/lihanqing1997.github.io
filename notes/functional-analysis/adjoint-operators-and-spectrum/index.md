@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. 伴随算子与谱"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/riesz-representation-theorem/"
 note_next_url: "/notes/functional-analysis/compact-operators/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Spectral theory studies an operator through the complex numbers for which it fai
 
 Adjoints are defined by moving an operator across the inner product. In Hilbert spaces this motion is represented by another operator, not merely by an abstract dual map.
 
-\begin{definition}
+\begin{definition}\label{definition-hilbert-adjoints}
 For \(T\in\mathcal L(H,K)\), the Hilbert adjoint \(T^*\in\mathcal L(K,H)\) is determined by \(\langle Tx,y\rangle_K=\langle x,T^*y\rangle_H\). An operator on \(H\) is self-adjoint if \(T=T^*\), normal if \(TT^*=T^*T\), and unitary if \(T^*T=TT^*=I\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-hilbert-adjoints}
 \((S+T)^*=S^*+T^*\), \((\alpha T)^*=\overline\alpha T^*\), \((ST)^*=T^*S^*\), and \(\|T^*T\|=\|T\|^2\).
 \end{proposition}
 
@@ -31,11 +33,11 @@ The algebraic identities follow by inserting the definitions inside inner produc
 
 The spectrum records where the inverse problem fails. Thinking of \(\lambda I-T\) as a parameter-dependent equation makes resolvent estimates a substitute for eigenvalue computations.
 
-\begin{definition}
+\begin{definition}\label{definition-spectrum-and-resolvent}
 For \(T\in\mathcal L(X)\), the resolvent set is \(\rho(T)=\{\lambda\in\mathbb C:\lambda I-T\text{ is bijective with bounded inverse}\}\). The spectrum is \(\sigma(T)=\mathbb C\setminus\rho(T)\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-spectrum-and-resolvent}
 The resolvent set is open, and \(R(\lambda,T)=(\lambda I-T)^{-1}\) is analytic on \(\rho(T)\).
 \end{theorem}
 
@@ -47,7 +49,7 @@ Fix \(\lambda_0\in\rho(T)\). Write \(\lambda I-T=(\lambda_0I-T)[I+(\lambda-\lamb
 
 The spectrum of a bounded operator is not arbitrary. Compactness follows from a Neumann-series argument at infinity and from stability of the resolvent under small perturbations.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-compactness-of-the-spectrum}
 For \(T\in\mathcal L(X)\) on a complex Banach space, \(\sigma(T)\) is a nonempty compact subset of \(\{\lambda:|\lambda|\le\|T\|\}\).
 \end{theorem}
 
@@ -61,7 +63,7 @@ To prove nonemptiness, suppose \(\sigma(T)=\varnothing\). Then \(R(\lambda,T)\) 
 
 Self-adjointness forces the spectral picture onto the real line. The proof is an energy estimate: non-real shifts have bounded inverses because the imaginary part controls the norm.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-self-adjoint-spectrum}
 If \(T=T^*\in\mathcal L(H)\), then \(\sigma(T)\subset\mathbb R\).
 \end{theorem}
 
@@ -75,7 +77,7 @@ The adjoint of \(\lambda I-T\) is \(\overline\lambda I-T\), which satisfies the 
 
 The spectral radius is the analytic size seen by repeated composition. It is often smaller than the operator norm, but it captures the asymptotic growth of powers.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-spectral-radius}
 For self-adjoint \(T\), \(\|T\|=\sup\{|\lambda|:\lambda\in\sigma(T)\}\).
 \end{proposition}
 

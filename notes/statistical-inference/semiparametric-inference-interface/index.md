@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "27. 半参数推断接口"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/efficiency-theory/"
 note_next_url: "/notes/statistical-inference/nonparametric-inference-interface/"
+note_kind: chapter
+note_chapter: 27
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Semiparametric models contain a finite-dimensional target and an infinite-dimens
 
 ### Regular parametric submodels
 
-\begin{definition}
+\begin{definition}\label{definition-regular-parametric-submodels}
 Let \(\mathcal P\) be a model containing \(P\). A one-dimensional regular parametric submodel through \(P\) is a path \(\{P_t:|t|\lt\varepsilon\}\subseteq\mathcal P\), \(P_0=P\), that is quadratic-mean differentiable at zero:
 \[
 \int\left[
@@ -25,7 +27,7 @@ Let \(\mathcal P\) be a model containing \(P\). A one-dimensional regular parame
 for a score \(s\in L_0^2(P)\).
 \end{definition}
 
-\begin{definition}[Definition (tangent space).]
+\begin{definition}[tangent space]\label{definition-tangent-space}
 The tangent set is the collection of scores of regular submodels through \(P\). Its closed linear span in \(L_0^2(P)\) is the tangent space \(\mathcal T_P\).
 \end{definition}
 
@@ -33,7 +35,7 @@ The closure matters because information bounds are Hilbert-space projection prob
 
 ### Pathwise differentiability
 
-\begin{definition}
+\begin{definition}\label{definition-pathwise-differentiability}
 A scalar functional \(\Psi:\mathcal P\to\mathbb R\) is pathwise differentiable at \(P\) if there exists \(\phi\in L_0^2(P)\) such that, along every regular submodel with score \(s\),
 \[
 \left.\frac{\mathrm{d}}{\mathrm{d}t}
@@ -45,7 +47,7 @@ Any such \(\phi\) is an influence function for \(\Psi\) relative to the model.
 
 The derivative is a continuous linear functional on the tangent space. By the Riesz representation theorem, it has a unique representative in \(\mathcal T_P\). That representative is the canonical gradient or efficient influence function.
 
-\begin{theorem}[Canonical-gradient projection.]
+\begin{theorem}[Canonical-gradient projection]\label{theorem-canonical-gradient-projection}
 If \(\phi\) is any influence function, then
 \[
 \phi_{\mathrm{eff}}=\Pi_{\mathcal T_P}\phi
@@ -73,7 +75,7 @@ P\tilde\phi^2
 
 ### Efficiency bound
 
-\begin{theorem}[Semiparametric information bound.]
+\begin{theorem}[Semiparametric information bound]\label{theorem-semiparametric-information-bound}
 Every regular asymptotically linear estimator of \(\Psi(P)\) has an influence function \(\phi\) satisfying the pathwise derivative equation. Therefore its asymptotic variance is at least
 \[
 P\phi_{\mathrm{eff}}^2.
@@ -92,7 +94,7 @@ Restrict the estimator to every regular parametric submodel. Le Cam's third lemm
 
 ### Elementary functionals
 
-\begin{example}[Example (mean).]
+\begin{example}[mean]\label{example-mean}
 In the nonparametric model,
 \[
 \Psi(P)=PY.
@@ -108,7 +110,7 @@ Hence
 \]
 \end{example}
 
-\begin{example}[Example (variance).]
+\begin{example}[variance]\label{example-variance}
 For
 \[
 \Psi(P)=P(Y-\mu)^2,\qquad \mu=PY,
@@ -135,7 +137,7 @@ m_a(x)=\mathbb E(Y\mid A=a,X=x),
 e(x)=P(A=1\mid X=x).
 \]
 
-\begin{theorem}[Efficient influence function for the ATE.]
+\begin{theorem}[Efficient influence function for the ATE]\label{theorem-efficient-influence-function-for-the-ate}
 In the nonparametric observed-data model,
 \[
 \begin{aligned}
@@ -175,7 +177,7 @@ A useful expansion is
 \]
 The first term is asymptotically Gaussian. The second is an empirical-process term, and \(R_2\) is a deterministic second-order bias.
 
-\begin{proposition}[Product-rate remainder for the ATE.]
+\begin{proposition}[Product-rate remainder for the ATE]\label{proposition-product-rate-remainder-for-the-ate}
 For the augmented inverse-probability estimator, the leading bias is proportional to
 \[
 P\left[
@@ -197,7 +199,7 @@ Take conditional expectations of the augmented score given \(X\), substitute the
 
 ### Orthogonality and cross-fitting
 
-\begin{definition}[Definition (Neyman orthogonality).]
+\begin{definition}[Neyman orthogonality]\label{definition-neyman-orthogonality}
 A score \(\psi(O;\theta,\eta)\) is orthogonal at \((\theta_0,\eta_0)\) if
 \[
 \left.\frac{\mathrm{d}}{\mathrm{d}t}

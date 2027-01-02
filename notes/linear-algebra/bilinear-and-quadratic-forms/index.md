@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 双线性型与二次型"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/singular-value-decomposition/"
 note_next_url: "/notes/linear-algebra/positive-definite-matrices/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -13,13 +15,13 @@ Bilinear forms pair two vectors to produce a scalar. Quadratic forms measure a v
 
 ### Bilinear and sesquilinear forms
 
-\begin{definition}
+\begin{definition}\label{definition-bilinear-and-sesquilinear-forms}
 A bilinear form on a vector space \(V\) over \(F\) is a function \(B:V\times V\to F\) that is linear in each variable. Over \(\mathbb C\), one often uses sesquilinear forms, linear in one variable and conjugate-linear in the other. A bilinear form is symmetric if \(B(u,v)=B(v,u)\) and alternating if \(B(v,v)=0\) for all \(v\).
 \end{definition}
 
 ### Matrix representation and congruence
 
-\begin{proposition}
+\begin{proposition}\label{proposition-matrix-representation-and-congruence}
 If \(B=(e_1,
 \ldots,e_n)\) is a basis of \(V\), a bilinear form \(\beta\) has Gram matrix \(G=(\beta(e_i,e_j))\), and
 \[
@@ -38,7 +40,7 @@ Expand \(x=\sum_i x_ie_i\) and \(y=\sum_j y_je_j\). Bilinearity gives \(\beta(x,
 
 ### Quadratic forms and polarization
 
-\begin{definition}
+\begin{definition}\label{definition-quadratic-forms-and-polarization}
 A quadratic form associated with a symmetric bilinear form is \(q(v)=\beta(v,v)\). If the field has characteristic not equal to \(2\), the symmetric bilinear form is recovered by polarization:
 \[
 \beta(u,v)=\frac{1}{2}\big(q(u+v)-q(u)-q(v)\big).
@@ -47,7 +49,7 @@ A quadratic form associated with a symmetric bilinear form is \(q(v)=\beta(v,v)\
 
 ### Diagonalization by congruence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-diagonalization-by-congruence}
 Over a field of characteristic not equal to \(2\), every symmetric bilinear form on a finite-dimensional space has a basis in which its matrix is diagonal. Equivalently, every quadratic form can be written as
 \[
 q(x)=a_1x_1^2+
@@ -62,7 +64,7 @@ If some \(v\) has \(q(v)\ne0\), split \(V=Fv\oplus (Fv)^\perp\) and proceed by i
 
 ### Sylvester law of inertia
 
-\begin{theorem}
+\begin{theorem}\label{theorem-sylvester-law-of-inertia}
 Over \(\mathbb R\), every symmetric matrix is congruent to a diagonal matrix with entries \(1\), \(-1\), and \(0\). The numbers of positive, negative, and zero entries are invariants of the quadratic form. They are called the inertia.
 \end{theorem}
 
@@ -72,7 +74,7 @@ Diagonalize the form by congruence and rescale nonzero diagonal entries to \(\pm
 
 ### Symplectic forms
 
-\begin{example}
+\begin{example}\label{example-symplectic-forms}
 The standard alternating form on \(F^{2n}\) has matrix
 \[
 J=\begin{pmatrix}0&I\\-I&0\end{pmatrix}.
@@ -80,7 +82,7 @@ J=\begin{pmatrix}0&I\\-I&0\end{pmatrix}.
 It is nondegenerate but not symmetric. Its geometry is different from inner-product geometry: every vector satisfies \(\beta(v,v)=0\), so length is not the relevant concept.
 \end{example}
 
-\begin{remark}
+\begin{remark}\label{remark-symplectic-forms}
 Similarity \(P^{-1}AP\) changes the matrix of an operator. Congruence \(P^\top GP\) changes the matrix of a form. Confusing the two is one of the most common mistakes in this topic.
 \end{remark}
 

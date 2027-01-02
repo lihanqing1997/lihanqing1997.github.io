@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "25. 边值问题"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/multistep-methods/"
 note_next_url: "/notes/numerical-analysis/finite-difference-methods-pdes/"
+note_kind: chapter
+note_chapter: 25
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Boundary value problems constrain a solution at more than one point or along a b
 
 ### Boundary value problem
 
-\begin{definition}
+\begin{definition}\label{definition-boundary-value-problem}
 A boundary value problem seeks a function satisfying a differential equation on a domain together with boundary conditions. For example, \(-u''(x)=f(x)\) on \([0,1]\), with \(u(0)=u(1)=0\).
 \end{definition}
 
 ### Shooting method
 
-\begin{definition}
+\begin{definition}\label{definition-shooting-method}
 Shooting converts a boundary value problem into an initial value problem with unknown initial slope or parameters. The unknowns are adjusted so the terminal boundary condition is met.
 \end{definition}
 
 ### Finite difference discretization
 
-\begin{proposition}
+\begin{proposition}\label{proposition-finite-difference-discretization}
 Replacing derivatives by finite differences turns a linear boundary value problem into a linear algebra problem. For second-order elliptic problems the resulting matrix often has sparse, structured, positive definite form.
 \end{proposition}
 
 ### Collocation
 
-\begin{definition}
+\begin{definition}\label{definition-collocation}
 Collocation chooses an approximate function in a finite-dimensional space and enforces the differential equation at selected points. It connects interpolation, residual minimization, and finite element ideas.
 \end{definition}
 
 ### Well-posedness first
 
-\begin{remark}
+\begin{remark}\label{remark-well-posedness-first}
 A discretization can only be expected to converge to the correct object when the continuous boundary value problem is well posed. Boundary layers, nonunique solutions, and incompatible boundary data require special care.
 \end{remark}
 
@@ -77,7 +79,7 @@ On a uniform grid,
 For \(-y''+q(x)y=f\) with \(q\ge0\), the resulting tridiagonal matrix is
 symmetric positive definite.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-finite-differences}
 If \(y\in C^4[a,b]\), the
 centered finite-difference solution satisfies
 \[

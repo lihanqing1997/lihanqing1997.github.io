@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "20. 方程的牛顿方法"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/fixed-point-iteration-bisection/"
 note_next_url: "/notes/numerical-analysis/secant-quasi-newton-methods/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Here Newton's method is treated as a solver for nonlinear equations, not as an o
 
 ### Newton iteration
 
-\begin{definition}
+\begin{definition}\label{definition-newton-iteration}
 For \(F:\mathbb R^d\to\mathbb R^d\), Newton's method solves \(J_F(x_k)s_k=-F(x_k)\) and updates \(x_{k+1}=x_k+s_k\), where \(J_F\) is the Jacobian.
 \end{definition}
 
 ### Local quadratic convergence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-local-quadratic-convergence}
 If \(F(x^\star)=0\), \(J_F(x^\star)\) is nonsingular, and \(J_F\) is locally Lipschitz, then Newton iterates started sufficiently close to \(x^\star\) converge quadratically.
 \end{theorem}
 
 ### Kantorovich theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-kantorovich-theorem}
 Kantorovich-type results give computable conditions under which Newton iterates exist, remain in a controlled ball, and converge. They combine an inverse-Jacobian bound with a Lipschitz bound on the Jacobian.
 \end{theorem}
 
 ### Damping and line search
 
-\begin{definition}
+\begin{definition}\label{definition-damping-and-line-search}
 A damped Newton method uses \(x_{k+1}=x_k+\alpha_k s_k\), with \(0\lt\alpha_k\le1\), chosen to reduce a merit function such as \(\|F(x)\|^2\). Damping trades local speed for global reliability.
 \end{definition}
 
 ### Relation to optimization Newton
 
-\begin{remark}
+\begin{remark}\label{remark-relation-to-optimization-newton}
 Optimization Newton applies the same linearization idea to \(F=\nabla f\). Numerical analysis emphasizes residuals, Jacobian solves, conditioning, and globalization for equations, while optimization adds objective decrease and second-order optimality.
 \end{remark}
 
@@ -50,7 +52,7 @@ For \(F:\mathbb R^n\to\mathbb R^n\), Newton's method solves
 F'(x_k)s_k=-F(x_k),\qquad x_{k+1}=x_k+s_k.
 \]
 
-\begin{theorem}[Theorem (local quadratic convergence).]
+\begin{theorem}[local quadratic convergence]\label{theorem-local-quadratic-convergence-2}
 Suppose \(F\in C^2\) near a root \(x^*\), \(F(x^*)=0\), and
 \(F'(x^*)\) is invertible. Then for \(x_0\) sufficiently close,
 \[
@@ -91,7 +93,7 @@ restores quadratic convergence.
 
 ### Newton--Kantorovich certification
 
-\begin{theorem}[Theorem (schematic).]
+\begin{theorem}[schematic]\label{theorem-schematic}
 Suppose
 \(\|F'(x_0)^{-1}F(x_0)\|\le\beta\),
 \[

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "29. 自然梯度"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/mixture-families-mixture-geometry/"
 note_next_url: "/notes/information-geometry/chernoff-information-geodesic-testing/"
+note_kind: chapter
+note_chapter: 29
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ The natural gradient is the Riemannian gradient under the Fisher metric. It turn
 
 The gradient depends on the metric used to identify covectors and vectors.
 
-\begin{definition}
+\begin{definition}\label{definition-riemannian-gradient}
 For a smooth objective \(L\), the natural gradient \(\widetilde\nabla L\) is defined by
 \[
 g_\theta(\widetilde\nabla L,v)=\mathrm{d}L_\theta(v)
@@ -26,7 +28,7 @@ for all tangent vectors \(v\). In coordinates,
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-riemannian-gradient}
 The natural gradient transforms as a vector field under reparametrization.
 \end{proposition}
 
@@ -38,7 +40,7 @@ The differential \(\partial_jL\) is a covector and \(g^{ij}\) is the inverse met
 
 The natural gradient is steepest when step length is measured by Fisher distance.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-steepest-ascent}
 Among directions \(v\) satisfying \(g_\theta(v,v)\le\varepsilon^2\), the first-order gain \(\mathrm{d}L_\theta(v)\) is maximized by \(v\) proportional to \(\widetilde\nabla L\).
 \end{theorem}
 
@@ -54,7 +56,7 @@ Equality holds when \(v\) is a positive multiple of \(\widetilde\nabla L\).
 
 Natural gradient is the infinitesimal solution of a KL-constrained optimization problem.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-kl-trust-region}
 For small steps, maximizing \(L(\theta+\Delta)\) subject to \(D_{\mathrm{KL}}(p_\theta\|p_{\theta+\Delta})\le\varepsilon\) gives \(\Delta\propto g^{-1}\nabla L\) to first order.
 \end{proposition}
 
@@ -66,7 +68,7 @@ Use the expansions \(L(\theta+\Delta)=L(\theta)+\partial_iL\Delta^i+o(\|\Delta\|
 
 In dually flat coordinates, natural-gradient flow and mirror descent are two descriptions of the same geometry.
 
-\begin{remark}
+\begin{remark}\label{remark-relation-with-mirror-descent}
 When Fisher geometry is Hessian, the metric potential defines a mirror map. Natural-gradient steps in primal coordinates correspond to ordinary gradient-like steps in dual coordinates up to discretization choices.
 \end{remark}
 
@@ -84,7 +86,7 @@ In coordinates, \(\operatorname{grad}_gL=I(\theta)^{-1}\nabla_\theta L\).
 For minimization, the natural-gradient flow is
 \(\dot\theta=-I(\theta)^{-1}\nabla L(\theta)\).
 
-\begin{theorem}[Theorem (intrinsic steepest direction).]
+\begin{theorem}[intrinsic steepest direction]\label{theorem-intrinsic-steepest-direction}
 For \(\varepsilon>0\),
 \[
 \min_{v:g_\theta(v,v)\le\varepsilon^2}\mathrm{d}L_\theta(v)
@@ -109,7 +111,7 @@ The displayed vector attains equality.
 
 ### KL trust regions
 
-\begin{proposition}
+\begin{proposition}\label{proposition-kl-trust-regions}
 The small-step problem
 \[
 \min_\delta \nabla L(\theta)^\top\delta

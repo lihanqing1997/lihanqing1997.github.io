@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 后门调整"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/d-separation/"
 note_next_url: "/notes/causal-inference/do-calculus/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Back-door adjustment identifies a causal effect by blocking all noncausal paths 
 
 ### The back-door criterion
 
-\begin{definition}
+\begin{definition}\label{definition-the-back-door-criterion}
 A set \(Z\) satisfies the
 back-door criterion relative to treatment \(A\) and outcome \(Y\) if:
 
@@ -23,7 +25,7 @@ back-door criterion relative to treatment \(A\) and outcome \(Y\) if:
 
 ### Back-door adjustment theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-back-door-adjustment-theorem}
 If \(Z\) satisfies the back-door criterion and the causal Markov model is valid, then
 \[
 p(y\mid\operatorname{do}(a))
@@ -42,7 +44,7 @@ Apply total probability.
 
 ### Potential-outcome proof
 
-\begin{theorem}
+\begin{theorem}\label{theorem-potential-outcome-proof}
 If the graphical criterion entails
 \(Y(a)\perp\!\!\!\perp A\mid Z\), then under consistency and positivity,
 \[
@@ -66,7 +68,7 @@ A sufficient adjustment set need not contain every pretreatment variable. Variab
 
 ### Why mediators are forbidden for total effects
 
-\begin{example}
+\begin{example}\label{example-why-mediators-are-forbidden-for-total-effects}
 In \(A\to M\to Y\),
 \[
 \sum_m p(y\mid a,m)p(m)
@@ -77,7 +79,7 @@ does not equal the total interventional distribution, whose mediator law is
 
 ### M-bias from collider adjustment
 
-\begin{example}
+\begin{example}\label{example-m-bias-from-collider-adjustment}
 In
 \(A\leftarrow U_1\to C\leftarrow U_2\to Y\), the only path between
 \(A\) and \(Y\) contains collider \(C\) and is blocked marginally. Adjusting for \(C\) opens the path and induces association. A variable can be measured before treatment and still be an inappropriate adjustment variable.
@@ -85,7 +87,7 @@ In
 
 ### The generalized adjustment criterion
 
-\begin{definition}
+\begin{definition}\label{definition-the-generalized-adjustment-criterion}
 For total effects, the forbidden set contains descendants, in a graph with incoming treatment arrows removed, of nodes lying on proper directed paths from \(A\) to \(Y\). An adjustment set must avoid this forbidden set and block every proper noncausal path from \(A\) to \(Y\).
 \end{definition}
 
@@ -102,7 +104,7 @@ when \(Z\) satisfies the joint adjustment criterion and positivity holds for the
 
 ### Minimal versus optimal adjustment sets
 
-\begin{proposition}
+\begin{proposition}\label{proposition-minimal-versus-optimal-adjustment-sets}
 If both \(Z\) and
 \(Z\cup W\) are valid adjustment sets, adding \(W\) does not change the population identifying functional when all conditional laws are correct, but it can change semiparametric efficiency and finite-sample stability.
 \end{proposition}

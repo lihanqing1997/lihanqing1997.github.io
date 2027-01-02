@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 布莱克韦尔比较与马尔可夫转移"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/sufficiency-and-reduction/"
 note_next_url: "/notes/statistical-decision-theory/deficiency-and-distance/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The Blackwell order defines “more informative” operationally. An experiment 
 
 ### Markov transitions and composition
 
-\begin{definition}
+\begin{definition}\label{definition-markov-transitions-and-composition}
 A Markov transition
 \(K:\mathcal X\rightsquigarrow\mathcal Y\) satisfies:
 
@@ -26,7 +28,7 @@ It acts on a probability measure \(P\) by
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-markov-transitions-and-composition}
 If
 \(K:\mathcal X\rightsquigarrow\mathcal Y\) and
 \(L:\mathcal Y\rightsquigarrow\mathcal Z\), then
@@ -43,7 +45,7 @@ Composition formalizes a simulation pipeline. Deterministic statistics, adding i
 
 ### The Blackwell order
 
-\begin{definition}
+\begin{definition}\label{definition-the-blackwell-order}
 For experiments
 \(\mathcal E=\{P_\theta:\theta\in\Theta\}\) and
 \(\mathcal F=\{Q_\theta:\theta\in\Theta\}\), write
@@ -58,7 +60,7 @@ P_\theta K=Q_\theta
 Then \(\mathcal F\) is a garbling of \(\mathcal E\).
 \end{definition}
 
-\begin{theorem}[Theorem (easy direction).]
+\begin{theorem}[easy direction]\label{theorem-easy-direction}
 If
 \(\mathcal E\succeq_B\mathcal F\), then for every action space, loss, prior, and rule \(\rho\) in \(\mathcal F\), a rule \(\delta\) in \(\mathcal E\) exists with identical risk function. Therefore every Bayes, minimax, or constrained value in \(\mathcal E\) is no larger than the corresponding value in \(\mathcal F\).
 \end{theorem}
@@ -69,7 +71,7 @@ Set \(\delta=K\rho\). Under \(P_\theta\), first simulating \(Y\sim K(X,\cdot)\) 
 
 ### The Blackwell–Sherman–Stein converse
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-blackwellshermanstein-converse}
 Suppose \(\Theta\), \(\mathcal X\), and \(\mathcal Y\) are finite. The following are equivalent:
 
 1. \(\mathcal E\succeq_B\mathcal F\);
@@ -98,7 +100,7 @@ On standard Borel spaces an analogous theorem holds with suitable topological an
 
 For \(\Theta=\{0,1\}\) with prior odds fixed, an experiment transforms prior probability into a posterior random variable. A more informative experiment produces a posterior distribution that is larger in convex order: it is a mean-preserving spread of the posterior from the less informative experiment. Every concave Bayes envelope therefore has smaller expectation under the more informative signal.
 
-\begin{example}[Example (binary symmetric channels).]
+\begin{example}[binary symmetric channels]\label{example-binary-symmetric-channels}
 Let the state \(\theta\in\{0,1\}\), and observe
 \[
 X=\theta\oplus E_p,\qquad E_p\sim\operatorname{Bernoulli}(p),
@@ -115,7 +117,7 @@ Hence the channel with crossover \(p\) Blackwell-dominates the one with crossove
 
 ### Data processing
 
-\begin{corollary}
+\begin{corollary}\label{corollary-data-processing}
 If
 \(\mathcal E\succeq_B\mathcal F\), every \(f\)-divergence contracts:
 \[
@@ -129,7 +131,7 @@ Pairwise divergence inequalities are necessary but generally not sufficient for 
 
 ### Equivalence of experiments
 
-\begin{definition}
+\begin{definition}\label{definition-equivalence-of-experiments}
 Experiments are Blackwell equivalent if each dominates the other. This is equality of statistical information, even when the sample spaces differ.
 \end{definition}
 

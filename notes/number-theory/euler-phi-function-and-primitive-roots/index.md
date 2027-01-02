@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 欧拉 φ 函数与原根"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/mobius-inversion/"
 note_next_url: "/notes/number-theory/dirichlet-series-and-euler-products/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ finite abelian group is cyclic.
 
 ### Euler's function
 
-\begin{theorem}
+\begin{theorem}\label{theorem-euler-s-function}
 \[
 \varphi(n)=n\prod_{p\mid n}\left(1-\frac1p\right).
 \]
@@ -36,7 +38,7 @@ positive \(k\) with \(a^k\equiv1\pmod n\). Lagrange's theorem gives
 
 ### Cyclic groups modulo primes
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cyclic-groups-modulo-primes}
 The multiplicative group
 \(\mathbb F_p^\times\) is cyclic of order \(p-1\).
 \end{theorem}
@@ -50,7 +52,7 @@ combine elements whose orders contain the maximal prime-power factors.
 Therefore some element has order \(p-1\).
 \end{proof}
 
-\begin{definition}
+\begin{definition}\label{definition-cyclic-groups-modulo-primes}
 A primitive root modulo
 \(n\) is a unit of order \(\varphi(n)\), equivalently a generator of
 \((\mathbb Z/n\mathbb Z)^\times\).
@@ -58,7 +60,7 @@ A primitive root modulo
 
 ### Testing primitive roots
 
-\begin{proposition}
+\begin{proposition}\label{proposition-testing-primitive-roots}
 If
 \(p-1=\prod_iq_i^{\alpha_i}\), then \(g\) is a primitive root modulo \(p\)
 if and only if
@@ -74,7 +76,7 @@ The order of \(g\) divides
 \((p-1)/q_i\) for at least one prime divisor \(q_i\).
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-testing-primitive-roots}
 For \(p=17\),
 \(p-1=16\). Since
 \[
@@ -86,7 +88,7 @@ residue exactly once.
 
 ### Which moduli have primitive roots?
 
-\begin{theorem}
+\begin{theorem}\label{theorem-which-moduli-have-primitive-roots}
 Primitive roots exist
 exactly for
 \[

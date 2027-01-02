@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 链式法与 高斯比较"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/entropy-of-smooth-classes/"
 note_next_url: "/notes/empirical-processes/entropy-and-maximal-inequalities/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A single \(\varepsilon\)-net approximates the process only at one resolution. Ch
 
 ### Sub-Gaussian processes
 
-\begin{definition}
+\begin{definition}\label{definition-sub-gaussian-processes}
 A centered process \(Z=\{Z_t:t\in T\}\) is sub-Gaussian with respect to a semimetric \(d\) if
 \[
 E\exp\{\lambda(Z_t-Z_s)\}
@@ -30,7 +32,7 @@ Conditional Rademacher processes are sub-Gaussian for \(d_n(f,g)=\|f-g\|_{P_n,2}
 
 ### Dudley's entropy bound
 
-\begin{theorem}[Theorem (Dudley).]
+\begin{theorem}[Dudley]\label{theorem-dudley}
 Let \(Z\) be a separable, centered, sub-Gaussian process on \((T,d)\). For every \(t_0\in T\),
 \[
 E\sup_{t\in T}|Z_t-Z_{t_0}|
@@ -67,7 +69,7 @@ E\sup_t|Z_t-Z_{t_0}|
 This dyadic sum is bounded by a constant multiple of the stated integral. \(\square\)
 \end{proof}
 
-\begin{corollary}[Corollary (continuity).]
+\begin{corollary}[continuity]\label{corollary-continuity}
 If
 \[
 \lim_{\delta\downarrow0}
@@ -80,7 +82,7 @@ Apply Dudley's argument to the restricted pairs \(d(s,t)\leq\delta\). The expect
 
 ### Truncated chains
 
-\begin{proposition}
+\begin{proposition}\label{proposition-truncated-chains}
 For every \(a>0\),
 \[
 E\sup_{t\in T}|Z_t-Z_{t_0}|
@@ -95,7 +97,7 @@ Truncation is useful when entropy diverges at zero or increments cease to be sub
 
 ### Sudakov minoration
 
-\begin{theorem}[Theorem (Sudakov).]
+\begin{theorem}[Sudakov]\label{theorem-sudakov}
 Let \(Z\) be a centered Gaussian process with canonical metric \(d\). Then
 \[
 E\sup_{t\in T}Z_t
@@ -109,7 +111,7 @@ Dudley gives an upper bound by adding all scales; Sudakov says that any single s
 
 ### Gaussian comparison
 
-\begin{theorem}[Theorem (Sudakov–Fernique).]
+\begin{theorem}[Sudakov–Fernique]\label{theorem-sudakovfernique}
 Let \(\{X_t:t\in T\}\) and \(\{Y_t:t\in T\}\) be separable centered Gaussian processes. If
 \[
 E(X_s-X_t)^2\leq E(Y_s-Y_t)^2
@@ -130,7 +132,7 @@ Interpolate \(Z(u)=\sqrt u\,X+\sqrt{1-u}\,Y\). Gaussian integration by parts exp
 \(\frac{\mathrm{d}}{\mathrm{d}u}EF_\beta(Z(u))\) as a weighted sum of differences between the increment variances of \(X\) and \(Y\). The weights have the sign that makes this derivative nonpositive under the assumed ordering. Integrate from \(0\) to \(1\), then let \(\beta\to\infty\). Finite approximations and separability extend the conclusion to general \(T\). \(\square\)
 \end{proof}
 
-\begin{example}[Example (Gaussian width of a sphere).]
+\begin{example}[Gaussian width of a sphere]\label{example-gaussian-width-of-a-sphere}
 For \(g\sim N_d(0,I_d)\) and \(Z_t=g^\top t\) on \(T=S^{d-1}\),
 \[
 \sup_{t\in S^{d-1}}Z_t=\|g\|_2,
@@ -142,7 +144,7 @@ The sphere has \(\log N(\varepsilon)\asymp d\log(1/\varepsilon)\), so Dudley's i
 
 ### Generic chaining
 
-\begin{definition}
+\begin{definition}\label{definition-generic-chaining}
 An admissible sequence \((T_k)_{k\geq0}\) satisfies
 \[
 |T_0|=1,\qquad |T_k|\leq2^{2^k}.
@@ -156,7 +158,7 @@ The generic chaining functional is
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (majorizing measures).]
+\begin{theorem}[majorizing measures]\label{theorem-majorizing-measures}
 For every centered Gaussian process with canonical metric \(d\),
 \[
 E\sup_{t\in T}(Z_t-Z_{t_0})\asymp\gamma_2(T,d),

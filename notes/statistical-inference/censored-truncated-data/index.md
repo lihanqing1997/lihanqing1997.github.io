@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "24. 删失与截断数据"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/missing-data-em/"
 note_next_url: "/notes/statistical-inference/local-asymptotic-normality-contiguity/"
+note_kind: chapter
+note_chapter: 24
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Censoring records that an event lies beyond or within an observed bound; truncat
 
 ### Survival and hazard parametrizations
 
-\begin{definition}
+\begin{definition}\label{definition-survival-and-hazard-parametrizations}
 For a nonnegative event time \(T\),
 \[
 F(t)=P(T\le t),\qquad
@@ -38,7 +40,7 @@ Integrate from \(0\) to \(t\), using \(S(0)=1\) when there is no mass at zero.
 
 ### Right censoring likelihood
 
-\begin{definition}
+\begin{definition}\label{definition-right-censoring-likelihood}
 Let \(C\) be a censoring time and observe
 \[
 Y=\min(T,C),\qquad
@@ -51,7 +53,7 @@ Under independent continuous \(T\) and \(C\), the joint density of \((Y,\Delta)\
 \]
 \end{definition}
 
-\begin{proposition}[Ignorable censoring factorization.]
+\begin{proposition}[Ignorable censoring factorization]\label{proposition-ignorable-censoring-factorization}
 If the parameters of \(T\) and \(C\) are distinct, the likelihood contribution involving the event-time parameter is
 \[
 L_T(\theta;y,\delta)
@@ -89,7 +91,7 @@ Let \(t_1<\cdots<t_J\) be distinct observed event times, \(d_j\) the number of e
 q_j=P(T=t_j\mid T\ge t_j).
 \]
 
-\begin{theorem}[Kaplan-Meier estimator.]
+\begin{theorem}[Kaplan-Meier estimator]\label{theorem-kaplan-meier-estimator}
 Under independent right censoring, the nonparametric likelihood is maximized at
 \[
 \hat q_j=\frac{d_j}{r_j},
@@ -111,7 +113,7 @@ The factors separate. The binomial log-likelihood for \(q_j\) is maximized at \(
 
 ### Greenwood variance
 
-\begin{proposition}[Greenwood formula.]
+\begin{proposition}[Greenwood formula]\label{proposition-greenwood-formula}
 A large-sample variance estimator is
 \[
 \widehat{\operatorname{Var}}\{\hat S(t)\}
@@ -145,7 +147,7 @@ Log-log transformed intervals preserve the range \([0,1]\) and often behave bett
 
 ### Left truncation
 
-\begin{definition}
+\begin{definition}\label{definition-left-truncation}
 Under left truncation, a subject with entry time \(L\) is observed only if \(T\ge L\). Conditional on inclusion, an uncensored event-time density is
 \[
 f_\theta(t\mid T\ge L)

@@ -6,42 +6,44 @@ breadcrumb_child_label_zh: "11. 洛朗级数"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/isolated-singularities/"
 note_next_url: "/notes/complex-analysis/residue-theorem/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
 ### Annular expansions
 
-\begin{theorem}
+\begin{theorem}\label{theorem-annular-expansions}
 If \(f\) is holomorphic on an annulus \(r<|z-a|<R\), then \[ f(z)=\sum_{n=-\infty}^{\infty}c_n(z-a)^n \] converges normally on compact subannuli. The coefficients are \(c_n=(2\pi i)^{-1}\int_\gamma f(\zeta)(\zeta-a)^{-n-1}\,\mathrm{d}\zeta\).
 \end{theorem}
 
 ### Principal part
 
-\begin{definition}
+\begin{definition}\label{definition-principal-part}
 The negative-power part \(\sum_{n<0}c_n(z-a)^n\) is the principal part. It records precisely the obstruction to holomorphic extension at \(a\).
 \end{definition}
 
 ### Coefficient independence
 
-\begin{proposition}
+\begin{proposition}\label{proposition-coefficient-independence}
 The coefficient integral is independent of the circle \(\gamma\) inside the annulus. This follows from Cauchy's theorem applied to the annular region between two such circles.
 \end{proposition}
 
 ### Classification by Laurent coefficients
 
-\begin{corollary}
+\begin{corollary}\label{corollary-classification-by-laurent-coefficients}
 A singularity is removable when all negative coefficients vanish, a pole when finitely many negative coefficients are nonzero, and essential when infinitely many negative coefficients are nonzero.
 \end{corollary}
 
 ### Residue coefficient
 
-\begin{definition}
+\begin{definition}\label{definition-residue-coefficient}
 The coefficient \(c_{-1}\) is the residue of \(f\) at \(a\), denoted \(\operatorname{Res}(f,a)\). It is the only Laurent coefficient detected by contour integration around \(a\).
 \end{definition}
 
 ### Essential singularity example
 
-\begin{example}
+\begin{example}\label{example-essential-singularity-example}
 On \(0<|z|<\infty\), \(e^{1/z}=\sum_{n=0}^{\infty}z^{-n}/n!\). Its residue at \(0\) is \(1\), and the infinitely many negative powers show that \(0\) is essential.
 \end{example}
 
@@ -49,7 +51,7 @@ On \(0<|z|<\infty\), \(e^{1/z}=\sum_{n=0}^{\infty}z^{-n}/n!\). Its residue at \(
 
 ### Expansion on an annulus
 
-\begin{theorem}[Theorem (Laurent).]
+\begin{theorem}[Laurent]\label{theorem-laurent}
 If \(f\) is
 holomorphic on
 \[
@@ -107,7 +109,7 @@ For positive \(n\), choose large \(\rho<R\); for negative \(n\), choose small
 \(\rho>r\). These estimates control both tails uniformly on compact
 subannuli.
 
-\begin{example}
+\begin{example}\label{example-coefficient-estimates-on-two-boundaries}
 The same function can have
 different Laurent expansions on different annuli:
 \[

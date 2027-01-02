@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "20. Transportabilité et validité externe"
 breadcrumb_child_label_zh: "20. 可迁移性与外部有效性"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/sensitivity-analysis/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -12,14 +14,14 @@ Transportability asks whether a causal effect learned in a study population can 
 
 ### Study participation as a selection process
 
-\begin{definition}
+\begin{definition}\label{definition-study-participation-as-a-selection-process}
 Let \(S=1\) denote study membership and \(S=0\) the target population. The target ATE is
 \[
 \tau_0=\mathbb E\{Y(1)-Y(0)\mid S=0\}.
 \]
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition-study-participation-as-a-selection-process-2}
 Conditional sample exchangeability in treatment effects is
 \[
 \mathbb E\{Y(1)-Y(0)\mid X,S=1\}
@@ -32,7 +34,7 @@ A stronger condition asserts
 
 ### Outcome-standardization transport formula
 
-\begin{theorem}
+\begin{theorem}\label{theorem-outcome-standardization-transport-formula}
 Suppose treatment is randomized or exchangeable within the study, consistency holds, sample exchangeability of potential-outcome means holds given \(X\), and study participation is positive on the target covariate support:
 \[
 P(S=1\mid X=x)>0\quad\text{for }P(X\mid S=0)\text{-almost every }x.
@@ -53,7 +55,7 @@ Condition the target effect on \(X\). Sample exchangeability replaces the target
 
 ### Inverse odds of sampling weights
 
-\begin{theorem}
+\begin{theorem}\label{theorem-inverse-odds-of-sampling-weights}
 Let
 \(\pi(X)=P(S=1\mid X)\) and suppose treatment probability in the study is
 \(e_a(X)=P(A=a\mid X,S=1)\). Then
@@ -91,7 +93,7 @@ The resulting estimator can be consistent if either the outcome-effect model or 
 
 ### Effect modifiers versus prognostic variables
 
-\begin{proposition}
+\begin{proposition}\label{proposition-effect-modifiers-versus-prognostic-variables}
 If a covariate changes outcome levels but not the conditional treatment effect, differences in its distribution across populations do not change the ATE. If it modifies treatment effect, those distribution differences do matter.
 \end{proposition}
 
@@ -104,7 +106,7 @@ In practice, variables predicting selection and outcome can improve precision ev
 
 ### Selection diagrams
 
-\begin{definition}
+\begin{definition}\label{definition-selection-diagrams}
 A selection diagram augments a causal DAG with selection nodes pointing into mechanisms that may differ across populations. Transportability asks whether the target interventional distribution can be expressed using study experimental distributions and target observational distributions.
 \end{definition}
 
@@ -116,7 +118,7 @@ Generalizability often refers to a study sample nested within a known target pop
 
 ### Population overlap
 
-\begin{example}[Counterexample.]
+\begin{example}[Counterexample]\label{example-counterexample}
 If the study enrolls only
 \(X=0\) and the target contains \(X=1\), the conditional effect at \(X=1\) is not learned from the study. A smooth outcome model can extrapolate, but nonparametric transport is unidentified. Sampling weights diverge because \(\pi(1)=0\).
 \end{example}
@@ -131,7 +133,7 @@ Some variables are observed only in the trial and others only in the target samp
 
 ### Transport sensitivity
 
-\begin{definition}
+\begin{definition}\label{definition-transport-sensitivity}
 A conditional transport-bias function is
 \[
 \delta_a(x)=

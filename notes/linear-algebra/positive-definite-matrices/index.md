@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 正定矩阵"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/bilinear-and-quadratic-forms/"
 note_next_url: "/notes/linear-algebra/matrix-norms-and-condition-numbers/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -13,17 +15,17 @@ Positive definite matrices are the algebraic form of strictly positive curvature
 
 ### Positive definiteness
 
-\begin{definition}
+\begin{definition}\label{definition-positive-definiteness}
 A Hermitian matrix \(A=A^*\) is positive semidefinite if \(x^*Ax\ge0\) for every \(x\), written \(A\succeq0\). It is positive definite if \(x^*Ax\gt0\) for every nonzero \(x\), written \(A\succ0\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-positive-definiteness}
 For any matrix \(B\), the matrix \(B^*B\) is positive semidefinite because \(x^*B^*Bx=\|Bx\|^2\). It is positive definite exactly when \(B\) has trivial kernel, i.e. full column rank.
 \end{example}
 
 ### Equivalent criteria
 
-\begin{theorem}
+\begin{theorem}\label{theorem-equivalent-criteria}
 For a Hermitian matrix \(A\), the following are equivalent: \(A\succ0\); all eigenvalues of \(A\) are positive; there exists an invertible \(R\) with \(A=R^*R\); all leading principal minors are positive.
 \end{theorem}
 
@@ -33,7 +35,7 @@ By the spectral theorem, \(x^*Ax\) is a weighted sum of eigenvalues in an orthon
 
 ### Cholesky factorization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cholesky-factorization}
 If \(A\succ0\), then there is a unique lower triangular matrix \(L\) with positive diagonal entries such that
 \[
 A=LL^*.
@@ -41,7 +43,7 @@ A=LL^*.
 This is the Cholesky factorization.
 \end{theorem}
 
-\begin{calculation}
+\begin{calculation}\label{calculation-cholesky-factorization}
 The first pivot is \(a_{11}\gt0\). Write
 \[
 A=\begin{pmatrix}a&b^*\\b&C\end{pmatrix}.
@@ -51,7 +53,7 @@ Eliminating the first column produces the Schur complement \(C-ba^{-1}b^*\), whi
 
 ### Schur complements
 
-\begin{proposition}
+\begin{proposition}\label{proposition-schur-complements}
 If
 \[
 A=\begin{pmatrix}B&C\\C^*&D\end{pmatrix}
@@ -70,11 +72,11 @@ Positivity of both terms is exactly the stated condition.
 
 ### Covariance matrices and ellipsoids
 
-\begin{example}
+\begin{example}\label{example-covariance-matrices-and-ellipsoids}
 A covariance matrix \(\Sigma=\mathbb E[(X-\mu)(X-\mu)^*]\) is positive semidefinite because \(a^*\Sigma a=\operatorname{Var}(a^*X)\ge0\). If \(\Sigma\succ0\), the level sets \(x^*\Sigma^{-1}x=c\) are ellipsoids whose axes are eigenvectors of \(\Sigma\).
 \end{example}
 
-\begin{counterexample}
+\begin{counterexample}\label{counterexample-covariance-matrices-and-ellipsoids}
 A matrix can have positive diagonal entries and still fail to be positive definite. For example,
 \[
 \begin{pmatrix}1&2\\2&1\end{pmatrix}
@@ -86,7 +88,7 @@ has eigenvalues \(3\) and \(-1\), so the quadratic form takes negative values.
 
 ### Sylvester's criterion and Cholesky recursion
 
-\begin{theorem}[Theorem (Sylvester).]
+\begin{theorem}[Sylvester]\label{theorem-sylvester}
 A Hermitian
 \(n\times n\) matrix \(A\) is positive definite if and only if every leading
 principal minor

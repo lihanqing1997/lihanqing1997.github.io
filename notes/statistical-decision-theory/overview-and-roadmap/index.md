@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Vue d'ensemble et feuille de route"
 breadcrumb_child_label_zh: "1. 总览与路线图"
 note_back_url: "/notes/statistical-decision-theory/"
 note_next_url: "/notes/statistical-decision-theory/decision-problems-rules-risks/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -12,7 +14,7 @@ Statistical decision theory asks what can be achieved from an observation, not m
 
 ### Experiments and procedures
 
-\begin{definition}
+\begin{definition}\label{definition-experiments-and-procedures}
 A statistical experiment is
 \[
 \mathcal E=(\mathcal X,\mathcal A_{\mathcal X},
@@ -29,7 +31,7 @@ A randomized decision rule is a Markov kernel
 After observing \(X=x\), the rule draws an action from \(\delta(x,\cdot)\). Nonrandomized rules are the special kernels
 \(\delta(x,\cdot)=\delta_{\!a(x)}\). Randomization is mathematically important because it makes the set of attainable risks convex and allows exact boundary calibration in discrete testing problems.
 
-\begin{definition}
+\begin{definition}\label{definition-experiments-and-procedures-2}
 The risk and Bayes risk are
 \[
 R(\theta,\delta)
@@ -51,7 +53,7 @@ The risk function \(R(\cdot,\delta)\) is the procedure's decision-theoretic sign
 
 Suppose \(\mathcal E=\{P_\theta\}\) and \(\mathcal F=\{Q_\theta\}\) share the same parameter set. If a Markov kernel \(K\) transforms \(P_\theta\) exactly into \(Q_\theta\) for every \(\theta\), then any rule available in \(\mathcal F\) can be simulated after observing \(\mathcal E\). Thus \(\mathcal E\) is at least as informative as \(\mathcal F\) for every loss and action space. This is the Blackwell order.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-information-is-an-ordering-of-experiments}
 If \(Q_\theta=P_\theta K\) for every \(\theta\), then for every decision rule \(\rho\) in \(\mathcal F\), the composed rule
 \[
 K\rho(x,C)
@@ -99,7 +101,7 @@ For losses bounded by one, a simulation error \(\varepsilon\) changes every risk
 \]
 therefore measures the largest decision-theoretic discrepancy between two experiments.
 
-\begin{definition}
+\begin{definition}\label{definition-approximate-information-and-asymptotic-experiments}
 A sequence of experiments \(\mathcal E_n\) is asymptotically equivalent to \(\mathcal F_n\) if
 \[
 \Delta(\mathcal E_n,\mathcal F_n)\to0.

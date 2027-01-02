@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 伯恩斯坦-冯·米塞斯定理"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/local-asymptotic-normality-laplace-approximation/"
 note_next_url: "/notes/bayesian-statistics/credible-sets-frequentist-coverage/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ The Bernstein-von Mises theorem says that, in regular finite-dimensional models,
 
 The strongest common formulation compares the whole posterior law, not only means and variances.
 
-\begin{definition}
+\begin{definition}\label{definition-total-variation-formulation}
 Let \(\hat\theta_n\) be an efficient estimator. A Bernstein-von Mises theorem states
 \[
 \left\|\Pi\left(\sqrt n(\theta-\hat\theta_n)\in\cdot\mid X^{(n)}\right)
@@ -24,7 +26,7 @@ Let \(\hat\theta_n\) be an efficient estimator. A Bernstein-von Mises theorem st
 in \(P_{\theta_0}\)-probability.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-total-variation-formulation}
 Centering at \(\hat\theta_n\) removes the random first-order shift. Centering at \(\theta_0\) gives a Gaussian with random mean \(I_{\theta_0}^{-1}\Delta_n\).
 \end{remark}
 
@@ -32,7 +34,7 @@ Centering at \(\hat\theta_n\) removes the random first-order shift. Centering at
 
 The proof has three conceptual parts: localization, LAN, and prior flatness.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-proof-mechanism}
 Assume posterior localization at \(n^{-1/2}\)-scale, LAN at \(\theta_0\), nonsingular Fisher information, and a prior density continuous and positive at \(\theta_0\). Then the finite-dimensional BvM conclusion holds.
 \end{theorem}
 
@@ -44,7 +46,7 @@ Write the posterior in local coordinates \(h=\sqrt n(\theta-\theta_0)\). Outside
 
 BvM connects Bayesian credible regions with frequentist confidence regions.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-credible-ellipsoids}
 Let \(C_n=\{\theta:n(\theta-\hat\theta_n)^\top I_{\theta_0}(\theta-\hat\theta_n)\le\chi^2_{d,1-\alpha}\}\). Under BvM and efficient centering, \(C_n\) has asymptotic posterior probability \(1-\alpha\) and frequentist coverage \(1-\alpha\).
 \end{corollary}
 
@@ -56,13 +58,13 @@ Posterior credibility follows from convergence of the local posterior to the sta
 
 BvM is not automatic in nonregular or infinite-dimensional problems.
 
-\begin{remark}
+\begin{remark}\label{remark-where-bvm-fails}
 Boundary parameters, weak identifiability, growing dimension, nonparametric models, and irregular functionals can preserve prior influence or produce non-Gaussian limits.
 \end{remark}
 
 ### Regular finite-dimensional theorem
 
-\begin{theorem}[Theorem (Bernstein-von Mises).]
+\begin{theorem}[Bernstein-von Mises]\label{theorem-bernstein-von-mises}
 Let
 \(\theta\in\Theta\subset\mathbb R^d\), with true interior point
 \(\theta_0\). Suppose:
@@ -105,7 +107,7 @@ Posterior localization makes the mass outside a growing compact set negligible. 
 
 ### Consequences for posterior moments
 
-\begin{proposition}
+\begin{proposition}\label{proposition-consequences-for-posterior-moments}
 Total-variation BvM guarantees convergence of posterior expectations only for uniformly bounded functions. To conclude
 \[
 E(\theta\mid X^{(n)})
@@ -125,7 +127,7 @@ Total variation controls bounded truncations of \(h\) and \(hh^\top\). Uniform i
 
 ### Smooth functional delta method
 
-\begin{theorem}
+\begin{theorem}\label{theorem-smooth-functional-delta-method}
 Let
 \(\psi:\mathbb R^d\to\mathbb R^k\) be differentiable at \(\theta_0\), with derivative matrix \(\dot\psi_{\theta_0}\). Under BvM,
 \[
@@ -166,7 +168,7 @@ BvM says that any fixed prior density positive and continuous at truth disappear
 
 ### Explicit normal-location example
 
-\begin{example}
+\begin{example}\label{example-explicit-normal-location-example}
 If
 \[
 X_i\sim N(\theta,\sigma^2),
@@ -194,7 +196,7 @@ Thus the posterior centered at the MLE \(\bar X\) has exact asymptotic variance 
 
 ### Concrete failure mechanisms
 
-\begin{example}[Example (uniform endpoint).]
+\begin{example}[uniform endpoint]\label{example-uniform-endpoint}
 If
 \[
 X_i\sim\operatorname{Uniform}(0,\theta),
@@ -207,7 +209,7 @@ n\frac{\theta_0-X_{(n)}}{\theta_0}
 The local rate is \(n^{-1}\), not \(n^{-1/2}\), and the likelihood has a moving support boundary. The posterior local limit is one-sided exponential-like rather than Gaussian.
 \end{example}
 
-\begin{example}[Example (weak mixture identification).]
+\begin{example}[weak mixture identification]\label{example-weak-mixture-identification}
 In an overfitted finite mixture, component labels are nonidentified and extra component weights may converge at nonstandard rates. The posterior can remain multimodal or concentrate on singular strata, so nonsingular Fisher information and ordinary LAN fail.
 \end{example}
 

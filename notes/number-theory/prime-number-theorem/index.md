@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 素数定理"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/dirichlet-series-and-euler-products/"
 note_next_url: "/notes/number-theory/dirichlet-characters-and-primes-in-progressions/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ function and then extracts asymptotics from the behavior at \(s=1\).
 
 ### Equivalent counting functions
 
-\begin{definition}
+\begin{definition}\label{definition-equivalent-counting-functions}
 \[
 \pi(x)=\#\{p\le x\},\qquad
 \vartheta(x)=\sum_{p\le x}\log p,\qquad
@@ -23,7 +25,7 @@ function and then extracts asymptotics from the behavior at \(s=1\).
 \]
 \end{definition}
 
-\begin{theorem}[Prime number theorem.]
+\begin{theorem}[Prime number theorem]\label{theorem-prime-number-theorem}
 \[
 \pi(x)\sim\frac{x}{\log x},
 \qquad\text{equivalently}\qquad
@@ -65,7 +67,7 @@ suggests that the transform behaves like \(1/(s-1)\), the transform of the
 measure \(\mathrm{d}x\). To justify the inverse implication one needs that
 \(\zeta(s)\ne0\) on \(\operatorname{Re}s=1\).
 
-\begin{theorem}[Theorem (Hadamard-de la Vallee Poussin).]
+\begin{theorem}[Hadamard-de la Vallee Poussin]\label{theorem-hadamard-de-la-vallee-poussin}
 \[
 \zeta(1+it)\ne0\qquad(t\in\mathbb R,\ t\ne0).
 \]
@@ -90,7 +92,7 @@ a contradiction.
 
 ### Tauberian conclusion
 
-\begin{theorem}[Wiener-Ikehara theorem.]
+\begin{theorem}[Wiener-Ikehara theorem]\label{theorem-wiener-ikehara-theorem}
 If
 \(A(x)\) is nondecreasing and
 \[

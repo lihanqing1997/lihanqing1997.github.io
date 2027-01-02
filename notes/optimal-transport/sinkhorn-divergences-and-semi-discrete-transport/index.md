@@ -12,13 +12,14 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Explain debiasing and recover a semi-discrete map from cell masses.</p>
+**Learning goal.** Explain debiasing and recover a semi-discrete map from cell masses.
+{: .note-learning-goal}
 
 Two complementary constructions improve the usability of transport without abandoning its geometry. Sinkhorn divergences remove the self-interaction bias of entropy. Semi-discrete transport keeps the source continuous and the target finite, converting the dual problem into a concave optimization over weighted geometric cells, differentiable when ties have zero source mass.
 
 ### Debiasing entropic transport {#debiasing-entropic-transport}
 
-\begin{definition}[[Definition 11.1 (Debiasing entropic transport).](#definition-debiasing-entropic-transport){: .note-permalink aria-label="Link to definition 11.1"}]
+\begin{definition}[Debiasing entropic transport]\label{definition-debiasing-entropic-transport}
 The Sinkhorn divergence is
 \[
 S_\varepsilon(\mu,\nu)
@@ -29,22 +30,21 @@ S_\varepsilon(\mu,\nu)
 \]
 The subtraction makes every self-comparison zero. It does not remove every finite-regularization bias relative to ordinary transport.
 \end{definition}
-{: #definition-debiasing-entropic-transport data-result-number="11.1"}
 
-\begin{theorem}[[Theorem 11.2 (Definiteness (external theorem)).](#theorem-definiteness-external-theorem){: .note-permalink aria-label="Link to theorem 11.2"}]
+\begin{theorem}[Definiteness (external theorem)]\label{theorem-definiteness-external-theorem}
 Let \(X\subset\mathbb R^d\) be compact, \(c(x,y)=|x-y|^q\) with \(0<q\le2\), and \(\varepsilon>0\). For probability measures on \(X\), \(S_\varepsilon(\mu,\nu)\ge0\) and
 \[
 S_\varepsilon(\mu,\nu)=0\quad\Longleftrightarrow\quad\mu=\nu.
 \]
 Symmetry follows when the cost is symmetric.
 \end{theorem}
-{: #theorem-definiteness-external-theorem data-result-number="11.2" data-result-status="external"}
+{: data-result-status="external"}
 
 This is the positive-kernel definiteness theorem of <a href="https://arxiv.org/abs/1810.08278">Feydy et al., Theorem 1</a>; its kernel-positivity argument is an external input. The statement is cost dependent: debiasing an arbitrary asymmetric or non-negative-type cost need not produce a metric-like divergence. Even in the favorable case, the triangle inequality is not generally asserted.
 
 ### Interpolation between transport and kernel discrepancies {#interpolation-between-transport-and-kernel-discrepancies}
 
-\begin{theorem}[[Theorem 11.3 (Two limiting regimes).](#theorem-two-limiting-regimes){: .note-permalink aria-label="Link to theorem 11.3"}]
+\begin{theorem}[Two limiting regimes]\label{theorem-two-limiting-regimes}
 For the compact Euclidean setting above,
 \[
 \lim_{\varepsilon\downarrow0}S_\varepsilon(\mu,\nu)
@@ -60,9 +60,8 @@ while
 \]
 The latter is an energy-distance or maximum-mean-discrepancy form when \(-c\) induces a positive kernel modulo constants.
 \end{theorem}
-{: #theorem-two-limiting-regimes data-result-number="11.3"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Define \(C(\alpha,\beta)=\int c(x,y)\,\alpha(\mathrm{d}x)\beta(\mathrm{d}y)\). The preceding chapter proves convergence of the full entropic values:
 \[
 \operatorname{OT}_\varepsilon(\alpha,\beta)\to
@@ -84,7 +83,6 @@ All limiting values are finite on compact sets. Taking limits in the finite thre
 \]
 These substitutions are justified by convergence of objectives, including their entropy penalties, established in the preceding chapter.
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 ### Statistical smoothing and bias {#statistical-smoothing-and-bias}
 
@@ -100,18 +98,17 @@ Sending \(\varepsilon_n\) to zero too quickly restores the nonsmooth and dimensi
 
 ### The semi-discrete setting {#the-semi-discrete-setting}
 
-\begin{definition}[[Definition 11.4 (The semi-discrete setting).](#definition-the-semi-discrete-setting){: .note-permalink aria-label="Link to definition 11.4"}]
+\begin{definition}[The semi-discrete setting]\label{definition-the-semi-discrete-setting}
 Let the source be \(\mu=\rho(x)\,\mathrm{d}x\) on \(\Omega\subset\mathbb R^d\), and let
 \[
 \nu=\sum_{j=1}^Nb_j\delta_{y_j},\qquad b_j>0,\quad\sum_jb_j=1.
 \]
 For the results below assume \(\Omega\) compact, \(\mu\) absolutely continuous, the sites distinct, and \(c(x,y)=\tfrac12|x-y|^2\). Ties lie in hyperplanes of zero source mass. Semi-discrete transport seeks a measurable partition of \(\Omega\) into cells of masses \(b_j\), sending each cell to \(y_j\).
 \end{definition}
-{: #definition-the-semi-discrete-setting data-result-number="11.4"}
 
 ### Laguerre cells and the dual objective {#laguerre-cells-and-the-dual-objective}
 
-\begin{definition}[[Definition 11.5 (Laguerre cells and the dual objective).](#definition-laguerre-cells-and-the-dual-objective){: .note-permalink aria-label="Link to definition 11.5"}]
+\begin{definition}[Laguerre cells and the dual objective]\label{definition-laguerre-cells-and-the-dual-objective}
 For weights \(\psi\in\mathbb R^N\), define
 \[
 L_j(\psi)
@@ -121,9 +118,8 @@ L_j(\psi)
 \]
 These are Laguerre cells. For quadratic cost they are power cells, bounded by affine hyperplanes.
 \end{definition}
-{: #definition-laguerre-cells-and-the-dual-objective data-result-number="11.5"}
 
-\begin{theorem}[[Theorem 11.6 (Semi-discrete dual).](#theorem-semi-discrete-dual){: .note-permalink aria-label="Link to theorem 11.6"}]
+\begin{theorem}[Semi-discrete dual]\label{theorem-semi-discrete-dual}
 The dual problem is the unconstrained concave maximization
 \[
 \max_{\psi\in\mathbb R^N}
@@ -139,9 +135,8 @@ At a maximizer, \(\mu(L_j(\psi))=b_j\) for every \(j\), and the optimal map is
 T(x)=y_j\quad\text{for }x\in L_j(\psi).
 \]
 \end{theorem}
-{: #theorem-semi-discrete-dual data-result-number="11.6"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 For fixed \(\psi\in\mathbb R^N\), dual feasibility is
 \[
 \varphi(x)\le c(x,y_j)-\psi_j\quad(1\le j\le N),
@@ -171,7 +166,6 @@ m_\psi(x)+\psi_j=c(x,y_j)\quad(x\in L_j).
 \]
 The map is feasible and its graph is a dual contact set; the optimality certificate proves it is optimal.
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
 ### Power diagrams for quadratic cost {#power-diagrams-for-quadratic-cost}
 
@@ -189,7 +183,7 @@ Each cell is the intersection of \(\Omega\) with a convex polyhedron; the cell i
 
 ### Hessian and Newton geometry {#hessian-and-newton-geometry}
 
-\begin{proposition}[[Proposition 11.7 (Hessian structure).](#proposition-hessian-structure){: .note-permalink aria-label="Link to proposition 11.7"}]
+\begin{proposition}[Hessian structure]\label{proposition-hessian-structure}
 Assume \(\Omega\) is a bounded polytope, \(\rho\) is continuous and positive, all cells have positive mass, and the facets have stable combinatorics near the chosen weights. Assume intersections of distinct facet hyperplanes, and their intersections with boundary facets when they are not coincident, have codimension at least two; exclude coincident moving and boundary facets. For \(i\ne j\),
 \[
 \frac{\partial^2\Phi}{\partial\psi_i\partial\psi_j}
@@ -206,9 +200,8 @@ where \(F_{ij}=L_i\cap L_j\) is the common facet, and
 \]
 Thus the Hessian is a negative weighted graph Laplacian.
 \end{proposition}
-{: #proposition-hessian-structure data-result-number="11.7"}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 For \(i\ne j\), set \(g_{ij}(x)=c(x,y_i)-c(x,y_j)\), \(a=\psi_i-\psi_j\), and
 \[
 D_{ij}=\Omega\cap\bigcap_{k\ne i,j}\{c(x,y_i)-c(x,y_k)\le\psi_i-\psi_k\}.
@@ -243,7 +236,6 @@ z^\top Hz
 \]
 Equality holds exactly when \(z_i=z_j\) along every edge with \(w_{ij}>0\), namely when \(z\) is constant on each connected component.
 \end{proof}
-{: #proof-3 data-proof-status="proof"}
 
 After fixing a gauge such as \(\sum_j\psi_j=0\), Newton's method solves
 \[
@@ -253,7 +245,7 @@ Damping keeps all cells nonempty and ensures ascent. The Laplacian structure exp
 
 ### A one-dimensional cell calculation {#a-one-dimensional-cell-calculation}
 
-\begin{example}[[Example 11.8 (A one-dimensional cell calculation).](#example-a-one-dimensional-cell-calculation){: .note-permalink aria-label="Link to example 11.8"}]
+\begin{example}[A one-dimensional cell calculation]\label{example-a-one-dimensional-cell-calculation}
 Let \(y_1<y_2\) and \(c(x,y)=\tfrac12|x-y|^2\). The boundary \(r\) between the two cells satisfies
 \[
 \frac12|r-y_1|^2-\psi_1
@@ -266,7 +258,6 @@ r=\frac{y_1+y_2}{2}+\frac{\psi_1-\psi_2}{y_2-y_1}.
 \]
 The mass condition \(F_\mu(r)=b_1\) determines the weight difference. Thus the semi-discrete dual recovers the quantile boundary exactly.
 \end{example}
-{: #example-a-one-dimensional-cell-calculation data-result-number="11.8"}
 
 ### Consistency under discretization {#consistency-under-discretization}
 
@@ -276,49 +267,31 @@ If discrete targets \(\nu_N\to\nu\) in \(W_2\), stability gives convergence of s
 
 <p class="note-exercise-topic">self-costs and cell boundaries</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-11-1}
+For uniform source on \([0,1]\), target sites 0 and 1, and weights \(b=(1/4,3/4)\), find the quadratic semi-discrete map.
 
-<li id="exercise-11-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-11-1">Exercise 11.1.</a></strong> For uniform source on \([0,1]\), target sites 0 and 1, and weights \(b=(1/4,3/4)\), find the quadratic semi-discrete map.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 The mass of the first cell fixes its boundary; monotonicity determines which target receives that cell.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The cell boundary is the source quantile \(r=1/4\). Send \([0,1/4]\) to 0 and the rest to 1. With cost \(|x-y|^2/2\), the dual difference is \(\psi_1-\psi_2=-1/4\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-11-2}
+For quadratic ground cost, simplify the large-\(\varepsilon\) limit of \(S_\varepsilon\). Can it distinguish all laws?
 
-</li>
-
-<li id="exercise-11-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-11-2">Exercise 11.2.</a></strong> For quadratic ground cost, simplify the large-\(\varepsilon\) limit of \(S_\varepsilon\). Can it distinguish all laws?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Expand the squared distance and subtract the two self-cost terms.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Expansion leaves \(|m_\mu-m_\nu|^2\). Distinct laws with the same mean have zero limiting discrepancy, although finite-\(\varepsilon\) definiteness holds under the stated assumptions.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 中值定理及其后果"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/differentiability-and-taylor-expansion/"
 note_next_url: "/notes/real-analysis/convex-functions-and-monotone-functions/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Mean value theorems turn local derivative information into global finite-differe
 
 Rolle's theorem is the zero-slope principle between equal endpoint values.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-rolle-s-theorem}
 If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\), and \(f(a)=f(b)\), then some \(c\in(a,b)\) satisfies \(f'(c)=0\).
 \end{theorem}
 
@@ -23,7 +25,7 @@ If \(f\) is continuous on \([a,b]\), differentiable on \((a,b)\), and \(f(a)=f(b
 By compactness, \(f\) attains a maximum and minimum. If both occur only at the endpoints, the function is constant and any interior point works. Otherwise an interior extremum occurs, and the derivative there is zero by comparing difference quotients from the left and right.
 \end{proof}
 
-\begin{lemma}[Lemma (Fermat).]
+\begin{lemma}[Fermat]\label{lemma-fermat}
 If \(f\) has a local maximum or minimum at an interior point \(c\) and is differentiable there, then \(f'(c)=0\).
 \end{lemma}
 
@@ -40,7 +42,7 @@ If the two-sided derivative exists, it is both nonpositive and nonnegative, henc
 
 The average slope is realized somewhere inside the interval.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lagrange-mean-value-theorem}
 If \(f\) is continuous on \([a,b]\) and differentiable on \((a,b)\), then there is \(c\in(a,b)\) such that \(f(b)-f(a)=f'(c)(b-a)\).
 \end{theorem}
 
@@ -52,7 +54,7 @@ Apply Rolle's theorem to \(g(x)=f(x)-\ell(x)\), where \(\ell\) is the secant lin
 
 Cauchy's form compares two functions and underlies l'Hopital-type arguments.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cauchy-mean-value-theorem}
 If \(f,g\) are continuous on \([a,b]\), differentiable on \((a,b)\), and \(g'\) does not vanish, then for some \(c\in(a,b)\),
 \[
 \frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}.
@@ -67,7 +69,7 @@ Since \(g'\) never vanishes, Rolle's theorem implies \(g(b)\ne g(a)\). Apply Rol
 
 Derivative sign controls global order.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-monotonicity-and-derivative-sign}
 If \(f'\ge0\) on an interval, then \(f\) is increasing. If \(f'=0\) on an interval, then \(f\) is constant.
 \end{proposition}
 
@@ -79,7 +81,7 @@ For \(x\lt y\), the mean value theorem gives \(f(y)-f(x)=f'(c)(y-x)\) for some \
 
 Uniform derivative bounds give Lipschitz estimates.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-derivative-bounds}
 If \(|f'|\le M\) on an interval, then \(|f(x)-f(y)|\le M|x-y|\) for all \(x,y\) in the interval.
 \end{corollary}
 
@@ -87,7 +89,7 @@ If \(|f'|\le M\) on an interval, then \(|f(x)-f(y)|\le M|x-y|\) for all \(x,y\) 
 Apply the mean value theorem on the interval between \(x\) and \(y\): \(|f(x)-f(y)|=|f'(c)||x-y|\le M|x-y|\).
 \end{proof}
 
-\begin{corollary}[Corollary (inverse stability).]
+\begin{corollary}[inverse stability]\label{corollary-inverse-stability}
 If \(f'\ge m>0\) on an interval \(I\), then \(f\) is injective and
 \[
 |x-y|\le \frac1m|f(x)-f(y)|,\qquad x,y\in I.
@@ -103,7 +105,7 @@ For \(x<y\), the mean value theorem gives \(f(y)-f(x)=f'(c)(y-x)\ge m(y-x)>0\). 
 
 A derivative need not be continuous, but it cannot jump over an intermediate value.
 
-\begin{theorem}[Theorem (Darboux).]
+\begin{theorem}[Darboux]\label{theorem-darboux}
 If \(f\) is differentiable on an interval and
 \[
 f'(a)<\lambda<f'(b)
@@ -115,9 +117,9 @@ for \(a<b\), then \(f'(c)=\lambda\) for some \(c\in(a,b)\).
 Put \(g(x)=f(x)-\lambda x\). Then \(g'(a)<0\) and \(g'(b)>0\). On compact \([a,b]\), \(g\) attains a minimum. The derivative signs show that neither endpoint can be a minimizer: \(g'(a)<0\) means \(g\) decreases immediately to the right of \(a\), and \(g'(b)>0\) means values immediately to the left of \(b\) are smaller than \(g(b)\). Hence a minimizer \(c\) lies in \((a,b)\), and Fermat's lemma gives \(0=g'(c)=f'(c)-\lambda\).
 \end{proof}
 
-### L'H?pital rule from Cauchy's theorem
+### L'Hôpital rule from Cauchy's theorem {#lhpital-rule-from-cauchys-theorem}
 
-\begin{theorem}[Theorem (one-sided \(0/0\) form).]
+\begin{theorem}[one-sided \(0/0\) form]\label{theorem-one-sided-0-0-form}
 Suppose \(f(x),g(x)\to0\) as \(x\downarrow a\), both are differentiable on \((a,b)\), \(g'\ne0\), and
 \[
 \frac{f'(x)}{g'(x)}\longrightarrow L\in\overline{\mathbb R}.

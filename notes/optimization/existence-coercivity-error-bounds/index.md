@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 存在性、强制性与误差界"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/smoothness-strong-convexity-condition-numbers/"
 note_next_url: "/notes/optimization/lagrange-multipliers/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ objective accuracy into distance from the solution set.
 
 ### Lower semicontinuity and compact sublevel sets
 
-\begin{definition}
+\begin{definition}\label{definition-lower-semicontinuity-and-compact-sublevel-sets}
 A function
 \(f:\mathbb R^d\to(-\infty,+\infty]\) is lower semicontinuous at \(x\) if
 \[
@@ -27,7 +29,7 @@ Equivalently, every sublevel set
 \(L_\alpha=\{x:f(x)\le\alpha\}\) is closed.
 \end{definition}
 
-\begin{theorem}[Direct method in finite dimensions.]
+\begin{theorem}[Direct method in finite dimensions]\label{theorem-direct-method-in-finite-dimensions}
 Let \(f:\mathbb R^d\to(-\infty,+\infty]\) be proper, lower semicontinuous,
 and bounded below. If one nonempty sublevel set containing a minimizing
 sequence is bounded, then \(f\) attains its infimum.
@@ -48,14 +50,14 @@ The reverse inequality follows from the definition of the infimum, hence
 
 ### Coercivity prevents escape to infinity
 
-\begin{definition}
+\begin{definition}\label{definition-coercivity-prevents-escape-to-infinity}
 A function \(f\) is
 coercive if \(f(x_n)\to+\infty\) for every sequence with
 \(\|x_n\|\to\infty\). In finite dimensions this is equivalent to boundedness
 of every sublevel set.
 \end{definition}
 
-\begin{corollary}[Coercive existence theorem.]
+\begin{corollary}[Coercive existence theorem]\label{corollary-coercive-existence-theorem}
 Every
 proper, lower-semicontinuous, coercive function on \(\mathbb R^d\) has a
 global minimizer. More generally, if \(C\) is nonempty and closed and
@@ -70,7 +72,7 @@ bounded by coercivity, hence compact. Apply the direct method. The
 constrained claim is the same argument applied to \(f+\iota_C\).
 \end{proof}
 
-\begin{example}[Why the hypotheses differ.]
+\begin{example}[Why the hypotheses differ]\label{example-why-the-hypotheses-differ}
 The continuous function \(e^x\) is bounded below but not coercive and does
 not attain its infimum. The coercive function
 \(f(x)=x^2+\mathbf 1_{\{0\}}(x)\), interpreted with value \(1\) at zero and
@@ -81,7 +83,7 @@ passage to a finite limit.
 
 ### Quadratic growth and parameter error
 
-\begin{definition}
+\begin{definition}\label{definition-quadratic-growth-and-parameter-error}
 Let
 \(X^\star=\operatorname*{arg\,min}f\ne\varnothing\). The objective has
 quadratic growth with constant \(\alpha>0\) on a set \(D\) if
@@ -100,7 +102,7 @@ set. Nevertheless, any approximate solution satisfying
 \operatorname{dist}(x,X^\star)\le\sqrt{\frac{2\varepsilon}{\alpha}}.
 \]
 
-\begin{proposition}[Gradient error under strong convexity.]
+\begin{proposition}[Gradient error under strong convexity]\label{proposition-gradient-error-under-strong-convexity}
 If \(f\) is differentiable and \(\mu\)-strongly convex
 with minimizer \(x^\star\), then
 \[
@@ -130,7 +132,7 @@ Maximizing the right-hand error bound over
 
 ### Deterministic separation behind consistency
 
-\begin{theorem}[Argmin stability on a compact set.]
+\begin{theorem}[Argmin stability on a compact set]\label{theorem-argmin-stability-on-a-compact-set}
 Let \(C\) be compact, let \(M:C\to\mathbb R\) be continuous with unique
 minimizer \(x^\star\), and suppose
 \(\sup_{x\in C}|M_n(x)-M(x)|\to0\). If

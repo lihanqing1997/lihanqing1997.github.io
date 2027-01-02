@@ -12,6 +12,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Derive the Bellman optimality equation and explain why value iteration converges in a finite discounted model.
+{: .note-learning-goal}
+
 {::nomarkdown}
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
 {:/nomarkdown}
@@ -25,7 +28,7 @@ note_chapter: 2
 {:/nomarkdown}
 
 {::nomarkdown}
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="/notes/reinforcement-learning/labs/#lab-1">Lab 1</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="/notes/reinforcement-learning/labs/#lab-1">Lab 1</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">Sources and further reading</a></nav>
 {:/nomarkdown}
 
 {::nomarkdown}
@@ -36,12 +39,11 @@ note_chapter: 2
 
 Use the finite discounted MDP of [Chapter 1](/notes/reinforcement-learning/markov-decision-processes/). For a column vector \(V\), write \(P_aV(s)=\sum_x P(x\mid s,a)V(x)\). Define \[T^\pi V=r_\pi+\gamma P_\pi V,\qquad (TV)(s)=\max_a\{r(s,a)+\gamma P_aV(s)\}.\] A policy is greedy for \(V\) if \(T^\pi V=TV\).
 
-\begin{proposition}[[Proposition 2.1 (Why Bellman operators contract).](#proposition-why-bellman-operators-contract){: .note-permalink}]
+\begin{proposition}[Why Bellman operators contract]\label{proposition-why-bellman-operators-contract}
 Both \(T\) and \(T^\pi\) are monotone \(\gamma\)-contractions. They satisfy \(T(V+c\mathbf1)=TV+\gamma c\mathbf1\), and similarly for \(T^\pi\).
 \end{proposition}
-{: #proposition-why-bellman-operators-contract data-result-number="2.1"}
 
-\begin{proof}
+\begin{proof}\label{proof-proposition-why-bellman-operators-contract}
 For finite vectors \((f_a),(g_a)\), choose \(a_f\in\arg\max_a f_a\). Then
 \[
 \max_a f_a-\max_a g_a=f_{a_f}-\max_a g_a
@@ -62,7 +64,6 @@ For \(T^\pi\), replace the maximum by averaging over \(\pi\), which yields the s
 \]
 because each transition row sums to one, proving the translation identity.
 \end{proof}
-{: #proof-proposition-why-bellman-operators-contract data-proof-status="proof"}
 
 By the [contraction mapping theorem](/notes/reinforcement-learning/matrix-analysis-and-fixed-points/#contractions), \(T\) has a unique fixed point \(U\). From \(\|U\|_\infty\le R_{\max}+\gamma\|U\|_\infty\) we obtain \(\|U\|_\infty\le R_{\max}/(1-\gamma)\).
 
@@ -86,7 +87,7 @@ By the [contraction mapping theorem](/notes/reinforcement-learning/matrix-analys
 
 Define \(V^*(s)=\sup_\pi\mathbb E_s^\pi G\), allowing randomized, history-dependent policies.
 
-\begin{theorem}[[Theorem 2.2 (Bellman verification).](#theorem-bellman-verification){: .note-permalink}]
+\begin{theorem}[Bellman verification]\label{theorem-bellman-verification}
 In a finite discounted MDP, \(V^*=TV^*\). A stationary deterministic policy selecting a maximizing action at every state is optimal simultaneously from every initial state. More generally, any vector \(W\) satisfying
 \[
 W(s)\ge r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)W(s')
@@ -94,13 +95,12 @@ W(s)\ge r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)W(s')
 \]
 is an upper bound on the value of every policy.
 \end{theorem}
-{: #theorem-bellman-verification data-result-number="2.2"}
 
 {::nomarkdown}
 <span class="rl-anchor" id="proof-1"></span>
 {:/nomarkdown}
 
-\begin{proof}
+\begin{proof}\label{proof-theorem-bellman-verification}
 For any policy, average the assumed inequalities over its current conditional action law:
 \[
 W(S_t)\ge\mathbb E[R_{t+1}+\gamma W(S_{t+1})\mid\mathcal H_t].
@@ -122,7 +122,6 @@ U\ge V^*\ge V^{\pi^*}=U.
 \]
 Thus equality holds throughout and identifies the contraction fixed point without assuming optimal continuation exists in advance.
 \end{proof}
-{: #proof-theorem-bellman-verification data-proof-status="proof"}
 
 Set
 \[
@@ -135,14 +134,13 @@ Q^*(s,a)=r(s,a)+\gamma\sum_{s'}P(s'\mid s,a)\max_bQ^*(s',b).
 \]
 The action-value operator is a \(\gamma\)-contraction by the same maximum inequality and stochastic-row bound already proved.
 
-\begin{example}[[Worked example 2.3 (waiting for a future payoff).](#example-waiting-for-a-future-payoff){: .note-permalink}]
+\begin{workedexample}[waiting for a future payoff]\label{example-waiting-for-a-future-payoff}
 At state \(s\), action stay yields reward \(1\) and returns to \(s\); action go yields \(0\) and moves to absorbing \(g\), whose reward is always \(2\). With \(\gamma=1/2\),
 \[
 V^*(g)=4,\quad V^*(s)=\max\{1+V^*(s)/2,2\}=2.
 \]
 Both actions at \(s\) are optimal. With \(\gamma=0.9\), \(V^*(g)=20\), go gives \(18\), and stay's Bellman score at \(V^*(s)=18\) is \(17.2\); go is strictly optimal. The discount changes the preferred tradeoff, not just the numerical scale.
-\end{example}
-{: #example-waiting-for-a-future-payoff data-result-number="2.3"}
+\end{workedexample}
 
 ### 2.3  Policy evaluation and error bounds {#evaluation}
 
@@ -152,16 +150,15 @@ For a stationary policy in a finite discounted MDP,
 \]
 A direct linear solve obtains the value without explicitly computing a matrix inverse. Alternatively, iterate \(V_{k+1}=T^\pi V_k\).
 
-\begin{theorem}[[Theorem 2.4 (evaluation error).](#theorem-evaluation-error){: .note-permalink}]
+\begin{theorem}[evaluation error]\label{theorem-evaluation-error}
 \[
 V_k-V^\pi=\gamma^kP_\pi^k(V_0-V^\pi),\qquad
 \|V_k-V^\pi\|_\infty\le\gamma^k\|V_0-V^\pi\|_\infty.
 \]
 At any iterate, \(\|V_k-V^\pi\|_\infty\le\|T^\pi V_k-V_k\|_\infty/(1-\gamma)\).
 \end{theorem}
-{: #theorem-evaluation-error data-result-number="2.4"}
 
-\begin{proof}
+\begin{proof}\label{proof-theorem-evaluation-error}
 Subtract the fixed-point equation from one update:
 \[
 V_{k+1}-V^\pi
@@ -174,9 +171,8 @@ V^\pi-V_k=(I-\gamma P_\pi)^{-1}(T^\pi V_k-V_k).
 \]
 Its norm is at most \(\sum_{t\ge0}\gamma^t\|T^\pi V_k-V_k\|_\infty\), which equals the stated certificate.
 \end{proof}
-{: #proof-theorem-evaluation-error data-proof-status="proof"}
 
-\begin{proposition}[[Proposition 2.5 (residual certificate).](#proposition-residual-certificate){: .note-permalink}]
+\begin{proposition}[residual certificate]\label{proposition-residual-certificate}
 If \(F\) is a \(\gamma\)-contraction with fixed point \(x^*\), then
 \[
 d(x,x^*)\le\frac{d(x,Fx)}{1-\gamma}.
@@ -186,9 +182,8 @@ If \(\widetilde F\tilde x=\tilde x\), then
 d(x^*,\tilde x)\le\frac{d(F\tilde x,\widetilde F\tilde x)}{1-\gamma}.
 \]
 \end{proposition}
-{: #proposition-residual-certificate data-result-number="2.5"}
 
-\begin{proof}
+\begin{proof}\label{proof-proposition-residual-certificate}
 The triangle inequality and contraction yield
 \[
 d(x,x^*)\le d(x,Fx)+d(Fx,Fx^*)
@@ -200,9 +195,8 @@ d(\tilde x,F\tilde x)=d(\widetilde F\tilde x,F\tilde x).
 \]
 No contraction assumption on \(\widetilde F\) is needed once its fixed point is supplied.
 \end{proof}
-{: #proof-proposition-residual-certificate data-proof-status="proof"}
 
-\begin{proposition}[[Proposition 2.6 (accumulated error).](#proposition-accumulated-error){: .note-permalink}]
+\begin{proposition}[accumulated error]\label{proposition-accumulated-error}
 If \(d(x_{k+1},Fx_k)\le\epsilon_k\), then
 \[
 d(x_n,x^*)\le\gamma^nd(x_0,x^*)+
@@ -210,9 +204,8 @@ d(x_n,x^*)\le\gamma^nd(x_0,x^*)+
 \]
 In particular, \(\epsilon_j\le\epsilon\) gives \(\limsup_n d(x_n,x^*)\le\epsilon/(1-\gamma)\); if \(\epsilon_j\to0\), then \(x_n\to x^*\).
 \end{proposition}
-{: #proposition-accumulated-error data-result-number="2.6"}
 
-\begin{proof}
+\begin{proof}\label{proof-proposition-accumulated-error}
 Set \(e_k=d(x_k,x^*)\). Then
 \[
 e_{k+1}\le d(x_{k+1},Fx_k)+d(Fx_k,Fx^*)\le\epsilon_k+\gamma e_k.
@@ -226,17 +219,15 @@ Substitution, or induction on \(n\), gives the displayed finite convolution. A u
 \]
 First let \(n\to\infty\) with \(N\) fixed, and then \(\eta\downarrow0\). This order of limits proves \(e_n\to0\). For \(\gamma=0\), the direct inequality \(e_{k+1}\le\epsilon_k\) suffices.
 \end{proof}
-{: #proof-proposition-accumulated-error data-proof-status="proof"}
 
-\begin{example}[[Worked example 2.7 (a computable error certificate).](#example-a-computable-error-certificate){: .note-permalink}]
+\begin{workedexample}[a computable error certificate]\label{example-a-computable-error-certificate}
 For \(F(x)=1+0.8x\), the fixed point is \(5\). At \(x=4.9\),
 \[
 |F(x)-x|=|4.92-4.9|=0.02,\qquad
 \frac{0.02}{1-0.8}=0.1=|x-5|.
 \]
 The horizon factor is sharp. A Bellman residual of \(0.02\) cannot be read as a value error of \(0.02\).
-\end{example}
-{: #example-a-computable-error-certificate data-result-number="2.7"}
+\end{workedexample}
 
 ### 2.4  Value iteration and stopping {#value-iteration}
 
@@ -251,7 +242,7 @@ k\ge\frac{\log(R_{\max}/[(1-\gamma)\epsilon])}{-\log\gamma},
 \]
 or immediately if the requested tolerance already exceeds the initial bound.
 
-\begin{theorem}[[Theorem 2.8 (greedy-policy loss).](#theorem-greedy-policy-loss){: .note-permalink}]
+\begin{theorem}[greedy-policy loss]\label{theorem-greedy-policy-loss}
 If \(\pi_V\) is greedy with respect to \(V\), then
 \[
 \|V^*-V^{\pi_V}\|_\infty
@@ -259,9 +250,8 @@ If \(\pi_V\) is greedy with respect to \(V\), then
 \le\frac{2\gamma}{(1-\gamma)^2}\|TV-V\|_\infty.
 \]
 \end{theorem}
-{: #theorem-greedy-policy-loss data-result-number="2.8"}
 
-\begin{proof}
+\begin{proof}\label{proof-theorem-greedy-policy-loss}
 Let \(e=\|V-V^*\|_\infty\) and \(L=\|V^*-V^{\pi_V}\|_\infty\). Since \(TV=T^{\pi_V}V\),
 \[
 \begin{aligned}
@@ -277,18 +267,16 @@ L\le\gamma e+\gamma\|V-V^{\pi_V}\|_\infty
 \]
 Thus \((1-\gamma)L\le2\gamma e\). Substitute \(e\le\|TV-V\|_\infty/(1-\gamma)\). At \(\gamma=0\), immediate-reward greediness is already optimal and the loss is zero.
 \end{proof}
-{: #proof-theorem-greedy-policy-loss data-proof-status="proof"}
 
-\begin{theorem}[[Theorem 2.9 (fair asynchronous iteration).](#theorem-fair-asynchronous-iteration){: .note-permalink}]
+\begin{theorem}[fair asynchronous iteration]\label{theorem-fair-asynchronous-iteration}
 Update one state \(i_k\) at each step:
 \[
 V_{k+1}(i_k)=(TV_k)(i_k),\qquad V_{k+1}(s)=V_k(s)\quad(s\ne i_k).
 \]
 If every state is selected infinitely often, then \(V_k\to V^*\) in sup norm.
 \end{theorem}
-{: #theorem-fair-asynchronous-iteration data-result-number="2.9"}
 
-\begin{proof}
+\begin{proof}\label{proof-theorem-fair-asynchronous-iteration}
 Put \(E_k=\|V_k-V^*\|_\infty\). The changed component satisfies
 \[
 |V_{k+1}(i_k)-V^*(i_k)|\le\gamma E_k;
@@ -299,7 +287,6 @@ E_{n_{j+1}}\le\gamma E_{n_j}\le\gamma^{j+1}E_0.
 \]
 For all \(k\ge n_j\), \(E_k\le E_{n_j}\). Given \(\epsilon>0\), choose \(j\) with \(\gamma^jE_0<\epsilon\); then every \(k\ge n_j\) satisfies \(E_k<\epsilon\). No uniform update frequency is needed.
 \end{proof}
-{: #proof-theorem-fair-asynchronous-iteration data-proof-status="proof"}
 
 For the grid below, transitions are deterministic. The reward is one on first entering the goal and zero elsewhere. The goal is absorbing with zero continuation value. From \(V_0=0\), a state at distance \(d\ge1\) first has positive value on sweep \(d\), equal to \(\gamma^{d-1}\) for \(\gamma>0\).
 
@@ -311,16 +298,15 @@ For the grid below, transitions are deterministic. The reward is one on first en
 
 For stationary policies \(\pi,\pi'\), let \(g=T^{\pi'}V^\pi-V^\pi\). Each entry is the mean advantage of switching for one step.
 
-\begin{theorem}[[Theorem 2.10 (policy improvement).](#theorem-policy-improvement){: .note-permalink}]
+\begin{theorem}[policy improvement]\label{theorem-policy-improvement}
 \[
 V^{\pi'}-V^\pi=(I-\gamma P_{\pi'})^{-1}g
 =\sum_{t\ge0}\gamma^tP_{\pi'}^tg.
 \]
 Thus \(g\ge0\) implies \(V^{\pi'}\ge V^\pi\). Under \(g\ge0\), improvement at \(s\) is strict if \(g(x)>0\) and \(\gamma^tP_{\pi'}^t(s,x)>0\) for some \(t,x\).
 \end{theorem}
-{: #theorem-policy-improvement data-result-number="2.10"}
 
-\begin{proof}
+\begin{proof}\label{proof-theorem-policy-improvement}
 Subtract \(V^\pi\) from the Bellman equation for \(\pi'\):
 \[
 \begin{aligned}
@@ -335,16 +321,14 @@ Apply the convergent resolvent. If \(g\ge0\), all terms are nonnegative, and
 \]
 under the stated condition. At \(\gamma=0\), only immediate improvement matters.
 \end{proof}
-{: #proof-theorem-policy-improvement data-proof-status="proof"}
 
 **Algorithm.** Start with a deterministic \(\pi_0\). Solve \((I-\gamma P_{\pi_k})V_k=r_{\pi_k}\). Choose \(\pi_{k+1}\) greedy for \(V_k\), retaining \(\pi_k(s)\) whenever it attains the maximum. Stop if no action changes.
 
-\begin{theorem}[[Theorem 2.11 (finite termination).](#theorem-finite-termination){: .note-permalink}]
+\begin{theorem}[finite termination]\label{theorem-finite-termination}
 This algorithm terminates after finitely many policy changes, at an optimal policy.
 \end{theorem}
-{: #theorem-finite-termination data-result-number="2.11"}
 
-\begin{proof}
+\begin{proof}\label{proof-theorem-finite-termination}
 Greediness gives
 \[
 g_k=TV^{\pi_k}-V^{\pi_k}
@@ -365,7 +349,6 @@ TV^{\pi_k}=T^{\pi_k}V^{\pi_k}=V^{\pi_k}.
 \]
 Uniqueness of the optimal fixed point proves \(V^{\pi_k}=V^*\). Without the tie rule, policies can keep alternating between equal optimal actions.
 \end{proof}
-{: #proof-theorem-finite-termination data-proof-status="proof"}
 
 **Modified policy iteration.** Replace the linear solve by a finite number of policy evaluation sweeps.
 
@@ -396,7 +379,7 @@ This explains the relation to Newton methods on affine pieces. Across action tie
 
 In an undiscounted episode of \(H\) decisions the remaining horizon is part of the decision problem. Backward induction needs no contraction.
 
-\begin{proposition}[[Proposition 2.12 (backward induction).](#proposition-backward-induction){: .note-permalink}]
+\begin{proposition}[backward induction]\label{proposition-backward-induction}
 For stages \(h=1,\ldots,H\), terminal reward zero, and stage-dependent kernels and rewards,
 \[
 V_{H+1}^*=0,\qquad
@@ -404,13 +387,12 @@ V_h^*(s)=\max_a\left[r_h(s,a)+\sum_{s'}P_h(s'\mid s,a)V_{h+1}^*(s')\right].
 \]
 Stagewise maximizing actions form an optimal, generally nonstationary policy.
 \end{proposition}
-{: #proposition-backward-induction data-result-number="2.12"}
 
 {::nomarkdown}
 <span class="rl-anchor" id="proof-4"></span>
 {:/nomarkdown}
 
-\begin{proof}
+\begin{proof}\label{proof-proposition-backward-induction}
 At \(h=H+1\), all continuation returns equal zero. Suppose every policy tail from stage \(h+1\) has value at most \(V_{h+1}^*\), and a Markov tail attains it at all states. For any history ending in state \(s\),
 \[
 \mathbb E[\text{return from }h\mid H_h]
@@ -419,12 +401,10 @@ At \(h=H+1\), all continuation returns equal zero. Suppose every policy tail fro
 \]
 Choose an action attaining the finite maximum and then the optimal tail. Both inequalities become equalities. Induction from \(H\) down to \(1\) proves the claim; no infinite limit or contraction is needed.
 \end{proof}
-{: #proof-proposition-backward-induction data-proof-status="proof"}
 
-\begin{example}[[Example 2.13 (A horizon-dependent action).](#finite-length){: .note-permalink}]
+\begin{example}[A horizon-dependent action]\label{finite-length}
 An action pays one immediately and terminates. A second action pays zero and moves to a state paying two on the next decision, then terminates. With one decision left the first action is optimal. With two decisions left the second is optimal. A stationary policy on the original state space cannot represent both choices at the same state.
 \end{example}
-{: #finite-length data-result-number="2.13"}
 
 {::nomarkdown}
 <span class="rl-anchor" id="exercise-5-1"></span>
@@ -432,194 +412,118 @@ An action pays one immediately and terminates. A second action pays zero and mov
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-2-1}
+If every backup has error at most \(10^{-3}\), compare the guaranteed asymptotic value error at discounts \(0.9\) and \(0.99\).
 
-<li id="exercise-2-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-2-1">Exercise 2.1.</a></strong> If every backup has error at most \(10^{-3}\), compare the guaranteed asymptotic value error at discounts \(0.9\) and \(0.99\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Divide the common backup error by one minus each discount.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The bounds are \(0.01\) and \(0.1\). A longer effective horizon amplifies persistent local error; it does not merely require more iterations.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-2-2}
+At \(\gamma=0.95\), what residual certifies accuracy \(0.1\) for the table being tested?
 
-</li>
-
-<li id="exercise-2-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-2-2">Exercise 2.2.</a></strong> At \(\gamma=0.95\), what residual certifies accuracy \(0.1\) for the table being tested?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Multiply the desired error by \(1-\gamma\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The bound is \(\|v-v^*\|_\infty\le\|Tv-v\|_\infty/(1-\gamma)\). Thus a residual of at most \(0.005\) suffices. A larger residual does not by itself disprove the desired accuracy.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-2-3}
+<span class="rl-anchor" id="exercise-6-4"></span> If \(Q^*(s,a)\) is tied for two actions, must the optimal policy be deterministic?
 
-</li>
-
-<li id="exercise-2-3" markdown="1">
-
-<span class="rl-anchor" id="exercise-6-4"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-2-3">Exercise 2.3.</a></strong> If \(Q^*(s,a)\) is tied for two actions, must the optimal policy be deterministic?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Average two equal maxima.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Any mixture supported on maximizing actions has the same Bellman backup at \(V^*\). Its policy operator has a unique fixed point, hence that policy also attains \(V^*\). A deterministic maximizer exists but need not be unique.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-2-4}
+Show that equal consecutive values imply optimality even without the tie rule.
 
-</li>
-
-<li id="exercise-2-4" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-2-4">Exercise 2.4.</a></strong> Show that equal consecutive values imply optimality even without the tie rule.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Substitute the common value into the Bellman equation of the new greedy policy.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 If \(V^{\pi'}=V^\pi\) and \(\pi'\) is greedy, then \(TV^\pi=T^{\pi'}V^\pi=T^{\pi'}V^{\pi'}=V^{\pi'}=V^\pi\). Thus \(V^\pi=V^*\), though the recorded policies might still alternate.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-2-5}
+Construct a policy iteration loop that changes policies forever while already optimal.
 
-</li>
-
-<li id="exercise-2-5" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-2-5">Exercise 2.5.</a></strong> Construct a policy iteration loop that changes policies forever while already optimal.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Use two indistinguishable actions.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Give both actions reward one and the same self-transition. Each policy has value \(1/(1-\gamma)\). Switching to the other action whenever tied cycles forever. Keeping the incumbent eliminates this artificial change.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-2-6}
+At \(\gamma=0.9\), what residual tolerance guarantees greedy-policy loss at most \(0.1\) by this theorem?
 
-</li>
-
-<li id="exercise-2-6" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-2-6">Exercise 2.6.</a></strong> At \(\gamma=0.9\), what residual tolerance guarantees greedy-policy loss at most \(0.1\) by this theorem?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Solve the greedy-policy residual certificate for the allowed residual.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Require \(2(0.9)\epsilon/(0.1)^2\le0.1\), so \(\epsilon\le1/1800\). This sufficient bound can be conservative when action gaps are large.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-2-7}
+Explain failure if a state is never updated.
 
-</li>
-
-<li id="exercise-2-7" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-2-7">Exercise 2.7.</a></strong> Explain failure if a state is never updated.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Use an absorbing state whose initial estimate is wrong and whose coordinate never changes.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Take two absorbing states with zero reward. Initialize the unvisited state's value at \(1\), although its true value is \(0\). Updating only the other state leaves this error unchanged forever.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-2-8}
+At distance four and \(\gamma=0.8\), what value appears after three and four synchronous sweeps?
 
-</li>
-
-<li id="exercise-2-8" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-2-8">Exercise 2.8.</a></strong> At distance four and \(\gamma=0.8\), what value appears after three and four synchronous sweeps?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Count the transitions to the reward.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 After three sweeps it is still zero. On the fourth, the last transition pays one and the preceding three discount it to \(0.8^3=0.512\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-2-9}
+Why might an in-place implementation propagate the reward in one sweep?
 
-</li>
-
-<li id="exercise-2-9" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-2-9">Exercise 2.9.</a></strong> Why might an in-place implementation propagate the reward in one sweep?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Choose an order starting at the goal’s neighbors.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Update cells in order of increasing distance. Each newly updated value is available to its predecessor immediately. This changes intermediate iterates even though fair discounted updates converge to the same fixed point.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3><ul>
 <li><a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade and Sun, Reinforcement Learning: Theory and Algorithms (June 27, 2026), Ch. 1</a></li>
 <li><a href="https://incompleteideas.net/book/the-book-2nd.html">Sutton–Barto, Reinforcement Learning: An Introduction, second edition</a></li>
 </ul></section>

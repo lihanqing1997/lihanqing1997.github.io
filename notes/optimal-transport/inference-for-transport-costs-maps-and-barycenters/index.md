@@ -12,13 +12,14 @@ note_chapter: 22
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Separate regular Gaussian inference, nonsmooth limits, and degenerate null limits before choosing a bootstrap.</p>
+**Learning goal.** Separate regular Gaussian inference, nonsmooth limits, and degenerate null limits before choosing a bootstrap.
+{: .note-learning-goal}
 
 Statistical optimal transport is not governed by one universal central limit theorem. Transport costs can be smooth away from equality and degenerate at equality; potentials may be unique or set-valued; maps require differentiation of convex potentials; barycenters are nonlinear Fréchet means. The inferential regime must be identified before a limit law or bootstrap is chosen.
 
 ### Transport value as a statistical functional {#transport-value-as-a-statistical-functional}
 
-\begin{definition}[[Definition 22.1 (Transport value as a statistical functional).](#definition-transport-value-as-a-statistical-functional){: .note-permalink aria-label="Link to definition 22.1"}]
+\begin{definition}[Transport value as a statistical functional]\label{definition-transport-value-as-a-statistical-functional}
 For a fixed cost \(c\), write
 \[
 \mathcal T_c(\mu,\nu)
@@ -26,11 +27,10 @@ For a fixed cost \(c\), write
 \]
 Its plug-in estimator is \(\mathcal T_c(\widehat\mu_n,\widehat\nu_m)\), or \(\mathcal T_c(\widehat\mu_n,\nu)\) in the one-sample case.
 \end{definition}
-{: #definition-transport-value-as-a-statistical-functional data-result-number="22.1"}
 
 ### Directional derivatives from duality {#directional-derivatives-from-duality}
 
-\begin{proposition}[[Proposition 22.2 (Envelope principle with a compact potential class).](#proposition-envelope-principle-with-a-compact-potential-class){: .note-permalink aria-label="Link to proposition 22.2"}]
+\begin{proposition}[Envelope principle with a compact potential class]\label{proposition-envelope-principle-with-a-compact-potential-class}
 Suppose the dual value, throughout a neighborhood of the base marginals in a specified vector topology, is the maximum over one compact class \(K\) of normalized feasible potential pairs. Suppose potential integration is continuous on \(K\), and pairings with convergent perturbation directions converge uniformly on \(K\). These assumptions hold, for example, for finite cost matrices with strictly positive marginal weights, after restricting to bounded normalized transformed potentials. Let \(\Phi^\star(\mu,\nu)\) be the normalized set of optimal dual pairs. Then the Hadamard directional derivative along feasible perturbations in signed zero-mass directions \((\alpha,\beta)\) is
 \[
 \mathcal T'_{c,(\mu,\nu)}(\alpha,\beta)
@@ -40,9 +40,8 @@ Suppose the dual value, throughout a neighborhood of the base marginals in a spe
 \]
 If the normalized dual pair is unique, the derivative is linear.
 \end{proposition}
-{: #proposition-envelope-principle-with-a-compact-potential-class data-result-number="22.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Write \(z=(\mu,\nu)\), \(h=(\alpha,\beta)\), \(\ell_k(z)=\mu\varphi_k+\nu\psi_k\), so \(\mathcal T(z)=\max_{k\in K}\ell_k(z)\). Let \(t_j\downarrow0\), \(h_j\to h\), and \(k_j\) maximize at \(z+t_jh_j\). For each base optimizer \(k\in K^*(z)\),
 \[
 \frac{\mathcal T(z+t_jh_j)-\mathcal T(z)}{t_j}\ge\ell_k(h_j).
@@ -69,13 +68,12 @@ The last convergence is justified by
 \]
 The limiting value is at most \(\sup_{k\in K^*(z)}\ell_k(h)\), matching the lower bound. Uniform convergence in the direction assumption is precisely what makes this a Hadamard, rather than merely fixed-direction, conclusion.
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 Uniqueness of the transport plan does not by itself guarantee differentiability of the value. What matters for the envelope derivative is uniqueness of the normalized dual potentials in the relevant function space.
 
 ### Central limit theorem in a regular regime {#central-limit-theorem-in-a-regular-regime}
 
-\begin{theorem}[[Theorem 22.3 (Two-sample delta method).](#theorem-two-sample-delta-method){: .note-permalink aria-label="Link to theorem 22.3"}]
+\begin{theorem}[Two-sample delta method]\label{theorem-two-sample-delta-method}
 Suppose the normalized optimal potentials \((\varphi,\psi)\) are unique, square integrable, and the transport functional is Hadamard differentiable tangentially to a space in which the two empirical processes converge, with derivative \((\alpha,\beta)\mapsto\alpha\varphi+\beta\psi\). These are additional hypotheses, not consequences of potential uniqueness alone. If \(n/(n+m)\to\lambda\in(0,1)\), then
 \[
 \sqrt{\frac{nm}{n+m}}
@@ -89,9 +87,8 @@ where
 +\lambda\operatorname{Var}_\nu\{\psi(Y)\}.
 \]
 \end{theorem}
-{: #theorem-two-sample-delta-method data-result-number="22.3"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Linear differentiability gives
 \[
 \mathcal T_c(\widehat\mu_n,\widehat\nu_m)-\mathcal T_c(\mu,\nu)
@@ -118,9 +115,8 @@ r_{n,m}(\mathcal T(\widehat\mu_n,\widehat\nu_m)-\mathcal T(\mu,\nu))
 \]
 Slutsky gives \(\sqrt{1-\lambda}Z_\mu+\sqrt\lambda Z_\nu\). Its covariance cross term is zero by independence, so its variance is exactly \((1-\lambda)\operatorname{Var}_\mu\varphi+\lambda\operatorname{Var}_\nu\psi\).
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
-\begin{example}[[Example 22.4 (An explicit regular two-point model).](#example-an-explicit-regular-two-point-model){: .note-permalink aria-label="Link to example 22.4"}]
+\begin{example}[An explicit regular two-point model]\label{example-an-explicit-regular-two-point-model}
 Let \(\mu=\operatorname{Bern}(a)\), \(\nu=\operatorname{Bern}(b)\) on \(\{0,1\}\), with \(0<a,b<1\) and \(a\ne b\). For every \(p\ge1\),
 \[
 W_p^p(\mu,\nu)=|a-b|.
@@ -132,7 +128,6 @@ The common mass stays put and exactly \(|a-b|\) crosses the unit gap. If \(\wide
 \]
 At \(a=b\), the same scaling instead gives the absolute value of a centered normal variable. Thus “under equality” does not always mean a second-order limit: it may mean a first-order nonsmooth limit. The smooth one-dimensional \(W_2^2\) example below has a different, quadratic regime.
 \end{example}
-{: #example-an-explicit-regular-two-point-model data-result-number="22.4"}
 
 ### Nonunique potentials and directional limits {#nonunique-potentials-and-directional-limits}
 
@@ -145,12 +140,11 @@ Here the independent Brownian bridges correspond to the two samples and the norm
 
 ### Degeneracy under equality {#degeneracy-under-equality}
 
-\begin{proposition}[[Proposition 22.5 (First-order degeneracy).](#proposition-first-order-degeneracy){: .note-permalink aria-label="Link to proposition 22.5"}]
+\begin{proposition}[First-order degeneracy]\label{proposition-first-order-degeneracy}
 For \(c(x,y)=d(x,y)^p\), \(\mathcal T_c(\mu,\mu)=0\). The zero potential pair is optimal, and in many smooth settings the first directional derivative along probability perturbations vanishes. The empirical transport cost under the null is then governed by a second-order or nonsmooth limit and does not have the same scaling as under \(\mu\ne\nu\).
 \end{proposition}
-{: #proposition-first-order-degeneracy data-result-number="22.5"}
 
-\begin{example}[[Example 22.6 (One-dimensional \(W_2\) null limit).](#example-one-dimensional-w-2-null-limit){: .note-permalink aria-label="Link to example 22.6"}]
+\begin{example}[One-dimensional \(W_2\) null limit]\label{example-one-dimensional-w-2-null-limit}
 Suppose \(\mu\) has density \(f\in C^1([a,b])\), \(0<c\le f\le C\), on \([a,b]\), and zero outside. Write \(Q=F^{-1}\). The quantile-process theorem, used here as an external consequence of <a href="{{ '/notes/probability-theory/donsker-theorem-brownian-bridge/' | relative_url }}">the uniform empirical-process CLT</a> and the derivative of inversion, gives convergence in \(L^2(0,1)\):
 \[
 \sqrt n\{F_n^{-1}(u)-Q(u)\}
@@ -164,9 +158,8 @@ nW_2^2(\widehat\mu_n,\mu)
 \]
 The limit is quadratic and non-Gaussian, illustrating why a root-\(n\) Gaussian approximation to \(W_2^2\) fails at the null.
 \end{example}
-{: #example-one-dimensional-w-2-null-limit data-result-number="22.6"}
 
-\begin{proof}[Justification of the final limit.]
+\begin{proof}[Justification of the final limit.]\label{proof-3}
 Put \(Z_n=\sqrt n(Q_n-Q)\) and \(Z(u)=-B(u)/f(Q(u))\), the \(L^2(0,1)\)-valued limit given by the stated quantile-process theorem. The quantile identity gives the exact equality
 \[
 nW_2^2(\widehat\mu_n,\mu)=n\int_0^1|Q_n-Q|^2\,\mathrm{d}u=\|Z_n\|_2^2.
@@ -190,14 +183,12 @@ Since \(f\ge c>0\), Tonelli and \(\mathbb EB(u)^2=u(1-u)\) give
 \]
 The convergence used here is in \(L^2\)-distribution, not merely pointwise in the quantile level.
 \end{proof}
-{: #proof-3 data-proof-status="qualified-proof"}
 
 ### Bootstrap validity {#bootstrap-validity}
 
-\begin{proposition}[[Proposition 22.7 (Bootstrap principle).](#proposition-bootstrap-principle){: .note-permalink aria-label="Link to proposition 22.7"}]
+\begin{proposition}[Bootstrap principle]\label{proposition-bootstrap-principle}
 The ordinary empirical bootstrap is typically valid when \(\mathcal T_c\) is fully Hadamard differentiable with a unique linear derivative and the potential class is empirically regular. It may fail when the derivative is only directional, when the null is degenerate, or when the empirical support changes the active optimal face.
 \end{proposition}
-{: #proposition-bootstrap-principle data-result-number="22.7"}
 
 Possible remedies include subsampling, an \(m\)-out-of-\(n\) bootstrap, estimating the directional derivative and simulating its Gaussian argument, or using entropic regularization to obtain a smooth functional. Each remedy targets a different source of nonregularity and must be justified for the regime at hand.
 
@@ -207,20 +198,19 @@ Empirical dual potentials are \(M\)-estimators over a constrained function class
 
 ### Estimating transport maps {#estimating-transport-maps}
 
-\begin{proposition}[[Proposition 22.8 (Plug-in map principle).](#proposition-plug-in-map-principle){: .note-permalink aria-label="Link to proposition 22.8"}]
+\begin{proposition}[Plug-in map principle]\label{proposition-plug-in-map-principle}
 For quadratic cost, estimate densities or potentials, solve an empirical or regularized Monge--Ampère problem for \(\widehat u\), and set \(\widehat T=\nabla\widehat u\). Under strong convexity and regularity,
 \[
 \|\widehat T-T\|_{L^2(\mu)}
 \]
 can be controlled by errors in the estimated potential, its gradient, or the source and target measures in stronger norms than weak convergence alone.
 \end{proposition}
-{: #proposition-plug-in-map-principle data-result-number="22.8"}
 
 Raw empirical measures in dimension \(d\ge2\) usually yield a discrete plan rather than a globally defined map. A map estimator therefore requires interpolation, density smoothing, semi-discrete transport, or another structural regularization. Cost stability alone does not supply quantitative derivative error bounds or confidence statements for maps. Convexity does provide useful qualitative gradient stability, but rates require additional control of the potential class and the underlying distributions.
 
 ### Statistical barycenters {#statistical-barycenters}
 
-\begin{theorem}[[Theorem 22.9 (A one-dimensional barycenter CLT).](#theorem-a-one-dimensional-barycenter-clt){: .note-permalink aria-label="Link to theorem 22.9"}]
+\begin{theorem}[A one-dimensional barycenter CLT]\label{theorem-a-one-dimensional-barycenter-clt}
 Let \(\mu_1,\ldots,\mu_N\) be independent identically distributed random laws on \(\mathbb R\), with quantile functions \(Q_i\), and suppose
 \[
 \mathbb E\|Q_1\|_{L^2(0,1)}^2<\infty.
@@ -235,9 +225,8 @@ where \(G\) is centered Gaussian with covariance operator
 Ch=\mathbb E\bigl[\langle Q_1-\bar Q,h\rangle(Q_1-\bar Q)\bigr].
 \]
 \end{theorem}
-{: #theorem-a-one-dimensional-barycenter-clt data-result-number="22.9"}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 The quantile isometry turns squared \(W_2\) distance into squared \(L^2\) distance. Bochner expectation exists because \(\mathbb E\|Q_1\|_2\le(\mathbb E\|Q_1\|_2^2)^{1/2}<\infty\). Let \(\mathcal C\subset L^2(0,1)\) be the cone of classes with nondecreasing representatives. It is convex. To check closedness, if \(q_n\in\mathcal C\) and \(q_n\to q\) in \(L^2\), a subsequence converges pointwise on a full-measure set \(E\). For \(u<v\) in \(E\),
 \[
 q_n(u)\le q_n(v)\quad\Longrightarrow\quad q(u)\le q(v).
@@ -266,7 +255,6 @@ The central limit theorem for i.i.d. variables in a separable Hilbert space is t
 \]
 The defining expectation is finite by \(\mathbb E\|\langle Y_1,h\rangle Y_1\|_2\le\|h\|_2\mathbb E\|Y_1\|_2^2\).
 \end{proof}
-{: #proof-4 data-proof-status="proof"}
 
 This theorem observes each input distribution itself. If each \(\mu_i\) is instead estimated from a finite inner sample, an additional estimation layer appears. In higher dimensions there is no global quantile chart: a tangent-space expansion needs its own differentiability, invertibility, remainder, and tightness arguments. The scalar and Hilbert-space calculations cannot simply be relabeled as a general barycenter CLT.
 
@@ -278,49 +266,31 @@ Entropic and other regularizations often restore differentiability and improve s
 
 <p class="note-exercise-topic">choosing the inferential regime</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-22-1}
+At equality of two Bernoulli laws, why is the ordinary centered bootstrap for \(|\widehat a-\widehat b|\) problematic?
 
-<li id="exercise-22-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-22-1">Exercise 22.1.</a></strong> At equality of two Bernoulli laws, why is the ordinary centered bootstrap for \(|\widehat a-\widehat b|\) problematic?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 At equality, examine the derivative of the absolute-value functional and its dependence on the realized fluctuation.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The derivative of \(|z|\) at zero is directional and nonlinear. The bootstrap sees a random local shift rather than reproducing the fixed null absolute-normal law automatically.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-22-2}
+If \(\varepsilon_n\to0\), what extra term must be controlled to use an entropic confidence interval for unregularized transport?
 
-</li>
-
-<li id="exercise-22-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-22-2">Exercise 22.2.</a></strong> If \(\varepsilon_n\to0\), what extra term must be controlled to use an entropic confidence interval for unregularized transport?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Separate the estimation error for the regularized target from the difference between the two population targets.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The bias between the regularized and unregularized population functionals must be negligible on the confidence interval scale or explicitly corrected; numerical error must be controlled too.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

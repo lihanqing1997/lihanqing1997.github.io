@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. Fano 不等式与反向信息界"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/data-processing-sufficiency/"
 note_next_url: "/notes/information-theory/variational-formulas-information/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -13,13 +15,13 @@ Fano inequality converts small information into unavoidable error. It is one of 
 
 ### Decoding error
 
-\begin{definition}
+\begin{definition}\label{definition-decoding-error}
 Let \(M\) be uniform on \(\{1,\ldots,N\}\), let \(Y\) be an observation, and let \(\widehat M=\widehat M(Y)\). The probability of error is \(P_e=P(\widehat M\ne M)\).
 \end{definition}
 
 ### Fano inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fano-inequality}
 For every decoder,
 \[
 H(M\mid Y)\le h_2(P_e)+P_e\log(N-1),
@@ -43,7 +45,7 @@ On \(E=0\), \(M\) is determined by \(Y\). On \(E=1\), at most \(N-1\) values rem
 
 ### Statistical lower bounds
 
-\begin{remark}
+\begin{remark}\label{remark-statistical-lower-bounds}
 In minimax estimation one chooses a separated finite packing of parameters, places a uniform prior on it, and applies Fano to the induced testing problem. The resulting lower bound is controlled by mutual information or average KL divergence.
 \end{remark}
 
@@ -51,7 +53,7 @@ In minimax estimation one chooses a separated finite packing of parameters, plac
 
 ### Fano's inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fano-s-inequality}
 Let \(V\) take values in an \(M\)-point set and let \(\widehat V=\widehat V(X)\). If
 \(P_e=P(\widehat V\ne V)\), then
 \[
@@ -79,7 +81,7 @@ The first term is at most \(h_2(P_e)\). If \(E=0\), \(V\) is known; if \(E=1\), 
 
 ### Nonuniform Fano inequality
 
-\begin{corollary}
+\begin{corollary}\label{corollary-nonuniform-fano-inequality}
 For arbitrary \(V\),
 \[
 P_e\ge
@@ -90,7 +92,7 @@ The bound is useful only when the prior entropy is large; cardinality alone can 
 
 ### Metric estimation reduction
 
-\begin{theorem}
+\begin{theorem}\label{theorem-metric-estimation-reduction}
 Let
 \(\theta_1,\ldots,\theta_M\) be \(2\delta\)-separated under metric \(d\), let \(V\) be uniform, and draw \(X\sim P_{\theta_V}\). Then every estimator satisfies
 \[
@@ -107,7 +109,7 @@ Decode
 
 ### Bounding the information by pairwise KL
 
-\begin{proposition}
+\begin{proposition}\label{proposition-bounding-the-information-by-pairwise-kl}
 If
 \(\overline P=M^{-1}\sum_jP_j\), then
 \[
@@ -127,7 +129,7 @@ Average over \(j\).
 
 ### A reference-distribution bound
 
-\begin{proposition}
+\begin{proposition}\label{proposition-a-reference-distribution-bound}
 For any reference law \(Q\),
 \[
 I(V;X)\le\frac1M\sum_jD(P_j\|Q).
@@ -146,7 +148,7 @@ I(V;X)+D(\overline P\|Q).
 
 ### List decoding
 
-\begin{theorem}
+\begin{theorem}\label{theorem-list-decoding}
 If a decoder outputs a list
 \(\mathcal L(X)\) of at most \(L\) candidates and
 \(P_e=P\{V\notin\mathcal L(X)\}\), then
@@ -167,7 +169,7 @@ Fano is effective for large finite packings whose pairwise distributions are har
 
 ### Rate-distortion Fano principle
 
-\begin{proposition}
+\begin{proposition}\label{proposition-rate-distortion-fano-principle}
 Let \(V\sim\pi\) and let
 \(\widehat V\) satisfy
 \(\mathbb E d(V,\widehat V)\le D\). By the definition of the rate-distortion function,

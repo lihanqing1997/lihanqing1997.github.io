@@ -6,18 +6,20 @@ breadcrumb_child_label_zh: "19. 黎曼映射定理"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/harmonic-functions/"
 note_next_url: "/notes/complex-analysis/analytic-continuation/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
 ### Statement
 
-\begin{theorem}
+\begin{theorem}\label{theorem-statement}
 Every nonempty simply connected proper domain \(U\subsetneq\mathbb C\) is biholomorphic to the unit disc. After choosing \(a\in U\), there is a unique map \(f:U\to\mathbb D\) with \(f(a)=0\) and \(f'(a)>0\).
 \end{theorem}
 
 ### Why proper matters
 
-\begin{remark}
+\begin{remark}\label{remark-why-proper-matters}
 The whole plane is simply connected but not biholomorphic to \(\mathbb D\), because a bounded entire biholomorphic image would contradict Liouville's theorem. The theorem is exactly about proper simply connected plane domains.
 \end{remark}
 
@@ -29,19 +31,19 @@ Normalize maps \(f:U\to\mathbb D\) with \(f(a)=0\), and maximize \(|f'(a)|\). No
 
 ### Uniqueness
 
-\begin{proposition}
+\begin{proposition}\label{proposition-uniqueness}
 If two normalized maps satisfy \(f(a)=g(a)=0\) and positive real derivative at \(a\), then \(g\circ f^{-1}\) is an automorphism of \(\mathbb D\) fixing \(0\), hence a rotation. The derivative normalization forces the rotation to be the identity.
 \end{proposition}
 
 ### Boundary behavior
 
-\begin{remark}
+\begin{remark}\label{remark-boundary-behavior}
 The theorem is an interior conformal classification. Extending the map continuously or smoothly to the boundary requires additional hypotheses such as Jordan boundary or smooth boundary.
 \end{remark}
 
 ### Consequences
 
-\begin{example}
+\begin{example}\label{example-consequences}
 Simply connected domains such as half-planes, strips, and slit planes are all conformally equivalent to the disc, although explicit maps may require exponentials, square roots, or more delicate constructions.
 \end{example}
 
@@ -49,7 +51,7 @@ Simply connected domains such as half-planes, strips, and slit planes are all co
 
 ### Statement and normalization
 
-\begin{theorem}[Theorem (Riemann mapping).]
+\begin{theorem}[Riemann mapping]\label{theorem-riemann-mapping}
 Every
 nonempty simply connected proper domain
 \(\Omega\subsetneq\mathbb C\) is biholomorphic to the unit disc. Given
@@ -71,7 +73,7 @@ choose \(a\notin\Omega\), take a holomorphic square root of \(z-a\), use its
 separation from one reflected value, and compose with a Möbius map into the
 disc.
 
-\begin{theorem}[Theorem (extremal map is onto).]
+\begin{theorem}[extremal map is onto]\label{theorem-extremal-map-is-onto}
 A map
 \(f\in\mathcal F\) maximizing \(f'(z_0)\) is surjective onto \(\mathbb D\).
 \end{theorem}

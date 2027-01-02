@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 样条与分段逼近"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/orthogonal-polynomials-approximation/"
 note_next_url: "/notes/numerical-analysis/numerical-differentiation/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Splines replace one high-degree global polynomial by many low-degree pieces join
 
 ### Spline space
 
-\begin{definition}
+\begin{definition}\label{definition-spline-space}
 A spline of degree \(r\) with knots \(a=t_0\lt t_1\lt\cdots\lt t_m=b\) is a function that is polynomial of degree at most \(r\) on each interval and satisfies prescribed continuity conditions at the knots.
 \end{definition}
 
 ### Local support
 
-\begin{proposition}
+\begin{proposition}\label{proposition-local-support}
 B-spline bases have local support: changing one coefficient affects only a few neighboring intervals. This locality gives sparse matrices, stable evaluation, and good behavior under local refinement.
 \end{proposition}
 
 ### Cubic splines
 
-\begin{theorem}
+\begin{theorem}\label{theorem-cubic-splines}
 The natural cubic spline interpolant minimizes \(\int_a^b |s''(x)|^2\,\mathrm{d}x\) among twice continuously differentiable functions interpolating the same data and satisfying the same endpoint conditions. Thus smoothness is encoded variationally.
 \end{theorem}
 
 ### Approximation order
 
-\begin{proposition}
+\begin{proposition}\label{proposition-approximation-order}
 For sufficiently smooth \(f\), spline approximation error decays like a power of the maximal knot spacing. The rate is limited by both polynomial degree and smoothness of the target.
 \end{proposition}
 
 ### Why piecewise methods matter
 
-\begin{remark}
+\begin{remark}\label{remark-why-piecewise-methods-matter}
 Piecewise approximation handles functions with local features much better than global polynomial approximation. This is one reason splines sit naturally between interpolation, finite elements, and nonparametric smoothing.
 \end{remark}
 
@@ -53,7 +55,7 @@ evaluation, assembly, and knot insertion sparse.
 
 ### Cubic interpolation and variational characterization
 
-\begin{theorem}[Theorem (natural cubic spline).]
+\begin{theorem}[natural cubic spline]\label{theorem-natural-cubic-spline}
 Given
 data \(y_i\) at knots \(t_i\), there is a unique \(C^2\) piecewise cubic
 interpolant \(s\) satisfying

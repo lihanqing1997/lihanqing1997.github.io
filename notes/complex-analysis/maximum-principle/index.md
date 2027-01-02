@@ -6,42 +6,44 @@ breadcrumb_child_label_zh: "8. 最大模原理"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/morera-theorem-and-locally-uniform-limits/"
 note_next_url: "/notes/complex-analysis/zeros-and-identity-theorem/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
 ### Maximum modulus principle
 
-\begin{theorem}
+\begin{theorem}\label{theorem-maximum-modulus-principle}
 If \(f\) is holomorphic and nonconstant on a connected domain \(U\), then \(|f|\) has no local maximum in \(U\). If \(|f|\) attains an interior maximum, the mean value property forces \(f\) to be constant on a small disc and hence everywhere by identity.
 \end{theorem}
 
 ### Minimum principle
 
-\begin{corollary}
+\begin{corollary}\label{corollary-minimum-principle}
 If \(f\) is holomorphic and nowhere zero, then \(|f|\) has no interior local minimum unless \(f\) is constant. Apply the maximum principle to \(1/f\).
 \end{corollary}
 
 ### Boundary maximum on compact sets
 
-\begin{corollary}
+\begin{corollary}\label{corollary-boundary-maximum-on-compact-sets}
 If \(f\) is continuous on \(\overline U\), holomorphic on bounded \(U\), and \(U\) has compact closure, then \(\max_{\overline U}|f|\) is achieved on \(\partial U\), unless \(f\) is constant.
 \end{corollary}
 
 ### Open mapping theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-open-mapping-theorem}
 A nonconstant holomorphic function maps open sets to open sets. Near a zero of order \(m\), one can write \(f(z)-f(a)=(z-a)^m g(z)\) with \(g(a)\ne0\), and the image contains a small disc around \(f(a)\).
 \end{theorem}
 
 ### Schwarz-type estimate
 
-\begin{example}
+\begin{example}\label{example-schwarz-type-estimate}
 If \(|f|\le1\) on the unit disc and \(f(0)=0\), the maximum principle applied to \(f(z)/z\) gives \(|f(z)|\le |z|\). This is the core estimate behind Schwarz's lemma.
 \end{example}
 
 ### Harmonic parallel
 
-\begin{remark}
+\begin{remark}\label{remark-harmonic-parallel}
 The real and imaginary parts of holomorphic functions are harmonic. The maximum principle for holomorphic functions mirrors the maximum principle for harmonic functions.
 \end{remark}
 
@@ -49,7 +51,7 @@ The real and imaginary parts of holomorphic functions are harmonic. The maximum 
 
 ### Maximum modulus and its strong form
 
-\begin{theorem}[Theorem (maximum modulus).]
+\begin{theorem}[maximum modulus]\label{theorem-maximum-modulus}
 If a
 holomorphic \(f\) on a domain \(\Omega\) has a local maximum of \(|f|\), then
 \(f\) is constant.
@@ -68,7 +70,7 @@ argument and modulus as \(f(z_0)\), hence are equal. Cauchy's formula then makes
 \(\Omega\).
 \end{proof}
 
-\begin{corollary}[Corollary (minimum modulus).]
+\begin{corollary}[minimum modulus]\label{corollary-minimum-modulus}
 If
 \(f\) is nonvanishing and \(|f|\) has a local minimum, then \(f\) is constant.
 Apply the maximum principle to \(1/f\).
@@ -76,7 +78,7 @@ Apply the maximum principle to \(1/f\).
 
 ### Open mapping theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-open-mapping-theorem-2}
 A nonconstant holomorphic map
 sends open sets to open sets.
 \end{theorem}

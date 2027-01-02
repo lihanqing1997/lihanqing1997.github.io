@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "35. 更新理论与基本随机游走"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/ergodic-theorems/"
 note_next_url: "/notes/probability-theory/gaussian-vectors-processes/"
+note_kind: chapter
+note_chapter: 35
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Random walks accumulate i.i.d. spatial increments; renewal processes invert part
 
 ### Random walks and passage times
 
-\begin{definition}
+\begin{definition}\label{definition-random-walks-and-passage-times}
 For i.i.d. increments
 \(\xi_1,\xi_2,\ldots\),
 \[
@@ -25,7 +27,7 @@ is a random walk. For \(a\in\mathbb R\), its first passage time is
 \]
 \end{definition}
 
-\begin{proposition}[Proposition (drift classification).]
+\begin{proposition}[drift classification]\label{proposition-drift-classification}
 If
 \(\mathbb E|\xi_1|<\infty\) and
 \(m=\mathbb E\xi_1\ne0\), then
@@ -40,7 +42,7 @@ Hence \(S_n\to+\infty\) when \(m>0\) and
 This is the strong law of large numbers. If \(m>0\), eventually \(S_n\ge mn/2\), and similarly for negative drift.
 \end{proof}
 
-\begin{theorem}[Theorem (simple symmetric walk).]
+\begin{theorem}[simple symmetric walk]\label{theorem-simple-symmetric-walk}
 The simple symmetric random walk is recurrent on
 \(\mathbb Z\). In contrast, the simple symmetric walk on
 \(\mathbb Z^d\) is transient for \(d\ge3\).
@@ -65,7 +67,7 @@ Near zero,
 
 ### Renewal processes
 
-\begin{definition}
+\begin{definition}\label{definition-renewal-processes}
 Let
 \(Y_1,Y_2,\ldots\) be i.i.d. positive waiting times with distribution \(F\). Define renewal epochs and the counting process by
 \[
@@ -80,7 +82,7 @@ U(B)=\sum_{n=0}^{\infty}P(T_n\in B).
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (renewal strong law).]
+\begin{theorem}[renewal strong law]\label{theorem-renewal-strong-law}
 If
 \(0<\mu=\mathbb EY_1<\infty\), then
 \[
@@ -107,7 +109,7 @@ The strong law gives both random-subsequence ratios of \(T_n/n\) converging to \
 \((N(t)+1)/N(t)\to1\). Squeezing gives \(t/N(t)\to\mu\).
 \end{proof}
 
-\begin{theorem}[Theorem (elementary renewal theorem).]
+\begin{theorem}[elementary renewal theorem]\label{theorem-elementary-renewal-theorem}
 Under the same assumptions,
 \[
 \frac{m(t)}t=\frac{\mathbb EN(t)}t\longrightarrow\frac1\mu.
@@ -125,7 +127,7 @@ control the overshoot, and use truncation when the second moment is unavailable.
 
 ### The renewal equation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-renewal-equation}
 The renewal function satisfies
 \[
 m(t)=F(t)+\int_{[0,t]}m(t-x)F(\mathrm{d} x).
@@ -154,7 +156,7 @@ separate the \(n=1\) term and use
 
 ### The key renewal theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-key-renewal-theorem}
 Suppose \(F\) is nonarithmetic,
 \(\mu<\infty\), and \(g\) is directly Riemann integrable on
 \([0,\infty)\). Then
@@ -175,7 +177,7 @@ Step functions follow by linearity. Upper and lower Darboux sums approximate a d
 
 ### Age, residual life, and length bias
 
-\begin{definition}
+\begin{definition}\label{definition-age-residual-life-and-length-bias}
 At time \(t\), define the age and residual life
 \[
 A(t)=t-T_{N(t)},\qquad
@@ -183,7 +185,7 @@ R(t)=T_{N(t)+1}-t.
 \]
 \end{definition}
 
-\begin{corollary}[Corollary (equilibrium excess life).]
+\begin{corollary}[equilibrium excess life]\label{corollary-equilibrium-excess-life}
 If \(F\) is nonarithmetic and \(\mu<\infty\), then
 \[
 P(R(t)>x)\longrightarrow
@@ -219,7 +221,7 @@ The larger second moment in the numerator is the inspection paradox: observing a
 
 ### Renewal rewards
 
-\begin{theorem}[Theorem (renewal-reward law).]
+\begin{theorem}[renewal-reward law]\label{theorem-renewal-reward-law}
 Let
 \((Y_k,R_k)\) be i.i.d. cycle lengths and rewards with
 \(Y_k>0\),

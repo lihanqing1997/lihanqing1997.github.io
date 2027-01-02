@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "33. Synthèse : des expériences aux procédures"
 breadcrumb_child_label_zh: "33. 总结：从实验到程序"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/random-sample-sizes-and-stopping-rules/"
+note_kind: chapter
+note_chapter: 33
 ---
 {% capture lesson %}
 
@@ -12,7 +14,7 @@ The organizing object is the experiment. Estimators, tests, confidence sets, pos
 
 ### Exact simulation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exact-simulation}
 If
 \[
 Q_\theta=P_\theta K
@@ -26,7 +28,7 @@ Sufficient statistics, deterministic coarsenings, noisy channels, and randomized
 
 ### Approximate simulation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-approximate-simulation}
 If
 \[
 \delta(\mathcal E_n,\mathcal F_n)\leq\varepsilon_n,
@@ -43,7 +45,7 @@ This is the strongest reusable conclusion in the note. It applies to procedures 
 
 ### Weak convergence and lower bounds
 
-\begin{theorem}
+\begin{theorem}\label{theorem-weak-convergence-and-lower-bounds}
 If every finite local subexperiment of \(\mathcal E_n\) converges weakly to a limit experiment \(\mathcal E\), then for every finite prior and bounded loss,
 \[
 \liminf_n
@@ -75,7 +77,7 @@ When DQM fails, first determine the correct local scale and likelihood-ratio lim
 
 ### From lower bound to attained procedure
 
-\begin{proposition}[Proposition (attainment template).]
+\begin{proposition}[attainment template]\label{proposition-attainment-template}
 Suppose a limit experiment has optimal rule \(\delta^*\) with bounded continuous risk, and kernels
 \(K_n:\mathcal E_n\rightsquigarrow\mathcal E\) satisfy
 \[

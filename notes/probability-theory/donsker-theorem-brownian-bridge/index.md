@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "42. 唐斯克定理与布朗桥"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/brownian-martingales/"
 note_next_url: "/notes/probability-theory/multidimensional-brownian-motion/"
+note_kind: chapter
+note_chapter: 42
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Donsker's invariance principle lifts the scalar central limit theorem to an enti
 
 ### Partial-sum processes
 
-\begin{definition}
+\begin{definition}\label{definition-partial-sum-processes}
 Let \(X_i\) be i.i.d. with
 \(\mathbb EX_i=0\) and \(\mathbb EX_i^2=1\), and put
 \(S_k=\sum_{i=1}^kX_i\). The step process is
@@ -32,7 +34,7 @@ W_n(t)
 an element of \(C[0,1]\).
 \end{definition}
 
-\begin{lemma}
+\begin{lemma}\label{lemma-partial-sum-processes}
 Under the finite-variance assumption,
 \[
 \|W_n-W_n^0\|_\infty
@@ -54,7 +56,7 @@ Finite second moment implies
 
 ### Donsker's invariance principle
 
-\begin{theorem}[Theorem (Donsker).]
+\begin{theorem}[Donsker]\label{theorem-donsker}
 Under the assumptions above,
 \[
 W_n^0\Rightarrow B
@@ -91,7 +93,7 @@ Prokhorov's theorem provides subsequential limits. Every such limit has continuo
 
 ### Continuous functionals of random walks
 
-\begin{corollary}
+\begin{corollary}\label{corollary-continuous-functionals-of-random-walks}
 \[
 \frac1{\sqrt n}\max_{0\le k\le n}S_k
 \Rightarrow\sup_{0\le t\le1}B_t
@@ -118,7 +120,7 @@ The supremum and integration maps are continuous on
 
 ### The Brownian bridge
 
-\begin{definition}
+\begin{definition}\label{definition-the-brownian-bridge}
 The standard Brownian bridge is
 \[
 \mathbb B_t=B_t-tB_1,\qquad0\le t\le1.
@@ -138,7 +140,7 @@ s\wedge t-t\,s-s\,t+st=s\wedge t-st.
 \]
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-the-brownian-bridge}
 The process
 \(\mathbb B\) is independent of \(B_1\), and its law is the regular conditional law of Brownian motion given \(B_1=0\).
 \end{proposition}
@@ -158,7 +160,7 @@ and conditional covariance \(s\wedge t-st\). Setting \(x=0\) identifies the brid
 
 ### Empirical distribution functions
 
-\begin{theorem}[Theorem (empirical Donsker theorem).]
+\begin{theorem}[empirical Donsker theorem]\label{theorem-empirical-donsker-theorem}
 If \(U_i\) are i.i.d. uniform on \([0,1]\) and
 \[
 F_n(t)=\frac1n\sum_{i=1}^n1_{\{U_i\le t\}},
@@ -181,7 +183,7 @@ Tightness follows from binomial increment bounds and chaining over dyadic interv
 \(\mathbb B\circ F\).
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-empirical-distribution-functions}
 The Kolmogorov-Smirnov and Cramer-von Mises statistics satisfy
 \[
 \sqrt n\|F_n-F\|_\infty

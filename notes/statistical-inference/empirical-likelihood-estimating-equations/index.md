@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 经验似然与估计方程"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/m-estimators-z-estimators/"
 note_next_url: "/notes/statistical-inference/hypothesis-testing-foundations/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Empirical likelihood assigns probabilities directly to the observed sample point
 
 ### Moment restrictions and identification
 
-\begin{definition}
+\begin{definition}\label{definition-moment-restrictions-and-identification}
 Let
 \[
 g(x,\theta)\in\mathbb R^r,\qquad \theta\in\Theta\subseteq\mathbb R^p,
@@ -34,7 +36,7 @@ Examples include a mean restriction \(g(x,\mu)=x-\mu\), instrumental-variable mo
 
 ### Empirical likelihood and feasibility
 
-\begin{definition}
+\begin{definition}\label{definition-empirical-likelihood-and-feasibility}
 For fixed \(\theta\), write \(g_i(\theta)=g(X_i,\theta)\). The empirical likelihood is
 \[
 L_n(\theta)
@@ -50,7 +52,7 @@ R_n(\theta)=n^nL_n(\theta)\in[0,1].
 \]
 \end{definition}
 
-\begin{proposition}[Convex-hull criterion.]
+\begin{proposition}[Convex-hull criterion]\label{proposition-convex-hull-criterion}
 Feasible weights exist if and only if
 \[
 0\in\operatorname{conv}\{g_1(\theta),\ldots,g_n(\theta)\}.
@@ -66,7 +68,7 @@ This geometric condition is a genuine finite-sample limitation. If all observed 
 
 ### Lagrange multiplier representation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lagrange-multiplier-representation}
 Suppose zero lies in the interior of the convex hull and the vectors \(g_i(\theta)\) span \(\mathbb R^r\). The unique maximizing weights are
 \[
 p_i(\theta)
@@ -101,7 +103,7 @@ Multiply by \(p_i\), sum over \(i\), and use both constraints to obtain \(\alpha
 
 ### Wilks expansion for a fixed moment restriction
 
-\begin{theorem}[Empirical Wilks theorem.]
+\begin{theorem}[Empirical Wilks theorem]\label{theorem-empirical-wilks-theorem}
 Suppose \(\mathbb Eg(X,\theta_0)=0\),
 \[
 \Omega=\mathbb E[g(X,\theta_0)g(X,\theta_0)^\top]
@@ -136,7 +138,7 @@ Expanding \(\log(1+u)=u-u^2/2+O(|u|^3)\),
 Finally, \(\sqrt n\,\bar g\rightsquigarrow N(0,\Omega)\) and \(\hat\Omega\to_p\Omega\), so the quadratic form converges to \(\chi_r^2\).
 \end{proof}
 
-\begin{example}[Example (the population mean).]
+\begin{example}[the population mean]\label{example-the-population-mean}
 For \(g_i(\mu)=X_i-\mu\), the profile empirical likelihood for \(\mu\) uses weights
 \[
 p_i(\mu)=\frac1{n\{1+\lambda(X_i-\mu)\}}.

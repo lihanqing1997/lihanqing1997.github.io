@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { auditNoteTemplate, auditNoteIndex } from "./check-note-template.mjs";
+import { auditNoteTemplate, auditNoteIndex, contents } from "./check-note-template.mjs";
 
 const root = process.cwd();
 const notesRoot = path.join(root, "notes");
@@ -8,10 +8,6 @@ const registryPath = path.join(root, "_data", "note_registry.yml");
 const registrySource = fs.readFileSync(registryPath, "utf8");
 const registrySlugs = [...registrySource.matchAll(/^- slug:\s*([a-z0-9-]+)\s*$/gm)]
     .map((match) => match[1]);
-const unifiedTopics = new Set(registrySource.split(/(?=^- slug:)/m)
-    .filter(block => /^  format: unified-v1\s*$/m.test(block))
-    .map(block => block.match(/^- slug:\s*(\S+)/m)?.[1]));
-
 const failures = [];
 const warnings = [];
 const records = [];
@@ -45,29 +41,26 @@ function stripMarkup(source) {
         .trim();
 }
 
-function orderedDetailSlugs(note) {
-    const indexPath = path.join(notesRoot, note, "index.html");
-    if (!fs.existsSync(indexPath)) {
-        failures.push(`${note}: missing topic index`);
-        return [];
-    }
-    const source = read(indexPath);
-    const english = source.match(
-        /<div class="note-index-page" data-lang="en">([\s\S]*?)(?:<div class="note-index-page" data-lang="fr">|$)/
-    )?.[1] ?? source;
-    const pattern = new RegExp(`/notes/${note}/([^/'"]+)/`, "g");
-    return [...new Set([...english.matchAll(pattern)].map((match) => match[1]))];
-}
-
+const editorial = [], checks = [], kinds = {};
+const detailFiles = fs.readdirSync(notesRoot, {recursive:true}).filter(p => /^[^/]+\/[^/]+\/index\.md$/.test(p.replaceAll("\\","/")));
+const audited = new Set();
 for (const note of registrySlugs) {
-    const slugs = orderedDetailSlugs(note);
     const indexSource = read(path.join(notesRoot, note, "index.html"));
-    if (unifiedTopics.has(note) || frontMatterValue(indexSource, "note_template") === "unified-v1") {
-        failures.push(...auditNoteIndex(indexSource, note).map(message => `${note}/index: ${message}`));
-    }
+    failures.push(...auditNoteIndex(indexSource, note).map(m => note + "/index: " + m));
+    const {main,extra,all} = contents(indexSource, note, "en");
+    const files = detailFiles.filter(p => p.split(path.sep)[0] === note).map(p => p.split(path.sep)[1]);
+    const kindOf = slug => frontMatterValue(read(path.join(notesRoot,note,slug,"index.md")), "note_kind");
+    const others = all.filter(slug => !main.includes(slug) && !extra.includes(slug) && files.includes(slug));
+    const slugs = [...new Set([...main,...extra,...others,...files])];
+    const sequence = slugs.filter(slug => files.includes(slug) && kindOf(slug) !== "labs");
+    const missing = files.filter(slug => !all.includes(slug));
+    for (const slug of missing) failures.push(note + "/" + slug + ": missing from contents");
+    for (const slug of all) if (!files.includes(slug)) failures.push(note + "/" + slug + ": missing source");
+    if (note !== "math-history" && !sequence.some(slug => ["research","reading"].includes(kindOf(slug))))
+        editorial.push({path:note + "/index.html",issues:["research outlook"]});
     const noteRecord = {
         note,
-        pages: slugs.length,
+        pages: files.length,
         characters: 0,
         proofBlocks: 0,
         exampleBlocks: 0,
@@ -91,23 +84,52 @@ for (const note of registrySlugs) {
         const article = read(output).match(/<article class="note-page note-body"[^>]*>([\s\S]*?)<\/article>/);
         if (!article) throw new Error("Missing note body in " + output);
         const source = md.slice(0, md.indexOf("\n---\n") + 5) + article[1].trim();
-        if (unifiedTopics.has(note) || frontMatterValue(source, "note_template") === "unified-v1") {
-            failures.push(...auditNoteTemplate(source, index + 1).map(message => `${relativePath}: ${message}`));
-        }
+        audited.add(relativePath);
         const text = stripMarkup(source);
-        const expectedPrevious = index === 0 ? null : `/notes/${note}/${slugs[index - 1]}/`;
-        const expectedNext = index === slugs.length - 1 ? null : `/notes/${note}/${slugs[index + 1]}/`;
-        const previous = frontMatterValue(source, "note_prev_url");
-        const next = frontMatterValue(source, "note_next_url");
-        const label = frontMatterValue(source, "breadcrumb_child_label_en");
-
+        const kind = note === "math-history" ? "history" : frontMatterValue(source,"note_kind");
+        kinds[kind]=(kinds[kind] || 0)+1;
+        const position=sequence.indexOf(slug);
+        const expectedPrevious = position <= 0 ? null : "/notes/"+note+"/"+sequence[position-1]+"/";
+        const expectedNext = position < 0 || position+1 === sequence.length ? null : "/notes/"+note+"/"+sequence[position+1]+"/";
+        const previous = frontMatterValue(source,"note_prev_url");
+        const next = frontMatterValue(source,"note_next_url");
+        const label = frontMatterValue(source,"breadcrumb_child_label_en");
+        const chapter=main.includes(slug) ? String(main.indexOf(slug)+1) :
+            kind === "topic" ? "T"+(extra.indexOf(slug)+1) : kind === "appendix" ?
+            String.fromCharCode(65+extra.filter(s => files.includes(s) && kindOf(s)==="appendix").indexOf(slug)) : "R";
+        const issues = new Set(), body=article[1];
+        const hard = message => failures.push(relativePath+": "+message);
+        if (frontMatterValue(source,"note_back_url") !== "/notes/"+note+"/") hard("wrong Back link");
+        if (!text || !label || frontMatterValue(source,"layout") !== "note-detail") hard("missing chapter body, title or layout");
+        if (body.includes("{::nomarkdown}") || /\\(?:begin|end)\{(?:definition|theorem|lemma|proof|exercise|hint|solution|workedexample|sources)\}/.test(body)) hard("unrendered note markup");
+        if (kind === "labs") {
+            if (!/class="note-learning-goal"/.test(body) || !/<pre\b/.test(body) || !/<details\b/.test(body) || !/download/.test(body)) issues.add("lab goal, runnable code, download and checks");
+        } else if (kind !== "history") {
+            const errors = auditNoteTemplate(source,chapter);
+            if (kind === "reading" && !/Self-study projects/i.test(body)) issues.add("guided reading projects");
+            if (!/class="note-sources"/.test(body)) issues.add("chapter references");
+            for (const message of errors) {
+                if (/learning goal|sources|source section|section heading|Exercises|exercise list|stable ID|qualification status|mathematically named|research |project|proof title/.test(message)) {
+                    issues.add(/learning goal/.test(message) ? "learning goal" :
+                        /sources|source section/.test(message) && !/exercises/.test(message) ? "chapter references" :
+                        /Exercises|exercise list|put exercises/.test(message) ? "exercise section and placement" : message);
+                } else hard(message);
+            }
+            if (!/class="math-statement (?:example|counterexample|calculation)"/.test(body) && !["research","reading"].includes(kind))
+                issues.add("review application or example in prose");
+            if (/Proof (?:outline|sketch)/i.test(body)) issues.add("check scope and support for outlined arguments");
+            const headings = [...body.matchAll(/<h3[^>]*>(.*?)<\/h3>/gs)].map(m=>stripMarkup(m[1]));
+            for (const h of headings) if (headings.filter(v=>v===h).length>1) issues.add("review repeated heading: "+h);
+        }
+        if (issues.size) editorial.push({path:relativePath, issues:[...issues]});
+        checks.push({path:relativePath,kind,results:(body.match(/data-result-number=/g)||[]).length,exercises:(body.match(/class="note-exercise-label"/g)||[]).length});
         if (previous !== expectedPrevious) {
             failures.push(`${relativePath}: previous page is ${previous ?? "missing"}, expected ${expectedPrevious ?? "none"}`);
         }
         if (next !== expectedNext) {
             failures.push(`${relativePath}: next page is ${next ?? "missing"}, expected ${expectedNext ?? "none"}`);
         }
-        if (!label?.startsWith(`${index + 1}. `)) {
+        if (!["labs","reading"].includes(kind) && !label?.startsWith(chapter+". ")) {
             failures.push(`${relativePath}: breadcrumb numbering does not match position ${index + 1}`);
         }
         if (
@@ -157,7 +179,9 @@ const totals = records.reduce((total, record) => ({
     boilerplatePages: 0
 });
 
+if (audited.size !== detailFiles.length) failures.push("audit inventory differs from chapter files");
 console.log(JSON.stringify({
+    audited:audited.size, kinds, editorial, checks,
     registryNotes: registrySlugs.length,
     totals,
     records,
@@ -166,6 +190,6 @@ console.log(JSON.stringify({
     warnings
 }, null, 2));
 
-if (failures.length > 0) {
+if (failures.length > 0 || (process.argv.includes("--strict") && editorial.length)) {
     process.exitCode = 1;
 }

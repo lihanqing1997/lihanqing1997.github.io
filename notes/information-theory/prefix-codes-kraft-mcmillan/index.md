@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 前缀码与 Kraft-McMillan 不等式"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/information-spectrum/"
 note_next_url: "/notes/information-theory/lossless-source-coding-theorem/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -13,13 +15,13 @@ Lossless coding begins with a purely combinatorial constraint: codeword lengths 
 
 ### Prefix code
 
-\begin{definition}
+\begin{definition}\label{definition-prefix-code}
 A binary code \(c:\mathcal X\to\{0,1\}^*\) is prefix-free if no codeword is a prefix of another. Its length function is \(\ell(x)=|c(x)|\).
 \end{definition}
 
 ### Kraft-McMillan inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-kraft-mcmillan-inequality}
 A set of integer lengths \(\{\ell(x):x\in\mathcal X\}\) is realized by a binary prefix code only if
 \[
 \sum_{x\in\mathcal X}2^{-\ell(x)}\le1.
@@ -35,7 +37,7 @@ A prefix code corresponds to leaves in the infinite binary tree. A leaf at depth
 
 ### Expected length lower bound
 
-\begin{corollary}
+\begin{corollary}\label{corollary-expected-length-lower-bound}
 For any prefix code for \(X\),
 \[
 \mathbb E\ell(X)\ge H_2(X),
@@ -47,7 +49,7 @@ where \(H_2\) is entropy in bits. The proof compares \(P(x)\) to the distributio
 
 ### Uniquely decodable and prefix codes
 
-\begin{definition}
+\begin{definition}\label{definition-uniquely-decodable-and-prefix-codes}
 A \(D\)-ary code maps each source symbol \(x\) to a finite string over an alphabet of size \(D\). It is prefix-free if no codeword is a prefix of another. It is uniquely decodable if every concatenation of codewords has a unique parsing.
 \end{definition}
 
@@ -55,7 +57,7 @@ Every prefix code is instantaneously decodable and hence uniquely decodable. The
 
 ### Kraft inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-kraft-inequality}
 If codeword lengths
 \(\ell_1,\ldots,\ell_m\) come from a \(D\)-ary prefix code, then
 \[
@@ -74,7 +76,7 @@ For sufficiency, order lengths increasingly and assign each codeword the lexicog
 
 ### McMillan inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-mcmillan-inequality}
 The same Kraft inequality holds for every uniquely decodable \(D\)-ary code.
 \end{theorem}
 
@@ -93,7 +95,7 @@ Taking \(n\)th roots and letting \(n\to\infty\) yields \(K\le1\).
 
 ### Shannon lengths
 
-\begin{proposition}
+\begin{proposition}\label{proposition-shannon-lengths}
 For source law \(P\), choose
 \[
 \ell(x)=\left\lceil-\log_D P(x)\right\rceil.
@@ -112,7 +114,7 @@ where \(H_D\) uses logarithm base \(D\).
 
 ### Entropy lower bound on expected length
 
-\begin{theorem}
+\begin{theorem}\label{theorem-entropy-lower-bound-on-expected-length}
 Every uniquely decodable \(D\)-ary code satisfies
 \[
 \mathbb E\ell(X)\ge H_D(X).
@@ -133,7 +135,7 @@ Hence
 
 ### Huffman coding
 
-\begin{theorem}
+\begin{theorem}\label{theorem-huffman-coding}
 Huffman's algorithm repeatedly merges the two least probable symbols and produces a binary prefix code with minimum expected length among all binary prefix codes.
 \end{theorem}
 
@@ -143,14 +145,14 @@ In an optimal full binary tree, the two least probable symbols can be placed as 
 
 ### Dyadic distributions and exact equality
 
-\begin{corollary}
+\begin{corollary}\label{corollary-dyadic-distributions-and-exact-equality}
 Expected length equals entropy exactly when
 \(P(x)=D^{-\ell(x)}\) for integer lengths satisfying Kraft with equality. Such distributions are \(D\)-adic.
 \end{corollary}
 
 ### Block coding reduces integer overhead
 
-\begin{proposition}
+\begin{proposition}\label{proposition-block-coding-reduces-integer-overhead}
 Applying Shannon coding to iid blocks \(X^n\) gives
 \[
 H_D(X)\le\frac1n\mathbb E\ell(X^n)

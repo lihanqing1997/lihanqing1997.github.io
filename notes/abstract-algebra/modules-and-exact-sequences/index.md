@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 模与正合列"
 note_back_url: "/notes/abstract-algebra/"
 note_prev_url: "/notes/abstract-algebra/euclidean-domains-pids-and-ufds/"
 note_next_url: "/notes/abstract-algebra/structure-theorem-over-a-pid/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -13,21 +15,21 @@ Modules are linear algebra over rings. They keep the language of vectors and lin
 
 ### Modules and module homomorphisms
 
-\begin{definition}
+\begin{definition}\label{definition-modules-and-module-homomorphisms}
 Let \(R\) be a ring. A left \(R\)-module \(M\) is an abelian group with scalar multiplication \(R\times M\to M\) satisfying the usual associativity, distributivity, and identity axioms. An \(R\)-linear map \(f:M\to N\) preserves addition and scalar multiplication.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-modules-and-module-homomorphisms}
 Vector spaces are modules over fields. Abelian groups are exactly \(\mathbb Z\)-modules. Ideals of a ring \(R\) are \(R\)-submodules of \(R\).
 \end{example}
 
 ### Submodules and quotient modules
 
-\begin{definition}
+\begin{definition}\label{definition-submodules-and-quotient-modules}
 A submodule \(N\subset M\) is an additive subgroup closed under scalar multiplication. The quotient abelian group \(M/N\) becomes an \(R\)-module by \(r(m+N)=rm+N\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-submodules-and-quotient-modules}
 Kernels and images of module homomorphisms are submodules, and \(M/\ker f\cong\operatorname{im}f\).
 \end{proposition}
 
@@ -37,7 +39,7 @@ The subgroup and scalar-closure checks are direct from linearity. The isomorphis
 
 ### Exact sequences
 
-\begin{definition}
+\begin{definition}\label{definition-exact-sequences}
 A sequence of modules and linear maps
 \[
 \cdots\to M_{i-1}\xrightarrow{f_{i-1}}M_i\xrightarrow{f_i}M_{i+1}\to\cdots
@@ -45,7 +47,7 @@ A sequence of modules and linear maps
 is exact at \(M_i\) if \(\operatorname{im}f_{i-1}=\ker f_i\). It is exact if it is exact at every term.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-exact-sequences}
 For a submodule \(N\subset M\), the sequence
 \[
 0\to N\to M\to M/N\to0
@@ -55,15 +57,15 @@ is exact. It says that \(N\) is embedded in \(M\), and quotienting by its image 
 
 ### Short exact sequences and splitting
 
-\begin{definition}
+\begin{definition}\label{definition-short-exact-sequences-and-splitting}
 A short exact sequence is an exact sequence \(0\to A\xrightarrow{i}B\xrightarrow{p}C\to0\). It splits if there exists \(s:C\to B\) with \(p\circ s=\operatorname{id}_C\), or equivalently \(r:B\to A\) with \(r\circ i=\operatorname{id}_A\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-short-exact-sequences-and-splitting}
 A short exact sequence \(0\to A\to B\to C\to0\) splits iff \(B\cong A\oplus C\) in a way compatible with the maps.
 \end{theorem}
 
-\begin{counterexample}
+\begin{counterexample}\label{counterexample-short-exact-sequences-and-splitting}
 The sequence
 \[
 0\to\mathbb Z\xrightarrow{\times 2}\mathbb Z\to\mathbb Z/2\mathbb Z\to0
@@ -73,11 +75,11 @@ is exact as a sequence of \(\mathbb Z\)-modules but does not split, because \(\m
 
 ### Free, torsion, and finitely generated modules
 
-\begin{definition}
+\begin{definition}\label{definition-free-torsion-and-finitely-generated-modules}
 An \(R\)-module is free if it has a basis, finitely generated if finitely many elements span it, and torsion over a domain if every element is killed by some nonzero scalar.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-free-torsion-and-finitely-generated-modules}
 Over a field, every module is free. Over a general ring this is false: \(\mathbb Z/2\mathbb Z\) is a finitely generated \(\mathbb Z\)-module, but it is not free.
 \end{remark}
 
@@ -98,7 +100,7 @@ is short exact precisely when \(f\) identifies \(A\) with \(\ker g\) and
 \(s:C\to B\) with \(g\circ s=\operatorname{id}_C\), equivalently a
 retraction \(r:B\to A\) with \(r\circ f=\operatorname{id}_A\).
 
-\begin{theorem}[Splitting lemma.]
+\begin{theorem}[Splitting lemma]\label{theorem-splitting-lemma}
 For a short exact
 sequence, the following are equivalent: it has a section; it has a
 retraction; and
@@ -129,7 +131,7 @@ module. Dually, an injective module makes every short exact sequence beginning
 with it split. These lifting and extension properties are the structural
 reason homological algebra studies resolutions.
 
-\begin{example}
+\begin{example}\label{example-projective-and-injective-modules}
 The sequence
 \[
 0\to\mathbb Z\xrightarrow{\times n}\mathbb Z

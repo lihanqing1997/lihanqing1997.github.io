@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "46. 二次变差与协变差"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/continuous-time-martingales-local-martingales/"
 note_next_url: "/notes/probability-theory/semimartingales/"
+note_kind: chapter
+note_chapter: 46
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Quadratic variation is the second-order path statistic that survives when partit
 
 ### Partition limits
 
-\begin{definition}
+\begin{definition}\label{definition-partition-limits}
 For a partition
 \(\pi=\{0=t_0<\cdots<t_m=t\}\), put
 \[
@@ -24,7 +26,7 @@ A cadlag process has quadratic variation \([X]\) if, along every deterministic p
 \(Q_\pi(X)\to[X]\) uniformly on compact time intervals in probability.
 \end{definition}
 
-\begin{proposition}[Proposition (finite variation).]
+\begin{proposition}[finite variation]\label{proposition-finite-variation}
 If \(A\) is continuous and has finite variation on compact intervals, then
 \[
 [A]_t=0.
@@ -48,7 +50,7 @@ Uniform continuity makes the maximum tend to zero, while the second factor is bo
 
 ### Brownian and local-martingale variation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-brownian-and-local-martingale-variation}
 For Brownian motion,
 \[
 [B]_t=t.
@@ -73,7 +75,7 @@ Thus \(Q_\pi(B)_t\to t\) in \(L^2\), and a maximal argument gives ucp convergenc
 For a continuous local martingale, first stop so it is square integrable. Apply the discrete Doob decomposition to squared increments on refining partitions; the increasing compensators converge in probability, and the martingale parts converge by \(L^2\) estimates. Localization patches the limits. Uniqueness follows because a continuous finite-variation local martingale must be constant.
 \end{proof}
 
-\begin{definition}
+\begin{definition}\label{definition-brownian-and-local-martingale-variation}
 For a locally square-integrable martingale \(M\), its predictable bracket
 \(\langle M\rangle\) is the unique predictable increasing process such that
 \[
@@ -88,7 +90,7 @@ With jumps, optional quadratic variation and predictable bracket generally diffe
 
 ### Semimartingale quadratic variation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-semimartingale-quadratic-variation}
 If
 \(X=X_0+M+A\) is a continuous semimartingale, with \(M\) a continuous local martingale and \(A\) continuous finite variation, then
 \[
@@ -112,7 +114,7 @@ in probability because \(Q_\pi(M)\) is tight and
 
 ### Covariation and polarization
 
-\begin{definition}
+\begin{definition}\label{definition-covariation-and-polarization}
 For semimartingales \(X,Y\),
 \[
 [X,Y]_t
@@ -127,7 +129,7 @@ Equivalently,
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-covariation-and-polarization}
 Covariation is symmetric and bilinear, and
 \[
 \Delta[X,Y]_t=\Delta X_t\Delta Y_t.
@@ -148,7 +150,7 @@ while the diagonal case is Brownian quadratic variation.
 
 ### Integration by parts
 
-\begin{theorem}[Theorem (product formula).]
+\begin{theorem}[product formula]\label{theorem-product-formula}
 For cadlag semimartingales,
 \[
 X_tY_t

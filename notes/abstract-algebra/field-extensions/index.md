@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 域扩张"
 note_back_url: "/notes/abstract-algebra/"
 note_prev_url: "/notes/abstract-algebra/structure-theorem-over-a-pid/"
 note_next_url: "/notes/abstract-algebra/splitting-fields-and-normality/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -13,21 +15,21 @@ Field extensions are the algebraic setting for adjoining roots and measuring how
 
 ### Extensions and degrees
 
-\begin{definition}
+\begin{definition}\label{definition-extensions-and-degrees}
 A field extension \(L/K\) means \(K\subset L\) and the operations of \(K\) agree with those inherited from \(L\). The degree \([L:K]\) is the dimension of \(L\) as a vector space over \(K\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-extensions-and-degrees}
 \(\mathbb C/\mathbb R\) has degree \(2\), with basis \(1,i\). The extension \(\mathbb Q(\sqrt2)/\mathbb Q\) also has degree \(2\), with basis \(1,\sqrt2\).
 \end{example}
 
 ### Algebraic and transcendental elements
 
-\begin{definition}
+\begin{definition}\label{definition-algebraic-and-transcendental-elements}
 An element \(\alpha\in L\) is algebraic over \(K\) if it is a root of a nonzero polynomial in \(K[x]\). Otherwise it is transcendental over \(K\). The extension \(L/K\) is algebraic if every element of \(L\) is algebraic over \(K\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-algebraic-and-transcendental-elements}
 If \([L:K]<\infty\), then \(L/K\) is algebraic.
 \end{proposition}
 
@@ -37,11 +39,11 @@ For \(\alpha\in L\), the vectors \(1,\alpha,\ldots,\alpha^n\) are linearly depen
 
 ### Minimal polynomials and simple extensions
 
-\begin{definition}
+\begin{definition}\label{definition-minimal-polynomials-and-simple-extensions}
 If \(\alpha\) is algebraic over \(K\), its minimal polynomial \(m_{\alpha,K}\) is the unique monic irreducible polynomial in \(K[x]\) with \(m_{\alpha,K}(\alpha)=0\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-minimal-polynomials-and-simple-extensions}
 If \(\alpha\) is algebraic over \(K\), then
 \[
 K(\alpha)\cong K[x]/(m_{\alpha,K}),
@@ -56,7 +58,7 @@ Evaluation \(K[x]\to K(\alpha)\), \(f\mapsto f(\alpha)\), has kernel \((m_{\alph
 
 ### Tower law
 
-\begin{theorem}
+\begin{theorem}\label{theorem-tower-law}
 If \(K\subset E\subset L\), then
 \[
 [L:K]=[L:E][E:K]
@@ -70,7 +72,7 @@ If \((u_i)\) is a basis of \(E/K\) and \((v_j)\) is a basis of \(L/E\), then the
 
 ### A two-radical calculation
 
-\begin{calculation}
+\begin{calculation}\label{calculation-a-two-radical-calculation}
 The extension \(\mathbb Q(\sqrt2,\sqrt3)/\mathbb Q\) has degree \(4\). Since \(\sqrt3\notin\mathbb Q(\sqrt2)\), the tower law gives
 \[
 [\mathbb Q(\sqrt2,\sqrt3):\mathbb Q]=2\cdot2=4.
@@ -80,11 +82,11 @@ A basis is \(1,\sqrt2,\sqrt3,\sqrt6\).
 
 ### Finite generation and algebraicity
 
-\begin{proposition}
+\begin{proposition}\label{proposition-finite-generation-and-algebraicity}
 If \(\alpha_1,\ldots,\alpha_n\) are algebraic over \(K\), then \(K(\alpha_1,\ldots,\alpha_n)/K\) is finite and algebraic.
 \end{proposition}
 
-\begin{remark}
+\begin{remark}\label{remark-finite-generation-and-algebraicity}
 This proposition is one reason algebraic extensions behave like finite-dimensional linear algebra locally: every finitely generated subextension is finite.
 \end{remark}
 

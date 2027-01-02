@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 矩、峰度与尾部行为"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/expected-value/"
 note_next_url: "/notes/probability-theory/lp-spaces-inequalities-uniform-integrability/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Moments compress a distribution into integrals of powers. Low moments locate and
 
 The first distinction is between moments around the origin and moments around the mean.
 
-\begin{definition}
+\begin{definition}\label{definition-raw-central-and-absolute-moments}
 Let \(X\) be real-valued. If \(\mathbb E|X|^r\lt\infty\), the \(r\)-th raw moment is \(\mathbb E X^r\) when meaningful. If \(\mu=\mathbb E X\) exists, the \(r\)-th central moment is
 \[
 m_r=\mathbb E[(X-\mu)^r],
@@ -23,7 +25,7 @@ m_r=\mathbb E[(X-\mu)^r],
 and the \(r\)-th absolute central moment is \(\mathbb E|X-\mu|^r\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-raw-central-and-absolute-moments}
 On a probability space, if \(0\lt p\le q\) and \(\mathbb E|X|^q\lt\infty\), then \(\mathbb E|X|^p\lt\infty\) and
 \[
 \|X\|_p\le \|X\|_q .
@@ -38,7 +40,7 @@ If \(p\lt q\), Jensen's inequality applied to the concave function \(u\mapsto u^
 
 Power moments can be read directly from tail probabilities. This is the cleanest reason that high moments are tail quantities.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-tail-integrals-for-powers}
 For \(Y\ge0\) and \(r\gt0\),
 \[
 \mathbb E Y^r=r\int_0^\infty t^{r-1}P(Y\gt t)\,\mathrm{d}t.
@@ -56,7 +58,7 @@ For each \(y\ge0\), \(y^r=\int_0^y r t^{r-1}\,\mathrm{d}t=\int_0^\infty r t^{r-1
 \]
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-tail-integrals-for-powers}
 The weight \(t^3\) in the fourth-moment formula means that a small amount of probability far from the mean can dominate the value of the moment.
 \end{remark}
 
@@ -64,7 +66,7 @@ The weight \(t^3\) in the fourth-moment formula means that a small amount of pro
 
 Standardization removes units and makes distributions comparable after location-scale changes.
 
-\begin{definition}
+\begin{definition}\label{definition-standardized-moments-and-excess-kurtosis}
 Suppose \(\mu=\mathbb E X\), \(0\lt\sigma^2=\operatorname{Var}(X)\lt\infty\), and \(\mathbb E|X-\mu|^4\lt\infty\). The standardized fourth moment is
 \[
 \beta_2=\mathbb E\left[\left(\frac{X-\mu}{\sigma}\right)^4\right]
@@ -73,7 +75,7 @@ Suppose \(\mu=\mathbb E X\), \(0\lt\sigma^2=\operatorname{Var}(X)\lt\infty\), an
 The excess kurtosis is \(\gamma_2=\beta_2-3\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-standardized-moments-and-excess-kurtosis}
 Kurtosis is invariant under nondegenerate affine changes. If \(Y=aX+b\) with \(a\ne0\), then \(Y\) and \(X\) have the same \(\beta_2\) and the same excess kurtosis whenever these quantities exist.
 \end{proposition}
 
@@ -90,7 +92,7 @@ The mean of \(Y\) is \(a\mu+b\), its standard deviation is \(|a|\sigma\), and \(
 
 A distribution can have fixed variance and still have arbitrarily large kurtosis if a tiny amount of mass is placed very far away.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-why-kurtosis-is-tail-sensitive}
 For every \(K\gt0\), there exists a mean-zero, variance-one random variable with excess kurtosis greater than \(K\).
 \end{proposition}
 
@@ -102,7 +104,7 @@ P(X_p=a)=p/2,\qquad P(X_p=-a)=p/2,\qquad P(X_p=0)=1-p .
 Then \(\mathbb EX_p=0\), \(\mathbb EX_p^2=pa^2=1\), and \(\mathbb EX_p^4=pa^4=1/p\). Thus the excess kurtosis is \(1/p-3\), which tends to infinity as \(p\downarrow0\).
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-why-kurtosis-is-tail-sensitive}
 This example also has a large atom at the center, but the explosion is not caused by central height alone. The fourth power of the distant values is what drives the calculation.
 \end{remark}
 
@@ -110,7 +112,7 @@ This example also has a large atom at the center, but the explosion is not cause
 
 The standard examples separate bounded, exponential, Gaussian, and polynomial tail behavior.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-canonical-distributions}
 The following excess kurtoses hold when the stated moments exist:
 \[
 \begin{array}{c|c}
@@ -133,11 +135,11 @@ For a standard normal variable, integration by parts or differentiation of the m
 
 The density near the mode can suggest a sharp or flat center, but kurtosis is defined by a fourth moment. It is therefore a tail-weighted integral, not a direct measurement of the height of a peak.
 
-\begin{remark}
+\begin{remark}\label{remark-not-a-measure-of-peakedness}
 The Laplace distribution has both a sharper central cusp than the normal law and heavier exponential tails; its excess kurtosis is \(3\). The uniform law has no central peak and bounded tails; its excess kurtosis is negative. These examples are useful visually, but the definition decides the matter: kurtosis is governed by the standardized fourth central moment.
 \end{remark}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-not-a-measure-of-peakedness}
 Sample kurtosis is highly sensitive to extreme observations. The population functional \(P\mapsto \mathbb E_P[(X-\mu_P)^4]/\sigma_P^4-3\) has an unbounded influence function at any distribution with positive finite variance and finite fourth moment.
 \end{proposition}
 

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "40. 布朗运动的强马尔可夫性"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/reflection-principle-hitting-times/"
 note_next_url: "/notes/probability-theory/brownian-martingales/"
+note_kind: chapter
+note_chapter: 40
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Independent increments give a restart property at deterministic times. The stron
 
 ### Brownian filtration
 
-\begin{definition}
+\begin{definition}\label{definition-brownian-filtration}
 Let
 \[
 \mathcal F_t^0=\sigma(B_s:0\le s\le t).
@@ -26,7 +28,7 @@ The usual Brownian filtration is the completion of the right-continuous augmenta
 where \(\mathcal N\) contains the \(P\)-null events.
 \end{definition}
 
-\begin{theorem}[Theorem (strong Markov property).]
+\begin{theorem}[strong Markov property]\label{theorem-strong-markov-property}
 Let
 \(\tau\) be an almost surely finite stopping time. Then
 \[
@@ -79,7 +81,7 @@ Apply dominated convergence to the countably valued identity for bounded continu
 
 ### Semigroup form
 
-\begin{corollary}
+\begin{corollary}\label{corollary-semigroup-form}
 For every bounded measurable \(f\), \(t\ge0\), and a.s. finite stopping time \(\tau\),
 \[
 \mathbb E[f(B_{\tau+t})\mid\mathcal F_\tau]
@@ -99,7 +101,7 @@ Conditional on
 
 ### Restarting at a barrier
 
-\begin{proposition}
+\begin{proposition}\label{proposition-restarting-at-a-barrier}
 For
 \(T_a=\inf\{t:B_t=a\}\), on \(\{T_a<\infty\}\),
 \[
@@ -113,7 +115,7 @@ Continuity gives
 \(B_{T_a}=a\). Apply the strong Markov theorem at \(T_a\).
 \end{proof}
 
-\begin{corollary}[Corollary (recurrence on the line).]
+\begin{corollary}[recurrence on the line]\label{corollary-recurrence-on-the-line}
 One-dimensional Brownian motion hits every fixed point almost surely and returns to every neighborhood infinitely often.
 \end{corollary}
 
@@ -124,7 +126,7 @@ The reflection formula gives
 
 ### Exit-time decomposition
 
-\begin{proposition}
+\begin{proposition}\label{proposition-exit-time-decomposition}
 Let \(D\subset\mathbb R^d\) be open and
 \(\tau_D=\inf\{t:B_t\notin D\}\). On
 \(\{\tau_D<\infty\}\), conditional on the exit position \(B_{\tau_D}\), the future path has the law of Brownian motion started from that position and is otherwise independent of the pre-exit path.

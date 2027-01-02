@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 开映射与逆定理"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/uniform-boundedness-principle/"
 note_next_url: "/notes/functional-analysis/closed-graph-theorem/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Surjectivity alone is algebraic, but for Banach spaces it has topological conten
 
 The theorem says that a surjective bounded map between Banach spaces sends balls to sets large enough to contain balls. This is the quantitative content of surjectivity.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-open-mapping-theorem}
 Let \(X,Y\) be Banach spaces and let \(T\in\mathcal L(X,Y)\) be surjective. Then \(T\) is an open map: for every open \(U\subset X\), \(T(U)\) is open in \(Y\).
 \end{theorem}
 
@@ -29,7 +31,7 @@ We now remove the closure. If \(\|y\|<r/2\), choose \(x_1\) with \(\|x_1\|<1/2\)
 
 If a bijective bounded operator connects Banach spaces, its inverse is automatically continuous. Thus algebraic isomorphism and topological isomorphism coincide in this setting.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-bounded-inverse-theorem}
 If \(T:X\to Y\) is a bijective bounded linear map between Banach spaces, then \(T^{-1}:Y\to X\) is bounded.
 \end{corollary}
 
@@ -41,7 +43,7 @@ By the open mapping theorem, \(T(B_X(0,1))\) contains \(B_Y(0,r)\) for some \(r>
 
 Completeness prevents two comparable norms from defining incompatible analytic structures. This is a common way to identify when a new norm has the same bounded maps.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-equivalent-complete-norms}
 Let \(\|\cdot\|_1,\|\cdot\|_2\) be Banach norms on the same vector space \(X\). If \(\|x\|_2\le C\|x\|_1\), then the norms are equivalent.
 \end{corollary}
 
@@ -53,7 +55,7 @@ The identity map \(I:(X,\|\cdot\|_1)\to(X,\|\cdot\|_2)\) is bounded and bijectiv
 
 The open mapping theorem is often most transparent through quotients. Surjectivity factors through the kernel, and the induced bijection is an isomorphism.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-quotient-formulation}
 If \(T:X\to Y\) is bounded and surjective between Banach spaces, then the induced map \(\widetilde T:X/\ker T\to Y\), \(\widetilde T(x+\ker T)=Tx\), is a Banach-space isomorphism.
 \end{proposition}
 
@@ -65,7 +67,7 @@ The kernel is closed because \(T\) is continuous, so \(X/\ker T\) is Banach. The
 
 A priori estimates are inverse theorems in analytic language. They say that controlling \(Tx\) is enough to control \(x\), perhaps after quotienting out a kernel.
 
-\begin{remark}
+\begin{remark}\label{remark-a-priori-estimates}
 The inverse theorem is the abstract form of an a priori estimate. To prove continuous dependence of a solution \(x\) on data \(y=Tx\), it is enough to prove existence and uniqueness in Banach spaces; boundedness of the solution map follows automatically.
 \end{remark}
 

@@ -12,12 +12,15 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Explain how Bellman rank constrains the errors revealed by different policies.
+{: .note-learning-goal}
+
 {::nomarkdown}
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
 {:/nomarkdown}
 
 {::nomarkdown}
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">Sources and further reading</a></nav>
 {:/nomarkdown}
 
 {::nomarkdown}
@@ -28,27 +31,23 @@ note_chapter: 13
 
 Consider a finite class \(\mathcal F\) of \(M\) candidate action-value sequences \(f=(f_1,\ldots,f_H)\). Assume deterministic start \(s_1\), \(A\) actions, rewards in \([0,1]\), \(0\le f_h\le H-h+1\), \(f_{H+1}=0\) and \(Q^*\in\mathcal F\). Let \(v_{f,h}=\max_a f_h(\cdot,a)\) and fix a greedy policy \(\pi_f\) using deterministic tie breaking.
 
-\begin{definition}[[Definition 13.1 (Average Bellman error).](#v-error){: .note-permalink}]
+\begin{definition}[Average Bellman error]\label{v-error}
 Roll in with \(\pi_g\) for the first \(h-1\) actions, use \(\pi_f\) at stage \(h\), then observe \(R_h,S_{h+1}\). Define \[E_h(g,f)=\mathbb E[v_{f,h}(S_h)-R_h-v_{f,h+1}(S_{h+1})].\] Here \(R_h\) denotes the reward of stage \(h\). Only the distribution of \(S_h\) depends on \(g\).
 \end{definition}
-{: #v-error data-result-number="13.1"}
 
-\begin{lemma}[[Lemma 13.2 (Optimism and a detectable error).](#telescoping){: .note-permalink}]
+\begin{lemma}[Optimism and a detectable error]\label{telescoping}
 For all \(g\), \(E_h(g,Q^*)=0\). Also \[v_{f,1}(s_1)-J(\pi_f)=\sum_{h=1}^HE_h(f,f).\] Thus an optimistic \(f\) whose policy loses more than \(\epsilon\) has a diagonal error exceeding \(\epsilon/H\) at some stage.
 \end{lemma}
-{: #telescoping data-result-number="13.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-telescoping}
 The optimal Bellman equation gives zero conditional mean at every state for \(Q^*\). On the diagonal each stage is evaluated under the same policy \(\pi_f\). The continuation terms telescope to the zero terminal value.
 \end{proof}
-{: data-proof-status="proof" #proof-telescoping}
 
 ### 13.2  Bellman rank {#rank}
 
-\begin{definition}[[Definition 13.3 (V-type Bellman factorization).](#bellman-rank){: .note-permalink}]
+\begin{definition}[V-type Bellman factorization]\label{bellman-rank}
 Suppose \(E_h(g,f)=u_h(g)^\top w_h(f)\) with vectors in \(\mathbb R^d\), \(\|u_h(g)\|_2\le1\) and \(\|w_h(f)\|_2\le B\). The least common dimension under these norm bounds measures the rank of the family of error matrices.
 \end{definition}
-{: #bellman-rank data-result-number="13.3"}
 
 For \(S\) states, take \(u_h(g)\) to be the state distribution at \(h\) and \(w_h(f)\) the vector of conditional mean residuals. This gives \(d=S\), \(B=H\sqrt S\). If all state distributions are mixtures of \(d\) fixed distributions, take the mixing weights and the mean residual under each component. The dimension can then be much smaller than the state count.
 
@@ -62,108 +61,72 @@ For a chosen \(g,h\), draw independent episodes following \(\pi_g\) up to stage 
 
 ### 13.4  A finite-sample bound {#pac}
 
-\begin{theorem}[[Theorem 13.4 (Elimination under bounded rank).](#rank-pac){: .note-permalink}]
+\begin{theorem}[Elimination under bounded rank]\label{rank-pac}
 Let \(b=\epsilon/(4H)\), \(B>0\), \(\lambda=b^2/(2B^2)\), and choose a positive integer \(L\) such that \[L\log 2>d\log(1+L/(d\lambda)).\] Such an \(L\) exists by logarithmic growth. Set \(\alpha=b/\sqrt{8L}\) and \(T=HL+1\). Using a fresh batch of \[n=\left\lceil\frac{2A^2H^2}{\alpha^2}\log\frac{2MHT}{\delta}\right\rceil\] episodes per stage and round, the algorithm returns an \(\epsilon\)-optimal policy within \(nHT\) episodes with probability at least \(1-\delta\).
 \end{theorem}
-{: #rank-pac data-result-number="13.4"}
 
-\begin{proof}
+\begin{proof}\label{proof-rank-pac}
 Condition on all previous rounds. Hoeffding and a union bound over \(MHT\) entries give absolute errors at most \(\alpha\) throughout the first \(T\) rounds. Hence \(Q^*\) survives. The selected \(g\) is optimistic and, at stopping, each true diagonal error is at most \(2b+\alpha\le\epsilon/H\). The telescoping lemma proves accuracy.
 
 Fix a stage. If there were \(L\) eliminations at this stage, write \(u_i=u_h(g_i)\) and \(w_i=w_h(g_i)\) for the corresponding selected candidates. A violation gives \(u_i^\top w_i>b\). Survival gives \(|u_j^\top w_i|\le2\alpha\) for \(j<i\). Thus for \(G_i=\lambda I+\sum_{j<i}u_ju_j^\top\), \[\|w_i\|_{G_i}^2\le\lambda B^2+4L\alpha^2=b^2,\qquad \|u_i\|_{G_i^{-1}}^2>1.\] The second inequality is Cauchy–Schwarz. Every update more than doubles the determinant, yet the trace bound gives \[2^L<\frac{\det G_{L+1}}{\det G_1}\le(1+L/(d\lambda))^d,\] a contradiction. Summing the count over stages proves termination.
 \end{proof}
-{: data-proof-status="proof" #proof-rank-pac}
 
 The bound pays for uniform random actions and separate batches at every stage. Its purpose is to isolate the role of rank. Realizability preserves an optimal candidate, while factorization bounds how many informative roll-in distributions can be encountered.
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-13-1}
+Why does the importance weight use only one action?
 
-<li id="exercise-13-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-13-1">Exercise 13.1.</a></strong> Why does the importance weight use only one action?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Compare the experiment to the definition of \(E_h(g,f)\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Both distributions follow \(\pi_g\) until \(S_h\). Only \(A_h\) is sampled differently. The reward and transition kernels agree conditional on the chosen action.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-13-2}
+Construct a rank-one factorization at the initial stage.
 
-</li>
-
-<li id="exercise-13-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-13-2">Exercise 13.2.</a></strong> Construct a rank-one factorization at the initial stage.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 The starting law is fixed.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Every row is identical. Take \(u_1(g)=1\) and \(w_1(f)\) equal to the common entry of column \(f\), bounded by \(H\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-13-3}
+What fails without realizability if all candidate diagonal errors happen to be zero?
 
-</li>
-
-<li id="exercise-13-3" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-13-3">Exercise 13.3.</a></strong> What fails without realizability if all candidate diagonal errors happen to be zero?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Consider a one-step problem and a wrong estimate of the unchosen action.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 A singleton candidate with predictions \((0.5,0)\) and true means \((0.5,1)\) has zero error on its greedy action but loses \(0.5\). The selected prediction need no longer be optimistic.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-13-4}
+Prove a variance bound sharper than the range bound used above.
 
-</li>
-
-<li id="exercise-13-4" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-13-4">Exercise 13.4.</a></strong> Prove a variance bound sharper than the range bound used above.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Square the indicator.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Conditional on a state, the match probability is \(1/A\). The squared residual is at most \(H^2\). Thus \(\mathbb E Z_f^2\le AH^2\), permitting a Bernstein bound with a leading linear dependence on \(A\).
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3><ul>
 <li><a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade and Sun, Reinforcement Learning: Theory and Algorithms (June 27, 2026), Ch. 8</a></li>
 <li><a href="https://proceedings.mlr.press/v70/jiang17c.html">Jiang, Krishnamurthy, Agarwal, Langford and Schapire, Contextual Decision Processes with Low Bellman Rank Are PAC-Learnable</a></li>
 </ul></section>

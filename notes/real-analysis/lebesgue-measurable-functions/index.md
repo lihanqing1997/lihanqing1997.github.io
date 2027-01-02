@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "28. 可测函数与依测度收敛"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/borel-and-radon-measures/"
 note_next_url: "/notes/real-analysis/lebesgue-integral/"
+note_kind: chapter
+note_chapter: 28
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Measurable functions are functions compatible with sigma-algebras. They are the 
 
 For real-valued functions it is enough to test half-lines.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-measurability-criteria}
 A function \(f:X\to\mathbb R\) is measurable if and only if \(\{x:f(x)>a\}\in\mathcal A\) for every \(a\in\mathbb R\). Equivalently one may use \(\{f\le a\}\), \(\{f\lt a\}\), or \(\{f\ge a\}\).
 \end{theorem}
 
@@ -23,7 +25,7 @@ A function \(f:X\to\mathbb R\) is measurable if and only if \(\{x:f(x)>a\}\in\ma
 The inverse images of intervals \((a,\infty)\) generate the Borel sigma-algebra on \(\mathbb R\), so measurability implies the condition. Conversely, if inverse images of these generators are measurable, the class of Borel sets with measurable inverse image is a sigma-algebra containing the generators.
 \end{proof}
 
-\begin{proposition}[Proposition (measurable calculus).]
+\begin{proposition}[measurable calculus]\label{proposition-measurable-calculus}
 If \(f,g:X\to\overline{\mathbb R}\) are measurable, then \(f+g\), \(fg\), \(\max(f,g)\), and \(\min(f,g)\) are measurable wherever the extended-real operations are defined. If \(f_n\) are measurable, then
 \[
 \sup_nf_n,\quad\inf_nf_n,\quad\limsup_nf_n,\quad\liminf_nf_n
@@ -47,7 +49,7 @@ and infima follow by negation. Finally,
 
 Nonnegative measurable functions are monotone limits of simple functions.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-simple-approximation}
 If \(f\ge0\) is measurable, there exist nonnegative simple functions \(s_n\uparrow f\) pointwise.
 \end{theorem}
 
@@ -55,7 +57,7 @@ If \(f\ge0\) is measurable, there exist nonnegative simple functions \(s_n\uparr
 Define \(s_n(x)=2^{-n}\lfloor 2^n\min(f(x),n)\rfloor\). Each \(s_n\) takes finitely many values and is measurable because its level sets are described by inverse images of intervals under \(f\). The construction increases to \(f\) pointwise.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-simple-approximation}
 Every real measurable function is a pointwise limit of finite-valued measurable functions. If it is bounded, the approximation can be uniform.
 \end{corollary}
 
@@ -67,11 +69,11 @@ Apply the nonnegative construction to \(f^+\) and \(f^-\), then subtract. If \(|
 
 Measure theory identifies functions that differ only on null sets.
 
-\begin{definition}
+\begin{definition}\label{definition-almost-everywhere-equality}
 Functions \(f,g\) are equal almost everywhere if \(\mu(\{f\ne g\})=0\). A property holds almost everywhere if it fails only on a null set.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-almost-everywhere-equality}
 If \(f=g\) almost everywhere and \(f\) is measurable on a complete measure space, then \(g\) is measurable.
 \end{proposition}
 
@@ -83,11 +85,11 @@ For every \(a\), the symmetric difference between \(\{g>a\}\) and \(\{f>a\}\) is
 
 Convergence in measure ignores small exceptional sets whose measure vanishes.
 
-\begin{definition}
+\begin{definition}\label{definition-convergence-in-measure}
 \(f_n\to f\) in measure if for every \(\varepsilon>0\), \(\mu(|f_n-f|>\varepsilon)\to0\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-convergence-in-measure}
 If \(f_n\to f\) almost everywhere and \(\mu(X)\lt \infty\), then \(f_n\to f\) in measure.
 \end{theorem}
 
@@ -95,7 +97,7 @@ If \(f_n\to f\) almost everywhere and \(\mu(X)\lt \infty\), then \(f_n\to f\) in
 For fixed \(\varepsilon>0\), the sets \(A_n=\bigcup_{k\ge n}\{|f_k-f|>\varepsilon\}\) decrease to a null set by almost-everywhere convergence. Since \(\mu(X)\lt \infty\), continuity from above gives \(\mu(A_n)\to0\). Then \(\mu(|f_n-f|>\varepsilon)\le\mu(A_n)\).
 \end{proof}
 
-\begin{example}[Example (finite measure is necessary).]
+\begin{example}[finite measure is necessary]\label{example-finite-measure-is-necessary}
 On \((\mathbb R,m)\), let \(f_n=\mathbf1_{[n,n+1]}\). Then \(f_n(x)\to0\) for every \(x\), but
 \[
 m(|f_n|>1/2)=1
@@ -103,7 +105,7 @@ m(|f_n|>1/2)=1
 for every \(n\), so convergence in measure fails.
 \end{example}
 
-\begin{proposition}[Proposition (uniqueness).]
+\begin{proposition}[uniqueness]\label{proposition-uniqueness}
 If \(f_n\to f\) in measure and \(f_n\to g\) in measure, then \(f=g\) almost everywhere.
 \end{proposition}
 
@@ -122,7 +124,7 @@ The measure of the right side tends to zero, so \(\mu(|f-g|>\varepsilon)=0\). Ta
 
 Convergence in measure contains almost-everywhere convergence along subsequences.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-subsequence-principle}
 If \(f_n\to f\) in measure, then some subsequence converges to \(f\) almost everywhere.
 \end{theorem}
 

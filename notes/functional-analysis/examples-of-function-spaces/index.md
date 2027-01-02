@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 函数空间例子"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/banach-spaces-and-completeness/"
 note_next_url: "/notes/functional-analysis/baire-category-theorem/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ The abstract definitions become useful only after one has a stock of model space
 
 Sequence spaces give concrete laboratories where norms, duality, completeness, and compactness can be tested by coordinates.
 
-\begin{definition}
+\begin{definition}\label{definition-sequence-spaces}
 For \(1\le p<\infty\), \(\ell^p=\{x=(x_n):\sum_n|x_n|^p<\infty\}\) with \(\|x\|_p=(\sum_n|x_n|^p)^{1/p}\). Also \(c_0=\{x:x_n\to0\}\) with \(\|x\|_\infty=\sup_n|x_n|\), and \(\ell^\infty\) is the space of bounded sequences.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-sequence-spaces}
 The spaces \(\ell^p\) for \(1\le p\le\infty\), \(c_0\), and \(\ell^\infty\) are Banach spaces.
 \end{theorem}
 
@@ -33,7 +35,7 @@ For \(\ell^\infty\), uniform limits of bounded sequences are bounded. For \(c_0\
 
 Spaces of continuous functions connect functional analysis with topology. The sup norm records uniform behavior rather than pointwise behavior.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-continuous-functions}
 If \(K\) is a compact metric space, \(C(K)\) with \(\|f\|_\infty=\sup_{x\in K}|f(x)|\) is Banach.
 \end{theorem}
 
@@ -45,7 +47,7 @@ A Cauchy sequence in \(\|\cdot\|_\infty\) is uniformly Cauchy, hence converges u
 
 The \(L^p\) scale is the central measure-theoretic family of Banach spaces. Its geometry changes significantly with \(p\), especially at \(p=1,2,\infty\).
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lp-spaces}
 For a measure space \((\Omega,\mathcal A,\mu)\), \(L^p(\mu)\) is Banach for \(1\le p\le\infty\).
 \end{theorem}
 
@@ -59,7 +61,7 @@ For \(p=\infty\), choose representatives so that \(\|f_n-f_m\|_\infty\) controls
 
 Density statements are what allow proofs to start with simple objects. Once estimates are uniform, the result extends to the completion.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-density-of-simple-and-finite-support-objects}
 The finitely supported sequences \(c_{00}\) are dense in \(\ell^p\) for \(1\le p<\infty\) and dense in \(c_0\), but not dense in \(\ell^\infty\).
 \end{proposition}
 
@@ -71,7 +73,7 @@ For \(x\in\ell^p\), truncate \(x^{(N)}=(x_1,\ldots,x_N,0,\ldots)\); then \(\|x-x
 
 Separability is a countability condition, and in analysis it often determines whether compactness can be read sequentially.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-separable-and-nonseparable-examples}
 For \(1\le p<\infty\), \(\ell^p\) is separable. The space \(\ell^\infty\) is not separable.
 \end{proposition}
 
@@ -83,7 +85,7 @@ Sequences with finite support and rational real and imaginary parts are countabl
 
 The space \(C_0\) is the locally compact analogue of continuous functions on a compact space. Vanishing at infinity supplies the compactness behavior missing from the domain.
 
-\begin{example}
+\begin{example}\label{example-vanishing-at-infinity}
 For a locally compact Hausdorff space \(S\), \(C_0(S)\) consists of continuous functions \(f\) such that for every \(\varepsilon>0\), \(\{s:|f(s)|\ge\varepsilon\}\) is compact. With the sup norm it is a Banach space: a uniform limit of continuous functions vanishing at infinity is continuous and vanishes at infinity by the same \(\varepsilon/3\) argument used for \(c_0\).
 \end{example}
 

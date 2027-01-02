@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 测地线与指数映射"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/levi-civita-connection/"
 note_next_url: "/notes/differential-geometry/curvature-tensors/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ curves defined by the metric.
 
 ### Geodesic equation
 
-\begin{definition}
+\begin{definition}\label{definition-geodesic-equation}
 A curve \(\gamma\) is a
 geodesic if
 \[
@@ -27,7 +29,7 @@ In coordinates,
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-geodesic-equation}
 For each
 \((p,v)\in TM\), there is a unique maximal geodesic with
 \(\gamma(0)=p\), \(\dot\gamma(0)=v\). Its speed is constant.
@@ -45,7 +47,7 @@ compatibility gives
 
 ### The exponential map and normal coordinates
 
-\begin{definition}
+\begin{definition}\label{definition-the-exponential-map-and-normal-coordinates}
 For vectors for which the
 geodesic exists to time \(1\),
 \[
@@ -53,7 +55,7 @@ geodesic exists to time \(1\),
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-exponential-map-and-normal-coordinates}
 \(\mathrm{d}(\exp_p)_0=\operatorname{id}_{T_pM}\). Hence \(\exp_p\) is a
 diffeomorphism from a neighborhood of \(0\) onto a normal neighborhood of
 \(p\).
@@ -81,7 +83,7 @@ coordinate acceleration at one point, not intrinsic curvature.
 
 ### First variation and local minimization
 
-\begin{theorem}[Theorem (first variation of energy).]
+\begin{theorem}[first variation of energy]\label{theorem-first-variation-of-energy}
 For a variation \(\Gamma(s,t)\) of \(\gamma\), with variational field \(V\),
 \[
 \left.\frac{\mathrm{d}}{\mathrm{d}s}\right|_0E(\Gamma_s)
@@ -101,7 +103,7 @@ covariant \(s\)- and \(t\)-derivatives, then integrate by parts:
 \]
 \end{proof}
 
-\begin{theorem}[Gauss lemma.]
+\begin{theorem}[Gauss lemma]\label{theorem-gauss-lemma}
 Radial geodesics are
 orthogonal to the images under \(\exp_p\) of spheres in \(T_pM\). Consequently
 the radial geodesic in a normal neighborhood uniquely minimizes length from
@@ -110,14 +112,14 @@ the radial geodesic in a normal neighborhood uniquely minimizes length from
 
 ### Completeness
 
-\begin{theorem}[Theorem (Hopf-Rinow).]
+\begin{theorem}[Hopf-Rinow]\label{theorem-hopf-rinow}
 For a connected
 Riemannian manifold, the following are equivalent: metric completeness;
 geodesic completeness; compactness of closed bounded sets. Under these
 conditions every two points are joined by a minimizing geodesic.
 \end{theorem}
 
-\begin{example}
+\begin{example}\label{example-completeness}
 The punctured plane with its
 Euclidean metric is incomplete: the curve \(t\mapsto(t,0)\), \(t\downarrow0\),
 has finite length but no endpoint in the manifold. Completeness is therefore

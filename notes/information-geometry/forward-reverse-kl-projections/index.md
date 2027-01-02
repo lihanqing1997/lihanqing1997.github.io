@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. Forward 与反向 KL 投影"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/kl-divergence-canonical-example/"
 note_next_url: "/notes/information-geometry/f-divergences-information-monotonicity/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Forward and reverse KL projections solve different variational problems. Their g
 
 The order of KL arguments changes the projection.
 
-\begin{definition}
+\begin{definition}\label{definition-two-projection-problems}
 For a set \(\mathcal M\) of distributions and a distribution \(P\), the forward KL projection is
 \[
 \operatorname*{argmin}_{Q\in\mathcal M}D(P\|Q),
@@ -26,7 +28,7 @@ while the reverse KL projection is
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-two-projection-problems}
 The terminology is not universal. What matters is always the order of the two KL arguments.
 \end{remark}
 
@@ -34,7 +36,7 @@ The terminology is not universal. What matters is always the order of the two KL
 
 Projection is characterized by orthogonality of the divergence gradient to feasible directions.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-first-order-condition}
 If \(Q_{\hat\theta}\) minimizes \(D(P\|Q_\theta)\) over a smooth model, then
 \[
 \partial_i D(P\|Q_\theta)|_{\hat\theta}=0.
@@ -50,7 +52,7 @@ Differentiate \(D(P\|Q_\theta)=\int\log p\,\mathrm{d}P-\int\log q_\theta\,\mathr
 
 The asymmetry has visible consequences in approximation.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-mode-seeking-and-mass-covering}
 If \(\mathcal M\) is a restricted unimodal family approximating a multimodal \(P\), minimizing \(D(Q\|P)\) penalizes placing mass where \(P\) is small, while minimizing \(D(P\|Q)\) penalizes failing to cover mass of \(P\).
 \end{proposition}
 
@@ -62,7 +64,7 @@ Reverse KL integrates \(\log(Q/P)\) under \(Q\), so regions where \(Q>0\) and \(
 
 In flat geometries, KL projections satisfy exact additive identities.
 
-\begin{remark}
+\begin{remark}\label{remark-pythagorean-identities}
 Projection onto an exponential family and projection onto a mixture family use dual geodesics. Orthogonality under the Fisher metric gives generalized Pythagorean theorems for KL divergence.
 \end{remark}
 
@@ -82,7 +84,7 @@ machine learning, so formulas rather than names should carry the meaning.
 
 ### Moment matching for an exponential family
 
-\begin{theorem}
+\begin{theorem}\label{theorem-moment-matching-for-an-exponential-family}
 Let
 \(q_\theta(x)=\exp\{\theta^\top T(x)-\psi(\theta)\}h(x)\) be minimal and
 regular. If \(P|T|<\infty\), any interior minimizer of
@@ -114,7 +116,7 @@ families approximating a separated mixture, this can favor one high-density
 mode. The familiar “mass-covering” versus “mode-seeking” language is therefore
 a support-weighting tendency, not a theorem that applies to every model class.
 
-\begin{example}[Example (Gaussian projection).]
+\begin{example}[Gaussian projection]\label{example-gaussian-projection}
 Among
 all nonsingular Gaussians \(Q=N(m,S)\), minimizing \(D(P\|Q)\) yields
 \[
@@ -126,7 +128,7 @@ formula and depends on the detailed shape of \(\log p\).
 
 ### Pythagorean inequalities
 
-\begin{theorem}
+\begin{theorem}\label{theorem-pythagorean-inequalities}
 If \(\mathcal C\) is convex in
 mixture coordinates and \(Q^*=\arg\min_{Q\in\mathcal C}D(Q\|P)\), then under
 existence and differentiability,

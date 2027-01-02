@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. Levi-Civita 联络"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/riemannian-metrics/"
 note_next_url: "/notes/differential-geometry/geodesics-and-exponential-map/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ the unique torsion-free connection preserving inner products.
 
 ### Affine connections
 
-\begin{definition}
+\begin{definition}\label{definition-affine-connections}
 An affine connection is
 a map
 \[
@@ -39,7 +41,7 @@ ordinary component derivatives.
 
 ### Torsion and metric compatibility
 
-\begin{definition}
+\begin{definition}\label{definition-torsion-and-metric-compatibility}
 The torsion is
 \[
 T(X,Y)=\nabla_XY-\nabla_YX-[X,Y].
@@ -50,7 +52,7 @@ Xg(Y,Z)=g(\nabla_XY,Z)+g(Y,\nabla_XZ).
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (fundamental theorem of Riemannian geometry).]
+\begin{theorem}[fundamental theorem of Riemannian geometry]\label{theorem-fundamental-theorem-of-riemannian-geometry}
 Every Riemannian metric has a unique torsion-free,
 metric-compatible connection.
 \end{theorem}
@@ -90,7 +92,7 @@ A field is parallel if \(DV/\mathrm{d}t=0\). Linear ODE theory gives a unique
 parallel field for each initial vector, defining the parallel-transport
 isometry \(P_\gamma:T_{\gamma(a)}M\to T_{\gamma(b)}M\).
 
-\begin{proposition}
+\begin{proposition}\label{proposition-covariant-differentiation-along-curves}
 Levi-Civita parallel
 transport preserves inner products.
 \end{proposition}

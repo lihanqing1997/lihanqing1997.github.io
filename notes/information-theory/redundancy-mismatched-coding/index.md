@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 冗余与错配编码"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/lossless-source-coding-theorem/"
 note_next_url: "/notes/information-theory/universal-source-coding-minimax-redundancy/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -13,13 +15,13 @@ Relative entropy becomes concrete in coding: it is the excess expected length pa
 
 ### Ideal lengths
 
-\begin{definition}
+\begin{definition}\label{definition-ideal-lengths}
 For a design distribution \(Q\), the ideal real-valued code length in nats is \(\ell_Q(x)=-\log Q(x)\). Integer prefix lengths add only rounding terms to this ideal picture.
 \end{definition}
 
 ### Redundancy identity
 
-\begin{proposition}
+\begin{proposition}\label{proposition-redundancy-identity}
 If the true law is \(P\) but lengths are matched to \(Q\), then
 \[
 \mathbb E_P\ell_Q(X)=H(P)+D(P\|Q).
@@ -39,7 +41,7 @@ Expand
 
 ### Model selection interpretation
 
-\begin{remark}
+\begin{remark}\label{remark-model-selection-interpretation}
 Coding redundancy is the information-theoretic face of likelihood regret. Choosing a model class asks for short codes uniformly over possible sources, which leads naturally to universal coding and MDL principles.
 \end{remark}
 
@@ -47,7 +49,7 @@ Coding redundancy is the information-theoretic face of likelihood regret. Choosi
 
 ### Redundancy under a coding distribution
 
-\begin{theorem}
+\begin{theorem}\label{theorem-redundancy-under-a-coding-distribution}
 If a code uses ideal lengths
 \(\ell_Q(x)=-\log Q(x)\) while data follow \(P\), its expected length is
 \[
@@ -66,7 +68,7 @@ This is the cross-entropy identity:
 
 ### Pointwise regret and expected redundancy
 
-\begin{definition}
+\begin{definition}\label{definition-pointwise-regret-and-expected-redundancy}
 For a model class
 \(\{P_\theta:\theta\in\Theta\}\) and universal coding law \(Q\), pointwise regret is
 \[
@@ -83,7 +85,7 @@ Regret compares with the best model chosen after seeing the sequence. Redundancy
 
 ### Mismatch in a memoryless channel decoder
 
-\begin{definition}
+\begin{definition}\label{definition-mismatch-in-a-memoryless-channel-decoder}
 A mismatched decoder chooses the codeword maximizing a metric
 \(q^n(x^n,y^n)\) that need not equal the true likelihood
 \(W^n(y^n\mid x^n)\).
@@ -101,7 +103,7 @@ When \(q=W\) and \(s=1\), this reduces to ordinary mutual information. A seeming
 
 ### Universal prediction under log loss
 
-\begin{proposition}
+\begin{proposition}\label{proposition-universal-prediction-under-log-loss}
 If a sequential predictor assigns
 \[
 Q(x^n)=\prod_{t=1}^nQ(x_t\mid x^{t-1}),
@@ -124,7 +126,7 @@ Estimating a \(d\)-dimensional regular parameter and then coding as if it were k
 
 ### Two-part codes
 
-\begin{definition}
+\begin{definition}\label{definition-two-part-codes}
 A two-part code first describes a quantized model index \(\widetilde\theta\), then encodes data with \(P_{\widetilde\theta}\):
 \[
 L(x^n)=L(\widetilde\theta)-
@@ -136,7 +138,7 @@ Fine parameter quantization improves fit but costs model-description bits. Balan
 
 ### Robust coding under uncertainty sets
 
-\begin{theorem}
+\begin{theorem}\label{theorem-robust-coding-under-uncertainty-sets}
 Given a set of possible sources
 \(\mathcal P\), the minimax expected redundancy is
 \[

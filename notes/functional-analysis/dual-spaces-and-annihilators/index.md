@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 对偶空间与零化子"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/separation-of-convex-sets/"
 note_next_url: "/notes/functional-analysis/weak-and-weak-star-topologies/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Dual spaces record all continuous scalar observations of a vector. Annihilators 
 
 The dual space collects all continuous scalar measurements of vectors. Continuity is essential; algebraic linear functionals alone are usually too wild.
 
-\begin{definition}
+\begin{definition}\label{definition-continuous-duals}
 The continuous dual \(X^*\) of a normed space \(X\) is \(\mathcal L(X,\mathbb F)\), with norm \(\|f\|=\sup_{\|x\|\le1}|f(x)|\). The canonical embedding is \(J_X:X\to X^{**}\), \(J_Xx(f)=f(x)\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-continuous-duals}
 The map \(J_X\) is a linear isometry.
 \end{proposition}
 
@@ -31,11 +33,11 @@ For \(\|f\|\le1\), \(|J_Xx(f)|=|f(x)|\le\|x\|\), so \(\|J_Xx\|\le\|x\|\). Hahn-B
 
 Annihilators describe which measurements vanish on a subspace. They are the basic language for translating subspace geometry into dual geometry.
 
-\begin{definition}
+\begin{definition}\label{definition-annihilators}
 For \(M\subset X\) and \(N\subset X^*\), define \(M^\perp=\{f\in X^*:f(m)=0\ \forall m\in M\}\) and \({}^\perp N=\{x\in X:f(x)=0\ \forall f\in N\}\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-annihilators}
 \({}^\perp(M^\perp)=\overline{\operatorname{span}M}\). In particular, if \(M\) is a closed subspace, then \({}^\perp(M^\perp)=M\).
 \end{proposition}
 
@@ -47,7 +49,7 @@ The inclusion \(\overline{\operatorname{span}M}\subset{}^\perp(M^\perp)\) is cle
 
 A functional on a quotient is exactly a functional on the original space that ignores the quotient subspace. This is the cleanest way to remember the quotient-dual formula.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-dual-of-a-quotient}
 If \(M\) is a closed subspace of \(X\), then \((X/M)^*\) is isometrically isomorphic to \(M^\perp\) by \(g\mapsto g\circ q\), where \(q:X\to X/M\) is the quotient map.
 \end{theorem}
 
@@ -59,7 +61,7 @@ If \(g\in(X/M)^*\), then \(g\circ q\in X^*\) and vanishes on \(M\). Also \(\|g\c
 
 Subspace duality goes in the opposite direction: functionals on the subspace extend to the ambient space by Hahn-Banach, but not uniquely.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-dual-of-a-subspace}
 If \(M\subset X\) is a subspace, then restriction \(R:X^*\to M^*\), \(R(f)=f|_M\), is a quotient map and \(M^*\cong X^*/M^\perp\) isometrically.
 \end{theorem}
 
@@ -71,11 +73,11 @@ Hahn-Banach makes \(R\) onto and norm preserving in the quotient sense: every \(
 
 The Banach-space adjoint is defined by precomposition. It moves information backward from observations on the range to observations on the domain.
 
-\begin{definition}
+\begin{definition}\label{definition-adjoints-of-bounded-operators}
 If \(T\in\mathcal L(X,Y)\), its Banach-space adjoint is \(T^*:Y^*\to X^*\), \(T^*g=g\circ T\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-adjoints-of-bounded-operators}
 \(T^*\in\mathcal L(Y^*,X^*)\) and \(\|T^*\|=\|T\|\).
 \end{proposition}
 

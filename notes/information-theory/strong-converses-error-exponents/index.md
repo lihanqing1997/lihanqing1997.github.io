@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "20. 强逆定理与误差指数"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/channel-coding-converse/"
 note_next_url: "/notes/information-theory/continuous-alphabets-differential-entropy/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -13,19 +15,19 @@ First-order coding theorems separate possible from impossible rates. Strong conv
 
 ### Strong converse
 
-\begin{definition}
+\begin{definition}\label{definition-strong-converse}
 A channel has a strong converse if every code sequence with rate strictly above capacity has error probability tending to one, not merely bounded away from zero.
 \end{definition}
 
 ### DMC strong converse
 
-\begin{theorem}
+\begin{theorem}\label{theorem-dmc-strong-converse}
 Finite-alphabet discrete memoryless channels satisfy the strong converse: if \(\liminf n^{-1}\log M_n>C\), then the average probability of decoding error tends to one.
 \end{theorem}
 
 ### Error exponent
 
-\begin{definition}
+\begin{definition}\label{definition-error-exponent}
 For rates below capacity, the reliability function is the best achievable exponential decay rate
 \[
 E(R)=\sup\liminf_{n\to\infty}-\frac1n\log P_e^{(n)}.
@@ -43,7 +45,7 @@ Strong converses compare the true channel output law with auxiliary output laws 
 
 ### Strong converse
 
-\begin{theorem}
+\begin{theorem}\label{theorem-strong-converse}
 For a finite-alphabet DMC, if
 \[
 \liminf_{n\to\infty}\frac1n\log M_n>C,
@@ -60,7 +62,7 @@ Reduce a general code to a large constant-composition subcode, losing only polyn
 
 ### Reliability function
 
-\begin{definition}
+\begin{definition}\label{definition-reliability-function}
 The reliability function is
 \[
 E(R)=\limsup_{n\to\infty}
@@ -73,7 +75,7 @@ Random-coding and expurgated exponents give achievability lower bounds on \(E(R)
 
 ### Random-coding exponent
 
-\begin{theorem}
+\begin{theorem}\label{theorem-random-coding-exponent}
 \[
 E(R)\ge
 E_r(R)=
@@ -86,7 +88,7 @@ Near capacity, \(E_r(R)\) meets the sphere-packing exponent for many symmetric c
 
 ### Expurgated exponent
 
-\begin{theorem}
+\begin{theorem}\label{theorem-expurgated-exponent}
 Pairwise Bhattacharyya analysis and expurgation yield
 \[
 E(R)\ge E_{\mathrm{ex}}(R),
@@ -111,7 +113,7 @@ Bound pairwise maximum-likelihood error by the Bhattacharyya coefficient. Averag
 
 ### Sphere-packing exponent
 
-\begin{theorem}
+\begin{theorem}\label{theorem-sphere-packing-exponent}
 A converse exponent is
 \[
 E(R)\le E_{\mathrm{sp}}(R)
@@ -129,7 +131,7 @@ Replace the true channel \(W\) by an auxiliary channel \(V\) whose mutual inform
 
 ### Above-capacity success exponent
 
-\begin{definition}
+\begin{definition}\label{definition-above-capacity-success-exponent}
 For \(R>C\), the strong-converse exponent measures decay of correct probability:
 \[
 E_{\mathrm{sc}}(R)=
@@ -141,7 +143,7 @@ Arimoto and Dueck-Körner formulas characterize this exponent through Rényi-inf
 
 ### Moderate deviations
 
-\begin{theorem}
+\begin{theorem}\label{theorem-moderate-deviations}
 If rates approach capacity as
 \(R_n=C-\rho_n\), where \(\rho_n\to0\) and
 \(\sqrt n\,\rho_n\to\infty\), then under regularity
@@ -156,7 +158,7 @@ Moderate deviations interpolate between fixed-gap error exponents and the \(n^{-
 
 ### Zero-error capacity
 
-\begin{definition}
+\begin{definition}\label{definition-zero-error-capacity}
 Zero-error capacity requires disjoint output supports for every pair of codewords:
 \[
 C_0=\sup_n\frac1n\log\alpha(G^{\boxtimes n}),

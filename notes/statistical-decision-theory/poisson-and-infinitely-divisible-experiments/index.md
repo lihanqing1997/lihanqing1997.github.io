@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 泊松与无限可分实验"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/shrinkage-and-invariance/"
 note_next_url: "/notes/statistical-decision-theory/global-asymptotic-normality/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Gaussian limits arise from many small centered contributions. Rare events retain
 
 ### Poisson random measures
 
-\begin{definition}
+\begin{definition}\label{definition-poisson-random-measures}
 A Poisson random measure
 \(N\) on \((S,\mathcal S)\) with \(\sigma\)-finite mean measure \(\mu\), written
 \(N\sim\operatorname{PRM}(\mu)\), satisfies:
@@ -22,7 +24,7 @@ A Poisson random measure
 2. counts on disjoint sets are independent.
 \end{definition}
 
-\begin{proposition}[Proposition (Laplace functional).]
+\begin{proposition}[Laplace functional]\label{proposition-laplace-functional}
 For measurable \(f\geq0\),
 \[
 E_\mu\exp\left\{-\int f\,\mathrm{d}N\right\}
@@ -37,7 +39,7 @@ The Laplace functional characterizes the law and plays the role of a moment-gene
 
 ### Poisson likelihood ratios
 
-\begin{theorem}
+\begin{theorem}\label{theorem-poisson-likelihood-ratios}
 Let
 \(N\sim\operatorname{PRM}(\mu_0)\), and suppose
 \(\mu_\theta\ll\mu_0\) with density \(\lambda_\theta>0\) and
@@ -64,7 +66,7 @@ whose logarithm is the displayed integral. Approximate a general density by simp
 
 ### Hellinger geometry of Poisson laws
 
-\begin{theorem}
+\begin{theorem}\label{theorem-hellinger-geometry-of-poisson-laws}
 For Poisson random measures with mean measures \(\mu\) and \(\nu\),
 \[
 \rho(P_\mu,P_\nu)
@@ -86,7 +88,7 @@ Thus the square roots of intensity measures determine the Hellinger geometry. In
 
 ### Rare Bernoulli events
 
-\begin{theorem}[Theorem (law of small numbers).]
+\begin{theorem}[law of small numbers]\label{theorem-law-of-small-numbers}
 Let
 \(X_{n1},\ldots,X_{nn}\) be independent Bernoulli variables with probabilities \(p_{ni}\), and suppose
 \[
@@ -114,7 +116,7 @@ Since \(\sum_ip_{ni}^2\leq(\max_ip_{ni})\sum_ip_{ni}\to0\), the limit is
 \(\exp\{\lambda(z-1)\}\), the Poisson generating function. \(\square\)
 \end{proof}
 
-\begin{example}[Example (boundary experiment).]
+\begin{example}[boundary experiment]\label{example-boundary-experiment}
 If
 \(X_i\sim\operatorname{Bernoulli}(\theta/n)\), \(\theta\geq0\), then
 \[
@@ -142,7 +144,7 @@ Change-point likelihoods and threshold estimators often have compound-Poisson lo
 
 ### Infinitely divisible experiments
 
-\begin{definition}
+\begin{definition}\label{definition-infinitely-divisible-experiments}
 A distribution is infinitely divisible if, for every \(m\), it is the law of a sum of \(m\) i.i.d. variables. Its characteristic exponent has Lévy–Khintchine form
 \[
 \log Ee^{itX}

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 自助法经验过程"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/multiplier-empirical-processes/"
 note_next_url: "/notes/empirical-processes/sequential-empirical-processes/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The nonparametric bootstrap treats the empirical law \(P_n\) as a surrogate popu
 
 ### Multinomial representation
 
-\begin{definition}
+\begin{definition}\label{definition-multinomial-representation}
 Given \(X_1,\ldots,X_n\), draw
 \(X_1^*,\ldots,X_n^*\) independently from \(P_n\), and write
 \[
@@ -37,7 +39,7 @@ Conditional centering is exact because \(E_*(W_{ni}-1)=0\). The multinomial weig
 \quad(i\ne j).
 \]
 
-\begin{proposition}
+\begin{proposition}\label{proposition-multinomial-representation}
 Conditional on the data,
 \[
 E_*(\mathbb G_n^*f\,\mathbb G_n^*g)
@@ -57,7 +59,7 @@ P_n(fg)-P_nf\,P_ng.
 
 ### The bootstrap Donsker theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-bootstrap-donsker-theorem}
 Let \(\mathcal F\) be a suitably measurable \(P\)-Donsker class. Then, conditionally on the observations,
 \[
 \mathbb G_n^*\rightsquigarrow\mathbb G_P
@@ -80,7 +82,7 @@ The theorem is process-valued: one resample simultaneously approximates the join
 
 ### Exchangeably weighted bootstraps
 
-\begin{definition}
+\begin{definition}\label{definition-exchangeably-weighted-bootstraps}
 An exchangeably weighted bootstrap has
 \[
 \mathbb G_n^Wf
@@ -96,7 +98,7 @@ Multinomial, Bayesian-bootstrap exponential, and several subsampling schemes fit
 
 ### The bootstrap functional delta method
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-bootstrap-functional-delta-method}
 Let \(\phi:\mathbb D_\phi\subset\mathbb D\to\mathbb E\) be Hadamard differentiable at \(P\), tangentially to a set \(\mathbb D_0\), with continuous linear derivative \(\phi'_P\). If
 \[
 \sqrt n(P_n-P)\rightsquigarrow G\in\mathbb D_0
@@ -129,7 +131,7 @@ This two-step architecture is the process foundation of the bootstrap methods in
 
 ### Failure for nonregular functionals
 
-\begin{example}[Example (sample maximum).]
+\begin{example}[sample maximum]\label{example-sample-maximum}
 Let \(X_i\sim U[0,1]\), \(M_n=\max_iX_i\). Then
 \[
 n(1-M_n)\rightsquigarrow\operatorname{Exp}(1).
@@ -146,7 +148,7 @@ The empirical process itself may bootstrap correctly while the final functional 
 
 ### From conditional laws to confidence sets
 
-\begin{proposition}
+\begin{proposition}\label{proposition-from-conditional-laws-to-confidence-sets}
 If a real statistic \(T_n\rightsquigarrow T\) and its bootstrap version satisfies
 \[
 \sup_x\left|P_*(T_n^*\leq x)-P(T\leq x)\right|\to_p0,

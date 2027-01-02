@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 敏感性分析"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/longitudinal-treatment-regimes/"
 note_next_url: "/notes/causal-inference/transportability-and-external-validity/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Sensitivity analysis quantifies how causal conclusions change when an identifyin
 
 ### Bias from an omitted binary confounder
 
-\begin{proposition}
+\begin{proposition}\label{proposition-bias-from-an-omitted-binary-confounder}
 In a linear outcome model
 \[
 Y=\tau A+\gamma U+\varepsilon,
@@ -35,7 +37,7 @@ This simple product decomposition motivates benchmark analyses: compare the stre
 
 ### Rosenbaum's hidden-bias model
 
-\begin{definition}
+\begin{definition}\label{definition-rosenbaum-s-hidden-bias-model}
 Within a matched set of units with identical observed covariates, treatment odds satisfy
 \[
 \frac1\Gamma\le
@@ -49,7 +51,7 @@ For each \(\Gamma\), worst-case assignment probabilities yield upper and lower r
 
 ### The E-value
 
-\begin{definition}
+\begin{definition}\label{definition-the-e-value}
 For an observed risk ratio
 \(RR\ge1\), the E-value is
 \[
@@ -62,7 +64,7 @@ The E-value is a summary bound, not a universal measure of robustness. It depend
 
 ### Partial \(R^2\) sensitivity in linear regression
 
-\begin{proposition}
+\begin{proposition}\label{proposition-partial-r-2-sensitivity-in-linear-regression}
 Let
 \(R^2_{A\sim U\mid X}\) measure residual association between treatment and omitted confounder, and
 \(R^2_{Y\sim U\mid A,X}\) its residual outcome association. In linear regression, omitted-variable bias relative to the standard error of the treatment coefficient is determined by these two partial \(R^2\) values and the residual degrees of freedom.
@@ -74,7 +76,7 @@ Residualize \(A,Y,U\) on \(X\). Frisch-Waugh-Lovell reduces the problem to three
 
 ### Negative controls
 
-\begin{definition}
+\begin{definition}\label{definition-negative-controls}
 A negative-control outcome is known not to be caused by treatment but shares confounding pathways. A negative-control exposure does not cause the primary outcome but shares confounders with treatment.
 \end{definition}
 
@@ -82,7 +84,7 @@ An association with a negative control can falsify the no-unmeasured-confounding
 
 ### Selection-bias functions
 
-\begin{definition}
+\begin{definition}\label{definition-selection-bias-functions}
 For each \(a\), a selection-bias function can be written
 \[
 \delta_a(x)=
@@ -94,7 +96,7 @@ Exchangeability sets \(\delta_a(x)=0\). Specifying plausible nonzero functions y
 
 ### Marginal sensitivity models
 
-\begin{definition}
+\begin{definition}\label{definition-marginal-sensitivity-models}
 Let
 \(e(X,U)=P(A=1\mid X,U)\). A marginal sensitivity model bounds
 \[

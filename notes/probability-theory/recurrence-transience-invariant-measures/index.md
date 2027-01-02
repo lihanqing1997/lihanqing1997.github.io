@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "33. 常返、暂留与不变测度"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/markov-processes-semigroups/"
 note_next_url: "/notes/probability-theory/ergodic-theorems/"
+note_kind: chapter
+note_chapter: 33
 ---
 {% capture lesson %}
 
@@ -13,13 +15,13 @@ Recurrence classifies whether a chain repeatedly returns to a state; positive re
 
 ### Communication classes and periods
 
-\begin{definition}
+\begin{definition}\label{definition-communication-classes-and-periods}
 For a countable-state Markov chain with transition matrix \(P\), write
 \(i\to j\) if \(P^n(i,j)>0\) for some \(n\ge0\), and
 \(i\leftrightarrow j\) if both \(i\to j\) and \(j\to i\). Communication is an equivalence relation. The chain is irreducible if all states communicate.
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition-communication-classes-and-periods-2}
 The period of a state is
 \[
 d(i)=\gcd\{n\ge1:P^n(i,i)>0\}.
@@ -34,7 +36,7 @@ If
 
 ### Returns and Green functions
 
-\begin{definition}
+\begin{definition}\label{definition-returns-and-green-functions}
 Let
 \[
 T_j=\inf\{n\ge0:X_n=j\},\qquad
@@ -45,7 +47,7 @@ State \(i\) is recurrent if
 \(\mathbb E_iT_i^+<\infty\), and null recurrent if this expectation is infinite.
 \end{definition}
 
-\begin{theorem}[Theorem (Green-function criterion).]
+\begin{theorem}[Green-function criterion]\label{theorem-green-function-criterion}
 For any state \(i\),
 \[
 i\text{ is recurrent}
@@ -77,7 +79,7 @@ and
 This equals \(1/(1-f_i)\) if \(f_i<1\) and diverges if \(f_i=1\).
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-returns-and-green-functions}
 Recurrence and transience are class properties: if \(i\leftrightarrow j\), then \(i\) is recurrent if and only if \(j\) is recurrent.
 \end{proposition}
 
@@ -93,7 +95,7 @@ Summing over \(n\) shows that \(G(j,j)=\infty\) implies
 
 ### Invariant and reversible measures
 
-\begin{definition}
+\begin{definition}\label{definition-invariant-and-reversible-measures}
 A measure \(\pi\) is invariant for a kernel \(P\) if
 \[
 \pi P(A)=\int P(x,A)\pi(\mathrm{d} x)=\pi(A).
@@ -108,7 +110,7 @@ It is reversible if the detailed-balance identities hold:
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-invariant-and-reversible-measures}
 Detailed balance implies invariance. Under the stationary law \(\pi\), reversibility means
 \[
 (X_0,\ldots,X_n)\stackrel d=(X_n,\ldots,X_0).
@@ -130,7 +132,7 @@ can be reversed one factor at a time using detailed balance, producing
 
 ### Positive recurrence and stationary probabilities
 
-\begin{theorem}
+\begin{theorem}\label{theorem-positive-recurrence-and-stationary-probabilities}
 An irreducible countable-state chain admits an invariant probability \(\pi\) if and only if it is positive recurrent. In that case \(\pi\) is unique and
 \[
 \pi_i=\frac1{\mathbb E_iT_i^+}.
@@ -152,7 +154,7 @@ Conversely, start the chain in an invariant probability \(\pi\). Kac's recurrenc
 \(\mathbb E_iT_i^+=1/\pi_i<\infty\) for every state with \(\pi_i>0\). Irreducibility makes all \(\pi_i\) positive. Uniqueness follows by the same regenerative occupation formula.
 \end{proof}
 
-\begin{example}[Example (birth-death chain).]
+\begin{example}[birth-death chain]\label{example-birth-death-chain}
 On
 \(\mathbb N_0\), suppose \(P(i,i+1)=p_i\),
 \(P(i,i-1)=q_i\) for \(i\ge1\), with a reflecting rule at zero. Detailed balance recursively requires
@@ -169,7 +171,7 @@ A stationary probability exists exactly when this sequence is summable.
 
 ### Convergence to equilibrium
 
-\begin{theorem}[Theorem (finite-state ergodic convergence).]
+\begin{theorem}[finite-state ergodic convergence]\label{theorem-finite-state-ergodic-convergence}
 If a finite-state chain is irreducible and aperiodic, then it has a unique invariant probability \(\pi\) and
 \[
 P^n(i,j)\to\pi_j
@@ -190,7 +192,7 @@ This common-part decomposition couples two \(m\)-step transitions with probabili
 Iteration gives a unique fixed probability and convergence to it. Periodicity is exactly the obstruction to full-time convergence.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-convergence-to-equilibrium}
 A null recurrent chain returns almost surely but has no finite invariant mass. The simple symmetric walk on \(\mathbb Z\) is the standard example: counting measure is invariant, but cannot be normalized to a probability.
 \end{remark}
 

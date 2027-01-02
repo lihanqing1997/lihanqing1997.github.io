@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. 局部渐近正态性与拉普拉斯近似"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/posterior-consistency-parametric-models/"
 note_next_url: "/notes/bayesian-statistics/bernstein-von-mises-theorem/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ LAN is the local quadratic approximation that connects likelihood theory, Laplac
 
 LAN studies likelihood ratios under \(n^{-1/2}\)-local perturbations.
 
-\begin{definition}
+\begin{definition}\label{definition-local-asymptotic-normality}
 A model is locally asymptotically normal at \(\theta_0\) with information \(I_{\theta_0}\) if for each fixed \(h\),
 \[
 \log\frac{p_{\theta_0+h/\sqrt n}^{(n)}}{p_{\theta_0}^{(n)}}(X^{(n)})
@@ -24,7 +26,7 @@ A model is locally asymptotically normal at \(\theta_0\) with information \(I_{\
 where \(\Delta_n\Rightarrow N(0,I_{\theta_0})\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-local-asymptotic-normality}
 The random vector \(\Delta_n\) is the normalized score. The quadratic term is deterministic curvature.
 \end{remark}
 
@@ -32,7 +34,7 @@ The random vector \(\Delta_n\) is the normalized score. The quadratic term is de
 
 The posterior becomes approximately Gaussian after changing variables to \(h=\sqrt n(\theta-\theta_0)\).
 
-\begin{theorem}
+\begin{theorem}\label{theorem-posterior-in-local-coordinates}
 If the posterior localizes in \(n^{-1/2}\)-neighborhoods and the prior density is continuous and positive at \(\theta_0\), LAN implies that the local posterior density is approximately proportional to
 \[
 \exp\{h^\top\Delta_n-\tfrac12h^\top I_{\theta_0}h\}.
@@ -47,7 +49,7 @@ Bayes formula in the \(h\)-coordinate multiplies the likelihood ratio by \(\pi(\
 
 The LAN kernel is Gaussian after completing the square.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-completing-the-square}
 The kernel
 \[
 \exp\{h^\top\Delta-\tfrac12h^\top I h\}
@@ -69,13 +71,13 @@ The last term does not depend on \(h\).
 
 In regular parametric models, Laplace approximation can be viewed as deterministic LAN around the posterior mode.
 
-\begin{remark}
+\begin{remark}\label{remark-laplace-approximation-as-local-lan}
 LAN is probabilistic and centered around the true parameter; Laplace approximation is analytic and centered around the mode. Under regularity, the two pictures agree to first order.
 \end{remark}
 
 ### Differentiability in quadratic mean
 
-\begin{definition}
+\begin{definition}\label{definition-differentiability-in-quadratic-mean}
 A dominated model is differentiable in quadratic mean at \(\theta_0\) if there is
 \(\dot\ell_{\theta_0}\in L_0^2(P_{\theta_0})^d\) such that
 \[
@@ -97,7 +99,7 @@ I_{\theta_0}
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (DQM implies LAN).]
+\begin{theorem}[DQM implies LAN]\label{theorem-dqm-implies-lan}
 For iid observations from a DQM model and fixed \(h\in\mathbb R^d\),
 \[
 \log\frac{
@@ -132,7 +134,7 @@ Expand \(2\log(1+u)\) and sum over observations. The linear terms produce \(h^\t
 
 ### Local posterior coordinates
 
-\begin{proposition}
+\begin{proposition}\label{proposition-local-posterior-coordinates}
 Let
 \[
 h=\sqrt n(\theta-\theta_0)
@@ -170,7 +172,7 @@ I(h-I^{-1}\Delta_n)
 
 ### Efficient centering
 
-\begin{proposition}
+\begin{proposition}\label{proposition-efficient-centering}
 If the MLE is regular,
 \[
 \sqrt n(\widehat\theta_n-\theta_0)
@@ -195,7 +197,7 @@ Divide by \(n\), use
 
 ### Contiguous local alternatives
 
-\begin{theorem}
+\begin{theorem}\label{theorem-contiguous-local-alternatives}
 Under
 \(\theta_n=\theta_0+h/\sqrt n\),
 \[
@@ -228,7 +230,7 @@ though the exact power depends on model geometry and norm. Consistency alone giv
 
 ### Boundary contrast
 
-\begin{example}
+\begin{example}\label{example-boundary-contrast}
 For
 \[
 X_i\sim N(\theta,1),\qquad\theta\ge0,

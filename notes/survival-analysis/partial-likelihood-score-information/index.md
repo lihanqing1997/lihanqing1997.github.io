@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 部分似然、分数与信息"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/cox-proportional-hazards-model/"
 note_next_url: "/notes/survival-analysis/large-sample-theory-cox/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Partial likelihood isolates the relative-risk parameter by conditioning on which
 
 ### Risk-set conditioning
 
-\begin{theorem}[Theorem (Cox partial likelihood).]
+\begin{theorem}[Cox partial likelihood]\label{theorem-cox-partial-likelihood}
 Suppose event times are continuous, so ties occur with probability zero. Conditional on one event at time \(t\) and on the risk set
 \(\mathcal R(t)=\{j:Y_j(t)=1\}\), the probability that subject \(i\in\mathcal R(t)\) fails is
 \[
@@ -35,13 +37,13 @@ Over \([t,t+\mathrm{d}t)\), subject \(i\)'s event probability is
 \(Y_i(t)\lambda_0(t)e^{\beta^\top Z_i(t)}\mathrm{d}t+o(\mathrm{d}t)\). Conditional on exactly one event among those at risk, divide this probability by the sum over the risk set. The common factors \(\lambda_0(t)\mathrm{d}t\) cancel. Multiplying the successive conditional probabilities yields \(L_p\).
 \end{proof}
 
-\begin{remark}[Conditioning statement.]
+\begin{remark}[Conditioning statement]\label{remark-conditioning-statement}
 This argument conditions locally on the event occurrence and the predictable risk set. It does not condition globally on all event times in arbitrary censoring models. The rigorous justification is either a profile-likelihood calculation for baseline-hazard jumps or the multiplicative-intensity likelihood.
 \end{remark}
 
 ### Profile likelihood derivation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-profile-likelihood-derivation}
 Treat \(\Lambda_0\) as a step function with jump \(\alpha_k\) at each distinct event time \(t_k\). If there is one failure at each \(t_k\), maximizing the full likelihood over \(\alpha_k\) gives
 \[
 \widehat\alpha_k(\beta)
@@ -66,7 +68,7 @@ Multiplication over \(k\) gives partial likelihood.
 
 ### Risk-set moments, score, and information
 
-\begin{definition}
+\begin{definition}\label{definition-risk-set-moments-score-and-information}
 For \(k=0,1,2\), let
 \[
 S_n^{(k)}(\beta,t)
@@ -87,7 +89,7 @@ V_n(\beta,t)
 These are the exponentially weighted mean and covariance of the current risk set.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-risk-set-moments-score-and-information}
 The partial log-likelihood, score, and observed information are
 \[
 \ell_p(\beta)
@@ -121,7 +123,7 @@ Differentiate
 The matrix \(V_n\) is a weighted covariance and is positive semidefinite. Differentiating under the finite sums and event integrals gives the formulas and makes the Hessian \(-I_n\) negative semidefinite.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-risk-set-moments-score-and-information}
 At the true parameter \(\beta_0\),
 \[
 U_n(\beta_0)
@@ -149,7 +151,7 @@ S_n^{(1)}(\beta_0,t)
 
 ### Concavity, uniqueness, and separation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-concavity-uniqueness-and-separation}
 If, for every nonzero \(a\in\mathbb R^p\), there is an event time at which the risk-set values \(a^\top Z_j(t)\) are not all equal, then \(I_n(\beta)\) is positive definite and \(\ell_p\) is strictly concave. Any finite solution of \(U_n(\beta)=0\) is therefore the unique maximizer.
 \end{proposition}
 
@@ -166,7 +168,7 @@ A finite maximizer can still fail to exist. If a direction \(a\) ranks every obs
 
 ### A two-risk-set calculation
 
-\begin{example}
+\begin{example}\label{example-a-two-risk-set-calculation}
 Three subjects have scalar covariates
 \(Z=(0,1,2)\). Subject \(3\) fails first; subject \(1\) fails second after subject \(3\) has left. Then
 \[
@@ -187,7 +189,7 @@ Each event compares its failing subject only with those still at risk. A subject
 
 If \(d\) subjects fail at the same recorded time \(t\), the continuous-time no-ties likelihood no longer specifies their latent ordering. Three common treatments are:
 
-\begin{definition}
+\begin{definition}\label{definition-tied-event-times}
 Let \(D(t)\) be the tied failure set and \(R(t)\) the risk set.
 
 - The *exact discrete partial likelihood* uses \[ \frac{\exp\{\beta^\top\sum_{i\in D(t)}Z_i\}} {\sum_{A\subset R(t),\,|A|=d} \exp\{\beta^\top\sum_{j\in A}Z_j\}}. \]

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 覆盖数与括号化数"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/stochastic-equicontinuity-and-applications/"
 note_next_url: "/notes/empirical-processes/symmetrization-and-rademacher-processes/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A function class is infinite, but an empirical process can only resolve it to fi
 
 ### Coverings, packings, and total boundedness
 
-\begin{definition}
+\begin{definition}\label{definition-coverings-packings-and-total-boundedness}
 Let \((T,d)\) be a semimetric space.
 
 1. An \(\varepsilon\)-net is a finite set \(T_\varepsilon\subset T\) such that every \(t\in T\) satisfies \(d(t,T_\varepsilon)\leq\varepsilon\).
@@ -22,7 +24,7 @@ Let \((T,d)\) be a semimetric space.
 4. The metric entropy is \(H(\varepsilon,T,d)=\log N(\varepsilon,T,d)\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-coverings-packings-and-total-boundedness}
 For every \(\varepsilon>0\),
 \[
 M(2\varepsilon,T,d)\leq N(\varepsilon,T,d)\leq M(\varepsilon,T,d).
@@ -38,7 +40,7 @@ For function classes the semimetric is usually \(\|f-g\|_{Q,r}\), where \(Q\) ma
 
 ### Brackets
 
-\begin{definition}
+\begin{definition}\label{definition-brackets}
 For measurable functions \(l\leq u\), the bracket
 \[
 [l,u]=\{f:l(x)\leq f(x)\leq u(x)\text{ for every }x\}
@@ -49,7 +51,7 @@ has \(L_r(P)\)-width \(\|u-l\|_{P,r}\). The bracketing number
 
 A bracket may be pointwise wide on a rare set and still be narrow in \(L_r(P)\). This is precisely why bracketing is adapted to probability: approximation error is charged according to how often it is observed.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-brackets}
 If every covering bracket contains an element of \(\mathcal F\), then
 \[
 N(\varepsilon,\mathcal F,L_r(P))
@@ -68,7 +70,7 @@ so \(\|f-f_j\|_{P,r}\leq\varepsilon\). Thus the selected functions form an \(\va
 
 ### Uniform entropy
 
-\begin{definition}
+\begin{definition}\label{definition-uniform-entropy}
 If \(F\) is an envelope of \(\mathcal F\), the normalized uniform entropy is
 \[
 H_U(\varepsilon,\mathcal F,F)
@@ -86,7 +88,7 @@ The supremum over \(Q\) is what makes the bound usable after conditioning on \(X
 
 ### Entropy calculus
 
-\begin{lemma}
+\begin{lemma}\label{lemma-entropy-calculus}
 Let \(d\) be induced by a norm.
 
 1. If \(\mathcal F\subset\mathcal G\), then \(N(\varepsilon,\mathcal F,d)\leq N(\varepsilon,\mathcal G,d)\).
@@ -106,7 +108,7 @@ and the triangle inequality proves the product bound. \(\square\)
 
 ### Euclidean and ordered examples
 
-\begin{example}[Example (Euclidean ball).]
+\begin{example}[Euclidean ball]\label{example-euclidean-ball}
 Volume comparison gives, for the radius-\(R\) ball \(B_2^d(R)\),
 \[
 \left(\frac{R}{\varepsilon}\right)^d
@@ -124,7 +126,7 @@ M(\varepsilon/2)^d\leq (R+\varepsilon/2)^d.
 Thus \(M\leq(1+2R/\varepsilon)^d\), and maximality makes the packing an \(\varepsilon\)-net. \(\square\)
 \end{proof}
 
-\begin{example}[Example (half-line indicators).]
+\begin{example}[half-line indicators]\label{example-half-line-indicators}
 Let
 \(\mathcal F=\{1_{(-\infty,t]}:t\in\mathbb R\}\). Choose quantiles
 \(-\infty=t_0\leq t_1\leq\cdots\leq t_m=\infty\) so that
@@ -141,7 +143,7 @@ N_{[]}(\varepsilon,\mathcal F,L_2(P))
 Its square-root log entropy is integrable at zero, which is the analytic core of the classical Donsker theorem.
 \end{example}
 
-\begin{example}[Example (bounded monotone functions).]
+\begin{example}[bounded monotone functions]\label{example-bounded-monotone-functions}
 Let \(\mathcal M\) be the nondecreasing functions \([0,1]\to[0,1]\). For every probability law \(P\),
 \[
 \log N_{[]}(\varepsilon,\mathcal M,L_2(P))

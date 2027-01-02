@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. Diophantine 逼近"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/hensel-lemma/"
 note_next_url: "/notes/number-theory/elliptic-curves/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ numbers and transcendence methods extend the theory.
 
 ### Dirichlet's approximation theorem
 
-\begin{theorem}[Theorem (Dirichlet).]
+\begin{theorem}[Dirichlet]\label{theorem-dirichlet}
 For every
 \(\alpha\in\mathbb R\) and \(Q\ge1\), there exist integers \(p,q\) with
 \[
@@ -57,7 +59,7 @@ and determinant identity
 p_nq_{n-1}-p_{n-1}q_n=(-1)^{n-1}.
 \]
 
-\begin{theorem}
+\begin{theorem}\label{theorem-continued-fractions}
 Convergents satisfy
 \[
 \left|\alpha-\frac{p_n}{q_n}\right|
@@ -70,7 +72,7 @@ If \(0<q<q_{n+1}\), then
 for every integer \(p\). Thus convergents are best approximations.
 \end{theorem}
 
-\begin{example}
+\begin{example}\label{example-continued-fractions}
 \[
 \sqrt2=[1;\overline2],
 \]
@@ -84,7 +86,7 @@ characterizes quadratic irrationals.
 
 ### Badly approximable and algebraic numbers
 
-\begin{theorem}[Theorem (Hurwitz).]
+\begin{theorem}[Hurwitz]\label{theorem-hurwitz}
 Every irrational
 \(\alpha\) has infinitely many approximants satisfying
 \[
@@ -100,7 +102,7 @@ A number is badly approximable if
 for some \(c>0\) and all \(p,q\). This is equivalent to bounded continued
 fraction coefficients. Quadratic irrationals are badly approximable.
 
-\begin{theorem}[Theorem (Roth).]
+\begin{theorem}[Roth]\label{theorem-roth}
 If \(\alpha\) is
 algebraic irrational, then for every \(\varepsilon>0\),
 \[

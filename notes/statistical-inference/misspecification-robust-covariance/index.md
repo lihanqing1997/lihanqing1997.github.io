@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 模型误设与稳健协方差"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/linear-and-generalized-linear-models/"
 note_next_url: "/notes/statistical-inference/robust-inference/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A working model can be useful without being literally true. Misspecification the
 
 ### Kullback-Leibler projection
 
-\begin{definition}
+\begin{definition}\label{definition-kullback-leibler-projection}
 Let \(P_0\) be the true law and \(\{P_\theta:\theta\in\Theta\}\) a dominated working model. A pseudo-true parameter is
 \[
 \theta^\star\in\arg\max_{\theta\in\Theta}
@@ -24,7 +26,7 @@ P_0\ell_\theta
 whenever these quantities are finite.
 \end{definition}
 
-\begin{proposition}[Population score equation.]
+\begin{proposition}[Population score equation]\label{proposition-population-score-equation}
 If \(\theta^\star\) is an interior differentiability point and differentiation can pass through \(P_0\), then
 \[
 P_0s_{\theta^\star}=0.
@@ -42,7 +44,7 @@ The differentiable map \(\theta\mapsto P_0\ell_\theta\) has an interior maximum 
 
 ### Misspecified likelihood limit
 
-\begin{theorem}[Quasi-MLE theorem.]
+\begin{theorem}[Quasi-MLE theorem]\label{theorem-quasi-mle-theorem}
 Suppose \(\hat\theta_n\to_p\theta^\star\), the empirical score admits a uniform first-order expansion, and
 \[
 A=-P_0\nabla_\theta s_{\theta^\star}
@@ -81,7 +83,7 @@ Under correct specification, the information identity gives \(A=B=I(\theta_0)\),
 
 ### Estimating the sandwich
 
-\begin{proposition}[Plug-in sandwich covariance.]
+\begin{proposition}[Plug-in sandwich covariance]\label{proposition-plug-in-sandwich-covariance}
 Define
 \[
 \hat A=-P_n\nabla_\theta s_{\hat\theta_n},

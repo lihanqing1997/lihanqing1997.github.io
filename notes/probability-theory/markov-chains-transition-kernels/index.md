@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "31. 马尔可夫链与转移核"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/path-spaces-finite-dimensional-distributions/"
 note_next_url: "/notes/probability-theory/markov-processes-semigroups/"
+note_kind: chapter
+note_chapter: 31
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A Markov chain retains the present state as a sufficient summary of its past for
 
 ### Probability kernels and their actions
 
-\begin{definition}
+\begin{definition}\label{definition-probability-kernels-and-their-actions}
 A transition kernel \(K\) on
 \((S,\mathcal S)\) satisfies:
 
@@ -28,7 +30,7 @@ Kf(x)=\int_Sf(y)K(x,\mathrm{d} y),
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-probability-kernels-and-their-actions}
 If \(f\) is bounded measurable, then \(Kf\) is bounded measurable and
 \(\|Kf\|_\infty\le\|f\|_\infty\). Moreover, \(K1=1\) and \(f\ge0\) implies \(Kf\ge0\).
 \end{proposition}
@@ -39,7 +41,7 @@ Measurability holds first for indicators by the kernel definition, then for simp
 
 ### The Markov property
 
-\begin{definition}
+\begin{definition}\label{definition-the-markov-property}
 An adapted process
 \(X_n\) is a time-homogeneous Markov chain with kernel \(K\) if
 \[
@@ -55,7 +57,7 @@ almost surely for every \(A\in\mathcal S\). Equivalently, for every bounded meas
 Indicators give the set form. Linearity gives simple functions, bounded monotone approximation gives nonnegative measurable functions, and positive-negative decomposition gives bounded measurable \(f\). The converse takes \(f=1_A\).
 \end{proof}
 
-\begin{theorem}[Theorem (path-law construction).]
+\begin{theorem}[path-law construction]\label{theorem-path-law-construction}
 Given an initial law \(\mu\) and a transition kernel \(K\) on a standard Borel space, there is a unique law on \(S^{\mathbb N_0}\) such that
 \[
 P(X_0\in\mathrm{d} x_0,\ldots,X_n\in\mathrm{d} x_n)
@@ -71,7 +73,7 @@ Iterated kernel integration defines a probability measure on each finite product
 
 ### Chapman-Kolmogorov equations
 
-\begin{definition}
+\begin{definition}\label{definition-chapman-kolmogorov-equations}
 Define
 \(K^0(x,\cdot)=\delta_x\) and recursively
 \[
@@ -79,7 +81,7 @@ K^{n+1}(x,A)=\int_SK^n(y,A)K(x,\mathrm{d} y).
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-chapman-kolmogorov-equations}
 For all \(m,n\ge0\),
 \[
 K^{m+n}=K^mK^n,
@@ -103,7 +105,7 @@ Evaluating from \(X_0=x\) yields the kernel composition identity.
 
 ### The strong Markov property
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-strong-markov-property}
 Let \(\tau\) be a stopping time for the natural filtration of a Markov chain. On \(\{\tau<\infty\}\), for every bounded measurable \(f\) and \(n\ge0\),
 \[
 \mathbb E[f(X_{\tau+n})\mid\mathcal F_\tau]
@@ -130,7 +132,7 @@ Summing identifies the conditional expectation as
 
 ### Harmonic functions and martingales
 
-\begin{proposition}
+\begin{proposition}\label{proposition-harmonic-functions-and-martingales}
 If \(h\) is bounded and \(Kh=h\), then
 \(h(X_n)\) is a martingale. If \(Kh\ge h\), it is a submartingale.
 \end{proposition}
@@ -143,7 +145,7 @@ If \(h\) is bounded and \(Kh=h\), then
 Insert the harmonic or subharmonic relation.
 \end{proof}
 
-\begin{example}[Example (random walk).]
+\begin{example}[random walk]\label{example-random-walk}
 If
 \(X_{n+1}=X_n+\xi_{n+1}\) with i.i.d. increments of law \(\nu\), then
 \[

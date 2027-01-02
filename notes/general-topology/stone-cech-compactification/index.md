@@ -1,41 +1,43 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "19. Stone-?ech compactification"
-breadcrumb_child_label_fr: "19. Compactification de Stone-?ech"
+breadcrumb_child_label_en: "19. Stone–Čech compactification"
+breadcrumb_child_label_fr: "19. Compactification de Stone–Čech"
 breadcrumb_child_label_zh: "19. 斯通-切赫紧化"
 note_back_url: "/notes/general-topology/"
 note_prev_url: "/notes/general-topology/baire-spaces/"
 note_next_url: "/notes/general-topology/uniform-spaces/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
-The Stone-?ech compactification is the largest compact Hausdorff compactification of a completely regular space. It is best understood by its universal extension property.
+The Stone–Čech compactification is the largest compact Hausdorff compactification of a completely regular space. It is best understood by its universal extension property.
 
 ### Tychonoff spaces and compactifications
 
-Stone-?ech belongs naturally to spaces with enough bounded continuous functions.
+Stone–Čech belongs naturally to spaces with enough bounded continuous functions.
 
-\begin{definition}
+\begin{definition}\label{definition-tychonoff-spaces-and-compactifications}
 A Tychonoff space is a completely regular \(T_1\) space. A compactification of \(X\) is a compact Hausdorff space \(K\) together with an embedding \(e:X\to K\) whose image is dense.
 \end{definition}
 
-\begin{definition}
-The Stone-?ech compactification \(\beta X\) of a Tychonoff space \(X\) is a compactification with the property that every continuous map \(f:X\to K\) into a compact Hausdorff space extends uniquely to a continuous map \(\beta f:\beta X\to K\).
+\begin{definition}\label{definition-tychonoff-spaces-and-compactifications-2}
+The Stone–Čech compactification \(\beta X\) of a Tychonoff space \(X\) is a compactification with the property that every continuous map \(f:X\to K\) into a compact Hausdorff space extends uniquely to a continuous map \(\beta f:\beta X\to K\).
 \end{definition}
 
 ### Construction by evaluation
 
 The construction embeds \(X\) into a product of compact intervals using all bounded continuous functions.
 
-\begin{theorem}
-Every Tychonoff space \(X\) has a Stone-?ech compactification.
+\begin{theorem}\label{theorem-construction-by-evaluation}
+Every Tychonoff space \(X\) has a Stone–Čech compactification.
 \end{theorem}
 
 \begin{proof}
 Let \(\mathcal F=C_b(X,[0,1])\), and define \(e:X\to[0,1]^{\mathcal F}\) by \(e(x)=(f(x))_{f\in\mathcal F}\). Complete regularity makes \(e\) an embedding because bounded continuous functions separate points from closed sets. By Tychonoff's theorem the product cube is compact Hausdorff. Let \(\beta X=\overline{e(X)}\). Then \(\beta X\) is compact Hausdorff and contains \(X\) densely via \(e\).
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-construction-by-evaluation}
 This construction makes \(\beta X\) look enormous because it remembers all bounded continuous observables at once.
 \end{remark}
 
@@ -43,7 +45,7 @@ This construction makes \(\beta X\) look enormous because it remembers all bound
 
 The closure in the evaluation cube is designed to extend bounded continuous maps.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-universal-extension-property}
 Every bounded continuous function \(f:X\to[0,1]\) extends continuously to \(\beta X\).
 \end{proposition}
 
@@ -51,7 +53,7 @@ Every bounded continuous function \(f:X\to[0,1]\) extends continuously to \(\bet
 In the evaluation embedding, \(f\) is one coordinate projection on \([0,1]^{\mathcal F}\). Coordinate projections are continuous on the product and therefore restrict continuously to \(\beta X=\overline{e(X)}\).
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-universal-extension-property}
 Every continuous map \(g:X\to K\) into a compact Hausdorff space \(K\) extends uniquely to \(\beta X\).
 \end{theorem}
 
@@ -61,9 +63,9 @@ Embed \(K\) into a product cube using continuous \([0,1]\)-valued functions on \
 
 ### Discrete spaces and ultrafilters
 
-For discrete spaces, Stone-?ech compactification can be described by ultrafilters.
+For discrete spaces, Stone–Čech compactification can be described by ultrafilters.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-discrete-spaces-and-ultrafilters}
 If \(X\) is discrete, points of \(\beta X\) can be identified with ultrafilters on \(X\), with \(x\in X\) corresponding to the principal ultrafilter at \(x\).
 \end{proposition}
 
@@ -71,7 +73,7 @@ If \(X\) is discrete, points of \(\beta X\) can be identified with ultrafilters 
 A point of \(\beta X\) determines, for each subset \(A\subseteq X\), whether it lies in the closure of \(A\); because every subset of a discrete space is clopen, these choices form an ultrafilter. Conversely, an ultrafilter chooses a consistent point in the closures of sets according to the finite intersection property, producing a point of the compactification.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-discrete-spaces-and-ultrafilters}
 \(\beta\mathbb N\setminus\mathbb N\) is a central object in set-theoretic topology and topological dynamics; it is compact but profoundly nonsequential.
 \end{remark}
 
@@ -79,9 +81,9 @@ A point of \(\beta X\) determines, for each subset \(A\subseteq X\), whether it 
 
 ### Universal extension property
 
-\begin{theorem}
+\begin{theorem}\label{theorem-universal-extension-property-2}
 For a completely regular
-space \(X\), its Stone-?ech compactification \(\beta X\) is characterized by:
+space \(X\), its Stone–Čech compactification \(\beta X\) is characterized by:
 every continuous map \(f:X\to K\) into a compact Hausdorff space extends
 uniquely to
 \[
@@ -99,7 +101,7 @@ makes the embedding faithful, and coordinate extension proves the universal
 property. Uniqueness follows because \(X\) is dense and the target is
 Hausdorff.
 
-\begin{example}[Example (discrete integers).]
+\begin{example}[discrete integers]\label{example-discrete-integers}
 Points of
 \(\beta\mathbb N\) correspond to ultrafilters on \(\mathbb N\). Ordinary
 integers give principal ultrafilters; the remainder

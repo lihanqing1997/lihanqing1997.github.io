@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 拉普拉斯、变分及其他后验近似"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/hamiltonian-monte-carlo-diagnostics/"
 note_next_url: "/notes/bayesian-statistics/variational-bayes-kl-projections/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Approximate inference replaces exact posterior integration by a tractable approx
 
 Laplace approximation is local Gaussian approximation at a posterior mode.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-laplace-approximation}
 Let \(h\) have a strict interior maximum at \(\hat\theta\), and let \(H=-\nabla^2 h(\hat\theta)\) be positive definite. Then, formally,
 \[
 \int \exp\{n h(\theta)\}a(\theta)\,\mathrm{d}\theta
@@ -36,7 +38,7 @@ The change of variables \(u=\sqrt n(\theta-\hat\theta)\) reduces the leading ter
 
 In Bayesian computation, Laplace approximation turns curvature into covariance.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-gaussian-posterior-approximation}
 If \(\hat\theta\) is the posterior mode and \(H_n=-\nabla^2\log\{\pi(\theta)p_\theta(X)\}|_{\hat\theta}\), then the Laplace approximation is \(N(\hat\theta,H_n^{-1})\).
 \end{proposition}
 
@@ -48,14 +50,14 @@ Apply the quadratic Taylor expansion to the log posterior density and normalize 
 
 Variational methods choose an approximating distribution from a restricted family.
 
-\begin{definition}
+\begin{definition}\label{definition-variational-approximation}
 For a variational family \(\mathcal Q\), reverse-KL variational Bayes solves
 \[
 q^*=\arg\min_{q\in\mathcal Q}\mathrm{KL}(q\,\|\,\Pi(\cdot\mid X)).
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-variational-approximation}
 Laplace approximation is local and curvature-based; variational approximation is global over a restricted class but biased toward the geometry induced by the chosen divergence.
 \end{remark}
 
@@ -63,7 +65,7 @@ Laplace approximation is local and curvature-based; variational approximation is
 
 Every approximate posterior should be judged by the posterior functionals it is meant to approximate.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-approximation-error}
 If \(d_{\mathrm{TV}}(Q,\Pi(\cdot\mid X))\le\varepsilon\) and \(|g|\le M\), then
 \[
 \left|\int g\,\mathrm{d}Q-\int g\,\mathrm{d}\Pi(\cdot\mid X)\right|\le 2M\varepsilon.
@@ -76,7 +78,7 @@ The total variation distance is half the \(L^1\) distance between densities unde
 
 ### Local Gaussian expansion
 
-\begin{theorem}[Theorem (Laplace posterior).]
+\begin{theorem}[Laplace posterior]\label{theorem-laplace-posterior}
 Let
 \[
 \ell_n^\pi(\theta)=\log p_\theta(x^{(n)})+\log\pi(\theta)
@@ -123,7 +125,7 @@ Thus skewness, represented by the third derivative \(T\), shifts the posterior m
 
 ### Laplace approximation for an integral
 
-\begin{theorem}
+\begin{theorem}\label{theorem-laplace-approximation-for-an-integral}
 Let \(f\) have a unique interior minimum \(x_0\) with \(f''(x_0)>0\), and let \(g\) be continuous with \(g(x_0)\ne0\). Then
 \[
 \int e^{-nf(x)}g(x)\,\mathrm{d}x
@@ -144,7 +146,7 @@ Set \(z=\sqrt{nf''(x_0)}(x-x_0)\), use dominated convergence on expanding bounde
 
 ### Boundary and multimodal failures
 
-\begin{example}
+\begin{example}\label{example-boundary-and-multimodal-failures}
 If a variance component \(\tau\ge0\) has posterior mode at \(\tau=0\), a symmetric normal approximation puts half its mass on impossible negative values. Transforming to \(\log\tau\) does not repair a genuine boundary mode at zero. One must use a boundary-aware approximation, mixture representation, numerical integration, or simulation.
 \end{example}
 
@@ -159,7 +161,7 @@ A single-mode Gaussian can badly distort posterior probabilities even when each 
 
 ### Approximation metrics
 
-\begin{proposition}[Proposition (Pinsker consequence).]
+\begin{proposition}[Pinsker consequence]\label{proposition-pinsker-consequence}
 If
 \[
 \operatorname{KL}(Q\|\Pi)\le\varepsilon,

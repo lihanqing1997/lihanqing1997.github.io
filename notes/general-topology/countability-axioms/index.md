@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 可数性公理"
 note_back_url: "/notes/general-topology/"
 note_prev_url: "/notes/general-topology/local-compactness-and-one-point-compactification/"
 note_next_url: "/notes/general-topology/nets-and-filters/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Countability axioms control how much local or global topological information can
 
 First countability gives each point a countable neighborhood scale.
 
-\begin{definition}
+\begin{definition}\label{definition-first-countability}
 A space is first countable if every point \(x\) has a countable local basis \(\{B_n(x)\}_{n\ge1}\), meaning every neighborhood of \(x\) contains some \(B_n(x)\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-first-countability}
 In a first-countable space, \(x\in\overline A\) if and only if there is a sequence in \(A\) converging to \(x\).
 \end{proposition}
 
@@ -27,7 +29,7 @@ In a first-countable space, \(x\in\overline A\) if and only if there is a sequen
 If a sequence from \(A\) converges to \(x\), every neighborhood of \(x\) meets \(A\), so \(x\in\overline A\). Conversely, let \(\{B_n\}\) be a countable local basis and replace it by the decreasing basis \(C_n=B_1\cap\cdots\cap B_n\). Since \(x\in\overline A\), choose \(a_n\in A\cap C_n\). Then \(a_n\to x\).
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-first-countability}
 Without first countability, closure may require nets rather than sequences.
 \end{remark}
 
@@ -35,11 +37,11 @@ Without first countability, closure may require nets rather than sequences.
 
 Second countability gives the whole space a countable basis.
 
-\begin{definition}
+\begin{definition}\label{definition-second-countability}
 A space is second countable if its topology has a countable basis.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-second-countability}
 Every second-countable space is first countable and Lindelöf.
 \end{proposition}
 
@@ -51,11 +53,11 @@ For first countability, collect all basis elements containing a fixed point. For
 
 In metric spaces, countable dense sets and countable bases are equivalent.
 
-\begin{definition}
+\begin{definition}\label{definition-separability-in-metric-spaces}
 A space is separable if it has a countable dense subset.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-separability-in-metric-spaces}
 For metric spaces, second countability and separability are equivalent.
 \end{theorem}
 
@@ -67,11 +69,11 @@ If a metric space has a countable basis, choose one point from each nonempty bas
 
 The Lindelöf property is a countable compactness-like extraction principle for open covers.
 
-\begin{definition}
+\begin{definition}\label{definition-lindelof-spaces}
 A space is Lindelöf if every open cover has a countable subcover.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-lindelof-spaces}
 A closed subspace of a Lindelöf space is Lindelöf, and a continuous image of a Lindelöf space is Lindelöf.
 \end{proposition}
 
@@ -79,7 +81,7 @@ A closed subspace of a Lindelöf space is Lindelöf, and a continuous image of a
 For a closed subspace \(F\), add \(X\setminus F\) to a cover of \(F\) and take a countable subcover of \(X\). For continuous images, pull an open cover of \(f(X)\) back to \(X\), choose countably many pullbacks covering \(X\), and push the corresponding cover elements forward.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-lindelof-spaces}
 The Sorgenfrey line is separable and first countable but not second countable; products of Lindelöf spaces need not be Lindelöf.
 \end{example}
 

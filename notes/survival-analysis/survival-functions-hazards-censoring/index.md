@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Fonctions de survie, risques instantanés et cens
 breadcrumb_child_label_zh: "1. 生存函数、风险率与删失"
 note_back_url: "/notes/survival-analysis/"
 note_next_url: "/notes/survival-analysis/kaplan-meier-nelson-aalen/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -12,7 +14,7 @@ Survival analysis begins with an event time, but its distinctive mathematics com
 
 ### Event-time distributions
 
-\begin{definition}
+\begin{definition}\label{definition-event-time-distributions}
 Let \(T:\Omega\to[0,\infty]\) be an event time. Its distribution and survival functions are
 \[
 F(t)=P(T\le t),\qquad S(t)=P(T>t)=1-F(t),\qquad t\ge0.
@@ -31,7 +33,7 @@ whenever the limit exists. The cumulative hazard is the Lebesgue-Stieltjes integ
 
 The measure definition of \(\Lambda\) covers discrete and mixed event-time laws. The familiar integral of a hazard rate represents only its absolutely continuous part.
 
-\begin{theorem}[Theorem (product-integral representation).]
+\begin{theorem}[product-integral representation]\label{theorem-product-integral-representation}
 For every \(t<\tau_T\),
 \[
 S(t)=\prod_{(0,t]}\{1-\mathrm{d}\Lambda(u)\}
@@ -59,7 +61,7 @@ On an interval containing no jumps, \(\mathrm{d}F=-\mathrm{d}S\), hence
 Multiplying the continuous changes and all jump ratios gives the product integral. The absolutely continuous identities follow by differentiation.
 \end{proof}
 
-\begin{example}[Example (Weibull law).]
+\begin{example}[Weibull law]\label{example-weibull-law}
 If
 \[
 S(t)=\exp\{-(t/\eta)^\alpha\},\qquad \alpha,\eta>0,
@@ -70,7 +72,7 @@ then \(\Lambda(t)=(t/\eta)^\alpha\) and
 
 ### Observation schemes
 
-\begin{definition}
+\begin{definition}\label{definition-observation-schemes}
 The principal incomplete-data schemes are:
 
 - *right censoring:* observe \(X=T\wedge C\) and \(\Delta=1\{T\le C\}\);
@@ -82,7 +84,7 @@ The principal incomplete-data schemes are:
 Censoring makes an included observation incomplete. Truncation changes which units enter the sample.
 \end{definition}
 
-\begin{definition}[Definition (independent censoring).]
+\begin{definition}[independent censoring]\label{definition-independent-censoring}
 With baseline covariates \(Z\), elementary conditional independent censoring is
 \[
 T\perp C\mid Z.
@@ -90,7 +92,7 @@ T\perp C\mid Z.
 In a filtration \((\mathcal F_t)\), the operational condition is that the event counting process has the same \(\mathcal F_t\)-intensity after the censoring history is included. This latter condition permits some censoring mechanisms that are not marginally independent of \(T\), provided all common predictors are observed.
 \end{definition}
 
-\begin{proposition}[Proposition (nonidentifiability without a censoring condition).]
+\begin{proposition}[nonidentifiability without a censoring condition]\label{proposition-nonidentifiability-without-a-censoring-condition}
 The law of \((X,\Delta)\) does not in general identify the marginal law of \(T\).
 \end{proposition}
 
@@ -100,7 +102,7 @@ Suppose \(X\equiv1\) and \(\Delta\equiv0\). This observation law is compatible w
 
 ### Likelihood under right censoring
 
-\begin{theorem}[Theorem (factorization under conditional independence).]
+\begin{theorem}[factorization under conditional independence]\label{theorem-factorization-under-conditional-independence}
 Suppose \(T\perp C\mid Z\), both conditional laws are absolutely continuous, and \(O=(X,\Delta,Z)\). Conditional on \(Z=z\),
 \[
 p_O(x,\delta\mid z)
@@ -123,7 +125,7 @@ in the absolutely continuous case.
 On \(\{\Delta=1\}\), an event occurs at \(x\) while censoring exceeds \(x\), giving \(f_T(x\mid z)S_C(x\mid z)\). On \(\{\Delta=0\}\), censoring occurs at \(x\) while the event exceeds \(x\), giving \(f_C(x\mid z)S_T(x\mid z)\). Multiplication over subjects separates the factors involving the event law from those involving the censoring law. Finally \(f_T=\lambda_TS_T\) and \(S_T=e^{-\Lambda_T}\).
 \end{proof}
 
-\begin{example}[Example (exponential likelihood).]
+\begin{example}[exponential likelihood]\label{example-exponential-likelihood}
 If \(T_i\sim\operatorname{Exp}(\lambda)\), the event-time log-likelihood is
 \[
 \ell(\lambda)=D\log\lambda-\lambda\sum_{i=1}^nX_i,
@@ -134,7 +136,7 @@ When \(D>0\), \(\widehat\lambda=D/\sum_iX_i\): the numerator is the number of ev
 
 ### Delayed entry and conditional sampling
 
-\begin{proposition}
+\begin{proposition}\label{proposition-delayed-entry-and-conditional-sampling}
 Suppose a subject enters at \(A\) and is sampled only if \(T\ge A\). Conditional on \(A=a\) and inclusion, the event-time density is
 \[
 t\longmapsto \frac{f_T(t)}{S_T(a)}1\{t\ge a\}.
@@ -163,7 +165,7 @@ Every later risk-set estimator remains valid with this \(Y_i\), provided entry i
 
 ### Support and estimability
 
-\begin{remark}
+\begin{remark}\label{remark-support-and-estimability}
 Even under independent censoring, \(S_T(t)\) is nonparametrically estimable only where subjects can remain uncensored and at risk. A convenient endpoint is
 \[
 \tau=\sup\{t:P(X\ge t)>0\}.

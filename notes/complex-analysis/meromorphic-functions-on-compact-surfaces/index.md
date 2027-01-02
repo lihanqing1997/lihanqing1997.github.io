@@ -5,42 +5,44 @@ breadcrumb_child_label_fr: "25. Fonctions méromorphes sur surfaces compactes"
 breadcrumb_child_label_zh: "25. 紧曲面上的亚纯函数"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/mittag-leffler-theorem-and-meromorphic-functions/"
+note_kind: chapter
+note_chapter: 25
 ---
 {% capture lesson %}
 
 ### Compact Riemann surfaces
 
-\begin{definition}
+\begin{definition}\label{definition-compact-riemann-surfaces}
 A compact Riemann surface is a compact connected one-dimensional complex manifold. Local coordinates make holomorphic and meromorphic functions meaningful exactly as in plane domains.
 \end{definition}
 
 ### Meromorphic functions are maps to the sphere
 
-\begin{proposition}
+\begin{proposition}\label{proposition-meromorphic-functions-are-maps-to-the-sphere}
 A meromorphic function on a compact Riemann surface is the same as a holomorphic map to \(\widehat{\mathbb C}\). Poles are points mapped to \(\infty\).
 \end{proposition}
 
 ### No nonconstant holomorphic functions
 
-\begin{theorem}
+\begin{theorem}\label{theorem-no-nonconstant-holomorphic-functions}
 Every holomorphic function on a compact Riemann surface is constant. Its absolute value attains a maximum, so the maximum principle forces constancy.
 \end{theorem}
 
 ### Divisors of meromorphic functions
 
-\begin{definition}
+\begin{definition}\label{definition-divisors-of-meromorphic-functions}
 The divisor of a nonzero meromorphic function records zeros with positive multiplicity and poles with negative multiplicity. On a compact surface, the total degree of this divisor is zero.
 \end{definition}
 
 ### Residue theorem on compact surfaces
 
-\begin{theorem}
+\begin{theorem}\label{theorem-residue-theorem-on-compact-surfaces}
 The sum of residues of a meromorphic one-form on a compact Riemann surface is zero. There is no boundary; local residue contributions must cancel globally.
 \end{theorem}
 
 ### Sphere example
 
-\begin{example}
+\begin{example}\label{example-sphere-example}
 On \(\widehat{\mathbb C}\), meromorphic functions are rational functions. The equality between total zero order and total pole order is the usual degree count for rational functions.
 \end{example}
 
@@ -58,7 +60,7 @@ is independent of local charts and treats zeros and poles symmetrically.
 
 ### Compactness forces constancy or surjectivity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-compactness-forces-constancy-or-surjectivity}
 Every holomorphic
 \(f:X\to\mathbb C\) on a compact connected Riemann surface is constant. Every
 nonconstant meromorphic \(f:X\to\widehat{\mathbb C}\) is surjective and has
@@ -82,7 +84,7 @@ For nonzero meromorphic \(f\), its divisor is
 \]
 Only finitely many terms are nonzero on compact \(X\).
 
-\begin{theorem}
+\begin{theorem}\label{theorem-divisors-and-degree}
 \[
 \deg\operatorname{div}(f)
 =\sum_{p\in X}\operatorname{ord}_p(f)=0.
@@ -100,7 +102,7 @@ one-form on a compact Riemann surface is zero, proving the identity.
 
 ### Global residue theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-global-residue-theorem}
 For every meromorphic
 one-form \(\omega\) on compact \(X\),
 \[

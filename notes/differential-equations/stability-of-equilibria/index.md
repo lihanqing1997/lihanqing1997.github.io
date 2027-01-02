@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. 平衡点稳定性"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/linear-systems-with-constant-coefficients/"
 note_next_url: "/notes/differential-equations/lyapunov-functions/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ their long-time limits. These are logically distinct.
 
 ### Lyapunov, asymptotic, and exponential stability
 
-\begin{definition}
+\begin{definition}\label{definition-lyapunov-asymptotic-and-exponential-stability}
 \(x^*\) is Lyapunov stable
 if for every \(\varepsilon>0\) there is \(\delta>0\) such that
 \[
@@ -35,7 +37,7 @@ locally.
 
 ### Linearization principle
 
-\begin{theorem}
+\begin{theorem}\label{theorem-linearization-principle}
 Suppose \(f\in C^1\),
 \(f(x^*)=0\), and \(A=Df(x^*)\).
 

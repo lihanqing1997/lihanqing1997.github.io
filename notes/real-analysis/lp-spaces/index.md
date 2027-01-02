@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "40. L^p 空间与完备性"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/uniform-integrability-and-vitali-theorem/"
 note_next_url: "/notes/real-analysis/inequalities-in-lp-spaces/"
+note_kind: chapter
+note_chapter: 40
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ note_next_url: "/notes/real-analysis/inequalities-in-lp-spaces/"
 
 Functions equal almost everywhere represent the same \(L^p\) element.
 
-\begin{definition}
+\begin{definition}\label{definition-norms-and-equivalence-classes}
 For \(1\le p<\infty\), \(L^p(\mu)\) consists of measurable functions modulo almost-everywhere equality with
 \[
 \|f\|_p=\left(\int|f|^p\,\mathrm{d}\mu\right)^{1/p}<\infty.
@@ -28,7 +30,7 @@ For \(p=\infty\),
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-norms-and-equivalence-classes}
 \(\|f\|_p=0\) if and only if \(f=0\) almost everywhere.
 \end{proposition}
 
@@ -36,11 +38,11 @@ For \(p=\infty\),
 If \(f=0\) almost everywhere, the integral is zero. Conversely, if \(\int |f|^p=0\), then for every \(n\), the set \(\{|f|>1/n\}\) has measure zero by Markov's inequality. The union over \(n\) is \(\{|f|>0\}\), so \(f=0\) almost everywhere.
 \end{proof}
 
-### H?lder inequality
+### Hölder inequality {#hlder-inequality}
 
-H?lder controls products by dual norms.
+Hölder controls products by dual norms.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-holder-inequality-hlder-inequality}
 If \(1\lt p\lt \infty\), \(1/p+1/q=1\), then \(\int |fg|\,\mathrm{d}\mu\le\|f\|_p\|g\|_q\).
 \end{theorem}
 
@@ -52,19 +54,19 @@ Normalize \(\|f\|_p=\|g\|_q=1\). Young's inequality \(ab\le a^p/p+b^q/q\) gives 
 
 The triangle inequality is the nontrivial part of the \(L^p\) norm.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-minkowski-inequality}
 For \(1\le p\le\infty\), \(\|f+g\|_p\le\|f\|_p+\|g\|_p\).
 \end{theorem}
 
 \begin{proof}
-The cases \(p=1,\infty\) are direct. For \(1\lt p\lt \infty\), write \(|f+g|^p\le |f||f+g|^{p-1}+|g||f+g|^{p-1}\). Apply H?lder to both terms with conjugate exponent \(q=p/(p-1)\), then divide by \(\|f+g\|_p^{p-1}\) when nonzero.
+The cases \(p=1,\infty\) are direct. For \(1\lt p\lt \infty\), write \(|f+g|^p\le |f||f+g|^{p-1}+|g||f+g|^{p-1}\). Apply Hölder to both terms with conjugate exponent \(q=p/(p-1)\), then divide by \(\|f+g\|_p^{p-1}\) when nonzero.
 \end{proof}
 
 ### Completeness
 
 \(L^p\) spaces are Banach spaces.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-completeness}
 For \(1\le p\le\infty\), \(L^p(\mu)\) is complete.
 \end{theorem}
 
@@ -92,7 +94,7 @@ which tends to zero as \(k\to\infty\). Since the original sequence is Cauchy, it
 For \(p=\infty\), choose a subsequence with successive essential-sup differences at most \(2^{-k}\). Outside the union of the corresponding null exceptional sets, the series of pointwise differences converges uniformly. Its limit is essentially bounded, the subsequence converges in essential sup, and Cauchy convergence again restores the full sequence.
 \end{proof}
 
-\begin{proposition}[Proposition (comparison on finite measure spaces).]
+\begin{proposition}[comparison on finite measure spaces]\label{proposition-comparison-on-finite-measure-spaces}
 If \(\mu(X)<\infty\) and \(1\le p<q\le\infty\), then
 \[
 L^q(\mu)\subset L^p(\mu),
@@ -102,7 +104,7 @@ L^q(\mu)\subset L^p(\mu),
 \end{proposition}
 
 \begin{proof}
-For finite \(q\), apply H?lder to \(|f|^p\cdot1\) with exponents \(q/p\) and \(q/(q-p)\):
+For finite \(q\), apply Hölder to \(|f|^p\cdot1\) with exponents \(q/p\) and \(q/(q-p)\):
 \[
 \int|f|^p
 \le\left(\int|f|^q\right)^{p/q}
@@ -115,7 +117,7 @@ Take \(p\)-th roots. The \(q=\infty\) case follows from \(|f|^p\le\|f\|_\infty^p
 
 \(L^2\) is special because its norm comes from an inner product.
 
-\begin{example}
+\begin{example}\label{example-hilbert-structure-of-l-2}
 In \(L^2\),
 \[
 \langle f,g\rangle=\int f\overline g\,\mathrm{d}\mu,

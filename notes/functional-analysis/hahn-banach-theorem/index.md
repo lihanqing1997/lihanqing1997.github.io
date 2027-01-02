@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 哈恩-巴拿赫定理"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/closed-graph-theorem/"
 note_next_url: "/notes/functional-analysis/separation-of-convex-sets/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Hahn-Banach is the mechanism that creates continuous linear functionals with pre
 
 The extension problem is easiest when allowable values are encoded by a sublinear majorant. The one-dimensional step is the only real inequality in the proof.
 
-\begin{definition}
+\begin{definition}\label{definition-sublinear-domination}
 A function \(p:X\to\mathbb R\) on a real vector space is sublinear if \(p(x+y)\le p(x)+p(y)\) and \(p(\lambda x)=\lambda p(x)\) for every \(\lambda\ge0\). A linear functional \(f\) on \(M\subset X\) is dominated by \(p\) if \(f(m)\le p(m)\) for all \(m\in M\).
 \end{definition}
 
-\begin{lemma}
+\begin{lemma}\label{lemma-sublinear-domination}
 Let \(M\subset X\) be a subspace, \(x_0\notin M\), and \(f:M\to\mathbb R\) linear with \(f\le p\). There exists \(\alpha\in\mathbb R\) such that \(F(m+tx_0)=f(m)+t\alpha\) defines a linear extension to \(M+\mathbb Rx_0\) still satisfying \(F\le p\).
 \end{lemma}
 
@@ -33,7 +35,7 @@ Therefore the interval \([\sup_m(f(m)-p(m+x_0)),\inf_m(p(m-x_0)-f(m))]\) is none
 
 After the one-dimensional extension is known, the full theorem is a maximal-extension argument. Zorn's lemma handles the bookkeeping over all intermediate domains.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-hahn-banach-extension-theorem}
 Let \(p:X\to\mathbb R\) be sublinear on a real vector space and let \(f:M\to\mathbb R\) be linear on a subspace \(M\) with \(f\le p\). Then there is a linear \(F:X\to\mathbb R\) extending \(f\) such that \(F\le p\) on \(X\).
 \end{theorem}
 
@@ -47,7 +49,7 @@ If \(N_0\ne X\), choose \(x_0\notin N_0\). The one-dimensional extension lemma e
 
 Choosing the sublinear function from the norm turns the algebraic theorem into an analytic extension theorem for continuous functionals.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-norm-preserving-extension}
 If \(M\subset X\) is a subspace of a real normed space and \(f\in M^*\), then there exists \(F\in X^*\) extending \(f\) with \(\|F\|=\|f\|\).
 \end{corollary}
 
@@ -59,7 +61,7 @@ Apply Hahn-Banach to \(p(x)=\|f\|\,\|x\|\). Since \(f(m)\le |f(m)|\le\|f\|\|m\|\
 
 Point separation is the first major consequence: every nonzero vector can be detected by a continuous linear functional of controlled norm.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-point-separation-and-norm-recovery}
 For every \(x_0\ne0\) in a normed space \(X\), there exists \(f\in X^*\) such that \(\|f\|=1\) and \(f(x_0)=\|x_0\|\). Consequently \(\|x\|=\sup_{\|f\|\le1}|f(x)|\).
 \end{corollary}
 
@@ -71,7 +73,7 @@ On \(M=\mathbb F x_0\), define \(f(\alpha x_0)=\alpha\|x_0\|\) in the real case,
 
 The complex case is recovered from the real theorem by extending the real part and reconstructing complex linearity.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-complex-hahn-banach}
 The norm-preserving extension theorem also holds for complex normed spaces.
 \end{theorem}
 
@@ -85,7 +87,7 @@ To control the norm, for \(F(x)\ne0\) choose \(\theta\) such that \(e^{i\theta}F
 
 This final observation records the conceptual role of Hahn-Banach. The theorem guarantees enough continuous linear functionals for weak topologies and separation arguments to work.
 
-\begin{remark}
+\begin{remark}\label{remark-dual-abundance}
 Hahn-Banach is the theorem that prevents the continuous dual from being too small. Weak topologies, convex separation, norm recovery, adjoints, and many minimax arguments all depend on this abundance of continuous linear functionals.
 \end{remark}
 

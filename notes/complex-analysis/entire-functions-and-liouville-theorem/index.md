@@ -6,42 +6,44 @@ breadcrumb_child_label_zh: "22. 整函数与刘维尔定理"
 note_back_url: "/notes/complex-analysis/"
 note_prev_url: "/notes/complex-analysis/normal-families/"
 note_next_url: "/notes/complex-analysis/infinite-products-and-weierstrass-theorem/"
+note_kind: chapter
+note_chapter: 22
 ---
 {% capture lesson %}
 
 ### Entire functions
 
-\begin{definition}
+\begin{definition}\label{definition-entire-functions}
 An entire function is holomorphic on all of \(\mathbb C\). Polynomials, exponentials, and trigonometric functions are entire; rational functions with finite poles are not.
 \end{definition}
 
 ### Liouville theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-liouville-theorem}
 Every bounded entire function is constant. Cauchy's estimate gives \(|f'(a)|\le M/R\) on every circle of radius \(R\), and letting \(R\to\infty\) yields \(f'(a)=0\).
 \end{theorem}
 
 ### Fundamental theorem of algebra
 
-\begin{corollary}
+\begin{corollary}\label{corollary-fundamental-theorem-of-algebra}
 Every nonconstant complex polynomial has a root. If a polynomial \(p\) had no zeros, then \(1/p\) would be bounded entire, hence constant, forcing \(p\) constant.
 \end{corollary}
 
 ### Growth and degree
 
-\begin{proposition}
+\begin{proposition}\label{proposition-growth-and-degree}
 If an entire function satisfies \(|f(z)|\le C(1+|z|)^m\), then \(f\) is a polynomial of degree at most \(m\). Cauchy's estimates force all derivatives of order greater than \(m\) to vanish.
 \end{proposition}
 
 ### Entire functions with omitted values
 
-\begin{remark}
+\begin{remark}\label{remark-entire-functions-with-omitted-values}
 Picard's theorems refine Liouville dramatically: an entire non-polynomial function cannot omit too many complex values. This sits beyond the basic note but explains the strength of entire-function theory.
 \end{remark}
 
 ### Examples
 
-\begin{example}
+\begin{example}\label{example-examples}
 The exponential function omits \(0\) but is unbounded. The sine function is entire and surjective onto \(\mathbb C\). Polynomials are exactly entire functions with a pole, rather than an essential singularity, at infinity.
 \end{example}
 
@@ -63,7 +65,7 @@ global growth and controls the complexity of zero factorizations.
 
 ### Fundamental theorem of algebra
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fundamental-theorem-of-algebra}
 Every nonconstant complex
 polynomial has a zero.
 \end{theorem}
@@ -88,7 +90,7 @@ coefficient decay bounds reconstruct growth through the power series.
 
 ### Jensen's formula
 
-\begin{theorem}[Theorem (Jensen).]
+\begin{theorem}[Jensen]\label{theorem-jensen}
 Suppose \(f\) is
 holomorphic near \(\overline{D(0,R)}\), \(f(0)\ne0\), and its zeros in the disc
 are \(a_k\), counted with multiplicity. Then

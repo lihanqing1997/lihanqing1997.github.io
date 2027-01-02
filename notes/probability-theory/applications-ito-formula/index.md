@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "51. 伊藤公式的应用"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/ito-formula/"
 note_next_url: "/notes/probability-theory/girsanov-theorem-change-of-measure/"
+note_kind: chapter
+note_chapter: 51
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Ito's formula is most useful when the right transformation reveals a linear equa
 
 ### Stochastic exponentials
 
-\begin{theorem}
+\begin{theorem}\label{theorem-stochastic-exponentials}
 If
 \[
 X_t=\int_0^t\theta_s\,\mathrm{d}B_s,
@@ -54,7 +56,7 @@ Z_t\,\mathrm{d}Y_t+\frac12Z_t\,\mathrm{d}[Y]_t
 
 ### Geometric Brownian motion
 
-\begin{theorem}
+\begin{theorem}\label{theorem-geometric-brownian-motion}
 The SDE
 \[
 \mathrm{d}X_t=\mu X_t\,\mathrm{d} t+\sigma X_t\,\mathrm{d}B_t,
@@ -84,7 +86,7 @@ Before a possible hit of zero, apply Ito to \(f(x)=\log x\):
 Integrate and exponentiate. The resulting explicit process is strictly positive and directly satisfies the SDE, so no hit of zero occurs.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-geometric-brownian-motion}
 \[
 \mathbb EX_t=X_0e^{\mu t},
 \qquad
@@ -96,7 +98,7 @@ X_0^2e^{2\mu t}(e^{\sigma^2t}-1).
 
 ### Ornstein-Uhlenbeck dynamics
 
-\begin{theorem}
+\begin{theorem}\label{theorem-ornstein-uhlenbeck-dynamics}
 The linear SDE
 \[
 \mathrm{d}X_t=-\theta X_t\,\mathrm{d} t+\sigma\,\mathrm{d}B_t,
@@ -132,7 +134,7 @@ Combining it with the stationary initial variance gives constant marginal varian
 
 ### Squared Bessel dynamics
 
-\begin{proposition}
+\begin{proposition}\label{proposition-squared-bessel-dynamics}
 If \(B_t\) is
 \(d\)-dimensional Brownian motion and
 \(R_t^2=\|B_t\|^2\), then
@@ -156,7 +158,7 @@ The local martingale
 
 ### Exit-time equations
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exit-time-equations}
 Let
 \(X\) be a diffusion with generator \(L\), and let
 \(\tau_D\) be the exit time from a bounded domain. If a sufficiently regular function \(u\) solves
@@ -182,7 +184,7 @@ Take expectations. Boundary conditions and dominated or localized convergence le
 
 ### Backward equations
 
-\begin{proposition}
+\begin{proposition}\label{proposition-backward-equations}
 If
 \(u\in C^{1,2}\) solves
 \[

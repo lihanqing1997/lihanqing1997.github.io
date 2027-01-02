@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Problèmes d’optimisation et minima locaux"
 breadcrumb_child_label_zh: "1. 优化问题与局部极小"
 note_back_url: "/notes/optimization/"
 note_next_url: "/notes/optimization/convex-sets-separation/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -17,7 +19,7 @@ variational posterior criterion.
 
 ### Objectives, feasible sets, and attainment
 
-\begin{definition}
+\begin{definition}\label{definition-objectives-feasible-sets-and-attainment}
 Let
 \(f:\mathbb R^d\to(-\infty,+\infty]\) be an extended-real-valued function.
 Its effective domain is
@@ -38,7 +40,7 @@ The notation deliberately permits \(X^\star=\varnothing\). For example,
 \(\inf_{x\in\mathbb R}e^x=0\), but no finite \(x\) attains the value. Existence
 therefore cannot be inferred merely from boundedness below.
 
-\begin{definition}
+\begin{definition}\label{definition-objectives-feasible-sets-and-attainment-2}
 A feasible point
 \(x^\star\in C\) is a local minimizer if there is \(r>0\) such that
 \(f(x^\star)\le f(x)\) for every \(x\in C\cap B(x^\star,r)\). It is a strict
@@ -54,7 +56,7 @@ isolated.
 
 ### Feasible directions and the tangent cone
 
-\begin{definition}
+\begin{definition}\label{definition-feasible-directions-and-the-tangent-cone}
 The Bouligand tangent
 cone of \(C\) at \(x\in C\) is
 \[
@@ -65,7 +67,7 @@ When \(C\) is convex,
 \(T_C(x)=\overline{\{t(y-x):t\ge0,\ y\in C\}}\).
 \end{definition}
 
-\begin{proposition}[First-order necessary condition.]
+\begin{proposition}[First-order necessary condition]\label{proposition-first-order-necessary-condition}
 Suppose \(f\) is differentiable at a local minimizer \(x^\star\) relative
 to \(C\). Then
 \[
@@ -96,7 +98,7 @@ the inequality to \(v\) and \(-v\) forces the gradient to vanish.
 
 ### Second-order tests and their limits
 
-\begin{theorem}[Second-order conditions.]
+\begin{theorem}[Second-order conditions]\label{theorem-second-order-conditions}
 Let \(f\)
 be twice differentiable in a neighborhood of an unconstrained stationary
 point \(x^\star\).
@@ -124,7 +126,7 @@ the segment from \(x^\star\) to \(x\) then gives
 away from \(x^\star\).
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-second-order-tests-and-their-limits}
 At the origin,
 \(f(x,y)=x^2-y^2\) has zero gradient and indefinite Hessian, so it is a
 saddle. The function \(g(x)=x^3\) has zero gradient and zero Hessian but is
@@ -135,7 +137,7 @@ not necessary, and a semidefinite Hessian is inconclusive.
 
 ### Why convexity changes the problem
 
-\begin{proposition}[Local minima of convex functions are global.]
+\begin{proposition}[Local minima of convex functions are global]\label{proposition-local-minima-of-convex-functions-are-global}
 If \(C\) and \(f:C\to\mathbb R\) are convex, every local
 minimizer of \(f\) on \(C\) is a global minimizer.
 \end{proposition}

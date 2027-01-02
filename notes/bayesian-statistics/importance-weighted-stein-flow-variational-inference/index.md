@@ -6,19 +6,21 @@ breadcrumb_child_label_zh: "39. 重要性加权、Stein 与流式变分推断"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/advanced-variational-inference/"
 note_next_url: "/notes/bayesian-statistics/entropic-variational-inference/"
+note_kind: chapter
+note_chapter: 39
 ---
 {% capture lesson %}
 
 ### Importance-weighted bounds
 
-\begin{definition}
+\begin{definition}\label{definition-importance-weighted-bounds}
 For proposal \(q_\phi(z\mid x)\) and samples \(z_1,\ldots,z_K\), the importance-weighted objective is
 \[
 \mathcal L_K=E\log\left({1\over K}\sum_{k=1}^K {p_\theta(x,z_k)\over q_\phi(z_k\mid x)}\right).
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-importance-weighted-bounds}
 \(\mathcal L_K\le \log p_\theta(x)\), and \(\mathcal L_K\) is nondecreasing in \(K\).
 \end{proposition}
 
@@ -28,17 +30,17 @@ Jensen gives the lower bound because the average importance weight has expectati
 
 ### Stein variational inference
 
-\begin{definition}
+\begin{definition}\label{definition-stein-variational-inference}
 Stein variational gradient descent transports particles by \(T_\epsilon(z)=z+\epsilon\phi(z)\), choosing \(\phi\) in an RKHS to most decrease \(D(T_{\epsilon\#}Q\|\Pi)\) at \(\epsilon=0\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-stein-variational-inference}
 Normalizing flows use explicit invertible maps and Jacobian determinants; Stein methods use interacting particles and kernelized gradients. Both enlarge the variational family beyond mean-field factorization.
 \end{remark}
 
 ### Reparameterization gradients and degeneracy
 
-\begin{proposition}
+\begin{proposition}\label{proposition-reparameterization-gradients-and-degeneracy}
 If \(z=T_\phi(\epsilon,x)\) with \(\epsilon\sim r\), gradients of reparameterized objectives can be written by differentiating through \(T_\phi\) under the expectation, provided domination conditions hold.
 \end{proposition}
 
@@ -48,7 +50,7 @@ Express the objective as \(\int F(T_\phi(\epsilon,x),\phi)r(\epsilon)\,\mathrm{d
 
 ### Stein identity
 
-\begin{definition}
+\begin{definition}\label{definition-stein-identity}
 For a smooth target density \(\pi\), the Langevin Stein operator is
 \[
 \mathcal A_\pi\phi(z)=\nabla\log\pi(z)^\top\phi(z)+\nabla\cdot\phi(z).
@@ -58,7 +60,7 @@ Under boundary conditions, \(E_\pi\mathcal A_\pi\phi=0\).
 
 ### Importance-weighted evidence bounds
 
-\begin{theorem}
+\begin{theorem}\label{theorem-importance-weighted-evidence-bounds}
 For
 \(z_{1:K}\stackrel{\mathrm{iid}}{\sim}q_\phi(z\mid x)\), define
 \[
@@ -88,7 +90,7 @@ For monotonicity, draw \(K+1\) weights and remove one uniformly at random. Condi
 
 ### Normalized-weight degeneracy
 
-\begin{definition}
+\begin{definition}\label{definition-normalized-weight-degeneracy}
 Normalized importance weights are
 \[
 \widetilde w_k
@@ -105,7 +107,7 @@ As latent dimension grows, variance of log weights often grows, causing one \(\w
 
 ### Stein identity by integration by parts
 
-\begin{theorem}
+\begin{theorem}\label{theorem-stein-identity-by-integration-by-parts}
 Let \(\pi\) be a continuously differentiable density on \(\mathbb R^d\), and let
 \(\phi:\mathbb R^d\to\mathbb R^d\) satisfy
 \[
@@ -131,7 +133,7 @@ Integrate over \(\mathbb R^d\). The divergence theorem and boundary condition ma
 
 ### Derivative of KL under transport
 
-\begin{theorem}
+\begin{theorem}\label{theorem-derivative-of-kl-under-transport}
 Let
 \[
 T_\epsilon(z)=z+\epsilon\phi(z),
@@ -166,7 +168,7 @@ The target term differentiates to
 
 ### Optimal RKHS transport direction
 
-\begin{theorem}[Theorem (SVGD direction).]
+\begin{theorem}[SVGD direction]\label{theorem-svgd-direction}
 Let \(\mathcal H^d\) be a vector-valued RKHS with scalar kernel \(k\). Among
 \(\|\phi\|_{\mathcal H^d}\le1\), the direction maximizing
 \[
@@ -200,7 +202,7 @@ The first term attracts particles toward high target density; the kernel-gradien
 
 ### Kernel Stein discrepancy
 
-\begin{definition}
+\begin{definition}\label{definition-kernel-stein-discrepancy}
 The kernel Stein discrepancy is
 \[
 \operatorname{KSD}(Q,\Pi)
@@ -220,7 +222,7 @@ KSD requires the target score but not its normalizing constant. For suitable ker
 
 ### Normalizing flows
 
-\begin{theorem}[Theorem (change of variables).]
+\begin{theorem}[change of variables]\label{theorem-change-of-variables}
 If
 \[
 Z=T_\phi(\varepsilon)

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 半群方法"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/conservation-laws/"
 note_next_url: "/notes/differential-equations/variational-methods/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ regularity, and long-time behavior.
 
 ### Strongly continuous semigroups
 
-\begin{definition}
+\begin{definition}\label{definition-strongly-continuous-semigroups}
 A \(C_0\)-semigroup on a
 Banach space \(X\) is a family \(T(t)\in\mathcal L(X)\), \(t\ge0\), such that
 \[
@@ -31,7 +33,7 @@ D(A)=\left\{x:\text{the limit exists}\right\}.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-strongly-continuous-semigroups}
 If \(A\in\mathcal L(X)\),
 then
 \[
@@ -47,7 +49,7 @@ Dirichlet, Neumann, or periodic domains generates different dynamics.
 
 ### Generation theorems
 
-\begin{theorem}[Theorem (Hille-Yosida, contraction case).]
+\begin{theorem}[Hille-Yosida, contraction case]\label{theorem-hille-yosida-contraction-case}
 A densely defined operator \(A\) generates a contraction
 \(C_0\)-semigroup if and only if \(A\) is closed,
 \((0,\infty)\subset\rho(A)\), and
@@ -68,7 +70,7 @@ semigroup exactly when \(A\) is maximal dissipative,
 \]
 for some \(\lambda>0\).
 
-\begin{example}[Example (Dirichlet heat flow).]
+\begin{example}[Dirichlet heat flow]\label{example-dirichlet-heat-flow}
 On
 \(X=L^2(\Omega)\), let \(A=\Delta\) with
 \(D(A)=H^2(\Omega)\cap H_0^1(\Omega)\). Integration by parts gives
@@ -81,7 +83,7 @@ dissipative and generates the heat semigroup.
 
 ### Classical and mild solutions
 
-\begin{theorem}[Theorem (variation of constants).]
+\begin{theorem}[variation of constants]\label{theorem-variation-of-constants}
 If
 \(A\) generates \(T(t)\), the inhomogeneous problem
 \[

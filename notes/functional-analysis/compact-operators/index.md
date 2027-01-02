@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 紧算子"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/adjoint-operators-and-spectrum/"
 note_next_url: "/notes/functional-analysis/spectral-theory-for-compact-self-adjoint-operators/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Compact operators behave like infinite-dimensional shadows of matrices. They sen
 
 Compactness is not boundedness; it is a stronger regularizing property. A compact operator turns bounded input sets into sets with convergent subsequences.
 
-\begin{definition}
+\begin{definition}\label{definition-compact-linear-maps}
 A bounded linear map \(T:X\to Y\) is compact if \(T(B_X)\) has compact closure in \(Y\), equivalently if every bounded sequence \((x_n)\) in \(X\) has a subsequence \((Tx_{n_k})\) converging in norm in \(Y\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-compact-linear-maps}
 Every compact linear map is bounded.
 \end{proposition}
 
@@ -31,7 +33,7 @@ If \(T\) were unbounded, choose \(x_n\) with \(\|x_n\|\le1\) and \(\|Tx_n\|\to\i
 
 Finite-rank maps are compact because bounded sets in finite-dimensional spaces have compact closure. They are the matrix-like examples inside infinite-dimensional analysis.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-finite-rank-operators}
 Every finite-rank bounded operator is compact.
 \end{proposition}
 
@@ -43,7 +45,7 @@ If \(\operatorname{Ran}T\) is finite-dimensional, then \(T(B_X)\) is bounded in 
 
 Compact operators form a closed class under operator-norm limits. This makes approximation by finite-rank operators a viable strategy whenever it is available.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-norm-limits}
 The norm limit of compact operators is compact.
 \end{theorem}
 
@@ -57,7 +59,7 @@ Let \(\|x_k\|\le M\). Given \(\varepsilon>0\), choose \(j\) with \(\|T-T_j\|M<\v
 
 Compactness is stable under composition with bounded maps. This ideal property explains why compact operators behave like a distinguished small class of operators.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-composition-ideal}
 If \(T:X\to Y\) is compact and \(A:W\to X\), \(B:Y\to Z\) are bounded, then \(TA\) and \(BT\) are compact.
 \end{proposition}
 
@@ -69,7 +71,7 @@ The image of a bounded set under \(A\) is bounded, so compactness of \(T\) makes
 
 Compact operators convert weak convergence into norm convergence under suitable hypotheses. This is one reason compactness is so useful in PDE and variational arguments.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-compactness-and-weak-convergence}
 If \(X\) is reflexive, \(T:X\to Y\) is compact, and \(x_n\rightharpoonup x\) weakly in \(X\), then \(Tx_n\to Tx\) in norm provided every subsequence has the same possible norm limit. In particular compact operators turn weakly convergent sequences into norm-convergent sequences.
 \end{proposition}
 
@@ -81,8 +83,8 @@ The sequence \((x_n)\) is bounded. Compactness gives every subsequence a further
 
 Integral operators show how compactness can arise from smoothing or equicontinuity rather than finite rank. They are the analytic prototype behind many compact embeddings.
 
-\begin{example}
-If \(K\in C([0,1]^2)\), the operator \(Tf(s)=\int_0^1K(s,t)f(t)\,\mathrm{d}t\) maps \(C[0,1]\) compactly into itself. Bounded sets are sent to uniformly bounded and equicontinuous families; Arzel?-Ascoli gives relative compactness.
+\begin{example}\label{example-integral-operators}
+If \(K\in C([0,1]^2)\), the operator \(Tf(s)=\int_0^1K(s,t)f(t)\,\mathrm{d}t\) maps \(C[0,1]\) compactly into itself. Bounded sets are sent to uniformly bounded and equicontinuous families; Arzelà–Ascoli gives relative compactness.
 \end{example}
 
 {% endcapture %}

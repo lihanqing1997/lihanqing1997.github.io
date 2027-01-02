@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "44. 简单、连续与光滑函数逼近"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/egorov-lusin-and-approximation-theorems/"
 note_next_url: "/notes/real-analysis/convolution-and-mollifiers/"
+note_kind: chapter
+note_chapter: 44
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Approximation is the method that lets one prove a theorem for simple or smooth f
 
 Simple functions are the first dense class in \(L^p\).
 
-\begin{theorem}
+\begin{theorem}\label{theorem-simple-functions-in-l-p}
 If \(1\le p\lt \infty\), simple functions are dense in \(L^p(\mu)\).
 \end{theorem}
 
@@ -27,7 +29,7 @@ For \(f\ge0\), dyadic simple approximations of \(f\wedge n\) converge pointwise 
 
 Regularity upgrades measurable approximations to continuous ones on Euclidean spaces.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-continuous-approximation-on-mathbb-r-d}
 For \(1\le p\lt \infty\), \(C_c(\mathbb R^d)\) is dense in \(L^p(\mathbb R^d)\).
 \end{theorem}
 
@@ -48,7 +50,7 @@ satisfies \(0\le\varphi_j\le1\), equals \(1\) on \(K_j\), and vanishes outside \
 Finite linear combinations of the \(\varphi_j\) approximate the simple function and belong to \(C_c(\mathbb R^d)\).
 \end{proof}
 
-\begin{lemma}[Lemma (continuity of translations).]
+\begin{lemma}[continuity of translations]\label{lemma-continuity-of-translations}
 If \(1\le p<\infty\) and \(\tau_hf(x)=f(x-h)\), then
 \[
 \|\tau_hf-f\|_p\longrightarrow0
@@ -69,7 +71,7 @@ and then \(h\to0\), \(\varepsilon\to0\).
 
 Convolution with smooth approximate identities produces smooth functions.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-smooth-approximation-by-mollifiers}
 If \(f\in L^p(\mathbb R^d)\), \(1\le p\lt \infty\), and \(\rho_\varepsilon(x)=\varepsilon^{-d}\rho(x/\varepsilon)\) is a standard mollifier, then \(\rho_\varepsilon*f\to f\) in \(L^p\).
 \end{theorem}
 
@@ -91,7 +93,7 @@ If \(\operatorname{supp}\rho\subset B(0,R)\), the integral uses only \(|h|\le R\
 
 Support matters in PDE and local analysis.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-approximation-with-support-control}
 If \(f\in L^p(\Omega)\) and \(\Omega\subset\mathbb R^d\) is open, then functions in \(C_c^\infty(\Omega)\) approximate \(f\) in \(L^p\) when \(f\) is supported away from the boundary; general \(f\) is handled by cutoff exhaustion.
 \end{proposition}
 
@@ -103,7 +105,7 @@ For support away from the boundary, extend \(f\) by zero and mollify with \(\var
 
 Density changes with the topology, even when the underlying measurable functions are the same.
 
-\begin{remark}
+\begin{remark}\label{remark-failure-of-sup-norm-density}
 Smooth functions are not dense in \(L^\infty\) under the essential sup norm. For example, no continuous \(g\) can approximate \(\mathbf1_{[0,\infty)}\) with essential-sup error below \(1/2\): continuity forces values near the jump to pass through the midpoint on sets of positive measure. Thus mollification converges in \(L^p\) for \(p<\infty\), and uniformly only when the original function is uniformly continuous.
 \end{remark}
 

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 替代损失与校准"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/margins-in-classification/"
 note_next_url: "/notes/statistical-learning/regularization/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Surrogate losses replace discontinuous decision losses by convex or smooth objec
 
 A surrogate is useful only if its risk remembers the original task.
 
-\begin{definition}
+\begin{definition}\label{definition-surrogate-risk}
 For binary \(Y\in\{-1,1\}\), a margin surrogate has risk
 \[
 R_\phi(f)=\mathbb E\,\phi(Yf(X)).
@@ -23,7 +25,7 @@ R_\phi(f)=\mathbb E\,\phi(Yf(X)).
 It is classification-calibrated if every sequence with \(R_\phi(f_n)\to\inf_f R_\phi(f)\) also has zero-one risk approaching the Bayes risk.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-surrogate-risk}
 Convexity helps computation; calibration is the statistical condition that prevents the convex problem from solving the wrong task.
 \end{remark}
 
@@ -31,7 +33,7 @@ Convexity helps computation; calibration is the statistical condition that preve
 
 Calibration can be checked pointwise through the conditional risk.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conditional-calibration}
 Let \(\eta=P(Y=1\mid X=x)\). For a convex differentiable margin loss \(\phi\), classification calibration holds if \(\phi'(0)<0\).
 \end{theorem}
 
@@ -47,7 +49,7 @@ At \(t=0\), \(C_\eta'(0)=(2\eta-1)\phi'(0)\). If \(\eta>1/2\), then \(C_\eta'(0)
 
 A calibrated surrogate gives a quantitative link between surrogate excess risk and classification excess risk.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-excess-risk-transfer}
 For every classification-calibrated convex margin loss, there exists a nondecreasing function \(\psi\) with \(\psi(0)=0\) such that
 \[
 \psi(R(g_f)-R^*)\le R_\phi(f)-R_\phi^*.
@@ -62,17 +64,17 @@ Define the best conditional surrogate risk under the correct sign and under the 
 
 The most common surrogates have different geometry but the same calibrated direction.
 
-\begin{example}
+\begin{example}\label{example-logistic-and-hinge-losses}
 The logistic loss \(\log(1+e^{-u})\) is smooth and strictly convex in the margin. The hinge loss \((1-u)_+\) is nonsmooth and produces sparse support-vector solutions in linear RKHS formulations.
 \end{example}
 
-\begin{remark}
+\begin{remark}\label{remark-logistic-and-hinge-losses}
 The logistic surrogate estimates conditional probabilities naturally through log-odds, while hinge loss focuses on the decision boundary and margin.
 \end{remark}
 
 ### Conditional Bayes risks of standard surrogates
 
-\begin{proposition}
+\begin{proposition}\label{proposition-conditional-bayes-risks-of-standard-surrogates}
 For
 \(C_\eta(t)=\eta\phi(t)+(1-\eta)\phi(-t)\):
 \[
@@ -97,7 +99,7 @@ Differentiate the smooth conditional risks and solve the first-order equations. 
 
 ### Proper scoring rules and probability estimation
 
-\begin{definition}
+\begin{definition}\label{definition-proper-scoring-rules-and-probability-estimation}
 A binary loss
 \(L(q,y)\), \(q\in[0,1]\), is proper if
 \[
@@ -106,7 +108,7 @@ A binary loss
 is minimized at \(q=\eta\), and strictly proper if this minimizer is unique.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-proper-scoring-rules-and-probability-estimation}
 Every differentiable strictly proper binary loss has conditional regret equal to a Bregman divergence:
 \[
 C_\eta(q)-C_\eta(\eta)=D_{-H}(\eta,q),
@@ -127,7 +129,7 @@ C_\eta(q)-H(\eta)
 Strict concavity of \(H\) makes the divergence positive away from \(q=\eta\).
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-proper-scoring-rules-and-probability-estimation}
 Log loss has
 \[
 C_\eta(q)-C_\eta(\eta)
@@ -143,7 +145,7 @@ Integrating gives \(2\|\widehat\eta-\eta\|_{L^2(P_X)}^2\) as a lower bound for l
 
 ### An explicit logistic regret transfer
 
-\begin{theorem}
+\begin{theorem}\label{theorem-an-explicit-logistic-regret-transfer}
 Let
 \(q_f(x)=\{1+e^{-f(x)}\}^{-1}\), and classify by
 \(g_f=\mathbf1\{f\ge0\}\). Then
@@ -166,7 +168,7 @@ Cauchy-Schwarz and the pointwise Pinsker bound give
 
 ### Hinge regret equals classification regret
 
-\begin{proposition}
+\begin{proposition}\label{proposition-hinge-regret-equals-classification-regret}
 For every score \(f\),
 \[
 R_{01}(g_f)-R_{01}^*
@@ -181,7 +183,7 @@ Fix \(\eta\). If \(f\) has the wrong sign, its conditional hinge risk is minimiz
 
 ### Composite losses and links
 
-\begin{definition}
+\begin{definition}\label{definition-composite-losses-and-links}
 A proper composite loss writes
 \[
 \ell(y,t)=L\{y,\psi^{-1}(t)\},
@@ -193,7 +195,7 @@ The link changes optimization geometry but not the probability functional elicit
 
 ### Multiclass calibration
 
-\begin{proposition}
+\begin{proposition}\label{proposition-multiclass-calibration}
 For
 \(Y\in\{1,\ldots,K\}\), softmax cross-entropy
 \[
@@ -214,7 +216,7 @@ The conditional risk is
 
 ### A calibrated loss can still generalize poorly
 
-\begin{remark}
+\begin{remark}\label{remark-a-calibrated-loss-can-still-generalize-poorly}
 Calibration is a population statement: it says that vanishing surrogate regret forces vanishing task regret. It does not guarantee that empirical surrogate risk can be estimated uniformly over a rich class, nor that an optimizer finds a near-global minimum. A complete argument needs three pieces:
 \[
 \text{optimization error}

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 有效影响函数"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/doubly-robust-estimation/"
 note_next_url: "/notes/causal-inference/instrumental-variables/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Efficient influence functions connect causal identification to semiparametric es
 
 ### Regular parametric submodels
 
-\begin{definition}
+\begin{definition}\label{definition-regular-parametric-submodels}
 A regular parametric submodel
 \(\{P_\varepsilon:|\varepsilon|<\delta\}\) through \(P=P_0\) has score
 \[
@@ -24,7 +26,7 @@ s(O)=
 \]
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition-regular-parametric-submodels-2}
 A functional \(\Psi(P)\) is pathwise differentiable at \(P\) if there exists
 \(\phi_P\in L_0^2(P)\) such that for every regular submodel,
 \[
@@ -37,7 +39,7 @@ Any such \(\phi_P\) in the tangent space is an influence function; the canonical
 
 ### Efficient influence function for a treatment-specific mean
 
-\begin{theorem}
+\begin{theorem}\label{theorem-efficient-influence-function-for-a-treatment-specific-mean}
 In the nonparametric observed-data model,
 \[
 \Psi_a(P)=\mathbb E\{m_a(X)\}
@@ -64,7 +66,7 @@ Weighting by \(\mathbf1(A=a)/p_a(X)\) reproduces its integral against \(P_X\). P
 \(P(\phi_as)\) for every score.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-efficient-influence-function-for-a-treatment-specific-mean}
 The ATE efficient influence function is
 \[
 \phi_\tau(O)=
@@ -76,7 +78,7 @@ The ATE efficient influence function is
 
 ### The efficiency bound
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-efficiency-bound}
 Every regular asymptotically linear estimator of \(\tau\) in the nonparametric model has asymptotic variance at least
 \[
 V_{\mathrm{eff}}=P\phi_\tau^2.
@@ -97,7 +99,7 @@ The stated expansion and central limit theorem attain equality.
 
 ### Variance decomposition
 
-\begin{proposition}
+\begin{proposition}\label{proposition-variance-decomposition}
 \[
 V_{\mathrm{eff}}=
 \mathbb E\left[
@@ -115,7 +117,7 @@ Conditional on \(X\), the two residual terms are mutually exclusive, centered, a
 
 ### One-step construction
 
-\begin{definition}
+\begin{definition}\label{definition-one-step-construction}
 Given an initial plug-in
 \(\Psi(\widehat P)\), the one-step estimator is
 \[
@@ -128,7 +130,7 @@ For the ATE this simplifies algebraically to AIPW. The correction estimates the 
 
 ### Von Mises expansion
 
-\begin{theorem}
+\begin{theorem}\label{theorem-von-mises-expansion}
 For a pathwise differentiable functional,
 \[
 \Psi(\widehat P)-\Psi(P)
@@ -149,7 +151,7 @@ Integrate the pathwise derivative along a smooth path from \(P\) to \(\widehat P
 
 ### Nonregular targets
 
-\begin{example}
+\begin{example}\label{example-nonregular-targets}
 The optimal treatment value
 \[
 \Psi(P)=\mathbb E\max\{m_1(X),m_0(X)\}

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "20. PAC-贝叶斯界"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/distribution-shift-and-domain-adaptation/"
 note_next_url: "/notes/statistical-learning/compatibility-irrepresentability-support-recovery/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ PAC-Bayes theory gives high-probability risk bounds for randomized predictors. I
 
 PAC-Bayes compares a data-dependent distribution over hypotheses with a prior distribution chosen before seeing the sample.
 
-\begin{definition}
+\begin{definition}\label{definition-randomized-predictors}
 Let \(\mathcal H\) be a hypothesis space, \(P_0\) a prior probability on \(\mathcal H\), and \(Q\) a data-dependent posterior probability on \(\mathcal H\). The Gibbs risk is
 \[
 R(Q)=\int R(h)\,Q(\mathrm{d}h),
@@ -24,7 +26,7 @@ R_n(Q)=\int R_n(h)\,Q(\mathrm{d}h).
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-randomized-predictors}
 The word posterior here means any data-dependent distribution \(Q\). It need not be the Bayesian posterior from a likelihood.
 \end{remark}
 
@@ -32,7 +34,7 @@ The word posterior here means any data-dependent distribution \(Q\). It need not
 
 The variational form of KL is the algebraic heart of PAC-Bayes.
 
-\begin{lemma}
+\begin{lemma}\label{lemma-change-of-measure}
 For any measurable \(\phi\) and any \(Q\ll P_0\),
 \[
 Q\phi\le \operatorname{KL}(Q\|P_0)+\log P_0e^\phi.
@@ -51,7 +53,7 @@ Rearranging this inequality for the chosen \(Q\) gives the claim. Equivalently, 
 
 The bound holds simultaneously over all posteriors because the random quantity integrated over the prior is controlled before choosing \(Q\).
 
-\begin{theorem}
+\begin{theorem}\label{theorem-a-basic-pac-bayes-inequality}
 Assume \(0\le\ell(h,Z)\le1\). With probability at least \(1-\delta\), for every \(Q\ll P_0\),
 \[
 R(Q)\le R_n(Q)+
@@ -68,7 +70,7 @@ For each fixed \(h\), concentration controls the deviation between \(R_n(h)\) an
 
 PAC-Bayes bounds can be optimized over \(Q\), giving a regularized empirical objective.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-choosing-the-posterior}
 Minimizing
 \[
 Q R_n+\frac{1}{\eta n}\operatorname{KL}(Q\|P_0)
@@ -85,7 +87,7 @@ Use the same variational identity with \(\phi=-\eta nR_n(h)\). The minimizing di
 
 ### The Donsker-Varadhan identity with equality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-donsker-varadhan-identity-with-equality}
 If
 \(P_0e^\phi<\infty\), then
 \[
@@ -110,7 +112,7 @@ Rearrangement proves the upper bound, and \(Q=Q^*\) makes the KL divergence zero
 
 ### A Bernoulli-kl PAC-Bayes theorem
 
-\begin{definition}
+\begin{definition}\label{definition-a-bernoulli-kl-pac-bayes-theorem}
 For \(q,p\in[0,1]\),
 \[
 \operatorname{kl}(q\|p)
@@ -118,7 +120,7 @@ For \(q,p\in[0,1]\),
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-a-bernoulli-kl-pac-bayes-theorem}
 If losses lie in \([0,1]\), then with probability at least \(1-\delta\), simultaneously for every \(Q\ll P_0\),
 \[
 \operatorname{kl}\{R_n(Q)\|R(Q)\}
@@ -140,7 +142,7 @@ Joint convexity of binary KL and Jensen's inequality yield
 \]
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-a-bernoulli-kl-pac-bayes-theorem}
 Pinsker's inequality gives
 \[
 R(Q)\le R_n(Q)+
@@ -151,7 +153,7 @@ R(Q)\le R_n(Q)+
 
 ### A Catoni bound
 
-\begin{theorem}
+\begin{theorem}\label{theorem-a-catoni-bound}
 For every \(\lambda>0\), with probability at least \(1-\delta\), simultaneously for all \(Q\ll P_0\),
 \[
 R(Q)\le
@@ -170,7 +172,7 @@ Apply this independently to empirical losses, rearrange to an exponential superm
 
 ### Gibbs classifiers and majority votes
 
-\begin{definition}
+\begin{definition}\label{definition-gibbs-classifiers-and-majority-votes}
 A Gibbs classifier samples
 \(h\sim Q\) independently for each prediction. Its risk is \(R(Q)\). A majority vote predicts
 \[
@@ -179,7 +181,7 @@ B_Q(x)=\operatorname{sign}\int h(x)\,Q(\mathrm{d}h)
 for \(h(x)\in\{-1,1\}\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-gibbs-classifiers-and-majority-votes}
 \[
 R(B_Q)\le2R(Q).
 \]
@@ -199,7 +201,7 @@ The bound can be loose because it ignores dependence among voters. The PAC-Bayes
 
 ### Localized priors and oracle behavior
 
-\begin{proposition}
+\begin{proposition}\label{proposition-localized-priors-and-oracle-behavior}
 Let
 \(B(h^*,\varepsilon)\) be a risk-local neighborhood of a comparator \(h^*\), and choose \(Q\) as the prior conditioned on that set. Then
 \[
@@ -226,7 +228,7 @@ A prior chosen after inspecting the same sample invalidates the standard proof b
 
 ### PAC-Bayes and generalized Bayesian posteriors
 
-\begin{proposition}
+\begin{proposition}\label{proposition-pac-bayes-and-generalized-bayesian-posteriors}
 The Gibbs posterior
 \[
 Q_\eta(\mathrm{d}h)\propto

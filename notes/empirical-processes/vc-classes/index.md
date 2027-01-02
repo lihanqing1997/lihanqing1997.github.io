@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. VC 类"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/symmetrization-and-rademacher-processes/"
 note_next_url: "/notes/empirical-processes/entropy-of-smooth-classes/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Vapnik–Chervonenkis theory turns a combinatorial restriction on possible label
 
 ### Traces and shattering
 
-\begin{definition}
+\begin{definition}\label{definition-traces-and-shattering}
 Let \(\mathcal C\) be a class of subsets of \(\mathcal X\). Its trace on \(S=\{x_1,\ldots,x_n\}\) is
 \[
 \mathcal C|_S=\{C\cap S:C\in\mathcal C\}.
@@ -26,13 +28,13 @@ The growth function is
 The class shatters \(S\) if \(\mathcal C|_S=2^S\). Its VC dimension \(V(\mathcal C)\) is the largest cardinality of a shattered finite set, with value \(\infty\) if no finite bound exists.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-traces-and-shattering}
 The lower half-lines \((-\infty,t]\) shatter one point but cannot shatter two ordered points, so their VC dimension is \(1\). All intervals \([a,b]\) shatter any two points but not three: the labeling that keeps the two outer points and excludes the middle one is impossible. Thus their VC dimension is \(2\).
 \end{example}
 
 ### The Sauer–Shelah lemma
 
-\begin{theorem}[Theorem (Sauer–Shelah).]
+\begin{theorem}[Sauer–Shelah]\label{theorem-sauershelah}
 If \(V(\mathcal C)=V<\infty\), then for every \(n\),
 \[
 \Pi_{\mathcal C}(n)
@@ -63,7 +65,7 @@ The change from \(2^n\) to \(n^V\) is decisive. After taking a logarithm, the ap
 
 ### From growth to metric entropy
 
-\begin{theorem}[Theorem (VC entropy bound).]
+\begin{theorem}[VC entropy bound]\label{theorem-vc-entropy-bound}
 If \(\mathcal C\) has VC dimension \(V<\infty\), then universal constants \(A,c>0\) exist such that, for every probability measure \(Q\) and \(0<\varepsilon<1\),
 \[
 N\!\left(\varepsilon,\{1_C:C\in\mathcal C\},L_2(Q)\right)
@@ -78,7 +80,7 @@ Equivalently,
 
 The proof samples a finite approximation from \(Q\), uses the Sauer–Shelah bound on its possible traces, and shows that sets separated in \(L_1(Q)\) remain distinguishable on that sample. The resulting polynomial exponent can be sharpened, but its precise universal constant is rarely important in empirical-process applications.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-from-growth-to-metric-entropy}
 A measurable VC class of sets is \(P\)-Glivenko–Cantelli and \(P\)-Donsker for every \(P\). Indeed,
 \[
 \int_0^1\sqrt{V\log(A/\varepsilon)}\,\mathrm{d}\varepsilon<\infty.
@@ -87,7 +89,7 @@ A measurable VC class of sets is \(P\)-Glivenko–Cantelli and \(P\)-Donsker for
 
 ### VC-subgraph classes
 
-\begin{definition}
+\begin{definition}\label{definition-vc-subgraph-classes}
 The subgraph of a real-valued function \(f\) is
 \[
 \operatorname{subgraph}(f)
@@ -97,7 +99,7 @@ A function class \(\mathcal F\) is VC-subgraph if
 \(\{\operatorname{subgraph}(f):f\in\mathcal F\}\) is a VC class of sets.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-vc-subgraph-classes}
 Let \(\mathcal F\) be VC-subgraph with dimension \(V\) and envelope \(F\). For every probability measure \(Q\) with \(\|F\|_{Q,2}>0\),
 \[
 N\!\left(
@@ -112,7 +114,7 @@ for universal constants \(A,c\). If \(PF^2<\infty\) and measurability is control
 
 ### Geometric examples
 
-\begin{proposition}
+\begin{proposition}\label{proposition-geometric-examples}
 The following dimensions are exact:
 
 1. affine halfspaces in \(\mathbb R^d\): \(d+1\);
@@ -121,7 +123,7 @@ The following dimensions are exact:
 4. linear threshold functions \(1\{w^\top x>0\}\) on \(\mathbb R^d\): \(d\).
 \end{proposition}
 
-\begin{example}[Example (finite-dimensional linear spaces).]
+\begin{example}[finite-dimensional linear spaces]\label{example-finite-dimensional-linear-spaces}
 If \(g_1,\ldots,g_d\) are fixed functions, then
 \[
 \mathcal F=\left\{\sum_{j=1}^d\theta_jg_j:\theta\in\mathbb R^d\right\}
@@ -131,7 +133,7 @@ is VC-subgraph with dimension at most \(d+2\). Indeed, deciding whether \(t<f_\t
 
 ### Permanence under operations
 
-\begin{proposition}
+\begin{proposition}\label{proposition-permanence-under-operations}
 Finite VC dimension is preserved under complements, inverse images, finite unions and intersections, and monotone transformations. More precisely, if \(\mathcal C_1,\ldots,\mathcal C_k\) have finite VC dimensions, then
 \[
 \left\{\bigcup_{j=1}^k C_j:C_j\in\mathcal C_j\right\},

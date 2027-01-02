@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 局部渐近正态性"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/gaussian-shift-experiments/"
 note_next_url: "/notes/statistical-decision-theory/local-asymptotic-minimax-theory/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Local asymptotic normality is a quadratic approximation of the entire likelihood
 
 ### The LAN property
 
-\begin{definition}
+\begin{definition}\label{definition-the-lan-property}
 A sequence of experiments
 \(\{P_{n,\theta}:\theta\in\Theta\subset\mathbb R^p\}\) is locally asymptotically normal at \(\theta_0\) with rate matrices \(r_n\) and information \(I\) if, for every fixed \(h\),
 \[
@@ -34,7 +36,7 @@ The same matrix \(I\) is the covariance of the central sequence and the negative
 
 ### Quadratic mean differentiability
 
-\begin{definition}
+\begin{definition}\label{definition-quadratic-mean-differentiability}
 A dominated model
 \(\{p_\theta:\theta\in\Theta\}\) is differentiable in quadratic mean at \(\theta_0\) if a score
 \(\dot\ell_{\theta_0}\in L_2^p(P_{\theta_0})\) exists such that
@@ -48,7 +50,7 @@ A dominated model
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-quadratic-mean-differentiability}
 Quadratic mean differentiability implies
 \[
 P_{\theta_0}\dot\ell_{\theta_0}=0,
@@ -72,7 +74,7 @@ using the quadratic-mean expansion. The coefficient of the linear term is
 
 ### DQM implies LAN for i.i.d. samples
 
-\begin{theorem}
+\begin{theorem}\label{theorem-dqm-implies-lan-for-i-i-d-samples}
 If the one-observation model is differentiable in quadratic mean at \(\theta_0\), then for i.i.d. observations and every fixed \(h\),
 \[
 \log\frac{\mathrm{d}P_{\theta_0+h/\sqrt n}^{\,n}}
@@ -122,7 +124,7 @@ after truncating rare large \(s\). Summing linear terms yields
 
 ### Weak convergence to the Gaussian shift
 
-\begin{theorem}
+\begin{theorem}\label{theorem-weak-convergence-to-the-gaussian-shift}
 If LAN holds, then for every finite
 \(K=\{h_0=0,h_1,\ldots,h_k\}\), the local experiments
 \[
@@ -147,7 +149,7 @@ By the continuous-mapping theorem it converges jointly to the corresponding vect
 
 ### Local alternatives and the central sequence
 
-\begin{corollary}
+\begin{corollary}\label{corollary-local-alternatives-and-the-central-sequence}
 Under
 \(P_{n,\theta_0+r_n^{-1}h}\),
 \[
@@ -159,7 +161,7 @@ This follows from Le Cam's third lemma. Local alternatives change the mean of th
 
 ### Reparameterization
 
-\begin{proposition}
+\begin{proposition}\label{proposition-reparameterization}
 If \(\eta=\phi(\theta)\) is differentiable at \(\theta_0\) with nonsingular Jacobian
 \(J=\partial\phi(\theta_0)/\partial\theta^\top\), then the information in \(\eta\)-coordinates is
 \[

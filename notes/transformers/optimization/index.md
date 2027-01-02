@@ -12,7 +12,8 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Calculate a parameter update, combine token gradients across batches, and interpret a change in validation loss.</p>
+**Learning goal.** Calculate a parameter update, combine token gradients across batches, and interpret a change in validation loss.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="attention" lab_label="Lab 2 · Attention" %}
@@ -38,7 +39,7 @@ The gradient at zero is \(-1/3\). Plain gradient descent with learning rate \(\e
 
 In many dimensions the gradients can alternate sign or have very different scales. Adam uses two running averages, \(m_t\) for the gradient \(g_t\) and \(v_t\) for its coordinatewise square \(g_t^2\). For a constant mean gradient \(g\), initializing the first average at zero gives \(\mathbb E[m_t]=(1-\beta_1)\sum_{s=1}^t\beta_1^{t-s}g=(1-\beta_1^t)g\). Dividing \(m_t\) by \(1-\beta_1^t\) corrects this initialization effect. The same argument applies to \(v_t\) with \(\beta_2\) when \(\mathbb E[g_t^2]\) is constant.
 
-\begin{definition}[[Definition 4.1 (AdamW update).](#adamw-step){: .note-permalink}]
+\begin{definition}[AdamW update]\label{adamw-step}
 Let \(g_t\) be a gradient of the data loss, with \(m_0=v_0=0\), \(0\le\beta_1,\beta_2<1\), and \(\epsilon>0\). Products, square roots, and division below act coordinatewise:
 \[
 \begin{aligned}
@@ -50,12 +51,10 @@ v_t&=\beta_2v_{t-1}+(1-\beta_2)g_t^2,\\
 \]
 AdamW combines adaptive moment estimates with decoupled weight decay. The learning rate \(\eta_t\) sets the step scale, \(\lambda\) controls shrinkage, and \(\epsilon\) keeps division well defined when a second moment is small. The first moment averages signed gradients. The second moment changes the units of a step in each coordinate. AdamW applies weight decay separately from that rescaling. <a href="#source-adam" aria-label="Source 1">[1]</a> <a href="#source-adamw" aria-label="Source 2">[2]</a>
 \end{definition}
-{: #adamw-step data-result-number="4.1"}
 
-\begin{example}[[Worked example 4.2 (Why the first step depends mostly on sign).](#first-update){: .note-permalink}]
+\begin{workedexample}[Why the first step depends mostly on sign]\label{first-update}
 Let \(\theta_0=(2,-1)\), \(g_1=(4,-2)\), \(\eta=0.01\), \(\lambda=0.1\). Bias correction gives \(\hat m_1=g_1,\hat v_1=g_1^2\). Neglecting \(\epsilon\) relative to 2, the data step is \((-0.01,0.01)\). Applying the decay factor \(0.999\) gives \(\theta_1\simeq(1.988,-0.989)\). This sign-like first step need not persist once gradients change across batches.
-\end{example}
-{: #first-update data-result-number="4.2"}
+\end{workedexample}
 
 ### Interpreting a learning curve {#interpreting-a-learning-curve}
 
@@ -76,91 +75,57 @@ A scalar example shows why the ordering matters. Two equally sized microbatches 
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-averaging-batches}
+One microbatch has 2 targets with average gradient 3. Another has 6 targets with average gradient 1. Find the gradient for the combined batch and explain how to accumulate it with one optimizer update.
 
-<li id="exercise-averaging-batches" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-averaging-batches">Exercise 4.1.</a></strong> One microbatch has 2 targets with average gradient 3. Another has 6 targets with average gradient 1. Find the gradient for the combined batch and explain how to accumulate it with one optimizer update.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 For microbatch \(k\), multiply its mean gradient \(g_k\) by its number of targets \(n_k\). What denominator gives the mean over both groups?
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Hold \(\theta\) at the same value for both microbatches. Recover the two gradient sums, \(2\cdot3=6\) and \(6\cdot1=6\). The full token-average gradient is \((6+6)/(2+6)=1.5\). Averaging the two reported means instead would give \((3+1)/2=2\), giving each of the two targets in the first group three times the weight of a target in the second.
 
 Accumulate \(\nabla s_1/8\) and \(\nabla s_2/8\), then call the optimizer once. An update after the first microbatch evaluates the second gradient at new weights. For AdamW it also advances both running moments twice.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-bias-correction}
+Take one scalar with \(\theta_0=2\), \(g_1=4\), \(\beta_1=0.9\), \(\beta_2=0.99\), \(\lambda=0.1\) and \(\eta=0.01\). Compute the first AdamW update ignoring \(\epsilon\) here. What if \(g_1\) is multiplied by 10?
 
-</li>
-
-<li id="exercise-bias-correction" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-bias-correction">Exercise 4.2.</a></strong> Take one scalar with \(\theta_0=2\), \(g_1=4\), \(\beta_1=0.9\), \(\beta_2=0.99\), \(\lambda=0.1\) and \(\eta=0.01\). Compute the first AdamW update ignoring \(\epsilon\) here. What if \(g_1\) is multiplied by 10?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Separate uncorrected moments, bias correction, the adaptive step and the decay term.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The raw moments are \(m_1=0.4\) and \(v_1=0.16\). Divide by \(0.1\) and \(0.01\) respectively to get \(\hat m_1=4\), \(\hat v_1=16\). The new value is \((1-0.001)2-0.01(4/\sqrt{16})=1.988\). Scaling the gradient by 10 multiplies the numerator and the square root by 10, so the data step is again \(-0.01\) under the stated approximation. In later iterations the ratio depends on the history of gradients.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-validation-probability}
+A validation set contains one binary prediction with observed class \(B\). Two checkpoints assign \(B\) probabilities \(0.6\) and \(0.8\). Compute their accuracy, their losses, and the improvement on the probability scale.
 
-</li>
-
-<li id="exercise-validation-probability" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-validation-probability">Exercise 4.3.</a></strong> A validation set contains one binary prediction with observed class \(B\). Two checkpoints assign \(B\) probabilities \(0.6\) and \(0.8\). Compute their accuracy, their losses, and the improvement on the probability scale.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Accuracy checks which class ranks first. Negative log-likelihood uses the actual probability of the observation.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 In both cases \(B\) is the more probable class, so each accuracy is 1. The losses are \(-\log0.6\simeq0.511\) and \(-\log0.8\simeq0.223\) nats. Exponentiating their difference gives \(e^{0.511-0.223}\simeq1.33\), the ratio \(0.8/0.6\). On a single item this says exactly how its probability changed. Generalizing to unseen documents requires a validation sample that represents those documents.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-accumulate-clipping}
+Two microbatches contain 10 and 30 scored targets. Their mean gradients are \(4\) and \(-1\). With a scalar clipping threshold of \(1\), calculate the update direction if you clip after accumulation and if you clip each mean first.
 
-</li>
-
-<li id="exercise-accumulate-clipping" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-accumulate-clipping">Exercise 4.4.</a></strong> Two microbatches contain 10 and 30 scored targets. Their mean gradients are \(4\) and \(-1\). With a scalar clipping threshold of \(1\), calculate the update direction if you clip after accumulation and if you clip each mean first.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Restore the two token sums before averaging. Apply the clipping rule at the indicated stage.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The true batch gradient is \((10\cdot4+30(-1))/40=0.25\), so global clipping keeps it. Clipping first gives \((10\cdot1+30(-1))/40=-0.5\). Descent therefore moves the parameter in opposite directions. A log reporting only the number of processed tokens would miss this implementation difference.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">We can now learn the parameters. What information is present in an embedding row before learning a predictor? <a href="../embeddings-and-position/">Token embeddings and position →</a></p>
 

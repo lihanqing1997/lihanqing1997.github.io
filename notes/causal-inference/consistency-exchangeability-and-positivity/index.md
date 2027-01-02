@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 一致性、可交换性与正性"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/potential-outcomes/"
 note_next_url: "/notes/causal-inference/average-treatment-effects/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Identification of causal effects from observational data rests on three logicall
 
 ### Conditional exchangeability
 
-\begin{definition}
+\begin{definition}\label{definition-conditional-exchangeability}
 Conditional exchangeability for binary treatment is
 \[
 \{Y(0),Y(1)\}\perp\!\!\!\perp A\mid X.
@@ -29,7 +31,7 @@ Exchangeability is not a testable independence in the observed law because one p
 
 ### Positivity and overlap
 
-\begin{definition}
+\begin{definition}\label{definition-positivity-and-overlap}
 Positivity requires
 \[
 0<e(X)<1\quad\text{almost surely on the target population},
@@ -43,7 +45,7 @@ Structural nonpositivity occurs when treatment is impossible in part of the targ
 
 ### The adjustment formula
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-adjustment-formula}
 Under consistency, conditional mean exchangeability, and positivity,
 \[
 \mathbb EY(a)=
@@ -69,7 +71,7 @@ Mean exchangeability replaces the inner mean by
 
 ### Inverse-probability representation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-inverse-probability-representation}
 Under the same assumptions,
 \[
 \mathbb EY(1)=\mathbb E\left\{\frac{AY}{e(X)}\right\},
@@ -90,7 +92,7 @@ Integrate and use the adjustment theorem. The control identity is identical.
 
 ### Why positivity is an identification condition
 
-\begin{example}[Counterexample.]
+\begin{example}[Counterexample]\label{example-counterexample}
 Suppose
 \(A=X\) with \(X\in\{0,1\}\). Then no controls are observed at \(X=1\) and no treated units at \(X=0\). The observed law identifies
 \(m_1(1)\) and \(m_0(0)\), but not \(m_0(1)\) or \(m_1(0)\). Even if conditional exchangeability is asserted, the ATE over both covariate strata remains unidentified without extrapolation restrictions.
@@ -98,7 +100,7 @@ Suppose
 
 ### Minimal sufficient adjustment sets
 
-\begin{proposition}
+\begin{proposition}\label{proposition-minimal-sufficient-adjustment-sets}
 If
 \(\{Y(0),Y(1)\}\perp\!\!\!\perp A\mid X\) and a statistic \(b(X)\) satisfies
 \(A\perp\!\!\!\perp X\mid b(X)\), then
@@ -119,7 +121,7 @@ Exchangeability removes \(A\) from the first factor; the balancing property remo
 
 ### Conditioning on the wrong variables
 
-\begin{example}[Collider bias.]
+\begin{example}[Collider bias]\label{example-collider-bias}
 Let
 \(A\) and \(Y\) be independent causes of \(C\). Marginally \(A\perp Y\), but conditioning on \(C\) generally associates them. Thus “adjust for every observed variable” is not a valid strategy. Variables affected by treatment can also block part of the causal effect or induce selection bias.
 \end{example}

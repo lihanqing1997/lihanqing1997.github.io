@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 似然、分数与信息"
 note_back_url: "/notes/statistical-inference/"
 note_prev_url: "/notes/statistical-inference/statistical-models-experiments/"
 note_next_url: "/notes/statistical-inference/sufficiency-ancillarity-exponential-families/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Likelihood compares parameter values after the data have been observed. Its firs
 
 ### Likelihood and score
 
-\begin{definition}
+\begin{definition}\label{definition-likelihood-and-score}
 In a dominated model with density \(p_\theta\), the likelihood at \(x\) is \(L(\theta;x)=p_\theta(x)\). On \(\{p_\theta(x)>0\}\), define
 \[
 \ell(\theta;x)=\log p_\theta(x),\qquad
@@ -32,7 +34,7 @@ Derivatives of \(\log p_\theta\) are meaningful only where the support is locall
 
 ### Fisher information identities
 
-\begin{definition}[Definition (Fisher information).]
+\begin{definition}[Fisher information]\label{definition-fisher-information}
 If \(s_\theta\in L^2(P_\theta)^d\), the information matrix is
 \[
 I(\theta)=\mathbb E_\theta[s_\theta(X)s_\theta(X)^\top].
@@ -40,7 +42,7 @@ I(\theta)=\mathbb E_\theta[s_\theta(X)s_\theta(X)^\top].
 It is positive semidefinite because \(a^\top I(\theta)a=\mathbb E_\theta(a^\top s_\theta)^2\ge0\).
 \end{definition}
 
-\begin{theorem}[Theorem (first and second information identities).]
+\begin{theorem}[first and second information identities]\label{theorem-first-and-second-information-identities}
 Suppose \(\Theta\) is open, the support does not depend on \(\theta\), \(p_\theta(x)\) is twice differentiable, and differentiation can be passed under the integral sign. Then
 \[
 \mathbb E_\theta s_\theta(X)=0,\qquad
@@ -63,7 +65,7 @@ Differentiate this zero identity with respect to \(\theta_k\):
 Since \(\partial_ks_{\theta,j}=\partial_{kj}^2\ell_\theta=-J_{\theta,jk}\), rearrangement gives \(\mathbb E_\theta J_{\theta,jk}=\mathbb E_\theta(s_{\theta,j}s_{\theta,k})\).
 \end{proof}
 
-\begin{corollary}[Corollary (information additivity).]
+\begin{corollary}[information additivity]\label{corollary-information-additivity}
 For \(n\) independent observations with information matrices \(I_i(\theta)\),
 \[
 I_n(\theta)=\sum_{i=1}^n I_i(\theta).
@@ -77,7 +79,7 @@ The joint score is \(\sum_i s_{\theta,i}\). The cross terms have expectation zer
 
 ### Normal location-scale calculation
 
-\begin{example}
+\begin{example}\label{example-normal-location-scale-calculation}
 If \(X\sim N(\mu,\sigma^2)\) and \(\theta=(\mu,\sigma)^\top\), then
 \[
 s_\mu(X)=\frac{X-\mu}{\sigma^2},\qquad
@@ -97,7 +99,7 @@ The zero off-diagonal term follows from \(\mathbb EZ^3=0\): mean and scale are i
 
 ### Reparametrization
 
-\begin{proposition}
+\begin{proposition}\label{proposition-reparametrization}
 Let \(\eta=g(\theta)\) be a \(C^1\) one-to-one reparametrization with inverse \(\theta=h(\eta)\) and Jacobian \(D h(\eta)\). Then
 \[
 s_\eta=(D h(\eta))^\top s_\theta,\qquad
@@ -115,7 +117,7 @@ This covariance law is why Fisher information behaves as a Riemannian metric rat
 
 Pointwise differentiability of densities is stronger than necessary and can be unstable under changes of versions. The intrinsic regularity condition differentiates square-root densities in \(L^2(\mu)\).
 
-\begin{definition}[Definition (quadratic-mean differentiability).]
+\begin{definition}[quadratic-mean differentiability]\label{definition-quadratic-mean-differentiability}
 The model is differentiable in quadratic mean at \(\theta\) if a measurable vector \(\dot\ell_\theta\in L^2(P_\theta)^d\) exists such that, as \(h\to0\),
 \[
 \int\left[
@@ -126,7 +128,7 @@ The model is differentiable in quadratic mean at \(\theta\) if a measurable vect
 The function \(\dot\ell_\theta\) is the quadratic-mean score and \(I(\theta)=P_\theta\dot\ell_\theta\dot\ell_\theta^\top\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-differentiability-in-quadratic-mean}
 Quadratic-mean differentiability implies
 \[
 P_\theta\dot\ell_\theta=0
@@ -153,7 +155,7 @@ so \(P_\theta\dot\ell_\theta=0\). The defining expansion then gives
 
 ### Local Kullback-Leibler curvature
 
-\begin{proposition}
+\begin{proposition}\label{proposition-local-kullback-leibler-curvature}
 Under sufficient third-order domination in a regular model,
 \[
 \operatorname{KL}(P_\theta\|P_{\theta+h})

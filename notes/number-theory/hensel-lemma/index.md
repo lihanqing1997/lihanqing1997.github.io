@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. Hensel 引理"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/valuations-and-p-adic-numbers/"
 note_next_url: "/notes/number-theory/diophantine-approximation/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ solutions modulo every \(p^n\) and hence to a root in \(\mathbb Z_p\).
 
 ### Simple-root lifting
 
-\begin{theorem}[Theorem (Hensel).]
+\begin{theorem}[Hensel]\label{theorem-hensel}
 Let
 \(f\in\mathbb Z_p[x]\). If \(a_1\in\mathbb Z\) satisfies
 \[
@@ -42,7 +44,7 @@ root. The same linear congruence proves uniqueness at each level and hence in
 \(\mathbb Z_p\).
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-simple-root-lifting}
 Solve \(x^2=2\) in
 \(\mathbb Z_7\). Since \(3^2\equiv2\pmod7\) and \(2\cdot3\not\equiv0\),
 there is a unique root congruent to \(3\). To lift modulo \(49\), write
@@ -55,7 +57,7 @@ so \(t\equiv1\pmod7\) and \(x\equiv10\pmod{49}\).
 
 ### Newton form
 
-\begin{theorem}
+\begin{theorem}\label{theorem-newton-form}
 If
 \[
 |f(a_0)|_p<|f'(a_0)|_p^2,
@@ -83,7 +85,7 @@ Cauchy. The same estimate applied to two roots in the ball gives uniqueness.
 
 ### Factorization form
 
-\begin{theorem}[Hensel factorization lemma.]
+\begin{theorem}[Hensel factorization lemma]\label{theorem-hensel-factorization-lemma}
 If a monic
 polynomial satisfies
 \[

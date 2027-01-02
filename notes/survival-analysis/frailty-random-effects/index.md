@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 脆弱性与随机效应"
 note_back_url: "/notes/survival-analysis/"
 note_prev_url: "/notes/survival-analysis/recurrent-event-models/"
 note_next_url: "/notes/survival-analysis/semiparametric-efficiency-cox/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Frailty models introduce latent positive heterogeneity into an event intensity. 
 
 ### Multiplicative frailty
 
-\begin{definition}
+\begin{definition}\label{definition-multiplicative-frailty}
 A multiplicative frailty model is
 \[
 \lambda(t\mid Z,U)
@@ -27,7 +29,7 @@ where \(U\) is independent of \(Z\), commonly normalized by \(EU=1\). Write
 for its Laplace transform.
 \end{definition}
 
-\begin{theorem}[Theorem (marginal survival and hazard).]
+\begin{theorem}[marginal survival and hazard]\label{theorem-marginal-survival-and-hazard}
 Conditional and marginal survival are
 \[
 S(t\mid Z,U)
@@ -57,7 +59,7 @@ Integrating the conditional hazard gives the first survival formula. Taking expe
 
 ### Gamma frailty
 
-\begin{example}
+\begin{example}\label{example-gamma-frailty}
 Let
 \[
 U\sim\operatorname{Gamma}(1/\theta,\text{ rate }1/\theta),
@@ -97,7 +99,7 @@ over \(u>0\). Substitute it into the general theorem and differentiate. The time
 
 ### Posterior frailty among survivors
 
-\begin{proposition}
+\begin{proposition}\label{proposition-posterior-frailty-among-survivors}
 Under gamma frailty, conditional on survival beyond \(t\),
 \[
 U\mid(T>t,Z)
@@ -121,7 +123,7 @@ Bayes' formula multiplies the gamma density by the survival likelihood
 
 ### Shared frailty and cluster dependence
 
-\begin{definition}
+\begin{definition}\label{definition-shared-frailty-and-cluster-dependence}
 For members \(j=1,\ldots,m_k\) of cluster \(k\),
 \[
 \lambda_{kj}(t\mid U_k,Z_{kj})
@@ -130,7 +132,7 @@ For members \(j=1,\ldots,m_k\) of cluster \(k\),
 Conditional on \(U_k\), event times are independent; marginally they are positively associated.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-shared-frailty-and-cluster-dependence}
 For two members with cumulative conditional hazards
 \(H_j(t_j)=e^{\beta^\top Z_j}\Lambda_0(t_j)\),
 \[
@@ -155,7 +157,7 @@ Expectation over \(U\) gives the joint survival. Substituting the gamma Laplace 
 
 ### Likelihood and estimation
 
-\begin{proposition}[Proposition (cluster likelihood).]
+\begin{proposition}[cluster likelihood]\label{proposition-cluster-likelihood}
 Let cluster \(k\) have total event count \(D_k\) and total frailty-free cumulative exposure
 \[
 H_k(\beta,\Lambda_0)
@@ -190,7 +192,7 @@ Estimation may use penalized partial likelihood, EM or Laplace approximation, Ga
 
 ### Identifiability and interpretation
 
-\begin{proposition}[Proposition (scale normalization).]
+\begin{proposition}[scale normalization]\label{proposition-scale-normalization}
 Without fixing the scale of \(U\), frailty and baseline hazard are not separately identifiable: for every \(c>0\),
 \[
 U\lambda_0(t)
@@ -204,7 +206,7 @@ The transformed pair gives the same conditional intensity for every subject and 
 
 Even after normalization, one event per independent subject provides little information about the shape of a frailty distribution without parametric restrictions: baseline heterogeneity and frailty mixing can mimic one another. Repeated events or clustered members provide within-cluster replication and stronger identification.
 
-\begin{remark}[Scientific distinction.]
+\begin{remark}[Scientific distinction]\label{remark-scientific-distinction}
 A frailty variance is not automatically “unmeasured confounding.” Frailty is a model for latent outcome dependence. Confounding concerns common causes of treatment and outcome and requires an assignment model or causal assumptions. Adding a random effect can improve dependence modeling while leaving a causal bias untouched.
 \end{remark}
 

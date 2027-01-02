@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 有向无环图"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/matching-and-stratification/"
 note_next_url: "/notes/causal-inference/d-separation/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -13,13 +15,13 @@ Directed acyclic graphs encode qualitative causal structure through arrows, cond
 
 ### Graphs and ancestral relations
 
-\begin{definition}
+\begin{definition}\label{definition-graphs-and-ancestral-relations}
 A directed graph
 \(G=(V,E)\) is acyclic if it has no directed cycle. If \(u\to v\), then
 \(u\) is a parent of \(v\). Ancestors and descendants are defined by directed paths. A topological ordering lists vertices so that every parent precedes its children.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-graphs-and-ancestral-relations}
 Every finite DAG has a topological ordering.
 \end{proposition}
 
@@ -29,7 +31,7 @@ A finite DAG has a vertex with no incoming edge; otherwise following parents ind
 
 ### Markov factorization
 
-\begin{definition}
+\begin{definition}\label{definition-markov-factorization}
 A distribution \(P\) is Markov relative to a DAG \(G\) if
 \[
 p(v_1,\ldots,v_d)=
@@ -38,7 +40,7 @@ p(v_1,\ldots,v_d)=
 for a topological ordering, with densities or probability kernels interpreted relative to suitable dominating measures.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-markov-factorization}
 The factorization implies the local Markov property:
 every node is conditionally independent of its nondescendants other than parents, given its parents.
 \end{theorem}
@@ -49,7 +51,7 @@ Marginalize descendants in reverse topological order; their conditional kernels 
 
 ### Structural causal models
 
-\begin{definition}
+\begin{definition}\label{definition-structural-causal-models}
 A recursive structural causal model assigns
 \[
 V_j=f_j\{\operatorname{pa}_G(V_j),U_j\},
@@ -57,7 +59,7 @@ V_j=f_j\{\operatorname{pa}_G(V_j),U_j\},
 where the exogenous variables \(U_j\) are jointly independent in a Markovian model. Acyclicity makes the equations solvable in topological order.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-structural-causal-models}
 A Markovian recursive structural model induces a distribution that factorizes over its DAG.
 \end{proposition}
 
@@ -67,12 +69,12 @@ Conditional on its parents, \(V_j\) is a measurable transform of the independent
 
 ### Interventions and truncated factorization
 
-\begin{definition}
+\begin{definition}\label{definition-interventions-and-truncated-factorization}
 The intervention
 \(\operatorname{do}(A=a)\) replaces the structural equation for \(A\) by the constant \(a\), leaving all other equations unchanged. Graphically, incoming arrows to \(A\) are deleted.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-interventions-and-truncated-factorization}
 In a Markovian causal DAG,
 \[
 p(v\setminus a\mid\operatorname{do}(a))
@@ -88,7 +90,7 @@ Intervention removes the conditional kernel generating \(A\) and fixes its value
 
 ### Forks, chains, and colliders
 
-\begin{definition}
+\begin{definition}\label{definition-forks-chains-and-colliders}
 Along a path:
 \[
 X\leftarrow Z\to Y\quad\text{is a fork},\qquad
@@ -99,7 +101,7 @@ X\to Z\leftarrow Y\quad\text{is a collider}.
 
 Conditioning on the middle node blocks a fork or chain but opens a collider path. Conditioning on a descendant of a collider can also open it because the descendant carries information about the collider.
 
-\begin{example}
+\begin{example}\label{example-forks-chains-and-colliders}
 Let \(X,Y\) be independent
 \(N(0,1)\) and \(Z=X+Y\). Marginally \(X\perp Y\), but
 \[
@@ -114,7 +116,7 @@ If an unobserved \(U\) causes both \(A\) and \(Y\), the latent projection onto o
 
 ### Markov equivalence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-markov-equivalence}
 Two DAGs entail the same set of
 d-separation relations if and only if they have the same undirected skeleton and the same unshielded colliders.
 \end{theorem}
@@ -127,7 +129,7 @@ Observational conditional independences therefore identify at best a Markov-equi
 
 ### Faithfulness and causal discovery
 
-\begin{definition}
+\begin{definition}\label{definition-faithfulness-and-causal-discovery}
 A distribution is faithful to \(G\) if every conditional independence in the distribution is implied by d-separation in \(G\).
 \end{definition}
 

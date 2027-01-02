@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "28. Processus semiparamétriques et aléatoires"
 breadcrumb_child_label_zh: "28. 半参数与随机经验过程"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/sieve-and-penalized-estimators/"
+note_kind: chapter
+note_chapter: 28
 ---
 {% capture lesson %}
 
@@ -12,7 +14,7 @@ Semiparametric estimators combine a low-dimensional target with one or more infi
 
 ### An asymptotically linear target
 
-\begin{definition}
+\begin{definition}\label{definition-an-asymptotically-linear-target}
 An estimator of a scalar functional \(\theta(P)\) is asymptotically linear with influence function \(\varphi_P\in L_2^0(P)\) if
 \[
 \hat\theta-\theta(P)
@@ -41,7 +43,7 @@ The first term produces the limit. The second is a random-index empirical proces
 
 ### The same-sample Donsker route
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-same-sample-donsker-route}
 Suppose, with probability tending to one,
 \(\varphi_{\hat\eta}\in\mathcal F\), where \(\mathcal F\) is \(P\)-Donsker, and
 \[
@@ -63,7 +65,7 @@ The fixed-class condition is substantive. A flexible learner can have excellent 
 
 ### Neyman orthogonality
 
-\begin{definition}
+\begin{definition}\label{definition-neyman-orthogonality}
 Let
 \[
 \Psi(\theta,\eta)=P\psi(W;\theta,\eta),
@@ -80,7 +82,7 @@ The score is Neyman orthogonal at \((\theta_0,\eta_0)\) if, for every admissible
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-neyman-orthogonality}
 If \(\Psi\) is twice differentiable in \(\eta\), orthogonality and a bounded second derivative imply
 \[
 |\Psi(\theta_0,\hat\eta)-\Psi(\theta_0,\eta_0)|
@@ -109,7 +111,7 @@ Orthogonality controls the population term \(P(\varphi_{\hat\eta}-\varphi_{\eta_
 
 Partition the observations into folds \(I_1,\ldots,I_K\). For fold \(k\), estimate \(\hat\eta_{-k}\) using observations outside \(I_k\), then evaluate the score on \(I_k\). Conditional on the training data, \(\varphi_{\hat\eta_{-k}}\) is fixed relative to the held-out observations.
 
-\begin{lemma}[Lemma (cross-fitted empirical remainder).]
+\begin{lemma}[cross-fitted empirical remainder]\label{lemma-cross-fitted-empirical-remainder}
 Let \(I\) be a validation sample of size \(m\), independent of a training estimate \(\hat\eta\). If
 \[
 \|\varphi_{\hat\eta}-\varphi_{\eta_0}\|_{P,2}=o_p(1),
@@ -137,7 +139,7 @@ Cross-fitting replaces a global Donsker requirement by independence plus \(L_2\)
 
 ### A doubly robust example
 
-\begin{example}[Example (average treatment effect).]
+\begin{example}[average treatment effect]\label{example-average-treatment-effect}
 Observe \(W=(Y,A,X)\), \(A\in\{0,1\}\). Let
 \[
 \mu_a(x)=E(Y\mid A=a,X=x),
@@ -173,7 +175,7 @@ Thus root-\(n\) inference is possible if the product of propensity and outcome-r
 
 ### A general orthogonal-score theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-a-general-orthogonal-score-theorem}
 Let \(\hat\theta\) solve a cross-fitted empirical equation based on
 \(\psi(W;\theta,\hat\eta)\). Suppose:
 

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 戴德金分割与实直线构造"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/ordered-fields-and-completeness/"
 note_next_url: "/notes/real-analysis/cauchy-completion-of-rationals/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Dedekind's construction replaces an intuitive continuum by an order-theoretic ob
 
 A cut records all rational approximations below a would-be real number.
 
-\begin{definition}
+\begin{definition}\label{definition-cuts-as-left-halves-of-rational-order}
 A Dedekind cut is a nonempty proper subset \(\alpha\subset\mathbb Q\) such that \(q\in\alpha\) and \(r\lt q\) imply \(r\in\alpha\), and such that \(\alpha\) has no greatest element.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-cuts-as-left-halves-of-rational-order}
 For \(a\in\mathbb Q\), the rational cut is \(\alpha_a=\{q\in\mathbb Q:q\lt a\}\). The irrational cut for \(\sqrt2\) is \(\{q:q\lt 0\}\cup\{q\ge0:q^2\lt 2\}\).
 \end{example}
 
@@ -31,7 +33,7 @@ For \(a\in\mathbb Q\), the rational cut is \(\alpha_a=\{q\in\mathbb Q:q\lt a\}\)
 
 The order of cuts is inclusion; larger cuts contain more rational numbers.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-order-and-rational-embedding}
 The map \(a\mapsto\alpha_a\) embeds \(\mathbb Q\) into the set of cuts, and \(\alpha_a\subset\alpha_b\) if and only if \(a\le b\).
 \end{proposition}
 
@@ -43,11 +45,11 @@ If \(a\le b\), then every rational below \(a\) is below \(b\). If \(\alpha_a\sub
 
 Addition and multiplication are first defined on positive cuts, then extended by signs.
 
-\begin{definition}
+\begin{definition}\label{definition-arithmetic-of-cuts}
 For cuts \(\alpha,\beta\), define \(\alpha+\beta=\{r\in\mathbb Q:r\lt a+b\text{ for some }a\in\alpha,b\in\beta\}\). For positive cuts, define \(\alpha\beta=\{r:r\lt ab\text{ for some }a\in\alpha,b\in\beta,\ a,b>0\}\), with the usual sign extension.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-arithmetic-of-cuts}
 With these operations and inclusion order, Dedekind cuts form a complete ordered field.
 \end{proposition}
 
@@ -93,7 +95,7 @@ follows from the union construction below.
 
 The crucial advantage of cuts is that bounded families have visibly defined suprema.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-suprema-by-unions}
 If \(\mathcal A\) is a nonempty family of cuts bounded above by a cut \(\beta\), then \(\bigcup_{\alpha\in\mathcal A}\alpha\) is a cut and is \(\sup\mathcal A\).
 \end{theorem}
 
@@ -105,7 +107,7 @@ The union is nonempty, downward closed, and proper because it is contained in \(
 
 The construction forces every bounded rational approximation process to have a target.
 
-\begin{remark}
+\begin{remark}\label{remark-why-cuts-repair-the-rational-gaps}
 Dedekind completeness is order completeness. It is especially natural for monotone convergence, distribution functions, quantiles, and any argument where the endpoint is identified by what lies below it.
 \end{remark}
 

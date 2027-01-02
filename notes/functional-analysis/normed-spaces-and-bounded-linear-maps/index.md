@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Espaces normés et applications linéaires borné
 breadcrumb_child_label_zh: "1. 赋范空间与有界线性映射"
 note_back_url: "/notes/functional-analysis/"
 note_next_url: "/notes/functional-analysis/banach-spaces-and-completeness/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -14,11 +16,11 @@ Functional analysis starts by putting a topology on linear algebra. The norm is 
 
 This is where topology first enters linear algebra. The norm determines convergence, continuity, and the meaning of approximation.
 
-\begin{definition}
+\begin{definition}\label{definition-normed-linear-spaces}
 Let \(\mathbb F\in\{\mathbb R,\mathbb C\}\). A norm on an \(\mathbb F\)-vector space \(X\) is a map \(\|\cdot\|:X\to[0,\infty)\) such that \(\|x\|=0\) iff \(x=0\), \(\|\alpha x\|=|\alpha|\|x\|\), and \(\|x+y\|\le \|x\|+\|y\|\). The pair \((X,\|\cdot\|)\) is a normed space. The metric is \(d(x,y)=\|x-y\|\), and the open balls are \(B(x,r)=\{y:\|y-x\|<r\}\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-normed-linear-spaces}
 Addition \(X\times X\to X\) and scalar multiplication \(\mathbb F\times X\to X\) are continuous. Hence every normed space is a topological vector space.
 \end{proposition}
 
@@ -30,11 +32,11 @@ For addition, \(\|(x_n+y_n)-(x+y)\|\le \|x_n-x\|+\|y_n-y\|\). For scalar multipl
 
 A bounded linear operator is one whose effect on the unit ball is uniformly controlled. The operator norm records the sharp such control.
 
-\begin{definition}
+\begin{definition}\label{definition-operator-norm}
 For normed spaces \(X,Y\), a linear map \(T:X\to Y\) is bounded if there exists \(C<\infty\) such that \(\|Tx\|_Y\le C\|x\|_X\) for all \(x\in X\). The operator norm is \(\|T\|=\inf\{C:\|Tx\|\le C\|x\|\ \forall x\in X\}\). The space of bounded linear maps is denoted \(\mathcal L(X,Y)\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-operator-norm}
 If \(T\in\mathcal L(X,Y)\), then \(\|T\|=\sup_{\|x\|\le1}\|Tx\|=\sup_{\|x\|=1}\|Tx\|\) when \(X\ne\{0\}\), and \(\|Tx\|\le \|T\|\,\|x\|\) for all \(x\).
 \end{proposition}
 
@@ -46,7 +48,7 @@ Every admissible constant \(C\) satisfies \(\|Tx\|\le C\) on the closed unit bal
 
 Linearity makes continuity a local question at the origin. In normed or locally convex spaces, this local control becomes a usable global estimate.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-continuity-of-linear-maps}
 For a linear map \(T:X\to Y\) between normed spaces, the following are equivalent: \(T\) is bounded; \(T\) is continuous at \(0\); \(T\) is continuous at one point; \(T\) is continuous everywhere; \(T\) is Lipschitz.
 \end{theorem}
 
@@ -60,11 +62,11 @@ Assume \(T\) is continuous at \(0\). Choose \(\delta>0\) such that \(\|u\|<\delt
 
 Equivalent norms give the same topology even if they measure vectors differently. In finite dimension this always happens; in infinite dimension it becomes a serious distinction.
 
-\begin{definition}
+\begin{definition}\label{definition-equivalent-norms}
 Two norms \(\|\cdot\|_1,\|\cdot\|_2\) on \(X\) are equivalent if there exist constants \(0<c\le C<\infty\) such that \(c\|x\|_1\le \|x\|_2\le C\|x\|_1\) for all \(x\in X\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-equivalent-norms}
 Equivalent norms induce the same convergent sequences, the same open sets, and the same continuous linear maps.
 \end{proposition}
 
@@ -72,7 +74,7 @@ Equivalent norms induce the same convergent sequences, the same open sets, and t
 The inequalities give \(B_1(0,r/C)\subset B_2(0,r)\subset B_1(0,r/c)\). Translating balls gives equality of the two metric topologies. Since continuity is a topological property, the continuous linear maps are the same.
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-equivalent-norms}
 On a finite-dimensional vector space, all norms are equivalent.
 \end{theorem}
 
@@ -84,11 +86,11 @@ Fix a basis \(e_1,\ldots,e_n\) and write \(x=\sum_i a_i e_i\). For any norm \(\|
 
 The quotient norm measures distance to a subspace. It is the correct norm on cosets only when the subspace is closed.
 
-\begin{definition}
+\begin{definition}\label{definition-quotient-norm}
 If \(M\) is a closed linear subspace of a normed space \(X\), the quotient \(X/M\) is normed by \(\|x+M\|=\inf_{m\in M}\|x-m\|\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-quotient-norm}
 The quotient formula defines a norm on \(X/M\) exactly when \(M\) is closed. The quotient map \(q:X\to X/M\), \(q(x)=x+M\), is linear and bounded with \(\|q\|\le1\).
 \end{proposition}
 
@@ -100,7 +102,7 @@ The formula is the distance from \(x\) to \(M\). It is homogeneous and subadditi
 
 This example separates algebra from analysis. Infinite-dimensional spaces have algebraic linear functionals that ignore the norm topology completely.
 
-\begin{example}
+\begin{example}\label{example-discontinuous-linear-functionals}
 In infinite-dimensional normed spaces, linearity alone does not imply continuity. If \(X\) has a countable linearly independent sequence \(e_n\) with \(\|e_n\|=1\), extend it to a Hamel basis and define \(f(e_n)=n\) on this sequence and \(f=0\) on the other basis vectors. Then \(f\) is linear on \(X\), but \(|f(e_n)|=n\) on the unit sphere, so \(f\) is unbounded and therefore discontinuous. This example uses the algebraic basis theorem and is not constructive in separable analytic coordinates.
 \end{example}
 

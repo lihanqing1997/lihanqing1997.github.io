@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "19. 信道编码定理：逆定理"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/channel-coding-achievability/"
 note_next_url: "/notes/information-theory/strong-converses-error-exponents/"
+note_kind: chapter
+note_chapter: 19
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The converse proves that capacity is not merely a random-coding artifact. No cod
 
 ### Converse statement
 
-\begin{theorem}
+\begin{theorem}\label{theorem-converse-statement}
 For a discrete memoryless channel with capacity \(C\), any sequence of \((n,M_n)\) codes with average error \(P_e^{(n)}\to0\) must satisfy
 \[
 \limsup_{n\to\infty}\frac1n\log M_n\le C.
@@ -22,7 +24,7 @@ For a discrete memoryless channel with capacity \(C\), any sequence of \((n,M_n)
 
 ### Fano step
 
-\begin{lemma}
+\begin{lemma}\label{lemma-fano-step}
 If \(M\) is uniform on \(\{1,\ldots,M_n\}\), then reliable decoding implies
 \[
 \log M_n\le I(M;Y^n)+o(n).
@@ -41,7 +43,7 @@ Combining this with Fano's inequality gives \(\log M_n\le nC+o(n)\).
 
 ### Converse philosophy
 
-\begin{remark}
+\begin{remark}\label{remark-converse-philosophy}
 Most impossibility proofs in information theory have this shape: reduce success to a lower bound on information, upper-bound that information by data processing and single-letter inequalities, and compare the two bounds.
 \end{remark}
 
@@ -49,7 +51,7 @@ Most impossibility proofs in information theory have this shape: reduce success 
 
 ### Fano weak converse
 
-\begin{theorem}
+\begin{theorem}\label{theorem-fano-weak-converse}
 For any \((n,M)\) code on a DMC with average error \(P_e\),
 \[
 (1-P_e)\log M
@@ -73,7 +75,7 @@ I(X^n;Y^n)
 where the first inequality follows from the entropy chain rule and memorylessness.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-fano-weak-converse}
 If \(P_e^{(n)}\to0\), then
 \[
 \limsup\frac1n\log M_n\le C.
@@ -90,7 +92,7 @@ not \(P_e\to1\). A strong converse needs a sharper argument controlling the enti
 
 ### Hypothesis-testing meta-converse
 
-\begin{theorem}[Meta-converse.]
+\begin{theorem}[Meta-converse]\label{theorem-meta-converse}
 For any output reference law \(Q_{Y^n}\), every \((n,M,\epsilon)\) code satisfies
 \[
 M\le
@@ -109,7 +111,7 @@ Use the decoder to test whether
 
 ### Verdú-Han information-spectrum converse
 
-\begin{theorem}
+\begin{theorem}\label{theorem-verdu-han-information-spectrum-converse}
 Every \((n,M,\epsilon)\) code satisfies, for every \(\gamma>0\),
 \[
 \epsilon\ge
@@ -139,7 +141,7 @@ With per-codeword cost constraint
 
 ### Feedback converse
 
-\begin{theorem}
+\begin{theorem}\label{theorem-feedback-converse}
 Causal noiseless feedback does not increase DMC capacity.
 \end{theorem}
 

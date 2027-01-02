@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 流与相图"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/gronwall-inequalities/"
 note_next_url: "/notes/differential-equations/linear-systems-with-constant-coefficients/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -19,7 +21,7 @@ parametrization.
 
 ### Local and global flows
 
-\begin{definition}
+\begin{definition}\label{definition-local-and-global-flows}
 Let
 \(\phi_t(x)\) denote the solution at time \(t\) starting from \(x\), wherever
 defined. It is a local flow if
@@ -43,7 +45,7 @@ complete and \(\phi_t\) is a one-parameter group of homeomorphisms; for
 
 ### Variational equation and flow Jacobian
 
-\begin{theorem}
+\begin{theorem}\label{theorem-variational-equation-and-flow-jacobian}
 If \(f\in C^1\), the derivative
 \[
 J(t,x)=D_x\phi_t(x)
@@ -63,7 +65,7 @@ equation
 with respect to \(x\), justified by differentiable dependence on initial data.
 \end{proof}
 
-\begin{corollary}[Corollary (Liouville formula).]
+\begin{corollary}[Liouville formula]\label{corollary-liouville-formula}
 \[
 \det J(t,x)
 =\exp\left(

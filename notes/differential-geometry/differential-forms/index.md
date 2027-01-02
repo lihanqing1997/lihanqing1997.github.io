@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "6. 微分形式"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/submanifolds-and-immersions/"
 note_next_url: "/notes/differential-geometry/orientation-and-integration-on-manifolds/"
+note_kind: chapter
+note_chapter: 6
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ the integrands of Stokes' theorem.
 
 ### The exterior algebra
 
-\begin{definition}
+\begin{definition}\label{definition-the-exterior-algebra}
 A differential
 \(k\)-form is a smooth section of \(\Lambda^kT^*M\). In coordinates,
 \[
@@ -33,7 +35,7 @@ for \(\alpha\in\Omega^k\), \(\beta\in\Omega^\ell\).
 
 ### Exterior differentiation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exterior-differentiation}
 There is a unique family of
 linear maps \(\mathrm{d}:\Omega^k(M)\to\Omega^{k+1}(M)\) such that
 \[
@@ -64,7 +66,7 @@ The coefficient is symmetric in \(j,k\), while the wedge factor is
 antisymmetric.
 \end{proof}
 
-\begin{proposition}[Proposition (naturality).]
+\begin{proposition}[naturality]\label{proposition-naturality}
 For every
 smooth \(F:M\to N\),
 \[
@@ -77,13 +79,13 @@ the mechanism by which changes of variables preserve differential relations.
 
 ### Closed and exact forms
 
-\begin{definition}
+\begin{definition}\label{definition-closed-and-exact-forms}
 A form is closed if
 \(\mathrm{d}\omega=0\), and exact if \(\omega=\mathrm{d}\eta\). Every exact
 form is closed, but the converse can fail globally.
 \end{definition}
 
-\begin{theorem}[Lemma (Poincar?).]
+\begin{theorem}[Lemma (Poincaré)]\label{theorem-lemma-poincare}
 Every closed
 \(k\)-form, \(k\ge1\), on a star-shaped open set \(U\subset\mathbb R^n\) is
 exact.
@@ -104,7 +106,7 @@ For \(k\ge1\), \(H_0^*\omega=0\); if \(\mathrm{d}\omega=0\), then
 \(\omega=\mathrm{d}(K\omega)\).
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-closed-and-exact-forms}
 On
 \(\mathbb R^2\setminus\{0\}\),
 \[

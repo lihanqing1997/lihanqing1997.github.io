@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "15. 模型选择与聚合"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/high-dimensional-sparsity/"
 note_next_url: "/notes/statistical-learning/stability-and-generalization/"
+note_kind: chapter
+note_chapter: 15
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ Model selection chooses among candidate procedures; aggregation combines them. B
 
 A penalty should compensate for searching over many models.
 
-\begin{definition}
+\begin{definition}\label{definition-penalized-selection}
 Given models \(\mathcal F_m\), a penalized selector chooses
 \[
 \hat m\in\operatorname*{argmin}_m\left\{\inf_{f\in\mathcal F_m}P_n\ell_f+\operatorname{pen}(m)\right\}.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-penalized-selection}
 If \(\operatorname{pen}(m)\) dominates the stochastic fluctuation of model \(m\), then the selected estimator satisfies an oracle inequality of the form
 \[
 R(\hat f_{\hat m})\le C\inf_m\{\inf_{f\in\mathcal F_m}R(f)+\operatorname{pen}(m)\}
@@ -38,11 +40,11 @@ The penalized optimality inequality compares \(\hat m\) with an arbitrary \(m\).
 
 Sample splitting estimates risk on data not used for fitting.
 
-\begin{definition}
+\begin{definition}\label{definition-holdout-and-cross-validation}
 In holdout selection, train candidate estimators \(\hat f_m^{\mathrm{tr}}\) on a training split and select the one minimizing validation risk on an independent validation split.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-holdout-and-cross-validation}
 Conditional on the training data, finite-class concentration applies to validation losses and yields an oracle inequality over the trained candidates.
 \end{proposition}
 
@@ -54,7 +56,7 @@ Once the training data are fixed, the candidates are fixed functions of the vali
 
 Aggregation can average predictors instead of selecting a single one.
 
-\begin{definition}
+\begin{definition}\label{definition-exponential-weights}
 For candidate predictors \(f_1,\ldots,f_M\), exponential weights take
 \[
 w_j=\frac{\exp(-\eta nR_n(f_j))}{\sum_{k=1}^M\exp(-\eta nR_n(f_k))}
@@ -62,7 +64,7 @@ w_j=\frac{\exp(-\eta nR_n(f_j))}{\sum_{k=1}^M\exp(-\eta nR_n(f_k))}
 and aggregate by \(\bar f=\sum_jw_jf_j\) when the prediction space is convex.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exponential-weights}
 For convex losses, exponential weighting satisfies oracle bounds of order \((\log M)/n\) under exp-concavity or related curvature conditions.
 \end{theorem}
 
@@ -79,13 +81,13 @@ Concentration or exp-concavity transfers this empirical variational inequality t
 
 Information criteria encode different asymptotic goals.
 
-\begin{remark}
+\begin{remark}\label{remark-aic-bic-and-prediction}
 AIC estimates predictive risk and tends to favor models with good out-of-sample prediction. BIC approximates marginal likelihood under fixed-dimensional parametric assumptions and is oriented toward model identification when the true model is among the candidates.
 \end{remark}
 
 ### A finite-family penalized oracle inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-a-finite-family-penalized-oracle-inequality}
 Let
 \(\widehat f_m\) be fixed conditional on a training sample, and evaluate the
 candidates on an independent sample of size \(n\) under losses in \([0,1]\).
@@ -115,7 +117,7 @@ except on an event of probability \(\pi_m\delta\). A weighted union bound makes 
 
 ### Mallows optimism and AIC
 
-\begin{theorem}
+\begin{theorem}\label{theorem-mallows-optimism-and-aic}
 In fixed-design Gaussian linear regression with known \(\sigma^2\), let \(\widehat\mu=HY\) for a deterministic linear smoother \(H\). Then
 \[
 \mathbb E\frac1n\|\widehat\mu-Y^{\mathrm{new}}\|_2^2
@@ -136,7 +138,7 @@ For least squares on a \(d\)-dimensional model, \(H\) is a rank-\(d\) projector,
 
 ### BIC as a Laplace penalty
 
-\begin{proposition}
+\begin{proposition}\label{proposition-bic-as-a-laplace-penalty}
 For a regular
 \(d_m\)-dimensional parametric model with prior density positive near its MLE,
 Laplace approximation gives
@@ -156,7 +158,7 @@ Expand
 
 ### Exponential aggregation by online potentials
 
-\begin{theorem}
+\begin{theorem}\label{theorem-exponential-aggregation-by-online-potentials}
 Suppose losses lie in \([0,1]\).
 Exponential weights updated by
 \(w_{t,j}\propto\pi_j\exp\{-\eta\sum_{s<t}\ell_{s,j}\}\)
@@ -184,7 +186,7 @@ yields the claim after rearrangement.
 
 ### Convex, linear, and model-selection aggregation
 
-\begin{definition}
+\begin{definition}\label{definition-convex-linear-and-model-selection-aggregation}
 Given
 \(f_1,\ldots,f_M\):
 
@@ -197,7 +199,7 @@ The oracle classes differ, so their optimal remainder rates differ. Under square
 
 ### Stacking and out-of-fold prediction
 
-\begin{definition}
+\begin{definition}\label{definition-stacking-and-out-of-fold-prediction}
 In \(K\)-fold stacking, let
 \(\widehat f_j^{(-k)}\) be candidate \(j\) fitted without fold \(k\). Choose
 \[
@@ -213,7 +215,7 @@ Out-of-fold predictions prevent a highly adaptive base learner from being reward
 
 ### Selection consistency and predictive optimality diverge
 
-\begin{remark}
+\begin{remark}\label{remark-selection-consistency-and-predictive-optimality-diverge}
 If the true finite-dimensional model is among regular candidates, BIC can select it consistently because its \(\log n\) penalty dominates spurious likelihood gains. AIC intentionally does not have that property: its constant-per-parameter penalty estimates predictive optimism and can retain extra variables. Neither criterion is universally superior; they answer different decision problems.
 \end{remark}
 

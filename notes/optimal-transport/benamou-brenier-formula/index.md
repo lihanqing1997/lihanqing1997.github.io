@@ -12,13 +12,14 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Connect endpoint cost to minimum kinetic action and derive the formal Wasserstein gradient.</p>
+**Learning goal.** Connect endpoint cost to minimum kinetic action and derive the formal Wasserstein gradient.
+{: .note-learning-goal}
 
 The static problem minimizes endpoint displacement. The Benamou--Brenier formula gives the same distance by minimizing kinetic energy over every mass-preserving flow joining the endpoints. It is the bridge from transport plans to fluid mechanics and the source of the formal Riemannian structure of \(\mathcal P_2\).
 
 ### Dynamic action {#dynamic-action}
 
-\begin{definition}[[Definition 15.1 (Dynamic action).](#definition-dynamic-action){: .note-permalink aria-label="Link to definition 15.1"}]
+\begin{definition}[Dynamic action]\label{definition-dynamic-action}
 An admissible dynamic pair between \(\mu_0,\mu_1\in\mathcal P_2(\mathbb R^d)\) consists of a narrowly continuous curve \(\mu_t\) and a velocity field \(v_t\in L^2(\mu_t)\) satisfying
 \[
 \partial_t\mu_t+\nabla\cdot(v_t\mu_t)=0,
@@ -30,11 +31,10 @@ Its action is
 \mathcal A(\mu,v)=\int_0^1\int_{\mathbb R^d}|v_t(x)|^2\,\mathrm{d}\mu_t(x)\,\mathrm{d}t.
 \]
 \end{definition}
-{: #definition-dynamic-action data-result-number="15.1"}
 
 ### The dynamic formula {#the-dynamic-formula}
 
-\begin{theorem}[[Theorem 15.2 (Benamou--Brenier formula).](#theorem-benamou-brenier-formula){: .note-permalink aria-label="Link to theorem 15.2"}]
+\begin{theorem}[Benamou--Brenier formula]\label{theorem-benamou-brenier-formula}
 For \(\mu_0,\mu_1\in\mathcal P_2(\mathbb R^d)\),
 \[
 \boxed{
@@ -46,9 +46,8 @@ W_2^2(\mu_0,\mu_1)
 \]
 where the infimum is over all admissible dynamic pairs.
 \end{theorem}
-{: #theorem-benamou-brenier-formula data-result-number="15.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 For any admissible pair, <a href="{{ '/notes/optimal-transport/continuity-equation/' | relative_url }}">Absolutely continuous curves and the continuity equation</a> gives
 \[
 W_2(\mu_0,\mu_1)
@@ -74,7 +73,6 @@ for almost every \(t\). Consequently
 \]
 This proves equality and attainment.
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 ### Convex momentum formulation {#convex-momentum-formulation}
 
@@ -88,7 +86,7 @@ The action becomes
 \]
 with the lower-semicontinuous convention \(0/0=0\) and \(|m|^2/0=+\infty\) for \(m\ne0\). The perspective function \((\rho,m)\mapsto|m|^2/\rho\) is convex, so the dynamic transport problem is a convex optimization problem in \((\rho,m)\).
 
-\begin{proof}[Convexity.]
+\begin{proof}[Convexity.]\label{proof-2}
 Define \(f(\rho,m)=|m|^2/\rho\) for \(\rho>0\), \(f(0,0)=0\), and \(f(0,m)=+\infty\) if \(m\ne0\). An explicit representation is
 \[
 f(\rho,m)=\sup_{z\in\mathbb R^d}\{2z\cdot m-\rho|z|^2\},\qquad\rho\ge0.
@@ -103,7 +101,6 @@ f((1-t)a+tb)\le(1-t)f(a)+tf(b),
 \]
 by taking the supremum of the affine identity. Integrating this pointwise inequality proves convexity of the action in \((\rho,m)\).
 \end{proof}
-{: #proof-2 data-proof-status="qualified-proof"}
 
 ### Equations for a smooth geodesic {#equations-for-a-smooth-geodesic}
 
@@ -121,7 +118,7 @@ Together with
 \]
 this is pressureless Euler flow: particles keep constant velocity along straight characteristics.
 
-\begin{proof}[Smooth variational derivation.]
+\begin{proof}[Smooth variational derivation.]\label{proof-3}
 Take smooth positive \(\rho\) and smooth fields on a flat torus (or impose compactly supported variations and the integrability needed on \(\mathbb R^d\)). Fix the endpoint densities. The half-action Lagrangian, after integration by parts in time and space, is
 \[
 \mathscr L(\rho,v,\phi)=\int_0^1\int\rho\left(\tfrac12|v|^2-\partial_t\phi-v\cdot\nabla\phi\right)\,\mathrm{d}x\,\mathrm{d}t
@@ -148,11 +145,10 @@ The bracket is therefore a function of time alone. Write \(-\partial_t\phi-\tfra
 \]
 Taking a spatial gradient of Hamilton–Jacobi therefore gives \(\partial_tv+(v\cdot\nabla)v=0\). This is a smooth stationarity calculation; the preceding dynamic transport theorem supplies the rigorous measure-valued minimization statement.
 \end{proof}
-{: #proof-3 data-proof-status="derivation"}
 
 ### Otto's tangent metric {#otto-s-tangent-metric}
 
-\begin{definition}[[Definition 15.3 (Otto's tangent metric).](#definition-otto-s-tangent-metric){: .note-permalink aria-label="Link to definition 15.3"}]
+\begin{definition}[Otto's tangent metric]\label{definition-otto-s-tangent-metric}
 For a sufficiently regular \(\mu\),
 \[
 T_\mu\mathcal P_2
@@ -164,13 +160,12 @@ The formal Riemannian inner product is
 =\int\nabla\phi\cdot\nabla\psi\,\mathrm{d}\mu.
 \]
 \end{definition}
-{: #definition-otto-s-tangent-metric data-result-number="15.3"}
 
 A tangent vector is represented by the distribution \(-\nabla\cdot(\mu\nabla\phi)\), but the gradient field is the useful minimal representative. The metric norm of the tangent vector is \(\|\nabla\phi\|_{L^2(\mu)}\). The Benamou--Brenier formula is therefore the usual energy formula for Riemannian distance, interpreted on an infinite-dimensional space.
 
 ### First variations and Wasserstein gradients {#first-variations-and-wasserstein-gradients}
 
-\begin{proposition}[[Proposition 15.4 (Formal gradient formula).](#proposition-formal-gradient-formula){: .note-permalink aria-label="Link to proposition 15.4"}]
+\begin{proposition}[Formal gradient formula]\label{proposition-formal-gradient-formula}
 Suppose a functional \(\mathcal F\) has first variation \(\delta\mathcal F/\delta\rho\), meaning
 \[
 \frac{\mathrm{d}}{\mathrm{d}\varepsilon}\mathcal F(\rho+\varepsilon\sigma)\bigg|_{\varepsilon=0}
@@ -187,9 +182,8 @@ Hence
 =\nabla\!\left(\frac{\delta\mathcal F}{\delta\rho}\right).
 \]
 \end{proposition}
-{: #proposition-formal-gradient-formula data-result-number="15.4"}
 
-\begin{proof}[Proof in the smooth setting.]
+\begin{proof}[Proof in the smooth setting.]\label{proof-4}
 Put \(f_t=\delta\mathcal F/\delta\rho(\rho_t)\). Assume the chain rule is valid and work on a torus, or assume sufficient integrability and vanishing boundary flux on \(\mathbb R^d\). The continuity equation and integration by parts give
 \[
 \begin{aligned}
@@ -202,19 +196,17 @@ Put \(f_t=\delta\mathcal F/\delta\rho(\rho_t)\). Assume the chain rule is valid 
 \]
 When \(\nabla f_t\) belongs to the Wasserstein tangent space, it is the vector representing this directional derivative in that Hilbert space. This is the stated formal gradient; for rough densities the chain rule and tangent-space membership require separate justification.
 \end{proof}
-{: #proof-4 data-proof-status="qualified-proof"}
 
 ### Examples of the action {#examples-of-the-action}
 
-\begin{example}[[Example 15.5 (Translation).](#example-translation){: .note-permalink aria-label="Link to example 15.5"}]
+\begin{example}[Translation]\label{example-translation}
 For \(\mu_t=(x\mapsto x+ta)_\#\mu_0\), \(v_t=a\), so
 \[
 \mathcal A=\int_0^1|a|^2\,\mathrm{d}t=|a|^2=W_2^2(\mu_0,\mu_1).
 \]
 \end{example}
-{: #example-translation data-result-number="15.5"}
 
-\begin{example}[[Example 15.6 (General \(p\)).](#example-general-p){: .note-permalink aria-label="Link to example 15.6"}]
+\begin{example}[General \(p\)]\label{example-general-p}
 The same argument gives
 \[
 W_p^p(\mu_0,\mu_1)
@@ -222,55 +214,36 @@ W_p^p(\mu_0,\mu_1)
 \]
 for \(1<p<\infty\). Only \(p=2\) produces a quadratic inner-product geometry.
 \end{example}
-{: #example-general-p data-result-number="15.6"}
 
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">action and first variations</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-15-1}
+A Dirac mass follows \(x(t)=t^2a\). Compare its quadratic action with the optimal action between its endpoints.
 
-<li id="exercise-15-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-15-1">Exercise 15.1.</a></strong> A Dirac mass follows \(x(t)=t^2a\). Compare its quadratic action with the optimal action between its endpoints.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Differentiate the trajectory and integrate its squared speed; compare with a constant-speed path.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Its action is \(\int_0^1|2ta|^2\,\mathrm{d}t=4|a|^2/3\). Constant-speed motion has action \(|a|^2\). The geometric path alone does not determine the action; timing matters.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-15-2}
+Compute the first variation of \(\mathcal F(\rho)=\int V\rho\,\mathrm{d}x\) and its formal gradient flow.
 
-</li>
-
-<li id="exercise-15-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-15-2">Exercise 15.2.</a></strong> Compute the first variation of \(\mathcal F(\rho)=\int V\rho\,\mathrm{d}x\) and its formal gradient flow.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 First differentiate the energy against a density perturbation, then insert its variation into the continuity equation.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The first variation is \(V\), up to a constant. The velocity is \(-\nabla V\), and \(\partial_t\rho=\nabla\cdot(\rho\nabla V)\).
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

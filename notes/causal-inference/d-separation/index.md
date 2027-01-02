@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. d-分离"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/directed-acyclic-graphs/"
 note_next_url: "/notes/causal-inference/back-door-adjustment/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ D-separation is the graphical criterion that translates paths in a DAG into cond
 
 ### Active paths
 
-\begin{definition}
+\begin{definition}\label{definition-active-paths}
 A path is active given
 \(Z\subseteq V\) if:
 
@@ -24,7 +26,7 @@ Sets \(X\) and \(Y\) are d-separated by \(Z\), written
 \(X\perp_dY\mid Z\), if no path from \(X\) to \(Y\) is active given \(Z\).
 \end{definition}
 
-\begin{example}[Examples.]
+\begin{example}[Examples]\label{example-examples}
 In \(X\to M\to Y\), the path is active marginally and blocked by \(M\).
 In \(X\leftarrow C\to Y\), adjustment for \(C\) blocks confounding.
 In \(X\to S\leftarrow Y\), the path is blocked marginally and opened by conditioning on \(S\) or a descendant of \(S\).
@@ -32,7 +34,7 @@ In \(X\to S\leftarrow Y\), the path is blocked marginally and opened by conditio
 
 ### Global Markov theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-global-markov-theorem}
 If a distribution factorizes according to a DAG \(G\), then
 \[
 X\perp_dY\mid Z\quad\Longrightarrow\quad
@@ -46,7 +48,7 @@ Restrict to the ancestral graph of \(X\cup Y\cup Z\), because nonancestors integ
 
 ### The ancestral moralization algorithm
 
-\begin{proposition}
+\begin{proposition}\label{proposition-the-ancestral-moralization-algorithm}
 To test
 \(X\perp_dY\mid Z\):
 
@@ -66,14 +68,14 @@ Bayes-ball is a linear-time message-passing algorithm for d-separation. A messag
 
 ### Conditioning on a collider descendant
 
-\begin{example}
+\begin{example}\label{example-conditioning-on-a-collider-descendant}
 In
 \(X\to C\leftarrow Y\) and \(C\to D\), conditioning on \(D\) opens the path between \(X\) and \(Y\). The value of \(D\) supplies information about \(C\); once \(C\) is partially learned, observing \(X\) changes what is inferred about \(Y\), even though \(X\) and \(Y\) were marginally independent.
 \end{example}
 
 ### Minimal separators and adjustment
 
-\begin{definition}
+\begin{definition}\label{definition-minimal-separators-and-adjustment}
 A d-separator \(Z\) is minimal for \(X,Y\) if no proper subset of \(Z\) d-separates them.
 \end{definition}
 
@@ -81,7 +83,7 @@ Minimality does not imply causal admissibility. A set can d-separate treatment a
 
 ### D-separation versus statistical independence
 
-\begin{example}[Unfaithful cancellation.]
+\begin{example}[Unfaithful cancellation]\label{example-unfaithful-cancellation}
 Let
 \(X\sim N(0,1)\),
 \(M=X+\varepsilon_M\), and

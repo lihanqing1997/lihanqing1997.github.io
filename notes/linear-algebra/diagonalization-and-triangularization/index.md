@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 对角化与三角化"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/eigenvalues-and-invariant-subspaces/"
 note_next_url: "/notes/linear-algebra/jordan-form-and-minimal-polynomials/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -13,11 +15,11 @@ Diagonalization is the ideal form of a linear operator: the operator acts indepe
 
 ### Diagonalization
 
-\begin{definition}
+\begin{definition}\label{definition-diagonalization}
 An operator \(T:V\to V\) is diagonalizable over \(F\) if there exists a basis of \(V\) made of eigenvectors of \(T\). Equivalently, some matrix of \(T\) is diagonal. A matrix \(A\) is diagonalizable if \(A=PDP^{-1}\) for an invertible \(P\) and diagonal \(D\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-diagonalization}
 A finite-dimensional operator \(T\) is diagonalizable if and only if
 \[
 V=\bigoplus_{\lambda}E_\lambda,
@@ -31,7 +33,7 @@ A basis of eigenvectors is the same as choosing bases inside eigenspaces whose u
 
 ### Two practical criteria
 
-\begin{proposition}
+\begin{proposition}\label{proposition-two-practical-criteria}
 If \(\chi_T\) splits into distinct linear factors, then \(T\) is diagonalizable. More generally, \(T\) is diagonalizable over \(F\) if and only if its minimal polynomial splits into distinct linear factors.
 \end{proposition}
 
@@ -42,7 +44,7 @@ Distinct eigenvalues provide independent eigenspaces, and if there are \(n\) dis
 
 ### Triangularization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-triangularization}
 If the characteristic polynomial of \(T\) splits over \(F\), then \(T\) has an upper triangular matrix in some basis. In particular, every complex matrix is triangularizable.
 \end{theorem}
 
@@ -53,7 +55,7 @@ Since \(\chi_T\) splits, \(T\) has an eigenvector \(v_1\). Extend \(v_1\) to a b
 
 ### Information visible from triangular form
 
-\begin{proposition}
+\begin{proposition}\label{proposition-information-visible-from-triangular-form}
 If \(A\) is triangular with diagonal entries \(\lambda_1,
 \ldots,
 \lambda_n\), then
@@ -68,7 +70,7 @@ Thus determinant and trace are sums and products of eigenvalues counted with alg
 
 ### Non-diagonalizable matrices
 
-\begin{counterexample}
+\begin{counterexample}\label{counterexample-non-diagonalizable-matrices}
 The matrix
 \[
 A=\begin{pmatrix}1&1\\0&1\end{pmatrix}
@@ -78,13 +80,13 @@ has only the eigenvalue \(1\). Its eigenspace is \(\ker(A-I)=\operatorname{span}
 
 ### Commuting diagonalizable operators
 
-\begin{proposition}
+\begin{proposition}\label{proposition-commuting-diagonalizable-operators}
 If two diagonalizable operators \(S,T\) commute and their minimal polynomials split, then they can be simultaneously diagonalized. Each eigenspace of \(S\) is \(T\)-invariant, and diagonalizing \(T\) inside those eigenspaces gives a common eigenbasis.
 \end{proposition}
 
 ### Repeated eigenvalues and missing eigenvectors
 
-\begin{example}
+\begin{example}\label{example-repeated-eigenvalues-and-missing-eigenvectors}
 The identity matrix \(I_2\) has characteristic polynomial \((t-1)^2\) and two independent eigenvectors. The Jordan block
 \[
 J=\begin{pmatrix}1&1\\0&1\end{pmatrix}
@@ -92,7 +94,7 @@ J=\begin{pmatrix}1&1\\0&1\end{pmatrix}
 has the same characteristic polynomial, but \(J-I\) has kernel \(\operatorname{span}\{e_1\}\), so there is only one independent eigenvector. Therefore \(I_2\) is diagonalizable and \(J\) is not.
 \end{example}
 
-\begin{counterexample}
+\begin{counterexample}\label{counterexample-repeated-eigenvalues-and-missing-eigenvectors}
 Having all eigenvalues in the field is not enough for diagonalization. The obstruction is not the characteristic polynomial alone; it is the size of the eigenspaces. One must compare algebraic multiplicity with geometric multiplicity.
 \end{counterexample}
 

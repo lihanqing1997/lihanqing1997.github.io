@@ -12,7 +12,8 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Calculate an instruction-tuning loss from response probabilities \(p_\theta(y_t\mid x,y_{<t})\) and trace which inputs receive gradients.</p>
+**Learning goal.** Calculate an instruction-tuning loss from response probabilities \(p_\theta(y_t\mid x,y_{<t})\) and trace which inputs receive gradients.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="preference" lab_label="Lab 4 · Preferences" %}
@@ -29,14 +30,13 @@ L_{\mathrm{SFT}}(\theta)=-\frac{1}{\sum_i m_i}
 \]
 The starting weights \(\theta\) come from pretraining. During SFT the prefix \(y_{i,<t}\) contains observed tokens. At deployment it contains sampled tokens instead. An early error can therefore lead to a prefix that rarely occurred in the demonstrations. <a href="#source-sft" aria-label="Source 1">[1]</a>
 
-\begin{example}[[Worked example 13.1 (Who is being predicted?).](#response-mask){: .note-permalink}]
+\begin{workedexample}[Who is being predicted?]\label{response-mask}
 Consider input/target pairs for the serialized tokens \((B,\mathrm{user},Q,\mathrm{assistant},A,E)\). Use an answer-only loss. The targets are \((\mathrm{user},Q,\mathrm{assistant},A,E)\) and the corresponding loss mask is \((0,0,0,1,1)\). If the model assigns \(0.8\) to \(A\) and \(0.5\) to \(E\) given the correct prefixes, then
 \[
 L=-\tfrac12(\log0.8+\log0.5)=-\tfrac12\log0.4\simeq0.458 .
 \]
 The loss mask is zero at prompt targets, but the decoder still conditions on the prompt \(x\). **A prompt token’s embedding can receive a gradient through its contribution to the answer representations, even though the prompt positions have zero direct prediction loss.**
-\end{example}
-{: #response-mask data-result-number="13.1"}
+\end{workedexample}
 
 ### A response mask as a conditional likelihood {#score-the-response}
 
@@ -70,42 +70,27 @@ The response mask and the adapter make independent choices. The mask selects whi
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-demonstration-weighting}
+Two demonstrations have 1 and 3 response targets. Their response-average losses are 2 and 0.5. Compute token-weighted and conversation-weighted SFT losses. Which objective gives equal total weight to each prompt?
 
-<li id="exercise-demonstration-weighting" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-demonstration-weighting">Exercise 13.1.</a></strong> Two demonstrations have 1 and 3 response targets. Their response-average losses are 2 and 0.5. Compute token-weighted and conversation-weighted SFT losses. Which objective gives equal total weight to each prompt?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 For a response with \(m_i\) targets and mean loss \(\bar\ell_i\), its total loss is \(m_i\bar\ell_i\). Which denominator counts all tokens, and which counts conversations?
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The two sums of token losses are \(1(2)=2\) and \(3(0.5)=1.5\). Pooling tokens gives \((2+1.5)/4=0.875\). Its effective weights on the two conversation means are \(1/4\) and \(3/4\). Drawing a conversation uniformly and then one of its targets gives \((2+0.5)/2=1.25\) and equal conversation weights. The latter gives each token in the shorter answer weight \(1/2\) and each token in the longer one weight \(1/6\). The two sampling schemes therefore answer different population questions.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-sft-choice}
+At a fixed prompt, eight independent demonstrations choose \(a\) six times and \(b\) twice. Give the two choices probabilities \(\sigma(u)\) and \(1-\sigma(u)\). Find the derivative of average response loss and the optimal log odds.
 
-</li>
-
-<li id="exercise-sft-choice" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-sft-choice">Exercise 13.2.</a></strong> At a fixed prompt, eight independent demonstrations choose \(a\) six times and \(b\) twice. Give the two choices probabilities \(\sigma(u)\) and \(1-\sigma(u)\). Find the derivative of average response loss and the optimal log odds.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Treat each observed choice as a Bernoulli response with empirical mean \(6/8\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Writing \(p=\sigma(u)\) and \(\mathrm dp/\mathrm du=p(1-p)\) gives
 
 \[
@@ -113,52 +98,33 @@ L=-\tfrac68\log p-\tfrac28\log(1-p),\qquad L'(u)=p-\tfrac68.
 \]
 
 The stationary point has \(p=3/4\), hence \(u=\log[(3/4)/(1/4)]=\log3\). Since \(L''=p(1-p)>0\), it is the unique finite minimum. The fitted frequency reflects what the demonstrations contain, even if an expert would always select \(a\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-stop-loss}
+Two response models both assign the correct first token probability \(0.8\). Given that token, they assign the end marker probabilities \(0.9\) and \(0.3\). Compare their mean losses per target when the observed response contains one word followed by an end marker. What if the end marker is masked?
 
-</li>
-
-<li id="exercise-stop-loss" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-stop-loss">Exercise 13.3.</a></strong> Two response models both assign the correct first token probability \(0.8\). Given that token, they assign the end marker probabilities \(0.9\) and \(0.3\). Compare their mean losses per target when the observed response contains one word followed by an end marker. What if the end marker is masked?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Write a product of two conditional probabilities, then divide its negative log by two.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The terminated-response probabilities are \(0.8(0.9)=0.72\) and \(0.8(0.3)=0.24\). Their mean losses are \(-\log(0.72)/2\simeq0.164\) and \(-\log(0.24)/2\simeq0.714\) nats. The gap is \((\log3)/2\). If the end target is masked only one target remains, so both losses equal \(-\log0.8\simeq0.223\). The choice of scored targets determines whether the evaluation measures stopping behavior.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-adapter-first-step}
+Why initialize one LoRA factor to zero and the other to a nonzero matrix? Let \(G=\partial L/\partial W\) be the response-loss gradient. Derive both factor gradients and compare the first step with initializing both factors to zero.
 
-</li>
-
-<li id="exercise-adapter-first-step" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-adapter-first-step">Exercise 13.4.</a></strong> Why initialize one LoRA factor to zero and the other to a nonzero matrix? Let \(G=\partial L/\partial W\) be the response-loss gradient. Derive both factor gradients and compare the first step with initializing both factors to zero.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Write \(\mathrm dW=(\mathrm dA)B+A\,\mathrm dB\). Match coefficients in \(\mathrm dL=\operatorname{tr}(G^\top\mathrm dW)\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The factor gradients are \(\nabla_A L=GB^\top\) and \(\nabla_B L=A^\top G\). With nonzero \(A\) and \(B=0\), the model begins exactly at \(W_0\). The first gradient on \(A\) vanishes, but the gradient on \(B\) can be nonzero. With both factors zero, both gradients vanish for every \(G\). Ordinary gradient descent on this loss cannot leave that initialization.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">A demonstration supplies one response. What can a comparison between two responses identify? <a href="../preference-learning/">Preference models, RLHF, and DPO →</a></p>
 

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "8. 随机过程的熵率"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/asymptotic-equipartition-property/"
 note_next_url: "/notes/information-theory/method-of-types/"
+note_kind: chapter
+note_chapter: 8
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ For dependent sequences, the central object is entropy per symbol. Stationarity 
 
 ### Entropy rate
 
-\begin{definition}
+\begin{definition}\label{definition-entropy-rate}
 For a discrete stochastic process \(X_1,X_2,\ldots\), define
 \[
 \overline H_n=\frac1n H(X_1,\ldots,X_n),\qquad h_n=H(X_n\mid X_1,
@@ -24,7 +26,7 @@ When the limit exists, the entropy rate is \(\overline H=\lim_n \overline H_n\).
 
 ### Stationary limit theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-stationary-limit-theorem}
 If the process is stationary, then \(h_n\) decreases to a limit and
 \[
 \lim_{n\to\infty}\frac1nH(X_1^n)=\lim_{n\to\infty}H(X_n\mid X_1^{n-1}).
@@ -43,7 +45,7 @@ so \(n^{-1}H(X_1^n)\) is the Cesàro average of the conditional entropies and ha
 
 ### Markov chains
 
-\begin{corollary}
+\begin{corollary}\label{corollary-markov-chains}
 If \((X_n)\) is a stationary Markov chain with transition matrix \(P(y\mid x)\) and stationary law \(\pi\), then
 \[
 \overline H=\sum_x\pi(x)H(P(\cdot\mid x)).
@@ -54,7 +56,7 @@ If \((X_n)\) is a stationary Markov chain with transition matrix \(P(y\mid x)\) 
 
 ### Block entropy and entropy rate
 
-\begin{definition}
+\begin{definition}\label{definition-block-entropy-and-entropy-rate}
 For a discrete process
 \((X_t)\), let
 \[
@@ -68,7 +70,7 @@ The entropy rate, when it exists, is
 
 ### Existence under stationarity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-existence-under-stationarity}
 For a stationary finite-alphabet process,
 \[
 \overline H(X)=\inf_{n\ge1}\frac{H_n}{n}
@@ -91,7 +93,7 @@ so \(a_n\downarrow a\). The chain rule gives
 
 ### Conditioning on the infinite past
 
-\begin{corollary}
+\begin{corollary}\label{corollary-conditioning-on-the-infinite-past}
 For a two-sided stationary process,
 \[
 \overline H(X)=
@@ -102,7 +104,7 @@ where conditional entropy is the limit along increasing finite pasts.
 
 ### Markov-chain entropy rate
 
-\begin{theorem}
+\begin{theorem}\label{theorem-markov-chain-entropy-rate}
 If \(X_t\) is a stationary Markov chain with invariant law \(\pi\) and transition matrix \(P\), then
 \[
 \overline H(X)=H(X_1\mid X_0)
@@ -118,7 +120,7 @@ H(X_n\mid X_1^{n-1})=H(X_n\mid X_{n-1}).
 Stationarity makes this quantity independent of \(n\). Expand conditional entropy under the stationary joint law \(\pi_iP_{ij}\).
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-markov-chain-entropy-rate}
 For a binary symmetric Markov chain with flip probability \(q\) and stationary law \((1/2,1/2)\),
 \[
 \overline H=h_2(q).
@@ -128,7 +130,7 @@ Marginal entropy is \(\log2\), but predictable persistence reduces new informati
 
 ### Deterministic processes
 
-\begin{example}
+\begin{example}\label{example-deterministic-processes}
 Let \(X_t=X_0\) for all \(t\), with
 \(X_0\) a fair bit. Then \(H_n=\log2\) for every \(n\), so
 \(\overline H=0\), despite \(H(X_t)=\log2\). Entropy rate measures new uncertainty per time step, not marginal randomness.
@@ -136,7 +138,7 @@ Let \(X_t=X_0\) for all \(t\), with
 
 ### Mutual-information rate
 
-\begin{definition}
+\begin{definition}\label{definition-mutual-information-rate}
 For jointly stationary processes,
 \[
 \overline I(X;Y)=
@@ -151,7 +153,7 @@ existence follows whenever the three entropy rates exist.
 
 ### Directed information for feedback
 
-\begin{definition}
+\begin{definition}\label{definition-directed-information-for-feedback}
 Directed information from \(X^n\) to \(Y^n\) is
 \[
 I(X^n\to Y^n)
@@ -163,7 +165,7 @@ Ordinary mutual information is symmetric and cannot distinguish direction under 
 
 ### Excess entropy
 
-\begin{definition}
+\begin{definition}\label{definition-excess-entropy}
 When finite,
 \[
 \mathcal E=
@@ -175,7 +177,7 @@ is the excess entropy, measuring predictable structure shared between past and f
 
 ### Shannon-McMillan-Breiman theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-shannon-mcmillan-breiman-theorem}
 For a stationary ergodic finite-alphabet process,
 \[
 -\frac1n\log P(X_1^n)\to\overline H(X)
@@ -189,7 +191,7 @@ Express log likelihood as a sum of conditional log probabilities given finite pa
 
 ### Spectral formula for Gaussian processes
 
-\begin{theorem}
+\begin{theorem}\label{theorem-spectral-formula-for-gaussian-processes}
 A zero-mean stationary Gaussian process with spectral density \(f(\omega)>0\) has differential entropy rate
 \[
 \overline h=

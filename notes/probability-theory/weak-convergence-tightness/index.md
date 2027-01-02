@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "12. 弱收敛与紧性"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/modes-of-convergence/"
 note_next_url: "/notes/probability-theory/characteristic-functions/"
+note_kind: chapter
+note_chapter: 12
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Weak convergence is convergence of laws against bounded continuous test function
 
 Weak convergence lives on topological spaces, usually metric spaces with Borel sigma-fields.
 
-\begin{definition}
+\begin{definition}\label{definition-weak-convergence-of-probability-measures}
 Probability measures \(\mu_n\) on a metric space \(S\) converge weakly to \(\mu\), written \(\mu_n\Rightarrow\mu\), if
 \[
 \int f\,\mathrm{d}\mu_n\to\int f\,\mathrm{d}\mu
@@ -27,7 +29,7 @@ for every bounded continuous \(f:S\to\mathbb R\).
 
 The portmanteau theorem gives equivalent setwise and functionwise formulations.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-portmanteau-theorem}
 For probability measures on a metric space, \(\mu_n\Rightarrow\mu\) if and only if \(\limsup_n\mu_n(F)\le\mu(F)\) for every closed \(F\), equivalently \(\liminf_n\mu_n(G)\ge\mu(G)\) for every open \(G\).
 \end{theorem}
 
@@ -43,7 +45,7 @@ Weak convergence followed by monotone convergence gives the closed-set upper bou
 
 Tight families do not let mass escape to infinity.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-tightness-and-prokhorov}
 A family \(\mathcal P\) of probability measures on \(S\) is tight if for every \(\varepsilon\gt0\) there exists compact \(K\subseteq S\) such that \(\inf_{\mu\in\mathcal P}\mu(K)\ge1-\varepsilon\). On Polish spaces, tightness is equivalent to relative compactness for weak convergence.
 \end{proposition}
 
@@ -51,7 +53,7 @@ A family \(\mathcal P\) of probability measures on \(S\) is tight if for every \
 Tightness confines all but \(\varepsilon\) mass to compact sets. Separability supplies a countable convergence-determining family of bounded Lipschitz functions, so diagonal extraction gives a candidate limiting functional. Tightness prevents loss of total mass, and representation turns the functional into a probability measure. Conversely, a weakly compact family is uniformly tight. The full construction and the Prokhorov metric are given in <a href="{{ '/notes/real-analysis/tightness-and-prokhorov-theorem/' | relative_url }}">Real analysis</a>.
 \end{proof}
 
-\begin{proposition}[Proposition (moment criterion).]
+\begin{proposition}[moment criterion]\label{proposition-moment-criterion}
 For real or Euclidean-valued \(X_n\), if
 \[
 \sup_n\mathbb E\|X_n\|^p<\infty
@@ -69,7 +71,7 @@ Markov's inequality gives
 Closed Euclidean balls are compact.
 \end{proof}
 
-\begin{theorem}[Theorem (Skorokhod representation).]
+\begin{theorem}[Skorokhod representation]\label{theorem-skorokhod-representation}
 If \(\mu_n\Rightarrow\mu\) on a Polish space, then there exist random variables \(Y_n,Y\) on one probability space with laws \(\mu_n,\mu\) such that \(Y_n\to Y\) almost surely.
 \end{theorem}
 
@@ -77,7 +79,7 @@ If \(\mu_n\Rightarrow\mu\) on a Polish space, then there exist random variables 
 Construct successively finer measurable partitions of the Polish space with small diameters and \(\mu\)-null boundaries. Couple the partition cells using the converging cell probabilities, then refine the coupling consistently. Outside a summable sequence of mismatch events, \(Y_n\) and \(Y\) eventually occupy the same cells at every fixed resolution; shrinking diameters force almost-sure convergence.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-tightness-and-prokhorov}
 Skorokhod representation changes the coupling: it does not say that the original \(X_n\) converge almost surely. It is a proof device that realizes weakly converging laws together on a new space.
 \end{remark}
 

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "9. 完备度量空间与贝尔范畴"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/metric-spaces-and-compactness/"
 note_next_url: "/notes/real-analysis/connectedness-and-components/"
+note_kind: chapter
+note_chapter: 9
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Completeness is not only about limits of sequences; it also prevents a space fro
 
 Every metric space can be embedded densely into a complete one.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-completion-of-a-metric-space}
 Every metric space \(X\) has a completion \(\widehat X\): an isometric embedding \(i:X\to\widehat X\) with dense image, where \(\widehat X\) is complete. It is unique up to unique isometry fixing \(X\).
 \end{theorem}
 
@@ -44,7 +46,7 @@ If \(j:X\to Y\) is another dense isometric embedding into a complete space, defi
 
 Complete spaces make iterative fixed-point schemes converge.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-contraction-principle}
 If \(X\) is complete and \(T:X\to X\) satisfies \(d(Tx,Ty)\le c d(x,y)\) for some \(0\lt c\lt 1\), then \(T\) has a unique fixed point and \(T^nx_0\) converges to it for every \(x_0\in X\).
 \end{theorem}
 
@@ -66,7 +68,7 @@ d(x_n,x^\ast)\le\frac{c^n}{1-c}d(x_1,x_0),
 while \(d(x_n,x^\ast)\le c^n d(x_0,x^\ast)\) is the corresponding a posteriori geometric rate.
 \end{proof}
 
-\begin{example}[Example (Picard iteration for an integral equation).]
+\begin{example}[Picard iteration for an integral equation]\label{example-picard-iteration-for-an-integral-equation}
 On \(C([0,T])\) with the sup norm, let
 \[
 (Tu)(t)=u_0+\int_0^t F(s,u(s))\,\mathrm{d}s,
@@ -82,11 +84,11 @@ For \(LT<1\), the contraction theorem gives a unique solution of \(u=Tu\), and t
 
 Category measures topological smallness rather than measure-theoretic size.
 
-\begin{definition}
+\begin{definition}\label{definition-nowhere-dense-and-meagre-sets}
 A set \(A\) is nowhere dense if \(\operatorname{int}\overline A=\varnothing\). A set is meagre if it is a countable union of nowhere dense sets. A residual set contains the complement of a meagre set.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-nowhere-dense-and-meagre-sets}
 A dense set can be meagre, as \(\mathbb Q\) is in \(\mathbb R\). Category and measure are different notions of largeness.
 \end{remark}
 
@@ -94,7 +96,7 @@ A dense set can be meagre, as \(\mathbb Q\) is in \(\mathbb R\). Category and me
 
 A complete metric space cannot be exhausted by countably many closed sets with empty interior.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-baire-category-theorem}
 In a complete metric space, the intersection of countably many dense open sets is dense. Equivalently, a nonempty complete metric space is not meagre in itself.
 \end{theorem}
 
@@ -112,7 +114,7 @@ The closed balls are nested. If \(m>n\), then \(x_m\in B(x_n,r_n)\), so \(d(x_m,
 
 The basic category mechanism already contains the core of the uniform boundedness principle.
 
-\begin{theorem}[Theorem (uniform boundedness principle).]
+\begin{theorem}[uniform boundedness principle]\label{theorem-uniform-boundedness-principle}
 Let \(X\) be a Banach space, \(Y\) a normed space, and \(\mathcal T\subset\mathcal L(X,Y)\). If
 \[
 \sup_{T\in\mathcal T}\|Tx\|<\infty
@@ -137,7 +139,7 @@ for every \(T\in\mathcal T\). By homogeneity, for \(x\ne0\), apply this to \(h=(
 The bound is independent of \(T\), as required.
 \end{proof}
 
-\begin{remark}[Remark (category and measure do not dominate one another).]
+\begin{remark}[category and measure do not dominate one another]\label{remark-category-and-measure-do-not-dominate-one-another}
 The rationals are dense and meagre in \(\mathbb R\), while a fat Cantor set can be nowhere dense and have positive Lebesgue measure. Conversely, a dense \(G_\delta\) set can have measure zero. “Typical” in the Baire sense and “almost every” in the measure sense answer different questions.
 \end{remark}
 

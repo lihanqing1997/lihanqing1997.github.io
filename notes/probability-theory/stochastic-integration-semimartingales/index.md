@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "49. 关于半鞅的随机积分"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/stochastic-integration-brownian-motion/"
 note_next_url: "/notes/probability-theory/ito-formula/"
+note_kind: chapter
+note_chapter: 49
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Semimartingale integration combines two constructions: martingale integration fo
 
 ### Simple predictable integrands
 
-\begin{definition}
+\begin{definition}\label{definition-simple-predictable-integrands}
 For
 \[
 H_t=H_01_{\{0\}}(t)+
@@ -32,7 +34,7 @@ The left endpoint is essential: \(H_k\) is chosen before the increment occurs.
 
 ### Integrability against the decomposition
 
-\begin{theorem}
+\begin{theorem}\label{theorem-integrability-against-the-decomposition}
 Let
 \(X=X_0+M+A\) be a special semimartingale. A predictable \(H\) is integrable with respect to \(X\) if it is locally integrable with respect to both components:
 \[
@@ -66,7 +68,7 @@ Simple-process approximations converge uniformly on compacts in probability, and
 
 ### Jumps and brackets of integrals
 
-\begin{proposition}
+\begin{proposition}\label{proposition-jumps-and-brackets-of-integrals}
 If \(H\) is \(X\)-integrable, then
 \[
 \Delta(H\mathbin{\cdot}X)_t=H_t\Delta X_t.
@@ -94,7 +96,7 @@ which converges to the stated covariation integral. Approximation and localizati
 
 ### Associativity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-associativity}
 If \(H\) is integrable with respect to \(X\), \(Y=H\mathbin{\cdot}X\), and \(K\) is integrable with respect to \(Y\), then \(KH\) is integrable with respect to \(X\) and
 \[
 K\mathbin{\cdot}Y=(KH)\mathbin{\cdot}X.
@@ -107,7 +109,7 @@ For simple integrands, refine both time partitions. Each increment of \(Y\) is \
 
 ### Integration by parts and stochastic exponentials
 
-\begin{theorem}
+\begin{theorem}\label{theorem-integration-by-parts-and-stochastic-exponentials}
 For semimartingales \(X,Y\),
 \[
 X_tY_t-X_0Y_0
@@ -135,7 +137,7 @@ The product formula was obtained from the exact increment identity. For the expo
 \(\mathrm{d}Z_t=Z_t\,\mathrm{d}X_t\). Linear SDE uniqueness identifies the solution.
 \end{proof}
 
-\begin{example}[Example (compensated Poisson integral).]
+\begin{example}[compensated Poisson integral]\label{example-compensated-poisson-integral}
 Let \(N_t\) be Poisson with rate \(\lambda\), and
 \(\widetilde N_t=N_t-\lambda t\). For bounded predictable \(H\),
 \[

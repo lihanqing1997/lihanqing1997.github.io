@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. 主丛与联络"
 note_back_url: "/notes/differential-geometry/"
 note_prev_url: "/notes/differential-geometry/lie-groups-and-lie-algebras/"
 note_next_url: "/notes/differential-geometry/characteristic-classes/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ with the symmetry group.
 
 ### Principal bundles and gauge transformations
 
-\begin{definition}
+\begin{definition}\label{definition-principal-bundles-and-gauge-transformations}
 A principal
 \(G\)-bundle is a manifold \(P\), a free right action \(R_g:P\to P\), and a
 projection \(\pi:P\to M\) such that each \(x\in M\) has a neighborhood \(U\)
@@ -38,7 +40,7 @@ where transition functions obey the cocycle identity
 
 ### Connection one-forms
 
-\begin{definition}
+\begin{definition}\label{definition-connection-one-forms}
 A principal connection is
 a \(\mathfrak g\)-valued one-form \(\omega\in\Omega^1(P;\mathfrak g)\)
 satisfying
@@ -61,7 +63,7 @@ transformation of Christoffel symbols.
 
 ### Curvature
 
-\begin{definition}
+\begin{definition}\label{definition-curvature}
 The curvature two-form is
 \[
 \Omega=\mathrm{d}\omega+\frac12[\omega\wedge\omega].
@@ -72,7 +74,7 @@ F_A=\mathrm{d}A+A\wedge A.
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (Bianchi identity).]
+\begin{theorem}[Bianchi identity]\label{theorem-bianchi-identity}
 \[
 \mathrm{d}^\omega\Omega
 =\mathrm{d}\Omega+[\omega\wedge\Omega]=0.
@@ -103,7 +105,7 @@ inherits a covariant derivative
 \]
 in a local gauge. Its curvature is \(\rho_*(F_A)\).
 
-\begin{example}[Example (frame bundle).]
+\begin{example}[frame bundle]\label{example-frame-bundle}
 The frame
 bundle \(FM\) is a principal \(\operatorname{GL}(n)\)-bundle. Linear
 connections on \(TM\) correspond exactly to principal connections on \(FM\).

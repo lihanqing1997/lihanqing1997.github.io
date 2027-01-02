@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "23. 稳定性与刚性"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/initial-value-problems-odes/"
 note_next_url: "/notes/numerical-analysis/multistep-methods/"
+note_kind: chapter
+note_chapter: 23
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Stability for time-stepping methods is about how numerical errors propagate alon
 
 ### Test equation
 
-\begin{definition}
+\begin{definition}\label{definition-test-equation}
 The scalar test equation \(\mathrm{d}y/\mathrm{d}t=\lambda y\) is used to study linear stability. A method produces \(y_{n+1}=R(h\lambda)y_n\), where \(R\) is the stability function.
 \end{definition}
 
 ### Absolute stability region
 
-\begin{definition}
+\begin{definition}\label{definition-absolute-stability-region}
 The absolute stability region is \(\{z\in\mathbb C: |R(z)|\le1\}\). For decaying modes with \(\operatorname{Re}\lambda\lt0\), the product \(h\lambda\) should lie in this region.
 \end{definition}
 
 ### Stiffness
 
-\begin{definition}
+\begin{definition}\label{definition-stiffness}
 A problem is stiff when stability forces explicit methods to take much smaller steps than accuracy alone would require. Stiffness is therefore a relation among the equation, the method, and the desired accuracy.
 \end{definition}
 
 ### A-stability
 
-\begin{theorem}
+\begin{theorem}\label{theorem-a-stability}
 A method is A-stable if its stability region contains the entire left half-plane. Backward Euler is A-stable; no explicit Runge-Kutta method is A-stable.
 \end{theorem}
 
 ### Implicit cost
 
-\begin{remark}
+\begin{remark}\label{remark-implicit-cost}
 Implicit methods improve stability by requiring nonlinear or linear solves at each step. The practical method is therefore a coupled object: time discretization plus equation solver plus error controller.
 \end{remark}
 
@@ -59,7 +61,7 @@ Explicit Euler has \(R(z)=1+z\), so on the negative real axis it requires
 
 ### A-stability and L-stability
 
-\begin{definition}
+\begin{definition}\label{definition-a-stability-and-l-stability}
 A method is A-stable if
 \(\{z:\operatorname{Re}z\le0\}\subset\mathcal S\). It is L-stable if it is
 A-stable and \(R(z)\to0\) as \(z\to\infty\) in the left half-plane.
@@ -87,7 +89,7 @@ Jacobian variation also matter.
 
 ### Dahlquist barriers
 
-\begin{theorem}[Theorem (second Dahlquist barrier).]
+\begin{theorem}[second Dahlquist barrier]\label{theorem-second-dahlquist-barrier}
 No
 explicit linear multistep method is A-stable, and an A-stable linear multistep
 method has order at most two.

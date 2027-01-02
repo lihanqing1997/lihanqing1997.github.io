@@ -11,7 +11,8 @@ note_chapter: 24
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Read an unfamiliar model report independently, reconstruct a quantitative claim, and specify an experiment that would resolve the most important uncertainty.</p>
+**Learning goal.** Read an unfamiliar model report independently, reconstruct a quantitative claim, and specify an experiment that would resolve the most important uncertainty.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html %}

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 相对熵与 log-sum 不等式"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/entropy-conditional-entropy/"
 note_next_url: "/notes/information-theory/mutual-information-conditional-mutual-information/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Relative entropy is not a metric, but it is the central directed measure of sepa
 
 ### Relative entropy
 
-\begin{definition}
+\begin{definition}\label{definition-relative-entropy}
 For probability measures \(P,Q\) on a finite alphabet, with \(P\ll Q\),
 \[
 D(P\|Q)=\sum_x P(x)\log\frac{P(x)}{Q(x)}.
@@ -23,7 +25,7 @@ If \(P\) charges a point where \(Q\) has mass zero, set \(D(P\|Q)=+\infty\).
 
 ### Log-sum inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-log-sum-inequality}
 For nonnegative numbers \((a_i,b_i)\) with \(a=\sum_i a_i\) and \(b=\sum_i b_i\),
 \[
 \sum_i a_i\log\frac{a_i}{b_i}\ge a\log\frac{a}{b},
@@ -33,7 +35,7 @@ with equality exactly when \(a_i/b_i\) is constant on the active indices.
 
 ### Gibbs inequality
 
-\begin{corollary}
+\begin{corollary}\label{corollary-gibbs-inequality}
 Taking \(a_i=P(i)\), \(b_i=Q(i)\), and \(a=b=1\) gives \(D(P\|Q)\ge0\). Equality holds if and only if \(P=Q\). Joint convexity of \(D(P\|Q)\) follows from the same inequality applied after mixing indexed pairs of measures.
 \end{corollary}
 
@@ -51,7 +53,7 @@ by Jensen's inequality with weights \(b_i/b\). The equality condition is the equ
 
 ### The log-sum inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-the-log-sum-inequality}
 For nonnegative
 \(a_i,b_i\),
 \[
@@ -76,7 +78,7 @@ Alternatively, Jensen applied to the convex function \(t\log t\) proves the same
 
 ### Gibbs inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gibbs-inequality}
 \[
 D(P\|Q)=\sum_xP(x)\log\frac{P(x)}{Q(x)}\ge0,
 \]
@@ -91,7 +93,7 @@ Apply log-sum with
 
 ### Cross-entropy and mismatch
 
-\begin{proposition}
+\begin{proposition}\label{proposition-cross-entropy-and-mismatch}
 The cross-entropy of \(P\) relative to \(Q\) is
 \[
 H(P,Q)=-\sum_xP(x)\log Q(x)=H(P)+D(P\|Q).
@@ -106,7 +108,7 @@ Add and subtract
 
 ### Coarse-graining decreases divergence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-coarse-graining-decreases-divergence}
 For a partition
 \(\{B_j\}\),
 \[
@@ -121,7 +123,7 @@ Apply the log-sum inequality separately within each cell \(B_j\) and then sum ov
 
 ### Chain rule for relative entropy
 
-\begin{theorem}
+\begin{theorem}\label{theorem-chain-rule-for-relative-entropy}
 For joint laws \(P_{XY},Q_{XY}\),
 \[
 D(P_{XY}\|Q_{XY})
@@ -143,7 +145,7 @@ Integrate under \(P_{XY}\).
 
 ### Convexity
 
-\begin{theorem}
+\begin{theorem}\label{theorem-convexity}
 KL divergence is jointly convex:
 \[
 D\{\lambda P_1+(1-\lambda)P_2\|
@@ -160,7 +162,7 @@ Apply log-sum at each alphabet point to
 
 ### Pinsker's inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-pinsker-s-inequality}
 With
 \(\|P-Q\|_{\mathrm{TV}}=\sup_A|P(A)-Q(A)|\),
 \[
@@ -179,7 +181,7 @@ Data processing under the binary map \(\mathbf1_A\) reduces KL to Bernoulli dive
 
 ### KL is not a metric
 
-\begin{example}
+\begin{example}\label{example-kl-is-not-a-metric}
 KL is asymmetric and can be infinite in one direction but finite in the other. For
 \(P=(1,0)\) and \(Q=(1/2,1/2)\),
 \[

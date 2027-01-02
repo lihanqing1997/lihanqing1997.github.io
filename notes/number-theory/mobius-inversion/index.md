@@ -1,21 +1,23 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "7. M?bius inversion"
+breadcrumb_child_label_en: "7. Möbius inversion"
 breadcrumb_child_label_fr: "7. Inversion de Möbius"
 breadcrumb_child_label_zh: "7. 莫比乌斯反演"
 note_back_url: "/notes/number-theory/"
 note_prev_url: "/notes/number-theory/arithmetic-functions-and-convolution/"
 note_next_url: "/notes/number-theory/euler-phi-function-and-primitive-roots/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
-M?bius inversion removes a divisor sum. It is the incidence-algebra
+Möbius inversion removes a divisor sum. It is the incidence-algebra
 inverse of summation over the divisibility poset and appears whenever a count
 mixes primitive objects with their repetitions.
 
-### The M?bius function
+### The Möbius function {#the-mbius-function}
 
-\begin{definition}
+\begin{definition}\label{definition-the-mobius-function-the-mbius-function}
 \[
 \mu(n)=
 \begin{cases}
@@ -26,7 +28,7 @@ mixes primitive objects with their repetitions.
 \]
 \end{definition}
 
-\begin{lemma}
+\begin{lemma}\label{lemma-the-mobius-function-the-mbius-function}
 \[
 \sum_{d\mid n}\mu(d)=
 \begin{cases}1,&n=1,\\0,&n>1.\end{cases}
@@ -47,7 +49,7 @@ contribute, and
 
 ### Inversion theorem
 
-\begin{theorem}[Theorem (M?bius inversion).]
+\begin{theorem}[Möbius inversion]\label{theorem-mobius-inversion}
 The
 relations
 \[
@@ -67,7 +69,7 @@ The first relation is
 The reverse implication follows by convolution with \(1\).
 \end{proof}
 
-\begin{example}[Example (primitive words).]
+\begin{example}[primitive words]\label{example-primitive-words}
 Let
 \(q^n\) count all words of length \(n\) on \(q\) symbols, and let \(P(n)\)
 count words with least period \(n\). Every word has a unique least period
@@ -84,7 +86,7 @@ Dividing by \(n\) counts primitive necklaces.
 
 ### Floor-sum form
 
-\begin{theorem}
+\begin{theorem}\label{theorem-floor-sum-form}
 If
 \[
 G(x)=\sum_{n\le x}f(x/n)
@@ -109,7 +111,7 @@ At \(x=n\), this becomes
 
 ### Squarefree counting
 
-\begin{example}
+\begin{example}\label{example-squarefree-counting}
 Since
 \[
 \mu^2(n)=\sum_{d^2\mid n}\mu(d),

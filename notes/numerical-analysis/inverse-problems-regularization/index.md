@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "29. 反问题与正则化"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/spectral-methods/"
 note_next_url: "/notes/numerical-analysis/numerical-analysis-and-statistics/"
+note_kind: chapter
+note_chapter: 29
 ---
 {% capture lesson %}
 
@@ -13,31 +15,31 @@ Inverse problems try to recover causes from observed effects. They are often ill
 
 ### Ill-posed inverse problem
 
-\begin{definition}
+\begin{definition}\label{definition-ill-posed-inverse-problem}
 An inverse problem is ill posed when existence, uniqueness, or continuous dependence on data fails. Compact forward operators often have singular values tending to zero, which amplifies noise in inverse reconstruction.
 \end{definition}
 
 ### Tikhonov regularization
 
-\begin{definition}
+\begin{definition}\label{definition-tikhonov-regularization}
 Tikhonov regularization replaces \(Ax\approx b\) by minimizing \(\|Ax-b\|^2+\lambda\|Lx\|^2\). The parameter \(\lambda\) balances data fit against smoothness, size, or another structural penalty.
 \end{definition}
 
 ### Spectral filtering
 
-\begin{proposition}
+\begin{proposition}\label{proposition-spectral-filtering}
 In the SVD basis, regularization multiplies each noisy inverse coefficient by a filter factor. Truncated SVD discards small singular values; Tikhonov shrinks them continuously.
 \end{proposition}
 
 ### Bias-variance tradeoff
 
-\begin{theorem}
+\begin{theorem}\label{theorem-bias-variance-tradeoff}
 Regularization introduces bias to control noise amplification. Under source conditions and noise bounds, an appropriate choice of \(\lambda\) yields convergence rates determined by smoothness and singular-value decay.
 \end{theorem}
 
 ### Statistical link
 
-\begin{remark}
+\begin{remark}\label{remark-statistical-link}
 Many inverse problems are also statistical estimation problems. Numerical regularization, Bayesian priors, penalized likelihood, and minimax rates often describe the same stabilization phenomenon in different languages.
 \end{remark}
 
@@ -60,7 +62,7 @@ not closed, so inversion is discontinuous.
 
 ### Tikhonov regularization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-tikhonov-regularization}
 The minimizer of
 \[
 \|Kx-y^\delta\|^2+\alpha\|x\|^2

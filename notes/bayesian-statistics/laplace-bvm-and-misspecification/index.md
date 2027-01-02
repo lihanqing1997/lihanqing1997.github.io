@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "20. 模型误指定与伪真参数"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/credible-sets-frequentist-coverage/"
 note_next_url: "/notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Under misspecification, the posterior often concentrates around the KL projectio
 
 When the model is wrong, the target becomes the best approximation inside the model.
 
-\begin{definition}
+\begin{definition}\label{definition-pseudo-true-parameters}
 Let \(P_0\) be the data-generating law and \(P_\theta\) the model. A pseudo-true parameter is
 \[
 \theta^*=\arg\min_{\theta}K(P_0,P_\theta)
@@ -24,7 +26,7 @@ Let \(P_0\) be the data-generating law and \(P_\theta\) the model. A pseudo-true
 when the minimizer exists.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-pseudo-true-parameters}
 The expected score at an interior pseudo-true parameter is zero: \(P_0\dot\ell_{\theta^*}=0\).
 \end{proposition}
 
@@ -36,7 +38,7 @@ Differentiate the criterion \(\theta\mapsto P_0\log p_\theta\) at its interior m
 
 The curvature and score variance no longer agree under misspecification.
 
-\begin{definition}
+\begin{definition}\label{definition-sandwich-covariance}
 Let
 \[
 J=-P_0\ddot\ell_{\theta^*},\qquad V=P_0(\dot\ell_{\theta^*}\dot\ell_{\theta^*}^\top).
@@ -44,7 +46,7 @@ J=-P_0\ddot\ell_{\theta^*},\qquad V=P_0(\dot\ell_{\theta^*}\dot\ell_{\theta^*}^\
 The frequentist covariance of the maximum likelihood estimator is \(J^{-1}VJ^{-1}\), while the local posterior covariance is often \(J^{-1}\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-sandwich-covariance}
 This mismatch is why credible sets can have incorrect frequentist coverage under misspecification even when the posterior is asymptotically normal.
 \end{remark}
 
@@ -52,7 +54,7 @@ This mismatch is why credible sets can have incorrect frequentist coverage under
 
 The posterior can still be asymptotically Gaussian, but it is centered at the pseudo-true parameter.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-misspecified-bvm}
 Under smoothness, prior positivity at \(\theta^*\), posterior localization, and nonsingular \(J\), the posterior of \(\sqrt n(\theta-\hat\theta_n)\) is asymptotically \(N(0,J^{-1})\).
 \end{theorem}
 
@@ -64,13 +66,13 @@ Expand the empirical log likelihood around \(\hat\theta_n\). The first derivativ
 
 If frequentist calibration is desired under misspecification, posterior covariance may need sandwich correction.
 
-\begin{remark}
+\begin{remark}\label{remark-robust-adjustment}
 Bayesian coherence and frequentist calibration are different targets. A sandwich-adjusted posterior is no longer the exact posterior but can be useful as a calibrated uncertainty approximation.
 \end{remark}
 
 ### Kullback-Leibler projection
 
-\begin{definition}
+\begin{definition}\label{definition-kullback-leibler-projection}
 If the true density \(p_0\) need not belong to
 \(\{p_\theta:\theta\in\Theta\}\), a pseudo-true parameter is
 \[
@@ -82,7 +84,7 @@ P_0\log p_\theta.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-kullback-leibler-projection}
 If \(\theta^\star\) is an interior differentiability point, then
 \[
 P_0\dot\ell_{\theta^\star}=0.
@@ -96,7 +98,7 @@ Differentiate the population objective
 
 ### Two information matrices
 
-\begin{definition}
+\begin{definition}\label{definition-two-information-matrices}
 At \(\theta^\star\), define
 \[
 I=-P_0\ddot\ell_{\theta^\star},
@@ -107,7 +109,7 @@ J=P_0\dot\ell_{\theta^\star}
 Under correct specification, the information identity gives \(I=J\). Under misspecification, they generally differ.
 \end{definition}
 
-\begin{theorem}[Theorem (M-estimator sandwich limit).]
+\begin{theorem}[M-estimator sandwich limit]\label{theorem-m-estimator-sandwich-limit}
 If
 \(\widehat\theta\) maximizes empirical log likelihood and standard M-estimation conditions hold, then
 \[
@@ -135,7 +137,7 @@ Solve and apply Slutsky's theorem.
 
 ### Misspecified local asymptotic normality
 
-\begin{theorem}[Theorem (misspecified BvM).]
+\begin{theorem}[misspecified BvM]\label{theorem-misspecified-bvm-2}
 Under posterior concentration at \(\theta^\star\), local quadratic likelihood expansion, and a prior positive and continuous at \(\theta^\star\),
 \[
 \Pi\left(
@@ -163,7 +165,7 @@ Conditional on the data, completing the square gives covariance \(I^{-1}\) and r
 
 ### Coverage mismatch
 
-\begin{proposition}
+\begin{proposition}\label{proposition-coverage-mismatch}
 A nominal posterior ellipsoid based on \(I^{-1}\) generally lacks nominal frequentist coverage for \(\theta^\star\) unless \(I=J\) or the target direction happens to satisfy the corresponding covariance equality.
 \end{proposition}
 
@@ -174,7 +176,7 @@ Posterior quantiles use the quadratic form induced by \(I\), whereas
 
 ### Open-faced sandwich transformation
 
-\begin{definition}
+\begin{definition}\label{definition-open-faced-sandwich-transformation}
 Suppose posterior draws have local covariance \(I^{-1}/n\). Let \(C\) satisfy
 \[
 C I^{-1}C^\top
@@ -188,7 +190,7 @@ Transform centered draws by
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-open-faced-sandwich-transformation}
 The adjusted draws have asymptotic covariance
 \[
 \frac1nI^{-1}JI^{-\top}.
@@ -212,7 +214,7 @@ The adjustment targets frequentist covariance around the pseudo-true parameter; 
 
 ### Generalized Bayes and learning rates
 
-\begin{definition}
+\begin{definition}\label{definition-generalized-bayes-and-learning-rates}
 A tempered or generalized posterior is
 \[
 \Pi_\eta(\mathrm{d}\theta\mid X^{(n)})

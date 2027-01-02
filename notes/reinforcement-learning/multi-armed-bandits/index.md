@@ -12,6 +12,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct an upper confidence bound and relate the number of pulls of a suboptimal arm to its reward gap.
+{: .note-learning-goal}
+
 {::nomarkdown}
 <link rel="stylesheet" href="/notes/reinforcement-learning/study.css?v={{ site.time | date: '%s' }}">
 {:/nomarkdown}
@@ -21,7 +24,7 @@ note_chapter: 10
 {:/nomarkdown}
 
 {::nomarkdown}
-<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">References</a></nav>
+<nav class="rl-jump" aria-label="Study links"><a href="/notes/reinforcement-learning/">Contents</a><a href="#exercises">Exercises</a><a href="#sources-and-further-reading">Sources and further reading</a></nav>
 {:/nomarkdown}
 
 {::nomarkdown}
@@ -38,7 +41,7 @@ note_chapter: 10
 
 ### 10.1  Stochastic bandits {#bandits}
 
-\begin{definition}[[Definition 10.1 (Stochastic bandit and pseudo-regret).](#definition-stochastic-bandit-and-pseudo-regret){: .note-permalink}]
+\begin{definition}[Stochastic bandit and pseudo-regret]\label{definition-stochastic-bandit-and-pseudo-regret}
 There are \(K\) arms. Arm \(a\) has an iid stream \(X_{a,1},X_{a,2},\ldots\in[0,1]\), with mean \(\mu_a\); all streams are independent. At round \(t\), the algorithm chooses \(A_t\) from past observations and fresh internal randomness, then observes the next unused sample from that arm. Write
 \[
 N_a(T)=\sum_{t=1}^T\mathbf1_{\{A_t=a\}},\quad
@@ -51,7 +54,6 @@ The expected pseudo-regret is
 \]
 It also equals \(T\mu_*-\mathbb E\sum_t X_t\), by conditional expectation. The realized reward difference fluctuates and is not the same random variable as the pseudo-regret sum.
 \end{definition}
-{: #definition-stochastic-bandit-and-pseudo-regret data-result-number="10.1"}
 
 {::nomarkdown}
 <span class="rl-anchor" id="ucb-with-a-valid-adaptive-count-argument"></span>
@@ -67,7 +69,7 @@ U_a(t)=\widehat\mu_{a,n_a}+\sqrt{\frac{2\log t}{n_a}},
 The external concentration input is Hoeffding's inequality for a *fixed* sample count:
 \(\Pr(\widehat\mu_{a,n}-\mu_a\ge x)\le e^{-2nx^2}\), and the same for the lower tail. It cannot be applied by pretending the adaptively selected \(n_a\) is deterministic.
 
-\begin{theorem}[[Theorem 10.2 (logarithmic UCB bound).](#theorem-logarithmic-ucb-bound){: .note-permalink}]
+\begin{theorem}[logarithmic UCB bound]\label{theorem-logarithmic-ucb-bound}
 For \(T\ge K\) and each arm with \(\Delta_a>0\),
 \[
 \mathbb E N_a(T)\le \left\lceil\frac{8\log T}{\Delta_a^2}\right\rceil+4,
@@ -77,13 +79,12 @@ For \(T\ge K\) and each arm with \(\Delta_a>0\),
 \left(\left\lceil\frac{8\log T}{\Delta_a^2}\right\rceil+4\right).
 \]
 \end{theorem}
-{: #theorem-logarithmic-ucb-bound data-result-number="10.2"}
 
 {::nomarkdown}
 <span class="rl-anchor" id="proof-1"></span>
 {:/nomarkdown}
 
-\begin{proof}
+\begin{proof}\label{proof-theorem-logarithmic-ucb-bound}
 Fix an optimal arm \(a_*\). At round \(t\), define the event \(E_t\) that for every integer \(1\le n\le t\),
 \[
 \widehat\mu_{a,n}\le\mu_a+\sqrt{2\log t/n},
@@ -109,7 +110,6 @@ Taking expectations and using
 \(\sum_{t=1}^\infty t^{-3}\le1+\int_1^\infty x^{-3}\,\mathrm{d}x=3/2\)
 proves \(\mathbb EN_a(T)\le L+3\). Sum over arms to obtain regret.
 \end{proof}
-{: #proof-theorem-logarithmic-ucb-bound data-proof-status="proof"}
 
 The gap-dependent bound becomes large when gaps are small. Splitting arms at a threshold \(\delta>0\) gives
 \[
@@ -141,20 +141,19 @@ For Bernoulli means in \((0,1)\), define
 \(\operatorname{kl}(p,q)=p\log(p/q)+(1-p)\log[(1-p)/(1-q)]\).
 Call an algorithm uniformly efficient if its expected regret is \(o(T^\alpha)\) for every \(\alpha>0\) on every such fixed instance.
 
-\begin{theorem}[[Theorem 10.3 (Bernoulli information lower bound).](#theorem-bernoulli-information-lower-bound){: .note-permalink}]
+\begin{theorem}[Bernoulli information lower bound]\label{theorem-bernoulli-information-lower-bound}
 For any uniformly efficient algorithm, on an instance with a unique best arm and \(0<\mu_a<\mu_*<1\),
 \[
 \liminf_{T\to\infty}\frac{\mathbb E N_a(T)}{\log T}
 \ge\frac1{\operatorname{kl}(\mu_a,\mu_*)}.
 \]
 \end{theorem}
-{: #theorem-bernoulli-information-lower-bound data-result-number="10.3"}
 
 {::nomarkdown}
 <span class="rl-anchor" id="proof-2"></span>
 {:/nomarkdown}
 
-\begin{proof}
+\begin{proof}\label{proof-theorem-bernoulli-information-lower-bound}
 Change only arm \(a\)'s mean to \(q>\mu_*\); denote the original and changed history laws by \(P_T,Q_T\). The algorithm's conditional action probabilities are the same functions of history under both laws, so they cancel in the likelihood ratio. The chain rule, conditioning on the chosen action at every round, gives
 \[
 \mathrm{KL}(P_T\|Q_T)
@@ -180,19 +179,17 @@ The last inequality uses binary entropy at most \(\log2\) and the nonnegative te
 \]
 First let \(\alpha\downarrow0\) for fixed \(q\); then let \(q\downarrow\mu_*\), using continuity of the Bernoulli divergence. This order of limits proves the result.
 \end{proof}
-{: #proof-theorem-bernoulli-information-lower-bound data-proof-status="proof"}
 
 For Bernoulli rewards and independent \(\mathrm{Beta}(\alpha_a,\beta_a)\) priors, observing \(s_a\) successes and \(f_a\) failures gives posterior \(\mathrm{Beta}(\alpha_a+s_a,\beta_a+f_a)\). Thompson sampling draws one mean per arm from this joint posterior and chooses the largest draw. Conditional on the data, each arm is selected with its posterior probability of being optimal, with a common tie rule.
 
-\begin{example}[[Worked example 10.4 (posterior and confidence calculations).](#example-posterior-and-confidence-calculations){: .note-permalink}]
+\begin{workedexample}[posterior and confidence calculations]\label{example-posterior-and-confidence-calculations}
 For a Bernoulli arm with a \(\mathrm{Beta}(1,1)\) prior, one success and two failures give
 \[
 p(\mu\mid X)\propto \mu(1-\mu)^2,\qquad
 \mu\mid X\sim\mathrm{Beta}(2,3),\qquad \mathbb E[\mu\mid X]=2/5.
 \]
 This posterior mean differs from the empirical mean \(1/3\). A Thompson step draws from this posterior; a UCB step uses \(1/3+\sqrt{2\log t/3}\), which can exceed one without invalidating optimism.
-\end{example}
-{: #example-posterior-and-confidence-calculations data-result-number="10.4"}
+\end{workedexample}
 
 ### 10.4  Linear contextual bandits {#linear}
 
@@ -222,154 +219,92 @@ For \(V=\operatorname{diag}(100,4)\), estimates \((0.7,0.5)\), unit coordinate a
 
 ### 10.5  Regret from the design matrix {#regret}
 
-\begin{theorem}[[Theorem 10.5 (LinUCB).](#linear-regret){: .note-permalink}]
+\begin{theorem}[LinUCB]\label{linear-regret}
 Assume \(\|x_t(a)\|_2\le1\), \(\lambda\ge1\) and the simultaneous confidence event. Let \(a_t^*\) maximize \(x_t(a)^\top\theta_*\). The sum of conditional mean gaps is bounded by \[\sum_{t=1}^T (x_t(a_t^*)-x_t)^\top\theta_*\le2\beta_T\sqrt{2Td\log(1+T/(\lambda d))}.\]
 \end{theorem}
-{: #linear-regret data-result-number="10.5"}
 
-\begin{proof}
+\begin{proof}\label{proof-linear-regret}
 Optimism bounds the optimal mean by \(U_t(a_t^*)\le U_t(A_t)\). The chosen index exceeds its mean by at most \(2\beta_t\sqrt{u_t}\), where \(u_t=x_t^\top V_t^{-1}x_t\le1\). The [matrix determinant lemma](/notes/reinforcement-learning/matrix-analysis-and-fixed-points/#potential) gives \(\sum_t\log(1+u_t)=\log[\det(V_{T+1})/\det(V_1)]\). Use \(u\le2\log(1+u)\) on \([0,1]\), bound the determinant by the arithmetic mean of eigenvalues raised to \(d\), and apply Cauchy–Schwarz to \(\sum_t\sqrt{u_t}\).
 \end{proof}
-{: data-proof-status="proof" #proof-linear-regret}
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-10-1}
+<span class="rl-anchor" id="exercise-27-1"></span><span class="rl-anchor" id="exercise-18-1"></span> Explain why conditioning on \(N_a(t-1)=n\) does not justify a fixed-\(n\) Hoeffding bound.
 
-<li id="exercise-10-1" markdown="1">
-
-<span class="rl-anchor" id="exercise-27-1"></span>
-
-<span class="rl-anchor" id="exercise-18-1"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-10-1">Exercise 10.1.</a></strong> Explain why conditioning on \(N_a(t-1)=n\) does not justify a fixed-\(n\) Hoeffding bound.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 The event specifying a pull count depends on earlier rewards; compare it with a union over fixed counts.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 That event depends on earlier rewards. Conditional on it, the first \(n\) samples need not retain their original iid distribution. Instead, bound each fixed-count deviation under the original stream law and take a union over all possible counts, as in the proof.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-10-2}
+<span class="rl-anchor" id="exercise-27-2"></span><span class="rl-anchor" id="exercise-18-2"></span> For means \(0.4,0.6\), express the leading information lower bound on regret.
 
-</li>
-
-<li id="exercise-10-2" markdown="1">
-
-<span class="rl-anchor" id="exercise-27-2"></span>
-
-<span class="rl-anchor" id="exercise-18-2"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-10-2">Exercise 10.2.</a></strong> For means \(0.4,0.6\), express the leading information lower bound on regret.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Evaluate the Bernoulli divergence, then multiply the sample lower bound by the suboptimality gap.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Only the first arm is suboptimal, with gap \(0.2\). Therefore \(\liminf_T\mathcal R_T/\log T\ge0.2/\operatorname{kl}(0.4,0.6)\), where \(\operatorname{kl}(0.4,0.6)=0.2\log(3/2)\); the ratio equals \(1/\log(3/2)\approx2.466\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-10-3}
+<span class="rl-anchor" id="exercise-27-4"></span> An arm with gap \(0.08\) is pulled \(125\) times. What is its pseudo-regret contribution? Can realized reward beat the best fixed mean times the horizon?
 
-</li>
-
-<li id="exercise-10-3" markdown="1">
-
-<span class="rl-anchor" id="exercise-27-4"></span>
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-10-3">Exercise 10.3.</a></strong> An arm with gap \(0.08\) is pulled \(125\) times. What is its pseudo-regret contribution? Can realized reward beat the best fixed mean times the horizon?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Separate the mean gap from noise.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The contribution is \(125(0.08)=10\). Realized rewards can fluctuate upward and exceed the benchmark on a particular run. Pseudo-regret uses mean gaps and stays nonnegative.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-10-4}
+Why can a single context vector repeated for all actions fail?
 
-</li>
-
-<li id="exercise-10-4" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-10-4">Exercise 10.4.</a></strong> Why can a single context vector repeated for all actions fail?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Write both terms of the index.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Identical features give identical predicted means and identical bonuses. Include action indicators or interactions so that the model can represent different conditional rewards.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-10-5}
+With \(V=I\), \(b=0\), \(x=(1,1)^\top\) and reward one, find the updated ridge estimate.
 
-</li>
-
-<li id="exercise-10-5" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-10-5">Exercise 10.5.</a></strong> With \(V=I\), \(b=0\), \(x=(1,1)^\top\) and reward one, find the updated ridge estimate.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 The updated matrix has diagonal two and off-diagonal one.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The new right-hand side is \((1,1)^\top\). Equal coordinates \(q\) solve \(3q=1\), giving \((1/3,1/3)^\top\). The fitted reward along \(x\) is \(2/3\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-10-6}
+A policy assigns every rural job to a van. Is the rural bicycle mean identified from these logs without a structural model?
 
-</li>
-
-<li id="exercise-10-6" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-10-6">Exercise 10.6.</a></strong> A policy assigns every rural job to a van. Is the rural bicycle mean identified from these logs without a structural model?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Change only an unobserved reward law.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Any rural bicycle probability in \([0,1]\) gives the same observation law. A linear model could transport information only by imposing assumptions linking observed contexts to the missing action.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
-<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">References</h3><ul>
+<section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3><ul>
 <li><a href="https://rltheorybook.github.io/">Agarwal, Brantley, Jiang, Kakade and Sun, Reinforcement Learning: Theory and Algorithms (June 27, 2026), Ch. 5</a></li>
 <li><a href="https://people.eecs.berkeley.edu/~russell/classes/cs294/s11/readings/Auer%2Bal:2002.pdf">Auer–Cesa-Bianchi–Fischer, finite-time bandit analysis</a></li>
 <li><a href="https://tor-lattimore.com/downloads/book/book.pdf">Lattimore–Szepesvári, Bandit Algorithms</a></li>

@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "17. 对偶空间与伴随"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/matrix-norms-and-condition-numbers/"
 note_next_url: "/notes/linear-algebra/tensor-products-and-multilinear-maps/"
+note_kind: chapter
+note_chapter: 17
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The dual space records all linear measurements of vectors. Adjoints move linear 
 
 ### Linear functionals and dual bases
 
-\begin{definition}
+\begin{definition}\label{definition-linear-functionals-and-dual-bases}
 The dual space of \(V\) is
 \[
 V^*=\{\varphi:V\to F:\varphi\text{ linear}\}.
@@ -23,7 +25,7 @@ If \(B=(v_1,
 \ldots,v^n)\) is defined by \(v^i(v_j)=\delta_{ij}\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-linear-functionals-and-dual-bases}
 If \(V\) is finite-dimensional, then \(\dim V^*=\dim V\), and every \(\varphi\in V^*\) has the unique expansion
 \[
 \varphi=\sum_{i=1}^n\varphi(v_i)v^i.
@@ -32,7 +34,7 @@ If \(V\) is finite-dimensional, then \(\dim V^*=\dim V\), and every \(\varphi\in
 
 ### Annihilators
 
-\begin{definition}
+\begin{definition}\label{definition-annihilators}
 If \(U\subset V\), its annihilator is
 \[
 U^\circ=\{\varphi\in V^*: \varphi(u)=0\text{ for all }u\in U\}.
@@ -40,7 +42,7 @@ U^\circ=\{\varphi\in V^*: \varphi(u)=0\text{ for all }u\in U\}.
 It is a subspace of \(V^*\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-annihilators}
 If \(V\) is finite-dimensional and \(U\subset V\) is a subspace, then
 \[
 \dim U^\circ=\dim V-
@@ -58,7 +60,7 @@ Extend a basis \((u_1,
 
 ### Transpose maps
 
-\begin{definition}
+\begin{definition}\label{definition-transpose-maps}
 For a linear map \(T:V\to W\), the dual or transpose map is
 \[
 T':W^*
@@ -68,7 +70,7 @@ T':W^*
 It reverses arrows.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-transpose-maps}
 In dual bases, the matrix of \(T':W^*\to V^*\) is the transpose of the matrix of \(T:V\to W\). Also,
 \[
 \ker T'=(\operatorname{im}T)^\circ,
@@ -79,7 +81,7 @@ in finite dimension.
 
 ### Adjoints under an inner product
 
-\begin{definition}
+\begin{definition}\label{definition-adjoints-under-an-inner-product}
 If \(V,W\) are inner product spaces, the Hilbert adjoint \(T^*:W\to V\) is the unique map satisfying
 \[
 \langle Tv,w\rangle_W=\langle v,T^*w\rangle_V.
@@ -89,7 +91,7 @@ In orthonormal bases, its matrix is the conjugate transpose.
 
 ### Double dual
 
-\begin{theorem}
+\begin{theorem}\label{theorem-double-dual}
 The evaluation map
 \[
 \eta:V\to V^{**},
@@ -104,21 +106,21 @@ If \(v\ne0\), extend \(v\) to a basis and take the dual coordinate functional th
 
 ### Hyperplanes and linear equations
 
-\begin{proposition}
+\begin{proposition}\label{proposition-hyperplanes-and-linear-equations}
 A proper subspace \(H\subset V\) has codimension one if and only if \(H=\ker\varphi\) for some nonzero functional \(\varphi\in V^*\). Thus nonzero linear functionals are exactly homogeneous linear equations whose solution sets are hyperplanes.
 \end{proposition}
 
-\begin{remark}
+\begin{remark}\label{remark-hyperplanes-and-linear-equations}
 The algebraic dual \(V^*\) and the inner-product identification \(V\cong V^*\) should not be confused. An inner product turns covectors into vectors, but the construction depends on the chosen inner product.
 \end{remark}
 
 ### The coordinate dual basis
 
-\begin{example}
+\begin{example}\label{example-the-coordinate-dual-basis}
 If \(B=(v_1,\ldots,v_n)\) is a basis of \(V\), the dual basis \(B^*=(\varepsilon^1,\ldots,\varepsilon^n)\) is defined by \(\varepsilon^i(v_j)=\delta_{ij}\). For \(v=\sum_j a_jv_j\), one has \(\varepsilon^i(v)=a_i\). Thus dual vectors are coordinate-reading functions once a basis is chosen.
 \end{example}
 
-\begin{calculation}
+\begin{calculation}\label{calculation-the-coordinate-dual-basis}
 If \(T:V\to W\) has matrix \(A\) in bases \(B,C\), then \(T':W^*\to V^*\) has matrix \(A^\top\) in the dual bases. Indeed, the coefficient of \(\varepsilon^i\) in \(T'\eta^j\) is \(\eta^j(Tv_i)\), the \((j,i)\)-entry of \(A\).
 \end{calculation}
 

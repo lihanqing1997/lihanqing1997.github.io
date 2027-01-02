@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "47. 半鞅"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/quadratic-variation-covariation/"
 note_next_url: "/notes/probability-theory/stochastic-integration-brownian-motion/"
+note_kind: chapter
+note_chapter: 47
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Semimartingales combine local-martingale noise with finite-variation motion. The
 
 ### Decomposition and special semimartingales
 
-\begin{definition}
+\begin{definition}\label{definition-decomposition-and-special-semimartingales}
 An adapted cadlag process \(X\) is a semimartingale if locally in time it admits a decomposition
 \[
 X_t=X_0+M_t+A_t,
@@ -21,7 +23,7 @@ X_t=X_0+M_t+A_t,
 where \(M\) is a local martingale starting at zero and \(A\) is adapted with finite variation on compact intervals.
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition-decomposition-and-special-semimartingales-2}
 A semimartingale is special if the finite-variation term can be chosen predictable. Its canonical decomposition
 \[
 X=X_0+M+A
@@ -37,13 +39,13 @@ If
 
 ### Canonical examples
 
-\begin{example}[Examples.]
+\begin{example}[Examples]\label{example-examples}
 - If \(B\) is Brownian motion and     \(b,\sigma\) are adapted with suitable integrability, then     \[     X_t=X_0+\int_0^tb_s\,\mathrm{d} s     +\int_0^t\sigma_s\,\mathrm{d}B_s     \]     is a continuous semimartingale.
 - If \(N_t\) is a Poisson process of rate \(\lambda\), then     \[     N_t=(N_t-\lambda t)+\lambda t     \]     is its martingale-plus-compensator decomposition.
 - Every adapted finite-variation process is a semimartingale with zero local-martingale part.
 \end{example}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-canonical-examples}
 If
 \(X=M+A\) is a cadlag semimartingale, then
 \[
@@ -59,7 +61,7 @@ The continuous finite-variation part has zero quadratic variation and zero covar
 
 ### Stability properties
 
-\begin{theorem}
+\begin{theorem}\label{theorem-stability-properties}
 The class of semimartingales is closed under:
 
 - addition and scalar multiplication;
@@ -76,7 +78,7 @@ The first two claims follow by applying the operation separately to the local-ma
 
 ### Good integrators
 
-\begin{definition}
+\begin{definition}\label{definition-good-integrators}
 For bounded predictable simple
 \[
 H_t=\sum_{k=0}^{m-1}H_k1_{(t_k,t_{k+1}]}(t),
@@ -92,7 +94,7 @@ A cadlag adapted \(X\) is a good integrator if
 \(\|H^n\|_\infty\to0\).
 \end{definition}
 
-\begin{theorem}[Theorem (Bichteler-Dellacherie).]
+\begin{theorem}[Bichteler-Dellacherie]\label{theorem-bichteler-dellacherie}
 A cadlag adapted process is a good integrator if and only if it is a semimartingale.
 \end{theorem}
 
@@ -108,7 +110,7 @@ Conversely, the good-integrator property bounds all predictable trading gains. A
 
 ### Processes outside the class
 
-\begin{remark}
+\begin{remark}\label{remark-processes-outside-the-class}
 Fractional Brownian motion with Hurst parameter \(H\ne1/2\) is generally not a semimartingale. For \(H>1/2\), paths are regular enough for Young or rough-path integration but do not have martingale quadratic variation; for \(H<1/2\), rougher integration theories are needed. The integrator determines the calculus.
 \end{remark}
 

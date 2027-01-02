@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "20. 全局渐近正态性"
 note_back_url: "/notes/statistical-decision-theory/"
 note_prev_url: "/notes/statistical-decision-theory/poisson-and-infinitely-divisible-experiments/"
 note_next_url: "/notes/statistical-decision-theory/quadratic-likelihood-approximation/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ LAN is centered at one fixed parameter. A procedure intended to work over a whol
 
 ### Uniform local asymptotic normality
 
-\begin{definition}
+\begin{definition}\label{definition-uniform-local-asymptotic-normality}
 Let \(K\subset\Theta^\circ\) be compact. A model is uniformly LAN on \(K\) if, uniformly for
 \(\theta\in K\) and \(h\) in compact sets,
 \[
@@ -35,7 +37,7 @@ Pointwise LAN at every \(\theta\) does not imply uniform LAN. Uniform control of
 
 ### Preliminary localization
 
-\begin{definition}
+\begin{definition}\label{definition-preliminary-localization}
 A preliminary estimator
 \(\tilde\theta_n\) localizes uniformly on \(K\) at rate \(a_n^{-1}\) if
 \[
@@ -56,7 +58,7 @@ under a smooth score expansion; it need not already be root-\(n\) efficient.
 A clean construction uses a small first subsample to obtain
 \(\tilde\theta_n\) and the remaining observations for the local update. Conditional on the first subsample, the center is fixed relative to the second, so uniform LAN can be applied without a same-sample random-index problem. If the first subsample size tends to infinity but is \(o(n)\), it can localize consistently while sacrificing asymptotically negligible information.
 
-\begin{theorem}[Theorem (one-step globalization).]
+\begin{theorem}[one-step globalization]\label{theorem-one-step-globalization}
 Let
 \(\tilde\theta_n\) satisfy
 \(\|\tilde\theta_n-\theta\|=o_{P_\theta}(n^{-1/4})\) uniformly on compact \(K\). Suppose the score \(S_n(\theta)\) and observed information \(J_n(\theta)\) satisfy uniformly near \(K\),
@@ -111,7 +113,7 @@ Multiply by \(\sqrt n\). \(\square\)
 More abstractly, cover a compact parameter set by neighborhoods
 \(U_{n,j}\) on which local experiments are close to Gaussian shifts. A preliminary statistic selects an index \(j\), and a local Markov kernel or local decision rule is applied. If the selection is correct with high probability and approximation errors are uniform, the patched global procedure inherits the local risks.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-patching-local-procedures}
 If local simulation kernels have errors at most \(\varepsilon_n\) uniformly on each selected chart and chart-selection failure has probability at most \(\eta_n\), then every bounded-loss risk transferred through the patched kernel differs by at most
 \[
 \varepsilon_n+\eta_n.
@@ -122,7 +124,7 @@ The bound follows by splitting according to correct localization and applying to
 
 ### Locally asymptotically mixed normal experiments
 
-\begin{definition}
+\begin{definition}\label{definition-locally-asymptotically-mixed-normal-experiments}
 A model is LAMN if
 \[
 \log\frac{\mathrm{d}P_{n,h}}{\mathrm{d}P_{n,0}}

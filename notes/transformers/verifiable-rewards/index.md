@@ -12,7 +12,8 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Derive the gradient of expected reward \(J(x)\) at a fixed prompt \(x\) and interpret group-relative updates on sampled solutions.</p>
+**Learning goal.** Derive the gradient of expected reward \(J(x)\) at a fixed prompt \(x\) and interpret group-relative updates on sampled solutions.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="preference" lab_label="Lab 4 · Preferences" %}
@@ -61,10 +62,9 @@ A_i=(r_i-\bar r)/(s+\epsilon).
 \]
 This within-group normalization supplies a relative training signal without a learned value function. A baseline containing the same response and division by a random \(s\) change the finite-sample estimator. Group relative policy optimization (GRPO) also compares each response’s probability under the current and previous policies. It limits the effect of large probability-ratio changes through clipping and uses a penalty for departure from a reference policy. <a href="#source-grpo" aria-label="Source 1">[1]</a>
 
-\begin{example}[[Worked example 15.1 (Which trajectories get reinforced?).](#group-rewards){: .note-permalink}]
+\begin{workedexample}[Which trajectories get reinforced?]\label{group-rewards}
 For four outcomes \(r=(1,0,1,0)\), \(\bar r=0.5,s=0.5\), giving advantages approximately \((1,-1,1,-1)\). Increasing the log probability of a positive-advantage sampled solution locally increases the unclipped reward surrogate. If a prompt is so easy that \(r=(1,1,1,1)\), every centered advantage is zero. A dataset with only such groups gives no group-relative outcome signal, even at high measured accuracy.
-\end{example}
-{: #group-rewards data-result-number="15.1"}
+\end{workedexample}
 
 ### Why the likelihood ratio and clipping appear {#why-the-likelihood-ratio-and-clipping-appear}
 
@@ -102,22 +102,15 @@ Consider two prefixes \(h_1,h_2\). The teacher puts probabilities \(0.9\) and \(
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-binary-policy-gradient}
+A policy emits a correct answer with probability \(p=\sigma(u)\) and earns reward 1 only for that answer. Derive \(\mathrm{d}J/\mathrm{d}u\) directly and using the score identity.
 
-<li id="exercise-binary-policy-gradient" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-binary-policy-gradient">Exercise 15.1.</a></strong> A policy emits a correct answer with probability \(p=\sigma(u)\) and earns reward 1 only for that answer. Derive \(\mathrm{d}J/\mathrm{d}u\) directly and using the score identity.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Use \(\mathrm d\log p/\mathrm du=1-p\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Set \(p=\sigma(u)\). The expected reward is \(p(1)+(1-p)0=p\), so \(J'(u)=p(1-p)\). For a correct sample the score is \(\mathrm d\log p/\mathrm du=1-p\) and for an incorrect sample the score is \(\mathrm d\log(1-p)/\mathrm du=-p\). Averaging the reward times the score gives
 
 \[
@@ -125,72 +118,45 @@ p\cdot1\cdot(1-p)+(1-p)\cdot0\cdot(-p)=p(1-p).
 \]
 
 At \(p=1/4\) the true derivative is \(3/16\). A four-response batch with no correct sample nevertheless gives empirical reward gradient zero; it occurs with probability \((3/4)^4\) under independent draws. A zero sample gradient is compatible with a positive population gradient.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-own-baseline}
+At a fixed prompt let \((R_i,S_i)\) be i.i.d. reward and score pairs, with \(\mathbb E[S_i]=0\) and \(\mathbb E[R_iS_i]=g\). For \(G>1\), derive the expectation of \(G^{-1}\sum_i(R_i-\bar R)S_i\). What happens with a mean that excludes response \(i\)? Ignore variance normalization.
 
-</li>
-
-<li id="exercise-own-baseline" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-own-baseline">Exercise 15.2.</a></strong> At a fixed prompt let \((R_i,S_i)\) be i.i.d. reward and score pairs, with \(\mathbb E[S_i]=0\) and \(\mathbb E[R_iS_i]=g\). For \(G>1\), derive the expectation of \(G^{-1}\sum_i(R_i-\bar R)S_i\). What happens with a mean that excludes response \(i\)? Ignore variance normalization.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Expand \(\mathbb E[\bar R S_i]\) into the term with index \(i\) and the other \(G-1\) terms.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The own-index term contributes \(g/G\). For \(j\ne i\), independence gives \(\mathbb E[R_jS_i]=\mathbb E[R_j]\mathbb E[S_i]=0\). Thus \(\mathbb E[(R_i-\bar R)S_i]=(1-1/G)g\) and averaging over \(i\) preserves that factor. The leave-one-out mean uses only \(R_j\) with \(j\ne i\); its product with \(S_i\) has mean zero. The centered estimator then has expectation \(g\). Division by a random group standard deviation changes the argument and is outside this calculation.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-verifier-errors}
+A verifier accepts a genuinely correct answer with probability \(0.9\) and a wrong answer with probability \(0.2\). Assume these conditional rates are fixed as the policy changes. If true correctness is \(p=\sigma(u)\), derive the expected recorded reward and its gradient.
 
-</li>
-
-<li id="exercise-verifier-errors" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-verifier-errors">Exercise 15.3.</a></strong> A verifier accepts a genuinely correct answer with probability \(0.9\) and a wrong answer with probability \(0.2\). Assume these conditional rates are fixed as the policy changes. If true correctness is \(p=\sigma(u)\), derive the expected recorded reward and its gradient.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Let \(C\) denote true correctness and \(R\) the verifier's binary reward. Expand \(P(R=1)\) over \(C=1\) and \(C=0\) before differentiating with respect to \(u\).
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The probability of a recorded success is \(0.9p+0.2(1-p)=0.2+0.7p\). Its derivative is \(0.7p(1-p)\), compared with \(p(1-p)\) for perfect grading. In this two-rate model increasing true accuracy still increases recorded reward. If the policy discovers a new class of wrong answers that the verifier accepts more often, the assumed fixed \(0.2\) no longer describes the wrong-answer population. That possibility requires measuring verifier behavior on new outputs.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-pooled-group}
+Half the problems have pass probability \(0.1\) and half have probability \(0.9\). Generate four independent answers to each selected problem. Predict the mixed-group fraction, then repeat the calculation using the pooled pass probability. Where does the discrepancy enter?
 
-</li>
-
-<li id="exercise-pooled-group" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-pooled-group">Exercise 15.4.</a></strong> Half the problems have pass probability \(0.1\) and half have probability \(0.9\). Generate four independent answers to each selected problem. Predict the mixed-group fraction, then repeat the calculation using the pooled pass probability. Where does the discrepancy enter?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Condition on the common problem shared by the four answers.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 For either problem type the probability is \(1-0.9^4-0.1^4=0.3438\). Averaging gives \(0.3438\). Substituting the pooled probability \(0.5\) gives \(0.875\). That second calculation would describe four independent draws with the same marginal rate, such as draws that each received a freshly sampled problem. Responses in a real group share the problem’s difficulty.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">The same repeated sampling costs tokens at inference. A verifier can change both the answer returned and the time spent finding it. <a href="../inference-time-reasoning/">Inference-time computation and answer selection →</a></p>
 

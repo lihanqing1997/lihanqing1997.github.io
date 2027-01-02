@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 先验构造、杰弗里斯先验与弱信息"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/"
 note_next_url: "/notes/bayesian-statistics/hierarchical-models-exchangeability/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Prior construction balances invariance, information, support, and posterior prop
 
 Jeffreys prior is built from the local curvature of the statistical model.
 
-\begin{definition}
+\begin{definition}\label{definition-jeffreys-prior-and-reparametrization}
 For a regular one-parameter model with Fisher information
 \[
 I(\theta)=\mathbb E_\theta\left[\left(\frac{\partial}{\partial\theta}\log p_\theta(X)\right)^2\right],
@@ -23,7 +25,7 @@ I(\theta)=\mathbb E_\theta\left[\left(\frac{\partial}{\partial\theta}\log p_\the
 Jeffreys prior is \(\pi_J(\theta)\propto I(\theta)^{1/2}\). In dimension \(d\), \(\pi_J(\theta)\propto\det I(\theta)^{1/2}\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-jeffreys-prior-and-reparametrization}
 Jeffreys prior is invariant under smooth one-to-one reparametrization.
 \end{proposition}
 
@@ -35,7 +37,7 @@ If \(\phi=g(\theta)\), then \(I_\phi(\phi)=I_\theta(\theta)(\mathrm{d}\theta/\ma
 
 Improper priors can be useful notation, but the posterior must still normalize.
 
-\begin{definition}
+\begin{definition}\label{definition-improper-priors-and-posterior-propriety}
 An improper prior is a sigma-finite measure \(\Pi\) with \(\Pi(\Theta)=\infty\). It defines a posterior only when
 \[
 0<\int p_\theta(X)\,\Pi(\mathrm{d}\theta)<\infty
@@ -43,7 +45,7 @@ An improper prior is a sigma-finite measure \(\Pi\) with \(\Pi(\Theta)=\infty\).
 for the observed data, or almost surely under the intended sampling laws.
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-improper-priors-and-posterior-propriety}
 For \(X_i\sim N(\theta,\sigma^2)\) with known \(\sigma\), the flat prior \(\Pi(\mathrm{d}\theta)=\mathrm{d}\theta\) gives
 \[
 \theta\mid X^{(n)}\sim N(\bar X,\sigma^2/n),
@@ -55,7 +57,7 @@ which is proper for \(n\ge1\).
 
 Weakly informative priors regularize extreme parameter values without attempting to encode detailed prior knowledge.
 
-\begin{remark}
+\begin{remark}\label{remark-weakly-informative-priors}
 A prior may be weak on the natural scale but strong after transformation. In hierarchical and high-dimensional models, weakly informative priors are often used to prevent separation, nonidentifiability, or unrealistic tail behavior.
 \end{remark}
 
@@ -63,7 +65,7 @@ A prior may be weak on the natural scale but strong after transformation. In hie
 
 A prior can be assessed before seeing the data by simulating from the prior predictive distribution.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-prior-predictive-checking}
 If the prior predictive puts substantial mass on scientifically impossible data, then either the likelihood, the prior, or the parameterization is misspecified for the intended analysis.
 \end{proposition}
 
@@ -73,7 +75,7 @@ The prior predictive is the distribution of data under the assumed joint Bayesia
 
 ### Jeffreys prior from information volume
 
-\begin{theorem}
+\begin{theorem}\label{theorem-jeffreys-prior-from-information-volume}
 For a regular \(d\)-dimensional model with Fisher information \(I_\theta(\theta)\), Jeffreys prior
 \[
 \pi_J(\theta)\propto|I_\theta(\theta)|^{1/2}
@@ -97,7 +99,7 @@ Therefore
 which is exactly the density change-of-variables rule.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-jeffreys-prior-from-information-volume}
 - For \(X\sim\operatorname{Bernoulli}(p)\), \[ I(p)=\frac1{p(1-p)},\qquad \pi_J(p)\propto p^{-1/2}(1-p)^{-1/2}, \] the proper \(\operatorname{Beta}(1/2,1/2)\) prior.
 - For \(X\sim N(\mu,\sigma^2)\) with \(\mu\) known, \[ I(\sigma)=\frac2{\sigma^2}, \qquad \pi_J(\sigma)\propto\frac1\sigma. \]
 - For both \(\mu\) and \(\sigma\) unknown, the joint Jeffreys-rule prior is proportional to \(\sigma^{-2}\), while the independence-Jeffreys prior is proportional to \(\sigma^{-1}\). “Noninformative” is therefore not unique in multiparameter models.
@@ -105,7 +107,7 @@ which is exactly the density change-of-variables rule.
 
 ### Posterior propriety with improper priors
 
-\begin{theorem}
+\begin{theorem}\label{theorem-posterior-propriety-with-improper-priors}
 For
 \[
 X_i\mid\mu,\sigma^2\stackrel{\mathrm{iid}}{\sim}N(\mu,\sigma^2),
@@ -133,7 +135,7 @@ where \(S=\sum_i(X_i-\bar X)^2>0\). Including the likelihood factor
 It is finite near zero because \(S>0\), and finite at infinity exactly when \(n>1\).
 \end{proof}
 
-\begin{remark}[Improper-prior limitation.]
+\begin{remark}[Improper-prior limitation]\label{remark-improper-prior-limitation}
 An improper prior has no prior predictive distribution and its arbitrary multiplicative constant does not cancel across models. Ordinary Bayes factors are therefore undefined unless compatible constants are supplied by a proper-prior construction, intrinsic Bayes factor, or fractional method.
 \end{remark}
 
@@ -145,7 +147,7 @@ e^\beta
 \]
 after covariates have meaningful scaling. For a standard deviation \(\tau\), half-normal and half-Student priors make behavior near zero and in the upper tail explicit.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-weakly-informative-scale-priors}
 If
 \(\tau\sim\operatorname{half\text{-}Cauchy}(s)\), then
 \[
@@ -166,7 +168,7 @@ Use
 
 ### Local and global sensitivity
 
-\begin{proposition}[Proposition (prior perturbation identity).]
+\begin{proposition}[prior perturbation identity]\label{proposition-prior-perturbation-identity}
 Let
 \[
 \pi_\varepsilon(\theta)

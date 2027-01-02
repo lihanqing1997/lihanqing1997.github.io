@@ -12,7 +12,8 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Given a compute budget \(C\), derive the optimal parameter count \(N^*\) and token count \(D^*\) under a fitted loss model.</p>
+**Learning goal.** Given a compute budget \(C\), derive the optimal parameter count \(N^*\) and token count \(D^*\) under a fitted loss model.
+{: .note-learning-goal}
 
 {::nomarkdown}
 {% include transformers-study-links.html lab="allocation" lab_label="Lab 3 · Compute allocation" %}
@@ -26,14 +27,13 @@ To choose among these allocations we need two relationships: a cost for training
 
 Count active dense weights in \(N\), and count repeated token presentations in \(D\). For a dense matrix weight used once per token, the forward multiplication costs about \(2N\) *floating-point operations* (FLOPs) per token if multiplication and addition count separately. FLOPs measure work. FLOPs per second measure speed. The backward multiplications for weight and input gradients add about \(4N\). This motivates \(C\simeq6ND\) for a dense, matrix-multiplication dominated training run. Attention over long contexts, embedding operations, routing, communication, and hardware utilization can change that accounting. Wall-clock time also depends on the achieved operations per second. <a href="#source-scale" aria-label="Source 1">[1]</a>
 
-\begin{definition}[[Definition 11.1 (A fitted scaling law).](#loss-surface){: .note-permalink}]
+\begin{definition}[A fitted scaling law]\label{loss-surface}
 One empirical model for held-out loss is
 \[
 L(N,D)=L_\infty+A N^{-\alpha}+B D^{-\beta},\qquad A,B,\alpha,\beta>0 .
 \]
 Here \(L_\infty\) is the fitted loss floor. The exponents \(\alpha\) and \(\beta\) describe how the parameter and data terms decay within the measured model family and data regime. We can derive an optimum *conditional on the law*. Predicting its accuracy outside the fitted range requires evidence. <a href="#source-scale" aria-label="Source 1">[1]</a>
 \end{definition}
-{: #loss-surface data-result-number="11.1"}
 
 ### Optimize along an iso-compute curve {#optimize-along-an-iso-compute-curve}
 
@@ -48,10 +48,9 @@ K^{\beta/(\alpha+\beta)},\qquad D^*=K/N^* .
 \]
 **At the optimum, the marginal loss reductions per log unit of parameters and tokens are equal.** The two loss terms themselves need not be equal.
 
-\begin{example}[[Worked example 11.2 (A fourfold increase).](#quadruple-compute){: .note-permalink}]
+\begin{workedexample}[A fourfold increase]\label{quadruple-compute}
 For \(\alpha=\beta\), both optimal quantities grow as \(C^{1/2}\). Increasing compute by a factor of 4 doubles \(N^*\) and \(D^*\). Increasing only \(N\) fourfold at fixed \(D\) spends the same compute but follows a different point on the assumed loss surface. Fitting with only one \(D\) cannot establish the token exponent.
-\end{example}
-{: #quadruple-compute data-result-number="11.2"}
+\end{workedexample}
 
 ### Reading the first-order condition in units of loss {#marginal-return}
 
@@ -81,22 +80,15 @@ This gives a way to read a fitted optimum in a report. Plot held-out residuals a
 
 ### Exercises {#exercises}
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-unequal-exponents}
+Take \(\alpha=0.3,\beta=0.2\). If the budget grows from \(C\) to \(32C\), what are the model- and data-growth factors along the optimum?
 
-<li id="exercise-unequal-exponents" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-unequal-exponents">Exercise 11.1.</a></strong> Take \(\alpha=0.3,\beta=0.2\). If the budget grows from \(C\) to \(32C\), what are the model- and data-growth factors along the optimum?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 The exponents of \(K\) must sum to one.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Hold \(A,B,\alpha,\beta\) and the FLOP convention fixed. Then the constants cancel in ratios and
 
 \[
@@ -104,72 +96,45 @@ Hold \(A,B,\alpha,\beta\) and the FLOP convention fixed. Then the constants canc
 \]
 
 Because \(D^*=K/N^*\), the corresponding data factor is \(32/4=8\), also \(32^{0.3/0.5}\). Multiplying 4 by 8 recovers the 32-fold budget increase. Here the parameter-dependent excess loss falls more steeply in its own resource, and along the fitted optimum the token count grows faster with budget.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-fixed-data}
+In the numerical \(K=64\) example, impose a maximum of two distinct training tokens in the chosen units, and assume the fitted law applies to distinct tokens seen once. Using the entire budget, where is the best feasible point?
 
-</li>
-
-<li id="exercise-fixed-data" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-fixed-data">Exercise 11.2.</a></strong> In the numerical \(K=64\) example, impose a maximum of two distinct training tokens in the chosen units, and assume the fitted law applies to distinct tokens seen once. Using the entire budget, where is the best feasible point?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 On the iso-compute curve \(D\le2\) restricts \(N\) to a half-line. Inspect the sign of \(f'(N)\) there.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 At full budget \(D=64/N\), so \(D\le2\) requires \(N\ge32\). The unconstrained minimum was \(N=16\) and \(f'(N)=-4/N^2+1/64>0\) for \(N>16\). The best feasible point is the boundary \((32,2)\) with loss above the floor \(4/32+1/2=0.625\). Counting repeated tokens as if they provided new data would change the meaning of \(D\) and would need a newly justified law.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-compute-time}
+Two training runs spend the same modeled \(6ND\) FLOPs. A sustains \(100\) trillion FLOPs per second for the relevant arithmetic, B sustains \(80\), and other time is negligible. How do their elapsed times compare? What would change if B spent one fifth of its total time waiting for communication on top of that arithmetic?
 
-</li>
-
-<li id="exercise-compute-time" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-compute-time">Exercise 11.3.</a></strong> Two training runs spend the same modeled \(6ND\) FLOPs. A sustains \(100\) trillion FLOPs per second for the relevant arithmetic, B sustains \(80\), and other time is negligible. How do their elapsed times compare? What would change if B spent one fifth of its total time waiting for communication on top of that arithmetic?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 At compute rate \(r\) the arithmetic time is \(C/r\). In the second scenario this is the fraction \(0.8\) of B's total elapsed time.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 For common work \(C\), \(t_A=C/(100\cdot10^{12})\) and \(t_{B,\mathrm{arith}}=C/(80\cdot10^{12})\), giving ratio \(1.25\). Under the added waiting assumption, \(0.8t_B=t_{B,\mathrm{arith}}\), so \(t_B/t_A=1.25/0.8=1.5625\). Equal modeled FLOPs alone establish neither equality of time nor equality of validation loss.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-scaling-uncertainty}
+At the fitted optimum each reducible term is \(0.15\) nat and \(L_\infty=1.2\). Use \(\alpha=1/3\). What difference in *total* loss should a paired validation comparison resolve between the optimum and double its parameter count at the same compute?
 
-</li>
-
-<li id="exercise-scaling-uncertainty" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-scaling-uncertainty">Exercise 11.4.</a></strong> At the fitted optimum each reducible term is \(0.15\) nat and \(L_\infty=1.2\). Use \(\alpha=1/3\). What difference in *total* loss should a paired validation comparison resolve between the optimum and double its parameter count at the same compute?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Multiply the reducible-loss ratio by the original sum of the two terms. The constant floor cancels in the difference.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 At the optimum the predicted total is \(1.2+0.3=1.5\). At \(r=2\) it is \(1.2+0.15(2^{1/3}+2^{-1/3})\simeq1.5080\). The gap is about \(0.0080\) nat per token. Comparing that number with variation across training runs and held-out documents is more informative than rounding two large parameter counts.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 <p class="tf-onward">Sparse expert layers change which weights a token actually uses, so the dense budget calculation needs another count. <a href="../mixture-of-experts/">Sparse routing and mixture-of-experts models →</a></p>
 

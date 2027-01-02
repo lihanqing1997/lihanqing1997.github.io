@@ -1,25 +1,27 @@
 ---
 layout: note-detail
-breadcrumb_child_label_en: "14. Equicontinuity and Arzel?-Ascoli theorem"
-breadcrumb_child_label_fr: "14. Équicontinuité et théorème d’Arzel?-Ascoli"
+breadcrumb_child_label_en: "14. Equicontinuity and Arzelà–Ascoli theorem"
+breadcrumb_child_label_fr: "14. Équicontinuité et théorème d’Arzelà–Ascoli"
 breadcrumb_child_label_zh: "14. 等度连续性与阿尔泽拉-阿斯科利定理"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/sequences-of-functions/"
 note_next_url: "/notes/real-analysis/differentiability-and-taylor-expansion/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
-Arzel?-Ascoli is compactness for families of functions. It says that uniform boundedness and uniform continuity across a family produce convergent subsequences.
+Arzelà–Ascoli is compactness for families of functions. It says that uniform boundedness and uniform continuity across a family produce convergent subsequences.
 
 ### Equicontinuity
 
 Equicontinuity asks for one continuity scale that works for the whole family.
 
-\begin{definition}
+\begin{definition}\label{definition-equicontinuity}
 A family \(\mathcal F\subset C(K)\) is equicontinuous if for every \(\varepsilon>0\) there is \(\delta>0\) such that \(d(x,y)\lt \delta\Rightarrow |f(x)-f(y)|\lt \varepsilon\) for every \(f\in\mathcal F\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-equicontinuity}
 A family of Lipschitz functions with a common Lipschitz constant is equicontinuous; no bound on their absolute levels is needed for this conclusion. Conversely, the uniformly bounded family \(f_n(x)=x^n\) on \([0,1]\) is not equicontinuous at \(1\): with \(x_n=1-1/n\),
 \[
 |f_n(1)-f_n(x_n)|=1-(1-1/n)^n\longrightarrow1-e^{-1}.
@@ -30,7 +32,7 @@ A family of Lipschitz functions with a common Lipschitz constant is equicontinuo
 
 Compactness of the domain reduces uniform control to finitely many points.
 
-\begin{lemma}
+\begin{lemma}\label{lemma-finite-nets-and-oscillation-control}
 If \(K\) is compact and \(\mathcal F\) is equicontinuous, then for every \(\varepsilon>0\) there are points \(x_1,\ldots,x_m\in K\) such that every \(x\in K\) is within a \(\delta\)-ball of some \(x_i\), and \(|f(x)-f(x_i)|\lt \varepsilon\) for all \(f\in\mathcal F\).
 \end{lemma}
 
@@ -38,11 +40,11 @@ If \(K\) is compact and \(\mathcal F\) is equicontinuous, then for every \(\vare
 Choose \(\delta\) from equicontinuity for \(\varepsilon\). Compactness gives a finite cover of \(K\) by \(\delta\)-balls centered at points \(x_i\). The stated oscillation bound is exactly the equicontinuity estimate.
 \end{proof}
 
-### Arzel?-Ascoli theorem
+### Arzelà–Ascoli theorem {#arzel-ascoli-theorem}
 
 Pointwise subsequential compactness plus equicontinuity gives uniform subsequential compactness.
 
-\begin{theorem}[Theorem (Arzel?-Ascoli).]
+\begin{theorem}[Arzelà–Ascoli]\label{theorem-arzelaascoli}
 Let \(K\) be compact metric. If \(\mathcal F\subset C(K)\) is pointwise bounded and equicontinuous, then every sequence in \(\mathcal F\) has a uniformly convergent subsequence. On compact \(K\), pointwise boundedness plus equicontinuity also implies uniform boundedness.
 \end{theorem}
 
@@ -60,9 +62,9 @@ Finally, fix \(x_0\in K\). Pointwise boundedness gives \(\sup_{f\in\mathcal F}|f
 
 ### Compactness in \(C(K)\)
 
-Arzel?-Ascoli characterizes relatively compact subsets of the sup-norm space.
+Arzelà–Ascoli characterizes relatively compact subsets of the sup-norm space.
 
-\begin{corollary}
+\begin{corollary}\label{corollary-compactness-in-c-k}
 A subset of \(C(K)\), with \(K\) compact metric, is relatively compact in \(\|\cdot\|_\infty\) if and only if it is uniformly bounded and equicontinuous.
 \end{corollary}
 
@@ -80,7 +82,7 @@ Thus \(\mathcal F\) is equicontinuous.
 
 The deterministic proof separates control at finitely many locations from control of oscillations between them.
 
-\begin{remark}
+\begin{remark}\label{remark-finite-nets-behind-stochastic-equicontinuity}
 The same architecture reappears for random functions: finite-dimensional convergence controls values on a finite net, while stochastic equicontinuity controls the gaps. This is the bridge to the tightness criteria in <a href="{{ '/notes/empirical-processes/stochastic-equicontinuity-and-applications/' | relative_url }}">Empirical processes</a>.
 \end{remark}
 

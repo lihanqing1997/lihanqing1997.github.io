@@ -12,13 +12,14 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Relate particle motion, weak conservation of mass, and the minimal velocity representing a measure curve.</p>
+**Learning goal.** Relate particle motion, weak conservation of mass, and the minimal velocity representing a measure curve.
+{: .note-learning-goal}
 
 A curve of measures has no pointwise derivative in the usual vector-space sense. Its motion in the Wasserstein metric is described by a velocity field transporting mass through the continuity equation. Metric absolute continuity and this Eulerian description are equivalent.
 
 ### The distributional continuity equation {#the-distributional-continuity-equation}
 
-\begin{definition}[[Definition 14.1 (The distributional continuity equation).](#definition-the-distributional-continuity-equation){: .note-permalink aria-label="Link to definition 14.1"}]
+\begin{definition}[The distributional continuity equation]\label{definition-the-distributional-continuity-equation}
 A narrowly continuous curve \(t\mapsto\mu_t\in\mathcal P(\mathbb R^d)\) and a Borel velocity field \(v_t(x)\) with \(\int_0^T\int|v_t|\,\mathrm{d}\mu_t\,\mathrm{d}t<\infty\) solve
 \[
 \partial_t\mu_t+\nabla\cdot(v_t\mu_t)=0
@@ -30,7 +31,6 @@ on \((0,T)\) if, for every \(\zeta\in C_c^\infty((0,T)\times\mathbb R^d)\),
 \,\mathrm{d}\mu_t(x)\,\mathrm{d}t=0.
 \]
 \end{definition}
-{: #definition-the-distributional-continuity-equation data-result-number="14.1"}
 
 Equivalently, for every \(\phi\in C_c^\infty(\mathbb R^d)\), the map \(t\mapsto\int\phi\,\mathrm{d}\mu_t\) is absolutely continuous and
 \[
@@ -41,16 +41,15 @@ for almost every \(t\).
 
 ### Flows of particles {#flows-of-particles}
 
-\begin{proposition}[[Proposition 14.2 (Flows of particles).](#proposition-flows-of-particles){: .note-permalink aria-label="Link to proposition 14.2"}]
+\begin{proposition}[Flows of particles]\label{proposition-flows-of-particles}
 Suppose \(v\) is continuous in time, smooth in space, and globally Lipschitz in space with an integrable Lipschitz bound. Assume also \(\|v_t\|_\infty\le a(t)\) for some \(a\in L^1(0,T)\). If \(X_t(x)\) solves
 \[
 \frac{\mathrm{d}}{\mathrm{d}t}X_t(x)=v_t(X_t(x)),\qquad X_0(x)=x.
 \]
 Then \(\mu_t=X_{t\#}\mu_0\) solves the continuity equation.
 \end{proposition}
-{: #proposition-flows-of-particles data-result-number="14.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Fix \(\phi\in C_c^\infty(\mathbb R^d)\). The chain rule along each particle gives
 \[
 \phi(X_t(x))-\phi(X_s(x))
@@ -77,11 +76,10 @@ The right integrand lies in \(L^1(s,t)\), so the left scalar function is absolut
 \]
 Finite sums of these separated tests are dense in the compactly supported \(C^1\) test space. The integrable bound on \(v\) permits passage to the limit, giving the distributional continuity equation.
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 ### Metric absolute continuity {#metric-absolute-continuity}
 
-\begin{definition}[[Definition 14.3 (Metric absolute continuity).](#definition-metric-absolute-continuity){: .note-permalink aria-label="Link to definition 14.3"}]
+\begin{definition}[Metric absolute continuity]\label{definition-metric-absolute-continuity}
 A curve \(\mu:[0,T]\to(\mathcal P_p(\mathbb R^d),W_p)\) belongs to \(AC^p\) if there exists \(m\in L^p(0,T)\) such that
 \[
 W_p(\mu_s,\mu_t)\le\int_s^t m(r)\,\mathrm{d}r
@@ -92,11 +90,10 @@ whenever \(s\le t\). Its metric derivative is
 \]
 which exists for almost every \(t\), belongs to \(L^p\), and is the smallest admissible \(m\).
 \end{definition}
-{: #definition-metric-absolute-continuity data-result-number="14.3"}
 
 ### Velocity characterization {#velocity-characterization}
 
-\begin{theorem}[[Theorem 14.4 (Eulerian characterization in the quadratic case).](#theorem-eulerian-characterization-in-the-quadratic-case){: .note-permalink aria-label="Link to theorem 14.4"}]
+\begin{theorem}[Eulerian characterization in the quadratic case]\label{theorem-eulerian-characterization-in-the-quadratic-case}
 Let \(t\mapsto\mu_t\in\mathcal P_2(\mathbb R^d)\) be narrowly continuous on \([0,T]\). Then \(\mu\in AC^2([0,T];\mathcal P_2)\) if and only if there is a Borel field \(v\) solving the continuity equation with
 \[
 \int_0^T\int|v_t(x)|^2\,\mathrm{d}\mu_t(x)\,\mathrm{d}t<\infty.
@@ -105,9 +102,8 @@ Every such field satisfies \(|\dot\mu_t|\le\|v_t\|_{L^2(\mu_t)}\) almost everywh
 \(T_{\mu_t}\mathcal P_2=\overline{\{\nabla\phi:\phi\in C_c^\infty\}}^{L^2(\mu_t)}\)
 with equality; it minimizes the norm among all representing fields.
 \end{theorem}
-{: #theorem-eulerian-characterization-in-the-quadratic-case data-result-number="14.4"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 **1. Construct a field from the curve.** Set \(m(t)=|\dot\mu_t|\in L^2(0,T)\). For \(\phi\in C_c^\infty\), \(f_\phi(t)=\int\phi\,\mathrm{d}\mu_t\) is absolutely continuous, since
 \[
 |f_\phi(t)-f_\phi(s)|\le\operatorname{Lip}(\phi)W_2(\mu_t,\mu_s).
@@ -195,11 +191,10 @@ The bracket is integrable, hence zero almost everywhere. Use a countable dense t
 \]
 This proves both assertions.
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
 The general \(1<p<\infty\) characterization replaces squared norms by \(p\)-th powers. We use the proved quadratic version throughout the dynamic chapters; the general result is <a href="https://doi.org/10.1007/978-3-7643-8722-8">Ambrosio–Gigli–Savaré, Theorem 8.3.1</a>.
 
-\begin{remark}[[Remark 14.5 (Where a discrete velocity lives).](#remark-where-a-discrete-velocity-lives){: .note-permalink aria-label="Link to remark 14.5"}]
+\begin{remark}[Where a discrete velocity lives]\label{remark-where-a-discrete-velocity-lives}
 A displacement \((y-x)/h\) is defined on \(\pi_{t,h}\), not on \(\mu_t\). Disintegrating \(\pi_{t,h}=\mu_t(\mathrm{d}x)\pi_{t,h,x}(\mathrm{d}y)\) gives the actual field
 \[
 b_{t,h}(x)=\int\frac{y-x}{h}\,\mathrm{d}\pi_{t,h,x}(y),\qquad
@@ -207,11 +202,10 @@ b_{t,h}(x)=\int\frac{y-x}{h}\,\mathrm{d}\pi_{t,h,x}(y),\qquad
 \]
 by conditional Jensen. Taylor's remainder is bounded by \(\|D^2\phi\|_\infty W_2^2/(2|h|)\), exactly as above. The Hilbert-space construction avoids assuming that weak limits on changing marginal spaces automatically define a measurable field.
 \end{remark}
-{: #remark-where-a-discrete-velocity-lives data-result-number="14.5"}
 
 ### The superposition principle {#the-superposition-principle}
 
-\begin{theorem}[[Theorem 14.6 (Superposition principle (external theorem)).](#theorem-superposition-principle-external-theorem){: .note-permalink aria-label="Link to theorem 14.6"}]
+\begin{theorem}[Superposition principle (external theorem)]\label{theorem-superposition-principle-external-theorem}
 If \((\mu_t,v_t)\) solves the continuity equation and \(\int_0^T\int|v_t|\,\mathrm{d}\mu_t\,\mathrm{d}t<\infty\), then there exists a probability measure \(\boldsymbol\eta\) on \(AC([0,T];\mathbb R^d)\) such that
 \[
 (e_t)_\#\boldsymbol\eta=\mu_t,\qquad
@@ -219,7 +213,7 @@ If \((\mu_t,v_t)\) solves the continuity equation and \(\int_0^T\int|v_t|\,\math
 \]
 for \(\boldsymbol\eta\)-almost every path and almost every time.
 \end{theorem}
-{: #theorem-superposition-principle-external-theorem data-result-number="14.6" data-result-status="external"}
+{: data-result-status="external"}
 
 This is the external input used in Step 2; see Ambrosio–Gigli–Savaré, Theorem 8.2.1. It is a measure-valued extension of the method of characteristics. Even when the vector field has no unique classical flow, the solution is still a probability distribution over integral curves.
 
@@ -238,76 +232,55 @@ Divergence-free components are orthogonal to all gradients and contribute kineti
 
 ### Translation, dilation, and displacement flows {#translation-dilation-and-displacement-flows}
 
-\begin{example}[[Example 14.7 (Translation).](#example-translation){: .note-permalink aria-label="Link to example 14.7"}]
+\begin{example}[Translation]\label{example-translation}
 If \(\mu_t=(x\mapsto x+ta)_\#\mu_0\), then \(v_t\equiv a\), the continuity equation holds, and \(|\dot\mu_t|=|a|\).
 \end{example}
-{: #example-translation data-result-number="14.7"}
 
-\begin{example}[[Example 14.8 (Dilation).](#example-dilation){: .note-permalink aria-label="Link to example 14.8"}]
+\begin{example}[Dilation]\label{example-dilation}
 If \(\mu_t=(x\mapsto e^t x)_\#\mu_0\), then \(v_t(x)=x\). Hence
 \[
 |\dot\mu_t|^2=\int|x|^2\,\mathrm{d}\mu_t(x)
 \]
 when this field is the minimal \(L^2\) representative.
 \end{example}
-{: #example-dilation data-result-number="14.8"}
 
-\begin{example}[[Example 14.9 (A displacement geodesic).](#example-a-displacement-geodesic){: .note-permalink aria-label="Link to example 14.9"}]
+\begin{example}[A displacement geodesic]\label{example-a-displacement-geodesic}
 If \(\mu_t=((1-t)\operatorname{id}+tT)_\#\mu_0\), then along the particle starting at \(x\), velocity is \(T(x)-x\). In Eulerian coordinates,
 \[
 v_t=(T-\operatorname{id})\circ T_t^{-1}
 \]
 wherever \(T_t\) is invertible. Its kinetic norm is constant and equals \(W_2(\mu_0,\mu_1)\).
 \end{example}
-{: #example-a-displacement-geodesic data-result-number="14.9"}
 
 ### Exercises {#exercises}
 
 <p class="note-exercise-topic">velocities and conservation</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-14-1}
+If \(\mu_t=(x\mapsto(1+t)x)_\#\mu_0\), find its Eulerian velocity.
 
-<li id="exercise-14-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-1">Exercise 14.1.</a></strong> If \(\mu_t=(x\mapsto(1+t)x)_\#\mu_0\), find its Eulerian velocity.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Differentiate the moving particle position, then express its initial position in terms of its current position.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 A particle at \(z=(1+t)x\) has velocity \(x=z/(1+t)\). Hence \(v_t(z)=z/(1+t)\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-14-2}
+Why does adding \(w\) with \(\nabla\cdot(\mu w)=0\) leave the instantaneous curve unchanged?
 
-</li>
-
-<li id="exercise-14-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-14-2">Exercise 14.2.</a></strong> Why does adding \(w\) with \(\nabla\cdot(\mu w)=0\) leave the instantaneous curve unchanged?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Insert the added field into the weak continuity equation and use its zero weighted divergence.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Test against a smooth compactly supported function: \(\int\nabla\phi\cdot w\,\mathrm{d}\mu=0\). Such a component is invisible to the weak equation, but can increase kinetic energy.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

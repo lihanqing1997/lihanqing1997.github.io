@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "2. 巴拿赫空间与完备性"
 note_back_url: "/notes/functional-analysis/"
 note_prev_url: "/notes/functional-analysis/normed-spaces-and-bounded-linear-maps/"
 note_next_url: "/notes/functional-analysis/examples-of-function-spaces/"
+note_kind: chapter
+note_chapter: 2
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Completeness is the condition that lets infinite algebraic constructions converg
 
 The definition of a Banach space is simple, but its force is that every internally Cauchy approximation has an actual limit in the same space.
 
-\begin{definition}
+\begin{definition}\label{definition-complete-normed-spaces}
 A Banach space is a normed space in which every Cauchy sequence converges in norm. Completeness is not a linear-algebraic property of the vector space alone; it belongs to the chosen norm.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-complete-normed-spaces}
 A closed linear subspace \(M\) of a Banach space \(X\) is Banach. Conversely, a Banach subspace \(M\subset X\), with the inherited norm, is closed in \(X\).
 \end{proposition}
 
@@ -31,7 +33,7 @@ If \((m_n)\) is Cauchy in \(M\), it is Cauchy in \(X\), hence converges to some 
 
 Series are the main way Banach spaces are built inside proofs. Absolute convergence gives a convenient and very common completeness test.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-absolute-convergence-criterion}
 A normed space \(X\) is Banach if and only if every series \(\sum_{n=1}^\infty x_n\) with \(\sum_n\|x_n\|<\infty\) converges in \(X\).
 \end{theorem}
 
@@ -45,7 +47,7 @@ Conversely, assume absolute convergence of series. Let \((y_n)\) be Cauchy. Choo
 
 Completion adds the missing limits while preserving the original metric geometry. It lets one prove results first on dense simple objects and then pass to limits.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-completion}
 Every normed space \(X\) admits a completion: there are a Banach space \(\widehat X\) and an isometric linear map \(i:X\to\widehat X\) such that \(i(X)\) is dense in \(\widehat X\). The pair is unique up to unique surjective linear isometry fixing \(X\).
 \end{theorem}
 
@@ -59,7 +61,7 @@ To prove completeness, take a Cauchy sequence of equivalence classes. Choose rep
 
 Operator spaces are themselves normed spaces, and completeness of the target space is exactly what makes operator-norm limits meaningful.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-spaces-of-operators}
 If \(Y\) is Banach and \(X\) is normed, then \(\mathcal L(X,Y)\) is Banach under the operator norm.
 \end{theorem}
 
@@ -73,7 +75,7 @@ Given \(\varepsilon>0\), choose \(N\) such that \(\|T_n-T_m\|<\varepsilon\) for 
 
 The Neumann series is the basic inverse construction. It is the functional-analytic version of summing a geometric series.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-neumann-series}
 Let \(X\) be Banach and \(A\in\mathcal L(X)\). If \(\|A\|<1\), then \(I-A\) is invertible in \(\mathcal L(X)\) and \((I-A)^{-1}=\sum_{n=0}^{\infty}A^n\). Moreover \(\|(I-A)^{-1}\|\le(1-\|A\|)^{-1}\).
 \end{theorem}
 
@@ -85,7 +87,7 @@ The series is absolutely convergent in the Banach space \(\mathcal L(X)\) becaus
 
 Quotients keep track of information modulo a closed subspace. Closedness is what prevents nonzero cosets from having zero distance to the origin.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-banach-quotients}
 If \(X\) is Banach and \(M\subset X\) is closed, then \(X/M\) is Banach.
 \end{proposition}
 

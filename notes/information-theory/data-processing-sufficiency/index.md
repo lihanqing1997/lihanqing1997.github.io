@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 数据处理与充分性"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/mutual-information-conditional-mutual-information/"
 note_next_url: "/notes/information-theory/fano-inequality-inverse-bounds/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -13,13 +15,13 @@ The data-processing principle says that stochastic postprocessing cannot create 
 
 ### Markov kernels
 
-\begin{definition}
+\begin{definition}\label{definition-markov-kernels}
 A channel or Markov kernel \(K\) sends an input law \(P\) to the output law \(PK\). A Markov chain \(U\to X\to Y\) means the conditional law of \(Y\) given \((U,X)\) depends only on \(X\).
 \end{definition}
 
 ### Data-processing inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-data-processing-inequality}
 If \(U\to X\to Y\), then
 \[
 I(U;Y)\le I(U;X).
@@ -42,7 +44,7 @@ The Markov condition makes \(I(U;Y\mid X)=0\). Hence \(I(U;X)-I(U;Y)=I(U;X\mid Y
 
 ### Sufficiency as equality
 
-\begin{proposition}
+\begin{proposition}\label{proposition-sufficiency-as-equality}
 For a family \(\{P_\theta\}\), a statistic \(T(X)\) is information-lossless for pairwise discrimination if
 \[
 D(P_\theta\|P_{\theta'})=D(P_\theta T^{-1}\|P_{\theta'}T^{-1})
@@ -54,7 +56,7 @@ for all \(\theta,\theta'\). In dominated finite models, this is equivalent to th
 
 ### Data-processing inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-data-processing-inequality-2}
 If
 \(X\to Y\to Z\) is a Markov chain, then
 \[
@@ -75,7 +77,7 @@ I(X;Y,Z)=I(X;Z)+I(X;Y\mid Z)\ge I(X;Z).
 
 ### Divergence contraction under a channel
 
-\begin{theorem}
+\begin{theorem}\label{theorem-divergence-contraction-under-a-channel}
 For a Markov kernel \(K\),
 \[
 D(PK\|QK)\le D(P\|Q).
@@ -97,7 +99,7 @@ D(P_{XY}\|Q_{XY})
 
 ### Equality and reverse kernels
 
-\begin{theorem}
+\begin{theorem}\label{theorem-equality-and-reverse-kernels}
 Equality
 \(D(PK\|QK)=D(P\|Q)\) holds exactly when
 \[
@@ -117,12 +119,12 @@ D(P\|Q)=D(PKL\|QKL)\le D(PK\|QK)\le D(P\|Q).
 
 ### Statistical sufficiency
 
-\begin{definition}
+\begin{definition}\label{definition-statistical-sufficiency}
 A statistic \(T(X)\) is sufficient for a family
 \(\{P_\theta\}\) if the conditional law of \(X\) given \(T\) does not depend on \(\theta\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-statistical-sufficiency}
 In a dominated family,
 \(T\) is sufficient if and only if the density factorizes as
 \[
@@ -134,7 +136,7 @@ p_\theta(x)=g_\theta\{T(x)\}h(x).
 If factorization holds, normalization within each fiber of \(T\) cancels \(g_\theta\), so the conditional law is parameter-free. Conversely, choose a reference conditional density on each fiber and write the joint density as the marginal density of \(T\), which carries all \(\theta\)-dependence, times this common conditional density.
 \end{proof}
 
-\begin{corollary}
+\begin{corollary}\label{corollary-statistical-sufficiency}
 If \(T\) is sufficient, then for every pair \(\theta,\theta'\),
 \[
 D(P_\theta^T\|P_{\theta'}^T)
@@ -144,7 +146,7 @@ D(P_\theta^T\|P_{\theta'}^T)
 
 ### Bayesian sufficiency and information equality
 
-\begin{proposition}
+\begin{proposition}\label{proposition-bayesian-sufficiency-and-information-equality}
 Let \(\Theta\sim\pi\) and
 \(X\sim P_\Theta\). For any statistic \(T=T(X)\),
 \[
@@ -165,7 +167,7 @@ which vanishes exactly at conditional independence.
 
 ### Blackwell comparison of experiments
 
-\begin{definition}
+\begin{definition}\label{definition-blackwell-comparison-of-experiments}
 Experiment
 \(\mathcal E=\{P_\theta\}\) Blackwell-dominates
 \(\mathcal F=\{Q_\theta\}\) if there is a parameter-free Markov kernel \(K\) with
@@ -176,7 +178,7 @@ Every decision rule in \(\mathcal F\) can then be simulated from \(\mathcal E\),
 
 ### Strong data-processing inequalities
 
-\begin{definition}
+\begin{definition}\label{definition-strong-data-processing-inequalities}
 A channel \(K\) has KL contraction coefficient
 \[
 \eta_{\mathrm{KL}}(K)=

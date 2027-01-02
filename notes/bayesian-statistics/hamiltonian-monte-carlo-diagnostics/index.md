@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 哈密顿蒙特卡罗与诊断"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/markov-chain-monte-carlo/"
 note_next_url: "/notes/bayesian-statistics/laplace-variational-posterior-approximations/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ Hamiltonian Monte Carlo uses gradient information to propose distant moves with 
 
 HMC augments the parameter with momentum so that posterior simulation becomes approximate Hamiltonian flow.
 
-\begin{definition}
+\begin{definition}\label{definition-hamiltonian-augmentation}
 Let \(U(q)=-\log\pi(q\mid X)\), choose mass matrix \(M\), and introduce momentum \(p\sim N(0,M)\). The Hamiltonian is
 \[
 H(q,p)=U(q)+\frac12p^\top M^{-1}p.
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-hamiltonian-augmentation}
 The joint density proportional to \(\exp\{-H(q,p)\}\) has marginal density \(\pi(q\mid X)\).
 \end{proposition}
 
@@ -34,7 +36,7 @@ The joint density factors into \(\pi(q\mid X)\) times the Gaussian momentum dens
 
 The leapfrog integrator is used because it preserves the geometric properties needed for a Metropolis correction.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-leapfrog-reversibility-and-volume-preservation}
 Leapfrog updates are reversible and volume preserving. Therefore a Metropolis correction using the Hamiltonian error leaves the joint target invariant.
 \end{proposition}
 
@@ -46,7 +48,7 @@ Each half-step momentum update and full-step position update is a shear map with
 
 Divergences indicate that the numerical trajectory has encountered geometry too sharp for the chosen step size and parameterization.
 
-\begin{remark}
+\begin{remark}\label{remark-divergences}
 Divergences often occur near funnels, boundaries, or strong posterior curvature. Increasing target acceptance may help, but reparameterization is often the mathematical fix.
 \end{remark}
 
@@ -54,17 +56,17 @@ Divergences often occur near funnels, boundaries, or strong posterior curvature.
 
 HMC diagnostics are geometric diagnostics of exploration.
 
-\begin{definition}
+\begin{definition}\label{definition-energy-and-effective-sample-size}
 Energy Bayesian fraction of missing information and related energy diagnostics compare variation in the Hamiltonian across transitions with marginal energy variation. Low energy exploration suggests poor movement across posterior level sets.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-energy-and-effective-sample-size}
 Large effective sample size for some scalar summaries does not guarantee that all posterior geometry has been explored. HMC should be checked on the quantities that matter for the inferential question.
 \end{remark}
 
 ### Hamiltonian flow
 
-\begin{definition}
+\begin{definition}\label{definition-hamiltonian-flow}
 Write the target as
 \[
 \pi(q)\propto e^{-U(q)}
@@ -87,7 +89,7 @@ Hamilton's equations are
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-hamiltonian-flow}
 Exact Hamiltonian flow preserves \(H\), phase-space volume, and the joint density
 \[
 \widetilde\pi(q,p)\propto e^{-H(q,p)}.
@@ -107,7 +109,7 @@ The vector field
 
 ### Leapfrog integrator
 
-\begin{definition}
+\begin{definition}\label{definition-leapfrog-integrator}
 One leapfrog step of size \(\epsilon\) is
 \[
 p_{1/2}=p_0-\frac{\epsilon}{2}\nabla U(q_0),
@@ -120,7 +122,7 @@ p_1=p_{1/2}-\frac{\epsilon}{2}\nabla U(q_1).
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-leapfrog-integrator}
 Leapfrog is volume-preserving and reversible under momentum negation. Its global energy error over a fixed integration time is \(O(\epsilon^2)\) under smoothness.
 \end{proposition}
 
@@ -130,7 +132,7 @@ Each momentum shear and position shear has Jacobian determinant one, so their co
 
 ### Metropolis correction
 
-\begin{theorem}
+\begin{theorem}\label{theorem-metropolis-correction}
 Let \(\Phi\) be an \(L\)-step leapfrog proposal followed by momentum negation. Accept
 \((q',p')=\Phi(q,p)\) with probability
 \[
@@ -147,7 +149,7 @@ The deterministic proposal is an involution after momentum negation and has unit
 
 ### Gaussian geometry and mass matrices
 
-\begin{example}
+\begin{example}\label{example-gaussian-geometry-and-mass-matrices}
 For
 \[
 q\sim N(0,\Sigma),
@@ -173,7 +175,7 @@ Modern NUTS constructions sample from the built trajectory with a rule preservin
 
 ### Divergences and posterior funnels
 
-\begin{example}[Example (Neal funnel).]
+\begin{example}[Neal funnel]\label{example-neal-funnel}
 Let
 \[
 v\sim N(0,3^2),\qquad
@@ -190,7 +192,7 @@ A divergence is a large numerical energy error, often indicating that leapfrog c
 
 ### Energy mixing
 
-\begin{definition}
+\begin{definition}\label{definition-energy-mixing}
 One empirical form of the Bayesian fraction of missing information is
 \[
 \operatorname{E\text{-}BFMI}

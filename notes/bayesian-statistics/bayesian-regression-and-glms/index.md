@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. 贝叶斯回归与广义线性模型"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/hierarchical-models-exchangeability/"
 note_next_url: "/notes/bayesian-statistics/robust-models-missing-data-data-collection/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Regression models combine likelihood geometry with prior regularization. In line
 
 Conjugate Gaussian regression is the algebraic model behind ridge-like Bayesian regularization.
 
-\begin{definition}
+\begin{definition}\label{definition-gaussian-linear-regression}
 Let \(Y\mid\beta,\sigma^2\sim N(X\beta,\sigma^2 I_n)\) and \(\beta\sim N(b_0,V_0)\), with \(\sigma^2\) known. The posterior precision and mean are
 \[
 V_n^{-1}=V_0^{-1}+\sigma^{-2}X^\top X,\qquad
@@ -36,7 +38,7 @@ Collecting the quadratic and linear terms in \(\beta\) gives the displayed norma
 
 The posterior mode solves a penalized least-squares problem.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-ridge-interpretation}
 If \(b_0=0\) and \(V_0=\tau^2 I\), then the posterior mode minimizes
 \[
 \|Y-X\beta\|^2+\frac{\sigma^2}{\tau^2}\|\beta\|^2.
@@ -51,7 +53,7 @@ Multiplying the negative log posterior by \(2\sigma^2\) removes constants and yi
 
 For GLMs, the likelihood is no longer quadratic, but local curvature still drives posterior concentration.
 
-\begin{definition}
+\begin{definition}\label{definition-generalized-linear-models}
 In a canonical GLM,
 \[
 p_\beta(y_i)=\exp\{y_i x_i^\top\beta-b(x_i^\top\beta)+c(y_i)\}.
@@ -59,7 +61,7 @@ p_\beta(y_i)=\exp\{y_i x_i^\top\beta-b(x_i^\top\beta)+c(y_i)\}.
 The log posterior is \(\ell_n(\beta)+\log\pi(\beta)\).
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-generalized-linear-models}
 Laplace approximation uses the Hessian of \(-\ell_n(\beta)-\log\pi(\beta)\) at the posterior mode. This connects Bayesian GLMs to iteratively reweighted least squares and asymptotic normality.
 \end{remark}
 
@@ -67,7 +69,7 @@ Laplace approximation uses the Hessian of \(-\ell_n(\beta)-\log\pi(\beta)\) at t
 
 In logistic regression, separation can destroy the maximum likelihood estimator but a proper prior can still yield a proper posterior.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-separation-and-prior-regularization}
 A proper prior with sufficiently light tails can regularize separated logistic regression by making the posterior normalizing integral finite.
 \end{proposition}
 
@@ -77,7 +79,7 @@ The likelihood is bounded above by \(1\). Posterior propriety therefore follows 
 
 ### Gaussian linear model in matrix form
 
-\begin{theorem}
+\begin{theorem}\label{theorem-gaussian-linear-model-in-matrix-form}
 Let
 \[
 y\mid\beta,\sigma^2\sim N_n(X\beta,\sigma^2I_n),
@@ -111,7 +113,7 @@ Collecting quadratic and linear terms in \(\beta\) gives precision
 \(X^\top X+V_0^{-1}\) and mean satisfying the stated normal equations.
 \end{proof}
 
-\begin{corollary}[Corollary (ridge posterior mean).]
+\begin{corollary}[ridge posterior mean]\label{corollary-ridge-posterior-mean}
 If
 \(b_0=0\) and \(V_0=\lambda^{-1}I_p\), then
 \[
@@ -123,7 +125,7 @@ the ridge estimator. The Bayesian model additionally supplies a posterior covari
 
 ### Posterior prediction in linear regression
 
-\begin{proposition}
+\begin{proposition}\label{proposition-posterior-prediction-in-linear-regression}
 With known \(\sigma^2\), for a future response at design vector \(x_\star\),
 \[
 y_\star\mid y
@@ -145,7 +147,7 @@ Conditional on \(\beta\),
 
 ### Generalized linear model posterior
 
-\begin{definition}
+\begin{definition}\label{definition-generalized-linear-model-posterior}
 For a canonical exponential-family GLM,
 \[
 p(y_i\mid\eta_i,\phi)
@@ -165,7 +167,7 @@ With prior density \(\pi(\beta)\), the log posterior is
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-generalized-linear-model-posterior}
 If \(b\) is convex and \(-\log\pi(\beta)\) is convex, then the negative log posterior is convex. If either likelihood curvature on the design span or prior curvature is strictly positive in every direction, the posterior mode is unique.
 \end{proposition}
 
@@ -179,9 +181,9 @@ The likelihood Hessian is
 Add the positive semidefinite Hessian of \(-\log\pi\). Strict positive definiteness gives strict convexity and uniqueness.
 \end{proof}
 
-### P?lya-Gamma augmentation for logistic regression
+### Pólya-Gamma augmentation for logistic regression {#plya-gamma-augmentation-for-logistic-regression}
 
-\begin{theorem}[Theorem (augmentation identity).]
+\begin{theorem}[augmentation identity]\label{theorem-augmentation-identity}
 For
 \(\psi\in\mathbb R\), \(a\in\mathbb R\), and \(b>0\),
 \[
@@ -203,7 +205,7 @@ Rewrite
 =2^{-b}e^{(a-b/2)\psi}
 \cosh^{-b}(\psi/2).
 \]
-The defining Laplace transform of a P?lya-Gamma variable is
+The defining Laplace transform of a Pólya-Gamma variable is
 \[
 E(e^{-\omega\psi^2/2})
 =\cosh^{-b}(\psi/2).
@@ -213,7 +215,7 @@ Conditional on \(\omega_i\), the log likelihood is quadratic in each \(x_i^\top\
 
 ### Separation and tail behavior
 
-\begin{proposition}
+\begin{proposition}\label{proposition-separation-and-tail-behavior}
 If logistic data are completely separated by a vector \(v\), then along \(\beta=cv\) the likelihood increases to a positive finite limit as \(c\to\infty\). Under a proper Gaussian prior the posterior is proper and has all moments; under a proper Cauchy prior it is proper, but some posterior means can fail to exist when a predictor is a solitary separator.
 \end{proposition}
 

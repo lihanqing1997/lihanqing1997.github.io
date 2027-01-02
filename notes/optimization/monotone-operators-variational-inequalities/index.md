@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "25. 单调算子与变分不等式"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/sparse-optimization-coordinate-proximal-methods/"
 note_next_url: "/notes/optimization/em-mm-algorithms/"
+note_kind: chapter
+note_chapter: 25
 ---
 {% capture lesson %}
 
@@ -16,7 +18,7 @@ fixed-point iterations of its resolvent.
 
 ### Monotonicity and maximality
 
-\begin{definition}
+\begin{definition}\label{definition-monotonicity-and-maximality}
 A set-valued operator
 \(T:\mathbb R^d\rightrightarrows\mathbb R^d\) is monotone if
 \[
@@ -27,7 +29,7 @@ It is maximal monotone if its graph is not properly contained in the graph
 of another monotone operator.
 \end{definition}
 
-\begin{proposition}[Convex subdifferentials are monotone.]
+\begin{proposition}[Convex subdifferentials are monotone]\label{proposition-convex-subdifferentials-are-monotone}
 If \(f\) is proper and convex, then \(\partial f\) is
 monotone. If \(f\) is also closed, \(\partial f\) is maximal monotone.
 \end{proposition}
@@ -50,7 +52,7 @@ gives \(-\|x-p\|^2\ge0\), hence \(p=x\) and \(u\in\partial f(x)\).
 
 ### Variational inequalities as zero problems
 
-\begin{definition}
+\begin{definition}\label{definition-variational-inequalities-as-zero-problems}
 Given a closed convex
 set \(C\) and a map \(F:C\to\mathbb R^d\), the problem
 \(\operatorname{VI}(C,F)\) asks for \(x^\star\in C\) such that
@@ -60,7 +62,7 @@ set \(C\) and a map \(F:C\to\mathbb R^d\), the problem
 \]
 \end{definition}
 
-\begin{proposition}[Normal-cone formulation.]
+\begin{proposition}[Normal-cone formulation]\label{proposition-normal-cone-formulation}
 \(x^\star\) solves \(\operatorname{VI}(C,F)\) if and only if
 \[
 0\in F(x^\star)+N_C(x^\star).
@@ -72,7 +74,7 @@ that have no scalar potential.
 
 ### Resolvents are firmly nonexpansive
 
-\begin{theorem}[Minty resolvent theorem.]
+\begin{theorem}[Minty resolvent theorem]\label{theorem-minty-resolvent-theorem}
 If \(T\)
 is maximal monotone and \(\eta>0\), then
 \[
@@ -101,7 +103,7 @@ For \(T=\partial f\), the resolvent is
 
 ### The proximal-point iteration
 
-\begin{theorem}[Fej?r convergence.]
+\begin{theorem}[Fejér convergence]\label{theorem-fejer-convergence}
 Suppose
 \(T\) is maximal monotone and \(T^{-1}(0)\ne\varnothing\). The iteration
 \[
@@ -125,7 +127,7 @@ Since
 Apply
 \(2\langle a,b\rangle=\|a\|^2+\|b\|^2-\|a-b\|^2\)
 and rearrange. Distances to the zero set decrease and the increments tend
-to zero. Every cluster point is a zero by closedness of the graph; Fej?r
+to zero. Every cluster point is a zero by closedness of the graph; Fejér
 monotonicity then forces the whole finite-dimensional sequence to converge.
 \end{proof}
 

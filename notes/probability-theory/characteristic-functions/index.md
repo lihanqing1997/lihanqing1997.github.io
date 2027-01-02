@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 特征函数"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/weak-convergence-tightness/"
 note_next_url: "/notes/probability-theory/weak-law-of-large-numbers/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Characteristic functions convert convolution and weak convergence into pointwise
 
 The characteristic function is always defined and always bounded.
 
-\begin{definition}
+\begin{definition}\label{definition-fourier-transform-of-a-law}
 For a real random variable \(X\), its characteristic function is
 \[
 \varphi_X(t)=\mathbb E e^{itX},\qquad t\in\mathbb R.
@@ -23,7 +25,7 @@ For a real random variable \(X\), its characteristic function is
 For \(X\in\mathbb R^d\), use \(\varphi_X(t)=\mathbb E e^{i\langle t,X\rangle}\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-fourier-transform-of-a-law}
 Every characteristic function satisfies
 \[
 \varphi_X(0)=1,\qquad
@@ -54,7 +56,7 @@ by dominated convergence. Finally,
 
 A law is determined by its characteristic function, and pointwise convergence at a continuous limit identifies weak convergence.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-uniqueness-and-levy-continuity}
 If \(\varphi_X=\varphi_Y\), then \(X\stackrel d=Y\). If \(\varphi_n(t)\to\varphi(t)\) pointwise and \(\varphi\) is continuous at \(0\), then \(\varphi\) is the characteristic function of a probability law \(\mu\), and the corresponding laws \(\mu_n\Rightarrow\mu\).
 \end{theorem}
 
@@ -79,7 +81,7 @@ by an average of \(1-\operatorname{Re}\varphi_n(t)\) over \(|t|\lesssim1/R\). Ev
 
 Independence changes sums into products.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-sums-and-moments}
 If \(X\) and \(Y\) are independent, then \(\varphi_{X+Y}(t)=\varphi_X(t)\varphi_Y(t)\). If \(\mathbb E|X|^k\lt\infty\), then \(\varphi_X\) has derivatives up to order \(k\) at zero with \(\varphi_X^{(k)}(0)=i^k\mathbb E X^k\).
 \end{proposition}
 
@@ -97,7 +99,7 @@ For derivatives,
 whose absolute value is bounded by \(|X|^j\le1+|X|^k\) for \(j\le k\). Dominated differentiation yields the formula.
 \end{proof}
 
-\begin{proposition}[Proposition (second-order expansion).]
+\begin{proposition}[second-order expansion]\label{proposition-second-order-expansion}
 If \(\mathbb EX=0\) and \(\mathbb EX^2=\sigma^2<\infty\), then
 \[
 \varphi_X(t)=1-\frac{\sigma^2t^2}{2}+o(t^2)
@@ -114,7 +116,7 @@ e^{iu}=1+iu-\frac{u^2}{2}+u^2r(u),
 After substituting \(u=tX\), the remainder divided by \(t^2\) is \(X^2r(tX)\). A bounded version of \(r\) and dominated convergence with \(X^2\) show its expectation tends to zero.
 \end{proof}
 
-\begin{example}[Canonical characteristic functions.]
+\begin{example}[Canonical characteristic functions]\label{example-canonical-characteristic-functions}
 \[
 \begin{array}{c|c}
 \text{law}&\varphi(t)\\ \hline
@@ -127,7 +129,7 @@ N(\mu,\sigma^2)&\exp(i\mu t-\sigma^2t^2/2)\\
 The Cauchy characteristic function is not differentiable at \(0\), matching the failure of its first absolute moment.
 \end{example}
 
-\begin{remark}
+\begin{remark}\label{remark-sums-and-moments}
 Characteristic functions are especially robust for triangular arrays because no densities or smoothness of distributions are required.
 \end{remark}
 

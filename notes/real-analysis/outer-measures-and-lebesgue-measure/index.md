@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "26. 外测度与勒贝格测度"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/sigma-algebras-and-measures/"
 note_next_url: "/notes/real-analysis/borel-and-radon-measures/"
+note_kind: chapter
+note_chapter: 26
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Lebesgue measure is built by first assigning an outer size to every set, then se
 
 Outer measures are defined on all subsets, but only subadditively.
 
-\begin{definition}
+\begin{definition}\label{definition-outer-measure}
 An outer measure on \(X\) is a function \(\mu^*:2^X\to[0,\infty]\) with \(\mu^*(\varnothing)=0\), monotonicity, and countable subadditivity.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-outer-measure}
 If \(\ell(I)\) is interval length, then
 \[
 m^*(E)=\inf\left\{\sum_n\ell(I_n):E\subset\bigcup_n I_n\right\}
@@ -31,18 +33,18 @@ defines an outer measure on \(\mathbb R\).
 The empty set is covered with total length zero. Monotonicity follows because every cover of a larger set covers a smaller one. For subadditivity, cover each \(E_k\) within \(\varepsilon 2^{-k}\) of its outer measure; the union of these interval families covers \(\bigcup_kE_k\), and summing gives the inequality after \(\varepsilon\downarrow0\).
 \end{proof}
 
-### Carath?odory measurability
+### Carathéodory measurability {#carathodory-measurability}
 
 Measurable sets are those that split every set additively.
 
-\begin{definition}
+\begin{definition}\label{definition-caratheodory-measurability-carathodory-measurability}
 A set \(A\subset X\) is \(\mu^*\)-measurable if for every \(E\subset X\),
 \[
 \mu^*(E)=\mu^*(E\cap A)+\mu^*(E\setminus A).
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-caratheodory-measurability-carathodory-measurability}
 The \(\mu^*\)-measurable sets form a sigma-algebra, and \(\mu^*\) restricted to it is a complete measure.
 \end{theorem}
 
@@ -68,13 +70,13 @@ Let \(N\to\infty\) and use subadditivity for the reverse direction to show that 
 Arbitrary countable unions are reduced to disjoint ones. If \(\mu^*(N)=0\) and \(A\subset N\), then both \(\mu^*(E\cap A)\) and the possible loss between \(E\) and \(E\setminus A\) are zero; hence \(A\) satisfies the criterion. This also proves completeness.
 \end{proof}
 
-\begin{theorem}[Theorem (metric outer measures).]
+\begin{theorem}[metric outer measures]\label{theorem-metric-outer-measures}
 If an outer measure on a metric space satisfies
 \[
 d(A,B)>0\quad\Longrightarrow\quad
 \mu^*(A\cup B)=\mu^*(A)+\mu^*(B),
 \]
-then every closed set, hence every Borel set, is Carath?odory measurable.
+then every closed set, hence every Borel set, is Carathéodory measurable.
 \end{theorem}
 
 \begin{proof}
@@ -86,14 +88,14 @@ The sets \(E\cap F\) and \(E_n\) are positively separated, so
 \[
 \mu^*(E)\ge\mu^*(E\cap F)+\mu^*(E_n).
 \]
-As \(E_n\uparrow E\setminus F\), group alternating annular differences to use metric additivity and obtain \(\mu^*(E_n)\uparrow\mu^*(E\setminus F)\). Thus \(F\) satisfies the Carath?odory criterion. Closed sets generate the Borel sigma-algebra.
+As \(E_n\uparrow E\setminus F\), group alternating annular differences to use metric additivity and obtain \(\mu^*(E_n)\uparrow\mu^*(E\setminus F)\). Thus \(F\) satisfies the Carathéodory criterion. Closed sets generate the Borel sigma-algebra.
 \end{proof}
 
 ### Lebesgue measurable sets
 
-Lebesgue measure is the Carath?odory measure induced by interval covers.
+Lebesgue measure is the Carathéodory measure induced by interval covers.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-lebesgue-measurable-sets}
 All Borel subsets of \(\mathbb R\) are Lebesgue measurable, and the resulting measure agrees with interval length on intervals.
 \end{theorem}
 
@@ -107,19 +109,19 @@ For an interval \(I\), the cover \(I\) itself gives \(m^*(I)\le\ell(I)\). For th
 
 Lebesgue measure respects the additive structure of the line.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-translation-invariance}
 For every \(a\in\mathbb R\), \(m(E+a)=m(E)\) for Lebesgue measurable \(E\).
 \end{proposition}
 
 \begin{proof}
-Translating interval covers preserves total length, so \(m^*(E+a)=m^*(E)\). Translation also preserves the Carath?odory criterion, hence measurable sets remain measurable and their measures agree.
+Translating interval covers preserves total length, so \(m^*(E+a)=m^*(E)\). Translation also preserves the Carathéodory criterion, hence measurable sets remain measurable and their measures agree.
 \end{proof}
 
 ### Null sets and completion
 
 Lebesgue measure contains more sets than the Borel sigma-algebra.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-null-sets-and-completion}
 Lebesgue measurable sets are exactly the completion of the Borel sigma-algebra:
 \[
 \mathcal L
@@ -135,7 +137,7 @@ m(B\setminus E)\le m(U_n\setminus E)<2^{-n}
 for every \(n\), so \(B\setminus E\) is null. Thus \(E\) differs from a Borel set by a subset of a null Borel set.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-null-sets-and-completion}
 The Cantor set has measure zero and cardinality \(2^{\aleph_0}\), so all of its \(2^{2^{\aleph_0}}\) subsets are Lebesgue measurable. There are only \(2^{\aleph_0}\) Borel subsets of \(\mathbb R\); consequently most subsets of the Cantor set are not Borel. Completion is therefore a substantial enlargement, not a cosmetic convention.
 \end{remark}
 

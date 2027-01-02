@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "29. 作为优化的变分推断"
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/natural-gradient-information-geometric-optimization/"
 note_next_url: "/notes/optimization/optimization-error-statistical-error/"
+note_kind: chapter
+note_chapter: 29
 ---
 {% capture lesson %}
 
@@ -33,7 +35,7 @@ Therefore
 \operatorname{KL}(q\|\pi(\cdot\mid x)).
 \]
 
-\begin{proposition}[Variational projection.]
+\begin{proposition}[Variational projection]\label{proposition-variational-projection}
 For a
 family \(\mathcal Q\),
 \[
@@ -53,7 +55,7 @@ make the KL gap small.
 
 ### Mean-field coordinate optimization
 
-\begin{theorem}[Coordinate-ascent update.]
+\begin{theorem}[Coordinate-ascent update]\label{theorem-coordinate-ascent-update}
 Let
 \(z=(z_1,\ldots,z_m)\) and
 \(\mathcal Q=\{q:q(z)=\prod_{j=1}^mq_j(z_j)\}\). Holding all factors except
@@ -87,7 +89,7 @@ can therefore depend on initialization and converge to a local optimum.
 
 ### Forward and reverse KL projections
 
-\begin{example}[Separated modes.]
+\begin{example}[Separated modes]\label{example-separated-modes}
 Suppose
 \(\pi=\frac12N(-a,1)+\frac12N(a,1)\) with large \(a\), while
 \(\mathcal Q\) contains single Gaussian densities. Minimizing

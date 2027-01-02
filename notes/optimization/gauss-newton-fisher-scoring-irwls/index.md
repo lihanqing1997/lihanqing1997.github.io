@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 高斯-牛顿、费雪评分与迭代加权最�
 note_back_url: "/notes/optimization/"
 note_prev_url: "/notes/optimization/quasi-newton-secant-methods/"
 note_next_url: "/notes/optimization/line-search-trust-regions/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -29,7 +31,7 @@ Writing \(J(\theta)=Dr(\theta)\), differentiation gives
 +\sum_{i=1}^m r_i(\theta)\nabla^2r_i(\theta).
 \]
 
-\begin{definition}
+\begin{definition}\label{definition-nonlinear-least-squares-and-residual-curvature}
 The Gauss-Newton
 direction solves
 \[
@@ -45,7 +47,7 @@ The omitted term is weighted by the residuals. Near an exact fit
 \(r(\theta^\star)=0\), Gauss-Newton and Newton have the same limiting Hessian.
 If \(J(\theta^\star)\) has full column rank, the local model is strictly convex.
 
-\begin{theorem}[Local convergence at a zero-residual solution.]
+\begin{theorem}[Local convergence at a zero-residual solution]\label{theorem-local-convergence-at-a-zero-residual-solution}
 Suppose \(r\) is twice continuously differentiable,
 \(r(\theta^\star)=0\), and \(J(\theta^\star)\) has full column rank. Then
 undamped Gauss-Newton iterates started sufficiently near \(\theta^\star\)
@@ -100,7 +102,7 @@ statistical side in
 
 ### IRWLS for generalized linear models
 
-\begin{theorem}[Weighted least-squares form.]
+\begin{theorem}[Weighted least-squares form]\label{theorem-weighted-least-squares-form}
 Let
 independent responses satisfy
 \(\mathbb E(Y_i)=\mu_i\),
@@ -135,7 +137,7 @@ Since
 least-squares normal equations.
 \end{proof}
 
-\begin{example}[Logistic regression.]
+\begin{example}[Logistic regression]\label{example-logistic-regression}
 With
 \(\mu_i=(1+e^{-x_i^\top\beta})^{-1}\),
 \(w_i=\mu_i(1-\mu_i)\) and

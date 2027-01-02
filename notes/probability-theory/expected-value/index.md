@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "5. 勒贝格积分与期望"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/independence/"
 note_next_url: "/notes/probability-theory/moments-kurtosis-tail-behavior/"
+note_kind: chapter
+note_chapter: 5
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Expectation is Lebesgue integration against a probability measure. Its power com
 
 The expectation is first defined for nonnegative variables, then by difference.
 
-\begin{definition}
+\begin{definition}\label{definition-lebesgue-expectation}
 For \(X\ge0\), \(\mathbb E X=\int_\Omega X\,\mathrm{d}P\), possibly infinite. For general \(X\), the expectation exists if \(\mathbb E X^+\) and \(\mathbb E X^-\) are not both infinite; \(X\in L^1\) if \(\mathbb E|X|\lt\infty\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-lebesgue-expectation}
 On \(L^1\), expectation is linear and monotone, and
 \[
 |\mathbb EX|\le\mathbb E|X|.
@@ -35,7 +37,7 @@ P(X>1/n)\le n\mathbb EX=0
 for every \(n\); the event \(\{X>0\}\) is their countable union.
 \end{proof}
 
-\begin{theorem}[Theorem (Tonelli for random series).]
+\begin{theorem}[Tonelli for random series]\label{theorem-tonelli-for-random-series}
 If \(X_n\ge0\), then
 \[
 \mathbb E\sum_{n=1}^{\infty}X_n
@@ -64,7 +66,7 @@ giving \(L^1\) convergence and permitting expectation to pass to the limit.
 
 Most expectation manipulations reduce to two convergence principles.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-monotone-and-dominated-convergence}
 If \(0\le X_n\uparrow X\), then \(\mathbb E X_n\uparrow\mathbb E X\). If \(X_n\to X\) almost surely and \(|X_n|\le Y\in L^1\), then \(\mathbb E X_n\to\mathbb E X\).
 \end{theorem}
 
@@ -86,7 +88,7 @@ Hence \(\limsup\mathbb EX_n\le\mathbb EX\le\liminf\mathbb EX_n\), proving conver
 
 Nonnegative expectations can be recovered from tail probabilities.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-tail-integration}
 For \(X\ge0\),
 \[
 \mathbb E X=\int_0^\infty P(X\gt t)\,\mathrm{d}t.
@@ -98,7 +100,7 @@ Since \(X(\omega)=\int_0^\infty 1_{\{t\lt X(\omega)\}}\,\mathrm{d}t\), Tonelli's
 \(\mathbb E X=\int_0^\infty \mathbb E1_{\{X\gt t\}}\,\mathrm{d}t=\int_0^\infty P(X\gt t)\,\mathrm{d}t\).
 \end{proof}
 
-\begin{corollary}[Corollary (moments from tails).]
+\begin{corollary}[moments from tails]\label{corollary-moments-from-tails}
 For \(p>0\),
 \[
 \mathbb E|X|^p
@@ -121,7 +123,7 @@ Pointwise,
 Tonelli proves the general formula. Taking \(\phi(t)=t^p\) and replacing \(X\) by \(|X|\) gives the moment identity.
 \end{proof}
 
-\begin{example}[Example (tail order determines moment thresholds).]
+\begin{example}[tail order determines moment thresholds]\label{example-tail-order-determines-moment-thresholds}
 If
 \[
 P(|X|>t)\asymp t^{-\alpha}

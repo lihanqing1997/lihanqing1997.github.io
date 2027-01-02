@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "23. 勒让德对偶与势函数"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/dually-flat-manifolds/"
 note_next_url: "/notes/information-geometry/canonical-divergence/"
+note_kind: chapter
+note_chapter: 23
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Legendre duality turns one affine coordinate system into its dual. In informatio
 
 A strictly convex potential defines a dual potential by optimizing a linear perturbation.
 
-\begin{definition}
+\begin{definition}\label{definition-legendre-transform}
 For a strictly convex differentiable \(\psi(\theta)\),
 \[
 \psi^*(\eta)=\sup_\theta\{\theta^i\eta_i-\psi(\theta)\}.
@@ -23,7 +25,7 @@ For a strictly convex differentiable \(\psi(\theta)\),
 When \(\eta_i=\partial_i\psi(\theta)\), the supremum is attained at \(\theta\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-legendre-transform}
 The gradients are inverse maps:
 \[
 \eta=\nabla\psi(\theta),\qquad \theta=\nabla\psi^*(\eta).
@@ -38,7 +40,7 @@ The first-order condition for the supremum is \(\eta=\nabla\psi(\theta)\). Diffe
 
 The two Hessian metrics are matrix inverses.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-dual-hessians}
 If \(g_{ij}=\partial_i\partial_j\psi\) and \(g^{ij}_*=\partial^i\partial^j\psi^*\), then the Hessian matrices are inverse under the coordinate transformation \(\eta=\nabla\psi(\theta)\).
 \end{theorem}
 
@@ -50,7 +52,7 @@ Differentiate \(\eta_i=\partial_i\psi(\theta)\) to get \(\mathrm{d}\eta=g\,\math
 
 Dual potentials satisfy an exact equality at matching coordinates.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-fenchel-equality}
 If \(\eta=\nabla\psi(\theta)\), then
 \[
 \psi(\theta)+\psi^*(\eta)=\theta^i\eta_i.
@@ -65,7 +67,7 @@ At the maximizing \(\theta\), the definition of \(\psi^*\) gives \(\psi^*(\eta)=
 
 In exponential families, the log-partition function and negative entropy are Legendre dual.
 
-\begin{remark}
+\begin{remark}\label{remark-statistical-meaning}
 Natural parameters are \(\theta\), expectation parameters are \(\eta=\mathbb E_\theta T(X)\), the cumulant function is \(\psi\), and the dual potential is a negative entropy function on the mean-parameter space.
 \end{remark}
 
@@ -73,7 +75,7 @@ Natural parameters are \(\theta\), expectation parameters are \(\eta=\mathbb E_\
 
 ### Legendre-type convex functions
 
-\begin{definition}
+\begin{definition}\label{definition-legendre-type-convex-functions}
 A proper closed convex
 function \(\psi\) is of Legendre type when it is strictly convex on the
 interior of its domain and essentially smooth: it is differentiable there and
@@ -84,7 +86,7 @@ boundary point. Its convex conjugate is
 \]
 \end{definition}
 
-\begin{theorem}[Theorem (Legendre reciprocity).]
+\begin{theorem}[Legendre reciprocity]\label{theorem-legendre-reciprocity}
 If
 \(\psi\) is Legendre type, then
 \[
@@ -109,7 +111,7 @@ gradient relation.
 
 ### Hessian reciprocity
 
-\begin{proposition}
+\begin{proposition}\label{proposition-hessian-reciprocity}
 If \(\psi\in C^2\) and
 \(\nabla^2\psi\succ0\), then at dual points,
 \[
@@ -144,7 +146,7 @@ relative to \(h\):
 Thus natural and mean parameters are Legendre dual, and Fisher information is
 the Hessian linking them.
 
-\begin{example}[Example (categorical family).]
+\begin{example}[categorical family]\label{example-categorical-family}
 Taking
 one category as reference,
 \[

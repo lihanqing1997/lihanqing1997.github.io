@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "52. 吉尔萨诺夫定理与测度变换"
 note_back_url: "/notes/probability-theory/"
 note_prev_url: "/notes/probability-theory/applications-ito-formula/"
 note_next_url: "/notes/probability-theory/stochastic-differential-equations/"
+note_kind: chapter
+note_chapter: 52
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Girsanov's theorem is likelihood reweighting on path space. A stochastic exponen
 
 ### Density processes and Bayes' formula
 
-\begin{definition}
+\begin{definition}\label{definition-density-processes-and-bayes-formula}
 Let \(\theta\) be progressively measurable with
 \(\int_0^T\theta_s^2\,\mathrm{d} s<\infty\) almost surely. Define
 \[
@@ -32,7 +34,7 @@ It satisfies
 \]
 \end{definition}
 
-\begin{proposition}[Proposition (conditional Bayes formula).]
+\begin{proposition}[conditional Bayes formula]\label{proposition-conditional-bayes-formula}
 Suppose \(Z\) is a positive martingale with
 \(\mathbb EZ_T=1\), and define \(Q\) on \(\mathcal F_T\) by
 \[
@@ -60,7 +62,7 @@ Since \(\mathrm{d}Q=Z_t\,\mathrm{d}P\) on \(\mathcal F_t\), the last expression 
 
 ### Girsanov's theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-girsanov-s-theorem}
 Assume \(Z\) above is a true martingale on \([0,T]\), and let
 \(\mathrm{d}Q=Z_T\,\mathrm{d}P\). Then
 \[
@@ -91,7 +93,7 @@ The drift terms cancel, so \(ZW\) is a \(P\)-local martingale. Conditional Bayes
 because subtracting finite variation does not change quadratic variation. Levy's characterization of Brownian motion says that a continuous local martingale starting at zero with bracket \(t\) is Brownian. Remove localization using that \(Z\) is a true density martingale.
 \end{proof}
 
-\begin{theorem}[Theorem (multidimensional form).]
+\begin{theorem}[multidimensional form]\label{theorem-multidimensional-form}
 Let \(B\) be \(d\)-dimensional Brownian motion and
 \(\theta_t\in\mathbb R^d\). If
 \[
@@ -112,7 +114,7 @@ is standard \(d\)-dimensional Brownian motion.
 
 ### Novikov's criterion
 
-\begin{theorem}[Theorem (Novikov).]
+\begin{theorem}[Novikov]\label{theorem-novikov}
 If
 \[
 \mathbb E\exp\!\left\{
@@ -133,17 +135,17 @@ Z_\tau^p
 \frac{p(p-1)}2\int_0^\tau\theta_s^2\,\mathrm{d} s
 \right\}.
 \]
-H?lder's inequality and the exponential-martingale expectation bound control a \(p\)th moment on pieces where the Novikov exponential is integrable. A time subdivision handles the full interval. The stopped densities are uniformly integrable, so their limit has expectation one.
+Hölder's inequality and the exponential-martingale expectation bound control a \(p\)th moment on pieces where the Novikov exponential is integrable. A time subdivision handles the full interval. The stopped densities are uniformly integrable, so their limit has expectation one.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-novikov-s-criterion}
 Novikov is sufficient, not necessary. Kazamaki's criterion and direct uniform-integrability arguments can establish the martingale property when Novikov fails. Defining \(Q\) without first verifying
 \(\mathbb EZ_T=1\) can produce only a subprobability.
 \end{remark}
 
 ### Constant drift as a likelihood ratio
 
-\begin{example}
+\begin{example}\label{example-constant-drift-as-a-likelihood-ratio}
 For constant \(\theta\),
 \[
 Z_T=e^{\theta B_T-\theta^2T/2}.
@@ -164,7 +166,7 @@ Thus path-space information accumulates linearly in time, exactly as Fisher info
 
 ### Changing drift in an SDE
 
-\begin{proposition}
+\begin{proposition}\label{proposition-changing-drift-in-an-sde}
 If under \(P\),
 \[
 \mathrm{d}X_t=b_t\,\mathrm{d} t+\sigma_t\,\mathrm{d}B_t,

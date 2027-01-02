@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "13. 支持向量机"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/kernel-methods-and-rkhs/"
 note_next_url: "/notes/statistical-learning/high-dimensional-sparsity/"
+note_kind: chapter
+note_chapter: 13
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Support vector machines combine a convex margin loss with norm regularization. T
 
 When the data are linearly separable, the SVM chooses the separating hyperplane with largest geometric margin.
 
-\begin{definition}
+\begin{definition}\label{definition-hard-margin-geometry}
 For \(y_i\in\{-1,1\}\), the hard-margin problem is
 \[
 \min_{w,b}\frac12\|w\|_2^2
@@ -25,7 +27,7 @@ y_i(\langle w,x_i\rangle+b)\ge1,\ i=1,\ldots,n.
 The geometric margin is \(1/\|w\|_2\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-hard-margin-geometry}
 Minimizing \(\|w\|_2\) under the normalized constraints maximizes the minimum geometric margin.
 \end{proposition}
 
@@ -37,7 +39,7 @@ The constraints force the functional margin to be at least \(1\). The correspond
 
 Nonseparable data require slack or, equivalently, hinge loss.
 
-\begin{definition}
+\begin{definition}\label{definition-soft-margin-objective}
 The soft-margin SVM solves
 \[
 \min_{w,b}\frac1n\sum_{i=1}^n(1-y_i(\langle w,x_i\rangle+b))_+
@@ -45,7 +47,7 @@ The soft-margin SVM solves
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-soft-margin-objective}
 The hinge loss is zero beyond margin \(1\), linear for margin violations, and convex. This shape makes only some observations active in the optimum.
 \end{remark}
 
@@ -53,7 +55,7 @@ The hinge loss is zero beyond margin \(1\), linear for margin violations, and co
 
 The dual reveals the kernelization and the role of support vectors.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-dual-problem-and-support-vectors}
 For the hard-margin linear SVM, the dual is
 \[
 \max_{\alpha_i\ge0}\sum_i\alpha_i-\frac12\sum_{i,j}\alpha_i\alpha_jy_iy_j\langle x_i,x_j\rangle
@@ -75,7 +77,7 @@ Stationarity in \(w\) gives \(w=\sum_i\alpha_iy_ix_i\); stationarity in \(b\) gi
 
 The SVM bound is a margin bound for a norm-bounded linear class.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-generalization-through-norm-and-margin}
 If \(\|x\|_2\le R\) and \(\|w\|_2\le B\), the Rademacher complexity of linear scores \(x\mapsto\langle w,x\rangle\) is at most \(BR/\sqrt n\).
 \end{proposition}
 
@@ -93,7 +95,7 @@ Jensen's inequality and independence of the signs give
 
 ### Primal soft-margin formulation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-primal-soft-margin-formulation}
 The constrained problem
 \[
 \min_{w,b,\xi\ge0}\frac12\|w\|_2^2+C\sum_{i=1}^n\xi_i
@@ -114,7 +116,7 @@ For fixed \(w,b\), feasibility requires
 
 ### Soft-margin dual and KKT structure
 
-\begin{theorem}
+\begin{theorem}\label{theorem-soft-margin-dual-and-kkt-structure}
 The soft-margin dual is
 \[
 \max_{\alpha\in\mathbb R^n}
@@ -151,7 +153,7 @@ Only observations with \(\alpha_i>0\) enter the fitted normal vector; these are 
 
 ### Kernelized SVM
 
-\begin{corollary}
+\begin{corollary}\label{corollary-kernelized-svm}
 Replacing
 \(x_i^\top x_j\) in the dual by any positive-definite kernel
 \(K(x_i,x_j)\) produces the RKHS classifier
@@ -168,7 +170,7 @@ In the feature space
 
 ### Hard-margin uniqueness
 
-\begin{proposition}
+\begin{proposition}\label{proposition-hard-margin-uniqueness}
 If the hard-margin problem is feasible, its normal vector \(w\) is unique, although the intercept \(b\) need not be unique.
 \end{proposition}
 
@@ -178,7 +180,7 @@ The feasible set in \((w,b)\) is convex and the objective is strictly convex in 
 
 ### Population consistency of hinge regularization
 
-\begin{theorem}
+\begin{theorem}\label{theorem-population-consistency-of-hinge-regularization}
 Let \(K\) be universal on a compact
 \(\mathcal X\), let \(\lambda_n\downarrow0\), and suppose
 \(n\lambda_n\to\infty\). Under bounded-kernel and measurability conditions, an RKHS hinge-loss SVM is Bayes-risk consistent:
@@ -195,7 +197,7 @@ Universality makes the infimum of population hinge risk over the RKHS approach t
 
 ### Leave-one-out support-vector bound
 
-\begin{proposition}
+\begin{proposition}\label{proposition-leave-one-out-support-vector-bound}
 In a separable hard-margin problem with a unique classifier and no degeneracies, a training point that is not a support vector cannot become a leave-one-out error when removed. Consequently, the leave-one-out error count is at most the number of support vectors.
 \end{proposition}
 

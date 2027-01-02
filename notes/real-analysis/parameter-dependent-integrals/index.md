@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "50. Intégrales dépendant de paramètres et différ
 breadcrumb_child_label_zh: "50. 含参数积分与积分号下微分"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/tightness-and-prokhorov-theorem/"
+note_kind: chapter
+note_chapter: 50
 ---
 {% capture lesson %}
 
@@ -14,7 +16,7 @@ Parameter-dependent integrals are controlled by convergence theorems. Continuity
 
 Dominated convergence gives the basic continuity theorem.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-continuity-under-the-integral-sign}
 Let \(f:\Theta\times X\to\mathbb R\) be measurable in \(x\), continuous in \(\theta\) at \(\theta_0\) for almost every \(x\), and satisfy \(|f(\theta,x)|\le g(x)\in L^1\) near \(\theta_0\). Then \(F(\theta)=\int f(\theta,x)\,\mathrm{d}\mu(x)\) is continuous at \(\theta_0\).
 \end{theorem}
 
@@ -26,7 +28,7 @@ If \(\theta_n\to\theta_0\), then \(f(\theta_n,x)\to f(\theta_0,x)\) almost every
 
 A dominated derivative permits exchanging derivative and integral.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-differentiation-under-the-integral-sign}
 Suppose \(\theta\mapsto f(\theta,x)\) is differentiable on a neighborhood of \(\theta_0\) for almost every \(x\), \(f(\theta_0,\cdot)\in L^1\), and
 \[
 |\partial_\theta f(\theta,x)|\le g(x)
@@ -60,7 +62,7 @@ In particular, \(f(\theta_0+h,\cdot)\) is integrable, and dominated convergence 
 
 Gradients are handled coordinatewise or by linearization.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-vector-parameters}
 If \(\nabla_\theta f(\theta,x)\) exists near \(\theta_0\), is pointwise continuous at \(\theta_0\), and \(\|\nabla_\theta f(\theta,x)\|\le g(x)\in L^1\), then \(\nabla F(\theta_0)=\int\nabla_\theta f(\theta_0,x)\,\mathrm{d}\mu(x)\).
 \end{proposition}
 
@@ -80,7 +82,7 @@ Pointwise continuity makes this tend to zero, and dominated convergence proves a
 
 ### Second derivatives and Hessians
 
-\begin{theorem}
+\begin{theorem}\label{theorem-second-derivatives-and-hessians}
 Let \(\Theta\subset\mathbb R^p\) be open. Suppose \(f(\cdot,x)\) is twice continuously differentiable almost everywhere and, on every compact \(K\subset\Theta\),
 \[
 \sup_{\theta\in K}\|\nabla_\theta^2f(\theta,x)\|
@@ -102,7 +104,7 @@ On a compact line segment, the Hessian envelope and the mean value theorem domin
 
 Boundary motion contributes endpoint terms.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-leibniz-rule-with-moving-endpoints}
 If \(F(\theta)=\int_{a(\theta)}^{b(\theta)} f(\theta,x)\,\mathrm{d}x\), with \(a,b\) differentiable and \(f,\partial_\theta f\) continuous, then
 \[
 F'(\theta)=f(\theta,b(\theta))b'(\theta)-f(\theta,a(\theta))a'(\theta)+\int_{a(\theta)}^{b(\theta)}\partial_\theta f(\theta,x)\,\mathrm{d}x.
@@ -117,7 +119,7 @@ Rewrite the integral over a fixed reference interval by an affine change of vari
 
 When the measure itself depends on the parameter, both the integrand and the density contribute.
 
-\begin{remark}
+\begin{remark}\label{remark-scores-and-derivatives-of-expectations}
 If \(P_\theta\) has density \(p_\theta\) relative to \(\lambda\), and differentiation is justified, then
 \[
 \frac{\mathrm{d}}{\mathrm{d}\theta}\mathbb E_\theta[h_\theta(X)]

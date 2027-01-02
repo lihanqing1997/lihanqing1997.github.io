@@ -12,13 +12,14 @@ note_chapter: 28
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Compare intrinsic geometries and distinguish zero distance up to isomorphism from identifiable pointwise correspondence.</p>
+**Learning goal.** Compare intrinsic geometries and distinguish zero distance up to isomorphism from identifiable pointwise correspondence.
+{: .note-learning-goal}
 
 Classical transport compares measures whose points already live in a common space and can be charged by a cross-space cost \(c(x,y)\). Gromov--Wasserstein geometry removes that common coordinate system. It compares two metric-measure spaces by asking whether pairs of points have similar internal distances under a probabilistic correspondence.
 
 ### Metric-measure spaces and their equivalence {#metric-measure-spaces-and-their-equivalence}
 
-\begin{definition}[[Definition 28.1 (Metric-measure spaces and their equivalence).](#definition-metric-measure-spaces-and-their-equivalence){: .note-permalink aria-label="Link to definition 28.1"}]
+\begin{definition}[Metric-measure spaces and their equivalence]\label{definition-metric-measure-spaces-and-their-equivalence}
 A metric-measure space is a triple
 \[
 \mathsf X=(X,d_X,\mu_X),
@@ -30,13 +31,12 @@ T_\#\mu_X=\mu_Y,\qquad
 d_Y(Tx,Tx')=d_X(x,x').
 \]
 \end{definition}
-{: #definition-metric-measure-spaces-and-their-equivalence data-result-number="28.1"}
 
 Only the intrinsic distance table and its probability weights matter. Rotating, translating, relabeling, or isometrically embedding the entire space does not change its metric-measure isomorphism class.
 
 ### Distortion of a coupling {#distortion-of-a-coupling}
 
-\begin{definition}[[Definition 28.2 (Distortion of a coupling).](#definition-distortion-of-a-coupling){: .note-permalink aria-label="Link to definition 28.2"}]
+\begin{definition}[Distortion of a coupling]\label{definition-distortion-of-a-coupling}
 Let \(1\le p<\infty\) and
 \(\pi\in\Pi(\mu_X,\mu_Y)\). Its \(p\)-distortion is
 \[
@@ -57,16 +57,14 @@ In this note the Gromov--Wasserstein distance is
 \]
 Some references insert a factor \(1/2\); all formulas below use the convention displayed here.
 \end{definition}
-{: #definition-distortion-of-a-coupling data-result-number="28.2"}
 
 A draw \((x,y)\sim\pi\) declares \(x\) and \(y\) probabilistic counterparts. Drawing two such pairs independently lets the objective compare the within-\(X\) distance \(d_X(x,x')\) with the within-\(Y\) distance \(d_Y(y,y')\). No distance between \(x\) and \(y\) is required.
 
-\begin{theorem}[[Theorem 28.3 (Existence of an optimal correspondence).](#theorem-existence-of-an-optimal-correspondence){: .note-permalink aria-label="Link to theorem 28.3"}]
+\begin{theorem}[Existence of an optimal correspondence]\label{theorem-existence-of-an-optimal-correspondence}
 If \(X,Y\) are compact, then the infimum defining \(\operatorname{GW}_p\) is attained.
 \end{theorem}
-{: #theorem-existence-of-an-optimal-correspondence data-result-number="28.3"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Put \(Z=X\times Y\). The coupling set is weakly compact. We first verify continuity of \(\pi\mapsto\pi\otimes\pi\). If \(\pi_n\Rightarrow\pi\), then for \(f,g\in C(Z)\),
 \[
 \int f(z)g(z')\,\mathrm{d}(\pi_n\otimes\pi_n)
@@ -83,17 +81,15 @@ H((x,y),(x',y'))=|d_X(x,x')-d_Y(y,y')|^p
 \]
 is continuous and bounded on the compact product. Its integral, \(\operatorname{dis}_p(\pi)^p\), is therefore continuous. A minimizing sequence has a feasible convergent subsequence, and its limiting objective is the infimum. Taking a positive \(p\)-th root proves attainment for \(\operatorname{GW}_p\).
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 ### The metric theorem {#the-metric-theorem}
 
-\begin{theorem}[[Theorem 28.4 (The metric theorem).](#theorem-the-metric-theorem){: .note-permalink aria-label="Link to theorem 28.4"}]
+\begin{theorem}[The metric theorem]\label{theorem-the-metric-theorem}
 On isomorphism classes of compact metric-measure spaces,
 \(\operatorname{GW}_p\) is a metric.
 \end{theorem}
-{: #theorem-the-metric-theorem data-result-number="28.4"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Nonnegativity and symmetry are immediate. If the spaces are isomorphic through \(T\), then
 \((\operatorname{id},T)_\#\mu_X\) has zero distortion.
 
@@ -139,7 +135,6 @@ so \(x\in\operatorname{supp}\mu_X\). Hence \(p_X(S)=\operatorname{supp}\mu_X\); 
 \]
 Thus it is measure preserving, proving the zero-distance implication with the required measurability.
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
 ### Finite spaces and a quadratic assignment problem {#finite-spaces-and-a-quadratic-assignment-problem}
 
@@ -155,7 +150,7 @@ Let \(X=\{x_i\}_{i=1}^n\), \(Y=\{y_j\}_{j=1}^m\), with weights
 \]
 Unlike discrete Kantorovich transport, this objective is quadratic and generally nonconvex.
 
-\begin{proposition}[[Proposition 28.5 (Quadratic expansion).](#proposition-quadratic-expansion){: .note-permalink aria-label="Link to proposition 28.5"}]
+\begin{proposition}[Quadratic expansion]\label{proposition-quadratic-expansion}
 For \(p=2\),
 \[
 \operatorname{dis}_2^2(P)
@@ -175,7 +170,6 @@ Indeed, expand \((D^X_{ik}-D^Y_{j\ell})^2\) and use the marginal identities:
 \]
 The two square terms are therefore fixed by the marginals; the cross term is exactly the displayed four-index sum. Thus minimizing distortion is equivalent to maximizing that correlation.
 \end{proposition}
-{: #proposition-quadratic-expansion data-result-number="28.5"}
 
 If both spaces have \(n\) points with uniform weights and \(P\) is restricted to scaled permutation matrices \(P_\sigma/n\), this becomes a quadratic assignment problem. The relaxed coupling polytope allows soft correspondences and spaces with different numbers of points, but it does not make the objective convex.
 
@@ -187,15 +181,14 @@ Let
 \]
 be the distribution of the distance between two independent points of \(\mathsf X\), and define \(\rho_Y\) similarly.
 
-\begin{proposition}[[Proposition 28.6 (Distance-distribution bound).](#proposition-distance-distribution-bound){: .note-permalink aria-label="Link to proposition 28.6"}]
+\begin{proposition}[Distance-distribution bound]\label{proposition-distance-distribution-bound}
 \[
 W_p(\rho_X,\rho_Y)
 \le \operatorname{GW}_p(\mathsf X,\mathsf Y).
 \]
 \end{proposition}
-{: #proposition-distance-distribution-bound data-result-number="28.6"}
 
-\begin{proof}
+\begin{proof}\label{proof-3}
 For \(\pi\in\Pi(\mu_X,\mu_Y)\), define
 \[
 \zeta=(d_X(x,x'),d_Y(y,y'))_\#(\pi\otimes\pi).
@@ -211,7 +204,6 @@ W_p(\rho_X,\rho_Y)^p
 \]
 Taking the infimum over \(\pi\) and then the positive \(p\)-th root proves the bound.
 \end{proof}
-{: #proof-3 data-proof-status="proof"}
 
 A sharper hierarchy can compare pointwise eccentricities
 \[
@@ -223,7 +215,7 @@ Reverse Minkowski implies that the Wasserstein distance between
 
 ### Gromov--Wasserstein geodesics {#gromov-wasserstein-geodesics}
 
-\begin{theorem}[[Theorem 28.7 (Displacement interpolation of metrics).](#theorem-displacement-interpolation-of-metrics){: .note-permalink aria-label="Link to theorem 28.7"}]
+\begin{theorem}[Displacement interpolation of metrics]\label{theorem-displacement-interpolation-of-metrics}
 Let \(\pi^\star\) be optimal between compact spaces \(\mathsf X,\mathsf Y\). For \(0<t<1\), put
 \[
 \mathsf Z_t
@@ -240,9 +232,8 @@ With the natural endpoint identifications,
 |t-s|\,\operatorname{GW}_p(\mathsf X,\mathsf Y).
 \]
 \end{theorem}
-{: #theorem-displacement-interpolation-of-metrics data-result-number="28.7"}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Put \(D=\operatorname{GW}_p(\mathsf X,\mathsf Y)\). For \(0<t<1\), \(d_t\) is a metric: it is symmetric, has the triangle inequality termwise, and \(d_t(z,z')=0\) forces both coordinates of \(z,z'\) to agree. At \(t=0,1\) its metric quotient is the corresponding endpoint space with the correct projected measure.
 
 Couple two intermediate spaces by the diagonal law \((z,z)_\#\pi_*\), where \(z=(x,y)\). For independent \(z,z'\sim\pi_*\),
@@ -264,7 +255,6 @@ Thus \(\operatorname{GW}_p(\mathsf Z_s,\mathsf Z_t)\le|t-s|D\), also at the quot
 \]
 The bounds agree; symmetry handles \(s>t\).
 \end{proof}
-{: #proof-4 data-proof-status="proof"}
 
 The interpolation changes the metric itself rather than moving points through a fixed ambient space. This is the intrinsic analogue of displacement interpolation.
 
@@ -297,10 +287,9 @@ A common numerical objective is
 \]
 Linearizing the quadratic distortion at the current coupling produces an ordinary entropic transport subproblem, which can be solved by Sinkhorn scaling. Alternating or conditional-gradient schemes repeat this step.
 
-\begin{proposition}[[Proposition 28.8 (What entropy does not fix).](#proposition-what-entropy-does-not-fix){: .note-permalink aria-label="Link to proposition 28.8"}]
+\begin{proposition}[What entropy does not fix]\label{proposition-what-entropy-does-not-fix}
 Entropic regularization makes each linearized subproblem smooth and numerically stable, but it does not in general make the full Gromov--Wasserstein objective convex. Some special regimes admit global guarantees, including sufficiently strong regularization under quantitative hypotheses; these require separate analysis. Iterations may converge to different stationary points from different initializations; a small primal update is not a certificate of global optimality.
 \end{proposition}
-{: #proposition-what-entropy-does-not-fix data-result-number="28.8"}
 
 ### Features, barycenters, and structured data {#features-barycenters-and-structured-data}
 
@@ -323,7 +312,7 @@ over metric-measure spaces in a chosen model class. Unlike a Wasserstein barycen
 
 ### Empirical metric-measure spaces {#empirical-metric-measure-spaces}
 
-\begin{proposition}[[Proposition 28.9 (Comparison on a common ambient space).](#proposition-comparison-on-a-common-ambient-space){: .note-permalink aria-label="Link to proposition 28.9"}]
+\begin{proposition}[Comparison on a common ambient space]\label{proposition-comparison-on-a-common-ambient-space}
 If
 \(\mu,\nu\in\mathcal P_p(X)\) on the same metric space, then
 \[
@@ -331,9 +320,8 @@ If
 \le 2W_p(\mu,\nu).
 \]
 \end{proposition}
-{: #proposition-comparison-on-a-common-ambient-space data-result-number="28.9"}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 For any \(\gamma\in\Pi(\mu,\nu)\), draw \((x,y),(x',y')\) independently with law \(\gamma\). The two triangle inequalities
 \[
 d(x,x')\le d(x,y)+d(y,y')+d(y',x'),
@@ -350,9 +338,8 @@ imply \(|d(x,x')-d(y,y')|\le d(x,y)+d(x',y')\). Minkowski on \(\gamma\otimes\gam
 \]
 Taking the infimum over \(\gamma\) proves \(\operatorname{GW}_p\le2W_p\).
 \end{proof}
-{: #proof-5 data-proof-status="proof"}
 
-\begin{corollary}[[Corollary 28.10 (Empirical consistency).](#corollary-empirical-consistency){: .note-permalink aria-label="Link to corollary 28.10"}]
+\begin{corollary}[Empirical consistency]\label{corollary-empirical-consistency}
 If \(X\) is compact and
 \(\widehat\mu_n=n^{-1}\sum_{i=1}^n\delta_{X_i}\) for i.i.d. \(X_i\sim\mu\), then
 \[
@@ -362,7 +349,6 @@ If \(X\) is compact and
 \]
 Indeed, compactness gives \(W_p(\widehat\mu_n,\mu)\to0\).
 \end{corollary}
-{: #corollary-empirical-consistency data-result-number="28.10"}
 
 Consistency does not by itself give a dimension-free rate, an identifiable pointwise correspondence, or reliable global optimization. Statistical error, symmetry-induced nonidentifiability, and numerical nonconvexity are three separate sources of uncertainty.
 
@@ -374,49 +360,31 @@ Gromov--Hausdorff distance controls the largest distortion of a correspondence; 
 
 <p class="note-exercise-topic">intrinsic structure and symmetry</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-28-1}
+Compare two equally weighted two-point spaces with respective distances \(a,b>0\). Prove \(\operatorname{GW}_p=2^{-1/p}|a-b|\).
 
-<li id="exercise-28-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-28-1">Exercise 28.1.</a></strong> Compare two equally weighted two-point spaces with respective distances \(a,b>0\). Prove \(\operatorname{GW}_p=2^{-1/p}|a-b|\).
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Parameterize the two-by-two coupling and compare the distances of two independently drawn matched pairs.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Each distance law is \((\delta_0+\delta_a)/2\) or \((\delta_0+\delta_b)/2\). The distance-distribution lower bound gives the claimed value, attained by either bijection.
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-28-2}
+If a finite metric-measure space has a nontrivial measure-preserving symmetry, is its zero-distortion correspondence to itself unique?
 
-</li>
-
-<li id="exercise-28-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-28-2">Exercise 28.2.</a></strong> If a finite metric-measure space has a nontrivial measure-preserving symmetry, is its zero-distortion correspondence to itself unique?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Compose the identity correspondence with a measure-preserving isometry.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 No. Both identity and that symmetry induce zero-distortion plans. Zero distance identifies an isomorphism class, not a unique alignment.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

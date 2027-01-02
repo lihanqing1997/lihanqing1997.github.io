@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "16. 矩阵范数与条件数"
 note_back_url: "/notes/linear-algebra/"
 note_prev_url: "/notes/linear-algebra/positive-definite-matrices/"
 note_next_url: "/notes/linear-algebra/dual-spaces-and-adjoints/"
+note_kind: chapter
+note_chapter: 16
 ---
 {% capture lesson %}
 
@@ -13,20 +15,20 @@ Norms measure size. Condition numbers measure how much a problem can amplify err
 
 ### Vector norms and matrix norms
 
-\begin{definition}
+\begin{definition}\label{definition-vector-norms-and-matrix-norms}
 A norm on a vector space is a function \(\|\cdot\|\) satisfying positivity, homogeneity, and the triangle inequality. A matrix norm is a norm on a matrix space. A matrix norm is subordinate to vector norms if
 \[
 \|A\|=\max_{x\ne0}\frac{\|Ax\|}{\|x\|}.
 \]
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-vector-norms-and-matrix-norms}
 Common vector norms are \(\|x\|_1=\sum_i|x_i|\), \(\|x\|_2=(\sum_i|x_i|^2)^{1/2}\), and \(\|x\|_\infty=\max_i|x_i|\). Their subordinate matrix norms include the maximum column-sum norm, the spectral norm, and the maximum row-sum norm.
 \end{example}
 
 ### Spectral and Frobenius norms
 
-\begin{proposition}
+\begin{proposition}\label{proposition-spectral-and-frobenius-norms}
 If \(A\) has singular values \(\sigma_1\ge\cdots\), then
 \[
 \|A\|_2=\sigma_1,
@@ -42,7 +44,7 @@ Use the SVD \(A=U\Sigma V^*\). Unitary factors preserve Euclidean norm, so \(\|A
 
 ### Equivalence of norms
 
-\begin{theorem}
+\begin{theorem}\label{theorem-equivalence-of-norms}
 On a finite-dimensional vector space, any two norms are equivalent: for norms \(\|\cdot\|_a\) and \(\|\cdot\|_b\), there exist constants \(c,C\gt0\) such that
 \[
 c\|x\|_a\le\|x\|_b\le C\|x\|_a
@@ -56,7 +58,7 @@ Identify the space with \(F^n\). The unit sphere for \(\|\cdot\|_a\) is compact 
 
 ### Condition number of a linear system
 
-\begin{definition}
+\begin{definition}\label{definition-condition-number-of-a-linear-system}
 For an invertible matrix \(A\), the condition number in a subordinate norm is
 \[
 \kappa(A)=\|A\|\|A^{-1}\|.
@@ -64,7 +66,7 @@ For an invertible matrix \(A\), the condition number in a subordinate norm is
 In the Euclidean norm, \(\kappa_2(A)=\sigma_{\max}(A)/\sigma_{\min}(A)\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-condition-number-of-a-linear-system}
 If \(Ax=b\), \(A(x+\delta x)=b+
 \delta b\), and \(A\) is invertible, then
 \[
@@ -79,7 +81,7 @@ Since \(\delta x=A^{-1}\delta b\), \(\|\delta x\|\le\|A^{-1}\|\|\delta b\|\). Al
 
 ### Near singularity
 
-\begin{remark}
+\begin{remark}\label{remark-near-singularity}
 A large condition number means the matrix is close to singular relative to its scale. In the spectral norm, the distance from \(A\) to the set of singular matrices is \(\sigma_{\min}(A)\). Thus ill conditioning is not an algorithmic defect; it is geometric instability in the problem itself.
 \end{remark}
 
@@ -120,7 +122,7 @@ belongs to the algorithm. A backward-stable solver returns the exact solution
 to nearby data. Its forward error is small only when the underlying problem
 is also well conditioned.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-forward-error-backward-error-and-conditioning}
 In the spectral norm,
 \[
 \kappa_2(A)=\frac{\sigma_{\max}(A)}{\sigma_{\min}(A)}

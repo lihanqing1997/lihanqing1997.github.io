@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. 格里文科-坎泰利定理"
 note_back_url: "/notes/empirical-processes/"
 note_prev_url: "/notes/empirical-processes/empirical-distribution-functions/"
 note_next_url: "/notes/empirical-processes/donsker-and-gaussian-limits/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ A pointwise law of large numbers controls each fixed function. Glivenko-Cantelli
 
 ### Uniform laws and a counterexample
 
-\begin{definition}
+\begin{definition}\label{definition-uniform-laws-and-a-counterexample}
 A measurable function class \(\mathcal F\) is \(P\)-Glivenko-Cantelli if
 \[
 \|P_n-P\|_{\mathcal F}
@@ -23,7 +25,7 @@ A measurable function class \(\mathcal F\) is \(P\)-Glivenko-Cantelli if
 in outer probability. It is strong \(P\)-Glivenko-Cantelli if convergence holds outer almost surely.
 \end{definition}
 
-\begin{example}[Counterexample (pointwise does not imply uniform).]
+\begin{example}[Counterexample (pointwise does not imply uniform)]\label{example-counterexample-pointwise-does-not-imply-uniform}
 Let \(P\) be nonatomic and let \(\mathcal F\) contain indicators of all finite subsets of \(\mathcal X\). For each fixed finite \(A\),
 \[
 P_n(A)\to P(A)=0.
@@ -39,7 +41,7 @@ The supremum effectively selects a function after seeing the sample. Complexity 
 
 ### Finite bracketing
 
-\begin{definition}
+\begin{definition}\label{definition-finite-bracketing}
 A bracket
 \[
 [l,u]=\{f:l\le f\le u\}
@@ -51,7 +53,7 @@ N_{[]}(\varepsilon,\mathcal F,L^1(P))
 is the smallest number of brackets of size below \(\varepsilon\) needed to cover \(\mathcal F\).
 \end{definition}
 
-\begin{lemma}[Finite-bracket lemma.]
+\begin{lemma}[Finite-bracket lemma]\label{lemma-finite-bracket-lemma}
 Suppose
 \[
 \mathcal F\subseteq\bigcup_{j=1}^N[l_j,u_j],
@@ -89,7 +91,7 @@ Hence
 Take the supremum over \(f\), then the maximum over finitely many endpoints. The strong law sends that maximum to zero.
 \end{proof}
 
-\begin{theorem}[Bracketing Glivenko-Cantelli theorem.]
+\begin{theorem}[Bracketing Glivenko-Cantelli theorem]\label{theorem-bracketing-glivenko-cantelli-theorem}
 If
 \[
 N_{[]}(\varepsilon,\mathcal F,L^1(P))\lt\infty
@@ -108,7 +110,7 @@ for every \(m\), so the limsup is zero.
 
 ### A compact Lipschitz-parametric criterion
 
-\begin{theorem}[Parametric uniform law.]
+\begin{theorem}[Parametric uniform law]\label{theorem-parametric-uniform-law}
 Let \(\Theta\subseteq\mathbb R^d\) be compact. Suppose
 \[
 |f_\theta(x)-f_\eta(x)|
@@ -141,7 +143,7 @@ The finite maximum tends to zero, and \(P_nL\to PL\). Take the limsup, then let 
 
 ### Closure properties
 
-\begin{proposition}[Permanence of Glivenko-Cantelli classes.]
+\begin{proposition}[Permanence of Glivenko-Cantelli classes]\label{proposition-permanence-of-glivenko-cantelli-classes}
 If \(\mathcal F,\mathcal G\) are \(P\)-Glivenko-Cantelli with integrable envelopes, then:
 
 - every subclass of \(\mathcal F\) is Glivenko-Cantelli;
@@ -172,7 +174,7 @@ and the same bracketing argument.
 
 ### Consistency of extremum estimators
 
-\begin{theorem}[Argmax consistency.]
+\begin{theorem}[Argmax consistency]\label{theorem-argmax-consistency}
 Let
 \[
 \hat\theta_n\in\Theta

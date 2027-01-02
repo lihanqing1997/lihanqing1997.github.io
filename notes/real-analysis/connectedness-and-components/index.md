@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "10. 连通性、区间与连通分支"
 note_back_url: "/notes/real-analysis/"
 note_prev_url: "/notes/real-analysis/complete-metric-spaces-and-baire-category/"
 note_next_url: "/notes/real-analysis/continuity-and-uniform-continuity/"
+note_kind: chapter
+note_chapter: 10
 ---
 {% capture lesson %}
 
@@ -15,11 +17,11 @@ Connectedness formalizes the idea that a space has no separation into two open p
 
 A separation is a genuine topological split.
 
-\begin{definition}
+\begin{definition}\label{definition-separations-and-connected-spaces}
 A topological space \(X\) is connected if it cannot be written as \(X=U\cup V\), where \(U,V\) are disjoint nonempty sets that are open in the relative topology of \(X\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-separations-and-connected-spaces}
 A space \(X\) is connected if and only if the only subsets that are both open and closed are \(\varnothing\) and \(X\).
 \end{proposition}
 
@@ -27,7 +29,7 @@ A space \(X\) is connected if and only if the only subsets that are both open an
 If \(A\) is nonempty, proper, open, and closed, then \(A\) and \(X\setminus A\) form a separation. Conversely, a separation \(X=U\cup V\) makes \(U\) both open and closed, nonempty and proper.
 \end{proof}
 
-\begin{proposition}[Proposition (union through a common core).]
+\begin{proposition}[union through a common core]\label{proposition-union-through-a-common-core}
 If \(\{C_\alpha\}_{\alpha\in A}\) are connected subsets of \(X\) and \(\bigcap_\alpha C_\alpha\ne\varnothing\), then \(\bigcup_\alpha C_\alpha\) is connected. More generally, it is enough that every \(C_\alpha\) meet one fixed connected set \(C_0\).
 \end{proposition}
 
@@ -39,7 +41,7 @@ Suppose the union is separated as \(U\cup V\). The connected core \(C_0\) lies e
 
 Order and connectedness coincide in \(\mathbb R\).
 
-\begin{theorem}
+\begin{theorem}\label{theorem-intervals-are-the-connected-subsets-of-the-line}
 A subset \(E\subset\mathbb R\) is connected if and only if it is an interval, meaning that \(x,z\in E\) and \(x\lt y\lt z\) imply \(y\in E\).
 \end{theorem}
 
@@ -61,7 +63,7 @@ Because \(E\) is an interval, \([u,v]\subset E\). If \(s\in U\), relative openne
 
 Continuous functions cannot tear connected sets apart.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-continuous-images-and-intermediate-values}
 The continuous image of a connected set is connected. Hence if \(f:[a,b]\to\mathbb R\) is continuous and \(f(a)\lt y\lt f(b)\), then \(f(c)=y\) for some \(c\in(a,b)\).
 \end{theorem}
 
@@ -73,11 +75,11 @@ If \(f(X)\) had a separation \(U\cup V\), then \(f^{-1}(U)\) and \(f^{-1}(V)\) w
 
 Components are maximal connected pieces.
 
-\begin{definition}
+\begin{definition}\label{definition-components}
 The connected component of \(x\in X\) is the union of all connected subsets of \(X\) containing \(x\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-components}
 Components are connected, closed, pairwise disjoint, and partition the space.
 \end{proposition}
 
@@ -85,7 +87,7 @@ Components are connected, closed, pairwise disjoint, and partition the space.
 The union of connected sets with a common point is connected, giving connectedness and maximality. Distinct components cannot meet, because their union would then be connected. The closure of a connected set is connected, so maximality implies each component contains its closure.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-components}
 Components need not be open. In the subspace
 \[
 X=\{0\}\cup\{1/n:n\ge1\}\subset\mathbb R,
@@ -97,11 +99,11 @@ every component is a singleton, but \(\{0\}\) is not open in \(X\). Components a
 
 Path connectedness is stronger than connectedness, though the two agree for intervals and many Euclidean domains.
 
-\begin{definition}
+\begin{definition}\label{definition-path-connectedness}
 A space is path connected if for every \(x,y\) there is a continuous map \(\gamma:[0,1]\to X\) with \(\gamma(0)=x\) and \(\gamma(1)=y\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-path-connectedness}
 Every path connected space is connected.
 \end{proposition}
 
@@ -109,7 +111,7 @@ Every path connected space is connected.
 If \(X=U\cup V\) were a separation and \(x\in U,y\in V\), a path from \(x\) to \(y\) would have connected image in \(X\). That image would be split by \(U\) and \(V\), contradicting connectedness of \([0,1]\).
 \end{proof}
 
-\begin{example}[Example (connected but not path connected).]
+\begin{example}[connected but not path connected]\label{example-connected-but-not-path-connected}
 The topologist's sine curve
 \[
 S=\{(x,\sin(1/x)):0<x\le1\}\cup(\{0\}\times[-1,1])

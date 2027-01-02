@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "1. Modèles bayésiens, a priori et postérieurs"
 breadcrumb_child_label_zh: "1. 贝叶斯模型、先验与后验"
 note_back_url: "/notes/bayesian-statistics/"
 note_next_url: "/notes/bayesian-statistics/posterior-prediction-marginal-likelihood/"
+note_kind: chapter
+note_chapter: 1
 ---
 {% capture lesson %}
 
@@ -14,7 +16,7 @@ Bayesian inference starts from a joint probability law on parameters and observa
 
 The model, the prior, and the observation law should be treated as one probability space. This viewpoint keeps the distinction between the sampling distribution \(P_\theta\), the prior \(\Pi\), and the posterior kernel precise.
 
-\begin{definition}
+\begin{definition}\label{definition-bayesian-experiments-and-joint-laws}
 Let \((\mathcal X,\mathcal A)\) be the sample space and \((\Theta,\mathcal T)\) the parameter space. A Bayesian experiment consists of a Markov kernel \(\theta\mapsto P_\theta\) from \(\Theta\) to \(\mathcal X\) and a prior probability \(\Pi\) on \(\Theta\). The joint law is
 \[
 M(\mathrm{d}\theta,\mathrm{d}x)=P_\theta(\mathrm{d}x)\Pi(\mathrm{d}\theta).
@@ -22,7 +24,7 @@ M(\mathrm{d}\theta,\mathrm{d}x)=P_\theta(\mathrm{d}x)\Pi(\mathrm{d}\theta).
 The marginal law of the data is \(P_\Pi(A)=\int P_\theta(A)\,\Pi(\mathrm{d}\theta)\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-bayesian-experiments-and-joint-laws}
 If \(\Theta\) and \(\mathcal X\) are standard Borel spaces, then there exists a posterior kernel \(x\mapsto\Pi(\cdot\mid x)\) satisfying
 \[
 M(B\times A)=\int_A \Pi(B\mid x)\,P_\Pi(\mathrm{d}x)
@@ -38,7 +40,7 @@ This is the regular conditional probability theorem for probability measures on 
 
 Most calculations use a dominated version of the preceding disintegration. The likelihood appears only after choosing a common dominating measure.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-bayes-formula-in-dominated-models}
 Suppose \(P_\theta\ll\mu\) with density \(p_\theta\), and define
 \[
 m(x)=\int_\Theta p_\theta(x)\,\Pi(\mathrm{d}\theta).
@@ -62,7 +64,7 @@ Also \(P_\Pi(\mathrm{d}x)=m(x)\mu(\mathrm{d}x)\). The displayed ratio gives a pr
 
 The prior is part of the statistical model. No amount of data can give posterior mass to a region that has prior mass zero.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-support-and-identifiability}
 If \(\Pi(B)=0\), then \(\Pi(B\mid X)=0\) for \(P_\Pi\)-almost every \(X\). If two parameters induce the same sampling law, \(P_{\theta_1}=P_{\theta_2}\), then the likelihood cannot distinguish them.
 \end{proposition}
 
@@ -74,7 +76,7 @@ The first claim follows from Bayes formula, or directly from \(M(B\times\mathcal
 
 Posterior odds are the cleanest finite-dimensional expression of Bayesian updating.
 
-\begin{example}
+\begin{example}\label{example-likelihood-ratios-and-posterior-odds}
 For two simple hypotheses \(\theta_0,\theta_1\),
 \[
 \frac{\Pi(\theta_1\mid X)}{\Pi(\theta_0\mid X)}
@@ -86,7 +88,7 @@ Thus the posterior odds equal prior odds times the likelihood ratio.
 
 ### Posterior kernels beyond densities
 
-\begin{theorem}[Theorem (posterior disintegration).]
+\begin{theorem}[posterior disintegration]\label{theorem-posterior-disintegration}
 Let \(\Theta\) and \(\mathcal X\) be standard Borel spaces, let \(\Pi\) be a prior on \(\Theta\), and let \(P_\theta\) be a probability kernel from \(\Theta\) to \(\mathcal X\). Under the joint law
 \[
 Q(\mathrm{d}\theta,\mathrm{d}x)
@@ -105,7 +107,7 @@ This is the existence theorem for regular conditional distributions on standard 
 
 This formulation is essential in function-space models, where no Lebesgue density exists. Bayes' formula is then a Radon-Nikodym identity rather than a quotient of elementary densities.
 
-\begin{theorem}[Theorem (dominated Bayes formula).]
+\begin{theorem}[dominated Bayes formula]\label{theorem-dominated-bayes-formula}
 Suppose \(P_\theta\ll\mu\) with jointly measurable density \(p_\theta(x)\), and define
 \[
 m(x)=\int_\Theta p_\vartheta(x)\,\Pi(\mathrm{d}\vartheta).
@@ -132,7 +134,7 @@ Since \(m(x)\mu(\mathrm{d}x)\) is the marginal law of \(X\), the quotient satisf
 
 ### Sequential coherence
 
-\begin{proposition}
+\begin{proposition}\label{proposition-sequential-coherence}
 If \(X_1,\ldots,X_n\) are conditionally independent given \(\theta\), updating first with \(x_{1:k}\) and then with \(x_{k+1:n}\) gives the same posterior as one-step updating:
 \[
 \Pi(\mathrm{d}\theta\mid x_{1:n})
@@ -153,7 +155,7 @@ which is the full posterior kernel. The omitted normalizing constants do not dep
 
 ### A complete beta-binomial calculation
 
-\begin{example}
+\begin{example}\label{example-a-complete-beta-binomial-calculation}
 Let
 \[
 X\mid\theta\sim\operatorname{Binomial}(n,\theta),
@@ -186,7 +188,7 @@ an explicit precision-weighted compromise between prior and empirical proportion
 
 ### Identifiability and posterior learning
 
-\begin{proposition}
+\begin{proposition}\label{proposition-identifiability-and-posterior-learning}
 If \(P_\theta=P_{\theta'}\) for distinct \(\theta,\theta'\), no amount of data can make their posterior odds depart from their prior odds:
 \[
 \frac{\pi(\theta\mid X^{(n)})}

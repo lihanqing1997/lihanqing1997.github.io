@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "18. 纵向处理策略"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/regression-discontinuity-designs/"
 note_next_url: "/notes/causal-inference/sensitivity-analysis/"
+note_kind: chapter
+note_chapter: 18
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Longitudinal causal inference studies treatment sequences that respond to evolvi
 
 ### Histories and counterfactual regimes
 
-\begin{definition}
+\begin{definition}\label{definition-histories-and-counterfactual-regimes}
 At time \(t\), let
 \[
 H_t=(\overline L_t,\overline A_{t-1})
@@ -25,7 +27,7 @@ be observed history. A deterministic dynamic regime
 
 ### Sequential exchangeability and positivity
 
-\begin{definition}
+\begin{definition}\label{definition-sequential-exchangeability-and-positivity}
 Sequential exchangeability requires
 \[
 Y^d\perp\!\!\!\perp A_t\mid H_t
@@ -41,7 +43,7 @@ Positivity is regime-specific. A deterministic regime may be unsupported even wh
 
 ### Iterated conditional expectation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-iterated-conditional-expectation}
 Define recursively
 \[
 Q_{K+1}=Y,\qquad
@@ -61,7 +63,7 @@ At the final decision time, exchangeability and consistency identify the conditi
 
 ### Inverse-probability weights for regimes
 
-\begin{theorem}
+\begin{theorem}\label{theorem-inverse-probability-weights-for-regimes}
 For a fixed regime \(\overline a\),
 \[
 \mathbb EY^{\overline a}
@@ -81,7 +83,7 @@ Condition successively on
 
 ### Marginal structural models
 
-\begin{definition}
+\begin{definition}\label{definition-marginal-structural-models}
 A marginal structural model parameterizes
 \[
 \mathbb EY^{\overline a}=m(\overline a;\beta).
@@ -97,7 +99,7 @@ A structural nested mean model parameterizes the causal contrast from “blippin
 
 ### Optimal dynamic regimes
 
-\begin{theorem}
+\begin{theorem}\label{theorem-optimal-dynamic-regimes}
 For finite horizon and binary actions, define
 \[
 Q_t(h,a)=
@@ -123,7 +125,7 @@ Q-learning estimates the backward regressions and chooses the maximizing action.
 
 ### Stochastic and incremental policies
 
-\begin{definition}
+\begin{definition}\label{definition-stochastic-and-incremental-policies}
 An incremental propensity intervention with odds multiplier \(\delta>0\) sets
 \[
 q_\delta(1\mid h)=

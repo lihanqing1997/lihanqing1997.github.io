@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "14. 椭圆方程"
 note_back_url: "/notes/differential-equations/"
 note_prev_url: "/notes/differential-equations/weak-formulations/"
 note_next_url: "/notes/differential-equations/maximum-principles/"
+note_kind: chapter
+note_chapter: 14
 ---
 {% capture lesson %}
 
@@ -30,7 +32,7 @@ for almost every \(x\) and every \(\xi\).
 
 ### Energy existence
 
-\begin{theorem}
+\begin{theorem}\label{theorem-energy-existence}
 Let \(a^{ij}\) be bounded,
 symmetric, and uniformly elliptic, and suppose lower-order terms make the
 bilinear form coercive on \(H_0^1(\Omega)\). Then for every
@@ -54,7 +56,7 @@ the solution and estimate.
 
 ### Caccioppoli inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-caccioppoli-inequality}
 If
 \(-\nabla\cdot(A\nabla u)=0\) weakly in \(B_R\), then for
 \(0<r<R\),

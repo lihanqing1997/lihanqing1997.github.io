@@ -12,13 +12,14 @@ note_chapter: 26
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Separate arbitrary marginal penalties from the specific Hellinger–Kantorovich geometry and track normalization constants.</p>
+**Learning goal.** Separate arbitrary marginal penalties from the specific Hellinger–Kantorovich geometry and track normalization constants.
+{: .note-learning-goal}
 
 Classical transport requires equal total mass and preserves every particle. Unbalanced transport permits mass to be created, removed, or attenuated, charging separately for spatial motion and variation of mass. The resulting geometry combines Wasserstein and Fisher--Rao structures.
 
 ### Relaxing the marginal constraints {#relaxing-the-marginal-constraints}
 
-\begin{definition}[[Definition 26.1 (Relaxing the marginal constraints).](#definition-relaxing-the-marginal-constraints){: .note-permalink aria-label="Link to definition 26.1"}]
+\begin{definition}[Relaxing the marginal constraints]\label{definition-relaxing-the-marginal-constraints}
 Let \(\mu,\nu\) be finite nonnegative measures, not necessarily of equal mass. For divergences \(D_1,D_2\) on positive measures, define
 \[
 \operatorname{UOT}(\mu,\nu)
@@ -32,7 +33,6 @@ Let \(\mu,\nu\) be finite nonnegative measures, not necessarily of equal mass. F
 \]
 The marginals of \(\pi\) need not equal \(\mu,\nu\); the divergences penalize their mismatch.
 \end{definition}
-{: #definition-relaxing-the-marginal-constraints data-result-number="26.1"}
 
 Transported mass is represented by \(\pi\). Source mass not used by \(\pi_X\) may be destroyed, and missing target mass relative to \(\pi_Y\) may be created. The parameters \(\tau_1,\tau_2\) determine whether it is cheaper to move mass or modify it.
 
@@ -45,7 +45,7 @@ and \(+\infty\) if \(\alpha\not\ll\mu\), with \(0\log0=0\). The mass-correction 
 
 ### KL-penalized unbalanced transport {#kl-penalized-unbalanced-transport}
 
-\begin{theorem}[[Theorem 26.2 (Dual formulation (general compact-space theorem)).](#theorem-dual-formulation-general-compact-space-theorem){: .note-permalink aria-label="Link to theorem 26.2"}]
+\begin{theorem}[Dual formulation (general compact-space theorem)]\label{theorem-dual-formulation-general-compact-space-theorem}
 For \(D_i=\operatorname{KL}\),
 \[
 \operatorname{UOT}(\mu,\nu)
@@ -57,9 +57,8 @@ For \(D_i=\operatorname{KL}\),
 \right].
 \]
 \end{theorem}
-{: #theorem-dual-formulation-general-compact-space-theorem data-result-number="26.2"}
 
-\begin{proof}[Proof in the finite positive-weight case.]
+\begin{proof}[Proof in the finite positive-weight case.]\label{proof-1}
 The compact-space theorem is the external entropy-transport duality result of <a href="https://arxiv.org/abs/1508.07941">Liero–Mielke–Savaré</a>. Here let \(a_i,b_j>0\), \(c_{ij}\ge0\), and \(\tau_1,\tau_2>0\). For \(P\ge0\), write \(r_i=\sum_jP_{ij}\), \(s_j=\sum_iP_{ij}\), and
 \[
 J(P)=\sum_{ij}c_{ij}P_{ij}+\tau_1\sum_i\left[r_i\log(r_i/a_i)-r_i+a_i\right]
@@ -114,7 +113,6 @@ J(Q)\ge\sum_{ij}(c_{ij}-\varphi_i-\psi_j)Q_{ij}
 \]
 The constructed pair attains equality at the minimizing \(P\), proving finite-dimensional strong duality.
 \end{proof}
-{: #proof-1 data-proof-status="qualified-proof"}
 
 Unlike balanced dual potentials, \(\varphi,\psi\) cannot be shifted by opposite constants without changing the objective: the total transported mass is itself an optimized quantity.
 
@@ -130,7 +128,7 @@ Exponents below one perform only a partial marginal correction. As \(\tau_i\to\i
 
 ### The continuity equation with reaction {#the-continuity-equation-with-reaction}
 
-\begin{definition}[[Definition 26.3 (The continuity equation with reaction).](#definition-the-continuity-equation-with-reaction){: .note-permalink aria-label="Link to definition 26.3"}]
+\begin{definition}[The continuity equation with reaction]\label{definition-the-continuity-equation-with-reaction}
 A dynamic unbalanced path consists of a measure curve \(\mu_t\), a velocity \(v_t\), and a reaction rate \(\alpha_t\) satisfying
 \[
 \partial_t\mu_t+\nabla\cdot(v_t\mu_t)=\alpha_t\mu_t.
@@ -144,21 +142,19 @@ In one common normalization, its action is
 \,\mathrm{d}\mu_t\,\mathrm{d}t.
 \]
 \end{definition}
-{: #definition-the-continuity-equation-with-reaction data-result-number="26.3"}
 
 The left side moves existing mass; the right side changes its amplitude. The parameter \(\delta\) sets the relative price of reaction. On \(\mathbb R^d\) with Euclidean ground distance, minimizing this action defines the Hellinger--Kantorovich or Wasserstein--Fisher--Rao metric, with constants depending on normalization.
 
 ### Pure growth and Fisher--Rao geometry {#pure-growth-and-fisher-rao-geometry}
 
-\begin{proposition}[[Proposition 26.4 (Scalar mass distance).](#proposition-scalar-mass-distance){: .note-permalink aria-label="Link to proposition 26.4"}]
+\begin{proposition}[Scalar mass distance]\label{proposition-scalar-mass-distance}
 If all mass stays at one point and only its amount changes from \(m_0\) to \(m_1\), the minimal action is
 \[
 4\delta^2(\sqrt{m_1}-\sqrt{m_0})^2.
 \]
 \end{proposition}
-{: #proposition-scalar-mass-distance data-result-number="26.4"}
 
-\begin{proof}[Proof, including zero endpoints.]
+\begin{proof}[Proof, including zero endpoints.]\label{proof-2}
 For an admissible absolutely continuous mass path, \(m'=\alpha m\) and \(\int\alpha^2m<\infty\). To avoid dividing by zero, set \(r_\eta=\sqrt{m+\eta}\), \(\eta>0\). Then
 \[
 |r_\eta'|^2=\frac{\alpha^2m^2}{4(m+\eta)}\le\frac14\alpha^2m.
@@ -184,11 +180,10 @@ For attainment, choose \(r(t)=(1-t)\sqrt{m_0}+t\sqrt{m_1}\), \(m=r^2\), and \(\a
 \]
 This remains valid when either endpoint is zero; the definition of \(\alpha\) at a time endpoint does not affect the equation or integral.
 \end{proof}
-{: #proof-2 data-proof-status="qualified-proof"}
 
 ### Cone geometry and Dirac measures {#cone-geometry-and-dirac-measures}
 
-\begin{theorem}[[Theorem 26.5 (Dirac formula (cone theorem)).](#theorem-dirac-formula-cone-theorem){: .note-permalink aria-label="Link to theorem 26.5"}]
+\begin{theorem}[Dirac formula (cone theorem)]\label{theorem-dirac-formula-cone-theorem}
 On \(\mathbb R^d\) in the normalization above,
 \[
 \operatorname{HK}_\delta^2(a\delta_x,b\delta_y)
@@ -200,21 +195,20 @@ a+b-2\sqrt{ab}\,
 \]
 where \(\cos_+(r)=\cos(\min\{r,\pi/2\})\).
 \end{theorem}
-{: #theorem-dirac-formula-cone-theorem data-result-number="26.5"}
 
 The square root of mass is a radial coordinate on a metric cone over \(X\). Nearby Dirac masses are partly transported; beyond the cutoff angle it is cheaper to annihilate at \(x\) and recreate at \(y\). This gives a precise geometric meaning to the transport--reaction tradeoff.
 
 ### Dynamic Hellinger--Kantorovich formula {#dynamic-hellinger-kantorovich-formula}
 
-\begin{theorem}[[Theorem 26.6 (Dynamic representation (external cone-lifting theorem)).](#theorem-dynamic-representation-external-cone-lifting-theorem){: .note-permalink aria-label="Link to theorem 26.6"}]
+\begin{theorem}[Dynamic representation (external cone-lifting theorem)]\label{theorem-dynamic-representation-external-cone-lifting-theorem}
 For finite nonnegative measures on \(\mathbb R^d\), the squared Hellinger--Kantorovich distance is the infimum of \(\mathcal A_\delta\) over all reaction--continuity triples connecting the endpoint measures. Minimizers exist under standard compactness assumptions, and the distance metrizes weak convergence together with convergence of total mass on bounded spaces.
 \end{theorem}
-{: #theorem-dynamic-representation-external-cone-lifting-theorem data-result-number="26.6" data-result-status="external"}
+{: data-result-status="external"}
 
-\begin{remark}[[Remark 26.7 (External theorem and normalization).](#remark-external-theorem-and-normalization){: .note-permalink aria-label="Link to remark 26.7"}]
+\begin{remark}[External theorem and normalization]\label{remark-external-theorem-and-normalization}
 The general equality is the cone-lifting and dynamic representation theorem of <a href="https://arxiv.org/abs/1508.07941">Liero–Mielke–Savaré</a>. It supplies the lift of every finite-action reaction–continuity curve and the converse projection, a substantial existence result. With reaction coefficient \(\delta^2\), the radial coordinate is \(2\delta\sqrt m\), and the cone angle is \(d(x,y)/(2\delta)\) with transport cut off at \(\pi/2\). These choices give the displayed Dirac formula and reduce at \(x=y\) to the scalar action just proved. A geometric description of a lift alone would not prove the converse or equality of the two infima.
 \end{remark}
-{: #remark-external-theorem-and-normalization data-result-number="26.7" data-result-status="external"}
+{: data-result-status="external"}
 
 ### Unbalanced barycenters {#unbalanced-barycenters}
 
@@ -246,49 +240,31 @@ As reaction becomes infinitely expensive, the dynamic constraint approaches mass
 
 <p class="note-exercise-topic">moving mass or changing it</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-26-1}
+With only reaction, find the optimal mass path from mass 1 to mass 4 at a fixed point.
 
-<li id="exercise-26-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-26-1">Exercise 26.1.</a></strong> With only reaction, find the optimal mass path from mass 1 to mass 4 at a fixed point.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Transform the mass variable so that the reaction action becomes a quadratic kinetic energy.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The square root of mass interpolates linearly: \(m_t=(1+t)^2\). The action is \(4\delta^2\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-26-2}
+In the HK Dirac formula, what happens once \(d(x,y)\ge\pi\delta\)?
 
-</li>
-
-<li id="exercise-26-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-26-2">Exercise 26.2.</a></strong> In the HK Dirac formula, what happens once \(d(x,y)\ge\pi\delta\)?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Inspect the truncated angular term and compare transporting mass with destroying and recreating it.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The truncated cosine vanishes. Squared distance is \(4\delta^2(a+b)\); increasing separation further does not change it, because annihilation and recreation are cheaper.
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>

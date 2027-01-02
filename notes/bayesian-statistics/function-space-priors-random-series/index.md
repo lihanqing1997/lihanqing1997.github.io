@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "22. 函数空间先验与随机级数"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/bayesian-testing-model-selection-asymptotics/"
 note_next_url: "/notes/bayesian-statistics/priors-on-probability-measures/"
+note_kind: chapter
+note_chapter: 22
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Nonparametric Bayes places priors on functions or measures. Random series priors
 
 A function-space prior is a probability law on an infinite-dimensional space.
 
-\begin{definition}
+\begin{definition}\label{definition-random-series-priors}
 Let \(\{\phi_j\}\) be basis functions and let \(\xi_j\) be random coefficients. A random series prior has the form
 \[
 f=\sum_{j=1}^{\infty} a_j\xi_j\phi_j
@@ -23,7 +25,7 @@ f=\sum_{j=1}^{\infty} a_j\xi_j\phi_j
 whenever the series converges in the chosen function norm.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-random-series-priors}
 If \(\sum_j |a_j|\|\phi_j\|<\infty\) almost surely after weighting by \(|\xi_j|\), then the series converges absolutely in the Banach space.
 \end{proposition}
 
@@ -35,7 +37,7 @@ The Weierstrass criterion in a Banach space says that absolute summability of th
 
 Support is determined by which deterministic functions can be approximated by likely coefficient sequences.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-support-through-approximation}
 If every coefficient neighborhood around a target sequence has positive prior probability and the basis expansion of \(f_0\) is approximable by finite truncations, then \(f_0\) lies in the support of the prior.
 \end{proposition}
 
@@ -47,7 +49,7 @@ Choose a finite truncation close to \(f_0\). Positive prior mass in a small neig
 
 Smoothness is encoded through coefficient decay.
 
-\begin{remark}
+\begin{remark}\label{remark-regularity-and-coefficient-decay}
 Gaussian, Laplace, and spike-and-slab coefficient priors induce different regularity and sparsity behavior. The prior scale \(a_j\) controls how much mass is placed on smooth or rough functions.
 \end{remark}
 
@@ -55,7 +57,7 @@ Gaussian, Laplace, and spike-and-slab coefficient priors induce different regula
 
 Random series priors contract by balancing approximation error and stochastic estimation error.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-posterior-contraction}
 For a truncation level \(J\), a typical rate calculation balances bias from \(\sum_{j>J}a_j\xi_j\phi_j\) with variance of estimating \(J\) effective coefficients.
 \end{proposition}
 
@@ -65,7 +67,7 @@ The posterior cannot contract faster than the prior can approximate the truth, a
 
 ### Sequence representations of smoothness
 
-\begin{definition}
+\begin{definition}\label{definition-sequence-representations-of-smoothness}
 Let
 \((\phi_j)_{j\ge1}\) be an orthonormal basis of \(L^2[0,1]\), and write
 \[
@@ -98,7 +100,7 @@ For \(j>J\),
 
 ### Gaussian series priors and sample regularity
 
-\begin{definition}
+\begin{definition}\label{definition-gaussian-series-priors-and-sample-regularity}
 A Gaussian series prior is
 \[
 f=\sum_{j\ge1}\tau_jZ_j\phi_j,
@@ -110,7 +112,7 @@ A common polynomial scale is
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-gaussian-series-priors-and-sample-regularity}
 If
 \(\tau_j^2\asymp j^{-1-2\alpha}\), then
 \[
@@ -141,7 +143,7 @@ Prior support, approximation, and sample regularity are therefore three distinct
 
 ### Truncated random-series prior
 
-\begin{definition}
+\begin{definition}\label{definition-truncated-random-series-prior}
 Let
 \[
 J\sim\pi_J,\qquad
@@ -152,7 +154,7 @@ f=\sum_{j=1}^J\theta_j\phi_j,
 The prior adapts through the random effective dimension \(J\).
 \end{definition}
 
-\begin{theorem}[Theorem (Gaussian sequence contraction).]
+\begin{theorem}[Gaussian sequence contraction]\label{theorem-gaussian-sequence-contraction}
 Observe
 \[
 Y_j=\theta_{0j}+n^{-1/2}\varepsilon_j,
@@ -193,7 +195,7 @@ giving \(J_n\) and \(\varepsilon_n\). Sieve entropy and the tail of \(\pi_J\) ve
 
 ### Conjugate white-noise posterior
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conjugate-white-noise-posterior}
 In the Gaussian sequence model, assign independent
 \[
 \theta_j\sim N(0,\tau_j^2).
@@ -225,7 +227,7 @@ The shrinkage factor is near one when
 
 ### Prior support through coefficient support
 
-\begin{proposition}
+\begin{proposition}\label{proposition-prior-support-through-coefficient-support}
 Suppose finite linear combinations of \((\phi_j)\) are dense in a Banach space \(\mathbb B\), every finite-dimensional coefficient prior has positive density everywhere, and the series converges in \(\mathbb B\) almost surely. Then the prior has full support in the closure of all convergent coefficient sequences:
 \[
 \Pi(\|f-f_0\|_{\mathbb B}<\varepsilon)>0

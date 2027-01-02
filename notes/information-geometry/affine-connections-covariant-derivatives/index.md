@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 仿射联络与协变导数"
 note_back_url: "/notes/information-geometry/"
 note_prev_url: "/notes/information-geometry/examples-fisher-geometry/"
 note_next_url: "/notes/information-geometry/geodesics-parallel-transport/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -15,14 +17,14 @@ A Riemannian metric measures lengths, but a connection tells us how to different
 
 A connection is a rule for differentiating vector fields along vector fields.
 
-\begin{definition}
+\begin{definition}\label{definition-affine-connection}
 An affine connection \(\nabla\) on a manifold assigns to vector fields \(X,Y\) another vector field \(\nabla_XY\), linear in \(X\), linear over constants in \(Y\), and satisfying the Leibniz rule
 \[
 \nabla_X(fY)=X(f)Y+f\nabla_XY.
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-affine-connection}
 In coordinates, \(\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k\). The functions \(\Gamma^k_{ij}\) are Christoffel symbols, but they are not tensor components.
 \end{remark}
 
@@ -30,7 +32,7 @@ In coordinates, \(\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k\). The f
 
 Most statistical connections used here are torsion-free.
 
-\begin{definition}
+\begin{definition}\label{definition-torsion}
 The torsion tensor is
 \[
 T^\nabla(X,Y)=\nabla_XY-\nabla_YX-[X,Y].
@@ -38,7 +40,7 @@ T^\nabla(X,Y)=\nabla_XY-\nabla_YX-[X,Y].
 A connection is torsion-free if \(T^\nabla=0\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-torsion}
 In a coordinate frame, torsion-free means \(\Gamma^k_{ij}=\Gamma^k_{ji}\).
 \end{proposition}
 
@@ -50,7 +52,7 @@ Coordinate vector fields commute: \([\partial_i,\partial_j]=0\). Thus \(T(\parti
 
 Connections extend from vector fields to tensors by compatibility with contraction and product rules.
 
-\begin{definition}
+\begin{definition}\label{definition-covariant-derivative-of-tensors}
 For a covector field \(\omega=\omega_j\mathrm{d}\theta^j\),
 \[
 (\nabla_i\omega)_j=\partial_i\omega_j-\Gamma^k_{ij}\omega_k.
@@ -61,7 +63,7 @@ For a vector field \(Y=Y^k\partial_k\),
 \]
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-covariant-derivative-of-tensors}
 These formulas ensure that \(\nabla_i(\omega_jY^j)=\partial_i(\omega_jY^j)\), so scalar contractions differentiate ordinarily.
 \end{remark}
 
@@ -69,7 +71,7 @@ These formulas ensure that \(\nabla_i(\omega_jY^j)=\partial_i(\omega_jY^j)\), so
 
 Different affine structures correspond to different ways of declaring curves of distributions straight.
 
-\begin{remark}
+\begin{remark}\label{remark-why-connections-enter-statistics}
 Mixture families are flat for the mixture connection; exponential families are flat for the exponential connection. Their duality is one of the central ideas of information geometry.
 \end{remark}
 
@@ -87,7 +89,7 @@ variation. In coordinates,
 (\nabla_XY)^k=X^i(\partial_iY^k+\Gamma^k{}_{ij}Y^j).
 \]
 
-\begin{definition}
+\begin{definition}\label{definition-why-ordinary-differentiation-is-not-intrinsic}
 An affine connection is a
 map \((X,Y)\mapsto\nabla_XY\) satisfying
 \[
@@ -98,7 +100,7 @@ It is \(C^\infty\)-linear in its first argument and obeys a Leibniz rule in its
 second.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-why-ordinary-differentiation-is-not-intrinsic}
 Under coordinates
 \(\eta^a\), the coefficients transform as
 \[
@@ -158,7 +160,7 @@ For a covector \(\omega=\omega_j\mathrm{d}\theta^j\) and a
 The opposite signs for upper and lower indices ensure that contraction
 commutes with \(\nabla\).
 
-\begin{theorem}[Theorem (fundamental theorem of Riemannian geometry).]
+\begin{theorem}[fundamental theorem of Riemannian geometry]\label{theorem-fundamental-theorem-of-riemannian-geometry}
 Every Riemannian metric \(g\) has a unique torsion-free
 connection satisfying \(\nabla g=0\). Its coefficients are
 \[

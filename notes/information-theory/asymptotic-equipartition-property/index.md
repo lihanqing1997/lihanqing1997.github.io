@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "7. 渐近等分性"
 note_back_url: "/notes/information-theory/"
 note_prev_url: "/notes/information-theory/variational-formulas-information/"
 note_next_url: "/notes/information-theory/entropy-rates-stochastic-processes/"
+note_kind: chapter
+note_chapter: 7
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ The asymptotic equipartition property is the bridge from single-letter entropy t
 
 ### Typical set
 
-\begin{definition}
+\begin{definition}\label{definition-typical-set}
 For iid \(X_1,\ldots,X_n\sim P\), the \(\varepsilon\)-typical set is
 \[
 A_\varepsilon^{(n)}=\left\{x^n:\left|-\frac1n\log P^n(x^n)-H(P)\right|\le\varepsilon\right\}.
@@ -22,7 +24,7 @@ A_\varepsilon^{(n)}=\left\{x^n:\left|-\frac1n\log P^n(x^n)-H(P)\right|\le\vareps
 
 ### AEP theorem
 
-\begin{theorem}
+\begin{theorem}\label{theorem-aep-theorem}
 If \(X_i\) are iid with finite entropy, then
 \[
 -\frac1n\log P^n(X^n)\to H(P)
@@ -41,7 +43,7 @@ Since \(-\log P^n(X^n)=\sum_{i=1}^n -\log P(X_i)\), the normalized information d
 
 ### Operational meaning
 
-\begin{remark}
+\begin{remark}\label{remark-operational-meaning}
 The AEP explains why entropy is the compression rate: a high-probability set has exponential size \(\exp(nH)\), so about \(nH\) nats are necessary and sufficient to name its elements.
 \end{remark}
 
@@ -49,7 +51,7 @@ The AEP explains why entropy is the compression rate: a high-probability set has
 
 ### Information density of an iid sample
 
-\begin{theorem}
+\begin{theorem}\label{theorem-information-density-of-an-iid-sample}
 If
 \(X_1,X_2,\ldots\) are iid on a finite alphabet with law \(P\), then
 \[
@@ -70,7 +72,7 @@ The summands are iid and integrable on a finite alphabet, with mean \(H(P)\). Ap
 
 ### Weakly typical sets
 
-\begin{definition}
+\begin{definition}\label{definition-weakly-typical-sets}
 \[
 \mathcal T_\varepsilon^{(n)}
 =\left\{x^n:
@@ -79,7 +81,7 @@ The summands are iid and integrable on a finite alphabet, with mean \(H(P)\). Ap
 \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-weakly-typical-sets}
 For every \(\varepsilon>0\),
 \[
 P\{X^n\in\mathcal T_\varepsilon^{(n)}\}\to1,
@@ -100,7 +102,7 @@ The probability statement is the AEP. Each typical string has probability betwee
 
 ### Strong typicality
 
-\begin{definition}
+\begin{definition}\label{definition-strong-typicality}
 A sequence \(x^n\) is strongly
 \(\varepsilon\)-typical if its empirical frequencies satisfy
 \[
@@ -113,7 +115,7 @@ Strong typicality controls frequencies of every symbol and extends naturally to 
 
 ### Joint typicality lemma
 
-\begin{proposition}
+\begin{proposition}\label{proposition-joint-typicality-lemma}
 If
 \((X^n,Y^n)\) are iid from \(P_{XY}\), they are jointly typical with probability tending to one. If instead \(X^n\sim P_X^n\) and \(Y^n\sim P_Y^n\) independently, then
 \[
@@ -133,7 +135,7 @@ The first claim is a law of large numbers for joint empirical frequencies. A joi
 
 ### Conditional typicality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-conditional-typicality}
 If \(x^n\) is typical and
 \(Y_i\) are generated independently through a memoryless channel
 \(P_{Y\mid X}(\cdot\mid x_i)\), then \((x^n,Y^n)\) is jointly typical with probability tending to one.
@@ -146,7 +148,7 @@ Within positions carrying each input symbol \(x\), channel outputs are iid with 
 
 ### Second-order fluctuations
 
-\begin{proposition}
+\begin{proposition}\label{proposition-second-order-fluctuations}
 If
 \[
 V(P)=\operatorname{Var}\{-\log P(X)\}<\infty,

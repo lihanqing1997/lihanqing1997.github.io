@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "4. 集中不等式"
 note_back_url: "/notes/statistical-learning/"
 note_prev_url: "/notes/statistical-learning/empirical-risk-minimization/"
 note_next_url: "/notes/statistical-learning/bias-variance-and-approximation/"
+note_kind: chapter
+note_chapter: 4
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Concentration inequalities turn random empirical quantities into deterministic e
 
 Bounded independent variables concentrate at a sub-Gaussian scale.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-hoeffding-inequality}
 If \(X_1,\ldots,X_n\) are independent, \(a_i\le X_i\le b_i\), and \(S_n=\sum_i(X_i-\mathbb E X_i)\), then
 \[
 P(S_n\ge t)\le
@@ -40,7 +42,7 @@ Optimizing over \(\lambda\) yields the displayed bound.
 
 Variance-sensitive inequalities improve Hoeffding when the variance is small.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-bernstein-inequality}
 If \(X_i\) are independent, centered, \(|X_i|\le B\), and \(\sum_i\mathbb E X_i^2\le v\), then
 \[
 P\left(\sum_iX_i\ge t\right)
@@ -60,7 +62,7 @@ holds for \(0<\lambda<3/B\). Summing over \(i\), applying Chernoff's method, and
 
 Many learning statistics are not simple sums, but they are stable under replacing one observation.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-bounded-differences}
 Let \(F(Z_1,\ldots,Z_n)\) satisfy
 \[
 \sup_{z_1,\ldots,z_n,z_i'}|F(z_1,\ldots,z_i,\ldots,z_n)-F(z_1,\ldots,z_i',\ldots,z_n)|\le c_i.
@@ -79,7 +81,7 @@ Let \(M_i=\mathbb E(F\mid Z_1,\ldots,Z_i)\). The martingale increments satisfy \
 
 A fixed-function concentration bound becomes a learning bound only after controlling the size of the class.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-from-fixed-functions-to-classes}
 If a tail bound \(P(|P_ng-Pg|>t)\le a(t)\) holds for every \(g\in\mathcal G\), and \(\mathcal G\) is finite, then
 \[
 P\left(\sup_{g\in\mathcal G}|P_ng-Pg|>t\right)\le |\mathcal G|a(t).
@@ -92,7 +94,7 @@ The event that the supremum exceeds \(t\) is contained in the union of the event
 
 ### Sub-Gaussian and sub-exponential variables
 
-\begin{definition}
+\begin{definition}\label{definition-sub-gaussian-and-sub-exponential-variables}
 A centered random variable \(X\) is sub-Gaussian with variance proxy \(\sigma^2\) if
 \[
 \mathbb E e^{\lambda X}\le e^{\sigma^2\lambda^2/2}
@@ -101,7 +103,7 @@ A centered random variable \(X\) is sub-Gaussian with variance proxy \(\sigma^2\
 It is sub-exponential with parameters \((\nu^2,b)\) if the same inequality holds for \(|\lambda|<1/b\), with \(\sigma^2\) replaced by \(\nu^2\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-sub-gaussian-and-sub-exponential-variables}
 If independent centered \(X_i\) are sub-Gaussian with proxies \(\sigma_i^2\), then
 \[
 P\!\left(\left|\sum_{i=1}^nX_i\right|\ge t\right)
@@ -121,7 +123,7 @@ Independence multiplies moment generating functions. Chernoff's inequality then 
 
 ### Orlicz norms and moment growth
 
-\begin{definition}
+\begin{definition}\label{definition-orlicz-norms-and-moment-growth}
 For \(\alpha\ge1\), define
 \[
 \|X\|_{\psi_\alpha}
@@ -130,7 +132,7 @@ For \(\alpha\ge1\), define
 Finite \(\psi_2\)-norm is equivalent, up to universal constants, to sub-Gaussian tails; finite \(\psi_1\)-norm is equivalent to sub-exponential tails.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-orlicz-norms-and-moment-growth}
 The following are equivalent up to universal constants:
 \[
 P(|X|>t)\le2e^{-t^2/K^2},\qquad
@@ -148,7 +150,7 @@ turns the Gaussian tail into a Gamma integral of order \(K^p p^{p/2}\). Moment g
 
 ### Variance-adaptive empirical means
 
-\begin{corollary}
+\begin{corollary}\label{corollary-variance-adaptive-empirical-means}
 If \(0\le X_i\le1\), \(\mu=\mathbb EX_i\), and
 \(\widehat\mu=n^{-1}\sum_iX_i\), then with probability at least \(1-\delta\),
 \[
@@ -168,7 +170,7 @@ Apply Bernstein's inequality to
 
 ### Efron-Stein variance control
 
-\begin{theorem}
+\begin{theorem}\label{theorem-efron-stein-variance-control}
 Let \(Z_1',\ldots,Z_n'\) be an independent copy of \(Z_1,\ldots,Z_n\), and let
 \(F_i'=F(Z_1,\ldots,Z_{i-1},Z_i',Z_{i+1},\ldots,Z_n)\). Then
 \[
@@ -187,7 +189,7 @@ Conditional Jensen's inequality bounds the \(i\)th term by
 
 ### Self-normalized concentration
 
-\begin{theorem}
+\begin{theorem}\label{theorem-self-normalized-concentration}
 Let \((X_t,\mathcal F_t)\) be a martingale-difference sequence that is conditionally \(R\)-sub-Gaussian, and let \(v_t\in\mathbb R^d\) be \(\mathcal F_{t-1}\)-measurable. Put
 \[
 S_t=\sum_{s=1}^t v_sX_s,\qquad
@@ -215,7 +217,7 @@ This self-normalized form is the basic confidence-ellipsoid tool for linear band
 
 ### Matrix Bernstein inequality
 
-\begin{theorem}
+\begin{theorem}\label{theorem-matrix-bernstein-inequality}
 Let \(X_1,\ldots,X_n\) be independent, centered, self-adjoint \(d\times d\) random matrices with
 \(\|X_i\|_{\mathrm{op}}\le L\) almost surely. Set
 \(v=\|\sum_i\mathbb EX_i^2\|_{\mathrm{op}}\). Then
@@ -232,7 +234,7 @@ Lieb's concavity theorem and the matrix mgf bound control this trace by
 \(d\exp\{v\theta^2/[2(1-L\theta/3)]\}\). Optimization gives the upper-tail bound; apply the same argument to \(-S\) for the lower tail.
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-matrix-bernstein-inequality}
 For isotropic sub-Gaussian vectors \(X_i\in\mathbb R^d\), matrix concentration applied to
 \(X_iX_i^\top-I\), after truncation or a sub-exponential refinement, yields
 \[

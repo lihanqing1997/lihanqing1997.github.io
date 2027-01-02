@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "30. Analyse numérique et statistique"
 breadcrumb_child_label_zh: "30. 数值分析与统计"
 note_back_url: "/notes/numerical-analysis/"
 note_prev_url: "/notes/numerical-analysis/inverse-problems-regularization/"
+note_kind: chapter
+note_chapter: 30
 ---
 {% capture lesson %}
 
@@ -12,31 +14,31 @@ The final page records the interface with statistics without turning numerical a
 
 ### Computation-aware inference
 
-\begin{definition}
+\begin{definition}\label{definition-computation-aware-inference}
 Computation-aware inference treats the reported estimator, posterior summary, or test statistic as the output of an approximate algorithm. Its error has statistical components and numerical components.
 \end{definition}
 
 ### Likelihood computation
 
-\begin{proposition}
+\begin{proposition}\label{proposition-likelihood-computation}
 Numerical likelihoods may involve quadrature, ODE solvers, matrix factorizations, or iterative optimization. If the numerical tolerance is larger than the statistical uncertainty, inference can be dominated by computation rather than sampling.
 \end{proposition}
 
 ### Monte Carlo versus deterministic error
 
-\begin{definition}
+\begin{definition}\label{definition-monte-carlo-versus-deterministic-error}
 Monte Carlo error is stochastic and usually scales like \(n^{-1/2}\) under independence. Deterministic discretization error often scales like \(h^p\). Hybrid methods must track both scales rather than reporting a single undifferentiated error.
 \end{definition}
 
 ### Approximate linear algebra in statistics
 
-\begin{remark}
+\begin{remark}\label{remark-approximate-linear-algebra-in-statistics}
 Large-scale regression, Gaussian processes, inverse problems, and Bayesian computation depend on approximate linear algebra. Preconditioning and numerical rank can affect not only speed but also the effective statistical model being fit.
 \end{remark}
 
 ### Boundary with optimization
 
-\begin{remark}
+\begin{remark}\label{remark-boundary-with-optimization}
 Optimization asks how to minimize or maximize an objective. Numerical analysis asks whether the finite computation accurately represents the mathematical problem. In statistical work the two meet, but they answer different questions.
 \end{remark}
 
@@ -102,7 +104,7 @@ misleading.
 
 ### Monte Carlo error and pseudorandomness
 
-\begin{theorem}
+\begin{theorem}\label{theorem-monte-carlo-error-and-pseudorandomness}
 For iid samples and
 \(E f(X)^2<\infty\),
 \[

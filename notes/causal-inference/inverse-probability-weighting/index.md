@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "11. 逆概率加权"
 note_back_url: "/notes/causal-inference/"
 note_prev_url: "/notes/causal-inference/front-door-adjustment/"
 note_next_url: "/notes/causal-inference/outcome-regression-and-g-formula/"
+note_kind: chapter
+note_chapter: 11
 ---
 {% capture lesson %}
 
@@ -13,7 +15,7 @@ Inverse-probability weighting reconstructs a target population in which treatmen
 
 ### Horvitz-Thompson representation
 
-\begin{theorem}
+\begin{theorem}\label{theorem-horvitz-thompson-representation}
 Under consistency, conditional exchangeability given \(X\), and positivity,
 \[
 \tau=
@@ -34,7 +36,7 @@ and similarly the control term has conditional mean \(m_0(X)\). Exchangeability 
 \(\mathbb E\{m_1(X)-m_0(X)\}\) with the ATE.
 \end{proof}
 
-\begin{definition}
+\begin{definition}\label{definition-horvitz-thompson-representation}
 The empirical Horvitz-Thompson estimator is
 \[
 \widehat\tau_{\mathrm{HT}}
@@ -46,7 +48,7 @@ The empirical Horvitz-Thompson estimator is
 
 ### Hájek normalization
 
-\begin{definition}
+\begin{definition}\label{definition-hajek-normalization}
 The normalized estimator is
 \[
 \widehat\tau_{\mathrm H}
@@ -62,7 +64,7 @@ With known probabilities, Horvitz-Thompson is exactly unbiased while Hájek is a
 
 ### The influence function with known propensity
 
-\begin{proposition}
+\begin{proposition}\label{proposition-the-influence-function-with-known-propensity}
 If \(e(X)\) is known, the influence function of the IPW functional is
 \[
 \phi_{\mathrm{IPW}}(O)=
@@ -82,7 +84,7 @@ The estimator is the sample mean of an iid variable whose expectation is \(\tau\
 
 ### Variance inflation from weak overlap
 
-\begin{proposition}
+\begin{proposition}\label{proposition-variance-inflation-from-weak-overlap}
 Let
 \(\sigma_a^2(x)=\operatorname{Var}(Y\mid A=a,X=x)\). Conditional variance of the weighted outcome contrast contains
 \[
@@ -105,7 +107,7 @@ The control calculation gives the second term. Applying total variance adds vari
 
 ### Stabilized weights
 
-\begin{definition}
+\begin{definition}\label{definition-stabilized-weights}
 Stabilized ATE weights are
 \[
 W_{\mathrm{stab}}=
@@ -119,7 +121,7 @@ Stabilization preserves the target after appropriate normalization and can reduc
 
 ### Weight truncation and its bias
 
-\begin{proposition}
+\begin{proposition}\label{proposition-weight-truncation-and-its-bias}
 If treated weights are clipped at
 \(c\), the bias in the treated potential-outcome mean is
 \[
@@ -146,7 +148,7 @@ Even in a randomized experiment with known treatment probability, estimating a c
 
 ### Moment balance
 
-\begin{proposition}
+\begin{proposition}\label{proposition-moment-balance}
 If weights solve
 \[
 \sum_i\frac{A_i}{\widehat e_i}g(X_i)

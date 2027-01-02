@@ -6,6 +6,8 @@ breadcrumb_child_label_zh: "3. 贝叶斯行动、损失与可信决策"
 note_back_url: "/notes/bayesian-statistics/"
 note_prev_url: "/notes/bayesian-statistics/posterior-prediction-marginal-likelihood/"
 note_next_url: "/notes/bayesian-statistics/conjugacy-hierarchical-models-and-computation/"
+note_kind: chapter
+note_chapter: 3
 ---
 {% capture lesson %}
 
@@ -15,7 +17,7 @@ Bayesian inference becomes decision theory once a loss function is specified. Th
 
 A Bayes action minimizes the conditional expected loss after seeing the data.
 
-\begin{definition}
+\begin{definition}\label{definition-posterior-risk}
 Let \(a\in\mathcal A\) be an action and \(L(\theta,a)\) a loss. The posterior risk is
 \[
 \rho(a\mid X)=\int_\Theta L(\theta,a)\,\Pi(\mathrm{d}\theta\mid X).
@@ -23,7 +25,7 @@ Let \(a\in\mathcal A\) be an action and \(L(\theta,a)\) a loss. The posterior ri
 A Bayes action is any measurable minimizer \(\delta(X)\in\arg\min_a\rho(a\mid X)\).
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-posterior-risk}
 If a measurable posterior-risk minimizer exists, then it minimizes the global Bayes risk \(r(\delta)=\int R(\theta,\delta)\Pi(\mathrm{d}\theta)\).
 \end{theorem}
 
@@ -40,7 +42,7 @@ If \(\delta(X)\) minimizes the integrand for each \(X\), then the expectation is
 
 Classical posterior summaries arise as Bayes actions for different losses.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-quadratic-and-absolute-losses}
 Under squared-error loss \(L(\theta,a)=\|\theta-a\|^2\), the Bayes action is \(a=\mathbb E(\theta\mid X)\), whenever the posterior second moment is finite. Under one-dimensional absolute loss, any posterior median is a Bayes action.
 \end{proposition}
 
@@ -56,11 +58,11 @@ with \(\bar\theta=\mathbb E(\theta\mid X)\). For absolute loss, a subgradient of
 
 Credible sets become decision procedures only after one states what loss or coverage target they are intended to serve.
 
-\begin{definition}
+\begin{definition}\label{definition-credible-decisions}
 A \(1-\alpha\) credible set is a measurable set \(C(X)\) such that \(\Pi(C(X)\mid X)\ge 1-\alpha\). A highest posterior density set has the form \(\{\theta:p(\theta\mid X)\ge c_X\}\) when a posterior density exists.
 \end{definition}
 
-\begin{remark}
+\begin{remark}\label{remark-credible-decisions}
 Posterior credibility is a conditional probability statement under the Bayesian joint law. Frequentist coverage is a different repeated-sampling property and requires separate analysis.
 \end{remark}
 
@@ -68,7 +70,7 @@ Posterior credibility is a conditional probability statement under the Bayesian 
 
 For convex losses, randomization is usually unnecessary; for nonconvex losses it can be part of the decision space.
 
-\begin{proposition}
+\begin{proposition}\label{proposition-randomized-actions}
 If \(L(\theta,a)\) is convex in \(a\), then replacing a randomized action by its conditional mean cannot increase posterior risk.
 \end{proposition}
 
@@ -78,7 +80,7 @@ Condition on the data and on the posterior draw of \(\theta\). Jensen's inequali
 
 ### Existence of Bayes actions
 
-\begin{theorem}
+\begin{theorem}\label{theorem-existence-of-bayes-actions}
 Let the action space \(\mathcal A\) be compact, and suppose \(a\mapsto L(\theta,a)\) is lower semicontinuous for every \(\theta\) and bounded below by an integrable function. Then the posterior risk
 \[
 \rho_x(a)=\int L(\theta,a)\Pi(\mathrm{d}\theta\mid x)
@@ -97,7 +99,7 @@ after subtracting the integrable lower bound. Thus \(\rho_x\) is lower semiconti
 
 ### Posterior quantiles under asymmetric loss
 
-\begin{theorem}
+\begin{theorem}\label{theorem-posterior-quantiles-under-asymmetric-loss}
 For \(0<\tau<1\), define check loss
 \[
 L_\tau(\theta,a)
@@ -123,7 +125,7 @@ Zero belongs to this interval exactly when
 the defining condition for a posterior \(\tau\)-quantile.
 \end{proof}
 
-\begin{example}[Example (inventory asymmetry).]
+\begin{example}[inventory asymmetry]\label{example-inventory-asymmetry}
 If underestimation costs \(c_u\) per unit and overestimation costs \(c_o\), then
 \[
 L(\theta,a)
@@ -139,7 +141,7 @@ The posterior median is optimal only when the two costs are equal.
 
 ### Testing as a Bayesian action
 
-\begin{proposition}
+\begin{proposition}\label{proposition-testing-as-a-bayesian-action}
 For hypotheses
 \(H_0:\theta\in\Theta_0\) and
 \(H_1:\theta\in\Theta_1\), suppose rejecting \(H_0\) when it is true costs \(c_{10}\), while accepting \(H_0\) under \(H_1\) costs \(c_{01}\). The Bayes rule rejects exactly when
@@ -160,7 +162,7 @@ Posterior probability is therefore not itself a decision threshold. The threshol
 
 ### Bayes risk and frequentist risk
 
-\begin{definition}
+\begin{definition}\label{definition-bayes-risk-and-frequentist-risk}
 For a decision rule \(\delta(X)\),
 \[
 R(\theta,\delta)
@@ -174,7 +176,7 @@ r(\Pi,\delta)
 is its Bayes risk.
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{theorem-bayes-risk-and-frequentist-risk}
 A rule minimizing posterior risk for almost every \(x\) minimizes Bayes risk.
 \end{theorem}
 
@@ -193,7 +195,7 @@ Pointwise minimization of the bracket minimizes its integral.
 
 ### Posterior regret
 
-\begin{definition}
+\begin{definition}\label{definition-posterior-regret}
 If
 \(a_x^\star\) is a Bayes action, the posterior regret of \(a\) is
 \[
@@ -202,7 +204,7 @@ If
 \]
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-posterior-regret}
 Under squared loss,
 \[
 \operatorname{Reg}_x(a)

@@ -5,6 +5,8 @@ breadcrumb_child_label_fr: "20. Espaces uniformes"
 breadcrumb_child_label_zh: "20. 一致空间"
 note_back_url: "/notes/general-topology/"
 note_prev_url: "/notes/general-topology/stone-cech-compactification/"
+note_kind: chapter
+note_chapter: 20
 ---
 {% capture lesson %}
 
@@ -14,15 +16,15 @@ Uniform spaces add a global language of closeness to topology without requiring 
 
 An entourage records which pairs of points are close at a chosen scale.
 
-\begin{definition}
+\begin{definition}\label{definition-entourages}
 A uniformity on \(X\) is a filter \(\mathcal U\) of subsets of \(X\times X\), called entourages, such that every \(U\in\mathcal U\) contains the diagonal, \(U\in\mathcal U\) implies \(U^{-1}\in\mathcal U\), and for every \(U\in\mathcal U\) there is \(V\in\mathcal U\) with \(V\circ V\subseteq U\).
 \end{definition}
 
-\begin{example}
+\begin{example}\label{example-entourages}
 A metric \(d\) defines a uniformity by entourages \(U_\varepsilon=\{(x,y):d(x,y)<\varepsilon\}\). Topological groups have natural uniformities from neighborhoods of the identity.
 \end{example}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-entourages}
 Every uniformity induces a topology by declaring \(U[x]=\{y:(x,y)\in U\}\) to be a neighborhood basis at \(x\).
 \end{proposition}
 
@@ -34,11 +36,11 @@ The diagonal condition gives \(x\in U[x]\). Finite intersection follows from the
 
 Uniform continuity controls all points with one entourage condition, not point-by-point neighborhoods.
 
-\begin{definition}
+\begin{definition}\label{definition-uniform-continuity}
 A map \(f:X\to Y\) between uniform spaces is uniformly continuous if for every entourage \(V\) of \(Y\), there is an entourage \(U\) of \(X\) such that \((x,x')\in U\) implies \((f(x),f(x'))\in V\).
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-uniform-continuity}
 Uniformly continuous maps are continuous for the induced topologies.
 \end{proposition}
 
@@ -46,7 +48,7 @@ Uniformly continuous maps are continuous for the induced topologies.
 Let \(f(x)\in O\) with \(O\) open in \(Y\). Choose an entourage \(V\) such that \(V[f(x)]\subseteq O\). Uniform continuity gives \(U\) with \((f\times f)(U)\subseteq V\). Then \(U[x]\) is a neighborhood of \(x\) mapped into \(O\).
 \end{proof}
 
-\begin{example}
+\begin{example}\label{example-uniform-continuity}
 The function \(x\mapsto x^2\) on \(\mathbb R\) is continuous but not uniformly continuous for the usual metric uniformity.
 \end{example}
 
@@ -54,11 +56,11 @@ The function \(x\mapsto x^2\) on \(\mathbb R\) is continuous but not uniformly c
 
 Uniform spaces support Cauchy notions even when there is no metric.
 
-\begin{definition}
+\begin{definition}\label{definition-cauchy-filters-and-completeness}
 A filter \(\mathcal F\) on a uniform space \(X\) is Cauchy if for every entourage \(U\), there exists \(F\in\mathcal F\) such that \(F\times F\subseteq U\). A uniform space is complete if every Cauchy filter converges.
 \end{definition}
 
-\begin{proposition}
+\begin{proposition}\label{proposition-cauchy-filters-and-completeness}
 Every convergent filter is Cauchy.
 \end{proposition}
 
@@ -70,7 +72,7 @@ If \(\mathcal F\to x\) and \(U\) is an entourage, choose symmetric \(V\) with \(
 
 Completion adds limits for all Cauchy filters while preserving uniform structure.
 
-\begin{theorem}
+\begin{theorem}\label{theorem-completion}
 Every separated uniform space admits a completion: a complete separated uniform space \(\widehat X\) and a uniformly continuous dense embedding \(X\hookrightarrow\widehat X\) with the expected universal property for uniformly continuous maps into complete separated spaces.
 \end{theorem}
 
@@ -78,7 +80,7 @@ Every separated uniform space admits a completion: a complete separated uniform 
 One constructs \(\widehat X\) from minimal Cauchy filters, identifying filters that are eventually close in every entourage. Entourages lift by requiring representative filters to contain sets that are pairwise close. The original point \(x\) embeds as its neighborhood filter. Density follows because every Cauchy filter is approximated by its members, and completeness follows by taking limits of Cauchy filters of minimal Cauchy filters. The universal property is obtained by sending a Cauchy filter to the limit of its image filter.
 \end{proof}
 
-\begin{remark}
+\begin{remark}\label{remark-completion}
 Metric completion is the special case where Cauchy filters can be represented by Cauchy sequences in first-countable settings.
 \end{remark}
 

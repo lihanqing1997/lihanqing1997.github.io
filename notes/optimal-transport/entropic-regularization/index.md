@@ -12,7 +12,8 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
-<p class="note-learning-goal"><strong>Learning goal.</strong> Derive Sinkhorn scaling, recognize its entropy convention, and distinguish numerical convergence from regularization bias.</p>
+**Learning goal.** Derive Sinkhorn scaling, recognize its entropy convention, and distinguish numerical convergence from regularization bias.
+{: .note-learning-goal}
 
 Entropy makes the transport objective strictly convex; in finite dimensions the optimizer also depends smoothly on positive marginal weights. Its optimizer has a multiplicative Gibbs form, and enforcing the two marginals reduces to alternating diagonal scalings. The regularization is therefore simultaneously variational, probabilistic, and algorithmic.
 
@@ -20,7 +21,7 @@ For the continuous results on this page, take compact metric spaces \(X,Y\) and 
 
 ### The entropic transport problem {#the-entropic-transport-problem}
 
-\begin{definition}[[Definition 10.1 (The entropic transport problem).](#definition-the-entropic-transport-problem){: .note-permalink aria-label="Link to definition 10.1"}]
+\begin{definition}[The entropic transport problem]\label{definition-the-entropic-transport-problem}
 For \(\varepsilon>0\), define
 \[
 \operatorname{OT}_\varepsilon(\mu,\nu)
@@ -33,14 +34,12 @@ For \(\varepsilon>0\), define
 \]
 The reference \(\mu\otimes\nu\) makes the entropy term invariant under changes of coordinates and equal to the mutual information of a coupling.
 \end{definition}
-{: #definition-the-entropic-transport-problem data-result-number="10.1"}
 
-\begin{theorem}[[Theorem 10.2 (Existence and uniqueness).](#theorem-existence-and-uniqueness){: .note-permalink aria-label="Link to theorem 10.2"}]
+\begin{theorem}[Existence and uniqueness]\label{theorem-existence-and-uniqueness}
 Under the compact continuous-cost assumptions above, the entropic problem has a unique minimizer \(\pi_\varepsilon\).
 \end{theorem}
-{: #theorem-existence-and-uniqueness data-result-number="10.2"}
 
-\begin{proof}
+\begin{proof}\label{proof-1}
 Let \(R=\mu\otimes\nu\) and \(F_\varepsilon(\pi)=\int c\,\mathrm{d}\pi+\varepsilon H(\pi\mid R)\). The product plan gives a finite comparison value:
 \[
 \inf_{\Pi(\mu,\nu)}F_\varepsilon\le F_\varepsilon(R)=\int c\,\mathrm{d}R<\infty.
@@ -66,11 +65,10 @@ F_\varepsilon((\pi_0+\pi_1)/2)<\tfrac12F_\varepsilon(\pi_0)+\tfrac12F_\varepsilo
 \]
 a contradiction. Measures with infinite entropy cannot minimize the finite value.
 \end{proof}
-{: #proof-1 data-proof-status="proof"}
 
 ### Dual formulation {#dual-formulation}
 
-\begin{theorem}[[Theorem 10.3 (Entropic duality).](#theorem-entropic-duality){: .note-permalink aria-label="Link to theorem 10.3"}]
+\begin{theorem}[Entropic duality]\label{theorem-entropic-duality}
 Under the assumptions above,
 \[
 \operatorname{OT}_\varepsilon(\mu,\nu)
@@ -92,9 +90,8 @@ At optimality,
 \exp\!\left(\frac{\varphi_\varepsilon(x)+\psi_\varepsilon(y)-c(x,y)}{\varepsilon}\right).
 \]
 \end{theorem}
-{: #theorem-entropic-duality data-result-number="10.3"}
 
-\begin{proof}
+\begin{proof}\label{proof-2}
 Put \(h(r)=r\log r-r+1\) for \(r\ge0\). Maximizing \(sr-\varepsilon h(r)\) gives the critical equation \(s-\varepsilon\log r=0\), so
 \[
 \sup_{r\ge0}\{sr-\varepsilon h(r)\}=\varepsilon(e^{s/\varepsilon}-1),
@@ -123,7 +120,6 @@ r=e^{(\varphi+\psi-c)/\varepsilon}=e^{s/\varepsilon}.
 \]
 These quantities are bounded on the compact product, and the gap integrand is identically zero. Hence primal and dual values coincide and both are attained, with the stated density formula.
 \end{proof}
-{: #proof-2 data-proof-status="proof"}
 
 ### The Schrödinger system {#the-schrodinger-system}
 
@@ -152,7 +148,7 @@ u\odot(Kv)=a,\qquad
 v\odot(K^\top u)=b.
 \]
 
-\begin{proposition}[[Proposition 10.4 (Sinkhorn iterations).](#proposition-sinkhorn-iterations){: .note-permalink aria-label="Link to proposition 10.4"}]
+\begin{proposition}[Sinkhorn iterations]\label{proposition-sinkhorn-iterations}
 Starting from \(v^{(0)}>0\), alternate
 \[
 u^{(k+1)}=a\oslash(Kv^{(k)}),
@@ -161,7 +157,6 @@ v^{(k+1)}=b\oslash(K^\top u^{(k+1)}),
 \]
 where \(\oslash\) is componentwise division. Every row update enforces the first marginal exactly, and every column update enforces the second.
 \end{proposition}
-{: #proposition-sinkhorn-iterations data-result-number="10.4"}
 
 ### A practical scaling loop {#a-practical-scaling-loop}
 
@@ -181,12 +176,11 @@ The continuous factors above were defined relative to \(\mu\otimes\nu\). The dis
 
 ### Why Sinkhorn converges {#why-sinkhorn-converges}
 
-\begin{theorem}[[Theorem 10.5 (Sinkhorn scaling theorem).](#theorem-sinkhorn-scaling-theorem){: .note-permalink aria-label="Link to theorem 10.5"}]
+\begin{theorem}[Sinkhorn scaling theorem]\label{theorem-sinkhorn-scaling-theorem}
 If \(K\) has strictly positive entries and \(a,b\) are strictly positive probability vectors, there exist positive \(u,v\), unique up to \((u,v)\mapsto(\lambda u,\lambda^{-1}v)\), such that \(\operatorname{diag}(u)K\operatorname{diag}(v)\in U(a,b)\). Sinkhorn iterates converge to this scaled matrix.
 \end{theorem}
-{: #theorem-sinkhorn-scaling-theorem data-result-number="10.5"}
 
-\begin{proof}[Proof, including the continuous kernel used above.]
+\begin{proof}[Proof, including the continuous kernel used above.]\label{proof-3}
 Work first with a continuous kernel \(K\) on compact \(X\times Y\), with \(0<k_-\le K\le k_+\). Integrals below use the probability marginals \(\mu,\nu\). Set
 \[
 (L_Kz)(x)=\log\int K(x,y)e^{z(y)}\,\mathrm{d}\nu(y),\qquad
@@ -240,20 +234,18 @@ uniformly. These are the row-updated and column-updated densities. Dividing \(v_
 
 For matrices, interpret the integrals as sums with weights \(a_i,b_j\). If \(u^{\rm rel},v^{\rm rel}\) denote these relative factors, the absorbed factors in the algorithm are \(u_i=a_i u_i^{\rm rel}\), \(v_j=b_j v_j^{\rm rel}\). The two updates are exactly the fixed-point iteration just proved. Normalization changes neither the matrix nor the iterates' marginal residuals, so the matrices converge to the unique scaling. The contraction constant can approach one when the kernel is poorly conditioned; this proof gives convergence without a uniform small-\(\varepsilon\) iteration bound.
 \end{proof}
-{: #proof-3 data-proof-status="qualified-proof"}
 
 ### Small-regularization limit {#small-regularization-limit}
 
-\begin{theorem}[[Theorem 10.6 (Zero-temperature limit).](#theorem-zero-temperature-limit){: .note-permalink aria-label="Link to theorem 10.6"}]
+\begin{theorem}[Zero-temperature limit]\label{theorem-zero-temperature-limit}
 As \(\varepsilon\downarrow0\),
 \[
 \operatorname{OT}_\varepsilon(\mu,\nu)\longrightarrow\operatorname{OT}_0(\mu,\nu).
 \]
 Every weak limit point of \(\pi_\varepsilon\) is an unregularized optimal plan. If several unregularized optimizers exist, \(\pi_\varepsilon\) selects the one minimizing \(\operatorname{KL}(\pi\,\|\,\mu\otimes\nu)\), when this selection problem is finite.
 \end{theorem}
-{: #theorem-zero-temperature-limit data-result-number="10.6"}
 
-\begin{proof}
+\begin{proof}\label{proof-4}
 Let \(C_*=\operatorname{OT}_0(\mu,\nu)\), and take an optimal \(\pi_*\). Partition \(X,Y\) into finitely many Borel cells \(A_i,B_j\) of diameter at most \(\delta\), discarding zero-mass cells. With \(a_i=\mu(A_i)\), \(b_j=\nu(B_j)\), \(p_{ij}=\pi_*(A_i\times B_j)\), put
 \[
 \pi^\delta=\sum_{ij}p_{ij}\frac{\mu|_{A_i}}{a_i}\otimes\frac{\nu|_{B_j}}{b_j}.
@@ -292,16 +284,14 @@ H(\bar\pi)\le\liminf_kH(\pi_{\varepsilon_k})\le H(\widehat\pi).
 \]
 This holds for every finite-entropy optimal competitor \(\widehat\pi\). Strict convexity of entropy on the convex optimal set makes this selected plan unique; compactness then gives convergence of the full family.
 \end{proof}
-{: #proof-4 data-proof-status="proof"}
 
 ### Large-regularization limit {#large-regularization-limit}
 
-\begin{proposition}[[Proposition 10.7 (Independence limit).](#proposition-independence-limit){: .note-permalink aria-label="Link to proposition 10.7"}]
+\begin{proposition}[Independence limit]\label{proposition-independence-limit}
 In the compact setting, \(\pi_\varepsilon\to\mu\otimes\nu\) in total variation and \(\operatorname{OT}_\varepsilon\to C_0=\int c\,\mathrm{d}(\mu\otimes\nu)\) as \(\varepsilon\to\infty\).
 \end{proposition}
-{: #proposition-independence-limit data-result-number="10.7"}
 
-\begin{proof}
+\begin{proof}\label{proof-5}
 Put \(R=\mu\otimes\nu\), \(C_0=\int c\,\mathrm{d}R\), \(m=\min c\). Comparison with \(R\) gives
 \[
 \int c\,\mathrm{d}\pi_\varepsilon+\varepsilon H(\pi_\varepsilon\mid R)\le C_0,
@@ -326,7 +316,6 @@ Both endpoints tend to \(C_0\), so \(\operatorname{OT}_\varepsilon\to C_0\). In 
 \]
 This establishes convergence of the penalty as well as the plan.
 \end{proof}
-{: #proof-5 data-proof-status="proof"}
 
 ### Smooth dependence on the marginals {#smooth-dependence-on-the-marginals}
 
@@ -355,49 +344,31 @@ Subtracting additive constants from \(f,g\) preserves the plan and prevents nume
 
 <p class="note-exercise-topic">scaling and regularization</p>
 
-<ol class="note-exercises" markdown="1">
+\begin{exercises}
+\begin{exercise}\label{exercise-10-1}
+For \(a=b=(1/2,1/2)\), \(C=\begin{pmatrix}0&1\\1&0\end{pmatrix}\), and \(k=e^{-1/\varepsilon}\), find the entropic optimizer.
 
-<li id="exercise-10-1" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-10-1">Exercise 10.1.</a></strong> For \(a=b=(1/2,1/2)\), \(C=\begin{pmatrix}0&1\\1&0\end{pmatrix}\), and \(k=e^{-1/\varepsilon}\), find the entropic optimizer.
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Use the symmetry of both marginals and the cost matrix to reduce the unknown scaling factors.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 Symmetry and scaling give \(P_\varepsilon=\frac1{2(1+k)}\begin{pmatrix}1&k\\k&1\end{pmatrix}\). It approaches the diagonal plan as \(\varepsilon\downarrow0\) and the independent plan as \(\varepsilon\to\infty\).
+\end{solution}
+\end{exercise}
 
-</details>
+\begin{exercise}\label{exercise-10-2}
+Run one row update and one column update on a positive matrix. Why must you check both marginals before stopping?
 
-</li>
-
-<li id="exercise-10-2" markdown="1">
-
-<strong class="note-exercise-label"><a class="note-permalink" href="#exercise-10-2">Exercise 10.2.</a></strong> Run one row update and one column update on a positive matrix. Why must you check both marginals before stopping?
-
-<details class="note-hint" markdown="1">
-<summary>Hint</summary>
-
+\begin{hint}
 Track what the second scaling operation does to the marginal corrected by the first operation.
+\end{hint}
 
-</details>
-
-<details markdown="1">
-<summary>Solution</summary>
-
+\begin{solution}
 The column update can disturb the row sums just enforced. A useful stopping residual is \(\|P\mathbf1-a\|_1+\|P^\top\mathbf1-b\|_1\). Small residual alone does not bound the bias from choosing positive \(\varepsilon\).
-
-</details>
-
-</li>
-
-</ol>
+\end{solution}
+\end{exercise}
+\end{exercises}
 
 {::nomarkdown}
 <section class="note-sources" aria-labelledby="sources-and-further-reading"><h3 id="sources-and-further-reading">Sources and further reading</h3>
