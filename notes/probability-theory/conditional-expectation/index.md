@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Verify a proposed conditional mean using its defining integrals and the tower property.
+{: .note-learning-goal}
+
 Conditional expectation is the central operator for probability with partial information. It is simultaneously an integral identity, an \(L^2\)-projection, and the algebra behind martingales.
 
 ### Defining identity
@@ -46,7 +49,7 @@ is absolutely continuous with respect to \(P|_{\mathcal G}\). Radon-Nikodym give
 \]
 forcing \(P(G)=0\); reverse the roles for uniqueness.
 
-Linearity and positivity follow from the defining integrals and uniqueness. Conditional Jensen gives
+Linearity and positivity follow from the defining integrals and uniqueness. For \(p=\infty\), positivity applied to \(\|X\|_\infty\pm X\) bounds the absolute conditional mean by \(\|X\|_\infty\). For finite \(p\), conditional Jensen below (which uses only positivity and linearity) gives
 \[
 |\mathbb E[X\mid\mathcal G]|^p
 \le\mathbb E[|X|^p\mid\mathcal G],
@@ -142,6 +145,31 @@ The two terms are orthogonal in \(L^2\), because the second is \(\mathcal G\)-me
 \begin{remark}[Doob-Dynkin lemma]\label{remark-doob-dynkin-lemma}
 Conditioning on \(Y\) means conditioning on \(\sigma(Y)\). If \(Y\) takes values in a standard Borel space, every \(\sigma(Y)\)-measurable random variable \(Z\) has a representation \(Z=g(Y)\) for some measurable \(g\), unique \(P_Y\)-almost everywhere.
 \end{remark}
+
+\begin{workedexample}[A coarse observation]\label{application-10}
+For a fair die \(X\), observing parity leaves three equally likely faces. The odd mean is three and the even mean four. Their average \(3.5\) recovers \(EX\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-10}
+Compute the variance explained by parity and the residual variance.
+
+\begin{hint}
+Use the variance of the two conditional means.
+\end{hint}
+
+\begin{solution}
+The means three and four each differ from \(3.5\) by \(1/2\), so explained variance is \(1/4\). Within either group deviations are \(-2,0,2\), giving variance \(8/3\). Their sum \(35/12\) agrees with \(91/6-(7/2)^2\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 4.
+- Williams, Probability with Martingales, Chapter 9, for conditional expectation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

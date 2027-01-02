@@ -11,6 +11,9 @@ note_chapter: 28
 ---
 {% capture lesson %}
 
+**Learning goal.** Prove the martingale central limit theorem by predictable variance truncation and identify a mixed normal limit.
+{: .note-learning-goal}
+
 Martingale central limit theorems replace independence by conditional centering. Their variance is accumulated predictably, so they apply to serially dependent data, likelihood scores, adaptive designs, stochastic approximation, and conditionally heteroskedastic models.
 
 ### Martingale-difference arrays
@@ -62,37 +65,17 @@ S_n\Rightarrow N(0,\sigma^2).
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Fix \(t\). Conditional Taylor expansion gives
-\[
-\mathbb E[e^{itX_{n,k}}\mid\mathcal F_{n,k-1}]
-=
-1-\frac{t^2}{2}
-\mathbb E[X_{n,k}^2\mid\mathcal F_{n,k-1}]
-+r_{n,k}(t),
-\]
-where, for every cutoff \(\varepsilon\),
-\[
-\sum_k|r_{n,k}(t)|
-\le C t^2L_n(\varepsilon)
-+C|t|^3\varepsilon V_n.
-\]
-First take \(n\to\infty\), then \(\varepsilon\downarrow0\), to make the aggregate remainder vanish in probability.
+\begin{proof}
+Fix \(t\) and \(C>\sigma^2\). Within a row let \(v_k=E[X_k^2\mid\mathcal F_{k-1}]\). Keep \(X_k\) only when \(\sum_{j\le k}v_j\le C\), replacing it by zero otherwise. This is a predictable decision, preserving conditional centering. A change occurs with probability at most \(P(V_n>C)\to0\). Use \(X_k,v_k,S_k,V_k\) below for the retained differences, their conditional variances and the respective running sums.
 
-Unlike the independent case, the characteristic function is not literally a product of deterministic factors. One iteratively conditions backward and compares
-\(e^{itS_n}\) with
+For each \(\epsilon>0\), \(\max v_k\le\epsilon^2+L_n(\epsilon)\) by splitting at \(\epsilon\), so the maximum tends to zero in probability. Thus \(\sum v_k^2\le C\max v_k\to0\) also in mean by boundedness. Conditional Taylor expansion gives
 \[
-\prod_{k=1}^{k_n}
-\left\{1-\frac{t^2}{2}
-\mathbb E[X_{n,k}^2\mid\mathcal F_{n,k-1}]\right\}.
+E[e^{itX_k}\mid\mathcal F_{k-1}]=1-t^2v_k/2+r_k,\quad
+\sum_k|r_k|\le |t|^3\epsilon C/6+C_t L_n^{\rm kept}(\epsilon).
 \]
-Conditional Lindeberg implies maximal conditional variances vanish; the logarithm of this product converges in probability to
-\(-t^2V_n/2\to-t^2\sigma^2/2\). Uniform integrability permits taking expectations, so
-\[
-\mathbb Ee^{itS_n}\to e^{-t^2\sigma^2/2}.
-\]
-The estimates can be localized on events where \(V_n\) and
-\(L_n(\varepsilon)\) are controlled; a subsequence argument converts their convergence in probability into the required expectation convergence. Levy's continuity theorem gives the result.
+Indeed the remainder is bounded by \(|tx|^3/6\) on small increments and by \(t^2x^2\) elsewhere. The retained tail sum is at most \(C\) and tends to zero in probability. Taking expectations first and then \(\epsilon\downarrow0\) gives \(E\sum|r_k|\to0\).
+
+Define \(D_k=\exp(itS_k+t^2 V_k/2)\). Conditional expectation of its increment equals \(D_{k-1}[e^{u_k}(1-u_k+r_k)-1]\) with \(u_k=t^2v_k/2\) known at the previous time. Since \(0\le u_k\le t^2C/2\), Taylor's theorem bounds its absolute value by a fixed multiple of \(v_k^2+|r_k|\). Summing expectations gives \(ED_{\rm last}\to1\). Boundedness of \(D_k\) and convergence of \(e^{-t^2V_{\rm last}/2}\) in mean to \(e^{-t^2\sigma^2/2}\) give the required characteristic function limit. Removing the truncation changes the transform by at most twice the alteration probability. Apply Lévy continuity.
 \end{proof}
 
 \begin{corollary}[conditional Lyapunov condition]\label{corollary-conditional-lyapunov-condition}
@@ -145,7 +128,7 @@ for every bounded \(\mathcal G\)-measurable \(Z\) and every bounded continuous \
 \begin{theorem}[mixed normal limit]\label{theorem-mixed-normal-limit}
 Suppose the conditional Lindeberg condition holds and
 \(V_n\to V\) in probability for a nonnegative
-\(\mathcal G\)-measurable random variable \(V\). Under the corresponding conditional characteristic-function condition relative to \(\mathcal G\),
+\(\mathcal G\)-measurable random variable \(V\). Assume \(\mathcal G\subseteq\mathcal F_{n,0}\) for every row,
 \[
 S_n\ \Longrightarrow_{\mathrm{st}}\ \sqrt V\,Z,
 \]
@@ -156,15 +139,12 @@ where \(Z\sim N(0,1)\) is independent of \(\mathcal G\). In particular,
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Repeat the conditional characteristic-function proof after multiplying by an arbitrary bounded
-\(\mathcal G\)-measurable \(Z_0\). The limiting conditional characteristic function is
-\(e^{-t^2V/2}\). Thus
+\begin{proof}
+Fix a bounded \(\mathcal G\)-measurable multiplier \(H\). On \(\{V\le m\}\) use the preceding proof with cap \(C=m+1\). Its conditional telescoping calculation remains valid after multiplying by \(H1_{\{V\le m\}}e^{-t^2V/2}\) because this is bounded and known at time zero. On this event the probability of any alteration tends to zero since \(V_n\to V\) in probability. The retained terminal variance therefore converges there to \(V\). By boundedness we can replace the exponential multiplier by the negative exponential of this retained variance with vanishing expectation error. Thus
 \[
-\mathbb E[Z_0e^{itS_n}]
-\to\mathbb E[Z_0e^{-t^2V/2}],
+E[H1_{\{V\le m\}}e^{itS_n}]\to E[H1_{\{V\le m\}}e^{-t^2V/2}].
 \]
-which identifies stable convergence to a Gaussian variable conditionally on \(\mathcal G\), with conditional variance \(V\).
+The discarded tails cost at most \(2\|H\|_\infty P(V>m)\), tending to zero as \(m\to\infty\). For nonnegative \(H\) of positive mean divide by \(EH\) to obtain characteristic function convergence under a probability measure. The limit is the transform of \(\sqrt V Z\) under the same weighting by independence. Lévy continuity gives convergence for bounded continuous tests. Zero mean is trivial for nonnegative weights, and splitting signed weights proves stable convergence.
 \end{proof}
 
 ### Predictable regression scores
@@ -199,6 +179,31 @@ In a sequential model with conditional densities
 \]
 The score is therefore a martingale sum, and its predictable bracket is the accumulated conditional Fisher information. Martingale CLTs turn convergence of that information into asymptotic normality of the score, which then feeds likelihood expansions in <a href="{{ '/notes/statistical-inference/local-asymptotic-normality-contiguity/' | relative_url }}">local asymptotic normality and contiguity</a>.
 \end{example}
+
+\begin{workedexample}[A common random scale]\label{application-28}
+Let \(A\) be one or two with equal probability, revealed at time zero independently of fair signs. Differences \(A\xi_k/\sqrt n\) have total conditional variance \(A^2\) and maximum magnitude \(2/\sqrt n\). The limit mixes \(N(0,1)\) and \(N(0,4)\) equally.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-28}
+Is the mixture Gaussian with variance \(5/2\)?
+
+\begin{hint}
+Compare fourth moments.
+\end{hint}
+
+\begin{solution}
+The mixture has fourth moment \(3(1+16)/2=51/2\). A centered Gaussian of variance \(5/2\) has fourth moment \(3(5/2)^2=75/4\), which differs. Dividing by the observed positive scale instead gives a standard normal limit.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 4.
+- Hall and Heyde, Martingale Limit Theory and Its Application, Chapter 3, for conditional variance criteria.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

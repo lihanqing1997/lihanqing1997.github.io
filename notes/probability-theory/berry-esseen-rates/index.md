@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a finite-sample normal approximation bound and identify the skewness correction.
+{: .note-learning-goal}
+
 The central limit theorem gives a qualitative weak limit. Berry-Esseen theory asks a finite-sample question: how far is the distribution function of a standardized sum from the Gaussian distribution function? The answer reveals both the role of the third absolute moment and the obstruction created by lattice jumps.
 
 ### Distances between laws
@@ -37,12 +40,16 @@ Let \(F\) have characteristic function \(f\), and let \(G\) have bounded density
 \le
 \frac1\pi\int_{-T}^{T}
 \left|\frac{f(t)-g(t)}{t}\right|\,\mathrm{d}t
-\frac{C\|G'\|_\infty}{T}.
++\frac{C\|G'\|_\infty}{T}.
 \]
 \end{lemma}
 
-\begin{proof}[Proof outline.]
-Convolve \(F-G\) with a probability kernel whose Fourier transform is supported on \([-T,T]\). Fourier inversion controls the smoothed difference by the integral in the display. The original distribution functions differ from their smoothed versions only inside intervals of width \(O(T^{-1})\); boundedness of \(G'\), together with a comparison argument at points where \(F-G\) is nearly maximal, bounds this loss by \(C\|G'\|_\infty/T\). The factor \(1/t\) is the Fourier transform of a half-line indicator.
+\begin{proof}
+Write \(D=F-G\), \(d=\sup|D|\), \(M=\|G'\|_\infty\). Take a symmetric probability density \(K(x)=(1-\cos x)/(\pi x^2)\) with transform \((1-|t|)_+\) (invert the triangular function by integrating twice, with the continuous value at zero). Choose a fixed \(a\) so \(\int_{-a}^a K\ge3/4\), and put \(K_T(x)=TK(Tx)\).
+
+For \(|y|\le a/T\), monotonicity of \(F\) gives \(D(x+a/T-y)\ge D(x)-2Ma/T\). Elsewhere use \(-d\). If the positive supremum equals \(d\), take a sequence approaching it and integrate to get \(\|D*K_T\|_\infty\ge d/2-2Ma/T\). For the negative extremum use \(x-a/T\) and reverse the inequalities. This uses only Lipschitz continuity of \(G\), so also works for a signed reference with total mass one and bounded density.
+
+Assume the displayed integral finite, otherwise the bound is automatic. The inverse Fourier integral of \((f-g)\widehat K_T/(-it)\) tends to zero at minus infinity by Riemann–Lebesgue. Differentiating under the integral is valid by compact frequency support and bounded transforms. The derivative is the difference of the smoothed densities by Fourier inversion. The common boundary value therefore identifies this integral with \(D*K_T\). Its absolute value is bounded by the stated integral times \(1/(2\pi)\). Combining proves the claim with \(C=4a\).
 \end{proof}
 
 ### The Berry-Esseen bound
@@ -64,27 +71,16 @@ C\,\frac{\sum_{k=1}^n\rho_k}{s_n^3}.
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Normalize \(s_n=1\) and write
-\(\varphi_k(t)=\mathbb Ee^{itX_k}\). Taylor's inequality
+\begin{proof}
+Divide the variables by \(s_n\), using \(\sigma_k,\rho_k\) for their new scales. Then \(\sum\sigma_k^2=1\) and \(B=\sum\rho_k\) is the proposed ratio. If \(B\ge1/8\) the bound follows from distance at most one. Otherwise \(\sigma_k^2\le B^{2/3}\le1/4\) by moment comparison.
+
+Write \(f_k\) for each transform and \(g_k=e^{-t^2\sigma_k^2/2}\). Taylor expansion through order two has absolute remainder at most \(|tX|^3/6\). The matching Gaussian has third absolute moment \(C\sigma_k^3\le C\rho_k\), so \(|f_k-g_k|\le C|t|^3\rho_k\). With an independent copy \(X'_k\), expand \(E\cos(t(X_k-X'_k))=|f_k|^2\). The difference has variance \(2\sigma_k^2\) and third absolute moment at most \(8\rho_k\). Hence
 \[
-\left|e^{iu}-1-iu+\frac{u^2}{2}\right|
-\le\frac{|u|^3}{6}
+|f_k|\le\exp(-t^2\sigma_k^2/2+2|t|^3\rho_k/3)
 \]
-gives
-\[
-\varphi_k(t)=1-\frac{\sigma_k^2t^2}{2}+r_k(t),
-\qquad |r_k(t)|\le\frac{\rho_k|t|^3}{6}.
-\]
-A telescoping product comparison, combined with Gaussian decay of the partial products, yields for
-\(|t|\le c/\max_k(\rho_k/\sigma_k^2)\),
-\[
-\left|\prod_k\varphi_k(t)-e^{-t^2/2}\right|
-\le C\left(\sum_k\rho_k\right)|t|^3e^{-ct^2}.
-\]
-Insert this estimate into Esseen's smoothing inequality. The Fourier integral is bounded by
-\(C\sum_k\rho_k\), while choosing the truncation frequency of order
-\((\sum_k\rho_k)^{-1}\) makes the smoothing remainder of the same order. Rescaling restores the factor \(s_n^{-3}\).
+by \(1+u\le e^u\). The same bound holds for \(g_k\).
+
+Replace factors one by one. For \(|t|\le T=1/(8B)\), all factors other than the replaced one have product modulus at most \(\exp(-3t^2/8+2B|t|^3/3)\le e^{-t^2/4}\). Summing the replacement costs bounds the transform difference by \(CB|t|^3e^{-t^2/4}\). The smoothing integral is at most \(CB\int_{\mathbb R}t^2 e^{-t^2/4}\,\mathrm{d}t\), and \(1/T=8B\). This proves the uniform rate.
 \end{proof}
 
 \begin{corollary}[i.i.d. form]\label{corollary-i-i-d-form}
@@ -99,6 +95,10 @@ N(0,1)\right)
 \le C\frac{\rho}{\sigma^3\sqrt n}.
 \]
 \end{corollary}
+
+\begin{proof}
+Independence gives total variance \(n\sigma^2\) and the third absolute moments sum to \(n\rho\). The ratio in the preceding theorem becomes \(n\rho/(n\sigma^2)^{3/2}=\rho/(\sigma^3\sqrt n)\).
+\end{proof}
 
 ### Why the third absolute moment appears
 
@@ -147,7 +147,7 @@ For lattice laws, a continuity correction moves the Gaussian threshold by half a
 \begin{theorem}[first-order Edgeworth expansion]\label{theorem-first-order-edgeworth-expansion}
 Suppose the standardized i.i.d. variables have
 \(\mathbb EX=0\), \(\mathbb EX^2=1\), third cumulant
-\(\kappa_3=\mathbb EX^3\), sufficiently many moments, and a nonlattice regularity condition such as Cramer's condition
+\(\kappa_3=\mathbb EX^3\), \(E|X|^4<\infty\), and a nonlattice regularity condition such as Cramer's condition
 \(\limsup_{|t|\to\infty}|\varphi_X(t)|<1\). Then
 \[
 P(S_n/\sqrt n\le x)
@@ -158,20 +158,46 @@ P(S_n/\sqrt n\le x)
 uniformly in \(x\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Expand the cumulant generating exponent:
+\begin{proof}
+Use the signed reference cdf on the right without the remainder. Differentiation gives density \(\phi(x)[1+\kappa_3(x^3-3x)/(6\sqrt n)]\), uniformly bounded in \(n\). Since \((x^3-3x)\phi=-\phi^{(3)} \) with the third derivative understood, three integrations by parts give transform \(g_n(t)=e^{-t^2/2}[1+\kappa_3(it)^3/(6\sqrt n)]\).
+
+Taylor expansion with the fourth absolute moment controlling the remainder, followed by \(\log(1+z)=z+O(|z|^2)\), gives for \(|t|\le\delta\sqrt n\)
 \[
-n\log\varphi_X(t/\sqrt n)
-=-\frac{t^2}{2}
--i\frac{\kappa_3t^3}{6\sqrt n}
-+O\!\left(\frac{t^4}{n}\right).
+n\log\varphi_X(t/\sqrt n)=-t^2/2+\kappa_3(it)^3/(6\sqrt n)+R,\qquad |R|\le Ct^4/n.
 \]
-Exponentiation gives the Gaussian characteristic function plus a cubic correction. Fourier inversion converts multiplication by \((it)^3\) into the third derivative of \(\phi\); integration produces \((1-x^2)\phi(x)\). Cramer's condition controls the high-frequency part uniformly.
+Choose \(\delta\) so \(|R|\le t^2/4\). The cubic term is imaginary. Using \(|e^R-1|\le |R|e^{|R|}\) and the real-frequency second-order error \(|e^{iu}-1-iu|\le u^2/2\), the transform error is at most \(C e^{-t^2/4}(t^4+t^6)/n\). Dividing by \(|t|\) and integrating costs \(O(1/n)\).
+
+On \(\delta\sqrt n\le |t|\le n\) the sample transform is bounded by \(q^n\) for some \(q<1\). Indeed Cramer's condition handles infinity, continuity handles compact annuli, and modulus one at a nonzero frequency would make the phase constant almost surely, contradicting Cramer at its multiples. This range costs \(O(q^n\log n)\) plus an exponentially small Gaussian tail. The preceding smoothing lemma with \(T=n\) contributes another \(O(1/n)\), proving the uniform conclusion.
 \end{proof}
 
 \begin{remark}\label{remark-first-edgeworth-correction}
 Berry-Esseen is a robust inequality with an explicit error order. An Edgeworth expansion is a signed asymptotic approximation and requires stronger smoothness or nonlattice assumptions. It can be more accurate, but it need not define a monotone distribution function at finite \(n\).
 \end{remark}
+
+\begin{workedexample}[Rare binary outcomes]\label{application-19}
+For \(X=B-p\) with \(B\) Bernoulli and \(0<p<1\), \(E|X|^3=p(1-p)[(1-p)^2+p^2]\). Dividing by the cubed standard deviation yields \([(1-p)^2+p^2]/\sqrt{p(1-p)}\). Small event probabilities enlarge the error bound.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-19}
+Why does zero skewness alone fail to guarantee a uniform error smaller than \(n^{-1/2}\)?
+
+\begin{hint}
+Inspect a fair-sign sum at zero for even sample size.
+\end{hint}
+
+\begin{solution}
+For \(n=2m\) the jump at zero is \(\binom{2m}m4^{-m}\sim1/\sqrt{\pi m}\) by Stirling's formula. A continuous cdf must miss one side of this jump by at least half its size. Symmetry kills skewness but leaves the lattice obstruction.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 3.
+- Petrov, Sums of Independent Random Variables, Chapter V, for normal approximation rates.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

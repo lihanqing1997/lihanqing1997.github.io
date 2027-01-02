@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Choose between variance control and truncation for a weak law.
+{: .note-learning-goal}
+
 The weak law of large numbers identifies the deterministic first-order scale of a sum. For independent observations, random fluctuations are smaller than \(n\), so division by \(n\) exposes the mean. The finite-variance proof is a one-line concentration argument; the integrable case shows why truncation is one of the central techniques of probability.
 
 ### Sample averages and empirical frequencies
@@ -146,8 +149,33 @@ It does not by itself control the random event that deviations occur infinitely 
 \end{remark}
 
 \begin{example}[finite mean without finite variance]\label{example-finite-mean-without-finite-variance}
-Suppose \(P(X>x)=x^{-\alpha}\) for \(x\ge1\), with \(1<\alpha<2\). Then \(\mathbb EX<\infty\) but \(\mathbb EX^2=\infty\). The Chebyshev proof is unavailable, while Khinchin's truncation proof still gives \(\overline X_n\to\mathbb EX\) in probability. The fluctuations, however, are generally of order \(n^{1/\alpha}\), not \(\sqrt n\), and their limits belong to stable-law theory.
+Suppose \(P(X>x)=x^{-\alpha}\) for \(x\ge1\), with \(1<\alpha<2\). Then \(\mathbb EX<\infty\) but \(\mathbb EX^2=\infty\). The Chebyshev proof is unavailable, while Khinchin's truncation proof still gives \(\overline X_n\to\mathbb EX\) in probability. The centered sum fluctuates on scale \(n^{1/\alpha}\) (the sample mean on scale \(n^{1/\alpha-1}\)), not \(\sqrt n\), and their limits belong to stable-law theory.
 \end{example}
+
+\begin{workedexample}[Dependence with short memory]\label{application-14}
+For independent centered unit-variance \(Z_i\), put \(X_i=Z_i+Z_{i+1}\). The sum has two endpoint coefficients one and \(n-1\) interior coefficients two. Its variance is \(4n-2\), so Chebyshev controls the average despite dependence.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-14}
+What if \(X_i=Z_0+Z_i\) for \(i\ge1\)?
+
+\begin{hint}
+Separate the common shock before averaging.
+\end{hint}
+
+\begin{solution}
+The idiosyncratic average has variance \(1/n\) and mean zero, hence vanishes in probability. The full average converges to \(Z_0\), whose variance one excludes an almost surely constant limit. A common component survives every sample size.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 2.
+- Kallenberg, Foundations of Modern Probability, 2nd ed., Chapter 4, for convergence of averages.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

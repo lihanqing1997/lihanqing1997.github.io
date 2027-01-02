@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify which direction of Borel–Cantelli needs a dependence assumption.
+{: .note-learning-goal}
+
 The Borel-Cantelli lemmas turn estimates for individual events into pathwise statements about infinitely many events. They are the standard passage from probability bounds to eventual almost-sure behavior. Zero-one laws then explain why many asymptotic events cannot retain an intermediate probability.
 
 ### Limsup and liminf events
@@ -154,13 +157,44 @@ Convergence of \(\sum_nX_n\), convergence of \(S_n/a_n\), and events of the form
 Let \(X_n\) be i.i.d. If an event \(A\in\sigma(X_1,X_2,\ldots)\) is invariant under every finite permutation of the coordinates, then \(P(A)\in\{0,1\}\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Approximate \(A\) in probability by an event \(B\in\sigma(X_1,\ldots,X_m)\). Move the first \(m\) coordinates to a disjoint block by a finite permutation. Invariance of \(A\) makes the moved copy approximate the same event \(A\), while the original and moved copies of \(B\) are independent because the observations are i.i.d. Passing the approximation error to zero shows \(P(A)=P(A)^2\).
+\begin{proof}
+On sequence space the finite-coordinate events form an algebra. Events approximable by this algebra in symmetric-difference probability form a sigma-field: complements preserve the error, and for a countable union first approximate by a finite union using continuity from below, then approximate its finitely many members with total error below the remaining tolerance. Thus choose a first-block event \(B\) with \(P(A\triangle B)<\epsilon\).
+
+Swap the block with the next equally long block to obtain \(B'\). The i.i.d. law is invariant under this permutation (check cylinders and extend by uniqueness), and \(A\) is invariant, so \(P(A\triangle B')<\epsilon\). Independence gives \(P(B\cap B')=P(B)^2\). Since \(A\triangle(B\cap B')\) is contained in the union of the two error events,
+\[
+|P(A)-P(A)^2|\le 2\epsilon+2|P(A)-P(B)|\le4\epsilon.
+\]
+Send \(\epsilon\) to zero. The only solutions of \(p=p^2\) are zero and one.
 \end{proof}
 
 \begin{remark}\label{remark-hewitt-savage-symmetry}
 Hewitt-Savage is stronger than Kolmogorov for i.i.d. sequences: permutation-invariant events need not visibly belong to the tail sigma-field. It is useful for statements about unordered samples, empirical distributions, and limsup functionals.
 \end{remark}
+
+\begin{workedexample}[Nested events]\label{application-15}
+For uniform \(U\) on \((0,1)\), \(A_n=\{U<1/n\}\) has divergent probability sum. Yet every positive realization eventually leaves the nested events, so their limsup is empty.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-15}
+For independent unit exponentials, when does \(X_n>c\log n\) occur infinitely often for \(c>0\)?
+
+\begin{hint}
+Compute the exceedance series.
+\end{hint}
+
+\begin{solution}
+The probability is \(e^{-c\log n}=n^{-c}\). For \(c>1\) summability excludes infinitely many exceedances. For \(0<c\le1\) the series diverges and the independent events occur infinitely often almost surely, including the boundary \(c=1\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 2.
+- Kallenberg, Foundations of Modern Probability, 2nd ed., Chapter 3, for independence and zero-one laws.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

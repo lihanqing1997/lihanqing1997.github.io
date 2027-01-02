@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Normalize a sum and recognize when a nonlinear transformation changes the fluctuation scale.
+{: .note-learning-goal}
+
 Central limit theorems describe the second-order behavior left after a law of large numbers removes deterministic drift. Finite variance selects the scale \(\sqrt n\); asymptotic negligibility makes the quadratic part of the characteristic exponent universal, and the resulting limit is Gaussian.
 
 ### Centering and fluctuation scale
@@ -108,6 +111,10 @@ If, for every \(\varepsilon>0\),
 then \(\sum_kX_{n,k}\Rightarrow N(0,1)\).
 \end{theorem}
 
+\begin{proof}
+Use Chapter 17 with \(s_n^2\to1\). Eventually \(s_n\ge1/2\), so its standardized Lindeberg sum is bounded by four times the displayed sum at cutoff \(\varepsilon/2\). This tends to zero for every positive cutoff. Row independence and centering are unchanged, so the conclusion follows with limiting variance one.
+\end{proof}
+
 The detailed characteristic-function proof and the converse under Feller's condition are given on the preceding <a href="{{ '/notes/probability-theory/triangular-arrays-truncation/' | relative_url }}">triangular-array page</a>. The condition says that asymptotically none of the total variance is carried by jumps visible at the scale of the whole sum.
 
 \begin{corollary}[Lyapunov CLT]\label{corollary-lyapunov-clt}
@@ -119,6 +126,10 @@ Let \(X_1,X_2,\ldots\) be independent and centered, put
 \]
 then \(S_n/s_n\Rightarrow N(0,1)\).
 \end{corollary}
+
+\begin{proof}
+Apply the normalized theorem to \(X_{n,i}=X_i/s_n\), whose variances sum to one. On \(|X_{n,i}|>\epsilon\), its square is at most \(\epsilon^{-\delta}|X_{n,i}|^{2+\delta}\). Sum expectations to bound the Lindeberg expression by \(\epsilon^{-\delta}\) times the assumed vanishing ratio.
+\end{proof}
 
 ### Multivariate Gaussian limits
 
@@ -223,6 +234,31 @@ If \(X_i\) have regularly varying tails with index \(\alpha\in(0,2)\), the norma
 \]
 where \(Z_\alpha\) is an \(\alpha\)-stable law. Gaussian universality is therefore a finite-variance phenomenon, not a universal law for every sum.
 \end{example}
+
+\begin{workedexample}[A derivative that vanishes]\label{application-18}
+For a centered sample of unit variance with i.i.d. observations, \(\sqrt n\bar X_n\Rightarrow Z\sim N(0,1)\). Squaring gives \(n\bar X_n^2\Rightarrow Z^2\), a chi-square law with one degree of freedom. The ordinary first-order delta method gives only zero at the smaller scale.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-18}
+Find the limit of \(n(\cos\bar X_n-1)\) in this setting.
+
+\begin{hint}
+Divide the cosine difference by the square.
+\end{hint}
+
+\begin{solution}
+Define \(h(x)=(\cos x-1)/x^2\) off zero and \(h(0)=-1/2\). Taylor expansion makes it continuous. The weak law gives \(h(\bar X_n)\to-1/2\) in probability, so Slutsky applied to \(n\bar X_n^2h(\bar X_n)\) gives \(-Z^2/2\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 3.
+- van der Vaart, Asymptotic Statistics, Chapters 2–3, for asymptotic normality and the delta method.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

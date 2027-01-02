@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Test independence on generators and distinguish joint from pairwise independence.
+{: .note-learning-goal}
+
 Independence is factorization of joint probabilities. Measure theory makes it possible to state independence for events, sigma-fields, random variables, and stochastic processes using the same product principle.
 
 ### Independence of sigma-fields
@@ -50,7 +53,7 @@ If \(\mathcal C_i\) are pi-systems with \(\sigma(\mathcal C_i)=\mathcal G_i\), a
 \end{theorem}
 
 \begin{proof}
-For two classes, fix \(C_1\) and collect all \(G_2\) for which \(P(C_1\cap G_2)=P(C_1)P(G_2)\). This is a lambda-system containing \(\mathcal C_2\), hence contains \(\mathcal G_2\). Then fix \(G_2\) and repeat in the first coordinate. The finite case follows by induction.
+For two classes, fix \(C_1\) and collect all \(G_2\) for which \(P(C_1\cap G_2)=P(C_1)P(G_2)\). This is a lambda-system containing \(\mathcal C_2\), hence contains \(\mathcal G_2\). Then fix \(G_2\) and repeat in the first coordinate. For any finite list first adjoin the whole space to every generator, which preserves factorization since shorter lists are allowed. Enlarge one coordinate at a time. With the others fixed, their intersection \(B\) has probability equal to their product by setting the free coordinate to the whole space. Thus the required identity is \(P(B\cap A)=P(B)P(A)\). This holds on the current generator and extends by the same Dynkin argument. Repeating through the list proves the claim.
 \end{proof}
 
 ### Products and Fubini-Tonelli
@@ -100,6 +103,31 @@ p_{X,Y}(x,y)=p_X(x)p_Y(y)
 \begin{proof}
 The factorized density integrates over every rectangle \(A\times B\) to \(P_X(A)P_Y(B)\), so rectangle uniqueness gives independence. Conversely, independence says the joint law is \(P_X\otimes P_Y\); its Radon-Nikodym derivative with respect to product Lebesgue measure is \(p_Xp_Y\). Uniqueness of densities gives the a.e. identity.
 \end{proof}
+
+\begin{workedexample}[Parity of fair bits]\label{application-4}
+For independent fair bits \(U,V\), put \(W=(U+V)\bmod 2\). Each pair determines both original bits, so its four outcomes are equiprobable. Yet the triple is zero with probability \(1/4\), twice the product \(1/8\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-4}
+Are \(U\) and \(V\) independent conditional on \(W=0\)?
+
+\begin{hint}
+List the surviving pairs.
+\end{hint}
+
+\begin{solution}
+Only \(00,11\) remain, each with conditional mass \(1/2\). Each marginal is fair, but the conditional probability of \(00\) is \(1/2\) rather than the product \(1/4\). Conditioning has introduced dependence.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 1.
+- Kallenberg, Foundations of Modern Probability, 2nd ed., Chapter 3, for independence.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

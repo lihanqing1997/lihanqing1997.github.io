@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Determine which powers are integrable and quantify sensitivity to rare observations.
+{: .note-learning-goal}
+
 Moments compress a distribution into integrals of powers. Low moments locate and scale a law, while high moments amplify rare observations. Kurtosis belongs to this second group: it is a standardized fourth moment, and its mathematical force comes from tail mass rather than from the visual height of a density at its mode.
 
 ### Raw, central, and absolute moments
@@ -128,7 +131,13 @@ t_\nu,\ \nu\gt4 & 6/(\nu-4)\\
 \end{proposition}
 
 \begin{proof}
-For a standard normal variable, integration by parts or differentiation of the moment generating function gives \(\mathbb EX^4=3\). For \(U\sim\mathrm{Unif}[-1,1]\), \(\mathbb EU^2=1/3\) and \(\mathbb EU^4=1/5\), so \(\beta_2=(1/5)/(1/3)^2=9/5\). For the Laplace density \((2b)^{-1}e^{-|x|/b}\), the even moments are \(\mathbb EX^{2k}=(2k)!b^{2k}\), giving variance \(2b^2\), fourth moment \(24b^4\), and \(\beta_2=6\). The Student and Pareto formulas follow by evaluating their standard moment formulas: \(t_\nu\) has finite fourth moment only for \(\nu\gt4\), and a type-I Pareto variable has raw moment \(\alpha x_m^r/(\alpha-r)\) for \(r\lt\alpha\), from which the displayed central standardized expression follows.
+For a standard normal variable, integration by parts or differentiation of the moment generating function gives \(\mathbb EX^4=3\). For \(U\sim\mathrm{Unif}[-1,1]\), \(\mathbb EU^2=1/3\) and \(\mathbb EU^4=1/5\), so \(\beta_2=(1/5)/(1/3)^2=9/5\). For the Laplace density \((2b)^{-1}e^{-|x|/b}\), the even moments are \(\mathbb EX^{2k}=(2k)!b^{2k}\), giving variance \(2b^2\), fourth moment \(24b^4\), and \(\beta_2=6\). For Student \(T=Z/\sqrt{V/\nu}\) with independent standard normal and chi-square variables, direct integration of the gamma density gives \(EV^{-k}=2^{-k}\Gamma(\nu/2-k)/\Gamma(\nu/2)\) for \(2k<\nu\). Hence \(ET^2=\nu/(\nu-2)\) and \(ET^4=3\nu^2/[(\nu-2)(\nu-4)]\). Divide by the squared second moment and subtract three.
+
+For Pareto take unit scale by affine invariance. Integrating \(\alpha x^{r-\alpha-1}\) from one to infinity gives \(m_r=\alpha/(\alpha-r)\). Then \(v=m_2-m_1^2=\alpha/[(\alpha-1)^2(\alpha-2)]\). Substituting into \(m_4-4m_1m_3+6m_1^2m_2-3m_1^4\) gives
+\[
+\frac{3\alpha(3\alpha^2+\alpha+2)}{(\alpha-4)(\alpha-3)(\alpha-2)(\alpha-1)^4}.
+\]
+Dividing by \(v^2\) and subtracting three gives the table.
 \end{proof}
 
 ### Not a measure of peakedness
@@ -144,8 +153,33 @@ Sample kurtosis is highly sensitive to extreme observations. The population func
 \end{proposition}
 
 \begin{proof}
-Contaminate \(P\) by \(P_\varepsilon=(1-\varepsilon)P+\varepsilon\delta_z\). The derivative at \(\varepsilon=0\) contains a leading term proportional to \((z-\mu)^4/\sigma^4\), together with lower-order corrections from the perturbed mean and variance. As \(|z|\to\infty\), this leading term is unbounded, so the influence function is unbounded.
+Contaminate \(P\) by \(P_\varepsilon=(1-\varepsilon)P+\varepsilon\delta_z\). Write \(d=z-\mu\) and \(m_j=E(X-\mu)^j\). The mean shifts by \(\varepsilon d\), so differentiation of the centered powers gives \(m_2'=d^2-m_2\), \(m_4'=d^4-m_4-4dm_3\) at zero. The quotient derivative \(m_4'/m_2^2-2m_4m_2'/m_2^3\) contains a leading term proportional to \((z-\mu)^4/\sigma^4\), together with lower-order corrections from the perturbed mean and variance. As \(|z|\to\infty\), this leading term is unbounded, so the influence function is unbounded.
 \end{proof}
+
+\begin{workedexample}[Rare nonzero observations]\label{application-6}
+Let \(X=\pm10\) with probability \(0.005\) each and zero otherwise. Symmetry gives mean zero, while \(EX^2=1\) and \(EX^4=100\). Excess kurtosis is 97.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-6}
+Can an unbounded law have finite variance but infinite kurtosis? Give a calculation.
+
+\begin{hint}
+Use a power tail with exponent three.
+\end{hint}
+
+\begin{solution}
+Take \(P(X>x)=x^{-3}\) above one and one below. Tail integration yields \(EX^2=1+2\int_1^\infty x^{-2}\,\mathrm{d}x=3\), but the fourth moment integrates a positive constant to infinity. For \(X>2EX\), the centered absolute value exceeds \(X/2\), so centering cannot restore the fourth moment.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 6.
+- Casella and Berger, Statistical Inference, 2nd ed., Chapter 2, for transformations and moment calculations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

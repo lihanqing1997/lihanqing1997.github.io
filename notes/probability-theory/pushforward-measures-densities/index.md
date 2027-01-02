@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct a density ratio and check the direction of absolute continuity.
+{: .note-learning-goal}
+
 Densities and Radon-Nikodym derivatives are the measure-theoretic language of changing reference measure. They unify likelihood ratios, change of variables, and change of probability.
 
 ### Absolute continuity and densities
@@ -30,11 +33,11 @@ If \(\nu\ll\mu\) and both measures are \(\sigma\)-finite, then there exists a me
 \end{theorem}
 
 \begin{proof}
-A complete Hilbert-space proof is given in <a href="{{ '/notes/real-analysis/radon-nikodym-derivatives/' | relative_url }}">Real analysis</a>. In brief, for finite measures set \(\rho=\mu+\nu\). Riesz representation on \(L^2(\rho)\) gives \(h\in[0,1]\) with
+A complete Hilbert-space proof is given in <a href="{{ '/notes/real-analysis/radon-nikodym-derivatives/' | relative_url }}">Real analysis</a>. In brief, for finite measures set \(\rho=\mu+\nu\). The functional \(g\mapsto\int g\,\mathrm{d}\nu\) is bounded by \(\sqrt{\nu(\Omega)}\|g\|_{L^2(\rho)}\) by Cauchy–Schwarz and \(\nu\le\rho\). Riesz representation gives a function \(h\). Testing indicators gives \(\nu(A)=\int_A h\,\mathrm{d}\rho\). The bounds \(0\le\nu(A)\le\rho(A)\) applied on \(\{h<0\}\) and \(\{h>1\}\) exclude either violation on positive mass. Thus we have \(h\in[0,1]\) with
 \[
 \nu=h\rho,\qquad \mu=(1-h)\rho.
 \]
-Absolute continuity forces \(\rho(h=1)=0\), so \(f=h/(1-h)\) satisfies \(\nu=f\mu\). Sigma-finite pieces are then pasted, and uniqueness follows by integrating over \(\{f>g\}\) and \(\{g>f\}\).
+Absolute continuity forces \(\rho(h=1)=0\), so \(f=h/(1-h)\) satisfies \(\nu=f\mu\). Intersect the two countable finite-mass covers and remove earlier members to obtain disjoint pieces finite for both measures. Define the density piecewise and sum integrals by monotone convergence. On each piece uniqueness follows by integrating over \(\{f>g\}\) and \(\{g>f\}\).
 \end{proof}
 
 \begin{proposition}[chain and reciprocal rules]\label{proposition-chain-and-reciprocal-rules}
@@ -139,6 +142,31 @@ p_Y(y)=\frac1{y\sigma\sqrt{2\pi}}
 \begin{remark}\label{remark-densities-under-smooth-transformations}
 In statistics, \(Z\) is a likelihood ratio; in stochastic calculus, carefully chosen \(Z_t\) changes drift while preserving martingale structure under the new law.
 \end{remark}
+
+\begin{workedexample}[Tilting a uniform law]\label{application-8}
+For uniform \(P\) on \((0,1)\), \(Z(x)=2x\) integrates to one. Under \(Q=ZP\), the interval \((0,t]\) has mass \(t^2\) for \(0<t<1\), so larger values receive more weight.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-8}
+Is the reciprocal density integrable under both laws?
+
+\begin{hint}
+Distinguish the reference measure in each integral.
+\end{hint}
+
+\begin{solution}
+Under \(Q\), \(E_Q[1/Z]=\int_0^1(2x)^{-1}2x\,\mathrm{d}x=1\). Under \(P\), the integral from \(\epsilon\) to one is \(-\log(\epsilon)/2\), diverging at zero. The inverse ratio changes measure in only one direction.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 3.
+- Billingsley, Probability and Measure, §32, for the Radon–Nikodym theorem.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

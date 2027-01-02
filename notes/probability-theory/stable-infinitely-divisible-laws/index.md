@@ -11,6 +11,9 @@ note_chapter: 21
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct an infinitely divisible law from jumps and track the effect of the truncation convention.
+{: .note-learning-goal}
+
 Infinitely divisible laws are precisely the possible weak limits of sums from infinitesimal independent arrays. Stable laws are the self-similar fixed points of such summation. Together they extend Gaussian limit theory to jump limits and heavy tails, and they provide the one-time marginals of Levy processes.
 
 ### Convolution roots and examples
@@ -89,12 +92,12 @@ where
 \]
 Here \(b\in\mathbb R^d\), \(A\) is symmetric nonnegative definite, and \(\nu\) is a Levy measure. For the fixed truncation \(x1_{\{\|x\|\le1\}}\), the triplet \((b,A,\nu)\) is unique.
 \end{theorem}
+{: data-result-status="external"}
 
-\begin{proof}[Proof outline.]
-The drift and Gaussian terms are characteristic exponents of infinitely divisible laws. If \(\nu\) is finite away from zero, the integral is the exponent of a compound Poisson law. Truncate an arbitrary Levy measure to
-\(\{\varepsilon<\|x\|\le R\}\); the corresponding compensated compound Poisson laws are infinitely divisible, and the integrability of \(1\wedge\|x\|^2\) makes their exponents converge locally uniformly to (LK). Levy continuity gives the forward construction.
+\begin{proof}[Construction and the classification theorem.]
+**Construction.** Restrict \(\nu\) to \(\epsilon<\|x\|\le R\). Its mass is finite by the integrability condition. The integral is the exponent of a compound Poisson sum with this intensity and normalized jump law, translated by minus the integral of \(x\) over the retained unit ball (zero intensity gives the zero sum). Add an independent Gaussian with mean \(b\) and covariance \(A\). For \(\|t\|\le M\) the integrand is bounded by \(M^2\|x\|^2/2\) inside the unit ball and two outside. Dominated convergence therefore gives a limit exponent continuous at zero. Lévy continuity supplies its law. Repeating with the triplet divided by any integer \(m\ge1\) gives a law whose \(m\)-fold convolution has the original transform, proving divisibility.
 
-Conversely, take convolution roots \(\mu_n\) and view \(\mu=\mu_n^{*n}\) as a row sum of an infinitesimal array. Compactness of truncated second-moment measures extracts a Gaussian covariance at zero and a vague limit \(\nu\) away from zero. The truncated first moments determine \(b\). Taylor expansion of the row characteristic functions then yields (LK). Uniqueness follows by recovering \(\nu\) from the exponent away from zero, \(A\) from the residual quadratic form, and \(b\) from the linear term.
+**Classification input.** For necessity and uniqueness we use Sato, *Lévy Processes and Infinitely Divisible Distributions*, Theorem 8.1. Its classification of infinitely divisible Euclidean probability laws, beyond the construction here, gives precisely one drift, positive semidefinite Gaussian matrix and measure with no mass at zero and finite integral of \(1\wedge\|x\|^2\) for the displayed truncation. The law in the reverse direction is infinitely divisible on \(\mathbb R^d\), so the theorem applies directly. No moment assumption on the law is needed.
 \end{proof}
 
 The three terms have distinct probabilistic meanings: \(b\) is deterministic drift, \(A\) is continuous Gaussian fluctuation, and \(\nu\) records jump intensity by size and direction. Changing the truncation convention changes \(b\), but not \(A\), \(\nu\), or the law.
@@ -104,10 +107,12 @@ The three terms have distinct probabilistic meanings: \(b\) is deterministic dri
 \begin{theorem}\label{theorem-limits-of-infinitesimal-arrays}
 Every weak limit of row sums of an infinitesimal row-wise independent triangular array is infinitely divisible. Conversely, every infinitely divisible law arises as such a limit.
 \end{theorem}
+{: data-result-status="external"}
 
-\begin{proof}[Proof outline.]
-Partition each row into \(m\) consecutive blocks whose maximal contribution vanishes. Along a subsequence, the block sums have asymptotically identical convolution-scale contributions, so the limiting characteristic function admits an \(m\)th root for every \(m\). This proves infinite divisibility. For the converse, if
-\(\mu=\mu_n^{*n}\), use a row of \(n\) i.i.d. variables with law \(\mu_n\); the roots become infinitesimal after an appropriate centering convention, and every row sum has law \(\mu\).
+\begin{proof}[Limit theorem and proof of the converse.]
+For necessity use the infinitesimal-array limit theorem (Kallenberg, *Foundations of Modern Probability*, 2nd ed., Corollary 15.27, limit laws for null arrays). Its classification input is that for rows of independent summands with maximal probability of exceeding any fixed positive radius tending to zero, every weak limit of their sums is infinitely divisible. Here independence is required within each row only. The maximal probability condition is exactly infinitesimality. Identically distributed blocks cannot be assumed for a heterogeneous row.
+
+For the converse use the triplet above. In row \(n\) take \(n\) independent variables with exponent \(\psi/n\). Multiplying their transforms gives \(e^\psi\) exactly. Each entry converges in law to zero by the continuity theorem since its transform tends to one. All entries have the same law within each row, so the maximum tail probability tends to zero at each positive radius by Portmanteau.
 \end{proof}
 
 ### Stable laws
@@ -142,16 +147,12 @@ i\mu t-\sigma|t|
 \]
 For i.i.d. copies, \(X_1+\cdots+X_n\) has the same stable shape after scaling by \(n^{1/\alpha}\), with a location adjustment when necessary.
 \end{theorem}
+{: data-result-status="external"}
 
-\begin{proof}[Proof outline.]
-Stability turns convolution into the functional equation
-\[
-\psi(at)+\psi(bt)=\psi(ct)+idt
-\]
-for the log characteristic exponent. Continuity and associativity force
-\(c^\alpha=a^\alpha+b^\alpha\) for a unique
-\(\alpha\in(0,2]\). Homogeneity in the Levy-Khintchine representation then forces the Levy measure to have radial density proportional to
-\(r^{-1-\alpha}\), with separate masses in the positive and negative directions. Evaluating the compensated integral gives the displayed formulas. At \(\alpha=2\), the jump term collapses to a Gaussian quadratic exponent.
+\begin{proof}[Classification and its consequences.]
+The classification of stable laws is an external input here (Sato, Chapter 3, §14, stable distributions). In dimension one a nondegenerate stable law has the two displayed characteristic forms, with the logarithm at index one interpreted by continuity at zero. At index two the skewness parameter is immaterial. We verify the scaling consequence, including the exceptional shift.
+
+Write \(c=n^{1/\alpha}\). Independence gives exponent \(n\psi(t)\) for the sum. For \(\alpha\ne1\), \(c^\alpha=n\) and the sign is unchanged, so \(n\psi(t)-\psi(ct)=i(n-c)\mu t\). Thus the sum has law \(cX+(n-c)\mu\). At \(\alpha=1\), substituting \(\log|nt|=\log n+\log|t|\) leaves \(n\psi(t)-\psi(nt)=it(2/\pi)\beta\sigma n\log n\). This gives the required extra translation by uniqueness of transforms.
 \end{proof}
 
 \begin{example}[Examples]\label{example-examples}
@@ -170,23 +171,27 @@ for i.i.d. \(X_i\) and a nondegenerate \(Z\), then \(Z\) is stable. Conversely, 
 \end{theorem}
 
 \begin{proof}
-Split a sum of \(mn\) observations into \(m\) independent blocks of size \(n\). Any weak limit of the normalized full sum must agree, after the induced scaling and centering, with a sum of \(m\) independent copies of the block limit. This is the stability identity. Conversely, sums of i.i.d. stable variables reproduce the same law under their defining normalization.
+Split a sum of \(mn\) observations into \(m\) independent blocks of size \(n\). Any weak limit of the normalized full sum must agree, after the induced scaling and centering, with a sum of \(m\) independent copies of the block limit. To justify that scaling step, use convergence of types (Feller, Vol. II, Chapter XVII): if \(Y_n\Rightarrow Y\) and \(c_nY_n+d_n\Rightarrow W\), with \(c_n>0\) and both limits nondegenerate, then \(W\) is a positive affine image of \(Y\). Here \(Y_n\) is the sum of the independently normalized blocks and \(c_n=a_n/a_{mn}\), \(d_n=(mb_n-b_{mn})/a_{mn}\). Its limit is the sum of \(m\) independent copies of \(Z\), nondegenerate because a transform of modulus less than one somewhere retains this property under powers. Hence every integer convolution power has the same type. For unequal weights, use the equivalent convolution-power criterion for stability (Sato, §13). Conversely, sums of i.i.d. stable variables reproduce the same law under their defining normalization.
 \end{proof}
 
 \begin{proposition}[heavy-tail domain of attraction]\label{proposition-heavy-tail-domain-of-attraction}
 Suppose, for some \(\alpha\in(0,2)\) and slowly varying \(L\),
 \[
-P(X>x)\sim c_+x^{-\alpha}L(x),\qquad
-P(X<-x)\sim c_-x^{-\alpha}L(x),
+\frac{P(X>x)}{x^{-\alpha}L(x)}\to c_+,\qquad \frac{P(X<-x)}{x^{-\alpha}L(x)}\to c_-,
 \]
 with \(c_++c_->0\). Choose \(a_n\) so that
-\(nP(|X|>a_n)\to1\), and use the appropriate truncated-mean centering \(b_n\). Then
+\(nP(|X|>a_n)\to1\), and take \(b_n=nE[X1_{\{|X|\le a_n\}}]\). Then
 \[
 \frac{S_n-b_n}{a_n}\Rightarrow Z_\alpha
 \]
 for an \(\alpha\)-stable law whose skewness is determined by
 \(c_+\) and \(c_-\).
 \end{proposition}
+{: data-result-status="external"}
+
+\begin{proof}[Verification of the domain-of-attraction criterion.]
+Use the stable domain-of-attraction criterion (Feller, Vol. II, Chapter XVII, §5). For i.i.d. real summands with two-sided tail regularly varying with exponent \(-\alpha\), \(0<\alpha<2\), and convergent right-tail proportion, it gives the stable limit at unit total tail scaling with truncated centering, up to location. This general classification is used as a prerequisite. Adding the two hypotheses gives \(P(|X|>x)\sim(c_++c_-)x^{-\alpha}L(x)\). Dividing gives limiting right-tail share \(p=c_+/(c_++c_-)\). For fixed \(y>0\), slow variation now gives \(nP(X>a_n y)\to p y^{-\alpha}\) and left-tail analogue \((1-p)y^{-\alpha}\). These determine skewness \(2p-1\), while the specified centering fixes the drift convention.
+\end{proof}
 
 \begin{remark}\label{remark-domains-of-attraction-and-regular-variation}
 For a non-Gaussian
@@ -194,7 +199,7 @@ For a non-Gaussian
 \[
 \mathbb E|X|^p<\infty\quad\Longleftrightarrow\quad0<p<\alpha.
 \]
-Thus variance is infinite whenever \(\alpha<2\), and the mean is absent when \(\alpha\le1\) except for special principal-value symmetries. The normalization \(n^{1/\alpha}\), modified by a slowly varying factor, replaces \(\sqrt n\).
+Thus variance is infinite whenever \(\alpha<2\), and the mean is absent when \(\alpha\le1\) even when a symmetric principal value exists. The normalization \(n^{1/\alpha}\), modified by a slowly varying factor, replaces \(\sqrt n\).
 \end{remark}
 
 ### Levy processes
@@ -207,8 +212,40 @@ A stochastic process
 \]
 for a Levy-Khintchine exponent \(\psi\). Conversely, every Levy triplet defines such a process with a cadlag modification.
 \end{theorem}
+{: data-result-status="external"}
+
+\begin{proof}[Characteristic functions and the existence theorem.]
+Split \([0,1]\) into \(n\) equal intervals. The increments are independent copies, proving infinite divisibility at time one. Its transform is \(e^\psi\) by (LK). The time \(1/n\) transform divided by \(e^{\psi/n}\) is continuous in frequency, has \(n\)-th power one, and equals one at zero. Connectedness forces it to be one everywhere. Multiplication gives the result at rational times and stochastic continuity extends it to all times by convergence of bounded continuous tests.
+
+Conversely the triplet scaled by \(t\) gives laws with transforms \(e^{t\psi}\). They form a convolution semigroup by multiplication and converge to the point mass at zero as \(t\downarrow0\). Independent increments drawn with these interval laws are consistent under deleting times because adjacent increments add by convolution. Kolmogorov extension gives a process, and the small-time limit gives stochastic continuity. For path regularization use the càdlàg modification theorem for stochastically continuous independent-increment processes (Sato, Chapter 2, Lévy process construction). The constructed process starts at zero and meets these hypotheses.
+\end{proof}
 
 Brownian motion corresponds to a purely Gaussian triplet; a Poisson process to a finite jump measure; and a stable Levy process to a homogeneous jump measure. This decomposition is the jump-process analogue of separating drift, quadratic variation, and compensated noise in stochastic calculus.
+
+\begin{workedexample}[A compensated unit jump]\label{application-21}
+For jump measure \(\lambda\delta_1\), zero Gaussian part and zero drift, the exponent is \(\lambda(e^{it}-1-it)\). This gives \(N-\lambda\) for \(N\sim\mathrm{Poisson}(\lambda)\), since the unit jump lies inside the compensation region.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-21}
+What drift represents \(2N\) under the same cutoff? What if the cutoff includes two?
+
+\begin{hint}
+Compare the two characteristic exponents.
+\end{hint}
+
+\begin{solution}
+The exponent must be \(\lambda(e^{2it}-1)\). With cutoff one and jump measure \(\lambda\delta_2\) there is no compensation, so the drift is zero. Including two subtracts \(2it\lambda\), which must be offset by drift \(2\lambda\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Sato, *Lévy Processes and Infinitely Divisible Distributions*, Chapter 2.
+- Sato, Lévy Processes and Infinitely Divisible Distributions, Chapter 3, for stable laws.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

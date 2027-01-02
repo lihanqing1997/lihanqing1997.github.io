@@ -11,6 +11,9 @@ note_chapter: 31
 ---
 {% capture lesson %}
 
+**Learning goal.** Compose kernels and use harmonicity to turn a hitting problem into a martingale.
+{: .note-learning-goal}
+
 A Markov chain retains the present state as a sufficient summary of its past for prediction of the future. A transition kernel expresses that statement without assuming a countable state space or a transition density. Kernel composition, path-law construction, strong stopping-time restart, and harmonic functions are the basic structural tools.
 
 ### Probability kernels and their actions
@@ -138,11 +141,7 @@ If \(h\) is bounded and \(Kh=h\), then
 \end{proposition}
 
 \begin{proof}
-\[
-\mathbb E[h(X_{n+1})\mid\mathcal F_n]
-=Kh(X_n).
-\]
-Insert the harmonic or subharmonic relation.
+Measurability of \(h\) gives adaptedness and boundedness gives integrability. The one-step Markov property gives \(E[h(X_{n+1})\mid\mathcal F_n]=Kh(X_n)\). Substituting \(Kh=h\) yields the martingale equality. Substituting \(Kh\ge h\) gives the conditional lower bound defining a submartingale.
 \end{proof}
 
 \begin{example}[random walk]\label{example-random-walk}
@@ -157,6 +156,31 @@ When \(\mathbb E\xi_1=0\), the function \(h(x)=x\) is harmonic whenever integrab
 \end{example}
 
 On a countable state space, \(K\) is a stochastic matrix and \(K^n\) is its matrix power. The kernel formulation is the same theory without coordinates and is needed for general-state-space Monte Carlo and diffusion sampling.
+
+\begin{workedexample}[A two-state forecast]\label{application-31}
+With transition rows \((0.8,0.2)\) and \((0.3,0.7)\), the probability of being in state two after two steps from state one is \(0.8(0.2)+0.2(0.7)=0.30\). The two terms condition on the intermediate state.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-31}
+For this kernel find every real harmonic function.
+
+\begin{hint}
+Use the first row of \(Kh=h\).
+\end{hint}
+
+\begin{solution}
+The equation \(0.8h_1+0.2h_2=h_1\) forces \(h_1=h_2\). Any common value also satisfies the second row since it sums to one. Thus the only harmonic functions here are constants.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 5.
+- Norris, Markov Chains, Chapter 1, for discrete transition matrices.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

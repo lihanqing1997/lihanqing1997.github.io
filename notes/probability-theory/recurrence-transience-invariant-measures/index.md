@@ -11,6 +11,9 @@ note_chapter: 33
 ---
 {% capture lesson %}
 
+**Learning goal.** Normalize cycle counts to find stationary masses and distinguish recurrence from convergence of transition probabilities.
+{: .note-learning-goal}
+
 Recurrence classifies whether a chain repeatedly returns to a state; positive recurrence asks whether the mean return time is finite; invariant probabilities describe equilibrium. For irreducible countable chains these ideas fit exactly: an invariant probability exists precisely in the positive recurrent case, and its mass at a state is the reciprocal mean return time.
 
 ### Communication classes and periods
@@ -139,19 +142,16 @@ An irreducible countable-state chain admits an invariant probability \(\pi\) if 
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Suppose \(i\) is positive recurrent. During one regeneration cycle from \(i\) to the next return to \(i\), define
-\[
-\nu_j
-=\mathbb E_i\sum_{n=0}^{T_i^+-1}1_{\{X_n=j\}}.
-\]
-A one-step accounting argument gives \(\nu P=\nu\), and
-\(\sum_j\nu_j=\mathbb E_iT_i^+<\infty\). Thus
-\(\pi_j=\nu_j/\mathbb E_iT_i^+\) is invariant. Since exactly one visit to \(i\) occurs at the start of each cycle,
-\(\nu_i=1\), yielding the formula.
+\begin{proof}
+Fix \(i\) and write \(\tau=T_i^+\). First assume a stationary probability \(\pi\). Every \(\pi_i>0\) since some state has positive mass and a positive-probability path to \(i\). Under stationarity the events that time \(k\) is the last visit to \(i\) are disjoint and each has probability \(\pi_i P_i(\tau=\infty)\). Their sum is finite, forcing recurrence. By irreducibility any \(j\) hits \(i\) almost surely: otherwise following a simple path from \(i\) to \(j\) and then avoiding \(i\) would contradict recurrence.
 
-Conversely, start the chain in an invariant probability \(\pi\). Kac's recurrence argument applies stationarity to visits to \(i\) and gives
-\(\mathbb E_iT_i^+=1/\pi_i<\infty\) for every state with \(\pi_i>0\). Irreducibility makes all \(\pi_i\) positive. Uniqueness follows by the same regenerative occupation formula.
+Decompose \(P_\pi(X_n=j)\) by the last visit to \(i\) at or before \(n\). A visit at time \(n-k\) with no later return contributes \(\pi_iP_i(X_k=j,\tau>k)\) by the Markov property. The probability of no visit tends to zero by the hitting argument. Hence
+\[
+\pi_j=\pi_i\sum_{k\ge0}P_i(X_k=j,\tau>k)=\pi_i\nu_j.
+\]
+Summing in \(j\) by Tonelli gives \(1=\pi_i E_i\tau\). This proves positive recurrence and determines every coordinate uniquely.
+
+Conversely if \(E_i\tau<\infty\), the cycle counts \(\nu_j\) above sum to this mean. Conditioning at \(k\) on \(\{k<\tau\}\) gives \((\nu P)_j=E_i\sum_{k=1}^\tau1_{\{X_k=j\}}\). The omitted initial and added final states both equal \(i\), so this equals \(\nu_j\). Normalize by \(E_i\tau\) to obtain the invariant probability.
 \end{proof}
 
 \begin{example}[birth-death chain]\label{example-birth-death-chain}
@@ -180,21 +180,40 @@ for every \(i,j\). Equivalently,
 \(\|P^n(i,\cdot)-\pi\|_{\mathrm{TV}}\to0\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Irreducibility and aperiodicity imply that some power \(P^m\) has all entries positive. Let
-\(\varepsilon=\sum_j\min_iP^m(i,j)>0\), and write
-\(P^m(i,\cdot)=\varepsilon\nu+(1-\varepsilon)R_i\).
-This common-part decomposition couples two \(m\)-step transitions with probability at least \(\varepsilon\), yielding the contraction
-\[
-\|\mu P^m-\eta P^m\|_{\mathrm{TV}}
-\le(1-\varepsilon)\|\mu-\eta\|_{\mathrm{TV}}.
-\]
-Iteration gives a unique fixed probability and convergence to it. Periodicity is exactly the obstruction to full-time convergence.
+\begin{proof}
+A finite collection of return lengths at a fixed state has gcd one because the successive gcd values stabilize. Their nonnegative sums include all sufficiently large integers: modulo the first length the generated residues form a subgroup (finite multiples give inverses), hence all residues by gcd one. Choose one nonnegative sum per residue and add copies of the first length. Concatenating with fixed paths into and out of the state shows \(P^m(i,j)>0\) simultaneously for all pairs for sufficiently large \(m\), by finiteness.
+
+A stationary law exists since the averages \(n^{-1}\sum_{k<n}\delta_i P^k\) have a convergent subsequence in the finite simplex and multiplication by \(P\) changes only the endpoints divided by \(n\). Put \(a_j=\min_iP^m(i,j)\), \(\epsilon=\sum_j a_j>0\). If \(\epsilon=1\) all rows coincide. Otherwise subtract the common vector \(a\) and divide by \(1-\epsilon\) to get a stochastic matrix. Such matrices contract total variation by the triangle inequality on the sum of absolute coordinates. The common vector cancels between probability laws, so every \(m\) steps contract distance to stationarity by \(1-\epsilon\). Remaining steps cannot increase distance. This proves convergence and uniqueness.
 \end{proof}
 
 \begin{remark}\label{remark-convergence-to-equilibrium}
 A null recurrent chain returns almost surely but has no finite invariant mass. The simple symmetric walk on \(\mathbb Z\) is the standard example: counting measure is invariant, but cannot be normalized to a probability.
 \end{remark}
+
+\begin{workedexample}[Alternating states]\label{application-33}
+The deterministic two-state flip returns in exactly two steps. Its invariant masses are both \(1/2\), but starting from state one its probability there alternates between one and zero. Periodicity blocks ordinary convergence.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-33}
+Replace the flip by staying with probability \(1/4\) and flipping otherwise. How fast does the first-state probability converge?
+
+\begin{hint}
+Subtract one half in the scalar recursion.
+\end{hint}
+
+\begin{solution}
+The update is \(p_{n+1}=p_n/4+3(1-p_n)/4\). Hence \(p_{n+1}-1/2=-(p_n-1/2)/2\). Iteration gives an alternating error of magnitude \(2^{-n}|p_0-1/2|\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 5.
+- Norris, Markov Chains, §§1.5–1.8, for return times and invariant measures.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

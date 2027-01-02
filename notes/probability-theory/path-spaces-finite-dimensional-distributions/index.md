@@ -11,6 +11,9 @@ note_chapter: 30
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish finite-dimensional convergence from convergence in the uniform path topology.
+{: .note-learning-goal}
+
 A stochastic process becomes a single random element once a path space and topology are chosen. That choice determines which features are continuous, which compactness criterion expresses tightness, and what process-level convergence means. Finite-dimensional laws describe values at finitely many times; topology controls the behavior between those times.
 
 ### Continuous and cadlag path spaces
@@ -94,7 +97,7 @@ If
 \end{proposition}
 
 \begin{proof}
-Apply the continuous mapping theorem to the vector evaluation map. It is continuous everywhere on \(C\), and at a cadlag path in \(D\) precisely when that path is continuous at the selected times.
+Apply the continuous mapping theorem to the vector evaluation map. It is continuous everywhere on \(C\), and in \(D\) at every path continuous at the selected interior times. Indeed the time changes and their inverses converge uniformly to the identity, so the evaluation arguments approach the selected times. Endpoint evaluations are always continuous in \(J_1\) because both endpoints are fixed.
 \end{proof}
 
 \begin{example}[finite-dimensional convergence without tightness]\label{example-finite-dimensional-convergence-without-tightness}
@@ -145,7 +148,7 @@ is uniformly bounded and equicontinuous, hence relatively compact by Arzelà–A
 \end{proof}
 
 \begin{corollary}[moment criterion]\label{corollary-moment-criterion}
-If, uniformly in \(n\),
+For continuous versions suppose, uniformly in \(n\),
 \[
 \mathbb E\|X_n(t)-X_n(s)\|^\alpha
 \le C|t-s|^{1+\beta}
@@ -154,7 +157,36 @@ for some \(\alpha,\beta>0\), and \(X_n(0)\) is tight, then
 \(\{X_n\}\) is tight in \(C[0,T]\).
 \end{corollary}
 
+\begin{proof}
+Rescale time to \([0,1]\) and choose \(0<\gamma<\beta/\alpha\). At dyadic level \(j\), Markov and the union bound over the \(2^j\) edges bound the probability that some increment exceeds \(K2^{-j\gamma}\) by \(C'K^{-\alpha}2^{-j(\beta-\alpha\gamma)}\). Sum over levels and choose \(K\) making this below \(\epsilon/2\) uniformly. On the complementary event the grid chaining argument of Chapter 29 gives a common Hölder constant \(C_\gamma K\), using continuity to identify grid limits. Tightness at zero supplies a uniform bound there except with probability \(\epsilon/2\). Both bounds together define a closed, uniformly bounded, equicontinuous family, compact by Arzelà–Ascoli. Its mass is at least \(1-\epsilon\) for every \(n\).
+\end{proof}
+
 Combining tightness with finite-dimensional convergence gives the standard process-convergence method: Prokhorov yields convergent subsequences, finite-dimensional laws identify every subsequential limit, and uniqueness forces convergence of the whole sequence. <a href="{{ '/notes/probability-theory/donsker-theorem-brownian-bridge/' | relative_url }}">Donsker's theorem</a> is the canonical example.
+
+\begin{workedexample}[A moving tent]\label{application-30}
+On \([0,1]\), \(x_n(t)=(1-|nt-1|)^+\) is eventually zero at each fixed time, but its maximum is always one. A weak limit in continuous paths would have all rational evaluations zero, hence would vanish by continuity. The maximum functional rules this out.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-30}
+Show that the tent sequence violates the tightness modulus criterion.
+
+\begin{hint}
+Compare times zero and \(1/n\).
+\end{hint}
+
+\begin{solution}
+For any \(\delta>0\), choose \(n>1/\delta\). These two times differ by less than \(\delta\) and the values differ by one. Thus the probability of oscillation above \(1/2\) is one for every sufficiently large index, irrespective of the mesh.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Billingsley, *Convergence of Probability Measures*, 2nd ed., Chapter 2.
+- Billingsley, Convergence of Probability Measures, 2nd ed., Chapter 3, for the Skorokhod space.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

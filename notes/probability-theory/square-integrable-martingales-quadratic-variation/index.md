@@ -11,6 +11,9 @@ note_chapter: 27
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute realized and predictable variations and compare their roles in mean-square convergence.
+{: .note-learning-goal}
+
 Square-integrable martingales carry a Hilbert-space geometry. Their increments are orthogonal in \(L^2\); realized squared increments form quadratic variation; and conditional squared increments form its predictable compensator. These objects separate observed path variation from its conditional variance budget.
 
 ### Orthogonal martingale increments
@@ -62,6 +65,10 @@ A square-integrable martingale converges in \(L^2\) if and only if
 \]
 equivalently \(\sup_n\mathbb EM_n^2<\infty\).
 \end{corollary}
+
+\begin{proof}
+The preceding identity says that squared distances between terms are tails of the nonnegative series. Hence the series converges precisely when the martingale is Cauchy in the complete space \(L^2\). Taking \(m=0\) and using \(E[M_0(M_n-M_0)]=0\) by conditioning on \(\mathcal F_0\) gives \(EM_n^2=EM_0^2+\sum_{k\le n}E(\Delta M_k)^2\), proving the last equivalence.
+\end{proof}
 
 ### Optional and predictable quadratic variation
 
@@ -189,6 +196,31 @@ For conditionally heteroskedastic differences
 \]
 The first is realized variation; the second is its predictable conditional mean.
 \end{example}
+
+\begin{workedexample}[Random squared increments]\label{application-27}
+Take independent increments equal to zero with probability one half and to each of \(\pm2\) with probability one quarter. Each squared increment is zero or four, while its conditional mean is two. The predictable bracket is \(2n\) and the realized variation is four times the number of moves.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-27}
+Does the series of these increments weighted by \(1/k\) converge in mean square?
+
+\begin{hint}
+Compute its predictable bracket.
+\end{hint}
+
+\begin{solution}
+The deterministic weights preserve centering and predictability. The expected squared increments are \(2/k^2\), a summable sequence. Orthogonality makes the squared norm of each tail its variance sum, tending to zero, so completeness gives convergence.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 4.
+- Williams, Probability with Martingales, Chapter 12, for orthogonal increments.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

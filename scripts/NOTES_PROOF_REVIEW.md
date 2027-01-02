@@ -12,6 +12,14 @@ The following eight chapters received learning goals, worked material, exercises
 - Empirical Processes — [Overview](../notes/empirical-processes/overview-and-roadmap/index.md), [Bounded function spaces](../notes/empirical-processes/bounded-function-spaces/index.md).
 - Statistical Decision Theory — [Overview](../notes/statistical-decision-theory/overview-and-roadmap/index.md), [Empirical measures and VC classes](../notes/statistical-decision-theory/empirical-measures-and-vc-classes/index.md).
 
+## Probability Theory follow-up
+
+The remaining 51 chapters received proof revisions, learning goals, worked examples, exercises with hints and solutions, and reading references. Together with the four chapters above this covers the 55-chapter sequence. See the [current chapter inventory](reviews/probability-theory.md) for individual review cues.
+
+The corrections include the upcrossing estimate, conditions for optional sampling, the distinction between convergence in probability and convergence in mean, and the initial value in the stochastic exponential. The local time chapter now explains why the symmetric convention matters for a continuous semimartingale with a finite-variation part.
+
+Some arguments depend on results from the literature. For example, Chapter 21 imports the limit theorem for infinitesimal arrays and proves the converse. Chapter 47 proves the good-integrator implication for a locally square-integrable martingale part and cites the full characterization. Chapter 54 uses local time existence and proves the approximation. A recorded proof or solution still needs mathematical judgment even when no structural issue is flagged.
+
 ## Original audit
 
 ## First priority — corrections with direct evidence

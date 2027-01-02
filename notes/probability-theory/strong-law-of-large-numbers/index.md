@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Use a variance series to prove almost sure convergence of averages with unequal variances.
+{: .note-learning-goal}
+
 The strong law of large numbers is a pathwise theorem: outside one null set, every sufficiently late sample average is close to its mean. The proof below isolates the three mechanisms that recur throughout almost-sure asymptotics: a maximal inequality, convergence of a random series, and truncation of rare large observations.
 
 ### Kolmogorov's maximal inequality
@@ -105,7 +108,7 @@ then
 \end{corollary}
 
 \begin{proof}
-Apply the convergence criterion to \(X_n/n\), then apply Kronecker's lemma with \(b_n=n\).
+The scaled variables \(X_n/n\) remain independent and centered. Their variances sum to the finite series in the hypothesis, so the preceding series criterion gives almost sure convergence of \(\sum_n X_n/n\). On each path where this holds use Kronecker's lemma with \(b_n=n\). Its weighted average is precisely \(n^{-1}\sum_{k\le n}X_k\).
 \end{proof}
 
 ### The i.i.d. strong law
@@ -177,6 +180,31 @@ If \(X_i\) are standard Cauchy, stability gives \(S_n/n\stackrel d=X_1\) for eve
 \end{example}
 
 For dependent sequences, strong laws are often consequences of ergodicity rather than independence; see the <a href="{{ '/notes/probability-theory/ergodic-theorems/' | relative_url }}">ergodic theorem</a>. For Banach-valued or function-indexed averages, geometry and uniform laws enter through functional analysis and empirical-process theory.
+
+\begin{workedexample}[Slow variance growth]\label{application-16}
+For independent centered \(X_k\) with variance \(\sqrt{k}\), the series for the averages is \(\sum k^{-3/2}<\infty\). The strong law therefore holds even though variances grow without bound.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-16}
+For independent centered normals of variance \(k\), does the average converge to zero almost surely?
+
+\begin{hint}
+Compute its exact Gaussian law.
+\end{hint}
+
+\begin{solution}
+The average is centered normal with variance \(n(n+1)/(2n^2)\to1/2\). Its limit in law is nondegenerate, excluding convergence in probability and hence almost sure convergence to zero. Divergence of the variance series alone would not prove this.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 2.
+- Etemadi, An elementary proof of the strong law of large numbers (1981), for the pairwise independent case.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

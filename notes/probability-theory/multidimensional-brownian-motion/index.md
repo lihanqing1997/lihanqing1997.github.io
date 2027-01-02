@@ -11,6 +11,9 @@ note_chapter: 43
 ---
 {% capture lesson %}
 
+**Learning goal.** Use radial harmonic functions to distinguish hitting a ball from hitting its center.
+{: .note-learning-goal}
+
 Multidimensional Brownian motion is simultaneously a vector of independent one-dimensional Brownian motions and an isotropic diffusion. Linear transformations generate correlated Brownian motions; radial functions reveal the dimension-dependent transition from recurrence to transience.
 
 ### Definition and covariance structure
@@ -41,6 +44,10 @@ For every \(u\in\mathbb R^d\),
 \operatorname{Var}(u^\top B_t)=t\|u\|^2.
 \]
 \end{proposition}
+
+\begin{proof}
+For \(s\le t\) write \(B_t=B_s+(B_t-B_s)\). The centered independent increment contributes zero cross expectation, leaving \(E B_s B_s^\top=sI_d\). Transposition covers the reverse order. A linear projection preserves continuous paths and independent Gaussian increments. On a length \(h\) interval its variance is \(u^\top(hI_d)u=h\|u\|^2\). At \(u=0\) this means the degenerate zero process.
+\end{proof}
 
 ### Orthogonal and linear transformations
 
@@ -129,15 +136,10 @@ Brownian motion is recurrent in dimensions \(d=1,2\) and transient in dimensions
 \(d\ge3\). More precisely, for \(d\ge3\) every bounded ball is eventually left forever almost surely.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The preceding hitting probability is strictly below one in \(d\ge3\), and the strong Markov property plus exits through expanding spheres yields transience. In \(d=2\), replace
-\(\|x\|^{2-d}\) by the harmonic function \(\log\|x\|\). The annulus formula becomes
-\[
-P_x(\tau_r<\tau_R)
-=\frac{\log R-\log\|x\|}
-{\log R-\log r}\to1
-\]
-as \(R\to\infty\), proving repeated returns to every disk. The one-dimensional case follows from level hitting.
+\begin{proof}
+Chapter 40 gives the one-dimensional assertion. Every finite sphere enclosing the start is reached almost surely, since one coordinate alone eventually reaches that radius. In \(d\ge3\), after first reaching radius \(R>r\) the strong Markov property and the preceding formula give probability \((r/R)^{d-2}\) of ever returning to radius \(r\). Visiting the ball at arbitrarily late times requires this return for every such \(R\). Its probability is bounded by the displayed quantity for each \(R\), hence zero. Intersect over positive integer \(r\) to cover all bounded balls.
+
+In the plane \(\Delta\log\|x\|=0\) away from zero by radial differentiation. Stop the resulting bounded harmonic martingale on exiting the annulus. Its exit time is finite by the coordinate argument. For \(r<\|x\|<R\), the equation \(\log\|x\|=p\log r+(1-p)\log R\) gives \(p=\log(R/\|x\|)/\log(R/r)\to1\). Thus any fixed disk is reached almost surely from outside. Apply this after every integer time, using the Markov property and a smaller disk inside the desired one. Taking countably many rational centers and radii gives simultaneous visits arbitrarily late to every open disk. This concerns neighborhoods, not hitting individual planar points.
 \end{proof}
 
 ### Exit from a ball
@@ -159,6 +161,31 @@ Stop the martingale
 \]
 Since \(\|B_{\tau_R}\|=R\), solve for the expectation.
 \end{proof}
+
+\begin{workedexample}[Three-dimensional return]\label{application-43}
+Starting at radius six in dimension three, the chance of ever reaching radius two is \(2/6=1/3\). For radius \(r\downarrow0\) the bound \(r/6\) tends to zero, excluding a hit of the origin.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-43}
+Why does planar recurrence still permit zero probability of hitting the origin from a nonzero start?
+
+\begin{hint}
+Fix the outer radius before shrinking the inner radius.
+\end{hint}
+
+\begin{solution}
+For fixed \(R>\|x\|\), hitting zero before exiting requires reaching every smaller positive radius. The annulus probability \(\log(R/\|x\|)/\log(R/r)\) tends to zero as \(r\downarrow0\). A path hitting zero at finite time is bounded up to that time, so it would do so before leaving some integer-radius disk. This is a countable union of null events.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Karatzas and Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed., Chapter 2.
+- Mörters and Peres, Brownian Motion, Chapter 3, for recurrence and transience.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

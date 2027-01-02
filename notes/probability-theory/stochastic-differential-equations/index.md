@@ -11,6 +11,9 @@ note_chapter: 53
 ---
 {% capture lesson %}
 
+**Learning goal.** Use a common driving noise to compare solutions and locate the role of growth in preventing explosion.
+{: .note-learning-goal}
+
 A stochastic differential equation specifies local drift and covariance and asks for a global random path realizing them. Well-posedness has several levels: existence in law, pathwise construction from a given Brownian motion, uniqueness in law, and pathwise uniqueness. Lipschitz coefficients give all of them; weaker coefficients require these notions to be kept distinct.
 
 ### Strong and weak solutions
@@ -98,27 +101,23 @@ If \(X^x,X^y\) solve the same Lipschitz SDE from \(x,y\), then
 \end{proposition}
 
 \begin{proof}
-Repeat the uniqueness estimate but retain the initial difference, then apply Gronwall.
+Use the same driving Brownian motion for both solutions. Write \(D(t)=E\sup_{s\le t}\|X_s^x-X_s^y\|^2\). The square of a sum of three terms is at most three times the sum of squares. For the drift difference use Cauchy–Schwarz in time, giving \(TL^2\int_0^tD(s)\,\mathrm{d}s\). For the stochastic difference Doob and the isometry give \(4L^2\int_0^tD(s)\,\mathrm{d}s\). Hence \(D(t)\le3\|x-y\|^2+3(T+4)L^2\int_0^tD(s)\,\mathrm{d}s\). Gronwall gives \(C_T=3e^{3(T+4)L^2T}\).
 \end{proof}
 
 ### Local coefficients and explosion
 
 \begin{theorem}\label{theorem-local-coefficients-and-explosion}
-If \(b,\sigma\) are locally Lipschitz, there is a unique maximal strong solution up to an explosion time
+For the same square-integrable initial condition, suppose \(b,\sigma\) are locally Lipschitz in space uniformly on finite time intervals and bounded on compact time-space sets. Then there is a unique maximal strong solution up to an explosion time
 \[
 \zeta=\lim_{R\to\infty}\inf\{t:\|X_t\|\ge R\}.
 \]
 A linear-growth bound implies \(\zeta=\infty\) almost surely.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Truncate the coefficients outside balls to obtain globally Lipschitz equations. Pathwise uniqueness makes their solutions agree until they leave the smaller ball, so they patch into a maximal solution. The stopped moment estimate gives
-\[
-P(\tau_R\le T)
-\le R^{-2}\mathbb E\sup_{t\le T}\|X_{t\wedge\tau_R}\|^2
-\le C_T/R^2,
-\]
-and \(R\to\infty\) rules out explosion under linear growth.
+\begin{proof}
+Compose each coefficient with the nearest-point projection onto the closed radius-\(R\) ball. This projection is 1-Lipschitz, so on any fixed horizon the modified coefficients are globally Lipschitz and bounded. The preceding theorem constructs a strong solution. For larger radii the estimates for the difference hold until either solution exits the smaller ball. The initial difference is zero, so Gronwall makes the solutions agree up to this time. By continuity their smaller-ball exits coincide. Thus the increasing exit times define a consistent solution before \(\zeta\), unique by the same comparison. A continuous extension across a finite explosion time would be bounded on the compact interval ending there, contradicting exits at arbitrarily large radii.
+
+Under linear growth the projected coefficients have the same growth constant since projection decreases the norm. The moment proof above uses only that growth bound, giving \(E\sup_{t\le T}\|X_{t\wedge\tau_R}\|^2\le C_T(1+E\|X_0\|^2)\) uniformly in \(R\). Markov's inequality bounds \(P(\tau_R\le T)\) by this quantity divided by \(R^2\). Let \(R\) increase and then take the union over integer horizons.
 \end{proof}
 
 ### Yamada-Watanabe principle
@@ -127,8 +126,14 @@ and \(R\to\infty\) rules out explosion under linear growth.
 Weak existence plus pathwise uniqueness implies existence of a unique strong solution. In particular, pathwise uniqueness upgrades uniqueness in law.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Disintegrate the joint law of a weak solution \((X,B)\) conditionally on the Brownian path and initial value. Couple two conditionally independent draws from this regular conditional law over the same \(B\). Pathwise uniqueness forces the two draws to agree almost surely, so the conditional law is a point mass. A measurable-selection argument therefore writes \(X\) as a measurable functional of \((X_0,B)\), giving a strong solution and uniqueness in law.
+\begin{proof}
+Consider a weak solution with fixed initial law, Brownian noise relative to its filtration and measurable coefficients on Euclidean state space. The input \(Y=(X_0,B)\) has product law because future Brownian increments are independent of the initial field. By Chapter 9 on the standard Borel continuous path spaces, let \(K(Y,\cdot)\) be the conditional law of the solution path. Given \(Y\), draw two paths independently from this kernel.
+
+**Compatibility.** For each time \(t\), conditional expectations of bounded tests of the solution up to \(t\) given the entire input depend only on the input up to \(t\). Indeed test against products of a past input function and a future increment function. Independence of future increments from the original filtration factors out the latter expectation. A monotone class argument extends the product identity to all input tests. In the coupled system conditional expectations of products of two past path tests are products of these past-input functions. Factoring future increments out once more shows \(B\) is Brownian in the joint filtration.
+
+Each input-path pair has the original law, hence solves the equation. For the stochastic integral this law assertion follows by approximating the predictable integrand after localization by elementary functions of the canonical past in the Itô norm. Each elementary sum has the same joint law with its inputs, and the isometry passes equality in law to the limit. Equality of the equations at rational times then extends by continuity. Pathwise uniqueness forces the two sampled paths to coincide almost surely.
+
+For each set of a countable separating base, conditional independence now gives \(K(Y,A)(1-K(Y,A))=0\) almost surely. Outside one null set, intersect the probability-one choices of these sets or their complements. The intersection has mass one and contains at most one path, hence the kernel is a point mass. The selected path is measurable since inverse images of base sets are given by \(K(Y,A)=1\). Compatibility gives adaptedness in the completed input filtration at every time. Applying this path map to any input of the same law constructs a strong solution. Coupling two different weak laws by the same construction forces their paths to agree as well, proving uniqueness in law.
 \end{proof}
 
 ### Generator and martingale problem
@@ -196,6 +201,31 @@ L^*\pi=\nabla\mathbin{\cdot}(\pi\nabla U)+\Delta\pi=0.
 \]
 This diffusion is the continuous-time basis of Langevin Monte Carlo. Its Euler discretization inherits the consistency-versus-stability questions developed for <a href="{{ '/notes/numerical-analysis/initial-value-problems-odes/' | relative_url }}">numerical initial-value problems</a>, but strong and weak stochastic errors require additional martingale estimates.
 \end{example}
+
+\begin{workedexample}[A locally Lipschitz explosion]\label{application-53}
+With zero diffusion and drift \(b(x)=x^2\), a positive initial value \(x\) gives \(X_t=x/(1-xt)\) by separation of variables. Uniqueness holds locally but the solution explodes at \(1/x\), illustrating why local Lipschitz continuity alone is insufficient.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-53}
+Compare two solutions of \(\mathrm{d}X_t=-aX_t\,\mathrm{d}t+\mathrm{d}B_t\), \(a>0\), driven by the same Brownian motion.
+
+\begin{hint}
+Subtract the equations before estimating.
+\end{hint}
+
+\begin{solution}
+The noises cancel. The difference solves \(D'_t=-aD_t\) with \(D_0=x-y\), so \(D_t=e^{-at}(x-y)\). The squared distance decays exactly as \(e^{-2at}\|x-y\|^2\). Independent driving motions would leave a stochastic difference.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Karatzas and Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed., Chapter 5.
+- Øksendal, Stochastic Differential Equations, Chapter 5, for solution theory.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 41
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify a space-time harmonic polynomial and justify when its stopped expectation is preserved.
+{: .note-learning-goal}
+
 Brownian martingales encode its driftless increments in algebraic forms adapted to different questions. Polynomial martingales measure moments, exponential martingales control barriers and change measure, and space-time harmonic functions connect conditional expectation to the heat equation.
 
 ### Linear and quadratic martingales
@@ -142,7 +145,7 @@ Let
 \[
 \partial_tu+\frac12\partial_{xx}u=0.
 \]
-Under sufficient growth control for integrability,
+Assume \(E\int_0^T|\partial_xu(s,B_s)|^2\,\mathrm{d}s<\infty\). Then
 \[
 u(t,B_t)
 \]
@@ -157,7 +160,7 @@ Ito's formula gives
 \left(\partial_tu+\frac12\partial_{xx}u\right)(t,B_t)\,\mathrm{d} t
 +\partial_xu(t,B_t)\,\mathrm{d}B_t.
 \]
-The PDE cancels the finite-variation drift. The remaining stochastic integral is a local martingale and is a true martingale under the stated integrability control.
+The PDE cancels the finite-variation drift. The assumed integral bound is precisely the square-integrability condition of Chapter 48. The Itô isometry makes the remaining stochastic integral a square-integrable martingale. Adding the deterministic initial value preserves its conditional mean identity.
 \end{proof}
 
 \begin{corollary}\label{corollary-space-time-harmonic-functions}
@@ -200,6 +203,31 @@ h(B_{t\wedge\tau_U})-h(B_0)
 \]
 The second term vanishes. Localization inside \(U\) controls the stochastic integral.
 \end{proof}
+
+\begin{workedexample}[A fourth-degree martingale]\label{application-41}
+For \(u(t,x)=x^4-6tx^2+3t^2\), the time derivative is \(-6x^2+6t\), while half the second spatial derivative is \(6x^2-6t\). They cancel. The spatial derivative is polynomial, so its squared expectation is bounded on each finite horizon by Gaussian moments.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-41}
+Use the fourth-degree martingale to recover \(EB_t^4\).
+
+\begin{hint}
+Take expectations and use the second moment.
+\end{hint}
+
+\begin{solution}
+Its initial value is zero. Thus \(0=EB_t^4-6tEB_t^2+3t^2\). Substituting \(EB_t^2=t\) and rearranging gives \(EB_t^4=3t^2\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Karatzas and Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed., Chapter 2.
+- Revuz and Yor, Continuous Martingales and Brownian Motion, Chapter II, for continuous martingales.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

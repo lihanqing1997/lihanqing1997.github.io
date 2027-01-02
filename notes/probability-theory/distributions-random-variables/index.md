@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a transformed law by taking inverse images, including atoms.
+{: .note-learning-goal}
+
 A random variable is a measurable map, and its distribution is the pushforward measure it induces. This viewpoint separates the random object from the particular probability space used to realize it.
 
 ### Random variables as measurable maps
@@ -52,8 +55,12 @@ If a real \(X\) has density \(p\), then
 \[
 \mathbb E[g(X)]=\int_{\mathbb R}g(x)p(x)\,\mathrm{d}x.
 \]
-If \(P(X=x_j)=p_j\), then \(\mathbb E[g(X)]=\sum_jg(x_j)p_j\). Both are instances of integration against \(P_X\), not separate definitions of expectation.
+For distinct atoms exhausting the law, if \(P(X=x_j)=p_j\), then \(\mathbb E[g(X)]=\sum_jg(x_j)p_j\). Both are instances of integration against \(P_X\), not separate definitions of expectation.
 \end{corollary}
+
+\begin{proof}
+For a nonnegative or integrable test, the preceding formula integrates \(g\) against the law. In the density case substitution of \(P_X(\mathrm{d}x)=p(x)\,\mathrm{d}x\) gives the first expression. For atoms, integrate against the finite partial sums of \(p_j\delta_{x_j}\), then use monotone convergence for \(g^+,g^-\) separately. Integrability prevents an undefined difference.
+\end{proof}
 
 ### Functions of random variables
 
@@ -106,6 +113,31 @@ X=Y\text{ a.s.}\quad\Longrightarrow\quad X\stackrel d=Y
 \]
 cannot be reversed. Equality in law says only that all measurable tests have the same distributional averages; it says nothing about how \(X\) and \(Y\) are coupled on a common sample space. Two independent standard normals have the same law but satisfy \(P(X=Y)=0\).
 \end{remark}
+
+\begin{workedexample}[The positive part]\label{application-3}
+For \(X\) uniform on \([-1,1]\), \(Y=\max(X,0)\) has \(P(Y=0)=1/2\). For \(0<y<1\), \(P(Y\le y)=(1+y)/2\), so its remaining mass has density \(1/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-3}
+Find the law and mean of \(X^2\) for the same uniform input.
+
+\begin{hint}
+Start with a symmetric interval.
+\end{hint}
+
+\begin{solution}
+For \(0\le t\le1\), the preimage is \([-\sqrt t,\sqrt t]\), of probability \(\sqrt t\). The cdf is zero below zero and one above one, with no jumps. Its density on the interior is \(1/(2\sqrt t)\), giving mean \(\int_0^1\sqrt t/2\,\mathrm{d}t=1/3\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 1.
+- Billingsley, Probability and Measure, §20, for distributions and integration.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

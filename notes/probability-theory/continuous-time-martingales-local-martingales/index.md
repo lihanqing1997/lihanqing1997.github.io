@@ -11,6 +11,9 @@ note_chapter: 45
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct a right-continuous martingale version and identify when localization preserves expectations.
+{: .note-learning-goal}
+
 Continuous-time martingale theory adds two issues absent from a finite discrete grid: one must choose path-regular versions, and many natural stochastic integrals are martingales only after stopping. Localization permits bounded arguments to be reused without pretending that local and true martingales have the same expectation behavior.
 
 ### Martingales and regular versions
@@ -30,8 +33,12 @@ Under the usual conditions on the filtration, every martingale whose mean functi
 \(t\mapsto\mathbb EM_t\) is right-continuous has a cadlag modification. In particular, martingales are normally identified with their cadlag versions.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Restrict the process to dyadic rational times. The discrete upcrossing inequality shows that, simultaneously for every rational interval \([a,b]\), only finitely many upcrossings occur near each time. Therefore left and right limits exist along dyadic rationals outside one null set. Define the right-limit process there. Right continuity of the filtration makes the limit adapted, while conditional Fatou and right continuity of expectations identify it with the original variables and preserve the martingale property.
+\begin{proof}
+Fix a positive integer \(T\) and sample on nested dyadic grids through \(T\). The upcrossing counts increase under refinement. Chapter 24 bounds their expectations for each rational \(a<b\) by \(E(M_T-a)^+/(b-a)\). Monotone convergence gives finitely many crossings almost surely. The maximal inequality for \(|M|\) bounds the chance of any grid value exceeding \(K\) in absolute value by \(E|M_T|/K\), also on the union of the grids by continuity from below. Thus the dyadic values are bounded almost surely.
+
+Intersect over integer horizons and rational intervals. A missing one-sided limit would give oscillations across a rational interval and arbitrarily many finite ordered upcrossings, contradicting the bound. Define the new value at each time by the dyadic right limit. It is right continuous with left limits: a sequence violating either property could be approximated point by point from the right by dyadic values on the same side, contradicting that one-sided dyadic limit. On the null exceptional set use the zero path, permissible by completeness.
+
+For fixed \(t<T\) take dyadics \(q_j\downarrow t\) strictly from above. Each \(M_{q_j}=E[M_T\mid\mathcal F_{q_j}]\). These variables are uniformly integrable: truncate \(M_T\) at height \(K\), leaving uniformly bounded conditional means plus remainders of \(L^1\) norm at most \(E[|M_T|1_{\{|M_T|>K\}}]\). Hence their almost sure limit is also an \(L^1\) limit. Right continuity of the filtration makes it \(\mathcal F_t\)-measurable. Testing on each \(A\in\mathcal F_t\) and passing to the limit gives \(E[1_A M_t]\), so the new value equals \(M_t\) almost surely. This establishes modification and preserves the martingale identities.
 \end{proof}
 
 ### Localization
@@ -50,13 +57,13 @@ If \(M\) is a continuous local martingale, then
 \[
 \tau_n=\inf\{t\ge0:|M_t|\ge n\}\wedge n
 \]
-localizes \(M\) after intersecting with any original localizing sequence. The stopped processes are bounded on compact time intervals.
+localizes \(M\) after intersecting with any original localizing sequence. The stopped processes are bounded by \(n+|M_0|\), hence by deterministic constants if \(M_0\) is bounded.
 \end{proposition}
 
 \begin{proof}
 The hitting times are stopping times by continuity. If \(\sigma_n\) is an original localizing sequence, then
 \(\rho_n=\sigma_n\wedge\tau_n\) still increases to infinity. A stopped martingale stopped again remains a martingale, and
-\(|M_{t\wedge\rho_n}|\le n\) up to the harmless terminal continuity value.
+\(|M_{t\wedge\rho_n}|\le n\) by continuity when \(|M_0|<n\). Otherwise the stop is zero and the absolute stopped value is \(|M_0|\).
 \end{proof}
 
 A local martingale identity may be used safely after first inserting
@@ -147,6 +154,31 @@ The first condition gives uniform integrability by the \(L^p\) criterion. Under 
 \]
 uniformly in \(n,t\). Thus the localized family is uniformly integrable, and the preceding theorem removes localization.
 \end{proof}
+
+\begin{workedexample}[Bounded localization]\label{application-45}
+If a local martingale is bounded by a deterministic constant on \([0,T]\), its stopped values converge almost surely to the unstopped ones. Testing the stopped martingale identity against any past event and applying dominated convergence at both times gives the true martingale identity.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-45}
+Two right-continuous modifications agree at each fixed time almost surely. Why do they agree at all times simultaneously?
+
+\begin{hint}
+Begin with rational times.
+\end{hint}
+
+\begin{solution}
+Intersect the equality events over nonnegative rational times and the two right-continuity events. This still has probability one. On each such path take rational times decreasing to any chosen time. Both limits agree by right continuity, on the same event for all times.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Karatzas and Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed., Chapter 3.
+- Revuz and Yor, Continuous Martingales and Brownian Motion, Chapter II, for localization.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

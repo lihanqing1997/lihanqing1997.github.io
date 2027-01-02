@@ -11,6 +11,9 @@ note_chapter: 24
 ---
 {% capture lesson %}
 
+**Learning goal.** Use maximal and upcrossing inequalities to control paths from terminal information.
+{: .note-learning-goal}
+
 Maximal inequalities convert control at a terminal time into control of an entire path. Upcrossing inequalities convert one-sided expectation bounds into almost-sure convergence. These two mechanisms are the martingale counterparts of Kolmogorov's maximal inequality and compactness by oscillation control.
 
 ### Weak maximal inequality
@@ -60,6 +63,10 @@ If \(M\) is a martingale, then
 because \(|M_k|\) is a nonnegative submartingale.
 \end{corollary}
 
+\begin{proof}
+Conditional Jensen gives \(E[|M_{k+1}|\mid\mathcal F_k]\ge|M_k|\). Apply the preceding inequality to this nonnegative submartingale. Its running maximum is \(M_n^*\) and its terminal value is \(|M_n|\).
+\end{proof}
+
 ### The \(L^p\) maximal inequality
 
 \begin{theorem}[Doob \(L^p\) inequality]\label{theorem-doob-l-p-inequality}
@@ -101,9 +108,11 @@ M_n\to M_\infty
 \begin{proof}
 The submartingale convergence theorem below gives almost-sure convergence because
 \(\sup_n\mathbb E|M_n|<\infty\). Fatou gives
-\(M_\infty\in L^p\). For fixed \(m\), the process
-\(M_{m+k}-M_m\) is a martingale, so Doob's inequality and conditional expectation representation yield uniform \(L^p\) control of tails. Equivalently, \(L^p\)-boundedness with \(p>1\) implies uniform integrability of \(|M_n|^p\); almost-sure convergence plus Vitali then gives
-\(\mathbb E|M_n-M_\infty|^p\to0\).
+\(M_\infty\in L^p\). For every \(n\), the preceding maximal estimate gives
+\[
+E\max_{k\le n}|M_k|^p\le (p/(p-1))^p\sup_jE|M_j|^p.
+\]
+Monotone convergence gives \(E\sup_k|M_k|^p<\infty\). Since the absolute limit is bounded by the same supremum, \(|M_n-M_\infty|^p\le2^p\sup_k|M_k|^p\) almost surely. Dominated convergence proves the assertion. The martingale maximal inequality is essential here. A mere bounded sequence of \(p\)-th moments for arbitrary variables would not justify this domination.
 \end{proof}
 
 ### Upcrossings
@@ -123,32 +132,18 @@ If \(X_0,\ldots,X_n\) is a submartingale, then
 \[
 (b-a)\mathbb EU_n[a,b]
 \le
-\mathbb E\!\left[(X_n-a)^+-(X_n-b)^+\right]
+\mathbb E(X_n-a)^+-\mathbb E(X_0-a)^+
 \le \mathbb E(X_n-a)^+.
 \]
 \end{theorem}
 
 \begin{proof}
-Construct the predictable
-\(0\)-\(1\) strategy that alternates between waiting for \(X\le a\) and waiting for the subsequent value \(X\ge b\). Apply the associated pathwise trading identity not to unrestricted terminal wealth, but to the capped payoff
+Let \(Y_k=(X_k-a)^+\), a submartingale by conditional Jensen and monotonicity of the positive-part map. After observing a value at most \(a\), start holding \(Y\) until the first subsequent value of \(X\) at least \(b\). Repeat. The indicator \(H_k\) of holding during step \(k\) depends only on observations through \(k-1\). Each completed holding interval starts at zero and ends at least \(b-a\) higher. Any unfinished one contributes a nonnegative value. Consequently
 \[
-h(x)=(x-a)^+-(x-b)^+
-=
-\begin{cases}
-0,&x\le a,\\
-x-a,&a<x<b,\\
-b-a,&x\ge b.
-\end{cases}
+(b-a)U_n[a,b]\le\sum_{k=1}^n H_k\Delta Y_k
+=Y_n-Y_0-\sum_{k=1}^n(1-H_k)\Delta Y_k.
 \]
-At every completed upcrossing the capped account increases by \(b-a\); an unfinished crossing contributes only the terminal value \(h(X_n)\). The remaining increment terms form the negative of a predictable nonnegative transform of the submartingale. Their expectation is nonpositive because
-\[
-\mathbb E[H_k\Delta X_k]
-=\mathbb E\!\left[
-H_k\mathbb E(\Delta X_k\mid\mathcal F_{k-1})\right]\ge0.
-\]
-Taking expectations in the pathwise account therefore gives
-\((b-a)\mathbb EU_n[a,b]\le\mathbb Eh(X_n)\). Since
-\(0\le h(x)\le(x-a)^+\), the second inequality follows.
+Each term in the last sum has nonnegative expectation by conditioning on \(\mathcal F_{k-1}\), since the multiplier is bounded, nonnegative and predictable. Taking expectations proves the bound. Capping \(Y\) above at \(b-a\) would destroy the convexity needed for this argument.
 \end{proof}
 
 ### Almost-sure convergence
@@ -183,6 +178,31 @@ so the limit is finite almost surely.
 \begin{remark}\label{remark-almost-sure-convergence}
 Almost-sure convergence plus bounded \(L^1\) norms does not imply \(L^1\) convergence. Uniform integrability is the missing condition and is treated after optional stopping.
 \end{remark}
+
+\begin{workedexample}[A capped payoff can fail]\label{application-24}
+Take \(X_0=0,X_1=1\) and \(X_2\) equally likely zero or two. This is a submartingale. It completes one upcrossing of \([0,1]\), yet \(E\min(X_2^+,1)=1/2\). The uncapped positive part has expectation one, as required.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-24}
+If a martingale starts at zero and \(EM_n^2=9\), bound the chance it reaches absolute value ten by time \(n\).
+
+\begin{hint}
+Use the square as the nonnegative submartingale.
+\end{hint}
+
+\begin{solution}
+Conditional Jensen makes \(M_k^2\) a submartingale. Crossing ten in absolute value means the squared maximum reaches 100. The maximal inequality gives \(100P(M_n^*\ge10)\le EM_n^2=9\), hence the bound \(0.09\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 4.
+- Williams, Probability with Martingales, Chapter 11, for upcrossings.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

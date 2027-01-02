@@ -11,6 +11,9 @@ note_chapter: 23
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct a predictable transform and identify the drift in a submartingale.
+{: .note-learning-goal}
+
 A martingale is a process whose conditional drift vanishes relative to the available information. The definition is simple, but it unifies partial sums, conditional expectations, likelihood ratios, sequential estimators, and stochastic integrals. Submartingales and supermartingales allow one-sided drift and are the natural objects for convexity and maximal inequalities.
 
 ### Martingales, submartingales, and differences
@@ -58,6 +61,10 @@ Conversely take \(m=n+1\). For the increment representation, set
 A martingale has constant mean:
 \(\mathbb EM_n=\mathbb EM_0\). A submartingale has nondecreasing means, and a supermartingale has nonincreasing means.
 \end{corollary}
+
+\begin{proof}
+Take expectations in \(E[M_{n+1}\mid\mathcal F_n]=M_n\). The left side integrates to \(EM_{n+1}\) by the defining identity on the whole space. Iteration gives constant means. For either inequality, integration preserves its direction, giving the two monotonicity statements.
+\end{proof}
 
 ### Canonical constructions
 
@@ -182,6 +189,31 @@ A_n=\sum_{k=1}^n
 \]
 the predictable quadratic variation developed below. Thus the abstract decomposition directly identifies accumulated conditional variance.
 \end{example}
+
+\begin{workedexample}[Squared fair walk]\label{application-23}
+For independent fair signs with partial sums \(S_n\), expanding the square gives \(E[S_{n+1}^2\mid\mathcal F_n]=S_n^2+1\). Thus the predictable accumulation is \(n\) and the martingale part is \(S_n^2-n\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-23}
+Why is a strategy using the sign of the current increment invalid?
+
+\begin{hint}
+Compute its one-step gain.
+\end{hint}
+
+\begin{solution}
+Writing \(\xi_k=S_k-S_{k-1}\), choosing \(H_k=\xi_k\) gives gain \(H_k\xi_k=1\) every step. The gain is not centered because the stake is known only after the move. Independence from the past and nonzero variance exclude past measurability.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 4.
+- Williams, Probability with Martingales, Chapter 10, for martingale transforms.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

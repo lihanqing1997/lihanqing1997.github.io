@@ -11,6 +11,9 @@ note_chapter: 44
 ---
 {% capture lesson %}
 
+**Learning goal.** Turn boundary data into a Brownian exit expectation and check uniqueness by stopping.
+{: .note-learning-goal}
+
 Brownian transition probabilities form the heat semigroup, and Brownian stopping transforms boundary data into harmonic functions. Ito's formula translates the Laplacian into infinitesimal expected change; Feynman-Kac adds killing and source terms. Probability thereby supplies both representations and uniqueness arguments for elliptic and parabolic PDEs.
 
 ### The heat kernel
@@ -129,7 +132,7 @@ u(x)
 \mathbb E_{B_{\tau_U}}g(B_{\tau_D})]
 =\mathbb E_xu(B_{\tau_U}).
 \]
-Taking \(U\) to be a ball proves the mean-value property, hence harmonicity. Boundary regularity gives
+For a ball centered at \(x\), rotation invariance makes the exit point uniform on its sphere. Exit is almost surely finite since one Brownian coordinate reaches any fixed positive displacement. The resulting spherical mean-value property implies harmonicity: averaging it over radii against a smooth radial mollifier shows that \(u\) equals its smooth convolution locally. Then the second-order Taylor expansion averaged over the sphere cancels the linear terms and gives \(r^2\Delta u(x)/(2d)+o(r^2)=0\), hence \(\Delta u(x)=0\). Boundary regularity gives
 \(B_{\tau_D}\to z\) in probability when \(x\to z\in\partial D\), so continuity of \(g\) yields the boundary value. If \(v\) is another solution, then
 \(v(B_{t\wedge\tau_D})\) is a bounded martingale by Ito's formula. Optional stopping gives
 \(v(x)=\mathbb E_xg(B_{\tau_D})=u(x)\).
@@ -155,11 +158,11 @@ Optional stopping gives the first equality. Rotational invariance of Brownian mo
 ### The Poisson problem and occupation time
 
 \begin{theorem}\label{theorem-the-poisson-problem-and-occupation-time}
-Suppose \(D\) is a bounded regular domain and \(f\) is bounded continuous. Then
+Suppose \(D\) is bounded with smooth boundary and \(f\) is Hölder continuous on its closure. Then
 \[
 u(x)=\mathbb E_x\int_0^{\tau_D}f(B_s)\,\mathrm{d} s
 \]
-solves, under standard regularity,
+solves
 \[
 -\frac12\Delta u=f\quad\text{in }D,
 \qquad
@@ -168,20 +171,19 @@ u=0\quad\text{on }\partial D.
 \end{theorem}
 
 \begin{proof}
-If \(u\in C^2(D)\cap C(\overline D)\) solves the PDE, Ito's formula at
-\(t\wedge\tau_D\) gives
+We import classical Dirichlet existence for Poisson's equation on a smooth bounded domain with Hölder data (Gilbarg and Trudinger, *Elliptic Partial Differential Equations of Second Order*, Theorem 6.14). The Laplacian has constant uniformly elliptic coefficients, and the zero boundary data are smooth, so the result gives a bounded classical solution \(v\) continuous up to the boundary. This analytic existence input lets us prove the probabilistic representation without assuming smoothness of the expectation.
+
+Stop first at time \(t\) or on leaving compact interior domains exhausting \(D\). Itô's martingale term has bounded integrand there. The stopped times increase to \(t\wedge\tau_D\) because each pre-exit path segment is compact inside \(D\). Bounded convergence yields
 \[
-\mathbb Eu(B_{t\wedge\tau_D})-u(x)
-=
--\mathbb E\int_0^{t\wedge\tau_D}f(B_s)\,\mathrm{d} s.
+v(x)=E_xv(B_{t\wedge\tau_D})+E_x\int_0^{t\wedge\tau_D}f(B_s)\,\mathrm{d}s.
 \]
-Let \(t\to\infty\); the boundary term tends to zero and dominated convergence gives the representation. Conversely, the strong Markov property gives the dynamic programming identity on every compactly contained subdomain; standard elliptic regularity then identifies the generator equation.
+The exit time is bounded above by exit from a containing ball, whose mean is finite by Chapter 43. Thus \(\|f\|_\infty\tau_D\) dominates the integrals. As \(t\to\infty\), the boundary term vanishes by continuity and boundedness. The representation identifies \(v=u\), also proving uniqueness.
 \end{proof}
 
 ### Feynman-Kac formula
 
 \begin{theorem}\label{theorem-feynman-kac-formula}
-Let \(V\) be bounded below and sufficiently regular, and let \(f\) be bounded. Define
+Let \(V,f\in C_b^2(\mathbb R^d)\), with bounded continuous derivatives through order two. Define
 \[
 u(t,x)
 =
@@ -198,25 +200,42 @@ Then \(u\) solves
 \end{theorem}
 
 \begin{proof}
-Assume first that \(u\) is
-\(C^{1,2}\). For fixed \(T\), apply Ito's product rule to
+Write \(B_s=x+W_s\) with \(W\) starting at zero. On a bounded time interval, differentiating the exponential weight and terminal function twice in \(x\) produces bounded terms, since all coefficient derivatives through order two are bounded and the weight is bounded by \(e^{T\|V\|_\infty}\). Dominated convergence gives two continuous spatial derivatives, jointly continuous in \(t,x\) by path continuity. The initial value follows at \(t=0\).
+
+Splitting the Brownian path at \(h\) gives
 \[
-Y_s=
-\exp\!\left\{-\int_0^sV(B_r)\,\mathrm{d} r\right\}
-u(T-s,B_s).
+u(t+h,x)=E_x[e^{-\int_0^h V(B_s)\,\mathrm{d}s}u(t,B_h)].
 \]
-Its drift is
-\[
-e^{-\int_0^sV}
-\left\{-\partial_tu+\frac12\Delta u-Vu\right\}(T-s,B_s)\,\mathrm{d} s,
-\]
-which vanishes by the PDE. Thus \(Y_s\) is a martingale, and comparing
-\(s=0\) with \(s=T\) gives the expectation formula. Conversely, the Markov property yields the semigroup with killing; differentiating it at zero identifies the generator
-\(\frac12\Delta-V\), and parabolic regularity supplies the classical solution under the stated assumptions.
+Subtract \(u(t,x)\) and divide by \(h\). The unweighted expectation difference tends to \(\Delta u(t,x)/2\) by Itô's formula for the fixed spatial function and bounded convergence. The weight difference divided by \(h\) tends almost surely to \(-V(x)\) by continuity, bounded for \(h\le1\) by \(\|V\|_\infty e^{\|V\|_\infty}\). Thus the right derivative equals the displayed PDE expression. For \(t>0\) replace \(t\) by \(t-h\) in the calculation. Joint continuity of the spatial derivatives and the same bounds give the identical left derivative. This proves the equation.
 \end{proof}
 
 For a general diffusion, the Laplacian is replaced by its generator
 \(b^\top\nabla+\frac12\operatorname{tr}(a\nabla^2)\). The same martingale calculation is the basic bridge from stochastic differential equations to elliptic and parabolic PDEs.
+
+\begin{workedexample}[Linear boundary interpolation]\label{application-44}
+On \((0,3)\) with endpoint values two and eight, the probability of exiting at three from \(x\) is \(x/3\) by bounded stopping of the position. The expected boundary value is \(2(1-x/3)+8x/3=2+2x\), with zero second derivative.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-44}
+Find the expected exit time on \((0,3)\) and identify its generator equation.
+
+\begin{hint}
+Use the stopped squared position minus elapsed time.
+\end{hint}
+
+\begin{solution}
+At exit \(EB_\tau^2=9(x/3)=3x\). Stop first at \(\tau\wedge n\). Positions are bounded and times increase, so dominated and monotone convergence give \(E\tau=3x-x^2\). This function vanishes at both endpoints and half its second derivative is \(-1\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Karatzas and Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed., Chapter 2.
+- Karatzas and Shreve, Brownian Motion and Stochastic Calculus, 2nd ed., Chapter 4, for PDE representations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

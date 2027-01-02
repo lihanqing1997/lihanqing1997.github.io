@@ -11,6 +11,9 @@ note_chapter: 29
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct a process from consistent marginal laws and determine what path regularity needs beyond consistency.
+{: .note-learning-goal}
+
 A stochastic process is an infinite collection of jointly distributed random variables. Kolmogorov's extension theorem makes this statement constructive: a consistent family of finite-dimensional laws determines a probability measure on the coordinate product space. Existence of the process and regularity of its sample paths are deliberately separate questions.
 
 ### Projective families of distributions
@@ -50,21 +53,12 @@ Let
 \((S^T,\mathcal S^T)\). This measure is unique on the product sigma-field.
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Define a set function on cylinders by
-\[
-P\{(X_{t_1},\ldots,X_{t_n})\in B\}
-:=\mu_{t_1,\ldots,t_n}(B).
-\]
-Consistency makes the definition independent of redundant coordinates and establishes finite additivity on the cylinder algebra.
+\begin{proof}
+For a finite-coordinate cylinder assign the prescribed finite-dimensional probability. Two representations can be lifted to the union of their coordinate sets, where consistency gives the same probability. The same refinement proves finite additivity on the cylinder algebra.
 
-The only substantial point is countable additivity. Any countable collection of cylinders involves at most a countable set
-\(T_0=\{s_1,s_2,\ldots\}\subset T\). On \(S^{T_0}\), finite-dimensional tightness and standard-Borel regularity yield a probability measure with the prescribed marginals: first extend along
-\(S,S^2,\ldots\), then use continuity from above on compact approximations. Consequently the cylinder premeasure is countably additive whenever a countable union remains a cylinder. Carathéodory's theorem extends it to
-\(\mathcal S^T\).
+To prove countable additivity it suffices to show continuity at the empty set: for a disjoint union in the algebra, subtract the first \(m\) members and apply continuity to the remaining decreasing sequence. Suppose instead that cylinders \(C_n\) decrease to the empty set with masses at least \(\epsilon>0\). Give \(S\) a Polish topology generating its given field, possible by the standard Borel assumption. In the finite product defining \(C_n\), choose a compact subset of the base losing less than \(\epsilon2^{-n-1}\) in mass by inner regularity of Borel probabilities on Polish spaces. Call the smaller cylinder \(D_n\). Every finite initial intersection of these cylinders has mass at least \(\epsilon/2\) by finite additivity.
 
-If two extensions agree on all cylinders, the pi-lambda theorem makes them agree on
-\(\sigma\)-generated product events, proving uniqueness.
+Only countably many coordinates occur. Pick \(x_m\in\bigcap_{n\le m}D_n\). After each coordinate first appears, its values are confined to the compact projection of that first base. Successively extract convergent subsequences and take the diagonal. Its coordinatewise limit belongs to every \(D_n\), since each finite base is closed. Fill unused coordinates arbitrarily. This contradicts emptiness. Chapter 2 now extends the probability uniquely to the product field.
 \end{proof}
 
 \begin{remark}\label{remark-the-extension-theorem}
@@ -143,15 +137,38 @@ then \(X\) has a modification whose paths are locally Hölder continuous of ever
 \(\gamma<\beta/\alpha\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-On dyadic grids of mesh \(2^{-n}\), Markov's inequality and the moment bound show that the probability of any neighboring increment exceeding
-\(2^{-n\gamma}\) is at most
-\(C2^{nd}2^{-n(d+\beta)}2^{n\alpha\gamma}
-=C2^{-n(\beta-\alpha\gamma)}\).
-This is summable when \(\gamma<\beta/\alpha\). Borel-Cantelli bounds all sufficiently fine neighboring increments. Chaining along dyadic paths gives a uniform Hölder estimate on the dense dyadic set, whose continuous extension defines the desired modification. Equality with the original process at each fixed time follows from convergence in probability along dyadic approximations.
+\begin{proof}
+Rescale to the unit cube, absorbing the scale into \(C\). At level \(n\) the dyadic grid has at most \(C_d2^{nd}\) neighboring edges. For \(0<\gamma<\beta/\alpha\), Markov's inequality and the union bound make the probability of any edge exceeding \(2^{-n\gamma}\) at most \(C'2^{-n(\beta-\alpha\gamma)}\). Summability gives a finite random multiplier \(K\) bounding all edges by \(K2^{-n\gamma}\), including finitely many early levels.
+
+Round each coordinate down at level \(n\). Consecutive roundings are connected by at most \(d\) finer edges, so the values converge uniformly with tail bounded by \(Kd\sum_{j>n}2^{-j\gamma}\). At each fixed input the original moment estimate gives convergence in probability to its original value. Uniqueness of probability limits identifies the new limit as a modification. Points at sup distance in \((2^{-n-1},2^{-n}]\) have rounded values separated by at most \(d\) edges at level \(n\). Adding both tails proves the Hölder bound. Use the same rounding limit on the probability-one intersection over rational exponents approaching the threshold, defining zero on the exceptional set.
 \end{proof}
 
 Thus process construction has two layers: finite-dimensional consistency produces a law on raw coordinates; moment or tightness estimates select a regular version on a useful path space.
+
+\begin{workedexample}[A diagonal process]\label{application-29}
+Let every coordinate equal one fair sign. The joint law on \(k\) coordinates places half the mass on each constant vector. Dropping or permuting coordinates preserves the prescription, so the extension is consistent.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-29}
+On \([0,1]\) let \(X_t=1_{\{U=t\}}\) for uniform \(U\). Compare this process with the zero process.
+
+\begin{hint}
+Separate fixed times from the random index.
+\end{hint}
+
+\begin{solution}
+At any finite set of times the probability of hitting one of them is zero, so all finite-dimensional distributions agree. On every path \(X_U=1\). The processes are modifications of one another but are not indistinguishable. The zero version is continuous.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Billingsley, *Convergence of Probability Measures*, 2nd ed., Chapter 2.
+- Kallenberg, Foundations of Modern Probability, 2nd ed., Chapter 6, for existence of processes.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

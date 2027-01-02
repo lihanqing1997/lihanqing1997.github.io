@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate convergence of laws from convergence on a common probability space.
+{: .note-learning-goal}
+
 Probability has several convergence notions because random variables can converge pointwise, in probability, in distribution, or in mean. Knowing the implications prevents many false arguments.
 
 ### Four convergence modes
@@ -78,12 +81,37 @@ It suffices to prove \((X_n,Y_n)\Rightarrow(X,c)\). For bounded Lipschitz \(f\),
 \longrightarrow0
 \end{aligned}
 \]
-by convergence in probability and boundedness. The second term converges by \(X_n\Rightarrow X\). Apply the continuous mapping theorem to addition, multiplication, and division away from \(c=0\).
+because for every \(\delta>0\) the expectation is at most \(L\delta+2\|f\|_\infty P(|Y_n-c|>\delta)\). Take \(n\to\infty\) first and then \(\delta\downarrow0\). The second term converges by \(X_n\Rightarrow X\). Apply the continuous mapping theorem to addition, multiplication, and division for \(c\ne0\). Define the ratio arbitrarily on zero denominators since \(P(Y_n=0)\le P(|Y_n-c|>|c|/2)\to0\).
 \end{proof}
 
 \begin{example}[Counterexamples to reverse implications]\label{example-counterexamples-to-reverse-implications}
 Let \(U\sim\operatorname{Unif}(0,1)\) and \(X_n=\mathbf1_{\{U\le1/n\}}\). Then \(X_n\to0\) almost surely but \(\|X_n\|_\infty=1\), so a.s. convergence need not be uniform. The spike \(Y_n=n\mathbf1_{\{U\le1/n\}}\) converges in probability to \(0\) but \(\mathbb E|Y_n|=1\), so convergence in probability need not imply \(L^1\). Independent identically distributed nondegenerate \(Z_n\) all have the same law and hence \(Z_n\Rightarrow Z_1\), but they do not converge in probability to \(Z_1\).
 \end{example}
+
+\begin{workedexample}[An oscillating sign]\label{application-11}
+For a fair sign \(X\), \(X_n=(-1)^nX\) has the same law at every stage. Yet \(P(|X_n-X|>1)=1\) for odd indices, precluding convergence in probability to \(X\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-11}
+Can the oscillating sequence converge in probability to another variable?
+
+\begin{hint}
+Examine both parity subsequences.
+\end{hint}
+
+\begin{solution}
+The even subsequence equals \(X\) and the odd one equals \(-X\). Probability limits are unique since the triangle inequality bounds \(P(|U-V|>2\epsilon)\) by the sum of the two approximation error probabilities. A common limit would imply \(X=-X\) almost surely, impossible for a sign.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 2.
+- van der Vaart, Asymptotic Statistics, Chapter 2, for convergence of random vectors.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

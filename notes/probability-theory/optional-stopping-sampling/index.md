@@ -11,6 +11,9 @@ note_chapter: 25
 ---
 {% capture lesson %}
 
+**Learning goal.** Justify the limiting passage from bounded stopping to an unbounded exit time.
+{: .note-learning-goal}
+
 Optional sampling compares a martingale at random observation times. Stopping preserves the local martingale property automatically, but preserving expectations at an unbounded terminal time requires a genuine limiting condition. Most apparent “gambling paradoxes” are failures of uniform integrability or integrable stopping time assumptions.
 
 ### Stopped processes
@@ -81,7 +84,7 @@ Summation gives
 ### Unbounded stopping times
 
 \begin{theorem}[uniformly integrable stopping]\label{theorem-uniformly-integrable-stopping}
-Let \(M\) be a martingale and let \(\tau<\infty\) almost surely. If
+Let \(M\) be a martingale and let the stopping time \(\tau<\infty\) almost surely. If
 \[
 \{M_{n\wedge\tau}:n\ge0\}
 \quad\text{is uniformly integrable},
@@ -97,9 +100,11 @@ More generally, if \(\sigma\le\tau\) and the stopped family is uniformly integra
 \begin{proof}
 Since \(\tau<\infty\),
 \(M_{n\wedge\tau}\to M_\tau\) almost surely. Uniform integrability and Vitali's theorem upgrade this to \(L^1\)-convergence. Bounded optional stopping gives
-\(\mathbb EM_{n\wedge\tau}=\mathbb EM_0\); pass to the limit. For the conditional assertion, multiply by
-\(1_A\), \(A\in\mathcal F_\sigma\), apply bounded optional sampling to
-\(\sigma\wedge n\le\tau\wedge n\), and pass to the limit in \(L^1\).
+\(\mathbb EM_{n\wedge\tau}=\mathbb EM_0\); pass to the limit. For the conditional assertion let \(A\in\mathcal F_\sigma\) and \(A_m=A\cap\{\sigma\le m\}\). For \(n\ge m\), \(A_m\in\mathcal F_{\sigma\wedge n}\): below \(n\) intersect with \(\{\sigma\le k\}\) and use the stopped-field definition, while at or after \(n\) use \(A_m\in\mathcal F_m\). Bounded optional sampling gives
+\[
+E[1_{A_m} M_{\tau\wedge n}]=E[1_{A_m} M_\sigma].
+\]
+Send \(n\to\infty\) using the proved mean convergence. Taking the sign of \(M_\sigma\) on \(\{\sigma\le m\}\) as a test by subtracting positive and negative events bounds \(E[1_{\{\sigma\le m\}}|M_\sigma|]\le E|M_\tau|\). Monotone convergence gives integrability. Now send \(m\to\infty\) by dominated convergence. This works without assuming \(A\) itself measurable at the truncated stopping time.
 \end{proof}
 
 \begin{proposition}[bounded increments and integrable time]\label{proposition-bounded-increments-and-integrable-time}
@@ -125,12 +130,12 @@ The right side is integrable and independent of \(n\), so the stopped family is 
 \begin{example}\label{example-gambler-s-ruin}
 Let
 \(S_n=i+\sum_{k=1}^n\xi_k\), where
-\(P(\xi_k=\pm1)=1/2\), and stop at
+independent increments satisfying \(P(\xi_k=\pm1)=1/2\), and stop at
 \[
 \tau=\inf\{n:S_n\in\{0,N\}\},
 \qquad0<i<N.
 \]
-Because \(S_{n\wedge\tau}\in[0,N]\), the stopped martingale is uniformly integrable. Therefore
+Each independent block of \(N\) upward moves forces exit if still inside, so \(P(\tau>kN)\le(1-2^{-N})^k\to0\). Because \(S_{n\wedge\tau}\in[0,N]\), the stopped martingale is uniformly integrable. Therefore
 \[
 i=\mathbb ES_\tau
 =N\,P(S_\tau=N),
@@ -149,8 +154,7 @@ In the same model,
 \end{proposition}
 
 \begin{proof}
-Since
-\(\mathbb E[\xi_{n+1}^2]=1\), the process
+Since the next independent sign has conditional mean zero and conditional second moment one, expanding the square gives \(E[S_{n+1}^2\mid\mathcal F_n]=S_n^2+1\). Thus the process
 \(S_n^2-n\) is a martingale. Apply bounded optional stopping to
 \(\tau\wedge m\):
 \[
@@ -181,6 +185,31 @@ There is no contradiction: \(S_{n\wedge\tau}\to1\) almost surely but the stopped
 \end{example}
 
 A reliable optional-stopping argument therefore has two separate parts: first apply the theorem to bounded truncations \(\tau\wedge n\); then justify passage to \(\tau\) by domination, uniform integrability, or another explicit convergence theorem.
+
+\begin{workedexample}[Ruin between zero and ten]\label{application-25}
+Starting a symmetric walk at three gives upper exit probability \(3/10\) and mean duration \(3(10-3)=21\). The first calculation uses bounded stopped positions. The second uses monotone convergence of the elapsed time.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-25}
+Give a direct geometric tail bound on the exit time from \((0,N)\).
+
+\begin{hint}
+Use blocks of \(N\) steps.
+\end{hint}
+
+\begin{solution}
+From any surviving position a block of \(N\) positive steps guarantees exit. Its conditional probability given the past is \(2^{-N}\). Iterating conditional survival bounds gives \(P(\tau>kN)\le(1-2^{-N})^k\). Summing over blocks yields \(E\tau\le N2^N\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 4.
+- Williams, Probability with Martingales, Chapter 10, for stopping hypotheses.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

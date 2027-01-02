@@ -11,6 +11,9 @@ note_chapter: 32
 ---
 {% capture lesson %}
 
+**Learning goal.** Recover transition probabilities from a generator and verify a semigroup equation.
+{: .note-learning-goal}
+
 A time-homogeneous Markov process converts elapsed time into a semigroup of positive contraction operators. The infinitesimal generator contains its local drift and variation, while the semigroup contains its full transition law. This operator viewpoint connects stochastic processes with evolution equations, spectral theory, and numerical approximation.
 
 ### Transition functions and semigroups
@@ -105,7 +108,7 @@ showing \(P_tf\in D(A)\) and
 ### Dynkin's formula and the martingale problem
 
 \begin{theorem}[Dynkin martingale]\label{theorem-dynkin-martingale}
-For suitable \(f\in D(A)\),
+For a Feller process with measurable paths and \(f\in D(A)\subset C_0(S)\),
 \[
 M_t^f
 =
@@ -115,21 +118,13 @@ is a martingale.
 \end{theorem}
 
 \begin{proof}
-For \(s<t\), partition
-\([s,t]\) and use the Markov property:
+Integrating the preceding backward equation in the uniform norm gives \(P_hf-f=\int_0^h P_vAf\,\mathrm{d}v\), since \(v\mapsto P_vAf\) is norm continuous. With \(h=t-s\), the Markov property gives
 \[
-\mathbb E[f(X_{u+h})-f(X_u)\mid\mathcal F_u]
-=(P_hf-f)(X_u).
+E[f(X_t)-f(X_s)\mid\mathcal F_s]
+=\int_0^{t-s}P_vAf(X_s)\,\mathrm{d}v
+=E\left[\int_s^t Af(X_u)\,\mathrm{d}u\mid\mathcal F_s\right].
 \]
-Divide by \(h\), sum the conditional increments, and pass to the limit using
-\((P_hf-f)/h\to Af\) and the assumed integrability. This gives
-\[
-\mathbb E[f(X_t)-f(X_s)\mid\mathcal F_s]
-=
-\mathbb E\!\left[\int_s^tAf(X_u)\,\mathrm{d} u
-\middle|\mathcal F_s\right],
-\]
-which is the martingale identity.
+For the last equality test on a past event and apply Fubini, legitimate since \(Af\) is bounded on a finite time interval. Thus every increment has conditional mean zero. The process is integrable by boundedness of \(f,Af\) and adapted for the usual progressively measurable version.
 \end{proof}
 
 \begin{definition}\label{definition-dynkin-s-formula-and-the-martingale-problem}
@@ -186,7 +181,7 @@ On a countable state space, a conservative rate matrix \(Q=(q_{ij})\) satisfies
 \[
 Af(i)=\sum_jq_{ij}f(j).
 \]
-When the semigroup is nonexplosive, its transition matrix solves the Kolmogorov equations
+For a nonexplosive chain with uniformly bounded exit rates the transition matrix solves the Kolmogorov equations
 \[
 \frac{\mathrm{d}}{\mathrm{d}t}P_t=QP_t=P_tQ,
 \qquad P_0=I,
@@ -194,7 +189,40 @@ When the semigroup is nonexplosive, its transition matrix solves the Kolmogorov 
 on the appropriate domain.
 \end{proposition}
 
+\begin{proof}
+Take a positive upper bound \(\lambda\) on all exit rates. Then \(R=I+Q/\lambda\) has nonnegative entries and unit row sums. At the times of a rate-\(\lambda\) Poisson clock move according to \(R\), allowing self-transitions. At \(i\) the chance of no genuine move by time \(t\) is \(E[R_{ii}^{N_t}]=e^{q_{ii}t}\), and conditional on leaving, the destination has probabilities \(q_{ij}/(-q_{ii})\) when the rate is positive. This realizes the prescribed holding times and jumps. Conditioning on the clock gives
+\[
+P_t=e^{-\lambda t}\sum_{m\ge0}(\lambda t)^m R^m/m!.
+\]
+Since \(R\) is a contraction on bounded functions, the series and its derivative converge uniformly on compact time intervals. Differentiating gives \(\lambda(R-I)P_t\), also \(P_t\lambda(R-I)\) by commutation. At zero this identifies the generator. Unbounded rates need separate domain and convergence arguments.
+\end{proof}
+
 For finite matrices, \(P_t=e^{tQ}\). In infinite dimensions the generator is usually unbounded, and semigroup theory replaces the formal matrix exponential; this is one of the main interfaces with <a href="{{ '/notes/functional-analysis/semigroups-of-operators/' | relative_url }}">functional analysis</a>.
+
+\begin{workedexample}[A symmetric switching chain]\label{application-32}
+With two states and jump rate \(r\) in each direction, the chance \(p(t)\) of being back at the starting state satisfies \(p'=r(1-p)-rp\). Solving with \(p(0)=1\) gives \(p(t)=(1+e^{-2rt})/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-32}
+What is the generator applied to the contrast \(f=(1,-1)\)? Find the entire time evolution.
+
+\begin{hint}
+Look for an eigenvector.
+\end{hint}
+
+\begin{solution}
+The rows \((-r,r),(r,-r)\) give \(Qf=(-2r,2r)=-2rf\). Consequently \(Q^kf=(-2r)^kf\). Summing the matrix exponential gives \(P_tf=e^{-2rt}f\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 5.
+- Ethier and Kurtz, Markov Processes: Characterization and Convergence, Chapter 1, for generators.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

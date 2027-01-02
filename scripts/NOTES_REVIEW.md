@@ -22,7 +22,7 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 | [Optimal transport](reviews/optimal-transport.md) | I | 29 | 118 | 56 | 139 | 0 | 18 | 12 | 12 | 36 | 28 | 28 | 1 | 0 |
 | [Numerical analysis](reviews/numerical-analysis.md) | I | 30 | 40 | 0 | 112 | 0 | 76 | 0 | 1 | 7 | 0 | 1 | 2 | 0 |
 | [Differential equations](reviews/differential-equations.md) | I | 20 | 41 | 0 | 55 | 0 | 16 | 0 | 1 | 5 | 3 | 3 | 2 | 0 |
-| [Probability theory](reviews/probability-theory.md) | II | 55 | 272 | 6 | 290 | 44 | 24 | 0 | 7 | 19 | 45 | 5 | 3 | 0 |
+| [Probability theory](reviews/probability-theory.md) | II | 55 | 296 | 57 | 290 | 0 | 0 | 8 | 10 | 20 | 65 | 13 | 3 | 0 |
 | [Statistical inference](reviews/statistical-inference.md) | II | 29 | 127 | 0 | 134 | 12 | 13 | 0 | 0 | 10 | 1 | 6 | 0 | 0 |
 | [Survival analysis](reviews/survival-analysis.md) | III | 18 | 92 | 0 | 94 | 9 | 5 | 0 | 1 | 3 | 1 | 2 | 0 | 0 |
 | [Bayesian statistics](reviews/bayesian-statistics.md) | III | 44 | 272 | 0 | 284 | 27 | 23 | 0 | 1 | 51 | 11 | 7 | 0 | 0 |
@@ -34,7 +34,7 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 | [Statistical learning](reviews/statistical-learning.md) | II | 23 | 179 | 0 | 185 | 26 | 8 | 0 | 2 | 10 | 0 | 2 | 0 | 0 |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | III | 33 | 104 | 175 | 90 | 0 | 0 | 0 | 6 | 63 | 6 | 0 | 1 | 0 |
 | [Transformers](reviews/transformers.md) | III | 25 | 4 | 92 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
-| Total |  | 679 | 2591 | 336 | 3061 | 204 | 580 | 12 | 80 | 312 | 155 | 73 | 21 | 0 |
+| Total |  | 679 | 2615 | 387 | 3061 | 160 | 556 | 20 | 83 | 313 | 175 | 81 | 21 | 0 |
 
 ## How to use the cues
 
@@ -68,7 +68,7 @@ Counts refer to pages needing a check. A prose example may already meet the obje
 | [Optimal transport](reviews/optimal-transport.md) | 0 | 0 | 0 | 8 | 0 | Optional |
 | [Numerical analysis](reviews/numerical-analysis.md) | 30 | 30 | 30 | 29 | 10 | Optional |
 | [Differential equations](reviews/differential-equations.md) | 20 | 20 | 20 | 11 | 0 | Optional |
-| [Probability theory](reviews/probability-theory.md) | 51 | 51 | 51 | 16 | 0 | Optional |
+| [Probability theory](reviews/probability-theory.md) | 0 | 0 | 0 | 0 | 0 | Optional |
 | [Statistical inference](reviews/statistical-inference.md) | 29 | 29 | 29 | 7 | 0 | Optional |
 | [Survival analysis](reviews/survival-analysis.md) | 18 | 18 | 18 | 5 | 0 | Add or identify |
 | [Bayesian statistics](reviews/bayesian-statistics.md) | 44 | 44 | 44 | 18 | 4 | Add or identify |
@@ -80,4 +80,4 @@ Counts refer to pages needing a check. A prose example may already meet the obje
 | [Statistical learning](reviews/statistical-learning.md) | 23 | 23 | 23 | 10 | 0 | Optional |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | 0 | 0 | 0 | 12 | 0 | Present |
 | [Transformers](reviews/transformers.md) | 0 | 0 | 0 | 0 | 0 | Present |
-| Total | 584 | 584 | 584 | 232 | 41 |  |
+| Total | 533 | 533 | 533 | 216 | 41 |  |

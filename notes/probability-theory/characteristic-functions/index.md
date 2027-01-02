@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Recover tightness from a characteristic function and detect escape of mass at the origin of frequency space.
+{: .note-learning-goal}
+
 Characteristic functions convert convolution and weak convergence into pointwise analytic statements. They are the main Fourier tool of classical limit theory.
 
 ### Fourier transform of a law
@@ -40,7 +43,7 @@ and is uniformly continuous. It is positive definite:
 \end{proposition}
 
 \begin{proof}
-The first identities are immediate. Uniform continuity follows from
+At zero the integrand equals one. Its modulus is always one, so the triangle inequality bounds the modulus of its expectation by one. Replacing \(t\) by \(-t\) conjugates the integrand, and conjugation commutes with integration of a bounded complex variable. Uniform continuity follows from
 \[
 \sup_t|\varphi_X(t+h)-\varphi_X(t)|
 \le\mathbb E|e^{ihX}-1|\longrightarrow0
@@ -70,11 +73,12 @@ Let \(\gamma_\varepsilon\) be \(N(0,\varepsilon)\). If \(\varphi_\mu=\varphi_\nu
 \]
 The product is integrable, so Fourier inversion gives equal smooth densities. As \(\varepsilon\downarrow0\), Gaussian convolution converges weakly to the original measure, proving \(\mu=\nu\).
 
-For Levy continuity, continuity of \(\varphi\) at zero yields tightness through a smoothing inequality that bounds
+For continuity, average \(1-\operatorname{Re}\varphi_n(t)\) over \([-h,h]\). Fubini for the bounded integrand gives
 \[
-\mu_n(|x|>R)
+\int [1-\sin(hx)/(hx)]\,\mu_n(\mathrm{d}x)
+\ge\tfrac12\mu_n(|x|>2/h),
 \]
-by an average of \(1-\operatorname{Re}\varphi_n(t)\) over \(|t|\lesssim1/R\). Every subsequence therefore has a weakly convergent further subsequence. Weak convergence passes characteristic functions to the limit, so every subsequential law has characteristic function \(\varphi\). Uniqueness makes all subsequential limits equal, proving full weak convergence. The limit is automatically a characteristic function.
+with the quotient one at zero. For fixed \(h\), dominated convergence gives the corresponding average of \(1-\operatorname{Re}\varphi\), arbitrarily small for small \(h\) by continuity at zero and \(\varphi(0)=1\). This controls all sufficiently late tails. Enlarge the radius for the finitely many earlier laws to obtain tightness. Every subsequence therefore has a weakly convergent further subsequence. Weak convergence passes characteristic functions to the limit, so every subsequential law has characteristic function \(\varphi\). Uniqueness makes all subsequential limits equal, proving full weak convergence. The limit is automatically a characteristic function.
 \end{proof}
 
 ### Sums and moments
@@ -132,6 +136,31 @@ The Cauchy characteristic function is not differentiable at \(0\), matching the 
 \begin{remark}\label{remark-sums-and-moments}
 Characteristic functions are especially robust for triangular arrays because no densities or smoothness of distributions are required.
 \end{remark}
+
+\begin{workedexample}[A discontinuous limit]\label{application-13}
+For \(X_n\sim N(0,n)\), the transform \(e^{-nt^2/2}\) tends to zero for every nonzero frequency but stays one at zero. This discontinuity excludes weak convergence to any probability law.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-13}
+If independent fair signs are averaged with weights \(2^{-k}\), find the law of their infinite weighted sum.
+
+\begin{hint}
+Iterate the double-angle identity for sine.
+\end{hint}
+
+\begin{solution}
+Absolute convergence follows from the geometric series. Independence gives the finite transform \(\prod_{k=1}^n\cos(t/2^k)=\sin t/[2^n\sin(t/2^n)]\) wherever the quotient is defined. Bounded convergence and \(\sin u/u\to1\) give \(\sin t/t\), extended by one at zero. Integrating \(e^{itx}/2\) on \([-1,1]\) yields this transform, so uniqueness gives the uniform law.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 3.
+- Billingsley, Probability and Measure, §26, for inversion and continuity.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

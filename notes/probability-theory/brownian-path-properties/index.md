@@ -11,6 +11,9 @@ note_chapter: 38
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare a fixed partition limit with a supremum over all partitions and prove Brownian roughness.
+{: .note-learning-goal}
+
 Brownian paths are continuous but live exactly at the boundary where ordinary first-order calculus fails. Their oscillations have order \(\sqrt h\), refined by a logarithmic factor; total variation is infinite; deterministic-partition quadratic variation is time. These facts explain both the correction term in Ito's formula and the geometry of diffusion paths.
 
 ### Hölder continuity below one half {#hlder-continuity-below-one-half}
@@ -57,10 +60,20 @@ On every fixed interval \([0,T]\),
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-For the upper bound, cover \([0,T]\) by dyadic intervals of length \(2^{-n}\). Reflection and Gaussian tail bounds show that the probability any interval oscillates more than
-\((1+\varepsilon)\sqrt{2\cdot2^{-n}n\log2}\) is summable after a slightly coarser blocking argument. Borel-Cantelli and chaining control all sufficiently small increments. For the lower bound, use a disjoint collection of increments of length \(h\); their normalized values are independent standard Gaussians, whose maximum is asymptotic to
-\(\sqrt{2\log(1/h)}\). A second Borel-Cantelli argument completes the proof.
+\begin{proof}
+Write \(w(h)\) for the supremum and \(a(h)=\sqrt{2h\log(1/h)}\). Fix \(r>1\), \(h_n=r^{-n}\), and \(0<\eta<1\). We use the reflection principle from Chapter 39, whose bounded restart proof needs only continuity and independent increments. On a grid of spacing \(\eta h_n\), pairs at distance at most \((1+\eta)h_n\) number at most \(C_{T,\eta}/h_n\). The Gaussian bound \(P(|Z|>x)\le2e^{-x^2/2}\) for a standard normal gives probability at most
+\(C_{T,\eta}h_n^{(1+\epsilon)^2-1}\)
+that some such increment exceeds \((1+\epsilon)\sqrt{1+\eta}\,a(h_n)\). For each single cell the probability that displacement from its left endpoint ever exceeds \((1+\epsilon)\sqrt\eta\,a(h_n)\) is at most four times the corresponding one-sided Gaussian tail by reflection and symmetry. Summing over cells gives the same summable order. Borel–Cantelli and rounding both endpoints down therefore yield eventually
+\[
+w(h_n)\le(1+\epsilon)(\sqrt{1+\eta}+2\sqrt\eta)a(h_n).
+\]
+For \(h_{n+1}\le h\le h_n\), use \(w(h)\le w(h_n)\) and \(a(h)\ge a(h_{n+1})\) for large \(n\). The denominator ratio tends to \(\sqrt r\). Send \(r\downarrow1,\eta,\epsilon\downarrow0\) along countable sequences.
+
+For the lower bound take \(\lfloor T/h_n\rfloor\) disjoint increments. For \(x\ge1\) integration of the normal density on \([x,x+1/x]\) gives \(P(Z>x)\ge c e^{-x^2/2}/x\). Thus the probability all increments are below \((1-\epsilon)a(h_n)\) is at most
+\[
+\exp\{-c_T h_n^{(1-\epsilon)^2-1}/\sqrt{\log(1/h_n)}\},
+\]
+summable for \(0<\epsilon<1\). Borel–Cantelli and then \(\epsilon\downarrow0\) prove the opposite inequality.
 \end{proof}
 
 \begin{corollary}\label{corollary-sharp-modulus-of-continuity}
@@ -91,8 +104,10 @@ By time inversion, the analogous local statement is
 with liminf \(-1\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-On a geometric time sequence \(t_n=c^n\), Gaussian tails and Borel-Cantelli provide the upper bound. For the lower bound, use independent increments over well-separated geometric blocks and choose \(c\) large enough that the preceding position is negligible relative to the new block. Let \(c\downarrow1\) and control times between grid points by the reflection principle. Time inversion turns the large-time result into the local result.
+\begin{proof}
+Put \(a(t)=\sqrt{2t\log\log t}\) for large \(t\). Fix \(\epsilon>0\) and \(1<r<(1+\epsilon)^2\). Reflection bounds the chance that the absolute maximum up to \(r^{n+1}\) exceeds \((1+\epsilon)a(r^n)\) by \(4(n\log r)^{-(1+\epsilon)^2/r}\). This sums, so eventually on each geometric interval \(|B_t|\le(1+\epsilon)a(t)\). Let \(\epsilon\downarrow0\).
+
+For the lower bound fix \(0<\epsilon<1\), now taking \(r\) large enough that \(p=(1-\epsilon)^2/(1-1/r)<1\). Independent increments on \([r^{n-1},r^n]\) have variance \(r^n(1-1/r)\). The Gaussian lower bound above gives probabilities at least \(c_r n^{-p}/\sqrt{\log n}\) of exceeding \((1-\epsilon)a(r^n)\). They sum to infinity. Infinitely often such an increment occurs, while the preceding value divided by \(a(r^n)\) has eventual absolute bound \(2/\sqrt r\) by the upper estimate. Let \(r\) grow and \(\epsilon\) shrink along countable choices. Symmetry gives the liminf. Finally \(sB_{1/s}\) is centered Gaussian with covariance \(s\wedge t\) and tends to zero as \(s\downarrow0\) by the upper estimate. It is therefore Brownian after setting its initial value to zero. Applying the large-time law to this process gives the small-time assertions.
 \end{proof}
 
 ### Nowhere differentiability
@@ -101,10 +116,8 @@ On a geometric time sequence \(t_n=c^n\), Gaussian tails and Borel-Cantelli prov
 With probability one, a Brownian path has no finite derivative at any \(t\ge0\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-If a continuous function is differentiable at some \(t\) with derivative bounded by \(M\), then on all sufficiently small neighboring intervals its increments are bounded by a constant times \(M\) times the interval length. On a dyadic mesh, Brownian increments have size
-\(2^{-n/2}\), whereas this differentiability bound has size
-\(2^{-n}\). Independence and Gaussian small-ball estimates show that the probability of three consecutive dyadic increments all satisfying such a linear bound is summable over locations and sufficiently sparse scales. Borel-Cantelli rules out a point with a finite derivative. Taking a countable union over integer \(M\) covers every finite derivative.
+\begin{proof}
+A finite derivative at \(t\in[0,T]\) implies \(|B_s-B_t|\le M|s-t|\) for all sufficiently close \(s\), for some positive integer \(M\). At mesh \(h=2^{-n}\), take the interval containing \(t\) and the next two intervals, allowing the grid to continue beyond \(T\). All four endpoints are within \(3h\) of \(t\), so every one of the three increments is bounded by \(6Mh\) for large \(n\). Each has probability at most \(12M\sqrt h/\sqrt{2\pi}\) of meeting that bound by the maximum normal density. Independence and the union bound over at most \(T/h+1\) starting cells give \(O_{T,M}(\sqrt h)\), summable in \(n\). Borel–Cantelli excludes such a point. Intersect over integer \(M,T\).
 \end{proof}
 
 ### Quadratic variation
@@ -163,18 +176,38 @@ Brownian quadratic variation along dyadic partitions converges instead to \(T>0\
 Almost surely, Brownian paths have finite \(p\)-variation on compact intervals for every \(p>2\), and infinite \(p\)-variation for \(1\le p\le2\).
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-For \(p>2\), choose
-\(\alpha\in(1/p,1/2)\). Hölder continuity gives
-\[
-\sum_j|B_{t_j}-B_{t_{j-1}}|^p
-\le C^p\sum_j|t_j-t_{j-1}|^{\alpha p}
-\le C^pT^{\alpha p},
-\]
-uniformly over partitions. At \(p=2\), adaptive refinements together with Brownian oscillations make the supremum over all partitions infinite even though deterministic refining partitions have quadratic-variation limit \(T\). For \(p<2\), the divergence follows from the \(p=2\) behavior and small-increment comparison.
+\begin{proof}
+For \(p>2\) take a Hölder exponent \(1/p<\alpha<1/2\). Each partition sum is at most \(C^p\sum_j|\Delta t_j|^{\alpha p}\le C^p T^{\alpha p}\). Rational exponents suffice simultaneously.
+
+For the endpoint, at every fixed \(s<T\) the local iterated-logarithm law applies to \(B_{s+h}-B_s\). By Fubini almost surely for Lebesgue-almost every \(s\), the ratios \(|B_{s+h}-B_s|^2/h\) are unbounded as \(h\downarrow0\). This event is measurable by restricting to rational \(h\) using continuity. If total 2-variation were finite, let \(V(s)\) be the supremum of squared partition sums up to \(s\). This bounded increasing function is differentiable with finite derivative almost everywhere. Appending one interval shows \(|B_{s+h}-B_s|^2\le V(s+h)-V(s)\), a contradiction. For \(p<2\), boundedness of the path gives \(|\Delta B|^2\le(2\sup|B|)^{2-p}|\Delta B|^p\), so finite \(p\)-variation would imply finite 2-variation. Apply to rational subintervals for the simultaneous assertion.
 \end{proof}
 
 Quadratic variation is therefore not ordinary \(2\)-variation as a supremum over partitions. It is a probabilistic limit along refining partitions, and it is exactly the second-order quantity retained by stochastic calculus.
+
+\begin{workedexample}[Variance on a uniform partition]\label{application-38}
+On \([0,1]\) with \(n\) equal intervals, the squared increment sum has law \(\chi_n^2/n\), since the normalized increments are independent standard normals. Its mean is one and variance \(2/n\). The supremum over partitions is nevertheless infinite.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-38}
+Show the cubic absolute increment sum tends to zero almost surely on dyadic partitions.
+
+\begin{hint}
+Factor out the maximum displacement.
+\end{hint}
+
+\begin{solution}
+The sum is bounded by the maximum absolute increment times the squared increment sum. Uniform continuity on the compact interval sends the first factor to zero. Summable dyadic meshes give almost sure convergence of the second to the interval length.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Karatzas and Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed., Chapter 2.
+- Mörters and Peres, Brownian Motion, Chapter 1, for sample paths.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 36
 ---
 {% capture lesson %}
 
+**Learning goal.** Use covariance to compute Gaussian projections and conditional uncertainty.
+{: .note-learning-goal}
+
 Gaussian laws are the unique class in which linear structure and probabilistic structure coincide completely. Means and covariance operators determine every finite-dimensional law; orthogonality becomes independence; conditioning is an affine projection; and a positive semidefinite kernel constructs an entire process.
 
 ### Gaussian vectors and affine representations
@@ -151,7 +154,7 @@ P(t^\top(X-m)\ge u)
 \mathbb Ee^{\lambda t^\top(X-m)}
 =e^{-\lambda u+\lambda^2v/2}.
 \]
-Minimize at \(\lambda=u/v\), and apply the same bound to the negative tail.
+For \(v=0\) the centered projection is zero almost surely. For \(v>0,u>0\), completing the square gives \(v(\lambda-u/v)^2/2-u^2/(2v)\). Minimize at \(\lambda=u/v\), and apply the same bound to the negative tail.
 \end{proof}
 
 ### Gaussian processes and canonical geometry
@@ -203,6 +206,31 @@ It measures probabilistic rather than externally imposed distance between indice
 
 Continuity and boundedness of a Gaussian process depend on the metric entropy of \((T,d_X)\), developed further in <a href="{{ '/notes/empirical-processes/chaining-and-gaussian-comparison/' | relative_url }}">empirical-process theory</a>.
 \end{example}
+
+\begin{workedexample}[Two correlated readings]\label{application-36}
+Let independent standard normals \(U,V\) give \(X=U\), \(Y=U+V\). The residual \(X-Y/2=(U-V)/2\) is jointly Gaussian with \(Y\) and uncorrelated with it, hence independent. Thus \(X\mid Y=y\) has mean \(y/2\) and variance \(1/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-36}
+Does uncorrelatedness suffice if only the marginals are Gaussian?
+
+\begin{hint}
+Multiply a normal by an independent fair sign.
+\end{hint}
+
+\begin{solution}
+For \(Z\) standard normal and independent fair sign \(S\), \(SZ\) is standard normal by symmetry and \(E[SZ^2]=0\). Yet the events \(|Z|<1\) and \(|SZ|<1\) coincide with probability strictly between zero and one, so the variables are dependent.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 7.
+- Rasmussen and Williams, Gaussian Processes for Machine Learning, Chapter 2, for Gaussian conditioning.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

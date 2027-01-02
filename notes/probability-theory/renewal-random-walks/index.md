@@ -11,6 +11,9 @@ note_chapter: 35
 ---
 {% capture lesson %}
 
+**Learning goal.** Relate counts to waiting times and distinguish arithmetic from nonarithmetic renewal limits.
+{: .note-learning-goal}
+
 Random walks accumulate i.i.d. spatial increments; renewal processes invert partial sums of positive waiting times. The same regenerative structure yields laws of large numbers, renewal equations, occupation formulas, and limiting age distributions. These ideas reappear whenever a stochastic process restarts at random cycle boundaries.
 
 ### Random walks and passage times
@@ -48,21 +51,10 @@ The simple symmetric random walk is recurrent on
 \(\mathbb Z^d\) is transient for \(d\ge3\).
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-In one dimension,
-\[
-P(S_{2n}=0)=2^{-2n}\binom{2n}{n}
-\sim\frac1{\sqrt{\pi n}},
-\]
-so \(\sum_nP(S_n=0)=\infty\), and the Green-function criterion gives recurrence. In \(d\) dimensions, Fourier inversion writes
-\[
-P(S_n=0)
-=(2\pi)^{-d}\int_{[-\pi,\pi]^d}\varphi(t)^n\,\mathrm{d} t.
-\]
-Near zero,
-\(1-\varphi(t)\asymp\|t\|^2\), giving
-\(P(S_n=0)\asymp n^{-d/2}\). The series diverges for
-\(d=1,2\) and converges for \(d\ge3\).
+\begin{proof}
+In one dimension odd returns are impossible and \(P(S_{2n}=0)=4^{-n}\binom{2n}n\sim1/\sqrt{\pi n}\) by Stirling. The expected visit count diverges, proving recurrence by Chapter 33.
+
+In \(d\) dimensions the one-step transform is \(q(t)=d^{-1}\sum_j\cos t_j\). Integrating each integer exponential on \([-\pi,\pi]^d\) kills every nonzero frequency, so \(P(S_{2n}=0)=(2\pi)^{-d}\int q(t)^{2n}\,\mathrm{d}t\). On the torus \(|q|=1\) only when all coordinates equal zero or all equal \(\pi\) modulo \(2\pi\). Taylor expansion at each point bounds \(|q|\le1-c\|u\|^2\) in local coordinates \(u\). The remaining compact region has modulus at most \(r<1\). Each neighborhood contributes at most \(\int_{\mathbb R^d}e^{-2nc\|u\|^2}\,\mathrm{d}u=O(n^{-d/2})\) by rescaling. The remainder is \(O(r^{2n})\). For \(d\ge3\) the sum is finite, giving transience. In dimension two a ball of radius \(n^{-1/2}\) at zero has area of order \(1/n\) and \(q^{2n}\ge(1-C/n)^{2n}\) there for large \(n\), giving recurrence as well.
 \end{proof}
 
 ### Renewal processes
@@ -116,13 +108,10 @@ Under the same assumptions,
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-The almost-sure limit alone does not justify taking expectations. For the upper bound, truncate waiting times below by a positive constant and compare \(N(t)\) to a geometric-block count with exponential tails, yielding uniform integrability of \(N(t)/t\). Alternatively, apply Wald's identity to \(T_{N(t)+1}\):
-\[
-\mu\,\mathbb E[N(t)+1]=\mathbb ET_{N(t)+1},
-\]
-control the overshoot, and use truncation when the second moment is unavailable. The lower bound follows from
-\(T_{N(t)}\le t\) and a stopped-sum argument. Together they yield the limit \(1/\mu\).
+\begin{proof}
+For nonnegative waiting times and \(J=N(t)+1\), the event \(J\ge k\) is determined by the first \(k-1\) times. Independence and Tonelli give \(ET_J=\sum_k EY_k P(J\ge k)=\mu EJ\), even before finiteness is known. Since \(T_J>t\), \(EN(t)\ge t/\mu-1\).
+
+Replace each waiting time by \(Y_k\wedge K\) with mean \(\mu_K>0\). This increases the count to \(N_K(t)\), and the first overshoot now ends by \(t+K\). The same identity gives \(\mu_K E[N_K(t)+1]\le t+K\). Thus the limsup after division by \(t\) is at most \(1/\mu_K\). Let \(K\uparrow\infty\) and use monotone convergence, then combine with the lower bound.
 \end{proof}
 
 ### The renewal equation
@@ -141,7 +130,7 @@ is
 z(t)=\int_{[0,t]}g(t-x)U(\mathrm{d} x)
 =\sum_{n=0}^{\infty}\int_{[0,t]}g(t-x)F^{*n}(\mathrm{d} x),
 \]
-whenever the series is well defined.
+for locally bounded measurable \(g\), with uniqueness among locally bounded solutions.
 \end{theorem}
 
 \begin{proof}
@@ -151,7 +140,7 @@ m(t)=\sum_{n=1}^{\infty}P(T_n\le t)
 =\sum_{n=1}^{\infty}F^{*n}(t),
 \]
 separate the \(n=1\) term and use
-\(F^{*(n+1)}=F^{*n}*F\) to obtain the equation. Iterating the general equation produces the convolution series; nonnegativity or dominated convergence justifies passage to the limit.
+\(F^{*(n+1)}=F^{*n}*F\) to obtain the equation. After \(n\) substitutions the remainder is \(E[1_{\{T_n\le t\}}z(t-T_n)]\), bounded by \(\sup_{[0,t]}|z|P(T_n\le t)\to0\) since \(T_n\to\infty\). The series of absolute values is bounded locally by \(\sup_{[0,t]}|g|U([0,t])<\infty\). Thus substitution and summation are valid in the reverse direction too, giving existence and uniqueness.
 \end{proof}
 
 ### The key renewal theorem
@@ -167,12 +156,10 @@ Suppose \(F\) is nonarithmetic,
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-First prove the claim for interval indicators using the renewal theorem for increments,
-\[
-U((t,t+h])\to\frac h\mu.
-\]
-Step functions follow by linearity. Upper and lower Darboux sums approximate a directly Riemann integrable \(g\), while its summable tail controls distant renewal epochs uniformly. The nonarithmetic assumption prevents persistent periodic oscillations; in the arithmetic case there is a lattice analogue.
+\begin{proof}
+Use Blackwell's renewal theorem (Feller, Vol. II, Chapter XI) as the interval input. For positive i.i.d. nonarithmetic waiting times of finite mean, the assumptions here, \(U((x,x+h])\to h/\mu\) for each \(h>0\). This deeper interval limit is taken as a prerequisite. Its values are bounded uniformly in \(x\): the limit handles large \(x\), local finiteness follows from the truncated waiting-time estimate above, and \(U\) vanishes on negative times.
+
+Partition ages into \([kh,(k+1)h)\). Each such bin contributes mass \(U((t-(k+1)h,t-kh])\), tending to \(h/\mu\). For a nonnegative directly Riemann integrable function, sandwich the integral by the sums weighted by bin infima and suprema. At each sufficiently small fixed \(h\), the suprema are summable, so the uniform interval bound permits dominated convergence for both sums. The liminf and limsup are therefore between the lower and upper Darboux integrals divided by \(\mu\). Sending the mesh to zero makes these agree by direct Riemann integrability. Apply separately to positive and negative parts for a signed function.
 \end{proof}
 
 ### Age, residual life, and length bias
@@ -217,6 +204,8 @@ Apply the key renewal theorem to
 \]
 \end{proof}
 
+To obtain convergence of the means themselves, integrate the finite-time tail identity first. Tonelli gives the renewal integral with \(g(u)=\int_u^\infty\overline F(v)\,\mathrm{d}v\). This function is nonnegative, decreasing and integrable when \(EY_1^2<\infty\), since its integral is \(EY_1^2/2\). Its upper and lower mesh sums differ by the mesh times \(g(0)\), so the key renewal theorem applies.
+
 The larger second moment in the numerator is the inspection paradox: observing at a typical time preferentially selects long renewal intervals.
 
 ### Renewal rewards
@@ -249,6 +238,31 @@ The strong law along the random subsequence gives the first factor converging to
 \end{proof}
 
 Regenerative Markov chains, queueing systems, reliability models, and occupation-time calculations all reduce long-run averages to this expected reward per expected cycle length.
+
+\begin{workedexample}[A periodic renewal schedule]\label{application-35}
+For deterministic waits of length two, \(N(t)=\lfloor t/2\rfloor\), so \(N(t)/t\to1/2\). Yet the renewal mass of \((t,t+1]\) alternates between zero and one at integer times. Nonarithmeticity matters for the interval limit.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-35}
+For exponential waiting times of mean two, find \(U([0,t])\) and \(U((t,t+1])\) for \(t\ge0\).
+
+\begin{hint}
+Remember the initial renewal at zero.
+\end{hint}
+
+\begin{solution}
+The exponential arrival construction gives a Poisson process of rate \(1/2\), hence \(EN(t)=t/2\). Including time zero gives \(U([0,t])=1+t/2\). Subtracting consecutive values gives \(1/2\) for every such interval.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 2.
+- Feller, An Introduction to Probability Theory and Its Applications, Vol. II, Chapter XI, for renewal theory.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

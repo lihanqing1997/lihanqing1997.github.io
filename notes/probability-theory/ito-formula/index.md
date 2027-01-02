@@ -11,6 +11,9 @@ note_chapter: 50
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate continuous quadratic corrections from exact jump remainders.
+{: .note-learning-goal}
+
 Ito's formula is Taylor's theorem evaluated on paths whose squared increments do not disappear. The first-order terms become stochastic and finite-variation integrals; quadratic terms converge to covariation; jumps retain the exact nonlinear Taylor remainder.
 
 ### Continuous one-dimensional formula
@@ -65,6 +68,10 @@ f(X_t)=f(X_0)
 \end{aligned}
 \]
 \end{corollary}
+
+\begin{proof}
+Assume predictable coefficients with \(\int_0^t(|b_s|+\sigma_s^2)\,\mathrm{d}s<\infty\) locally. The drift integral is continuous of finite variation, hence has zero bracket and cross variation. Chapter 48 gives \([X]_t=\int_0^t\sigma_s^2\,\mathrm{d}s\). Substitute into the continuous formula and apply associativity to the martingale term. Stopping \(X\) on compact ranges bounds both derivatives during this substitution.
+\end{proof}
 
 ### Time-dependent and multidimensional forms
 
@@ -121,14 +128,12 @@ f(X_s)-f(X_{s-})-f'(X_{s-})\Delta X_s
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Separate jumps larger than
-\(\varepsilon\), of which there are finitely many on compact intervals after localization. Apply the continuous Ito argument between those jumps and insert the exact change
-\(f(X_s)-f(X_{s-})\) at each jump. The first-order part of each jump is already included in the stochastic integral, leaving the displayed correction. Control the small jumps by the local quadratic bound
-\[
-|f(x+h)-f(x)-f'(x)h|\le C h^2,
-\]
-then let \(\varepsilon\downarrow0\).
+\begin{proof}
+Fix a horizon. Write \(R(x,y)=f(y)-f(x)-f'(x)(y-x)\). On the compact range containing the path and its left limits, \(|R(x,y)|\le C|y-x|^2\). The jump sum therefore converges absolutely since \(\sum(\Delta X)^2\le[X]_t\).
+
+First suppose \(f\) is a polynomial. The identity holds for constants and the identity map. If it holds for \(f\), apply the product formula to \(X f(X)\). The continuous local martingale part of \(f(X)\) is \(f'(X_-)\cdot M^c\) by the induction hypothesis, because the corrections have finite variation. Thus continuous covariation contributes \(f'(X_-)\,\mathrm{d}[X]^c\). Together with the term \(X_- f''(X_-)/2\) this is exactly half the second derivative of \(xf(x)\). At a jump from \(x\) to \(y\), the correction is \(xR(x,y)+(y-x)(f(y)-f(x))\), precisely the remainder for \(xf(x)\). The first-order coefficient is \(f(x)+xf'(x)\). Induction and linearity prove the polynomial case.
+
+For general \(f\), approximate \(f''\) uniformly on each \([-m,m]\) by polynomials with error \(1/m^3\) by Weierstrass. Integrate twice matching \(f(0),f'(0)\). The resulting functions and first two derivatives converge uniformly on each compact set. Up to the first exit from a fixed compact interval, the left-limit integrands converge uniformly, so stochastic integrals converge in probability by the good-integrator property for bounded predictable integrands (Protter, Chapter II, bounded convergence theorem for stochastic integrals). The continuous bracket error is bounded by half the second derivative error times the bracket. On paths staying inside, the jump error is bounded by the same factor times \(\sum(\Delta X)^2\) by Taylor's formula. The probability of leaving tends to zero as the compact range expands since càdlàg paths are bounded on compact time intervals. This proves the identity at each time and simultaneously by right continuity.
 \end{proof}
 
 ### The differential mnemonic
@@ -150,6 +155,31 @@ f'(X_t)\,\mathrm{d}X_t
 \]
 but the theorem and its integrals, not formal infinitesimal algebra, provide the definition.
 \end{remark}
+
+\begin{workedexample}[Cubing a count]\label{application-50}
+For a unit jump from \(x\) to \(x+1\), the cubic increment is \(3x^2+3x+1\). The first-order integral accounts for \(3x^2\). The jump remainder \(3x+1\) retains the cubic contribution even though the continuous bracket is zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-50}
+Compute the drift of \(e^{aB_t+bt}\) and choose \(b\) to cancel it.
+
+\begin{hint}
+Apply the exponential formula to \(X_t=aB_t+bt\).
+\end{hint}
+
+\begin{solution}
+The bracket is \(a^2t\), so the drift is \(e^{X_t}(b+a^2/2)\,\mathrm{d}t\). Taking \(b=-a^2/2\) cancels it. The resulting local martingale is a true martingale since its independent future multiplicative increment has mean one by the normal moment generating function.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Karatzas and Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed., Chapter 3.
+- Revuz and Yor, Continuous Martingales and Brownian Motion, Chapter IV, for change of variables.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

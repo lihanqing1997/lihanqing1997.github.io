@@ -11,6 +11,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Approximate independent rare counts and bound the probability error.
+{: .note-learning-goal}
+
 Poisson laws are the universal limits of many independent rare events. Passing from a count to a random measure preserves where those events occur and leads to Poisson processes, point processes, thinning, superposition, and compensated jump martingales.
 
 ### The Poisson law
@@ -96,18 +99,12 @@ d_{\mathrm{TV}}(\mathcal L(W),\mathcal L(Z))
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Couple each Bernoulli
-\(X_k\) to an independent Poisson variable
-\(Z_k\sim\operatorname{Poisson}(p_k)\). Direct comparison of their masses gives a coupling with
-\(P(X_k\ne Z_k)\le 2p_k^2\). Under the product coupling,
-\(Z=\sum_kZ_k\sim\operatorname{Poisson}(\sum_kp_k)\), and
+\begin{proof}
+Generate independent pairs using \(Z_k\sim\operatorname{Poisson}(p_k)\) and fresh independent uniforms. Set \(X_k=1\) whenever \(Z_k\ge1\). On \(Z_k=0\) set it to one with probability \((p_k-1+e^{-p_k})/e^{-p_k}\), between zero and one because \(1-p_k\le e^{-p_k}\) and \(p_k\le1\). The resulting success probability is \(p_k\). A mismatch requires either the added success or at least two Poisson points. Its probability is
 \[
-d_{\mathrm{TV}}(\mathcal L(W),\mathcal L(Z))
-\le P(W\ne Z)
-\le\sum_kP(X_k\ne Z_k)
-\le2\sum_kp_k^2.
+p_k-1+e^{-p_k}+1-e^{-p_k}(1+p_k)=p_k(1-e^{-p_k})\le p_k^2.
 \]
+For every set the two sum indicators agree unless a mismatch occurs. A union bound gives distance at most \(\sum p_k^2\) in the supremum convention, or twice that for the full absolute mass difference. The Poisson sum has mean parameter \(\sum p_k\) by independence.
 \end{proof}
 
 ### Poisson processes and waiting times
@@ -145,7 +142,7 @@ The memoryless property of the exponential law says that, conditional on the his
 \[
 P(T_1>t)=P(N_t=0)=e^{-\lambda t},
 \]
-and the independent-increment property restarts the process after each arrival, producing independent exponential gaps.
+and the waiting law restarts at each finite arrival time. To justify this, round \(T_k\) up to a dyadic grid. At this countably valued stopping time, split over grid values and use deterministic independent increments on each event. Any event in the history at \(T_k\) is measurable at that later stopping time. As the grids shrink, right continuity gives convergence of the shifted increments at each fixed lag. Bounded convergence of bounded continuous tests therefore gives the same independence and increment laws at \(T_k\). Each arrival time is finite almost surely since \(P(T_k>t)=P(N_t<k)\to0\) by the Poisson mass formula. Iteration gives independent exponential gaps.
 \end{proof}
 
 \begin{proposition}[compensation]\label{proposition-compensation}
@@ -198,7 +195,7 @@ First take
 \prod_{j=1}^m
 \exp\{\nu(A_j)(e^{-a_j}-1)\},
 \]
-which is the displayed formula. Approximate a general nonnegative \(f\) increasingly by simple functions and use monotone convergence on both sides.
+which is the displayed formula. Approximate a general nonnegative \(f\) increasingly by simple functions and apply monotone convergence to the exponent integrals and bounded convergence to the exponentials in \([0,1]\).
 \end{proof}
 
 \begin{proposition}[thinning and superposition]\label{proposition-thinning-and-superposition}
@@ -226,6 +223,31 @@ P\!\left(\max_{1\le i\le n}X_i\le u_n\right)
 Recording rescaled exceedance locations as
 \(\sum_i1_{\{X_i>u_n\}}\delta_{i/n}\) retains more information and leads to Poisson point-process limits in extreme-value theory.
 \end{example}
+
+\begin{workedexample}[A thousand small risks]\label{application-20}
+For 1000 independent trials with probability \(0.001\), the Poisson mean is one. The coupling controls the error in the zero-count probability by \(1000(0.001)^2=0.001\), so \(e^{-1}\) is accurate within that tolerance.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-20}
+Independently retain half the events of a Poisson count of mean six. Are retained and discarded counts independent?
+
+\begin{hint}
+Condition on the total and use a bivariate generating function.
+\end{hint}
+
+\begin{solution}
+Given \(N\), the joint generating function is \(((s+t)/2)^N\). Averaging gives \(\exp(3(s-1))\exp(3(t-1))\). Its coefficients factor into two Poisson mass functions of mean three, proving independence.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 3.
+- Kingman, Poisson Processes, Chapters 1–2, for counting measures and marking.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

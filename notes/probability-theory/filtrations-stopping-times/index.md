@@ -11,6 +11,9 @@ note_chapter: 22
 ---
 {% capture lesson %}
 
+**Learning goal.** Determine whether a random time is observable using only present and past data.
+{: .note-learning-goal}
+
 A filtration specifies what is known at each time. Adaptedness prevents a process from using future information; predictability strengthens this to information available immediately before an increment; and a stopping time is a random decision time detectable without looking ahead. These distinctions are the measurable foundation of martingale and stochastic-integration theory.
 
 ### Information flows
@@ -80,10 +83,7 @@ Conversely,
 \end{proof}
 
 \begin{proposition}[closure operations]\label{proposition-closure-operations}
-If
-\(\sigma,\tau\) are stopping times, then
-\(\sigma\wedge\tau\) and \(\sigma\vee\tau\) are stopping times. If
-\(\tau_n\) are stopping times, then \(\inf_n\tau_n\) is a stopping time. Under right continuity of the filtration, \(\sup_n\tau_n\) is also a stopping time whenever the supremum is the increasing limit of \(\tau_n\).
+Finite minima and maxima of stopping times are stopping times. The countable supremum is always a stopping time. A countable infimum is a stopping time in discrete time, and also in continuous time if the filtration is right continuous.
 \end{proposition}
 
 \begin{proof}
@@ -95,14 +95,11 @@ The identities
 \{\sigma\vee\tau\le t\}
 =\{\sigma\le t\}\cap\{\tau\le t\}
 \]
-prove the first claim, and a countable union handles \(\inf_n\tau_n\). If
-\(\tau_n\uparrow\tau\), then
+prove the finite claims. For a countable supremum the lower level event is \(\bigcap_n\{\tau_n\le t\}\), in \(\mathcal F_t\). In discrete time a finite infimum value is attained, giving \(\{\inf_n\tau_n\le t\}=\bigcup_n\{\tau_n\le t\}\). In continuous time the infimum need not be attained. Instead
 \[
-\{\tau\le t\}
-=\bigcap_{m=1}^{\infty}\bigcup_{N=1}^{\infty}
-\bigcap_{n\ge N}\{\tau_n<t+1/m\}\in
-\bigcap_{m}\mathcal F_{t+1/m}=\mathcal F_t.
+\{\inf_n\tau_n\le t\}=\bigcap_{m\ge1}\bigcup_n\{\tau_n<t+1/m\}.
 \]
+Each union is measurable at \(t+1/m\) by writing strict inequalities as countable unions over earlier rational times. The unions decrease in \(m\), so deleting a finite prefix leaves the intersection unchanged. It belongs to every \(\mathcal F_{t+1/m}\), hence to \(\mathcal F_t\) by right continuity.
 \end{proof}
 
 ### Hitting and entrance times
@@ -112,7 +109,7 @@ Let \(X\) be an adapted continuous process with values in a metric space, and le
 \[
 \tau_F=\inf\{t\ge0:X_t\in F\}
 \]
-is a stopping time. If \(G\) is open and \(X\) is adapted with right-continuous paths, then the entrance time
+is a stopping time. If the filtration is right continuous, \(G\) is open and \(X\) is adapted with right-continuous paths, then the entrance time
 \(\tau_G=\inf\{t\ge0:X_t\in G\}\) is a stopping time.
 \end{theorem}
 
@@ -194,8 +191,37 @@ X_n^\tau:=X_{n\wedge\tau}
 is adapted in discrete time. The same holds in continuous time for an adapted process with right-continuous paths under the usual conditions.
 \end{proposition}
 
+\begin{proof}
+At a fixed time \(t\), \(t\wedge\tau\) is \(\mathcal F_t\)-measurable since its lower level sets below \(t\) are stopping events and those at or above \(t\) are the whole space. In discrete time split over its finitely many values, using adaptedness at each. In continuous time round it up on dyadic grids and cap the rounding at \(t\). Each rounded time has finitely many values at most \(t\), with level events in \(\mathcal F_t\), so the same sum is measurable. Right continuity gives the stopped value as their limit.
+\end{proof}
+
 This measurable framework is what makes expressions such as
 \(\mathbb E[M_\tau\mid\mathcal F_\sigma]\) meaningful. The next pages use it to formulate martingale transforms, maximal inequalities, and optional sampling without hidden anticipative assumptions.
+
+\begin{workedexample}[The last head]\label{application-22}
+For two independent fair tosses the last head time, set to zero if neither is heads, satisfies \(\{L\le1\}=\{\text{second toss is tails}\}\). This event has probability one half and is independent of the first toss, so it cannot be known at time one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-22}
+For discrete stopping times \(S,T\), prove that \(\{S<T\}\) belongs to the stopped field at \(S\).
+
+\begin{hint}
+Intersect with \(\{S\le n\}\).
+\end{hint}
+
+\begin{solution}
+The intersection is the finite union of \(\{S=k\}\cap\{T>k\}\) for \(0\le k\le n\). Each event belongs to \(\mathcal F_k\subseteq\mathcal F_n\). This verifies the definition for every \(n\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 4.
+- Williams, Probability with Martingales, Chapter 10, for discrete stopping times.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

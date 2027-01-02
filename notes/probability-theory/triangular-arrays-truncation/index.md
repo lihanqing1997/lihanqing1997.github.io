@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Check the Feller and Lindeberg conditions separately for rare jumps.
+{: .note-learning-goal}
+
 A triangular array lets the number and distribution of summands vary with the asymptotic index. This is the correct language for non-identically distributed central limit theorems, rare-event limits, local alternatives, bootstrap weights, and asymptotically negligible remainders. Truncation supplies a common proof architecture: isolate large jumps, center the small part, and identify the limiting characteristic exponent.
 
 ### Rows, infinitesimality, and normalization
@@ -66,7 +69,7 @@ Let \(X_{n,k}\) be centered and row-wise independent. If \(s_n^2\to\sigma^2\in(0
 \[
 \sum_{k=1}^{k_n}X_{n,k}\Rightarrow N(0,\sigma^2).
 \]
-Conversely, if the row sums converge to \(N(0,\sigma^2)\) and the Feller condition
+Conversely, still assuming \(s_n^2\to\sigma^2\in(0,\infty)\), if the row sums converge to \(N(0,\sigma^2)\) and the Feller condition
 \[
 \max_{k\le k_n}\frac{\operatorname{Var}(X_{n,k})}{s_n^2}\to0
 \]
@@ -110,8 +113,12 @@ uniformly in \(k\). Hence
 Row-wise independence makes the product the characteristic function of the row sum. Levy's continuity theorem proves convergence to \(N(0,1)\).
 \end{proof}
 
-\begin{proof}[Proof outline of necessity under Feller's condition.]
-Compare the row sum with a Gaussian row \(Z_{n,k}\sim N(0,\operatorname{Var}(X_{n,k}))\), independent across \(k\). A one-at-a-time replacement in the characteristic function shows that normal convergence of the total sum, together with \(\max_k\operatorname{Var}(X_{n,k})\to0\), forces the aggregate second moment carried by \(|X_{n,k}|>\varepsilon\) to vanish. Equivalently, the Levy measures of the infinitesimal array have no mass away from zero. This is precisely \(L_n(\varepsilon)\to0\). The full replacement estimate is the converse part of the Lindeberg theorem; it uses the same second-order Taylor remainder as the sufficiency proof, now read in reverse.
+\begin{proof}
+**Necessity.** Fix frequency one. Put \(z_{nk}=E e^{iX_{n,k}}-1\). Centering and the integral Taylor bound \(|e^{ix}-1-ix|\le x^2/2\) give \(|z_{nk}|\le E X_{n,k}^2/2\). Thus their maximum vanishes by Feller and their absolute sum stays bounded. The sum of squares of the moduli tends to zero. Taking logarithms of the modulus of the product and using \(\log|1+z|=\operatorname{Re}z+O(|z|^2)\) gives
+\[
+\sum_k E[1-\cos X_{n,k}]\to \sigma^2/2
+\]
+because the limiting characteristic function at one equals \(e^{-\sigma^2/2}\). Subtract from half the total variance. The resulting sum of expectations of \(g(x)=x^2/2-1+\cos x\) tends to zero. Since \(1-\cos x=2\sin^2(x/2)<x^2/2\) off zero, \(g\) is nonnegative and \(g(x)/x^2\) has positive infimum on \(|x|\ge\epsilon\) by continuity and its limit \(1/2\) at infinity. Therefore the aggregate tail second moment vanishes at every positive cutoff. As \(s_n\to\sigma>0\), this also gives the standardized condition.
 \end{proof}
 
 ### Lyapunov's moment condition
@@ -200,6 +207,31 @@ not a Gaussian law. Here the Lindeberg condition fails at the unscaled jump size
 \end{example}
 
 The general limits of infinitesimal row sums are exactly the infinitely divisible laws. The Gaussian theorem corresponds to the case in which all limiting jump mass disappears; <a href="{{ '/notes/probability-theory/stable-infinitely-divisible-laws/' | relative_url }}">Levy-Khintchine theory</a> records what remains when it does not.
+
+\begin{workedexample}[Invisible individual risks]\label{application-17}
+In a row of \(n\) independent entries let each equal \(1\) or \(-1\) with probability \(1/(2n)\) each and zero otherwise. Total variance is one and maximal variance \(1/n\). At cutoff \(1/2\) the Lindeberg sum remains one. Indeed the row transform tends from \([1+(\cos t-1)/n]^n\) to \(e^{\cos t-1}\), which is not Gaussian.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-17}
+Replace each entry by an independent fair sign divided by \(\sqrt n\). Which conclusion changes?
+
+\begin{hint}
+Compare the magnitudes to a fixed cutoff.
+\end{hint}
+
+\begin{solution}
+The variances are identical to those in the example, but \(1/\sqrt n<\epsilon\) eventually. Every term in the Lindeberg sum then vanishes. Row independence and unit total variance give the standard normal limit.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 3.
+- Billingsley, Probability and Measure, §27, for independent arrays.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

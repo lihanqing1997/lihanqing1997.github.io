@@ -11,6 +11,9 @@ note_chapter: 42
 ---
 {% capture lesson %}
 
+**Learning goal.** Prove process tightness by interpolation and convert an empirical-process limit into a test-statistic limit.
+{: .note-learning-goal}
+
 Donsker's invariance principle lifts the scalar central limit theorem to an entire path: after diffusive rescaling, a random walk converges to Brownian motion. Centering a path by its endpoint produces the Brownian bridge, the universal Gaussian limit of empirical distribution functions.
 
 ### Partial-sum processes
@@ -69,26 +72,14 @@ W_n\Rightarrow B
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-For
-\(0=t_0<t_1<\cdots<t_m\), the increments
-\[
-W_n(t_j)-W_n(t_{j-1})
-\]
-are asymptotically independent normalized sums over disjoint index blocks. The multivariate CLT gives a centered Gaussian limit with independent increments and variances
-\(t_j-t_{j-1}\), hence Brownian finite-dimensional distributions.
+\begin{proof}
+**Finite-dimensional laws.** On fixed consecutive time intervals the step increments are sums over disjoint blocks, hence independent. A block of length \(m_n\) with \(m_n/n\to h>0\) has scaled law \(\sqrt{m_n/n}\,(S_{m_n}/\sqrt{m_n})\Rightarrow N(0,h)\) by the CLT. Products of transforms give joint convergence. Cumulative summation and the interpolation lemma give the Brownian finite-dimensional laws for both processes.
 
-If \(\mathbb EX_1^4<\infty\), independence gives a fourth-moment bound
+**Uniform tightness using only two moments.** First truncate at a fixed \(K\) and center the truncated variables. Their polygonal process has increments of the form \(n^{-1/2}\sum_i a_iY_i\), where \(a_i\in[0,1]\) are the fractions of grid intervals covered by \([s,t]\) and \(\sum a_i=n(t-s)\). Independence and centering leave only single fourth powers and paired terms in the fourth moment. It is therefore at most
 \[
-\mathbb E|W_n(t)-W_n(s)|^4
-\le C|t-s|^2+C n^{-1}|t-s|,
+C_K n^{-2}(\sum_i a_i^2)^2\le C_K(t-s)^2.
 \]
-and blocking controls the interpolation-scale remainder. This yields tightness through the modulus-of-continuity criterion. For only a finite second moment, truncate at
-\(\varepsilon\sqrt n\), center the truncated variables, apply the bounded-increment argument, and show the deleted array is negligible using
-\(nP(|X_1|>\varepsilon\sqrt n)\to0\). Letting
-\(\varepsilon\downarrow0\) gives tightness.
-
-Prokhorov's theorem provides subsequential limits. Every such limit has continuous paths and the Brownian finite-dimensional laws, so it is Wiener measure. Uniqueness forces convergence of the full sequence. The interpolation lemma transfers between the \(D\) and \(C\) versions.
+Chapter 30 gives uniform tightness since all paths start at zero. For the centered discarded parts the maximal absolute interpolated value is attained at a grid endpoint. Kolmogorov's maximal inequality bounds the probability of exceeding \(\epsilon\) by \(E[X_1^2 1_{\{|X_1|>K\}}]/\epsilon^2\), uniformly in \(n\). This tends to zero by integrability. The full modulus is bounded by the truncated modulus plus twice the discarded supremum. First choose \(K\) to control that supremum, then shrink the mesh for the truncated paths. This proves tightness by the modulus criterion. Every subsequential limit is identified by rational-time evaluations on continuous paths, proving convergence of the polygons. The uniform distance bounds the \(J_1\) distance by taking the identity time change. Apply the interpolation lemma once more to obtain the step-process result.
 \end{proof}
 
 ### Continuous functionals of random walks
@@ -173,18 +164,20 @@ then
 \]
 \end{theorem}
 
-\begin{proof}[Proof outline.]
-Multivariate CLTs give covariance
+\begin{proof}
+Interpret uniform convergence in law in the outer-expectation sense of the empirical-process notes. We construct measurable continuous approximations. For fixed times the multivariate CLT for the bounded indicator vectors has covariance \(s\wedge t-st\), since the product indicator selects the smaller threshold. This identifies the bridge coordinates.
+
+Interpolate \(\alpha_n\) linearly on the deterministic mesh \(1/n\), calling the result \(Y_n\). At grid endpoints separated by \(h\ge1/n\), the increment is a centered binomial count divided by \(\sqrt n\). Each centered Bernoulli summand has fourth and second moments at most \(h\). Expanding the fourth power and keeping only single or paired indices gives
 \[
-\operatorname{Cov}(1_{\{U\le s\}},1_{\{U\le t\}})
-=s\wedge t-st.
+E|\Delta Y_n|^4\le h/n+3h^2\le4h^2.
 \]
-Tightness follows from binomial increment bounds and chaining over dyadic intervals. The limit is therefore the continuous Gaussian bridge. For a continuous distribution function \(F\), the probability integral transform gives the limit
-\(\mathbb B\circ F\).
+Within one cell an increment of length \(u\le1/n\) has fourth moment at most \((nu)^4\,4/n^2\le4u^2\). Split arbitrary intervals into at most two end fragments and a grid interval. The inequality \(|a+b+c|^4\le27(|a|^4+|b|^4+|c|^4)\) gives a uniform constant times squared length. Chapter 30 gives tightness.
+
+The linear centering cancels in the interpolation difference. Monotonicity of the cdf bounds the uniform error by the largest cell count divided by \(\sqrt n\), almost surely. Each count has mean one and centered fourth moment at most four by the grid bound. Thus the probability of error above \(\epsilon\) is at most \(4n/(\epsilon\sqrt n-1)^4\) for large \(n\), tending to zero. The interpolants therefore have the same finite-dimensional limits, so tightness gives convergence in continuous paths. Vanishing uniform error transfers the limit by the bounded Lipschitz test inequality, also for outer expectations.
 \end{proof}
 
 \begin{corollary}\label{corollary-empirical-distribution-functions}
-The Kolmogorov-Smirnov and Cramer-von Mises statistics satisfy
+For an i.i.d. sample with continuous cdf \(F\) and empirical cdf \(F_n\), the Kolmogorov-Smirnov and Cramer-von Mises statistics satisfy
 \[
 \sqrt n\|F_n-F\|_\infty
 \Rightarrow\sup_{0\le t\le1}|\mathbb B_t|,
@@ -195,7 +188,36 @@ n\int(F_n-F)^2\,\mathrm{d}F
 \]
 \end{corollary}
 
+\begin{proof}
+Generate observations by the generalized inverse of \(F\) applied to independent uniforms. The event that the generated value is at most \(x\) is the event \(U_i\le F(x)\) almost surely, simultaneously in \(x\). Hence the scaled empirical error is the uniform process composed with \(F\). Continuity ensures the range contains \((0,1)\) and \(F(X)\) is uniform. The supremum and integral thus reduce to those for uniforms. The first functional is Lipschitz. The second satisfies \(|\int f^2-\int g^2|\le\|f-g\|_\infty(\|f\|_\infty+\|g\|_\infty)\) on the unit interval. Continuous mapping gives both claims.
+\end{proof}
+
 The scalar class of half-lines is the first Donsker class. Uniform central limit theorems over general function classes are developed in the <a href="{{ '/notes/empirical-processes/donsker-and-gaussian-limits/' | relative_url }}">empirical-process note</a>.
+
+\begin{workedexample}[The bridge at one half]\label{application-42}
+At \(t=1/2\), \(B_t-tB_1\) is centered Gaussian with variance \(t-t^2=1/4\). This agrees with the variance of a scaled centered count of uniforms in the lower half.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-42}
+Compute the mean integrated squared bridge.
+
+\begin{hint}
+The integrand is nonnegative.
+\end{hint}
+
+\begin{solution}
+Tonelli gives \(E\int_0^1\mathbb B_t^2\,\mathrm{d}t=\int_0^1(t-t^2)\,\mathrm{d}t=1/2-1/3=1/6\). No exchange of a weak limit and an expectation is needed.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Karatzas and Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed., Chapter 2.
+- Billingsley, Convergence of Probability Measures, 2nd ed., §§8 and 14, for invariance principles.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

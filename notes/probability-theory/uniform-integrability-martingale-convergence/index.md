@@ -11,6 +11,9 @@ note_chapter: 26
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish almost sure martingale convergence from convergence that preserves expectations.
+{: .note-learning-goal}
+
 Almost-sure martingale convergence does not preserve expectations by itself. Uniform integrability is the exact condition preventing a fixed amount of \(L^1\) mass from escaping to rarer and larger values. It characterizes martingales that genuinely possess an integrable terminal value.
 
 ### Uniform integrability criteria
@@ -64,6 +67,14 @@ X_n\to X\text{ in }L^1
 \{X_n:n\ge1\}\text{ is uniformly integrable}.
 \]
 \end{theorem}
+
+\begin{proof}
+Sufficiency is the truncation argument in Chapter 7. Conversely suppose \(E|X_n-X|\to0\). On \(|X_n|>K\) either \(|X|>K/2\) or \(|X_n|\le2|X_n-X|\). Thus
+\[
+E[|X_n|1_{\{|X_n|>K\}}]\le2E|X_n-X|+E[|X|1_{\{|X|>K/2\}}].
+\]
+Make the first term uniformly small beyond a fixed index and then increase \(K\) to control the integrable limit and the finitely many earlier tails by dominated convergence.
+\end{proof}
 
 A proof, including the finite-measure qualifications and tail decomposition, appears in <a href="{{ '/notes/real-analysis/uniform-integrability-and-vitali-theorem/' | relative_url }}">real analysis</a>. Here it supplies the passage from almost-sure martingale limits to \(L^1\) limits.
 
@@ -177,6 +188,31 @@ Let \(S_n\) be simple symmetric random walk, and
 \(M_n\to1\) almost surely. Nevertheless
 \(\mathbb EM_n=0\) for every \(n\), whereas the limit has mean \(1\). Hence convergence is not in \(L^1\), and \(\{M_n\}\) is not uniformly integrable. This is the same missing-mass mechanism that invalidates optional stopping at \(\tau\).
 \end{example}
+
+\begin{workedexample}[A doubling martingale]\label{application-26}
+Pay \(2^n\) when the first \(n\) fair tosses are heads and zero otherwise. The next conditional mean equals the current value because survival halves as payoff doubles. The mean stays one, but the first tail arrives almost surely, so the limit is zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-26}
+Show uniform integrability fails directly and compute the probability that the maximum ever reaches \(2^m\).
+
+\begin{hint}
+Use the survival event at level \(m\).
+\end{hint}
+
+\begin{solution}
+For any \(K\) take \(n\) with \(2^n>K\). The entire mean one lies above that cutoff. Reaching \(2^m\) requires and suffices that the first \(m\) tosses all be heads, of probability \(2^{-m}\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 4.
+- Williams, Probability with Martingales, Chapter 13, for uniform integrability.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

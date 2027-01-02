@@ -11,6 +11,9 @@ note_chapter: 47
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate drift and martingale terms and account for simultaneous jumps in a bracket.
+{: .note-learning-goal}
+
 Semimartingales combine local-martingale noise with finite-variation motion. They include diffusions, counting processes, jump processes, and deterministic finite-variation signals, and they form the maximal natural class stable under predictable stochastic integration.
 
 ### Decomposition and special semimartingales
@@ -34,7 +37,7 @@ with \(A_0=0\), \(A\) predictable, is unique.
 \begin{proof}[Proof of uniqueness.]
 If
 \(M+A=M'+A'\), then
-\(N=M-M'=A'-A\) is both a local martingale and predictable finite variation. After localization, its total variation is integrable. A finite-variation martingale has zero conditional expected signed increments and zero expected total variation only when its increments vanish; hence \(N\) is indistinguishable from zero.
+\(N=M-M'=A'-A\) is both a local martingale and predictable finite variation. Use the predictable finite-variation sign decomposition: \(N=H\cdot V\), where \(V\) is its predictable total variation and \(H\) is predictable with \(|H|=1\) almost everywhere for \(\mathrm{d}V\). To see the predictable choice, take the ratios of increments of \(N,V\) on \(((t-1/n)^+,t]\), using zero for a zero denominator. These are predictable since \(N,V\) are predictable and delayed adapted càdlàg processes are predictable. The one-sided differentiation theorem for finite measures gives the pathwise signed density at variation-almost every point, including atoms. Use the bounded limsup as \(H\). Thus \(H\cdot N=V\) by pathwise integration. The bounded predictable transform of a local martingale is a local martingale (stochastic integration theorem, Protter, Chapter II). A nonnegative local martingale starting at zero is a supermartingale of expectation at most zero. Consequently \(V=0\) at every rational time almost surely, hence identically by right continuity. This forces \(N=0\). Predictability is essential, as the compensated Poisson example shows.
 \end{proof}
 
 ### Canonical examples
@@ -54,9 +57,10 @@ If
 where \([M]^c\) is the continuous part of the local-martingale quadratic variation.
 \end{proposition}
 
-\begin{proof}[Proof outline.]
-The continuous finite-variation part has zero quadratic variation and zero covariation with continuous local martingales. At a jump time, the partition square converges to the full squared jump
-\((\Delta M+\Delta A)^2=(\Delta X)^2\). Isolating finitely many large jumps and controlling the remaining small jumps yields the formula.
+\begin{proof}
+Work on a fixed finite horizon. We use the càdlàg martingale bracket construction from Protter, Chapter II: squared partition sums of a local martingale converge in probability to \([M]\) and \(\Delta[M]=(\Delta M)^2\). The continuous case was proved in Chapter 46. We now account for every finite-variation term.
+
+Write \(A\) as its continuous remainder plus its jump sum, which is absolutely convergent since \(\sum|\Delta A|\le\operatorname{Var}(A)\). The continuous remainder has vanishing squared sums, so its cross sums vanish by Cauchy–Schwarz and tightness of the martingale squared sums. For finitely many retained jumps, sufficiently fine partitions separate them. The increment of \(M\) across the cell containing each jump converges to its jump by existence of left limits and right continuity, with cells open on the left. Thus cross sums converge to the finite sum of jump products. The omitted cross terms are bounded by \(2\sup|M|\) times the omitted absolute jump sum, vanishing pathwise as more jumps are kept. Chapter 46 likewise gives \([A]_t=\sum_{s\le t}(\Delta A_s)^2\). Expanding the square now combines \((\Delta M)^2+2\Delta M\Delta A+(\Delta A)^2\) at each jump, giving the claim.
 \end{proof}
 
 ### Stability properties
@@ -67,12 +71,12 @@ The class of semimartingales is closed under:
 - addition and scalar multiplication;
 - stopping at stopping times;
 - equivalent changes of probability measure;
-- stochastic integration by predictable integrands;
+- stochastic integration by integrable predictable integrands;
 - \(C^2\) transformations, through Ito's formula.
 \end{theorem}
 
 \begin{proof}
-The first two claims follow by applying the operation separately to the local-martingale and finite-variation parts. Equivalent measure changes preserve the semimartingale class by the density-process decomposition. Integration maps \(M+A\) to
+The first two claims follow by applying the operation separately to the local-martingale and finite-variation parts. For equivalent laws, convergence in probability of elementary integrals is preserved because events whose probabilities tend to zero under one law have vanishing probabilities under the other by absolute continuity of the integral of its density. Apply the good-integrator characterization below. Integration maps \(M+A\) to
 \(H\mathbin{\cdot}M+H\mathbin{\cdot}A\), again a local martingale plus finite variation. Ito's formula explicitly decomposes \(f(X)\) into stochastic-integral, finite-variation, and jump-correction terms.
 \end{proof}
 
@@ -97,15 +101,16 @@ A cadlag adapted \(X\) is a good integrator if
 \begin{theorem}[Bichteler-Dellacherie]\label{theorem-bichteler-dellacherie}
 A cadlag adapted process is a good integrator if and only if it is a semimartingale.
 \end{theorem}
+{: data-result-status="external"}
 
-\begin{proof}[Proof outline.]
-If \(X=M+A\), localization and martingale inequalities give
-\(H^n\mathbin{\cdot}M\to0\) in probability, while
+\begin{proof}[The general theorem and proof for a locally square-integrable martingale part.]
+The general characterization, including the construction of a decomposition from continuity on elementary integrands, is the Bichteler–Dellacherie theorem (Protter, *Stochastic Integration and Differential Equations*, 2nd ed., Chapter III, Theorem 43). We use that external result for the converse and the general jump case. Its input is a càdlàg adapted process with the usual filtration conditions, and continuity at zero in probability for bounded elementary predictable integrands tending uniformly to zero on each finite horizon. These are exactly the hypotheses of the good-integrator direction here.
+
+For the forward implication with locally square-integrable martingale part, fix a horizon \(T\). The finite-variation integral is bounded by \(\|H^n\|_\infty\operatorname{Var}_T(A)\), tending to zero almost surely. Stop \(M\) at a localizing time \(\tau\) making it square integrable. Orthogonality of the stopped increments gives
 \[
-|H^n\mathbin{\cdot}A|_T
-\le\|H^n\|_\infty\operatorname{Var}_T(A)\to0.
+E|(H^n\cdot M^\tau)_T|^2\le\|H^n\|_\infty^2 E|M^\tau_T-M_0|^2\to0.
 \]
-Conversely, the good-integrator property bounds all predictable trading gains. A separation argument in the space of adapted processes constructs a finite-variation compensator whose subtraction leaves a local martingale. This direction is deep and is the structural reason semimartingales, rather than arbitrary adapted paths, support a stable stochastic calculus.
+The unstopped integral differs only if \(\tau<T\). Taking the index limit first, then increasing the localizing times, proves convergence in probability. Localization to square integrability is automatic for a continuous local martingale starting at zero, but cannot simply be assumed for arbitrary unbounded jumps.
 \end{proof}
 
 ### Processes outside the class
@@ -113,6 +118,31 @@ Conversely, the good-integrator property bounds all predictable trading gains. A
 \begin{remark}\label{remark-processes-outside-the-class}
 Fractional Brownian motion with Hurst parameter \(H\ne1/2\) is generally not a semimartingale. For \(H>1/2\), paths are regular enough for Young or rough-path integration but do not have martingale quadratic variation; for \(H<1/2\), rougher integration theories are needed. The integrator determines the calculus.
 \end{remark}
+
+\begin{workedexample}[A jump counted twice]\label{application-47}
+For a Poisson process \(N\), put \(M=N-\lambda t\), \(A=N\). Then \(X=M+A=2N-\lambda t\) jumps by two and \([X]_t=4N_t\). Adding the two brackets alone gives \(2N_t\). The remaining \(2N_t\) comes from twice the cross variation.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-47}
+Why does the representation of \(X\) above differ from its canonical decomposition?
+
+\begin{hint}
+Compensate the second copy of the count.
+\end{hint}
+
+\begin{solution}
+The process \(N\) has unpredictable jump times. Writing \(X=2(N-\lambda t)+\lambda t\) gives a martingale plus a continuous deterministic, hence predictable, finite-variation term. The earlier decomposition required only adapted finite variation.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Karatzas and Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed., Chapter 3.
+- Protter, Stochastic Integration and Differential Equations, 2nd ed., Chapter II, for semimartingale calculus.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

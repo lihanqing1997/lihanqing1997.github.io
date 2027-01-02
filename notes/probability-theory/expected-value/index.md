@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Decide when an expectation can pass through a limit and compute it from tails.
+{: .note-learning-goal}
+
 Expectation is Lebesgue integration against a probability measure. Its power comes from limit theorems that allow one to pass from simple variables to general random variables.
 
 ### Lebesgue expectation
@@ -71,7 +74,7 @@ If \(0\le X_n\uparrow X\), then \(\mathbb E X_n\uparrow\mathbb E X\). If \(X_n\t
 \end{theorem}
 
 \begin{proof}
-The first statement is monotone convergence. Under domination, \(|X|\le Y\) almost surely, so \(X\in L^1\). Fatou applied to \(Y+X_n\ge0\) gives
+Write \(L=\lim E X_n\le EX\) by monotonicity. For any nonnegative finite simple \(s\le X\) and \(0<c<1\), the events \(A_n=\{X_n\ge cs\}\) increase to the whole space up to a null set. Thus \(E X_n\ge cE[s1_{A_n}]\to cEs\) by continuity of probability on each level set. Let \(c\uparrow1\) and take the supremum over \(s\) to obtain equality. This also proves Fatou's inequality for nonnegative \(Z_n\) by applying the result to \(\inf_{j\ge n}Z_j\), whose expectation is bounded by \(\inf_{j\ge n}EZ_j\). Under domination, \(|X|\le Y\) almost surely, so \(X\in L^1\). Fatou applied to \(Y+X_n\ge0\) gives
 \[
 \mathbb EY+\mathbb EX
 \le\mathbb EY+\liminf_n\mathbb EX_n.
@@ -135,6 +138,31 @@ then the tail formula shows
 \]
 up to behavior near zero. The borderline \(p=\alpha\) diverges logarithmically when the two-sided comparison holds.
 \end{example}
+
+\begin{workedexample}[A disappearing spike]\label{application-5}
+For uniform \(U\) on \((0,1)\), \(n1_{\{U<1/n\}}\to0\) almost surely while each expectation is one. An integrable common dominator would contradict dominated convergence.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{practice-5}
+Compute \(E\lceil X\rceil\) for an exponential variable of rate two.
+
+\begin{hint}
+Write a nonnegative integer as a sum of threshold indicators.
+\end{hint}
+
+\begin{solution}
+For \(x\ge0\), \(\lceil x\rceil=\sum_{k\ge0}1_{\{x>k\}}\). Nonnegativity permits summation inside expectation. The result is \(\sum_{k\ge0}e^{-2k}=1/(1-e^{-2})\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Durrett, *Probability: Theory and Examples*, 5th ed., Chapter 1.
+- Folland, Real Analysis, 2nd ed., Chapter 2, for integral limit theorems.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}
