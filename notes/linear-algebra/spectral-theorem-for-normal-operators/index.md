@@ -1,0 +1,131 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "12. Spectral theorem for normal operators"
+breadcrumb_child_label_fr: "12. Théorème spectral pour opérateurs normaux"
+breadcrumb_child_label_zh: "12. 正规算子的谱定理"
+note_back_url: "/notes/linear-algebra/"
+note_prev_url: "/notes/linear-algebra/orthogonal-projections-and-least-squares/"
+note_next_url: "/notes/linear-algebra/singular-value-decomposition/"
+---
+{% capture lesson %}
+
+The spectral theorem is the strongest bridge between algebra and orthogonal geometry: normal operators are exactly those that admit an orthonormal eigenbasis.
+
+### Adjoints and normality
+
+\begin{definition}
+On a finite-dimensional inner product space, the adjoint \(T^*\) is defined by
+\[
+\langle Tv,w\rangle=\langle v,T^*w\rangle.
+\]
+An operator is self-adjoint if \(T=T^*\), unitary if \(T^*T=I\), and normal if \(T^*T=TT^*\).
+\end{definition}
+
+\begin{example}
+Real symmetric matrices, complex Hermitian matrices, unitary matrices, and skew-Hermitian matrices are normal. The matrix \(\begin{pmatrix}1&1\\0&1\end{pmatrix}\) is not normal; its failure to be normal is tied to its failure to have an orthonormal eigenbasis.
+\end{example}
+
+### The complex spectral theorem
+
+\begin{theorem}
+If \(V\) is a finite-dimensional complex inner product space, then \(T\) is normal if and only if \(V\) has an orthonormal basis of eigenvectors of \(T\). Equivalently, a matrix \(A\) is normal if and only if
+\[
+A=U\Lambda U^*
+\]
+for a unitary \(U\) and diagonal \(\Lambda\).
+\end{theorem}
+
+\begin{proof}
+Since \(\mathbb C\) is algebraically closed, \(T\) has an eigenvector. If \(Tv=\lambda v\) and \(T\) is normal, then \(T^*v=\overline{\lambda}v\); this follows from \(\|(T-
+\lambda I)v\|=\|(T-
+\lambda I)^*v\|\). The orthogonal complement of \(v\) is invariant under both \(T\) and \(T^*\), so induction gives an orthonormal eigenbasis. The converse is immediate for diagonal matrices in an orthonormal basis.
+\end{proof}
+
+### Self-adjoint operators
+
+\begin{corollary}
+If \(T=T^*\), then all eigenvalues of \(T\) are real and eigenspaces belonging to distinct eigenvalues are orthogonal. Thus a real symmetric matrix has an orthonormal basis of real eigenvectors.
+\end{corollary}
+
+\begin{proof}
+If \(Tv=\lambda v\), then \(\lambda\langle v,v\rangle=\langle Tv,v\rangle=\langle v,Tv\rangle=\overline{\lambda}\langle v,v\rangle\), so \(\lambda\) is real. If \(Tu=\lambda u\) and \(Tv=\mu v\), then \(\lambda\langle u,v\rangle=\langle Tu,v\rangle=\langle u,Tv\rangle=\mu\langle u,v\rangle\), so \(\langle u,v\rangle=0\) when \(\lambda\ne\mu\).
+\end{proof}
+
+### Quadratic forms and extrema
+
+\begin{proposition}
+If \(A=A^*\) has eigenvalues \(\lambda_1\le\cdots\le\lambda_n\), then for \(\|x\|=1\),
+\[
+\lambda_1\le x^*Ax\le \lambda_n.
+\]
+The minimum and maximum are attained at eigenvectors for \(\lambda_1\) and \(\lambda_n\).
+\end{proposition}
+
+\begin{proof}
+Write \(x=\sum_i c_iq_i\) in an orthonormal eigenbasis. Then
+\[
+x^*Ax=\sum_i\lambda_i|c_i|^2,
+\qquad \sum_i|c_i|^2=1.
+\]
+This is a weighted average of the eigenvalues.
+\end{proof}
+
+### Functional calculus
+
+\begin{proposition}
+If \(A=U\Lambda U^*\) is normal and \(f\) is a polynomial or a function defined on the spectrum, then
+\[
+f(A)=Uf(\Lambda)U^*,
+\]
+where \(f(\Lambda)\) is diagonal with entries \(f(\lambda_i)\). This defines square roots, exponentials, and spectral projections for normal matrices.
+\end{proposition}
+
+\begin{remark}
+Spectral theorems are diagonalization theorems plus orthogonality. Ordinary diagonalization changes coordinates; unitary diagonalization changes coordinates without distorting lengths or angles.
+\end{remark}
+
+<!-- quality-consolidation -->
+
+### Inductive proof of unitary diagonalization
+
+\begin{theorem}[Spectral theorem.]
+A complex operator
+\(T\) is normal, \(T^*T=TT^*\), if and only if there is an orthonormal basis
+of eigenvectors.
+\end{theorem}
+
+\begin{proof}
+The characteristic polynomial
+has a root \(\lambda\), so choose a unit eigenvector \(v\). Normality implies
+\[
+\|(T^*-\overline\lambda I)v\|^2
+=\|(T-\lambda I)v\|^2=0,
+\]
+hence \(T^*v=\overline\lambda v\). Therefore \(v^\perp\) is \(T\)-invariant:
+for \(x\perp v\),
+\[
+\langle Tx,v\rangle=\langle x,T^*v\rangle=0.
+\]
+The restriction to \(v^\perp\) remains normal. Induction produces an
+orthonormal eigenbasis. Conversely, a unitarily diagonal matrix commutes with
+its adjoint.
+\end{proof}
+
+### Functional calculus and spectral projectors
+
+If the distinct eigenvalues are \(\lambda_1,\ldots,\lambda_r\), then
+\[
+T=\sum_{j=1}^r\lambda_jP_j,\qquad
+P_iP_j=\delta_{ij}P_j,\qquad
+\sum_jP_j=I,
+\]
+where \(P_j\) is orthogonal projection onto the \(\lambda_j\)-eigenspace.
+For any function \(f\) on the finite spectrum,
+\[
+f(T)=\sum_jf(\lambda_j)P_j.
+\]
+This simultaneously defines powers, exponentials, square roots of positive
+operators, and spectral thresholding.
+
+{% endcapture %}
+{% include note-markdown.html %}

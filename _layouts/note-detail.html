@@ -15,7 +15,7 @@ layout: default
 </div>
 
 <article class="note-page note-body" lang="en"{% if page.note_template %} data-note-template="{{ page.note_template }}"{% endif %}{% if page.note_kind %} data-note-kind="{{ page.note_kind }}"{% endif %}>
-    {{ content }}
+    {{ content | replace: '<span markdown="0">\(', '\(' | replace: '<span markdown="0">\[', '\[' | replace: '<span>\(', '\(' | replace: '<span>\[', '\[' | replace: '\)</span>', '\)' | replace: '\]</span>', '\]' }}
 </article>
 
 <div class="note-detail-navigation">

@@ -1,0 +1,164 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "19. Channel coding theorem: converse"
+breadcrumb_child_label_fr: "19. Théorème de codage de canal: réciproque"
+breadcrumb_child_label_zh: "19. 信道编码定理：逆定理"
+note_back_url: "/notes/information-theory/"
+note_prev_url: "/notes/information-theory/channel-coding-achievability/"
+note_next_url: "/notes/information-theory/strong-converses-error-exponents/"
+---
+{% capture lesson %}
+
+The converse proves that capacity is not merely a random-coding artifact. No coding scheme can force reliable transmission above the single-letter capacity.
+
+### Converse statement
+
+\begin{theorem}
+For a discrete memoryless channel with capacity \(C\), any sequence of \((n,M_n)\) codes with average error \(P_e^{(n)}\to0\) must satisfy
+\[
+\limsup_{n\to\infty}\frac1n\log M_n\le C.
+\]
+\end{theorem}
+
+### Fano step
+
+\begin{lemma}
+If \(M\) is uniform on \(\{1,\ldots,M_n\}\), then reliable decoding implies
+\[
+\log M_n\le I(M;Y^n)+o(n).
+\]
+\end{lemma}
+
+### Single-letterization
+
+\begin{proof}
+By data processing, \(I(M;Y^n)\le I(X^n;Y^n)\). For a memoryless channel,
+\[
+I(X^n;Y^n)\le\sum_{i=1}^n I(X_i;Y_i)\le nC.
+\]
+Combining this with Fano's inequality gives \(\log M_n\le nC+o(n)\).
+\end{proof}
+
+### Converse philosophy
+
+\begin{remark}
+Most impossibility proofs in information theory have this shape: reduce success to a lower bound on information, upper-bound that information by data processing and single-letter inequalities, and compare the two bounds.
+\end{remark}
+
+<!-- rigorous-expansion-2026 -->
+
+### Fano weak converse
+
+\begin{theorem}
+For any \((n,M)\) code on a DMC with average error \(P_e\),
+\[
+(1-P_e)\log M
+\le I(M;Y^n)+\log2
+\le nC+\log2.
+\]
+\end{theorem}
+
+\begin{proof}
+Fano gives
+\(H(M\mid Y^n)\le\log2+P_e\log M\). Since \(H(M)=\log M\),
+\[
+(1-P_e)\log M-\log2\le I(M;Y^n).
+\]
+Data processing gives
+\(I(M;Y^n)\le I(X^n;Y^n)\). For a memoryless channel,
+\[
+I(X^n;Y^n)
+\le\sum_{i=1}^nI(X_i;Y_i)\le nC,
+\]
+where the first inequality follows from the entropy chain rule and memorylessness.
+\end{proof}
+
+\begin{corollary}
+If \(P_e^{(n)}\to0\), then
+\[
+\limsup\frac1n\log M_n\le C.
+\]
+\end{corollary}
+
+### Why this is only a weak converse
+
+If rate \(R>C\), the Fano bound gives only
+\[
+\liminf P_e\ge1-C/R,
+\]
+not \(P_e\to1\). A strong converse needs a sharper argument controlling the entire information-density distribution rather than only its mean.
+
+### Hypothesis-testing meta-converse
+
+\begin{theorem}[Meta-converse.]
+For any output reference law \(Q_{Y^n}\), every \((n,M,\epsilon)\) code satisfies
+\[
+M\le
+\frac1{
+\beta_{1-\epsilon}
+(P_{X^nY^n},P_{X^n}Q_{Y^n})},
+\]
+where \(\beta_{1-\epsilon}(P,Q)\) is the minimum type-II error among tests with type-I acceptance probability at least \(1-\epsilon\), and \(P_{X^n}\) is the uniform distribution over codewords.
+\end{theorem}
+
+\begin{proof}
+Use the decoder to test whether
+\((X^n,Y^n)\) came from the true channel joint law or from independent codeword and reference output. Under the true joint law, correct decoding has probability at least \(1-\epsilon\). Under independence, for each output the decoder selects at most one of \(M\) equiprobable codewords, so test acceptance probability is at most \(1/M\). Neyman-Pearson optimality implies
+\(\beta_{1-\epsilon}\le1/M\).
+\end{proof}
+
+### Verdú-Han information-spectrum converse
+
+\begin{theorem}
+Every \((n,M,\epsilon)\) code satisfies, for every \(\gamma>0\),
+\[
+\epsilon\ge
+P\{\imath_{X^n;Y^n}\le\log M-\gamma\}
+-e^{-\gamma}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof outline.]
+Split correct-decoding probability according to whether information density exceeds the threshold. On the low-density region, change measure from the true joint law to the product law; the likelihood ratio is at most
+\(Me^{-\gamma}\), while under product law decoder success is \(1/M\). Rearrangement gives the bound.
+\end{proof}
+
+### Sphere-packing intuition
+
+Each codeword induces a cloud of likely outputs. Reliable decoding requires these clouds to be nearly disjoint inside output space. Capacity compares the exponential output volume with the conditional noise volume:
+\[
+e^{nH(Y)}/e^{nH(Y\mid X)}=e^{nI(X;Y)}.
+\]
+The converse formalizes that no decoder can pack more reliable clouds than output space permits.
+
+### Cost constraints
+
+With per-codeword cost constraint
+\(n^{-1}\sum_ic(x_i)\le\Gamma\), the converse single-letterizes to
+\(nC(\Gamma)\) using concavity of cost-constrained capacity and the average of coordinate costs. An average-over-messages cost constraint can permit rare expensive codewords and requires matching conventions in the theorem.
+
+### Feedback converse
+
+\begin{theorem}
+Causal noiseless feedback does not increase DMC capacity.
+\end{theorem}
+
+\begin{proof}
+Even when \(X_i\) depends on
+\(M,Y^{i-1}\),
+\[
+I(M;Y^n)
+=\sum_iI(M;Y_i\mid Y^{i-1})
+\le\sum_iI(X_i;Y_i\mid Y^{i-1})
+\le\sum_iI(X_i;Y_i)\le nC.
+\]
+The first inequality uses the Markov relation
+\(M,Y^{i-1}\to X_i\to Y_i\); conditioning and channel memorylessness yield the second. Apply Fano.
+\end{proof}
+
+### Converse as a model audit
+
+A converse is only as relevant as its code and channel definitions. Average versus maximal error, deterministic versus stochastic encoders, feedback, shared randomness, input costs, and channel uncertainty can change the operational limit. These are theorem coordinates, not implementation details.
+
+{% endcapture %}
+{% include note-markdown.html %}

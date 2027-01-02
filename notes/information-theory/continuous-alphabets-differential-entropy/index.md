@@ -1,0 +1,195 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "21. Continuous alphabets and differential entropy"
+breadcrumb_child_label_fr: "21. Alphabets continus et entropie différentielle"
+breadcrumb_child_label_zh: "21. 连续字母表与微分熵"
+note_back_url: "/notes/information-theory/"
+note_prev_url: "/notes/information-theory/strong-converses-error-exponents/"
+note_next_url: "/notes/information-theory/gaussian-extremality-gaussian-channels/"
+---
+{% capture lesson %}
+
+Differential entropy is useful but delicate: unlike discrete entropy, it is not invariant under smooth changes of coordinates. Mutual information and relative entropy remain invariant quantities.
+
+### Differential entropy
+
+\begin{definition}
+If \(X\) has density \(f\) on \(\mathbb R^d\), its differential entropy is
+\[
+h(X)=-\int f(x)\log f(x)\,\mathrm{d}x,
+\]
+when the integral is well-defined.
+\end{definition}
+
+### Change of variables
+
+\begin{proposition}
+If \(Y=g(X)\) for a smooth bijection \(g\), then
+\[
+h(Y)=h(X)+\mathbb E\log |\det Dg(X)|.
+\]
+Thus differential entropy depends on the coordinate scale.
+\end{proposition}
+
+### Invariant information
+
+\begin{theorem}
+Relative entropy and mutual information are invariant under one-to-one measurable transformations. In particular, \(I(X;Y)\) is the robust continuous-alphabet analogue of dependence information.
+\end{theorem}
+
+### Proof by Jacobian cancellation
+
+\begin{proof}
+Under a smooth bijection, densities acquire reciprocal Jacobian factors. In ratios such as \(f/g\), or \(f_{XY}/(f_Xf_Y)\), these factors cancel. Differential entropy alone has no ratio and keeps the Jacobian term.
+\end{proof}
+
+<!-- rigorous-expansion-2026 -->
+
+### Differential entropy
+
+\begin{definition}
+If \(X\) has density \(f\) on
+\(\mathbb R^d\) and \(f\log f\) is integrable,
+\[
+h(X)=-\int_{\mathbb R^d}f(x)\log f(x)\,\mathrm{d}x.
+\]
+\end{definition}
+
+Unlike discrete entropy, differential entropy can be negative and depends on coordinates. Relative entropy and mutual information retain invariant operational meaning.
+
+### Change of variables
+
+\begin{theorem}
+If
+\(Y=g(X)\) for a differentiable bijection with nonsingular Jacobian, then
+\[
+h(Y)=h(X)+
+\mathbb E\log|\det J_g(X)|.
+\]
+\end{theorem}
+
+\begin{proof}
+The transformed density is
+\(f_Y(g(x))=f_X(x)/|\det J_g(x)|\). Substitute into
+\(-\mathbb E\log f_Y(Y)\).
+\end{proof}
+
+\begin{corollary}
+For invertible matrix \(A\) and vector \(b\),
+\[
+h(AX+b)=h(X)+\log|\det A|.
+\]
+In one dimension, \(h(aX+b)=h(X)+\log|a|\).
+\end{corollary}
+
+### Negative entropy
+
+\begin{example}
+If
+\(X\sim\operatorname{Unif}[0,a]\), then
+\[
+h(X)=\log a.
+\]
+This is negative when \(a<1\), showing why differential entropy is not an absolute count of possibilities.
+\end{example}
+
+### Quantization limit
+
+\begin{theorem}
+Let \(X_\Delta\) be uniform scalar quantization of a sufficiently regular density with bin width \(\Delta\). Then
+\[
+H(X_\Delta)+\log\Delta\to h(X)
+\quad\text{as }\Delta\downarrow0.
+\]
+\end{theorem}
+
+\begin{proof}[Proof outline.]
+Bin probabilities satisfy
+\(p_k\approx f(x_k)\Delta\). Therefore
+\[
+-\sum_kp_k\log p_k
+\approx-\sum_kf(x_k)\Delta\log f(x_k)-\log\Delta,
+\]
+and the first sum converges to the entropy integral.
+\end{proof}
+
+### Relative entropy is coordinate invariant
+
+\begin{proposition}
+For a measurable bijection \(g\),
+\[
+D(P_X\|Q_X)=D(P_{g(X)}\|Q_{g(X)}).
+\]
+\end{proposition}
+
+\begin{proof}
+Both transformed densities acquire the same inverse-Jacobian factor, which cancels in their likelihood ratio. Integrate after change of variables.
+\end{proof}
+
+### Mutual information for continuous variables
+
+\begin{theorem}
+\[
+I(X;Y)=D(P_{XY}\|P_XP_Y)
+=h(X)+h(Y)-h(X,Y)
+\]
+when all displayed differential entropies exist without indeterminate
+\(\infty-\infty\). The KL definition remains valid more generally.
+\end{theorem}
+
+If \(Y=X\) for a non-atomic continuous variable, then
+\(I(X;Y)=+\infty\): the joint law lies on the diagonal and is singular relative to \(P_XP_Y\). Yet \(h(X)\) may be finite. This is another reason to define information through KL first.
+
+### Conditional differential entropy
+
+\begin{definition}
+\[
+h(X\mid Y)=
+-\int p(x,y)\log p(x\mid y)\,
+\mathrm{d}x\,\mathrm{d}y,
+\]
+when integrable. Unlike the discrete case, \(h(X\mid Y)\) can be negative, but
+\[
+I(X;Y)=h(X)-h(X\mid Y)\ge0.
+\]
+\end{definition}
+
+### Gaussian entropy
+
+\begin{proposition}
+If
+\(X\sim N_d(\mu,\Sigma)\) with \(\Sigma\) positive definite,
+\[
+h(X)=\frac12\log\{(2\pi e)^d\det\Sigma\}.
+\]
+\end{proposition}
+
+\begin{proof}
+\[
+-\mathbb E\log f(X)
+=\frac d2\log(2\pi)+\frac12\log\det\Sigma+
+\frac12\mathbb E[(X-\mu)^\top\Sigma^{-1}(X-\mu)].
+\]
+The quadratic expectation is \(d\).
+\end{proof}
+
+### Entropy under support constraints
+
+\begin{theorem}
+Among densities supported on a measurable set \(A\) of finite volume, the uniform density maximizes differential entropy, with maximum \(\log\operatorname{vol}(A)\).
+\end{theorem}
+
+\begin{proof}
+Let \(U_A\) be uniform on \(A\). Then
+\[
+D(P\|U_A)=\log\operatorname{vol}(A)-h(P)\ge0.
+\]
+\end{proof}
+
+### Measure-theoretic caution
+
+Densities depend on a reference measure. The invariant object is relative entropy
+\(\int\log(\mathrm{d}P/\mathrm{d}Q)\,\mathrm{d}P\). Differential entropy is the negative KL integrand relative to Lebesgue measure without a normalizable Lebesgue probability, so it inherits coordinate dependence.
+
+{% endcapture %}
+{% include note-markdown.html %}

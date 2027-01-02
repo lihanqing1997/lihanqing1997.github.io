@@ -1,0 +1,11 @@
+<section class="tf-experiment" data-tf-experiment="mask" id="mask-explorer" aria-labelledby="mask-title" hidden>
+<h4 id="mask-title">Inspect a row of the packed batch</h4>
+<p>At row 4 the input is the second start token. Predict what it can see, then let it read across the boundary.</p>
+<div class="tf-controls">
+<label>Inspect row <select name="row"><option value="1">1 · B</option><option value="2">2 · A</option><option value="3">3 · E</option><option value="4" selected>4 · B</option><option value="5">5 · C</option></select></label>
+<label><input type="checkbox" name="cross"> Allow cross-document attention</label>
+<label><input type="checkbox" name="boundary"> Score the boundary target</label>
+</div>
+<table><caption>1 means the input key is visible to the query. Numbers in the headers are positions.</caption>
+<thead><tr><th scope="col">Query</th><th scope="col">1 B</th><th scope="col">2 A</th><th scope="col">3 E</th><th scope="col">4 B</th><th scope="col">5 C</th><th scope="col">Target</th></tr></thead><tbody></tbody></table>
+<output aria-live="polite"></output></section>

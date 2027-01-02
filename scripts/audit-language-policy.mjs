@@ -10,7 +10,7 @@ function walk(directory, files = []) {
         const entryPath = path.join(directory, entry.name);
         if (entry.isDirectory()) {
             walk(entryPath, files);
-        } else if (entry.name === "index.html") {
+        } else if (/^index\.(?:html|md)$/.test(entry.name)) {
             files.push(entryPath);
         }
     }
@@ -27,7 +27,8 @@ function frontMatterValue(source, key) {
 }
 
 function localPathForUrl(url) {
-    return path.join(root, url.replace(/^\/+|\/+$/g, ""), "index.html");
+    const html = path.join(root, url.replace(/^\/+|\/+$/g, ""), "index.html");
+    return fs.existsSync(html) ? html : html.replace(/\.html$/, ".md");
 }
 
 const noteFiles = walk(notesRoot);

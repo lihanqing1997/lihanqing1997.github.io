@@ -1,0 +1,55 @@
+{%- comment -%}
+Expand statement environments before Kramdown. Leave TeX environments
+such as aligned and cases alone. Optional labels occupy the opening line.
+{%- endcomment -%}
+{%- assign kinds = 'theorem,lemma,proposition,corollary,definition,proof,example,remark,exercise,solution,counterexample,calculation' | split: ',' -%}
+{%- capture lf %}
+{% endcapture -%}
+{%- assign chunks = lesson | split: '\begin{' -%}
+{%- capture expanded -%}
+  {%- for chunk in chunks -%}
+    {%- assign kind = chunk | split: '}' | first -%}
+    {%- if forloop.first -%}
+      {{ chunk }}
+    {%- elsif kinds contains kind -%}
+      {%- assign prefix = kind | append: '}' -%}
+      {%- assign rest = chunk | remove_first: prefix -%}
+      {%- assign first_char = rest | slice: 0 -%}
+      {%- assign label = kind | capitalize | append: '.' -%}
+      {%- if first_char == '[' -%}
+        {%- assign line = rest | split: lf | first | strip -%}
+        {%- assign n = line.size | minus: 2 -%}
+        {%- assign label = line | slice: 1, n -%}
+        {%- assign rest = rest | remove_first: line -%}
+      {%- endif -%}
+<div class="math-statement {{ kind }}" markdown="1">
+<span class="statement-title">{{ label }}</span> {% assign clean = rest | lstrip %}{% assign start = clean | slice: 0, 2 %}{% if start == '- ' or start == '1.' or start == '<o' or start == '<u' or start == '{:' %}{{ lf }}{{ lf }}{% endif %}{{ clean }}
+    {%- else -%}
+      {{ '\begin{' }}{{ chunk }}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- for kind in kinds -%}
+  {%- assign stop = '\end{' | append: kind | append: '}' -%}
+  {%- assign expanded = expanded | replace: stop, '</div>' -%}
+{%- endfor -%}
+{%- comment -%}
+Keep formula line breaks and less-than signs away from the Markdown
+block parser. MathJax receives the decoded characters in the browser.
+{%- endcomment -%}
+{%- assign openings = '\[,\(' | split: ',' -%}
+{%- for opening in openings -%}
+  {%- if opening == '\[' -%}{%- assign closing = '\]' -%}
+  {%- else -%}{%- assign closing = '\)' -%}{%- endif -%}
+  {%- assign pieces = expanded | split: opening -%}
+  {%- capture expanded -%}
+    {%- for piece in pieces -%}
+      {%- if forloop.first -%}{{ piece }}
+      {%- else -%}
+        {%- assign formula = piece | split: closing | first -%}
+        {{- opening -}}{{- formula | replace: lf, '&#10;' | replace: '<', '&lt;' -}}{{- piece | remove_first: formula -}}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+{%- endfor -%}
+{{ expanded | replace: '\(', '<span markdown="0">\(' | replace: '\)', '\)</span>' | replace: '\[', '<span markdown="0">\[' | replace: '\]', '\]</span>' | replace: '$$', '⟪display-math⟫' | replace: '$', '$$' | replace: '⟪display-math⟫', '$$' }}

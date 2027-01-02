@@ -1,0 +1,7 @@
+<section class="tf-experiment" data-tf-experiment="cache" id="cache-explorer" aria-labelledby="cache-title" hidden>
+<h4 id="cache-title">Allocate the cache for one sequence</h4>
+<p>Fix 32 layers, 32 query heads, head width 128 and two bytes per scalar. Predict what happens if you double the context and halve the number of key–value heads.</p>
+<div class="tf-controls">
+<label>Context tokens <select name="tokens"><option>1024</option><option>2048</option><option selected>4096</option><option>8192</option><option>32768</option></select></label>
+<label>Key–value heads <select name="kv"><option>1</option><option>2</option><option>4</option><option selected>8</option><option>16</option><option>32</option></select></label></div>
+<output aria-live="polite"></output></section>

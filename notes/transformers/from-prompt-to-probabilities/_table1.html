@@ -1,0 +1,5 @@
+<div class="note-table-scroll"><table><thead><tr><th>Operation</th><th>Hand calculation</th><th>Trained dictionary decoder</th></tr></thead><tbody>
+<tr><td>Input and target</td><td>\(T=2\) positions, \(V=2\) candidate classes</td><td>\(T=4\): three bindings and a query. The target \(y\) is one of four colors in a vocabulary of size \(V=19\).</td></tr>
+<tr><td>Attend and add</td><td>Two-dimensional rows, zero query and key projections, identity value projection</td><td>Width 12. In <code>forward</code>, the last query scores all four keys, then <code>context</code> averages their values and <code>residual</code> adds the query row.</td></tr>
+<tr><td>Predict and learn</td><td>Zero feed-forward branch. The calculator updates one output bias.</td><td>A 24-unit ReLU branch updates the residual. The vocabulary scores give a response loss whose gradient flows through all learned matrices and used embeddings.</td></tr>
+</tbody></table></div>

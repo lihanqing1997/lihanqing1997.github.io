@@ -1,0 +1,84 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "5. Sylow theory"
+breadcrumb_child_label_fr: "5. Théorie de Sylow"
+breadcrumb_child_label_zh: "5. 西罗理论"
+note_back_url: "/notes/abstract-algebra/"
+note_prev_url: "/notes/abstract-algebra/group-actions-and-orbit-stabilizer/"
+note_next_url: "/notes/abstract-algebra/rings-ideals-and-quotient-rings/"
+---
+{% capture lesson %}
+
+Sylow theory is the main tool for extracting subgroup information from the prime factorization of a finite group order. It turns divisibility into existence, conjugacy, and counting constraints.
+
+### p-groups and Sylow subgroups
+
+\begin{definition}
+A finite group is a \(p\)-group if its order is a power of a prime \(p\). If \(|G|=p^am\) with \(p\nmid m\), a Sylow \(p\)-subgroup is a subgroup of order \(p^a\).
+\end{definition}
+
+\begin{lemma}
+If \(G\) is a finite \(p\)-group, then \(Z(G)\ne\{e\}\). Consequently every group of order \(p^2\) is abelian.
+\end{lemma}
+
+\begin{proof}
+The nontrivial center follows from the class equation. If \(|G|=p^2\), then \(|Z(G)|\) is \(p\) or \(p^2\). If it were \(p\), then \(G/Z(G)\) would be cyclic, which forces \(G\) abelian, contradicting \(|Z(G)|=p\).
+\end{proof}
+
+### The Sylow theorems
+
+\begin{theorem}
+Let \(|G|=p^am\) with \(p\nmid m\). Then: Sylow \(p\)-subgroups exist; any two are conjugate; the number \(n_p\) of Sylow \(p\)-subgroups satisfies
+\[
+n_p\equiv1\pmod p,
+\qquad
+n_p\mid m.
+\]
+\end{theorem}
+
+\begin{remark}
+The congruence and divisibility conditions are often more useful than the existence statement: they frequently force \(n_p=1\), which means the Sylow subgroup is normal.
+\end{remark}
+
+### Normal Sylow subgroups
+
+\begin{proposition}
+A Sylow \(p\)-subgroup \(P\) is normal in \(G\) iff it is the unique Sylow \(p\)-subgroup.
+\end{proposition}
+
+\begin{proof}
+If \(P\trianglelefteq G\), every conjugate \(gPg^{-1}\) equals \(P\), and Sylow conjugacy says all Sylow \(p\)-subgroups are conjugates of \(P\). Conversely, uniqueness makes \(gPg^{-1}=P\) for every \(g\).
+\end{proof}
+
+\begin{example}
+A group of order \(15=3\cdot5\) has \(n_5\equiv1\pmod5\) and \(n_5\mid3\), so \(n_5=1\). It also has \(n_3\equiv1\pmod3\) and \(n_3\mid5\), so \(n_3=1\) or \(10\); the divisibility condition rules out \(10\), hence \(n_3=1\). Both Sylow subgroups are normal.
+\end{example}
+
+### Groups of order pq
+
+\begin{theorem}
+Let \(p<q\) be primes. If \(p\nmid(q-1)\), then every group of order \(pq\) is cyclic. If \(p\mid(q-1)\), there may also be a nonabelian semidirect product.
+\end{theorem}
+
+\begin{example}
+Groups of order \(21\) need not be cyclic because \(3\mid(7-1)\). A nontrivial homomorphism \(C_3\to\operatorname{Aut}(C_7)\cong C_6\) produces a nonabelian semidirect product \(C_7\rtimes C_3\).
+\end{example}
+
+### Non-simplicity tests
+
+\begin{proposition}
+If the Sylow counting conditions force \(n_p=1\) for some prime divisor \(p\) of \(|G|\), then \(G\) is not simple unless the Sylow subgroup is trivial or all of \(G\).
+\end{proposition}
+
+\begin{calculation}
+If \(|G|=45=3^2\cdot5\), then \(n_5\equiv1\pmod5\) and \(n_5\mid9\). Hence \(n_5=1\), so the subgroup of order \(5\) is normal and \(G\) is not simple.
+\end{calculation}
+
+### How to use the theorem without overusing it
+
+\begin{remark}
+Sylow theory gives subgroup counts but not automatically the whole group structure. Once normal Sylow subgroups are known, one still needs to decide how the subgroups combine, usually through direct or semidirect products.
+\end{remark}
+
+{% endcapture %}
+{% include note-markdown.html %}

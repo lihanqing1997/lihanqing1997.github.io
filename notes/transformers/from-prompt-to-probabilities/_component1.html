@@ -1,0 +1,16 @@
+<div id="decoder-trace">
+<p><label>First token <select id="trace-first"><option selected>A</option><option>B</option></select></label>
+<label>Second token <select id="trace-second"><option>A</option><option selected>B</option></select></label>
+<label>Observed target <select id="trace-target"><option>A</option><option selected>B</option></select></label></p>
+<p><button id="trace-step" type="button" disabled>Take one gradient step</button>
+<button id="trace-reset" type="button" disabled>Reset bias to zero</button></p>
+<div class="note-table-scroll"><table aria-label="Two-token decoder computation"><thead><tr><th>Quantity</th><th>Value at the selected prefix</th></tr></thead>
+<tbody><tr><td>Attention output \(o\)</td><td id="trace-head">(0.5000, 0.5000)</td></tr>
+<tr><td>State after residual addition \(h\)</td><td id="trace-hidden">(0.5000, 1.5000)</td></tr>
+<tr><td>Bias \(c_B\)</td><td id="trace-bias">0.0000</td></tr>
+<tr><td>Logits \((z_A,z_B)\)</td><td id="trace-logits">(0.3466, 1.0397)</td></tr>
+<tr><td>Probabilities \((p_A,p_B)\)</td><td id="trace-probs">(0.3333, 0.6667)</td></tr>
+<tr><td>Loss (nats)</td><td id="trace-loss">0.4055</td></tr>
+<tr><td>Bias gradient</td><td id="trace-grad">−0.3333</td></tr></tbody></table></div>
+<output id="trace-status" aria-live="polite"></output>
+</div>

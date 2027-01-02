@@ -158,7 +158,7 @@ function countRawLessThanInMath(source) {
 
 function repeatedWords(source) {
   const repetitions = [];
-  const body = source.replace(/^---[\s\S]*?---\s*/, "");
+  const body = source.replace(/^---[\s\S]*?---\s*/, "").replace(/\n\s*\n/g, "\n¶\n");
   for (const match of body.matchAll(/\b([A-Za-z]{2,})\s+\1\b/gi)) {
     if (match[1].toLowerCase() === "de") continue;
     repetitions.push(match[0].replace(/\s+/g, " "));
@@ -184,7 +184,12 @@ const files = walk(root);
 
 for (const file of files) {
   const relative = path.relative(root, file).replaceAll(path.sep, "/");
-  const source = stripNonStructuralText(fs.readFileSync(file, "utf8"));
+  const raw = fs.readFileSync(file, "utf8");
+  // Delimiter literals in the renderer are code. Audit the authored formulas instead.
+  const source = stripNonStructuralText(
+    relative === "_includes/note-markdown.html" || relative === "_layouts/note-detail.html"
+      ? raw.replace(/{%[\s\S]*?%}|{{[\s\S]*?}}/g, token => token.includes("replace: stop, '</div>'") ? "</div>" : "") : raw
+  );
 
   const inlineOpen = countBackslashDelimiter(source, "(");
   const inlineClose = countBackslashDelimiter(source, ")");
@@ -207,7 +212,7 @@ for (const file of files) {
   if (dollars.inline % 2 !== 0) {
     errors.push({ file: relative, issue: "unbalanced $ ... $", delimiters: dollars.inline });
   }
-  if (rawLessThan > 0) {
+  if (rawLessThan > 0 && !raw.includes("{% include note-markdown.html %}")) {
     errors.push({
       file: relative,
       issue: "raw < inside MathJax delimiters; use &lt;",

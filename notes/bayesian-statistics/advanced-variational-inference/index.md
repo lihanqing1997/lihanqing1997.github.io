@@ -1,0 +1,264 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "38. Advanced variational inference"
+breadcrumb_child_label_fr: "38. Inférence variationnelle avancée"
+breadcrumb_child_label_zh: "38. 高级变分推断"
+note_back_url: "/notes/bayesian-statistics/"
+note_prev_url: "/notes/bayesian-statistics/bayesian-glms-high-dimensional-likelihoods/"
+note_next_url: "/notes/bayesian-statistics/importance-weighted-stein-flow-variational-inference/"
+---
+{% capture lesson %}
+
+### Variational objective
+
+Variational inference is not a single algorithm. It is a family of projection problems whose statistical behavior depends on the variational family, the KL direction, and the optimization error.
+
+\begin{definition}
+For a family \(\mathcal Q\), variational Bayes chooses
+\[
+\hat Q\in\arg\min_{Q\in\mathcal Q}D(Q\|\Pi(\cdot\mid X))
+\]
+equivalently maximizing the ELBO
+\[
+\mathcal L(Q)=E_Q\log p(X,\theta)-E_Q\log q(\theta).
+\]
+\end{definition}
+
+\begin{proposition}
+If \(\mathcal Q=\{\prod_{j=1}^m q_j(\theta_j)\}\), the coordinate ascent update satisfies
+\[
+\log q_j^*(\theta_j)=E_{-j}\log p(X,\theta)+\mathrm{constant}.
+\]
+\end{proposition}
+
+\begin{proof}
+Hold all other factors fixed and maximize the ELBO over \(q_j\) under the constraint \(\int q_j=1\). The variational derivative gives \(E_{-j}\log p(X,\theta)-\log q_j-1+\lambda=0\), hence the displayed update.
+\end{proof}
+
+### Approximation and optimization gaps
+
+\begin{definition}
+The variational error decomposes conceptually into an approximation gap \(\inf_{Q\in\mathcal Q}D(Q\|\Pi)\) and an optimization gap \(D(\hat Q\|\Pi)-\inf_{Q\in\mathcal Q}D(Q\|\Pi)\).
+\end{definition}
+
+\begin{remark}
+A small ELBO gap does not automatically imply correct posterior uncertainty. Reverse KL can choose one mode, shrink tails, and underestimate dependence.
+\end{remark}
+
+### ELBO gap and posterior risk
+
+\begin{proposition}
+If \(Q\) is a variational distribution and \(\Pi\) is the exact posterior, then
+\[
+\log m(X)-\mathcal L(Q)=\operatorname{KL}(Q\|\Pi).
+\]
+Thus optimizing the ELBO is exactly reverse-KL projection when optimization is exact.
+\end{proposition}
+
+\begin{proof}
+Write \(\pi(\theta\mid X)=p_\theta(X)\pi(\theta)/m(X)\) and integrate \(\log q-\log\pi(\theta\mid X)\) against \(Q\). Rearranging gives the identity.
+\end{proof}
+
+### Mean-field bias
+
+\begin{remark}
+Mean-field factorization can be accurate for posterior means and poor for uncertainty. For theoretical work, the object to bound is not only the ELBO gap but the loss relevant to the statistical question.
+\end{remark}
+
+### Statistical variational objective
+
+\begin{definition}
+For loss
+\(\ell_n(\theta;X)\) and prior \(\Pi\), a generalized variational posterior solves
+\[
+\widehat Q
+\in\arg\min_{Q\in\mathcal Q}
+\left[
+E_Q\ell_n(\theta;X)
++\frac1\eta\operatorname{KL}(Q\|\Pi)
+\right].
+\]
+For negative log likelihood and \(\eta=1\), this is equivalent to reverse-KL projection of the exact posterior.
+\end{definition}
+
+### Donsker-Varadhan variational identity
+
+\begin{theorem}
+For measurable \(f\) with
+\(\int e^f\,\mathrm{d}\Pi<\infty\),
+\[
+\log\int e^f\,\mathrm{d}\Pi
+=\sup_{Q\ll\Pi}
+\left\{
+E_Qf-\operatorname{KL}(Q\|\Pi)
+\right\}.
+\]
+The optimizer has density
+\[
+\frac{\mathrm{d}Q^\star}{\mathrm{d}\Pi}
+=\frac{e^f}{\int e^f\,\mathrm{d}\Pi}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(Q^\star\) be the exponential tilt. For any \(Q\ll\Pi\),
+\[
+\operatorname{KL}(Q\|Q^\star)
+=\operatorname{KL}(Q\|\Pi)
+-E_Qf+\log\int e^f\,\mathrm{d}\Pi
+\ge0.
+\]
+Rearrange, with equality at \(Q=Q^\star\).
+\end{proof}
+
+Restricting the supremum to \(\mathcal Q\) creates the variational approximation. The identity also underlies PAC-Bayes bounds and entropic mirror descent.
+
+### Alpha divergences
+
+\begin{definition}
+For \(0<\alpha<1\), one alpha divergence is
+\[
+D_\alpha(P\|Q)
+=\frac1{\alpha(1-\alpha)}
+\left[
+1-\int p^\alpha q^{1-\alpha}
+\right].
+\]
+Its limits recover KL directions:
+\[
+\alpha\downarrow0:
+D_\alpha(P\|Q)\to\operatorname{KL}(Q\|P),
+\]
+\[
+\alpha\uparrow1:
+D_\alpha(P\|Q)\to\operatorname{KL}(P\|Q).
+\]
+\end{definition}
+
+\begin{proof}
+Expand
+\[
+p^\alpha q^{1-\alpha}
+=q\exp\{\alpha\log(p/q)\}
+\]
+near \(\alpha=0\), and analogously expand around \(\alpha=1\). The first derivative yields the corresponding expected log ratio.
+\end{proof}
+
+Changing divergence changes which support mismatch is expensive. It also changes stochastic objectives and does not automatically improve calibrated uncertainty.
+
+### Amortized inference
+
+\begin{definition}
+An inference network
+\[
+q_\phi(z\mid x)
+\]
+shares parameters \(\phi\) across observations. The amortization gap for datum \(x\) is
+\[
+\inf_\phi
+\operatorname{KL}\{q_\phi(\cdot\mid x)\|\pi(\cdot\mid x)\}
+-\inf_{q\in\mathcal Q_x}
+\operatorname{KL}\{q\|\pi(\cdot\mid x)\},
+\]
+where \(\mathcal Q_x\) allows separately optimized local parameters.
+\end{definition}
+
+Total error now includes family restriction, amortization, finite-training optimization, and statistical error. A powerful decoder can also produce posterior collapse, where
+\[
+q_\phi(z\mid x)\approx\pi(z)
+\]
+because the likelihood ignores latent variables.
+
+### Importance-weighted objectives
+
+\begin{theorem}
+For iid
+\(z_1,\ldots,z_K\sim q(z\mid x)\), define weights
+\[
+w_k=\frac{p(x,z_k)}{q(z_k\mid x)}
+\]
+and
+\[
+\mathcal L_K
+=E\log\left(\frac1K\sum_{k=1}^Kw_k\right).
+\]
+Then
+\[
+\mathcal L_1\le\mathcal L_K\le\log p(x),
+\]
+and \(\mathcal L_K\uparrow\log p(x)\) under integrability as \(K\to\infty\).
+\end{theorem}
+
+\begin{proof}[Proof outline.]
+Jensen gives the upper bound because the average weight is unbiased for \(p(x)\). The lower bound and monotonicity follow by representing the \(K\)-sample average as the conditional expectation of a larger randomly subsampled average and applying conditional Jensen. The strong law and uniform integrability give convergence.
+\end{proof}
+
+A tighter evidence bound need not make the finite-\(K\) inference network gradient better; normalized weights can degenerate and reduce effective signal for \(\phi\).
+
+### Linear-response covariance
+
+\begin{definition}
+Perturb the target by
+\[
+\pi_t(\theta)
+\propto e^{t^\top g(\theta)}\pi(\theta),
+\]
+and let \(m(t)=E_{q_t}g(\theta)\) under the optimized variational approximation. Linear-response variational Bayes estimates covariance by
+\[
+\widehat{\operatorname{Cov}}_{\mathrm{LR}}
+=\left.\frac{\partial m(t)}{\partial t^\top}
+\right|_{t=0}.
+\]
+\end{definition}
+
+\begin{proposition}
+For the exact posterior,
+\[
+\left.
+\frac{\partial}{\partial t}
+E_{\pi_t}g(\theta)
+\right|_{t=0}
+=\operatorname{Cov}_\pi\{g(\theta)\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Differentiate the exponentially tilted expectation; the quotient rule gives covariance, as in prior sensitivity.
+\end{proof}
+
+LRVB differentiates through the variational optimum and can restore some missing dependence. It remains a local correction around that optimum and cannot recover omitted modes.
+
+### Variational BvM
+
+\begin{theorem}[Theorem (regular mean-field limit).]
+Suppose the exact local posterior for
+\[
+h=\sqrt n(\theta-\theta_0)
+\]
+converges to
+\[
+N(I^{-1}\Delta,I^{-1}),
+\]
+and the rescaled variational family converges to a closed family
+\(\mathcal Q_\infty\). Under epi-convergence and uniqueness,
+\[
+q_n^\star(h)
+\Longrightarrow
+\arg\min_{q\in\mathcal Q_\infty}
+\operatorname{KL}\{q\|
+N(I^{-1}\Delta,I^{-1})\}.
+\]
+\end{theorem}
+
+For diagonal Gaussian \(\mathcal Q_\infty\), the limit mean is efficient but covariance uses inverse diagonal precision, not the full inverse information. Variational normality is therefore not the same as exact BvM.
+
+### Decision-focused approximation
+
+If the final action minimizes posterior expected loss, an approximation should control regret
+\[
+\rho_\Pi(a_Q)-\inf_a\rho_\Pi(a),
+\]
+not necessarily a global divergence between distributions. For Lipschitz losses, Wasserstein error can be more relevant; for bounded losses, total variation suffices; for tail-risk decisions, neither a small mean error nor ELBO gap may suffice. Approximation quality is target-dependent.
+
+{% endcapture %}
+{% include note-markdown.html %}

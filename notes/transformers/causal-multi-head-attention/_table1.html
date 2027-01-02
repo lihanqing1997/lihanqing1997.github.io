@@ -1,0 +1,5 @@
+<div class="note-table-scroll"><table><caption>Information available to one prediction</caption><thead><tr><th scope="col">Architecture</th><th scope="col">Query and visible keys</th><th scope="col">Example target</th></tr></thead><tbody>
+<tr><th scope="row">Encoder only</th><td>A row of the corrupted source can read both sides in that source.</td><td>Recover the hidden word in “the [MASK] sleeps.”</td></tr>
+<tr><th scope="row">Decoder only</th><td>A target row reads the supplied prefix through its own position.</td><td>Predict the next token after “le.”</td></tr>
+<tr><th scope="row">Encoder–decoder</th><td>Target self-attention reads the target prefix. Cross-attention reads every encoded source row.</td><td>Predict the next French token given the English sentence and “le.”</td></tr>
+</tbody></table></div>

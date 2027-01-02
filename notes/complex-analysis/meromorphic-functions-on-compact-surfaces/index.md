@@ -1,0 +1,131 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "25. Meromorphic functions on compact surfaces"
+breadcrumb_child_label_fr: "25. Fonctions méromorphes sur surfaces compactes"
+breadcrumb_child_label_zh: "25. 紧曲面上的亚纯函数"
+note_back_url: "/notes/complex-analysis/"
+note_prev_url: "/notes/complex-analysis/mittag-leffler-theorem-and-meromorphic-functions/"
+---
+{% capture lesson %}
+
+### Compact Riemann surfaces
+
+\begin{definition}
+A compact Riemann surface is a compact connected one-dimensional complex manifold. Local coordinates make holomorphic and meromorphic functions meaningful exactly as in plane domains.
+\end{definition}
+
+### Meromorphic functions are maps to the sphere
+
+\begin{proposition}
+A meromorphic function on a compact Riemann surface is the same as a holomorphic map to \(\widehat{\mathbb C}\). Poles are points mapped to \(\infty\).
+\end{proposition}
+
+### No nonconstant holomorphic functions
+
+\begin{theorem}
+Every holomorphic function on a compact Riemann surface is constant. Its absolute value attains a maximum, so the maximum principle forces constancy.
+\end{theorem}
+
+### Divisors of meromorphic functions
+
+\begin{definition}
+The divisor of a nonzero meromorphic function records zeros with positive multiplicity and poles with negative multiplicity. On a compact surface, the total degree of this divisor is zero.
+\end{definition}
+
+### Residue theorem on compact surfaces
+
+\begin{theorem}
+The sum of residues of a meromorphic one-form on a compact Riemann surface is zero. There is no boundary; local residue contributions must cancel globally.
+\end{theorem}
+
+### Sphere example
+
+\begin{example}
+On \(\widehat{\mathbb C}\), meromorphic functions are rational functions. The equality between total zero order and total pole order is the usual degree count for rational functions.
+\end{example}
+
+<!-- rigorous-expansion-2026 -->
+
+### Holomorphic maps to the sphere
+
+A meromorphic function on a Riemann surface \(X\) is equivalently a
+holomorphic map
+\[
+f:X\to\widehat{\mathbb C}.
+\]
+At a pole, the coordinate \(1/f\) is holomorphic and vanishes. This definition
+is independent of local charts and treats zeros and poles symmetrically.
+
+### Compactness forces constancy or surjectivity
+
+\begin{theorem}
+Every holomorphic
+\(f:X\to\mathbb C\) on a compact connected Riemann surface is constant. Every
+nonconstant meromorphic \(f:X\to\widehat{\mathbb C}\) is surjective and has
+finite fibers.
+\end{theorem}
+
+\begin{proof}
+\(|f|\) attains a maximum on
+compact \(X\), so the maximum principle makes a complex-valued holomorphic
+function constant. A nonconstant map to the sphere is open, while its compact
+image is closed; connectedness of the sphere makes the image all of it.
+Fibers are discrete by local factorization and compact, hence finite.
+\end{proof}
+
+### Divisors and degree
+
+For nonzero meromorphic \(f\), its divisor is
+\[
+\operatorname{div}(f)
+=\sum_{p\in X}\operatorname{ord}_p(f)\,[p].
+\]
+Only finitely many terms are nonzero on compact \(X\).
+
+\begin{theorem}
+\[
+\deg\operatorname{div}(f)
+=\sum_{p\in X}\operatorname{ord}_p(f)=0.
+\]
+Thus a meromorphic function has equally many zeros and poles, counted with
+multiplicity.
+\end{theorem}
+
+\begin{proof}
+The logarithmic differential
+\(\mathrm{d}f/f\) is meromorphic with residue
+\(\operatorname{ord}_p(f)\) at \(p\). The sum of residues of a meromorphic
+one-form on a compact Riemann surface is zero, proving the identity.
+\end{proof}
+
+### Global residue theorem
+
+\begin{theorem}
+For every meromorphic
+one-form \(\omega\) on compact \(X\),
+\[
+\sum_{p\in X}\operatorname{Res}_p\omega=0.
+\]
+\end{theorem}
+
+\begin{proof}
+Remove disjoint coordinate discs
+around the poles and triangulate the remaining compact surface. Integrals over
+internal edges cancel pairwise. Cauchy's theorem makes the total boundary
+integral zero; each negatively oriented removed boundary tends to
+\(-2\pi i\operatorname{Res}_p\omega\).
+\end{proof}
+
+### Degree and Riemann--Hurwitz
+
+A nonconstant meromorphic map has a degree \(d\), the number of preimages of
+a regular value counted with multiplicity. Its ramification orders satisfy
+\[
+2g_X-2=d(2g_Y-2)+\sum_{p\in X}(e_p-1)
+\]
+for a holomorphic map \(X\to Y\). For \(Y=\widehat{\mathbb C}\), branching is
+therefore constrained by the genus of \(X\). This is the bridge from elementary
+complex analysis to the topology of compact Riemann surfaces.
+
+{% endcapture %}
+{% include note-markdown.html %}

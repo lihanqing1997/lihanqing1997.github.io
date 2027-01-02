@@ -1,0 +1,9 @@
+<section class="tf-experiment" data-tf-experiment="stopping" id="stopping-explorer" aria-labelledby="stopping-title" hidden>
+<h4 id="stopping-title">Follow the attempts that reach the verifier</h4>
+<p>The verifier accepts every correct answer. Start with a perfect verifier, then give a wrong answer a chance of passing. Predict which rows later attempts lose.</p>
+<div class="tf-controls">
+<label>Correct per draw <select name="success"><option>0</option><option>0.1</option><option selected>0.25</option><option>0.5</option><option>0.75</option><option>1</option></select></label>
+<label>False acceptance <select name="false-accept"><option selected>0</option><option>0.1</option><option value="0.3333333333333333">1/3</option><option>0.5</option><option>1</option></select></label>
+<label>Attempt cap <select name="cap"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>8</option></select></label></div>
+<table><caption>Probabilities per original request</caption><thead><tr><th scope="col">Attempt</th><th scope="col">Reaches it</th><th scope="col">Stops correct</th><th scope="col">Stops wrong</th></tr></thead><tbody></tbody></table>
+<output aria-live="polite"></output></section>

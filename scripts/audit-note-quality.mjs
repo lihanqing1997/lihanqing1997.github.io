@@ -77,14 +77,20 @@ for (const note of registrySlugs) {
 
     for (let index = 0; index < slugs.length; index += 1) {
         const slug = slugs[index];
-        const filePath = path.join(notesRoot, note, slug, "index.html");
+        const filePath = path.join(notesRoot, note, slug, "index.md");
         const relativePath = path.relative(root, filePath);
         if (!fs.existsSync(filePath)) {
             failures.push(`${relativePath}: linked page is missing`);
             continue;
         }
 
-        const source = read(filePath);
+        // Statement numbering, disclosure panels and anchors exist after Liquid and Markdown.
+        const md = read(filePath);
+        const output = path.join(process.env.SITE_DIR || "_site", "notes", note, slug, "index.html");
+        if (!fs.existsSync(output)) throw new Error("Build with Jekyll before auditing notes. Missing " + output);
+        const article = read(output).match(/<article class="note-page note-body"[^>]*>([\s\S]*?)<\/article>/);
+        if (!article) throw new Error("Missing note body in " + output);
+        const source = md.slice(0, md.indexOf("\n---\n") + 5) + article[1].trim();
         if (unifiedTopics.has(note) || frontMatterValue(source, "note_template") === "unified-v1") {
             failures.push(...auditNoteTemplate(source, index + 1).map(message => `${relativePath}: ${message}`));
         }

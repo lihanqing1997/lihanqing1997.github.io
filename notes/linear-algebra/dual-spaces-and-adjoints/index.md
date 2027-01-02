@@ -1,0 +1,126 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "17. Dual spaces and adjoints"
+breadcrumb_child_label_fr: "17. Espaces duaux et adjoints"
+breadcrumb_child_label_zh: "17. 对偶空间与伴随"
+note_back_url: "/notes/linear-algebra/"
+note_prev_url: "/notes/linear-algebra/matrix-norms-and-condition-numbers/"
+note_next_url: "/notes/linear-algebra/tensor-products-and-multilinear-maps/"
+---
+{% capture lesson %}
+
+The dual space records all linear measurements of vectors. Adjoints move linear maps from vectors to measurements, or from one side of an inner product to the other.
+
+### Linear functionals and dual bases
+
+\begin{definition}
+The dual space of \(V\) is
+\[
+V^*=\{\varphi:V\to F:\varphi\text{ linear}\}.
+\]
+If \(B=(v_1,
+\ldots,v_n)\) is a basis of \(V\), the dual basis \((v^1,
+\ldots,v^n)\) is defined by \(v^i(v_j)=\delta_{ij}\).
+\end{definition}
+
+\begin{proposition}
+If \(V\) is finite-dimensional, then \(\dim V^*=\dim V\), and every \(\varphi\in V^*\) has the unique expansion
+\[
+\varphi=\sum_{i=1}^n\varphi(v_i)v^i.
+\]
+\end{proposition}
+
+### Annihilators
+
+\begin{definition}
+If \(U\subset V\), its annihilator is
+\[
+U^\circ=\{\varphi\in V^*: \varphi(u)=0\text{ for all }u\in U\}.
+\]
+It is a subspace of \(V^*\).
+\end{definition}
+
+\begin{proposition}
+If \(V\) is finite-dimensional and \(U\subset V\) is a subspace, then
+\[
+\dim U^\circ=\dim V-
+\dim U.
+\]
+Moreover, \((V/U)^*\cong U^\circ\).
+\end{proposition}
+
+\begin{proof}
+Extend a basis \((u_1,
+\ldots,u_k)\) of \(U\) to a basis \((u_1,
+\ldots,u_k,v_{k+1},
+\ldots,v_n)\) of \(V\). A functional vanishes on \(U\) exactly when its first \(k\) dual coordinates are zero, giving dimension \(n-k\). A functional on \(V/U\) pulls back along \(V\to V/U\) to a functional on \(V\) that vanishes on \(U\), and this gives the isomorphism.
+\end{proof}
+
+### Transpose maps
+
+\begin{definition}
+For a linear map \(T:V\to W\), the dual or transpose map is
+\[
+T':W^*
+\to V^*,
+\qquad T'(\psi)=\psi\circ T.
+\]
+It reverses arrows.
+\end{definition}
+
+\begin{proposition}
+In dual bases, the matrix of \(T':W^*\to V^*\) is the transpose of the matrix of \(T:V\to W\). Also,
+\[
+\ker T'=(\operatorname{im}T)^\circ,
+\qquad \operatorname{im}T'=(\ker T)^\circ
+\]
+in finite dimension.
+\end{proposition}
+
+### Adjoints under an inner product
+
+\begin{definition}
+If \(V,W\) are inner product spaces, the Hilbert adjoint \(T^*:W\to V\) is the unique map satisfying
+\[
+\langle Tv,w\rangle_W=\langle v,T^*w\rangle_V.
+\]
+In orthonormal bases, its matrix is the conjugate transpose.
+\end{definition}
+
+### Double dual
+
+\begin{theorem}
+The evaluation map
+\[
+\eta:V\to V^{**},
+\qquad \eta(v)(\varphi)=\varphi(v),
+\]
+is always injective. If \(V\) is finite-dimensional, it is an isomorphism.
+\end{theorem}
+
+\begin{proof}
+If \(v\ne0\), extend \(v\) to a basis and take the dual coordinate functional that sends \(v\) to \(1\); hence \(\eta(v)\ne0\). In finite dimension, \(\dim V=\dim V^*=\dim V^{**}\), so an injective map \(V\to V^{**}\) is bijective.
+\end{proof}
+
+### Hyperplanes and linear equations
+
+\begin{proposition}
+A proper subspace \(H\subset V\) has codimension one if and only if \(H=\ker\varphi\) for some nonzero functional \(\varphi\in V^*\). Thus nonzero linear functionals are exactly homogeneous linear equations whose solution sets are hyperplanes.
+\end{proposition}
+
+\begin{remark}
+The algebraic dual \(V^*\) and the inner-product identification \(V\cong V^*\) should not be confused. An inner product turns covectors into vectors, but the construction depends on the chosen inner product.
+\end{remark}
+
+### The coordinate dual basis
+
+\begin{example}
+If \(B=(v_1,\ldots,v_n)\) is a basis of \(V\), the dual basis \(B^*=(\varepsilon^1,\ldots,\varepsilon^n)\) is defined by \(\varepsilon^i(v_j)=\delta_{ij}\). For \(v=\sum_j a_jv_j\), one has \(\varepsilon^i(v)=a_i\). Thus dual vectors are coordinate-reading functions once a basis is chosen.
+\end{example}
+
+\begin{calculation}
+If \(T:V\to W\) has matrix \(A\) in bases \(B,C\), then \(T':W^*\to V^*\) has matrix \(A^\top\) in the dual bases. Indeed, the coefficient of \(\varepsilon^i\) in \(T'\eta^j\) is \(\eta^j(Tv_i)\), the \((j,i)\)-entry of \(A\).
+\end{calculation}
+
+{% endcapture %}
+{% include note-markdown.html %}

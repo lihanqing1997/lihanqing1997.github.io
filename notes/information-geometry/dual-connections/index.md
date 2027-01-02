@@ -1,0 +1,155 @@
+---
+layout: note-detail
+breadcrumb_child_label_en: "13. Dual connections"
+breadcrumb_child_label_fr: "13. Connexions duales"
+breadcrumb_child_label_zh: "13. 对偶联络"
+note_back_url: "/notes/information-geometry/"
+note_prev_url: "/notes/information-geometry/geodesics-parallel-transport/"
+note_next_url: "/notes/information-geometry/statistical-manifolds-cubic-tensor/"
+---
+{% capture lesson %}
+
+Dual connections are paired through the metric. They let information geometry carry two compatible notions of straightness, typically mixture and exponential.
+
+### Metric duality
+
+The definition of duality says that differentiating an inner product can be split between two connections.
+
+\begin{definition}
+Two affine connections \(\nabla\) and \(\nabla^*\) are dual with respect to \(g\) if
+\[
+Xg(Y,Z)=g(\nabla_XY,Z)+g(Y,\nabla_X^*Z)
+\]
+for all vector fields \(X,Y,Z\).
+\end{definition}
+
+\begin{proposition}
+If \(\nabla\) is torsion-free, then the dual connection \(\nabla^*\), when it exists, is uniquely determined by \(g\) and \(\nabla\).
+\end{proposition}
+
+\begin{proof}
+For fixed \(X,Z\), the defining identity determines the covector \(Y\mapsto g(Y,\nabla_X^*Z)\). Nondegeneracy of \(g\) identifies this covector with a unique vector \(\nabla_X^*Z\).
+\end{proof}
+
+### Average connection
+
+The Levi-Civita connection is the midpoint of a dual pair.
+
+\begin{theorem}
+If \(\nabla\) and \(\nabla^*\) are torsion-free and dual, then
+\[
+\nabla^{(0)}=\frac12(\nabla+\nabla^*)
+\]
+is the Levi-Civita connection of \(g\).
+\end{theorem}
+
+\begin{proof}
+The average connection is torsion-free. Adding the duality identity to the same identity with \(\nabla\) and \(\nabla^*\) exchanged shows that \(\nabla^{(0)}g=0\). By uniqueness of the torsion-free metric connection, it is Levi-Civita.
+\end{proof}
+
+### Dual geodesic coordinates
+
+Dual flatness supplies primal and dual affine coordinate systems.
+
+\begin{definition}
+A pair \((\nabla,\nabla^*)\) is dually flat if both connections are flat and dual with respect to \(g\). Coordinates affine for \(\nabla\) and \(\nabla^*\) are called dual affine coordinates.
+\end{definition}
+
+\begin{remark}
+Exponential-family natural parameters and expectation parameters are the basic statistical example.
+\end{remark}
+
+### Pythagorean geometry
+
+Duality is the reason orthogonal projection identities involve one geodesic of each type.
+
+\begin{remark}
+The generalized Pythagorean theorem uses a \(\nabla\)-geodesic and a \(\nabla^*\)-geodesic meeting orthogonally under \(g\).
+\end{remark}
+
+<!-- rigorous-expansion-2026 -->
+
+### Metric duality
+
+\begin{definition}
+Connections \(\nabla\) and
+\(\nabla^*\) are dual with respect to \(g\) if
+\[
+Xg(Y,Z)=g(\nabla_XY,Z)+g(Y,\nabla_X^*Z)
+\]
+for all vector fields \(X,Y,Z\).
+\end{definition}
+
+\begin{proposition}
+Given \(g\) and
+\(\nabla\), there is a unique dual connection. In coordinates with lowered
+last index \(\Gamma_{ijk}=g_{k\ell}\Gamma^\ell{}_{ij}\),
+\[
+\Gamma^*_{ikj}=\partial_i g_{jk}-\Gamma_{ijk}.
+\]
+Moreover \((\nabla^*)^*=\nabla\).
+\end{proposition}
+
+\begin{proof}
+Apply the defining identity to
+\(X=\partial_i,Y=\partial_j,Z=\partial_k\):
+\[
+\partial_i g_{jk}=\Gamma_{ijk}+\Gamma^*_{ikj}.
+\]
+Nondegeneracy of \(g\) uniquely determines the upper-index coefficients.
+Solving the same equation for \(\Gamma\) proves involution.
+\end{proof}
+
+### The Levi--Civita midpoint
+
+\begin{theorem}
+If \(\nabla\) and
+\(\nabla^*\) are torsion free, then
+\[
+\nabla^{(0)}=\frac12(\nabla+\nabla^*)
+\]
+is the Levi--Civita connection. Their difference
+\(K=\tfrac12(\nabla-\nabla^*)\) satisfies that
+\[
+C(X,Y,Z)=2g(K_XY,Z)
+\]
+is totally symmetric.
+\end{theorem}
+
+\begin{proof}
+The average is torsion free.
+Adding the two duality identities with \(Y,Z\) interchanged shows
+\(\nabla^{(0)}g=0\), so uniqueness identifies the Levi--Civita connection.
+Subtracting them and using both torsion-free conditions gives symmetry in
+\(X,Y\); metric duality gives symmetry in \(Y,Z\), hence total symmetry.
+\end{proof}
+
+### Curvature duality
+
+\begin{proposition}
+Curvature tensors of dual
+connections satisfy
+\[
+g(R^\nabla(X,Y)Z,W)
+=-g(Z,R^{\nabla^*}(X,Y)W).
+\]
+Therefore \(\nabla\) is flat if and only if \(\nabla^*\) is flat.
+\end{proposition}
+
+This identity follows by differentiating the duality relation twice and
+antisymmetrizing in \(X,Y\). It explains why dual flatness is a paired
+phenomenon rather than two unrelated assumptions.
+
+### Dual parallel transport
+
+If \(V\) is \(\nabla\)-parallel and \(W\) is \(\nabla^*\)-parallel along the
+same curve, then
+\[
+\frac{\mathrm{d}}{\mathrm{d}t}g(V,W)=0.
+\]
+Neither transport need preserve lengths separately; what is preserved is their
+dual pairing. This is the transport-level counterpart of primal and dual affine
+coordinates.
+
+{% endcapture %}
+{% include note-markdown.html %}
