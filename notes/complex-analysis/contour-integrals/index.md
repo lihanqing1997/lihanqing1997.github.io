@@ -26,17 +26,29 @@ A path is a piecewise \(C^1\) map \(\gamma:[a,b]\to U\). For a continuous functi
 If \(M=\sup_{z\in\gamma}|f(z)|\) and \(L(\gamma)\) is the path length, then \(|\int_\gamma f\,\mathrm{d}z|\le M L(\gamma)\). This estimate is the basic analytic control behind limiting arguments with contours.
 \end{proposition}
 
+\begin{proof}
+Parametrize the path on \([a,b]\) and split at its finitely many corners. On each smooth piece the integrand is \(f(\gamma(t))\gamma'(t)\). The triangle inequality bounds the sum of integrals in modulus by \(M\int_a^b|\gamma'(t)|\,\mathrm dt\). The integral is exactly the length and counts any retracing.
+\end{proof}
+
 ### Primitives
 
 \begin{theorem}\label{theorem-primitives}
 If \(f=F'\) on \(U\), then \(\int_\gamma f\,\mathrm{d}z=F(\gamma(b))-F(\gamma(a))\). Hence every closed contour integral of a function with a primitive is zero.
 \end{theorem}
 
+\begin{proof}
+On each smooth subinterval the chain rule gives \((F\circ\gamma)'(t)=f(\gamma(t))\gamma'(t)\). Integrating and adding the endpoint differences cancels each interior endpoint once with each sign. Only \(F(\gamma(b))-F(\gamma(a))\) remains, and that vanishes when the endpoints coincide.
+\end{proof}
+
 ### Path independence
 
 \begin{corollary}\label{corollary-path-independence}
 On a connected open set, a continuous function has a primitive if and only if its integral over every closed path is zero. One constructs the primitive by fixing a base point and integrating along paths.
 \end{corollary}
+
+\begin{proof}
+A primitive implies vanishing periods by the endpoint formula. Conversely fix \(z_0\in U\). The set reachable by polygonal paths from \(z_0\) is open, and so is its complement in \(U\), since each point has a disc in \(U\). Thus every \(z\) is reachable. Define \(F(z)\) by integrating from \(z_0\) to \(z\). Following one path and returning along another gives a closed path, so the value is independent of the choice. Append the segment from \(z\) to \(z+h\) in a small disc. The difference quotient is \(\int_0^1 f(z+th)\,\mathrm dt\), whose distance from \(f(z)\) is bounded by \(\sup_{|w-z|\le |h|}|f(w)-f(z)|\to0\).
+\end{proof}
 
 ### Integral of reciprocal powers
 

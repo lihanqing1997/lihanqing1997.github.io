@@ -23,14 +23,22 @@ An analytic continuation extends a holomorphic function from one domain to a lar
 ### Continuation along chains
 
 \begin{proposition}\label{proposition-continuation-along-chains}
-A germ can be continued along a path by a chain of overlapping discs. At each step, the power series in the next disc is determined by agreement on the overlap.
+Suppose a germ admits continuation along a path by a chain of discs with holomorphic representatives agreeing near successive joining points. The terminal germ is then uniquely determined by the starting germ and the path. Existence of the chain is a hypothesis.
 \end{proposition}
+
+\begin{proof}
+The representatives on two consecutive discs agree near the joining point. The intersection of two discs is convex and hence connected, so identity forces agreement on the entire intersection. Two choices of the next representative therefore agree on an open subset of its disc and then everywhere there. Repeating this proves uniqueness along the chain. For two different chains on one path, refine both parameter subdivisions so each piece lies in a disc of each chain. Their intersection contains that path piece and is connected, so the same argument carries agreement along the refinement.
+\end{proof}
 
 ### Monodromy theorem
 
 \begin{theorem}\label{theorem-monodromy-theorem}
 If analytic continuation of a germ along paths in a simply connected domain is always possible, then the continuation is single-valued. Homotopic paths give the same branch by uniqueness and deformation through overlapping chains.
 \end{theorem}
+
+\begin{proof}
+Take a homotopy of two paths with fixed endpoints and fix one parameter \(s\). Along the path at \(s\), choose a finite subdivision into closed subarcs, each carried by a continuation disc, with each joining point inside the two adjacent discs. This follows by compactness of the parameter interval and restriction of local representatives. Each closed subarc is a positive distance from its disc's complement. Uniform continuity of the homotopy on the compact square therefore makes the same subdivision and the same representatives valid for all parameters sufficiently near \(s\). The endpoints stay fixed, so by uniqueness along a path the terminal germ is locally constant in \(s\). Connectedness of the parameter interval makes it constant. Simple connectedness relates all paths with the same endpoints in this way. Extending a path a short distance within its final disc shows that the assigned germs locally agree with one holomorphic representative. They therefore define a holomorphic function on the domain.
+\end{proof}
 
 ### Branch phenomena
 
@@ -65,17 +73,13 @@ fixed.
 \begin{theorem}[monodromy]\label{theorem-monodromy}
 Suppose a germ at
 \(z_0\in\Omega\) can be analytically continued along every path in a simply
-connected domain \(\Omega\), and continuation depends continuously on path
-deformations. Then all terminal germs at a point agree and define a
+connected domain \(\Omega\). Then all terminal germs at a point agree and define a
 single-valued holomorphic function on \(\Omega\).
 \end{theorem}
 
 \begin{proof}
 Any two paths with the same
-endpoints are homotopic relative to endpoints. Subdivide the homotopy square
-finely enough that each small cell lies in a continuation disc. Moving across
-one cell does not change the terminal germ because representatives agree on
-overlaps. Induction over the grid proves equality along homotopic paths.
+endpoints are homotopic relative to endpoints. For each fixed path in that homotopy, the finite-disc argument above supplies a neighborhood of the parameter where the same chain works. Each terminal germ is therefore locally constant in the homotopy parameter, hence constant on its connected interval.
 Simple connectedness makes all endpoint paths homotopic. Local representatives
 then patch by the identity theorem.
 \end{proof}

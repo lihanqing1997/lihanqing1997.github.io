@@ -20,11 +20,19 @@ note_chapter: 4
 If \(U\) is simply connected and \(f\) is holomorphic on \(U\), then \(\int_\gamma f(z)\,\mathrm{d}z=0\) for every closed piecewise \(C^1\) contour \(\gamma\) in \(U\). Equivalently, holomorphic functions on simply connected domains have primitives.
 \end{theorem}
 
+\begin{proof}
+Contract the contour to a constant loop in \(U\). The homotopy argument below uses only the triangle theorem and local primitives on discs, so it applies without already assuming this conclusion. The constant loop has zero integral, and Chapter 3 then constructs a primitive from the vanishing periods. In the reverse direction the endpoint formula gives the zero integral.
+\end{proof}
+
 ### Triangle version
 
 \begin{theorem}\label{theorem-triangle-version}
 If \(f\) is holomorphic on a domain containing a triangle and its interior, then the integral of \(f\) around the triangle is zero. The proof subdivides the triangle repeatedly and uses differentiability at the limiting point.
 \end{theorem}
+
+\begin{proof}
+Subdivide by joining midpoints. Interior edges cancel in opposite orientations, so at least one child has integral of magnitude at least a quarter of its parent's. Keep choosing such children. Their diameters and perimeters halve at each step, and their nested intersection is one point \(w\). Write \(f(z)=f(w)+f'(w)(z-w)+(z-w)\varepsilon(z)\) with \(\varepsilon(w)=0\) and \(\varepsilon(z)\to0\). The first two terms have polynomial primitives. The remainder on the \(n\)th triangle has integral at most \(4^{-n}DL\sup_{\Delta_n}|\varepsilon|\) in modulus, where \(D,L\) are the original diameter and perimeter. Comparing with the lower bound \(4^{-n}|I|\) gives \(I=0\).
+\end{proof}
 
 ### Homotopy form
 
@@ -32,10 +40,14 @@ If \(f\) is holomorphic on a domain containing a triangle and its interior, then
 If two closed contours are homotopic in \(U\) and \(f\) is holomorphic on \(U\), then their integrals are equal. Cauchy's theorem is therefore a statement about topology as well as analysis.
 \end{proposition}
 
-### Goursat proof idea
+<span id="goursat-proof-idea"></span>
 
 \begin{proof}
-Goursat's proof avoids assuming continuity of \(f'\). Repeatedly divide a triangle into four smaller triangles and choose one where the integral is at least one fourth of the previous absolute integral. The nested triangles shrink to a point, where complex differentiability makes the remaining integral negligible.
+First work on a disc in \(U\). Integrate from its center to \(z\) along the straight segment. The triangle theorem applied to the center, \(z\) and \(z+h\) gives the increment as the integral along \([z,z+h]\). Dividing by \(h\) gives an average tending to \(f(z)\), so this function is a local primitive.
+
+Let \(H:[0,1]^2\to U\) be the homotopy, with \(H(0,t)=H(1,t)\). Cover its image by discs in \(U\). Compactness of the square gives a Lebesgue number for the inverse images, so a sufficiently fine square grid sends each closed cell into one such disc. On each oriented grid edge use the difference of that disc's primitive at the endpoint images. This makes sense even for a merely continuous homotopy. On a shared edge the two discs overlap in a convex set, and their primitives have constant difference there. Both choices therefore give the same increment for the same orientation.
+
+The four increments around each cell telescope to zero. On summing over cells all interior edges cancel, as do the two vertical sides because the loops close at every time. On the top and bottom sides the increments are the integrals on the corresponding pieces of the original contours by the chain rule. They occur with opposite orientations, proving equality.
 \end{proof}
 
 ### Holes and obstructions
@@ -100,10 +112,11 @@ piecewise \(C^1\) contour \(\gamma\subset\Omega\) satisfies
 Equivalently, every holomorphic function on \(\Omega\) has a primitive.
 \end{theorem}
 
-One proof triangulates a homotopy filling the contour and applies Goursat;
-another constructs a primitive by path integration and uses homotopy invariance
-of contour integrals. The topological hypothesis ensures every closed path can
-be contracted without crossing the complement.
+\begin{proof}
+Let \(H\) be a contraction of the closed path. The grid proof of homotopy invariance above shows its integral equals that of the constant loop. With zero periods established, fix \(w\in\Omega\) and integrate from \(w\) to \(z\) along any polygonal path. The integral is path independent since differences are periods. Appending a short straight segment gives the difference quotient \(\int_0^1 f(z+th)\,\mathrm dt\to f(z)\), hence a primitive. A primitive gives zero periods by telescoping endpoint differences.
+\end{proof}
+
+The grid argument avoids imposing differentiability on a contraction. Only its initial and final contours need to be piecewise smooth.
 
 ### Homology form
 
@@ -116,6 +129,17 @@ The sharp planar statement is homological: if a cycle \(\Gamma\) in
 then \(\int_\Gamma f\,\mathrm{d}z=0\) for every holomorphic \(f\) on \(\Omega\).
 This allows multiply connected domains as long as the cycle winds zero times
 around every hole.
+
+\begin{proof}[Homology form using later results.]
+Here is a verification using the circle formula in Chapter 5 and Liouville's theorem in Chapter 22. Both follow from the disc case independently of this homology statement. For \(z\in\Omega\) define
+\[
+G(z)=\frac{1}{2\pi i}\int_\Gamma
+\frac{f(w)-f(z)}{w-z}\,\mathrm dw
+\]
+with the diagonal value \(f'(z)\). This is holomorphic even on the trace. Indeed near \(w=z\) the quotient equals \(\int_0^1 f'(z+t(w-z))\,\mathrm dt\) in a small disc. Its \(z\) derivative is bounded there by a bound for \(f''\) on a slightly larger closed disc. Away from the diagonal the denominator stays separated from zero locally. These estimates on the compact trace justify differentiation under the integral.
+
+Off the trace the index is continuous and integer valued, since the total change of a continuous argument along each closed curve is a multiple of \(2\pi\). Thus the region of index zero is open. There set \(G(z)=(2\pi i)^{-1}\int_\Gamma f(w)/(w-z)\,\mathrm dw\). The two definitions agree on their overlap since their difference is \(f(z)\) times the index. Their domains cover the plane by hypothesis. The second formula applies for large \(|z|\), where the kernel tends uniformly to zero. Liouville therefore gives \(G=0\). Multiply the second formula by \(z\) and let \(|z|\to\infty\). Since \(z/(w-z)\to-1\) uniformly on the trace, the result is \(\int_\Gamma f(w)\,\mathrm dw=0\).
+\end{proof}
 
 \begin{example}[the puncture obstruction]\label{example-the-puncture-obstruction}
 On

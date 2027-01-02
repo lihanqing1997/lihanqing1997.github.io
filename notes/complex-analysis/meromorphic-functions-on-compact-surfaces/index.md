@@ -22,14 +22,22 @@ A compact Riemann surface is a compact connected one-dimensional complex manifol
 ### Meromorphic functions are maps to the sphere
 
 \begin{proposition}\label{proposition-meromorphic-functions-are-maps-to-the-sphere}
-A meromorphic function on a compact Riemann surface is the same as a holomorphic map to \(\widehat{\mathbb C}\). Poles are points mapped to \(\infty\).
+A meromorphic function on a compact Riemann surface is the same as a holomorphic map to \(\widehat{\mathbb C}\) that is not identically \(\infty\). Poles are points mapped to \(\infty\).
 \end{proposition}
+
+\begin{proof}
+In a local coordinate \(z\) near a pole, \(f=z^{-m}u\) with \(u(0)\ne0\). The target chart at infinity gives \(1/f=z^m/u\), holomorphic across zero. At a finite value the usual target chart already works. Conversely, at a point mapped to infinity the local representative \(1/f\) is holomorphic and vanishes. It cannot vanish identically on a neighborhood since identity and connectedness would give the excluded constant map. Its zero thus has finite order, and taking the reciprocal produces exactly a pole of that order.
+\end{proof}
 
 ### No nonconstant holomorphic functions
 
 \begin{theorem}\label{theorem-no-nonconstant-holomorphic-functions}
-Every holomorphic function on a compact Riemann surface is constant. Its absolute value attains a maximum, so the maximum principle forces constancy.
+Every complex-valued holomorphic function on a compact Riemann surface is constant. Its absolute value attains a maximum, so the maximum principle forces constancy.
 \end{theorem}
+
+\begin{proof}
+Continuity gives a point maximizing \(|f|\) on the compact surface. In any connected coordinate disc about this point, the ordinary maximum principle makes \(f\) constant. More generally every maximizer has such a disc. The maximizer set is nonempty, open and closed, so it is the entire connected surface. Hence \(f\) is locally constant on every chart and connectedness makes the value global.
+\end{proof}
 
 ### Divisors of meromorphic functions
 
@@ -43,6 +51,10 @@ The divisor of a nonzero meromorphic function records zeros with positive multip
 The sum of residues of a meromorphic one-form on a compact Riemann surface is zero. There is no boundary; local residue contributions must cancel globally.
 \end{theorem}
 
+\begin{proof}
+The poles are isolated and form a closed set on the compact surface, hence are finite. Remove disjoint small open coordinate discs about them. On the remaining oriented compact surface with boundary a local expression \(\omega=h(z)\,\mathrm dz\) has \(\mathrm d\omega=h'(z)\,\mathrm dz\wedge\mathrm dz=0\) since \(h\) is holomorphic. Stokes applied to the real and imaginary parts gives zero total boundary integral. Each boundary circle is oriented clockwise relative to its removed disc and therefore contributes \(-2\pi i\) times the local residue by Laurent expansion. Dividing the sum by \(-2\pi i\) proves the assertion.
+\end{proof}
+
 ### Sphere example
 
 \begin{example}\label{example-sphere-example}
@@ -53,8 +65,7 @@ On \(\widehat{\mathbb C}\), meromorphic functions are rational functions. The eq
 
 ### Holomorphic maps to the sphere
 
-A meromorphic function on a Riemann surface \(X\) is equivalently a
-holomorphic map
+Excluding the constant map to infinity, a meromorphic function on a connected Riemann surface \(X\) is equivalently a holomorphic map
 \[
 f:X\to\widehat{\mathbb C}.
 \]

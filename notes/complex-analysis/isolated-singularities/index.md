@@ -26,17 +26,29 @@ Let \(f\) be holomorphic on \(0<|z-a|<r\). The point \(a\) is removable if \(f\)
 A singularity is removable if and only if \(f\) is bounded near it. Equivalently, \((z-a)f(z)\to0\). The extension value is the limit forced by Cauchy's formula.
 \end{theorem}
 
+\begin{proof}
+A holomorphic extension is locally bounded by continuity. A bound \(|f|\le M\) implies \(|(z-a)f(z)|\le M|z-a|\to0\). Conversely assume just this limit. Define \(H(a)=0\) and \(H(z)=(z-a)^2 f(z)\) elsewhere. Its difference quotient at \(a\) tends to zero, hence \(H\) is holomorphic there with \(H'(a)=0\). Divide its Taylor series by \((z-a)^2\) to get an extension with value \(H''(a)/2\). Uniqueness follows from continuity at the center.
+\end{proof}
+
 ### Poles and principal parts
 
 \begin{proposition}\label{proposition-poles-and-principal-parts}
 The point \(a\) is a pole of order \(m\) if and only if \(f(z)=(z-a)^{-m}g(z)\) with \(g\) holomorphic and \(g(a)\ne0\). The finite sum of negative powers in the Laurent expansion is the principal part.
 \end{proposition}
 
+\begin{proof}
+If \(|f|\to\infty\), then on a sufficiently small punctured disc the reciprocal is defined and tends to zero. It extends holomorphically with a zero of some finite order \(m\) because it is nonzero off the center. Writing \(1/f=(z-a)^m h\) gives the claimed factorization with \(g=1/h\). Conversely \(g(a)\ne0\) bounds \(|g|\) below near \(a\), so the expression diverges in modulus with exactly that order. Multiplication of the Taylor series of \(g\) by \((z-a)^{-m}\) gives the negative powers from its first \(m\) terms.
+\end{proof}
+
 ### Casorati-Weierstrass theorem
 
 \begin{theorem}\label{theorem-casorati-weierstrass-theorem}
 Near an essential singularity, the image of every punctured neighborhood is dense in \(\mathbb C\). Essential singularities are therefore maximally unstable compared with removable singularities and poles.
 \end{theorem}
+
+\begin{proof}
+If the image is not dense it misses a disc about some \(w\) of radius \(\delta>0\). Then \(h=1/(f-w)\) is bounded by \(1/\delta\), so it extends at \(a\). If \(h(a)\ne0\), the relation \(f=w+1/h\) gives a holomorphic extension. If \(h(a)=0\), the extended function has a finite-order zero since it is nonzero off \(a\). The same relation now gives a pole. Both alternatives contradict essentiality.
+\end{proof}
 
 ### Classification by reciprocal
 
@@ -66,7 +78,7 @@ Let \(f\) be holomorphic on
 \begin{proof}
 Consider the Laurent expansion
 \(f(z)=\sum_{n\in\mathbb Z}a_n(z-a)^n\). No negative coefficients gives a
-removable singularity. Finitely many negative terms gives a pole, with the
+removable singularity. A finite, nonempty principal part gives a pole, with the
 lowest exponent determining its order. Infinitely many gives an essential
 singularity. The density conclusion is Casorati--Weierstrass, proved below.
 \end{proof}

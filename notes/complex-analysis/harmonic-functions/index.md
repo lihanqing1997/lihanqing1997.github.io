@@ -26,11 +26,19 @@ A real-valued \(C^2\) function \(u\) on a plane domain is harmonic if \(\Delta u
 On a simply connected domain, every harmonic function \(u\) has a harmonic conjugate \(v\) such that \(u+iv\) is holomorphic. The one-form \(-u_y\,\mathrm{d}x+u_x\,\mathrm{d}y\) is closed, and simply connectedness makes it exact.
 \end{proposition}
 
+\begin{proof}
+Consider \(g=u_x-iu_y\). The two Cauchy–Riemann equations for \(g\) are \(u_{xx}=-u_{yy}\) and \(u_{xy}=u_{yx}\). They hold by harmonicity and continuous second derivatives. Thus \(g\) is holomorphic and has a primitive \(F\) by simple connectedness. The gradient of \(\operatorname{Re}F\) is \((\operatorname{Re}g,-\operatorname{Im}g)=(u_x,u_y)\). Subtracting a real constant from \(F\) therefore gives real part \(u\). The imaginary part is the desired \(v\) and satisfies \(v_x=-u_y\), \(v_y=u_x\).
+\end{proof}
+
 ### Mean value property
 
 \begin{theorem}\label{theorem-mean-value-property}
 A harmonic function equals its average over every sufficiently small circle centered at the point. Conversely, a continuous function with the mean value property is harmonic.
 \end{theorem}
+
+\begin{proof}
+On a disc with closure inside the domain, take the real part of the circle formula for a holomorphic function with real part \(u\). For the converse take any such closed disc and let \(v\) be the Poisson solution for the boundary values of \(u\), constructed below independently of this converse. Then \(w=u-v\) vanishes on the boundary and has the mean value property for sufficiently small circles at every interior point. If its maximum were positive, it would be attained inside. At each maximizer all sufficiently small circles consist entirely of maximizers, since a continuous function bounded above by its average must equal that average everywhere on the circle. The interior maximizer set is therefore open and relatively closed, forcing constancy on the disc and contradicting the zero boundary values. Apply the same argument to \(-w\) to get \(w=0\). Thus \(u=v\) is harmonic locally and hence on the domain.
+\end{proof}
 
 ### Maximum principle
 
@@ -38,11 +46,26 @@ A harmonic function equals its average over every sufficiently small circle cent
 A nonconstant harmonic function has no interior maximum or minimum. Apply the mean value property: if the average equals an extreme value, the function must be locally constant.
 \end{corollary}
 
+\begin{proof}
+At a local maximum choose a disc where \(u\le u(a)\). On each smaller concentric circle the mean equals \(u(a)\), so by continuity every point on it has that value. Thus \(u\) is constant near \(a\). The holomorphic function \(u_x-iu_y\) now vanishes on an open set, so it vanishes on the whole connected domain by identity. A zero gradient gives constancy. Replace \(u\) by \(-u\) for a minimum.
+\end{proof}
+
 ### Poisson integral formula
 
 \begin{theorem}\label{theorem-poisson-integral-formula}
 For continuous boundary data \(\varphi\) on the unit circle, the harmonic solution in the disc is \[ u(re^{i\theta})=\frac{1}{2\pi}\int_0^{2\pi}P_r(\theta-t)\varphi(e^{it})\,\mathrm{d}t, \] where \(P_r\) is the Poisson kernel.
 \end{theorem}
+
+\begin{proof}
+For \(z=re^{i\theta}\) and \(\zeta=e^{it}\),
+\[
+P_r(\theta-t)=\operatorname{Re}\frac{\zeta+z}{\zeta-z}
+=\frac{1-r^2}{|\zeta-z|^2}.
+\]
+The fraction is holomorphic in \(z\) with expansion \(1+2\sum_{k\ge1}(z/\zeta)^k\), uniformly convergent for \(|z|\le s<1\). Integrating against continuous real boundary data thus gives the real part of a holomorphic power series, which is harmonic. The kernel is positive, and its normalized integral is one because each nonconstant Fourier term has integral zero.
+
+Fix a boundary point \(\eta\). Subtract \(\varphi(\eta)\) using the unit integral. By continuity, on a sufficiently short arc around \(\eta\) the absolute difference of the data is at most \(\epsilon\). The contribution from this arc is bounded by \(\epsilon\). On the complement \(|\zeta-\eta|\ge\delta>0\), so for \(|z-\eta|<\delta/2\) the kernel is at most \(4(1-|z|^2)/\delta^2\). The data are bounded and this part tends to zero. The limit is therefore \(\varphi(\eta)\) along every approach. The difference of two solutions vanishes on the boundary and is harmonic inside. Its maximum and minimum principles give uniqueness.
+\end{proof}
 
 ### Dirichlet problem
 
@@ -87,10 +110,11 @@ on every contained disc. Conversely, a continuous function with the mean-value
 property on all sufficiently small discs is harmonic.
 \end{theorem}
 
-The forward statement is the real part of Cauchy's formula. For the converse,
-compare with the harmonic solution having the same boundary values on a disc;
-their difference has zero boundary values and the mean-value maximum principle
-forces it to vanish. Smoothness and \(\Delta u=0\) follow.
+\begin{proof}
+Take the real part of the holomorphic mean formula on a slightly larger disc containing the closed disc in question. Conversely, on each such disc let \(v\) be the Poisson integral of the continuous boundary values after rescaling to the unit disc. The difference \(u-v\) is continuous up to the boundary, has the small-circle average property and vanishes on the boundary. The preceding maximum argument for functions with that average property rules out positive maxima and negative minima, so \(u=v\). Such discs cover the domain, giving harmonicity.
+\end{proof}
+
+Only continuity and the local averaging identity were assumed in the converse. Differentiability follows from the Poisson representation.
 
 ### Poisson kernel and the disc Dirichlet problem
 

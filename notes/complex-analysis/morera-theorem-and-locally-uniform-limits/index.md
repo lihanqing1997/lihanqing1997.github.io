@@ -20,6 +20,10 @@ note_chapter: 7
 If \(f\) is continuous on a domain \(U\) and \(\int_{\partial T}f(z)\,\mathrm{d}z=0\) for every triangle \(T\subset U\), then \(f\) is holomorphic. The vanishing triangle integrals construct local primitives, whose derivatives recover \(f\).
 \end{theorem}
 
+\begin{proof}
+Fix any disc in \(U\) with center \(a\). Define \(F(z)\) by integrating \(f\) on the segment from \(a\) to \(z\). The triangle with vertices \(a,z,z+h\) lies in the disc when \(h\) is small, so the hypothesis gives \(F(z+h)-F(z)=h\int_0^1 f(z+th)\,\mathrm dt\). Continuity makes the average tend to \(f(z)\). Hence \(F\) is holomorphic with \(F'=f\) on the disc. Cauchy's derivative formula makes \(F'\) holomorphic. These discs cover \(U\).
+\end{proof}
+
 ### Locally uniform convergence
 
 \begin{definition}\label{definition-locally-uniform-convergence}
@@ -32,10 +36,16 @@ A sequence \(f_n\) converges locally uniformly to \(f\) if convergence is unifor
 If \(f_n\) are holomorphic on \(U\) and \(f_n\to f\) locally uniformly, then \(f\) is holomorphic and \(f_n^{(k)}\to f^{(k)}\) locally uniformly for every \(k\). Cauchy's integral formula permits the limit to pass through the integral.
 \end{theorem}
 
-### Proof by Morera
+<span id="proof-by-morera"></span>
 
 \begin{proof}
 Continuity follows from locally uniform convergence. For every triangle, \(\int f\,\mathrm{d}z=\lim_n\int f_n\,\mathrm{d}z=0\), since the convergence is uniform on the triangle boundary. Morera's theorem then gives holomorphicity.
+
+For a compact \(K\subset U\) choose \(\delta>0\) so the closed \(\delta\)-neighborhood \(L\) is compact in \(U\). Apply Cauchy's estimate to \(f_n-f\) on the circles of radius \(\delta\) centered at \(z\in K\). Then
+\[
+\sup_K |f_n^{(k)}-f^{(k)}|\le k!\delta^{-k}\sup_L|f_n-f|\longrightarrow0.
+\]
+The same radius works for every point of \(K\), which gives uniform convergence there.
 \end{proof}
 
 ### Normal convergence of series
@@ -43,6 +53,10 @@ Continuity follows from locally uniform convergence. For every triangle, \(\int 
 \begin{corollary}\label{corollary-normal-convergence-of-series}
 If \(\sum f_n\) converges uniformly on compact subsets and each \(f_n\) is holomorphic, then the sum is holomorphic and may be differentiated term by term locally uniformly.
 \end{corollary}
+
+\begin{proof}
+The partial sums are holomorphic by finite linearity and converge locally uniformly by assumption. Applying the preceding convergence theorem to them gives holomorphy of the limit and locally uniform convergence of each order of their derivatives. Those derivatives are the partial sums of the corresponding series of derivatives.
+\end{proof}
 
 ### Why uniformity is needed
 
@@ -111,6 +125,10 @@ If
 then the series is holomorphic and may be differentiated termwise locally
 uniformly.
 \end{corollary}
+
+\begin{proof}
+For any compact \(K\) the uniform norm of a partial tail is at most the matching tail of \(\sum_n\sup_K|f_n|\), hence tends to zero. This proves locally uniform convergence. For derivatives, take a closed \(\delta\)-neighborhood \(L\) of \(K\) contained in \(\Omega\). Cauchy's circle estimate gives \(\sup_K |f_n^{(k)}|\le k!\delta^{-k}\sup_L|f_n|\). The derivative series therefore also converges uniformly on \(K\). Applying the holomorphic limit theorem to the partial sums identifies its sum with the derivative of the original limit.
+\end{proof}
 
 This “normal convergence” is stronger than pointwise absolute convergence
 and is the natural hypothesis for infinite products, Mittag--Leffler series,

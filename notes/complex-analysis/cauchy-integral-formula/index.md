@@ -20,16 +20,27 @@ note_chapter: 5
 If \(f\) is holomorphic on a neighborhood of \(\overline{D(a,r)}\), then for \(|z-a|<r\), \[ f(z)=\frac{1}{2\pi i}\int_{|\zeta-a|=r}\frac{f(\zeta)}{\zeta-z}\,\mathrm{d}\zeta. \] Values inside the circle are determined by boundary values.
 \end{theorem}
 
+\begin{proof}
+Center a smaller circle of radius \(\epsilon<r-|z-a|\) at \(z\). The circles can be deformed into one another in the punctured disc with its outer boundary included. Indeed move the center linearly from \(a\) to \(z\) and the radius linearly from \(r\) to \(\epsilon\). Each moving disc stays inside the original one by convexity and contains \(z\) strictly. Homotopy invariance for \(f(\zeta)/(\zeta-z)\) makes the integrals equal. On the small circle \(\zeta=z+\epsilon e^{it}\) the integral divided by \(2\pi i\) becomes the average of \(f(z+\epsilon e^{it})\). Its distance from \(f(z)\) is at most the maximum oscillation from \(f(z)\) on that circle, tending to zero by continuity.
+\end{proof}
+
 ### Derivative formula
 
 \begin{corollary}\label{corollary-derivative-formula}
 Under the same hypotheses, \[ f^{(n)}(z)=\frac{n!}{2\pi i}\int_{|\zeta-a|=r}\frac{f(\zeta)}{(\zeta-z)^{n+1}}\,\mathrm{d}\zeta. \] Thus holomorphic functions are automatically infinitely complex differentiable.
 \end{corollary}
 
-### Proof mechanism
+<span id="proof-mechanism"></span>
 
 \begin{proof}
-Subtract \(f(z)\) inside the numerator: \((f(\zeta)-f(z))/(\zeta-z)\) is holomorphic near \(z\), so its integral vanishes by Cauchy's theorem. The remaining integral is \(f(z)\int(\zeta-z)^{-1}\,\mathrm{d}\zeta=2\pi i f(z)\).
+Fix \(z\) and put \(d=r-|z-a|>0\). On the contour, for \(|h|<d/2\) and integer \(k\ge1\),
+\[
+\frac{(\zeta-z-h)^{-k}-(\zeta-z)^{-k}}{h}
+=k\int_0^1(\zeta-z-th)^{-k-1}\,\mathrm dt.
+\]
+This is the fundamental theorem of calculus along the segment. Every denominator before taking powers has modulus at least \(d/2\). Continuity on the compact contour times the closed parameter interval therefore gives uniform convergence to \(k(\zeta-z)^{-k-1}\) as \(h\to0\). Multiplication by the bounded numerator and integration preserve the limit by the length estimate.
+
+Start with the formula for \(f\) and differentiate using this identity for \(k=1\). Repeating with \(k=2,\ldots,n\) raises the denominator exponent to \(n+1\) and multiplies the numerator by \(1\cdot2\cdots n=n!\).
 \end{proof}
 
 ### Mean value property
@@ -38,11 +49,19 @@ Subtract \(f(z)\) inside the numerator: \((f(\zeta)-f(z))/(\zeta-z)\) is holomor
 For a circle centered at \(a\), Cauchy's formula implies \(f(a)=(2\pi)^{-1}\int_0^{2\pi}f(a+re^{it})\,\mathrm{d}t\). Holomorphic functions equal their circular averages.
 \end{corollary}
 
+\begin{proof}
+Set \(z=a\) in the integral formula. Along \(\zeta=a+re^{it}\) one has \(\mathrm d\zeta=ire^{it}\,\mathrm dt\). Dividing by \(\zeta-a=re^{it}\) leaves \(i\,\mathrm dt\), so division by \(2\pi i\) yields precisely the stated average.
+\end{proof}
+
 ### Analyticity follows
 
 \begin{theorem}\label{theorem-analyticity-follows}
 Expanding \((\zeta-z)^{-1}\) as a geometric series inside the contour gives a convergent power series for \(f\). Hence every holomorphic function is analytic.
 \end{theorem}
+
+\begin{proof}
+On \(|z-a|\le s<r\) the identity \(1/(\zeta-z)=\sum_{n\ge0}(z-a)^n/(\zeta-a)^{n+1}\) has terms bounded by \((s/r)^n/r\) on the circle. The continuous numerator is bounded there, so the integrated tail tends uniformly to zero by the length estimate. The \(n\)th coefficient is \((2\pi i)^{-1}\int f(\zeta)(\zeta-a)^{-n-1}\,\mathrm d\zeta=f^{(n)}(a)/n!\). Every interior point of a holomorphy domain admits such a circle.
+\end{proof}
 
 ### Boundary dependence
 

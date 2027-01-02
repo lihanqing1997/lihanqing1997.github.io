@@ -17,7 +17,7 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 | [Linear algebra](reviews/linear-algebra.md) | I | 20 | 89 | 20 | 87 | 0 | 0 | 0 | 2 | 21 | 0 | 0 | 0 | 0 |
 | [Abstract algebra](reviews/abstract-algebra.md) | I | 20 | 93 | 20 | 92 | 0 | 0 | 0 | 5 | 24 | 0 | 0 | 0 | 0 |
 | [Real analysis](reviews/real-analysis.md) | I | 50 | 285 | 50 | 281 | 0 | 0 | 0 | 19 | 68 | 39 | 1 | 1 | 0 |
-| [Complex analysis](reviews/complex-analysis.md) | I | 25 | 67 | 25 | 132 | 0 | 78 | 0 | 4 | 30 | 4 | 2 | 3 | 0 |
+| [Complex analysis](reviews/complex-analysis.md) | I | 25 | 135 | 25 | 132 | 0 | 0 | 0 | 6 | 30 | 8 | 2 | 3 | 0 |
 | [Functional analysis](reviews/functional-analysis.md) | I | 25 | 114 | 25 | 114 | 0 | 0 | 0 | 4 | 28 | 7 | 0 | 1 | 0 |
 | [General topology](reviews/general-topology.md) | I | 20 | 100 | 20 | 98 | 0 | 0 | 0 | 2 | 26 | 0 | 0 | 2 | 0 |
 | [Differential geometry](reviews/differential-geometry.md) | I | 20 | 52 | 20 | 53 | 0 | 0 | 3 | 0 | 24 | 2 | 3 | 1 | 0 |
@@ -38,7 +38,7 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 | [Statistical learning](reviews/statistical-learning.md) | I | 23 | 187 | 23 | 185 | 0 | 0 | 0 | 2 | 31 | 4 | 3 | 0 | 0 |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | I | 33 | 104 | 175 | 90 | 0 | 0 | 0 | 6 | 63 | 6 | 0 | 1 | 0 |
 | [Transformers](reviews/transformers.md) | I | 25 | 4 | 92 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
-| Total |  | 682 | 3045 | 920 | 3056 | 0 | 78 | 39 | 92 | 770 | 222 | 99 | 22 | 0 |
+| Total |  | 682 | 3113 | 920 | 3056 | 0 | 0 | 39 | 94 | 770 | 226 | 99 | 22 | 0 |
 
 ## How to use the cues
 

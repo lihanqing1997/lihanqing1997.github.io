@@ -20,11 +20,19 @@ note_chapter: 8
 If \(f\) is holomorphic and nonconstant on a connected domain \(U\), then \(|f|\) has no local maximum in \(U\). If \(|f|\) attains an interior maximum, the mean value property forces \(f\) to be constant on a small disc and hence everywhere by identity.
 \end{theorem}
 
+\begin{proof}
+At a local maximum \(a\) choose a small disc on which \(|f|\le M=|f(a)|\). If \(M=0\) then \(f\) vanishes throughout the disc. Otherwise rotate \(f\) by \(\overline{f(a)}/M\) to get \(g(a)=M\). The continuous nonnegative function \(M-\operatorname{Re}g\) has average zero on every smaller concentric circle by the mean formula. It vanishes on each circle. From \(\operatorname{Re}g=M\) and \(|g|\le M\) we obtain \(g=M\) on the disc. The Taylor-series identity argument in Chapter 9 extends constancy over the connected domain.
+\end{proof}
+
 ### Minimum principle
 
 \begin{corollary}\label{corollary-minimum-principle}
-If \(f\) is holomorphic and nowhere zero, then \(|f|\) has no interior local minimum unless \(f\) is constant. Apply the maximum principle to \(1/f\).
+If \(f\) is holomorphic and nowhere zero on a connected domain, then \(|f|\) has no interior local minimum unless \(f\) is constant. Apply the maximum principle to \(1/f\).
 \end{corollary}
+
+\begin{proof}
+At a positive minimum of \(|f|\), its reciprocal attains a local maximum. Since \(1/f\) is holomorphic on the connected domain, the maximum principle makes it constant. Taking the reciprocal gives constancy of \(f\).
+\end{proof}
 
 ### Boundary maximum on compact sets
 
@@ -32,11 +40,19 @@ If \(f\) is holomorphic and nowhere zero, then \(|f|\) has no interior local min
 If \(f\) is continuous on \(\overline U\), holomorphic on bounded \(U\), and \(U\) has compact closure, then \(\max_{\overline U}|f|\) is achieved on \(\partial U\), unless \(f\) is constant.
 \end{corollary}
 
+\begin{proof}
+Continuity on the compact closure gives a maximizer. An interior maximizer makes \(f\) constant on its component by the maximum principle. That bounded component has a nonempty boundary, contained in \(\partial U\) because every point of \(U\) has a connected disc in its own component. Continuity gives the same maximum at the boundary. If the maximizer is already on \(\partial U\) there is nothing further to show.
+\end{proof}
+
 ### Open mapping theorem
 
 \begin{theorem}\label{theorem-open-mapping-theorem}
-A nonconstant holomorphic function maps open sets to open sets. Near a zero of order \(m\), one can write \(f(z)-f(a)=(z-a)^m g(z)\) with \(g(a)\ne0\), and the image contains a small disc around \(f(a)\).
+A nonconstant holomorphic function on a connected domain maps open sets to open sets. Near a zero of order \(m\), one can write \(f(z)-f(a)=(z-a)^m g(z)\) with \(g(a)\ne0\), and the image contains a small disc around \(f(a)\).
 \end{theorem}
+
+\begin{proof}
+For \(a\) in the open subset, choose a small closed disc about \(a\) still in that subset, on which the Taylor factor \(g\) of \(f-f(a)\) has no zeros. Such a factor exists since local constancy would imply global constancy. On the boundary let \(\delta=\min|f-f(a)|>0\). If \(|w-f(a)|<\delta/2\), then \(|f-w|>\delta/2\) there, whereas at \(a\) it is smaller than \(\delta/2\). Its minimum on the closed disc lies inside. If \(f-w\) never vanished, the minimum principle would force constancy, a contradiction. Thus the image contains \(D(f(a),\delta/2)\).
+\end{proof}
 
 ### Schwarz-type estimate
 
@@ -74,10 +90,13 @@ argument and modulus as \(f(z_0)\), hence are equal. Cauchy's formula then makes
 \end{proof}
 
 \begin{corollary}[minimum modulus]\label{corollary-minimum-modulus}
-If
-\(f\) is nonvanishing and \(|f|\) has a local minimum, then \(f\) is constant.
+If \(f\) is holomorphic and nonvanishing on a connected domain and \(|f|\) has a local minimum, then \(f\) is constant.
 Apply the maximum principle to \(1/f\).
 \end{corollary}
+
+\begin{proof}
+The reciprocal is holomorphic everywhere on the domain by nonvanishing. Since \(x\mapsto 1/x\) decreases on positive numbers, the assumed local minimum gives an interior local maximum of \(|1/f|\). The preceding result makes \(1/f\) constant, hence also \(f\).
+\end{proof}
 
 ### A local proof of openness {#open-mapping-theorem-1}
 

@@ -23,8 +23,12 @@ If \(f\) is holomorphic near \(a\) and not identically zero, then \(a\) is a zer
 ### Isolated zeros
 
 \begin{theorem}\label{theorem-isolated-zeros}
-Zeros of a nonzero holomorphic function are isolated. If zeros accumulated inside the domain, the Taylor expansion at the accumulation point would have all coefficients zero, forcing the function to vanish nearby.
+On a connected domain the zeros of a holomorphic function that is not identically zero are isolated. If zeros accumulated inside the domain, the Taylor expansion at the accumulation point would have all coefficients zero, forcing the function to vanish nearby.
 \end{theorem}
+
+\begin{proof}
+Let \(E\) consist of the points where every derivative, including order zero, vanishes. Continuity of the derivatives makes \(E\) relatively closed. A Taylor series based at a point of \(E\) vanishes on a disc, making \(E\) open. Connectedness and \(f\not\equiv0\) imply \(E\) is empty. At a zero \(a\), let \(m\) be the first order with \(f^{(m)}(a)\ne0\). Factoring the series gives \((z-a)^m g(z)\) with \(g(a)=f^{(m)}(a)/m!\ne0\). Continuity keeps \(g\) nonzero near \(a\), so no other zero occurs there.
+\end{proof}
 
 ### Identity theorem
 
@@ -32,17 +36,29 @@ Zeros of a nonzero holomorphic function are isolated. If zeros accumulated insid
 If two holomorphic functions on a connected domain agree on a set with an accumulation point in the domain, then they agree everywhere. Apply isolated zeros to their difference.
 \end{theorem}
 
+\begin{proof}
+The difference is holomorphic and has zeros approaching an interior point. By continuity the limit point is also a zero, violating isolation unless the difference is identically zero on this connected domain.
+\end{proof}
+
 ### Analytic continuation uniqueness
 
 \begin{corollary}\label{corollary-analytic-continuation-uniqueness}
 A holomorphic continuation, if it exists along a connected overlap, is unique. Local agreement propagates across overlapping discs by the identity theorem.
 \end{corollary}
 
+\begin{proof}
+On the connected overlap, subtract the two proposed continuations. They agree on an open neighborhood carrying the original germ, so the difference has a nonisolated zero. The identity theorem makes it zero throughout the overlap. For a finite chain carry this equality from each overlap to the next using the same argument.
+\end{proof}
+
 ### Multiplicity and products
 
 \begin{proposition}\label{proposition-multiplicity-and-products}
 Orders add under multiplication: \(\operatorname{ord}_a(fg)=\operatorname{ord}_a f+\operatorname{ord}_a g\), with poles treated later as negative orders. This arithmetic of orders underlies the argument principle.
 \end{proposition}
+
+\begin{proof}
+Write \(f=(z-a)^m u\) and \(g=(z-a)^n v\), where the remaining factors are holomorphic and nonzero at \(a\). Then \(fg=(z-a)^{m+n}uv\) and \(u(a)v(a)\ne0\), giving exactly order \(m+n\). The computation permits negative integers when a pole is present, including cancellation to order zero.
+\end{proof}
 
 ### Real-variable contrast
 

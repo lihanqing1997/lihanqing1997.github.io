@@ -26,22 +26,34 @@ Residue computations choose a meromorphic extension, a contour, and a limiting a
 If \(R(z)\) is rational, has no real poles, and decays like \(|z|^{-2}\) or faster, then \(\int_{-\infty}^{\infty}R(x)\,\mathrm{d}x=2\pi i\) times the sum of residues of \(R\) in the upper half-plane.
 \end{proposition}
 
+\begin{proof}
+Take the segment \([-s,s]\) followed by the upper semicircle of radius \(s\) from \(s\) to \(-s\). For \(s\) beyond all pole moduli, the enclosed poles are precisely the upper ones. The arc integral has modulus at most \(\pi s C/s^2\), which tends to zero. On the line the tails are absolutely integrable by the same quadratic decay, and there is no real pole. Letting \(s\to\infty\) in the residue theorem therefore gives the ordinary improper integral with the claimed sign.
+\end{proof}
+
 ### Jordan lemma type estimates
 
 \begin{lemma}\label{lemma-jordan-lemma-type-estimates}
-For oscillatory integrals involving \(e^{iaz}\) with \(a>0\), upper-half-plane semicircles are controlled because \(|e^{iaz}|=e^{-a\operatorname{Im}z}\). This decay can overcome rational factors on large arcs.
+If \(a>0\) and \(|R(z)|\le C/|z|\) on all sufficiently large upper semicircles, then the integral of \(e^{iaz}R(z)\) along each such arc tends to zero as its radius grows. Assume \(R\) is continuous on those arcs.
 \end{lemma}
+
+\begin{proof}
+On \(z=s e^{i\theta}\) one has \(|e^{iaz}|=e^{-as\sin\theta}\). The length element \(s\,\mathrm d\theta\) cancels the factor \(1/s\) in the bound on \(R\). Symmetry about \(\pi/2\) and concavity of sine give an arc bound \(2C\int_0^{\pi/2}e^{-2as\theta/\pi}\,\mathrm d\theta\le C\pi/(as)\). This vanishes even though the exponential has modulus one at both ends.
+\end{proof}
 
 ### Trigonometric integrals
 
 \begin{proposition}\label{proposition-trigonometric-integrals}
-Integrals over \([0,2\pi]\) of rational functions of \(\sin t\) and \(\cos t\) can be converted by \(z=e^{it}\), \(\mathrm{d}t=\mathrm{d}z/(iz)\), \(\cos t=(z+z^{-1})/2\), and \(\sin t=(z-z^{-1})/(2i)\).
+Integrals over \([0,2\pi]\) of rational functions of \(\sin t\) and \(\cos t\) without poles on the integration path can be converted by \(z=e^{it}\), \(\mathrm{d}t=\mathrm{d}z/(iz)\), \(\cos t=(z+z^{-1})/2\), and \(\sin t=(z-z^{-1})/(2i)\).
 \end{proposition}
+
+\begin{proof}
+The map \(t\mapsto e^{it}\) traverses the circle exactly once counterclockwise, and differentiation gives \(\mathrm dz=iz\,\mathrm dt\). Since \(z^{-1}=e^{-it}\) on this circle, adding and subtracting the two exponentials gives the cosine and sine expressions. Substitution therefore produces a rational integrand including the Jacobian \(1/(iz)\). It has no pole on the circle by hypothesis, so the contour integral exists and residues inside may be used.
+\end{proof}
 
 ### Principal value integrals
 
 \begin{remark}\label{remark-principal-value-integrals}
-When poles lie on the contour, one must specify indentation or Cauchy principal value. Small semicircles around real poles contribute half-residue terms depending on orientation.
+When poles lie on the contour, one must specify indentation or Cauchy principal value. Small semicircles around simple real poles contribute half-residue terms depending on orientation.
 \end{remark}
 
 ### Basic real-line integral
@@ -83,6 +95,10 @@ If a rational
 \int_{\text{upper arc}}e^{itz}R(z)\,\mathrm{d}z\to0.
 \]
 \end{lemma}
+
+\begin{proof}
+Write \(z=s e^{i\theta}\) with \(0\le\theta\le\pi\). For sufficiently large \(s\) there are no arc poles and \(s|R(z)|\le C\). Thus the integral is bounded in modulus by \(C\int_0^\pi e^{-ts\sin\theta}\,\mathrm d\theta\). The integrand tends to zero on the open interval and is bounded by one on this finite interval. The two endpoints have measure zero, so dominated convergence proves the limit.
+\end{proof}
 
 The exponential contributes
 \(|e^{itz}|=e^{-t\operatorname{Im}z}\), suppressing most of the arc; a careful

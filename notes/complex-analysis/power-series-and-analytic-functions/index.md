@@ -26,17 +26,29 @@ A complex power series centered at \(a\) has the form \(\sum_{n=0}^\infty c_n(z-
 For every \(0<r<R\), the series converges uniformly and absolutely on \(\overline{D(a,r)}\). This follows from the Weierstrass test after choosing \(\rho\) with \(r<\rho<R\) and comparing \(|c_n|r^n\) with a geometric tail.
 \end{proposition}
 
+\begin{proof}
+Fix \(r<\rho<R\). The terms \(c_n\rho^n\) tend to zero and are therefore bounded in modulus by some \(B\). For all \(|z-a|\le r\) the \(n\)th summand is bounded by \(B(r/\rho)^n\). The bound on the tail from index \(N\) is \(B(r/\rho)^N/(1-r/\rho)\) independently of \(z\). This tends to zero, proving both assertions.
+\end{proof}
+
 ### Termwise differentiation
 
 \begin{theorem}\label{theorem-termwise-differentiation}
 Inside the disc of convergence, a power series defines a holomorphic function and may be differentiated term by term: \[ \frac{\mathrm{d}}{\mathrm{d}z}\sum_{n=0}^\infty c_n(z-a)^n=\sum_{n=1}^\infty n c_n(z-a)^{n-1}. \] The differentiated series has the same radius of convergence.
 \end{theorem}
 
+\begin{proof}
+On \(|z-a|\le r<\rho<R\), the derivative terms are bounded by \(Bn(r/\rho)^{n-1}/\rho\) with \(B\) as above. Their sum \(G\) is continuous by uniform convergence. For the partial sums \(S_N\), integrate their derivatives along a short segment to obtain \(S_N(z+h)-S_N(z)=h\int_0^1 S_N'(z+th)\,\mathrm dt\). Uniform convergence permits passage to the limit on the segment. After division by \(h\), continuity of \(G\) makes the average tend to \(G(z)\). This proves differentiation for every interior point. If the derivative series converged at a positive radius \(s>R\), boundedness of \(n|c_n|s^{n-1}\) would make the original series absolutely convergent at every radius below \(s\) by geometric comparison. This contradicts the definition of \(R\).
+\end{proof}
+
 ### Identity of coefficients
 
 \begin{proposition}\label{proposition-identity-of-coefficients}
-If two power series agree on a set with an accumulation point inside the common disc of convergence, then all their coefficients agree. In particular, if \(f(z)=\sum c_n(z-a)^n\), then \(c_n=f^{(n)}(a)/n!\).
+If two power series with the same center agree on a set with an accumulation point inside the common disc of convergence, then all their coefficients agree. In particular, if \(f(z)=\sum c_n(z-a)^n\), then \(c_n=f^{(n)}(a)/n!\).
 \end{proposition}
+
+\begin{proof}
+Subtract the series and call the difference \(F\). At any interior point \(b\), expand \((z-a)^n\) in powers of \(z-b\). For \(|z-b|\le r\) with \(|b-a|+r<R\) the sum of absolute values is bounded by \(\sum_n |c_n|(|b-a|+r)^n\) for the difference coefficients \(c_n\). Thus we may regroup. A first nonzero coefficient at \(b\) would give \(F(z)=(z-b)^m G(z)\) with \(G(b)\ne0\), precluding other zeros sufficiently near \(b\). Hence at an accumulation point all coefficients vanish. The set of points where all derivatives vanish is closed by continuity and open by this local expansion. It is nonempty, so connectedness gives the whole disc. Repeated differentiation at \(a\) gives \(F^{(n)}(a)=n!c_n\) and gives the same coefficient formula for either original series.
+\end{proof}
 
 ### Analytic continuation warning
 

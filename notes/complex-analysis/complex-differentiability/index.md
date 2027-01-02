@@ -22,13 +22,15 @@ Let \(U\subset\mathbb C\) be open. A function \(f:U\to\mathbb C\) is complex dif
 ### Cauchy-Riemann equations
 
 \begin{theorem}\label{theorem-cauchy-riemann-equations}
-Write \(f=u+iv\) with \(u,v\) real-valued. If \(f\) is complex differentiable and \(u,v\) are real differentiable at \((x,y)\), then \(u_x=v_y\) and \(u_y=-v_x\). Conversely, if the partial derivatives are continuous near the point and satisfy these equations, then \(f\) is holomorphic there.
+Write \(f=u+iv\) with \(u,v\) real-valued. If \(f\) is complex differentiable and \(u,v\) are real differentiable at \((x,y)\), then \(u_x=v_y\) and \(u_y=-v_x\). Conversely, if the partial derivatives are continuous near the point and satisfy these equations throughout a neighborhood, then \(f\) is holomorphic there.
 \end{theorem}
 
-### Real-linear proof
+<span id="real-linear-proof"></span>
 
 \begin{proof}
 The derivative of \(f\) as a real map has matrix \(\begin{pmatrix}u_x&u_y\\ v_x&v_y\end{pmatrix}\). Complex differentiability means this real-linear map commutes with multiplication by \(i\), whose matrix is \(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\). Equating the two products gives the Cauchy-Riemann equations.
+
+Conversely, continuous partial derivatives give real differentiability. Under the two equations the linear part sends \(h=s+it\) to \((u_x+iv_x)h\). Thus \(f(z+h)-f(z)=(u_x+iv_x)h+o(|h|)\). Dividing by \(h\) gives the same limit in every direction. Applying this at every point of the neighborhood proves holomorphy.
 \end{proof}
 
 ### Holomorphic functions

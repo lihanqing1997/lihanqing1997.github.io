@@ -17,7 +17,7 @@ note_chapter: 23
 ### Infinite products
 
 \begin{definition}\label{definition-infinite-products}
-An infinite product \(\prod_n(1+a_n)\) converges to a nonzero limit if the partial products converge and the limit is nonzero. Absolute convergence of \(\sum |a_n|\) is a basic sufficient condition.
+An infinite product \(\prod_n(1+a_n)\) converges to a nonzero limit if the partial products converge and the limit is nonzero. If every \(1+a_n\) is nonzero, the condition \(\sum_n |a_n|<\infty\) suffices. Without the first hypothesis even one zero factor would force the product to vanish.
 \end{definition}
 
 ### Canonical factors
@@ -32,10 +32,23 @@ Weierstrass factors \(E_p(w)=(1-w)\exp(w+w^2/2+\cdots+w^p/p)\) make products con
 Given a discrete sequence \((a_n)\) in \(\mathbb C\) with no finite accumulation point and assigned positive multiplicities, there exists an entire function whose zeros are exactly those points with those multiplicities.
 \end{theorem}
 
-### Proof strategy
+<span id="proof-strategy"></span>
 
 \begin{proof}
-Choose sufficiently high canonical factors so that the logarithms of the factors converge normally on compact sets. Normal convergence makes the product holomorphic, and the zero set is controlled factor by factor.
+Let \(m\) be the prescribed multiplicity at zero, taking \(m=0\) when zero is absent. List the nonzero points as \(b_1,b_2,\ldots\), repeating each according to its finite multiplicity. If the list is finite an ordinary product of linear factors times \(z^m\) suffices. Otherwise \(|b_n|\to\infty\), because each compact disc contains only finitely many entries.
+
+Use the product
+\[
+F(z)=z^m\prod_{n\ge1} E_n(z/b_n).
+\]
+On \(|w|\le1/2\) the logarithm defined by the power series at zero satisfies
+\[
+\log E_n(w)=-\sum_{k=n+1}^\infty\frac{w^k}{k},\qquad
+|\log E_n(w)|\le 2|w|^{n+1}.
+\]
+Indeed the exponential correction cancels the first \(n\) terms of \(\log(1-w)\). On any fixed compact disc, eventually \(|z/b_n|\le1/2\) uniformly. The logarithms on this tail are bounded by \(2^{-n}\), so they sum locally uniformly and their exponential is holomorphic and nowhere zero there.
+
+The finite initial factors are entire. Each \(E_n(z/b_n)\) has one simple zero at \(b_n\), since its exponential is never zero. On every compact disc only the finite factors can create zeros, and their repetitions give exactly the assigned multiplicities. This proves both holomorphy on the plane and absence of unintended zeros.
 \end{proof}
 
 ### Sine product

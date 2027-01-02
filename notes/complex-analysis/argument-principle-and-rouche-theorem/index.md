@@ -17,20 +17,26 @@ note_chapter: 13
 ### Argument principle
 
 \begin{theorem}\label{theorem-argument-principle}
-If \(f\) is meromorphic inside and on a contour \(\gamma\), with no zeros or poles on \(\gamma\), then \[ \frac{1}{2\pi i}\int_\gamma \frac{f'(z)}{f(z)}\,\mathrm{d}z=N-P, \] where zeros and poles inside are counted with multiplicity.
+If \(f\) is meromorphic on a neighborhood of a positively oriented piecewise smooth simple closed contour \(\gamma\) and its interior, with no zeros or poles on \(\gamma\), then \[ \frac{1}{2\pi i}\int_\gamma \frac{f'(z)}{f(z)}\,\mathrm{d}z=N-P, \] where zeros and poles inside are counted with multiplicity.
 \end{theorem}
 
-### Proof through logarithmic derivative
+<span id="proof-through-logarithmic-derivative"></span>
 
 \begin{proof}
 Near a zero or pole of order \(m\), write \(f(z)=(z-a)^m g(z)\) with \(g(a)\ne0\), allowing \(m<0\) for poles. Then \(f'/f=m/(z-a)+g'/g\), so the residue of \(f'/f\) is \(m\).
+
+There are finitely many such points inside. Otherwise compactness gives an accumulation point, impossible at a regular nonzero point, at a zero or pole by local factorization, or on the contour by hypothesis. Away from these points \(f'/f\) is holomorphic. The residue theorem on this contour weights each interior point by one. Summing the signed orders gives the total multiplicity of zeros minus the total multiplicity of poles.
 \end{proof}
 
 ### Rouché theorem
 
 \begin{theorem}\label{theorem-rouche-theorem}
-If \(f\) and \(g\) are holomorphic inside and on \(\gamma\) and \(|g|<|f|\) on \(\gamma\), then \(f\) and \(f+g\) have the same number of zeros inside \(\gamma\), counted with multiplicity.
+For the same type of contour, if \(f\) and \(g\) are holomorphic on a neighborhood of the contour and its interior and \(|g|<|f|\) on \(\gamma\), then \(f\) and \(f+g\) have the same number of zeros inside \(\gamma\), counted with multiplicity.
 \end{theorem}
+
+\begin{proof}
+Let \(F_t=f+tg\) for \(0\le t\le1\). On the contour \(|F_t|\ge |f|-|g|\), whose minimum is strictly positive by compactness. Thus \(F_t'/F_t\) depends continuously on \(t\) uniformly along the contour. Its integral divided by \(2\pi i\) varies continuously in \(t\) and by the argument principle is an integer counting the zeros of \(F_t\) with multiplicity. A continuous integer-valued function on an interval is constant. Compare \(t=0\) and \(t=1\).
+\end{proof}
 
 ### Homotopy proof of Rouché
 

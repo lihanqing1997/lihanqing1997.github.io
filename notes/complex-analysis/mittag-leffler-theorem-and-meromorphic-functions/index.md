@@ -17,19 +17,21 @@ note_chapter: 24
 ### Meromorphic functions
 
 \begin{definition}\label{definition-meromorphic-functions}
-A function is meromorphic on a domain if it is holomorphic except at isolated poles. Equivalently, locally it is a quotient of holomorphic functions with nonzero denominator not identically zero.
+A function is meromorphic on a domain if it is holomorphic except at isolated poles. Equivalently, locally it is a quotient of holomorphic functions whose denominator is not identically zero.
 \end{definition}
 
 ### Prescribed principal parts
 
 \begin{theorem}\label{theorem-prescribed-principal-parts}
-The Mittag-Leffler theorem says that for a discrete set of points in a domain and prescribed finite principal parts at those points, there exists a meromorphic function having exactly those principal parts.
+The Mittag-Leffler theorem says that for a set of points having no accumulation point in the domain and prescribed finite principal parts at those points, there exists a meromorphic function having exactly those principal parts.
 \end{theorem}
 
-### Convergence correction
+<span id="convergence-correction"></span>
 
 \begin{proof}
-One cannot simply sum all principal parts globally because the series may diverge. Subtract suitable Taylor polynomials from the local principal parts so the corrected series converges normally on compact subsets away from the poles.
+For a finite set just add the principal parts. In the infinite case label the distinct points \(a_n\) and call their principal parts \(P_n\). We first construct corrections in the plane, where \(|a_n|\to\infty\). Keep any principal part at zero separately. For \(a_n\ne0\), the Taylor series of \(P_n\) at zero converges uniformly on \(|z|\le |a_n|/2\), because the nearest singularity is at \(a_n\). Choose a polynomial \(Q_n\) making the error at most \(2^{-n}\) on that disc. Every fixed compact set eventually lies in all these discs, regardless of how slowly \(|a_n|\) grows.
+
+In a proper domain the analogous approximation uses the coordinates constructed in the general proof below. In either case \(Q_n\) is holomorphic on the domain and on each compact set the tail of \(\sum_n(P_n-Q_n)\) converges uniformly by the geometric bound. Near a prescribed point choose a closed disc containing no other prescribed point. All terms there except that single principal part combine into a holomorphic function. This gives exactly the required singular part and excludes poles elsewhere.
 \end{proof}
 
 ### Partial fractions
@@ -50,13 +52,16 @@ Weierstrass builds holomorphic functions with prescribed zeros; Mittag-Leffler b
 On the complex plane, meromorphic functions can be represented as quotients of entire functions. Use Weierstrass products to create a denominator with the prescribed poles, then remove the poles from the product.
 \end{corollary}
 
+\begin{proof}
+List the poles of \(f\) with their orders. They have no finite accumulation point, so Chapter 23 supplies an entire \(g\) with precisely those zeros and orders. If there are no poles take \(g=1\). At a pole \(a\) of order \(m\) write \(f=(z-a)^{-m}u\) and \(g=(z-a)^m v\) with \(u(a)v(a)\ne0\). The product extends there as \(uv\), which is holomorphic and nonzero at \(a\). Thus \(h=fg\) extends to an entire function, and \(f=h/g\) with no common zeros.
+\end{proof}
+
 <!-- rigorous-expansion-2026 -->
 
 ### Prescribing principal parts
 
 \begin{theorem}[Mittag--Leffler]\label{theorem-mittag-leffler}
-Let
-\(\{a_n\}\subset\Omega\) be discrete, and at each \(a_n\) prescribe a finite
+Let \(\{a_n\}\subset\Omega\) be a set of distinct points with no accumulation point in \(\Omega\), and at each \(a_n\) prescribe a finite
 principal part
 \[
 P_n(z)=\sum_{k=1}^{m_n}c_{n,k}(z-a_n)^{-k}.
@@ -65,24 +70,29 @@ There exists a meromorphic \(f\) on \(\Omega\) whose principal part at each
 \(a_n\) is \(P_n\) and which has no other poles.
 \end{theorem}
 
-### Convergence corrections
+<span id="convergence-corrections"></span>
 
-\begin{proof}[Proof on the plane.]
-Exhaust
-\(\mathbb C\) by discs and order \(a_n\to\infty\). On the \(n\)th compact disc,
-\(P_n\) is holomorphic for all sufficiently large \(n\). Approximate its Taylor
-expansion there by a polynomial \(q_n\) so accurately that
+\begin{proof}
+Handle finitely many prescribed points by direct addition. For infinitely many, we need holomorphic functions \(Q_n\) on \(\Omega\) approximating \(P_n\) on every fixed compact set for all sufficiently large \(n\). The plane construction appears above. Suppose \(\mathbb C\setminus\Omega\) is nonempty.
+
+**Choose a coordinate adapted to each point.** Put \(d_n=\operatorname{dist}(a_n,\mathbb C\setminus\Omega)>0\) and choose a closest point \(b_n\) in that closed complement. Existence follows by minimizing on the intersection with a sufficiently large closed disc around \(a_n\). Set
 \[
-\sup_{|z|\le n}|P_n(z)-q_n(z)|\le2^{-n}
+w_n(z)=
+\begin{cases}
+z/a_n,& |a_n|\ge 1/d_n,\\
+(a_n-b_n)/(z-b_n),& |a_n|<1/d_n .
+\end{cases}
 \]
-whenever \(a_n\) lies outside the disc. Then
+Both coordinates are holomorphic on \(\Omega\), take the value one only at \(a_n\), and have nonzero derivative there. The first case never uses \(a_n=0\).
+
+**Control the coordinates on a compact set.** Write \(M_n=\max(|a_n|,1/d_n)\). For every \(B>0\) the set \(|z|\le B\), \(\operatorname{dist}(z,\mathbb C\setminus\Omega)\ge 1/B\) is compact in \(\Omega\), so it contains only finitely many prescribed points. Hence \(M_n\to\infty\). On a nonempty compact \(K\subset\Omega\), let \(R=\max_K|z|\) and \(\delta=\operatorname{dist}(K,\mathbb C\setminus\Omega)>0\). The two cases above give
 \[
-f(z)=\sum_n\{P_n(z)-q_n(z)\}
+\sup_K |w_n|\le \frac{\max(R,1/\delta)}{M_n}\longrightarrow0.
 \]
-converges normally away from the prescribed points. Near \(a_j\), every term
-except \(P_j\) is holomorphic, so the desired principal part remains. A domain
-version uses Runge approximation or a compact exhaustion with holomorphic
-corrections.
+
+**Remove the divergent part.** Express \(P_n(z)\) as \(H_n(w_n(z))\). In the first coordinate \(z-a_n=a_n(w-1)\). In the second, \(z-a_n=(a_n-b_n)(1-w)/w\). Thus each negative power of \(z-a_n\) becomes a rational function of \(w\) holomorphic on \(|w|<1\), including at zero. Choose a Taylor polynomial \(T_n\) for \(H_n\) with error at most \(2^{-n}\) on \(|w|\le1/2\). The correction \(Q_n=T_n\circ w_n\) is holomorphic throughout \(\Omega\).
+
+On every compact set the bound \(|w_n|\le1/2\) holds for all sufficiently large \(n\). Consequently \(\sum_n(P_n-Q_n)\) has a uniformly convergent holomorphic tail there. On a small closed disc around \(a_j\) containing no other prescribed point, subtract \(P_j\). The remaining finite terms and the uniform tail are holomorphic inside. Thus the principal part at \(a_j\) is exactly \(P_j\). On discs avoiding all the points the full sum is holomorphic.
 \end{proof}
 
 ### Convergence after subtracting analytic terms {#partial-fractions-1}
@@ -108,10 +118,9 @@ quotient of holomorphic functions with no common zeros.
 \end{theorem}
 
 \begin{proof}
-Use Weierstrass products or the
-zero-set theorem to construct a holomorphic \(g\) whose zeros match the poles
-of \(f\) with their orders. Then \(h=fg\) extends holomorphically across every
-pole, and \(f=h/g\). Remove common zero factors if necessary.
+For the plane the quotient corollary above applies. In a proper domain use the coordinates \(w_n\) from the preceding proof for the poles \(a_n\), repeating a coordinate according to the order of the pole. Repetition preserves \(w_n\to0\) uniformly on compact sets because each multiplicity is finite. Set \(g=\prod_n E_n(w_n)\) using Chapter 23. On each compact set the logarithms on the tail are bounded by \(2^{-n}\) as soon as \(|w_n|\le1/2\). The tail product is therefore holomorphic and nonvanishing locally.
+
+The factor \(E_n(w_n)\) has a simple zero at \(a_n\) since \(w_n(a_n)=1\) and \(w_n'(a_n)\ne0\), and has no other zero. Thus \(g\) vanishes precisely to the prescribed orders. For finitely many poles use a finite product, or \(g=1\) if there are none. At each pole the product \(h=fg\) extends to a nonzero value by cancellation of the exact order. This gives \(f=h/g\) without common zeros.
 \end{proof}
 
 ### Additive and multiplicative existence theorems

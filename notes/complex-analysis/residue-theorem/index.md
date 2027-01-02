@@ -17,14 +17,26 @@ note_chapter: 12
 ### Residue theorem
 
 \begin{theorem}\label{theorem-residue-theorem}
-Let \(f\) be holomorphic on \(U\) except for finitely many isolated singularities \(a_1,\dots,a_N\), and let \(\gamma\) be a closed contour avoiding them. Then \[ \int_\gamma f(z)\,\mathrm{d}z=2\pi i\sum_{j=1}^N n(\gamma,a_j)\operatorname{Res}(f,a_j), \] where \(n(\gamma,a_j)\) is the winding number.
+Let \(f\) be holomorphic on \(U\) except for finitely many isolated singularities \(a_1,\dots,a_N\), and let \(\gamma\) be a closed piecewise smooth contour in \(U\) avoiding them with \(n(\gamma,w)=0\) for every \(w\notin U\). Then \[ \int_\gamma f(z)\,\mathrm{d}z=2\pi i\sum_{j=1}^N n(\gamma,a_j)\operatorname{Res}(f,a_j), \] where \(n(\gamma,a_j)\) is the winding number.
 \end{theorem}
+
+\begin{proof}
+At each singularity let \(P_j\) be the entire negative-power part of the Laurent series there. It may have infinitely many terms. As a power series in \(1/(z-a_j)\) it has infinite radius, because the punctured neighborhood permits arbitrarily small positive radii about \(a_j\). Thus \(P_j\) is holomorphic away from \(a_j\) and converges uniformly on the trace of \(\gamma\).
+
+The difference \(f-\sum_jP_j\) extends through every \(a_j\) by its remaining regular series and the holomorphy of the other principal parts. Its integral vanishes by the homology form of Cauchy's theorem in Chapter 4. Integrate each \(P_j\) termwise. For \(k\ge2\) the function \((z-a_j)^{-k}\) has the single-valued primitive \((z-a_j)^{1-k}/(1-k)\) off \(a_j\). Only the \(k=1\) term remains. Its integral is its coefficient times \(2\pi i\,n(\gamma,a_j)\) by the definition of winding number. Adding these terms gives the formula.
+
+Without the index condition, \(f(z)=1/z\) on \(U=\mathbb C\setminus\{0\}\) has no singularities in \(U\) but has integral \(2\pi i\) on the positively oriented unit circle.
+\end{proof}
 
 ### Simple pole residue
 
 \begin{proposition}\label{proposition-simple-pole-residue}
-If \(f=g/h\), where \(g,h\) are holomorphic, \(h(a)=0\), and \(h'(a)\ne0\), then \(a\) is a simple pole and \(\operatorname{Res}(f,a)=g(a)/h'(a)\).
+Let \(g,h\) be holomorphic near \(a\), with \(h(a)=0\) and \(h'(a)\ne0\). Then \(\operatorname{Res}(g/h,a)=g(a)/h'(a)\). There is a simple pole if \(g(a)\ne0\) and a removable singularity if \(g(a)=0\).
 \end{proposition}
+
+\begin{proof}
+Taylor expansion gives \(h(z)=(z-a)H(z)\) with \(H(a)=h'(a)\ne0\). The quotient \(g/H\) is holomorphic near \(a\). Its constant Taylor coefficient is \(g(a)/h'(a)\), which becomes the coefficient of \((z-a)^{-1}\) after division by \(z-a\). This gives a pole exactly when that coefficient is nonzero. Otherwise the Taylor series has a factor \(z-a\), cancelling the denominator.
+\end{proof}
 
 ### Higher-order pole formula
 
@@ -32,10 +44,10 @@ If \(f=g/h\), where \(g,h\) are holomorphic, \(h(a)=0\), and \(h'(a)\ne0\), then
 If \(f\) has a pole of order \(m\) at \(a\), then \[ \operatorname{Res}(f,a)=\frac{1}{(m-1)!}\left[\frac{\mathrm{d}^{m-1}}{\mathrm{d}z^{m-1}}(z-a)^m f(z)\right]_{z=a}. \]
 \end{proposition}
 
-### Proof by puncturing
+<span id="proof-by-puncturing"></span>
 
 \begin{proof}
-Remove small circles around each singularity. Cauchy's theorem applies on the punctured region. Each small boundary circle contributes \(2\pi i\) times the local \((z-a_j)^{-1}\) coefficient, with sign determined by orientation and winding number.
+Set \(H(z)=(z-a)^m f(z)\) and use its holomorphic extension at \(a\). The Taylor term \(H^{(k)}(a)(z-a)^k/k!\) becomes a Laurent term of degree \(k-m\) after division by \((z-a)^m\). Exactly one term has degree \(-1\), namely \(k=m-1\). Its coefficient is the claimed residue. For \(m=1\) this is just \(H(a)\).
 \end{proof}
 
 ### Residue at infinity
@@ -66,7 +78,7 @@ For an isolated singularity
 \begin{theorem}[residue theorem]\label{theorem-residue-theorem-2}
 Let
 \(\Gamma\) be a cycle null-homologous in \(\Omega\), and let \(f\) be
-meromorphic inside it with finitely many poles \(a_j\) off \(\Gamma\). Then
+meromorphic on \(\Omega\) with finitely many poles \(a_j\) off \(\Gamma\). Then
 \[
 \int_\Gamma f(z)\,\mathrm{d}z
 =2\pi i\sum_j
@@ -75,14 +87,7 @@ meromorphic inside it with finitely many poles \(a_j\) off \(\Gamma\). Then
 \end{theorem}
 
 \begin{proof}
-Subtract the principal parts
-needed only at order \((z-a_j)^{-1}\) for integration:
-\[
-g(z)=f(z)-\sum_j\frac{\operatorname{Res}(f,a_j)}{z-a_j}.
-\]
-Terms of order other than \(-1\) have zero small-circle integral, and after
-subtracting complete principal parts one obtains a holomorphic function on the
-punctures. Apply Cauchy's theorem and use
+For each pole let \(P_j(z)=\sum_{k=1}^{m_j}c_{j,-k}(z-a_j)^{-k}\) be its full principal part. Then \(g=f-\sum_j P_j\) extends holomorphically at every pole, so its integral vanishes by the null-homology assumption. Subtracting just the residue terms would leave higher poles in \(g\). Each summand of \(P_j\) of degree below \(-1\) has a single-valued primitive off \(a_j\) and contributes zero. The remaining terms have coefficients \(c_{j,-1}=\operatorname{Res}(f,a_j)\) and satisfy
 \(\int_\Gamma(z-a_j)^{-1}\mathrm{d}z
 =2\pi i\,\operatorname{Ind}(\Gamma,a_j)\).
 \end{proof}

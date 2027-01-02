@@ -26,17 +26,29 @@ An entire function is holomorphic on all of \(\mathbb C\). Polynomials, exponent
 Every bounded entire function is constant. Cauchy's estimate gives \(|f'(a)|\le M/R\) on every circle of radius \(R\), and letting \(R\to\infty\) yields \(f'(a)=0\).
 \end{theorem}
 
+\begin{proof}
+Let \(M\) be the global bound. At any \(a\) the radius \(R\) in the derivative estimate can be arbitrarily large because the function is entire. Thus \(0\le|f'(a)|\le M/R\) for all \(R>0\), giving \(f'(a)=0\). Integrating the derivative along any straight segment shows the values at its endpoints agree.
+\end{proof}
+
 ### Fundamental theorem of algebra
 
 \begin{corollary}\label{corollary-fundamental-theorem-of-algebra}
 Every nonconstant complex polynomial has a root. If a polynomial \(p\) had no zeros, then \(1/p\) would be bounded entire, hence constant, forcing \(p\) constant.
 \end{corollary}
 
+\begin{proof}
+Write \(p(z)=c_d z^d+\cdots+c_0\) with \(d\ge1\). The lower-order terms divided by \(z^d\) tend to zero as \(|z|\to\infty\), so outside a large disc \(|p(z)|\ge |c_d||z|^d/2\). If \(p\) had no root, \(|p|\) would also have a positive minimum on the closed disc by compactness. Thus \(1/p\) would be entire and bounded on both pieces. Liouville gives a constant reciprocal, contradicting \(d\ge1\).
+\end{proof}
+
 ### Growth and degree
 
 \begin{proposition}\label{proposition-growth-and-degree}
-If an entire function satisfies \(|f(z)|\le C(1+|z|)^m\), then \(f\) is a polynomial of degree at most \(m\). Cauchy's estimates force all derivatives of order greater than \(m\) to vanish.
+For an integer \(m\ge0\), if an entire function satisfies \(|f(z)|\le C(1+|z|)^m\), then \(f\) is a polynomial of degree at most \(m\). Cauchy's estimates force all derivatives of order greater than \(m\) to vanish.
 \end{proposition}
+
+\begin{proof}
+For every integer \(k>m\), Cauchy's estimate gives \(|f^{(k)}(0)|\le k! C(1+R)^m/R^k\). For \(R\ge1\) this is at most \(k! C 2^m R^{m-k}\), which tends to zero. Thus all such Taylor coefficients vanish. The Taylor series represents the function on every finite disc since it is entire, so the same finite polynomial works on the whole plane.
+\end{proof}
 
 ### Entire functions with omitted values
 

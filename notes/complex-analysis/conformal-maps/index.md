@@ -26,6 +26,10 @@ A holomorphic map \(f\) is conformal at \(a\) if \(f'(a)\ne0\). Its derivative i
 If \(f\) is holomorphic near \(a\) and \(f'(a)\ne0\), then \(f\) is biholomorphic between neighborhoods of \(a\) and \(f(a)\). The inverse is holomorphic and satisfies \((f^{-1})'(f(a))=1/f'(a)\).
 \end{theorem}
 
+\begin{proof}
+The Cauchy–Riemann equations make the real derivative at \(a\) multiplication by \(f'(a)\), with real determinant \(|f'(a)|^2>0\). Holomorphy gives continuous real partial derivatives, so the real inverse function theorem supplies neighborhoods with a continuous differentiable inverse. Shrink the source so \(f'\) stays nonzero. If \(w=f(z)\) and \(w'\to w\) then \(z'=f^{-1}(w')\to z\). The inverse difference quotient \((z'-z)/(w'-w)\) is the reciprocal of the original one and tends to \(1/f'(z)\). This proves complex differentiability throughout the target neighborhood.
+\end{proof}
+
 ### Critical points
 
 \begin{remark}\label{remark-critical-points}

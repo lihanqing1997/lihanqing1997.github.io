@@ -26,17 +26,29 @@ A family \(\mathcal F\) of holomorphic functions on \(U\) is normal if every seq
 A locally uniformly bounded family of holomorphic functions is normal. Cauchy's estimates give local equicontinuity, and Arzelà-Ascoli gives subsequential compactness on an exhaustion by compact subsets.
 \end{theorem}
 
+\begin{proof}
+Take a sequence in the family. On any compact \(K\Subset U\) choose \(\delta>0\) so its closed \(2\delta\)-neighborhood is compact in \(U\). A finite cover gives a common bound \(M\) there. On the \(\delta\)-neighborhood, Cauchy's estimate gives \(|f'|\le M/\delta\). Integrate on segments joining points in \(K\) less than \(\delta\) apart to obtain equicontinuity. Since values are bounded, Arzelà–Ascoli gives a uniformly convergent subsequence on \(K\). Apply this successively on the increasing compact sets \(K_m=\{z\in U: |z|\le m,\ \operatorname{dist}(z,\mathbb C\setminus U)\ge1/m\}\), taking the distance as infinite for \(U=\mathbb C\). Each compact subset is contained in one of these sets. The diagonal subsequence converges uniformly on each of them and hence locally uniformly. Chapter 7 makes its limit holomorphic.
+\end{proof}
+
 ### Derivative bounds
 
 \begin{lemma}\label{lemma-derivative-bounds}
-If \(|f|\le M\) on \(D(a,R)\), then \(|f'|\le C M/R\) on smaller discs. These uniform derivative bounds are the equicontinuity input in Montel's theorem.
+If \(f\) is holomorphic and \(|f|\le M\) on \(D(a,R)\), then \(|f'|\le M/((1-\theta)R)\) on \(|z-a|\le\theta R\) for every \(0<\theta<1\).
 \end{lemma}
+
+\begin{proof}
+For \(|z-a|\le\theta R\) the circle centered at \(z\) with radius \(\rho<(1-\theta)R\) is contained in the given disc. The derivative form of Cauchy's estimate gives \(|f'(z)|\le M/\rho\). Let \(\rho\) increase to \((1-\theta)R\). This gives the stated bound independent of \(z\) and shows why the constant grows near the boundary.
+\end{proof}
 
 ### Vitali theorem
 
 \begin{theorem}\label{theorem-vitali-theorem}
-If a locally bounded sequence of holomorphic functions converges pointwise on a set with an accumulation point, then it converges locally uniformly to a holomorphic function. Normality supplies subsequential limits, and identity forces all limits to agree.
+If a locally uniformly bounded sequence of holomorphic functions on a connected domain converges pointwise on a set with an accumulation point in that domain, then it converges locally uniformly to a holomorphic function. Normality supplies subsequential limits, and identity forces all limits to agree.
 \end{theorem}
+
+\begin{proof}
+Montel gives a locally uniformly convergent subsequence with holomorphic limit \(f\). Every further subsequential limit agrees with the prescribed pointwise limit on the given set. The identity theorem on the connected domain therefore makes any two limits equal. If the original sequence failed to converge locally uniformly to \(f\), some compact \(K\), number \(\epsilon>0\) and subsequence would satisfy \(\sup_K|f_{n_j}-f|\ge\epsilon\) for all \(j\). Montel applied to this subsequence gives a further subsequence converging uniformly on \(K\) to \(f\), a contradiction.
+\end{proof}
 
 ### Extremal maps in Riemann mapping
 
