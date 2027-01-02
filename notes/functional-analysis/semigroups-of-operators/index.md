@@ -10,6 +10,9 @@ note_chapter: 25
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify the generator of a semigroup.
+{: .note-learning-goal}
+
 Semigroups encode time evolution by operators. Their generators are often unbounded, so semigroup theory connects differential equations with resolvents and closed-operator methods.
 
 ### Strongly continuous semigroups
@@ -95,6 +98,32 @@ The heat equation is the basic example: the semigroup smooths and contracts, whi
 \begin{example}\label{example-heat-equation}
 On \(L^2(\mathbb R^d)\), the Laplacian with domain \(H^2(\mathbb R^d)\) generates the heat semigroup \(T(t)f=G_t*f\), where \(G_t\) is the Gaussian heat kernel. The Fourier transform gives \(\widehat{T(t)f}(\xi)=e^{-t|\xi|^2}\hat f(\xi)\), a contraction semigroup whose generator is multiplication by \(-|\xi|^2\), i.e. \(\Delta\).
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(T(t)x=e^{-3t}x\) the quotient \((T(t)x-x)/t\) tends to \(-3x\), giving generator \(-3I\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the generator of \(S(t)=T(2t)\).
+
+\begin{hint}
+Rescale the difference quotient.
+\end{hint}
+
+\begin{solution}
+Dividing first by \(2t\) gives limit \(-3x\). The extra factor two gives \(-6x\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 7 on evolution problems and semigroups.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Check splitting inside a simple extension.
+{: .note-learning-goal}
+
 Splitting fields are the smallest fields where a polynomial breaks into linear factors. Normality is the extension-level condition that says all conjugate roots have been included.
 
 ### Splitting fields
@@ -72,6 +75,32 @@ The normal closure of \(\mathbb Q(\sqrt[3]{2})\) is \(\mathbb Q(\sqrt[3]{2},\zet
 \begin{remark}\label{remark-normality-is-not-separability}
 Normality says all conjugates are present. Separability says the conjugates are distinct. Galois extensions require both conditions for finite extensions.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The real field \(\mathbb Q(\sqrt[3]2)\) contains one root of \(x^3-2\) but no nonreal roots, so the extension is not normal.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Which root of unity suffices to split it?
+
+\begin{hint}
+Divide one root by another.
+\end{hint}
+
+\begin{solution}
+Adjoin a primitive cube root \(\omega\). The roots are \(\sqrt[3]2\) times \(1,\omega,\omega^2\), all in the new field.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 13–14 on field extensions and Galois theory.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

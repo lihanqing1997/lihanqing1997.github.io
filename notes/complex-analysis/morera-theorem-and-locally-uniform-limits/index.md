@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Pass a contour identity to a limit.
+{: .note-learning-goal}
+
 ### Morera theorem
 
 \begin{theorem}\label{theorem-morera-theorem}
@@ -71,7 +74,7 @@ holomorphic; alternatively Cauchy's formula for \(F\) shows \(F'\) is
 holomorphic.
 \end{proof}
 
-### Weierstrass convergence theorem
+### Passing from compact convergence to derivative convergence {#weierstrass-convergence-theorem-1}
 
 \begin{theorem}\label{theorem-weierstrass-convergence-theorem-2}
 If holomorphic
@@ -133,6 +136,32 @@ continuity. Fubini and Cauchy's theorem make every triangle integral of \(F\)
 zero. Morera proves holomorphy. The derivative formula follows from Cauchy's
 formula or dominated difference quotients.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For convergence uniform on a triangle boundary of length \(L\), the integral error is bounded by \(L\) times the uniform error, hence vanishes.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Why does this prove holomorphy for a locally uniform limit of holomorphic functions?
+
+\begin{hint}
+Check continuity as well.
+\end{hint}
+
+\begin{solution}
+Local uniform convergence preserves continuity. Every closed triangle in the domain has zero boundary integral by passage to the limit. Morera applies.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 4–5 on local analytic behavior, residues and series.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

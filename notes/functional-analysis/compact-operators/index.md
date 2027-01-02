@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Approximate a compact map by finite ranks.
+{: .note-learning-goal}
+
 Compact operators behave like infinite-dimensional shadows of matrices. They send bounded sets into sets with convergent subsequences, recovering part of finite-dimensional spectral behavior.
 
 ### Compact linear maps
@@ -86,6 +89,32 @@ Integral operators show how compactness can arise from smoothing or equicontinui
 \begin{example}\label{example-integral-operators}
 If \(K\in C([0,1]^2)\), the operator \(Tf(s)=\int_0^1K(s,t)f(t)\,\mathrm{d}t\) maps \(C[0,1]\) compactly into itself. Bounded sets are sent to uniformly bounded and equicontinuous families; Arzelà–Ascoli gives relative compactness.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The diagonal operator with entries \(1/k\) on \(\ell^2\) has truncation error \(1/(m+1)\) after \(m\) entries. A norm limit of these finite-rank maps is compact.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Why does the identity fail compactness?
+
+\begin{hint}
+Use the unit vectors.
+\end{hint}
+
+\begin{solution}
+Their images remain pairwise distance \(\sqrt2\), so the image of the unit ball lacks compact closure.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 6 on compact operators and spectral theory.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

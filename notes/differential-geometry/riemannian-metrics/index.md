@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute length in polar coordinates.
+{: .note-learning-goal}
+
 A Riemannian metric equips each tangent space with an inner product that
 varies smoothly. It converts topology into quantitative geometry: lengths,
 angles, volumes, gradients, and distances all arise from this single tensor.
@@ -125,6 +128,32 @@ If
 In dimension two the gradient correction disappears, reflecting conformal
 invariance of harmonicity.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For metric \(\mathrm dr^2+r^2\mathrm d\theta^2\), a quarter circle at radius two has speed two in angle and length \(\pi\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the length of a radial segment from radius one to three.
+
+\begin{hint}
+Hold the angle fixed.
+\end{hint}
+
+\begin{solution}
+The angular contribution vanishes. Integrating \(\mathrm dr\) gives length two.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapters 2 and 4–8 on metrics, connections, geodesics and curvature.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

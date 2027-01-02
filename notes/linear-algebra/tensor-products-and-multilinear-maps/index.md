@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish simple tensors from sums.
+{: .note-learning-goal}
+
 Tensor products turn bilinear and multilinear constructions into ordinary linear maps. They are the bookkeeping device behind matrices, bilinear forms, exterior powers, and many coordinate-free constructions.
 
 ### The universal property
@@ -96,6 +99,32 @@ The bilinear map \((x,y)\mapsto xy^\top\) realizes \(F^m\otimes F^n\) as the vec
 \begin{proof}
 The matrices \(E_{ij}=e_i e_j^\top\) form a basis of the matrix space, and they are the images of \(e_i\otimes e_j\). Since the \(e_i\otimes e_j\) form a basis of \(F^m\otimes F^n\), the induced linear map is a bijection.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Under the matrix identification \(u\otimes v=uv^\top\), \((1,2)\otimes(3,4)\) has rows \((3,4),(6,8)\) and rank one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Is \(e_1\otimes e_1+e_2\otimes e_2\) simple in dimension two?
+
+\begin{hint}
+Check rank.
+\end{hint}
+
+\begin{solution}
+The sum is the identity of rank two. A single outer product has column space of dimension at most one, so no.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Greub, *Multilinear Algebra*, treatments of tensor products and exterior powers. Compare universal properties with basis calculations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** List quadratic residues by pairing signs.
+{: .note-learning-goal}
+
 Quadratic reciprocity decides whether one odd prime is a square modulo
 another. It is the first deep reciprocity law: local solvability at two primes
 is related by a remarkably simple sign.
@@ -115,6 +118,32 @@ a square modulo \(53\), reciprocity gives
 \]
 Thus \(x^2\equiv29\pmod{53}\) has two solutions.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Modulo seven, the nonzero squares of 1, 2 and 3 are 1, 4 and 2. Negating the inputs gives the same list.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Is \(-1\) a square modulo seven?
+
+\begin{hint}
+Reduce it to the standard range.
+\end{hint}
+
+\begin{solution}
+It equals six modulo seven, absent from the complete nonzero square list.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Apostol, *Introduction to Analytic Number Theory*, Chapter 9 on quadratic residues.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

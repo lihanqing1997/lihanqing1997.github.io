@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Locate all subsequential limits.
+{: .note-learning-goal}
+
 Sequential language is the working grammar of real analysis. Limits, subsequences, limsup, and asymptotic notation are the tools used to control approximation and extract structure from infinite objects.
 
 ### Epsilon definition of convergence
@@ -158,6 +161,32 @@ A statement such as \(r_n(\theta)=O(a_n)\) is ambiguous until the dependence of 
 \]
 eventually with one constant \(C\). This distinction is essential when an asymptotic expansion is optimized over, integrated over, or evaluated at a random parameter.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \((-1)^n+1/n\), even and odd indices approach 1 and \(-1\). Any converging subsequence has an infinite parity subsubsequence, so no other limit occurs.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the limsup after taking absolute values.
+
+\begin{hint}
+Compare with one.
+\end{hint}
+
+\begin{solution}
+The reverse triangle inequality bounds the difference from one by \(1/n\). The full sequence of magnitudes tends to one.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapters 1 and 3 on the real number system and convergence.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

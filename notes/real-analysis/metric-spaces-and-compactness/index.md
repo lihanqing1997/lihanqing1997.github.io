@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Test compactness by a sequence.
+{: .note-learning-goal}
+
 Metric spaces isolate the part of real analysis depending only on distance. Compactness is the finiteness principle that makes local control uniform and turns sequences into convergent subsequences.
 
 ### Metric topology
@@ -112,6 +115,32 @@ A subset of \(\mathbb R^d\) is compact if and only if it is closed and bounded.
 \begin{proof}
 Closed subsets of compact spaces are compact, and boxes \([-M,M]^d\) are compact by repeated bisection or by product compactness. Thus closed bounded sets are compact. Conversely, compact sets are bounded by finitely many unit balls and closed because metric compact sets contain limits of their convergent sequences.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In \((0,1)\) the sequence \(1/(n+1)\) and every subsequence approach zero outside the space. Compactness fails.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Why does adjoining zero alone fail?
+
+\begin{hint}
+Try the other endpoint.
+\end{hint}
+
+\begin{solution}
+The sequence \(1-1/(n+1)\) still approaches the missing endpoint one, excluding compactness.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapters 2, 4 and 7 on metric topology, continuity and function sequences.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

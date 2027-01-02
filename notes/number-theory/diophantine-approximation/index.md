@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Bound the error of a rational approximation.
+{: .note-learning-goal}
+
 Diophantine approximation asks how closely irrational numbers can be
 approximated by rationals and how arithmetic structure limits that accuracy.
 Continued fractions give optimal one-dimensional approximants; geometry of
@@ -125,6 +128,32 @@ that
 \]
 Minkowski's convex-body theorem recasts this as a lattice-point problem and
 opens the path to approximation by linear forms.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Rationalizing gives \(|\sqrt2-7/5|=1/[25(\sqrt2+7/5)]<1/50\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Bound the error of \(17/12\) by the same method.
+
+\begin{hint}
+Compare 289 and 288.
+\end{hint}
+
+\begin{solution}
+Their difference is one. Thus the error equals \(1/[144(17/12+\sqrt2)]<1/288\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Hardy and Wright, *An Introduction to the Theory of Numbers*, chapters on continued fractions and approximation of irrationals.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

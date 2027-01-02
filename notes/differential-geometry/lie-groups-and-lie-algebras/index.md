@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a matrix Lie bracket.
+{: .note-learning-goal}
+
 A Lie group is simultaneously a smooth manifold and a group. Translation
 turns tangent data at the identity into global invariant vector fields, so
 local differential information becomes an algebra that controls much of the
@@ -120,6 +123,32 @@ closed subgroup \(H\) of a Lie group \(G\) is an embedded Lie subgroup.
 This theorem is highly nontrivial: no manifold structure need be assumed
 on \(H\). It makes stabilizers of smooth group actions into Lie groups and
 underlies the homogeneous-space construction \(G/H\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For matrix units \(E_{12},E_{21}\) the products in the two orders are \(E_{11},E_{22}\). Their bracket is diagonal with entries \(1,-1\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute \([E_{11}-E_{22},E_{12}]\).
+
+\begin{hint}
+Multiply on both sides.
+\end{hint}
+
+\begin{solution}
+Left multiplication gives \(E_{12}\) and right multiplication gives \(-E_{12}\). Their difference is \(2E_{12}\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapters 7–8 on Lie groups and invariant fields.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

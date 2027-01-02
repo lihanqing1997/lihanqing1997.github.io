@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Extend values from a closed set.
+{: .note-learning-goal}
+
 Tietze's extension theorem says that normal spaces have enough room to extend bounded continuous real-valued functions from closed subspaces.
 
 ### Extension from closed sets
@@ -68,6 +71,32 @@ For a \(T_1\) space \(X\), Tietze extension for all continuous maps from closed 
 \begin{proof}
 Let \(A,B\subseteq X\) be disjoint closed sets. Define \(f:A\cup B\to[-1,1]\) by \(f(A)=-1\) and \(f(B)=1\). This is continuous because \(A\) and \(B\) are closed in \(A\cup B\). Extend \(f\) to \(F:X\to[-1,1]\). Then \(F^{-1}((-2,-1/2))\) and \(F^{-1}((1/2,2))\) are disjoint open neighborhoods of \(A\) and \(B\).
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The values \(-1,1\) on the endpoints of \([0,1]\) extend by \(2x-1\) without enlarging the range.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Extend those endpoint data to the whole real line with the same bound.
+
+\begin{hint}
+Clip the linear function.
+\end{hint}
+
+\begin{solution}
+Use \(\max(-1,\min(1,2x-1))\). Maxima and minima of continuous functions preserve continuity and the values agree at both endpoints.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., §§33–35 on continuous separation and extension.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

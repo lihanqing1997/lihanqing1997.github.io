@@ -11,6 +11,9 @@ note_chapter: 34
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate an atom from a continuous component.
+{: .note-learning-goal}
+
 Lebesgue decomposition separates a measure into the part visible through a reference measure and the part living on a reference-null set.
 
 ### Mutual singularity
@@ -118,6 +121,32 @@ If \(\nu\ll\mu\) and \(\nu\perp\mu\), then \(\nu=0\).
 \begin{proof}
 Singularity gives a set \(N\) with \(\mu(N)=0\) and \(\nu(X\setminus N)=0\). Absolute continuity gives \(\nu(N)=0\). Hence \(\nu(X)=0\).
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\nu=0.7\,\mathrm{Unif}[0,1]+0.3\delta_0\) the singular mass relative to Lebesgue measure is 0.3 because the singleton is null.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Is \(\nu\) absolutely continuous relative to Lebesgue measure plus \(\delta_0\)?
+
+\begin{hint}
+Check null sets of the new reference.
+\end{hint}
+
+\begin{solution}
+A null set now misses zero and has zero length. Both parts vanish there, giving absolute continuity.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapters 1 and 3 on distribution functions, signed measures and differentiation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

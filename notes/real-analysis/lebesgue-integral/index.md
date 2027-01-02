@@ -11,6 +11,9 @@ note_chapter: 29
 ---
 {% capture lesson %}
 
+**Learning goal.** Integrate a simple function with overlapping terms.
+{: .note-learning-goal}
+
 The Lebesgue integral is built from simple functions and monotone limits. Its strength is that limiting theorems are built into the construction rather than added afterward.
 
 ### Simple functions
@@ -161,6 +164,32 @@ If \(f\in L^1(\mu)\), then for every \(\varepsilon>0\) there is \(\delta>0\) suc
 \begin{proof}
 As \(M\to\infty\), the tail integrands tend to zero almost everywhere and are dominated by \(|f|\). By dominated convergence choose \(M>0\) so large that \(\int_{\{|f|>M\}}|f|\,\mathrm{d}\mu\lt \varepsilon/2\). Then \(\int_A|f|\le M\mu(A)+\varepsilon/2\). Take \(\delta=\varepsilon/(2M)\).
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \([0,1]\), \(2\,1_{[0,1/2]}+3\,1_{[1/4,1]}\) integrates to \(1+9/4=13/4\) by linearity.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the integral of its square.
+
+\begin{hint}
+Retain the cross term.
+\end{hint}
+
+\begin{solution}
+The contributions are \(4/2\), \(9(3/4)\) and \(12(1/4)\). They sum to \(47/4\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 2 on integration, convergence and product measures.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

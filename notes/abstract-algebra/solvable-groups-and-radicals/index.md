@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Exhibit a solvable series.
+{: .note-learning-goal}
+
 Solvable groups measure how far a group is from being built by abelian pieces. The classical link to radicals explains why group theory controls formulas for polynomial roots.
 
 ### Commutators and derived series
@@ -126,6 +129,32 @@ The symmetric group \(S_n\) is solvable for \(n\le4\), while \(S_n\) is
 not solvable for \(n\ge5\) because it contains the nonabelian simple group
 \(A_n\). Generic degree-\(n\) equations have Galois group \(S_n\), explaining
 the impossibility of a universal radical formula from degree five onward.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The chain \(S_3\supset A_3\supset1\) has cyclic quotients of orders two and three.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does the symmetry group of a square admit such a series?
+
+\begin{hint}
+Take rotations.
+\end{hint}
+
+\begin{solution}
+The rotations form a normal cyclic subgroup of order four and index two. This subgroup and the trivial group supply abelian successive quotients.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 13–14 on field extensions and Galois theory.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

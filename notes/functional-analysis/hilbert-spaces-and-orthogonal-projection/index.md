@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Project onto a Hilbert subspace.
+{: .note-learning-goal}
+
 Hilbert spaces retain enough Euclidean geometry to make orthogonality, projection, and least squares exact. Completeness turns the geometric minimization picture into a theorem.
 
 ### Inner products
@@ -74,6 +77,32 @@ The normal equations express least squares as orthogonality of the residual. Thi
 \begin{example}\label{example-normal-equations}
 Least squares is projection. If \(A:\mathbb F^p\to H\) has closed range \(M\), the best approximation to \(y\in H\) in \(M\) is \(A\hat\beta=P_My\), and the residual satisfies \(A^*(y-A\hat\beta)=0\). In matrix language this is \(A^*A\hat\beta=A^*y\), the normal equation.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In \(L_2[0,1]\) the projection of \(x\) onto constants is \(1/2\), since the residual integrates to zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the squared error.
+
+\begin{hint}
+Expand the square.
+\end{hint}
+
+\begin{solution}
+The integral is \(1/3-1/2+1/4=1/12\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 5 on Hilbert spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Use a basis in a quadratic extension.
+{: .note-learning-goal}
+
 Field extensions are the algebraic setting for adjoining roots and measuring how much larger a field becomes. Degrees, minimal polynomials, and tower laws are the core computational tools.
 
 ### Extensions and degrees
@@ -93,6 +96,32 @@ This proposition is one reason algebraic extensions behave like finite-dimension
 {::nomarkdown}
 {% include_relative _figure1.html %}
 {:/nomarkdown}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Multiplying \((1+\sqrt2)\) by \((\sqrt2-1)\) gives one. Thus the inverse remains in the rational span of \(1,\sqrt2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Invert \(3+\sqrt2\).
+
+\begin{hint}
+Multiply by its conjugate.
+\end{hint}
+
+\begin{solution}
+The product with \(3-\sqrt2\) is seven. The inverse is \((3-\sqrt2)/7\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 13–14 on field extensions and Galois theory.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

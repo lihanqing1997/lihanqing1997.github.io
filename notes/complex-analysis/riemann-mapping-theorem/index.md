@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Fix the ambiguity of a conformal map.
+{: .note-learning-goal}
+
 ### Statement
 
 \begin{theorem}\label{theorem-statement}
@@ -65,7 +68,7 @@ Properness is necessary because every bounded entire function is constant,
 so \(\mathbb C\) cannot be biholomorphic to \(\mathbb D\). Simple
 connectedness is preserved by homeomorphisms.
 
-### Extremal construction
+### Selecting and analyzing the extremal map {#extremal-construction-1}
 
 Let \(\mathcal F\) be the family of injective holomorphic maps
 \(f:\Omega\to\mathbb D\) with \(f(z_0)=0\) and \(f'(z_0)>0\). It is nonempty:
@@ -90,7 +93,7 @@ construction shows its derivative at \(z_0\) is larger, contradicting
 extremality. Hence no point is omitted.
 \end{proof}
 
-### Uniqueness
+### How the normalizations determine the map {#uniqueness-1}
 
 \begin{proof}[Proof of normalized uniqueness.]
 If
@@ -108,12 +111,38 @@ of the boundary, and prime ends provide the correct boundary object for
 arbitrary simply connected domains. Smooth boundaries yield stronger
 differentiability of the extension.
 
-### Consequences
+### Consequences for simply connected domains {#consequences-1}
 
 Pulling the disc's Poisson kernel, Green function, and hyperbolic metric back
 to \(\Omega\) solves boundary and metric problems conformally. The map is rarely
 explicit; its force is classification and existence rather than a computational
 formula.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The disk \(|z-2|<3\) maps to the unit disk by \((z-2)/3\), with positive derivative and center sent to zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Prove uniqueness with those two normalizations.
+
+\begin{hint}
+Compose one map with the inverse of the other.
+\end{hint}
+
+\begin{solution}
+The resulting disk automorphism fixes zero and is a rotation by Schwarz applied both ways. Positive derivative makes the rotation the identity.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapter 6 on the Riemann mapping theorem.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

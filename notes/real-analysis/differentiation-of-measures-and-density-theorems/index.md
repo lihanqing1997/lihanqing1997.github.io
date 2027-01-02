@@ -11,6 +11,9 @@ note_chapter: 37
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish ordinary density from an atomic ratio.
+{: .note-learning-goal}
+
 Differentiation of measures studies local ratios of measures on shrinking balls. It generalizes differentiation of functions and is a key bridge to geometry and statistics.
 
 ### Measure ratios
@@ -111,6 +114,32 @@ h=\frac{\mathrm{d}\nu_s}{\mathrm{d}\rho}.
 \]
 Singularity gives disjoint supports on which respectively \(g=1,h=0\) and \(g=0,h=1\), \(\rho\)-almost everywhere. At \(\mu\)-almost every point, differentiation recovers \(g=1\) and \(h=0\) from ball averages, so the ratio of the two ball masses tends to \(0\). Adding the absolutely continuous part, whose ratio tends to \(f\), proves the first identity.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\mu=\mathrm dx+\delta_0\), the mass of \((-r,r)\) divided by its length is \(1+1/(2r)\) and diverges at zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Evaluate at any fixed \(a\ne0\).
+
+\begin{hint}
+Choose \(r<|a|\).
+\end{hint}
+
+\begin{solution}
+The interval misses zero and only its length contributes. The ratio equals one for every sufficiently small radius.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapters 1 and 3 on distribution functions, signed measures and differentiation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

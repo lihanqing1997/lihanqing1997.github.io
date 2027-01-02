@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a matrix in new coordinates.
+{: .note-learning-goal}
+
 Linear maps are the structure-preserving functions of linear algebra. Matrices are not the maps themselves; they are coordinate descriptions of maps after bases have been chosen.
 
 ### Linear maps and their basic subspaces
@@ -106,6 +109,32 @@ If matrices \(A\) and \(B\) represent the same linear map in different bases, th
 {::nomarkdown}
 {% include_relative _figure1.html %}
 {:/nomarkdown}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The swap \((x,y)\mapsto(y,x)\) fixes \((1,1)\) and negates \((1,-1)\), giving diagonal entries 1 and \(-1\) in that basis.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Describe all maps diagonal in both this basis and the standard basis.
+
+\begin{hint}
+Start with \(\operatorname{diag}(a,b)\).
+\end{hint}
+
+\begin{solution}
+For \((1,1)\) to be an eigenvector, \((a,b)\) must be a scalar multiple of it. Thus \(a=b\). Every scalar map works.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Axler, *Linear Algebra Done Right*, 3rd ed., Chapters 1–3 on bases, linear maps and quotients.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

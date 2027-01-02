@@ -11,6 +11,9 @@ note_chapter: 36
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate shrinking interval averages.
+{: .note-learning-goal}
+
 The Lebesgue differentiation theorem says that an integrable function is recovered almost everywhere from averages over shrinking neighborhoods.
 
 ### Averages over balls
@@ -143,6 +146,32 @@ Differentiation turns measure derivatives into local mass ratios.
 \begin{remark}\label{remark-recovering-radon-nikodym-densities}
 If \(\nu=f\,m\), then \(\nu(B(x,r))/m(B(x,r))\to f(x)\) at almost every \(x\). This is why Radon-Nikodym derivatives deserve to be called densities.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The average of \(x^2\) on \([a-r,a+r]\) equals \(a^2+r^2/3\) by symmetry and integration. It tends to \(a^2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Average \(1_{(0,\infty)}\) at zero.
+
+\begin{hint}
+Compare the two halves.
+\end{hint}
+
+\begin{solution}
+Half the interval contributes one, giving \(1/2\) for every radius. This exceptional point does not contradict almost-everywhere differentiation.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapters 1 and 3 on distribution functions, signed measures and differentiation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

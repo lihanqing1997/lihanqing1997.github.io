@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Test compatibility of two residue conditions.
+{: .note-learning-goal}
+
 The Chinese remainder theorem reconstructs a global residue class from
 compatible local residues. Algebraically, it decomposes a quotient by a
 product of coprime ideals into a product of simpler quotient rings.
@@ -106,6 +109,32 @@ Writing \(n=\prod_pp^{v_p(n)}\) gives
 Consequently a congruence modulo \(n\) can be solved independently at each
 prime power and then recombined. This local-to-global pattern reappears in
 \(p\)-adic analysis, algebraic number fields, and adelic methods.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The numbers equal to one modulo four and three modulo six include nine. All differ by multiples of twelve, the least common multiple.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace the second residue by two. Is there a solution?
+
+\begin{hint}
+Compare parity.
+\end{hint}
+
+\begin{solution}
+The first condition forces odd parity while the second forces even parity. No integer satisfies both.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Apostol, *Introduction to Analytic Number Theory*, Chapters 1 and 5 on divisibility and congruences.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

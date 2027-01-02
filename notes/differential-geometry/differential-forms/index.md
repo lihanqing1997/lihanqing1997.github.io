@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish closed and exact forms.
+{: .note-learning-goal}
+
 Differential forms are alternating covariant tensors designed for
 integration. Their wedge product and exterior derivative form a
 coordinate-free calculus that contains gradients, curls, divergences, and
@@ -116,6 +119,32 @@ is closed, but \(\int_{S^1}\omega=2\pi\). It cannot be exact because the
 integral of an exact form over a closed curve is zero. This local-global
 failure is measured by de Rham cohomology.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\omega=x\,\mathrm dy\) the derivative is \(\mathrm dx\wedge\mathrm dy\ne0\). Hence it cannot be exact.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Add \(y\,\mathrm dx\). What changes?
+
+\begin{hint}
+Use the product rule.
+\end{hint}
+
+\begin{solution}
+The sum equals \(\mathrm d(xy)\), so it is exact and therefore closed.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapters 14–17 on forms, integration and cohomology.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

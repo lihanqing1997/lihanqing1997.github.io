@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Check curvature under an abelian gauge change.
+{: .note-learning-goal}
+
 Principal bundles encode geometric objects that are locally trivial but
 globally twisted. A connection selects horizontal directions in the total
 space and makes differentiation, parallel transport, and curvature compatible
@@ -112,6 +115,32 @@ connections on \(TM\) correspond exactly to principal connections on \(FM\).
 For a Riemannian manifold, the orthonormal frame bundle reduces the structure
 group to \(O(n)\); the Levi-Civita connection is an \(O(n)\)-connection.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With real local potential \(A=x\,\mathrm dy\), curvature is \(\mathrm dA=\mathrm dx\wedge\mathrm dy\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace \(A\) by \(A+\mathrm d(xy)\). Compute the curvature.
+
+\begin{hint}
+Differentiate twice.
+\end{hint}
+
+\begin{solution}
+The added curvature is \(\mathrm d^2(xy)=0\), so the same two-form remains.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Kobayashi and Nomizu, *Foundations of Differential Geometry*, Vol. I, Chapter II on connections in principal bundles.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

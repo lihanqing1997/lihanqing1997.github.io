@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Detect pointwise unboundedness.
+{: .note-learning-goal}
+
 Uniform boundedness explains why pointwise control of a whole family of operators is often stronger than it first appears. The theorem is a typical Baire-category result: completeness turns scalar boundedness into operator-norm boundedness.
 
 ### Pointwise bounded families
@@ -78,6 +81,32 @@ Without completeness, the category argument can fail. This example marks exactly
 \begin{remark}\label{remark-completeness-is-essential}
 The theorem fails on incomplete spaces. Completeness is used only through Baire category, but that use is decisive: it turns a countable cover by closed control sets into a genuine ball of uniform control.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \(\ell^2\) the maps \(T_nx=nx_n\) have norm \(n\) by testing \(e_n\). Uniform boundedness forces some input with unbounded outputs.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Construct such an input.
+
+\begin{hint}
+Use a summable sequence of squares.
+\end{hint}
+
+\begin{solution}
+Take \(x_n=n^{-3/4}\). The squares sum finitely while \(T_nx=n^{1/4}\) diverges.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 2 on Baire category and operator theorems.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Check the domain in the closed graph theorem.
+{: .note-learning-goal}
+
 Closed graph arguments are useful when boundedness is hard to estimate directly. One proves stability of limits in the graph, and completeness upgrades that closedness to a norm bound.
 
 ### Closed graphs
@@ -76,6 +79,32 @@ Differentiation is the canonical example where boundedness fails but closedness 
 \begin{example}\label{example-differentiation-as-a-closed-operator}
 On \(C[0,1]\) with the sup norm, define \(D:C^1[0,1]\to C[0,1]\) by \(Df=f'\). If \(f_n\to f\) uniformly and \(f_n'\to g\) uniformly, then \(f(t)-f(0)=\lim_n\int_0^t f_n'(s)\,\mathrm{d}s=\int_0^t g(s)\,\mathrm{d}s\). Thus \(f\in C^1\) and \(f'=g\), so \(D\) is closed. It is not bounded, because \(\|\sin(nt)\|_\infty\le1\) while \(\|n\cos(nt)\|_\infty=n\).
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \(C^1[0,1]\) with the uniform norm, differentiation has closed graph into \(C[0,1]\) because uniform limits pass through \(f(x)=f(0)+\int_0^x f'\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Why is differentiation still unbounded?
+
+\begin{hint}
+Use \(x^n\).
+\end{hint}
+
+\begin{solution}
+The input norm is one and output norm \(n\). The domain with the uniform norm is incomplete, so the closed graph theorem does not apply.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 2 on Baire category and operator theorems.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

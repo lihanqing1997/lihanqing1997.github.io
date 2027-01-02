@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Locate a series radius.
+{: .note-learning-goal}
+
 ### Radius of convergence
 
 \begin{definition}\label{definition-radius-of-convergence}
@@ -136,6 +139,32 @@ only on the real line. For example,
 has radius \(1\) because of poles at \(\pm i\), although the function is smooth
 for every real \(z\). Analytic continuation may extend beyond one convergence
 disc through overlapping expansions.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The expansion \(1/(2-z)=\sum_{n\ge0}z^n/2^{n+1}\) converges for \(|z|<2\) by the geometric series.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Recenter at 1.
+
+\begin{hint}
+Write \(z=1+w\).
+\end{hint}
+
+\begin{solution}
+The function becomes \(1/(1-w)\), whose series has radius one because the pole is at \(w=1\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapter 2 on analytic functions and power series.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Find an equicontinuity obstruction.
+{: .note-learning-goal}
+
 Arzelà–Ascoli is compactness for families of functions. It says that uniform boundedness and uniform continuity across a family produce convergent subsequences.
 
 ### Equicontinuity
@@ -85,6 +88,32 @@ The deterministic proof separates control at finitely many locations from contro
 \begin{remark}\label{remark-finite-nets-behind-stochastic-equicontinuity}
 The same architecture reappears for random functions: finite-dimensional convergence controls values on a finite net, while stochastic equicontinuity controls the gaps. This is the bridge to the tightness criteria in <a href="{{ '/notes/empirical-processes/stochastic-equicontinuity-and-applications/' | relative_url }}">Empirical processes</a>.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(x^n\) on \([0,1]\), points 1 and \(1-1/n\) approach each other while their values differ by a quantity tending to \(1-e^{-1}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Are \(\sin(nx)/n\) equicontinuous?
+
+\begin{hint}
+Bound their derivatives.
+\end{hint}
+
+\begin{solution}
+The derivative is \(\cos(nx)\) of magnitude at most one. A common Lipschitz bound works for every \(n\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapters 2, 4 and 7 on metric topology, continuity and function sequences.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

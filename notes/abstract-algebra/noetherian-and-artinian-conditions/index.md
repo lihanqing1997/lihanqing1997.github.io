@@ -10,6 +10,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish ascending and descending chains.
+{: .note-learning-goal}
+
 Noetherian and Artinian conditions prevent infinite complexity. They turn infinite algebraic objects into objects controlled by finite generation or finite descent.
 
 ### Ascending and descending chain conditions
@@ -86,6 +89,32 @@ is a strictly ascending chain of ideals.
 \begin{remark}\label{remark-why-chain-conditions-matter}
 Noetherian hypotheses let proofs use maximal counterexamples and induction on ideals. Artinian hypotheses force finite decomposition and often reduce rings to field-like pieces.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Every ideal of \(\mathbb Z\) is principal, so the ring is Noetherian. The ideals \((2^n)\) descend strictly, ruling out Artinianity.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Why does a finite ring satisfy both conditions?
+
+\begin{hint}
+Count the possible ideals.
+\end{hint}
+
+\begin{solution}
+There are finitely many subsets and therefore finitely many ideals. A nested chain can change strictly only finitely often in either direction.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Atiyah and Macdonald, *Introduction to Commutative Algebra*, Chapters 6–8 on chain conditions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

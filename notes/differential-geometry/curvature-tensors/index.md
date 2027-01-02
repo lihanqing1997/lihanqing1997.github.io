@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute scalar curvature in constant curvature.
+{: .note-learning-goal}
+
 Curvature measures the failure of covariant derivatives to commute and the
 failure of parallel transport to be path independent. Its contractions
 control volume, geodesic deviation, and the geometry of the metric itself.
@@ -130,6 +133,32 @@ Contracting the second Bianchi identity gives
 \]
 The divergence-free Einstein tensor is therefore forced by Riemannian
 geometry rather than introduced ad hoc.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For dimension three and sectional curvature two, the scalar curvature is \(3(3-1)2=12\) by summing ordered orthogonal pairs.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Repeat for a surface with curvature \(-1\).
+
+\begin{hint}
+Count the ordered pairs.
+\end{hint}
+
+\begin{solution}
+Two ordered distinct pairs each contribute \(-1\). Scalar curvature is \(-2\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapters 2 and 4–8 on metrics, connections, geodesics and curvature.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

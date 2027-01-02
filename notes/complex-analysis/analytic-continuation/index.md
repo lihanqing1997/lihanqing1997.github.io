@@ -11,6 +11,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Detect a continuation around a loop.
+{: .note-learning-goal}
+
 ### Continuation along overlaps
 
 \begin{definition}\label{definition-continuation-along-overlaps}
@@ -112,6 +115,32 @@ branched covers. A natural boundary is a boundary across which no germ can be
 continued at any point, as occurs for many lacunary power series. Radius of
 convergence alone does not distinguish an isolated singularity from such a
 dense obstruction.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A logarithm continued along \(e^{it}\) gains \(\int_0^{2\pi}i\,\mathrm dt=2\pi i\), so it does not return to the starting value.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What happens to a square root after two turns?
+
+\begin{hint}
+Write it as the exponential of half the logarithm.
+\end{hint}
+
+\begin{solution}
+Two turns add \(4\pi i\) to the logarithm. Exponentiating half this change gives one, restoring the original value.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapter 8 on analytic continuation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

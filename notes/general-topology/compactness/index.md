@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Extract a finite subcover or prove none exists.
+{: .note-learning-goal}
+
 Compactness is the topological form of finite extraction. It lets infinitely many local pieces be controlled by finitely many of them.
 
 ### Open covers and finite extraction
@@ -115,6 +118,32 @@ open cover
 has no finite subcover. Sequential criteria characterize compactness in
 metric and first-countable settings, not in all spaces.
 \end{counterexample}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The intervals \((1/n,1)\) cover \((0,1)\) but any finite subfamily misses points below the smallest left endpoint.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Restrict the cover to \([1/5,1/2]\).
+
+\begin{hint}
+Choose one large index.
+\end{hint}
+
+\begin{solution}
+Already \((1/6,1)\) contains the entire compact interval, so one set suffices.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., Chapter 3 on connectedness, compactness and local compactness.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

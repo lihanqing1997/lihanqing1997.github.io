@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Test diagonalizability at a repeated root.
+{: .note-learning-goal}
+
 Diagonalization is the ideal form of a linear operator: the operator acts independently on coordinate axes. Triangularization is weaker but far more common, and it is often enough for computing powers, determinants, traces, and characteristic polynomials.
 
 ### Diagonalization
@@ -97,6 +100,32 @@ has the same characteristic polynomial, but \(J-I\) has kernel \(\operatorname{s
 \begin{counterexample}\label{counterexample-repeated-eigenvalues-and-missing-eigenvectors}
 Having all eigenvalues in the field is not enough for diagonalization. The obstruction is not the characteristic polynomial alone; it is the size of the eigenspaces. One must compare algebraic multiplicity with geometric multiplicity.
 \end{counterexample}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The shear \((x,y)\mapsto(x+y,y)\) has only eigenvalue one. Fixed points require \(y=0\), leaving just one eigendirection.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Is its square diagonalizable over the reals?
+
+\begin{hint}
+Compute two shear steps.
+\end{hint}
+
+\begin{solution}
+The square sends \((x,y)\) to \((x+2y,y)\). It still has only eigenvalue one and the same one-dimensional eigenspace, so no.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Axler, *Linear Algebra Done Right*, 3rd ed., Chapters 5 and 8 on invariant spaces and generalized eigenvectors.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Calculate a Darboux gap.
+{: .note-learning-goal}
+
 Riemann integration measures area by refining partitions of the domain. Darboux sums expose the exact criterion for when upper and lower approximations meet.
 
 ### Upper and lower Darboux sums
@@ -140,6 +143,32 @@ L(f,P)\le\int_a^b f\,\mathrm{d}x\le U(f,P),
 \]
 and both endpoints can be made arbitrarily close to the Riemann integral. Hence the two integrals agree.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(f(x)=x\) on \([0,1]\), \(n\) equal cells each contribute \(1/n^2\) to the gap, giving \(1/n\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Repeat for \(x^2\).
+
+\begin{hint}
+Telescope the successive endpoint differences.
+\end{hint}
+
+\begin{solution}
+Each oscillation is the increase in the function. The increases sum to one, and multiplying by the common width gives \(1/n\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapter 6 on the Riemann–Stieltjes integral and functions of bounded variation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

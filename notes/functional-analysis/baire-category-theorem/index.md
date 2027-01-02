@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Find a dense intersection.
+{: .note-learning-goal}
+
 Baire category is the hidden engine behind several major Banach-space theorems. Its role is to convert countably many pointwise or local pieces of information into one genuine open set of uniform control.
 
 ### Nowhere dense and meagre sets
@@ -86,6 +89,32 @@ The later Banach-space theorems all use the same pattern. Pointwise or local hyp
 \begin{remark}\label{remark-baire-as-the-source-of-uniform-theorems}
 The uniform boundedness principle, open mapping theorem, bounded inverse theorem, and closed graph theorem are all Baire-category theorems in disguise. Their common form is: pointwise or algebraic information becomes uniform once completeness is present.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Each complement of a singleton in the real line is open dense. Intersecting over rational singletons gives the dense irrationals by Baire.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Is the same intersection open?
+
+\begin{hint}
+Test every interval.
+\end{hint}
+
+\begin{solution}
+Each interval contains a rational, so the intersection has empty interior and is nonempty. It cannot be open.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 2 on Baire category and operator theorems.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

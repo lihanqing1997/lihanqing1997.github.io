@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Bound a Taylor remainder.
+{: .note-learning-goal}
+
 Differentiability is linear approximation at small scales. Taylor's theorem refines this approximation by recording higher-order local information.
 
 ### Derivative as best linear approximation
@@ -164,6 +167,32 @@ If \(M_n'(\widehat\theta_n)=0\), expansion around \(\theta_0\) gives
 \]
 After proving that \(M_n''(\theta_0)\) stays away from zero and controlling the remainder uniformly, this identity turns a limit theorem for the score \(M_n'(\theta_0)\) into one for the estimator. The multivariate and stochastic versions are developed in <a href="{{ '/notes/statistical-inference/m-estimators-z-estimators/' | relative_url }}">Statistical inference</a>.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Approximating \(e^{0.1}\) by \(1+0.1\) incurs error at most \(e^{0.1}(0.1)^2/2\) by the second derivative bound.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Add the quadratic term. Bound the error.
+
+\begin{hint}
+Use the third derivative.
+\end{hint}
+
+\begin{solution}
+The next remainder is at most \(e^{0.1}(0.1)^3/6<0.000185\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapter 5 on differentiation and the mean value theorem.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

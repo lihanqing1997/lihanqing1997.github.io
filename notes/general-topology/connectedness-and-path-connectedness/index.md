@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Use a continuous image to test connectedness.
+{: .note-learning-goal}
+
 Connectedness says a space cannot be split into two separated open pieces. Path connectedness is stronger and uses continuous intervals to join points.
 
 ### Separations and connected spaces
@@ -88,6 +91,32 @@ A union of connected subsets with a common point is connected, so the component 
 \begin{remark}\label{remark-components}
 Components need not be open. They are open in locally connected spaces, a condition often satisfied by manifolds but not by arbitrary spaces.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The two components of \(\mathbb R\setminus\{0\}\) are distinguished by the continuous sign map into a discrete two-point set.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can a connected space map continuously onto both signs?
+
+\begin{hint}
+Pull back both singletons.
+\end{hint}
+
+\begin{solution}
+Their preimages would be disjoint nonempty open sets covering the space, contradicting connectedness.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., Chapter 3 on connectedness, compactness and local compactness.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish an eigenvalue from a spectral limit.
+{: .note-learning-goal}
+
 Compact self-adjoint operators are the closest infinite-dimensional analogue of real symmetric matrices. Compactness produces eigenvectors, and self-adjointness makes the eigenspaces orthogonal.
 
 ### Quadratic form of a self-adjoint operator
@@ -84,6 +87,32 @@ Kernel operators provide a concrete image: compact self-adjoint operators behave
 \begin{example}\label{example-mercer-type-intuition}
 Symmetric compact integral operators are infinite-dimensional analogues of symmetric matrices. The eigenfunction expansion diagonalizes the kernel in \(L^2\), and truncating the expansion gives finite-rank approximations.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Multiplication by \(1/k\) on \(\ell^2\) has trivial kernel, yet zero lies in the spectrum because the images of unit vectors have norms tending to zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the eigenspace at \(1/3\).
+
+\begin{hint}
+Inspect each coordinate.
+\end{hint}
+
+\begin{solution}
+The equation \((1/k-1/3)x_k=0\) forces every coordinate except the third to vanish. The eigenspace is spanned by \(e_3\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 6 on compact operators and spectral theory.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

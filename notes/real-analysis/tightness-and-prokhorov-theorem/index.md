@@ -11,6 +11,9 @@ note_chapter: 49
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct a compact set uniformly in a family.
+{: .note-learning-goal}
+
 Tightness prevents mass from escaping to infinity. Prokhorov's theorem identifies tightness as the compactness criterion for probability measures on Polish spaces.
 
 ### Tight families
@@ -105,6 +108,32 @@ Compactness produces candidates; a determining class identifies the only possibl
 \begin{remark}\label{remark-tightness-and-uniqueness-of-subsequential-limits}
 If \((P_n)\) is tight and every weakly convergent subsequence has the same limit \(P\), then \(P_n\Rightarrow P\). Otherwise some bounded-continuous test would stay separated from its \(P\)-integral along a subsequence; Prokhorov would give that subsequence a further weak limit, contradicting uniqueness.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Real random variables with second moments at most four put at most \(4/R^2\) outside \([-R,R]\) by Markov. Radius 20 suffices for one percent.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Are the point masses \(\delta_n\) tight on the line?
+
+\begin{hint}
+Use boundedness of compact sets.
+\end{hint}
+
+\begin{solution}
+Every compact set lies in some finite interval. For larger integers it receives zero mass, violating the uniform requirement.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Billingsley, *Convergence of Probability Measures*, 2nd ed., §§2 and 5 on weak convergence and tightness.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

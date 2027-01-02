@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare ordinary size with a valuation.
+{: .note-learning-goal}
+
 A \(p\)-adic metric declares two rational numbers close when their
 difference is divisible by a high power of \(p\). Completing \(\mathbb Q\)
 for this metric yields \(\mathbb Q_p\), where congruences at all powers of
@@ -117,6 +120,32 @@ so the partial sums are Cauchy.
 Finite extensions of \(\mathbb Q_p\) are local fields. Their valuation
 rings are discrete valuation rings, and their ramification and residue degree
 are the local counterparts of prime-ideal factorization in number fields.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(72=2^3 3^2\) the 3-adic absolute value is \(3^{-2}=1/9\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does \(3^n\) approach zero in this metric?
+
+\begin{hint}
+Compute its valuation.
+\end{hint}
+
+\begin{solution}
+The valuation is \(n\), so the distance to zero is \(3^{-n}\to0\) despite ordinary growth.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gouvêa, *p-adic Numbers: An Introduction*, chapters on the p-adic metric, completion and Hensel’s lemma.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

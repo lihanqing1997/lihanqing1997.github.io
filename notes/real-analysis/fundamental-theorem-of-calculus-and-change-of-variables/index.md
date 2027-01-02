@@ -11,6 +11,9 @@ note_chapter: 21
 ---
 {% capture lesson %}
 
+**Learning goal.** Differentiate an integral with moving endpoints.
+{: .note-learning-goal}
+
 The fundamental theorem identifies differentiation and integration as inverse operations, provided the correct regularity is used. In modern analysis, absolute continuity is the natural hypothesis.
 
 ### Integral functions are absolutely continuous
@@ -160,6 +163,32 @@ Without absolute continuity, derivatives may miss singular variation.
 \begin{remark}\label{remark-where-formulas-fail}
 The Cantor function has derivative zero almost everywhere but is not constant. Thus the formula \(F(b)-F(a)=\int_a^bF'\) requires absolute continuity, not merely differentiability almost everywhere.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\int_0^{x^2}e^t\,\mathrm dt\) the derivative is \(2xe^{x^2}\) by the fundamental theorem and chain rule.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace the lower endpoint by \(x\).
+
+\begin{hint}
+Subtract an integral from zero.
+\end{hint}
+
+\begin{solution}
+The new derivative is \(2xe^{x^2}-e^x\) because the lower-end contribution has negative sign.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapter 6 on the Riemann–Stieltjes integral and functions of bounded variation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

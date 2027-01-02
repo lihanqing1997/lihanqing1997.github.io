@@ -11,6 +11,9 @@ note_chapter: 25
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct the sigma algebra of a finite partition.
+{: .note-learning-goal}
+
 Measure theory begins by deciding which sets are observable and how size is assigned to countable unions. Sigma-algebras and measures encode those two decisions.
 
 ### Sigma-algebras
@@ -134,6 +137,32 @@ If \(\mathcal C\) generates \(\mathcal B\), it suffices to check \(f^{-1}(C)\in\
 \]
 is itself a sigma-algebra. Measurable maps are closed under composition since \((g\circ f)^{-1}(C)=f^{-1}(g^{-1}(C))\).
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For atoms \(\{1,2\},\{3\}\) the allowed unions are empty, each atom, and the whole space. There are four events.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How many arise from five nonempty atoms?
+
+\begin{hint}
+Choose atoms independently.
+\end{hint}
+
+\begin{solution}
+Each atom is selected or omitted. Disjoint nonempty atoms give distinct unions, hence \(2^5=32\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 1 on measures and outer measures.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

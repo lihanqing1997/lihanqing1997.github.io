@@ -11,6 +11,9 @@ note_chapter: 26
 ---
 {% capture lesson %}
 
+**Learning goal.** Cover a countable set with arbitrary total length.
+{: .note-learning-goal}
+
 Lebesgue measure is built by first assigning an outer size to every set, then selecting the sets whose interaction with outer size is consistent.
 
 ### Outer measure
@@ -140,6 +143,32 @@ for every \(n\), so \(B\setminus E\) is null. Thus \(E\) differs from a Borel se
 \begin{remark}\label{remark-null-sets-and-completion}
 The Cantor set has measure zero and cardinality \(2^{\aleph_0}\), so all of its \(2^{2^{\aleph_0}}\) subsets are Lebesgue measurable. There are only \(2^{\aleph_0}\) Borel subsets of \(\mathbb R\); consequently most subsets of the Cantor set are not Borel. Completion is therefore a substantial enlargement, not a cosmetic convention.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Cover the \(k\)th rational by an interval of length \(\epsilon2^{-k}\) for \(k\ge1\). Their lengths sum to \(\epsilon\), giving outer measure zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can a dense subset of \([0,1]\) have measure zero?
+
+\begin{hint}
+Restrict the cover.
+\end{hint}
+
+\begin{solution}
+The rationals in the interval remain dense, and the same cover gives arbitrarily small total length. Their measure is zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 1 on measures and outer measures.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

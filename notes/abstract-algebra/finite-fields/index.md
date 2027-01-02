@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute with a finite field presentation.
+{: .note-learning-goal}
+
 Finite fields are rigid: their size determines them up to isomorphism. Their structure combines field theory, cyclic groups, and Frobenius automorphisms.
 
 ### Existence and uniqueness
@@ -75,7 +78,7 @@ An irreducible polynomial \(f\in\mathbb F_q[x]\) of degree \(d\) divides \(x^{q^
 
 <!-- quality-consolidation -->
 
-### Existence and uniqueness
+### Constructing the field as a root set {#existence-and-uniqueness-1}
 
 \begin{theorem}\label{theorem-existence-and-uniqueness-2}
 For every prime power
@@ -130,6 +133,32 @@ The polynomial
 \(x^{q^n}-x\) is the product of all monic irreducibles whose degrees divide
 \(n\), each once. Compare degrees and apply Möbius inversion.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Over \(\mathbb F_2\), \(x^2+x+1\) has no root, so the quotient is a field with four elements. Its generator \(a\) satisfies \(a^2=a+1\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find \(a^3\) and the inverse of \(a\).
+
+\begin{hint}
+Reduce one power at a time.
+\end{hint}
+
+\begin{solution}
+We get \(a^3=a^2+a=1\). Thus \(a^{-1}=a^2=a+1\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 13–14 on field extensions and Galois theory.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

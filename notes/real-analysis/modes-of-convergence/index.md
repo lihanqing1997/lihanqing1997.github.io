@@ -11,6 +11,9 @@ note_chapter: 38
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate convergence in measure from norm convergence.
+{: .note-learning-goal}
+
 Different modes of convergence encode different kinds of control: pointwise, almost everywhere, in measure, in norm, and uniformly. Knowing the implications prevents false limit interchanges.
 
 ### Almost everywhere and in measure
@@ -103,6 +106,32 @@ On a finite measure space, the valid unconditional arrows are
 
 **Finite measure matters:** on \(\mathbb R\), \(f_n=\mathbf1_{[n,n+1]}\to0\) pointwise but not in measure.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(f_n=n1_{(0,1/n)}\) the exceptional set above any fixed positive threshold eventually has length \(1/n\). The integral remains one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does \(\sqrt n1_{(0,1/n)}\) converge in \(L_2\) to zero?
+
+\begin{hint}
+Square before integrating.
+\end{hint}
+
+\begin{solution}
+Its squared norm is \(n/n=1\) while the support still shrinks. Convergence in measure holds but norm convergence fails.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 2 on convergence of measurable functions and integrals.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Diagnose a least-squares fit by its residual.
+{: .note-learning-goal}
+
 Orthogonal projection turns geometry into an optimization principle: the best approximation is characterized by an error vector perpendicular to the approximating subspace.
 
 ### The projection theorem
@@ -145,6 +148,32 @@ Forming \(X^*X\) squares the spectral condition number:
 \]
 The projection geometry is exact in either derivation, but QR or SVD better
 preserves it numerically.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Fitting a constant to \(1,2,6\) gives mean 3. The residual \((-2,-1,3)\) sums to zero, hence is orthogonal to constants.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the increase in squared error at fitted value 5.
+
+\begin{hint}
+Expand around the mean.
+\end{hint}
+
+\begin{solution}
+The cross term vanishes by the zero residual sum. The increase is \(3(5-3)^2=12\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Axler, *Linear Algebra Done Right*, 3rd ed., Chapters 6–7 on orthogonality and operators on inner product spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

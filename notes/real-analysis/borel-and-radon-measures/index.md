@@ -11,6 +11,9 @@ note_chapter: 27
 ---
 {% capture lesson %}
 
+**Learning goal.** Approximate an open set from within.
+{: .note-learning-goal}
+
 Borel measures live on the topology-generated sigma-algebra. Radon measures are Borel measures that can be approximated from compact and open sets.
 
 ### Borel sigma-algebra
@@ -117,6 +120,32 @@ If \(K\subset U\) with \(K\) compact and \(U\) open in a metric space, then
 \]
 is continuous, equals \(1\) on \(K\), and vanishes on \(U^c\). Regularity lets \(K\) and \(U\) approximate a measurable set in measure, so continuous functions approximate its indicator. This is the mechanism behind the portmanteau theorem in <a href="{{ '/notes/real-analysis/weak-convergence-of-measures/' | relative_url }}">Weak convergence of measures</a>.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For Lebesgue measure on \((0,1)\) the compact sets \([1/n,1-1/n]\), \(n\ge2\), have masses \(1-2/n\) tending to one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Repeat for the measure with density \(2x\).
+
+\begin{hint}
+Integrate on the same compact sets.
+\end{hint}
+
+\begin{solution}
+The mass is \((1-1/n)^2-(1/n)^2=1-2/n\). The omitted mass again vanishes.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 7 on Radon measures.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

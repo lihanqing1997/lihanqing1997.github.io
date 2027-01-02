@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Detect an incomplete subspace.
+{: .note-learning-goal}
+
 Completeness is the condition that lets infinite algebraic constructions converge inside the space. Most structural theorems below fail without it, so Banach spaces are the natural ambient category.
 
 ### Complete normed spaces
@@ -94,6 +97,32 @@ If \(X\) is Banach and \(M\subset X\) is closed, then \(X/M\) is Banach.
 \begin{proof}
 Let \(\sum_n(x_n+M)\) be absolutely convergent in \(X/M\). Choose representatives \(y_n\in x_n+M\) such that \(\|y_n\|\le\|x_n+M\|+2^{-n}\varepsilon\). Then \(\sum_n\|y_n\|<\infty\), so \(\sum_n y_n\) converges in \(X\). Applying the quotient map gives convergence of \(\sum_n(x_n+M)\). The absolute convergence criterion proves completeness.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The finite truncations of \((1/k)_{k\ge1}\) are Cauchy in \(\ell^2\) by summability of the squares, but the limit has infinite support.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Do they converge in the supremum norm?
+
+\begin{hint}
+Estimate the tail maximum.
+\end{hint}
+
+\begin{solution}
+After \(n\) terms the error is \(1/(n+1)\). They converge uniformly to the same sequence, which still has infinite support.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapters 2 and 4 on Banach spaces and spaces of integrable functions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

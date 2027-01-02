@@ -10,6 +10,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Determine an unknown dimension from exactness.
+{: .note-learning-goal}
+
 Exact sequences compress kernel-image bookkeeping into diagrams. They are a language for saying that one linear construction loses exactly the information that the next one receives.
 
 ### Exactness
@@ -108,6 +111,32 @@ is exact and all spaces are finite-dimensional, then the alternating sum of dime
 \begin{remark}\label{remark-dimension-from-long-exact-chains}
 Exact sequences are not extra abstraction for its own sake. They prevent mistakes by forcing every lost dimension to appear as a kernel and every visible dimension to appear as an image.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In \(0\to U\to V\to W\to0\), dimensions 3 and 7 for \(U,V\) give \(\dim W=4\) since the kernel has dimension three.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+In \(0\to A\to B\to C\to D\to0\) let the first three dimensions be 2, 5, 7. Find the last.
+
+\begin{hint}
+Compute the middle rank.
+\end{hint}
+
+\begin{solution}
+The image in \(C\) has dimension \(5-2=3\) and equals the kernel of \(C\to D\). Surjectivity gives \(\dim D=7-3=4\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., §10.5 on exact sequences.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

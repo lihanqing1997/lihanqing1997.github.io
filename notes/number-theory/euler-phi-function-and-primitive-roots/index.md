@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare unit count and element orders.
+{: .note-learning-goal}
+
 The unit group \((\mathbb Z/n\mathbb Z)^\times\) controls invertible
 residues. Euler's function gives its order; primitive roots ask when this
 finite abelian group is cyclic.
@@ -104,6 +107,32 @@ independent cyclic factors. The Carmichael function
 \]
 gives the maximal possible order of a unit even when no primitive root
 exists; always \(a^{\lambda(n)}\equiv1\pmod n\) for every unit \(a\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Modulo eight the units are 1, 3, 5 and 7. Every square is one, so no element generates all four.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does the corresponding group modulo five have a generator?
+
+\begin{hint}
+List powers of two.
+\end{hint}
+
+\begin{solution}
+The powers are 2, 4, 3, 1, exhausting the four units. Thus two generates the group.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Apostol, *Introduction to Analytic Number Theory*, Chapter 10 on primitive roots.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

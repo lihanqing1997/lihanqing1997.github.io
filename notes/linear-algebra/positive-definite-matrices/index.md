@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Test positivity by a Schur complement.
+{: .note-learning-goal}
+
 Positive definite matrices are the algebraic form of strictly positive curvature, squared length, covariance, and stable quadratic energy.
 
 ### Positive definiteness
@@ -123,6 +126,32 @@ The same induction computes Cholesky entries:
 Positive definiteness guarantees that every square root is real and
 positive. This is both a proof of existence and a practical
 \(O(n^3)\) algorithm.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The symmetric matrix with diagonal \(2,3\) and off-diagonal 2 has first pivot 2 and second pivot \(3-4/2=1\). Both are positive.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Which off-diagonal values \(b\) preserve positive definiteness?
+
+\begin{hint}
+Recompute the second pivot.
+\end{hint}
+
+\begin{solution}
+Require \(3-b^2/2>0\), or \(|b|<\sqrt6\). Equality creates a zero pivot and a nontrivial kernel.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Horn and Johnson, *Matrix Analysis*, 2nd ed., Chapters 5 and 7 on matrix norms and positive definiteness.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

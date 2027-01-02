@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Check product convergence.
+{: .note-learning-goal}
+
 The product topology is the topology of coordinatewise observation. It is deliberately weaker than the box topology in infinite products, and that weakness is exactly what makes compactness and universal properties work.
 
 ### Finite and infinite products
@@ -109,6 +112,32 @@ f:X\to\prod_iY_i
 is continuous exactly when every coordinate \(\pi_i\circ f\) is continuous.
 This universal property, rather than visual resemblance to finite Cartesian
 products, determines the correct infinite construction.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The unit sequences \(e_n\) converge coordinatewise to zero in \(\mathbb R^\mathbb N\) since each coordinate is eventually zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does this hold in the box topology?
+
+\begin{hint}
+Restrict every coordinate.
+\end{hint}
+
+\begin{solution}
+The box \(\prod_k(-1/2,1/2)\) contains zero and misses every \(e_n\), so convergence fails.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., Chapter 2 on topologies, maps and constructions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

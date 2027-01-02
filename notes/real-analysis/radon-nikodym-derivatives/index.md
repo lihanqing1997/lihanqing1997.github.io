@@ -11,6 +11,9 @@ note_chapter: 33
 ---
 {% capture lesson %}
 
+**Learning goal.** Convert densities between reference measures.
+{: .note-learning-goal}
+
 The Radon-Nikodym theorem is the measure-theoretic derivative theorem. It tells when one measure has a density with respect to another.
 
 ### Absolute continuity of measures
@@ -158,6 +161,32 @@ For any integrable statistic \(T\),
 \]
 This identity is the rigorous change-of-measure formula behind likelihood theory, importance sampling, and contiguity.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \((0,1)\) densities \(2x\) and \(3x^2\) give relative density \(2/(3x)\) of the first law with respect to the second.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Check that it integrates to one under the reference law.
+
+\begin{hint}
+Multiply by the reference density.
+\end{hint}
+
+\begin{solution}
+The weighted density becomes \(2x\). Its integral on the unit interval is one despite the unbounded ratio near zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapters 1 and 3 on distribution functions, signed measures and differentiation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

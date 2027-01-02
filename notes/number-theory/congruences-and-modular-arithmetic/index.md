@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Check cancellation in a congruence.
+{: .note-learning-goal}
+
 Congruence records equality after discarding multiples of a modulus. It
 turns divisibility questions into arithmetic in finite rings and makes
 Diophantine constraints visible through local residue information.
@@ -107,6 +110,32 @@ on degree.
 The field hypothesis matters. Modulo \(8\), the polynomial
 \(x^2-1\) has four roots \(1,3,5,7\), more than its degree, because
 \(\mathbb Z/8\mathbb Z\) has zero divisors.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Modulo six, \(2\cdot1\) and \(2\cdot4\) agree even though 1 and 4 differ. The factor two is not invertible.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Solve \(2x\equiv2\bmod6\).
+
+\begin{hint}
+Divide the divisibility statement.
+\end{hint}
+
+\begin{solution}
+Six divides \(2(x-1)\) precisely when three divides \(x-1\). The residues are one and four.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Apostol, *Introduction to Analytic Number Theory*, Chapters 1 and 5 on divisibility and congruences.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

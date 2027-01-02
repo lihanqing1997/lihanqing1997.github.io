@@ -10,6 +10,9 @@ note_chapter: 50
 ---
 {% capture lesson %}
 
+**Learning goal.** Justify differentiation under the integral.
+{: .note-learning-goal}
+
 Parameter-dependent integrals are controlled by convergence theorems. Continuity and differentiability under the integral sign require uniform integrable bounds.
 
 ### Continuity under the integral sign
@@ -130,6 +133,32 @@ s_\theta=\partial_\theta\log p_\theta.
 \]
 Taking \(h_\theta\equiv1\) gives \(\mathbb E_\theta s_\theta=0\). These identities require a common dominating measure and an integrable derivative envelope; they are not formal consequences of notation.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(t\ge1\), the derivative of \(e^{-tx}\) has magnitude at most \(xe^{-x}\) on \(x>0\). This integrates to one, allowing differentiation at interior \(t\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute \(\int_0^\infty x^2e^{-tx}\,\mathrm dx\) for \(t>0\).
+
+\begin{hint}
+Differentiate \(1/t\) twice.
+\end{hint}
+
+\begin{solution}
+Near any \(t>0\) the second derivative is bounded by \(x^2e^{-tx/2}\), integrable by exponential decay. Two derivatives of \(1/t\) give \(2/t^3\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., §2.3 on integration of complex functions and differentiation under the integral.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

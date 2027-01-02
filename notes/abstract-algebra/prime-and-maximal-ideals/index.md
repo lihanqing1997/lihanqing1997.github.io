@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate prime from maximal ideals.
+{: .note-learning-goal}
+
 Prime and maximal ideals generalize prime numbers and points. Their quotient characterizations are the fastest way to use them.
 
 ### Integral domains and fields through quotients
@@ -141,6 +144,32 @@ I(V(I))=\sqrt I.
 Prime ideals therefore represent irreducible algebraic sets, while maximal
 ideals represent points. This is the precise bridge from ideal theory to
 algebraic geometry.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In \(\mathbb Q[x,y]\), quotienting by \((x)\) gives the domain \(\mathbb Q[y]\), which is not a field. Thus \((x)\) is prime only.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Classify \((x,y)\).
+
+\begin{hint}
+Evaluate both variables at zero.
+\end{hint}
+
+\begin{solution}
+The quotient consists of constants and is a field. Hence the ideal is maximal and prime.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 7–8 on ideals, quotients and factorization.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

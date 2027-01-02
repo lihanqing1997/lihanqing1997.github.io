@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Locate the maximum modulus.
+{: .note-learning-goal}
+
 ### Maximum modulus principle
 
 \begin{theorem}\label{theorem-maximum-modulus-principle}
@@ -76,7 +79,7 @@ If
 Apply the maximum principle to \(1/f\).
 \end{corollary}
 
-### Open mapping theorem
+### A local proof of openness {#open-mapping-theorem-1}
 
 \begin{theorem}\label{theorem-open-mapping-theorem-2}
 A nonconstant holomorphic map
@@ -114,6 +117,32 @@ The maximum principle is therefore part of a broader potential-theoretic fact:
 a subharmonic function cannot have a strict interior maximum. Jensen's formula
 later turns the logarithmic singularities at zeros into a quantitative counting
 identity.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \(|z|\le1\), \(|2+z|\le3\) and equality holds at 1. The maximum lies on the boundary.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the minimum of the same modulus.
+
+\begin{hint}
+Use the reverse triangle inequality.
+\end{hint}
+
+\begin{solution}
+The modulus is at least \(2-|z|\ge1\), attained at \(-1\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 4–5 on local analytic behavior, residues and series.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

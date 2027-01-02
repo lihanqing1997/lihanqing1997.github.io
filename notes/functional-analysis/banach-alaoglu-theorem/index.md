@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify a weak-star limit in a dual ball.
+{: .note-learning-goal}
+
 Banach-Alaoglu is the basic compactness theorem for dual balls. It replaces missing norm compactness in infinite-dimensional spaces by compactness for pointwise convergence on the predual.
 
 ### Embedding into a product
@@ -86,6 +89,32 @@ For statistical applications, weak-star compactness is the functional-analytic f
 \begin{example}\label{example-statistical-reading}
 When \(X=L^1(\mu)\), the dual \(X^*=L^\infty(\mu)\) has weak-star compact unit ball. Bounded likelihood ratios or bounded estimating functions often live naturally in such weak-star compact sets, where pointwise testing against \(L^1\) functions replaces norm compactness.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The coordinate functionals on \(c_0\) all have norm one but evaluate each fixed null sequence to a value tending to zero. Thus the dual ball contains their weak-star limit zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can the same sequence have a norm-convergent subsequence?
+
+\begin{hint}
+Compare two different coordinates.
+\end{hint}
+
+\begin{solution}
+Choose a finite sequence taking values 1 and \(-1\) at those coordinates. Their dual distance is two, so no subsequence is Cauchy in norm.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 3 on weak topologies, compactness and reflexivity.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

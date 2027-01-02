@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct a spectral projector.
+{: .note-learning-goal}
+
 The spectral theorem is the strongest bridge between algebra and orthogonal geometry: normal operators are exactly those that admit an orthonormal eigenbasis.
 
 ### Adjoints and normality
@@ -128,6 +131,32 @@ f(T)=\sum_jf(\lambda_j)P_j.
 \]
 This simultaneously defines powers, exponentials, square roots of positive
 operators, and spectral thresholding.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For symmetric \(A\) with eigenvalues 1 and 4, \((A-I)/3\) acts by zero on the first eigenspace and one on the second. Orthogonality makes this a projection onto the latter.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Express \(A^{-1}\) using this projector \(P\).
+
+\begin{hint}
+Use reciprocal eigenvalues.
+\end{hint}
+
+\begin{solution}
+The inverse acts by one on \(I-P\) and by \(1/4\) on \(P\). Thus \(A^{-1}=I-3P/4\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Axler, *Linear Algebra Done Right*, 3rd ed., Chapters 6–7 on orthogonality and operators on inner product spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

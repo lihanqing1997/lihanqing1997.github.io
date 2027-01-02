@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Check whether a quotient operation is defined.
+{: .note-learning-goal}
+
 Cosets measure how a subgroup sits inside a group. Quotient groups exist only when the subgroup is normal, and this is the first place where noncommutativity changes the rules.
 
 ### Left and right cosets
@@ -86,6 +89,32 @@ Addition of cosets is exactly addition modulo \(n\). This example is the model f
 {::nomarkdown}
 {% include_relative _figure1.html %}
 {:/nomarkdown}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In \(S_3\), conjugating \((12)\) by \((123)\) gives \((23)\), outside \(\langle(12)\rangle\). This subgroup is not normal.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can the even permutations be used instead?
+
+\begin{hint}
+Use a homomorphism.
+\end{hint}
+
+\begin{solution}
+They are the kernel of sign, hence normal. The quotient has two cosets and is isomorphic to the sign group.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 1–4 on subgroups, quotient maps and actions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

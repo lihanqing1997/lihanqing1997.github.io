@@ -11,6 +11,9 @@ note_chapter: 21
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify a proper dense operator domain.
+{: .note-learning-goal}
+
 Differential operators are usually unbounded, so their domains carry real mathematical content. Closedness and adjoints are the tools that keep such operators analytically controllable.
 
 ### Operators with domains
@@ -76,6 +79,32 @@ Multiplication operators show unboundedness in its simplest form. The formula is
 \begin{example}\label{example-multiplication-operators}
 On \(L^2(\Omega,\mu)\), let \(m:\Omega\to\mathbb R\) be measurable and define \(Tf=mf\) on \(D(T)=\{f\in L^2:mf\in L^2\}\). Then \(T\) is self-adjoint. Closedness follows because if \(f_n\to f\) and \(mf_n\to g\) in \(L^2\), a subsequence converges a.e.; hence \(g=mf\) a.e. and \(f\in D(T)\). Symmetry is immediate from real-valued \(m\), and the adjoint domain calculation gives equality.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Multiplication by \(k\) on \(\ell^2\) is defined when \(\sum k^2|x_k|^2<\infty\). Finite sequences are included, but \((1/k)\) is excluded.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Is the operator bounded on this domain in the ambient norm?
+
+\begin{hint}
+Evaluate at \(e_k\).
+\end{hint}
+
+\begin{solution}
+Every such input has norm one, yet the output norm is \(k\). No uniform bound exists.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Reed and Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Chapters VII–VIII on spectral theory and unbounded operators.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

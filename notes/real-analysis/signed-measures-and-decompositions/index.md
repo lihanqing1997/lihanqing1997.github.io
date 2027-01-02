@@ -11,6 +11,9 @@ note_chapter: 32
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a Jordan decomposition.
+{: .note-learning-goal}
+
 Signed and complex measures allow cancellation, but their structure is still controlled by positivity through Hahn, Jordan, and total variation decompositions.
 
 ### Signed measures
@@ -126,6 +129,32 @@ A complex measure is a countably additive \(\nu:\mathcal A\to\mathbb C\). Counta
 \]
 defines the minimal dominating positive measure and yields the same integral inequality.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For density \(2x-1\) on \([0,1]\), positive and negative parts each have integral \(1/4\). Total variation is \(1/2\) and signed mass zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What changes for \(4x-1\)?
+
+\begin{hint}
+Split at \(1/4\).
+\end{hint}
+
+\begin{solution}
+Negative mass is the triangle area \(1/8\). Signed mass is one, so positive mass is \(9/8\) and total variation \(5/4\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapters 1 and 3 on distribution functions, signed measures and differentiation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Track volume and orientation.
+{: .note-learning-goal}
+
 The determinant packages several ideas into one scalar: invertibility, signed volume, orientation, and the effect of a linear map on top-dimensional area.
 
 ### Alternating multilinear characterization
@@ -97,6 +100,32 @@ where \(A_j(b)\) replaces column \(j\) by \(b\).
 \begin{remark}\label{remark-cofactors-and-cramer-s-rule}
 Cramer's rule is conceptually important but usually computationally inefficient. Gaussian elimination is better for solving systems; determinants are better for structural statements about invertibility, volume, and characteristic polynomials.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The columns \((2,1),(1,3)\) span a parallelogram of area \(|6-1|=5\) with positive orientation.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace the first column by its sum with twice the second, then swap.
+
+\begin{hint}
+Use alternating multilinearity.
+\end{hint}
+
+\begin{solution}
+The added determinant with repeated columns vanishes. Swapping multiplies the remaining determinant by \(-1\), so area is still five and orientation reverses.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Axler, *Linear Algebra Done Right*, 3rd ed., Chapter 10 on determinants.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

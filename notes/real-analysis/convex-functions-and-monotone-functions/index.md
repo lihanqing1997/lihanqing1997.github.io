@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Derive a supporting-line inequality.
+{: .note-learning-goal}
+
 Convex and monotone functions are one-dimensional models of order, curvature, and optimization. They have strong regularity even when not differentiable.
 
 ### Convexity by chords
@@ -139,6 +142,32 @@ by \(y-x\), separately for \(y<x\) and \(y>x\), gives \(f'_-(x)\le p\le f'_+(x)\
 \begin{remark}\label{remark-subgradients}
 These one-dimensional facts are the prototypes for subdifferentials, supporting hyperplanes, and optimality conditions in <a href="{{ '/notes/optimization/convex-functions-subdifferentials/' | relative_url }}">Optimization</a>.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+At \(x=1\) the tangent to \(x^2\) is \(2x-1\). The gap is \((x-1)^2\), always nonnegative.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the support at a general \(a\).
+
+\begin{hint}
+Replace the center of the square.
+\end{hint}
+
+\begin{solution}
+Expanding \((x-a)^2\ge0\) gives \(x^2\ge2ax-a^2\) with equality at \(a\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapter 5 on differentiation and the mean value theorem.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

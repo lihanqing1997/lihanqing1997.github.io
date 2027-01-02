@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish weak-star from norm convergence.
+{: .note-learning-goal}
+
 Weak topologies deliberately forget norm distance and remember only scalar tests by continuous linear functionals. They are weaker but often more compact, which is why they appear throughout existence arguments.
 
 ### Weak topology
@@ -84,6 +87,32 @@ Weak and weak-star compactness are not always sequential. Nets are the general l
 \begin{remark}\label{remark-nets-and-sequential-caution}
 Weak topologies on infinite-dimensional spaces are typically not first countable. Compactness and closure statements are therefore naturally formulated with nets or filters. On bounded subsets of duals of separable spaces, Banach-Alaoglu often supplies metrizability, and sequences become sufficient there.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Point evaluations at \(1/n\) converge weak-star to evaluation at zero on \(C[0,1]\) by continuity.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute their norm distance from evaluation at zero.
+
+\begin{hint}
+Join opposite endpoint values by a line segment.
+\end{hint}
+
+\begin{solution}
+A continuous function rising from \(-1\) at zero to one at \(1/n\) and then constant has norm one and realizes difference two. The triangle inequality gives the matching upper bound.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 3 on weak topologies, compactness and reflexivity.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

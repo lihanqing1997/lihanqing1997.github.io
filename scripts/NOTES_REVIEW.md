@@ -14,14 +14,14 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 
 | Subject | Standard | Pages | Proofs | Solutions | Claims | outline | trace | external | shortcut | compact | exchange | scope | prose | empty |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [Linear algebra](reviews/linear-algebra.md) | I | 20 | 58 | 0 | 87 | 0 | 31 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
-| [Abstract algebra](reviews/abstract-algebra.md) | I | 20 | 52 | 0 | 92 | 1 | 41 | 0 | 2 | 5 | 0 | 0 | 0 | 0 |
-| [Real analysis](reviews/real-analysis.md) | I | 50 | 277 | 0 | 281 | 9 | 8 | 0 | 16 | 18 | 36 | 1 | 1 | 0 |
-| [Complex analysis](reviews/complex-analysis.md) | I | 25 | 67 | 0 | 132 | 0 | 78 | 0 | 4 | 5 | 3 | 2 | 3 | 0 |
-| [Functional analysis](reviews/functional-analysis.md) | I | 25 | 114 | 0 | 114 | 0 | 0 | 0 | 4 | 4 | 7 | 0 | 1 | 0 |
-| [General topology](reviews/general-topology.md) | I | 20 | 96 | 0 | 98 | 0 | 4 | 0 | 2 | 6 | 0 | 0 | 2 | 0 |
-| [Differential geometry](reviews/differential-geometry.md) | I | 20 | 34 | 0 | 53 | 0 | 22 | 0 | 0 | 4 | 1 | 3 | 1 | 0 |
-| [Number theory](reviews/number-theory.md) | I | 20 | 44 | 0 | 62 | 2 | 19 | 0 | 1 | 6 | 0 | 5 | 1 | 0 |
+| [Linear algebra](reviews/linear-algebra.md) | I | 20 | 58 | 20 | 87 | 0 | 31 | 0 | 1 | 21 | 0 | 0 | 0 | 0 |
+| [Abstract algebra](reviews/abstract-algebra.md) | I | 20 | 52 | 20 | 92 | 1 | 41 | 0 | 3 | 24 | 0 | 0 | 0 | 0 |
+| [Real analysis](reviews/real-analysis.md) | I | 50 | 277 | 50 | 281 | 9 | 8 | 0 | 18 | 68 | 37 | 1 | 1 | 0 |
+| [Complex analysis](reviews/complex-analysis.md) | I | 25 | 67 | 25 | 132 | 0 | 78 | 0 | 4 | 30 | 4 | 2 | 3 | 0 |
+| [Functional analysis](reviews/functional-analysis.md) | I | 25 | 114 | 25 | 114 | 0 | 0 | 0 | 4 | 28 | 7 | 0 | 1 | 0 |
+| [General topology](reviews/general-topology.md) | I | 20 | 96 | 20 | 98 | 0 | 4 | 0 | 2 | 26 | 0 | 0 | 2 | 0 |
+| [Differential geometry](reviews/differential-geometry.md) | I | 20 | 34 | 20 | 53 | 0 | 22 | 0 | 0 | 24 | 1 | 3 | 1 | 0 |
+| [Number theory](reviews/number-theory.md) | I | 20 | 44 | 20 | 62 | 2 | 19 | 0 | 1 | 26 | 0 | 5 | 1 | 0 |
 | [Optimization](reviews/optimization.md) | I | 31 | 88 | 0 | 91 | 8 | 4 | 0 | 3 | 1 | 2 | 0 | 1 | 0 |
 | [Optimal transport](reviews/optimal-transport.md) | I | 29 | 118 | 56 | 139 | 0 | 18 | 12 | 12 | 36 | 28 | 28 | 1 | 0 |
 | [Numerical analysis](reviews/numerical-analysis.md) | I | 30 | 40 | 0 | 112 | 0 | 76 | 0 | 0 | 7 | 0 | 1 | 2 | 0 |
@@ -38,7 +38,7 @@ Counts after Pages refer to blocks. Claims include theorems, propositions, lemma
 | [Statistical learning](reviews/statistical-learning.md) | I | 23 | 179 | 0 | 185 | 26 | 8 | 0 | 2 | 10 | 0 | 2 | 0 | 0 |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | I | 33 | 104 | 175 | 90 | 0 | 0 | 0 | 6 | 63 | 6 | 0 | 1 | 0 |
 | [Transformers](reviews/transformers.md) | I | 25 | 4 | 92 | 3 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 0 |
-| Total |  | 682 | 2746 | 535 | 3056 | 93 | 415 | 30 | 82 | 392 | 203 | 91 | 22 | 0 |
+| Total |  | 682 | 2746 | 735 | 3056 | 93 | 415 | 30 | 85 | 590 | 205 | 91 | 22 | 0 |
 
 ## How to use the cues
 
@@ -60,14 +60,14 @@ Counts refer to pages needing a check. A prose example may already meet the obje
 
 | Subject | Goals | Exercises | Sources | Examples | Repeated headings | Outlook |
 |---|---|---|---|---|---|---|
-| [Linear algebra](reviews/linear-algebra.md) | 20 | 20 | 20 | 0 | 0 | Optional |
-| [Abstract algebra](reviews/abstract-algebra.md) | 20 | 20 | 20 | 0 | 2 | Optional |
-| [Real analysis](reviews/real-analysis.md) | 50 | 50 | 50 | 24 | 0 | Optional |
-| [Complex analysis](reviews/complex-analysis.md) | 25 | 25 | 25 | 6 | 9 | Optional |
-| [Functional analysis](reviews/functional-analysis.md) | 25 | 25 | 25 | 6 | 0 | Optional |
-| [General topology](reviews/general-topology.md) | 20 | 20 | 20 | 4 | 1 | Optional |
-| [Differential geometry](reviews/differential-geometry.md) | 20 | 20 | 20 | 3 | 0 | Optional |
-| [Number theory](reviews/number-theory.md) | 20 | 20 | 20 | 3 | 0 | Optional |
+| [Linear algebra](reviews/linear-algebra.md) | 0 | 0 | 0 | 0 | 0 | Optional |
+| [Abstract algebra](reviews/abstract-algebra.md) | 0 | 0 | 0 | 0 | 0 | Optional |
+| [Real analysis](reviews/real-analysis.md) | 0 | 0 | 0 | 0 | 0 | Optional |
+| [Complex analysis](reviews/complex-analysis.md) | 0 | 0 | 0 | 0 | 0 | Optional |
+| [Functional analysis](reviews/functional-analysis.md) | 0 | 0 | 0 | 0 | 0 | Optional |
+| [General topology](reviews/general-topology.md) | 0 | 0 | 0 | 0 | 0 | Optional |
+| [Differential geometry](reviews/differential-geometry.md) | 0 | 0 | 0 | 0 | 0 | Optional |
+| [Number theory](reviews/number-theory.md) | 0 | 0 | 0 | 0 | 0 | Optional |
 | [Optimization](reviews/optimization.md) | 31 | 31 | 31 | 8 | 0 | Optional |
 | [Optimal transport](reviews/optimal-transport.md) | 0 | 0 | 0 | 8 | 0 | Optional |
 | [Numerical analysis](reviews/numerical-analysis.md) | 30 | 30 | 30 | 29 | 10 | Optional |
@@ -84,7 +84,7 @@ Counts refer to pages needing a check. A prose example may already meet the obje
 | [Statistical learning](reviews/statistical-learning.md) | 23 | 23 | 23 | 10 | 0 | Optional |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | 0 | 0 | 0 | 12 | 0 | Optional |
 | [Transformers](reviews/transformers.md) | 0 | 0 | 0 | 0 | 0 | Optional |
-| Total | 385 | 385 | 385 | 170 | 37 |  |
+| Total | 185 | 185 | 185 | 124 | 25 |  |
 
 ## Presentation and practice
 
@@ -92,14 +92,14 @@ First three checks count pages needing review among non-lab pages. Numbering inc
 
 | Subject | Non-lab | Numbering | Contents | Quick links | Teaching | Worked | Problems |
 |---|---|---|---|---|---|---|---|
-| [Linear algebra](reviews/linear-algebra.md) | 20 | 0 | 0 | 20 | 20 | 20 | 0 |
-| [Abstract algebra](reviews/abstract-algebra.md) | 20 | 0 | 0 | 20 | 20 | 20 | 0 |
-| [Real analysis](reviews/real-analysis.md) | 50 | 0 | 0 | 50 | 50 | 50 | 0 |
-| [Complex analysis](reviews/complex-analysis.md) | 25 | 0 | 0 | 25 | 25 | 25 | 0 |
-| [Functional analysis](reviews/functional-analysis.md) | 25 | 0 | 0 | 25 | 25 | 25 | 0 |
-| [General topology](reviews/general-topology.md) | 20 | 0 | 0 | 20 | 20 | 20 | 0 |
-| [Differential geometry](reviews/differential-geometry.md) | 20 | 0 | 0 | 20 | 20 | 20 | 0 |
-| [Number theory](reviews/number-theory.md) | 20 | 0 | 0 | 20 | 20 | 20 | 0 |
+| [Linear algebra](reviews/linear-algebra.md) | 20 | 0 | 0 | 0 | 20 | 0 | 20 |
+| [Abstract algebra](reviews/abstract-algebra.md) | 20 | 0 | 0 | 0 | 20 | 0 | 20 |
+| [Real analysis](reviews/real-analysis.md) | 50 | 0 | 0 | 0 | 50 | 0 | 50 |
+| [Complex analysis](reviews/complex-analysis.md) | 25 | 0 | 0 | 0 | 25 | 0 | 25 |
+| [Functional analysis](reviews/functional-analysis.md) | 25 | 0 | 0 | 0 | 25 | 0 | 25 |
+| [General topology](reviews/general-topology.md) | 20 | 0 | 0 | 0 | 20 | 0 | 20 |
+| [Differential geometry](reviews/differential-geometry.md) | 20 | 0 | 0 | 0 | 20 | 0 | 20 |
+| [Number theory](reviews/number-theory.md) | 20 | 0 | 0 | 0 | 20 | 0 | 20 |
 | [Optimization](reviews/optimization.md) | 31 | 0 | 0 | 31 | 31 | 31 | 0 |
 | [Optimal transport](reviews/optimal-transport.md) | 29 | 0 | 0 | 0 | 28 | 28 | 56 |
 | [Numerical analysis](reviews/numerical-analysis.md) | 30 | 0 | 0 | 30 | 30 | 30 | 0 |
@@ -116,7 +116,7 @@ First three checks count pages needing review among non-lab pages. Numbering inc
 | [Statistical learning](reviews/statistical-learning.md) | 23 | 0 | 0 | 23 | 23 | 23 | 0 |
 | [Reinforcement learning](reviews/reinforcement-learning.md) | 32 | 0 | 0 | 0 | 31 | 13 | 171 |
 | [Transformers](reviews/transformers.md) | 24 | 0 | 0 | 0 | 23 | 0 | 92 |
-| Total | 680 | 0 | 0 | 385 | 674 | 426 | 531 |
+| Total | 680 | 0 | 0 | 185 | 674 | 226 | 731 |
 
 ## Exercise distribution
 
@@ -124,14 +124,14 @@ Teaching pages only. Compare the counts with 3–6 for I and 5–10 for II. Coun
 
 | Subject | Typical range | None | Below range, nonzero | Within | Above |
 |---|---|---|---|---|---|
-| [Linear algebra](reviews/linear-algebra.md) | 3–6 | 20 | 0 | 0 | 0 |
-| [Abstract algebra](reviews/abstract-algebra.md) | 3–6 | 20 | 0 | 0 | 0 |
-| [Real analysis](reviews/real-analysis.md) | 3–6 | 50 | 0 | 0 | 0 |
-| [Complex analysis](reviews/complex-analysis.md) | 3–6 | 25 | 0 | 0 | 0 |
-| [Functional analysis](reviews/functional-analysis.md) | 3–6 | 25 | 0 | 0 | 0 |
-| [General topology](reviews/general-topology.md) | 3–6 | 20 | 0 | 0 | 0 |
-| [Differential geometry](reviews/differential-geometry.md) | 3–6 | 20 | 0 | 0 | 0 |
-| [Number theory](reviews/number-theory.md) | 3–6 | 20 | 0 | 0 | 0 |
+| [Linear algebra](reviews/linear-algebra.md) | 3–6 | 0 | 20 | 0 | 0 |
+| [Abstract algebra](reviews/abstract-algebra.md) | 3–6 | 0 | 20 | 0 | 0 |
+| [Real analysis](reviews/real-analysis.md) | 3–6 | 0 | 50 | 0 | 0 |
+| [Complex analysis](reviews/complex-analysis.md) | 3–6 | 0 | 25 | 0 | 0 |
+| [Functional analysis](reviews/functional-analysis.md) | 3–6 | 0 | 25 | 0 | 0 |
+| [General topology](reviews/general-topology.md) | 3–6 | 0 | 20 | 0 | 0 |
+| [Differential geometry](reviews/differential-geometry.md) | 3–6 | 0 | 20 | 0 | 0 |
+| [Number theory](reviews/number-theory.md) | 3–6 | 0 | 20 | 0 | 0 |
 | [Optimization](reviews/optimization.md) | 3–6 | 31 | 0 | 0 | 0 |
 | [Optimal transport](reviews/optimal-transport.md) | 3–6 | 0 | 28 | 0 | 0 |
 | [Numerical analysis](reviews/numerical-analysis.md) | 3–6 | 30 | 0 | 0 | 0 |

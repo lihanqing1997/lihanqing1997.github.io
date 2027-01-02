@@ -11,6 +11,9 @@ note_chapter: 43
 ---
 {% capture lesson %}
 
+**Learning goal.** Find a small exceptional set for uniform convergence.
+{: .note-learning-goal}
+
 Egorov and Lusin convert measurable behavior into nearly uniform or nearly continuous behavior after discarding a set of small measure.
 
 ### Egorov theorem
@@ -79,6 +82,32 @@ Each approximation theorem identifies the topology in which a tractable class is
 \begin{remark}\label{remark-extension-from-indicators-to-measurable-functions}
 The extension route must match the statement: indicators \(\to\) nonnegative simple functions uses linearity; simple \(\uparrow\) measurable uses monotone convergence; truncation plus domination reaches \(L^1\); \(L^p\)-density reaches bounded operators on \(L^p\). Naming that route prevents an approximation argument from silently changing its topology.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(x^n\) on \([0,1]\), remove \((1-\epsilon,1]\). The remaining supremum is \((1-\epsilon)^n\to0\) for \(0<\epsilon<1\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Retain the endpoint one while approximating the pointwise limit.
+
+\begin{hint}
+Remove only the open interval.
+\end{hint}
+
+\begin{solution}
+On \([0,1-\epsilon]\) the previous estimate holds. At one the error from the limiting indicator is zero for every \(n\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapters 2 and 7 on approximation of measurable functions and regularity.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

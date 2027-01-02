@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Integrate against a single jump.
+{: .note-learning-goal}
+
 Riemann-Stieltjes integration replaces interval length by increments of an integrator. It is the deterministic ancestor of integration against measures and distribution functions.
 
 ### Stieltjes sums
@@ -111,6 +114,32 @@ If \(F\) is a distribution function and \(X\sim F\), then
 \]
 whenever either side is defined. At an atom \(x\), the jump \(\Delta F(x)=F(x)-F(x-)\) contributes \(\varphi(x)\Delta F(x)\). If \(F\) is absolutely continuous with density \(p\), the same integral becomes \(\int\varphi(x)p(x)\,\mathrm{d}x\); discrete, continuous, and mixed laws are thus handled by one notation.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A unit jump of the integrator at \(1/2\) on \([0,1]\) contributes \(f(1/2)\). For \(f(x)=x^2\) the integral is \(1/4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace it with jumps of sizes 2 and 3 at \(1/4,3/4\).
+
+\begin{hint}
+Use linearity in the integrator.
+\end{hint}
+
+\begin{solution}
+The value is \(2/16+27/16=29/16\). Continuity of the integrand makes the tag choice immaterial.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapter 6 on the Riemann–Stieltjes integral and functions of bounded variation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

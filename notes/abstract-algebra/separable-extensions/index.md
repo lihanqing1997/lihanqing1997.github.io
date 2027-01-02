@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Test repeated roots using a derivative.
+{: .note-learning-goal}
+
 Separability controls multiplicity of roots. It is invisible over characteristic zero and finite fields because all algebraic extensions there are separable, but it becomes essential in characteristic \(p\).
 
 ### Separable elements and extensions
@@ -118,6 +121,32 @@ For a separable simple extension, the embedding matrix has nonzero
 Vandermonde determinant, making the trace Gram matrix nonsingular. Inseparable
 extensions have fewer embeddings; in the purely inseparable case every trace
 is zero. This criterion explains why discriminants detect separability.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Over characteristic three, \(x^3-1=(x-1)^3\) has derivative zero and a repeated root.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Is \(x^3-x\) separable there?
+
+\begin{hint}
+Compute its derivative.
+\end{hint}
+
+\begin{solution}
+The derivative is \(-1\), coprime to the polynomial. Every root is simple.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 13–14 on field extensions and Galois theory.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

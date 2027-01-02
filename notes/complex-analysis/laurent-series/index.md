@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Choose a Laurent expansion by region.
+{: .note-learning-goal}
+
 ### Annular expansions
 
 \begin{theorem}\label{theorem-annular-expansions}
@@ -123,6 +126,32 @@ while for \(|z|>1\),
 \]
 The domain, not just the center, is part of a Laurent expansion.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(|z|>1\), \(1/(z-1)=\sum_{k\ge1}z^{-k}\) by expanding in \(1/z\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the coefficient of \(z^{-1}\) on \(0<|z|<1\).
+
+\begin{hint}
+Expand in \(z\) instead.
+\end{hint}
+
+\begin{solution}
+There the expansion is \(-\sum_{k\ge0}z^k\). All negative-power coefficients vanish, including the requested one.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 4–5 on local analytic behavior, residues and series.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

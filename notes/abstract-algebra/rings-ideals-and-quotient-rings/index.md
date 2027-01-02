@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute in a quotient ring.
+{: .note-learning-goal}
+
 Rings add multiplication to abelian groups. Ideals are the correct kernels for ring homomorphisms, and quotient rings are the basic way to impose algebraic relations.
 
 ### Rings and ring homomorphisms
@@ -74,6 +77,32 @@ Quotient rings are not merely sets of congruence classes. They are the universal
 {::nomarkdown}
 {% include_relative _figure1.html %}
 {:/nomarkdown}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In \(\mathbb R[x]/(x^2)\), \((1+x)(1-x)=1\), so \(1+x\) is a unit despite the nilpotent element \(x\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Which \(a+bx\) are units?
+
+\begin{hint}
+Inspect the constant term.
+\end{hint}
+
+\begin{solution}
+A zero constant term prevents a product from equaling one. Otherwise \(a^{-1}-ba^{-2}x\) multiplies it to one.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 7–8 on ideals, quotients and factorization.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

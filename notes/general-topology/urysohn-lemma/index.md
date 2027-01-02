@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate two closed sets by a continuous function.
+{: .note-learning-goal}
+
 Urysohn's lemma is the moment normality turns into continuous real-valued functions. It is the technical heart behind metrization and extension theorems.
 
 ### Normal separation by functions
@@ -80,6 +83,32 @@ Apply Urysohn's lemma to the disjoint closed sets \(\{x\}\) and \(F\).
 \begin{remark}\label{remark-consequences}
 This function-separation principle is the entrance to Tychonoff embeddings and Stone–Čech compactification.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For closed disjoint nonempty \(A,B\) in a metric space, \(d(x,A)/(d(x,A)+d(x,B))\) equals zero on \(A\) and one on \(B\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Why can the denominator never vanish?
+
+\begin{hint}
+Use closedness individually.
+\end{hint}
+
+\begin{solution}
+Vanishing forces both distances to be zero. That puts the point in both closed sets, contradicting disjointness.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., §§33–35 on continuous separation and extension.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 23
 ---
 {% capture lesson %}
 
+**Learning goal.** Remove a divergent linear term in a product.
+{: .note-learning-goal}
+
 ### Infinite products
 
 \begin{definition}\label{definition-infinite-products}
@@ -70,7 +73,7 @@ exponential gives a nonzero holomorphic product. Multiplying finitely many
 initial factors completes the result.
 \end{proof}
 
-### Canonical factors
+### Controlling the tail of a canonical product {#canonical-factors-1}
 
 The elementary factors
 \[
@@ -127,6 +130,32 @@ with locally uniform interpretation away from the poles.
 Factorization is nonunique: multiplying by \(e^{h(z)}\) changes no zeros.
 Growth restrictions determine how small the canonical genus and exponential
 factor can be.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The factor \((1-w)e^w\) expands as \(1-w^2/2+O(w^3)\). At \(w=z/n\) the deviations are summable on compact disks.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Why is \(1-z/n\) alone insufficient for absolute product convergence at \(z=1/2\)?
+
+\begin{hint}
+Sum absolute deviations.
+\end{hint}
+
+\begin{solution}
+They are \(1/(2n)\) and form a divergent harmonic series. The exponential correction removes precisely this term.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 4–5 on entire functions, partial fractions, products and normal families.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

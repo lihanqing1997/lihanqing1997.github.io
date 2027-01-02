@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Recover a flow from a vector field.
+{: .note-learning-goal}
+
 A vector field assigns an infinitesimal direction to every point. Its
 integral curves assemble into a local flow, converting differential
 equations into geometric transformations of the manifold.
@@ -107,6 +110,32 @@ On \(\mathbb R^2\), let
 \(y\)-direction, produces a second-order displacement unavailable from either
 field alone at \(x=0\).
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(X=x\partial_x\) the flow is \(e^t x\), since its derivative equals its current value and time zero gives \(x\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the inverse time map.
+
+\begin{hint}
+Reverse time.
+\end{hint}
+
+\begin{solution}
+Multiplying by \(e^{-t}\) cancels \(e^t\), giving the flow at time \(-t\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapters 1–3 and 8–9 on coordinates, tangent maps, vector fields and flows.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

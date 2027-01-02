@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Test convergence on compact sets.
+{: .note-learning-goal}
+
 The compact-open topology is the natural topology on spaces of continuous maps when one wants continuity to be tested uniformly on compact subsets.
 
 ### Subbasic neighborhoods
@@ -115,6 +118,32 @@ finite intersection of subbasic neighborhoods of \(f\), compactness and the
 Lebesgue-number argument produce a positive uniform radius whose ball remains
 inside that intersection.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The functions \(x/n\) converge uniformly to zero on every compact real set by boundedness of the coordinate there.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Is convergence uniform on the whole line?
+
+\begin{hint}
+Choose a moving point.
+\end{hint}
+
+\begin{solution}
+At \(x=n\) the function equals one for every \(n\). Thus the uniform error cannot vanish.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., Chapter 7 on function spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

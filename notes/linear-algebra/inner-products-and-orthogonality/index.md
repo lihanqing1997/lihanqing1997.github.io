@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Apply orthogonalization to a concrete pair.
+{: .note-learning-goal}
+
 An inner product adds metric geometry to vector spaces: lengths, angles, orthogonality, best approximation, and adjoints. Many later decompositions are algebraic consequences of orthogonality.
 
 ### Inner products and norms
@@ -178,6 +181,32 @@ Pythagoras gives
 \]
 The squared residual is nonnegative, proving the bound. Equality holds precisely when \(r=0\), which expresses \(x\) as a linear combination of the family. Conversely, for \(x=\sum c_je_j\), orthonormality gives \(\langle x,e_j\rangle=c_j\) under the linear-first convention, so the residual vanishes.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Project \((1,0)\) onto \((1,1)\) to obtain \((1/2,1/2)\). The residual \((1/2,-1/2)\) has zero dot product with the line.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Repeat with weighted inner product \(2xu+yv\) for vectors \((x,y),(u,v)\).
+
+\begin{hint}
+Divide by the new squared norm.
+\end{hint}
+
+\begin{solution}
+The coefficient is \(2/3\). The residual \((1/3,-2/3)\) is orthogonal since \(2/3-2/3=0\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Axler, *Linear Algebra Done Right*, 3rd ed., Chapters 6–7 on orthogonality and operators on inner product spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 45
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute smoothing of a polynomial.
+{: .note-learning-goal}
+
 Convolution averages a function against translated kernels. Mollifiers use this operation to turn rough functions into smooth approximations.
 
 ### Convolution definition
@@ -145,6 +148,32 @@ For a test function \(\varphi\), Fubini and the definition of weak derivative gi
 \]
 Thus the weak derivative of the smooth convolution is \(\rho_\varepsilon*(\partial^\alpha f)\). The earlier differentiation-under-the-integral formula gives the kernel-derivative representation.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For a symmetric probability kernel with finite second moment \(m_2\), averaging \((x-\epsilon u)^2\) gives \(x^2+\epsilon^2m_2\). Symmetry cancels the linear term.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How does smoothing affect \(ax+b\)?
+
+\begin{hint}
+Use the first moment.
+\end{hint}
+
+\begin{solution}
+Averaging gives \(ax+b-a\epsilon E U=ax+b\). A nonzero mean would instead shift the line.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 8 on convolution and Fourier analysis.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

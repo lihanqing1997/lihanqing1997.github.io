@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Use nested intervals to control uniqueness.
+{: .note-learning-goal}
+
 The real line has many equivalent completeness principles. Good analysis depends on choosing the form that best matches the problem: suprema for monotone arguments, compactness for subsequences, and Cauchy completeness for approximation.
 
 ### Monotone convergence on the line
@@ -72,6 +75,32 @@ A subset of \(\mathbb R\) is compact if and only if it is closed and bounded.
 \begin{proof}
 Compact sets are bounded because the cover by intervals \((-n,n)\) has a finite subcover, and closed because limits of convergent sequences from a compact set must remain in the set. Conversely, a closed bounded set is contained in a compact interval; every sequence has a convergent subsequence by Bolzano-Weierstrass, and closedness keeps the limit in the set. In metric spaces, sequential compactness is equivalent to open-cover compactness.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The intervals \([0,1/n]\) contain zero and have lengths tending to zero, forcing intersection \(\{0\}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if only the left endpoints are removed?
+
+\begin{hint}
+Test an arbitrary positive point.
+\end{hint}
+
+\begin{solution}
+Zero is excluded. Every \(x>0\) is excluded when \(n>1/x\), so the intersection is empty.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapters 1 and 3 on the real number system and convergence.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

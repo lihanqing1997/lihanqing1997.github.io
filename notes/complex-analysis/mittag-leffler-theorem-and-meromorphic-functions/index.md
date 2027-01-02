@@ -11,6 +11,9 @@ note_chapter: 24
 ---
 {% capture lesson %}
 
+**Learning goal.** Adjust partial fractions for convergence.
+{: .note-learning-goal}
+
 ### Meromorphic functions
 
 \begin{definition}\label{definition-meromorphic-functions}
@@ -82,7 +85,7 @@ version uses Runge approximation or a compact exhaustion with holomorphic
 corrections.
 \end{proof}
 
-### Partial fractions
+### Convergence after subtracting analytic terms {#partial-fractions-1}
 
 \begin{example}\label{example-partial-fractions-2}
 Prescribing simple poles of
@@ -118,6 +121,32 @@ Weierstrass solves a multiplicative problem: prescribe zeros. Together they
 construct meromorphic functions with specified divisors and local data. On a
 compact Riemann surface, global residue and divisor-degree constraints appear,
 so arbitrary planar prescriptions are no longer possible.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For fixed \(z\) away from positive integers, \(1/(z-n)+1/n=z/[n(z-n)]\), which is \(O(n^{-2})\) on compact sets.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does the correction alter a residue at \(n\)?
+
+\begin{hint}
+Inspect the principal part.
+\end{hint}
+
+\begin{solution}
+The added constant is analytic there, so the coefficient of \((z-n)^{-1}\) stays one. All other terms form a locally analytic sum.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 4–5 on entire functions, partial fractions, products and normal families.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

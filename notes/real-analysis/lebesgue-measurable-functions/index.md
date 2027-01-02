@@ -11,6 +11,9 @@ note_chapter: 28
 ---
 {% capture lesson %}
 
+**Learning goal.** Check measurability using sublevel sets.
+{: .note-learning-goal}
+
 Measurable functions are functions compatible with sigma-algebras. They are the objects that can be integrated, approximated by simple functions, and compared almost everywhere.
 
 ### Measurability criteria
@@ -141,6 +144,32 @@ Let \(E_k\) denote this exceptional set. Since \(\sum_k\mu(E_k)<\infty\),
 \]
 Outside this null set, \(|f_{n_k}(x)-f(x)|\le2^{-k}\) eventually, proving almost-everywhere convergence. This is the first Borel-Cantelli argument, derived directly from subadditivity.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(1_A\) the set where the value exceeds \(1/2\) is exactly \(A\). The remaining level sets are empty or full, so measurability is equivalent to that of \(A\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+If \(f\) is measurable, prove \(|f|\) is measurable.
+
+\begin{hint}
+Split a positive threshold.
+\end{hint}
+
+\begin{solution}
+For \(t\ge0\) the event is \(\{f>t\}\cup\{f<-t\}\). For negative thresholds it is the whole space.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 2 on integration, convergence and product measures.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Check a complex derivative along competing directions.
+{: .note-learning-goal}
+
 ### Complex derivative
 
 \begin{definition}\label{definition-complex-derivative}
@@ -144,6 +147,32 @@ A \(C^1\) solution of \(f_{\bar z}=0\) is holomorphic; Cauchy's theorem then
 implies it has derivatives of every order and a convergent local power series.
 Thus one first-order elliptic equation forces analyticity. This rigidity is the
 organizing fact behind the rest of the note.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\bar z\) the difference quotient is one on real increments and \(-1\) on imaginary increments. No complex derivative exists.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Where is \(|z|^2\) differentiable?
+
+\begin{hint}
+Separate the linear and quadratic terms.
+\end{hint}
+
+\begin{solution}
+The quotient is \(\bar z+z\bar h/h+\bar h\). The directional term varies unless \(z=0\), where the limit is zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapter 2 on analytic functions and power series.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

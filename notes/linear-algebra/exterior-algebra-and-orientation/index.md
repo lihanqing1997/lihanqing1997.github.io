@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute oriented area with a wedge product.
+{: .note-learning-goal}
+
 Exterior algebra is the algebra of alternating multilinear measurements. It explains determinants, oriented volume, cross products, and differential forms from a linear-algebraic point of view.
 
 ### Alternating tensors
@@ -92,6 +95,32 @@ Thus the wedge product records the oriented area of the parallelogram spanned by
 \begin{example}\label{example-area-forms-in-coordinates}
 In \(F^3\), \(u\wedge v\) represents the oriented plane element spanned by \(u\) and \(v\). Choosing an inner product and orientation lets one identify this bivector with the cross product \(u\times v\), but the bivector is the coordinate-free object.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Expanding \((e_1+2e_2)\wedge(3e_1+e_2)\) gives \((1-6)e_1\wedge e_2\) since repeated directions vanish.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Add five times the first vector to the second. What changes?
+
+\begin{hint}
+Expand the new wedge.
+\end{hint}
+
+\begin{solution}
+The additional term is five times a vector wedged with itself, hence zero. Signed area remains \(-5\) in the chosen orientation.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Greub, *Multilinear Algebra*, treatments of tensor products and exterior powers. Compare universal properties with basis calculations.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

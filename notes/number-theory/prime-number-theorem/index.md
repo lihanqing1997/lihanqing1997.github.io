@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Use the prime number theorem on a multiplicative interval.
+{: .note-learning-goal}
+
 The prime number theorem identifies the first-order density of primes. Its
 analytic proof converts primes into the logarithmic derivative of the zeta
 function and then extracts asymptotics from the behavior at \(s=1\).
@@ -115,6 +118,32 @@ error estimates such as
 \]
 Thus the main term comes from the pole at \(1\), while the precision of prime
 counting is governed by the location of nontrivial zeros.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Since \(\log(2x)/\log x\to1\), subtracting the two prime-counting equivalents gives \(\pi(2x)-\pi(x)\sim x/\log x\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace two by fixed \(c>1\).
+
+\begin{hint}
+Normalize both terms by \(x/\log x\).
+\end{hint}
+
+\begin{solution}
+The normalized terms converge to \(c\) and one respectively, giving interval count asymptotic to \((c-1)x/\log x\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Apostol, *Introduction to Analytic Number Theory*, Chapter 4 on primes and their distribution.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

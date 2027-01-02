@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Read an Euler product coefficient.
+{: .note-learning-goal}
+
 Dirichlet series transform multiplicative arithmetic into complex
 analysis. Their Euler products encode prime factorization, while analytic
 behavior near singularities controls average order and prime distribution.
@@ -122,6 +125,32 @@ Since
 for \(\operatorname{Re}s>k+1\). A convolution identity becomes a product of
 two classical analytic functions.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In the product for \(\zeta(s)\) the \(12^{-s}\) term arises by selecting \(2^{-2s}\) and \(3^{-s}\). Unique prime decomposition gives coefficient one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the coefficient of \(12^{-s}\) in \(\zeta(s)^2\) for real \(s>1\).
+
+\begin{hint}
+Count ordered factor pairs.
+\end{hint}
+
+\begin{solution}
+Each positive divisor determines the first factor and forces the second. There are \((2+1)(1+1)=6\) such pairs.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Apostol, *Introduction to Analytic Number Theory*, Chapter 11 on Dirichlet series and Euler products.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

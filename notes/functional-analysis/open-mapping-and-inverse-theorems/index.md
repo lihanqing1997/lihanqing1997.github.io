@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Test bounded invertibility.
+{: .note-learning-goal}
+
 Surjectivity alone is algebraic, but for Banach spaces it has topological content. The open mapping theorem says that a bounded surjective linear map cannot collapse all small balls into thin sets.
 
 ### Open mapping theorem
@@ -70,6 +73,32 @@ A priori estimates are inverse theorems in analytic language. They say that cont
 \begin{remark}\label{remark-a-priori-estimates}
 The inverse theorem is the abstract form of an a priori estimate. To prove continuous dependence of a solution \(x\) on data \(y=Tx\), it is enough to prove existence and uniqueness in Banach spaces; boundedness of the solution map follows automatically.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \(\ell^2\) multiplying coordinate \(k\) by \(1/k\) is injective. The sequence \(1/k\) has no preimage since a constant one sequence is not square summable.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Show its inverse on the range is unbounded.
+
+\begin{hint}
+Test basis directions.
+\end{hint}
+
+\begin{solution}
+Input \(e_k/k\) to the inverse has norm \(1/k\) and output \(e_k\) has norm one. The ratios diverge.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 2 on Baire category and operator theorems.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

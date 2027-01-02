@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute the adjoint of a shift.
+{: .note-learning-goal}
+
 Spectral theory studies an operator through the complex numbers for which it fails to be invertible. For Hilbert-space operators, the adjoint links this analytic definition to geometry.
 
 ### Hilbert adjoints
@@ -84,6 +87,32 @@ For self-adjoint \(T\), \(\|T\|=\sup\{|\lambda|:\lambda\in\sigma(T)\}\).
 \begin{proof}
 The inequality \(r(T)\le\|T\|\) holds for all bounded operators by the spectral containment above. For self-adjoint \(T\), the \(C^*\)-identity gives \(\|T^2\|=\|T\|^2\), hence by induction \(\|T^{2^n}\|=\|T\|^{2^n}\). The spectral radius formula \(r(T)=\lim_n\|T^n\|^{1/n}\), proved from the resolvent expansion and submultiplicativity, yields \(r(T)=\|T\|\).
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The right shift \(S(x_1,x_2,\ldots)=(0,x_1,\ldots)\) pairs with \(y\) as \(x\) pairs with \((y_2,y_3,\ldots)\). Hence the left shift is its adjoint.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compare \(S^*S\) and \(SS^*\).
+
+\begin{hint}
+Apply both to an arbitrary sequence.
+\end{hint}
+
+\begin{solution}
+The first composition restores every coordinate. The second sets the first coordinate to zero, so it is the projection onto \(e_1^\perp\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 6 on compact operators and spectral theory.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

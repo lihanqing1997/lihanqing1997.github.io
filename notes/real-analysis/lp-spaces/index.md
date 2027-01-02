@@ -11,6 +11,9 @@ note_chapter: 40
 ---
 {% capture lesson %}
 
+**Learning goal.** Find a critical integrability exponent.
+{: .note-learning-goal}
+
 \(L^p\) spaces turn measurable functions modulo almost-everywhere equality into Banach spaces. They are the analytic bridge between measure theory and functional analysis.
 
 ### Norms and equivalence classes
@@ -127,6 +130,32 @@ In \(L^2\),
 \]
 The parallelogram identity is what distinguishes Hilbert geometry from general \(L^p\) geometry. Orthogonal projection, conditional expectation, Fourier series, and least-squares estimation all exploit it.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \((0,1)\), \(x^{-1/3}\) belongs to \(L_2\) since \(\int_0^1x^{-2/3}\mathrm dx=3\). It misses \(L_3\) by logarithmic divergence.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+For which \(p\ge1\) is \(x^{-1/4}\) in \(L_p\)?
+
+\begin{hint}
+Integrate \(x^{-p/4}\).
+\end{hint}
+
+\begin{solution}
+The integral is finite exactly when \(p/4<1\). This gives \(1\le p<4\), excluding the logarithmic endpoint.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 6 on integrability, inequalities and duality.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

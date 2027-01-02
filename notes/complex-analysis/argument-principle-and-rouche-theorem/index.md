@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Count zeros without finding them.
+{: .note-learning-goal}
+
 ### Argument principle
 
 \begin{theorem}\label{theorem-argument-principle}
@@ -119,6 +122,32 @@ If \(f(z)-w_0\) has a zero of order \(m\) at \(z_0\), choose a small disc
 containing no other preimage of \(w_0\). Rouché shows that every nearby
 \(w\ne w_0\) has exactly \(m\) preimages in the disc, counted with
 multiplicity. This is the analytic local degree and explains branch points.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On the unit circle \(|3z^2|=3>|z^4+1|\). Rouché gives two zeros inside for \(z^4+3z^2+1\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Count its zeros inside radius two.
+
+\begin{hint}
+Compare the leading power.
+\end{hint}
+
+\begin{solution}
+On that circle \(16>12+1\), so \(z^4\) dominates. All four zeros are inside.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 4–5 on local analytic behavior, residues and series.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

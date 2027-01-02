@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Recover a representing vector.
+{: .note-learning-goal}
+
 The Riesz representation theorem identifies Hilbert-space duality with the space itself. This is the reason Hilbert spaces support adjoints, variational formulations, and weak equations so cleanly.
 
 ### Hilbert-space duality
@@ -72,6 +75,32 @@ The space \(L^2\) is the canonical infinite-dimensional Hilbert example. Its dua
 \begin{example}\label{example-dual-of-l2}
 For \(H=L^2(\Omega,\mu)\), Riesz says every continuous linear functional has the form \(f(g)=\int g\overline h\,\mathrm{d}\mu\) for a unique \(h\in L^2\). This is the Hilbert-space special case of \(L^p\)-duality.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On real \(L_2[0,1]\) the functional \(f\mapsto\int_0^1 xf(x)\,\mathrm dx\) is represented by \(x\) and has norm \(1/\sqrt3\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find a unit vector attaining its norm.
+
+\begin{hint}
+Normalize the representer.
+\end{hint}
+
+\begin{solution}
+Use \(f(x)=\sqrt3 x\). Its squared norm is one and the functional gives \(\sqrt3/3\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 5 on Hilbert spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

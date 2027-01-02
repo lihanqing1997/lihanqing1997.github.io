@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare rational Cauchy representatives.
+{: .note-learning-goal}
+
 Cauchy completion builds real numbers from rational approximating sequences. It is the metric counterpart of Dedekind's order construction.
 
 ### Cauchy sequences and null sequences
@@ -136,6 +139,32 @@ The metric and order repairs give the same real line.
 \begin{remark}\label{remark-equivalence-with-dedekind-reals}
 A Cauchy class maps to the cut of rationals eventually below its representatives. Conversely, a cut is represented by any rational sequence increasing through the cut and approaching its boundary. These maps are inverse order-preserving field isomorphisms.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The sequences \(2+1/n\) and \(2-1/n\) differ by \(2/n\to0\), so they represent the same real.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does squaring preserve their equivalence?
+
+\begin{hint}
+Factor the difference.
+\end{hint}
+
+\begin{solution}
+Their sum is four and their difference \(2/n\). The squares differ by \(8/n\to0\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapters 1 and 3 on the real number system and convergence.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

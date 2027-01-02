@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Recognize failure of the Baire property.
+{: .note-learning-goal}
+
 Baire category turns topology into a largeness principle: in complete or locally compact settings, countable intersections of dense open sets remain dense.
 
 ### Nowhere dense and meagre sets
@@ -76,6 +79,32 @@ The uniform boundedness principle and open mapping theorem in functional analysi
 \begin{remark}\label{remark-consequences-in-analysis}
 Topological largeness by category differs from measure-theoretic largeness: a set can be dense \(G_\delta\) and have measure zero.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The rationals form a countable union of relatively closed singletons with empty interior in \(\mathbb Q\). Hence they are meagre in themselves.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Construct open dense subsets with empty intersection.
+
+\begin{hint}
+Enumerate the rationals.
+\end{hint}
+
+\begin{solution}
+Remove the \(k\)th rational in the \(k\)th set. Each complement is relatively open dense, while every point is eventually excluded from the intersection.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., Chapter 8 on Baire spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

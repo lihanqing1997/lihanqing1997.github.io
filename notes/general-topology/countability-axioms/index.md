@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare countability properties.
+{: .note-learning-goal}
+
 Countability axioms control how much local or global topological information can be encoded by countable data. They are the reason sequences and countable constructions work in many spaces.
 
 ### First countability
@@ -84,6 +87,32 @@ For a closed subspace \(F\), add \(X\setminus F\) to a cover of \(F\) and take a
 \begin{example}\label{example-lindelof-spaces}
 The Sorgenfrey line is separable and first countable but not second countable; products of Lindelöf spaces need not be Lindelöf.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+An uncountable discrete space has the singleton at each point as a local base, so it is first countable.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can it have a countable base?
+
+\begin{hint}
+Reconstruct each singleton.
+\end{hint}
+
+\begin{solution}
+Every singleton must contain a basic neighborhood of its point. Only that singleton works, so the base must be uncountable.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., Chapter 4 on countability and separation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

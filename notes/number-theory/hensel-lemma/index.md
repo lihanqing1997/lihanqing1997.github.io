@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Lift a simple root by one digit.
+{: .note-learning-goal}
+
 Hensel's lemma is the \(p\)-adic analogue of Newton's method and the
 implicit-function theorem. A simple solution modulo \(p\) lifts uniquely to
 solutions modulo every \(p^n\) and hence to a root in \(\mathbb Z_p\).
@@ -100,6 +103,32 @@ Hensel's lemma turns a nonsingular solution over the residue field into a
 may allow no lift, several lifts, or a whole \(p\)-adic family. Local
 solvability for every \(p\) and over \(\mathbb R\) is necessary for a rational
 solution, but not sufficient for arbitrary Diophantine equations.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(f(x)=x^2-2\), \(x=3\) is a root modulo seven. At \(3+7t\) the condition modulo 49 is \(1+6t\equiv0\bmod7\), giving \(t=1\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Check the lifted root and uniqueness modulo 49 in this residue class.
+
+\begin{hint}
+Evaluate at ten.
+\end{hint}
+
+\begin{solution}
+We have \(10^2-2=98=2(49)\). The linear congruence has a unique solution modulo seven because six is invertible there.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Gouvêa, *p-adic Numbers: An Introduction*, chapters on the p-adic metric, completion and Hensel’s lemma.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

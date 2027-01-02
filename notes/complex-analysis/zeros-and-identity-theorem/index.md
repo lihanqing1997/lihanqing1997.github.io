@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Apply the identity theorem at a limit point.
+{: .note-learning-goal}
+
 ### Order of a zero
 
 \begin{definition}\label{definition-order-of-a-zero}
@@ -75,7 +78,7 @@ f(z)=(z-a)^m
 The bracket is holomorphic and nonzero at \(a\).
 \end{proof}
 
-### Identity theorem
+### Propagation on a connected domain {#identity-theorem-1}
 
 \begin{theorem}\label{theorem-identity-theorem-2}
 If holomorphic functions
@@ -124,6 +127,32 @@ number of zeros inside for all large \(n\), a contradiction.
 
 Zeros are thus stable under locally uniform perturbation when counted with
 multiplicity, provided none cross the boundary of the region being counted.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+An entire function vanishing at every \(1/n\) vanishes identically since the zeros accumulate at zero inside its domain.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Do zeros at every integer suffice?
+
+\begin{hint}
+Locate their accumulation points.
+\end{hint}
+
+\begin{solution}
+No finite accumulation point is forced. The nonzero entire function \(\sin(\pi z)\) vanishes on all integers.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 4–5 on local analytic behavior, residues and series.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

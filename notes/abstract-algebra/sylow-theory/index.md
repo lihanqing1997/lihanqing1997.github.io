@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Apply both Sylow restrictions.
+{: .note-learning-goal}
+
 Sylow theory is the main tool for extracting subgroup information from the prime factorization of a finite group order. It turns divisibility into existence, conjugacy, and counting constraints.
 
 ### p-groups and Sylow subgroups
@@ -81,6 +84,32 @@ If \(|G|=45=3^2\cdot5\), then \(n_5\equiv1\pmod5\) and \(n_5\mid9\). Hence \(n_5
 \begin{remark}\label{remark-how-to-use-the-theorem-without-overusing-it}
 Sylow theory gives subgroup counts but not automatically the whole group structure. Once normal Sylow subgroups are known, one still needs to decide how the subgroups combine, usually through direct or semidirect products.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For order 15, the number of Sylow 5-subgroups divides three and is one modulo five. Only one works, hence normality.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Repeat for order 20.
+
+\begin{hint}
+List divisors of four.
+\end{hint}
+
+\begin{solution}
+Among 1, 2 and 4 only 1 is one modulo five. The unique subgroup of order five is normal.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 1–4 on subgroups, quotient maps and actions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 48
 ---
 {% capture lesson %}
 
+**Learning goal.** Use a continuity set in weak convergence.
+{: .note-learning-goal}
+
 Weak convergence of measures is convergence seen through bounded continuous test functions. It is the topology behind distributional convergence in probability and statistics.
 
 ### Bounded-continuous test functions
@@ -149,6 +152,32 @@ for every \(n\), while the limiting mean is \(0\); second moments even diverge. 
 \begin{remark}\label{remark-weak-convergence-does-not-control-unbounded-moments}
 Central limit theorems, bootstrap consistency, empirical-process convergence, and posterior weak convergence all use this topology or its function-space analogues. The recurring proof pattern is tightness plus identification of every subsequential limit.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Point masses at \(1/n\) converge weakly to \(\delta_0\) by evaluation against continuous functions. Their masses on \(\{0\}\) never approach one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Check convergence on \([-1,1]\).
+
+\begin{hint}
+Inspect its boundary.
+\end{hint}
+
+\begin{solution}
+Neither endpoint carries limiting mass. All the approximating point masses lie inside, so all probabilities equal one.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Billingsley, *Convergence of Probability Measures*, 2nd ed., §§2 and 5 on weak convergence and tightness.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Test closure under linear combinations.
+{: .note-learning-goal}
+
 The first question in linear algebra is not how to compute with matrices, but what kind of objects admit addition and scalar multiplication. Vector spaces isolate exactly the algebraic rules needed for linear combination arguments.
 
 ### Vector space axioms and first examples
@@ -81,6 +84,32 @@ A line in \(\mathbb R^2\) not passing through the origin, such as \(\{(x,1):x\in
 \begin{remark}\label{remark-affine-subspaces-and-a-common-mistake}
 The habit to build is this: whenever a problem gives a set of vectors, first ask for the subspace it spans, the linear equations it satisfies, and how it sits inside sums and intersections with other subspaces. Those three views recur throughout the note.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The plane \(x+y+z=0\) is the kernel of a linear functional, since the sum of a linear combination is the same combination of the sums.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Is the union of the two coordinate axes a subspace?
+
+\begin{hint}
+Add one point from each axis.
+\end{hint}
+
+\begin{solution}
+Both unit vectors belong to the union. Their sum \((1,1)\) belongs to neither axis, so addition fails.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Axler, *Linear Algebra Done Right*, 3rd ed., Chapters 1–3 on bases, linear maps and quotients.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

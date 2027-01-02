@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Determine whether coefficients are unique.
+{: .note-learning-goal}
+
 Linear algebra becomes powerful when finite lists of vectors are treated as systems of generators and relations. Span records what can be built; linear independence records whether the building instructions are unique.
 
 ### Linear combinations and span
@@ -79,6 +82,32 @@ For vectors in \(F^m\), place the vectors as columns of a matrix \(A\). The span
 \begin{counterexample}\label{counterexample-computing-span-and-independence}
 Three nonzero vectors in \(\mathbb R^3\) need not span \(\mathbb R^3\). For instance \((1,0,0),(0,1,0),(1,1,0)\) are all contained in the plane \(z=0\) and are linearly dependent. Counting vectors is not enough; one must test relations.
 \end{counterexample}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Writing \((3,1)=a(1,1)+b(1,-1)\) gives \(a+b=3,a-b=1\), hence \(a=2,b=1\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Append \((2,0)\) and find all representations.
+
+\begin{hint}
+Sum the first two vectors.
+\end{hint}
+
+\begin{solution}
+If the third coefficient is \(t\), subtract its contribution to get \(a=2-t,b=1-t\). Every real \(t\) works, destroying uniqueness.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Axler, *Linear Algebra Done Right*, 3rd ed., Chapters 1–3 on bases, linear maps and quotients.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

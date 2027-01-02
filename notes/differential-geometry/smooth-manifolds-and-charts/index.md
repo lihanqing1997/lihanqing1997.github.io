@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Check a coordinate change.
+{: .note-learning-goal}
+
 Differential geometry begins by separating the intrinsic space from the
 coordinates used to calculate on it. A manifold is locally Euclidean, while
 compatibility of charts makes differentiation independent of the chosen
@@ -106,6 +109,32 @@ Partitions of unity turn local constructions into global ones. They build
 Riemannian metrics, patch local differential forms, and permit integration
 without choosing a global chart. Their existence is the practical reason
 that paracompactness is built into the manifold convention.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \(x>0\) the transition \(u=\log x\) has smooth inverse \(x=e^u\), giving compatible charts.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can \(x^3\) serve as a compatible coordinate near zero on the standard line?
+
+\begin{hint}
+Inspect the inverse.
+\end{hint}
+
+\begin{solution}
+The cube root has no finite derivative at zero, so compatibility fails.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapters 1–3 and 8–9 on coordinates, tangent maps, vector fields and flows.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify invariant lines over a chosen field.
+{: .note-learning-goal}
+
 Eigenvectors are directions preserved by a linear operator. Invariant subspaces are the broader objects: regions of a vector space on which the operator can be studied independently.
 
 ### Invariant subspaces
@@ -102,6 +105,32 @@ If \(p(T)q(T)=0\) and \(p,q\) are coprime, then \(V=\ker p(T)\oplus\ker q(T)\). 
 \begin{remark}\label{remark-invariant-subspaces-from-polynomials}
 Eigenvalues are not merely roots of a polynomial. They signal a decomposition problem: can the whole space be assembled from invariant one-dimensional or generalized invariant pieces?
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A quarter-turn squares to \(-I\), so any eigenvalue satisfies \(\lambda^2=-1\). No real line is invariant.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+For \((x,y)\mapsto(-y,x)\) find a complex eigenvector at \(i\).
+
+\begin{hint}
+Set \(x=1\).
+\end{hint}
+
+\begin{solution}
+The first equation gives \(y=-i\). The second reads \(1=i(-i)\), so \((1,-i)\) works.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Axler, *Linear Algebra Done Right*, 3rd ed., Chapters 5 and 8 on invariant spaces and generalized eigenvectors.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

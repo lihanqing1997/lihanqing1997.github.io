@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Test integrality by a monic polynomial.
+{: .note-learning-goal}
+
 A number field enlarges \(\mathbb Q\) by adjoining algebraic numbers.
 Its ring of integers is the correct replacement for \(\mathbb Z\): it is
 stable under arithmetic, has a finite integral basis, and supports norms,
@@ -113,6 +116,32 @@ N(a+bi)=a^2+b^2,\qquad d_K=-4.
 The norm turns factorization questions into equations over ordinary
 integers.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(a=(1+\sqrt5)/2\), \(a^2-a-1=0\). The monic integer equation proves integrality.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Show \(a^{-1}\) is integral.
+
+\begin{hint}
+Solve for the inverse and substitute.
+\end{hint}
+
+\begin{solution}
+Since \(a(a-1)=1\), put \(b=a-1\). Substitution gives \(b^2+b-1=0\), proving integrality.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Marcus, *Number Fields*, sections on rings of integers, factorization of ideals, the class group and units.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

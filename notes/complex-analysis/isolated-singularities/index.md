@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Classify a singularity by its leading term.
+{: .note-learning-goal}
+
 ### Three types
 
 \begin{definition}\label{definition-three-types}
@@ -113,6 +116,32 @@ The point \(\infty\) is studied through \(g(w)=f(1/w)\) at \(w=0\). An
 entire function has a removable singularity at infinity exactly when it is
 constant, a pole exactly when it is a polynomial, and an essential singularity
 exactly when it is transcendental entire.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Since \(\sin z=z-z^3/6+\cdots\), \(\sin z/z^3\) has leading term \(z^{-2}\) and a double pole.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Classify \((1-\cos z)/z^2\) at zero.
+
+\begin{hint}
+Expand the cosine.
+\end{hint}
+
+\begin{solution}
+The numerator is \(z^2/2+O(z^4)\). Division leaves a convergent power series with constant \(1/2\), so the singularity is removable.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 4–5 on local analytic behavior, residues and series.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 42
 ---
 {% capture lesson %}
 
+**Learning goal.** Test weak convergence with dual coordinates.
+{: .note-learning-goal}
+
 Duality identifies continuous linear functionals on \(L^p\) spaces. Weak convergence then becomes convergence against all dual test functions.
 
 ### Continuous functionals from \(L^q\)
@@ -139,6 +142,32 @@ The spaces \(L^p\), \(1<p<\infty\), are uniformly convex. If \(\|f_n-f\|_p\) sta
 \]
 to stay strictly below the common limiting norm. But the midpoints converge weakly to \(f\), and weak lower semicontinuity gives the opposite inequality. Hence the norm difference must vanish.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In \(\ell^2\) the unit vectors pair with each fixed \(y\) to give \(y_n\to0\). Their norms remain one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does the same weak limit hold in \(\ell^1\)?
+
+\begin{hint}
+Use a bounded sequence in the dual.
+\end{hint}
+
+\begin{solution}
+The all-ones functional has value one at each basis vector, so weak convergence to zero fails.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 6 on integrability, inequalities and duality.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

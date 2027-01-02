@@ -11,6 +11,9 @@ note_chapter: 24
 ---
 {% capture lesson %}
 
+**Learning goal.** Select the solvable coordinate of an implicit equation.
+{: .note-learning-goal}
+
 The inverse and implicit function theorems say that a nonlinear map with invertible linearization behaves locally like that linearization.
 
 ### Local linear invertibility
@@ -150,6 +153,32 @@ Let \(G(x,y)=x^2+y^2-1\). At a point \((a,b)\) on the unit circle with \(b\ne0\)
 \]
 The failure at \((\pm1,0)\) does not mean the circle is singular; it means that there one should solve for \(x\) as a function of \(y\).
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \(x^2+y^2=1\) at \((0,1)\) the derivative in \(y\) is 2, giving a local graph with slope \(-x/y=0\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What graph works near \((1,0)\)?
+
+\begin{hint}
+Exchange the coordinate roles.
+\end{hint}
+
+\begin{solution}
+The derivative in \(x\) is 2. Locally \(x=\sqrt{1-y^2}\) with derivative zero at \(y=0\). A single-valued graph in \(x\) would miss one branch.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapter 9 on functions of several variables.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

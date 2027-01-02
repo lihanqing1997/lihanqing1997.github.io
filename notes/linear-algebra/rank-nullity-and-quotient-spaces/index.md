@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify a quotient through a linear map.
+{: .note-learning-goal}
+
 Rank-nullity is the fundamental accounting identity for a linear map. Quotient spaces explain why the kernel is exactly the information lost by the map.
 
 ### Rank and nullity
@@ -101,6 +104,32 @@ In the quotient, all vectors on the line \((x,y,z)+t(1,-1,1)\) represent the sam
 \]
 is well-defined because adding a vector from \(\ker T\) does not change \(T(v)\). This is the first isomorphism theorem in a concrete coordinate form.
 \end{calculation}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Evaluation at zero on quadratics has kernel spanned by \(x,x^2\) and image the scalar field. Each coset has a unique constant representative.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Use differentiation instead over the reals.
+
+\begin{hint}
+Identify polynomials with zero derivative.
+\end{hint}
+
+\begin{solution}
+The kernel consists of constants. Since \(ax+b\) is the derivative of \(ax^2/2+bx\), the quotient is isomorphic to the two-dimensional linear polynomial space.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Axler, *Linear Algebra Done Right*, 3rd ed., Chapters 1–3 on bases, linear maps and quotients.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

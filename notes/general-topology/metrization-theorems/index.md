@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Disprove metrizability with a separation property.
+{: .note-learning-goal}
+
 Metrization theorems ask when an abstract topology comes from a metric. They identify which countability and separation assumptions make topology quantitatively measurable.
 
 ### Metrics and induced topology
@@ -80,6 +83,32 @@ The development gives controlled local neighborhoods, and \(\sigma\)-local finit
 \begin{example}\label{example-moore-and-paracompact-variants}
 Many function spaces are not metrizable because they fail first countability or have no countable/local-finite basis compatible with the relevant topology.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+An infinite cofinite space cannot carry a compatible metric because every two nonempty open sets intersect.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Which property of metric balls contradicts this?
+
+\begin{hint}
+Take two distinct centers.
+\end{hint}
+
+\begin{solution}
+Balls of radii one third of the center distance are disjoint by the triangle inequality, giving Hausdorff separation.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., Chapter 6 on metrization and paracompactness.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

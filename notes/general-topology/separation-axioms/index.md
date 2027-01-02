@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate the first two separation axioms.
+{: .note-learning-goal}
+
 Separation axioms measure how strongly a topology can distinguish points and closed sets. They are the hypotheses that make limits unique, compact sets closed, and function-extension theorems possible.
 
 ### The point-separation hierarchy
@@ -84,6 +87,32 @@ The detailed dyadic construction is given in the Urysohn lemma page. The separat
 \begin{remark}\label{remark-function-separation}
 This is the bridge from pure open-set topology to analysis on topological spaces.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In an infinite cofinite space singletons are closed, yet two nonempty open sets intersect since their complements have finite union.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can a sequence of distinct points have two limits?
+
+\begin{hint}
+Check avoidance of finite sets.
+\end{hint}
+
+\begin{solution}
+Every finite set contains at most finitely many terms. Thus the sequence eventually belongs to every neighborhood of every point.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., Chapters 2 and 4 on separation axioms.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a weighted adjoint.
+{: .note-learning-goal}
+
 The dual space records all linear measurements of vectors. Adjoints move linear maps from vectors to measurements, or from one side of an inner product to the other.
 
 ### Linear functionals and dual bases
@@ -123,6 +126,32 @@ If \(B=(v_1,\ldots,v_n)\) is a basis of \(V\), the dual basis \(B^*=(\varepsilon
 \begin{calculation}\label{calculation-the-coordinate-dual-basis}
 If \(T:V\to W\) has matrix \(A\) in bases \(B,C\), then \(T':W^*\to V^*\) has matrix \(A^\top\) in the dual bases. Indeed, the coefficient of \(\varepsilon^i\) in \(T'\eta^j\) is \(\eta^j(Tv_i)\), the \((j,i)\)-entry of \(A\).
 \end{calculation}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With inner product \(x^\top Wy\), \(W=\operatorname{diag}(2,1)\), the swap map has adjoint \(W^{-1}A^\top W\) sending \((u,v)\) to \((v/2,2u)\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Check the adjoint identity directly.
+
+\begin{hint}
+Pair both maps with arbitrary vectors.
+\end{hint}
+
+\begin{solution}
+The left pairing is \(2yu+xv\). The right is \(2x(v/2)+y(2u)\), the same expression.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Axler, *Linear Algebra Done Right*, 3rd ed., Chapters 3 and 7 on dual and adjoint maps.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

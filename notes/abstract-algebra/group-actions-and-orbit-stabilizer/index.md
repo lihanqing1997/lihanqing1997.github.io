@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Count an orbit without listing its elements.
+{: .note-learning-goal}
+
 A group action is a way for an abstract group to act as symmetries of a set. It is the bridge from group structure to counting, geometry, conjugacy, and representation theory.
 
 ### Actions as homomorphisms into symmetric groups
@@ -92,6 +95,32 @@ The rotations of a square act on colorings of its vertices with two colors. Burn
 {::nomarkdown}
 {% include_relative _figure1.html %}
 {:/nomarkdown}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The rotations of a cube act transitively on six faces. Four rotations fix a chosen face, giving group order 24.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How many rotations fix a chosen vertex?
+
+\begin{hint}
+Use the eight vertices.
+\end{hint}
+
+\begin{solution}
+The action is transitive on vertices, so each stabilizer has order \(24/8=3\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 1–4 on subgroups, quotient maps and actions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

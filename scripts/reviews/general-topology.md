@@ -18,336 +18,356 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [topological-spaces-and-open-sets](../../notes/general-topology/topological-spaces-and-open-sets/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L27](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L27)
-- [proof L31](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L31)
-- [proposition L43](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L43)
-- [proof L47](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L47)
-- [corollary L51](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L51)
-- [proof L55](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L55)
-- [proposition L67](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L67)
-- [proof L71](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L71)
-- [proposition L83](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L83)
-- [proof L87](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L87)
+- [proposition L30](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L30)
+- [proof L34](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L34)
+- [proposition L46](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L46)
+- [proof L50](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L50)
+- [corollary L54](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L54)
+- [proof L58](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L58)
+- [proposition L70](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L70)
+- [proof L74](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L74)
+- [proposition L86](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L86)
+- [proof L90](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L90)
+- [solution L114](../../notes/general-topology/topological-spaces-and-open-sets/index.md#L114) — compact
 
 ## [bases-and-subbases](../../notes/general-topology/bases-and-subbases/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L24](../../notes/general-topology/bases-and-subbases/index.md#L24)
-- [proof L28](../../notes/general-topology/bases-and-subbases/index.md#L28)
-- [proposition L36](../../notes/general-topology/bases-and-subbases/index.md#L36)
-- [proof L40](../../notes/general-topology/bases-and-subbases/index.md#L40)
-- [corollary L44](../../notes/general-topology/bases-and-subbases/index.md#L44)
-- [proof L48](../../notes/general-topology/bases-and-subbases/index.md#L48)
-- [proposition L60](../../notes/general-topology/bases-and-subbases/index.md#L60)
-- [proof L64](../../notes/general-topology/bases-and-subbases/index.md#L64)
-- [theorem L72](../../notes/general-topology/bases-and-subbases/index.md#L72)
-- [proof L76](../../notes/general-topology/bases-and-subbases/index.md#L76)
+- [proposition L27](../../notes/general-topology/bases-and-subbases/index.md#L27)
+- [proof L31](../../notes/general-topology/bases-and-subbases/index.md#L31)
+- [proposition L39](../../notes/general-topology/bases-and-subbases/index.md#L39)
+- [proof L43](../../notes/general-topology/bases-and-subbases/index.md#L43)
+- [corollary L47](../../notes/general-topology/bases-and-subbases/index.md#L47)
+- [proof L51](../../notes/general-topology/bases-and-subbases/index.md#L51)
+- [proposition L63](../../notes/general-topology/bases-and-subbases/index.md#L63)
+- [proof L67](../../notes/general-topology/bases-and-subbases/index.md#L67)
+- [theorem L75](../../notes/general-topology/bases-and-subbases/index.md#L75)
+- [proof L79](../../notes/general-topology/bases-and-subbases/index.md#L79)
+- [solution L103](../../notes/general-topology/bases-and-subbases/index.md#L103) — compact
 
 ## [continuity-and-homeomorphisms](../../notes/general-topology/continuity-and-homeomorphisms/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L24](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L24)
-- [proof L28](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L28)
-- [proposition L36](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L36)
-- [proof L40](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L40) — shortcut (“immediate”)
-- [proposition L56](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L56)
-- [proof L60](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L60)
-- [proposition L76](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L76)
-- [proof L80](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L80)
+- [proposition L27](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L27)
+- [proof L31](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L31)
+- [proposition L39](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L39)
+- [proof L43](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L43) — shortcut (“immediate”)
+- [proposition L59](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L59)
+- [proof L63](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L63)
+- [proposition L79](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L79)
+- [proof L83](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L83)
+- [solution L107](../../notes/general-topology/continuity-and-homeomorphisms/index.md#L107) — compact
 
 ## [subspaces-and-quotient-spaces](../../notes/general-topology/subspaces-and-quotient-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L24](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L24)
-- [proof L28](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L28)
-- [proposition L32](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L32)
-- [proof L36](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L36)
-- [proposition L48](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L48)
-- [proof L52](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L52)
-- [theorem L60](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L60)
-- [proof L64](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L64)
-- [corollary L68](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L68)
-- [proof L72](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L72) — compact
-- [proposition L84](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L84)
-- [proof L88](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L88)
-- [proposition L109](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L109) — trace
+- [proposition L27](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L27)
+- [proof L31](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L31)
+- [proposition L35](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L35)
+- [proof L39](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L39)
+- [proposition L51](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L51)
+- [proof L55](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L55)
+- [theorem L63](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L63)
+- [proof L67](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L67)
+- [corollary L71](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L71)
+- [proof L75](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L75) — compact
+- [proposition L87](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L87)
+- [proof L91](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L91)
+- [proposition L112](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L112) — trace
+- [solution L151](../../notes/general-topology/subspaces-and-quotient-spaces/index.md#L151) — compact
 
 ## [product-topology](../../notes/general-topology/product-topology/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L24](../../notes/general-topology/product-topology/index.md#L24)
-- [proof L28](../../notes/general-topology/product-topology/index.md#L28)
-- [theorem L36](../../notes/general-topology/product-topology/index.md#L36)
-- [proof L40](../../notes/general-topology/product-topology/index.md#L40)
-- [remark L44](../../notes/general-topology/product-topology/index.md#L44) — prose
-- [proposition L56](../../notes/general-topology/product-topology/index.md#L56)
-- [proof L60](../../notes/general-topology/product-topology/index.md#L60)
-- [proposition L68](../../notes/general-topology/product-topology/index.md#L68)
-- [proof L72](../../notes/general-topology/product-topology/index.md#L72)
-- [corollary L76](../../notes/general-topology/product-topology/index.md#L76)
-- [proof L80](../../notes/general-topology/product-topology/index.md#L80)
+- [proposition L27](../../notes/general-topology/product-topology/index.md#L27)
+- [proof L31](../../notes/general-topology/product-topology/index.md#L31)
+- [theorem L39](../../notes/general-topology/product-topology/index.md#L39)
+- [proof L43](../../notes/general-topology/product-topology/index.md#L43)
+- [remark L47](../../notes/general-topology/product-topology/index.md#L47) — prose
+- [proposition L59](../../notes/general-topology/product-topology/index.md#L59)
+- [proof L63](../../notes/general-topology/product-topology/index.md#L63)
+- [proposition L71](../../notes/general-topology/product-topology/index.md#L71)
+- [proof L75](../../notes/general-topology/product-topology/index.md#L75)
+- [corollary L79](../../notes/general-topology/product-topology/index.md#L79)
+- [proof L83](../../notes/general-topology/product-topology/index.md#L83)
+- [solution L132](../../notes/general-topology/product-topology/index.md#L132) — compact
 
 ## [separation-axioms](../../notes/general-topology/separation-axioms/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L24](../../notes/general-topology/separation-axioms/index.md#L24)
-- [proof L28](../../notes/general-topology/separation-axioms/index.md#L28)
-- [proposition L44](../../notes/general-topology/separation-axioms/index.md#L44)
-- [proof L48](../../notes/general-topology/separation-axioms/index.md#L48)
-- [proposition L56](../../notes/general-topology/separation-axioms/index.md#L56)
-- [proof L60](../../notes/general-topology/separation-axioms/index.md#L60)
-- [corollary L64](../../notes/general-topology/separation-axioms/index.md#L64)
-- [proof L68](../../notes/general-topology/separation-axioms/index.md#L68)
-- [theorem L76](../../notes/general-topology/separation-axioms/index.md#L76)
-- [proof L80](../../notes/general-topology/separation-axioms/index.md#L80)
+- [proposition L27](../../notes/general-topology/separation-axioms/index.md#L27)
+- [proof L31](../../notes/general-topology/separation-axioms/index.md#L31)
+- [proposition L47](../../notes/general-topology/separation-axioms/index.md#L47)
+- [proof L51](../../notes/general-topology/separation-axioms/index.md#L51)
+- [proposition L59](../../notes/general-topology/separation-axioms/index.md#L59)
+- [proof L63](../../notes/general-topology/separation-axioms/index.md#L63)
+- [corollary L67](../../notes/general-topology/separation-axioms/index.md#L67)
+- [proof L71](../../notes/general-topology/separation-axioms/index.md#L71)
+- [theorem L79](../../notes/general-topology/separation-axioms/index.md#L79)
+- [proof L83](../../notes/general-topology/separation-axioms/index.md#L83)
+- [solution L107](../../notes/general-topology/separation-axioms/index.md#L107) — compact
 
 ## [compactness](../../notes/general-topology/compactness/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L24](../../notes/general-topology/compactness/index.md#L24)
-- [proof L28](../../notes/general-topology/compactness/index.md#L28)
-- [proposition L32](../../notes/general-topology/compactness/index.md#L32)
-- [proof L36](../../notes/general-topology/compactness/index.md#L36)
-- [theorem L44](../../notes/general-topology/compactness/index.md#L44)
-- [proof L48](../../notes/general-topology/compactness/index.md#L48)
-- [corollary L52](../../notes/general-topology/compactness/index.md#L52)
-- [proof L56](../../notes/general-topology/compactness/index.md#L56)
-- [theorem L64](../../notes/general-topology/compactness/index.md#L64)
-- [proof L68](../../notes/general-topology/compactness/index.md#L68)
-- [theorem L76](../../notes/general-topology/compactness/index.md#L76)
-- [proof L80](../../notes/general-topology/compactness/index.md#L80)
-- [theorem L92](../../notes/general-topology/compactness/index.md#L92)
-- [proof L99](../../notes/general-topology/compactness/index.md#L99)
+- [proposition L27](../../notes/general-topology/compactness/index.md#L27)
+- [proof L31](../../notes/general-topology/compactness/index.md#L31)
+- [proposition L35](../../notes/general-topology/compactness/index.md#L35)
+- [proof L39](../../notes/general-topology/compactness/index.md#L39)
+- [theorem L47](../../notes/general-topology/compactness/index.md#L47)
+- [proof L51](../../notes/general-topology/compactness/index.md#L51)
+- [corollary L55](../../notes/general-topology/compactness/index.md#L55)
+- [proof L59](../../notes/general-topology/compactness/index.md#L59)
+- [theorem L67](../../notes/general-topology/compactness/index.md#L67)
+- [proof L71](../../notes/general-topology/compactness/index.md#L71)
+- [theorem L79](../../notes/general-topology/compactness/index.md#L79)
+- [proof L83](../../notes/general-topology/compactness/index.md#L83)
+- [theorem L95](../../notes/general-topology/compactness/index.md#L95)
+- [proof L102](../../notes/general-topology/compactness/index.md#L102)
+- [solution L138](../../notes/general-topology/compactness/index.md#L138) — compact
 
 ## [connectedness-and-path-connectedness](../../notes/general-topology/connectedness-and-path-connectedness/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L24](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L24)
-- [proof L28](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L28)
-- [theorem L36](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L36)
-- [proof L40](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L40)
-- [corollary L44](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L44)
-- [proof L48](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L48)
-- [proposition L60](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L60)
-- [proof L64](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L64)
-- [proposition L80](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L80)
-- [proof L84](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L84)
+- [proposition L27](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L27)
+- [proof L31](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L31)
+- [theorem L39](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L39)
+- [proof L43](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L43)
+- [corollary L47](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L47)
+- [proof L51](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L51)
+- [proposition L63](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L63)
+- [proof L67](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L67)
+- [proposition L83](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L83)
+- [proof L87](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L87)
+- [solution L111](../../notes/general-topology/connectedness-and-path-connectedness/index.md#L111) — compact
 
 ## [local-compactness-and-one-point-compactification](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L24](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L24)
-- [proof L28](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L28)
-- [theorem L40](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L40)
-- [proof L44](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L44)
-- [proposition L52](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L52)
-- [proof L56](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L56)
-- [corollary L60](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L60)
-- [proof L64](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L64) — compact
-- [proposition L76](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L76)
-- [proof L80](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L80)
-- [theorem L88](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L88)
-- [proof L94](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L94)
+- [proposition L27](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L27)
+- [proof L31](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L31)
+- [theorem L43](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L43)
+- [proof L47](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L47)
+- [proposition L55](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L55)
+- [proof L59](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L59)
+- [corollary L63](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L63)
+- [proof L67](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L67) — compact
+- [proposition L79](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L79)
+- [proof L83](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L83)
+- [theorem L91](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L91)
+- [proof L97](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L97)
+- [solution L140](../../notes/general-topology/local-compactness-and-one-point-compactification/index.md#L140) — compact
 
 ## [countability-axioms](../../notes/general-topology/countability-axioms/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L24](../../notes/general-topology/countability-axioms/index.md#L24)
-- [proof L28](../../notes/general-topology/countability-axioms/index.md#L28)
-- [proposition L44](../../notes/general-topology/countability-axioms/index.md#L44)
-- [proof L48](../../notes/general-topology/countability-axioms/index.md#L48)
-- [theorem L60](../../notes/general-topology/countability-axioms/index.md#L60)
-- [proof L64](../../notes/general-topology/countability-axioms/index.md#L64)
-- [proposition L76](../../notes/general-topology/countability-axioms/index.md#L76)
-- [proof L80](../../notes/general-topology/countability-axioms/index.md#L80)
+- [proposition L27](../../notes/general-topology/countability-axioms/index.md#L27)
+- [proof L31](../../notes/general-topology/countability-axioms/index.md#L31)
+- [proposition L47](../../notes/general-topology/countability-axioms/index.md#L47)
+- [proof L51](../../notes/general-topology/countability-axioms/index.md#L51)
+- [theorem L63](../../notes/general-topology/countability-axioms/index.md#L63)
+- [proof L67](../../notes/general-topology/countability-axioms/index.md#L67)
+- [proposition L79](../../notes/general-topology/countability-axioms/index.md#L79)
+- [proof L83](../../notes/general-topology/countability-axioms/index.md#L83)
+- [solution L107](../../notes/general-topology/countability-axioms/index.md#L107) — compact
 
 ## [nets-and-filters](../../notes/general-topology/nets-and-filters/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L32](../../notes/general-topology/nets-and-filters/index.md#L32)
-- [proof L36](../../notes/general-topology/nets-and-filters/index.md#L36)
-- [corollary L40](../../notes/general-topology/nets-and-filters/index.md#L40)
-- [proof L44](../../notes/general-topology/nets-and-filters/index.md#L44) — shortcut (“immediately”)
-- [proposition L56](../../notes/general-topology/nets-and-filters/index.md#L56)
-- [proof L60](../../notes/general-topology/nets-and-filters/index.md#L60)
-- [theorem L72](../../notes/general-topology/nets-and-filters/index.md#L72)
-- [proof L76](../../notes/general-topology/nets-and-filters/index.md#L76)
+- [theorem L35](../../notes/general-topology/nets-and-filters/index.md#L35)
+- [proof L39](../../notes/general-topology/nets-and-filters/index.md#L39)
+- [corollary L43](../../notes/general-topology/nets-and-filters/index.md#L43)
+- [proof L47](../../notes/general-topology/nets-and-filters/index.md#L47) — shortcut (“immediately”)
+- [proposition L59](../../notes/general-topology/nets-and-filters/index.md#L59)
+- [proof L63](../../notes/general-topology/nets-and-filters/index.md#L63)
+- [theorem L75](../../notes/general-topology/nets-and-filters/index.md#L75)
+- [proof L79](../../notes/general-topology/nets-and-filters/index.md#L79)
+- [solution L99](../../notes/general-topology/nets-and-filters/index.md#L99) — compact
 
 ## [tychonoff-theorem](../../notes/general-topology/tychonoff-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/general-topology/tychonoff-theorem/index.md#L20)
-- [proof L24](../../notes/general-topology/tychonoff-theorem/index.md#L24)
-- [proof L36](../../notes/general-topology/tychonoff-theorem/index.md#L36)
-- [theorem L48](../../notes/general-topology/tychonoff-theorem/index.md#L48)
-- [proof L52](../../notes/general-topology/tychonoff-theorem/index.md#L52)
-- [corollary L56](../../notes/general-topology/tychonoff-theorem/index.md#L56)
-- [proof L60](../../notes/general-topology/tychonoff-theorem/index.md#L60)
-- [corollary L68](../../notes/general-topology/tychonoff-theorem/index.md#L68)
-- [proof L72](../../notes/general-topology/tychonoff-theorem/index.md#L72) — compact
+- [theorem L23](../../notes/general-topology/tychonoff-theorem/index.md#L23)
+- [proof L27](../../notes/general-topology/tychonoff-theorem/index.md#L27)
+- [proof L39](../../notes/general-topology/tychonoff-theorem/index.md#L39)
+- [theorem L51](../../notes/general-topology/tychonoff-theorem/index.md#L51)
+- [proof L55](../../notes/general-topology/tychonoff-theorem/index.md#L55)
+- [corollary L59](../../notes/general-topology/tychonoff-theorem/index.md#L59)
+- [proof L63](../../notes/general-topology/tychonoff-theorem/index.md#L63)
+- [corollary L71](../../notes/general-topology/tychonoff-theorem/index.md#L71)
+- [proof L75](../../notes/general-topology/tychonoff-theorem/index.md#L75) — compact
+- [solution L103](../../notes/general-topology/tychonoff-theorem/index.md#L103) — compact
 
 ## [urysohn-lemma](../../notes/general-topology/urysohn-lemma/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/general-topology/urysohn-lemma/index.md#L20)
-- [proof L24](../../notes/general-topology/urysohn-lemma/index.md#L24)
-- [lemma L36](../../notes/general-topology/urysohn-lemma/index.md#L36)
-- [proof L40](../../notes/general-topology/urysohn-lemma/index.md#L40)
-- [proposition L44](../../notes/general-topology/urysohn-lemma/index.md#L44)
-- [proof L48](../../notes/general-topology/urysohn-lemma/index.md#L48)
-- [proposition L60](../../notes/general-topology/urysohn-lemma/index.md#L60)
-- [proof L64](../../notes/general-topology/urysohn-lemma/index.md#L64)
-- [corollary L72](../../notes/general-topology/urysohn-lemma/index.md#L72)
-- [proof L76](../../notes/general-topology/urysohn-lemma/index.md#L76) — compact
+- [theorem L23](../../notes/general-topology/urysohn-lemma/index.md#L23)
+- [proof L27](../../notes/general-topology/urysohn-lemma/index.md#L27)
+- [lemma L39](../../notes/general-topology/urysohn-lemma/index.md#L39)
+- [proof L43](../../notes/general-topology/urysohn-lemma/index.md#L43)
+- [proposition L47](../../notes/general-topology/urysohn-lemma/index.md#L47)
+- [proof L51](../../notes/general-topology/urysohn-lemma/index.md#L51)
+- [proposition L63](../../notes/general-topology/urysohn-lemma/index.md#L63)
+- [proof L67](../../notes/general-topology/urysohn-lemma/index.md#L67)
+- [corollary L75](../../notes/general-topology/urysohn-lemma/index.md#L75)
+- [proof L79](../../notes/general-topology/urysohn-lemma/index.md#L79) — compact
+- [solution L103](../../notes/general-topology/urysohn-lemma/index.md#L103) — compact
 
 ## [tietze-extension-theorem](../../notes/general-topology/tietze-extension-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/general-topology/tietze-extension-theorem/index.md#L20)
-- [proof L24](../../notes/general-topology/tietze-extension-theorem/index.md#L24)
-- [lemma L36](../../notes/general-topology/tietze-extension-theorem/index.md#L36)
-- [proof L40](../../notes/general-topology/tietze-extension-theorem/index.md#L40)
-- [proof L48](../../notes/general-topology/tietze-extension-theorem/index.md#L48)
-- [corollary L52](../../notes/general-topology/tietze-extension-theorem/index.md#L52)
-- [proof L56](../../notes/general-topology/tietze-extension-theorem/index.md#L56) — compact
-- [proposition L64](../../notes/general-topology/tietze-extension-theorem/index.md#L64)
-- [proof L68](../../notes/general-topology/tietze-extension-theorem/index.md#L68)
+- [theorem L23](../../notes/general-topology/tietze-extension-theorem/index.md#L23)
+- [proof L27](../../notes/general-topology/tietze-extension-theorem/index.md#L27)
+- [lemma L39](../../notes/general-topology/tietze-extension-theorem/index.md#L39)
+- [proof L43](../../notes/general-topology/tietze-extension-theorem/index.md#L43)
+- [proof L51](../../notes/general-topology/tietze-extension-theorem/index.md#L51)
+- [corollary L55](../../notes/general-topology/tietze-extension-theorem/index.md#L55)
+- [proof L59](../../notes/general-topology/tietze-extension-theorem/index.md#L59) — compact
+- [proposition L67](../../notes/general-topology/tietze-extension-theorem/index.md#L67)
+- [proof L71](../../notes/general-topology/tietze-extension-theorem/index.md#L71)
+- [solution L91](../../notes/general-topology/tietze-extension-theorem/index.md#L91) — compact
 
 ## [metrization-theorems](../../notes/general-topology/metrization-theorems/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L24](../../notes/general-topology/metrization-theorems/index.md#L24)
-- [proof L28](../../notes/general-topology/metrization-theorems/index.md#L28)
-- [theorem L36](../../notes/general-topology/metrization-theorems/index.md#L36)
-- [proof L40](../../notes/general-topology/metrization-theorems/index.md#L40)
-- [theorem L52](../../notes/general-topology/metrization-theorems/index.md#L52)
-- [proof L56](../../notes/general-topology/metrization-theorems/index.md#L56)
-- [theorem L72](../../notes/general-topology/metrization-theorems/index.md#L72)
-- [proof L76](../../notes/general-topology/metrization-theorems/index.md#L76)
+- [proposition L27](../../notes/general-topology/metrization-theorems/index.md#L27)
+- [proof L31](../../notes/general-topology/metrization-theorems/index.md#L31)
+- [theorem L39](../../notes/general-topology/metrization-theorems/index.md#L39)
+- [proof L43](../../notes/general-topology/metrization-theorems/index.md#L43)
+- [theorem L55](../../notes/general-topology/metrization-theorems/index.md#L55)
+- [proof L59](../../notes/general-topology/metrization-theorems/index.md#L59)
+- [theorem L75](../../notes/general-topology/metrization-theorems/index.md#L75)
+- [proof L79](../../notes/general-topology/metrization-theorems/index.md#L79)
+- [solution L103](../../notes/general-topology/metrization-theorems/index.md#L103) — compact
 
 ## [paracompactness-and-partitions-of-unity](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L24](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L24)
-- [proof L28](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L28)
-- [theorem L36](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L36)
-- [proof L40](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L40)
-- [remark L44](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L44) — prose
-- [theorem L56](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L56)
-- [proof L60](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L60)
-- [theorem L68](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L68)
-- [proof L72](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L72)
-- [theorem L84](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L84) — trace
+- [proposition L27](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L27)
+- [proof L31](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L31)
+- [theorem L39](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L39)
+- [proof L43](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L43)
+- [remark L47](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L47) — prose
+- [theorem L59](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L59)
+- [proof L63](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L63)
+- [theorem L71](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L71)
+- [proof L75](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L75)
+- [theorem L87](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L87) — trace
+- [solution L142](../../notes/general-topology/paracompactness-and-partitions-of-unity/index.md#L142) — compact
 
 ## [compact-open-topology](../../notes/general-topology/compact-open-topology/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/general-topology/compact-open-topology/index.md#L28)
-- [proof L32](../../notes/general-topology/compact-open-topology/index.md#L32)
-- [proposition L40](../../notes/general-topology/compact-open-topology/index.md#L40)
-- [proof L44](../../notes/general-topology/compact-open-topology/index.md#L44)
-- [theorem L52](../../notes/general-topology/compact-open-topology/index.md#L52)
-- [proof L56](../../notes/general-topology/compact-open-topology/index.md#L56)
-- [corollary L64](../../notes/general-topology/compact-open-topology/index.md#L64)
-- [proof L68](../../notes/general-topology/compact-open-topology/index.md#L68)
-- [theorem L80](../../notes/general-topology/compact-open-topology/index.md#L80) — trace
-- [proposition L103](../../notes/general-topology/compact-open-topology/index.md#L103)
-- [proof L111](../../notes/general-topology/compact-open-topology/index.md#L111)
+- [proposition L31](../../notes/general-topology/compact-open-topology/index.md#L31)
+- [proof L35](../../notes/general-topology/compact-open-topology/index.md#L35)
+- [proposition L43](../../notes/general-topology/compact-open-topology/index.md#L43)
+- [proof L47](../../notes/general-topology/compact-open-topology/index.md#L47)
+- [theorem L55](../../notes/general-topology/compact-open-topology/index.md#L55)
+- [proof L59](../../notes/general-topology/compact-open-topology/index.md#L59)
+- [corollary L67](../../notes/general-topology/compact-open-topology/index.md#L67)
+- [proof L71](../../notes/general-topology/compact-open-topology/index.md#L71)
+- [theorem L83](../../notes/general-topology/compact-open-topology/index.md#L83) — trace
+- [proposition L106](../../notes/general-topology/compact-open-topology/index.md#L106)
+- [proof L114](../../notes/general-topology/compact-open-topology/index.md#L114)
+- [solution L138](../../notes/general-topology/compact-open-topology/index.md#L138) — compact
 
 ## [baire-spaces](../../notes/general-topology/baire-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L28](../../notes/general-topology/baire-spaces/index.md#L28)
-- [proof L32](../../notes/general-topology/baire-spaces/index.md#L32)
-- [theorem L40](../../notes/general-topology/baire-spaces/index.md#L40)
-- [proof L44](../../notes/general-topology/baire-spaces/index.md#L44)
-- [theorem L52](../../notes/general-topology/baire-spaces/index.md#L52)
-- [proof L56](../../notes/general-topology/baire-spaces/index.md#L56)
-- [corollary L64](../../notes/general-topology/baire-spaces/index.md#L64)
-- [proof L68](../../notes/general-topology/baire-spaces/index.md#L68) — compact
+- [proposition L31](../../notes/general-topology/baire-spaces/index.md#L31)
+- [proof L35](../../notes/general-topology/baire-spaces/index.md#L35)
+- [theorem L43](../../notes/general-topology/baire-spaces/index.md#L43)
+- [proof L47](../../notes/general-topology/baire-spaces/index.md#L47)
+- [theorem L55](../../notes/general-topology/baire-spaces/index.md#L55)
+- [proof L59](../../notes/general-topology/baire-spaces/index.md#L59)
+- [corollary L67](../../notes/general-topology/baire-spaces/index.md#L67)
+- [proof L71](../../notes/general-topology/baire-spaces/index.md#L71) — compact
+- [solution L99](../../notes/general-topology/baire-spaces/index.md#L99) — compact
 
 ## [stone-cech-compactification](../../notes/general-topology/stone-cech-compactification/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review repeated heading: Universal extension property, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L32](../../notes/general-topology/stone-cech-compactification/index.md#L32)
-- [proof L36](../../notes/general-topology/stone-cech-compactification/index.md#L36)
-- [proposition L48](../../notes/general-topology/stone-cech-compactification/index.md#L48)
-- [proof L52](../../notes/general-topology/stone-cech-compactification/index.md#L52)
-- [theorem L56](../../notes/general-topology/stone-cech-compactification/index.md#L56)
-- [proof L60](../../notes/general-topology/stone-cech-compactification/index.md#L60)
-- [proposition L68](../../notes/general-topology/stone-cech-compactification/index.md#L68)
-- [proof L72](../../notes/general-topology/stone-cech-compactification/index.md#L72)
-- [theorem L84](../../notes/general-topology/stone-cech-compactification/index.md#L84) — trace
+- [theorem L35](../../notes/general-topology/stone-cech-compactification/index.md#L35)
+- [proof L39](../../notes/general-topology/stone-cech-compactification/index.md#L39)
+- [proposition L51](../../notes/general-topology/stone-cech-compactification/index.md#L51)
+- [proof L55](../../notes/general-topology/stone-cech-compactification/index.md#L55)
+- [theorem L59](../../notes/general-topology/stone-cech-compactification/index.md#L59)
+- [proof L63](../../notes/general-topology/stone-cech-compactification/index.md#L63)
+- [proposition L71](../../notes/general-topology/stone-cech-compactification/index.md#L71)
+- [proof L75](../../notes/general-topology/stone-cech-compactification/index.md#L75)
+- [theorem L87](../../notes/general-topology/stone-cech-compactification/index.md#L87) — trace
+- [solution L136](../../notes/general-topology/stone-cech-compactification/index.md#L136) — compact
 
 ## [uniform-spaces](../../notes/general-topology/uniform-spaces/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L27](../../notes/general-topology/uniform-spaces/index.md#L27)
-- [proof L31](../../notes/general-topology/uniform-spaces/index.md#L31)
-- [proposition L43](../../notes/general-topology/uniform-spaces/index.md#L43)
-- [proof L47](../../notes/general-topology/uniform-spaces/index.md#L47)
-- [proposition L63](../../notes/general-topology/uniform-spaces/index.md#L63)
-- [proof L67](../../notes/general-topology/uniform-spaces/index.md#L67)
-- [theorem L75](../../notes/general-topology/uniform-spaces/index.md#L75)
-- [proof L79](../../notes/general-topology/uniform-spaces/index.md#L79)
+- [proposition L30](../../notes/general-topology/uniform-spaces/index.md#L30)
+- [proof L34](../../notes/general-topology/uniform-spaces/index.md#L34)
+- [proposition L46](../../notes/general-topology/uniform-spaces/index.md#L46)
+- [proof L50](../../notes/general-topology/uniform-spaces/index.md#L50)
+- [proposition L66](../../notes/general-topology/uniform-spaces/index.md#L66)
+- [proof L70](../../notes/general-topology/uniform-spaces/index.md#L70)
+- [theorem L78](../../notes/general-topology/uniform-spaces/index.md#L78)
+- [proof L82](../../notes/general-topology/uniform-spaces/index.md#L82)
+- [solution L106](../../notes/general-topology/uniform-spaces/index.md#L106) — compact

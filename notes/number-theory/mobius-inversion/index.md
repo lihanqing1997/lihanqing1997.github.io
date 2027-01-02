@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Invert a divisor sum.
+{: .note-learning-goal}
+
 Möbius inversion removes a divisor sum. It is the incidence-algebra
 inverse of summation over the divisibility poset and appears whenever a count
 mixes primitive objects with their repetitions.
@@ -125,6 +128,32 @@ one obtains
 \]
 Thus the natural density of squarefree integers is \(6/\pi^2\).
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If \(F(n)=\sum_{d\mid n}f(d)\), then \(f(6)=F(6)-F(3)-F(2)+F(1)\) by inclusion and exclusion.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find \(f(12)\) in terms of \(F\).
+
+\begin{hint}
+Use only square-free divisors of twelve.
+\end{hint}
+
+\begin{solution}
+The nonzero Möbius coefficients occur at 1, 2, 3 and 6. Thus \(f(12)=F(12)-F(6)-F(4)+F(2)\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Apostol, *Introduction to Analytic Number Theory*, Chapter 2 on arithmetic functions and Dirichlet multiplication.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

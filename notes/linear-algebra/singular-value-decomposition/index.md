@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Quantify low-rank approximation error.
+{: .note-learning-goal}
+
 The singular value decomposition works for every matrix, square or rectangular, diagonalizable or not. It describes how a linear map stretches orthogonal input directions into orthogonal output directions.
 
 ### Singular values and singular vectors
@@ -168,6 +171,32 @@ annihilates some unit vector \(x\) in this span. Therefore
 Unitary invariance and orthogonality of matrix entries give the Frobenius
 bound by retaining at most \(k\) diagonal singular components.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For singular values \(5,3,1\), keeping one leaves spectral error 3 and Frobenius error \(\sqrt{10}\) by the discarded diagonal.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What rank retains at least 95 percent of squared Frobenius norm?
+
+\begin{hint}
+Compare cumulative squared singular values.
+\end{hint}
+
+\begin{solution}
+The total is 35. Rank one captures \(25/35\), while rank two captures \(34/35>0.95\). Two is minimal by optimality of truncation.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Axler, *Linear Algebra Done Right*, 3rd ed., Chapters 6–7 on orthogonality and operators on inner product spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute residues with several poles.
+{: .note-learning-goal}
+
 ### Residue theorem
 
 \begin{theorem}\label{theorem-residue-theorem}
@@ -90,7 +93,7 @@ punctures. Apply Cauchy's theorem and use
 - At a pole of order \(m\), \[ \operatorname{Res}(f,a) =\frac1{(m-1)!} \left. \frac{\mathrm{d}^{m-1}}{\mathrm{d}z^{m-1}} \{(z-a)^mf(z)\}\right|_{z=a}. \]
 - If \(f=g'/g\), the residue at a zero or pole of \(g\) is its signed order.
 
-### Residue at infinity
+### The reciprocal coordinate and the sign at infinity {#residue-at-infinity-1}
 
 \begin{proposition}\label{proposition-residue-at-infinity}
 For a meromorphic function
@@ -115,6 +118,32 @@ compact surface has no boundary, gives the sum-zero identity.
 
 For a rational function, the residue at infinity is often the fastest way
 to obtain the sum of all finite residues.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(1/(z^2-1)\) the residues at 1 and \(-1\) are \(1/2\) and \(-1/2\). Their sum gives zero integral around both poles.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace the numerator by \(z\) and integrate positively around both poles once.
+
+\begin{hint}
+Evaluate the numerator at each pole.
+\end{hint}
+
+\begin{solution}
+Both residues become \(1/2\), giving total one and integral \(2\pi i\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 4–5 on local analytic behavior, residues and series.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

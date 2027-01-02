@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify the boundary of a rational cut.
+{: .note-learning-goal}
+
 Dedekind's construction replaces an intuitive continuum by an order-theoretic object. A real number is encoded by the rational numbers lying strictly to its left.
 
 ### Cuts as left halves of rational order
@@ -110,6 +113,32 @@ The construction forces every bounded rational approximation process to have a t
 \begin{remark}\label{remark-why-cuts-repair-the-rational-gaps}
 Dedekind completeness is order completeness. It is especially natural for monotone convergence, distribution functions, quantiles, and any argument where the endpoint is identified by what lies below it.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The cut \(q<3\) is closed downward and has no largest member since \((q+3)/2\) is larger and still below 3.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does \(q\le3\) define a cut under this convention?
+
+\begin{hint}
+Check its largest member.
+\end{hint}
+
+\begin{solution}
+It contains 3 and nothing larger, violating the no-largest-member condition.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapters 1 and 3 on the real number system and convergence.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

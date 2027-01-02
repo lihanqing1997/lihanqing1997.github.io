@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Track a line under a fractional linear map.
+{: .note-learning-goal}
+
 ### Linear fractional maps
 
 \begin{definition}\label{definition-linear-fractional-maps}
@@ -127,6 +130,32 @@ points becomes \(z\mapsto\lambda z\). Depending on \(\lambda\), one obtains
 elliptic, hyperbolic, or loxodromic behavior. A single double fixed point gives
 a parabolic map conjugate to \(z\mapsto z+1\). This classification is central
 to iteration and hyperbolic geometry.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(w=(z-i)/(z+i)\), real \(z\) gives equal numerator and denominator magnitudes. The real boundary maps to the unit circle.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Which side contains the image of the upper half-plane?
+
+\begin{hint}
+Compare squared distances.
+\end{hint}
+
+\begin{solution}
+For \(z=x+iy\) the denominator squared exceeds the numerator squared by \(4y\). When \(y>0\), \(|w|<1\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 3–4 on conformality, linear transformations and Schwarz’s lemma.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

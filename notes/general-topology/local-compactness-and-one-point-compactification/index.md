@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Recognize convergence to the compactification point.
+{: .note-learning-goal}
+
 Local compactness says compact neighborhoods exist around points. It is the condition that lets a noncompact Hausdorff space acquire a well behaved point at infinity.
 
 ### Local compactness
@@ -117,6 +120,32 @@ by stereographic projection. More generally,
 is closely related to the suspension of \(X^+\), making one-point
 compactification a bridge from noncompact geometry to based topology.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In the one-point compactification of \(\mathbb R\), \(-n\) converges to infinity because every compact real set is bounded.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does \((-1)^nn\) converge there?
+
+\begin{hint}
+Use absolute value.
+\end{hint}
+
+\begin{solution}
+The magnitudes tend to infinity, so the sequence eventually avoids every compact set and has the same limit.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., Chapter 3 on connectedness, compactness and local compactness.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

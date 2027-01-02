@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct a harmonic conjugate.
+{: .note-learning-goal}
+
 ### Harmonicity
 
 \begin{definition}\label{definition-harmonicity}
@@ -134,6 +137,32 @@ on a larger concentric disc and bound its kernel between
 
 Harnack's principle implies locally bounded sequences of positive harmonic
 functions have compactness properties parallel to Montel's theorem.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(u=x^2-y^2\), the derivatives of \(v=2xy\) satisfy \(v_y=u_x\) and \(v_x=-u_y\). The analytic function is \(z^2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find a conjugate of \(u=xy\).
+
+\begin{hint}
+Integrate \(v_y=y\).
+\end{hint}
+
+\begin{solution}
+We get \(v=y^2/2+c(x)\). The other equation gives \(c'(x)=-x\), so \(v=(y^2-x^2)/2\) up to a constant.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapter 4 on harmonic functions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

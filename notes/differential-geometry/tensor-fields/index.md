@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate a covariant tensor.
+{: .note-learning-goal}
+
 Tensors are multilinear geometric quantities with a prescribed coordinate
 transformation law. They include metrics, differential forms, curvature, and
 the linear operators used throughout geometry and physics.
@@ -109,6 +112,32 @@ not transform tensorially. A connection adds correction coefficients so that
 \((1,1)\)-tensor. Geometry therefore distinguishes intrinsic tensors from
 coordinate arrays that only resemble them.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The tensor \(\mathrm dx\otimes\mathrm dy\) on \((1,2),(3,4)\) gives \(1\cdot4=4\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Reverse the arguments and antisymmetrize by subtraction.
+
+\begin{hint}
+Keep the evaluation order.
+\end{hint}
+
+\begin{solution}
+The reversed value is \(3\cdot2=6\). The wedge evaluates to \(4-6=-2\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 12 on tensors.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

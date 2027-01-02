@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Extract derivatives by a contour.
+{: .note-learning-goal}
+
 ### Integral representation
 
 \begin{theorem}\label{theorem-integral-representation}
@@ -134,6 +137,32 @@ Taking real parts yields the harmonic mean-value property. More broadly, the
 formula says a holomorphic function inside a contour is determined by its
 boundary values, a nonlocal rigidity that has no analogue for arbitrary smooth
 functions.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The positive unit-circle integral of \(e^z/z^3\) is \(2\pi i\,e^0/2!=\pi i\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Integrate \(\sin z/z^4\) on the same contour.
+
+\begin{hint}
+Find the third derivative at zero.
+\end{hint}
+
+\begin{solution}
+The third derivative is \(-\cos z\), so the integral is \(-2\pi i/6=-\pi i/3\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapter 4 on complex integration and the Cauchy formula.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

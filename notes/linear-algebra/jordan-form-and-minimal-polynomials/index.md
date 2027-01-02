@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Recover block sizes from kernel dimensions.
+{: .note-learning-goal}
+
 Jordan form describes exactly how diagonalization can fail over an algebraically closed field. The failure is controlled by nilpotent chains attached to eigenvalues.
 
 ### Minimal polynomial
@@ -175,6 +178,32 @@ is the number of blocks of size at least \(k\), while
 is the number of blocks of size exactly \(k\). These invariants are
 basis-free, so two Jordan matrices are similar exactly when they have the
 same block data for every eigenvalue.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For nilpotent \(N\) with kernel dimensions \(2,3,4,4\) for successive powers, increments \(2,1,1,0\) count blocks of size at least each index. The sizes are 3 and 1.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if the dimensions are \(2,4,4\)?
+
+\begin{hint}
+Take differences from zero.
+\end{hint}
+
+\begin{solution}
+The counts are \(2,2,0\). Both blocks reach size two and neither reaches three, giving sizes 2 and 2.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Axler, *Linear Algebra Done Right*, 3rd ed., Chapters 5 and 8 on invariant spaces and generalized eigenvectors.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 44
 ---
 {% capture lesson %}
 
+**Learning goal.** Bound the error of a simple approximation.
+{: .note-learning-goal}
+
 Approximation is the method that lets one prove a theorem for simple or smooth functions and then pass to rough measurable functions by density.
 
 ### Simple functions in \(L^p\)
@@ -108,6 +111,32 @@ Density changes with the topology, even when the underlying measurable functions
 \begin{remark}\label{remark-failure-of-sup-norm-density}
 Smooth functions are not dense in \(L^\infty\) under the essential sup norm. For example, no continuous \(g\) can approximate \(\mathbf1_{[0,\infty)}\) with essential-sup error below \(1/2\): continuity forces values near the jump to pass through the midpoint on sets of positive measure. Thus mollification converges in \(L^p\) for \(p<\infty\), and uniformly only when the original function is uniformly continuous.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(f(x)=x\) on \([0,1]\), rounding down to multiples of \(1/n\) gives pointwise error below \(1/n\), hence the same uniform bound with weak inequality.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the exact integrated absolute error.
+
+\begin{hint}
+Each cell contributes a triangle.
+\end{hint}
+
+\begin{solution}
+There are \(n\) triangles of width and height \(1/n\). The sum of their areas is \(1/(2n)\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapters 2 and 7 on approximation of measurable functions and regularity.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

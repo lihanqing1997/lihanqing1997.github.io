@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Check smoothness of a real cubic.
+{: .note-learning-goal}
+
 An elliptic curve is a nonsingular cubic equipped with a rational base
 point. Geometry turns its points into an abelian group, and arithmetic asks
 how that group behaves over \(\mathbb Q\), finite fields, and local fields.
@@ -118,6 +121,32 @@ which predicts
 \[
 \operatorname{ord}_{s=1}L(E,s)=\operatorname{rank}E(\mathbb Q).
 \]
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(y^2=x^3-x\) an affine singularity would require \(y=0\), \(3x^2=1\) and \(x^3=x\). The last two conditions are incompatible.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What changes for \(y^2=x^3\)?
+
+\begin{hint}
+Test the origin.
+\end{hint}
+
+\begin{solution}
+The origin lies on the curve and both derivatives of \(y^2-x^3\) vanish there. This cubic has a singularity.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Silverman and Tate, *Rational Points on Elliptic Curves*, Chapter I on the geometry of plane cubics.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

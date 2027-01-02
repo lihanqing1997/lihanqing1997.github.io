@@ -11,6 +11,9 @@ note_chapter: 46
 ---
 {% capture lesson %}
 
+**Learning goal.** Project a function onto trigonometric modes.
+{: .note-learning-goal}
+
 Fourier series expand periodic functions in an orthogonal trigonometric basis. The cleanest theory lives first in \(L^2\), where orthogonality gives projection.
 
 ### Trigonometric system
@@ -142,6 +145,32 @@ Fourier series are least-squares approximations in \(L^2\).
 \begin{remark}\label{remark-least-squares-projection-onto-frequencies}
 The \(N\)-term Fourier partial sum is the orthogonal projection onto the span of frequencies \(|n|\le N\). This is the same Hilbert-space geometry behind regression projections and conditional expectation.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \([-\pi,\pi]\), \(\sin x\cos 2x\) is odd, so its integral is zero. These two modes are orthogonal.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute \(\int_{-\pi}^\pi\cos^2(2x)\,\mathrm dx\).
+
+\begin{hint}
+Use a double-angle formula.
+\end{hint}
+
+\begin{solution}
+Write the square as \((1+\cos4x)/2\). The oscillation integrates to zero and the constant gives \(\pi\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 8 on convolution and Fourier analysis.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

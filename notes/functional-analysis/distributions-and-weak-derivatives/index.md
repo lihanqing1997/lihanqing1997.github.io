@@ -11,6 +11,9 @@ note_chapter: 23
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a distributional derivative.
+{: .note-learning-goal}
+
 Distributions extend functions by testing against smooth compactly supported probes. Derivatives are moved onto the test function, so nonsmooth objects can still be differentiated.
 
 ### Test functions and distributions
@@ -84,6 +87,32 @@ Distributional convergence is convergence against every test function. It is wea
 \begin{definition}\label{definition-distributional-convergence}
 A sequence \(T_n\) converges to \(T\) in distributions if \(\langle T_n,\varphi\rangle\to\langle T,\varphi\rangle\) for every \(\varphi\in C_c^\infty(U)\). This is weak-star convergence against test functions.
 \end{definition}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For the unit step \(H\), \(-\int_0^\infty\phi'(x)\,\mathrm dx=\phi(0)\) by compact support. Thus \(H'=\delta_0\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the second weak distributional derivative of \(|x|\).
+
+\begin{hint}
+Express its first derivative by the step.
+\end{hint}
+
+\begin{solution}
+The first derivative is \(2H-1\) almost everywhere with no jump of the original function. Differentiating gives \(2\delta_0\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapters 8–9 on weak derivatives and Sobolev spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

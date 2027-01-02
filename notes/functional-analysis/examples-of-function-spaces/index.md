@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare continuous and integral norms.
+{: .note-learning-goal}
+
 The abstract definitions become useful only after one has a stock of model spaces. These examples also show which finite-dimensional facts survive, and which fail, in infinite dimension.
 
 ### Sequence spaces
@@ -88,6 +91,32 @@ The space \(C_0\) is the locally compact analogue of continuous functions on a c
 \begin{example}\label{example-vanishing-at-infinity}
 For a locally compact Hausdorff space \(S\), \(C_0(S)\) consists of continuous functions \(f\) such that for every \(\varepsilon>0\), \(\{s:|f(s)|\ge\varepsilon\}\) is compact. With the sup norm it is a Banach space: a uniform limit of continuous functions vanishing at infinity is continuous and vanishes at infinity by the same \(\varepsilon/3\) argument used for \(c_0\).
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(f_n(x)=x^n\) on \([0,1]\), the supremum is one but the integral is \(1/(n+1)\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute its \(L_2\) norm.
+
+\begin{hint}
+Integrate \(x^{2n}\).
+\end{hint}
+
+\begin{solution}
+The squared norm is \(1/(2n+1)\), so the norm tends to zero as \((2n+1)^{-1/2}\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapters 2 and 4 on Banach spaces and spaces of integrable functions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Read the signature by completing squares.
+{: .note-learning-goal}
+
 Bilinear forms pair two vectors to produce a scalar. Quadratic forms measure a vector against itself. Together they describe geometry that may not come from a fixed Euclidean inner product.
 
 ### Bilinear and sesquilinear forms
@@ -85,6 +88,32 @@ It is nondegenerate but not symmetric. Its geometry is different from inner-prod
 \begin{remark}\label{remark-symplectic-forms}
 Similarity \(P^{-1}AP\) changes the matrix of an operator. Congruence \(P^\top GP\) changes the matrix of a form. Confusing the two is one of the most common mistakes in this topic.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The form \(x^2+4xy+3y^2=(x+2y)^2-y^2\) has one positive and one negative direction.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace 3 by \(a\). When is the form semidefinite but singular?
+
+\begin{hint}
+Inspect the remaining square.
+\end{hint}
+
+\begin{solution}
+The residual is \((a-4)y^2\). Only \(a=4\) makes it zero, leaving the null line \(x=-2y\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Horn and Johnson, *Matrix Analysis*, 2nd ed., Chapters 5 and 7 on matrix norms and positive definiteness.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

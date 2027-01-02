@@ -10,6 +10,9 @@ note_chapter: 25
 ---
 {% capture lesson %}
 
+**Learning goal.** Balance zeros and poles on the sphere.
+{: .note-learning-goal}
+
 ### Compact Riemann surfaces
 
 \begin{definition}\label{definition-compact-riemann-surfaces}
@@ -128,6 +131,32 @@ a regular value counted with multiplicity. Its ramification orders satisfy
 for a holomorphic map \(X\to Y\). For \(Y=\widehat{\mathbb C}\), branching is
 therefore constrained by the genus of \(X\). This is the bridge from elementary
 complex analysis to the topology of compact Riemann surfaces.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The function \((z-1)^2/z\) has a double zero at one and simple poles at zero and infinity, as seen by substituting \(z=1/w\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the order of \((z^2+1)/(z^3-1)\) at infinity.
+
+\begin{hint}
+Use the local coordinate \(w=1/z\).
+\end{hint}
+
+\begin{solution}
+The expression is \(w(1+w^2)/(1-w^3)\). The last ratio is nonzero at zero, giving a simple zero at infinity.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Forster, *Lectures on Riemann Surfaces*, chapter on compact Riemann surfaces, divisors and meromorphic functions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

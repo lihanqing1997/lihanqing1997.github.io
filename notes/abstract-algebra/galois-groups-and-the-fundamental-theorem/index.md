@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify a fixed subfield.
+{: .note-learning-goal}
+
 Galois theory converts field extensions into groups of symmetries. The fundamental theorem says that intermediate fields and subgroups determine each other in reverse order.
 
 ### Automorphisms fixing the base field
@@ -147,6 +150,32 @@ compositions to be identities. An automorphism \(\sigma\in G\) sends
 exactly when \(H\) is normal. Restriction then has kernel \(H\) and image
 \(\operatorname{Gal}(E/K)\).
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In \(\mathbb Q(\sqrt2,\sqrt3)\) changing only the sign of \(\sqrt2\) fixes exactly \(\mathbb Q(\sqrt3)\) by comparison of basis coefficients.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if both signs change together?
+
+\begin{hint}
+Check the four basis monomials.
+\end{hint}
+
+\begin{solution}
+The constant and \(\sqrt6\) terms are fixed. Both single radicals change sign, so their coefficients vanish in any fixed element. The field is \(\mathbb Q(\sqrt6)\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 13–14 on field extensions and Galois theory.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

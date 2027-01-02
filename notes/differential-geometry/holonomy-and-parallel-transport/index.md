@@ -10,6 +10,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute holonomy along a closed path.
+{: .note-learning-goal}
+
 Parallel transport compares fibers along a path. Transport around loops
 need not return a vector unchanged; the resulting holonomy group records the
 global and infinitesimal twisting of a connection.
@@ -126,6 +129,32 @@ geodesic curvature. Their global balance is
 \]
 linking infinitesimal holonomy, boundary geometry, and topology.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On the circle take \(\nabla=\mathrm d+i a\,\mathrm d\theta\) with constant real \(a\). Parallel transport solves \(v'=-iav\) and gains factor \(e^{-2\pi ia}\) after one turn.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+When does a nonzero parallel section exist globally?
+
+\begin{hint}
+Require periodicity.
+\end{hint}
+
+\begin{solution}
+The factor must equal one, equivalent to integer \(a\). Then \(e^{-ia\theta}\) itself is a global nonzero parallel section.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Kobayashi and Nomizu, *Foundations of Differential Geometry*, Vol. I, Chapter II on parallel displacement and holonomy.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

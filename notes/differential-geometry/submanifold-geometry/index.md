@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate intrinsic and extrinsic curvature.
+{: .note-learning-goal}
+
 An embedded submanifold inherits an intrinsic metric, but its bending in
 the ambient manifold is captured by the second fundamental form. The Gauss,
 Codazzi, and Ricci equations relate intrinsic curvature to this extrinsic
@@ -126,6 +129,32 @@ normal variation with field \(V\),
 \]
 Hence minimal submanifolds are precisely critical points of volume.
 \end{theorem}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A round cylinder of radius two has principal curvatures zero and \(1/2\) up to normal sign. Their product is zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What is the magnitude of its mean curvature under the average convention?
+
+\begin{hint}
+Average the principal curvatures.
+\end{hint}
+
+\begin{solution}
+Taking half their sum gives magnitude \(1/4\), even though Gaussian curvature vanishes.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapters 2 and 4–8 on metrics, connections, geodesics and curvature.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

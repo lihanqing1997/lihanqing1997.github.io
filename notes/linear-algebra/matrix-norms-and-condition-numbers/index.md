@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Relate conditioning to a sensitive direction.
+{: .note-learning-goal}
+
 Norms measure size. Condition numbers measure how much a problem can amplify errors before any algorithmic mistakes are made.
 
 ### Vector norms and matrix norms
@@ -142,6 +145,32 @@ The SVD gives
 \(A+E\) is singular, choose unit \(x\) with \((A+E)x=0\); then
 \(\|E\|_2\ge\|Ax\|\ge\sigma_{\min}\).
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(A=\operatorname{diag}(1,0.01)\) the Euclidean condition number is 100. A right-side error \((0,0.001)\) creates solution error \((0,0.1)\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What happens after multiplying the matrix by 10?
+
+\begin{hint}
+Track both matrix norms.
+\end{hint}
+
+\begin{solution}
+The largest singular value becomes 10 and the smallest 0.1. The ratio stays 100 while absolute inverse amplification falls by ten.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Horn and Johnson, *Matrix Analysis*, 2nd ed., Chapters 5 and 7 on matrix norms and positive definiteness.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

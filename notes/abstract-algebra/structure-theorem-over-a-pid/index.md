@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Read invariant factors from minors.
+{: .note-learning-goal}
+
 The structure theorem over a PID is the algebraic reason finitely generated abelian groups and many canonical forms can be classified. It is a module theorem before it is a classification theorem.
 
 ### Finitely generated modules over a PID
@@ -98,7 +101,7 @@ over \(\mathbb Z\), the cokernel is \(\mathbb Z/2\mathbb Z\oplus\mathbb Z/6\math
 
 <!-- quality-consolidation -->
 
-### Smith normal form
+### Diagonal reduction by elementary operations {#smith-normal-form-1}
 
 \begin{theorem}\label{theorem-smith-normal-form-2}
 For a matrix \(A\) over a
@@ -143,6 +146,32 @@ M\cong\mathbb Z/2\mathbb Z\oplus
 The free rank and torsion invariants are intrinsic, not artifacts of the
 chosen generators and relations.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\operatorname{diag}(2,3)\) over \(\mathbb Z\), the entry gcd is one and determinant six. Smith factors are 1 and 6.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the factors for \(\operatorname{diag}(4,6)\).
+
+\begin{hint}
+Use the gcd and product.
+\end{hint}
+
+\begin{solution}
+The first factor is 2 and their product is 24. The second is 12, divisible by the first.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 10 and 12 on modules and canonical forms.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

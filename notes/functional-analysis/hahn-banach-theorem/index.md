@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare norm-preserving extensions.
+{: .note-learning-goal}
+
 Hahn-Banach is the mechanism that creates continuous linear functionals with prescribed behavior. The extension theorem is algebraic in form, but its analytic force appears when the dominating sublinear function comes from a norm or a convex set.
 
 ### Sublinear domination
@@ -90,6 +93,32 @@ This final observation records the conceptual role of Hahn-Banach. The theorem g
 \begin{remark}\label{remark-dual-abundance}
 Hahn-Banach is the theorem that prevents the continuous dual from being too small. Weak topologies, convex separation, norm recovery, adjoints, and many minimax arguments all depend on this abundance of continuous linear functionals.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The functional \(f(x,0)=x\) extends to \(x+ay\) on the plane. Its Euclidean dual norm is \(\sqrt{1+a^2}\), so only \(a=0\) preserves norm.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Use the sum norm on the plane instead.
+
+\begin{hint}
+Bound by the larger coefficient.
+\end{hint}
+
+\begin{solution}
+The dual norm becomes \(\max(1,|a|)\) by testing the coordinate axes and the triangle inequality. Every \(|a|\le1\) works.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 1 on Hahn–Banach and separation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

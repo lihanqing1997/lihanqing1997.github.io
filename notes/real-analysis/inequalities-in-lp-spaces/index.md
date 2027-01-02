@@ -11,6 +11,9 @@ note_chapter: 41
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify equality in Hölder's inequality.
+{: .note-learning-goal}
+
 Inequalities are the working estimates of analysis. In \(L^p\) spaces they control products, averages, convolutions, interpolation, and tail probabilities.
 
 ### Jensen inequality
@@ -118,6 +121,32 @@ More generally, any finite \(p\)-th moment gives
 \mathbb P(|X|\ge t)\le t^{-p}\mathbb E|X|^p.
 \]
 \end{corollary}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(f=x\) on \([0,1]\), \(g=x^2\) makes \(|f|^3=|g|^{3/2}\), giving equality at conjugate exponents 3 and \(3/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Verify using the two norms.
+
+\begin{hint}
+Integrate the same power twice.
+\end{hint}
+
+\begin{solution}
+The norms are \(4^{-1/3}\) and \(4^{-2/3}\). Their product is \(1/4=\int_0^1x^3\,\mathrm dx\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 6 on integrability, inequalities and duality.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

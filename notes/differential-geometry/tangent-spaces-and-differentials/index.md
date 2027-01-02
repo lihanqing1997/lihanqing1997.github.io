@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a pushforward.
+{: .note-learning-goal}
+
 The tangent space is the intrinsic linearization of a manifold at one
 point. It can be defined through curves, derivations, or coordinates; the
 equivalence of these descriptions is what makes geometric and analytic
@@ -114,6 +117,32 @@ The dual space \(T_p^*M\) has basis
 \]
 The differential is naturally a covector; a gradient vector appears only
 after a metric identifies \(T_pM\) with \(T_p^*M\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(F(x,y)=xy\), the differential at \((2,3)\) sends \((a,b)\) to \(3a+2b\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find its kernel.
+
+\begin{hint}
+Set the output to zero.
+\end{hint}
+
+\begin{solution}
+Solving \(3a+2b=0\) gives the line spanned by \((2,-3)\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapters 1–3 and 8–9 on coordinates, tangent maps, vector fields and flows.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

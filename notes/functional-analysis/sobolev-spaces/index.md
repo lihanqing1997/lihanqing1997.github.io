@@ -11,6 +11,9 @@ note_chapter: 24
 ---
 {% capture lesson %}
 
+**Learning goal.** Determine Sobolev membership near an endpoint.
+{: .note-learning-goal}
+
 Sobolev spaces measure functions and their weak derivatives in \(L^p\). They are the bridge between distributional differentiation and the Hilbert or Banach methods used in PDE.
 
 ### Weak differentiability
@@ -76,6 +79,32 @@ Weak formulations move derivatives onto test functions and place elliptic equati
 \begin{example}\label{example-weak-elliptic-formulation}
 The Dirichlet problem \(-\Delta u=f\) on \(U\) is written: find \(u\in H_0^1(U)\) such that \(\int_U\nabla u\cdot\nabla v\,\mathrm{d}x=\int_Ufv\,\mathrm{d}x\) for all \(v\in H_0^1(U)\). Poincaré gives coercivity of the left side, and Lax-Milgram gives existence and uniqueness when \(f\in H^{-1}(U)\).
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(x^{3/4}\) on \((0,1)\) the squared derivative is \((9/16)x^{-1/2}\), integrable. The function belongs to \(W^{1,2}\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does \(\sqrt x\) belong?
+
+\begin{hint}
+Square the derivative.
+\end{hint}
+
+\begin{solution}
+On every interior interval its derivative is \(1/(2\sqrt x)\). Its square has divergent integral at zero, excluding membership.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapters 8–9 on weak derivatives and Sobolev spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Use a character to isolate a residue class.
+{: .note-learning-goal}
+
 Dirichlet characters are the finite Fourier modes of
 \((\mathbb Z/q\mathbb Z)^\times\). They isolate residue classes in prime
 counting, and their \(L\)-functions extend Euler's argument from all primes to
@@ -130,6 +133,32 @@ L(1,\chi_4)=1-\frac13+\frac15-\frac17+\cdots=\frac\pi4
 is nonzero, and the primes are asymptotically split equally between
 \(1\) and \(3\) modulo \(4\).
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For the nonprincipal character modulo four, odd \(n\) have \(1_{n\equiv1\bmod4}=(1+\chi(n))/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Modify the identity to include even \(n\).
+
+\begin{hint}
+Use the principal character.
+\end{hint}
+
+\begin{solution}
+Replace one by \(\chi_0(n)\). Both characters vanish at even inputs and the original formula holds at odd inputs.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Apostol, *Introduction to Analytic Number Theory*, Chapters 6–7 on characters and primes in arithmetic progressions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

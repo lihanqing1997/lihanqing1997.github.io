@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Find a separating functional.
+{: .note-learning-goal}
+
 Separation theorems translate convex geometry into linear inequalities. They explain why dual variables, supporting hyperplanes, and weak closedness are unavoidable in analysis and optimization.
 
 ### Minkowski functionals
@@ -88,6 +91,32 @@ Dual certificates are separation theorems written in optimization language. They
 \begin{example}\label{example-convex-dual-certificates}
 In optimization, separation says that infeasibility of \(x_0\in C\) can be certified by a continuous linear functional. This is the geometric origin of Lagrange multipliers, Fenchel duality, supporting hyperplanes, and many minimax theorems.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The unit Euclidean ball and \((2,0)\) are strictly separated by \(x_1=1.5\) since every ball point has first coordinate at most one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Separate the ball from \((2,2)\).
+
+\begin{hint}
+Project onto the diagonal.
+\end{hint}
+
+\begin{solution}
+On the ball \(x_1+x_2\le\sqrt2\) by Cauchy–Schwarz. At the point the sum is four. The level two separates them.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 1 on Hahn–Banach and separation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Track orientation under substitution.
+{: .note-learning-goal}
+
 Integration on a manifold requires a coherent choice of sign between
 coordinate systems. Orientation supplies that sign, and partitions of unity
 then reduce the global integral to ordinary multivariable integration.
@@ -91,6 +94,32 @@ integrated without orientation. A Riemannian metric produces the density
 On an oriented Riemannian manifold it corresponds to the volume form
 \(\operatorname{vol}_g=\sqrt{\det g}\,
 \mathrm{d}x^1\wedge\cdots\wedge\mathrm{d}x^n\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Swapping planar coordinates pulls \(\mathrm dx\wedge\mathrm dy\) back to its negative, reversing orientation.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does negating both coordinates reverse orientation?
+
+\begin{hint}
+Compute the determinant.
+\end{hint}
+
+\begin{solution}
+The derivative is \(-I_2\) with determinant one. The two signs cancel, preserving orientation.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapters 14–17 on forms, integration and cohomology.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

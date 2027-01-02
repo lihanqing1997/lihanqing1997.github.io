@@ -11,6 +11,9 @@ note_chapter: 23
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify a total derivative from the error.
+{: .note-learning-goal}
+
 In several variables, differentiability means approximation by a linear map, not merely the existence of partial derivatives.
 
 ### Fréchet derivative {#frchet-derivative}
@@ -191,6 +194,32 @@ f(x+h)-f(x)\ge\frac{\lambda}{4}\|h\|^2>0
 \]
 for all sufficiently small nonzero \(h\).
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(f(x,y)=xy\), increment \((h,k)\) at \((a,b)\) gives \(bh+ak+hk\). The last term is bounded by \((h^2+k^2)/2\), hence negligible relative to the increment norm.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the derivative of \(x^2+y^2\) at \((1,2)\).
+
+\begin{hint}
+Expand both squares.
+\end{hint}
+
+\begin{solution}
+The linear part is \(2h+4k\). The remaining squared norm divided by the norm tends to zero, proving differentiability.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapter 9 on functions of several variables.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

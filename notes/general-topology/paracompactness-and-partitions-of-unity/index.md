@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Normalize a partition of unity.
+{: .note-learning-goal}
+
 Paracompactness is the topological condition that lets local constructions be patched globally. Partitions of unity are its analytic expression.
 
 ### Locally finite refinements
@@ -119,6 +122,32 @@ locally Euclidean and Hausdorff but not paracompact. Thus local manifold-like
 behavior alone does not guarantee partitions of unity; second countability
 in the standard manifold definition supplies paracompactness.
 \end{counterexample}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \([0,1]\) take \(a=(2/3-x)_+\) and \(b=(x-1/3)_+\). Their sum is positive, so dividing each by that sum gives continuous functions adding to one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the normalized weights at \(1/2\).
+
+\begin{hint}
+Evaluate each numerator.
+\end{hint}
+
+\begin{solution}
+Both equal \(1/6\), with total \(1/3\). Each weight is therefore \(1/2\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., Chapter 6 on metrization and paracompactness.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Solve a Hamiltonian vector field with a fixed sign convention.
+{: .note-learning-goal}
+
 Symplectic geometry studies even-dimensional manifolds carrying a closed,
 nondegenerate two-form. The form has no notion of length, yet it determines
 Hamiltonian dynamics, volume, canonical coordinates, and powerful global
@@ -125,6 +128,32 @@ cannot embed into a cylinder
 \(\{q_1^2+p_1^2<r^2\}\times\mathbb R^{2n-2}\) when \(R>r\), even though the
 cylinder has infinite volume. Symplectic capacity detects this two-dimensional
 rigidity inside high-dimensional phase space.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\omega=\mathrm dq\wedge\mathrm dp\) and \(\iota_X\omega=\mathrm dH\), \(H=p^2/2\) gives \(X=p\partial_q\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Add \(q^2/2\) and find the new field.
+
+\begin{hint}
+Match coefficients of both differentials.
+\end{hint}
+
+\begin{solution}
+For \(X=a\partial_q+b\partial_p\) contraction gives \(a\,\mathrm dp-b\,\mathrm dq\). Matching yields \(a=p,b=-q\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapter 22 on symplectic manifolds.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

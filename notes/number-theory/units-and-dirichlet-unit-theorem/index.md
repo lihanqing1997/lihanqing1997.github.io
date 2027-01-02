@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Find a unit by its norm.
+{: .note-learning-goal}
+
 Units are algebraic integers whose multiplicative inverse is also
 integral. In number fields they form a finitely generated abelian group whose
 rank is determined solely by the real and complex embeddings.
@@ -106,6 +109,32 @@ appears in the residue formula
 \]
 This analytic class-number formula unites ideals, units, geometry of numbers,
 and the Dedekind zeta function.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In \(\mathbb Z[\sqrt2]\), \(1+\sqrt2\) has norm \(-1\) and inverse \(\sqrt2-1\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Show its positive powers are distinct.
+
+\begin{hint}
+Use a real embedding.
+\end{hint}
+
+\begin{solution}
+In the embedding with positive square root the value exceeds one. The powers strictly increase there and cannot coincide in the ring.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Marcus, *Number Fields*, sections on rings of integers, factorization of ideals, the class group and units.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

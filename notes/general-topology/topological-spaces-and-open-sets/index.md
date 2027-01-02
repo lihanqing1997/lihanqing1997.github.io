@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Test the open-set axioms.
+{: .note-learning-goal}
+
 General topology begins by declaring which subsets are observable as open. From that single primitive one recovers convergence, closure, continuity, compactness, and separation.
 
 ### Topologies on a set
@@ -91,6 +94,32 @@ Continuity of the identity means that every open set in the target topology \(\m
 \begin{remark}\label{remark-comparing-topologies}
 Finer topologies make continuity from the space easier and continuity into the space harder. This simple variance explains many choices of initial and final topologies later.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \(\{a,b\}\) the empty set, \(\{a\}\) and the whole set form a topology since the sets are nested and finite in number.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the closure of \(\{a\}\).
+
+\begin{hint}
+List the closed sets.
+\end{hint}
+
+\begin{solution}
+The only closed set containing \(a\) is the whole set, so that is the closure.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., Chapter 2 on topologies, maps and constructions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

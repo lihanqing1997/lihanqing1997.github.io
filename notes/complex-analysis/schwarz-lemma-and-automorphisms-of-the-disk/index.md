@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Normalize a disk automorphism.
+{: .note-learning-goal}
+
 ### Schwarz lemma
 
 \begin{theorem}\label{theorem-schwarz-lemma}
@@ -68,7 +71,7 @@ principle on \(|z|\le r\) gives \(|g(z)|\le1/r\); let \(r\uparrow1\). Equality
 at an interior point makes \(g\) constant of unit modulus.
 \end{proof}
 
-### Automorphisms of the disc
+### Normalization by a disk automorphism {#automorphisms-of-the-disc-1}
 
 For \(a\in\mathbb D\),
 \[
@@ -133,6 +136,32 @@ iterates converge locally uniformly to a unique point in
 \(\overline{\mathbb D}\), the Denjoy--Wolff point. Schwarz--Pick supplies the
 metric contraction behind this theorem, though boundary fixed-point analysis
 is needed when the limit lies on \(\partial\mathbb D\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For real \(a=1/2\), \((z-a)/(1-az)\) sends \(a\) to zero and zero to \(-1/2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can a disk self-map fixing zero send \(1/4\) to \(1/2\)?
+
+\begin{hint}
+Use Schwarz's inequality.
+\end{hint}
+
+\begin{solution}
+It requires \(|f(1/4)|\le1/4\). The proposed image is too large.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 3–4 on conformality, linear transformations and Schwarz’s lemma.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

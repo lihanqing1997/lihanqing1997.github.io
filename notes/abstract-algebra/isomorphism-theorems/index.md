@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify a quotient from a surjection.
+{: .note-learning-goal}
+
 The isomorphism theorems explain why kernels, images, quotients, and subobjects fit together so rigidly. They are the main grammar of algebraic comparison.
 
 ### The first isomorphism theorem
@@ -92,6 +95,32 @@ is exact. It records \(S_n/A_n\cong C_2\) and packages the kernel-image relation
 \begin{remark}\label{remark-a-warning-about-canonical-isomorphisms}
 The isomorphism theorems usually produce canonical maps. This is stronger than merely saying two groups have the same size or abstract isomorphism type: the map is built from the original homomorphism or quotient map.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Evaluation at 2 maps \(\mathbb R[x]\) onto the reals with kernel \((x-2)\). The quotient is a copy of \(\mathbb R\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Evaluate real polynomials at \(i\). Find the quotient.
+
+\begin{hint}
+Divide by \(x^2+1\).
+\end{hint}
+
+\begin{solution}
+The remainder \(a+bx\) vanishes at \(i\) only if \(a=b=0\). Every complex number is a remainder value, giving quotient \(\mathbb C\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 1–4 on subgroups, quotient maps and actions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

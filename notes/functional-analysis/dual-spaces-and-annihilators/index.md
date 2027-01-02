@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute an annihilator.
+{: .note-learning-goal}
+
 Dual spaces record all continuous scalar observations of a vector. Annihilators and quotient dualities describe precisely which observations survive when one passes to subspaces or quotients.
 
 ### Continuous duals
@@ -84,6 +87,32 @@ If \(T\in\mathcal L(X,Y)\), its Banach-space adjoint is \(T^*:Y^*\to X^*\), \(T^
 \begin{proof}
 The inequality \(\|T^*g\|\le\|g\|\|T\|\) gives \(\|T^*\|\le\|T\|\). For the reverse inequality, choose \(x\) with \(\|x\|\le1\) and \(\|Tx\|>\|T\|-\varepsilon\). Hahn-Banach gives \(g\in Y^*\), \(\|g\|=1\), with \(g(Tx)=\|Tx\|\). Then \(\|T^*g\|\ge |T^*g(x)|>\|T\|-\varepsilon\). Let \(\varepsilon\downarrow0\).
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The functional \((x,y)\mapsto ax+by\) vanishes on \((t,2t)\) for every \(t\) exactly when \(a+2b=0\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the double annihilator under the natural finite-dimensional identification.
+
+\begin{hint}
+Pair with the generator \((-2,1)\).
+\end{hint}
+
+\begin{solution}
+The equation \(-2x+y=0\) recovers exactly the original line.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 1 on Hahn–Banach and separation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

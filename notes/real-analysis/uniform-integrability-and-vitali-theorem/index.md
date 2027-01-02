@@ -11,6 +11,9 @@ note_chapter: 39
 ---
 {% capture lesson %}
 
+**Learning goal.** Check uniform integrability through tails.
+{: .note-learning-goal}
+
 Uniform integrability is the condition that prevents mass from escaping into rare large values. It is the right replacement for domination in many limit theorems.
 
 ### Uniform integrability
@@ -159,6 +162,32 @@ On a probability space, if \(X_n\to X\) in probability and \(\{X_n\}\) is unifor
 \]
 A convenient sufficient condition is \(\sup_n\mathbb E|X_n|^{1+\delta}<\infty\) for some \(\delta>0\), by de la Vallee-Poussin with \(\Phi(t)=t^{1+\delta}\).
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(f_n=n1_{(0,1/n)}\), choosing \(n>K\) gives tail integral one above every cutoff \(K\), so bounded first moments do not suffice.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Show uniform integrability if \(\sup_n\int |f_n|^2\le C\) on a probability space.
+
+\begin{hint}
+Compare first and second powers above \(K\).
+\end{hint}
+
+\begin{solution}
+On the tail \(|f_n|\le |f_n|^2/K\). Integrating gives at most \(C/K\) uniformly, tending to zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 2 on convergence of measurable functions and integrals.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

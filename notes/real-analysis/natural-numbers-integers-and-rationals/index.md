@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare rational numbers without decimals.
+{: .note-learning-goal}
+
 Real analysis begins before limits: it begins with the algebraic and order structures that make limiting arguments meaningful. The natural numbers provide induction, the integers provide additive inverses, and the rationals provide the first ordered field, but the rationals still have gaps.
 
 ### Induction and recursion on natural numbers
@@ -100,6 +103,32 @@ If \(s^2>2\), then for sufficiently small rational
 \(q<s-\varepsilon\), contradicting that \(s\) is the least upper
 bound.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(5/7,7/10\), the cross products are 50 and 49. Thus \(5/7\) is larger.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Insert a fraction strictly between them.
+
+\begin{hint}
+Add numerators and denominators separately.
+\end{hint}
+
+\begin{solution}
+The mediant \(12/17\) works since \(7(17)<10(12)\) and \(12(7)<17(5)\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapters 1 and 3 on the real number system and convergence.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

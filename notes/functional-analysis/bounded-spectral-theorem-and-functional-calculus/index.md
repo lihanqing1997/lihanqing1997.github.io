@@ -11,6 +11,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a function of a multiplication operator.
+{: .note-learning-goal}
+
 The bounded spectral theorem replaces diagonalization by integration against spectral projections. It is the correct form of functional calculus when an operator need not have a basis of eigenvectors.
 
 ### Continuous functional calculus
@@ -70,6 +73,32 @@ In the compact self-adjoint case, the abstract calculus reduces to familiar diag
 \begin{example}\label{example-compact-case-as-diagonal-calculus}
 For compact self-adjoint \(T\), the spectral measure is atomic away from \(0\): \(E(\{\lambda_j\})\) is projection onto the eigenspace of \(\lambda_j\). The continuous functional calculus reduces to \(f(T)x=f(0)P_{\ker T}x+\sum_j f(\lambda_j)\langle x,e_j\rangle e_j\).
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(Tf=x f\) on \(L_2[0,1]\), \(T^2+I\) multiplies by \(x^2+1\). Its norm is two, the essential supremum.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the inverse and its norm.
+
+\begin{hint}
+Invert the multiplier pointwise.
+\end{hint}
+
+\begin{solution}
+Multiplication by \(1/(1+x^2)\) is bounded, composes to the identity and has essential supremum one.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Reed and Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Chapters VII–VIII on spectral theory and unbounded operators.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

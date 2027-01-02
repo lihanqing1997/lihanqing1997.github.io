@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Track open sets through identification.
+{: .note-learning-goal}
+
 Subspaces and quotient spaces are the two basic ways to form new topological spaces from old ones: restrict the open sets, or identify points and push the topology forward.
 
 ### Subspace topology
@@ -128,6 +131,32 @@ If \(q:X\to X/{\sim}\), a map
 \(\overline f\circ q\) is continuous. Therefore a continuous
 \(f:X\to Y\) descends uniquely precisely when it is constant on equivalence
 classes. This is the reliable method for defining maps out of glued spaces.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Gluing 0 to 1 in \([0,1]\) makes the image of \([0,1/4)\) nonopen since its full preimage also contains the isolated point 1 in that preimage.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find an open neighborhood of the glued point.
+
+\begin{hint}
+Include a piece at both ends.
+\end{hint}
+
+\begin{solution}
+The union \([0,1/4)\cup(3/4,1]\) is relatively open and saturated. Its image is open by the quotient definition.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., Chapter 2 on topologies, maps and constructions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

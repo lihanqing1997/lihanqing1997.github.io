@@ -11,6 +11,9 @@ note_chapter: 4
 ---
 {% capture lesson %}
 
+**Learning goal.** Check the region needed for Cauchy's theorem.
+{: .note-learning-goal}
+
 ### Statement on simply connected domains
 
 \begin{theorem}\label{theorem-statement-on-simply-connected-domains}
@@ -136,6 +139,32 @@ If closed contours \(\gamma_0,\gamma_1\) are homotopic through contours in
 This makes contour deformation rigorous: a contour may move only through a
 region of holomorphy, and crossing a singularity changes the integral by its
 residue contribution.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Integrating \(1/(z-2)\) on the unit circle gives zero because the pole lies outside the closed disk.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What changes on the circle centered at 2 of radius one, oriented positively?
+
+\begin{hint}
+Translate the variable.
+\end{hint}
+
+\begin{solution}
+The integral becomes that of \(1/w\) around zero, equal to \(2\pi i\). The enclosed pole prevents the zero conclusion.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapter 4 on complex integration and the Cauchy formula.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

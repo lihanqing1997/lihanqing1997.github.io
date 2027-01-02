@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Test whether a bijection is a homeomorphism.
+{: .note-learning-goal}
+
 Continuity is the structure-preserving notion for topological spaces. A homeomorphism is an isomorphism of topological spaces, so all purely topological properties are invariant under it.
 
 ### Equivalent forms of continuity
@@ -84,6 +87,32 @@ Let \(f:X\to Y\) be a continuous bijection. To show \(f^{-1}\) is continuous, it
 \begin{remark}\label{remark-open-and-closed-maps}
 The compact-Hausdorff theorem is a major instance: a continuous bijection from a compact space to a Hausdorff space is closed, hence a homeomorphism.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The identity from the discrete line to the usual line is continuous because all subsets of the domain are open.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Is its inverse continuous?
+
+\begin{hint}
+Test a singleton.
+\end{hint}
+
+\begin{solution}
+The inverse image of an open discrete singleton is a singleton in the usual line, which is not open.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., Chapter 2 on topologies, maps and constructions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

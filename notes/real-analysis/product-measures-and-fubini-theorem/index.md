@@ -11,6 +11,9 @@ note_chapter: 31
 ---
 {% capture lesson %}
 
+**Learning goal.** Reverse the order on a triangle.
+{: .note-learning-goal}
+
 Product measures make integration over several variables precise. Tonelli and Fubini are the theorems that justify iterated integration.
 
 ### Product sigma-algebras
@@ -117,6 +120,32 @@ whereas
 \]
 The absolute integral diverges near \((0,0)\), so Fubini's hypothesis fails exactly where the order dependence enters.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \(0<x<y<1\), integrating \(x\) first gives \(\int_0^1 y^2/2\,\mathrm dy=1/6\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Verify by integrating \(y\) first.
+
+\begin{hint}
+Fix \(x\) and find its vertical section.
+\end{hint}
+
+\begin{solution}
+The section runs from \(x\) to one. The integral becomes \(\int_0^1 x(1-x)\,\mathrm dx=1/2-1/3=1/6\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 2 on integration, convergence and product measures.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

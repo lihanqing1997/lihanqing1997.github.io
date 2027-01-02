@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct a net from neighborhoods.
+{: .note-learning-goal}
+
 Nets and filters repair the defects of sequences in non-first-countable spaces. They give exact convergence tests for closure, continuity, and compactness.
 
 ### Nets and directed sets
@@ -76,6 +79,32 @@ A space \(X\) is compact if and only if every ultrafilter on \(X\) converges to 
 \begin{proof}
 If \(X\) is compact and \(\mathcal U\) is an ultrafilter with no limit, then for every \(x\in X\) choose a neighborhood \(V_x\notin\mathcal U\). The \(V_x\) cover \(X\), so finitely many cover \(X\). Their complements all lie in \(\mathcal U\), so their finite intersection lies in \(\mathcal U\), but that intersection is empty, impossible. Conversely, if \(X\) is not compact, choose a closed family with the finite intersection property and extend it to an ultrafilter. Any limit point would belong to every closed set in the family, contradicting empty total intersection.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Direct neighborhoods of \(x\) by reverse inclusion. Choosing \(x_U\in U\) gives a net eventually inside every neighborhood of \(x\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+When can all choices be made in a set \(A\)?
+
+\begin{hint}
+Inspect \(U\cap A\).
+\end{hint}
+
+\begin{solution}
+Exactly when each neighborhood meets \(A\), equivalent to \(x\) belonging to its closure.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Kelley, *General Topology*, Chapter 2 on Moore–Smith convergence.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

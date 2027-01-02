@@ -11,6 +11,9 @@ note_chapter: 22
 ---
 {% capture lesson %}
 
+**Learning goal.** Use Liouville after taking a reciprocal.
+{: .note-learning-goal}
+
 ### Entire functions
 
 \begin{definition}\label{definition-entire-functions}
@@ -63,7 +66,7 @@ The maximum principle makes \(M(r,f)\) nondecreasing. Its order is
 Polynomials have order \(0\); \(e^{z^m}\) has order \(m\). Order measures
 global growth and controls the complexity of zero factorizations.
 
-### Fundamental theorem of algebra
+### Existence of a root via boundedness {#fundamental-theorem-of-algebra-1}
 
 \begin{theorem}\label{theorem-fundamental-theorem-of-algebra}
 Every nonconstant complex
@@ -119,6 +122,32 @@ complex value. Equivalently, an entire function omitting two values is
 constant. This sharpens Liouville, which requires the entire image to be
 bounded. A proof follows from the modular covering of
 \(\mathbb C\setminus\{0,1\}\) or from normal-family theory.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If an entire function satisfies \(|f|\ge2\), then \(1/f\) is bounded entire and constant, forcing \(f\) constant.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What if \(|f-3|\ge1\)?
+
+\begin{hint}
+Translate the omitted disk.
+\end{hint}
+
+\begin{solution}
+The bounded entire function \(1/(f-3)\) is constant and never zero, so \(f\) is constant too.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 4–5 on entire functions, partial fractions, products and normal families.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

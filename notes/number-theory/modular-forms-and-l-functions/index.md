@@ -10,6 +10,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Check compatibility with the central modular transformation.
+{: .note-learning-goal}
+
 Modular forms are holomorphic functions constrained by a large symmetry
 group. Their Fourier coefficients encode arithmetic, and Mellin transforms
 turn them into \(L\)-functions with analytic continuation and functional
@@ -135,6 +138,32 @@ Bernoulli numbers for Dirichlet \(L\)-functions, and ranks or periods for
 elliptic curves. This is not incidental; functional equations and
 cohomological interpretations make special values a central meeting point of
 analysis, geometry, and arithmetic.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For a modular form of integer weight \(k\) on the full modular group, \(-I\) fixes every argument and contributes factor \((-1)^k\). Odd weight forces the form to vanish.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does the same argument exclude weight six?
+
+\begin{hint}
+Evaluate the multiplier.
+\end{hint}
+
+\begin{solution}
+At six it equals one, so the identity imposes no additional restriction. This argument alone does not establish existence.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Serre, *A Course in Arithmetic*, Chapter VII on modular forms.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

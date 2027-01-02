@@ -11,6 +11,9 @@ note_chapter: 22
 ---
 {% capture lesson %}
 
+**Learning goal.** Find the kernel of a seminorm.
+{: .note-learning-goal}
+
 Locally convex spaces keep linear topology without forcing a single norm. Seminorms let one control different derivatives, compact sets, or coordinates separately.
 
 ### Seminorm families
@@ -84,6 +87,32 @@ Test-function spaces are locally convex because one must control supports and al
 \begin{remark}\label{remark-spaces-of-test-functions}
 Distribution theory needs locally convex spaces because \(C_c^\infty(U)\) is not naturally Banach. Its topology records all derivatives on all compact subsets, and continuity of a distribution means estimates against finitely many such seminorms locally.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(p(f)=\sup_{[0,1]}|f|\) on \(C(\mathbb R)\), functions vanishing on that interval have seminorm zero even if nonzero elsewhere.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Do the seminorms on \([-n,n]\) jointly separate functions?
+
+\begin{hint}
+Pick a point of disagreement.
+\end{hint}
+
+\begin{solution}
+Every real point belongs to one of these intervals. A nonzero difference there gives positive seminorm at that index.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Functional Analysis*, 2nd ed., Chapter 1 on topological vector spaces.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

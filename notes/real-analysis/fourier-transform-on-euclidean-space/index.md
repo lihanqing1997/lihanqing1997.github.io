@@ -11,6 +11,9 @@ note_chapter: 47
 ---
 {% capture lesson %}
 
+**Learning goal.** Track a spatial translation in frequency.
+{: .note-learning-goal}
+
 The Fourier transform decomposes functions on \(\mathbb R^d\) into frequencies. It turns translation into modulation, convolution into multiplication, and differentiation into polynomial weights.
 
 ### Fourier transform on \(L^1\)
@@ -154,6 +157,32 @@ f(x)=e^{-|x|^2/2}
 \]
 The Gaussian is the basic shape preserved by Fourier transform; scaling in space produces reciprocal scaling in frequency.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+With kernel \(e^{-i\xi x}\), translating \(f\) to \(f(x-a)\) multiplies its transform by \(e^{-i\xi a}\) after substitution.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What does modulation by \(e^{ibx}\) do?
+
+\begin{hint}
+Combine exponents.
+\end{hint}
+
+\begin{solution}
+The kernel becomes \(e^{-i(\xi-b)x}\), giving \(\hat f(\xi-b)\) for integrable \(f\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 8 on convolution and Fourier analysis.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 16
 ---
 {% capture lesson %}
 
+**Learning goal.** Turn a derivative bound into a distance bound.
+{: .note-learning-goal}
+
 Mean value theorems turn local derivative information into global finite-difference information. They are the engine behind monotonicity, inverse estimates, and Taylor remainders.
 
 ### Rolle's theorem
@@ -134,6 +137,32 @@ Extend \(f,g\) continuously to \(a\) by zero. For each \(x>a\), Cauchy's mean va
 \]
 As \(x\downarrow a\), also \(c_x\downarrow a\), and the assumed derivative-ratio limit gives the result. The hypotheses matter: existence of the derivative ratio only along selected sequences is not enough.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Since \(|\cos t|\le1\), the mean value theorem gives \(|\sin x-\sin y|\le|x-y|\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Bound \(|\log x-\log y|\) for \(x,y\ge2\).
+
+\begin{hint}
+Find the largest derivative.
+\end{hint}
+
+\begin{solution}
+On the segment \(1/t\le1/2\). Thus the difference is at most \(|x-y|/2\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapter 5 on differentiation and the mean value theorem.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

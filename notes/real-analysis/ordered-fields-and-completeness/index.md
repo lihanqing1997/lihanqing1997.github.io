@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Find a least upper bound.
+{: .note-learning-goal}
+
 Ordered-field algebra lets one manipulate inequalities; completeness lets one take limits of bounded approximations. Real analysis is the study of what becomes possible when both structures coexist.
 
 ### Order-compatible field operations
@@ -111,6 +114,32 @@ have a convergent subsequence with limit \(s\). For every \(a\in A\),
 below \((k_n-1)/2^n\), so it cannot be an upper bound. Thus
 \(s=\sup A\).
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The numbers \(1-1/n\) lie below one and exceed \(1-\epsilon\) once \(n>1/\epsilon\), so their supremum is one.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Is the supremum a maximum?
+
+\begin{hint}
+Check equality.
+\end{hint}
+
+\begin{solution}
+Equality would require \(1/n=0\), impossible at finite \(n\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapters 1 and 3 on the real number system and convergence.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

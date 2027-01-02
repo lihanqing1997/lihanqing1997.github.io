@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Detect failure of principality.
+{: .note-learning-goal}
+
 Euclidean domains, PIDs, and UFDs form a hierarchy of rings where divisibility behaves increasingly like divisibility in \(\mathbb Z\). The key theme is when ideals, greatest common divisors, and factorizations are controlled by single elements.
 
 ### Divisibility, units, and associates
@@ -88,6 +91,32 @@ In \(\mathbb Z[\sqrt{-5}]\),
 \]
 gives two essentially different factorizations. This ring is not a UFD.
 \end{counterexample}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+A generator of \((x,y)\) in \(\mathbb Q[x,y]\) would divide both variables, hence be a unit. Evaluation at zero shows the ideal is proper.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What about \((x,x^2)\)?
+
+\begin{hint}
+Factor out \(x\).
+\end{hint}
+
+\begin{solution}
+Both generators are multiples of \(x\) and the ideal contains \(x\). The inclusions give \((x,x^2)=(x)\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 7–8 on ideals, quotients and factorization.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

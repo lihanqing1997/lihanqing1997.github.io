@@ -11,6 +11,9 @@ note_chapter: 22
 ---
 {% capture lesson %}
 
+**Learning goal.** Check endpoints of a power series.
+{: .note-learning-goal}
+
 Power series are functions defined by infinite algebraic data. Inside their radius of convergence they behave like polynomials: continuous, differentiable, and integrable term by term.
 
 ### Radius of convergence
@@ -126,6 +129,32 @@ e^{-1/x^2},&x\ne0,\\
 \]
 Repeated differentiation shows \(g^{(k)}(x)=P_k(1/x)e^{-1/x^2}\) for \(x\ne0\), where \(P_k\) is a polynomial. Since \(t^m e^{-t^2}\to0\) as \(t\to\infty\), every derivative extends continuously to \(0\) with \(g^{(k)}(0)=0\). Its Taylor series at \(0\) is therefore identically zero although \(g(x)>0\) for \(x\ne0\). Power-series representability is strictly stronger than \(C^\infty\)-smoothness.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(\sum_{n\ge1}x^n/n\) the radius is one. At 1 it diverges and at \(-1\) it converges by alternation.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace \(n\) by \(n^2\) in the denominator.
+
+\begin{hint}
+Apply the root test and then compare absolute sums.
+\end{hint}
+
+\begin{solution}
+The \(n\)th root of \(1/n^2\) tends to one. Both endpoints now give the convergent absolute series \(\sum n^{-2}\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapter 8 on power series.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

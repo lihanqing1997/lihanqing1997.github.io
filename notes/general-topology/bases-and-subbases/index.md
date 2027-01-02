@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Generate a basis from rays.
+{: .note-learning-goal}
+
 Bases and subbases are economical ways to specify a topology. They let one prove continuity and construct spaces without listing every open set.
 
 ### Bases for a topology
@@ -80,6 +83,32 @@ Assume \(X\) is not compact. By the maximal principle, choose an open cover \(\m
 \begin{remark}\label{remark-alexander-subbase-theorem}
 The theorem is the engine behind many proofs of Tychonoff's theorem, because product topologies have very natural subbases.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Intersecting \((-\infty,b)\) with \((a,\infty)\) gives \((a,b)\), so these rays generate the usual real topology.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Do rational endpoints suffice?
+
+\begin{hint}
+Separate an interior point from both endpoints.
+\end{hint}
+
+\begin{solution}
+Rational density supplies a smaller rational interval around any such point. Taking their union recovers the open set.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., Chapter 2 on topologies, maps and constructions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

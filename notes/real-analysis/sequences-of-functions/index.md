@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Separate pointwise and uniform convergence.
+{: .note-learning-goal}
+
 Function sequences require tracking both the input variable and the sequence index. The central distinction is whether convergence is pointwise or uniform.
 
 ### Pointwise and uniform convergence
@@ -132,6 +135,32 @@ f_n'(x)=\frac{x}{\sqrt{x^2+1/n}}
 \]
 does not converge uniformly on any interval containing \(0\).
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \([0,1]\), \(x^n\) converges to the indicator of \(\{1\}\). The discontinuous limit rules out uniform convergence.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the uniform error on \([0,a]\) with \(0<a<1\).
+
+\begin{hint}
+Use monotonicity.
+\end{hint}
+
+\begin{solution}
+The limit is zero and the maximum is \(a^n\to0\). Convergence is uniform on this smaller interval.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapters 2, 4 and 7 on metric topology, continuity and function sequences.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

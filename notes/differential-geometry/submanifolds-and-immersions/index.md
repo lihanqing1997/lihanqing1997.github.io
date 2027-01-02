@@ -11,6 +11,9 @@ note_chapter: 5
 ---
 {% capture lesson %}
 
+**Learning goal.** Find a level-set tangent space.
+{: .note-learning-goal}
+
 Submanifold theory determines when equations or parametrizations define
 smooth spaces. The constant-rank theorem supplies the local normal forms from
 which regular level sets, immersed images, and embeddings follow.
@@ -99,6 +102,32 @@ T_pA+T_pB=T_pM.
 Their intersection is then a submanifold of dimension
 \(\dim A+\dim B-\dim M\). Transversality is stable under small perturbations
 and makes the expected dimension count geometrically valid.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+At \((1,0,0)\) the gradient of squared radius is \((2,0,0)\), so the sphere tangent vectors have first coordinate zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the tangent plane as a vector space at \((0,0,-1)\).
+
+\begin{hint}
+Use the differential kernel.
+\end{hint}
+
+\begin{solution}
+The gradient is \((0,0,-2)\). Its orthogonal complement is the plane \(v_3=0\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapters 4–5 on constant rank and submanifolds.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

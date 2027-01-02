@@ -11,6 +11,9 @@ note_chapter: 10
 ---
 {% capture lesson %}
 
+**Learning goal.** Identify connected components.
+{: .note-learning-goal}
+
 Connectedness formalizes the idea that a space has no separation into two open pieces. On the real line this recovers intervals and the intermediate value theorem.
 
 ### Separations and connected spaces
@@ -118,6 +121,32 @@ S=\{(x,\sin(1/x)):0<x\le1\}\cup(\{0\}\times[-1,1])
 \]
 is connected because the oscillating graph is the continuous image of the connected interval \((0,1]\), and its closure is connected. It is not path connected: a path from the vertical segment to the graph would force a continuous \(x\)-coordinate to approach \(0\) while \(\sin(1/x)\) acquires infinitely rapid oscillations, incompatible with continuity of the path's \(y\)-coordinate at the first time it leaves the vertical segment.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Removing zero splits the line into two open rays. Each is an interval and no connected subset crosses zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Remove two distinct points. Count components.
+
+\begin{hint}
+Order the points.
+\end{hint}
+
+\begin{solution}
+For \(a<b\) the three intervals are \((-\infty,a),(a,b),(b,\infty)\). Crossing either gap violates the interval property.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapters 2, 4 and 7 on metric topology, continuity and function sequences.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

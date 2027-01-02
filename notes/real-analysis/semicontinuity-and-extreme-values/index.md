@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Distinguish upper and lower semicontinuity.
+{: .note-learning-goal}
+
 Semicontinuity is the right continuity notion for optimization and variational arguments. It is weak enough to survive limits, but strong enough to guarantee minimizers on compact sets.
 
 ### Lower and upper semicontinuity
@@ -110,6 +113,32 @@ Choose \(x_0\) with \(f(x_0)<\infty\) and a minimizing sequence \((x_n)\). Event
 \begin{example}[coercivity in Euclidean space]\label{example-coercivity-in-euclidean-space}
 If \(f:\mathbb R^d\to(-\infty,\infty]\) is lower semicontinuous and \(f(x)\to\infty\) as \(\|x\|\to\infty\), then every finite sublevel set is closed and bounded, hence compact by Heine-Borel. The theorem gives a global minimizer. This is the existence step underlying many \(M\)-estimators and penalized objectives.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The indicator of \(\{0\}\) has a downward jump on leaving zero. At zero its limsup is at most its value, but its liminf is smaller.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Negate it. Which extremum is forced on compact sets?
+
+\begin{hint}
+Negation reverses the inequalities.
+\end{hint}
+
+\begin{solution}
+The negative is lower semicontinuous and attains its minimum on every nonempty compact set. Here the minimum is \(-1\) if zero belongs and zero otherwise.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapters 2, 4 and 7 on metric topology, continuity and function sequences.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

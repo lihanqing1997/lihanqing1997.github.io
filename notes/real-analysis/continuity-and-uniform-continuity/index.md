@@ -11,6 +11,9 @@ note_chapter: 11
 ---
 {% capture lesson %}
 
+**Learning goal.** Disprove uniform continuity using pairs.
+{: .note-learning-goal}
+
 Continuity is local preservation of limits. Uniform continuity is a global version that makes one choice of scale work everywhere on the domain.
 
 ### Pointwise continuity and sequences
@@ -109,6 +112,32 @@ If \(f_n:X\to Y\) are continuous, \(Y\) is metric, and \(f_n\to f\) uniformly, t
 \begin{proof}
 Fix \(x\) and \(\varepsilon>0\). Choose \(n\) such that \(\sup_z d(f_n(z),f(z))\lt \varepsilon/3\). By continuity of \(f_n\) at \(x\), choose \(\delta\) such that \(d(x,y)\lt \delta\Rightarrow d(f_n(x),f_n(y))\lt \varepsilon/3\). The triangle inequality gives \(d(f(x),f(y))\lt \varepsilon\).
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(f(x)=x^2\) the inputs \(n,n+1/n\) approach each other while their outputs differ by \(2+1/n^2\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Prove uniform continuity on \([-3,3]\).
+
+\begin{hint}
+Factor the difference.
+\end{hint}
+
+\begin{solution}
+There \(|x+y|\le6\), so \(|x^2-y^2|\le6|x-y|\). Choose \(\delta=\epsilon/6\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapters 2, 4 and 7 on metric topology, continuity and function sequences.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

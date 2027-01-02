@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Turn a growth bound into a polynomial degree.
+{: .note-learning-goal}
+
 ### Cauchy estimates
 
 \begin{theorem}\label{theorem-cauchy-estimates}
@@ -136,6 +139,32 @@ Its Taylor series has zero constant and linear terms:
 A sharper criterion is
 \(|f(z)|=o(|z-a|^{-1})\), which also forces removability by applying the same
 argument to \((z-a)f(z)\) and checking its derivative.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For entire \(f\) with \(|f(z)|\le1+|z|\), Cauchy's bound gives \(|f^{(k)}(0)|\le k!(1+R)/R^k\). For \(k\ge2\) the limit is zero.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace the growth power by \(5/2\).
+
+\begin{hint}
+Compare with integer derivative orders.
+\end{hint}
+
+\begin{solution}
+All derivatives at zero of order at least three vanish as \(R\to\infty\). The Taylor series is a polynomial of degree at most two.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapter 4 on complex integration and the Cauchy formula.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

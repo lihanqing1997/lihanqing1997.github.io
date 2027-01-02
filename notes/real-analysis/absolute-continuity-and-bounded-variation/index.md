@@ -11,6 +11,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute total variation by monotone pieces.
+{: .note-learning-goal}
+
 Bounded variation controls total oscillation. Absolute continuity is stronger: it says all variation is accumulated by integrating an ordinary derivative.
 
 ### Total variation
@@ -116,6 +119,32 @@ where \(f_{\mathrm{ac}}\) is absolutely continuous, \(f_{\mathrm{jump}}\) is a s
 \begin{proof}[Proof outline.]
 Associate to \(f\) its finite signed Stieltjes measure \(\nu_f\). Lebesgue decomposition splits it as \(g\,m+\nu_s\), and the singular part splits uniquely into its atomic and nonatomic parts. Integrating these three measures from \(a\) to \(x\) produces \(f_{\mathrm{ac}}\), \(f_{\mathrm{jump}}\), and \(f_{\mathrm{sc}}\). Uniqueness follows from uniqueness of the measure decompositions.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The function \(|x|\) on \([-1,1]\) decreases from one to zero then returns to one. Variation is two despite zero net change.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the variation of \(\sin x\) on \([0,2\pi]\).
+
+\begin{hint}
+Split at the extrema.
+\end{hint}
+
+\begin{solution}
+The absolute increments between \(0,1,-1,0\) are 1, 2 and 1. Monotonicity on each piece gives total four.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapter 6 on the Riemann–Stieltjes integral and functions of bounded variation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

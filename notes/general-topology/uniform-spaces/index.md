@@ -10,6 +10,9 @@ note_chapter: 20
 ---
 {% capture lesson %}
 
+**Learning goal.** Compare compatible uniform structures.
+{: .note-learning-goal}
+
 Uniform spaces add a global language of closeness to topology without requiring numerical distances. They are the right setting for uniform continuity, Cauchy filters, and completion.
 
 ### Entourages
@@ -83,6 +86,32 @@ One constructs \(\widehat X\) from minimal Cauchy filters, identifying filters t
 \begin{remark}\label{remark-completion}
 Metric completion is the special case where Cauchy filters can be represented by Cauchy sequences in first-countable settings.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The metrics \(|x-y|\) and \(|\arctan x-\arctan y|\) induce the usual real topology because arctangent is a homeomorphism onto its range.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Is the identity uniformly continuous from the second metric to the first?
+
+\begin{hint}
+Use consecutive large integers.
+\end{hint}
+
+\begin{solution}
+The transformed distance tends to zero as both arctangents approach \(\pi/2\). The original distance stays one, violating uniform continuity.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Kelley, *General Topology*, chapter on uniform spaces. Compare compatibility of topologies with uniform continuity.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

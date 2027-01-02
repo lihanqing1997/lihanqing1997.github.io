@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Test surjectivity of the canonical embedding.
+{: .note-learning-goal}
+
 Reflexivity means that passing to the double dual loses no points. It is the condition under which weak compactness of bounded sets begins to resemble finite-dimensional compactness.
 
 ### Canonical embedding
@@ -98,6 +101,32 @@ Nonreflexive examples show what can go wrong: bounded sets may fail to be weakly
 \begin{example}\label{example-nonreflexive-spaces}
 The spaces \(\ell^1\), \(c_0\), and \(L^1[0,1]\) are not reflexive. For instance, \(c_0^*=\ell^1\) and \((c_0)^{**}\cong\ell^\infty\), so the canonical embedding misses bounded sequences that do not converge to \(0\). In \(\ell^1\), weak compactness of the unit ball would force a weakly convergent subnet of the unit vectors, but mass can escape to infinity.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The bidual of \(c_0\) is \(\ell^\infty\). Under the natural identification an embedded null sequence still tends to zero, so it cannot represent the all-ones sequence.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the distance from the all-ones sequence to this image.
+
+\begin{hint}
+Look far out in the tail.
+\end{hint}
+
+\begin{solution}
+For any null sequence the differences tend to one in magnitude. The supremum is at least one, attained by subtracting zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapter 3 on weak topologies, compactness and reflexivity.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

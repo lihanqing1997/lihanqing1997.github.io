@@ -18,247 +18,267 @@ Check motivation, prerequisites, proof strategy, all assumptions and implication
 
 ## [divisibility-and-euclidean-algorithm](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 3 · Labeled worked examples 0 · Exercises 0.
+Main sections 4 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L30](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L30)
-- [proof L38](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L38)
-- [theorem L59](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L59)
-- [proof L67](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L67)
-- [theorem L92](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L92)
-- [proof L105](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L105)
+- [theorem L33](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L33)
+- [proof L41](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L41)
+- [theorem L62](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L62)
+- [proof L70](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L70)
+- [theorem L95](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L95)
+- [proof L108](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L108)
+- [solution L139](../../notes/number-theory/divisibility-and-euclidean-algorithm/index.md#L139) — compact
 
 ## [primes-and-unique-factorization](../../notes/number-theory/primes-and-unique-factorization/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [lemma L26](../../notes/number-theory/primes-and-unique-factorization/index.md#L26)
-- [proof L31](../../notes/number-theory/primes-and-unique-factorization/index.md#L31)
-- [theorem L40](../../notes/number-theory/primes-and-unique-factorization/index.md#L40)
-- [proof L50](../../notes/number-theory/primes-and-unique-factorization/index.md#L50)
-- [theorem L70](../../notes/number-theory/primes-and-unique-factorization/index.md#L70)
-- [proof L75](../../notes/number-theory/primes-and-unique-factorization/index.md#L75)
-- [proposition L85](../../notes/number-theory/primes-and-unique-factorization/index.md#L85)
-- [proof L90](../../notes/number-theory/primes-and-unique-factorization/index.md#L90) — compact
+- [lemma L29](../../notes/number-theory/primes-and-unique-factorization/index.md#L29)
+- [proof L34](../../notes/number-theory/primes-and-unique-factorization/index.md#L34)
+- [theorem L43](../../notes/number-theory/primes-and-unique-factorization/index.md#L43)
+- [proof L53](../../notes/number-theory/primes-and-unique-factorization/index.md#L53)
+- [theorem L73](../../notes/number-theory/primes-and-unique-factorization/index.md#L73)
+- [proof L78](../../notes/number-theory/primes-and-unique-factorization/index.md#L78)
+- [proposition L88](../../notes/number-theory/primes-and-unique-factorization/index.md#L88)
+- [proof L93](../../notes/number-theory/primes-and-unique-factorization/index.md#L93) — compact
+- [solution L135](../../notes/number-theory/primes-and-unique-factorization/index.md#L135) — compact
 
 ## [congruences-and-modular-arithmetic](../../notes/number-theory/congruences-and-modular-arithmetic/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L31](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L31)
-- [proof L37](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L37) — compact
-- [theorem L45](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L45)
-- [proof L55](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L55)
-- [theorem L71](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L71)
-- [proof L81](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L81)
-- [proposition L94](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L94)
-- [proof L101](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L101) — compact
+- [proposition L34](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L34)
+- [proof L40](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L40) — compact
+- [theorem L48](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L48)
+- [proof L58](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L58)
+- [theorem L74](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L74)
+- [proof L84](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L84)
+- [proposition L97](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L97)
+- [proof L104](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L104) — compact
+- [solution L130](../../notes/number-theory/congruences-and-modular-arithmetic/index.md#L130) — compact
 
 ## [chinese-remainder-theorem](../../notes/number-theory/chinese-remainder-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/number-theory/chinese-remainder-theorem/index.md#L20)
-- [proof L30](../../notes/number-theory/chinese-remainder-theorem/index.md#L30)
-- [corollary L43](../../notes/number-theory/chinese-remainder-theorem/index.md#L43) — trace
-- [theorem L78](../../notes/number-theory/chinese-remainder-theorem/index.md#L78)
-- [proof L91](../../notes/number-theory/chinese-remainder-theorem/index.md#L91)
+- [theorem L23](../../notes/number-theory/chinese-remainder-theorem/index.md#L23)
+- [proof L33](../../notes/number-theory/chinese-remainder-theorem/index.md#L33)
+- [corollary L46](../../notes/number-theory/chinese-remainder-theorem/index.md#L46) — trace
+- [theorem L81](../../notes/number-theory/chinese-remainder-theorem/index.md#L81)
+- [proof L94](../../notes/number-theory/chinese-remainder-theorem/index.md#L94)
+- [solution L129](../../notes/number-theory/chinese-remainder-theorem/index.md#L129) — compact
 
 ## [quadratic-residues-and-reciprocity](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 3 · Labeled worked examples 0 · Exercises 0.
+Main sections 4 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L32](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L32)
-- [proof L38](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L38) — shortcut (“immediately”)
-- [lemma L49](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L49)
-- [proof L61](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L61)
-- [theorem L73](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L73)
-- [proof L87](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L87)
+- [theorem L35](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L35)
+- [proof L41](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L41) — shortcut (“immediately”)
+- [lemma L52](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L52)
+- [proof L64](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L64)
+- [theorem L76](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L76)
+- [proof L90](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L90)
+- [solution L138](../../notes/number-theory/quadratic-residues-and-reciprocity/index.md#L138) — compact
 
 ## [arithmetic-functions-and-convolution](../../notes/number-theory/arithmetic-functions-and-convolution/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L46](../../notes/number-theory/arithmetic-functions-and-convolution/index.md#L46)
-- [proof L53](../../notes/number-theory/arithmetic-functions-and-convolution/index.md#L53)
-- [proposition L80](../../notes/number-theory/arithmetic-functions-and-convolution/index.md#L80)
-- [proof L91](../../notes/number-theory/arithmetic-functions-and-convolution/index.md#L91)
+- [proposition L49](../../notes/number-theory/arithmetic-functions-and-convolution/index.md#L49)
+- [proof L56](../../notes/number-theory/arithmetic-functions-and-convolution/index.md#L56)
+- [proposition L83](../../notes/number-theory/arithmetic-functions-and-convolution/index.md#L83)
+- [proof L94](../../notes/number-theory/arithmetic-functions-and-convolution/index.md#L94)
+- [solution L137](../../notes/number-theory/arithmetic-functions-and-convolution/index.md#L137) — compact
 
 ## [mobius-inversion](../../notes/number-theory/mobius-inversion/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [lemma L31](../../notes/number-theory/mobius-inversion/index.md#L31)
-- [proof L39](../../notes/number-theory/mobius-inversion/index.md#L39)
-- [theorem L52](../../notes/number-theory/mobius-inversion/index.md#L52)
-- [proof L63](../../notes/number-theory/mobius-inversion/index.md#L63) — compact
-- [theorem L89](../../notes/number-theory/mobius-inversion/index.md#L89) — trace
+- [lemma L34](../../notes/number-theory/mobius-inversion/index.md#L34)
+- [proof L42](../../notes/number-theory/mobius-inversion/index.md#L42)
+- [theorem L55](../../notes/number-theory/mobius-inversion/index.md#L55)
+- [proof L66](../../notes/number-theory/mobius-inversion/index.md#L66) — compact
+- [theorem L92](../../notes/number-theory/mobius-inversion/index.md#L92) — trace
+- [solution L148](../../notes/number-theory/mobius-inversion/index.md#L148) — compact
 
 ## [euler-phi-function-and-primitive-roots](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L20)
-- [proof L26](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L26)
-- [theorem L41](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L41)
-- [proof L46](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L46)
-- [proposition L63](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L63)
-- [proof L73](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L73) — compact
-- [theorem L91](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L91) — trace
+- [theorem L23](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L23)
+- [proof L29](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L29)
+- [theorem L44](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L44)
+- [proof L49](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L49)
+- [proposition L66](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L66)
+- [proof L76](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L76) — compact
+- [theorem L94](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L94) — trace
+- [solution L127](../../notes/number-theory/euler-phi-function-and-primitive-roots/index.md#L127) — compact
 
 ## [dirichlet-series-and-euler-products](../../notes/number-theory/dirichlet-series-and-euler-products/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L31](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L31)
-- [proof L39](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L39)
-- [theorem L51](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L51)
-- [proof L64](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L64)
-- [proof L87](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L87) — scope
-- [proposition L101](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L101) — trace
+- [proposition L34](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L34)
+- [proof L42](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L42)
+- [theorem L54](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L54)
+- [proof L67](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L67)
+- [proof L90](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L90) — scope
+- [proposition L104](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L104) — trace
+- [solution L145](../../notes/number-theory/dirichlet-series-and-euler-products/index.md#L145) — compact
 
 ## [prime-number-theorem](../../notes/number-theory/prime-number-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L28](../../notes/number-theory/prime-number-theorem/index.md#L28)
-- [proof L38](../../notes/number-theory/prime-number-theorem/index.md#L38) — scope
-- [theorem L70](../../notes/number-theory/prime-number-theorem/index.md#L70)
-- [proof L76](../../notes/number-theory/prime-number-theorem/index.md#L76) — scope
-- [theorem L95](../../notes/number-theory/prime-number-theorem/index.md#L95) — trace
+- [theorem L31](../../notes/number-theory/prime-number-theorem/index.md#L31)
+- [proof L41](../../notes/number-theory/prime-number-theorem/index.md#L41) — scope
+- [theorem L73](../../notes/number-theory/prime-number-theorem/index.md#L73)
+- [proof L79](../../notes/number-theory/prime-number-theorem/index.md#L79) — scope
+- [theorem L98](../../notes/number-theory/prime-number-theorem/index.md#L98) — trace
+- [solution L138](../../notes/number-theory/prime-number-theorem/index.md#L138) — compact
 
 ## [dirichlet-characters-and-primes-in-progressions](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 3 · Labeled worked examples 0 · Exercises 0.
+Main sections 4 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L31](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L31)
-- [proof L45](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L45)
-- [theorem L75](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L75) — trace
-- [theorem L91](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L91)
-- [proof L103](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L103) — scope
+- [theorem L34](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L34)
+- [proof L48](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L48)
+- [theorem L78](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L78) — trace
+- [theorem L94](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L94)
+- [proof L106](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L106) — scope
+- [solution L153](../../notes/number-theory/dirichlet-characters-and-primes-in-progressions/index.md#L153) — compact
 
 ## [number-fields-and-algebraic-integers](../../notes/number-theory/number-fields-and-algebraic-integers/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L49](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L49)
-- [proof L57](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L57)
-- [theorem L72](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L72) — trace
-- [theorem L94](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L94) — trace
+- [theorem L52](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L52)
+- [proof L60](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L60)
+- [theorem L75](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L75) — trace
+- [theorem L97](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L97) — trace
+- [solution L136](../../notes/number-theory/number-fields-and-algebraic-integers/index.md#L136) — compact
 
 ## [ideals-in-dedekind-domains](../../notes/number-theory/ideals-in-dedekind-domains/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L36](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L36) — trace
-- [theorem L48](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L48)
-- [proof L58](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L58) — outline
-- [proposition L83](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L83) — trace
+- [theorem L39](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L39) — trace
+- [theorem L51](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L51)
+- [proof L61](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L61) — outline
+- [proposition L86](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L86) — trace
+- [solution L144](../../notes/number-theory/ideals-in-dedekind-domains/index.md#L144) — compact
 
 ## [class-group-and-failure-of-unique-factorization](../../notes/number-theory/class-group-and-failure-of-unique-factorization/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 5 · Labeled worked examples 0 · Exercises 0.
+Main sections 6 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L33](../../notes/number-theory/class-group-and-failure-of-unique-factorization/index.md#L33)
-- [proof L43](../../notes/number-theory/class-group-and-failure-of-unique-factorization/index.md#L43)
-- [theorem L77](../../notes/number-theory/class-group-and-failure-of-unique-factorization/index.md#L77)
-- [proof L89](../../notes/number-theory/class-group-and-failure-of-unique-factorization/index.md#L89) — scope
+- [proposition L36](../../notes/number-theory/class-group-and-failure-of-unique-factorization/index.md#L36)
+- [proof L46](../../notes/number-theory/class-group-and-failure-of-unique-factorization/index.md#L46)
+- [theorem L80](../../notes/number-theory/class-group-and-failure-of-unique-factorization/index.md#L80)
+- [proof L92](../../notes/number-theory/class-group-and-failure-of-unique-factorization/index.md#L92) — scope
+- [solution L140](../../notes/number-theory/class-group-and-failure-of-unique-factorization/index.md#L140) — compact
 
 ## [units-and-dirichlet-unit-theorem](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L20](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L20)
-- [proof L30](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L30)
-- [theorem L59](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L59)
-- [proof L68](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L68) — outline
+- [proposition L23](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L23)
+- [proof L33](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L33)
+- [theorem L62](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L62)
+- [proof L71](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L71) — outline
+- [solution L129](../../notes/number-theory/units-and-dirichlet-unit-theorem/index.md#L129) — compact
 
 ## [valuations-and-p-adic-numbers](../../notes/number-theory/valuations-and-p-adic-numbers/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [proposition L29](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L29)
-- [proof L37](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L37)
-- [theorem L63](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L63) — trace
-- [theorem L81](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L81)
-- [proof L88](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L88)
-- [proposition L98](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L98)
-- [proof L107](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L107) — compact
+- [proposition L32](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L32)
+- [proof L40](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L40)
+- [theorem L66](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L66) — trace
+- [theorem L84](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L84)
+- [proof L91](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L91)
+- [proposition L101](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L101)
+- [proof L110](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L110) — compact
+- [solution L140](../../notes/number-theory/valuations-and-p-adic-numbers/index.md#L140) — compact
 
 ## [hensel-lemma](../../notes/number-theory/hensel-lemma/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L20](../../notes/number-theory/hensel-lemma/index.md#L20)
-- [proof L32](../../notes/number-theory/hensel-lemma/index.md#L32)
-- [theorem L60](../../notes/number-theory/hensel-lemma/index.md#L60)
-- [proof L73](../../notes/number-theory/hensel-lemma/index.md#L73)
-- [theorem L81](../../notes/number-theory/hensel-lemma/index.md#L81) — trace
+- [theorem L23](../../notes/number-theory/hensel-lemma/index.md#L23)
+- [proof L35](../../notes/number-theory/hensel-lemma/index.md#L35)
+- [theorem L63](../../notes/number-theory/hensel-lemma/index.md#L63)
+- [proof L76](../../notes/number-theory/hensel-lemma/index.md#L76)
+- [theorem L84](../../notes/number-theory/hensel-lemma/index.md#L84) — trace
+- [solution L123](../../notes/number-theory/hensel-lemma/index.md#L123) — compact
 
 ## [diophantine-approximation](../../notes/number-theory/diophantine-approximation/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 4 · Labeled worked examples 0 · Exercises 0.
+Main sections 5 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L21](../../notes/number-theory/diophantine-approximation/index.md#L21)
-- [proof L34](../../notes/number-theory/diophantine-approximation/index.md#L34)
-- [theorem L62](../../notes/number-theory/diophantine-approximation/index.md#L62) — trace
-- [theorem L89](../../notes/number-theory/diophantine-approximation/index.md#L89) — trace
-- [theorem L105](../../notes/number-theory/diophantine-approximation/index.md#L105) — trace
+- [theorem L24](../../notes/number-theory/diophantine-approximation/index.md#L24)
+- [proof L37](../../notes/number-theory/diophantine-approximation/index.md#L37)
+- [theorem L65](../../notes/number-theory/diophantine-approximation/index.md#L65) — trace
+- [theorem L92](../../notes/number-theory/diophantine-approximation/index.md#L92) — trace
+- [theorem L108](../../notes/number-theory/diophantine-approximation/index.md#L108) — trace
+- [solution L148](../../notes/number-theory/diophantine-approximation/index.md#L148) — compact
 
 ## [elliptic-curves](../../notes/number-theory/elliptic-curves/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L36](../../notes/number-theory/elliptic-curves/index.md#L36) — trace
-- [theorem L72](../../notes/number-theory/elliptic-curves/index.md#L72) — trace
-- [argument L79](../../notes/number-theory/elliptic-curves/index.md#L79) — prose
-- [theorem L109](../../notes/number-theory/elliptic-curves/index.md#L109) — trace
+- [theorem L39](../../notes/number-theory/elliptic-curves/index.md#L39) — trace
+- [theorem L75](../../notes/number-theory/elliptic-curves/index.md#L75) — trace
+- [argument L82](../../notes/number-theory/elliptic-curves/index.md#L82) — prose
+- [theorem L112](../../notes/number-theory/elliptic-curves/index.md#L112) — trace
+- [solution L141](../../notes/number-theory/elliptic-curves/index.md#L141) — compact
 
 ## [modular-forms-and-l-functions](../../notes/number-theory/modular-forms-and-l-functions/index.md) · chapter
 
-Editorial checks — chapter references, learning goal, exercise section and placement, review application or example in prose, quick links, review worked example
+Editorial checks — none triggered
 
-Main sections 6 · Labeled worked examples 0 · Exercises 0.
+Main sections 7 · Labeled worked examples 1 · Exercises 1.
 
-- [theorem L43](../../notes/number-theory/modular-forms-and-l-functions/index.md#L43)
-- [proof L51](../../notes/number-theory/modular-forms-and-l-functions/index.md#L51)
-- [theorem L76](../../notes/number-theory/modular-forms-and-l-functions/index.md#L76) — trace
-- [theorem L96](../../notes/number-theory/modular-forms-and-l-functions/index.md#L96)
-- [proof L109](../../notes/number-theory/modular-forms-and-l-functions/index.md#L109)
+- [theorem L46](../../notes/number-theory/modular-forms-and-l-functions/index.md#L46)
+- [proof L54](../../notes/number-theory/modular-forms-and-l-functions/index.md#L54)
+- [theorem L79](../../notes/number-theory/modular-forms-and-l-functions/index.md#L79) — trace
+- [theorem L99](../../notes/number-theory/modular-forms-and-l-functions/index.md#L99)
+- [proof L112](../../notes/number-theory/modular-forms-and-l-functions/index.md#L112)
+- [solution L158](../../notes/number-theory/modular-forms-and-l-functions/index.md#L158) — compact

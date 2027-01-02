@@ -11,6 +11,9 @@ note_chapter: 6
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate a divisor convolution.
+{: .note-learning-goal}
+
 Arithmetic functions encode numerical data of integers. Dirichlet
 convolution turns divisor sums into an algebra in which multiplicativity,
 inversion, and Euler products become transparent.
@@ -114,6 +117,32 @@ Using the harmonic-sum asymptotic yields
 This Dirichlet hyperbola method turns a divisor convolution into a lattice
 point count.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For the constant function one, \((1*1)(6)\) counts \(1,2,3,6\) and equals four.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute \((1*\mathrm{id})(6)\) with \(\mathrm{id}(n)=n\).
+
+\begin{hint}
+Sum divisors instead of counting them.
+\end{hint}
+
+\begin{solution}
+The convolution sums \(6,3,2,1\) over the four divisors, giving twelve.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Apostol, *Introduction to Analytic Number Theory*, Chapter 2 on arithmetic functions and Dirichlet multiplication.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

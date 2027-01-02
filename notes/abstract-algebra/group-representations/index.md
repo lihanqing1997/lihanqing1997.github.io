@@ -11,6 +11,9 @@ note_chapter: 17
 ---
 {% capture lesson %}
 
+**Learning goal.** Decompose a permutation representation.
+{: .note-learning-goal}
+
 A representation turns group elements into linear transformations. This allows group structure to be studied with eigenspaces, invariant subspaces, traces, and decompositions.
 
 ### Linear representations
@@ -132,6 +135,32 @@ product with an irreducible character \(\chi_\pi\) is
 \]
 Taking dimensions yields the final identity.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The swap on \(\mathbb R^2\) fixes \((1,1)\) and negates \((1,-1)\). These lines give a direct sum of the trivial and sign representations.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What breaks over characteristic two?
+
+\begin{hint}
+Compare these two vectors.
+\end{hint}
+
+\begin{solution}
+They coincide. The fixed space has dimension one, and the only possible eigenvalue is one, so the representation cannot split into invariant lines.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Serre, *Linear Representations of Finite Groups*, Part I, §§1–2. Compare invariant subspaces with character inner products.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

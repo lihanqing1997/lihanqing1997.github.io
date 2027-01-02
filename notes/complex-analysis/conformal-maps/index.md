@@ -11,6 +11,9 @@ note_chapter: 15
 ---
 {% capture lesson %}
 
+**Learning goal.** Test local conformality.
+{: .note-learning-goal}
+
 ### Angle preservation
 
 \begin{definition}\label{definition-angle-preservation}
@@ -100,6 +103,32 @@ the hyperbolic metric are conformally invariant in their natural senses.
 Euclidean diameter and boundary smoothness are not. To disprove equivalence,
 one seeks an invariant; to construct a map, one composes standard maps while
 tracking domains and branch choices at every step.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The derivative of \(z^2\) is nonzero away from zero, where the local map rotates and scales. At zero it doubles arguments.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Where is \(z^3-3z\) locally conformal?
+
+\begin{hint}
+Find the critical points.
+\end{hint}
+
+\begin{solution}
+The derivative \(3(z^2-1)\) vanishes exactly at \(1,-1\). All other finite points admit a conformal neighborhood.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 3–4 on conformality, linear transformations and Schwarz’s lemma.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

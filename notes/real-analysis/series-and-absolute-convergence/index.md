@@ -11,6 +11,9 @@ note_chapter: 7
 ---
 {% capture lesson %}
 
+**Learning goal.** Test absolute convergence separately.
+{: .note-learning-goal}
+
 Infinite series are limits of partial sums. Their convergence is governed by Cauchy estimates, comparison, cancellation, and the distinction between absolute and conditional convergence.
 
 ### Partial sums and the Cauchy criterion
@@ -173,6 +176,32 @@ The double series is absolutely summable because
 \]
 Hence its terms may be grouped by diagonals \(j+k=n\). Rectangular partial sums factor as products of partial sums, and their limit is the product of the two original sums.
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The alternating harmonic series converges by decreasing terms tending to zero, while the absolute sum diverges by harmonic comparison.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What changes with denominator \(n^2\)?
+
+\begin{hint}
+Compare the absolute tail with an integral.
+\end{hint}
+
+\begin{solution}
+The tail after \(N\) is bounded by \(\int_N^\infty x^{-2}\mathrm dx=1/N\). Convergence is absolute.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapters 1 and 3 on the real number system and convergence.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a Christoffel symbol from the metric.
+{: .note-learning-goal}
+
 Tangent vectors at different points live in different vector spaces, so
 ordinary subtraction cannot differentiate vector fields. A connection
 specifies how to compare them. The metric selects one canonical connection:
@@ -119,6 +122,32 @@ The Hessian of a function is
 =X(Yf)-(\nabla_XY)f.
 \]
 Torsion-freeness makes it symmetric.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In polar coordinates \(\Gamma^r_{\theta\theta}=-\partial_r(r^2)/2=-r\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find \(\Gamma^\theta_{r\theta}\) at \(r>0\).
+
+\begin{hint}
+Include the inverse angular metric.
+\end{hint}
+
+\begin{solution}
+The coefficient is \(r^{-2}\partial_r(r^2)/2=1/r\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapters 2 and 4–8 on metrics, connections, geodesics and curvature.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

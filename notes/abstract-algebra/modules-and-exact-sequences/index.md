@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Test splitting of a short exact sequence.
+{: .note-learning-goal}
+
 Modules are linear algebra over rings. They keep the language of vectors and linear maps, but bases and dimension may fail, so exact sequences become essential bookkeeping.
 
 ### Modules and module homomorphisms
@@ -141,6 +144,32 @@ does not split for \(n>1\): a section would embed a nonzero finite subgroup in
 \(\mathbb Z\). Thus exactness does not by itself mean direct-sum
 decomposition.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Reduction modulo two from \(\mathbb Z\) has kernel \(2\mathbb Z\). A section would map the nonzero residue to an element of order two, impossible in \(\mathbb Z\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does reduction from \(\mathbb Z/6\) split over \(\mathbb Z/2\)?
+
+\begin{hint}
+Seek an odd element of order two.
+\end{hint}
+
+\begin{solution}
+The residue 3 doubles to zero and maps to one. Sending one to 3 defines a homomorphic section.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 10 and 12 on modules and canonical forms.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

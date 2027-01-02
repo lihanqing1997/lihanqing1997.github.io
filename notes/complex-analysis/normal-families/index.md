@@ -11,6 +11,9 @@ note_chapter: 21
 ---
 {% capture lesson %}
 
+**Learning goal.** Check compact convergence of a normal family.
+{: .note-learning-goal}
+
 ### Normal family
 
 \begin{definition}\label{definition-normal-family}
@@ -119,6 +122,32 @@ normality. Zalcman's lemma says failure of normality produces rescaled maps
 converging to a nonconstant entire or meromorphic function. This converts local
 compactness failure into a global function, making Picard-type arguments
 possible.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On the unit disk \(z^n\) tends to zero uniformly on each compact set because the maximum radius there is some \(r<1\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Does convergence hold uniformly on the open disk?
+
+\begin{hint}
+Compute the supremum.
+\end{hint}
+
+\begin{solution}
+For each \(n\), values approach one as \(z\) tends to 1 along the real radius. The supremum norm remains one.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 4–5 on entire functions, partial fractions, products and normal families.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

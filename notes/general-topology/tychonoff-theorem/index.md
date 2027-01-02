@@ -11,6 +11,9 @@ note_chapter: 12
 ---
 {% capture lesson %}
 
+**Learning goal.** Apply product compactness.
+{: .note-learning-goal}
+
 Tychonoff's theorem is the central compactness theorem of general topology: arbitrary products of compact spaces are compact. Its proof explains why the product topology is the right topology.
 
 ### Statement and finite intuition
@@ -80,6 +83,32 @@ Banach-Alaoglu can be viewed as compactness of a weak-star closed subset of a pr
 \begin{remark}\label{remark-consequences}
 The theorem is powerful but topological compactness in huge products is often nonsequential; nets or filters are the natural language there.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Each two-point discrete factor is compact, so its countable product is compact by Tychonoff.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Show every nested sequence of nonempty closed cylinders has common intersection.
+
+\begin{hint}
+Use the finite intersection property.
+\end{hint}
+
+\begin{solution}
+Each finite subfamily intersects in its smallest member, which is nonempty. Compactness then gives a common point.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., §37 on the Tychonoff theorem.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

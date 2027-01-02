@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Use Baire to rule out a countable decomposition.
+{: .note-learning-goal}
+
 Completeness is not only about limits of sequences; it also prevents a space from being built out of too many thin pieces. Baire category is one of the deepest consequences of completeness.
 
 ### Completion of a metric space
@@ -142,6 +145,32 @@ The bound is independent of \(T\), as required.
 \begin{remark}[category and measure do not dominate one another]\label{remark-category-and-measure-do-not-dominate-one-another}
 The rationals are dense and meagre in \(\mathbb R\), while a fat Cantor set can be nowhere dense and have positive Lebesgue measure. Conversely, a dense \(G_\delta\) set can have measure zero. “Typical” in the Baire sense and “almost every” in the measure sense answer different questions.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Every singleton in \(\mathbb R\) is closed with empty interior. Completeness prevents their countable union from covering the line.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Why can the same reasoning fail for \(\mathbb Q\)?
+
+\begin{hint}
+Check completeness.
+\end{hint}
+
+\begin{solution}
+Rational truncations of \(\sqrt2\) are Cauchy without a rational limit. The required complete metric hypothesis fails for the usual distance.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Rudin, *Principles of Mathematical Analysis*, 3rd ed., Chapters 2, 4 and 7 on metric topology, continuity and function sequences.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

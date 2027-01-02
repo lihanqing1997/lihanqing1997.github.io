@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct a mediating map for a product.
+{: .note-learning-goal}
+
 Category language records patterns common to groups, rings, modules, fields, and vector spaces. Universal properties identify objects by the maps into or out of them, not by a chosen construction.
 
 ### Categories
@@ -139,6 +142,32 @@ tensor product is left adjoint to \(\operatorname{Hom}\):
 \]
 Left adjoints preserve colimits and right adjoints preserve limits, allowing
 many preservation theorems to be proved once at the categorical level.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Given \(f(t)=t^2\) and \(g(t)=1-t\), the unique map to \(\mathbb R^2\) with these projections is \(t\mapsto(t^2,1-t)\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Identify a product of a set \(X\) with a singleton.
+
+\begin{hint}
+Inspect the first projection.
+\end{hint}
+
+\begin{solution}
+Every pair is \((x,*)\). Projecting to \(x\) has inverse \(x\mapsto(x,*)\), giving a canonical isomorphism with \(X\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Leinster, *Basic Category Theory*, Chapter 5 on limits and colimits.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

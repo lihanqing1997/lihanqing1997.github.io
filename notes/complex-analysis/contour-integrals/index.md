@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute a contour integral by parametrization.
+{: .note-learning-goal}
+
 ### Paths and contour integrals
 
 \begin{definition}\label{definition-paths-and-contour-integrals}
@@ -129,6 +132,32 @@ continuous argument locally and lift
 the index \(k\). Continuity in \(a\) and integer-valuedness imply local
 constancy; the ML estimate forces the integral to zero as \(|a|\to\infty\).
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On the counterclockwise unit circle \(z=e^{it}\), \(\mathrm dz/z=i\,\mathrm dt\). Integration gives \(2\pi i\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace the integrand by \(\bar z\) on the radius-two circle.
+
+\begin{hint}
+Express \(\bar z\) through \(z\).
+\end{hint}
+
+\begin{solution}
+There \(\bar z=4/z\), so the integral is \(8\pi i\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapter 4 on complex integration and the Cauchy formula.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

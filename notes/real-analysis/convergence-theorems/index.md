@@ -11,6 +11,9 @@ note_chapter: 30
 ---
 {% capture lesson %}
 
+**Learning goal.** Check domination before interchanging limits.
+{: .note-learning-goal}
+
 The main convergence theorems explain when limits can pass through integrals. They are the daily tools of analysis, probability, and asymptotic statistics.
 
 ### Monotone convergence
@@ -112,6 +115,32 @@ If \(|f_n|\le g\in L^1\), then
 \]
 This is uniform integrability. Together with convergence in measure it is exactly the hypothesis of the <a href="{{ '/notes/real-analysis/uniform-integrability-and-vitali-theorem/' | relative_url }}">Vitali convergence theorem</a>.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On \((0,1)\) the functions \(n1_{(0,1/n)}\) tend pointwise to zero with integral one, ruling out a common integrable dominator.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Replace \(n\) by \(\sqrt n\). Find a dominator.
+
+\begin{hint}
+Use \(x<1/n\).
+\end{hint}
+
+\begin{solution}
+On the support \(\sqrt n<x^{-1/2}\) and the latter integrates to two. Dominated convergence gives limit zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapter 2 on integration, convergence and product measures.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

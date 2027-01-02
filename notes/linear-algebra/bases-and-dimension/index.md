@@ -11,6 +11,9 @@ note_chapter: 3
 ---
 {% capture lesson %}
 
+**Learning goal.** Construct a basis under one constraint.
+{: .note-learning-goal}
+
 A basis is the point where generation and uniqueness meet. Dimension is the invariant number of degrees of freedom that survives every change of coordinates.
 
 ### Bases as coordinate systems
@@ -86,6 +89,32 @@ Choose a basis of \(U\cap W\), extend it to a basis of \(U\), and separately ext
 \begin{remark}\label{remark-dimension-formulas}
 In infinite-dimensional spaces, bases still exist with the axiom of choice, but ordinary analysis often uses topological bases, Schauder bases, or orthonormal bases instead. This note mostly uses finite-dimensional bases, where coordinates are unambiguous and algebraic dimension behaves exactly as expected.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+Polynomials of degree at most two vanishing at 1 factor as \((x-1)(a+bx)\). The two resulting basis polynomials are independent by cancellation.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Also require vanishing at \(-1\) over the reals. Find the dimension.
+
+\begin{hint}
+Use the second root.
+\end{hint}
+
+\begin{solution}
+Now \(a-b=0\), leaving multiples of \(x^2-1\). This nonzero generator gives dimension one.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Axler, *Linear Algebra Done Right*, 3rd ed., Chapters 1–3 on bases, linear maps and quotients.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

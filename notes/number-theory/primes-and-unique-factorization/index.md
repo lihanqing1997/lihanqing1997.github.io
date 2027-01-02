@@ -11,6 +11,9 @@ note_chapter: 2
 ---
 {% capture lesson %}
 
+**Learning goal.** Count positive divisors by exponents.
+{: .note-learning-goal}
+
 Prime numbers are the irreducible building blocks of the integers. Unique
 factorization rests on one decisive property: a prime dividing a product
 must divide one factor.
@@ -112,6 +115,32 @@ become additive or coordinatewise after prime factorization.
 \sigma(360)=15\cdot13\cdot6=1170.
 \]
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(72=2^3 3^2\) there are \((3+1)(2+1)=12\) positive divisors.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+How many are squares?
+
+\begin{hint}
+Allow only even exponents.
+\end{hint}
+
+\begin{solution}
+The exponent of each prime can be zero or two. Four combinations give \(1,4,9,36\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Apostol, *Introduction to Analytic Number Theory*, Chapters 1 and 5 on divisibility and congruences.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

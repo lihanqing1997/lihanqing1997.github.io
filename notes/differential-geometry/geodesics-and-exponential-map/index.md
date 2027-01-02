@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate the sphere exponential map.
+{: .note-learning-goal}
+
 Geodesics are curves whose velocity is parallel along itself. They are the
 straightest curves defined by the connection and, locally, the shortest
 curves defined by the metric.
@@ -125,6 +128,32 @@ Euclidean metric is incomplete: the curve \(t\mapsto(t,0)\), \(t\downarrow0\),
 has finite length but no endpoint in the manifold. Completeness is therefore
 global and is not implied by smoothness of the metric.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+From the north pole \(p\) of the unit sphere along unit tangent \(v\), the geodesic is \(p\cos t+v\sin t\). At \(\pi/2\) it reaches \(v\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Why does injectivity fail at radius \(\pi\)?
+
+\begin{hint}
+Evaluate the sine term.
+\end{hint}
+
+\begin{solution}
+Every unit direction gives \(-p\) at that time because \(\sin\pi=0\). Distinct tangent vectors share an image.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Chapters 2 and 4–8 on metrics, connections, geodesics and curvature.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

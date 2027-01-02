@@ -11,6 +11,9 @@ note_chapter: 35
 ---
 {% capture lesson %}
 
+**Learning goal.** Convert a CDF jump into mass.
+{: .note-learning-goal}
+
 Distribution functions are monotone right-continuous encodings of measures on the real line. Lebesgue-Stieltjes measures make this correspondence exact.
 
 ### Distribution functions
@@ -112,6 +115,32 @@ Conversely, first choose continuity points \(a<b\) with \(\mu((a,b])>1-\varepsil
 \]
 for every \(j\), while the two tails have asymptotically small mass. Upper and lower step approximations to \(g\) then show \(\int g\,\mathrm{d}\mu_n\to\int g\,\mathrm{d}\mu\).
 \end{proof}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+If \(F(2-)=0.4,F(2)=0.7\), the atom at 2 weighs 0.3. The half-open interval convention includes it at the right endpoint.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Given \(F(3)=0.9\), compare \([2,3]\) and \((2,3]\).
+
+\begin{hint}
+Subtract different boundary values.
+\end{hint}
+
+\begin{solution}
+The masses are \(0.9-0.4=0.5\) and \(0.9-0.7=0.2\). Their difference is the atom.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Folland, *Real Analysis*, 2nd ed., Chapters 1 and 3 on distribution functions, signed measures and differentiation.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

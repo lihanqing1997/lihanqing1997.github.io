@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute an image and a kernel.
+{: .note-learning-goal}
+
 Group theory starts by isolating the algebra of symmetry. The point is not only to list axioms, but to learn how subgroups, generated subgroups, and homomorphisms let one compare different symmetry systems.
 
 ### Group axioms and first examples
@@ -85,6 +88,32 @@ If \(G\) is finite, then \(|g|\) divides \(|G|\) for every \(g\in G\), and \(g^{
 \begin{remark}\label{remark-orders-and-arithmetic-restrictions}
 The order of an element is often the first invariant to compute. In \(S_n\), the order of a permutation is the least common multiple of the lengths of its disjoint cycles.
 \end{remark}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The sign map on \(S_3\) hits both signs and has the three even permutations as kernel.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the kernel of \(g\mapsto g^2\) on the unit circle.
+
+\begin{hint}
+Solve \(g^2=1\).
+\end{hint}
+
+\begin{solution}
+Factoring gives \(g=1\) or \(-1\). Both lie on the circle and form a subgroup of order two.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Dummit and Foote, *Abstract Algebra*, 3rd ed., Chapters 1–4 on subgroups, quotient maps and actions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

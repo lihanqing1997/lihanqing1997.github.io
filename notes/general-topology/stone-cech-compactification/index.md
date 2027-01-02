@@ -11,6 +11,9 @@ note_chapter: 19
 ---
 {% capture lesson %}
 
+**Learning goal.** Use the Stone–Čech extension property.
+{: .note-learning-goal}
+
 The Stone–Čech compactification is the largest compact Hausdorff compactification of a completely regular space. It is best understood by its universal extension property.
 
 ### Tychonoff spaces and compactifications
@@ -79,7 +82,7 @@ A point of \(\beta X\) determines, for each subset \(A\subseteq X\), whether it 
 
 <!-- quality-consolidation -->
 
-### Universal extension property
+### Extension to arbitrary compact Hausdorff targets {#universal-extension-property-1}
 
 \begin{theorem}\label{theorem-universal-extension-property-2}
 For a completely regular
@@ -113,6 +116,32 @@ bounded sequence \(a:\mathbb N\to[-M,M]\) has a continuous extension to
 This compactification is generally enormous and nonmetrizable. Its role is
 categorical maximality, not geometric minimality; the one-point
 compactification sits at the opposite extreme.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The parity map from discrete \(\mathbb N\) to \(\{0,1\}\) extends continuously to \(\beta\mathbb N\) since the target is compact Hausdorff.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What separates the closures of the even and odd sets?
+
+\begin{hint}
+Consider the extended fibers.
+\end{hint}
+
+\begin{solution}
+The fibers are disjoint closed sets containing the respective original subsets, so their closures remain disjoint.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Munkres, *Topology*, 2nd ed., §38 on Stone–Čech compactification.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

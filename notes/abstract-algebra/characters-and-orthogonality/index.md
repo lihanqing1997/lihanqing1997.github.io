@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Read multiplicity from a character.
+{: .note-learning-goal}
+
 Characters compress representations into trace functions. For finite groups over characteristic zero, they retain enough information to decompose representations and build character tables.
 
 ### Characters and class functions
@@ -154,6 +157,32 @@ classes have sizes \(1,3,2\). The irreducible characters are
 \]
 and \(1^2+1^2+2^2=6=|S_3|\).
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+The swap representation of the two-element group has character \((2,0)\). Its inner product with \((1,1)\) equals one, yielding one trivial copy.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the sign multiplicity in character \((5,1)\).
+
+\begin{hint}
+Use the sign character \((1,-1)\).
+\end{hint}
+
+\begin{solution}
+The inner product is \((5-1)/2=2\). Two dimensions transform by sign.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Serre, *Linear Representations of Finite Groups*, Part I, §§1–2. Compare invariant subspaces with character inner products.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

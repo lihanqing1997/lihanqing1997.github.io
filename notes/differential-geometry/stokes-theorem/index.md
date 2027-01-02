@@ -11,6 +11,9 @@ note_chapter: 8
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate both sides of Stokes' identity.
+{: .note-learning-goal}
+
 Stokes' theorem is the global identity behind the fundamental theorem of
 calculus, Green's theorem, the divergence theorem, and the classical curl
 theorem. Its power is that the same exterior derivative governs all
@@ -98,6 +101,32 @@ cohomology.
 For piecewise smooth domains, codimension-two faces occur twice with
 opposite induced orientations, so they cancel. The slogan
 \(\partial^2=0\) is the geometric counterpart of \(\mathrm{d}^2=0\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On the positively oriented unit circle \(\int x\,\mathrm dy=\int_0^{2\pi}\cos^2 t\,\mathrm dt=\pi\), matching the disk area.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Integrate \(y\,\mathrm dx\) on the same boundary.
+
+\begin{hint}
+Reverse the wedge order.
+\end{hint}
+
+\begin{solution}
+The derivative is \(\mathrm dy\wedge\mathrm dx\), the negative area form. The integral is \(-\pi\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapters 14–17 on forms, integration and cohomology.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

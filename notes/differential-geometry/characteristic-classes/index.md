@@ -11,6 +11,9 @@ note_chapter: 18
 ---
 {% capture lesson %}
 
+**Learning goal.** Test a characteristic number by integration.
+{: .note-learning-goal}
+
 Characteristic classes attach cohomology classes to vector or principal
 bundles. They detect global twisting that no single local trivialization can
 see and obstruct the existence of everywhere independent sections.
@@ -113,6 +116,32 @@ For a compact oriented Riemannian surface,
 The left side is geometric and depends pointwise on the metric; the right
 side is purely topological. Chern-Weil theory explains their equality:
 \((2\pi)^{-1}K\,\mathrm{d}A\) represents the Euler class of \(TM\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On a closed oriented surface a global real potential \(A\) gives \(\int\mathrm dA=0\) by Stokes. Its normalized flux vanishes.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Can flux \(2\pi\) arise from a single smooth global potential there?
+
+\begin{hint}
+Use the empty boundary.
+\end{hint}
+
+\begin{solution}
+No. Its boundary integral would have to equal \(2\pi\) and zero simultaneously. Nonzero flux requires different global data.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Milnor and Stasheff, *Characteristic Classes*, §14 on Chern classes.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

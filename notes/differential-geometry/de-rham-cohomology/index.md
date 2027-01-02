@@ -11,6 +11,9 @@ note_chapter: 9
 ---
 {% capture lesson %}
 
+**Learning goal.** Detect a nonzero cohomology class.
+{: .note-learning-goal}
+
 De Rham cohomology measures the global failure of closed forms to be exact.
 It converts differential equations into topological invariants while
 retaining concrete representatives that can be integrated.
@@ -117,6 +120,32 @@ only on the underlying topology. For a compact oriented \(n\)-manifold,
 integration identifies \(H_{\mathrm{dR}}^n(M)\cong\mathbb R\), and Poincaré
 duality pairs \(H^k\) nondegenerately with \(H^{n-k}\) through
 \(([\alpha],[\beta])\mapsto\int_M\alpha\wedge\beta\).
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On the unit circle the restriction of \(x\,\mathrm dy-y\,\mathrm dx\) is closed by dimension. Its integral is \(2\pi\), ruling out exactness.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+What happens on the circle with one point removed?
+
+\begin{hint}
+Choose a continuous angle.
+\end{hint}
+
+\begin{solution}
+A smooth angle branch exists there. Its differential is the restricted form, so the restricted class is zero.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Lee, *Introduction to Smooth Manifolds*, 2nd ed., Chapters 14–17 on forms, integration and cohomology.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

@@ -11,6 +11,9 @@ note_chapter: 13
 ---
 {% capture lesson %}
 
+**Learning goal.** Read ideal operations through prime exponents.
+{: .note-learning-goal}
+
 Elements need not factor uniquely in rings of algebraic integers, but
 ideals do. Dedekind domains restore arithmetic by replacing a number with the
 collection of divisibility conditions it imposes.
@@ -121,6 +124,32 @@ p\mathcal O_K=\prod_i(p,g_i(\alpha))^{e_i}.
 \]
 Polynomial factorization modulo \(p\) therefore predicts ideal factorization
 in the number field.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+In \(\mathbb Z\), \((12)+(18)=(6)\) since the generated ideal consists of multiples of the gcd.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Compute the intersection.
+
+\begin{hint}
+Use common multiples.
+\end{hint}
+
+\begin{solution}
+An integer belongs to both ideals precisely when divisible by their least common multiple, 36. Thus the intersection is \((36)\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Marcus, *Number Fields*, sections on rings of integers, factorization of ideals, the class group and units.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

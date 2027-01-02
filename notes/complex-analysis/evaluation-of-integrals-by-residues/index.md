@@ -11,6 +11,9 @@ note_chapter: 14
 ---
 {% capture lesson %}
 
+**Learning goal.** Evaluate a real integral by closing a contour.
+{: .note-learning-goal}
+
 ### Contour strategy
 
 \begin{definition}\label{definition-contour-strategy}
@@ -123,6 +126,32 @@ against a decaying meromorphic factor on expanding rectangles can derive
 partial-fraction expansions and series identities. One must show the boundary
 integrals vanish or cancel using periodicity; the residue theorem alone does
 not justify the limit.
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+For \(1/(1+z^2)\) the upper pole has residue \(1/(2i)\). The arc contribution is bounded by \(\pi R/(R^2-1)\to0\), giving real integral \(\pi\).
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Integrate \(1/(x^2+a^2)\) over the line for \(a>0\).
+
+\begin{hint}
+Rescale the previous integral.
+\end{hint}
+
+\begin{solution}
+Set \(x=au\). The differential contributes \(a\) and the denominator \(a^2\), leaving \(\pi/a\).
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Ahlfors, *Complex Analysis*, 3rd ed., Chapters 4–5 on local analytic behavior, residues and series.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}

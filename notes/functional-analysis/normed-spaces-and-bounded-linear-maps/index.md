@@ -10,6 +10,9 @@ note_chapter: 1
 ---
 {% capture lesson %}
 
+**Learning goal.** Compute an operator norm.
+{: .note-learning-goal}
+
 Functional analysis starts by putting a topology on linear algebra. The norm is not only a size function; it determines which linear maps, limits, quotients, and dual objects are analytically meaningful.
 
 ### Normed linear spaces
@@ -105,6 +108,32 @@ This example separates algebra from analysis. Infinite-dimensional spaces have a
 \begin{example}\label{example-discontinuous-linear-functionals}
 In infinite-dimensional normed spaces, linearity alone does not imply continuity. If \(X\) has a countable linearly independent sequence \(e_n\) with \(\|e_n\|=1\), extend it to a Hamel basis and define \(f(e_n)=n\) on this sequence and \(f=0\) on the other basis vectors. Then \(f\) is linear on \(X\), but \(|f(e_n)|=n\) on the unit sphere, so \(f\) is unbounded and therefore discontinuous. This example uses the algebraic basis theorem and is not constructive in separable analytic coordinates.
 \end{example}
+
+### A worked application {#worked-application}
+
+\begin{workedexample}\label{worked-application-case}
+On continuous functions with the supremum norm, integration over \([0,1]\) has norm one. The bound follows by integration and the constant one attains it.
+\end{workedexample}
+
+### Exercises {#exercises}
+
+\begin{exercises}
+\begin{exercise}\label{exercise-application}
+Find the norm after weighting by \(x\).
+
+\begin{hint}
+Integrate the positive weight.
+\end{hint}
+
+\begin{solution}
+The integral of \(x\) is \(1/2\), bounding the output for unit input. The constant one gives equality.
+\end{solution}
+\end{exercise}
+\end{exercises}
+
+\begin{sources}
+- Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Chapters 2 and 4 on Banach spaces and spaces of integrable functions.
+\end{sources}
 
 {% endcapture %}
 {% include note-markdown.html %}
